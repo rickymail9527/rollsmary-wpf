@@ -1793,6 +1793,12 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 新舊存款報表(RIOUPENASETTLERPT)
+                // 新舊存款報表
+                case "RCHIPTRANON":
+                    _rpt = new ExRptChipTranONReport(__valCollect);
+                    break;
+                #endregion
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

@@ -36,7 +36,10 @@ BEGIN
 		DialCode			VARCHAR(5),
 		Tel					VARCHAR(20),
 		OldTokenUID			NVARCHAR(256),
-		TokenUID			NVARCHAR(256)
+		TokenUID			NVARCHAR(256),
+		HashKey				VARCHAR(50),
+		DeviceType          NVARCHAR(20),
+		DeviceName          NVARCHAR(100)
 	);
 
 	-- insert baseJson and Json into temp tables 
@@ -71,7 +74,10 @@ BEGIN
 	    DialCode,
 	    Tel,
 		OldTokenUID,
-	    TokenUID
+	    TokenUID,
+		HashKey,
+		DeviceType,    
+		DeviceName
 	)
 	SELECT
 		AppsId,
@@ -79,25 +85,26 @@ BEGIN
 	    DialCode,
 	    Tel,
 		OldTokenUID,
-	    TokenUID
+	    TokenUID,
+		HashKey,
+		DeviceType,     
+		DeviceName    
 	FROM OPENJSON(@pJson) WITH (
 		AppsId			VARCHAR(80) '$.AppsId',
 		AgentCodeIn		VARCHAR(14) '$.AgentCodeIn',
 		DialCode		VARCHAR(5) '$.DialCode',
 		Tel				VARCHAR(20) '$.Tel',
 		OldTokenUID		NVARCHAR(256) '$.OldToken',
-		TokenUID		NVARCHAR(256) '$.TokenUID'
+		TokenUID		NVARCHAR(256) '$.TokenUID',
+		HashKey			VARCHAR(50) '$.HashKey',
+		DeviceType      NVARCHAR(20) '$.DeviceType',
+		DeviceName      NVARCHAR(100) '$.DeviceName'
 	)
 
 	SET @sBeginTranCount = @@trancount;
     SELECT @pErrCode = 0, @pErrMsg = '';
 
 	BEGIN TRY
-
-		-- Checking Start
-
-		
-		-- Checking End
 
 	    -- Try to make the transaction scope as small as possible to reduce locking
 
@@ -108,12 +115,11 @@ BEGIN
 		IF (SELECT COUNT(1) 
 			FROM @vDataSet_SetFinanceAppsRefreshToken s
 			INNER JOIN dbo.FinanceAppsRefreshToken spurt
-				ON s.AppsId = spurt.AppsId
-				AND s.AgentCodeIn = spurt.AgentCodeIn
+				ON s.AgentCodeIn = spurt.AgentCodeIn
 				AND s.DialCode = spurt.DialCode
 				AND s.Tel = spurt.Tel
 				AND spurt.RecStatus = 'A'
-			) = 1
+			) > 0
 		BEGIN
 			SET @sBaseJson = (
 				SELECT *
@@ -132,11 +138,13 @@ BEGIN
 					   TokenUID = spurt.TokenUID,
 					   UpdDt = dbo.fnUTC8Now(),
 					   RecStatus = 'T',
-					   RecordState = 'U'
+					   RecordState = 'U',
+					   HashKey = s.HashKey,
+					   DeviceType = spurt.DeviceType,
+					   DeviceName = spurt.DeviceName
 				FROM @vDataSet_SetFinanceAppsRefreshToken s
-				INNER JOIN dbo.FinanceAppsRefreshToken spurt
-					ON s.AppsId = spurt.AppsId
-					AND s.AgentCodeIn = spurt.AgentCodeIn
+				INNER JOIN dbo.FinanceAppsRefreshToken spurt 
+					ON s.AgentCodeIn = spurt.AgentCodeIn
 					AND s.DialCode = spurt.DialCode
 					AND s.Tel = spurt.Tel
 					AND spurt.RecStatus = 'A'
@@ -154,8 +162,7 @@ BEGIN
 		IF (SELECT COUNT(1) 
 			FROM @vDataSet_SetFinanceAppsRefreshToken s
 			INNER JOIN dbo.FinanceAppsRefreshToken spurt
-				ON s.AppsId = spurt.AppsId
-				AND s.AgentCodeIn = spurt.AgentCodeIn
+				ON s.AgentCodeIn = spurt.AgentCodeIn
 				AND s.DialCode = spurt.DialCode
 				AND s.Tel = spurt.Tel
 				AND spurt.RecStatus = 'A'
@@ -177,7 +184,10 @@ BEGIN
 					   TokenUID,
 					   UpdDt = dbo.fnUTC8Now(),
 					   RecStatus = 'A',
-					   RecordState = 'I'
+					   RecordState = 'I',
+					   HashKey,
+					   DeviceType,
+					   DeviceName
 				FROM @vDataSet_SetFinanceAppsRefreshToken
 				FOR JSON PATH
 			)

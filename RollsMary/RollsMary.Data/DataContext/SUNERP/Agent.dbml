@@ -368,6 +368,32 @@
       <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.CheckAccountInfoApplicationByAgentCodeIn" Method="CheckAccountInfoApplicationByAgentCodeIn">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAlteredAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="CheckAccountInfoApplicationByAgentCodeInResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+	<Function Name="spa.SetProcessAccountInfoApplication" Method="SetProcessAccountInfoApplication">
+		<Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+		<Parameter Name="pMainCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+		<Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+		<Parameter Name="pAlteredAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+		<Parameter Name="pAgentDataJson" Type="System.String" DbType="NVarChar(MAX)" />
+		<Parameter Name="pAgentExtDataJson" Type="System.String" DbType="NVarChar(MAX)" />
+		<Parameter Name="pAgentAuthAccessJson" Type="System.String" DbType="NVarChar(MAX)" />
+		<Parameter Name="pAllAlteredStr" Type="System.String" DbType="NVarChar(MAX)" />
+		<Parameter Name="pAllAlteredManageStr" Type="System.String" DbType="NVarChar(MAX)" />
+		<Parameter Name="pAppliedReason" Type="System.String" DbType="NVarChar(MAX)" />
+		<Parameter Name="pDataChangedFieldJson" Type="System.String" DbType="NVarChar(MAX)" />
+		<Parameter Name="pAgentTelUpdateJson" Type="System.String" DbType="NVarChar(MAX)" />
+		<Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+		<Parameter Name="pAuthBy" Type="System.Int64" DbType="BigInt" />
+		<Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+		<Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+		<Return Type="System.Int32" />
+	</Function>
   <Function Name="spq.GetCustWinLossTranList" Method="GetCustWinLossTranList">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pLineGrp" Type="System.String" DbType="VarChar(2)" />
@@ -457,31 +483,66 @@
       <Column Name="wOperateTranNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wTtlWinLossHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wIsOneToOneProgram" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.CheckAccountInfoApplicationByAgentCodeIn" Method="CheckAccountInfoApplicationByAgentCodeIn">
+  <Function Name="spq.SetUnlockFinanceAppAgentTel" Method="SetUnlockFinanceAppAgentTel">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pAlteredAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="CheckAccountInfoApplicationByAgentCodeInResult">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pLockType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetUnlockFinanceAppAgentTelResult">
+      <Column Name="ErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetFinanceAppsAgentTelLock" Method="GetFinanceAppsAgentTelLock">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pType" Type="System.String" DbType="NVarChar(14)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetFinanceAppsAgentTelLockResult">
+      <Column Name="Tel" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="DialCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ProcessType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ProcessID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="StartDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.FinApp_SetAgentTel" Method="FinApp_SetAgentTel">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="FinApp_SetAgentTelResult">
+      <Column Name="ErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.GetUsrRidByActionCode" Method="GetUsrRidByActionCode">
+    <Parameter Name="pActionCode" Type="System.String" DbType="VarChar(100)" />
+    <ElementType Name="GetUsrRidByActionCodeResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spa.SetProcessAccountInfoApplication" Method="SetProcessAccountInfoApplication">
-    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pMainCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pAlteredAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pAgentDataJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pAgentExtDataJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pAgentAuthAccessJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pAllAlteredStr" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pAllAlteredManageStr" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pAppliedReason" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pDataChangedFieldJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pAuthBy" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <Return Type="System.Int32" />
+  <Function Name="spq.GetSysTableValue_ByItemCode" Method="GetSysTableValue_ByItemCode">
+    <Parameter Name="pItemCode" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="GetSysTableValue_ByItemCodeResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="ItemCode" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="ItemDesc" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="ItemValue" Type="System.String" DbType="NVarChar(4000) NOT NULL" CanBeNull="false" />
+    </ElementType>
   </Function>
 </Database>

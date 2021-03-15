@@ -1,4 +1,5 @@
-﻿using RollsMary.WebAPI.Finance.Info;
+﻿using RollsMary.WebAPI.Finance.DataContext;
+using RollsMary.WebAPI.Finance.Info;
 using RollsMary.WebAPI.Finance.Models.Filter;
 using RollsMary.WebAPI.Finance.Models.V1;
 using System.Web.Http;
@@ -46,12 +47,12 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         #endregion
 
         #region 1.4 電話忘記密碼
-        //1.4 Tel Forgot Password 電話忘記密碼
-        [ActionName("telForgotPassword")]
+        //1.4 Set Tel Forgot Password 電話忘記密碼
+        [ActionName("setTelForgotPassword")]
         [HttpPost]
-        public IHttpActionResult TelForgotPassword([FromBody] TelForgotPasswordRt pRt) {
+        public IHttpActionResult SetTelForgotPassword([FromBody] SetTelForgotPasswordRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.TelForgotPassword(pRt);
+            var _rp = _dao.SetTelForgotPassword(pRt);
             return Ok(_rp);
         }
         #endregion
@@ -171,8 +172,14 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         [ActionName("agentTelLogin")]
         [HttpPost]
         public IHttpActionResult AgentTelLogin([FromBody] AgentTelLoginRt pRt) {
+            string token = string.Empty;
+            if (Request.Headers.Authorization != null) {
+                token = Request.Headers.Authorization.Parameter;
+            } else {
+                token = pRt.pToken;
+            }
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.AgentTelLogin(pRt);
+            var _rp = _dao.AgentTelLogin(pRt, token);
             return Ok(_rp);
         }
         #endregion
@@ -214,6 +221,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //1.19 Set Accept The App Agreement 設置戶口接受Apps協議
         [ActionName("setAcceptAppAgreement")]
         [HttpPost]
+        [JwtAuthActionFilter]
         public IHttpActionResult SetAcceptAppAgreement([FromBody] SetAcceptAppAgreementRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.SetAcceptAppAgreement(pRt);
@@ -895,6 +903,13 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         [HttpPost]
         [JwtAuthActionFilter]
         public IHttpActionResult GetAgentSMSByTelWithFilter([FromBody] GetAgentSMSByTelWithFilterRt pRt) {
+            Finance_GetAgentInfoByJwtTokenResult _agentInfo = (Finance_GetAgentInfoByJwtTokenResult)Request.Properties["agentInfo"];
+            if (_agentInfo != null) {
+                pRt.pAgentCodeIn = _agentInfo.AgentCodeIn;
+                pRt.pDialCode = _agentInfo.DialCode;
+                pRt.pTel = _agentInfo.Tel;
+            }
+
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetAgentSMSByTelWithFilter(pRt);
             return Ok(_rp);
@@ -907,6 +922,13 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         [HttpPost]
         [JwtAuthActionFilter]
         public IHttpActionResult GetAgentSMSByCompNoWithFilter([FromBody] GetAgentSMSByCompNoWithFilterRt pRt) {
+            Finance_GetAgentInfoByJwtTokenResult _agentInfo = (Finance_GetAgentInfoByJwtTokenResult)Request.Properties["agentInfo"];
+            if (_agentInfo != null) {
+                pRt.pAgentCodeIn = _agentInfo.AgentCodeIn;
+                pRt.pDialCode = _agentInfo.DialCode;
+                pRt.pTel = _agentInfo.Tel;
+            }
+
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetAgentSMSByCompNoWithFilter(pRt);
             return Ok(_rp);
@@ -941,8 +963,14 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //10.6 Get Agent SMS By MessageId  訊息功能-訊息內容 
         [ActionName("getAgentSMSByMessageId")]
         [HttpPost]
-        [JwtAuthActionFilter]
         public IHttpActionResult GetAgentSMSByMessageId([FromBody] GetAgentSMSByMessageIdRt pRt) {
+            //Finance_GetAgentInfoByJwtTokenResult _agentInfo = (Finance_GetAgentInfoByJwtTokenResult)Request.Properties["agentInfo"];
+            //if (_agentInfo != null) {
+            //    pRt.pAgentCodeIn = _agentInfo.AgentCodeIn;
+            //    pRt.pDialCode = _agentInfo.DialCode;
+            //    pRt.pTel = _agentInfo.Tel;
+            //}
+
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetAgentSMSByMessageId(pRt);
             return Ok(_rp);
@@ -955,6 +983,13 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         [HttpPost]
         [JwtAuthActionFilter]
         public IHttpActionResult GetAllSMSByCompNo([FromBody] GetAllSMSByCompNoRt pRt) {
+            Finance_GetAgentInfoByJwtTokenResult _agentInfo = (Finance_GetAgentInfoByJwtTokenResult)Request.Properties["agentInfo"];
+            if (_agentInfo != null) {
+                pRt.pAgentCodeIn = _agentInfo.AgentCodeIn;
+                pRt.pDialCode = _agentInfo.DialCode;
+                pRt.pTel = _agentInfo.Tel;
+            }
+
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetAllSMSByCompNo(pRt);
             return Ok(_rp);
@@ -968,6 +1003,13 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         [HttpPost]
         [JwtAuthActionFilter]
         public IHttpActionResult GetLatestAndUnreadSMS([FromBody] GetLatestAndUnreadSMSRt pRt) {
+            Finance_GetAgentInfoByJwtTokenResult _agentInfo = (Finance_GetAgentInfoByJwtTokenResult)Request.Properties["agentInfo"];
+            if (_agentInfo != null) {
+                pRt.pAgentCodeIn = _agentInfo.AgentCodeIn;
+                pRt.pDialCode = _agentInfo.DialCode;
+                pRt.pTel = _agentInfo.Tel;
+            }
+
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetLatestAndUnreadSMS(pRt);
             return Ok(_rp);
@@ -1446,7 +1488,11 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         [HttpPost]
         public IHttpActionResult GetPost([FromBody] GetPostRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetPost(pRt);
+            string token = string.Empty;
+            if (Request.Headers.Authorization != null) {
+                token = Request.Headers.Authorization.Parameter;
+            }
+            var _rp = _dao.GetPost(pRt, token);
             return Ok(_rp);
         }
         #endregion
@@ -1456,7 +1502,39 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         [HttpPost]
         public IHttpActionResult GetPopupPost([FromBody] GetPopupPostRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetPopupPost(pRt);
+            string token = string.Empty;
+            if (Request.Headers.Authorization != null) {
+                token = Request.Headers.Authorization.Parameter;
+            }
+            var _rp = _dao.GetPopupPost(pRt, token);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 19.3 廣告-獲取廣告詳情
+        [ActionName("getPostDetail")]
+        [HttpPost]
+        public IHttpActionResult GetPostDetail([FromBody] GetPostDetailRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            string token = string.Empty;
+            if (Request.Headers.Authorization != null) {
+                token = Request.Headers.Authorization.Parameter;
+            }
+            var _rp = _dao.GetPostDetail(pRt, token);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 19.4 廣告-分享廣告
+        [ActionName("sharePost")]
+        [HttpPost]
+        public IHttpActionResult SharePost([FromBody] SharePostRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            string token = string.Empty;
+            if (Request.Headers.Authorization != null) {
+                token = Request.Headers.Authorization.Parameter;
+            }
+            var _rp = _dao.SharePost(pRt, token);
             return Ok(_rp);
         }
         #endregion
@@ -1465,24 +1543,56 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //20.1 Get Rocket Chat User List 客服-獲取用戶助理列表
         [ActionName("getRocketChatUserList")]
         [HttpPost]
-        public IHttpActionResult GetRocketChatUserList([FromBody] GetRocketChatUserListRt pRt)
-        {
+        public IHttpActionResult GetRocketChatUserList([FromBody] GetRocketChatUserListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetRocketChatUserList(pRt);
+            string token = string.Empty;
+            if (Request.Headers.Authorization != null) {
+                token = Request.Headers.Authorization.Parameter;
+            } else {
+                token = pRt.pToken;
+            }
+            var _rp = _dao.GetRocketChatUserList(pRt, token);
             return Ok(_rp);
         }
         #endregion
 
-        #region 
-        [ActionName("getAppIVR")]
+        #region 20.2 客服-獲取跟進用戶列表
+        //20.2 [Sunpeople] Get Rocket Chat Agent List 客服-獲取跟進用戶列表
+        [ActionName("getRocketChatAgentList")]
         [HttpPost]
-        public IHttpActionResult GetAppIVR([FromBody] GetAppIVRRt pRt) {
+        public IHttpActionResult GetRocketChatAgentList([FromBody] GetRocketChatAgentListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetAppIVR(pRt);
+            var _rp = _dao.GetRocketChatAgentList(pRt);
             return Ok(_rp);
         }
         #endregion
 
+        #region 20.3 客服-跟進人登入
+        //20.3 [Sunpeople] Agent Follow Chat Login 客服-跟進人登入
+        [ActionName("agentFollowChatLogin")]
+        [HttpPost]
+        public IHttpActionResult AgentFollowChatLogin([FromBody] AgentFollowChatLoginRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.AgentFollowChatLogin(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 20.4 客服-戶口登入
+        //20.4 Agent Chat Login 客服-戶口登入
+        [ActionName("agentChatLogin")]
+        [HttpPost]
+        [JwtAuthActionFilter]
+        public IHttpActionResult AgentChatLogin([FromBody] AgentChatLoginRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            string token = string.Empty;
+            if (Request.Headers.Authorization != null) {
+                token = Request.Headers.Authorization.Parameter;
+            }
+            var _rp = _dao.AgentChatLogin(pRt, token);
+            return Ok(_rp);
+        }
+        #endregion
 
         #region 30.1 推薦人戶口概況(概覽) [折算成HKD]
         //30.1 Get Referrer Summary Total in HKD 推薦人戶口概況(概覽) [折算成HKD]
@@ -1507,7 +1617,6 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
             return Ok(_rp);
         }
         #endregion
-
 
         #region 30.3 推薦人戶口概況-存款/回贈結餘
         //30.3 Get Referrer Bal 推薦人戶口概況-存款/回贈結餘

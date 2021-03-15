@@ -216,6 +216,13 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<GetRecentAgentBenefitsListV2Result>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentMobileStatus")]
+		public ISingleResult<GetAgentMobileStatusResult> GetAgentMobileStatus([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetAgentMobileStatusResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetDocumentByCategoryDocTypeResult
@@ -3223,6 +3230,122 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 				if ((this._UsedTime != value))
 				{
 					this._UsedTime = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentMobileStatusResult
+	{
+		
+		private string _agent_code_in;
+		
+		private string _wCName;
+		
+		private string _wType;
+		
+		private string _tel_code;
+		
+		private string _tel;
+		
+		private string _status;
+		
+		public GetAgentMobileStatusResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_agent_code_in", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string agent_code_in
+		{
+			get
+			{
+				return this._agent_code_in;
+			}
+			set
+			{
+				if ((this._agent_code_in != value))
+				{
+					this._agent_code_in = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(50)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_tel_code", DbType="VarChar(5)")]
+		public string tel_code
+		{
+			get
+			{
+				return this._tel_code;
+			}
+			set
+			{
+				if ((this._tel_code != value))
+				{
+					this._tel_code = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_tel", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string tel
+		{
+			get
+			{
+				return this._tel;
+			}
+			set
+			{
+				if ((this._tel != value))
+				{
+					this._tel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_status", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string status
+		{
+			get
+			{
+				return this._status;
+			}
+			set
+			{
+				if ((this._status != value))
+				{
+					this._status = value;
 				}
 			}
 		}

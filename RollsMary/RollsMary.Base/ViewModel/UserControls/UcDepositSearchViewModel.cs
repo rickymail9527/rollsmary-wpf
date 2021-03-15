@@ -58,6 +58,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
                 } else if (RptFunctionCd == "RCHIPTRANRPT") {
                     return DepositSearchTypeLst.OptionsRCHIPTRANRPT;
+                } else if (RptFunctionCd == "RCHIPTRANON") {
+                    return ChipTranOnTypeLst.Options;
                 } else {
 
                     if (LoginInfo.wIsDICJ) {

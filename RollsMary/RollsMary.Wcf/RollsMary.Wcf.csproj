@@ -16,14 +16,10 @@
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
     <UseIISExpress>false</UseIISExpress>
-    <IISExpressSSLPort>
-    </IISExpressSSLPort>
-    <IISExpressAnonymousAuthentication>
-    </IISExpressAnonymousAuthentication>
-    <IISExpressWindowsAuthentication>
-    </IISExpressWindowsAuthentication>
-    <IISExpressUseClassicPipelineMode>
-    </IISExpressUseClassicPipelineMode>
+    <IISExpressSSLPort>44328</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
+    <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
+    <IISExpressUseClassicPipelineMode>false</IISExpressUseClassicPipelineMode>
     <TargetFrameworkProfile />
     <UseGlobalApplicationHostFile />
     <Use64BitIISExpress />
@@ -602,6 +598,8 @@
     <Compile Include="ResponseModels\Agent\SetProcessImportManualAgentAccountTypeV4Rp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAccTypeInfoByAgentCodeInV4Rp.cs" />
     <Compile Include="ResponseModels\Agent\SetProcessManualAgentAccountTypeV4Rp.cs" />
+    <Compile Include="ResponseModels\Agent\GetFinanceAppsAgentTelLockRp.cs" />
+    <Compile Include="ResponseModels\Agent\SetUnlockFinanceAppAgentTelRp.cs" />
     <Compile Include="ResponseModels\Base\CallModifyBenefitsRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthTelByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GeteSettleTranAdditionalFeeRp.cs" />
@@ -665,6 +663,7 @@
     <Compile Include="ResponseModels\Expense\SetExpTranCardRp.cs" />
     <Compile Include="ResponseModels\Foreign\GetIOU_ForeignRp.cs" />
     <Compile Include="ResponseModels\Foreign\SetRollTranSMSStatusForeignRp.cs" />
+    <Compile Include="ResponseModels\IVR\GetUsrSMSTel_ByTelRp.cs" />
     <Compile Include="ResponseModels\IVR\GetApiLookUpRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestByRowIDRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestDtlRp.cs" />
@@ -976,6 +975,7 @@
     <Compile Include="ResponseModels\Master\GetEditableLookUpItemTypesRp.cs" />
     <Compile Include="ResponseModels\Master\GetEditableLookUpItemRp.cs" />
     <Compile Include="ResponseModels\Master\GetUserDeptRp.cs" />
+    <Compile Include="ResponseModels\Master\GetUsrCheck_ADAccountRp.cs" />
     <Compile Include="ResponseModels\Master\SetExcludeUserRp.cs" />
     <Compile Include="ResponseModels\Master\SetSunpplActionCodeFailLogRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTranTripLstRp.cs" />

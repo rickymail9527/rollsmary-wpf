@@ -209,6 +209,7 @@
     </Compile>
     <Compile Include="Service\AgentRepository.cs" />
     <Compile Include="Service\IAgentRepository.cs" />
+    <Compile Include="ViewModel\AgentAccountLockLstViewModel.cs" />
     <Compile Include="ViewModel\BlackListDtlViewModel.cs" />
     <Compile Include="ViewModel\BlackListImportDtlViewModel.cs" />
     <Compile Include="ViewModel\BlackListImportLstViewModel.cs" />
@@ -291,6 +292,9 @@
     <Compile Include="ViewModel\UserControls\UcPopUpControlViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcTelInputViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\AgentAccountLockLstView.xaml.cs">
+      <DependentUpon>AgentAccountLockLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\BlackListDtlView.xaml.cs">
       <DependentUpon>BlackListDtlView.xaml</DependentUpon>
     </Compile>
@@ -544,6 +548,10 @@
     <Compile Include="View\UserControls\UcTelInputView.xaml.cs">
       <DependentUpon>UcTelInputView.xaml</DependentUpon>
     </Compile>
+    <Page Include="View\AgentAccountLockLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\BlackListDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1119,6 +1127,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentMeetUpRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentMobileStatusV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentPerferenceRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1446,6 +1457,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetExpTran_DtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetFinanceAppsAgentTelLockRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetFollowUserByUsrIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1645,6 +1659,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetStaffFollowInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetUnlockFinanceAppAgentTelRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SUNCRM_GetAgentLastActivityRp.datasource">

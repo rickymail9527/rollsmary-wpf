@@ -1,0 +1,3537 @@
+{
+	"info": {
+		"_postman_id": "08cfc3ea-4103-40b7-b2dd-a7bfc7a4e5fc",
+		"name": "Finance V2",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1.1 Get Login Tel Status",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\r\n    \"dialCode\":\"852\",\r\n    \"tel\":\"99998888\",\r\n    \"captchaID\": \"3abb2e32-9414-4270-8c01-a27114c451a5\", \r\n    \"captchaText\": \"11111\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetLoginTelStatus",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetLoginTelStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.2 TelLogin",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\":\"853\",\n    \"tel\":\"66660000\",\n    \"appsPassword\":\"123456\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/TelLogin",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"TelLogin"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.3 SetAgentLoginPassword",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\":\"86\",\n    \"tel\":\"77777777\",\n    \"actionType\":\"RESET\",\n    \"oldAppsPassword\" :\"123456\",\n    \"newAppsPassword\":\"123456\",\n    \"requestId\":\"123456\",\n    \"SerectStr\":\"123456\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetAgentLoginPassword",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetAgentLoginPassword"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.5 GetLoginTelAgentList",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{maryToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"bAppsId\": \"{{bAppsId}}\",\n    \"bDialCode\": \"{{bDialCode}}\",\n    \"bTel\": \"{{bTel}}\",\n    \"dialCode\": \"{{bDialCode}}\",\n    \"tel\": \"{{bTel}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/getLoginTelAgentList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"getLoginTelAgentList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.6 [BO] Get User Info By Action Code",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"userRid\": 1000000124,\n    \"userId\": \"admin10\",\n    \"userName\": \"ACS.IT Admin\",\n    \"isSCGunner\": \"N\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/getUserInfoByActionCode",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"getUserInfoByActionCode"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.7 GetCaptcha",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"imageWidth\" : \"135\",\n    \"imageHeight\" : \"50\",\n    \"imageFrColor\" : \"#FFFF0000\",\n    \"imageBkColor\" : \"#FFFFFF00\",\n    \"fontSize\" : \"30\",\n    \"fontX\" : \"1\",\n    \"fontY\" : \"5\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetCaptcha",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetCaptcha"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.8.1 SetRequestId for TEL_ONETIME_LOGIN",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"TEL_ONETIME_LOGIN\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"852\",\n    \"tel\" : \"55665566\",\n    \"passwordType\":\"\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/setRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"setRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.8.2 SetRequestId for APPS_TEL_FIRST_LOGIN",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"APPS_TEL_FIRST_LOGIN\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"123456789\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/setRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"setRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.8.8 SetRequest for SET_TRANSFER_CENTRE",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\r\n    \"sysSource\" : \"SFAPPS\",\r\n    \"sysFunction\" : \"SET_TRANSFER_CENTRE\",\r\n    \"appsId\": \"3d1886858f3f94b44885476e84924d11509382f14\",\r\n    \"dialCode\" : \"853\",\r\n    \"tel\" : \"66660000\",\r\n    \"agentCodeIn\" : \"1000049328\",\r\n    \"sfAppsSetTransferCentreData\":\r\n        [{\r\n            \"currCode\":\"HKD\",\r\n            \"amt\": \"1.0\",\r\n            \"langCd\" : \"HKG\",\r\n            \"chatRoomId\" : \"1\",\r\n            \"subData\":[\r\n                {\r\n                    \"agentCodeIn\":\"1000048719\",\r\n                    \"currCode\":\"HKD\",\r\n                    \"amt\":\"1.0\",\r\n                    \"location\":\"cambodia\"\r\n                }   \r\n            ]\r\n        }]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.8.13 SetRequestId for RESET_PRIVATE_PASSWORD",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\":\"SFAPPS\",\n    \"sysFunction\":\"RESET_PRIVATE_PASSWORD\",\n    \"appsId\":\"3d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\":\"853\",\n    \"tel\":\"66660000\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.8.14 SetRequestId for SET_PRIVATE_PASSWORD",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"SET_PRIVATE_PASSWORD\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"852\",\n    \"tel\" : \"98761234\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.8.16 SetRequestId for RESET_AGENT_LOGIN_PW",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"RESET_AGENT_LOGIN_PW\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.8.17 SetRequestId for IVR_PIN_VERIFY",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"IVR_PIN_VERIFY\",\n    \"dialCode\" : \"86\",\n    \"tel\" : \"62126530\",\n    \"guid\" : \"62126530\",\n    \"agentCodeIn\" : \"1000010180\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/setRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"setRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.8.19 SetRequestId for IVR_PIN_RESET",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"IVR_PIN_RESET\",\n    \"dialCode\" : \"86\",\n    \"tel\" : \"62126530\",\n    \"guid\" : \"62126530\",\n    \"agentCodeIn\" : \"1000010180\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/setRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"setRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.8.22 SetRequestId for BO_RESET_AGENT_PW",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"BO_RESET_AGENT_PW\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n    \"agentCodeIn\" : \"3000013482\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/setRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"setRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.8.23 SetRequestId for BO_TEMP_AGENT_PW",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"BO_TEMP_AGENT_PW\",\n    \"dialCode\" : \"86\",\n    \"tel\" : \"62126530\",\n    \"agentCodeIn\" : \"1000010180\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/setRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"setRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.9.1 SetVerifyAllPass for TEL_ONETIME_LOGIN",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\":\"SFAPPS\",\n    \"sysFunction\" : \"TEL_ONETIME_LOGIN\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n    \"requestId\" : \"99000000010048\",\n    \"oneTimePassword\":\"123456\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.9.2 SetVerifyAllPass for APPS_TEL_FIRST_LOGIN",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\":\"SFAPPS\",\n    \"sysFunction\" : \"APPS_TEL_FIRST_LOGIN\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"853\",\n    \"tel\": \"62352001\",\n    \"requestId\" : \"99000000011088\",\n    \"appsPassword\":\"12321\",\n    \"oneTimePassword\":\"123456\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.9.8 Set Verify All Pass for SET_TRANSFER_CENTRE",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\r\n    \"sysSource\":\"SFAPPS\",\r\n    \"sysFunction\":\"SET_TRANSFER_CENTRE\",\r\n    \"dialCode\" : \"853\",\r\n    \"tel\" : \"66660000\",\r\n    \"agentCodeIn\" : \"1000049328\",\r\n    \"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\r\n    \"requestId\":\"99000000015365\",\r\n    \"oneTimePassword\" :\"0000000\",\r\n    \"ivrPassword\" :\"1246\",\r\n    \"deviceName\": \"ACS iPhone\",\r\n    \"deviceType\": \"ANDROID\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.9.13 SetVerifyAllPass for RESET_PRIVATE_PASSWORD",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\":\"SFAPPS\",\n    \"sysFunction\":\"RESET_PRIVATE_PASSWORD\",\n    \"appsId\":\"3d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\":\"853\",\n    \"tel\":\"66660000\",\n    \"requestId\":\"99000000010166\",\n    \"oneTimePassword\":\"538925\",\n    \"appsPrivatePassword\":\"Abc123\",\n    \"newAppsPrivatePassword\":\"Abc123\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.9.14 SetVerifyAllPass for SET_PRIVATE_PASSWORD",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"SET_PRIVATE_PASSWORD\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"852\",\n    \"tel\" : \"98761234\",\n\t\"requestId\":\"99000000010175\",\n\t\"oneTimePassword\" :\"0000000\",\n\t\"ivrPassword\" :\"\",\n    \"newAppsPrivatePassword\" : \"123456\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"IOS\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.9.16 SetVerifyAllPass for RESET_AGENT_LOGIN_PW",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"RESET_AGENT_LOGIN_PW\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"852\",\n    \"tel\" : \"96054052\",\n\t\"requestId\":\"99000000010967\",\n\t\"oneTimePassword\" :\"1323132\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\",\n    \"actionType\":\"RESET\",\n    \"oldAppsPassword\" :\"123456\",\n    \"newAppsPassword\":\"123456\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.9.17 SetVerifyAllPass for IVR_PIN_VERIFY",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"requestId\":\"99000000015637\",\n\t\"sysFunction\":\"IVR_PIN_VERIFY\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n    \"agentCodeIn\" : \"1000010856\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n\t\"ivrPassword\" :\"\",\n\t\"oneTimePassword\" :\"0000000\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.9.19 SetVerifyAllPass for IVR_PIN_RESET",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"requestId\":\"99000000015637\",\n\t\"sysFunction\":\"IVR_PIN_RESET\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n    \"agentCodeIn\" : \"1000010856\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n\t\"ivrPassword\" :\"\",\n\t\"oneTimePassword\" :\"0000000\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.9.22 SetVerifyAllPass for BO_RESET_AGENT_PW",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"BO_RESET_AGENT_PW\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n\t\"requestId\":\"99000000012144\",\n\t\"oneTimePassword\" :\"0000000\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.9.23 SetVerifyAllPass for BO_TEMP_AGENT_PW",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"BO_TEMP_AGENT_PW\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n\t\"requestId\":\"99000000012144\",\n\t\"oneTimePassword\" :\"0000000\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.9.24 SetVerifyAllPass for APPS_FORGOT_PASSWORD",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"PBX_API\",\n\t\"sysFunction\":\"APPS_FORGOT_PASSWORD\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n\t\"oneTimePassword\" :\"0000000\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.9.26 SetVerifyAllPass for IVR_PIN_RESET",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"IVR_PIN_RESET\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n\t\"ivrPassword\" :\"\",\n\t\"newIvrPassword\" :\"\",\n\t\"oneTimePassword\" :\"0000000\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.10 Reset One Time Password",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var requestBody = JSON.parse(request.data);\r",
+							"postman.setEnvironmentVariable(\"bAppsId\", requestBody.appsId)\r",
+							"postman.setEnvironmentVariable(\"bDialCode\", requestBody.dialCode)\r",
+							"postman.setEnvironmentVariable(\"bTel\", requestBody.tel)\r",
+							"\r",
+							"var jsonData = JSON.parse(responseBody);\r",
+							"console.log(jsonData)\r",
+							"postman.setEnvironmentVariable(\"maryToken\", jsonData.token)"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n  \"sysSource\": \"SFAPPS\",\n  \"requestId\": \"99000000010009\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/ResetOneTimePassword",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"ResetOneTimePassword"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.11 Get Agent By Search Str",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var requestBody = JSON.parse(request.data);\r",
+							"postman.setEnvironmentVariable(\"bAppsId\", requestBody.appsId)\r",
+							"postman.setEnvironmentVariable(\"bDialCode\", requestBody.dialCode)\r",
+							"postman.setEnvironmentVariable(\"bTel\", requestBody.tel)\r",
+							"\r",
+							"var jsonData = JSON.parse(responseBody);\r",
+							"console.log(jsonData)\r",
+							"postman.setEnvironmentVariable(\"maryToken\", jsonData.token)"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCode\": \"AA091015\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetAgentBySearchStr",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetAgentBySearchStr"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.15 UserTelLogin",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var requestBody = JSON.parse(request.data);\r",
+							"postman.setEnvironmentVariable(\"bAppsId\", requestBody.appsId)\r",
+							"postman.setEnvironmentVariable(\"bDialCode\", requestBody.dialCode)\r",
+							"postman.setEnvironmentVariable(\"bTel\", requestBody.tel)\r",
+							"\r",
+							"var jsonData = JSON.parse(responseBody);\r",
+							"console.log(jsonData)\r",
+							"postman.setEnvironmentVariable(\"maryToken\", jsonData.token)"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\":\"852\",\n    \"tel\":\"98761234\",\n    \"appsPassword\":\"123456\",\n    \"deviceName\" : \"ACS iPHone\",\n    \"deviceType\" :\"IOS\",\n    \"hashKey\": \"4545\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/UserTelLogin",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"UserTelLogin"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.16 GetCompanyList",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"location\" : \"\",\n    \"language\" : \"\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetCompanyList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetCompanyList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.18 Get Agent Info By AgentCodeIn",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var requestBody = JSON.parse(request.data);\r",
+							"postman.setEnvironmentVariable(\"bAppsId\", requestBody.appsId)\r",
+							"postman.setEnvironmentVariable(\"bDialCode\", requestBody.dialCode)\r",
+							"postman.setEnvironmentVariable(\"bTel\", requestBody.tel)\r",
+							"\r",
+							"var jsonData = JSON.parse(responseBody);\r",
+							"console.log(jsonData)\r",
+							"postman.setEnvironmentVariable(\"maryToken\", jsonData.token)"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCode\": \"AA091015\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetAgentInfoByAgentCodeIn",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetAgentInfoByAgentCodeIn"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.19 Set Accept The App Agreement",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"dialCode\":\"852\",\r\n    \"tel\":\"12345678\",\r\n    \"isAgree\": \"Y\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetAcceptAppAgreement",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetAcceptAppAgreement"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.20 Get Latest Login Info",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"dialCode\":\"852\",\r\n    \"tel\":\"12345678\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetLatestLoginInfo",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetLatestLoginInfo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.22 UserActiveAccountByQRCode",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"qrCodeStr\" : \"Af98nJgVAWJOcm3Kv4NKw5fINAiqw8DvuZf4QDBphDytAFYEh37GTX/RbPFEYjzTCQQqx6xZ0wjAqHTBK9w0flfzf9p7Xgc237A9wOtM7/JGZpxBWDJE/gNHxXak09tWesYI4g7In5yxBXtuT65qP1FIthOKghz3p7OD7qQ5Oto=\",\n    \"appsId\" : \"12313\",\n    \"deviceName\" : \"12313\",\n    \"deviceType\" : \"IOS\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"62352001\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/UserActiveAccountByQRCode",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"UserActiveAccountByQRCode"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.23 Logout and expire current JWT Token",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"appsId\" : \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\r\n    \"dialCode\" : \"852\",\r\n    \"tel\" : \"12345678\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/LogoutAndExpireCurrentJWTToken",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"LogoutAndExpireCurrentJWTToken"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.24 Account Password Verify",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\r\n    \"dialCode\":\"853\",\r\n    \"tel\":\"66663300\",\r\n    \"appsPassword\":\"123456\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/AccountPasswordVerify",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"AccountPasswordVerify"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.25 Extend TimeSpan of Verified Account Password",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\r\n    \"dialCode\":\"852\",\r\n    \"tel\":\"98761234\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/extendTimeSpanOfVerifiedAcPwd",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"extendTimeSpanOfVerifiedAcPwd"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.26 Set Login App Settings",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"dialCode\": \"852\",\r\n    \"tel\": \"12345678\",\r\n    \"needSpecialOTP\": \"Y\",\r\n    \"inactiveLogout\": \"Y\",\r\n    \"needAuth\": \"Y\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetLoginAppSettings",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetLoginAppSettings"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.27 Get Login App Settings",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"appsId\":\"11111\",\r\n    \"dialCode\": \"852\",\r\n    \"tel\": \"12345678\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetLoginAppSettings",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetLoginAppSettings"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.28 ValidateJWTToken",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{maryToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"bAppsId\": {{bAppsId}},\r\n    \"bDialCode\": {{bDialCode}},\r\n    \"bTel\": {{bTel}}\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/validateJwtToken",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"validateJwtToken"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.29 Get Account Password Verify Status",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "ios",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "c3d3e38669f3451f07cc08c7d945923e",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\r\n    \"dialCode\":\"853\",\r\n    \"tel\":\"66663300\",\r\n    \"bAppsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\r\n    \"bDialCode\":\"853\",\r\n    \"bTel\":\"66663300\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/getAccountPasswordVerifyStatus",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"getAccountPasswordVerifyStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.30 Check IVR Status",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\r\n    \"dialCode\":\"853\",\r\n    \"tel\":\"66663300\",\r\n    \"agentCodeIn\":\"1000010016\",\r\n    \"actionType\":\"PINVERIFY\",\r\n    \"bAppsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\r\n    \"bDialCode\":\"853\",\r\n    \"bTel\":\"66663300\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/CheckIVRStatus",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"CheckIVRStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.1 Get SMS Group Options List",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetSMSGroupOptionsList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetSMSGroupOptionsList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.2 Get Agent SMS By Tel With Filter",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010016\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66663300\",\n    \"fromDate\" : \"2019-01-01\",\n    \"toDate\" : \"2019-12-01\",\n    \"top\" : \"100\",\n    \"msgKeywords\" : [\"皇冠\", \"墨爾本\"],\n    \"smsGrpFilterList\" : [{\n\t\t\"smsGrp\":\"SMS_ROLLING_CASH\"\n\t},\n\t{\n\t\t\"smsGrp\":\"SMS_ROLLING_CASH\"\n\t},\n\t{\n\t\t\"smsGrp\":\"SMS_IOU\"\n\t}]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetAgentSMSByTelWithFilter",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetAgentSMSByTelWithFilter"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.3 Get Agent SMS By CompNo With Filter",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010016\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"62290222\",\n    \"compNo\" : \"90\",\n    \"pageNum\": 1,\n    \"pageSize\": 50,\n    \"fromDate\" : \"2019-01-01\",\n    \"toDate\" : \"2019-12-01\",\n    \"msgKeywords\" : [\"AA1 9999\", \"澳門廳\"],\n    \"smsGrpFilterList\" : [{\n\t\t\"smsGrp\":\"SMS_ROLLING_CASH\"\n\t},\n\t{\n\t\t\"smsGrp\":\"SMS_ROLLING_CASH\"\n\t},\n\t{\n\t\t\"smsGrp\":\"SMS_IOU\"\n\t}]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetAgentSMSByCompNoWithFilter",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetAgentSMSByCompNoWithFilter"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.4 Set SMS Read By MessageId",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010016\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66663300\",\n    \"compNo\" : \"10\",\n    \"messageIdList\" : [\n        {\n            \"messageId\":\"123\",\n            \"smsType\" : \"SMS_WELCOME\"\n        },\n        {\n            \"messageId\":\"223\",\n            \"smsType\" : \"SMS_WELCOME\"\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetSMSReadByMessageId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetSMSReadByMessageId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.5 Get SMS Total Unread By Tel",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66663300\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetSMSTotUnreadByTel",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetSMSTotUnreadByTel"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.6 Get Agent SMS By MessageId",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"messageId\" : \"10000000019199\",\n    \"smsType\" : \"SMS_CREDIT_PRESET\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"63007733\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetAgentSMSByMessageId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetAgentSMSByMessageId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.7 Get All SMS By CompNo",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"dialCode\" : \"853\",\n    \"tel\" : \"62290222\",\n    \"compNo\" : \"90\",\n    \"top\": 50\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetAllSMSByCompNo",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetAllSMSByCompNo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.8 Get Latest And Unread SMS",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66663300\",\n    \"compNo\" : 0,\n    \"appsId\":\"#9394#\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetLatestAndUnreadSMS",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetLatestAndUnreadSMS"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.9 Set SMS As Read By CompNo",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66663300\",\n    \"compNo\" : 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetSMSReadByCompNo",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetSMSReadByCompNo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.10 Get Ten Messages By MessageId",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66663300\",\n    \"compNo\" : 95,\n    \"appsId\":\"#9394#\",\n    \"messageId\":\"99000000116379\",\n    \"smsType\":\"SFV2_ONETIME_PASSWORD\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetTenMessageByMessageId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetTenMessageByMessageId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.11 Get Agent SMS By Tel With Filter Detail",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\" : \"1000010016\",\n    \"appsId\": \"11111\",\n    \"dialCode\" : \"852\",\n    \"tel\" : \"91118888\",\n    \"fromDate\" : \"1999-01-01\",\n    \"toDate\" : \"2021-12-01\",\n    \"msgKeywords\" : [],\n    \"smsGrpFilterList\" : [],\n    \"compNo\" : \"0\",\n    \"pageNum\" : \"1\",\n    \"pageSize\" : \"5\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetAgentSMSByTelWithFilterDtl",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetAgentSMSByTelWithFilterDtl"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3.1 Get Agent StoreCashChip",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"10000000015857\",\n    \"location\" : \"macau\",\n    \"currCode\" : \"HKD\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetAgentStoreCashChip",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetAgentStoreCashChip"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3.2 Get Agent Store Cash Chip By Location",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010180\",\n    \"location\" : \"\",\n    \"currCode\" : \"\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetAgentStoreCashChipByLocation",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetAgentStoreCashChipByLocation"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3.3 Get Transfer Centre Detail",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"rowId\":\"14\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetTransferCentreDetail",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetTransferCentreDetail"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3.4 Get Transfer Preview",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\r\n    \"dialCode\" : \"853\",\r\n    \"tel\" : \"66660000\",\r\n    \"agentCodeIn\" : \"1000049328\",\r\n    \"sfAppsSetTransferCentreData\":\r\n        [{\r\n            \"currCode\":\"HKD\",\r\n            \"amt\": \"1.0\",\r\n            \"subData\":[\r\n                {\r\n                    \"agentCodeIn\":\"1000048719\",\r\n                    \"currCode\":\"HKD\",\r\n                    \"amt\":\"1.0\",\r\n                    \"location\":\"cambodia\"\r\n                }   \r\n            ]\r\n        }]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/getTransferPreview",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"getTransferPreview"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3.5 Get Agent Friend Lst",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010180\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetAgentFriendLst",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetAgentFriendLst"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3.6 Set Agent Friend Lst",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010180\",\n    \"agentCodeInFriend\" : \"10000000010146\",\n    \"agentCNameFriend\" : \"陳陸\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetAgentFriendLst",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetAgentFriendLst"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3.7 Remove Agent Friend Lst",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010180\",\n    \"agentCodeInFriend\" : \"10000000010146\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/RemoveAgentFriendLst",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"RemoveAgentFriendLst"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3.8 Get Transfer Centre Account History",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000024370\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetTransferCentreAccHistory",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetTransferCentreAccHistory"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3.9 Get Agent Account with friends relationship List",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000031235\",\n    \"agentCode\" : \"003組 1\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetAgentAccWithFrdRelList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetAgentAccWithFrdRelList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3.10 Set Cancel Transfer Centre Account History",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000049328\",\n    \"agentCodeInFriend\" : \"1000048718\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/SetCancelTransferCentreAccHistory",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"SetCancelTransferCentreAccHistory"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "4.1 Get Agent QR Code",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\":\"1000010180\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetAgentQRCode",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetAgentQRCode"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "6.1 GetReportMarker",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000031235\",\n    \"date\":\"2020-04-16\",\n    \"returnType\":\"O\",\n    \"markerType\":\"Y\",\n    \"showOverdueOnly\":\"M\",\n    \"includeDown\":\"N\",\n    \"compNoStr\":\"33\",\n    \"language\":\"zh-TW\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetReportMarker",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetReportMarker"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "6.2 GetReportMarkerTran",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000031235\",\n    \"fromDate\":\"2018-04-16\",\n    \"toDate\":\"2020-04-16\",\n    \"markerType\":\"\",\n    \"includeDown\":\"N\",\n    \"compNoStr\":\"33\",\n    \"language\":\"en-GB\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetReportMarkerTran",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetReportMarkerTran"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "6.3 GetReportStore",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000031235\",\n    \"fromDate\":\"2018-04-12\",\n    \"toDate\":\"2020-04-12\",\n    \"returnType\":\"B\",\n    \"compNo\":33,\n    \"language\":\"zh-TW\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetReportStore",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetReportStore"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "6.4 GetReportRollingSummary",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"\",\n    \"period\":\"201912\",\n    \"includeDown\":\"N\",\n    \"compNoStr\":\"33\",\n    \"currCode\":\"HKD\",\n    \"language\":\"zh-TW\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetReportRollingSummary",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetReportRollingSummary"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "6.5 GetReportRollingDetail",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000031235\",\n    \"period\":\"201912\",\n    \"compNo\":33,\n    \"currCode\":\"HKD\",\n    \"language\":\"zh-TW\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetReportRollingDetail",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetReportRollingDetail"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "6.6 GetReportExpense",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\":\"1000010180\",\n    \"compNo\":\"10\",\n    \"fromDate\":\"2015-08-01\",\n    \"toDate\":\"2015-08-30\",\n    \"language\":\"zh-TW\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetReportExpense",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetReportExpense"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "6.7 GetReportCommission",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000026478\",\n    \"period\":\"201911\",\n    \"language\":\"zh-TW\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/GetReportCommission",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"GetReportCommission"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.1 GetAgentTelList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n   \"type\" : \"AUTH\",\n   \"authIdentity\": \"\",\n   \"status\": \"\",\n   \"searchOption\": \"AA\",\n   \"pageNo\": 1,\n   \"pageSize\": 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceInternal/getAgentTelList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceInternal",
+						"getAgentTelList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.2 SetAgentTel",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"actionCd\": \"ny23\",\n    \"dataList\": [\n        {\n            \"agentCodeIn\": \"1000010180\",\n            \"seq\": 0,\n            \"countryCode\": \"HKG\",\n            \"dialCode\": \"852\",\n            \"tel\":\"12345678\",\n            \"sunBinding\":\"N\"\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceInternal/setAgentTel",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceInternal",
+						"setAgentTel"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.3 GetAgentSearch",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCode\" : \"62\",\n    \"top\": 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceInternal/getAgentSearch",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceInternal",
+						"getAgentSearch"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.4 GetDialCodeList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceInternal/getDialCodeList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceInternal",
+						"getDialCodeList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.5 SetAgentTelSysStatus",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\": \"1000010180\",\r\n    \"dialCode\": \"852\",\r\n    \"tel\": \"12345678\",\r\n    \"sysStatus\": \"T\",\r\n    \"actionCd\": \"ny23\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceInternal/setAgentTelSysStatus",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceInternal",
+						"setAgentTelSysStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.6 Logout Agent Tel",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"rowID\" : 6,\r\n    \"actionCd\": \"ny23\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}//api/FinanceInternal/logoutAgentTel",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"",
+						"api",
+						"FinanceInternal",
+						"logoutAgentTel"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.7 GetTelLoginDeviceList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"dialCode\": \"852\",\r\n    \"tel\": \"12345678\"\r\n}\r\n\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceInternal/getTelLoginDeviceList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceInternal",
+						"getTelLoginDeviceList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.8 GetAgentTelDetail",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\": \"10000000015860\",\r\n    \"dialCode\": \"86\",\r\n    \"tel\": \"12312312312\"\r\n}\r\n\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceInternal/getAgentTelDetail",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceInternal",
+						"getAgentTelDetail"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.9 SetLoginNeedSpecialOTP",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"actionCd\": \"ny23\",\n    \"dialCode\": \"86\",\n    \"tel\": \"12345678910\",\n    \"needSpecialOTP\": \"Y\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceInternal/setLoginNeedSpecialOTP",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceInternal",
+						"setLoginNeedSpecialOTP"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.10 GetAccountInfoSetting",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\": \"1000010856\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceInternal/getAccountInfoSetting",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceInternal",
+						"getAccountInfoSetting"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.11 SetAccountInfoSetting",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\": \"1000010856\",\r\n    \"actionTypes\": [\"RESET_TRAN_PW\", \"APPS_LOGIN\", \"APPS_TRANSFER\", \"RESET_LOGIN_PW\"],\r\n    \"actionCd\": \"ny23\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/setAccountInfoSetting",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"setAccountInfoSetting"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.12 Get Agent Tel Lock Status",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"dialCode\" : \"852\",\r\n    \"tel\" : \"12345678\",\r\n    \"agentCodeIn\" : \"1000010856\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceInternal/getAgentTelLockStatus",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceInternal",
+						"getAgentTelLockStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.13 GetCageDetails",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"cageUserId\" : \"02020038\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceInternal/GetCageDetails",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceInternal",
+						"GetCageDetails"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.14 CageLogin",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"loginId\" : \"ACS\",\n    \"loginPW\" : \"acs853\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/CageLogin",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"CageLogin"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.15 UnlockAgentTel",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\": \"50000000010082\",\r\n    \"dialCode\": \"1\",\r\n    \"tel\": \"12312312\",\r\n    \"processID\": \"ACCOUNT_LOCK\",\r\n    \"actionCd\": \"ny23\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceInternal/unlockAgentTel",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceInternal",
+						"unlockAgentTel"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.16 TempOneTimePassword",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"requestId\": \"99000000012710\",\n    \"actionCd\": \"ny23\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceInternal/TempOneTimePassword",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceInternal",
+						"TempOneTimePassword"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.17 GetAgentTypeList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceInternal/getAgentTypeList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceInternal",
+						"getAgentTypeList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.18 Cage Login with encrypted password",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"loginId\": \"lily\",\r\n    \"loginPw\": \"NbhFEP2flnPKjC2hrlDTdwaQqlU=\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceInternal/cageLoginEncrypted",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceInternal",
+						"cageLoginEncrypted"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "19.1 GetPost",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{maryToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"bAppsId\": {{bAppsId}},\r\n    \"bDialCode\": {{bDialCode}},\r\n    \"bTel\": {{bTel}},\r\n    \"langCd\": \"zh-TW\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{bAppsId}}/api/FinanceV2/getPost",
+					"protocol": "http",
+					"host": [
+						"{{bAppsId}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"getPost"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "19.2 GetPopupPost",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{maryToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"bAppsId\": \"{{bAppsId}}\",\r\n    \"bDialCode\": \"{{bDialCode}}\",\r\n    \"bTel\": \"{{bTel}}\",\r\n    \"langCd\": \"zh-TW\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/getPopupPost",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"getPopupPost"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "19.3 GetPostDetail",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{maryToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"bAppsId\": {{bAppsId}},\r\n    \"bDialCode\": {{bDialCode}},\r\n    \"bTel\": {{bTel}},\r\n    \"postId\": 8,\r\n    \"langCd\": \"zh-TW\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/getPostDetail",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"getPostDetail"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "19.4 SharePost",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{maryToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"bAppsId\": \"{{bAppsId}}\",\r\n    \"bDialCode\": \"{{bDialCode}}\",\r\n    \"bTel\": \"{{bTel}}\",\r\n    \"postId\": 2\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/sharePost",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"sharePost"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "19.5 LikePost",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{maryToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"bAppsId\": \"{{bAppsId}}\",\r\n    \"bDialCode\": \"{{bDialCode}}\",\r\n    \"bTel\": \"{{bTel}}\",\r\n    \"postId\": 2\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/likePost",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"likePost"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "19.6 UnlikePost",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{maryToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"bAppsId\": \"{{bAppsId}}\",\r\n    \"bDialCode\": \"{{bDialCode}}\",\r\n    \"bTel\": \"{{bTel}}\",\r\n    \"postId\": 2\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/unlikePost",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"unlikePost"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "21.1 GetSystemMaintenance",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{maryToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"langCd\": \"en-US\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/getSysMaintenance",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"getSysMaintenance"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "21.2  SetSystemMaintenance",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{maryToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"isMaintenance\": true,\r\n    \"data\": \"[{\\\"languageCd\\\":\\\"en-US\\\",\\\"messageText\\\":\\\"System in maintenance, please try again. Time: 8:00AM - 11:00PM\\\"},{\\\"languageCd\\\":\\\"zh-TW\\\",\\\"messageText\\\":\\\"\\u670D\\u52D9\\u5668\\u6B63\\u5728\\u7DAD\\u8B77\\u4E2D. \\u56E0\\u70BA\\u4F60\\u7AAE!    \\u7DAD\\u8B77\\u6642\\u9593: 8:00AM - 11:00AM\\\"}]\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceInternal/setSysMaintenance",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceInternal",
+						"setSysMaintenance"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{api_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}

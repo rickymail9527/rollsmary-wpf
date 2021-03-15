@@ -2173,7 +2173,13 @@ namespace RollsMary.Store.ViewModel {
                                 UcAmountVM.wAmount = RollingApplication.AppliedAmt;
                             }
                             break;
-
+                        case "ONETOONE_CH_PROGRAM":
+                            if (AreaType == "O") {
+                                UcAmountVM.wAmount_Win = RollingApplication.AppliedAmt / 2;
+                            } else {
+                                UcAmountVM.wAmount = RollingApplication.AppliedAmt / 2;
+                            }
+                            break;
                         case "PERIOD_ROLLING":
                             break;
                         case "ONETIME_WITHDRAW":

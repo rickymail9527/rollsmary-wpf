@@ -17,9 +17,7 @@ CREATE PROCEDURE [spa].[SetFinanceAppsAccountInfo]
 		"wAgentCodeIn": "1000010016",
 		"wActionType": "APPS_LOGIN",
 		"wActionStatus": "S",
-		"wRefRid": 0,
-		"wDeviceName": "ACS iPhone",
-		"wDeviceType": "ANDROID"
+		"wRefRid": 0
 	}',
 	0, "error",0
 
@@ -33,9 +31,7 @@ CREATE PROCEDURE [spa].[SetFinanceAppsAccountInfo]
 		"wAgentCodeIn": "1000010016",
 		"wActionType": "APPS_TRANSFER",
 		"wActionStatus": "S",
-		"wRefRid": 0,
-		"wDeviceName": "ACS iPhone",
-		"wDeviceType": "ANDROID"
+		"wRefRid": 0
 	}',
 	0, "error",0
 
@@ -48,9 +44,7 @@ CREATE PROCEDURE [spa].[SetFinanceAppsAccountInfo]
 		"wAgentCodeIn": "1000010016",
 		"wActionType": "RESET_LOGIN_PW",
 		"wActionStatus": "S",
-		"wRefRid": 0,
-		"wDeviceName": "ACS iPhone",
-		"wDeviceType": "ANDROID"
+		"wRefRid": 0
 	}',
 	0, "error",0
 
@@ -63,9 +57,7 @@ CREATE PROCEDURE [spa].[SetFinanceAppsAccountInfo]
 		"wAgentCodeIn": "1000010016",
 		"wActionType": "PW_AUTH",
 		"wActionStatus": "F",
-		"wRefRid": 0,
-		"wDeviceName": "ACS iPhone",
-		"wDeviceType": "ANDROID"
+		"wRefRid": 0
 	}',
 	0, "error",0
 
@@ -78,18 +70,7 @@ CREATE PROCEDURE [spa].[SetFinanceAppsAccountInfo]
 		"wAgentCodeIn": "1000010016",
 		"wActionType": "RESET_TRAN_PW",
 		"wActionStatus": "F",
-		"wRefRid": 0,
-		"wDeviceName": "ACS iPhone",
-		"wDeviceType": "ANDROID"
-	}',
-	0, "error",0
-
-	--  在BO 幫客人電話登出 --
-	EXEC [spa].[SetFinanceAppsAccountInfo]
-	"U",
-	N'{
-		"wRowID" : 2,
-		"wLogoutTimestamp":"2020-10-23T14:52:00.7758231"
+		"wRefRid": 0
 	}',
 	0, "error",0
 
@@ -127,10 +108,7 @@ BEGIN
 				wAgentCodeIn	  VARCHAR(14),
 				wActionType		  VARCHAR(20),
 				wActionStatus	  CHAR(1),
-				wRefRid			  BIGINT,
-				wDeviceName		  NVARCHAR(100),
-				wDeviceType		  NVARCHAR(20),
-				wLogoutTimestamp  DATETIME2(7)
+				wRefRid			  BIGINT
 		)
 
 		/* FinanceAppsAccountInfo - (Insert) */ 
@@ -144,9 +122,7 @@ BEGIN
 				AgentCodeIn,
 				ActionType,
 				ActionStatus,
-				RefRid,
-				DeviceName,
-				DeviceType
+				RefRid
 			)
 			SELECT	@sNow AS CrtTimestamp,
 					sdsabl.wDialCode AS DialCode,
@@ -154,21 +130,10 @@ BEGIN
 					sdsabl.wAgentCodeIn AS AgentCodeIn,
 					sdsabl.wActionType AS ActionType,
 					sdsabl.wActionStatus AS ActionStatus,
-					sdsabl.wRefRid AS RefRid,
-					sdsabl.wDeviceName AS DeviceName,
-					sdsabl.wDeviceType AS DeviceType
+					sdsabl.wRefRid AS RefRid
 			FROM #sDataSet_FinanceAppsAccountInfo sdsabl		
 
 			SET @pReturnRID = (SELECT SCOPE_IDENTITY() AS RowID);
-		END
-		ELSE IF @pActionType = 'U' 
-		BEGIN
-		 
-			UPDATE faai
-			SET faai.LogoutTimestamp = sdsabl.wLogoutTimestamp
-			FROM SUNERP.dbo.FinanceAppsAccountInfo faai
-			INNER JOIN #sDataSet_FinanceAppsAccountInfo sdsabl ON faai.RowID = sdsabl.wRowID
-
 		END
 
     END TRY

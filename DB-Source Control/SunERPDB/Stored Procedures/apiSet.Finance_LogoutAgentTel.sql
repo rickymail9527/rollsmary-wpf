@@ -6,11 +6,11 @@ GO
 CREATE PROCEDURE [apiSet].[Finance_LogoutAgentTel]
 (
 /*
-	版面: 15.8 Logout Agent Tel [BO] 停用戶口電話號碼
+	版面: 15.8 Logout Agent Tel [BO] 登出戶口電話號碼
 
 	EXEC [apiSet].[Finance_LogoutAgentTel] @pRowID = 1, @pUpdBy = 3300010001, @pErrCode = 0, @pErrMsg = ''
 */
-	@pRowID             BIGINT,
+	@pRowID             BIGINT, -- RowID of RefreshToken
 	@pUpdBy				BIGINT,
 
 	@pErrCode			INT				OUTPUT,
@@ -41,24 +41,8 @@ BEGIN
 			RAISERROR(@pErrMsg,16,1);
 		END	
 		
-		DECLARE @sAgentCodeIn       VARCHAR(14),
-	            @sDialCode			VARCHAR(5),
-	            @sTel				VARCHAR(20),
-				@sReturnRID         BIGINT,
+		DECLARE	@sReturnRID         BIGINT,
 				@sJson              NVARCHAR(max)
-
-		SELECT @sAgentCodeIn = AgentCodeIn,
-		       @sDialCode = DialCode,
-			   @sTel = Tel
-		FROM [dbo].[FinanceAppsAccountInfo]
-		WHERE RowID = @pRowID
-		AND ActionType = 'APPS_LOGIN'
-		AND ActionStatus = 'S'
-		IF  @@ROWCOUNT = 0 BEGIN
-			SET @pErrCode = 1011
-			SET @pErrMsg = 'ERR_INVALID_TEL'
-			RAISERROR(@pErrMsg, 16, 1);
-		END
 
 		IF @sBeginTranCount = 0
 		BEGIN
@@ -66,6 +50,20 @@ BEGIN
 		END;
 
 		BEGIN
+
+			DECLARE @sDialCode VARCHAR(10),
+			        @sTel      VARCHAR(50)
+
+			SELECT TOP(1)
+				@sDialCode = DialCode,
+				@sTel = Tel
+			FROM [dbo].[FinanceAppsRefreshToken]
+			WHERE RowID = @pRowID
+			IF @@ROWCOUNT = 0 BEGIN
+				SET @pErrCode = 1011
+				SET @pErrMsg = 'ERR_INVALID_TEL'
+				RAISERROR(@pErrMsg, 16, 1);
+			END
 
 			SET @sJson = (
 				SELECT 
@@ -75,16 +73,23 @@ BEGIN
 					AgentCodeIn,
 					DialCode,
 					Tel,
+					DeviceType,
+					DeviceName,
 					TokenUID,
 					'T' AS RecStatus,   --Terminate
 					@sNow AS UpdDt, 
 					'U' AS RecordState  --Update		
 				FROM [dbo].[FinanceAppsRefreshToken]
-				WHERE AgentCodeIn = @sAgentCodeIn
-					AND DialCode = @sDialCode 
-					AND Tel = @sTel
-					AND RecStatus = 'A'
-				FOR JSON PATH)
+				WHERE DialCode = @sDialCode
+				AND Tel = @sTel
+				AND RecStatus = 'A'
+			FOR JSON PATH)
+			IF @sJson IS NULL BEGIN -- no record found
+				SET @pErrCode = 1011
+				SET @pErrMsg = 'ERR_INVALID_TEL'
+				RAISERROR(@pErrMsg, 16, 1);
+			END
+
 			-- terminate current login session
 			EXEC [spa].[SetFinanceAppsRefreshToken] @pBaseJson = '', 
 			                                        @pJson = @sJson, 
@@ -95,20 +100,6 @@ BEGIN
 				RAISERROR(@pErrMsg, 16, 1);
 			END
 
-			-- update account info logoutTimestamp
-			DECLARE @sJsonData NVARCHAR(max) = (
-				SELECT @pRowID AS wRowID,
-				       @sNow AS wLogoutTimestamp
-				FOR JSON PATH
-			)
-			EXEC [spa].[SetFinanceAppsAccountInfo] 	@pActionType = 'U',              
-		                                            @pJsonData = @sJsonData,         
-		                                            @pErrCode = @pErrCode OUTPUT,    
-		                                            @pErrMsg = @pErrMsg OUTPUT,      
-		                                            @pReturnRID = @sReturnRID OUTPUT
-			IF @pErrCode > 0 BEGIN
-				RAISERROR(@pErrMsg, 16, 1);
-			END
 		END
 
 		IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN

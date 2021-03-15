@@ -5583,6 +5583,40 @@ namespace RollsMary.Data.Infos.Agent {
             return _rtnList;
         }
 
+        public List<DataContext.SUNERP.AgentContext.SetUnlockFinanceAppAgentTelResult> SetUnlockFinanceAppAgentTel(SetUnlockFinanceAppAgentTelRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<DataContext.SUNERP.AgentContext.SetUnlockFinanceAppAgentTelResult> _rtn = null;
+
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.SetUnlockFinanceAppAgentTel(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, pRt.pLockType, pRt.pUpdBy, ref pErrCode, ref pMsg).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetUnlockFinanceAppAgentTel", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.AgentContext.GetFinanceAppsAgentTelLockResult> GetFinanceAppsAgentTelLock(GetFinanceAppsAgentTelLockRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<DataContext.SUNERP.AgentContext.GetFinanceAppsAgentTelLockResult> _rtn = null;
+
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetFinanceAppsAgentTelLock(pRt.pAgentCodeIn, pRt.pType, pRt.pPageNum, pRt.pPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetFinanceAppsAgentTelLock", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<DataContext.SUNERP.AgentContext.CheckAccountInfoApplicationByAgentCodeInResult> CheckAccountInfoApplicationByAgentCodeIn(CheckAccountInfoApplicationByAgentCodeInRt pRt, ref string pMsg) {
             try {
                 List<DataContext.SUNERP.AgentContext.CheckAccountInfoApplicationByAgentCodeInResult> _rtnList = new List<DataContext.SUNERP.AgentContext.CheckAccountInfoApplicationByAgentCodeInResult>();
@@ -5609,7 +5643,7 @@ namespace RollsMary.Data.Infos.Agent {
                     _dc.SetProcessAccountInfoApplication(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.pAgentCodeIn, pRt.pAlteredAgentCodeIn,
                                                          pRt.pAgentDataJson ?? "", pRt.pAgentExtDataJson ?? "", pRt.pAgentAuthAccessJson ?? "",
                                                          pRt.pAllAlteredStr, pRt.pAllAlteredManageStr, pRt.pAppliedReason,
-                                                         pRt.pDataChangedFieldJson, pRt.pUpdBy, pRt.pAuthBy, ref pErrCode, ref pMsg);
+                                                         pRt.pDataChangedFieldJson, "", pRt.pUpdBy, pRt.pAuthBy, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -5620,5 +5654,51 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public void SetAgentTel(FinAppSetAgentTelRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _dc.FinApp_SetAgentTel(pRt.BaseJson, pRt.AgenttelList, pRt.UpdBy, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetAgentTel", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetRocketChatLogout(FinAppSetRocketChatLogoutRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = 45;
+
+                    //logout rocketchat
+                    string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+                    foreach (var item in pRt.data) {
+                        if (item.SunBinding == 'N') {
+                            AgentLogoutChatRt _rt = new AgentLogoutChatRt() {
+                                CountryDialingCd = item.DialCode,
+                                PhoneNo = item.Tel
+                            };
+                            AgentLogoutChatRp _chatRp = RollsMary.Share.Utils.CallApi<AgentLogoutChatRp>(_SFBOEndPoint, "/api/mary/agent/chat/logout", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                            //should not affect errCode return even if have error when calling logout rocketchat
+                        }
+                    }
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRocketChatLogout", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

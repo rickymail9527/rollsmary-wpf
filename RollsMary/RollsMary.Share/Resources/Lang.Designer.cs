@@ -2077,6 +2077,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to App 登入解鎖.
+        /// </summary>
+        public static string btnAppLoginUnlock {
+            get {
+                return ResourceManager.GetString("btnAppLoginUnlock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 確認.
         /// </summary>
         public static string btnApprove {
@@ -2397,6 +2406,15 @@ namespace RollsMary.Share.Resources {
         public static string btnIVRProcess {
             get {
                 return ResourceManager.GetString("btnIVRProcess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to IVR 解鎖.
+        /// </summary>
+        public static string btnIVRUnlock {
+            get {
+                return ResourceManager.GetString("btnIVRUnlock", resourceCulture);
             }
         }
         
@@ -40596,6 +40614,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 是 LDAP.
+        /// </summary>
+        public static string txtIsLDAP {
+            get {
+                return ResourceManager.GetString("txtIsLDAP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 提供卡片.
         /// </summary>
         public static string txtIsNameCardProvided {
@@ -40628,6 +40655,33 @@ namespace RollsMary.Share.Resources {
         public static string txtIsNotBindingMobileSunApps {
             get {
                 return ResourceManager.GetString("txtIsNotBindingMobileSunApps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 配碼開工.
+        /// </summary>
+        public static string txtIsOneToOneProgram {
+            get {
+                return ResourceManager.GetString("txtIsOneToOneProgram", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 配碼開工本金比例不正確.
+        /// </summary>
+        public static string txtIsOneToOneProgramWarning {
+            get {
+                return ResourceManager.GetString("txtIsOneToOneProgramWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 配碼開工沒有配對PROGRAM.
+        /// </summary>
+        public static string txtIsOneToOneProgramWarning_MissingProgram {
+            get {
+                return ResourceManager.GetString("txtIsOneToOneProgramWarning_MissingProgram", resourceCulture);
             }
         }
         
@@ -46355,6 +46409,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMRollingCurrMonth {
             get {
                 return ResourceManager.GetString("txtMRollingCurrMonth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AD Account 不是活躍.
+        /// </summary>
+        public static string txtMsgADAccountNotActive {
+            get {
+                return ResourceManager.GetString("txtMsgADAccountNotActive", resourceCulture);
             }
         }
         
@@ -71747,6 +71810,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口帳戶鎖.
+        /// </summary>
+        public static string typeAGENTACCOUNTLOCK_Core {
+            get {
+                return ResourceManager.GetString("typeAGENTACCOUNTLOCK_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 尊悅會升降級報表.
         /// </summary>
         public static string typeAGENTACCTYPEGUPDOWNLEVELRPT_Report {
@@ -95766,6 +95838,15 @@ namespace RollsMary.Share.Resources {
         public static string wIsOnDontDisturbList {
             get {
                 return ResourceManager.GetString("wIsOnDontDisturbList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 配碼開工.
+        /// </summary>
+        public static string wIsOneToOneProgram {
+            get {
+                return ResourceManager.GetString("wIsOneToOneProgram", resourceCulture);
             }
         }
         

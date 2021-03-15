@@ -4,7 +4,10 @@ using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.Finance.Models.V1 {
     public class GetAllSMSByCompNoRt {
-     
+
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string pAgentCodeIn { get; set; }
+
 
         [JsonProperty(PropertyName = "dialCode")]
         public string pDialCode { get; set; }
@@ -24,6 +27,8 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "top")]
         public int pTop { get; set; }
 
+        [JsonProperty(PropertyName = "appsId")]
+        public string pAppsId { get; set; }
 
         public GetAllSMSByCompNoRt() {
             this.pStartDate = DateTime.MinValue;
@@ -42,7 +47,7 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
     }
 
     public class AllSMSByCompNoModel {
-      
+
         [JsonProperty(PropertyName = "smsType")]
         public string wSMSType { get; set; }
 

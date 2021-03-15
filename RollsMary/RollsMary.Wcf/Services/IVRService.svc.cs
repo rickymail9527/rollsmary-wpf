@@ -363,5 +363,20 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetUsrSMSTel_ByTelRp GetUsrSMSTel_ByTel(GetUsrSMSTel_ByTelRt pRt) {
+            GetUsrSMSTel_ByTelRp _rp = new GetUsrSMSTel_ByTelRp();
+            string _msg = string.Empty;
+            try {
+                IVRInfo _info = new IVRInfo();
+                _rp.wStatus = _info.GetUsrSMSTel_ByTel(pRt.pAgentCodeIn, pRt.pTel);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wStatus = false;
+            }
+            return _rp;
+        }
+
     }
 }

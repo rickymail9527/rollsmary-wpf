@@ -33006,6 +33006,9 @@ namespace RollsMary.Store.StoreService {
         private string MainTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ProgramNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -33072,6 +33075,19 @@ namespace RollsMary.Store.StoreService {
                 if ((object.ReferenceEquals(this.MainTypeField, value) != true)) {
                     this.MainTypeField = value;
                     this.RaisePropertyChanged("MainType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ProgramName {
+            get {
+                return this.ProgramNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProgramNameField, value) != true)) {
+                    this.ProgramNameField = value;
+                    this.RaisePropertyChanged("ProgramName");
                 }
             }
         }

@@ -14,6 +14,8 @@ CREATE PROCEDURE [apiSet].[Finance_SetAgentFriendLst]
 		EXEC [apiSet].[Finance_SetAgentFriendLst] '1000031235', '1000010053',  '系UEAX',"Y", "1" ,"1";
 		EXEC [apiSet].[Finance_SetAgentFriendLst] '1000031235', '1000010057',  'UEAXX','Y', "1" ,"1";
 		EXEC [apiSet].[Finance_SetAgentFriendLst] '1000031235', '1000010058',  'UEAXX','Y', "1" ,"1";
+
+		EXEC [apiSet].[Finance_SetAgentFriendLst] '10000000015857', '10000000015860', '李小恩 Ying',"Y", "1" ,"1";
 	*/
 */
 	
@@ -94,7 +96,8 @@ BEGIN
 		END	;
 
 		-- AgentCName_fd does it match with AgentCodeIn_Friend
-		IF (SELECT COUNT(ma.RowID) FROM Rollsmary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @sAgentCodeIn_Friend AND ma.wCName = @sAgentCName_Friend) < 1
+
+		IF (SELECT COUNT(ma.RowID) FROM Rollsmary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @sAgentCodeIn_Friend AND (ma.wCName = @sAgentCName_Friend)) < 1
 		BEGIN
 			SET @pErrCode = 9022;
 			SET @pErrMsg = 'ERR_AGENTCNAME_FRIEND_NOT_MATCH_WITH_AGENTCODEIN_FRIEND';

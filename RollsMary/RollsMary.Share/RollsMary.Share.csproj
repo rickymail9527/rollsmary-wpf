@@ -123,6 +123,7 @@
     <Compile Include="Global\Constants\WrittenLang.cs" />
     <Compile Include="Global\Constants\TeamMember.cs" />
     <Compile Include="Global\OptionLst\AgentRelatedOutstandingIdentityOptLst.cs" />
+    <Compile Include="Global\OptionLst\ChipTranOnTypeLst.cs" />
     <Compile Include="Global\OptionLst\CiscoDeviceLst.cs" />
     <Compile Include="Global\OptionLst\AgentCardCreditIdentLst.cs" />
     <Compile Include="Global\OptionLst\CreditApplicationSubTypeLst.cs" />
@@ -1010,6 +1011,7 @@
     <Compile Include="Models\CISCO\UpdateStatusModel.cs" />
     <Compile Include="Models\CISCO\UpdateStatusResultModel.cs" />
     <Compile Include="Global\OptionLst\LoyaltyRatingOptLst.cs" />
+    <Compile Include="Models\GetAgentMobileStatus.cs" />
     <Compile Include="Models\PopupAgentPrintCardModel.cs" />
     <Compile Include="Models\CounterRollingCheckOutModel.cs" />
     <Compile Include="Models\AgentAcTypeUDSubmitJobModel.cs" />
@@ -1042,6 +1044,7 @@
     <Compile Include="Models\mRollComboModel.cs" />
     <Compile Include="Models\PaymentMethodModel.cs" />
     <Compile Include="Models\PokerSyncEventIDModel.cs" />
+    <Compile Include="Models\LdapUserModel.cs" />
     <Compile Include="Models\RegionModel.cs" />
     <Compile Include="Models\GetAgentTypeIdentityRtModel.cs" />
     <Compile Include="Models\GetCustWinLossTableStaffModel.cs" />

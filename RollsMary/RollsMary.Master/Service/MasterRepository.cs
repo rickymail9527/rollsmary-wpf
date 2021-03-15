@@ -1244,6 +1244,30 @@ namespace RollsMary.Master.Service {
             return _rtn;
         }
 
+        public string SetAgentScInfo(SetAgentScInfoRt pRt) {
+            string _msg = "";
+            using (var _client = CreateClient()) {
+                try {
+                    _msg = _client.SetAgentScInfo(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _msg;
+        }
+
+        public string GetLDAP(GetLDAPRt pRt) {
+            string _msg = "";
+            using (var _client = CreateClient()) {
+                try {
+                    _msg = _client.GetLDAP(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _msg;
+        }
+
         #region ExcludeUser
         public GetExcludeUserRp GetExcludeUser(GetExcludeUserRt pRt) {
             GetExcludeUserRp _rtn = new GetExcludeUserRp();
@@ -1300,6 +1324,21 @@ namespace RollsMary.Master.Service {
         }
 
         #endregion ExcludeUser
+
+        public GetUsrCheck_ADAccountRp GetUsrCheck_ADAccount(GetUsrCheck_ADAccountRt rt) {
+            GetUsrCheck_ADAccountRp _rtn = new GetUsrCheck_ADAccountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.GetUsrCheck_ADAccount(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
 
     }
 }

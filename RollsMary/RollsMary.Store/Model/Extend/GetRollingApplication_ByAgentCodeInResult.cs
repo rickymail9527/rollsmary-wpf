@@ -26,6 +26,15 @@ namespace RollsMary.Store.StoreService {
                             EndDateTime == null ? " 不限 " : ((DateTime)EndDateTime).ToString(Share.Global.Constants.ConstantString.STR_DATEMINUTE)
                             , ")");
                         break;
+                    case "ONETOONE_CH_PROGRAM":
+                        _DisplayRefNo = string.Concat(RefNo, " ( Program "
+                            , ProgramName
+                            , (AppliedAmt / 10000).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT)
+                            , Share.Resources.Lang.tenk, CurrCode
+                            , " 上限提取金額 "
+                            , ((AppliedAmt / 2) / 10000).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT)
+                            , Share.Resources.Lang.tenk, CurrCode, ")");
+                        break;
                     default:
                         _DisplayRefNo = RefNo;
                         break;

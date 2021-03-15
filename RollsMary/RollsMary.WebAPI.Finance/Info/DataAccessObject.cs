@@ -75,8 +75,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                     ApiName = pApiName,
                     ClientRequestTime = new DateTime(1990, 1, 1),
                     ResponseTimeUTC = DateTime.UtcNow,
-                    RequestBody = pRequestBody,
                     RequestHeader = HttpContext.Current != null ? HttpContext.Current?.Request?.Headers?.ToString() : "",
+                    RequestBody = pRequestBody,
                     ResponseStatus = pResponseStatus,
                     ResponseBody = (pResponseBody.Length < 5000) ? pResponseBody : pResponseBody.Substring(0, 5000), //1000000
                     UserRID = pUserRid,
@@ -89,7 +89,8 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
         }
 
-        private string RefreshTokenJWTToken(string pAppsID, string pAgentCodeIn, string pDialCode, string pTel, string pOldToken, string pIsInactiveLogout, ref int? pErrCode, ref string pErrMsg) {
+
+        private string RefreshTokenJWTToken(string pAppsID, string pAgentCodeIn, string pDialCode, string pTel, string pOldToken, string pIsInactiveLogout, string pHashKey, string pDeviceType, string pDeviceName, ref int? pErrCode, ref string pErrMsg) {
             string _pBaseJson = string.Empty;
             string _pJson = string.Empty;
             string _basePath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
@@ -101,6 +102,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
 
             int _DateTimeNow = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds + (_expireTime * 86400);
+
             var _claims = new List<Claim>();
 
             Guid _guid = Guid.NewGuid();
@@ -128,7 +130,10 @@ namespace RollsMary.WebAPI.Finance.Info {
                         DialCode = pDialCode,
                         Tel = pTel,
                         OldTokenUID = pOldToken,
-                        TokenUID = _jwtId
+                        TokenUID = _jwtId,
+                        HashKey = pHashKey ?? string.Empty,
+                        DeviceType = pDeviceType,
+                        DeviceName = pDeviceName
                     };
                     _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
                     _pJson = JsonConvert.SerializeObject(_FinanceAppsToken);
@@ -760,6 +765,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             string _errMsg = string.Empty;
             bool _isCapPass = false;
 
+
             if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
@@ -824,6 +830,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
+            bool _isPrivate = false;
 
             if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pAppsPassword)) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
@@ -842,133 +849,59 @@ namespace RollsMary.WebAPI.Finance.Info {
                         if (_getLoginTelAgentlst != null && _getLoginTelAgentlst.Any()) {
                             string _isFirstLogin = _getLoginTelAgentlst.Select(s => s.IsFirstLogin).FirstOrDefault();
                             if (_isFirstLogin != "Y") {
-                                if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
-                                    bool _isCorrectPassword = false;//判斷密碼是否正確，條件是密碼一樣，並且AppsStatus="A"
-                                    foreach (var _item in _getLoginTelAgentlst) {
+                                bool _isCorrectPassword = false;
+                                foreach (var _item in _getLoginTelAgentlst) {
+
+                                    //判斷密碼是否正確, 如果已經正確不需再對
+                                    if (!_isCorrectPassword) {
                                         _checkPrivatePassword = FinanceAppsLoginPasswordVerify(_appsPassword, _item.AppsPrivatePassword);
                                         if (!_checkPrivatePassword) {
                                             _checkPassword = FinanceAppsLoginPasswordVerify(_appsPassword, _item.AppsPassword);
                                         }
-                                        if (_isCorrectPassword == false && (_checkPrivatePassword || _checkPassword) && _item.AppsStatus == "A") {
+                                        if (_isCorrectPassword == false && (_checkPrivatePassword || _checkPassword)) {
                                             _isCorrectPassword = true;
                                         }
-
-                                        _rtnLst.Add(new TelLoginModel() {
-                                            ParentAgentCodeIn = _item.ParentAgentCodeIn,
-                                            ParentAgentCode_Old = _item.ParentAgentCode_Old,
-                                            ParentAgentCode = _item.ParentAgentCode,
-                                            ParentAgentCode_Display = _item.ParentAgentCode_Display,
-                                            ParentAgentCName = _item.ParentAgentCName,
-                                            AgentCodeIn = _item.AgentCodeIn,
-                                            AgentCode_Old = _item.AgentCode_Old,
-                                            AgentCode = _item.AgentCode,
-                                            AgentCode_Display = _item.AgentCode_Display,
-                                            AgentCName = _item.AgentCName,
-                                            AccountType = _item.AccountType,
-                                            AccountTypeCName = _item.AccountTypeCName,
-                                            Type = _item.Type,
-                                            AuthIdentity = _item.AuthIdentity,
-                                            AppsStatus = _item.AppsStatus,
-                                            IsSamePassword = "Y",  // "Y":設置的新密碼跟其他戶口密碼相同
-                                            IsPrivatePwdSet = _item.IsPrivatePwdSet ?? string.Empty,
-                                            IsAcceptAgreement = _item.IsAcceptAgreement ?? string.Empty,
-                                            //NeedSpecialOTP = _item.NeedSpecialOTP ?? string.Empty
-                                        });
                                     }
 
-                                    //密碼正確才需要返回Lst
-                                    if (_isCorrectPassword) {
-                                        _rp.Lst = _rtnLst;
-                                    } else {
-                                        _errCode = (int)FinanceErrorCode.ERR_INCORRECT_PASSWORD;
-                                        _errMsg = FinanceErrorCode.ERR_INCORRECT_PASSWORD.ToString();
-                                    }
-                                } else {
-                                    Finance_GetLoginTelAgentListResult _checkAgent = _getLoginTelAgentlst.Where(s => s.AgentCodeIn == pRt.pAgentCodeIn).FirstOrDefault();
-                                    if (_checkAgent != null) {
-                                        if (_checkAgent.AppsStatus == "A") {
-
-                                            bool _checkCurAgentPrivatePassword = FinanceAppsLoginPasswordVerify(_appsPassword, _checkAgent.AppsPrivatePassword);
-                                            if (!_checkCurAgentPrivatePassword) {
-                                                bool _checkCurAgentPassword = FinanceAppsLoginPasswordVerify(_appsPassword, _checkAgent.AppsPassword);
-                                                if (_checkCurAgentPassword) {
-                                                    foreach (var item in _getLoginTelAgentlst) {
-                                                        if (item.AgentCodeIn != pRt.pAgentCodeIn) {
-                                                            _checkPassword = FinanceAppsLoginPasswordVerify(_appsPassword, item.AppsPassword);
-                                                        } else {
-                                                            _checkPassword = _checkCurAgentPassword;
-                                                        }
-                                                        _rtnLst.Add(new TelLoginModel() {
-                                                            ParentAgentCodeIn = item.ParentAgentCodeIn,
-                                                            ParentAgentCode_Old = item.ParentAgentCode_Old,
-                                                            ParentAgentCode = item.ParentAgentCode,
-                                                            ParentAgentCode_Display = item.ParentAgentCode_Display,
-                                                            ParentAgentCName = item.ParentAgentCName,
-                                                            AgentCodeIn = item.AgentCodeIn,
-                                                            AgentCode_Old = item.AgentCode_Old,
-                                                            AgentCode = item.AgentCode,
-                                                            AgentCode_Display = item.AgentCode_Display,
-                                                            AgentCName = item.AgentCName,
-                                                            AccountType = item.AccountType,
-                                                            AccountTypeCName = item.AccountTypeCName,
-                                                            Type = item.Type,
-                                                            AuthIdentity = item.AuthIdentity,
-                                                            AppsStatus = item.AppsStatus,
-                                                            IsSamePassword = "Y",  // "Y":設置的新密碼跟其他戶口密碼相同
-                                                            IsPrivatePwdSet = item.IsPrivatePwdSet ?? string.Empty,
-                                                            IsAcceptAgreement = item.IsAcceptAgreement ?? string.Empty,
-                                                            //NeedSpecialOTP = item.NeedSpecialOTP ?? string.Empty
-                                                        });
-                                                    }
-
-                                                    _rp.Lst = _rtnLst;
-                                                } else {
-                                                    _errCode = (int)FinanceErrorCode.ERR_INCORRECT_PASSWORD;
-                                                    _errMsg = FinanceErrorCode.ERR_INCORRECT_PASSWORD.ToString();
-                                                }
-                                            } else {
-                                                foreach (var item in _getLoginTelAgentlst) {
-                                                    if (item.AgentCodeIn != pRt.pAgentCodeIn) {
-                                                        _checkPassword = FinanceAppsLoginPasswordVerify(_appsPassword, item.AppsPrivatePassword);
-                                                    } else {
-                                                        _checkPassword = _checkCurAgentPrivatePassword;
-                                                    }
-                                                    _rtnLst.Add(new TelLoginModel() {
-                                                        ParentAgentCodeIn = item.ParentAgentCodeIn,
-                                                        ParentAgentCode_Old = item.ParentAgentCode_Old,
-                                                        ParentAgentCode = item.ParentAgentCode,
-                                                        ParentAgentCode_Display = item.ParentAgentCode_Display,
-                                                        ParentAgentCName = item.ParentAgentCName,
-                                                        AgentCodeIn = item.AgentCodeIn,
-                                                        AgentCode_Old = item.AgentCode_Old,
-                                                        AgentCode = item.AgentCode,
-                                                        AgentCode_Display = item.AgentCode_Display,
-                                                        AgentCName = item.AgentCName,
-                                                        AccountType = item.AccountType,
-                                                        AccountTypeCName = item.AccountTypeCName,
-                                                        Type = item.Type,
-                                                        AuthIdentity = item.AuthIdentity,
-                                                        AppsStatus = item.AppsStatus,
-                                                        IsSamePassword = "Y",  // "Y":設置的新密碼跟其他戶口密碼相同
-                                                        IsPrivatePwdSet = item.IsPrivatePwdSet ?? string.Empty,
-                                                        IsAcceptAgreement = item.IsAcceptAgreement ?? string.Empty,
-                                                        //NeedSpecialOTP = item.NeedSpecialOTP ?? string.Empty
-                                                    });
-                                                }
-
-                                                _rp.Lst = _rtnLst;
-                                            }
-                                        } else if (_checkAgent.AppsStatus == "I") {
-                                            _errCode = (int)FinanceErrorCode.ERR_AGENT_IS_INACTIVE;
-                                            _errMsg = FinanceErrorCode.ERR_AGENT_IS_INACTIVE.ToString();
-                                        } else {
-                                            _errCode = (int)FinanceErrorCode.ERR_AGENT_DISABLED;
-                                            _errMsg = FinanceErrorCode.ERR_AGENT_DISABLED.ToString();
+                                    //Check that it is a private pwd or not.
+                                    if (!string.IsNullOrEmpty(_appsPassword)) {
+                                        bool _checkCurAgentPrivatePassword = FinanceAppsLoginPasswordVerify(_appsPassword, _item.AppsPrivatePassword);
+                                        if (_checkCurAgentPrivatePassword) {
+                                            _isPrivate = true;
                                         }
-                                    } else {
-                                        _errCode = (int)FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT;
-                                        _errMsg = FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT.ToString();
                                     }
+
+                                    _rtnLst.Add(new TelLoginModel() {
+                                        ParentAgentCodeIn = _item.ParentAgentCodeIn,
+                                        ParentAgentCode_Old = _item.ParentAgentCode_Old,
+                                        ParentAgentCode = _item.ParentAgentCode,
+                                        ParentAgentCode_Display = _item.ParentAgentCode_Display,
+                                        ParentAgentCName = _item.ParentAgentCName,
+                                        AgentCodeIn = _item.AgentCodeIn,
+                                        AgentCode_Old = _item.AgentCode_Old,
+                                        AgentCode = _item.AgentCode,
+                                        AgentCode_Display = _item.AgentCode_Display,
+                                        AgentCName = _item.AgentCName,
+                                        AccountType = _item.AccountType,
+                                        AccountTypeCName = _item.AccountTypeCName,
+                                        Type = _item.Type,
+                                        AuthIdentity = _item.AuthIdentity,
+                                        AppsStatus = _item.AppsStatus,
+                                        IsSamePassword = "Y",  // "Y":設置的新密碼跟其他戶口密碼相同
+                                        IsPrivatePwdSet = _item.IsPrivatePwdSet ?? string.Empty,
+                                        IsAcceptAgreement = _item.IsAcceptAgreement ?? string.Empty,
+                                        //NeedSpecialOTP = _item.NeedSpecialOTP ?? string.Empty
+                                    });
+                                }
+
+
+                                //密碼正確才需要返回Lst
+                                if (_isCorrectPassword) {
+                                    _rp.Lst = _rtnLst;
+                                    _rp.isPrivate = _isPrivate;
+                                } else {
+                                    _errCode = (int)FinanceErrorCode.ERR_INCORRECT_PASSWORD;
+                                    _errMsg = FinanceErrorCode.ERR_INCORRECT_PASSWORD.ToString();
                                 }
 
                                 //Log住每次登錄的狀態
@@ -987,7 +920,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     DialCode = pRt.pDialCode,
                                     Tel = pRt.pTel,
                                     LoginStatus = (_errCode == (int)FinanceErrorCode.NoError) ? "SUCCESS" : "FAIL",
-                                    ApiName = "telLogin",
+                                    ApiName = "TelLogin",
                                     ApiRequestStr = JsonConvert.SerializeObject(pRt),
                                     ErrCode = _errCode ?? 0,
                                     ErrMsg = _errMsg
@@ -1054,74 +987,88 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        string _oldAppsPassword = string.Empty;
 
-                        //string _newAppsPassword = API_Cryptography.Decrypt(__privatekey_FinanceApps, pRt.pNewAppsPassword);
-                        string _newAppsPassword = pRt.pNewAppsPassword;
-                        string _dbAppsPassword = FinanceAppsLoginPasswordHash(_newAppsPassword);
+                        Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId).FirstOrDefault();
+                        //Check request 
+                        if (_request != null && _request.RecStatus == "C" && _request.ProcessType != null && (new string[] { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "BO_TEMP_AGENT_PW", "BO_RESET_AGENT_PW" }.Contains(_request.ProcessType))) {
+                            string _oldAppsPassword = string.Empty;
 
-                        Finance_GetLoginTelAgentListResult _checkAgent = _dc.Finance_GetLoginTelAgentList(pRt.pDialCode, pRt.pTel, pRt.pAgentCodeIn, pRt.pAppsId).FirstOrDefault();
-                        if (_checkAgent != null) {
-                            if (_checkAgent.AppsStatus == "A" || _checkAgent.AppsStatus == "I") {
-                                if (pRt.pActionType == "RESET") {
-                                    //_oldAppsPassword = API_Cryptography.Decrypt(__privatekey_FinanceApps, pRt.pOldAppsPassword);
-                                    _oldAppsPassword = pRt.pOldAppsPassword;
-                                    _isSamePassword = FinanceAppsLoginPasswordVerify(_oldAppsPassword, _checkAgent.AppsPassword);
-                                } else {
-                                    _isSamePassword = true;
-                                }
+                            //string _newAppsPassword = API_Cryptography.Decrypt(__privatekey_FinanceApps, pRt.pNewAppsPassword);
+                            string _newAppsPassword = pRt.pNewAppsPassword;
+                            string _dbAppsPassword = FinanceAppsLoginPasswordHash(_newAppsPassword);
 
-                                if (_isSamePassword) {
-                                    _dc.Finance_SetAgentLoginPassword(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, _dbAppsPassword, ref _errCode, ref _errMsg);
+                            Finance_GetLoginTelAgentListResult _checkAgent = _dc.Finance_GetLoginTelAgentList(pRt.pDialCode, pRt.pTel, pRt.pAgentCodeIn, pRt.pAppsId).FirstOrDefault();
+                            if (_checkAgent != null) {
+                                if (_checkAgent.AppsStatus == "A" || _checkAgent.AppsStatus == "I") {
+                                    if (pRt.pActionType == "RESET") {
+                                        //_oldAppsPassword = API_Cryptography.Decrypt(__privatekey_FinanceApps, pRt.pOldAppsPassword);
+                                        _oldAppsPassword = pRt.pOldAppsPassword;
+                                        _isSamePassword = FinanceAppsLoginPasswordVerify(_oldAppsPassword, _checkAgent.AppsPassword);
+                                    } else {
+                                        _isSamePassword = true;
+                                    }
 
-                                    if (_errCode == (int)FinanceErrorCode.NoError) {
-                                        List<Finance_GetLoginTelAgentListResult> _getLoginTelAgentlst = _dc.Finance_GetLoginTelAgentList(pRt.pDialCode, pRt.pTel, "", pRt.pAppsId).ToList();
-                                        List<TelLoginModel> _rtnLst = new List<TelLoginModel>();
-                                        foreach (var item in _getLoginTelAgentlst) {
-                                            if (item.AgentCodeIn != pRt.pAgentCodeIn) {
-                                                _checkPassword = FinanceAppsLoginPasswordVerify(_newAppsPassword, item.AppsPassword);
-                                            } else {
-                                                _checkPassword = true;
+                                    //check it is equal to private pwd or not
+                                    bool _chkPrivPwd = FinanceAppsLoginPasswordVerify(_newAppsPassword, _checkAgent.AppsPrivatePassword);
+                                    if (_chkPrivPwd) {
+                                        _errCode = (int)FinanceErrorCode.ERR_SAME_AS_APPS_PRIVATE_PWD;
+                                        _errMsg = FinanceErrorCode.ERR_SAME_AS_APPS_PRIVATE_PWD.ToString();
+                                    }
+
+                                    if (_isSamePassword && _errCode == (int)FinanceErrorCode.NoError) {
+                                        _dc.Finance_SetAgentLoginPassword(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, _dbAppsPassword, ref _errCode, ref _errMsg);
+
+                                        if (_errCode == (int)FinanceErrorCode.NoError) {
+                                            List<Finance_GetLoginTelAgentListResult> _getLoginTelAgentlst = _dc.Finance_GetLoginTelAgentList(pRt.pDialCode, pRt.pTel, "", pRt.pAppsId).ToList();
+                                            List<TelLoginModel> _rtnLst = new List<TelLoginModel>();
+                                            foreach (var item in _getLoginTelAgentlst) {
+                                                if (item.AgentCodeIn != pRt.pAgentCodeIn) {
+                                                    _checkPassword = FinanceAppsLoginPasswordVerify(_newAppsPassword, item.AppsPassword);
+                                                } else {
+                                                    _checkPassword = true;
+                                                }
+
+                                                _rtnLst.Add(new TelLoginModel() {
+                                                    ParentAgentCodeIn = item.ParentAgentCodeIn,
+                                                    ParentAgentCode_Old = item.ParentAgentCode_Old,
+                                                    ParentAgentCode = item.ParentAgentCode,
+                                                    ParentAgentCode_Display = item.ParentAgentCode_Display,
+                                                    ParentAgentCName = item.ParentAgentCName,
+                                                    AgentCodeIn = item.AgentCodeIn,
+                                                    AgentCode_Old = item.AgentCode_Old,
+                                                    AgentCode = item.AgentCode,
+                                                    AgentCode_Display = item.AgentCode_Display,
+                                                    AgentCName = item.AgentCName,
+                                                    AccountType = item.AccountType,
+                                                    AccountTypeCName = item.AccountTypeCName,
+                                                    Type = item.Type,
+                                                    AuthIdentity = item.AuthIdentity,
+                                                    AppsStatus = item.AppsStatus,
+                                                    IsSamePassword = _checkPassword ? "Y" : "N", // "Y":設置的新密碼跟其他戶口密碼相同
+                                                    IsPrivatePwdSet = item.IsPrivatePwdSet ?? string.Empty,
+                                                    IsAcceptAgreement = item.IsAcceptAgreement ?? string.Empty,
+                                                    //NeedSpecialOTP = item.NeedSpecialOTP ?? string.Empty
+                                                });
                                             }
 
-                                            _rtnLst.Add(new TelLoginModel() {
-                                                ParentAgentCodeIn = item.ParentAgentCodeIn,
-                                                ParentAgentCode_Old = item.ParentAgentCode_Old,
-                                                ParentAgentCode = item.ParentAgentCode,
-                                                ParentAgentCode_Display = item.ParentAgentCode_Display,
-                                                ParentAgentCName = item.ParentAgentCName,
-                                                AgentCodeIn = item.AgentCodeIn,
-                                                AgentCode_Old = item.AgentCode_Old,
-                                                AgentCode = item.AgentCode,
-                                                AgentCode_Display = item.AgentCode_Display,
-                                                AgentCName = item.AgentCName,
-                                                AccountType = item.AccountType,
-                                                AccountTypeCName = item.AccountTypeCName,
-                                                Type = item.Type,
-                                                AuthIdentity = item.AuthIdentity,
-                                                AppsStatus = item.AppsStatus,
-                                                IsSamePassword = _checkPassword ? "Y" : "N", // "Y":設置的新密碼跟其他戶口密碼相同
-                                                IsPrivatePwdSet = item.IsPrivatePwdSet ?? string.Empty,
-                                                IsAcceptAgreement = item.IsAcceptAgreement ?? string.Empty,
-                                                //NeedSpecialOTP = item.NeedSpecialOTP ?? string.Empty
-                                            });
+                                            _rp.Lst = _rtnLst;
                                         }
-
-                                        _rp.Lst = _rtnLst;
+                                    } else {
+                                        _errCode = (int)FinanceErrorCode.ERR_INCORRECT_OLD_PASSWORD;
+                                        _errMsg = FinanceErrorCode.ERR_INCORRECT_OLD_PASSWORD.ToString();
                                     }
                                 } else {
-                                    _errCode = (int)FinanceErrorCode.ERR_INCORRECT_OLD_PASSWORD;
-                                    _errMsg = FinanceErrorCode.ERR_INCORRECT_OLD_PASSWORD.ToString();
+                                    _errCode = (int)FinanceErrorCode.ERR_AGENT_DISABLED;
+                                    _errMsg = FinanceErrorCode.ERR_AGENT_DISABLED.ToString();
                                 }
                             } else {
-                                _errCode = (int)FinanceErrorCode.ERR_AGENT_DISABLED;
-                                _errMsg = FinanceErrorCode.ERR_AGENT_DISABLED.ToString();
+                                _errCode = (int)FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT;
+                                _errMsg = FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT.ToString();
                             }
                         } else {
-                            _errCode = (int)FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT;
-                            _errMsg = FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT.ToString();
+                            _errCode = (int)FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS;
+                            _errMsg = FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS.ToString();
                         }
-
 
                     }
                 } catch (Exception _ex) {
@@ -1144,18 +1091,18 @@ namespace RollsMary.WebAPI.Finance.Info {
 
         #region 1.4 電話忘記密碼
         /// <summary>
-        /// 1.4 Tel Forgot Password 電話忘記密碼
+        /// 1.4 Set Tel Forgot Password 電話忘記密碼
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        public TelForgotPasswordRp TelForgotPassword(TelForgotPasswordRt pRt) {
-            TelForgotPasswordRp _rp = new TelForgotPasswordRp();
+        public SetTelForgotPasswordRp SetTelForgotPassword(SetTelForgotPasswordRt pRt) {
+            SetTelForgotPasswordRp _rp = new SetTelForgotPasswordRp();
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
             bool _isSamePassword = false;
             bool _checkPassword = false;
-            if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)) {
+            if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || pRt.pRequestId == null || string.IsNullOrEmpty(pRt.pNewAppsPassword)) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -1163,43 +1110,96 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        List<Finance_GetLoginTelAgentListResult> _getLoginTelAgentlst = _dc.Finance_GetLoginTelAgentList(pRt.pDialCode, pRt.pTel, "", pRt.pAppsId).ToList();
+                        Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId).FirstOrDefault();
+                        //Check request 
+                        if (_request != null && _request.RecStatus == "C" && _request.ProcessType == "APPS_FORGOT_PASSWORD") {
 
-                        if (_getLoginTelAgentlst != null && _getLoginTelAgentlst.Any()) {
-                            List<Finance_GetLoginTelAgentListResult> _activeAgentList = _getLoginTelAgentlst.Where(s => s.AppsStatus == "A").ToList();
-                            if (_activeAgentList != null && _activeAgentList.Any()) {
-                                List<TelLoginModel> _rtnLst = new List<TelLoginModel>();
-                                foreach (var item in _activeAgentList) {
-                                    _rtnLst.Add(new TelLoginModel() {
-                                        ParentAgentCodeIn = item.ParentAgentCodeIn,
-                                        ParentAgentCode_Old = item.ParentAgentCode_Old,
-                                        ParentAgentCode = item.ParentAgentCode,
-                                        ParentAgentCode_Display = item.ParentAgentCode_Display,
-                                        ParentAgentCName = item.ParentAgentCName,
-                                        AgentCodeIn = item.AgentCodeIn,
-                                        AgentCode_Old = item.AgentCode_Old,
-                                        AgentCode = item.AgentCode,
-                                        AgentCode_Display = item.AgentCode_Display,
-                                        AgentCName = item.AgentCName,
-                                        AccountType = item.AccountType,
-                                        AccountTypeCName = item.AccountTypeCName,
-                                        Type = item.Type,
-                                        AuthIdentity = item.AuthIdentity,
-                                        AppsStatus = item.AppsStatus,
-                                        IsSamePassword = "N", //一次性密碼登入因為沒有戶口對比，所以全部為N
-                                        IsPrivatePwdSet = item.IsPrivatePwdSet ?? string.Empty,
-                                        IsAcceptAgreement = item.IsAcceptAgreement ?? string.Empty
-                                    });
+                            string _oldAppsPassword = string.Empty;
+                            string _newAppsPassword = pRt.pNewAppsPassword;
+                            string _dbAppsPassword = FinanceAppsLoginPasswordHash(_newAppsPassword);
+
+                            Finance_GetLoginTelAgentListResult _checkAgent = _dc.Finance_GetLoginTelAgentList(pRt.pDialCode, pRt.pTel, "", pRt.pAppsId).FirstOrDefault();
+
+                            if (_checkAgent != null) {
+
+                                if (_checkAgent.AppsStatus == "A" || _checkAgent.AppsStatus == "I") {
+
+                                    _isSamePassword = FinanceAppsLoginPasswordVerify(_newAppsPassword, _checkAgent.AppsPassword);
+
+                                    if (!_isSamePassword) {
+                                        //check it is equal to private pwd or not
+                                        bool _chkPrivPwd = FinanceAppsLoginPasswordVerify(_newAppsPassword, _checkAgent.AppsPrivatePassword);
+                                        if (!_chkPrivPwd) {
+                                            _dc.Finance_SetAgentLoginPassword("", pRt.pDialCode, pRt.pTel, _dbAppsPassword, ref _errCode, ref _errMsg);
+
+                                            if (_errCode == (int)FinanceErrorCode.NoError) {
+
+
+                                                List<Finance_GetLoginTelAgentListResult> _getLoginTelAgentlst = _dc.Finance_GetLoginTelAgentList(pRt.pDialCode, pRt.pTel, "", pRt.pAppsId).ToList();
+
+                                                if (_getLoginTelAgentlst != null && _getLoginTelAgentlst.Any()) {
+                                                    List<Finance_GetLoginTelAgentListResult> _activeAgentList = _getLoginTelAgentlst.Where(s => s.AppsStatus == "A").ToList();
+                                                    if (_activeAgentList != null && _activeAgentList.Any()) {
+                                                        List<TelLoginModel> _rtnLst = new List<TelLoginModel>();
+                                                        foreach (var item in _activeAgentList) {
+                                                            _rtnLst.Add(new TelLoginModel() {
+                                                                ParentAgentCodeIn = item.ParentAgentCodeIn,
+                                                                ParentAgentCode_Old = item.ParentAgentCode_Old,
+                                                                ParentAgentCode = item.ParentAgentCode,
+                                                                ParentAgentCode_Display = item.ParentAgentCode_Display,
+                                                                ParentAgentCName = item.ParentAgentCName,
+                                                                AgentCodeIn = item.AgentCodeIn,
+                                                                AgentCode_Old = item.AgentCode_Old,
+                                                                AgentCode = item.AgentCode,
+                                                                AgentCode_Display = item.AgentCode_Display,
+                                                                AgentCName = item.AgentCName,
+                                                                AccountType = item.AccountType,
+                                                                AccountTypeCName = item.AccountTypeCName,
+                                                                Type = item.Type,
+                                                                AuthIdentity = item.AuthIdentity,
+                                                                AppsStatus = item.AppsStatus,
+                                                                IsSamePassword = "N",
+                                                                IsPrivatePwdSet = item.IsPrivatePwdSet ?? string.Empty,
+                                                                IsAcceptAgreement = item.IsAcceptAgreement ?? string.Empty
+                                                            });
+                                                        }
+                                                        _rp.Lst = _rtnLst;
+                                                    } else {
+                                                        _errCode = (int)FinanceErrorCode.ERR_NO_EXIST_ACTIVE_AGENT;
+                                                        _errMsg = FinanceErrorCode.ERR_NO_EXIST_ACTIVE_AGENT.ToString();
+                                                    }
+                                                } else {
+                                                    _errCode = (int)FinanceErrorCode.ERR_TEL_NOT_EXISTS;
+                                                    _errMsg = FinanceErrorCode.ERR_TEL_NOT_EXISTS.ToString();
+                                                }
+
+
+                                            }
+
+                                        } else {
+                                            _errCode = (int)FinanceErrorCode.ERR_SAME_AS_APPS_PRIVATE_PWD;
+                                            _errMsg = FinanceErrorCode.ERR_SAME_AS_APPS_PRIVATE_PWD.ToString();
+                                        }
+
+                                    } else {
+                                        _errCode = (int)FinanceErrorCode.ERR_SAME_AS_APPS_PASSWORD;
+                                        _errMsg = FinanceErrorCode.ERR_SAME_AS_APPS_PASSWORD.ToString();
+                                    }
+
+                                } else {
+                                    _errCode = (int)FinanceErrorCode.ERR_AGENT_DISABLED;
+                                    _errMsg = FinanceErrorCode.ERR_AGENT_DISABLED.ToString();
                                 }
-                                _rp.Lst = _rtnLst;
                             } else {
-                                _errCode = (int)FinanceErrorCode.ERR_NO_EXIST_ACTIVE_AGENT;
-                                _errMsg = FinanceErrorCode.ERR_NO_EXIST_ACTIVE_AGENT.ToString();
+                                _errCode = (int)FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT;
+                                _errMsg = FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT.ToString();
                             }
+
                         } else {
-                            _errCode = (int)FinanceErrorCode.ERR_TEL_NOT_EXISTS;
-                            _errMsg = FinanceErrorCode.ERR_TEL_NOT_EXISTS.ToString();
+                            _errCode = (int)FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS;
+                            _errMsg = FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS.ToString();
                         }
+
                     }
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
@@ -1208,7 +1208,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
             }
 
-            Logging("TelForgotPassword", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("SetTelForgotPassword", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1932,7 +1932,11 @@ namespace RollsMary.WebAPI.Finance.Info {
 
 
                         //獲取IVR密碼,並生成動態的部分密碼的位,例如：1-2-3-6,表示需要輸入IVR密碼的第1、2、3、6位
-                        if (_errCode == (int)FinanceErrorCode.NoError && pRt.pSysSource == "SFAPPS" && new string[] { "IVR_PARTIAL", "IVR_CHANGE", "IVR_VERIFY", "SET_AGENT_AUTH", "SET_AUTH_ACCESS", "SET_TRANSFER_CENTRE", "SET_AGENT_AUTH", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "SET_PRIVATE_PASSWORD", "UPDATE_AGENT_AUTH" }.Contains(pRt.pSysFunction)) {
+                        if (_errCode == (int)FinanceErrorCode.NoError && pRt.pSysSource == "SFAPPS" && new string[] {
+                                "IVR_PARTIAL", "IVR_CHANGE", "IVR_VERIFY", "SET_AGENT_AUTH", "SET_AUTH_ACCESS", "SET_TRANSFER_CENTRE",
+                                "SET_AGENT_AUTH", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD",
+                                "SET_PRIVATE_PASSWORD", "UPDATE_AGENT_AUTH"
+                        }.Contains(pRt.pSysFunction)) {
                             Finance_GetAgentIVRResult _ivr = _dc.Finance_GetAgentIVR(string.IsNullOrEmpty(pRt.pAgentCodeIn_Auth) ? pRt.pAgentCodeIn : pRt.pAgentCodeIn_Auth).FirstOrDefault();
                             if (_ivr != null) {
                                 if (!string.IsNullOrEmpty(_ivr.wIVRPwd)) {
@@ -2190,7 +2194,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 string _logErrMsg = string.Empty;
 
                                 string _isIVRPass = (_errCode == (int)FinanceErrorCode.NoError) ? "S" : "F";
-                                SetProcessFinanceAppsAccountInfo(pRt.pDialCode, pRt.pTel, pRt.pAgentCodeIn, "PW_AUTH", _isIVRPass, pRt.pDeviceType, pRt.pDeviceName, ref _logErrCode, ref _logErrMsg, ref _returnID);
+                                SetProcessFinanceAppsAccountInfo(pRt.pDialCode, pRt.pTel, pRt.pAgentCodeIn, "PW_AUTH", _isIVRPass, ref _logErrCode, ref _logErrMsg, ref _returnID);
                                 if (_logErrCode != (int)FinanceErrorCode.NoError) {
                                     _errCode = _logErrCode;
                                     _errMsg = _logErrMsg;
@@ -2391,46 +2395,47 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 _appsPassword = pRt.pAppsPassword;
                                                 _dbAppsPassword = FinanceAppsLoginPasswordHash(_appsPassword);
 
-                                                _dc.Finance_SetAgentLoginPassword(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, _dbAppsPassword, ref _errCode, ref _errMsg);
-
                                                 if (_errCode == (int)SCMv3ErrorCode.NoError) {
-                                                    List<TelLoginModel> _rtnLst = new List<TelLoginModel>();
+                                                    _dc.Finance_SetAgentLoginPassword(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, _dbAppsPassword, ref _errCode, ref _errMsg);
 
-                                                    _getLoginTelAgentlst = _dc.Finance_GetLoginTelAgentList(pRt.pDialCode, pRt.pTel, "", pRt.pAppsId).ToList();
+                                                    if (_errCode == (int)SCMv3ErrorCode.NoError) {
+                                                        List<TelLoginModel> _rtnLst = new List<TelLoginModel>();
 
-                                                    foreach (var item in _getLoginTelAgentlst) {
-                                                        if (item.AgentCodeIn != pRt.pAgentCodeIn) {
-                                                            _checkPassword = FinanceAppsLoginPasswordVerify(_appsPassword, item.AppsPassword);
-                                                        } else {
-                                                            _checkPassword = true;
+                                                        _getLoginTelAgentlst = _dc.Finance_GetLoginTelAgentList(pRt.pDialCode, pRt.pTel, "", pRt.pAppsId).ToList();
+
+                                                        foreach (var item in _getLoginTelAgentlst) {
+                                                            if (item.AgentCodeIn != pRt.pAgentCodeIn) {
+                                                                _checkPassword = FinanceAppsLoginPasswordVerify(_appsPassword, item.AppsPassword);
+                                                            } else {
+                                                                _checkPassword = true;
+                                                            }
+
+                                                            _rtnLst.Add(new TelLoginModel() {
+                                                                ParentAgentCodeIn = item.ParentAgentCodeIn,
+                                                                ParentAgentCode_Old = item.ParentAgentCode_Old,
+                                                                ParentAgentCode = item.ParentAgentCode,
+                                                                ParentAgentCode_Display = item.ParentAgentCode_Display,
+                                                                ParentAgentCName = item.ParentAgentCName,
+                                                                AgentCodeIn = item.AgentCodeIn,
+                                                                AgentCode_Old = item.AgentCode_Old,
+                                                                AgentCode = item.AgentCode,
+                                                                AgentCode_Display = item.AgentCode_Display,
+                                                                AgentCName = item.AgentCName,
+                                                                AccountType = item.AccountType,
+                                                                AccountTypeCName = item.AccountTypeCName,
+                                                                Type = item.Type,
+                                                                AuthIdentity = item.AuthIdentity,
+                                                                AppsStatus = item.AppsStatus,
+                                                                IsSamePassword = _checkPassword ? "Y" : "N",  // "Y":設置的新密碼跟其他戶口密碼相同
+                                                                IsPrivatePwdSet = item.IsPrivatePwdSet ?? string.Empty,
+                                                                IsAcceptAgreement = item.IsAcceptAgreement ?? string.Empty,
+                                                                //NeedSpecialOTP = item.NeedSpecialOTP ?? string.Empty
+                                                            });
                                                         }
 
-                                                        _rtnLst.Add(new TelLoginModel() {
-                                                            ParentAgentCodeIn = item.ParentAgentCodeIn,
-                                                            ParentAgentCode_Old = item.ParentAgentCode_Old,
-                                                            ParentAgentCode = item.ParentAgentCode,
-                                                            ParentAgentCode_Display = item.ParentAgentCode_Display,
-                                                            ParentAgentCName = item.ParentAgentCName,
-                                                            AgentCodeIn = item.AgentCodeIn,
-                                                            AgentCode_Old = item.AgentCode_Old,
-                                                            AgentCode = item.AgentCode,
-                                                            AgentCode_Display = item.AgentCode_Display,
-                                                            AgentCName = item.AgentCName,
-                                                            AccountType = item.AccountType,
-                                                            AccountTypeCName = item.AccountTypeCName,
-                                                            Type = item.Type,
-                                                            AuthIdentity = item.AuthIdentity,
-                                                            AppsStatus = item.AppsStatus,
-                                                            IsSamePassword = _checkPassword ? "Y" : "N",  // "Y":設置的新密碼跟其他戶口密碼相同
-                                                            IsPrivatePwdSet = item.IsPrivatePwdSet ?? string.Empty,
-                                                            IsAcceptAgreement = item.IsAcceptAgreement ?? string.Empty,
-                                                            //NeedSpecialOTP = item.NeedSpecialOTP ?? string.Empty
-                                                        });
+                                                        _rp.Data = JsonConvert.SerializeObject(_rtnLst);
                                                     }
-
-                                                    _rp.Data = JsonConvert.SerializeObject(_rtnLst);
                                                 }
-
                                                 //一次性密碼認證之後就不可以再用了
                                                 SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                                 #endregion
@@ -2569,23 +2574,17 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 break;
                                             case "IVR_PARTIAL":
                                                 #region IVR_PARTIAL
-                                                if (pRt != null) {
-                                                    FinanceAppsSetIVRStatus(pRt.pSysFunction, _guid, _request.wIVRPwd, _IVRPasswordNew, _partialDigitStr, JsonConvert.SerializeObject(pRt), pRt.pRequestId, pRt.pLicenseKey, ref _errCode, ref _errMsg);
-                                                }
+                                                FinanceAppsSetIVRStatus(pRt.pSysFunction, _guid, _request.wIVRPwd, _IVRPasswordNew, _partialDigitStr, JsonConvert.SerializeObject(pRt), pRt.pRequestId, pRt.pLicenseKey, ref _errCode, ref _errMsg);
                                                 #endregion
                                                 break;
                                             case "IVR_RESET":
                                                 #region IVR_RESET
-                                                if (pRt != null) {
-                                                    FinanceAppsSetIVRStatus(pRt.pSysFunction, _guid, _request.wIVRPwd, _IVRPasswordNew, _partialDigitStr, JsonConvert.SerializeObject(pRt), pRt.pRequestId, pRt.pLicenseKey, ref _errCode, ref _errMsg);
-                                                }
+                                                FinanceAppsSetIVRStatus(pRt.pSysFunction, _guid, _request.wIVRPwd, _IVRPasswordNew, _partialDigitStr, JsonConvert.SerializeObject(pRt), pRt.pRequestId, pRt.pLicenseKey, ref _errCode, ref _errMsg);
                                                 #endregion
                                                 break;
                                             case "IVR_CHANGE":
                                                 #region IVR_CHANGE
-                                                if (pRt != null) {
-                                                    FinanceAppsSetIVRStatus(pRt.pSysFunction, _guid, _request.wIVRPwd, _IVRPasswordNew, _partialDigitStr, JsonConvert.SerializeObject(pRt), pRt.pRequestId, pRt.pLicenseKey, ref _errCode, ref _errMsg);
-                                                }
+                                                FinanceAppsSetIVRStatus(pRt.pSysFunction, _guid, _request.wIVRPwd, _IVRPasswordNew, _partialDigitStr, JsonConvert.SerializeObject(pRt), pRt.pRequestId, pRt.pLicenseKey, ref _errCode, ref _errMsg);
                                                 #endregion
                                                 break;
                                             case "SET_TRANSFER_CENTRE":
@@ -2703,12 +2702,9 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                     string _dialCode = !string.IsNullOrEmpty(_requestQueryData.pDialCode) ? _requestQueryData.pDialCode : "0";
 
 
-                                                    string _deviceType = !string.IsNullOrEmpty(pRt.pDeviceType) ? pRt.pDeviceType : string.Empty;
-                                                    string _deviceName = !string.IsNullOrEmpty(pRt.pDeviceName) ? pRt.pDeviceName : string.Empty;
-
                                                     if (_errCode == (int)FinanceErrorCode.NoError) {
 
-                                                        _transferCentreResultLst = _dc.Finance_SetTransferCentre(pRt.pLicenseKey, _pJSON_fm, _pJSON_to, _pJSON_preview, pRt.pRequestId, _dialCode, _tel, _deviceType, _deviceName, ref _errCode, ref _errMsg).ToList();
+                                                        _transferCentreResultLst = _dc.Finance_SetTransferCentre(pRt.pLicenseKey, _pJSON_fm, _pJSON_to, _pJSON_preview, pRt.pRequestId, _dialCode, _tel, ref _errCode, ref _errMsg).ToList();
 
                                                         if (_errCode == (int)FinanceErrorCode.NoError && _transferCentreResultLst != null && _transferCentreResultLst.Count > 0 && _transferCentreResultLst.LastOrDefault() != null) {
                                                             //return Data
@@ -3106,7 +3102,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                         }
                                                     }
 
-
                                                     if (_errCode == (int)FinanceErrorCode.NoError) {
                                                         _lst = _dc.Finance_SetPitRequest(_pXML_dataList, ref _errCode, ref _errMsg).ToList();
                                                     }
@@ -3121,7 +3116,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                             TestMode = 0,
                                                             NonceToken = ""
                                                         });
-
 
                                                         List<SetPitRequestApiActionModel> _subData = new List<SetPitRequestApiActionModel>();
                                                         List<SetPitRequestApiActionReturnModel> _rt = new List<SetPitRequestApiActionReturnModel>();
@@ -3530,7 +3524,14 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                                 _isSamePassword = true;
                                                             }
 
-                                                            if (_isSamePassword) {
+                                                            //check it is equal to private pwd or not
+                                                            bool _chkPrivPwd = FinanceAppsLoginPasswordVerify(_newAppsPassword, _checkAgentVaild.AppsPrivatePassword);
+                                                            if (_chkPrivPwd) {
+                                                                _errCode = (int)FinanceErrorCode.ERR_SAME_AS_APPS_PRIVATE_PWD;
+                                                                _errMsg = FinanceErrorCode.ERR_SAME_AS_APPS_PRIVATE_PWD.ToString();
+                                                            }
+
+                                                            if (_isSamePassword && _errCode == (int)FinanceErrorCode.NoError) {
                                                                 _dc.Finance_SetAgentLoginPassword(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, _dbOrgAppsPassword, ref _errCode, ref _errMsg);
 
                                                                 if (_errCode == (int)FinanceErrorCode.NoError) {
@@ -3594,6 +3595,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                             case "OTP_LOGIN":
                                                 #region OTP_LOGIN
                                                 bool _checkPrivatePassword = false;
+                                                bool _isPrivate = false;
 
                                                 //_appsPassword = API_Cryptography.Decrypt(__privatekey_FinanceApps, pRt.pAppsPassword);
                                                 _appsPassword = pRt.pAppsPassword;
@@ -3608,6 +3610,15 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                                         if (_isCorrectPassword == false && (_checkPrivatePassword || _checkPassword) && _item.AppsStatus == "A") {
                                                             _isCorrectPassword = true;
+                                                        }
+
+
+                                                        //Check that it is a private pwd or not.
+                                                        if (!string.IsNullOrEmpty(_appsPassword)) {
+                                                            bool _checkCurAgentPrivatePassword = FinanceAppsLoginPasswordVerify(_appsPassword, _item.AppsPrivatePassword);
+                                                            if (_checkCurAgentPrivatePassword) {
+                                                                _isPrivate = true;
+                                                            }
                                                         }
 
                                                         _rtnLst.Add(new TelLoginModel() {
@@ -3631,12 +3642,16 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                             IsAcceptAgreement = _item.IsAcceptAgreement ?? string.Empty,
                                                             //NeedSpecialOTP = _item.NeedSpecialOTP ?? string.Empty
                                                         });
+
                                                     }
 
                                                     //密碼正確才需要返回Lst
                                                     if (_isCorrectPassword) {
-                                                        _rp.Data = JsonConvert.SerializeObject(_rtnLst);
+                                                        OTPLoginModel _otpRp = new OTPLoginModel();
+                                                        _otpRp.IsPrivate = _isPrivate;
+                                                        _otpRp.DataList = _rtnLst;
 
+                                                        _rp.Data = JsonConvert.SerializeObject(_otpRp);
                                                     } else {
                                                         _errCode = (int)FinanceErrorCode.ERR_INCORRECT_PASSWORD;
                                                         _errMsg = FinanceErrorCode.ERR_INCORRECT_PASSWORD.ToString();
@@ -3916,10 +3931,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 #endregion
                                                 break;
                                             case "IVR_APP":
-                                                #region IVR_RESET
-                                                if (pRt != null) {
-                                                    FinanceAppsSetIVRStatus(pRt.pSysFunction, _guid, _request.wIVRPwd, _IVRPasswordNew, _partialDigitStr, JsonConvert.SerializeObject(pRt), pRt.pRequestId, pRt.pLicenseKey, ref _errCode, ref _errMsg);
-                                                }
+                                                #region IVR_APP
+                                                FinanceAppsSetIVRStatus(pRt.pSysFunction, _guid, _request.wIVRPwd, _IVRPasswordNew, _partialDigitStr, JsonConvert.SerializeObject(pRt), pRt.pRequestId, pRt.pLicenseKey, ref _errCode, ref _errMsg);
                                                 #endregion
                                                 break;
                                             case "EXPORT_REPORT":
@@ -3933,7 +3946,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                         using (FinanceDataContext _dcMary = new FinanceDataContext(__csMary)) {
                                                             _accessCode = "#" + _dcMary.GetSysTable_ByItemCode("ACCESS_CODE").Select(s => s.wValue).FirstOrDefault() + "#";
                                                         }
-
 
                                                         switch (_reqData.ReportName) {
                                                             case "getReportMarker":
@@ -3979,7 +3991,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                                     _rptInfo.pIVRPassword = _accessCode;
                                                                     var _retrunData = GetReportRollingDetail(_rptInfo);
                                                                     _rp.Data = JsonConvert.SerializeObject(_retrunData);
-
                                                                 }
                                                                 break;
                                                             case "getReportExpense":
@@ -3989,7 +4000,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                                     _rptInfo.pIVRPassword = _accessCode;
                                                                     var _retrunData = GetReportExpense(_rptInfo);
                                                                     _rp.Data = JsonConvert.SerializeObject(_retrunData);
-
                                                                 }
                                                                 break;
                                                             case "getReportCommission":
@@ -4114,10 +4124,10 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
         }
 
-        public void SetProcessFinanceAppsAccountInfo(string pDialCode, string pTel, string pAgentCodeIn, string pActionType, string pActionStatus, string pDeviceType, string pDeviceName, ref int? pErrCode, ref string pErrMsg, ref long? pReturnRID) {
+        public void SetProcessFinanceAppsAccountInfo(string pDialCode, string pTel, string pAgentCodeIn, string pActionType, string pActionStatus, ref int? pErrCode, ref string pErrMsg, ref long? pReturnRID) {
             try {
                 using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
-                    _dc.Finance_SetAppsAccountInfo(pDialCode, pTel, pAgentCodeIn, pActionType, pActionStatus, pDeviceType, pDeviceName, ref pErrCode, ref pErrMsg, ref pReturnRID);
+                    _dc.Finance_SetAppsAccountInfo(pDialCode, pTel, pAgentCodeIn, pActionType, pActionStatus, ref pErrCode, ref pErrMsg, ref pReturnRID);
                 }
             } catch (Exception _ex) {
                 pErrCode = (int)FinanceErrorCode.SystemFailed;
@@ -4660,6 +4670,7 @@ namespace RollsMary.WebAPI.Finance.Info {
         /// <param name="pRt"></param>
         /// <returns></returns>
         public GetUserInfoByActionCodeRp GetUserInfoByActionCode(GetUserInfoByActionCodeRt pRt) {
+
             GetUserInfoByActionCodeRp _rp = new GetUserInfoByActionCodeRp();
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
@@ -4856,10 +4867,10 @@ namespace RollsMary.WebAPI.Finance.Info {
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        public AgentTelLoginRp AgentTelLogin(AgentTelLoginRt pRt) {
+        public AgentTelLoginRp AgentTelLogin(AgentTelLoginRt pRt, string token) {
             AgentTelLoginRp _rp = new AgentTelLoginRp();
             GetAgentSelfPermissionRt _rt = new GetAgentSelfPermissionRt();
-            AgentLoginChatRoomRt _loginRt = new AgentLoginChatRoomRt();
+            LoginChatRoomRt _loginRt = new LoginChatRoomRt();
             DateTime _now = DateTime.UtcNow;
             string _oldTokenUID = "";
             int _curDateTimeSecond = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
@@ -4867,132 +4878,135 @@ namespace RollsMary.WebAPI.Finance.Info {
             string _errMsg = string.Empty;
             bool _isPrivate = false;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || (string.IsNullOrEmpty(pRt.pAppsPassword) && string.IsNullOrEmpty(pRt.pToken))) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || (string.IsNullOrEmpty(pRt.pAppsPassword) && string.IsNullOrEmpty(token))) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
-                try {
-                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
-                        _dc.CommandTimeout = 45;
+                if (!string.IsNullOrEmpty(pRt.pDeviceType) && pRt.pDeviceType != "IOS" && pRt.pDeviceType != "ANDROID") { //copy the checking from [spa].[SetProcessFinanceAppsAccountInfo] 
+                    _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
+                    _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
+                } else {
+                    try {
+                        using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                            _dc.CommandTimeout = 45;
 
-                        List<Finance_GetLoginTelAgentListResult> _getLoginTelAgentlst = _dc.Finance_GetLoginTelAgentList(pRt.pDialCode, pRt.pTel, pRt.pAgentCodeIn, pRt.pAppsId).ToList();
-                        Finance_GetLoginTelAgentListResult _checkAgent = _getLoginTelAgentlst.FirstOrDefault();
+                            List<Finance_GetLoginTelAgentListResult> _getLoginTelAgentlst = _dc.Finance_GetLoginTelAgentList(pRt.pDialCode, pRt.pTel, pRt.pAgentCodeIn, pRt.pAppsId).ToList();
+                            Finance_GetLoginTelAgentListResult _checkAgent = _getLoginTelAgentlst.FirstOrDefault();
 
-                        string _appsPassword = pRt.pAppsPassword;
-                        if (_checkAgent != null) {
-                            if (_checkAgent.AppsStatus == "T")  //terminate
-                            {
-                                _errCode = (int)FinanceErrorCode.ERR_AGENT_DISABLED;
-                                _errMsg = FinanceErrorCode.ERR_AGENT_DISABLED.ToString();
-                            } else if (_checkAgent.AppsStatus == "I")  //inactive
-                              {
-                                _errCode = (int)FinanceErrorCode.ERR_AGENT_IS_INACTIVE;
-                                _errMsg = FinanceErrorCode.ERR_AGENT_IS_INACTIVE.ToString();
-                            } else if (_checkAgent.AppsStatus == "A")  //active
-                              {
-                                if (!string.IsNullOrEmpty(pRt.pToken)) {
-                                    _isPrivate = pRt.pIsPrivate;
-                                    try {
-                                        string _basePath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
-                                        string _filePath = _basePath + "Key\\publicKey.pem";
+                            string _appsPassword = pRt.pAppsPassword;
+                            if (_checkAgent != null) {
+                                if (_checkAgent.AppsStatus == "T")  //terminate
+                                {
+                                    _errCode = (int)FinanceErrorCode.ERR_AGENT_DISABLED;
+                                    _errMsg = FinanceErrorCode.ERR_AGENT_DISABLED.ToString();
+                                } else if (_checkAgent.AppsStatus == "I")  //inactive
+                                {
+                                    _errCode = (int)FinanceErrorCode.ERR_AGENT_IS_INACTIVE;
+                                    _errMsg = FinanceErrorCode.ERR_AGENT_IS_INACTIVE.ToString();
+                                } else if (_checkAgent.AppsStatus == "A")  //active
+                                {
+                                    if (!string.IsNullOrEmpty(token)) {
+                                        _isPrivate = pRt.pIsPrivate;
+                                        try {
+                                            string _basePath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
+                                            string _filePath = _basePath + "Key\\publicKey.pem";
 
-                                        string _publicKey = File.ReadAllText(@_filePath);
+                                            string _publicKey = File.ReadAllText(@_filePath);
 
-                                        string _jwtObject = DecodeToken(pRt.pToken, _publicKey);
-                                        JWTClaimsModel _jwtClaimsModel = new JWTClaimsModel();
-                                        _jwtClaimsModel = JsonConvert.DeserializeObject<JWTClaimsModel>(_jwtObject);
+                                            string _jwtObject = DecodeToken(token, _publicKey);
+                                            JWTClaimsModel _jwtClaimsModel = new JWTClaimsModel();
+                                            _jwtClaimsModel = JsonConvert.DeserializeObject<JWTClaimsModel>(_jwtObject);
 
-                                        if (int.Parse(_jwtClaimsModel.exp) > _curDateTimeSecond) {
-                                            _oldTokenUID = _jwtClaimsModel.jti;
+                                            if (int.Parse(_jwtClaimsModel.exp) > _curDateTimeSecond) {
+                                                _oldTokenUID = _jwtClaimsModel.jti;
+                                            } else {
+                                                _errCode = (int)FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE;
+                                                _errMsg = FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE.ToString();
+                                            }
+                                        } catch (Exception ex) {
+                                            _errCode = (int)FinanceErrorCode.ERR_JWT_INVALID_TOKEN;
+                                            _errMsg = FinanceErrorCode.ERR_JWT_INVALID_TOKEN.ToString();
+                                        }
+                                    } else if (!string.IsNullOrEmpty(_appsPassword)) {
+                                        bool _checkCurAgentPrivatePassword = FinanceAppsLoginPasswordVerify(_appsPassword, _checkAgent.AppsPrivatePassword);
+                                        if (_checkCurAgentPrivatePassword) {
+                                            _isPrivate = true;
                                         } else {
-                                            _errCode = (int)FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE;
-                                            _errMsg = FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE.ToString();
-                                        }
-                                    } catch (Exception ex) {
-                                        _errCode = (int)FinanceErrorCode.ERR_JWT_INVALID_TOKEN;
-                                        _errMsg = FinanceErrorCode.ERR_JWT_INVALID_TOKEN.ToString();
-                                    }
-                                } else if (!string.IsNullOrEmpty(_appsPassword)) {
-                                    bool _checkCurAgentPrivatePassword = FinanceAppsLoginPasswordVerify(_appsPassword, _checkAgent.AppsPrivatePassword);
-                                    if (_checkCurAgentPrivatePassword) {
-                                        _isPrivate = true;
-                                    } else {
-                                        bool _checkCurAgentPassword = FinanceAppsLoginPasswordVerify(_appsPassword, _checkAgent.AppsPassword);
-                                        if (!_checkCurAgentPassword) {
-                                            _errCode = (int)FinanceErrorCode.ERR_INCORRECT_PASSWORD;
-                                            _errMsg = FinanceErrorCode.ERR_INCORRECT_PASSWORD.ToString();
+                                            bool _checkCurAgentPassword = FinanceAppsLoginPasswordVerify(_appsPassword, _checkAgent.AppsPassword);
+                                            if (!_checkCurAgentPassword) {
+                                                _errCode = (int)FinanceErrorCode.ERR_INCORRECT_PASSWORD;
+                                                _errMsg = FinanceErrorCode.ERR_INCORRECT_PASSWORD.ToString();
+                                            }
                                         }
                                     }
-                                }
+                                    //JWT Decrypt success or password correct
+                                    if (_errCode == (int)FinanceErrorCode.NoError) {
 
-                                //JWT Decrypt success or password correct
-                                if (_errCode == (int)FinanceErrorCode.NoError) {
+                                        // Add Finance Apps Account Info
+                                        long? _returnID = 0;
+                                        int? _logErrCode = 0;
+                                        string _logErrMsg = string.Empty;
 
-                                    // Add Finance Apps Account Info
-                                    long? _returnID = 0;
-                                    int? _logErrCode = 0;
-                                    string _logErrMsg = string.Empty;
+                                        SetProcessFinanceAppsAccountInfo(pRt.pDialCode, pRt.pTel, pRt.pAgentCodeIn, "APPS_LOGIN", "S", ref _logErrCode, ref _logErrMsg, ref _returnID);
+                                        if (_logErrCode != (int)FinanceErrorCode.NoError) {
+                                            _errCode = _logErrCode;
+                                            _errMsg = _logErrMsg;
+                                        }
 
-                                    SetProcessFinanceAppsAccountInfo(pRt.pDialCode, pRt.pTel, pRt.pAgentCodeIn, "APPS_LOGIN", "S", pRt.pDeviceType, pRt.pDeviceName, ref _logErrCode, ref _logErrMsg, ref _returnID);
-                                    if (_logErrCode != (int)FinanceErrorCode.NoError) {
-                                        _errCode = _logErrCode;
-                                        _errMsg = _logErrMsg;
-                                    }
+                                        //Get Inactive Logout
+                                        string _isInactiveLogout = _checkAgent?.InactiveLogout ?? "N";
 
-                                    //Get Inactive Logout
-                                    string _isInactiveLogout = _checkAgent?.InactiveLogout ?? "N";
+                                        //Call API Get Permission
+                                        string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
 
-                                    //Call API Get Permission
-                                    string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
-
-                                    _rt = new GetAgentSelfPermissionRt() {
-                                        AgentCodeIn = _checkAgent.AgentCodeIn,
-                                        AgentCode = _checkAgent.AgentCode_Old,
-                                        AgentCName = _checkAgent.AgentCName,
-                                        AgentTypeCd = _checkAgent.Type,
-                                        AgentAuthIdentity = _checkAgent.AuthIdentity,
-                                        AgentCharacter = _checkAgent.ParentAgentType,
-                                        DialCode = pRt.pDialCode,
-                                        Tel = pRt.pTel,
-                                        isPrivatePermission = _isPrivate
-                                    };
-                                    _rp.isPrivate = _isPrivate;
-                                    _rp.token = RefreshTokenJWTToken(pRt.pAppsId, pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, _oldTokenUID, _isInactiveLogout, ref _errCode, ref _errMsg);
-                                    _rp.loginType = _checkAgent.ParentAgentType;
-                                    _rp.agentPermission = RollsMary.Share.Utils.CallApi_JsonStr<GetAgentPermission>(_SFBOEndPoint, "/api/mary/agent/permission/self", _rt, 5000, 0);
-                                    if (_rp.agentPermission != null && !string.IsNullOrEmpty(_rp.agentPermission.message)) {
-                                        _errCode = _rp.agentPermission.code;
-                                        _errMsg = _rp.agentPermission.message;
-                                    } else if (_rp.agentPermission != null)  //have result
-                                      {
-                                        _loginRt = new AgentLoginChatRoomRt()
-                                        {
-                                            agentExternalId = _checkAgent.AgentCodeIn,
-                                            agentLogin = _checkAgent.AgentCode_Old,
-                                            agentName = _checkAgent.AgentCName,
-                                            appsId = pRt.pAppsId,
-                                            languageCd = _checkAgent.WrittenLang,
+                                        _rt = new GetAgentSelfPermissionRt() {
+                                            AgentCodeIn = _checkAgent.AgentCodeIn,
+                                            AgentCode = _checkAgent.AgentCode_Old,
+                                            AgentCName = _checkAgent.AgentCName,
+                                            AgentTypeCd = _checkAgent.Type,
+                                            AgentAuthIdentity = _checkAgent.AuthIdentity,
+                                            AgentCharacter = _checkAgent.ParentAgentType,
+                                            DialCode = pRt.pDialCode,
+                                            Tel = pRt.pTel,
+                                            isPrivatePermission = _isPrivate
                                         };
-                                        List<Finance_GetAgentDefaultChatUserListResult> _Lst = _dc.Finance_GetAgentDefaultChatUserList(pRt.pAgentCodeIn).ToList();
-                                        _loginRt.agentDefaultChatUsers = JsonConvert.SerializeObject(_Lst);
-                                        _rp.rocketChat = RollsMary.Share.Utils.CallApi<AgentLoginChatRoomRp>(_SFBOEndPoint, "/api/mary/agent/chat/login", _loginRt, 15000, Share.Utils.CallApiMethod.POST);
-                                    } else {
-                                        _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
-                                        _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
+                                        _rp.isPrivate = _isPrivate;
+                                        _rp.token = RefreshTokenJWTToken(pRt.pAppsId, pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, _oldTokenUID, _isInactiveLogout, pRt.pHashKey, pRt.pDeviceType, pRt.pDeviceName, ref _errCode, ref _errMsg);
+                                        _rp.loginType = _checkAgent.ParentAgentType;
+                                        _rp.agentPermission = RollsMary.Share.Utils.CallApi_JsonStr<GetAgentPermission>(_SFBOEndPoint, "/api/mary/agent/permission/self", _rt, 5000, 0);
+                                        if (_rp.agentPermission != null && !string.IsNullOrEmpty(_rp.agentPermission.message)) {
+                                            _errCode = _rp.agentPermission.code;
+                                            _errMsg = _rp.agentPermission.message;
+                                        } else if (_rp.agentPermission != null)  //have result
+                                        {
+                                            _loginRt = new LoginChatRoomRt() {
+                                                userExternalId = _checkAgent.AgentCodeIn,
+                                                userLogin = _checkAgent.AgentCode_Old,
+                                                userName = _checkAgent.AgentCName,
+                                                appsId = pRt.pAppsId,
+                                                languageCd = _checkAgent.WrittenLang,
+                                            };
+                                            List<Finance_GetAgentDefaultChatUserListResult> _Lst = _dc.Finance_GetAgentDefaultChatUserList(pRt.pAgentCodeIn).ToList();
+                                            _loginRt.chatUsers = JsonConvert.SerializeObject(_Lst);
+                                            _rp.rocketChat = RollsMary.Share.Utils.CallApi<LoginChatRoomRp>(_SFBOEndPoint, "/api/mary/agent/chat/login", _loginRt, 15000, Share.Utils.CallApiMethod.POST);
+                                        } else {
+                                            _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
+                                            _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
+                                        }
                                     }
+                                } else {
+                                    _errCode = (int)FinanceErrorCode.ERR_AGENT_DISABLED;
+                                    _errMsg = FinanceErrorCode.ERR_AGENT_DISABLED.ToString();
                                 }
                             } else {
-                                _errCode = (int)FinanceErrorCode.ERR_AGENT_DISABLED;
-                                _errMsg = FinanceErrorCode.ERR_AGENT_DISABLED.ToString();
+                                _errCode = (int)FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT;
+                                _errMsg = FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT.ToString();
                             }
-                        } else {
-                            _errCode = (int)FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT;
-                            _errMsg = FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT.ToString();
                         }
+                    } catch (Exception _ex) {
+                        _errCode = (int)FinanceErrorCode.SystemFailed;
+                        _errMsg = _ex.Message;
                     }
-                } catch (Exception _ex) {
-                    _errCode = (int)FinanceErrorCode.SystemFailed;
-                    _errMsg = _ex.Message;
                 }
             }
             //Encrypt Password before logging
@@ -5507,7 +5521,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _dc.CommandTimeout = 45;
                         _dc.Finance_LogoutAndExpireCurrentJWTToken(pRt.pDialCode, pRt.pTel, pRt.pAgentCodeIn, pRt.pAppsId, ref _errCode, ref _errMsg);
                     }
-
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
                     _errMsg = _ex.Message;
@@ -5558,7 +5571,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                             if (_resultLst != null && _resultLst.Any()) {
                                 _resultLst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentSummaryInHKDModel>()));
                             }
-
                         }
                     }
 
@@ -5602,7 +5614,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                         }
 
                         List<Finance_GetAgentMarkerInHKDResult> _resultLst = _dc.Finance_GetAgentMarkerInHKD(pRt.pAgentCodeIn, pRt.pYearMth).ToList();
-
                         if (_resultLst != null && _resultLst.Any()) {
                             _resultLst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentMarkerInHKDModel>()));
                         }
@@ -5796,6 +5807,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             //_rp.qrCode = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
 
                             _rp.qrCodeStr = qrCodeStr;
+                            _rp.wCardNo = _resultLst.wCardNo;
                         }
                     }
 
@@ -5985,7 +5997,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _dc.CommandTimeout = 45;
 
                         List<Finance_GetAgentBFSummaryResult> _lst = _dc.Finance_GetAgentBFSummary(pRt.pAgentCodeIn, "DRINK", pRt.pCurrCode, pRt.pPointsType, pRt.pExpiryType, pRt.pYearMth, "").ToList();
-                        
+
                         if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
                             _rp.wTotalExp = _lst.FirstOrDefault()?.wTotalExp;
                             _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentBFPointSummaryModel>()));
@@ -7861,9 +7873,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-
                         _dc.Finance_RemoveAgentFriendLst(pRt.pAgentCodeIn, pRt.pAgentCodeIn_Friend, ref _errCode, ref _errMsg);
-
                     }
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
@@ -8282,46 +8292,64 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 60;
 
-                        List<SMSGrpFilterListModel> _dataList = new List<SMSGrpFilterListModel>();
+                        CheckAgentPermissionRt _rt = new CheckAgentPermissionRt() {
+                            agentExternalId = pRt.pAgentCodeIn,
+                            permission = "SMS"
+                        };
 
-                        if (pRt != null && pRt.pSMSGrpFilterList != null && pRt.pSMSGrpFilterList.Any()) {
-                            foreach (var item in pRt.pSMSGrpFilterList) {
-                                if (item != null && !string.IsNullOrEmpty(item.smsGrp)) {
-                                    _dataList.Add(new SMSGrpFilterListModel() { smsGrp = item.smsGrp });
-                                }
-                            }
+                        string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+                        BaseReponseModel _PermissionRp = RollsMary.Share.Utils.CallApi<BaseReponseModel>(_SFBOEndPoint, "/api/mary/agent/permission/check", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                        if (_PermissionRp != null && !string.IsNullOrEmpty(_PermissionRp.message)) {
+                            _errCode = _PermissionRp.code;
+                            _errMsg = _PermissionRp.message;
+                        } else if (_PermissionRp == null) {
+                            _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
+                            _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
                         }
 
-                        List<CompanyFilterListModel> _compList = new List<CompanyFilterListModel>();
+                        if (_errCode == 0) {
 
-                        if (pRt != null && pRt.pCompanyFilterList != null && pRt.pCompanyFilterList.Any()) {
-                            foreach (var item in pRt.pCompanyFilterList) {
-                                if (item != null && item.compNo > 0) {
-                                    _compList.Add(new CompanyFilterListModel() { compNo = item.compNo });
-                                }
-                            }
-                        }
+                            List<SMSGrpFilterListModel> _dataList = new List<SMSGrpFilterListModel>();
 
-                        string _pXML_dataList = JsonConvert.SerializeObject(_dataList);
-                        string _pXML_compList = JsonConvert.SerializeObject(_compList);
-                        string _pKeywords = "[]";
-                        if (pRt.pMsgKeywords != null) {
-                            _pKeywords = JsonConvert.SerializeObject(pRt.pMsgKeywords);
-                        }
-
-                        List<Finance_GetAgentSMSByTelWithFilterResult> _lst = _dc.Finance_GetAgentSMSByTelWithFilter("", pRt.pDialCode, pRt.pTel, pRt.pFromDate, pRt.pToDate, pRt.pTop, _pKeywords, _pXML_dataList, _pXML_compList).ToList();
-
-                        if (_lst != null && _lst.Any()) {
-                            foreach (var item in _lst) {
-                                if (!string.IsNullOrEmpty(item.wMessage)) {
-                                    string _msg = SMSMessageDecode(item?.wMessage);
-                                    item.wMessage = _msg;
+                            if (pRt != null && pRt.pSMSGrpFilterList != null && pRt.pSMSGrpFilterList.Any()) {
+                                foreach (var item in pRt.pSMSGrpFilterList) {
+                                    if (item != null && !string.IsNullOrEmpty(item.smsGrp)) {
+                                        _dataList.Add(new SMSGrpFilterListModel() { smsGrp = item.smsGrp });
+                                    }
                                 }
                             }
 
-                            List<AgentSMSByTelWithFilterModel> _rpDataList = new List<AgentSMSByTelWithFilterModel>();
-                            _lst.ForEach(s => _rpDataList.Add(s.CastWithPropertyNames<AgentSMSByTelWithFilterModel>()));
-                            _rp.Lst = _rpDataList;
+                            List<CompanyFilterListModel> _compList = new List<CompanyFilterListModel>();
+
+                            if (pRt != null && pRt.pCompanyFilterList != null && pRt.pCompanyFilterList.Any()) {
+                                foreach (var item in pRt.pCompanyFilterList) {
+                                    if (item != null && item.compNo > 0) {
+                                        _compList.Add(new CompanyFilterListModel() { compNo = item.compNo });
+                                    }
+                                }
+                            }
+
+                            string _pXML_dataList = JsonConvert.SerializeObject(_dataList);
+                            string _pXML_compList = JsonConvert.SerializeObject(_compList);
+                            string _pKeywords = "[]";
+                            if (pRt.pMsgKeywords != null) {
+                                _pKeywords = JsonConvert.SerializeObject(pRt.pMsgKeywords);
+                            }
+
+                            List<Finance_GetAgentSMSByTelWithFilterResult> _lst = _dc.Finance_GetAgentSMSByTelWithFilter("", pRt.pDialCode, pRt.pTel, pRt.pFromDate, pRt.pToDate, pRt.pTop, _pKeywords, _pXML_dataList, _pXML_compList).ToList();
+
+                            if (_lst != null && _lst.Any()) {
+                                foreach (var item in _lst) {
+                                    if (!string.IsNullOrEmpty(item.wMessage)) {
+                                        string _msg = SMSMessageDecode(item?.wMessage);
+                                        item.wMessage = _msg;
+                                    }
+                                }
+
+                                List<AgentSMSByTelWithFilterModel> _rpDataList = new List<AgentSMSByTelWithFilterModel>();
+                                _lst.ForEach(s => _rpDataList.Add(s.CastWithPropertyNames<AgentSMSByTelWithFilterModel>()));
+                                _rp.Lst = _rpDataList;
+                            }
                         }
                     }
                 } catch (Exception _ex) {
@@ -8362,33 +8390,51 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                         string _telNo = '+' + pRt.pDialCode + '-' + pRt.pTel;
 
-                        List<AgentSMSByCompNoSMSGrpFilterListModel> _dataList = new List<AgentSMSByCompNoSMSGrpFilterListModel>();
+                        CheckAgentPermissionRt _rt = new CheckAgentPermissionRt() {
+                            agentExternalId = pRt.pAgentCodeIn,
+                            permission = "SMS"
+                        };
 
-                        if (pRt != null && pRt.pSMSGrpFilterList != null && pRt.pSMSGrpFilterList.Any()) {
-                            foreach (var item in pRt.pSMSGrpFilterList) {
-                                if (item != null && !string.IsNullOrEmpty(item.smsGrp)) {
-                                    _dataList.Add(new AgentSMSByCompNoSMSGrpFilterListModel() { smsGrp = item.smsGrp });
-                                }
-                            }
+                        string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+                        BaseReponseModel _PermissionRp = RollsMary.Share.Utils.CallApi<BaseReponseModel>(_SFBOEndPoint, "/api/mary/agent/permission/check", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                        if (_PermissionRp != null && !string.IsNullOrEmpty(_PermissionRp.message)) {
+                            _errCode = _PermissionRp.code;
+                            _errMsg = _PermissionRp.message;
+                        } else if (_PermissionRp == null) {
+                            _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
+                            _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
                         }
 
-                        string _pXML_dataList = JsonConvert.SerializeObject(_dataList);
+                        if (_errCode == 0) {
 
-                        List<Finance_GetAgentSMSByCompNoWithFilterResult> _lst = _dc.Finance_GetAgentSMSByCompNoWithFilter("", _telNo, pRt.pCompNo, pRt.pFromDate, pRt.pToDate, JsonConvert.SerializeObject(pRt.pMsgKeywords), _pXML_dataList, pRt.pPageNum, pRt.pPageSize).ToList();
+                            List<AgentSMSByCompNoSMSGrpFilterListModel> _dataList = new List<AgentSMSByCompNoSMSGrpFilterListModel>();
 
-                        if (_lst != null && _lst.Any()) {
-                            foreach (var item in _lst) {
-                                if (!string.IsNullOrEmpty(item.wMessage)) {
-                                    string _msg = SMSMessageDecode(item?.wMessage);
-                                    item.wMessage = _msg;
+                            if (pRt != null && pRt.pSMSGrpFilterList != null && pRt.pSMSGrpFilterList.Any()) {
+                                foreach (var item in pRt.pSMSGrpFilterList) {
+                                    if (item != null && !string.IsNullOrEmpty(item.smsGrp)) {
+                                        _dataList.Add(new AgentSMSByCompNoSMSGrpFilterListModel() { smsGrp = item.smsGrp });
+                                    }
                                 }
                             }
 
-                            List<AgentSMSByCompNoModel> _rpDataList = new List<AgentSMSByCompNoModel>();
-                            _lst.ForEach(s => _rpDataList.Add(s.CastWithPropertyNames<AgentSMSByCompNoModel>()));
-                            _rp.Lst = _rpDataList;
-                        }
+                            string _pXML_dataList = JsonConvert.SerializeObject(_dataList);
 
+                            List<Finance_GetAgentSMSByCompNoWithFilterResult> _lst = _dc.Finance_GetAgentSMSByCompNoWithFilter("", _telNo, pRt.pCompNo, pRt.pFromDate, pRt.pToDate, JsonConvert.SerializeObject(pRt.pMsgKeywords), _pXML_dataList, pRt.pPageNum, pRt.pPageSize).ToList();
+
+                            if (_lst != null && _lst.Any()) {
+                                foreach (var item in _lst) {
+                                    if (!string.IsNullOrEmpty(item.wMessage)) {
+                                        string _msg = SMSMessageDecode(item?.wMessage);
+                                        item.wMessage = _msg;
+                                    }
+                                }
+
+                                List<AgentSMSByCompNoModel> _rpDataList = new List<AgentSMSByCompNoModel>();
+                                _lst.ForEach(s => _rpDataList.Add(s.CastWithPropertyNames<AgentSMSByCompNoModel>()));
+                                _rp.Lst = _rpDataList;
+                            }
+
+                        }
                     }
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
@@ -8509,26 +8555,44 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 60;
 
-                        string _telNo = pRt.pTel;
-                        if (!string.IsNullOrEmpty(pRt.pDialCode) && !string.IsNullOrEmpty(pRt.pTel)) {
-                            _telNo = '+' + pRt.pDialCode + '-' + pRt.pTel;
-                        }
+                        CheckAgentPermissionRt _rt = new CheckAgentPermissionRt() {
+                            agentExternalId = pRt.pAgentCodeIn,
+                            permission = "SMS"
+                        };
 
-                        List<Finance_GetAgentSMSByMessageIdResult> _lst = _dc.Finance_GetAgentSMSByMessageId(pRt.pMessageID, _telNo, pRt.pSMSType).ToList();
-
-                        if (_lst != null && _lst.Any()) {
-                            string _msg = SMSMessageDecode(_lst.FirstOrDefault()?.wMessage);
-
-                            _rp.wMessageID = _lst.FirstOrDefault()?.wMessageId;
-                            _rp.wMessage = _msg;
-                            _rp.wSendDateTime = _lst.FirstOrDefault()?.wSendDateTime;
-                            _rp.wAgentCodeIn = _lst.FirstOrDefault()?.wAgentCodeIn;
-                            _rp.wTel = _lst.FirstOrDefault()?.wTel;
-                            _rp.wCompNo = _lst.FirstOrDefault()?.wCompNo;
-                            _rp.wCompCName = _lst.FirstOrDefault()?.wCompCName;
-                        } else {
+                        string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+                        BaseReponseModel _PermissionRp = RollsMary.Share.Utils.CallApi<BaseReponseModel>(_SFBOEndPoint, "/api/mary/agent/permission/check", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                        if (_PermissionRp != null && !string.IsNullOrEmpty(_PermissionRp.message)) {
+                            _errCode = _PermissionRp.code;
+                            _errMsg = _PermissionRp.message;
+                        } else if (_PermissionRp == null) {
                             _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
                             _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
+                        }
+
+                        if (_errCode == 0) {
+
+                            string _telNo = pRt.pTel;
+                            if (!string.IsNullOrEmpty(pRt.pDialCode) && !string.IsNullOrEmpty(pRt.pTel)) {
+                                _telNo = '+' + pRt.pDialCode + '-' + pRt.pTel;
+                            }
+
+                            List<Finance_GetAgentSMSByMessageIdResult> _lst = _dc.Finance_GetAgentSMSByMessageId(pRt.pMessageID, _telNo, pRt.pSMSType).ToList();
+
+                            if (_lst != null && _lst.Any()) {
+                                string _msg = SMSMessageDecode(_lst.FirstOrDefault()?.wMessage);
+
+                                _rp.wMessageID = _lst.FirstOrDefault()?.wMessageId;
+                                _rp.wMessage = _msg;
+                                _rp.wSendDateTime = _lst.FirstOrDefault()?.wSendDateTime;
+                                _rp.wAgentCodeIn = _lst.FirstOrDefault()?.wAgentCodeIn;
+                                _rp.wTel = _lst.FirstOrDefault()?.wTel;
+                                _rp.wCompNo = _lst.FirstOrDefault()?.wCompNo;
+                                _rp.wCompCName = _lst.FirstOrDefault()?.wCompCName;
+                            } else {
+                                _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
+                                _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
+                            }
                         }
                     }
                 } catch (Exception _ex) {
@@ -8563,39 +8627,55 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 60;
 
+                        CheckAgentPermissionRt _rt = new CheckAgentPermissionRt() {
+                            agentExternalId = pRt.pAgentCodeIn,
+                            permission = "SMS"
+                        };
 
-                        string _telNo = '+' + pRt.pDialCode + '-' + pRt.pTel;
-                        char _pStartDateMin = 'N', _pEndDateMax = 'N';
-
-                        if (pRt.pStartDate == DateTime.MinValue || pRt.pStartDate == null) {
-                            _pStartDateMin = 'Y';
+                        string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+                        BaseReponseModel _PermissionRp = RollsMary.Share.Utils.CallApi<BaseReponseModel>(_SFBOEndPoint, "/api/mary/agent/permission/check", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                        if (_PermissionRp != null && !string.IsNullOrEmpty(_PermissionRp.message)) {
+                            _errCode = _PermissionRp.code;
+                            _errMsg = _PermissionRp.message;
+                        } else if (_PermissionRp == null) {
+                            _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
+                            _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
                         }
 
-                        if (pRt.pEndDate == DateTime.MaxValue || pRt.pEndDate == null) {
-                            _pEndDateMax = 'Y';
-                        }
+                        if (_errCode == 0) {
 
-                        if (pRt.pTop == null || pRt.pTop <= 0) {
-                            pRt.pTop = 50;
-                        }
+                            string _telNo = '+' + pRt.pDialCode + '-' + pRt.pTel;
+                            char _pStartDateMin = 'N', _pEndDateMax = 'N';
 
-                        List<Finance_GetAllSMSByCompNoResult> _lst = _dc.Finance_GetAllSMSByCompNo(_telNo, pRt.pCompNo, pRt.pTop, pRt.pStartDate, pRt.pEndDate, _pStartDateMin, _pEndDateMax).ToList();
-
-
-                        if (_lst != null && _lst.Any()) {
-
-                            foreach (var item in _lst) {
-                                if (!string.IsNullOrEmpty(item.wMessage)) {
-                                    string _msg = SMSMessageDecode(item?.wMessage);
-                                    item.wMessage = _msg;
-                                }
+                            if (pRt.pStartDate == DateTime.MinValue || pRt.pStartDate == null) {
+                                _pStartDateMin = 'Y';
                             }
 
-                            List<AllSMSByCompNoModel> _rpDataList = new List<AllSMSByCompNoModel>();
-                            _lst.ForEach(s => _rpDataList.Add(s.CastWithPropertyNames<AllSMSByCompNoModel>()));
-                            _rp.Lst = _rpDataList;
-                        }
+                            if (pRt.pEndDate == DateTime.MaxValue || pRt.pEndDate == null) {
+                                _pEndDateMax = 'Y';
+                            }
 
+                            if (pRt.pTop == null || pRt.pTop <= 0) {
+                                pRt.pTop = 50;
+                            }
+
+                            List<Finance_GetAllSMSByCompNoResult> _lst = _dc.Finance_GetAllSMSByCompNo(_telNo, pRt.pCompNo, pRt.pTop, pRt.pStartDate, pRt.pEndDate, _pStartDateMin, _pEndDateMax).ToList();
+
+
+                            if (_lst != null && _lst.Any()) {
+
+                                foreach (var item in _lst) {
+                                    if (!string.IsNullOrEmpty(item.wMessage)) {
+                                        string _msg = SMSMessageDecode(item?.wMessage);
+                                        item.wMessage = _msg;
+                                    }
+                                }
+
+                                List<AllSMSByCompNoModel> _rpDataList = new List<AllSMSByCompNoModel>();
+                                _lst.ForEach(s => _rpDataList.Add(s.CastWithPropertyNames<AllSMSByCompNoModel>()));
+                                _rp.Lst = _rpDataList;
+                            }
+                        }
                     }
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
@@ -8629,18 +8709,36 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 60;
 
-                        List<Finance_GetLatestAndUnreadSMSResult> _lst = _dc.Finance_GetLatestAndUnreadSMS(pRt.pDialCode, pRt.pTel, pRt.pCompNo).ToList();
+                        CheckAgentPermissionRt _rt = new CheckAgentPermissionRt() {
+                            agentExternalId = pRt.pAgentCodeIn,
+                            permission = "SMS"
+                        };
 
-                        if (_lst != null && _lst.Any()) {
-                            foreach (var item in _lst) {
-                                if (!string.IsNullOrEmpty(item.wMessage)) {
-                                    string _msg = SMSMessageDecode(item?.wMessage);
-                                    item.wMessage = _msg;
+                        string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+                        BaseReponseModel _PermissionRp = RollsMary.Share.Utils.CallApi<BaseReponseModel>(_SFBOEndPoint, "/api/mary/agent/permission/check", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                        if (_PermissionRp != null && !string.IsNullOrEmpty(_PermissionRp.message)) {
+                            _errCode = _PermissionRp.code;
+                            _errMsg = _PermissionRp.message;
+                        } else if (_PermissionRp == null) {
+                            _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
+                            _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
+                        }
+
+                        if (_errCode == 0) {
+
+                            List<Finance_GetLatestAndUnreadSMSResult> _lst = _dc.Finance_GetLatestAndUnreadSMS(pRt.pDialCode, pRt.pTel, pRt.pCompNo).ToList();
+
+                            if (_lst != null && _lst.Any()) {
+                                foreach (var item in _lst) {
+                                    if (!string.IsNullOrEmpty(item.wMessage)) {
+                                        string _msg = SMSMessageDecode(item?.wMessage);
+                                        item.wMessage = _msg;
+                                    }
                                 }
-                            }
 
-                            _lst.Where(s => s.type == "UNREAD").ToList().ForEach(s => _rp.UnreadLst.Add(s.CastWithPropertyNames<LatestAndUnreadSMSModel>()));
-                            _lst.Where(s => s.type == "LATEST").ToList().ForEach(s => _rp.LatestLst.Add(s.CastWithPropertyNames<LatestAndUnreadSMSModel>()));
+                                _lst.Where(s => s.type == "UNREAD").ToList().ForEach(s => _rp.UnreadLst.Add(s.CastWithPropertyNames<LatestAndUnreadSMSModel>()));
+                                _lst.Where(s => s.type == "LATEST").ToList().ForEach(s => _rp.LatestLst.Add(s.CastWithPropertyNames<LatestAndUnreadSMSModel>()));
+                            }
                         }
                     }
                 } catch (Exception _ex) {
@@ -9459,7 +9557,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-
                         List<Finance_GetActiveAppointmentPitRequestListResult> _lst = _dc.Finance_GetActiveAppointmentPitRequestList(pRt.pCreateAgentCodeIn, pRt.pCreateDialCode, pRt.pCreateTel).ToList();
                         List<ActiveAppointmentPitRequestListModel> _dataList = new List<ActiveAppointmentPitRequestListModel>();
 
@@ -9869,8 +9966,12 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                         if (_result != null) {
                             _rp.NeedSpecialOTP = _result?.NeedSpecialOTP ?? "N";
+                            _rp.InactiveLogout = _result?.InactiveLogout ?? "N";
+                            _rp.NeedAuth = _result?.NeedAuth ?? "N";
                         } else {
                             _rp.NeedSpecialOTP = "N";
+                            _rp.InactiveLogout = "N";
+                            _rp.NeedAuth = "N";
                         }
                     }
                 } catch (Exception _ex) {
@@ -10213,7 +10314,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
 
                         _dc.CommandTimeout = 45;
-                        _dc.Finance_GetFinanceAppsAccountInfoSetting(pRt.pAgentCodeIn, ref _errCode, ref _errMsg);
                         List<Finance_GetFinanceAppsAccountInfoSettingResult> _Lst = _dc.Finance_GetFinanceAppsAccountInfoSetting(pRt.pAgentCodeIn, ref _errCode, ref _errMsg).ToList();
                         if (_Lst.Any()) {
                             _Lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AccountInfoSetting>()));
@@ -10727,7 +10827,7 @@ namespace RollsMary.WebAPI.Finance.Info {
         #endregion
 
         #region 19.1 廣告-獲取首頁廣告
-        public GetPostRp GetPost(GetPostRt pRt) {
+        public GetPostRp GetPost(GetPostRt pRt, string token) {
             GetPostRp _rp = new GetPostRp();
             DateTime _now = DateTime.UtcNow;
             string _agentCodeIn = "";
@@ -10744,14 +10844,14 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        if (!string.IsNullOrEmpty(pRt.pToken)) {
+                        if (!string.IsNullOrEmpty(token)) {
                             try {
                                 string _basePath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
                                 string _filePath = _basePath + "Key\\publicKey.pem";
 
                                 string _publicKey = File.ReadAllText(@_filePath);
 
-                                string _jwtObject = DecodeToken(pRt.pToken, _publicKey);
+                                string _jwtObject = DecodeToken(token, _publicKey);
                                 JWTClaimsModel _jwtClaimsModel = new JWTClaimsModel();
                                 _jwtClaimsModel = JsonConvert.DeserializeObject<JWTClaimsModel>(_jwtObject);
 
@@ -10812,7 +10912,7 @@ namespace RollsMary.WebAPI.Finance.Info {
         #endregion
 
         #region 19.2 廣告-獲取啟動廣告
-        public GetPopupPostRp GetPopupPost(GetPopupPostRt pRt) {
+        public GetPopupPostRp GetPopupPost(GetPopupPostRt pRt, string token) {
             GetPopupPostRp _rp = new GetPopupPostRp();
             DateTime _now = DateTime.UtcNow;
             string _agentCodeIn = "";
@@ -10829,14 +10929,14 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        if (!string.IsNullOrEmpty(pRt.pToken)) {
+                        if (!string.IsNullOrEmpty(token)) {
                             try {
                                 string _basePath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
                                 string _filePath = _basePath + "Key\\publicKey.pem";
 
                                 string _publicKey = File.ReadAllText(@_filePath);
 
-                                string _jwtObject = DecodeToken(pRt.pToken, _publicKey);
+                                string _jwtObject = DecodeToken(token, _publicKey);
                                 JWTClaimsModel _jwtClaimsModel = new JWTClaimsModel();
                                 _jwtClaimsModel = JsonConvert.DeserializeObject<JWTClaimsModel>(_jwtObject);
 
@@ -10894,9 +10994,171 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
         #endregion
 
+        #region 19.3 廣告-獲取廣告詳情
+        public GetPostDetailRp GetPostDetail(GetPostDetailRt pRt, string token) {
+            GetPostDetailRp _rp = new GetPostDetailRp();
+            DateTime _now = DateTime.UtcNow;
+            string _agentCodeIn = "";
+            string _tokenUID = "";
+            int _curDateTimeSecond = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (pRt.pLangCd == string.Empty) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        if (!string.IsNullOrEmpty(token)) {
+                            try {
+                                string _basePath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
+                                string _filePath = _basePath + "Key\\publicKey.pem";
+
+                                string _publicKey = File.ReadAllText(@_filePath);
+
+                                string _jwtObject = DecodeToken(token, _publicKey);
+                                JWTClaimsModel _jwtClaimsModel = new JWTClaimsModel();
+                                _jwtClaimsModel = JsonConvert.DeserializeObject<JWTClaimsModel>(_jwtObject);
+
+                                if (int.Parse(_jwtClaimsModel.exp) > _curDateTimeSecond) {
+                                    _tokenUID = _jwtClaimsModel.jti;
+                                    Finance_GetAgentInfoByJwtTokenResult _result = _dc.Finance_GetAgentInfoByJwtToken(_tokenUID).ToList().FirstOrDefault();
+                                    if (_result != null) {
+                                        _agentCodeIn = _result.AgentCodeIn;
+                                    } else {
+                                        _errCode = (int)FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE;
+                                        _errMsg = FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE.ToString();
+                                    }
+                                } else {
+                                    _errCode = (int)FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE;
+                                    _errMsg = FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE.ToString();
+                                }
+                            } catch (Exception ex) {
+                                _errCode = (int)FinanceErrorCode.ERR_JWT_INVALID_TOKEN;
+                                _errMsg = FinanceErrorCode.ERR_JWT_INVALID_TOKEN.ToString();
+                            }
+                        }
+
+                        if (_errCode == (int)FinanceErrorCode.NoError) {
+                            //Call API Get Agent Post Detail
+                            string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+                            var _rt = new GetAgentPostDetailRt() {
+                                AgentExternalId = _agentCodeIn,
+                                PostId = pRt.pPostId,
+                                LanguageCd = pRt.pLangCd
+                            };
+                            var __rp = new GetAgentPostDetailRp();
+                            __rp = RollsMary.Share.Utils.CallApi_JsonStr<GetAgentPostDetailRp>(_SFBOEndPoint, "/api/mary/agent/post/detail", _rt, 5000, 0);
+                            if (__rp != null && !string.IsNullOrEmpty(__rp.message)) {
+                                _errCode = __rp.code;
+                                _errMsg = __rp.message;
+                            } else if (__rp != null && __rp.PostId > 0) {
+                                _rp.PostId = __rp.PostId;
+                                _rp.CreateTime = __rp.CreateTime;
+                                _rp.Title = __rp.Title;
+                                _rp.SubTitle = __rp.SubTitle;
+                                _rp.LikeCount = __rp.LikeCount;
+                                _rp.IsLiked = __rp.IsLiked;
+                                _rp.IsPublic = __rp.IsPublic;
+                                _rp.ISBanner = __rp.ISBanner;
+                            }
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("getPopupDetail", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 19.4 廣告-分享廣告
+        public SharePostRp SharePost(SharePostRt pRt, string token) {
+            SharePostRp _rp = new SharePostRp();
+            DateTime _now = DateTime.UtcNow;
+            string _agentCodeIn = "";
+            string _tokenUID = "";
+            int _curDateTimeSecond = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (pRt.pPostId == null || pRt.pPostId == 0) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        if (!string.IsNullOrEmpty(token)) {
+                            try {
+                                string _basePath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
+                                string _filePath = _basePath + "Key\\publicKey.pem";
+
+                                string _publicKey = File.ReadAllText(@_filePath);
+
+                                string _jwtObject = DecodeToken(token, _publicKey);
+                                JWTClaimsModel _jwtClaimsModel = new JWTClaimsModel();
+                                _jwtClaimsModel = JsonConvert.DeserializeObject<JWTClaimsModel>(_jwtObject);
+
+                                if (int.Parse(_jwtClaimsModel.exp) > _curDateTimeSecond) {
+                                    _tokenUID = _jwtClaimsModel.jti;
+                                    Finance_GetAgentInfoByJwtTokenResult _result = _dc.Finance_GetAgentInfoByJwtToken(_tokenUID).ToList().FirstOrDefault();
+                                    if (_result != null) {
+                                        _agentCodeIn = _result.AgentCodeIn;
+                                    } else {
+                                        _errCode = (int)FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE;
+                                        _errMsg = FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE.ToString();
+                                    }
+                                } else {
+                                    _errCode = (int)FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE;
+                                    _errMsg = FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE.ToString();
+                                }
+                            } catch (Exception ex) {
+                                _errCode = (int)FinanceErrorCode.ERR_JWT_INVALID_TOKEN;
+                                _errMsg = FinanceErrorCode.ERR_JWT_INVALID_TOKEN.ToString();
+                            }
+                        }
+
+                        if (_errCode == (int)FinanceErrorCode.NoError) {
+                            //Call API Share Agent Post
+                            string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+                            var _rt = new ShareAgentPostRt() {
+                                AgentExternalId = _agentCodeIn,
+                                PostId = pRt.pPostId,
+                            };
+                            var __rp = new ShareAgentPostRp();
+                            __rp = RollsMary.Share.Utils.CallApi<ShareAgentPostRp>(_SFBOEndPoint, "/api/mary/agent/post/share", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                            if (__rp != null && !string.IsNullOrEmpty(__rp.message)) {
+                                _errCode = __rp.code;
+                                _errMsg = __rp.message;
+                            }
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("getPopupDetail", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
         #region 20.1 客服-獲取用戶助理列表
         //20.1 Get Rocket Chat User List 客服-獲取用戶助理列表
-        public GetRocketChatUserListRp GetRocketChatUserList(GetRocketChatUserListRt pRt) {
+        public GetRocketChatUserListRp GetRocketChatUserList(GetRocketChatUserListRt pRt, string token) {
             GetRocketChatUserListRp _rp = new GetRocketChatUserListRp();
             DateTime _now = DateTime.UtcNow;
             string _tokenUID = "";
@@ -10906,7 +11168,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             string _agentCodeIn = string.Empty;
 
 
-            if (pRt.pToken == string.Empty) {
+            if (token == string.Empty) {
                 _errCode = (int)FinanceErrorCode.ERR_JWT_INVALID_TOKEN;
                 _errMsg = FinanceErrorCode.ERR_JWT_INVALID_TOKEN.ToString();
             } else {
@@ -10922,7 +11184,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                             string _publicKey = File.ReadAllText(@_filePath);
 
-                            string _jwtObject = DecodeToken(pRt.pToken, _publicKey);
+                            string _jwtObject = DecodeToken(token, _publicKey);
                             JWTClaimsModel _jwtClaimsModel = new JWTClaimsModel();
                             _jwtClaimsModel = JsonConvert.DeserializeObject<JWTClaimsModel>(_jwtObject);
 
@@ -10968,6 +11230,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             _rt.AgentMDFollows = JsonConvert.SerializeObject(_agentMDFollows);
                             _rt.AgentVIPFollows = JsonConvert.SerializeObject(_agentVIPFollows);
                             _rt.AgentAuths = JsonConvert.SerializeObject(_agentAuths);
+                            _rt.IsIncludeCSManager = true;
 
                             _rp = RollsMary.Share.Utils.CallApi_JsonStr<GetRocketChatUserListRp>(_SFBOEndPoint, "/api/mary/agent/chat/userList", _rt, 5000, 0);
                             if (_rp != null && !string.IsNullOrEmpty(_rp.message)) {
@@ -10983,6 +11246,193 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
 
             Logging("getRocketChatUserList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 20.2 客服-獲取跟進用戶列表
+        //20.2 [Sunpeople] Get Rocket Chat Agent List 客服-獲取跟進用戶列表
+        public GetRocketChatUserListRp GetRocketChatAgentList(GetRocketChatAgentListRt pRt) {
+            GetRocketChatUserListRp _rp = new GetRocketChatUserListRp();
+            DateTime _now = DateTime.UtcNow;
+            int _curDateTimeSecond = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (pRt.pRowID <= 0) {
+                _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
+                _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        //Call SF API Get RocketChat User List
+                        string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+                        var _rt = new GetChatUserListRt();
+                        var _agentAuths = new List<string>();
+                        List<Finance_GetAgentFollowAgentListResult> _Lst = _dc.Finance_GetAgentFollowAgentList(pRt.pRowID).ToList();
+                        if (_Lst.Any()) {
+                            _Lst.ForEach(s => {
+                                _agentAuths.Add(s.wUserCodeIn);
+                            });
+                        }
+                        _rt.AgentAuths = JsonConvert.SerializeObject(_agentAuths);
+                        _rt.IsIncludeCSManager = false;
+                        _rp = RollsMary.Share.Utils.CallApi_JsonStr<GetRocketChatUserListRp>(_SFBOEndPoint, "/api/mary/agent/chat/userList", _rt, 5000, 0);
+                        if (_rp != null && !string.IsNullOrEmpty(_rp.message)) {
+                            _errCode = _rp.code;
+                            _errMsg = _rp.message;
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("getRocketChatAgentList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 20.3 客服-跟進人登入
+        //20.3 [Sunpeople] Agent Follow Chat Login 客服-跟進人登入
+        public AgentFollowChatLoginRp AgentFollowChatLogin(AgentFollowChatLoginRt pRt) {
+            AgentFollowChatLoginRp _rp = new AgentFollowChatLoginRp();
+            DateTime _now = DateTime.UtcNow;
+            int _curDateTimeSecond = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (pRt.pRowID <= 0) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        //Call SF API Login RocketChat
+                        string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+                        Finance_AgentFollowLoginResult _agentFollow = new Finance_AgentFollowLoginResult();
+                        _agentFollow = _dc.Finance_AgentFollowLogin(pRt.pRowID, ref _errCode, ref _errMsg).FirstOrDefault();
+
+                        if (_errCode == (int)FinanceErrorCode.NoError) {
+                            var _loginRt = new LoginChatRoomRt() {
+                                userLogin = _agentFollow.wType,
+                                userExternalId = _agentFollow.wUserCodeIn,
+                                userName = _agentFollow.wCName,
+                                appsId = pRt.pAppsId,
+                                adAccount = _agentFollow.wADAccount,
+                            };
+
+                            List<Finance_GetAgentFollowAgentListResult> _Lst = _dc.Finance_GetAgentFollowAgentList(pRt.pRowID).ToList();
+                            _loginRt.chatUsers = JsonConvert.SerializeObject(_Lst);
+
+                            _rp.RocketChat = RollsMary.Share.Utils.CallApi<LoginChatRoomRp>(_SFBOEndPoint, "/api/mary/agent/follow/chat/login", _loginRt, 15000, Share.Utils.CallApiMethod.POST);
+                            if (_rp.RocketChat != null && !string.IsNullOrEmpty(_rp.RocketChat.message)) {
+                                _errCode = _rp.RocketChat.code;
+                                _errMsg = _rp.RocketChat.message;
+                            }
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("agentFollowLogin", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 20.4 客服-戶口登入
+        //20.4 Agent Chat Login 客服-戶口登入
+        public AgentChatLoginRp AgentChatLogin(AgentChatLoginRt pRt, string token) {
+            AgentChatLoginRp _rp = new AgentChatLoginRp();
+            DateTime _now = DateTime.UtcNow;
+            int _curDateTimeSecond = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
+            string _agentCodeIn = "";
+            LoginChatRoomRt _loginRt = new LoginChatRoomRt();
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(token)) {
+                _errCode = (int)FinanceErrorCode.ERR_JWT_INVALID_TOKEN;
+                _errMsg = FinanceErrorCode.ERR_JWT_INVALID_TOKEN.ToString();
+            } else {
+                try {
+                    string _basePath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
+                    string _filePath = _basePath + "Key\\publicKey.pem";
+                    string _tokenUID = "";
+
+                    string publicKey = File.ReadAllText(@_filePath);
+
+                    var _jwtObject = DecodeToken(token, publicKey);
+
+                    _curDateTimeSecond = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
+                    JWTClaimsModel _jwtClaimsModel = new JWTClaimsModel();
+                    _jwtClaimsModel = JsonConvert.DeserializeObject<JWTClaimsModel>(_jwtObject);
+
+                    if (int.Parse(_jwtClaimsModel.exp) <= _curDateTimeSecond) {
+                        _errCode = (int)FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE;
+                        _errMsg = FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE.ToString();
+                    } else using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                            _dc.CommandTimeout = 45;
+
+                            _tokenUID = _jwtClaimsModel.jti;
+                            Finance_GetAgentInfoByJwtTokenResult _result = _dc.Finance_GetAgentInfoByJwtToken(_tokenUID).ToList().FirstOrDefault();
+                            if (_result == null) {
+                                _errCode = (int)FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE;
+                                _errMsg = FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE.ToString();
+                            } else {
+                                _agentCodeIn = _result.AgentCodeIn;
+                                pRt.pDialCode = _result.DialCode;
+                                pRt.pTel = _result.Tel;
+                                pRt.pAppsId = _result.AppsId;
+                            }
+                        }
+                    if (_errCode == (int)FinanceErrorCode.NoError) {
+                        using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                            _dc.CommandTimeout = 45;
+
+                            List<Finance_GetLoginTelAgentListResult> _getLoginTelAgentlst = _dc.Finance_GetLoginTelAgentList(pRt.pDialCode, pRt.pTel, _agentCodeIn, pRt.pAppsId).ToList();
+                            Finance_GetLoginTelAgentListResult _checkAgent = _getLoginTelAgentlst.FirstOrDefault();
+                            if (_checkAgent == null) {
+                                _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
+                                _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
+                            }
+                            if (_errCode == (int)FinanceErrorCode.NoError) {
+                                //Call SF API Login RocketChat
+                                string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+                                _loginRt = new LoginChatRoomRt() {
+                                    userExternalId = _checkAgent.AgentCodeIn,
+                                    userLogin = _checkAgent.AgentCode_Old,
+                                    userName = _checkAgent.AgentCName,
+                                    appsId = pRt.pAppsId,
+                                    languageCd = _checkAgent.WrittenLang,
+                                };
+                                List<Finance_GetAgentDefaultChatUserListResult> _Lst = _dc.Finance_GetAgentDefaultChatUserList(_agentCodeIn).ToList();
+                                _loginRt.chatUsers = JsonConvert.SerializeObject(_Lst);
+                                _rp.rocketChat = RollsMary.Share.Utils.CallApi<LoginChatRoomRp>(_SFBOEndPoint, "/api/mary/agent/chat/login", _loginRt, 15000, Share.Utils.CallApiMethod.POST);
+                            }
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("agentFollowLogin", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }

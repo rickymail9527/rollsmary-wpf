@@ -65,6 +65,7 @@ namespace RollsMary.Base.Model {
 
         public long wPitTranRequestRID { get; set; }
 
+
     }
 
  }
