@@ -88696,6 +88696,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 已綁定.
+        /// </summary>
+        public static string wBinded {
+            get {
+                return ResourceManager.GetString("wBinded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 綁定類型.
         /// </summary>
         public static string wBindingType {
