@@ -35069,6 +35069,9 @@
   <data name="txtMsgInfoRecordExisted" xml:space="preserve">
     <value>記錄已存在</value>
   </data>
+  <data name="txtIsOneToOneProgram" xml:space="preserve">
+    <value>配碼開工</value>
+  </data>
   <data name="txtVerificationDT" xml:space="preserve">
     <value>認證時間</value>
   </data>
@@ -35108,4 +35111,15 @@
   <data name="typeOldStoreType" xml:space="preserve">
     <value>舊錢</value>
   </data>
+  <data name="txtStoreFromType" xml:space="preserve">
+    <value>提取類型</value>
+  </data>
+  <data name="txtStoreToType" xml:space="preserve">
+    <value>存款類型</value>
+  </data>
+  <data name="txtQualifyLabel" xml:space="preserve">
+    <value>合資標籤</value>
+  </data>
+  
+  
 </root>
