@@ -5012,6 +5012,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.agentExternalIds);
 
                                 List<FinApp_GetAgentSMSByTelWithFilterResult> _lst = _dc.FinApp_GetAgentSMSByTelWithFilter(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pFromDate, pRt.pToDate, pRt.pTop, _pKeywords, _pXML_dataList, _pXML_compList).ToList();
+                                //List<FinApp_GetAgentSMSByTelWithFilterV2Result> _lst = _dc.FinApp_GetAgentSMSByTelWithFilterV2(_validAgentCodeInList, pRt.pFromDate, pRt.pToDate, pRt.pTop, _pKeywords, _pXML_dataList, _pXML_compList).ToList();
 
                                 if (_lst != null && _lst.Any()) {
                                     foreach (var item in _lst) {
@@ -5109,6 +5110,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.agentExternalIds);
 
                                 List<FinApp_GetAgentSMSByCompNoWithFilterResult> _lst = _dc.FinApp_GetAgentSMSByCompNoWithFilter(_validAgentCodeInList, _telNo, pRt.pCompNo, pRt.pFromDate, pRt.pToDate, _pXML_msgKeywordsList, _pXML_dataList, pRt.pPageNum, pRt.pPageSize).ToList();
+                               // List<FinApp_GetAgentSMSByCompNoWithFilterV2Result> _lst = _dc.FinApp_GetAgentSMSByCompNoWithFilterV2(_validAgentCodeInList, pRt.pCompNo, pRt.pFromDate, pRt.pToDate, _pXML_msgKeywordsList, _pXML_dataList, pRt.pPageNum, pRt.pPageSize).ToList();
+
 
                                 if (_lst != null && _lst.Any()) {
                                     foreach (var item in _lst) {
@@ -5397,6 +5400,9 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.agentExternalIds);
 
                                 List<FinApp_GetAllSMSByCompNoResult> _lst = _dc.FinApp_GetAllSMSByCompNo(_validAgentCodeInList, _telNo, pRt.pCompNo, pRt.pTop, pRt.pStartDate, pRt.pEndDate, _pStartDateMin, _pEndDateMax).ToList();
+                               // List<FinApp_GetAllSMSByCompNoV2Result> _lst = _dc.FinApp_GetAllSMSByCompNoV2(_validAgentCodeInList, pRt.pCompNo, pRt.pTop, pRt.pStartDate, pRt.pEndDate, _pStartDateMin, _pEndDateMax).ToList();
+
+
 
                                 if (_lst != null && _lst.Any()) {
 
@@ -5478,6 +5484,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.agentExternalIds);
 
                                 List<FinApp_GetLatestAndUnreadSMSResult> _lst = _dc.FinApp_GetLatestAndUnreadSMS(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pCompNo).ToList();
+                                //List<FinApp_GetLatestAndUnreadSMSV2Result> _lst = _dc.FinApp_GetLatestAndUnreadSMSV2(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pCompNo).ToList();
+
 
                                 if (_lst != null && _lst.Any()) {
                                     foreach (var item in _lst) {
@@ -5599,7 +5607,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             } else {
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.agentExternalIds);
                                 List<FinApp_GetTenMessageByMessageIdResult> _lst = _dc.FinApp_GetTenMessageByMessageId(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pCompNo, pRt.pMessageId, pRt.pSMSType).ToList();
-
+                                //List<FinApp_GetTenMessageByMessageIdV2Result> _lst = _dc.FinApp_GetTenMessageByMessageV2Id(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pCompNo, pRt.pMessageId, pRt.pSMSType).ToList();
                                 if (_lst != null && _lst.Any()) {
                                     foreach (var item in _lst) {
                                         if (!string.IsNullOrEmpty(item.wMessage)) {
@@ -5696,6 +5704,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.agentExternalIds);
 
                                 List<FinApp_GetAgentSMSByTelWithFilterDtlResult> _lst = _dc.FinApp_GetAgentSMSByTelWithFilterDtl(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pFromDate, pRt.pToDate, _pKeywords, _pXML_dataList, pRt.pCompNo, pRt.pPageNum, pRt.pPageSize).ToList();
+                                //List<FinApp_GetAgentSMSByTelWithFilterDtlV2Result> _lst = _dc.FinApp_GetAgentSMSByTelWithFilterDtlV2(_validAgentCodeInList, pRt.pFromDate, pRt.pToDate, _pKeywords, _pXML_dataList, pRt.pCompNo, pRt.pPageNum, pRt.pPageSize).ToList();
 
                                 if (_lst != null && _lst.Any()) {
                                     foreach (var item in _lst) {
@@ -6192,9 +6201,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-
                         _dc.Finance_SetCancelTransferCentreAccHistory(pRt.pAgentCodeIn, pRt.pAgentCodeIn_Friend, ref _errCode, ref _errMsg);
-
                     }
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
@@ -6207,62 +6214,6 @@ namespace RollsMary.WebAPI.Finance.Info {
             return _rp;
         }
         #endregion
-
-        //#region 4.1 戶口概況-獲取戶口(會員卡)二維碼
-        ///// <summary>
-        ///// 4.1 Get Agent QR Code 戶口概況-獲取戶口(會員卡)二維碼
-        ///// </summary>
-        ///// <param name="pRt"></param>
-        ///// <returns></returns>
-        //public GetAgentQRCodeRp GetAgentQRCode(GetAgentQRCodeRt pRt) {
-        //    GetAgentQRCodeRp _rp = new GetAgentQRCodeRp();
-        //    DateTime _now = DateTime.UtcNow;
-        //    int? _errCode = 0;
-        //    string _errMsg = string.Empty;
-
-        //    if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
-        //        _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
-        //        _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-        //    } else {
-        //        try {
-        //            using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
-        //                _dc.CommandTimeout = 45;
-
-        //                Finance_GetAgentResult _resultLst = _dc.Finance_GetAgent(pRt.pAgentCodeIn, "", null)?.FirstOrDefault();
-
-        //                if (_resultLst != null) {
-        //                    var createdDateTime = DateTime.Now;
-        //                    var _str =
-        //                        _resultLst.wAgentCode + "|" + string.Empty + "|" +
-        //                        _resultLst.wCName + "|" + string.Empty + "|" +
-        //                        _resultLst.wMemberCardNo + "|" + string.Empty + "|" +
-        //                        createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" +
-        //                        pRt.pAgentCodeIn + "|" + string.Empty + "|" +
-        //                        pRt.pDeviceId + "|" + string.Empty + "|" +
-        //                        pRt.pSysSource;
-
-        //                    Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
-        //                    _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
-        //                    string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
-
-        //                    string qrCodeStr = "``a" + Share.Global.Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z";
-
-        //                    _rp.qrCodeStr = qrCodeStr;
-        //                    _rp.wCardNo = _resultLst.wCardNo;
-        //                }
-        //            }
-
-        //        } catch (Exception _ex) {
-        //            _errCode = (int)FinanceErrorCode.SystemFailed;
-        //            _errMsg = _ex.Message;
-        //        }
-        //    }
-
-        //    Logging("GetAgentQRCode", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
-        //    InspectError(_errCode, _errMsg);
-        //    return _rp;
-        //}
-        //#endregion
 
         #region  6.1 報表-借貸現況表
         /// <summary>
@@ -10755,15 +10706,15 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 if (item.wType == "AGENT") {
                                     if (!string.IsNullOrEmpty(item.wDialCode) && !string.IsNullOrEmpty(item.wTel)) {
                                         _agentAuths.Add(item.wDialCode + "-" + item.wTel);
-                                        _loopCount++;
                                     }
                                 } else if (item.wType == "AGENTFOLLOW") {
                                     string wUserRid = item.wUserRid != null && item.wUserRid != 0 ? item.wUserRid.ToString() : string.Empty;
                                     if (!string.IsNullOrEmpty(wUserRid)) {
                                         _agentFollows.Add(wUserRid);
-                                        _loopCount++;
                                     }
                                 }
+
+                                _loopCount++;
 
                                 if (_loopCount == _maxItem || (_totCount <= _maxItem && _loopCount == _totCount)) {
                                     _rt.AgentFollows = JsonConvert.SerializeObject(_agentFollows);
@@ -10911,15 +10862,15 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 if (item.wType == "AGENT") {
                                     if (!string.IsNullOrEmpty(item.wDialCode) && !string.IsNullOrEmpty(item.wTel)) {
                                         _agentAuths.Add(item.wDialCode + "-" + item.wTel);
-                                        _loopCount++;
                                     }
                                 } else if (item.wType == "AGENTFOLLOW") {
                                     string wUserRid = item.wUserRid != null && item.wUserRid != 0 ? item.wUserRid.ToString() : string.Empty;
                                     if (!string.IsNullOrEmpty(wUserRid)) {
                                         _agentFollows.Add(wUserRid);
-                                        _loopCount++;
                                     }
                                 }
+
+                                _loopCount++;
 
                                 if (_loopCount == _maxItem || (_totCount <= _maxItem && _loopCount == _totCount)) {
                                     _rt.AgentFollows = JsonConvert.SerializeObject(_agentFollows);
@@ -11377,8 +11328,9 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     string wUserRid = item.wUserRid != null && item.wUserRid != 0 ? item.wUserRid.ToString() : string.Empty;
                                     if (!string.IsNullOrEmpty(wUserRid)) {
                                         _agentFollows.Add(wUserRid);
-                                        _loopCount++;
                                     }
+
+                                    _loopCount++;
 
                                     if (_loopCount == _maxItem || (_totCount <= _maxItem && _loopCount == _totCount)) {
                                         _rt.AgentFollows = JsonConvert.SerializeObject(_agentFollows);

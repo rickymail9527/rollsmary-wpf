@@ -674,20 +674,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         }
         #endregion
 
-        //#region 4.1 戶口概況-獲取戶口(會員卡)二維碼
-        ////4.1 Get Agent QR Code 戶口概況-獲取戶口(會員卡)二維碼
-        //[ActionName("getAgentQRCode")]
-        //[HttpPost]
-        //[SystemMaintenanceFilter]
-        //[DeviceHashActionFilter]
-        //[JwtAuthActionFilterV2]
-        //public IHttpActionResult GetAgentQRCode([FromBody] GetAgentQRCodeRt pRt) {
-        //    DataAccessObjectV2 _dao = new DataAccessObjectV2();
-        //    var _rp = _dao.GetAgentQRCode(pRt);
-        //    return Ok(_rp);
-        //}
-        //#endregion
-
+ 
         #region 6.1 報表-借貸現況表
         //6.1 Get Marker Report  報表-借貸現況表
         [ActionName("getReportMarker")]
@@ -1960,6 +1947,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         [ActionName("getAccountActionHistWithFilter")]
         [HttpPost]
         [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
         public IHttpActionResult GetAccountActionHistWithFilter([FromBody] GetAccountActionHistWithFilterRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
