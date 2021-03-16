@@ -249,7 +249,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.textBox2.Style = "background-color: #C4BD97; font-family: PMingLiU";
             this.textBox2.Text = null;
             this.textBox2.Top = 0F;
-            this.textBox2.Width = 9.372F;
+            this.textBox2.Width = 9.38F;
             // 
             // tbExpDtlHeader
             // 
@@ -277,7 +277,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             // txtExpirationDate
             // 
             this.txtExpirationDate.Height = 0.24F;
-            this.txtExpirationDate.Left = 10.045F;
+            this.txtExpirationDate.Left = 10.024F;
             this.txtExpirationDate.Name = "txtExpirationDate";
             this.txtExpirationDate.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-weight: bold; text-align: center; ver" +
     "tical-align: middle; ddo-char-set: 136";
@@ -670,7 +670,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
     "hite-space: nowrap; ddo-char-set: 0";
             this.wExpirePeriod.Text = "wExpirePeriod";
             this.wExpirePeriod.Top = 0F;
-            this.wExpirePeriod.Width = 0.9370005F;
+            this.wExpirePeriod.Width = 0.9580004F;
             // 
             // line16
             // 

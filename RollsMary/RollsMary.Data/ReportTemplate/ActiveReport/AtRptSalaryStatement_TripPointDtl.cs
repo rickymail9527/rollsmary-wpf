@@ -110,7 +110,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         private void detail_Format(object sender, EventArgs e) {
             CheckField(wCNY_TripPoint);
             CheckField(wHKD_TripPoint);
-            //CheckField(wHKD_NonSharePoint);
         }
 
         private void reportFooter1_Format(object sender, EventArgs e) {
