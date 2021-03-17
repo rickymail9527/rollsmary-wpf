@@ -17,8 +17,11 @@ CREATE PROCEDURE [apiGet].[FinApp_GetAgentSMSByCompNoWithFilterV2]
 		@pPageSize			INT = 50
 	/*
 
-		Finance App
-		2.3 Get Agent SMS By CompNo With Filter 訊息功能-訊息詳情  (可過濾內容)
+		Finance App V2 
+		2.3 Get Agent SMS By CompNo With Filter V2 訊息功能-訊息詳情  (可過濾內容)
+		
+		--OP#43131,R7315, SunFinance (OP#43131, 尊華會APPS加入查數功能)
+		--@20210315 R#7379 & R#7335, [API+SP] SMS V2 (By AgentCodein) , Filter SMS by AgentCodein
 
 		EXEC [apiGet].[FinApp_GetAgentSMSByCompNoWithFilterV2]  '1000010016', 90, NULL, NULL,N'[]', N'[]', 1, 9999
 		EXEC [apiGet].[FinApp_GetAgentSMSByCompNoWithFilterV2]  '1000010016', 10, NULL, NULL,N'[]', N'[]', 1, 9999

@@ -217,6 +217,7 @@
     <Compile Include="Models\V2\GetImageByKey.cs" />
     <Compile Include="Models\V2\GetLivePitRequestDtl.cs" />
     <Compile Include="Models\V2\GetLivePitRequestList.cs" />
+    <Compile Include="Models\V2\GetPrivateAccConfigPermission.cs" />
     <Compile Include="Models\V2\GetSubAgentCommDetail.cs" />
     <Compile Include="Models\V2\GetSubAgentCommission.cs" />
     <Compile Include="Models\V2\GetSubAgentCredit.cs" />
@@ -283,9 +284,12 @@
     <Compile Include="Models\V2\RocketChat.cs" />
     <Compile Include="Models\V2\SetAcceptAppAgreement.cs" />
     <Compile Include="Models\V2\SetAccountInfoSetting.cs" />
+    <Compile Include="Models\V2\SetAgentConfigPermission.cs" />
     <Compile Include="Models\V2\SetAgentFriendLst.cs" />
+    <Compile Include="Models\V2\SetAgentPrivatePermission.cs" />
     <Compile Include="Models\V2\SetAgentTel.cs" />
     <Compile Include="Models\V2\SetAgentTelSysStatus.cs" />
+    <Compile Include="Models\V2\SetAppsPermission.cs" />
     <Compile Include="Models\V2\SetCancelAppointmentPitRequest.cs" />
     <Compile Include="Models\V2\SetCancelTransferCentreAccHistory.cs" />
     <Compile Include="Models\V2\SetIVR.cs" />
@@ -512,6 +516,8 @@
           <DevelopmentServerPort>51594</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>http://localhost/RollsMary.WebAPI.Finance</IISUrl>
+          <OverrideIISAppRootUrl>True</OverrideIISAppRootUrl>
+          <IISAppRootUrl>http://localhost/RollsMary.WebAPI.Finance</IISAppRootUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

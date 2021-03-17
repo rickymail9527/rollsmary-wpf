@@ -8,8 +8,10 @@ CREATE PROCEDURE [apiGet].[FinApp_GetAgentSMSByTelWithFilterV2]
 		Finance Apps 
 		2.2 Get Agent SMS By Tel With Filter 訊息功能-訊息內容 (可過濾內容)
 
-		exec apiGet.FinApp_GetAgentSMSByTelWithFilterV2 '10000000015857', '', '', 100, N'["晨麗", "麗2"]', N'[]', N'[{"compNo":34}]'
+		--OP#43131,R7315, SunFinance (OP#43131, 尊華會APPS加入查數功能)
+		--@20210315 R#7379 & R#7335, [API+SP] SMS V2 (By AgentCodein) , Filter SMS by AgentCodein
 
+		exec apiGet.FinApp_GetAgentSMSByTelWithFilterV2 '10000000015857', '', '', 100, N'["晨麗", "麗2"]', N'[]', N'[{"compNo":34}]'
 		exec apiGet.FinApp_GetAgentSMSByTelWithFilterV2 '10000000015857', '', '', 100,N'[]', N'[]', N'[]'
 
 	*/

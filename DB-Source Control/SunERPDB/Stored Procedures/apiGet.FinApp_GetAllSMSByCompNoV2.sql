@@ -19,8 +19,11 @@ CREATE PROCEDURE [apiGet].[FinApp_GetAllSMSByCompNoV2]
 	/*
 		Finance App
 		2.7 Get All SMS By CompNo 訊息功能-全部訊息詳情
-		EXEC [apiGet].[FinApp_GetAllSMSByCompNoV2] '1000010016', 10
 
+		--OP#43131,R7315, SunFinance (OP#43131, 尊華會APPS加入查數功能)
+		--20210315 R#7379 & R#7335, [API+SP] SMS V2 (By AgentCodein) , Filter SMS by AgentCodein
+
+		EXEC [apiGet].[FinApp_GetAllSMSByCompNoV2] '1000010016', 10
 		EXEC [apiGet].[FinApp_GetAllSMSByCompNoV2] '10000000015857', 10,1000
 	*/
 )

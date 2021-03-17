@@ -8,6 +8,9 @@ CREATE PROCEDURE [apiGet].[FinApp_GetLatestAndUnreadSMSV2]
 		Finance Apps 
 		2.8 Get Latest And Unread SMS 訊息功能-全部訊息詳情 (最新十條和未讀加上下五條)
 
+		--OP#43131,R7315, SunFinance (OP#43131, 尊華會APPS加入查數功能)
+		--@20210315 R#7379 & R#7335, [API+SP] SMS V2 (By AgentCodein) , Filter SMS by AgentCodein
+
 		exec apiGet.FinApp_GetLatestAndUnreadSMSV2 '10000000015857', 0
 
 	*/
@@ -91,7 +94,7 @@ BEGIN
 	(
 		Select RowID, wType, wCompNo, wSendType, 'ROLLSMARY' AS wDB from RollsMary.dbo.eSMS WITH (nolock)
 		WHERE --wLineGrp = '' AND 
-		wType <> 'SMS_ONETIME_PW'
+		wType <> 'SMS_ONETIME_PW' 
 		UNION ALL
 		Select RowID, wType, wCompNo, wSendType, 'ROLLSMARY' AS wDB from RollsMary.arch.vwSMS WITH (nolock)
 		WHERE @sUseArchSMS = 'Y' --AND wLineGrp = ''

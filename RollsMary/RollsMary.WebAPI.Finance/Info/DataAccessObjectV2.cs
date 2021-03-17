@@ -778,6 +778,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     PhoneNo = pTel
                                 };
                                 AgentLogoutChatRp _chatRp = RollsMary.Share.Utils.CallApi<AgentLogoutChatRp>(_SFBOEndPoint, "/api/mary/agent/chat/logout", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                                Logging("FinanceAppsValidateJWTToken (AgentLogoutChat)", DateTime.UtcNow, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_chatRp), _chatRp.code == 0 ? 200 : 400, 0, "", _chatRp.code, _chatRp.message);
                                 //should not affect errCode return even if have error when calling logout rocketchat
                             }
                         } else {
@@ -1211,7 +1212,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             //Call API Get Permission
                             string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                             GetAgentsPermission _agentsPermission = RollsMary.Share.Utils.CallApi_JsonStr<GetAgentsPermission>(_SFBOEndPoint, "/api/mary/agent/permission", _rt, 5000, Share.Utils.CallApiMethod.GET);
-                            Logging("GetLoginTelAgentList (CheckAgentPermissionRp)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_agentsPermission), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                            Logging("GetLoginTelAgentList (GetAgentsPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_agentsPermission), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                             if (_agentsPermission != null && !string.IsNullOrEmpty(_agentsPermission.message)) {
                                 _errCode = _agentsPermission.code;
@@ -1432,10 +1433,10 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            string[] _FinanceApps_SysFunction_Lst = { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "TEL_FORGOT_PASSWORD", "OTP_LOGIN", "SET_AGENT_PRIVATE_PERM", "SET_TRANSFER_CENTRE", "SET_PRIVATE_PASSWORD", "RESET_PRIVATE_PASSWORD", "RESET_AGENT_LOGIN_PW", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "IVR_PIN_VERIFY", "IVR_PIN_RESET", "FIRST_LOGIN_RESET_PW", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN" };
+            string[] _FinanceApps_SysFunction_Lst = { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "TEL_FORGOT_PASSWORD", "OTP_LOGIN",  "SET_TRANSFER_CENTRE", "SET_PRIVATE_PASSWORD", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "RESET_AGENT_LOGIN_PW", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "IVR_PIN_VERIFY", "IVR_PIN_RESET", "FIRST_LOGIN_RESET_PW", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN" };
 
             if (pRt == null || string.IsNullOrEmpty(pRt.pLicenseKey) || string.IsNullOrEmpty(pRt.pSysSource) || string.IsNullOrEmpty(pRt.pSysFunction) ||
-                (pRt.pSysSource == "SFAPPS" && (new string[] { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "TEL_FORGOT_PASSWORD", "SET_TRANSFER_CENTRE", "SET_PRIVATE_PASSWORD", "RESET_AGENT_LOGIN_PW", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "FIRST_LOGIN_RESET_PW" }.Contains(pRt.pSysFunction) && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)))) ||
+                (pRt.pSysSource == "SFAPPS" && (new string[] { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "TEL_FORGOT_PASSWORD", "SET_TRANSFER_CENTRE", "SET_AGENT_PRIVATE_PERM", "SET_PRIVATE_PASSWORD", "RESET_AGENT_LOGIN_PW", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "FIRST_LOGIN_RESET_PW" }.Contains(pRt.pSysFunction) && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)))) ||
                 (pRt.pSysSource == "SFAPPS" && (new string[] { "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "OTP_LOGIN", "RESET_AGENT_LOGIN_PW" }.Contains(pRt.pSysFunction) && (string.IsNullOrEmpty(pRt.pAppsId))))
             ) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
@@ -1740,7 +1741,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 if (_errCode == (int)FinanceErrorCode.NoError && pRt.pSysSource == "SFAPPS" && new string[] {
                                     "SET_AUTH_ACCESS", "SET_TRANSFER_CENTRE",
                                     "SET_AGENT_AUTH", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD",
-                                    "SET_PRIVATE_PASSWORD", "UPDATE_AGENT_AUTH",  "SET_PRIVATE_PASSWORD" , "RESET_PRIVATE_PASSWORD", "IVR_PIN_RESET"
+                                    "SET_AGENT_PRIVATE_PERM", "UPDATE_AGENT_AUTH",  "SET_PRIVATE_PASSWORD" , "RESET_PRIVATE_PASSWORD", "IVR_PIN_RESET"
                             }.Contains(pRt.pSysFunction)) {
                     Finance_GetAgentIVRResult _ivr = _dc.Finance_GetAgentIVR(string.IsNullOrEmpty(pRt.pAgentCodeIn_Auth) ? pRt.pAgentCodeIn : pRt.pAgentCodeIn_Auth).FirstOrDefault();
                     if (_ivr != null) {
@@ -1864,7 +1865,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 }
             }
 
-            string[] _FinacneAPPS_SysFunction_Lst = { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "TEL_FORGOT_PASSWORD", "OTP_LOGIN", "SET_TRANSFER_CENTRE", "RESET_AGENT_LOGIN_PW", "SET_PRIVATE_PASSWORD", "RESET_PRIVATE_PASSWORD", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "IVR_PIN_VERIFY", "IVR_PIN_RESET", "FIRST_LOGIN_RESET_PW", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN" };
+            string[] _FinacneAPPS_SysFunction_Lst = { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "TEL_FORGOT_PASSWORD", "OTP_LOGIN", "SET_TRANSFER_CENTRE", "RESET_AGENT_LOGIN_PW", "SET_PRIVATE_PASSWORD", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "IVR_PIN_VERIFY", "IVR_PIN_RESET", "FIRST_LOGIN_RESET_PW", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN" };
             string[] _PBXApiFunctionLst = { "APPS_FORGOT_PASSWORD" };
             if (string.IsNullOrEmpty(pRt.pLicenseKey)
                 || string.IsNullOrEmpty(pRt.pSysSource)
@@ -1878,6 +1879,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "SET_TRANSFER_CENTRE" && (string.IsNullOrEmpty(pRt.pAppsId))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "TEL_FORGOT_PASSWORD" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "RESET_PRIVATE_PASSWORD" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pNewAppsPrivatePassword))) ||
+                (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "SET_AGENT_PRIVATE_PERM" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "SET_PIT_REQUEST" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pAgentCodeIn))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "SET_PIT_REQUEST_NON_CHECKIN" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pAgentCodeIn))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "SET_PRIVATE_PASSWORD" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pNewAppsPrivatePassword))) ||
@@ -2881,6 +2883,35 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                                 #endregion
                                                 break;
+                                            case "SET_AGENT_PRIVATE_PERM":
+                                                #region SET_AGENT_PRIVATE_PERM
+                                                if (_requestQueryData != null) {
+                                                    // Call Update Agent Private Permission
+                                                    string _SFBOEndPointURL = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+                                                    List<string> _appPrivatePermsLst = new List<string>();
+                                                    if (_requestQueryData.pSFAppsSetAgentPrivatePermData != null && _requestQueryData.pSFAppsSetAgentPrivatePermData.Any() && _requestQueryData.pSFAppsSetAgentPrivatePermData.Count > 0) {
+                                                        foreach (var item in _requestQueryData.pSFAppsSetAgentPrivatePermData) {
+                                                            _appPrivatePermsLst.Add(item.permissions);
+                                                        }
+                                                    }
+
+                                                    SetAgentPrivatePermissionRt _priPermRt = new SetAgentPrivatePermissionRt() {
+                                                        countryDialingCd = pRt.pDialCode,
+                                                        phoneNo = pRt.pTel,
+                                                        permissions = _appPrivatePermsLst
+                                                    };
+
+
+                                                    SetAgentPermission _setAgentPrivatePermRtn = RollsMary.Share.Utils.CallApi<SetAgentPermission>(_SFBOEndPointURL, "/api/mary/agent/permission/private", _priPermRt, 5000, RollsMary.Share.Utils.CallApiMethod.POST);
+                                                    if (_setAgentPrivatePermRtn != null && !string.IsNullOrEmpty(_setAgentPrivatePermRtn.message)) {
+                                                        _errCode = _setAgentPrivatePermRtn.code;
+                                                        _errMsg = _setAgentPrivatePermRtn.message;
+                                                    }
+                                                }
+                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                #endregion
+                                                break;
                                             case "SET_PRIVATE_PASSWORD":
                                                 #region SET_PRIVATE_PASSWORD
 
@@ -2897,6 +2928,31 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                             _dc.FinApp_SetUserPrivateLoginPassword(pRt.pDialCode, pRt.pTel, _appsPrivatePwd, ref _errCode, ref _errMsg);
 
                                                             if (_errCode == (int)FinanceErrorCode.NoError) {
+
+                                                                // Call Update Agent Private Permission
+                                                                string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+                                                                List<string> _appPermissionsLst = new List<string>();
+                                                                if (_requestQueryData.pSFAppsSetAgentPrivatePermData != null && _requestQueryData.pSFAppsSetAgentPrivatePermData.Any() && _requestQueryData.pSFAppsSetAgentPrivatePermData.Count > 0) {
+                                                                    foreach (var item in _requestQueryData.pSFAppsSetAgentPrivatePermData) {
+                                                                        _appPermissionsLst.Add(item.permissions);
+                                                                    }
+                                                                }
+
+                                                                SetAgentPrivatePermissionRt _rt = new SetAgentPrivatePermissionRt() {
+                                                                    countryDialingCd = pRt.pDialCode,
+                                                                    phoneNo = pRt.pTel,
+                                                                    permissions = _appPermissionsLst
+                                                                };
+
+
+                                                                SetAgentPermission _rtn = RollsMary.Share.Utils.CallApi<SetAgentPermission>(_SFBOEndPoint, "/api/mary/agent/permission/private", _rt, 5000, RollsMary.Share.Utils.CallApiMethod.POST);
+                                                                if (_rtn != null && !string.IsNullOrEmpty(_rtn.message)) {
+                                                                    _errCode = _rtn.code;
+                                                                    _errMsg = _rtn.message;
+                                                                }
+
+
                                                                 SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                                             }
                                                         } else {
@@ -4025,6 +4081,71 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
 
             Logging("GetCompanyList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 1.17 設置戶口配置權限 [APPS管理選單]
+        /// <summary>
+        /// 1.17 Set Agent Config Permission 設置戶口配置權限 [APPS管理選單]
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public SetAgentConfigPermissionRp SetAgentConfigPermission(SetAgentConfigPermissionRt pRt) {
+            SetAgentConfigPermissionRp _rp = new SetAgentConfigPermissionRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetAgentInfoByAgentCodeInResult> _agentLst = _dc.Finance_GetAgentInfoByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                        if (_agentLst != null && _agentLst.Any()) {
+                            string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+                            List<string> _appPermissionsLst = new List<string>();
+
+                            if (pRt != null && pRt.PermissionLst != null && pRt.PermissionLst.Any()) {
+                                foreach (var item in pRt.PermissionLst) {
+                                    _appPermissionsLst.Add(item.permissions);
+                                }
+                            }
+
+                            SetAgentConfigPermissionModel _rt = new SetAgentConfigPermissionModel() {
+                                agentExternalId = _agentLst.FirstOrDefault()?.wAgentCodeIn,
+                                agentLogin = _agentLst.FirstOrDefault()?.wAgentCode_Old,
+                                countryDialingCd = pRt.pDialCode,
+                                phoneNo = pRt.pTel,
+                                permissions = _appPermissionsLst
+                            };
+
+                            GetAgentPermission _apiRtn = RollsMary.Share.Utils.CallApi<GetAgentPermission>(_SFBOEndPoint, "/api/mary/agent/permission/config", _rt, 5000, RollsMary.Share.Utils.CallApiMethod.POST);
+                            Logging("SetAgentConfigPermission (GetAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_apiRtn), _apiRtn.code == 0 ? 200 : 400, 0, "", _apiRtn.code, _apiRtn.message);
+
+                            if (_apiRtn != null && !string.IsNullOrEmpty(_apiRtn.message)) {
+                                _errCode = _apiRtn.code;
+                                _errMsg = _apiRtn.message;
+                            }
+
+                        } else {
+                            _errCode = (int)FinanceErrorCode.ERR_AGENT_NOT_FOUND;
+                            _errMsg = FinanceErrorCode.ERR_AGENT_NOT_FOUND.ToString();
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("SetAgentConfigPermission", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -5367,7 +5488,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         char _pStartDateMin = (pRt.pStartDate == DateTime.MinValue || pRt.pStartDate == null) ? _pStartDateMin = 'Y' : 'N';
                         char _pEndDateMax = (pRt.pEndDate == DateTime.MaxValue || pRt.pEndDate == null) ? _pEndDateMax = 'Y' : 'N';
 
-                        pRt.pTop = (pRt.pTop == null || pRt.pTop <= 0) ? pRt.pTop = 50 : pRt.pTop;
+                        pRt.pTop = (pRt.pTop <= 0) ? pRt.pTop = 50 : pRt.pTop;
 
 
                         //Get dialCode, tel related agentCodeIn and check SF BO SMS permission
@@ -5995,9 +6116,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                         if (_lst != null && _lst.Any()) {
                             List<AgentFriendLstModel> _dataList = new List<AgentFriendLstModel>();
-
                             _lst.ForEach(s => _dataList.Add(s.CastWithPropertyNames<AgentFriendLstModel>()));
-
                             _rp.Lst = _dataList;
                         }
                     }
@@ -6210,6 +6329,70 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
 
             Logging("SetCancelTransferCentreAccHistory", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 4.1 私密帳戶-獲取私密帳戶配置權限[APPS管理選單]
+        /// <summary>
+        /// 4.1 Get Private Account Config Permission 私密帳戶-獲取私密帳戶配置權限[APPS管理選單]
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetPrivateAccConfigPermissionRp GetPrivateAccConfigPermission(GetPrivateAccConfigPermissionRt pRt) {
+            GetPrivateAccConfigPermissionRp _rp = new GetPrivateAccConfigPermissionRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)) {
+                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetAgentInfoByAgentCodeInResult> _agentInfo = _dc.Finance_GetAgentInfoByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                        if (_agentInfo != null && _agentInfo.Any()) {
+                            string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+                            GetPrivateAccConfigPermissionModel _rt = new GetPrivateAccConfigPermissionModel() {
+                                agentExternalId = _agentInfo.FirstOrDefault()?.wAgentCodeIn ?? string.Empty,
+                                agentLogin = _agentInfo.FirstOrDefault()?.wAgentCode_Old ?? string.Empty,
+                                agentName = _agentInfo.FirstOrDefault()?.wCName ?? string.Empty,
+                                agentTypeCd = _agentInfo.FirstOrDefault()?.wType ?? string.Empty,
+                                agentAuthIdentity = _agentInfo.FirstOrDefault()?.wAuthIdentity ?? string.Empty,
+                                countryDialingCd = pRt.pDialCode,
+                                phoneNo = pRt.pTel
+                            };
+
+                            GetPrivateAccConfigPermission _appPermissions = RollsMary.Share.Utils.CallApi_JsonStr<GetPrivateAccConfigPermission>(_SFBOEndPoint, "/api/mary/agent/permission/private", _rt, 5000, 0);
+                            Logging("GetPrivateAccConfigPermission (GetPrivateAccConfigPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_appPermissions), _appPermissions.code == 0 ? 200 : 400, 0, "", _appPermissions.code, _appPermissions.message);
+                          
+                            if (_appPermissions != null && !string.IsNullOrEmpty(_appPermissions.message)) {
+                                _errCode = _appPermissions.code;
+                                _errMsg = _appPermissions.message;
+                            } else if (_appPermissions != null && _appPermissions.permissions != null && _appPermissions.permissions.Any()) {
+                                _rp.permissionsLst = _appPermissions.permissions;
+                            } else {
+                                _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
+                                _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
+                            }
+
+                        } else {
+                            _errCode = (int)FinanceErrorCode.ERR_AGENT_NOT_FOUND;
+                            _errMsg = FinanceErrorCode.ERR_AGENT_NOT_FOUND.ToString();
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetPrivateAccConfigPermission", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -11506,7 +11689,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        if (pRt.pTop == null || pRt.pTop <= 0) {
+                        if (pRt.pTop <= 0) {
                             pRt.pTop = 50;
                         }
 

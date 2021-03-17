@@ -181,6 +181,20 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         }
         #endregion
 
+        #region 1.17 設置戶口配置權限 [APPS管理選單]
+        //1.17 Set Agent Config Permission 設置戶口配置權限 [APPS管理選單]
+        [ActionName("setAgentConfigPermission")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult SetAgentConfigPermission([FromBody] SetAgentConfigPermissionRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.SetAgentConfigPermission(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
         #region 1.18 獲取戶口帳戶資料 (按搜索戶口)
         //1.18 Get Agent Info By AgentCodeIn 獲取戶口帳戶資料 (按搜索戶口)
         [ActionName("getAgentInfoByAgentCodeIn")]
@@ -674,7 +688,21 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         }
         #endregion
 
- 
+        #region 4.1 私密帳戶-獲取私密帳戶配置權限[APPS管理選單]
+        //4.1 Get Private Account Config Permission 私密帳戶-獲取私密帳戶配置權限[APPS管理選單]
+        [ActionName("getPrivateAccConfigPermission")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetPrivateAccConfigPermission([FromBody] GetPrivateAccConfigPermissionRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetPrivateAccConfigPermission(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+
         #region 6.1 報表-借貸現況表
         //6.1 Get Marker Report  報表-借貸現況表
         [ActionName("getReportMarker")]

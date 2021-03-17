@@ -6537,6 +6537,46 @@
 					"response": []
 				},
 				{
+					"name": "1.8.12 Set Request Id for SET_AGENT_PRIVATE_PERM",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"SET_AGENT_PRIVATE_PERM\",\n    \"appsId\": \"3d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\": \"853\",\n    \"tel\": \"123456789\",\n    \"agentCodeIn\": \"1000031235\",\n    \"sfAppsSetAgentPrivatePermData\": [\n        {\n            \"permissions\": \"AccountHistory\"\n        },\n        {\n            \"permissions\": \"AccountStory\"\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{api_domain}}/api/FinanceV2/SetRequestId",
+							"protocol": "http",
+							"host": [
+								"{{api_domain}}"
+							],
+							"path": [
+								"api",
+								"FinanceV2",
+								"SetRequestId"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "1.8.13 Set Request Id for RESET_PRIVATE_PASSWORD",
 					"request": {
 						"method": "POST",
@@ -6594,7 +6634,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"SET_PRIVATE_PASSWORD\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"852\",\n    \"tel\": \"98761234\"\n}",
+							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"SET_PRIVATE_PASSWORD\",\n    \"appsId\": \"3d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\": \"853\",\n    \"tel\": \"123456789\",\n    \"agentCodeIn\": \"1000031235\",\n    \"sfAppsSetAgentPrivatePermData\": [\n        {\n            \"permissions\": \"AccountHistory\"\n        },\n        {\n            \"permissions\": \"AccountStory\"\n        }\n    ]\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -6922,7 +6962,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://{{api_domain}}/api/FinanceV2/SetSkipVerifyAllPass",
+							"raw": "http://{{api_domain}}/api/FinanceV2/SetVerifyAllPass",
 							"protocol": "http",
 							"host": [
 								"{{api_domain}}"
@@ -6930,7 +6970,47 @@
 							"path": [
 								"api",
 								"FinanceV2",
-								"SetSkipVerifyAllPass"
+								"SetVerifyAllPass"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "1.9.12 Set Verify All Pass for SET_AGENT_PRIVATE_PERM",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"SET_AGENT_PRIVATE_PERM\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"853\",\n    \"tel\": \"123456789\",\n    \"agentCodeIn\": \"1000031235\",\n    \"requestId\": \"99000000010547\",\n    \"oneTimePassword\": \"123456\",\n    \"ivrPassword\": \"123456\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{api_domain}}/api/FinanceV2/SetVerifyAllPass",
+							"protocol": "http",
+							"host": [
+								"{{api_domain}}"
+							],
+							"path": [
+								"api",
+								"FinanceV2",
+								"SetVerifyAllPass"
 							]
 						}
 					},
@@ -6994,7 +7074,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"SET_PRIVATE_PASSWORD\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"852\",\n    \"tel\": \"98761234\",\n    \"requestId\": \"99000000010175\",\n    \"oneTimePassword\": \"0000000\",\n    \"ivrPassword\": \"\",\n    \"newAppsPrivatePassword\": \"123456\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"IOS\"\n}",
+							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"SET_PRIVATE_PASSWORD\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"853\",\n    \"tel\": \"123456789\",\n    \"requestId\": \"99000000010175\",\n    \"oneTimePassword\": \"0000000\",\n    \"ivrPassword\": \"11111\",\n    \"newAppsPrivatePassword\": \"123456\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"IOS\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -7034,7 +7114,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"SET_PIT_REQUEST_NON_CHECKIN\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"853\",\n    \"tel\": \"123456789\",\n    \"agentCodeIn\": \"1000031235\",\n    \"requestId\": \"99000000011262\",\n    \"oneTimePassword\": \"123456\",\n    \"ivrPassword\": \"123456\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\"\n}",
+							"raw": "{\n\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\":\"SFAPPS\",\n    \"sysFunction\":\"SET_PIT_REQUEST_NON_CHECKIN\",\n    \"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"123456789\",\n    \"agentCodeIn\" : \"1000031235\",\n    \"requestId\":\"99000000010458\",\n    \"oneTimePassword\" :\"123456\",\n    \"ivrPassword\" :\"123456\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -7488,7 +7568,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"SET_PIT_REQUEST\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"853\",\n    \"tel\": \"123456789\",\n    \"agentCodeIn\": \"1000031235\",\n    \"requestId\": \"99000000010366\",\n    \"oneTimePassword\": \"2342342343\",\n    \"ivrPassword\": \"2342343234\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\"\n}",
+							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"SET_PIT_REQUEST\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"853\",\n    \"tel\": \"123456789\",\n    \"agentCodeIn\": \"1000031235\",\n    \"requestId\": \"99000000010041\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -7528,7 +7608,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"SET_PIT_REQUEST_NON_CHECKIN\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"853\",\n    \"tel\": \"123456789\",\n    \"agentCodeIn\": \"1000031235\",\n    \"requestId\": \"99000000011262\",\n    \"oneTimePassword\": \"123456\",\n    \"ivrPassword\": \"123456\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\"\n}",
+							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"SET_PIT_REQUEST_NON_CHECKIN\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"853\",\n    \"tel\": \"123456789\",\n    \"agentCodeIn\": \"1000031235\",\n    \"requestId\": \"99000000010458\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -7536,7 +7616,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://{{api_domain}}/api/FinanceV2/SetVerifyAllPass",
+							"raw": "http://{{api_domain}}/api/FinanceV2/SetSkipVerifyAllPass",
 							"protocol": "http",
 							"host": [
 								"{{api_domain}}"
@@ -7544,7 +7624,7 @@
 							"path": [
 								"api",
 								"FinanceV2",
-								"SetVerifyAllPass"
+								"SetSkipVerifyAllPass"
 							]
 						}
 					},
@@ -7585,6 +7665,46 @@
 								"api",
 								"FinanceV2",
 								"GetCompanyList"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "1.17 Set Agent Config Permission",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"10000000010144\",\n    \"dialCode\": \"852\",\n    \"tel\": \"12345678\",\n    \"agentPermission\": [\n        {\n            \"permissions\": \"AccountStory\"\n        },\n        {\n            \"permissions\": \"AccountSummary\"\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{api_domain}}/api/FinanceV2/SetAgentConfigPermission",
+							"protocol": "http",
+							"host": [
+								"{{api_domain}}"
+							],
+							"path": [
+								"api",
+								"FinanceV2",
+								"SetAgentConfigPermission"
 							]
 						}
 					},
@@ -9021,7 +9141,7 @@
 					"response": []
 				},
 				{
-					"name": "4.1 Get Agent QR Code",
+					"name": "4.1 Get Private Account Config Permission",
 					"request": {
 						"method": "POST",
 						"header": [
@@ -9038,7 +9158,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"agentCodeIn\": \"1000010180\"\r\n}",
+							"raw": "{\r\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\r\n    \"bDialCode\": \"852\",\r\n    \"bTel\": \"12345678\",\r\n    \"agentCodeIn\": \"1000010856\",\r\n    \"dialCode\": \"86\",\r\n    \"tel\": \"88888888\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -9046,7 +9166,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://{{api_domain}}/api/FinanceV2/GetAgentQRCode",
+							"raw": "http://{{api_domain}}/api/FinanceV2/GetPrivateAccConfigPermission",
 							"protocol": "http",
 							"host": [
 								"{{api_domain}}"
@@ -9054,7 +9174,7 @@
 							"path": [
 								"api",
 								"FinanceV2",
-								"GetAgentQRCode"
+								"GetPrivateAccConfigPermission"
 							]
 						}
 					},
@@ -11463,6 +11583,9 @@
 				{
 					"name": "19.1 Get Agent Post",
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "POST",
 						"header": [
 							{
@@ -11478,7 +11601,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"bAppsId\": {{bAppsId}},\r\n    \"bDialCode\": {{bDialCode}},\r\n    \"bTel\": {{bTel}},\r\n    \"langCd\": \"zh-TW\"\r\n}",
+							"raw": "{\r\n    \"pageNo\": 1,\r\n    \"pageSize\": 10,\r\n    \"langCd\": \"en-US\",\r\n    \"bAppsId\": \"cc2d49852ba7ecdb72c982622444d6d5|android\",\r\n    \"bDialCode\": \"852\",\r\n    \"bTel\": \"66662000\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -11486,10 +11609,10 @@
 							}
 						},
 						"url": {
-							"raw": "http://{{bAppsId}}/api/FinanceV2/getPost",
+							"raw": "http://{{api_domain}}/api/FinanceV2/getPost",
 							"protocol": "http",
 							"host": [
-								"{{bAppsId}}"
+								"{{api_domain}}"
 							],
 							"path": [
 								"api",
@@ -11503,6 +11626,9 @@
 				{
 					"name": "19.2 Get Agent Popup Post",
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "POST",
 						"header": [
 							{
@@ -11543,6 +11669,9 @@
 				{
 					"name": "19.3 Get Agent Post Detail",
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "POST",
 						"header": [
 							{
@@ -11558,7 +11687,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"bAppsId\": {{bAppsId}},\r\n    \"bDialCode\": {{bDialCode}},\r\n    \"bTel\": {{bTel}},\r\n    \"postId\": 8,\r\n    \"langCd\": \"zh-TW\"\r\n}",
+							"raw": "{\r\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\r\n    \"bDialCode\": \"852\",\r\n    \"bTel\": \"12345678\",\r\n    \"postId\": 8,\r\n    \"langCd\": \"zh-TW\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -11583,6 +11712,9 @@
 				{
 					"name": "19.4 Share Agent Post",
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "POST",
 						"header": [
 							{
@@ -11863,6 +11995,9 @@
 				{
 					"name": "20.5 [Sunpeople] Agent Follow Get Chat User Info",
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "POST",
 						"header": [
 							{
@@ -11943,6 +12078,9 @@
 				{
 					"name": "20.7 [Sunpeople] Agent Follow Get User Agent List",
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "POST",
 						"header": [
 							{
@@ -11983,6 +12121,9 @@
 				{
 					"name": "20.8 [Sunpeople] Agent Follow Get Team Chat User List",
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "POST",
 						"header": [
 							{
@@ -12023,6 +12164,9 @@
 				{
 					"name": "21.1 Get System Maintenance",
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "POST",
 						"header": [
 							{
