@@ -85949,6 +85949,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to SunChat Team.
+        /// </summary>
+        public static string typeSUNPPL_SUNCHATTEAM_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_SUNCHATTEAM_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 水錢記錄.
         /// </summary>
         public static string typeSUNPPL_TIPS_Core {
@@ -88800,6 +88809,15 @@ namespace RollsMary.Share.Resources {
         public static string wBFExpRtnAmount {
             get {
                 return ResourceManager.GetString("wBFExpRtnAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已綁定.
+        /// </summary>
+        public static string wBinded {
+            get {
+                return ResourceManager.GetString("wBinded", resourceCulture);
             }
         }
         

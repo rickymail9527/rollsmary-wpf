@@ -2410,7 +2410,7 @@ namespace RollsMary.Data.Infos.Base {
                     List<DataContext.SUNERP.BaseContext.GetAgentMobileStatusResult> _rp = _dc.GetAgentMobileStatus(pAgentCodeIn).ToList();
                     if (_rp.Any()) {
                         _rp.ForEach(s => _json.data.Add(s.CastWithPropertyNames<CheckAgentIVRResultDtlModel>()));
-                        if (_rp.Where(w => w.status == "A").Any()) {
+                        if (_rp.Count > 0) {
                             _json.has_mapped = "Y";
                         } else {
                             _json.has_mapped = "N";

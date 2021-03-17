@@ -51,7 +51,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
             IVRTelData.Select(a => {
                 a.wCName = agentNameTypes.Where(agt => agt.Item1 == a.agent_code_in).FirstOrDefault()?.Item2;
-                a.wType = agentNameTypes.Where(agt => agt.Item1 == a.agent_code_in).FirstOrDefault()?.Item3;
+                //a.wType = agentNameTypes.Where(agt => agt.Item1 == a.agent_code_in).FirstOrDefault()?.Item3;
                 return a;
             }).ToList();
         }
