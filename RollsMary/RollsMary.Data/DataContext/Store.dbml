@@ -1852,6 +1852,7 @@
     <Parameter Name="pIOUType" Type="System.String" DbType="VarChar(10)" />
     <Parameter Name="pIOURefNo" Type="System.String" DbType="VarChar(15)" />
     <Parameter Name="pDept" Type="System.String" DbType="VarChar(15)" />
+	<Parameter Name="pEstUnHoldDate" Type="System.DateTime" DbType="DateTime2" />
     <Parameter Name="pSort" Type="System.String" DbType="VarChar(200)" />
     <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
     <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
@@ -1945,6 +1946,7 @@
       <Column Name="wCounter" Type="System.String" DbType="VarChar(2) NOT NULL" CanBeNull="false" />
       <Column Name="wDeptCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="wDeptCName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+	  <Column Name="wEstUnHoldDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
@@ -2019,6 +2021,7 @@
       <Column Name="wIDNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="ProgramName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
       <Column Name="ProgramRefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+	  <Column Name="wEstUnHoldDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetIOUAllowFreeze_ByAgent" Method="GetIOUAllowFreeze_ByAgent">

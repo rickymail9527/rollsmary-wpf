@@ -85,8 +85,10 @@ namespace RollsMary.Store.ViewModel {
                 } else {
                     CapitalActionType = CapitalAction.EDIT;
                     IsInsertMode = false;
+                    IsEditMode = true;
                 }
                 VisCapitalF = Visibility.Collapsed;
+                VisCapitalHBooking = Visibility.Collapsed;
                 if (((ModelBase)ParamIn).bFunctionCd.ToString() == ViewModelCode.CAPITALTRAN_M_DTL) {
                     // TitleName = Lang.txtCapitalTranM;
                     this.SetDtlTitleName(Lang.txtCapitalTranM);
@@ -103,7 +105,20 @@ namespace RollsMary.Store.ViewModel {
                     this.capitalType = 'H';
                     VisCapitalH = Visibility.Visible;
                     VisCapitalM = Visibility.Collapsed;
-                } else if (((ModelBase)ParamIn).bFunctionCd.ToString() == ViewModelCode.CAPITALTRAN_M_DTL_WD) {
+                   
+                }
+                else if (((ModelBase)ParamIn).bFunctionCd.ToString() == ViewModelCode.CAPITALTRAN_H_LST_BOOKING)
+                {
+                    // TitleName = Lang.txtCapitalTranH;
+                    this.SetDtlTitleName(Lang.txtCapitalTranH);
+                    base.FunctionCd = ViewModelCode.CAPITALTRAN_H_DTL;
+                    ModuleTitle = Lang.txtCapitalTranH;
+                    this.capitalType = 'H';
+                    VisCapitalH = Visibility.Visible;
+                    VisCapitalM = Visibility.Collapsed;
+                    VisCapitalHBooking = Visibility.Visible;
+                }
+                else if (((ModelBase)ParamIn).bFunctionCd.ToString() == ViewModelCode.CAPITALTRAN_M_DTL_WD) {
                     //TitleName = Lang.txtCapitalTranM;
                     this.SetDtlTitleName(Lang.txtCapitalTranM);
                     base.FunctionCd = ViewModelCode.CAPITALTRAN_M_DTL;
@@ -354,11 +369,26 @@ namespace RollsMary.Store.ViewModel {
             set { Set(() => VisCapitalH, ref __VisCapitalH, value); }
         }
 
+        private Visibility __VisCapitalHBooking;
+        public Visibility VisCapitalHBooking
+        {
+            get { return __VisCapitalHBooking; }
+            set { Set(() => VisCapitalHBooking, ref __VisCapitalHBooking, value); }
+        }
+
         private Visibility __VisCapitalF;
 
         public Visibility VisCapitalF {
             get { return __VisCapitalF; }
             set { Set(() => VisCapitalF, ref __VisCapitalF, value); }
+        }
+
+
+        private bool __IsEditMode;
+        public bool IsEditMode
+        {
+            get { return __IsEditMode; }
+            set { Set(() => IsEditMode, ref __IsEditMode, value); }
         }
 
         private bool __IsInsertMode;
@@ -661,7 +691,8 @@ namespace RollsMary.Store.ViewModel {
                                 wTelbSessionID = CapitalTranResult.wTelbSessionID,
                                 wTelebetRid = CapitalTranResult.wTelebetRid,
                                 wTelebetSessionID = CapitalTranResult.wTelebetSessionID,
-                                wCustExternalRollDtlRowID = __custExternalRollDtlRowID
+                                wCustExternalRollDtlRowID = __custExternalRollDtlRowID,
+                                wEstUnHoldDate = CapitalTranResult.wEstUnHoldDate
                             }
                         });
                         _tmpDtlCount++;

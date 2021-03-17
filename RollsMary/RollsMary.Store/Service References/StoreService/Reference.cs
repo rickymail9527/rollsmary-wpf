@@ -156,6 +156,9 @@ namespace RollsMary.Store.StoreService {
         private string pDeptField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pEstUnHoldDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> pFmDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -265,6 +268,19 @@ namespace RollsMary.Store.StoreService {
                 if ((object.ReferenceEquals(this.pDeptField, value) != true)) {
                     this.pDeptField = value;
                     this.RaisePropertyChanged("pDept");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pEstUnHoldDate {
+            get {
+                return this.pEstUnHoldDateField;
+            }
+            set {
+                if ((this.pEstUnHoldDateField.Equals(value) != true)) {
+                    this.pEstUnHoldDateField = value;
+                    this.RaisePropertyChanged("pEstUnHoldDate");
                 }
             }
         }
@@ -14116,7 +14132,10 @@ namespace RollsMary.Store.StoreService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDeptCodeField;
-        
+
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wEstUnHoldDateField;
+
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wFBPlayRefNoField;
         
@@ -14766,7 +14785,24 @@ namespace RollsMary.Store.StoreService {
                 }
             }
         }
-        
+
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wEstUnHoldDate
+        {
+            get
+            {
+                return this.wEstUnHoldDateField;
+            }
+            set
+            {
+                if ((this.wEstUnHoldDateField.Equals(value) != true))
+                {
+                    this.wEstUnHoldDateField = value;
+                    this.RaisePropertyChanged("wEstUnHoldDate");
+                }
+            }
+        }
+
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string wFBPlayRefNo {
             get {
@@ -16681,7 +16717,10 @@ namespace RollsMary.Store.StoreService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDepositorField;
-        
+
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wEstUnHoldDateField;
+
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wFBPlayRefNoField;
         
@@ -17112,7 +17151,24 @@ namespace RollsMary.Store.StoreService {
                 }
             }
         }
-        
+
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wEstUnHoldDate
+        {
+            get
+            {
+                return this.wEstUnHoldDateField;
+            }
+            set
+            {
+                if ((this.wEstUnHoldDateField.Equals(value) != true))
+                {
+                    this.wEstUnHoldDateField = value;
+                    this.RaisePropertyChanged("wEstUnHoldDate");
+                }
+            }
+        }
+
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string wFBPlayRefNo {
             get {

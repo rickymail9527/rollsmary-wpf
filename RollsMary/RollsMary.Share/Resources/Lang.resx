@@ -35125,4 +35125,7 @@
   <data name="wBinded" xml:space="preserve">
     <value>已綁定</value>
   </data>
+  <data name="wEstUnHoldDate" xml:space="preserve">
+    <value>解凍日期</value>
+  </data>
 </root>

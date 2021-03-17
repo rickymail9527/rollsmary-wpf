@@ -92971,6 +92971,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 解凍日期.
+        /// </summary>
+        public static string wEstUnHoldDate {
+            get {
+                return ResourceManager.GetString("wEstUnHoldDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 活動代碼.
         /// </summary>
         public static string wEventCode {
