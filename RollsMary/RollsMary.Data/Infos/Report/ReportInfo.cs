@@ -1,17 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.ComponentModel;
-using System.Data;
-using System.Linq;
-using System.Xml.Linq;
-using AcsFabric.Data.Helper;
+﻿using AcsFabric.Data.Helper;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Data.Helpers;
 using RollsMary.Data.RequestModels.Report;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.ComponentModel;
+using System.Data;
+using System.Linq;
+using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos {
 
@@ -2713,7 +2713,7 @@ namespace RollsMary.Data.Infos {
                 List<GetRollingCenterLstResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _return = _db.GetRollingCenterLst(pAgentCodeIn, pLocation, pCompNo, pStartDate, pEndDate, pRefNo, pStatus,
-                                                      pShowOutStanding, pPageSize, pPageNum, pCurrCode, pRefTranNo, pSort).ToList();
+                                                      pShowOutStanding, pPageSize, pPageNum, pCurrCode, pRefTranNo, 0, "", pSort).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -3077,6 +3077,19 @@ namespace RollsMary.Data.Infos {
                 List<RollsMary.Data.DataContext.SUNERP.ReportContext.GetRptProgramCentreSettleResult> _return = null;
                 using (RollsMary.Data.DataContext.SUNERP.ReportContext.ReportDataContext _dc = new RollsMary.Data.DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
                     _return = _dc.GetRptProgramCentreSettle(pRefNo, pFDate, pTDate, pSettleFDate, pSettleTDate, pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        //GetRptChipTranONResult
+        public List<GetRptChipTranONResult> GetRptChipTranON(string pAgentCodeIn, string pDepositor, int pCompNo, string pCageCodeIn, DateTime? pFDateTime, DateTime? pTDateTime, string pType) {
+            try {
+                List<GetRptChipTranONResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptChipTranON(pAgentCodeIn, pDepositor, pCompNo, pCageCodeIn, pFDateTime, pTDateTime, pType).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

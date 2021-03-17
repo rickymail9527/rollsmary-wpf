@@ -878,9 +878,9 @@ namespace RollsMary.Data.DataContext.BaseContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentLabel")]
-		public ISingleResult<GetAgentLabelResult> GetAgentLabel([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLang)
+		public ISingleResult<GetAgentLabelResult> GetAgentLabel([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLang, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDept)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pType, pLang);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pType, pLang, pDept);
 			return ((ISingleResult<GetAgentLabelResult>)(result.ReturnValue));
 		}
 		

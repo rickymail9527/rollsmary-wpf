@@ -671,7 +671,7 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-        public async Task<GetAgentLabelRp> GetAgentLabelAsync(GetByAgentCodeIn_Base pRt) {
+        public async Task<GetAgentLabelRp> GetAgentLabelAsync(GetAgentLabelRt pRt) {
             GetAgentLabelRp _rtn = new GetAgentLabelRp();
             using (var _client = CreateClient()) {
                 try {
@@ -684,7 +684,7 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-        public GetAgentLabelRp GetAgentLabel(GetByAgentCodeIn_Base pRt) {
+        public GetAgentLabelRp GetAgentLabel(GetAgentLabelRt pRt) {
             GetAgentLabelRp _rtn = new GetAgentLabelRp();
             using (var _client = CreateClient()) {
                 try {

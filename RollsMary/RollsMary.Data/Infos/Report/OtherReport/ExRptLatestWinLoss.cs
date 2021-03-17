@@ -92,11 +92,12 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["I" + _rowNumStr].Value = _i.wPlayType;
                         _ws.Cells["J" + _rowNumStr].Value = _i.wRefNoBPlay;
                         _ws.Cells["K" + _rowNumStr].Value = _i.wRefNoATA;
-                        _ws.Cells["L" + _rowNumStr].Value = _i.wOperateTranNo;
-                        _ws.Cells["M" + _rowNumStr].Value = _i.wSecretPlay;
-                        _ws.Cells["N" + _rowNumStr].Value = result.Where(x => x.wCurrCode == _i.wCurrCode).Select(x => x.wCName).FirstOrDefault() ?? string.Empty;
-                        _ws.Cells["O" + _rowNumStr].Value = _i.wWinLoss / 10000;
-                        _ws.Cells["P" + _rowNumStr].Value = _i.wCustRemark;
+                        _ws.Cells["L" + _rowNumStr].Value = _i.wIsOneToOneProgram == 'N' ? ' ' : _i.wIsOneToOneProgram;
+                        _ws.Cells["M" + _rowNumStr].Value = _i.wOperateTranNo;
+                        _ws.Cells["N" + _rowNumStr].Value = _i.wSecretPlay;
+                        _ws.Cells["O" + _rowNumStr].Value = result.Where(x => x.wCurrCode == _i.wCurrCode).Select(x => x.wCName).FirstOrDefault() ?? string.Empty;
+                        _ws.Cells["P" + _rowNumStr].Value = _i.wWinLoss / 10000;
+                        _ws.Cells["Q" + _rowNumStr].Value = _i.wCustRemark;
 
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();

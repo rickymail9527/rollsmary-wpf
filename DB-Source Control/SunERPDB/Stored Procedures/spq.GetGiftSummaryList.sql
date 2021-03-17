@@ -70,19 +70,19 @@ BEGIN
     )
     SELECT
         -- Agent 
-        AgentCodeIn = ISNULL(a.AgentCodeIn, ''),
-        AgentSex = ISNULL(a.Sex, ''), 
-        AgentCName = ISNULL(a.CName, ''), 
-        AgentEName = ISNULL(a.EName, ''), 
-        AgentCodeDisplay = ISNULL(a.AgentCodeDisplay, ''), 
-        AgentAcctType = ISNULL(a.AccountType, ''), 
-        AgentAcctTypeDesc = ISNULL(a.AccountTypeDesc, ''), 
+        AgentCodeIn = ISNULL(a.wAgentCodeIn, ''),
+        AgentSex = ISNULL(a.wSex, ''), 
+        AgentCName = ISNULL(a.wCName, ''), 
+        AgentEName = ISNULL(a.wEName, ''), 
+        AgentCodeDisplay = ISNULL(a.wAgentCode_Display, ''), 
+        AgentAcctType = ISNULL(a.wAccountType, ''), 
+        AgentAcctTypeDesc = ISNULL(lk.Title, ''), 
         AgentMthAcctType = CAST('' AS VARCHAR(30)),
         AgentMthAcctTypeDesc = CAST('' AS NVARCHAR(30)),
-
+		AgentStatus = ISNULL(a.wStatus,''),
         -- Ticket
         gs.GiftTicketRID,
-        GiftTicketName = ISNULL(translation.Name, ''),
+       GiftTicketName = ISNULL(CONCAT(translation.Name, '-', acctType2.Title), ''),
         gs.CategoryCode,
         CategoryCodeDesc = ISNULL(categoryDesc.Title, ''),
         GiftTicketCode = gt.Code, -- Temp
@@ -110,37 +110,41 @@ BEGIN
     INNER JOIN dbo.GiftTicket gt ON gt.RowID = gs.GiftTicketRID
     LEFT JOIN dbo.LookUpItem categoryDesc ON categoryDesc.RecType = 'GIFT_TICKET_CATEGORY_CODE' AND categoryDesc.RecCode =  gs.CategoryCode AND categoryDesc.RecStatus = 'A'
     LEFT JOIN dbo.LookUpItem acctType ON acctType.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType.RecCode =  gs.IssuedAccountType AND acctType.RecStatus = 'A'
+	LEFT JOIN dbo.LookUpItem acctType2 ON acctType2.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType2.RecCode = gs.GiftTicketAcctType AND acctType2.RecStatus = 'A'
     LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
-    OUTER APPLY(
-        SELECT TOP 1 
-            a.RowID,
-            a.wCompNo AS CompNo,
-            a.wCageCodeIn AS CageCodeIn,
-            a.wAgentCode AS AgentCode,
-            a.wAgentCodeIn AS AgentCodeIn,
-            a.wAgentCode_Src AS AgentCodeSrc,
-            a.wAgentCode_Old AS AgentCodeOld,
-            a.wAgentCode_Display AS AgentCodeDisplay,
-            a.wCName AS CName,
-            a.wEName AS EName,
-            a.wNickName AS NickName,
-            a.wSex AS Sex,
-            a.wAccountType AS AccountType,
-            lookup.Title AS AccountTypeDesc
-        FROM [RollsMary].dbo.mAgent a
-        LEFT JOIN dbo.LookUpItem lookup ON lookup.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND lookup.RecCode = a.wAccountType AND lookup.RecStatus = 'A'
-        LEFT JOIN cteLineGrp c
-            ON c.wLineGrp = a.wLineGrp
-        LEFT JOIN cteLineGrp cc
-            ON cc.wLineGrp = a.wShareGrp
-        WHERE a.wType = 'AGENT'
-        AND a.wStatus IN ('A', 'I') 
-        AND c.wLineGrp IS NULL
-        AND cc.wLineGrp IS NULL
-        AND a.wAgentLevel >= 3
+	LEFT JOIN RollsMary.dbo.mAgent AS a ON a.wAgentCodeIn = gs.AgentCodeIn
+	LEFT JOIN dbo.LookUpItem lk ON lk.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND lk.RecCode = a.wAccountType AND lk.RecStatus = 'A'
+   -- OUTER APPLY(
+   --     SELECT TOP 1 
+   --         a.RowID,
+   --         a.wCompNo AS CompNo,
+   --         a.wCageCodeIn AS CageCodeIn,
+   --         a.wAgentCode AS AgentCode,
+   --         a.wAgentCodeIn AS AgentCodeIn,
+   --         a.wAgentCode_Src AS AgentCodeSrc,
+   --         a.wAgentCode_Old AS AgentCodeOld,
+   --         a.wAgentCode_Display AS AgentCodeDisplay,
+   --         a.wCName AS CName,
+   --         a.wEName AS EName,
+   --         a.wNickName AS NickName,
+   --         a.wSex AS Sex,
+   --         a.wAccountType AS AccountType,
+			--a.wStatus AS AgentStatus,
+   --         lookup.Title AS AccountTypeDesc
+   --     FROM [RollsMary].dbo.mAgent a
+   --     LEFT JOIN dbo.LookUpItem lookup ON lookup.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND lookup.RecCode = a.wAccountType AND lookup.RecStatus = 'A'
+   --     LEFT JOIN cteLineGrp c
+   --         ON c.wLineGrp = a.wLineGrp
+   --     LEFT JOIN cteLineGrp cc
+   --         ON cc.wLineGrp = a.wShareGrp
+   --     WHERE a.wType = 'AGENT'
+   --     AND a.wStatus IN ('A', 'I') 
+   --     AND c.wLineGrp IS NULL
+   --     AND cc.wLineGrp IS NULL
+   --     AND a.wAgentLevel >= 3
         
-        AND a.wAgentCodeIn = gs.AgentCodeIn
-    ) a
+   --     AND a.wAgentCodeIn = gs.AgentCodeIn
+   -- ) a
     OUTER APPLY(
         SELECT TOP 1 *
         FROM dbo.GiftFreezeLog

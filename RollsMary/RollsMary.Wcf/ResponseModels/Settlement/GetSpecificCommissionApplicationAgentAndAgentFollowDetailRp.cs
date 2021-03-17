@@ -1,4 +1,4 @@
-﻿using RollsMary.Data.DataContext.SettlementContext;
+﻿using RollsMary.Data.DataContext.SUNERP.SettlementDataContext;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.IVRContext" ContextNamespace="RollsMary.Data.DataContext.IVRContext" Class="IVRDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=V2-DB01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="dbo.Setdb_ivr1_buffer" Method="Setdb_ivr1_buffer">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
@@ -297,6 +297,13 @@
     <Parameter Name="pReturnRID" Type="System.Int64" DbType="BigInt" Direction="InOut" />
     <ElementType Name="SetTelRequestResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetUsrSMSTel_ByTel" Method="GetUsrSMSTel_ByTel">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="GetUsrSMSTel_ByTelResult">
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

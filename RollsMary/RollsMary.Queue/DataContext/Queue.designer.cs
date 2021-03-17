@@ -33,7 +33,7 @@ namespace RollsMary.Queue.DataContext
     #endregion
 		
 		public QueueDataContext() : 
-				base(global::RollsMary.Queue.Properties.Settings.Default.RollsMary_SyncConnectionString, mappingSource)
+				base(global::RollsMary.Queue.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
 		{
 			OnCreated();
 		}

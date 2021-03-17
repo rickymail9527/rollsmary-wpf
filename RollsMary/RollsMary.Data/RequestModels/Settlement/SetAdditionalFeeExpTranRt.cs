@@ -36,6 +36,9 @@ namespace RollsMary.Data.RequestModels.Settlement {
         public string pRemark { get; set; }
 
         [DataMember]
+        public string pYearMth { get; set; }
+
+        [DataMember]
         public string pAuthorizerName { get; set; }
 
     }

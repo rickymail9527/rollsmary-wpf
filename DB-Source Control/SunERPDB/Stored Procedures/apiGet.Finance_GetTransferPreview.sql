@@ -185,12 +185,6 @@ BEGIN
 	BEGIN TRY
 
 		--Checking------------------------------------------------------------------------------------------------
-		--IF (SELECT COUNT(*) FROM RollsMary.dbo.mSysTable mst WHERE mst.wItemCode = 'SUN_API_LICENSE_KEY' AND mst.wValue = @pLicense_Key) = 0
-		--BEGIN
-		--	SET @pErrCode = '10005001';
-		--	SET @pErrMsg = N'License Key Not Found';
-		--	RAISERROR (@pErrMsg, 16, 1);     
-		--END
 
 		--如果其中一條TO 有LOCATION 所有TO 都需要有
 		IF EXISTS (SELECT 1 FROM #sDataSet_SUN_SetTransferCentre_TO WHERE ISNULL(wLocation,'') != '')

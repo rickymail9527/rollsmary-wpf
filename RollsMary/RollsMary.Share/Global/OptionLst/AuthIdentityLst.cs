@@ -20,8 +20,8 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "MARKETNG", Title = Lang.global_AuthIdentityMARKET });
             __lst.Add(new Option() { Key = "DIRECTOR", Title = Lang.global_AuthIdentityDIRECTOR });
             __lst.Add(new Option() { Key = "MDBOSS", Title = Lang.txtMDBoss });
-            __lst.Add(new Option() { Key = "AGENT", Title = Lang.global_AuthIdentityOWNER });
-            __lst.Add(new Option() { Key = "CUST", Title = Lang.txtCustomer });
+            //__lst.Add(new Option() { Key = "AGENT", Title = Lang.global_AuthIdentityOWNER });
+            //__lst.Add(new Option() { Key = "CUST", Title = Lang.txtCustomer });
             __lst.Add(new Option() { Key = "CRM_CUST", Title = Lang.txtCRMCustomer });
             __lst.Add(new Option() { Key = "PERSONAL", Title = Lang.txtPersonalAuth });
             __lst.Add(new Option() { Key = "APPSAUTH", Title = Lang.txtAppsAuth });

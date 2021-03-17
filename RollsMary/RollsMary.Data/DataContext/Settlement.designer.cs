@@ -22,7 +22,7 @@ namespace RollsMary.Data.DataContext.SettlementContext
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="SUNERP")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="RollsMary")]
 	public partial class SettlementDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -31,6 +31,12 @@ namespace RollsMary.Data.DataContext.SettlementContext
     #region Extensibility Method Definitions
     partial void OnCreated();
     #endregion
+		
+		public SettlementDataContext() : 
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+		{
+			OnCreated();
+		}
 		
 		public SettlementDataContext(string connection) : 
 				base(connection, mappingSource)
@@ -1506,15 +1512,6 @@ namespace RollsMary.Data.DataContext.SettlementContext
 			return ((ISingleResult<SetProcesseSettleTranAdditionalFeeResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetAdditionalFeeExpTran")]
-		public ISingleResult<SetAdditionalFeeExpTranResult> SetAdditionalFeeExpTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pCustName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pExpenseDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pInvoiceDatetime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pCurrency, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] string pExpDesc, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pAmount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pExtUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] string pRemark, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] string pAuthorizerName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode_In, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg_In)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pAgentCodeIn, pCustName, pExpenseDateTime, pInvoiceDatetime, pCurrency, pExpDesc, pAmount, pExtUpdBy, pRemark, pAuthorizerName, pErrCode_In, pErrMsg_In);
-			pErrCode_In = ((System.Nullable<int>)(result.GetParameterValue(11)));
-			pErrMsg_In = ((string)(result.GetParameterValue(12)));
-			return ((ISingleResult<SetAdditionalFeeExpTranResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GeteSettleTranAdditionalFee")]
 		public ISingleResult<GeteSettleTranAdditionalFeeResult> GeteSettleTranAdditionalFee([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTop, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
 		{
@@ -1522,11 +1519,13 @@ namespace RollsMary.Data.DataContext.SettlementContext
 			return ((ISingleResult<GeteSettleTranAdditionalFeeResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSpecificCommissionApplicationAgentAndAgentFollowDetail")]
-		public ISingleResult<GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult> GetSpecificCommissionApplicationAgentAndAgentFollowDetail([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAppRID)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetAdditionalFeeExpTran")]
+		public ISingleResult<SetAdditionalFeeExpTranResult> SetAdditionalFeeExpTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pCustName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pExpenseDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pInvoiceDatetime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pCurrency, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] string pExpDesc, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pAmount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pExtUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] string pRemark, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] string pAuthorizerName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode_In, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg_In)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAppRID);
-			return ((ISingleResult<GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult>)(result.ReturnValue));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pAgentCodeIn, pCustName, pExpenseDateTime, pInvoiceDatetime, pCurrency, pExpDesc, pAmount, pExtUpdBy, pRemark, pAuthorizerName, pYearMth, pErrCode_In, pErrMsg_In);
+			pErrCode_In = ((System.Nullable<int>)(result.GetParameterValue(12)));
+			pErrMsg_In = ((string)(result.GetParameterValue(13)));
+			return ((ISingleResult<SetAdditionalFeeExpTranResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -67866,140 +67865,6 @@ namespace RollsMary.Data.DataContext.SettlementContext
 		}
 	}
 	
-	public partial class SetAdditionalFeeExpTranResult
-	{
-		
-		private System.Nullable<int> _wCompNo;
-		
-		private string _wPeriodCodeIn;
-		
-		private string _wYear;
-		
-		private string _wMonth;
-		
-		private string _wPeriod;
-		
-		private System.Nullable<System.DateTime> _wStartDate;
-		
-		private System.Nullable<System.DateTime> _wEndDate;
-		
-		public SetAdditionalFeeExpTranResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
-		public System.Nullable<int> wCompNo
-		{
-			get
-			{
-				return this._wCompNo;
-			}
-			set
-			{
-				if ((this._wCompNo != value))
-				{
-					this._wCompNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPeriodCodeIn", DbType="VarChar(14)")]
-		public string wPeriodCodeIn
-		{
-			get
-			{
-				return this._wPeriodCodeIn;
-			}
-			set
-			{
-				if ((this._wPeriodCodeIn != value))
-				{
-					this._wPeriodCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYear", DbType="VarChar(4)")]
-		public string wYear
-		{
-			get
-			{
-				return this._wYear;
-			}
-			set
-			{
-				if ((this._wYear != value))
-				{
-					this._wYear = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMonth", DbType="VarChar(2)")]
-		public string wMonth
-		{
-			get
-			{
-				return this._wMonth;
-			}
-			set
-			{
-				if ((this._wMonth != value))
-				{
-					this._wMonth = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPeriod", DbType="VarChar(2)")]
-		public string wPeriod
-		{
-			get
-			{
-				return this._wPeriod;
-			}
-			set
-			{
-				if ((this._wPeriod != value))
-				{
-					this._wPeriod = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStartDate", DbType="Date")]
-		public System.Nullable<System.DateTime> wStartDate
-		{
-			get
-			{
-				return this._wStartDate;
-			}
-			set
-			{
-				if ((this._wStartDate != value))
-				{
-					this._wStartDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEndDate", DbType="Date")]
-		public System.Nullable<System.DateTime> wEndDate
-		{
-			get
-			{
-				return this._wEndDate;
-			}
-			set
-			{
-				if ((this._wEndDate != value))
-				{
-					this._wEndDate = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GeteSettleTranAdditionalFeeResult
 	{
 		
@@ -68332,207 +68197,135 @@ namespace RollsMary.Data.DataContext.SettlementContext
 		}
 	}
 	
-	public partial class GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult
+	public partial class SetAdditionalFeeExpTranResult
 	{
 		
-		private string _AgentCodeIn;
+		private System.Nullable<int> _wCompNo;
 		
-		private string _AgentCode_Old;
+		private string _wPeriodCodeIn;
 		
-		private string _AgntCName;
+		private string _wYear;
 		
-		private string _AppliedReason;
+		private string _wMonth;
 		
-		private string _SubType;
+		private string _wPeriod;
 		
-		private string _RollSourceType;
+		private System.Nullable<System.DateTime> _wStartDate;
 		
-		private string _UsrCName;
+		private System.Nullable<System.DateTime> _wEndDate;
 		
-		private string _DeptCode;
-		
-		private string _TeamName;
-		
-		private string _TeamRole;
-		
-		private string _PrivateTel;
-		
-		public GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult()
+		public SetAdditionalFeeExpTranResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string AgentCodeIn
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
+		public System.Nullable<int> wCompNo
 		{
 			get
 			{
-				return this._AgentCodeIn;
+				return this._wCompNo;
 			}
 			set
 			{
-				if ((this._AgentCodeIn != value))
+				if ((this._wCompNo != value))
 				{
-					this._AgentCodeIn = value;
+					this._wCompNo = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Old", DbType="NVarChar(20)")]
-		public string AgentCode_Old
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPeriodCodeIn", DbType="VarChar(14)")]
+		public string wPeriodCodeIn
 		{
 			get
 			{
-				return this._AgentCode_Old;
+				return this._wPeriodCodeIn;
 			}
 			set
 			{
-				if ((this._AgentCode_Old != value))
+				if ((this._wPeriodCodeIn != value))
 				{
-					this._AgentCode_Old = value;
+					this._wPeriodCodeIn = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgntCName", DbType="NVarChar(50)")]
-		public string AgntCName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYear", DbType="VarChar(4)")]
+		public string wYear
 		{
 			get
 			{
-				return this._AgntCName;
+				return this._wYear;
 			}
 			set
 			{
-				if ((this._AgntCName != value))
+				if ((this._wYear != value))
 				{
-					this._AgntCName = value;
+					this._wYear = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AppliedReason", DbType="NVarChar(MAX)")]
-		public string AppliedReason
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMonth", DbType="VarChar(2)")]
+		public string wMonth
 		{
 			get
 			{
-				return this._AppliedReason;
+				return this._wMonth;
 			}
 			set
 			{
-				if ((this._AppliedReason != value))
+				if ((this._wMonth != value))
 				{
-					this._AppliedReason = value;
+					this._wMonth = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SubType", DbType="VarChar(30)")]
-		public string SubType
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPeriod", DbType="VarChar(2)")]
+		public string wPeriod
 		{
 			get
 			{
-				return this._SubType;
+				return this._wPeriod;
 			}
 			set
 			{
-				if ((this._SubType != value))
+				if ((this._wPeriod != value))
 				{
-					this._SubType = value;
+					this._wPeriod = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollSourceType", DbType="NVarChar(500)")]
-		public string RollSourceType
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStartDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wStartDate
 		{
 			get
 			{
-				return this._RollSourceType;
+				return this._wStartDate;
 			}
 			set
 			{
-				if ((this._RollSourceType != value))
+				if ((this._wStartDate != value))
 				{
-					this._RollSourceType = value;
+					this._wStartDate = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UsrCName", DbType="NVarChar(30)")]
-		public string UsrCName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEndDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wEndDate
 		{
 			get
 			{
-				return this._UsrCName;
+				return this._wEndDate;
 			}
 			set
 			{
-				if ((this._UsrCName != value))
+				if ((this._wEndDate != value))
 				{
-					this._UsrCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DeptCode", DbType="NVarChar(50)")]
-		public string DeptCode
-		{
-			get
-			{
-				return this._DeptCode;
-			}
-			set
-			{
-				if ((this._DeptCode != value))
-				{
-					this._DeptCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TeamName", DbType="NVarChar(40)")]
-		public string TeamName
-		{
-			get
-			{
-				return this._TeamName;
-			}
-			set
-			{
-				if ((this._TeamName != value))
-				{
-					this._TeamName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TeamRole", DbType="VarChar(30)")]
-		public string TeamRole
-		{
-			get
-			{
-				return this._TeamRole;
-			}
-			set
-			{
-				if ((this._TeamRole != value))
-				{
-					this._TeamRole = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PrivateTel", DbType="VarChar(20)")]
-		public string PrivateTel
-		{
-			get
-			{
-				return this._PrivateTel;
-			}
-			set
-			{
-				if ((this._PrivateTel != value))
-				{
-					this._PrivateTel = value;
+					this._wEndDate = value;
 				}
 			}
 		}

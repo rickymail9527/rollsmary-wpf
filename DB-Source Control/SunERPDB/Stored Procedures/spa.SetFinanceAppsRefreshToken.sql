@@ -41,7 +41,10 @@ BEGIN
 		AgentCodeIn			VARCHAR(14),
 		DialCode			VARCHAR(5),
 		Tel					VARCHAR(20),
+		DeviceType          NVARCHAR(20),
+		DeviceName          NVARCHAR(100),
 		TokenUID			NVARCHAR(256),
+		HashKey				VARCHAR(50),
 		RecStatus			CHAR(1),
 		UpdDt				DATETIME2(7),
 		RecordState			VARCHAR(1)
@@ -81,7 +84,10 @@ BEGIN
 	    AgentCodeIn,
 	    DialCode,
 	    Tel,
+		DeviceType,
+		DeviceName,
 	    TokenUID,
+		HashKey,
 	    RecStatus,
 	    UpdDt,
 	    RecordState
@@ -93,7 +99,10 @@ BEGIN
 	    AgentCodeIn,
 	    DialCode,
 	    Tel,
+		ISNULL(DeviceType, N''),
+		ISNULL(DeviceName, N''),
 	    TokenUID,
+		HashKey,
 	    RecStatus,
 	    UpdDt,
 	    RecordState		
@@ -104,7 +113,10 @@ BEGIN
 		AgentCodeIn		VARCHAR(14)   '$.AgentCodeIn',
 		DialCode		VARCHAR(5)    '$.DialCode',
 		Tel				VARCHAR(20)   '$.Tel',
+		DeviceType      NVARCHAR(20)  '$.DeviceType',
+		DeviceName      NVARCHAR(100) '$.DeviceName',
 		TokenUID		NVARCHAR(256) '$.TokenUID',
+		HashKey			VARCHAR(50)	  '$.HashKey',
 		RecStatus		VARCHAR(1)    '$.RecStatus',
 		UpdDt			DATETIME2(7)  '$.UpdDt',
 		RecordState		VARCHAR(1)    '$.RecordState'
@@ -141,7 +153,10 @@ BEGIN
 					    AgentCodeIn,
 					    DialCode,
 					    Tel,
+						DeviceType, 
+						DeviceName,
 					    TokenUID,
+						HashKey,
 					    RecStatus,
 					    UpdDT
 					)
@@ -152,7 +167,10 @@ BEGIN
 					    AgentCodeIn,
 					    DialCode,
 					    Tel,
+						DeviceType,
+						DeviceName,
 					    TokenUID,
+						HashKey,
 					    RecStatus,
 					    UpdDT
 					FROM
@@ -173,9 +191,12 @@ BEGIN
 					    AgentCodeIn = tmp.AgentCodeIn,
 					    DialCode = tmp.DialCode,
 					    Tel = tmp.Tel,
+						DeviceType = tmp.DeviceType,
+						DeviceName = tmp.DeviceName,
 					    TokenUID = tmp.TokenUID,
 					    RecStatus = tmp.RecStatus,
 					    UpdDT = @sUpdDt
+						--HashKey = ISNULL(tmp.HashKey,fart.HashKey)
 					FROM dbo.FinanceAppsRefreshToken fart
 					INNER JOIN @vDataSet_SetFinanceAppsRefreshToken tmp 
 						ON tmp.wRowNum = @sLoopStart 

@@ -209,6 +209,7 @@
     </Compile>
     <Compile Include="Service\AgentRepository.cs" />
     <Compile Include="Service\IAgentRepository.cs" />
+    <Compile Include="ViewModel\AgentAccountLockLstViewModel.cs" />
     <Compile Include="ViewModel\BlackListDtlViewModel.cs" />
     <Compile Include="ViewModel\BlackListImportDtlViewModel.cs" />
     <Compile Include="ViewModel\BlackListImportLstViewModel.cs" />
@@ -244,6 +245,7 @@
     <Compile Include="ViewModel\CustomerManagementCefViewModel.cs" />
     <Compile Include="ViewModel\GroupMarkerSetLstViewModel.cs" />
     <Compile Include="ViewModel\MDAccountDataTrackingViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupAgentAccountTypeLogConfirmViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentPrintCardViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentAccountTypeConfirmPreviewViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopUpAgentAccTypeImportPreviewViewModel.cs" />
@@ -291,6 +293,9 @@
     <Compile Include="ViewModel\UserControls\UcPopUpControlViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcTelInputViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\AgentAccountLockLstView.xaml.cs">
+      <DependentUpon>AgentAccountLockLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\BlackListDtlView.xaml.cs">
       <DependentUpon>BlackListDtlView.xaml</DependentUpon>
     </Compile>
@@ -339,6 +344,9 @@
     </Compile>
     <Compile Include="View\CustomerManagementCefView.xaml.cs">
       <DependentUpon>CustomerManagementCefView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupAgentAccountTypeLogConfirmView.xaml.cs">
+      <DependentUpon>PopupAgentAccountTypeLogConfirmView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupAgentPrintCardView.xaml.cs">
       <DependentUpon>PopupAgentPrintCardView.xaml</DependentUpon>
@@ -544,6 +552,10 @@
     <Compile Include="View\UserControls\UcTelInputView.xaml.cs">
       <DependentUpon>UcTelInputView.xaml</DependentUpon>
     </Compile>
+    <Page Include="View\AgentAccountLockLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\BlackListDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -581,6 +593,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\CustomerManagementCefView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupAgentAccountTypeLogConfirmView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -993,6 +1009,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAccTypeInfoByAgentCodeInV4Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAccTypeLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAnyTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1117,6 +1136,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentMeetUpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentMobileStatusV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentPerferenceRp.datasource">
@@ -1446,6 +1468,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetExpTran_DtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetFinanceAppsAgentTelLockRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetFollowUserByUsrIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1645,6 +1670,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetStaffFollowInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetUnlockFinanceAppAgentTelRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SUNCRM_GetAgentLastActivityRp.datasource">

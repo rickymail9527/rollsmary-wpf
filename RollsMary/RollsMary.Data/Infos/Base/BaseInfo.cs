@@ -1,4 +1,17 @@
-﻿using System;
+﻿using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
+using RollsMary.Data.Api.RequestModels;
+using RollsMary.Data.Api.ResponseModels;
+using RollsMary.Data.DataContext.BaseContext;
+using RollsMary.Data.RequestModels.Base;
+using RollsMary.Data.ResultModels.Base;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
+using RollsMary.Share.Helper.GoogleTranslate;
+using RollsMary.Share.Models;
+using StackExchange.Redis;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Data;
@@ -12,19 +25,6 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Transactions;
 using System.Xml.Linq;
-using AcsFabric.Data.Helper;
-using Newtonsoft.Json;
-using RollsMary.Data.Api.RequestModels;
-using RollsMary.Data.Api.ResponseModels;
-using RollsMary.Data.DataContext.BaseContext;
-using RollsMary.Data.RequestModels.Base;
-using RollsMary.Data.ResultModels.Base;
-using RollsMary.Share;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper;
-using RollsMary.Share.Helper.GoogleTranslate;
-using RollsMary.Share.Models;
-using StackExchange.Redis;
 
 namespace RollsMary.Data.Infos.Base {
 
@@ -39,6 +39,7 @@ namespace RollsMary.Data.Infos.Base {
         private string connectionString_sunerpRpt = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
         private string connectionString_sunerp_warehouse = RollsMary.Data.Properties.Settings.Default.SUNERPWarehouseConnectionString;
         private string connectionString_sunerp_warehouseRpt = RollsMary.Data.Properties.Settings.Default.SUNERPWarehouseRptConnectionString;
+
 
         public List<GetCheckActionAuthorityResult> GetCheckActionAuthority(GetCheckActionAuthorityRt pRt, ref string pMsg) {
             List<GetCheckActionAuthorityResult> _rtnList = null;
@@ -336,11 +337,11 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
-        public List<GetAgentLabelResult> GetAgentLabel(GetByAgentCodeIn_Base pRt, ref string pMsg) {
+        public List<GetAgentLabelResult> GetAgentLabel(GetAgentLabelRt pRt, ref string pMsg) {
             List<GetAgentLabelResult> _rtnList = new List<GetAgentLabelResult>();
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetAgentLabel(pRt.pAgentCodeIn, pRt.pType, pRt.pLang).ToList();
+                    _rtnList = _dc.GetAgentLabel(pRt.pAgentCodeIn, pRt.pType, pRt.pLang, pRt.pDept).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2400,14 +2401,24 @@ namespace RollsMary.Data.Infos.Base {
 
         public string GetAgentMobileStatus(string apiName, string pAgentCodeIn) {
             string _result = string.Empty;
+
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
-                    var values = new Dictionary<string, string> {
-                        { "agent_code_in", pAgentCodeIn }
-                    };
-                    string _sunAppAPI_URL = _dc.GetSysTable_ByItemCode_Base("APPIVR_URL_GET_MOBILE_STATUS").Select(s => s.wValue).FirstOrDefault();
-                    return Utils.SendPostRequest_SUNAPP(_sunAppAPI_URL + apiName, Utils.CreateFormattedPostRequest(values));
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerpRpt)) {
+                    GetAgentMobileStatus _json = new GetAgentMobileStatus();
+                    _json.data = new List<CheckAgentIVRResultDtlModel>();
+                    _dc.CommandTimeout = 45;
+                    List<DataContext.SUNERP.BaseContext.GetAgentMobileStatusResult> _rp = _dc.GetAgentMobileStatus(pAgentCodeIn).ToList();
+                    if (_rp.Any()) {
+                        _rp.ForEach(s => _json.data.Add(s.CastWithPropertyNames<CheckAgentIVRResultDtlModel>()));
+                        if (_rp.Count > 0) {
+                            _json.has_mapped = "Y";
+                        } else {
+                            _json.has_mapped = "N";
+                        }
+                    }
+                    _result = JsonConvert.SerializeObject(_json);
                 }
+
             } catch (Exception ex) {
                 _result = ex.Message;
             }

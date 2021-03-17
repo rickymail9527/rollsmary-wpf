@@ -544,6 +544,8 @@ namespace RollsMary.Share.Models {
 
         private char _wIsInterest = 'N';
         public char wIsInterest { get { return _wIsInterest; } set { _wIsInterest = value; } }
+
+        public DateTime? wEstUnHoldDate { get; set; }
     }
 
     public class IOUTranSourceDtl : TranDtl {

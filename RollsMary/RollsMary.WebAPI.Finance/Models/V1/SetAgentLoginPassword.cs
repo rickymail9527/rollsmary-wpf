@@ -23,6 +23,9 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
         [JsonProperty(PropertyName = "newAppsPassword")]
         public string pNewAppsPassword { get; set; }
+
+        [JsonProperty(PropertyName = "requestId")]
+        public long pRequestId { get; set; }
     }
 
     public class SetAgentLoginPasswordRp {

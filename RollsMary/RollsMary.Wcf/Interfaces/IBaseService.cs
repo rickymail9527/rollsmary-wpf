@@ -199,7 +199,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentLabel")]
-        GetAgentLabelRp GetAgentLabel(GetByAgentCodeIn_Base pRt);
+        GetAgentLabelRp GetAgentLabel(GetAgentLabelRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

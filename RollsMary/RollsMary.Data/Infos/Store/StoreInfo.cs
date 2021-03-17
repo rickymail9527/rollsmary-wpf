@@ -112,7 +112,7 @@ namespace RollsMary.Data.Infos.Store {
                 using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
                     _rtnList = _dc.GetCapitalTran_Store(pRt.pAgentCodeIn, pRt.pAgentCName, pRt.pLineGrp, pRt.pType, pRt.pStatus, pRt.pTranType, pRt.pRefNo,
                                                         pRt.pCompNo, pRt.bCageCodeIn, pRt.pCurrCode, pRt.pLocation, pRt.pLocationGrp, pRt.pFmDate, pRt.pToDate,
-                                                        pRt.pShowStoreOutstanding, (short)pRt.pDayIssueInterest, pRt.pIOUTType, pRt.pIOURefNo, pRt.pDept, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                                                        pRt.pShowStoreOutstanding, (short)pRt.pDayIssueInterest, pRt.pIOUTType, pRt.pIOURefNo, pRt.pDept, pRt.pEstUnHoldDate , pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

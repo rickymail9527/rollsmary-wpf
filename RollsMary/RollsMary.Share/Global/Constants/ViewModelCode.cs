@@ -31,6 +31,7 @@
         public const string UCCLIENTDETAILS = "UCCLIENTDETAILS";
         public const string CLIENTDETAILS = "CLIENTDETAILS";
         public const string DEVICESELECTOR = "DEVICESELECTOR";
+        public const string AGENTACCOUNTLOCK = "AGENTACCOUNTLOCK";
         public const string AGENTRELATEDOUTSTANDING = "AGENTRELATEDOUTSTANDING";
 
         public const string AGENTDTL = "AGENTDTL";
@@ -63,6 +64,8 @@
         public const string AGENTLOGCHANGEDTL = "AGENTLOGCHANGEDTL";
         public const string POPUPAGENTACCTYPEIMPORTPREVIEW = "POPUPAGENTACCTYPEIMPORTPREVIEW";
         public const string POPUPAGENTPRINTCARD = "POPUPMEMBERCARD_PRINT";
+
+        public const string POPUPAGENTACCOUNTTYPELOG = "POPUPAGENTACCOUNTTYPELOG";
 
         //Place
         public const string PLACE = "PLACE";

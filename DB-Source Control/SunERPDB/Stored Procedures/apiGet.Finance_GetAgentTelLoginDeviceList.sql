@@ -38,12 +38,11 @@ BEGIN
 		DeviceType,
 		DeviceName, 
 		CrtTimestamp,
-		LogoutTimestamp
-	FROM [dbo].[FinanceAppsAccountInfo] faai
+		CASE WHEN RecStatus = 'T' THEN UpdDT ELSE NULL END AS LogoutTimestamp
+	FROM [dbo].[FinanceAppsRefreshToken] fart
 	WHERE AgentCodeIn = @pAgentCodeIn
 	AND DialCode = @pDialCode 
 	AND Tel = @pTel
-	AND ActionType = 'APPS_LOGIN'
 	   
 	SELECT @sTotalCount = COUNT(1) FROM @sLoginDeviceList
 

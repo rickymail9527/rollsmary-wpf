@@ -6,6 +6,22 @@ GO
 CREATE PROCEDURE [spq].[GetUsr_ByRowID] ( @pRowID BIGINT )
 AS
 	BEGIN
+
+		DECLARE @sSunpplLock CHAR(1) = 'N'
+
+		;WITH cteLock AS (
+			SELECT TOP 5 * 
+			FROM SUNERP.dbo.SunpplActionCodeFailLog sl
+			WHERE sl.UsrRID = @pRowID
+			ORDER BY sl.CrtTimestamp desc
+		)
+		SELECT @sSunpplLock = 
+		CASE WHEN COUNT(1) = 5 THEN 'Y' ELSE 'N' END 
+		FROM cteLock cl 
+		WHERE cl.LockType = 'INCORRECT_PASSWORD'
+
+
+
 		SELECT
 			u.RowID,
 			u.wCompNo,
@@ -48,7 +64,9 @@ AS
             u.wPrivateTelCountryCode,
 			u.wADAccount,
 			u.wNickName,
-			u.wDeskTel
+			u.wDeskTel,
+			@sSunpplLock AS wSunpplLock
+			, u.wIsLDAP
 		FROM
 			dbo.mUsr AS u
 			LEFT OUTER JOIN dbo.mCompany AS c

@@ -1,4 +1,6 @@
 ﻿using Newtonsoft.Json;
+using System.Collections.Generic;
+
 
 namespace RollsMary.WebAPI.Finance.Models.V1 {
     public class SetVerifyAllPassRt {
@@ -47,12 +49,6 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "newAppsPrivatePassword")]
         public string pNewAppsPrivatePassword { get; set; }
 
-        [JsonProperty(PropertyName = "deviceName")]
-        public string pDeviceName { get; set; }
-
-        [JsonProperty(PropertyName = "deviceType")]
-        public string pDeviceType { get; set; }
-
         [JsonProperty(PropertyName = "actionType")]
         public string pActionType { get; set; }
 
@@ -67,6 +63,14 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
     public class SetVerifyAllPassRp {
         [JsonProperty(PropertyName = "data")]
         public string Data { get; set; } //json格式
+    }
+
+    public class OTPLoginModel {
+        [JsonProperty(PropertyName = "isPrivate")]
+        public bool IsPrivate { get; set; }
+
+        [JsonProperty(PropertyName = "dataList")]
+        public List<TelLoginModel> DataList { get; set; } //json格式
     }
 
     public class SetVerifyAllPassModel {
@@ -94,4 +98,5 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
         public string QueryStr { get; set; }
     }
+
 }

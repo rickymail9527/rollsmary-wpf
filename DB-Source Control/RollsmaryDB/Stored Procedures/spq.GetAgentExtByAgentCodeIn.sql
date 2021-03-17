@@ -146,15 +146,3 @@ END
 
 
 GO
-yCode
-	LEFT JOIN dbo.mCountryDtl street ON street.wCountryDtlCode = mae.wStreetCode
-	LEFT JOIN SUNERP.dbo.PokerAgent pa ON pa.AgentCodeIn=mae.wAgentCodeIn
-	WHERE mae.wAgentCodeIn = @pAgentCodeIn
-
-END
-
-
-
-
-
-GO

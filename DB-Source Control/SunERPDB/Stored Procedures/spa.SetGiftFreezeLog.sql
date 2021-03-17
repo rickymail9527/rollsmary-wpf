@@ -98,9 +98,11 @@ AS
 			ON mai.RowID = (
 				SELECT TOP 1 mai.RowID
 				FROM RollsMary.dbo.mAgentIdentity mai
+				INNER JOIN RollsMary.dbo.mDepartment md
+				ON md.RowID = mai.wDeptRid
+				AND md.wCode = 'MEMBER'
 				WHERE mai.wAgentCodeIn = tmp.AgentCodeIn
 				AND mai.wType LIKE CONCAT('%', tmp.Category)
-				AND mai.wDeptRid = 38
 				AND mai.wValue = 'Y'
 				ORDER BY mai.wUpdDt DESC, CASE WHEN wType LIKE 'DE_FREEZE_%' THEN 10 ELSE 20 END DESC -- FREEZE > DE_FREEZE
 			)

@@ -59,5 +59,8 @@ namespace RollsMary.Data.RequestModels.Store {
 
         [DataMember]
         public string pDept { get; set; }
+
+        [DataMember]
+        public DateTime? pEstUnHoldDate { get; set; }
     }
 }

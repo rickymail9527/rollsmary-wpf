@@ -60,7 +60,8 @@
                                             Content="{x:Static lang:Lang.txtDetailInfo}"
                                             DataContext="{Binding}"
                                             ToolTipService.ToolTip="{x:Static lang:Lang.txtDetailInfo}"
-                                            Visibility="{Binding wGuid, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                            IsEnabled="{Binding IsDtlBtnVisible}" />
+                                        <!-- PITPAD唔出詳情-->
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
@@ -110,7 +111,7 @@
                             </GridViewColumn.CellTemplate>
 
                         </GridViewColumn>
-
+                        <GridViewColumn DisplayMemberBinding="{Binding wVerificationDT, StringFormat={x:Static const:ConstantString.STR_DATE_HOURMIN}}" Header="{x:Static lang:Lang.txtVerificationDT}" />
                     </GridView>
 
                 </b:ListViewEx.View>

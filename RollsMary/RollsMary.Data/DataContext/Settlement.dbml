@@ -1,4 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" EntityNamespace="RollsMary.Data.DataContext.SettlementContext" ContextNamespace="RollsMary.Data.DataContext.SettlementContext" Class="SettlementDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.SettlementContext" ContextNamespace="RollsMary.Data.DataContext.SettlementContext" Class="SettlementDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetIOUPenaltyRtn" Method="GetIOUPenaltyRtn">
     <Parameter Name="pPenaltyRID" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetIOUPenaltyRtnResult">
@@ -5193,30 +5194,6 @@
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spa.SetAdditionalFeeExpTran" Method="SetAdditionalFeeExpTran">
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCustName" Type="System.String" DbType="NVarChar(30)" />
-    <Parameter Name="pExpenseDateTime" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pInvoiceDatetime" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pCurrency" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pExpDesc" Type="System.String" DbType="NVarChar(200)" />
-    <Parameter Name="pAmount" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pExtUpdBy" Type="System.String" DbType="NVarChar(50)" />
-    <Parameter Name="pRemark" Type="System.String" DbType="NVarChar(500)" />
-    <Parameter Name="pAuthorizerName" Type="System.String" DbType="NVarChar(200)" />
-    <Parameter Name="pErrCode_In" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg_In" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SetAdditionalFeeExpTranResult">
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wPeriodCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
-      <Column Name="wMonth" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wPeriod" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wEndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GeteSettleTranAdditionalFee" Method="GeteSettleTranAdditionalFee">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
@@ -5246,20 +5223,29 @@
       <Column Name="wTotAdditionalFee" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetSpecificCommissionApplicationAgentAndAgentFollowDetail" Method="GetSpecificCommissionApplicationAgentAndAgentFollowDetail">
-    <Parameter Name="pAppRID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult">
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="AgntCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="AppliedReason" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="SubType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="RollSourceType" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
-      <Column Name="UsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="DeptCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="TeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="TeamRole" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="PrivateTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+  <Function Name="spa.SetAdditionalFeeExpTran" Method="SetAdditionalFeeExpTran">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCustName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pExpenseDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pInvoiceDatetime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pCurrency" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pExpDesc" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="pAmount" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pExtUpdBy" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pRemark" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="pAuthorizerName" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="NVarChar(6)" />
+    <Parameter Name="pErrCode_In" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg_In" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetAdditionalFeeExpTranResult">
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPeriodCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="wMonth" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wPeriod" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wEndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -12481,6 +12481,9 @@
   <data name="typeACCOUNTING_Core" xml:space="preserve">
     <value>會計</value>
   </data>
+  <data name="typeAGENTACCOUNTLOCK_Core" xml:space="preserve">
+    <value>戶口帳戶鎖</value>
+  </data>
   <data name="typeACCOUNTING_DEPARTMENTDTL_Core" xml:space="preserve">
     <value>部門設定</value>
   </data>
@@ -29290,6 +29293,12 @@
   </data>
   <data name="btnVIPPerson" xml:space="preserve">
     <value>VIP客戶</value>
+  </data>
+  <data name="btnIVRUnlock" xml:space="preserve">
+    <value>IVR 解鎖</value>
+  </data>
+  <data name="btnAppLoginUnlock" xml:space="preserve">
+    <value>App 登入解鎖</value>
   </data>
   <data name="msgOneOrMoreDebitCounterRequest" xml:space="preserve">
     <value>至少選擇一個扣數櫃檯</value>

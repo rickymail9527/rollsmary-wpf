@@ -8,7 +8,10 @@ CREATE TABLE [dbo].[FinanceAppsRefreshToken]
 [Tel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [TokenUID] [nvarchar] (256) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_FinanceAppsRefreshToken_RecStatus] DEFAULT ('T'),
-[UpdDT] [datetime2] NOT NULL
+[UpdDT] [datetime2] NOT NULL,
+[HashKey] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_FinanceAppsRefreshToken_HashKey] DEFAULT (''),
+[DeviceName] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_FinanceAppsRefreshToken_DeviceName] DEFAULT (N''),
+[DeviceType] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_FinanceAppsRefreshToken_DeviceType] DEFAULT (N'')
 )
 GO
 ALTER TABLE [dbo].[FinanceAppsRefreshToken] ADD CONSTRAINT [PK_FinanceAppsRefreshToken] PRIMARY KEY CLUSTERED  ([RowID])

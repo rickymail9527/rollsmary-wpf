@@ -132,7 +132,7 @@ BEGIN
 		BEGIN
 			SET @pErrCode = 1000;
 			SET @pErrMsg = 'ERR_REQUIRED_ATTR_MISSING';
-			RAISERROR(@pErrMsg,16,1);
+			RAISERROR(@pErrMsg, 16, 1);
 		END
 
 		IF EXISTS(SELECT 1
@@ -145,7 +145,7 @@ BEGIN
 		BEGIN
 			SET @pErrCode = 1000;
 			SET @pErrMsg = 'ERR_REQUIRED_ATTR_MISSING';
-			RAISERROR(@pErrMsg,16,1);
+			RAISERROR(@pErrMsg, 16, 1);
 		END
 
 		IF EXISTS(SELECT 1
@@ -154,7 +154,7 @@ BEGIN
 		BEGIN
 			SET @pErrCode = 8022;
 			SET @pErrMsg = 'ERR_PARAM_VALUE';
-			RAISERROR(@pErrMsg,16,1);
+			RAISERROR(@pErrMsg, 16, 1);
 		END
 
 		IF EXISTS(SELECT 1
@@ -164,7 +164,7 @@ BEGIN
 		BEGIN
 			SET @pErrCode = 8022;
 			SET @pErrMsg = 'ERR_PARAM_VALUE';
-			RAISERROR(@pErrMsg,16,1);
+			RAISERROR(@pErrMsg, 16, 1);
 		END
 
 		IF EXISTS(SELECT 1
@@ -174,14 +174,14 @@ BEGIN
 		BEGIN
 			SET @pErrCode = 4004;
 			SET @pErrMsg = 'ERR_AGENT_NOT_FOUND';
-			RAISERROR(@pErrMsg,16,1);
+			RAISERROR(@pErrMsg, 16, 1);
 		END	
 
 		IF (SELECT COUNT(mu.RowID) FROM Rollsmary.dbo.mUsr mu WHERE mu.RowID = @pUpdBy) < 1
 		BEGIN
 			SET @pErrCode = 1001;
 			SET @pErrMsg = 'ERR_INVALID_ACTION_CODE';
-			RAISERROR(@pErrMsg,16,1);
+			RAISERROR(@pErrMsg, 16, 1);
 		END	
 
 		SET @sUpdBy = @pUpdBy
@@ -193,7 +193,7 @@ BEGIN
 
 		BEGIN
 			
-			--If SunBinding changing from 'Y' to 'N', then need update SUNERP.dbo.FinanceAppsLoginInfo.IsActive as 'N' for clean record
+			--If SunBinding changing from 'Y' to 'N', then need update SUNERP.dbo.FinanceAppsLoginInfo.IsActive as 'N' for clear record
 			DECLARE @sFinanceAppsLoginInfo_Json NVARCHAR(MAX);
 			SET @sFinanceAppsLoginInfo_Json = (
 				SELECT  fali.DialCode,
@@ -220,9 +220,8 @@ BEGIN
 												 @pMainCompNo = @sMainCompNo,					-- int
 												 @pErrCode    = @pErrCode OUTPUT,				-- int
 												 @pErrMsg     = @pErrMsg OUTPUT					-- nvarchar(200) 
-				IF (@pErrCode != 0)
-				BEGIN
-					RAISERROR (@pErrMsg, 16, 1);     
+				IF (@pErrCode <> 0)	BEGIN
+					RAISERROR(@pErrMsg, 16, 1);     
 				END
 				
                 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -237,6 +236,8 @@ BEGIN
 						   ds.AgentCodeIn,
 						   fart.DialCode,
 						   fart.Tel,
+						   fart.DeviceType,
+						   fart.DeviceName,
 						   fart.TokenUID,
 						   UpdDT = @sLastUpdDT,
 						   RecStatus = 'T',

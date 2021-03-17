@@ -814,11 +814,20 @@ namespace RollsMary.Data.DataContext.MasterContext
 			return ((ISingleResult<GetCompany_ByRowIDResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUsr_ByRowID")]
-		public ISingleResult<GetUsr_ByRowIDResult> GetUsr_ByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.FinApp_AgentFollowLogin")]
+		public ISingleResult<FinApp_AgentFollowLoginResult> FinApp_AgentFollowLogin([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
-			return ((ISingleResult<GetUsr_ByRowIDResult>)(result.ReturnValue));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
+			pErrMsg = ((string)(result.GetParameterValue(2)));
+			return ((ISingleResult<FinApp_AgentFollowLoginResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSysTableValue_ByItemCode")]
+		public ISingleResult<GetSysTableValue_ByItemCodeResult> GetSysTableValue_ByItemCode([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pItemCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pItemCode);
+			return ((ISingleResult<GetSysTableValue_ByItemCodeResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUserDept")]
@@ -826,6 +835,20 @@ namespace RollsMary.Data.DataContext.MasterContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUserRID, pUsrId);
 			return ((ISingleResult<GetUserDeptResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUsr_ByRowID")]
+		public ISingleResult<GetUsr_ByRowIDResult> GetUsr_ByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
+			return ((ISingleResult<GetUsr_ByRowIDResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUsrCheck_ADAccount")]
+		public ISingleResult<GetUsrCheck_ADAccountResult> GetUsrCheck_ADAccount([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pADAccount)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pADAccount);
+			return ((ISingleResult<GetUsrCheck_ADAccountResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -18285,6 +18308,336 @@ namespace RollsMary.Data.DataContext.MasterContext
 		}
 	}
 	
+	public partial class FinApp_AgentFollowLoginResult
+	{
+		
+		private string _wUserCodeIn;
+		
+		private string _wCName;
+		
+		private string _wDeptCode_Display;
+		
+		private string _wADAccount;
+		
+		private string _wDialCode;
+		
+		private string _wTel;
+		
+		public FinApp_AgentFollowLoginResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUserCodeIn", DbType="VarChar(50)")]
+		public string wUserCodeIn
+		{
+			get
+			{
+				return this._wUserCodeIn;
+			}
+			set
+			{
+				if ((this._wUserCodeIn != value))
+				{
+					this._wUserCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeptCode_Display", DbType="NVarChar(50)")]
+		public string wDeptCode_Display
+		{
+			get
+			{
+				return this._wDeptCode_Display;
+			}
+			set
+			{
+				if ((this._wDeptCode_Display != value))
+				{
+					this._wDeptCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wADAccount", DbType="VarChar(40)")]
+		public string wADAccount
+		{
+			get
+			{
+				return this._wADAccount;
+			}
+			set
+			{
+				if ((this._wADAccount != value))
+				{
+					this._wADAccount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDialCode", DbType="VarChar(10)")]
+		public string wDialCode
+		{
+			get
+			{
+				return this._wDialCode;
+			}
+			set
+			{
+				if ((this._wDialCode != value))
+				{
+					this._wDialCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTel", DbType="VarChar(20)")]
+		public string wTel
+		{
+			get
+			{
+				return this._wTel;
+			}
+			set
+			{
+				if ((this._wTel != value))
+				{
+					this._wTel = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSysTableValue_ByItemCodeResult
+	{
+		
+		private long _RowID;
+		
+		private string _ItemCode;
+		
+		private string _ItemDesc;
+		
+		private string _ItemValue;
+		
+		public GetSysTableValue_ByItemCodeResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ItemCode", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string ItemCode
+		{
+			get
+			{
+				return this._ItemCode;
+			}
+			set
+			{
+				if ((this._ItemCode != value))
+				{
+					this._ItemCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ItemDesc", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
+		public string ItemDesc
+		{
+			get
+			{
+				return this._ItemDesc;
+			}
+			set
+			{
+				if ((this._ItemDesc != value))
+				{
+					this._ItemDesc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ItemValue", DbType="NVarChar(4000) NOT NULL", CanBeNull=false)]
+		public string ItemValue
+		{
+			get
+			{
+				return this._ItemValue;
+			}
+			set
+			{
+				if ((this._ItemValue != value))
+				{
+					this._ItemValue = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetUserDeptResult
+	{
+		
+		private long _RowID;
+		
+		private string _wUsrId;
+		
+		private string _wUsrCName;
+		
+		private string _wUsrEName;
+		
+		private string _wDisplayTitle;
+		
+		private string _wDept;
+		
+		private string _wDeptDesc;
+		
+		public GetUserDeptResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrId", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wUsrId
+		{
+			get
+			{
+				return this._wUsrId;
+			}
+			set
+			{
+				if ((this._wUsrId != value))
+				{
+					this._wUsrId = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrCName", DbType="NVarChar(30)")]
+		public string wUsrCName
+		{
+			get
+			{
+				return this._wUsrCName;
+			}
+			set
+			{
+				if ((this._wUsrCName != value))
+				{
+					this._wUsrCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrEName", DbType="NVarChar(40)")]
+		public string wUsrEName
+		{
+			get
+			{
+				return this._wUsrEName;
+			}
+			set
+			{
+				if ((this._wUsrEName != value))
+				{
+					this._wUsrEName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDisplayTitle", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wDisplayTitle
+		{
+			get
+			{
+				return this._wDisplayTitle;
+			}
+			set
+			{
+				if ((this._wDisplayTitle != value))
+				{
+					this._wDisplayTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDept", DbType="VarChar(15)")]
+		public string wDept
+		{
+			get
+			{
+				return this._wDept;
+			}
+			set
+			{
+				if ((this._wDept != value))
+				{
+					this._wDept = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeptDesc", DbType="NVarChar(50)")]
+		public string wDeptDesc
+		{
+			get
+			{
+				return this._wDeptDesc;
+			}
+			set
+			{
+				if ((this._wDeptDesc != value))
+				{
+					this._wDeptDesc = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetUsr_ByRowIDResult
 	{
 		
@@ -18373,6 +18726,8 @@ namespace RollsMary.Data.DataContext.MasterContext
 		private string _wDeskTel;
 		
 		private System.Nullable<char> _wSunpplLock;
+		
+		private System.Nullable<char> _wIsLDAP;
 		
 		public GetUsr_ByRowIDResult()
 		{
@@ -19065,26 +19420,36 @@ namespace RollsMary.Data.DataContext.MasterContext
 				}
 			}
 		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsLDAP", DbType="Char(1)")]
+		public System.Nullable<char> wIsLDAP
+		{
+			get
+			{
+				return this._wIsLDAP;
+			}
+			set
+			{
+				if ((this._wIsLDAP != value))
+				{
+					this._wIsLDAP = value;
+				}
+			}
+		}
 	}
 	
-	public partial class GetUserDeptResult
+	public partial class GetUsrCheck_ADAccountResult
 	{
 		
 		private long _RowID;
 		
 		private string _wUsrId;
 		
-		private string _wUsrCName;
+		private string _wADAccount;
 		
-		private string _wUsrEName;
+		private System.Nullable<char> _wIsLDAP;
 		
-		private string _wDisplayTitle;
-		
-		private string _wDept;
-		
-		private string _wDeptDesc;
-		
-		public GetUserDeptResult()
+		public GetUsrCheck_ADAccountResult()
 		{
 		}
 		
@@ -19120,82 +19485,34 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrCName", DbType="NVarChar(30)")]
-		public string wUsrCName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wADAccount", DbType="VarChar(40) NOT NULL", CanBeNull=false)]
+		public string wADAccount
 		{
 			get
 			{
-				return this._wUsrCName;
+				return this._wADAccount;
 			}
 			set
 			{
-				if ((this._wUsrCName != value))
+				if ((this._wADAccount != value))
 				{
-					this._wUsrCName = value;
+					this._wADAccount = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrEName", DbType="NVarChar(40)")]
-		public string wUsrEName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsLDAP", DbType="Char(1)")]
+		public System.Nullable<char> wIsLDAP
 		{
 			get
 			{
-				return this._wUsrEName;
+				return this._wIsLDAP;
 			}
 			set
 			{
-				if ((this._wUsrEName != value))
+				if ((this._wIsLDAP != value))
 				{
-					this._wUsrEName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDisplayTitle", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
-		public string wDisplayTitle
-		{
-			get
-			{
-				return this._wDisplayTitle;
-			}
-			set
-			{
-				if ((this._wDisplayTitle != value))
-				{
-					this._wDisplayTitle = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDept", DbType="VarChar(15)")]
-		public string wDept
-		{
-			get
-			{
-				return this._wDept;
-			}
-			set
-			{
-				if ((this._wDept != value))
-				{
-					this._wDept = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeptDesc", DbType="NVarChar(50)")]
-		public string wDeptDesc
-		{
-			get
-			{
-				return this._wDeptDesc;
-			}
-			set
-			{
-				if ((this._wDeptDesc != value))
-				{
-					this._wDeptDesc = value;
+					this._wIsLDAP = value;
 				}
 			}
 		}

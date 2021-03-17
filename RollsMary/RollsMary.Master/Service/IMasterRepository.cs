@@ -175,12 +175,19 @@ namespace RollsMary.Master.Service {
 
         SetSunpplActionCodeFailLogRp SetSunpplActionCodeFailLog(SetSunpplActionCodeFailLogRt pRt);
 
+        string SetAgentScInfo(SetAgentScInfoRt pRt);
+
+        string GetLDAP(GetLDAPRt pRt);
+
         #region ExcludeUser
         GetExcludeUserRp GetExcludeUser(GetExcludeUserRt pRt);
         Task<GetExcludeUserRp> GetExcludeUserAsync(GetExcludeUserRt pRt);
         String SetExcludeUser(SetExcludeUserRt pRt);
         Task<GetUserDeptRp> GetUserDept(GetUserDeptRt pRt);
         #endregion ExcludeUser
+
+        GetUsrCheck_ADAccountRp GetUsrCheck_ADAccount(GetUsrCheck_ADAccountRt rt);
+
 
     }
 }

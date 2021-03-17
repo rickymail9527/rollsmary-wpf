@@ -316,6 +316,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetUsrCheck_ADAccountRp GetUsrCheck_ADAccount(GetUsrCheck_ADAccountRt pRt) {
+            GetUsrCheck_ADAccountRp _rp = new GetUsrCheck_ADAccountRp();
+            string _msg = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetUsrCheck_ADAccount(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+
         public SetUsrRp SetUsr(SetUsrRt pRt) {
             int? _ErrCode = 0;
             string _msg = String.Empty;
@@ -1840,6 +1857,36 @@ namespace RollsMary.Wcf.Services {
             return _rtn;
         }
 
+        public string SetAgentScInfo(SetAgentScInfoRt pRt) {
+            int? _errCode = 0;
+            string _msg = String.Empty;
+            string _rtn;
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rtn = _info.SetAgentScInfo(pRt, ref _errCode, ref _msg);
+            } catch (Exception _ex) {
+                _rtn = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rtn;
+        }
+
+        public string GetLDAP(GetLDAPRt pRt) {
+            string _msg = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _msg = _info.GetLDAP(pRt);
+                _msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _msg;
+
+        }
+
+
         #region ExcludeUser
         public GetExcludeUserRp GetExcludeUser(GetExcludeUserRt pRt) {
             GetExcludeUserRp _rp = new GetExcludeUserRp();
@@ -1890,7 +1937,6 @@ namespace RollsMary.Wcf.Services {
         }
 
         #endregion Excludeuser
-
 
     }
 }

@@ -86,7 +86,11 @@ namespace RollsMary.Settlement.ViewModel {
             get {
                 //Load when using control
                 if (_UcAgentCodeVM == null) {
-                    _UcAgentCodeVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    //2021-02-26, OP#42671, 戶口卡消費及部門功能解除不活躍限制
+                    //_UcAgentCodeVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    _UcAgentCodeVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd) {
+                        IncludeTerminate = "I"
+                    };
                     _UcAgentCodeVM.PropertyChanged += _UcAgentCodeVM_PropertyChanged;
                 }
                 return _UcAgentCodeVM;
@@ -430,6 +434,7 @@ namespace RollsMary.Settlement.ViewModel {
                     _rt.pExtUpdBy = base.UpdateUserRid.ToString() ?? string.Empty;
                     _rt.pRemark = "行程積分扣減消費";
                     _rt.pAuthorizerName = UcAgentCodeVM.AgentData.wCName;
+                    _rt.pYearMth = UcDateVM.wYear + UcDateVM.wMonth; //2021-03-04,OP#43072 行程積分生成負消費按選擇週期
                     SetAdditionalFeeExpTranRp _rp = await _repository.SetAdditionalFeeExpTran(_rt);
                 }
                 /* OP#42165 [新會籍] 行程積分 - 扣減行程積分生成負消費 end */

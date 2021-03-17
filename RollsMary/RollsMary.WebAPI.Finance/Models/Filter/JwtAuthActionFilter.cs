@@ -2,20 +2,20 @@
 using Org.BouncyCastle.Crypto.Parameters;
 using Org.BouncyCastle.OpenSsl;
 using Org.BouncyCastle.Security;
-using RollsMary.WebAPI.Finance.Models.V1;
-using System;
-using System.IO;
-using System.Net;
-using System.Net.Http;
-using System.Security.Cryptography;
-using System.Web.Http.Controllers;
-using System.Web.Http.Filters;
 using RollsMary.Share.WebAPI.Models;
 using RollsMary.Share.WebAPI.Models.Constants;
 using RollsMary.WebAPI.Finance.DataContext;
+using RollsMary.WebAPI.Finance.Models.V1;
+using System;
 using System.Configuration;
+using System.IO;
 using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Security.Cryptography;
 using System.Web.Http;
+using System.Web.Http.Controllers;
+using System.Web.Http.Filters;
 
 namespace RollsMary.WebAPI.Finance.Models.Filter {
     public class JwtAuthActionFilter : ActionFilterAttribute {
@@ -34,8 +34,11 @@ namespace RollsMary.WebAPI.Finance.Models.Filter {
                     ApiName = pApiName,
                     ClientRequestTime = new DateTime(1990, 1, 1),
                     ResponseTimeUTC = DateTime.UtcNow,
-                    RequestBody = pRequestBody,
                     RequestHeader = System.Web.HttpContext.Current != null ? System.Web.HttpContext.Current?.Request?.Headers?.ToString() : "",
+                    Authorization = System.Web.HttpContext.Current?.Request?.Headers["Authorization"] ?? string.Empty,
+                    DeviceTag = System.Web.HttpContext.Current?.Request?.Headers["Device-Tag"] ?? string.Empty,
+                    DeviceType = System.Web.HttpContext.Current?.Request?.Headers["Device-Type"] ?? string.Empty,
+                    RequestBody = pRequestBody,
                     ResponseStatus = pResponseStatus,
                     ResponseBody = (pResponseBody.Length < 5000) ? pResponseBody : pResponseBody.Substring(0, 5000), //1000000
                     UserRID = pUserRid,
@@ -57,9 +60,9 @@ namespace RollsMary.WebAPI.Finance.Models.Filter {
 
             if (actionContext.Request.Headers.Authorization == null || actionContext.Request.Headers.Authorization.Scheme != "Bearer") {
                 setErrorResponse(actionContext, (int)FinanceErrorCode.ERR_JWT_INVALID_TOKEN, FinanceErrorCode.ERR_JWT_INVALID_TOKEN.ToString());
-            } else if (!string.IsNullOrEmpty(_accessCode) && actionContext.Request.Headers.Authorization.Parameter == ("#" + _accessCode + "#")) { 
-                 //OK
-            } else { 
+            } else if (!string.IsNullOrEmpty(_accessCode) && actionContext.Request.Headers.Authorization.Parameter == ("#" + _accessCode + "#")) {
+                //OK
+            } else {
                 try {
                     string _basePath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
                     string _filePath = _basePath + "Key\\publicKey.pem";
@@ -75,16 +78,17 @@ namespace RollsMary.WebAPI.Finance.Models.Filter {
 
                     if (int.Parse(_jwtClaimsModel.exp) <= _curDateTimeSecond) {
                         setErrorResponse(actionContext, (int)FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE, FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE.ToString());
-                    }
-                    else using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)){
-                        _dc.CommandTimeout = 45;
+                    } else using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                            _dc.CommandTimeout = 45;
 
-                        _tokenUID = _jwtClaimsModel.jti;
-                        Finance_GetAgentInfoByJwtTokenResult _result = _dc.Finance_GetAgentInfoByJwtToken(_tokenUID).ToList().FirstOrDefault(); ;
-                        if (_result == null) {
-                            setErrorResponse(actionContext, (int)FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE, FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE.ToString());
+                            _tokenUID = _jwtClaimsModel.jti;
+                            Finance_GetAgentInfoByJwtTokenResult _result = _dc.Finance_GetAgentInfoByJwtToken(_tokenUID).ToList().FirstOrDefault(); ;
+                            if (_result == null) {
+                                setErrorResponse(actionContext, (int)FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE, FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE.ToString());
+                            } else {
+                                actionContext.Request.Properties["agentInfo"] = _result;
+                            }
                         }
-                    }
                 } catch (Exception ex) {
                     setErrorResponse(actionContext, (int)FinanceErrorCode.SystemFailed, ex.Message);
                 }
@@ -95,7 +99,7 @@ namespace RollsMary.WebAPI.Finance.Models.Filter {
         }
 
         private static void setErrorResponse(HttpActionContext actionContext, int? errorCode, string errorMessage) {
-            if (errorCode <= 0){
+            if (errorCode <= 0) {
                 errorCode = (int)FinanceErrorCode.SystemFailed;
             }
             var error = new HttpError();

@@ -1,8 +1,9 @@
 ﻿using Newtonsoft.Json;
 using System.Collections.Generic;
 
-namespace RollsMary.WebAPI.Finance.Models.V1 {
-    public class TelForgotPasswordRt {
+namespace RollsMary.WebAPI.Finance.Models.V2 {
+    public class ExtendTimeSpanOfVerifiedAcPwdRt : BaseRt {
+
         [JsonProperty(PropertyName = "appsId")]
         public string pAppsId { get; set; }
 
@@ -14,10 +15,8 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
     }
 
-    public class TelForgotPasswordRp {
-        private List<TelLoginModel> _Lst = new List<TelLoginModel>();
-
-        [JsonProperty(PropertyName = "dataList")]
-        public List<TelLoginModel> Lst { get { return _Lst; } set { _Lst = value; } }
+    public class ExtendTimeSpanOfVerifiedAcPwdRp {
+        [JsonProperty(PropertyName = "keyDeadline")]
+        public System.DateTime? pKeyDeadline { get; set; }
     }
 }
