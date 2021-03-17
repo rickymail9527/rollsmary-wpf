@@ -37,6 +37,7 @@ namespace RollsMary.Data.Infos.SMS {
         private struct __Lang {
             public const string HKG = "HKG";
         }
+
         public List<GetSMSLvl1TemplateResult> GetSMSLvl1Template(GetSMSTemplateRt pRt, ref string pMsg) {
             List<GetSMSLvl1TemplateResult> _rtnList = null;
 
@@ -513,6 +514,17 @@ namespace RollsMary.Data.Infos.SMS {
 
                         string _SpecialEnquiryTel = "";
 
+                        // OP#38966, C-Team & D-Team信息分流優化 for 交易動態
+                        Dictionary<string, string> _SpecialTeamForTran = new Dictionary<string, string>();
+                        _SpecialTeamForTran.Add("客戶推廣-C", "=bw6k7");
+                        _SpecialTeamForTran.Add("客戶推廣D-A1", "=bw6k8");
+                        _SpecialTeamForTran.Add("客戶推廣D-P1", "=bw6k8");
+                        _SpecialTeamForTran.Add("客戶推廣D-A2", "=bw6k8");
+                        _SpecialTeamForTran.Add("客戶推廣D-P2", "=bw6k8");
+                        _SpecialTeamForTran.Add("客戶推廣D-A3", "=bw6k8");
+                        _SpecialTeamForTran.Add("客戶推廣D-P3", "=bw6k8");
+
+
 
                         switch (pRt.pSMSType) {
                             case SMSTemplateType.SMS_TELB_NEWCUSTOMER:
@@ -670,7 +682,7 @@ namespace RollsMary.Data.Infos.SMS {
                             case SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER:
                             case SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER_REFUND:
                             case SMSTemplateType.SMS_MTH_INTER_WORK:
-                            #region SMS_STORE||SMS_MONTHLYINT||SMS_CHIPI
+                                #region SMS_STORE||SMS_MONTHLYINT||SMS_CHIPI
                                 //if (pRt.pSMSType SMSTemplateType.SMS_STORE== SMSTemplateType.SMS_STORE.ToString()) {
                                 //_ChipTranStore = _dc.GetSMSChip(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.ChipTranStoreModel>()).FirstOrDefault();
                                 _ttlAmt = 0;
@@ -3466,22 +3478,51 @@ namespace RollsMary.Data.Infos.SMS {
                                         }
                                         if (_smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString())) {
 
-                                            foreach (GetSMSAgentFollowTelResult _teamID in TeamFollowLst) {
-                                                _SMSTelDtl.Add(new eSMSTelDtl {
-                                                    wLang = __Lang.HKG,
-                                                    wTelNo = _teamID.wSunPeopleID,
-                                                    wSMSGrp = "",
-                                                    wIsIntApp = 'N',
-                                                    wIsSunPeople = 'A',
-                                                    wIsUOApp = 'N',
-                                                    wIsUOSMS = 'N',
-                                                    wIsSunPeopleID = 'N'
-                                                });
-                                                if (!string.IsNullOrEmpty(_telStr))
-                                                    _telStr += ", \r\n";
-                                                _telStr += _teamID.wSunPeopleID;
+                                            if (pRt.pSMSType == SMSTemplateType.SMS_ROLLING_CASH) {
+                                                foreach (GetSMSAgentFollowTelResult _teamID in TeamFollowLst) {
+                                                    _SMSTelDtl.Add(new eSMSTelDtl {
+                                                        wLang = __Lang.HKG,
+                                                        wTelNo = _teamID.wSunPeopleID,
+                                                        wSMSGrp = "",
+                                                        wIsIntApp = 'N',
+                                                        wIsSunPeople = 'A',
+                                                        wIsUOApp = 'N',
+                                                        wIsUOSMS = 'N',
+                                                        wIsSunPeopleID = 'N'
+                                                    });
+                                                    if (!string.IsNullOrEmpty(_telStr))
+                                                        _telStr += ", \r\n";
+                                                    _telStr += _teamID.wSunPeopleID;
+                                                }
+
+                                            } else {
+                                                foreach (GetSMSAgentFollowTelResult _teamID in TeamFollowLst) {
+
+                                                    string _SunPeopleID;
+                                                    if (_SpecialTeamForTran.ContainsKey(_teamID.wTeamName)) {
+                                                        _SunPeopleID = _SpecialTeamForTran[_teamID.wTeamName];
+                                                    } else {
+                                                        _SunPeopleID = _teamID.wSunPeopleID;
+                                                    }
+
+                                                    _SMSTelDtl.Add(new eSMSTelDtl {
+                                                        wLang = __Lang.HKG,
+                                                        wTelNo = _SunPeopleID,
+                                                        wSMSGrp = "",
+                                                        wIsIntApp = 'N',
+                                                        wIsSunPeople = 'A',
+                                                        wIsUOApp = 'N',
+                                                        wIsUOSMS = 'N',
+                                                        wIsSunPeopleID = 'N'
+                                                    });
+                                                    if (!string.IsNullOrEmpty(_telStr))
+                                                        _telStr += ", \r\n";
+                                                    _telStr += _teamID.wSunPeopleID;
+                                                }
                                             }
+
                                         }
+
                                         if (_smsType == SMSTemplateType.SMS_AGENT_FOLLOW_UPD) {
 
                                             foreach (var _ad in pRt.pSMSAgentFollowUpdModel.wADAccounts) {
@@ -4135,21 +4176,45 @@ namespace RollsMary.Data.Infos.SMS {
                                                 }
                                             }
                                             if (_smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString())) {
+                                                if (pRt.pSMSType == SMSTemplateType.SMS_ROLLING_CASH) {
+                                                    foreach (GetSMSAgentFollowTelResult _teamID in TeamFollowLst) {
+                                                        _SMSTelDtl.Add(new eSMSTelDtl {
+                                                            wLang = __Lang.HKG,
+                                                            wTelNo = _teamID.wSunPeopleID,
+                                                            wSMSGrp = "",
+                                                            wIsIntApp = 'N',
+                                                            wIsSunPeople = 'A',
+                                                            wIsUOApp = 'N',
+                                                            wIsUOSMS = 'N',
+                                                            wIsSunPeopleID = 'N'
+                                                        });
+                                                        if (!string.IsNullOrEmpty(_telStr))
+                                                            _telStr += ", \r\n";
+                                                        _telStr += _teamID.wSunPeopleID;
+                                                    }
+                                                } else {
+                                                    foreach (GetSMSAgentFollowTelResult _teamID in TeamFollowLst) {
+                                                        string _SunPeopleID;
+                                                        if (_SpecialTeamForTran.ContainsKey(_teamID.wTeamName)) {
+                                                            _SunPeopleID = _SpecialTeamForTran[_teamID.wTeamName];
+                                                        } else {
+                                                            _SunPeopleID = _teamID.wSunPeopleID;
+                                                        }
 
-                                                foreach (GetSMSAgentFollowTelResult _teamID in TeamFollowLst) {
-                                                    _SMSTelDtl.Add(new eSMSTelDtl {
-                                                        wLang = __Lang.HKG,
-                                                        wTelNo = _teamID.wSunPeopleID,
-                                                        wSMSGrp = "",
-                                                        wIsIntApp = 'N',
-                                                        wIsSunPeople = 'A',
-                                                        wIsUOApp = 'N',
-                                                        wIsUOSMS = 'N',
-                                                        wIsSunPeopleID = 'N'
-                                                    });
-                                                    if (!string.IsNullOrEmpty(_telStr))
-                                                        _telStr += ", \r\n";
-                                                    _telStr += _teamID.wSunPeopleID;
+                                                        _SMSTelDtl.Add(new eSMSTelDtl {
+                                                            wLang = __Lang.HKG,
+                                                            wTelNo = _SunPeopleID,
+                                                            wSMSGrp = "",
+                                                            wIsIntApp = 'N',
+                                                            wIsSunPeople = 'A',
+                                                            wIsUOApp = 'N',
+                                                            wIsUOSMS = 'N',
+                                                            wIsSunPeopleID = 'N'
+                                                        });
+                                                        if (!string.IsNullOrEmpty(_telStr))
+                                                            _telStr += ", \r\n";
+                                                        _telStr += _teamID.wSunPeopleID;
+                                                    }
                                                 }
                                             }
                                             _smsMessage = new List<SMSMessage>();
@@ -4264,6 +4329,16 @@ namespace RollsMary.Data.Infos.SMS {
 
                         List<GetUsrSMSTelResult> _UsrSMSTelList = new List<GetUsrSMSTelResult>();
                         List<GetUsrSMSTel_ForManageResult> _ManageSMSTelList = new List<GetUsrSMSTel_ForManageResult>();
+
+                        // OP#38966, C-Team & D-Team信息分流優化 for 交易動態
+                        Dictionary<string, string> _SpecialTeamForTran = new Dictionary<string, string>();
+                        _SpecialTeamForTran.Add("客戶推廣-C", "=bw6k7");
+                        _SpecialTeamForTran.Add("客戶推廣D-A1", "=bw6k8");
+                        _SpecialTeamForTran.Add("客戶推廣D-P1", "=bw6k8");
+                        _SpecialTeamForTran.Add("客戶推廣D-A2", "=bw6k8");
+                        _SpecialTeamForTran.Add("客戶推廣D-P2", "=bw6k8");
+                        _SpecialTeamForTran.Add("客戶推廣D-A3", "=bw6k8");
+                        _SpecialTeamForTran.Add("客戶推廣D-P3", "=bw6k8");
 
                         string _telStr = "";
                         #region Data
@@ -4777,9 +4852,17 @@ namespace RollsMary.Data.Infos.SMS {
                                             //if (_smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString())) {
 
                                             foreach (GetSMSAgentFollowTelResult _teamID in TeamFollowLst) {
+
+                                                string _SunPeopleID;
+                                                if (_SpecialTeamForTran.ContainsKey(_teamID.wTeamName)) {
+                                                    _SunPeopleID = _SpecialTeamForTran[_teamID.wTeamName];
+                                                } else {
+                                                    _SunPeopleID = _teamID.wSunPeopleID;
+                                                }
+
                                                 _SMSTelDtl.Add(new eSMSTelDtl {
                                                     wLang = __Lang.HKG,
-                                                    wTelNo = _teamID.wSunPeopleID,
+                                                    wTelNo = _SunPeopleID,
                                                     wSMSGrp = "",
                                                     wIsIntApp = 'N',
                                                     wIsSunPeople = 'A',
