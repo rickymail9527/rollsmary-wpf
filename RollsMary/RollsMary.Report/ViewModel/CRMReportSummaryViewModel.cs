@@ -477,6 +477,10 @@ namespace RollsMary.Report.ViewModel {
                             break;
                         case ParamType.UC_AGENT:
                             if (UcAgentCdVM == null) UcAgentCdVM = new UcAgentViewModel() { wAgentCodeText = Utils.GetLangByKey(param.wLabelName) };
+                            //2021-02-26, OP#42671, 戶口卡消費及部門功能解除不活躍限制 -- Add "CHECKBOOKINGEXPENSERPT"
+                            if (pFunctionCd == "CHECKBOOKINGEXPENSERPT" ) {
+                                UcAgentCdVM.IncludeTerminate = "Y";
+                            }
                             this.IsUC_AGENTVisible = true;
                             break;
                         case ParamType.UC_AGENT_I:

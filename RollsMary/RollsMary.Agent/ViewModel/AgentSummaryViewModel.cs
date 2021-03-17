@@ -2536,7 +2536,10 @@ namespace RollsMary.Agent.ViewModel {
                             IsMatchBirthDate = item.IsMatchBirthDate,
                             IsMatchIDNo = item.IsMatchIDNo,
                             IsMatchName = item.IsMatchName,
-                            Remark = item.Remark + (!string.IsNullOrWhiteSpace(item.CheckName) ? string.Format(" " + _hitBlackListTitle, item.CheckName, _blackListType) : ""),
+                            //Remark = item.Remark + (!string.IsNullOrWhiteSpace(item.CheckName) ? string.Format(" " + _hitBlackListTitle, item.CheckName, _blackListType) : ""),
+                            Remark = item.Remark,                                                                                                               //OP#40521, [黑名單] 黑名單優化 2021-02-03
+                            RemarkTitle = (!string.IsNullOrWhiteSpace(item.CheckName) ? string.Format(_hitBlackListTitle, item.CheckName, _blackListType) : ""), //OP#40521, [黑名單] 黑名單優化 2021-02-03
+                            IsDisplayRemarkTitle = !string.IsNullOrWhiteSpace(item.CheckName),                                                                    //OP#40521, [黑名單] 黑名單優化 2021-02-03
                             //Photo = _image,
                             PhotoByte = pbyte,
                             PhotoGuid = item.PhotoUUID
@@ -6234,6 +6237,9 @@ namespace RollsMary.Agent.ViewModel {
             // R#48167，資料來源
             GridViewColumn _Col_wExpGroup = new GridViewColumn { Header = Lang.wExpGroup, DisplayMemberBinding = new Binding("wExpGroup") };
 
+            //OP#40412,R#7033, 積分概況優化-消費來源 @2021-02-19
+            GridViewColumn _Col_wExpGroup_eExpTran = new GridViewColumn { Header = (Lang.mExpense + Lang.wChannel), DisplayMemberBinding = new Binding("wExpGroup") };
+
             #endregion Define GridViewColumn
 
             #region Grid Template
@@ -6665,7 +6671,6 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wRemark);
                     _GridView.Columns.Add(_Col_wExpirePeriod);
                     _GridView.Columns.Add(_Col_wRemark_Instant);
-
                     break;
                 case "PopEXPDrink":
 

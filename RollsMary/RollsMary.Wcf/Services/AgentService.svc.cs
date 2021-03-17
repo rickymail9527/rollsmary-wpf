@@ -4550,6 +4550,25 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+
+        public GetAgentAccTypeLogRp GetAgentAccTypeLog(GetAgentAccTypeLogRt pRt) {
+            GetAgentAccTypeLogRp _rp = new GetAgentAccTypeLogRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentAccTypeLog(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
         public GetBlackListInfoByMatchKeyV2Rp GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt) {
             GetBlackListInfoByMatchKeyV2Rp _rp = new GetBlackListInfoByMatchKeyV2Rp();
 

@@ -545,4 +545,72 @@
       <Column Name="ItemValue" Type="System.String" DbType="NVarChar(4000) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetAgentAccTypeLog" Method="GetAgentAccTypeLog">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pTop" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pHasUpdate" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pUpdDataAction" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pFromDT" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDT" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetAgentAccTypeLogResult">
+      <Column Name="wYearMth" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDataAction" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="HasUpdate" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="UpdateHasError" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="RollingMaxDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="SysRemark" Type="System.String" DbType="NVarChar(3000) NOT NULL" CanBeNull="false" />
+      <Column Name="Remark" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="UpdateErrorRemark" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="PDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="RuleGroupFm" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="AccountTypeFm" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="MemberDateFm" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="LevelDateFm" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="RuleGroupTo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AccountTypeTo" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="MemberDateTo" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="LevelDateTo" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="AccountTypeCal" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="MemberDateCal" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="LevelDateCal" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="SnapshotAccountTypeFm" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="SnapshotAccountTypeTo" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="LastTranV2Rid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="UsedRollingStartDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="UsedRollingEndDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="IsFmManualChangeAcctType" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="IsFmManualChangeData" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="IsFmManualRecal" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="IsFmChangeRuleGroup" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="IsFmFirstCal" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="IsFmExpired" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="RsIsUp" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="RsIsDown" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="RsIsUpdAccTypeLevel" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="RsIsExtendMemberDt" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="RsIsExtendLevelDt" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="RsIsUpdUsedRollingDt" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="RsIsThisMonthNearlyDown" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="RuleCheckType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="RuleYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="RollingAmtHKD_Month" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="RollingAmtHKD_Month_ExcludeUsed" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="RollingAmtHKD_OneGame" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="OneGameRolling_RollTranNo" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="LevelUsedLastRollTranNo" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="RollingDay" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="IOUOverDay" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RecKey" Type="System.String" DbType="VarChar(36) NOT NULL" CanBeNull="false" />
+      <Column Name="BatchNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDataSource" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDataTableName" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDataTableRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CalUpKeepJson" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

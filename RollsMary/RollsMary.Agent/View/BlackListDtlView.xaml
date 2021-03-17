@@ -34,11 +34,11 @@
                 <StackPanel Orientation="Vertical">
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                         <TextBlock Text="{x:Static lang:Lang.BlackListName}" Style="{StaticResource LabelStyle}"/>
-                        <TextBox MaxLength="50" MinWidth="120" Text="{Binding BlackListResult.BlackListName,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True,ValidatesOnDataErrors=True}"></TextBox>
+                        <TextBox MaxLength="50" MinWidth="300" Text="{Binding BlackListResult.BlackListName,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True,ValidatesOnDataErrors=True}"></TextBox>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                         <TextBlock Text="{x:Static lang:Lang.BlackListTransliterate}" Style="{StaticResource LabelStyle}"/>
-                        <TextBox MaxLength="14" MinWidth="120" Text="{Binding BlackListResult.BlackListTransliterate,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True,ValidatesOnDataErrors=True}"></TextBox>
+                        <TextBox MaxLength="50" MinWidth="300" Text="{Binding BlackListResult.BlackListTransliterate,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True,ValidatesOnDataErrors=True}"></TextBox>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                         <TextBlock Text="{x:Static lang:Lang.Nationality}" Style="{StaticResource LabelStyle}"/>
@@ -108,8 +108,8 @@
                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.Remark}" />
                         <TextBox
-                        Width="480"
-                        Height="50"
+                        Width="500"
+                        Height="auto"
                         AcceptsReturn="True"
                         Style="{StaticResource TextContentStyle}"
                         Text="{Binding BlackListResult.Remark, Mode=TwoWay}"
