@@ -225,6 +225,9 @@
     <EmbeddedResource Include="Templates\TravelAgencyInvoiceTemplate.xlsx">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </EmbeddedResource>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.CRM_GetSMSAgentFollowTelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.CRM_GetUsrSMSGroupBySMSTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
