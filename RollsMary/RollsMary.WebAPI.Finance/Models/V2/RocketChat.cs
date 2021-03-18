@@ -36,6 +36,11 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         public long pRowID { get; set; }
     }
 
+    public class AgentFollowGetTeamChatUserListRt {
+        [JsonProperty(PropertyName = "rowID")]
+        public long pRowID { get; set; }
+    }
+
     public class AgentFollowGetChatUserInfoRt {
         [JsonProperty(PropertyName = "username")]
         public string pUsername { get; set; }
@@ -177,6 +182,22 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
 
         [JsonProperty(PropertyName = "agentLogin")]
         public string AgentLogin { get; set; }
+
+        [JsonProperty(PropertyName = "agentCName")]
+        public string AgentCName { get; set; }
+
+        [JsonProperty(PropertyName = "agentEName")]
+        public string AgentEName { get; set; }
+
+        [JsonProperty(PropertyName = "agentCodeOld")]
+        public string AgentCode_Old { get; set; }
+
+        [JsonProperty(PropertyName = "agentCodeSrc")]
+        public string AgentCode_Src { get; set; }
+
+        [JsonProperty(PropertyName = "userRid")]
+        public long UserRid { get; set; }
+
 
         [JsonIgnore]
         public Dictionary<string, string> CustomFields { get; set; }

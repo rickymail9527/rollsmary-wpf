@@ -191,7 +191,23 @@ BEGIN
 				SET @pErrMsg = 'ERR_AUTH_NOT_FOUND';
 				RAISERROR(@pErrMsg, 16, 1);		
 			END
-			
+
+			IF (@sRecType = 'SFAPPS' AND @sProcessType IN ('BO_TEMP_AGENT_PW','BO_RESET_AGENT_PW')) OR (@sRecType = 'PBX_API' AND @sProcessType IN ('APPS_FORGOT_PASSWORD')) BEGIN
+				DECLARE 
+					@sTempPWDTimeout		int,
+					@sLoginPWDTimeout		int
+					SELECT @sTempPWDTimeout = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = 'TEMP_PWD_TIMEOUT' --臨時密碼的有效時間為24h
+					SELECT @sLoginPWDTimeout = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = 'LOGIN_ONE_TIME_PWD_TIMEOUT' --登錄相關的有效時間為180s
+					IF EXISTS(SELECT TOP(1) * FROM [SUNERP].[dbo].[FinanceAppsApiAuthTran] faat INNER JOIN [SUNERP].[dbo].[FinanceAppsApiAuthTranDtl] aatd ON faat.RowID = aatd.RefRowID WHERE faat.DialCode = @sDialCode AND faat.Tel = @sTel AND faat.RecStatus = 'O' 
+					AND ((faat.RecType = 'SFAPPS' AND faat.ProcessType IN ('BO_TEMP_AGENT_PW','BO_RESET_AGENT_PW')) OR (faat.RecType = 'PBX_API' AND faat.ProcessType IN ('APPS_FORGOT_PASSWORD')))
+					AND aatd.StartDateTime > CASE WHEN faat.ProcessType = 'BO_TEMP_AGENT_PW' THEN DATEADD(SECOND, -1 * @sTempPWDTimeout, @sNow) ELSE DATEADD(SECOND, -1 * @sLoginPWDTimeout, @sNow) END ORDER BY faat.CrtTimestamp DESC)  
+					BEGIN
+						SET @pErrCode = 8045;
+						SET @pErrMsg = 'ERR_VALID_OTP_EXIST';
+						RAISERROR(@pErrMsg, 16, 1);	
+					END
+			END
+
 			IF NOT EXISTS(SELECT 1
 				FROM Rollsmary.dbo.mAgent ag
 				INNER JOIN Rollsmary.dbo.mAgent auth ON auth.wUpLvlAgentCodeIn = ag.wAgentCodeIn

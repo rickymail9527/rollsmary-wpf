@@ -405,5 +405,29 @@ namespace RollsMary.BPlay.Service {
             }
             return _rtn;
         }
+
+        public GetBlackListInfoByMatchKeyV2Rp GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt) {
+            GetBlackListInfoByMatchKeyV2Rp _rtn = new GetBlackListInfoByMatchKeyV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetBlackListInfoByMatchKeyV2(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetBlackListInfoByMatchKeyV2Rp> GetBlackListInfoByMatchKeyV2Async(GetBlackListInfoByMatchKeyV2Rt pRt) {
+            GetBlackListInfoByMatchKeyV2Rp _rtn = new GetBlackListInfoByMatchKeyV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBlackListInfoByMatchKeyV2Async(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

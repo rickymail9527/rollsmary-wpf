@@ -18502,6 +18502,9 @@ namespace RollsMary.Settlement.SettlementService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRemarkField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pYearMthField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
             get {
@@ -18641,6 +18644,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((object.ReferenceEquals(this.pRemarkField, value) != true)) {
                     this.pRemarkField = value;
                     this.RaisePropertyChanged("pRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pYearMth {
+            get {
+                return this.pYearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pYearMthField, value) != true)) {
+                    this.pYearMthField = value;
+                    this.RaisePropertyChanged("pYearMth");
                 }
             }
         }
@@ -36494,8 +36510,8 @@ namespace RollsMary.Settlement.SettlementService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SettlementCont" +
-        "ext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.Settlem" +
+        "entDataContext")]
     [System.SerializableAttribute()]
     public partial class GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -36519,6 +36535,12 @@ namespace RollsMary.Settlement.SettlementService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PrivateTelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RollSourceTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SubTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TeamNameField;
@@ -36613,6 +36635,32 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((object.ReferenceEquals(this.PrivateTelField, value) != true)) {
                     this.PrivateTelField = value;
                     this.RaisePropertyChanged("PrivateTel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RollSourceType {
+            get {
+                return this.RollSourceTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RollSourceTypeField, value) != true)) {
+                    this.RollSourceTypeField = value;
+                    this.RaisePropertyChanged("RollSourceType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string SubType {
+            get {
+                return this.SubTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SubTypeField, value) != true)) {
+                    this.SubTypeField = value;
+                    this.RaisePropertyChanged("SubType");
                 }
             }
         }

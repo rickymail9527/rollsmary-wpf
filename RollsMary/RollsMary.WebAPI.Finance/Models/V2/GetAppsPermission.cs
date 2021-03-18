@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.Finance.Models.V2 {
-    public class GetAgentSelfPermissionRt {
+    public class GetAgentSelfPermissionRt : BaseRt {
 
         [JsonProperty(PropertyName = "countryDialingCd")]
         public string DialCode { get; set; }
@@ -38,6 +38,10 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         private List<string> _appPermissionsLst = new List<string>();
         [JsonProperty(PropertyName = "appPermissions")]
         public List<string> appPermissions { get { return _appPermissionsLst; } set { _appPermissionsLst = value; } }
+
+        //private List<string> _shortcutPermissionsLst = new List<string>();
+        //[JsonProperty(PropertyName = "shortcutPermissions")]
+        //public List<string> shortcutPermissions { get { return _shortcutPermissionsLst; } set { _shortcutPermissionsLst = value; } }
     }
 
     public class GetAgentsPermissionRt {
@@ -48,6 +52,29 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
     public class GetAgentsPermission : BaseReponseModel {
         [JsonProperty(PropertyName = "agentPermissions")]
         public Dictionary<string, List<string>> AgentPermissions { get; set; }
+    }
+
+
+    public class GetAgentAuthPermission : BaseReponseModel {
+        private List<PermissionCdModel> _appPermissionsLst = new List<PermissionCdModel>();
+        [JsonProperty(PropertyName = "permissions")]
+        public List<PermissionCdModel> permissions { get { return _appPermissionsLst; } set { _appPermissionsLst = value; } }
+    }
+
+    public class GetPrivateAccConfigPermission : BaseReponseModel {
+        private List<PermissionCdModel> _appPermissionsLst = new List<PermissionCdModel>();
+        [JsonProperty(PropertyName = "permissions")]
+        public List<PermissionCdModel> permissions { get { return _appPermissionsLst; } set { _appPermissionsLst = value; } }
+    }
+
+
+    public class PermissionCdModel {
+        // For API error response
+        [JsonProperty(PropertyName = "featureCd")]
+        public string featureCd { get; set; }
+
+        [JsonProperty(PropertyName = "isActive")]
+        public bool isActive { get; set; }
     }
 
     public class BaseReponseModel {

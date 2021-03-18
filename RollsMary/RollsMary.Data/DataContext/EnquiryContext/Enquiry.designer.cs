@@ -4136,6 +4136,8 @@ namespace RollsMary.Data.DataContext.EnquiryContext
 		
 		private string _wRequest_Data;
 		
+		private System.Nullable<System.DateTime> _wVerificationDT;
+		
 		private System.Nullable<int> _record_count;
 		
 		public GetCiscoActionHistory_EnquiryResult()
@@ -4442,6 +4444,22 @@ namespace RollsMary.Data.DataContext.EnquiryContext
 				if ((this._wRequest_Data != value))
 				{
 					this._wRequest_Data = value;
+				}
+			}
+		}
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wVerificationDT", DbType="DateTime")]
+		public System.Nullable<System.DateTime> wVerificationDT
+		{
+			get
+			{
+				return this._wVerificationDT;
+			}
+			set
+			{
+				if ((this._wVerificationDT != value))
+				{
+					this._wVerificationDT = value;
 				}
 			}
 		}

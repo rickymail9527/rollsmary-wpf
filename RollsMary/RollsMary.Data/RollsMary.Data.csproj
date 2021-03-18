@@ -899,6 +899,7 @@
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetTranTransferFundSCMV3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRTelebWalletTranRemainAmountSCMv3.cs" />
     <Compile Include="Infos\Report\StoreReport\AtRptChipStore1Report_NoLineGrp.cs" />
+    <Compile Include="Infos\Report\StoreReport\ExRptChipTranONReport.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptAccTypeWillUpDn.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptCRMContactTran.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptHighDepositAgent.cs" />
@@ -1973,6 +1974,7 @@
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentAccAppFormVisibilityRt.cs" />
     <Compile Include="RequestModels\Agent\FinAppSetAgentTel.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentAccTypeLogRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_TripPointRt.cs" />
     <Compile Include="RequestModels\Agent\GetBlackListByIDNoInEmployeeBlackListRt.cs" />
     <Compile Include="RequestModels\Agent\GetBlackListImportDtlRt.cs" />
@@ -2013,6 +2015,7 @@
     <Compile Include="RequestModels\Agent\SetProcessManualAgentAccountTypeV4Rt.cs" />
     <Compile Include="RequestModels\Base\CallModifyBenefitsRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentAuthTelByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Base\GetAgentLabelRt.cs" />
     <Compile Include="RequestModels\Base\GeteSettleTranAdditionalFeeRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentReferrerUCRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentBenefitsLstRt.cs" />
@@ -2046,6 +2049,7 @@
     <Compile Include="RequestModels\Base\SetProcessTelebetTranDtlFundInRefRt.cs" />
     <Compile Include="RequestModels\Base\SetProcessTelebetWalletTranCompleteRt.cs" />
     <Compile Include="RequestModels\BPlay\CheckCanBPlayMaxRatioRt.cs" />
+    <Compile Include="RequestModels\BPlay\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\BPlay\GetBPlayTranCommRateHistoryLstRt.cs" />
     <Compile Include="RequestModels\BPlay\GetBPlayTranCommRateHistoryRt.cs" />
     <Compile Include="RequestModels\BPlay\SetBPlayTranCommRateHistoryRt.cs" />

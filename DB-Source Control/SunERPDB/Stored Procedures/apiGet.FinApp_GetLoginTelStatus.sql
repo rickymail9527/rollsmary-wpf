@@ -136,7 +136,7 @@ BEGIN
 	END
 
 	---------- IsResetPW ----------
-	SELECT TOP (1) @sRecStatus = aaat.RecStatus, @sAgentCodeIn = AgentCodeIn, @sTempRequestId = RowID FROM SUNERP.dbo.FinanceAppsApiAuthTran aaat WHERE aaat.RecType = 'SFAPPS' AND aaat.ProcessType = 'BO_RESET_AGENT_PW' AND aaat.DialCode = @pDialCode AND aaat.Tel = @pTel AND aaat.CrtTimestamp > DATEADD(SECOND, -1 * @sTempPWDTimeout, @sNow) ORDER BY aaat.CrtTimestamp DESC
+	SELECT TOP (1) @sRecStatus = aaat.RecStatus, @sAgentCodeIn = aaat.AgentCodeIn, @sTempRequestId = aaat.RowID FROM SUNERP.dbo.FinanceAppsApiAuthTran aaat INNER JOIN SUNERP.dbo.FinanceAppsApiAuthTranDtl aatd ON aaat.RowID = aatd.RefRowID WHERE aaat.RecType = 'SFAPPS' AND aaat.ProcessType = 'BO_RESET_AGENT_PW' AND aaat.DialCode = @pDialCode AND aaat.Tel = @pTel AND aatd.StartDateTime > DATEADD(SECOND, -1 * @sLoginPWDTimeout, @sNow) ORDER BY aaat.CrtTimestamp DESC
 	IF @@ROWCOUNT = 0 OR @sRecStatus <> 'O' BEGIN
 		SET @sIsResetPW = 'N'
 		SET @sTargetAgentCodeIn = CASE WHEN @sTargetAgentCodeIn <> '' THEN @sTargetAgentCodeIn ELSE '' END
@@ -176,19 +176,18 @@ BEGIN
 
 	---------- Check Otp Vaild ----------
 	
-    SELECT * INTO #sApiAuthTran FROM dbo.FinanceAppsApiAuthTran WHERE RowID = @sRequestID
-    IF @@ROWCOUNT > 0 AND @sRecStatus = 'O' BEGIN
+    SELECT * INTO #sApiAuthTran FROM dbo.FinanceAppsApiAuthTran WHERE RowID = @sRequestID AND RecStatus = 'O'
+    IF @@ROWCOUNT > 0 BEGIN
         DECLARE
             @sTimeOut_LimitKey            VARCHAR(50),
             @sTimeOut_Limit               INT = 0
 
 		SELECT * INTO #sApiAuthTranDtl FROM dbo.FinanceAppsApiAuthTranDtl WHERE RefRowID = @sRequestID
 
-		SELECT @sTimeOut_LimitKey = CASE WHEN ProcessType IN ('BO_TEMP_AGENT_PW', 'BO_RESET_AGENT_PW') THEN 'TEMP_PWD_TIMEOUT' --臨時密碼的有效時間為24h
-										 WHEN ProcessType IN ('APPS_FORGOT_PASSWORD') THEN 'LOGIN_ONE_TIME_PWD_TIMEOUT' --登錄相關的有效時間為180s
+		SELECT @sTimeOut_LimitKey = CASE WHEN ProcessType IN ('BO_TEMP_AGENT_PW') THEN 'TEMP_PWD_TIMEOUT' --臨時密碼的有效時間為24h
+										 WHEN ProcessType IN ('BO_RESET_AGENT_PW', 'APPS_FORGOT_PASSWORD') THEN 'LOGIN_ONE_TIME_PWD_TIMEOUT' --登錄相關的有效時間為180s
 				                         ELSE 'ONE_TIME_PWD_TIMEOUT' END --正常一次性密碼的有效時間是300s
 		FROM #sApiAuthTran
-
         SET @sTimeOut_LimitKey = ISNULL(@sTimeOut_LimitKey, 'ONE_TIME_PWD_TIMEOUT')
 		SELECT @sTimeOut_Limit = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = @sTimeOut_LimitKey
 

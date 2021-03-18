@@ -38,6 +38,9 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
+        private bool _IsDisplayRemarkTitle;
+        public bool IsDisplayRemarkTitle { get { return _IsDisplayRemarkTitle; } set { Set(() => IsDisplayRemarkTitle, ref _IsDisplayRemarkTitle, value); } }
+
 
         private ICommand _photoClickCommand;
         public ICommand PhotoClickCommand {
@@ -89,6 +92,7 @@ namespace RollsMary.Base.ViewModel.Popup {
     }
 
     public class BlackListItem {
+        public long? BlackListRID { get; set; }
         public string BlackListName { get; set; }
         public string BlackListType { get; set; }
         public string BlackListCompName { get; set; }
@@ -99,6 +103,8 @@ namespace RollsMary.Base.ViewModel.Popup {
         public string IsMatchIDNo { get; set; }
         public string IsMatchName { get; set; }
         public string Remark { get; set; }
+        public string RemarkTitle { get; set; }        //OP#40521, [黑名單] 黑名單優化 2021-02-03
+        public bool IsDisplayRemarkTitle { get; set; } //OP#40521, [黑名單] 黑名單優化 2021-02-03
         public BitmapImage Photo { get; set; }
         public byte[] PhotoByte { get; set; }
         public string PhotoGuid { get; set; }

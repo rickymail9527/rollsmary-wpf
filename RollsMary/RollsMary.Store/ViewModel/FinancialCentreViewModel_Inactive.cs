@@ -157,6 +157,8 @@ namespace RollsMary.Store.ViewModel {
                     UcAmountVM.IsShowDollar = true;
                 }
 
+                
+
 
                 if (!string.IsNullOrEmpty(((FinancialCentreModel)ParamIn).bAgentCodeIn)) {
 
@@ -719,6 +721,17 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
+        private UcDateViewModel __UcDateVM_wEstUnHoldDate;
+        public UcDateViewModel UcDateVM_wEstUnHoldDate {
+            get {
+                if (__UcDateVM_wEstUnHoldDate == null) {
+                    __UcDateVM_wEstUnHoldDate = new UcDateViewModel() { IsShowDate = true };
+                    __UcDateVM_wEstUnHoldDate.IsShowDateText = false;
+                }
+                return __UcDateVM_wEstUnHoldDate;
+            }
+        }
+
 
         private UcCompanyViewModel __UcCompanyVM;
         public UcCompanyViewModel UcCompanyVM {
@@ -1239,6 +1252,7 @@ namespace RollsMary.Store.ViewModel {
                     RaisePropertyChanged("Vis_WithStore");
                     RaisePropertyChanged("Vis_IsInterest");
                     RaisePropertyChanged("Vis_APPRefNo");
+                    RaisePropertyChanged("Vis_CRM_HOLD");
                     SetRollingApplicationMainType();
 
 
@@ -2484,7 +2498,7 @@ namespace RollsMary.Store.ViewModel {
 
 
         public bool Vis_IsInterest {
-            get { return FinancialServiceType == "DEPOSIT" && FinancialTranType == "HOLD"; }
+            get { return FinancialServiceType == "DEPOSIT" && FinancialTranType == "HOLD" && !Vis_CRM_HOLD; }
         }
 
 
@@ -4317,6 +4331,8 @@ namespace RollsMary.Store.ViewModel {
                                         wIsInterest = wIsInterest
                                         ,
                                         wMIType = (wIsInterest_PJ == 'Y') ? "PJ_HOLD" : (wIsInterest_Store == 'Y') ? "STORE_HOLD" : ""
+                                        ,
+                                        wEstUnHoldDate = UcDateVM_wEstUnHoldDate.wDate
                                     } :
                                     new CapitalTranDtl() {
                                         DtlID = _tmpDtlCount,
@@ -5380,8 +5396,8 @@ namespace RollsMary.Store.ViewModel {
 
             //Freeze
             if (Vis_Freeze_Detail && Capital_Freeze_Data != null) {
-                if (Capital_Freeze_Data.Where(q => q.wRefNo != null && q.wRefNo.Contains(FilterText)).Any()) {
-                    Capital_Freeze_Data_Item = Capital_Freeze_Data.Where(q => q.wRefNo != null && q.wRefNo.Contains(FilterText)).FirstOrDefault();
+                if (Capital_Freeze_Data.Where(q => (q.wRefNo != null && q.wRefNo.Contains(FilterText)) || (q.wAgentCode_Old != null && q.wAgentCode_Old.Contains(FilterText)) || (q.wAgentCode_Src != null && q.wAgentCode_Src.Contains(FilterText))).Any()) {
+                    Capital_Freeze_Data_Item = Capital_Freeze_Data.Where(q => (q.wRefNo != null && q.wRefNo.Contains(FilterText)) || (q.wAgentCode_Old != null && q.wAgentCode_Old.Contains(FilterText)) || (q.wAgentCode_Src != null && q.wAgentCode_Src.Contains(FilterText))).FirstOrDefault();
                 }
             }
 
@@ -5833,8 +5849,15 @@ namespace RollsMary.Store.ViewModel {
                 RaisePropertyChanged("wTotalWithDraw");
 
                 if (!IsStoreCard && !IsStoreNegative) {
-                    if (_data.wWithdrawAmt > _data.wBAmount) {
-                        _data.wWithdrawAmt = _data.wBAmount;
+                    //if (AreaType == "O" && !IsWithStore && _data.wLocationGrp != LoginInfo.wCompLocationGrp) {
+                    if (AreaType == "O" && !IsWithStore && _data.wLocationGrp != UcAmountVM_To.wLocationGrp) {
+                        if (_data.wWithdrawAmt > _data.wBAmount_Win) {
+                            _data.wWithdrawAmt = _data.wBAmount_Win;
+                        }
+                    } else {
+                        if (_data.wWithdrawAmt > _data.wBAmount) {
+                            _data.wWithdrawAmt = _data.wBAmount;
+                        }
                     }
                 }
 
@@ -7866,12 +7889,12 @@ namespace RollsMary.Store.ViewModel {
         //2019-09-16  月息單管理 ->新增（綜合理財）UI ADD 新月息
         public bool Vis_MIType { get { return (FinancialTranType == "MTHINTEREST") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType); } }
 
-        public bool Vis_OperateRefNo { get { return (FinancialTranType == "HOLD") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType); } }
+        public bool Vis_OperateRefNo { get { return (FinancialTranType == "HOLD") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType) && !Vis_CRM_HOLD; } }
 
-        public bool Vis_ForeignRefNo { get { return (FinancialTranType == "HOLD") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType); } }
+        public bool Vis_ForeignRefNo { get { return (FinancialTranType == "HOLD") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType) && !Vis_CRM_HOLD; } }
 
-        public bool Vis_BPlayRefNo { get { return (FinancialTranType == "HOLD") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType); } }
-        public bool Vis_Program { get { return (FinancialTranType == "HOLD") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType); } }
+        public bool Vis_BPlayRefNo { get { return (FinancialTranType == "HOLD") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType) && !Vis_CRM_HOLD; } }
+        public bool Vis_Program { get { return (FinancialTranType == "HOLD") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType) && !Vis_CRM_HOLD; } }
 
         public bool Vis_UcAgentVM_Repayment {
             get {
@@ -7888,13 +7911,17 @@ namespace RollsMary.Store.ViewModel {
         public bool Vis_APPRefNo {
             get {
                 return
-UcAgentVM.AgentData != null && UcAgentVM.AgentData.wIsCF_NON_STANDARD == 'Y'
-&& FinancialTranType == "CHIPB"
-&& FinancialServiceType != "DEPOSIT"
-&& new string[] { "CHIPB" }.Contains(FinancialTranType)
-&& new string[] { "REPAYMENT", "CASH", "" }.Contains(FinancialActionType);
+                    UcAgentVM.AgentData != null && UcAgentVM.AgentData.wIsCF_NON_STANDARD == 'Y'
+                    && FinancialTranType == "CHIPB"
+                    && FinancialServiceType != "DEPOSIT"
+                    && new string[] { "CHIPB" }.Contains(FinancialTranType)
+                    && new string[] { "REPAYMENT", "CASH", "" }.Contains(FinancialActionType);
                 //&& !string.IsNullOrEmpty(wRollingBatchGuid)
             }
+        }
+
+        public bool Vis_CRM_HOLD {
+            get { return _wCRMSkipAuth && FinancialServiceType == "DEPOSIT"; }
         }
 
         #endregion

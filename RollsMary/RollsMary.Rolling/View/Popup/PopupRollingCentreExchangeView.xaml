@@ -84,7 +84,14 @@
                         Margin="0,5"
                         Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCustCName}" />
-                        <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" />
+                        <uc:UcCustomerView DataContext="{Binding UcCustomerVM}"  />
+                        <!--<uc:UcCustomerView DataContext="{Binding UcCustomerVM}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="LostFocus">
+                                    <i:InvokeCommandAction Command="{Binding Amount_LostFocusCommmand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </uc:UcCustomerView>-->
 
                     </StackPanel>
 

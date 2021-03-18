@@ -1,4 +1,14 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
@@ -12,16 +22,6 @@ using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.OptionItem;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
 
 namespace RollsMary.Settlement.ViewModel {
     public class SettleItemSetLstViewModel : ViewModelBase {
@@ -410,6 +410,12 @@ namespace RollsMary.Settlement.ViewModel {
         public string AgentName { get { return __agentName; } set { Set(() => AgentName, ref __agentName, value); } }
         private string __appliedReason;
         public string AppliedReason { get { return __appliedReason; } set { Set(() => AppliedReason, ref __appliedReason, value); } }
+        private string __rollSourceType;
+        public string RollSourceType { get { return __rollSourceType; } set { Set(() => RollSourceType, ref __rollSourceType, value); } }
+
+        private string __subType;
+        public string SubType { get { return __subType; } set { Set(() => SubType, ref __subType, value); } }
+
         private string __agentFollowMembers;
         public string AgentFollowers { get { return __agentFollowMembers; } set { Set(() => AgentFollowers, ref __agentFollowMembers, value); } }
         private bool __isApplicationDtlShow;
@@ -1702,6 +1708,8 @@ namespace RollsMary.Settlement.ViewModel {
                 _spvm.UcAgentCodeVM.wAgentCodeIn = appInfo.AgentCodeIn;
                 AgentName = appInfo.AgntCName;
                 AppliedReason = appInfo.AppliedReason;
+                SubType = appInfo.SubType;
+                RollSourceType = appInfo.RollSourceType;
                 var agentFollowLeaderLst = new List<GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult>();
                 var agentFollowMemberMap = new Dictionary<string, List<GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult>>();
                 List<GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult> memberList;

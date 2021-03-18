@@ -24,7 +24,7 @@ namespace RollsMary.WebAPI.Finance.Models.Filter {
                     ClientIP = System.Web.HttpContext.Current != null ? System.Web.HttpContext.Current.Request.UserHostAddress : "",
                     App = "SUNFinanceV2",
                     Direction = LoggingDirection.IN,
-                    ApiName = pApiName,
+                    ApiName = pApiName + " (SystemMaintenance)",
                     ClientRequestTime = new DateTime(1990, 1, 1),
                     ResponseTimeUTC = DateTime.UtcNow,
                     RequestHeader = System.Web.HttpContext.Current != null ? System.Web.HttpContext.Current?.Request?.Headers?.ToString() : "",

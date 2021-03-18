@@ -1,7 +1,7 @@
 ﻿using Newtonsoft.Json;
 
 namespace RollsMary.WebAPI.Finance.Models.V2 {
-    public class GetLoginTelStatusRt {
+    public class GetLoginTelStatusRt : BaseRt {
         [JsonProperty(PropertyName = "appsId")]
         public string pAppsId { get; set; }
 

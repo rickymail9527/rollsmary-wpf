@@ -9,6 +9,9 @@ CREATE PROCEDURE [spq].[GetBlackListInfoByMatchKeyV2](
   條件: 1.姓名+證件號碼+出生日期 : NAME_IDNO_BIRTHDATE   2.證件號碼 IDNO  3.姓名+證件號碼 NAME_IDNO  4.姓名+出生日期: NAME_BIRTHDATE  5.姓名 NAME	
   開戶時條件：1.姓名+證件號碼 2.姓名+出生日期
 
+  OP#40521, [黑名單] 黑名單優化
+  -Fix No CompCname issue
+
 */
 	@pJson NVARCHAR(MAX),   -- 需要check的lst，支持多個
 	@pCompNo INT, --用於Check賭場黑名單
@@ -66,26 +69,28 @@ BEGIN
 	SET NOCOUNT ON;
 	DECLARE @sNow DATE = dbo.fnUTC8Now();
 
-	/*
+
 	--For dbml Return
-	DECLARE @sRtnTable AS TABLE(
-		CompNo INT,
-		LogType VARCHAR(15),
-		AgentCodeIn VARCHAR(14),
-		CustFromDB VARCHAR(15),
-		CustomerRID BIGINT,
-		BlackListRID BIGINT,
-		LogCondition VARCHAR(30),
-		IsMatchName VARCHAR(1),
-		IsMatchIDNo VARCHAR(1),
-		IsMatchBirthDate VARCHAR(1),
-		BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), Nationality VARCHAR(3), 
-		BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(100), BlackListType VARCHAR(10), BlackListCompNo INT, BlackListCompName NVARCHAR(30)
-		,PhotoData VARBINARY(MAX),PhotoUUID VARCHAR(30),ProhibitEndDate DATE,CheckName NVARCHAR(30),
-		Remark NVARCHAR(200)
-	);
-	SELECT * FROM @sRtnTable; return;
-	--*/
+	IF 1 = 0
+	BEGIN
+		DECLARE @sRtnTable AS TABLE(
+			CompNo INT,
+			LogType VARCHAR(15),
+			AgentCodeIn VARCHAR(14),
+			CustFromDB VARCHAR(15),
+			CustomerRID BIGINT,
+			BlackListRID BIGINT,
+			LogCondition VARCHAR(30),
+			IsMatchName VARCHAR(1),
+			IsMatchIDNo VARCHAR(1),
+			IsMatchBirthDate VARCHAR(1),
+			BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), Nationality VARCHAR(3), 
+			BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(100), BlackListType VARCHAR(10), BlackListCompNo INT, BlackListCompName NVARCHAR(30)
+			,PhotoData VARBINARY(MAX),PhotoUUID VARCHAR(30),ProhibitEndDate DATE,CheckName NVARCHAR(30),
+			Remark NVARCHAR(200)
+		);
+		SELECT * FROM @sRtnTable; return;
+	END
 
 	CREATE TABLE #sDataSet_InputCheckLst(
 		RowNum BIGINT,LogType VARCHAR(15),AgentCodeIn VARCHAR(14),CustFromDB VARCHAR(15),CustomerRID BIGINT,CustName NVARCHAR(30),CustIDNo VARCHAR(100),CustBirthDate DATE
@@ -287,7 +292,7 @@ BEGIN
 				NULL AS PhotoData, NULL AS PhotoUUID,cbl.ProhibitEndDate, '' AS CheckName, cbl.Remark
 		FROM cteBlackListResult cbl
 		LEFT JOIN #sRtnTable rt ON cbl.BlackListRID = rt.BlackListRID
-		LEFT JOIN RollsMary.dbo.mCompany mp ON mp.wCompNo = rt.BlackListCompNo
+		LEFT JOIN RollsMary.dbo.mCompany mp ON mp.wCompNo = cbl.BlackListCompNo
 		WHERE rt.BlackListRID IS NULL
 
 		--查數易要check所有相關戶口
@@ -332,7 +337,7 @@ BEGIN
 					NULL AS PhotoData, NULL AS PhotoUUID,cbl.ProhibitEndDate, cbl.CheckName, cbl.Remark
 			FROM cteBlackListResult cbl
 			LEFT JOIN #sRtnTable rt ON cbl.BlackListRID = rt.BlackListRID
-			LEFT JOIN RollsMary.dbo.mCompany mp ON mp.wCompNo = rt.BlackListCompNo
+			LEFT JOIN RollsMary.dbo.mCompany mp ON mp.wCompNo = cbl.BlackListCompNo
 			WHERE rt.BlackListRID IS NULL
 		END --End  AGENT_SUMMARY
 
@@ -385,7 +390,7 @@ BEGIN
 					NULL AS PhotoData, NULL AS PhotoUUID,cbl.ProhibitEndDate, cbl.CheckName, cbl.Remark
 			FROM cteBlackListResult cbl
 			LEFT JOIN #sRtnTable rt ON cbl.BlackListRID = rt.BlackListRID
-			LEFT JOIN RollsMary.dbo.mCompany mp ON mp.wCompNo = rt.BlackListCompNo
+			LEFT JOIN RollsMary.dbo.mCompany mp ON mp.wCompNo = cbl.BlackListCompNo
 			WHERE rt.BlackListRID IS NULL
 
 		END

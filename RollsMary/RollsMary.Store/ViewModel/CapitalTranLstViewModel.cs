@@ -24,6 +24,8 @@ namespace RollsMary.Store.ViewModel {
                 _UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
                 _UcPagerVM.Cleanup();
             }
+
+
             __spvm.Cleanup();
             base.Cleanup();
 
@@ -47,8 +49,9 @@ namespace RollsMary.Store.ViewModel {
                     base.FunctionCd = ViewModelCode.CAPITALTRAN_M_LST;
                     ModuleTitle = Lang.txtCapitalTranM;
                     this.capitalType = 'M';
+                    EstUnHoldDateWidth = "0";
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pSeq = 7,
+                        pSeq = 9,
                         pControl = SearchControl.Text3,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
@@ -59,6 +62,7 @@ namespace RollsMary.Store.ViewModel {
                     base.FunctionCd = ViewModelCode.CAPITALTRAN_H_LST;
                     ModuleTitle = "CapitalTran H Lst";
                     this.capitalType = 'H';
+                    EstUnHoldDateWidth = "0";
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.UcList1,
                         pUcList_ItemList = Share.Global.OptionLst.DepartmentLst.OptionsAll,
@@ -70,10 +74,53 @@ namespace RollsMary.Store.ViewModel {
                     });
 
                     if (((ModelBase)ParamIn).bFunctionCd.ToString() == ViewModelCode.CAPITALTRAN_H_LST_BOOKING)
+                    {
+                        EstUnHoldDateWidth = "auto";
                         __spvm.UcList1VM.SelectedItem = __spvm.UcList1VM.ItemList.FirstOrDefault(m => m.Key == "ROOM");
-                    else
+                        __spvm.SearchPanelModel.Add(new SearchPanelModel
+                        {
+                            pSeq = 4,
+                            pControl = SearchControl.CheckBox1,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pCheckBox_Text = Lang.txtShowStoreOutstanding
+                        });
+                        __spvm.SearchPanelModel.Add(new SearchPanelModel
+                        {
+                            pSeq = 5,
+                            pControl = SearchControl.Date,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pDate_DateText = Lang.wEstUnHoldDate,
+                            pDateIsShowYear = false,
+                            pDateIsShowYearMth = false,
+                            pDateIsShowDate = true,
+                            pName = "wEstUnHoldDate"
+                        });
+
+
+                    }
+                    else {
+                        
                         __spvm.UcList1VM.SelectedItem = __spvm.UcList1VM.ItemList.FirstOrDefault(m => m.Key == LoginInfo.wDept);
+                    }
+                    
+                        
+                        
                 }
+
+                if (((ModelBase)ParamIn).bFunctionCd.ToString() != ViewModelCode.CAPITALTRAN_H_LST_BOOKING) {
+                    // 預訂>凍結存款單管理 PAGE 以外的 '只顯示未取' 冇搬位置
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel
+                    {
+                        pSeq = 10,
+                        pControl = SearchControl.CheckBox1,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.AdvPanel,
+                        pCheckBox_Text = Lang.txtShowStoreOutstanding
+                    });
+                }
+               
             }
             foreach (CommandLst command in Enum.GetValues(typeof(CommandLst))) {
                 Set_CommandEnable(command, true, false);
@@ -119,36 +166,35 @@ namespace RollsMary.Store.ViewModel {
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.DateTimePeriod
                         ,
-                        pSeq = 4,
+                        pSeq = 6,
                         pVisibility = true
                         ,
                         pParentPanel = ParentPanel.NormalPanel
                     });
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pSeq = 5,
+                        pSeq = 7,
                         pControl = SearchControl.Text1,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pText_Text = Lang.global_txtName
                     });
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pSeq = 6,
+                        pSeq = 8,
                         pControl = SearchControl.Text2,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pText_Text = Lang.global_txtRefNo
                     });
-                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pSeq = 8,
-                        pControl = SearchControl.CheckBox1,
-                        pVisibility = true,
-                        pParentPanel = ParentPanel.AdvPanel,
-                        pCheckBox_Text = Lang.txtShowStoreOutstanding
-                    });
+                    
                 }
+                
+
                 return __spvm;
             }
         }
+
+
+
 
         private char __capitalType;
         public char capitalType {
@@ -157,6 +203,19 @@ namespace RollsMary.Store.ViewModel {
                 Set(() => capitalType, ref __capitalType, value);
             }
         }
+
+        private string __EstUnHoldDateWidth;
+        public string EstUnHoldDateWidth
+        {
+            get { return __EstUnHoldDateWidth; }
+            set
+            {
+                Set(() => EstUnHoldDateWidth, ref __EstUnHoldDateWidth, value);
+            }
+        }
+
+
+
 
         //Command Function
         //Just override the command which you use.
@@ -256,9 +315,10 @@ namespace RollsMary.Store.ViewModel {
                     pCurrCode = __spvm.UcCompanyVM.wCurrCode,
                     pFmDate = __spvm.UcDateTimePeriodVM.wFmDateTime,
                     pToDate = __spvm.UcDateTimePeriodVM.wToDateTime,
-                    pShowStoreOutstanding = (__spvm.wCheckBox1 ?? "").FirstOrDefault(),
+                    pShowStoreOutstanding =  (__spvm.wCheckBox1 ?? "").FirstOrDefault(),
                     pDayIssueInterest = _dayIssueInterest,
                     pDept = __spvm.UcList1VM?.SelectedItem?.Key ?? "",
+                    pEstUnHoldDate =  __spvm.UcDateVM?.wDate ?? null,
                     bSort = _UcPagerVM.SortParam,
                     bPageNum = _UcPagerVM.PageNum,
                     bPageSize = _UcPagerVM.PageSize
@@ -287,7 +347,7 @@ namespace RollsMary.Store.ViewModel {
             GetCapitalTran_StoreResult selectedItem = (GetCapitalTran_StoreResult)pRecord;
             CreatePopup(typeof(CapitalTranDtlView), typeof(CapitalTranDtlView).Name, new ModelBase() {
                 bRowID = selectedItem.RowID,
-                bFunctionCd = FunctionCd == ViewModelCode.CAPITALTRAN_M_LST ? ViewModelCode.CAPITALTRAN_M_DTL : ViewModelCode.CAPITALTRAN_H_DTL,
+                bFunctionCd = FunctionCd == ViewModelCode.CAPITALTRAN_M_LST ? ViewModelCode.CAPITALTRAN_M_DTL : ((ModelBase)ParamIn).bFunctionCd.ToString() == ViewModelCode.CAPITALTRAN_H_LST_BOOKING ? ViewModelCode.CAPITALTRAN_H_LST_BOOKING : ViewModelCode.CAPITALTRAN_H_DTL,
                 bActionType = ActionType.EDIT
             }
                 , true, ActionType.EDIT);

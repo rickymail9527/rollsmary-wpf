@@ -245,6 +245,7 @@
     <Compile Include="ViewModel\CustomerManagementCefViewModel.cs" />
     <Compile Include="ViewModel\GroupMarkerSetLstViewModel.cs" />
     <Compile Include="ViewModel\MDAccountDataTrackingViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupAgentAccountTypeLogConfirmViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentPrintCardViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentAccountTypeConfirmPreviewViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopUpAgentAccTypeImportPreviewViewModel.cs" />
@@ -343,6 +344,9 @@
     </Compile>
     <Compile Include="View\CustomerManagementCefView.xaml.cs">
       <DependentUpon>CustomerManagementCefView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupAgentAccountTypeLogConfirmView.xaml.cs">
+      <DependentUpon>PopupAgentAccountTypeLogConfirmView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupAgentPrintCardView.xaml.cs">
       <DependentUpon>PopupAgentPrintCardView.xaml</DependentUpon>
@@ -589,6 +593,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\CustomerManagementCefView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupAgentAccountTypeLogConfirmView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -999,6 +1007,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAccTypeInfoByAgentCodeInV4Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAccTypeLogRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAnyTranRp.datasource">

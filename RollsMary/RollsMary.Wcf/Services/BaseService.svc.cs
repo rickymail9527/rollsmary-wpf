@@ -844,7 +844,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentLabelRp GetAgentLabel(GetByAgentCodeIn_Base pRt) {
+        public GetAgentLabelRp GetAgentLabel(GetAgentLabelRt pRt) {
             GetAgentLabelRp _rp = new GetAgentLabelRp();
             string pMsg = string.Empty;
             try {

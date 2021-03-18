@@ -156,7 +156,7 @@ namespace RollsMary.Base.ViewModel {
         public async Task<List<Share.Models.Option>> GetAgentLabel_CreditControl(string pAgentCodeIn) {
             List<Share.Models.Option> _rtn = null;
 
-            GetAgentLabelRp _u = await _repository.GetAgentLabelAsync(new GetByAgentCodeIn_Base() { pAgentCodeIn = pAgentCodeIn });
+            GetAgentLabelRp _u = await _repository.GetAgentLabelAsync(new GetAgentLabelRt() { pAgentCodeIn = pAgentCodeIn, pDept = LoginInfo.wDept });
 
             if (_u.wRecordCount > 0) {
                 List<Share.Models.Option> _tmpLabelList = new List<Share.Models.Option>(Share.Global.Func.Get_ValueSource("CCCONTACTLABEL", false, 'N'));

@@ -861,7 +861,39 @@ namespace RollsMary.Agent.ViewModel {
 
 
         private void UpdateAgentAccountType() {
-            Check_ActionCodeProcess("UPDATE", new ModelBase(), ViewModelCode.AGENTEXT);
+            /* OP#35351, R#7091 [新會籍] 在編輯資訊內計算會籍/轉換身份需要在新查易內新增記錄 */
+            GetAgentAccTypeLogRt _rt = new GetAgentAccTypeLogRt();
+            _rt.pAgentCodeIn = AgentSummaryData.wAgentCodeIn;
+            _rt.pTop = 1;
+            _rt.pYearMth = DateTime.Now.ToString("yyyyMM");
+            _rt.pHasUpdate = null;
+            _rt.pUpdDataAction = string.Empty;
+            _rt.pFromDT = DateTime.MinValue;
+            _rt.pToDT = DateTime.MaxValue;
+
+            GetAgentAccTypeLogRp _rp = __repository.GetAgentAccTypeLog(_rt);
+            if (_rp.msg == "OK") {
+                if (_rp.wLst != null && _rp.wLst.Length >= 1) {
+                    PopupPage();
+                } else {
+                    Check_ActionCodeProcess("UPDATE", new ModelBase(), ViewModelCode.AGENTEXT);
+                }
+            } else {
+                ShowMessage(DialogType.Error, _rp.msg);
+            }
+            /* OP#35351, R#7091 [新會籍] 在編輯資訊內計算會籍/轉換身份需要在新查易內新增記錄 END */
+        }
+
+
+        private async void PopupPage() {
+            SetProcessManualAgentAccountTypeV4Result _result = new SetProcessManualAgentAccountTypeV4Result();
+            CreatePopup(typeof(RollsMary.Agent.View.Popup.PopupAgentAccountTypeLogConfirmView), "POPUPAGENTACCOUNTTYPELOG", new ModelBase() { bData = _result, bType = "Y" });
+        }
+
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            if (pFunctionCd == "POPUPAGENTACCOUNTTYPELOG" && pRtnType == PopupResultType.Success) {
+                Check_ActionCodeProcess("UPDATE", new ModelBase(), ViewModelCode.AGENTEXT);
+            }
         }
         #endregion
 
@@ -877,7 +909,8 @@ namespace RollsMary.Agent.ViewModel {
                         UpdDataAction = "MANUAL_RECAL",
                         UpdDataTableName = "",
                         UpdDataTableRid = 0,
-                        Remark = Lang.txtUpdateAccountType,
+                        //Remark = Lang.txtUpdateAccountType,
+                        Remark = "因改變身份而更新了會籍級別", //2021-02-24 OP#35351
                         SysRemark = "#RF106 手動計算會籍",
                         UpdBy = base.UpdateUserRid ?? 0,
                         ReturnResultSet = "Y"

@@ -26,7 +26,7 @@ namespace RollsMary.WebAPI.Finance.Models.Filter {
                     ClientIP = System.Web.HttpContext.Current != null ? System.Web.HttpContext.Current.Request.UserHostAddress : "",
                     App = "SUNFinanceV2",
                     Direction = LoggingDirection.IN,
-                    ApiName = pApiName,
+                    ApiName = pApiName + " (DeviceHashAction)",
                     ClientRequestTime = new DateTime(1990, 1, 1),
                     ResponseTimeUTC = DateTime.UtcNow,
                     RequestHeader = System.Web.HttpContext.Current != null ? System.Web.HttpContext.Current?.Request?.Headers?.ToString() : "",
@@ -50,7 +50,7 @@ namespace RollsMary.WebAPI.Finance.Models.Filter {
             var headerValues = Enumerable.Empty<string>();
             actionContext.Request.Headers.TryGetValues("Device-Type", out headerValues);
             if (headerValues == null) {
-                setErrorResponse(actionContext, (int)FinanceErrorCode.SystemFailed, FinanceErrorCode.SystemFailed.ToString());
+                setErrorResponse(actionContext, (int)FinanceErrorCode.SystemFailed, FinanceErrorCode.SystemFailed.ToString() + "Missing deviceType attributes");
             } else {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
@@ -59,26 +59,19 @@ namespace RollsMary.WebAPI.Finance.Models.Filter {
                         string _deviceType = headerValues.FirstOrDefault();
                         actionContext.Request.Headers.TryGetValues("Device-Tag", out headerValues);
                         if (headerValues == null) {
-                            setErrorResponse(actionContext, (int)FinanceErrorCode.SystemFailed, FinanceErrorCode.SystemFailed.ToString());
+                            setErrorResponse(actionContext, (int)FinanceErrorCode.SystemFailed, FinanceErrorCode.SystemFailed.ToString() + "Missing deviceTag attributes");
                         }
                         string _deviceTag = headerValues.FirstOrDefault();
 
                         List<FinApp_GetDeviceHashResult> _result = _dc.FinApp_GetDeviceHash(_deviceType).ToList();
                         if (!_result.Any()) {
-                            setErrorResponse(actionContext, (int)FinanceErrorCode.SystemFailed, FinanceErrorCode.SystemFailed.ToString());
+                            setErrorResponse(actionContext, (int)FinanceErrorCode.SystemFailed, FinanceErrorCode.SystemFailed.ToString() + "device not found");
                         } else {
                             if (!_result.Where(w => w.Hash == _deviceTag).Any()) {
                                 //bypass device tag checking if db returned empty _result.Hash
-                                setErrorResponse(actionContext, (int)FinanceErrorCode.SystemFailed, FinanceErrorCode.SystemFailed.ToString());
+                                setErrorResponse(actionContext, (int)FinanceErrorCode.SystemFailed, FinanceErrorCode.SystemFailed.ToString() + "incorrect device");
                             }
                         }
-
-                        //if (_result == null) {
-                        //    setErrorResponse(actionContext, (int)FinanceErrorCode.SystemFailed, FinanceErrorCode.SystemFailed.ToString());
-                        //} else if (!string.IsNullOrEmpty(_result.Hash) && _result.Hash != _deviceTag) {
-                        //    //bypass device tag checking if db returned empty _result.Hash
-                        //    setErrorResponse(actionContext, (int)FinanceErrorCode.SystemFailed, FinanceErrorCode.SystemFailed.ToString());
-                        //}
                     }
                 } catch (Exception ex) {
                     setErrorResponse(actionContext, (int)FinanceErrorCode.SystemFailed, ex.Message);

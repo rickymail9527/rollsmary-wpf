@@ -3549,6 +3549,18 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+        public GetAgentAccTypeLogRp GetAgentAccTypeLog(GetAgentAccTypeLogRt pRt) {
+            GetAgentAccTypeLogRp _rtn = new GetAgentAccTypeLogRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentAccTypeLog(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
         public CheckAgentIsCategoryInActiveWhiteListRp CheckAgentIsCategoryInActiveWhiteList(CheckAgentIsCategoryInActiveWhiteListRt pRt) {
             CheckAgentIsCategoryInActiveWhiteListRp _rtn = new CheckAgentIsCategoryInActiveWhiteListRp();
             using (var _client = CreateClient()) {
