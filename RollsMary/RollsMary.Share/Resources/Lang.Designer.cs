@@ -20932,6 +20932,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 上線戶口停M.
+        /// </summary>
+        public static string txtAgentLevelIsStopM {
+            get {
+                return ResourceManager.GetString("txtAgentLevelIsStopM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 代理線組.
         /// </summary>
         public static string txtAgentLineGrp {

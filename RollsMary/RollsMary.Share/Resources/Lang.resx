@@ -35087,5 +35087,7 @@
 	<data name="txtMsgADAccountNotActive" xml:space="preserve">
     <value>AD Account 不是活躍</value>
   </data>
-
+	<data name="txtAgentLevelIsStopM" xml:space="preserve">
+    <value>上線戶口停M</value>
+  </data>
 </root>
