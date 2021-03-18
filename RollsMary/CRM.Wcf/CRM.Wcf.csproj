@@ -443,6 +443,7 @@
     <Compile Include="ResponseModels\Report\GetRoute_ReportRp.cs" />
     <Compile Include="ResponseModels\Report\GetServiceCounter_ReportRp.cs" />
     <Compile Include="ResponseModels\Report\GetTravelAgencyList_ReportRp.cs" />
+    <Compile Include="ResponseModels\Share\CRM_GetSMSAgentFollowTelRp.cs" />
     <Compile Include="ResponseModels\Share\GetAgentAuthTelByCodeInRp.cs" />
     <Compile Include="ResponseModels\Share\GetAgentFollowLstRp.cs" />
     <Compile Include="ResponseModels\Share\GetPurchaseLotNoForShareRp.cs" />

@@ -626,6 +626,12 @@ namespace CRM.Share.Service {
             }
         }
 
+        public string GetFollowUsrVIPToSunPeople(GetFollowUsrVIPToSunPeopleRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetFollowUsrVIPToSunPeople(pRt);
+            }
+        }
+
         public GetAgentAuthTelByCodeInRp GetAgentAuthTelByCodeIn(GetAgentAuthTelByCodeInRt pRt) {
             using (var _client = CreateClient()) {
                 return _client.GetAgentAuthTelByCodeIn(pRt);
@@ -1029,6 +1035,13 @@ namespace CRM.Share.Service {
                 return _client.GetAgentFollowLst(pRt);
             }
         }
+
+        public CRM_GetSMSAgentFollowTelRp CRM_GetSMSAgentFollowTel(CRM_GetSMSAgentFollowTelRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.CRM_GetSMSAgentFollowTel(pRt);
+            }
+        }
+
         #endregion
     }
 }

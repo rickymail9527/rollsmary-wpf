@@ -706,6 +706,14 @@ namespace CRM.Wcf.Services {
             var _info = new ShareInfo();
             return _info.GetFollowUsrToSunPeople(pRt, ref _msg);
         }
+
+        public string GetFollowUsrVIPToSunPeople(GetFollowUsrVIPToSunPeopleRt pRt) {
+            var _msg = string.Empty;
+
+            var _info = new ShareInfo();
+            return _info.GetFollowUsrVIPToSunPeople(pRt, ref _msg);
+        }
+
         public GetAgentAuthTelByCodeInRp GetAgentAuthTelByCodeIn(GetAgentAuthTelByCodeInRt pRt) {
             GetAgentAuthTelByCodeInRp _rp = new GetAgentAuthTelByCodeInRp();
 
@@ -723,6 +731,7 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
         #endregion
 
         #region Event Code
@@ -1262,6 +1271,23 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+
+        public CRM_GetSMSAgentFollowTelRp CRM_GetSMSAgentFollowTel(CRM_GetSMSAgentFollowTelRt pRt) {
+            CRM_GetSMSAgentFollowTelRp _rp = new CRM_GetSMSAgentFollowTelRp();
+            var _msg = String.Empty;
+
+            try {
+                var _info = new ShareInfo();
+                _rp.wLst = _info.CRM_GetSMSAgentFollowTel(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         #endregion
     }
 }

@@ -667,6 +667,12 @@ namespace CRM.Share.ViewModel.Popup {
                             _followUsr = _followUsr.Replace("\\r\\n", "\r\n");
                             wMessage = $"{wMessage}\r\n{_followUsr}";
                         }
+                        var _followUsrVIP = __repository.GetFollowUsrVIPToSunPeople(new GetFollowUsrVIPToSunPeopleRt() { pAgentCodeIn = __agentCodeIn, bIp = LoginInfo.wCurrentIp });
+                        if (!string.IsNullOrEmpty(_followUsrVIP)) {
+                            _followUsrVIP = _followUsrVIP.Replace("\\r\\n", "\r\n");
+                            wMessage = $"{wMessage}\r\n{_followUsrVIP}";
+                        }
+
                     }
 
                     RollsMary.Share.Models.SMS.eSMSExten _sundata = new RollsMary.Share.Models.SMS.eSMSExten() {
@@ -718,6 +724,36 @@ namespace CRM.Share.ViewModel.Popup {
                             }
                         }
                         //--- 添加 group 的 dtl
+
+                        // ++ Follower in VIP Team
+                        CRM_GetSMSAgentFollowTelRt _telRt = new CRM_GetSMSAgentFollowTelRt() {
+                            pSMSType = ParamIn.bPageActionType?.ToString(),
+                            pReferRid = 0,
+                            pAgentCodeIn = __agentCodeIn,
+                            pDepartment = "HOUSEKEEPER",
+                            pIsMainInCharge = "N"
+                        };
+
+                        CRM_GetSMSAgentFollowTelRp _telRp = __repository.CRM_GetSMSAgentFollowTel(_telRt);
+                        if (_telRp.msg == "" || _telRp.msg == "OK") {
+                            ObservableCollection<CRM_GetSMSAgentFollowTelResult> _SMSAgentFollowTel = new ObservableCollection<CRM_GetSMSAgentFollowTelResult>(_telRp.wLst);
+                            List<CRM_GetSMSAgentFollowTelResult> AgentFollowLst = new List<CRM_GetSMSAgentFollowTelResult>();
+                            AgentFollowLst = _SMSAgentFollowTel.Where(s => s.wIDType == "AD" && s.wSunPeopleID != "").ToList();
+
+                            foreach (var _telRecord in AgentFollowLst) {
+                                _eSMSTelDtlLst.Add(new RollsMary.Share.Models.SMS.eSMSTelDtl {
+                                    wTelNo = _telRecord.wSunPeopleID,
+                                    wSMSGrp = "",
+                                    wIsIntApp = 'N',
+                                    wIsSunPeople = 'N',
+                                    wIsUOApp = 'N',
+                                    wIsUOSMS = 'N',
+                                    wIsSunPeopleID = 'A'
+                                });
+                            }
+                        }
+                        // --
+
                     }
                     //為smsdtl的wLang賦值
                     foreach (string _l in _lang) {

@@ -1,4 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="CRM" EntityNamespace="CRM.Data.DataContext.ShareContext" ContextNamespace="CRM.Data.DataContext.ShareContext" Class="ShareDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=CRM;Persist Security Info=True;User ID=RollsMaryUser" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMary.Data.Properties.Settings.CRMConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetAgentAuthLists" Method="GetAgentAuthLists">
     <Parameter Name="pwLangCd" Type="System.String" DbType="VarChar(10)" />
     <ElementType Name="GetAgentAuthListsResult">
@@ -1442,5 +1443,24 @@
       <Column Name="wSeqNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
+  </Function>
+  <Function Name="spq.CRM_GetSMSAgentFollowTel" Method="CRM_GetSMSAgentFollowTel">
+    <Parameter Name="pSmsType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pReferRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDepartment" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pIsMainInCharge" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="CRM_GetSMSAgentFollowTelResult">
+      <Column Name="wIDType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wSunPeopleID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTeamRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetFollowUsrVIPToSunPeople" Method="GetFollowUsrVIPToSunPeople">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDeptFollowUsr" Type="System.String" DbType="NVarChar(MAX)" Direction="InOut" />
+    <Return Type="System.Int32" />
   </Function>
 </Database>
