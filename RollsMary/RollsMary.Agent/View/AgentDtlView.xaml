@@ -1531,17 +1531,17 @@
                                     Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOccupation}" />
                                     <ComboBox
-                                            x:Name="cbProfessionCode"
-                                            MinWidth="120"
-                                            DisplayMemberPath="wTitle"
-                                            ItemsSource="{Binding ProfessionList}"
-                                            SelectedValuePath="wCode">
+                                        x:Name="cbProfessionCode"
+                                        MinWidth="120"
+                                        DisplayMemberPath="wTitle"
+                                        ItemsSource="{Binding ProfessionList}"
+                                        SelectedValuePath="wCode">
                                         <ComboBox.SelectedValue>
                                             <Binding
-                                                    Mode="TwoWay"
-                                                    NotifyOnValidationError="True"
-                                                    Path="AgentExtResult.wProfessionCode"
-                                                    ValidatesOnExceptions="True" />
+                                                Mode="TwoWay"
+                                                NotifyOnValidationError="True"
+                                                Path="AgentExtResult.wProfessionCode"
+                                                ValidatesOnExceptions="True" />
                                         </ComboBox.SelectedValue>
                                     </ComboBox>
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtRemark}" />
@@ -1575,19 +1575,22 @@
                                     Margin="0,0,0,5"
                                     IsEnabled="{Binding IsEnabledOtherC}"
                                     Orientation="Horizontal">
-                                    <TextBlock FontSize="10.5" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSourceOfFund_Roli}" />
+                                    <TextBlock
+                                        FontSize="10.5"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.wSourceOfFund_Roli}" />
                                     <ComboBox
-                                            x:Name="cbSourceOfFundCode"
-                                            MinWidth="120"
-                                            DisplayMemberPath="wTitle"
-                                            ItemsSource="{Binding SourceOfFundList}"
-                                            SelectedValuePath="wCode">
+                                        x:Name="cbSourceOfFundCode"
+                                        MinWidth="120"
+                                        DisplayMemberPath="wTitle"
+                                        ItemsSource="{Binding SourceOfFundList}"
+                                        SelectedValuePath="wCode">
                                         <ComboBox.SelectedValue>
                                             <Binding
-                                                    Mode="TwoWay"
-                                                    NotifyOnValidationError="True"
-                                                    Path="AgentExtResult.wSourceOfFundCode"
-                                                    ValidatesOnExceptions="True" />
+                                                Mode="TwoWay"
+                                                NotifyOnValidationError="True"
+                                                Path="AgentExtResult.wSourceOfFundCode"
+                                                ValidatesOnExceptions="True" />
                                         </ComboBox.SelectedValue>
                                     </ComboBox>
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtRemark}" />
@@ -2487,7 +2490,7 @@
                                                     </ListBox.ItemContainerStyle>
 
                                                 </ListBox>
-                                                -->
+                                        -->
                                         <!--<StackPanel Margin="0" Orientation="Horizontal">
                                                 <TextBlock
                                                     Width="auto"
@@ -2792,6 +2795,22 @@
                                         VerticalAlignment="Center"
                                         Text="{x:Static lang:Lang.global_txtTenk}"
                                         Visibility="{Binding Path=AgentDtlResult.wSunAppTransferLimit_Enabled, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                                    <CheckBox
+                                        Margin="10,0,0,0"
+                                        VerticalAlignment="Center"
+                                        VerticalContentAlignment="Center"
+                                        Content="{x:Static lang:Lang.wIsCFTransfer}"
+                                        Visibility="{Binding Path=AgentDtlResult.wSunAppTransferLimit_Enabled, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <CheckBox.IsChecked>
+                                            <Binding
+                                                Converter="{StaticResource CheckBoxValConverter}"
+                                                Mode="TwoWay"
+                                                NotifyOnValidationError="True"
+                                                Path="AgentExtResult.wIsCFTransfer"
+                                                ValidatesOnExceptions="True" />
+                                        </CheckBox.IsChecked>
+                                    </CheckBox>
                                 </StackPanel>
                             </StackPanel>
                             <!--  特別設定  -->

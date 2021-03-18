@@ -30209,6 +30209,9 @@ namespace RollsMary.Agent.AgentService {
         private char wIsAgentNameChangedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsCFTransferField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsCompRelateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -30817,6 +30820,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wIsAgentNameChangedField.Equals(value) != true)) {
                     this.wIsAgentNameChangedField = value;
                     this.RaisePropertyChanged("wIsAgentNameChanged");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsCFTransfer {
+            get {
+                return this.wIsCFTransferField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsCFTransferField, value) != true)) {
+                    this.wIsCFTransferField = value;
+                    this.RaisePropertyChanged("wIsCFTransfer");
                 }
             }
         }

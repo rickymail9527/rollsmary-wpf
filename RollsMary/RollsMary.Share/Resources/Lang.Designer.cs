@@ -1114,6 +1114,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 特批配碼開工.
+        /// </summary>
+        public static string action_SAVE_OTO_type {
+            get {
+                return ResourceManager.GetString("action_SAVE_OTO_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 儲存Save.
         /// </summary>
         public static string action_SAVE_type {
@@ -95532,6 +95541,15 @@ namespace RollsMary.Share.Resources {
         public static string wIsBTM1 {
             get {
                 return ResourceManager.GetString("wIsBTM1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 不達標轉帳.
+        /// </summary>
+        public static string wIsCFTransfer {
+            get {
+                return ResourceManager.GetString("wIsCFTransfer", resourceCulture);
             }
         }
         

@@ -3518,6 +3518,7 @@ namespace RollsMary.Agent.ViewModel {
                     wStoreOutPeriodLimitAmt = Decimal.Zero,
                     wSunAppTransferLimit = 1000000,
                     wIsSunAppTransfer = "Y",
+                    wIsCFTransfer = "N",
                     wAuRemark = 'N',
                     wIsSpecialCreateAcct = "N",
                     wIsSpecialCreateQualified = "I",
@@ -3682,7 +3683,7 @@ namespace RollsMary.Agent.ViewModel {
 
         private void AgentExtResult_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             List<string> _AuthList = new List<string> { "wSmallAmount", "wRoll", "wRollSMSUnderAgent", "wBindingSunAppTel", "wIsSupremacy", "wInternalUse",
-                "wLabelCashSecretPlay", "wLabelCreditSecretPlay", "wLabelIsFreeMargin", "wIsExtGrp", "wSunAppTransferLimit", "wIsSunAppTransfer"};
+                "wLabelCashSecretPlay", "wLabelCreditSecretPlay", "wLabelIsFreeMargin", "wIsExtGrp", "wSunAppTransferLimit", "wIsSunAppTransfer", "wIsCFTransfer"};
 
             if (_AuthList.Contains(e.PropertyName))
                 __IsAuthNeeded = true;
@@ -4071,6 +4072,7 @@ namespace RollsMary.Agent.ViewModel {
                             wAgentTypeRemark = "EMPTY",
                             wSunAppTransferLimit = 1000000,
                             wIsSunAppTransfer = "Y",
+                            wIsCFTransfer = "N",
                             wAuRemark = 'N',
                             wIsSpecialCreateAcct = "N",
                             wIsSpecialCreateQualified = "I",
@@ -7703,7 +7705,7 @@ namespace RollsMary.Agent.ViewModel {
                                                               "wStoreLock","wStoreNoInt","wNoIVR","wStoreNegative","wInternalUse","wIsActivatePoker","wIsInsurePoker","wIsPokerMNotic","wExcludePokerComm","wIsSupremacy",
                                                               "wStoreOutPeriodLimit","wStoreOutOneTimeLimit","wAu_Comm","wAu_Store","wAu_Store","wAu_IOU","wAuOther","wAu_ALL_Exp_Auth","wAu_Room","wAu_Free_Car",
                                                               "wAu_Charged_Car","wAu_Place_Expense_Cate_F","wAu_Signthe_Bill","wAu_Boat","wAu_Show_Ticket","wAu_Ticket","wAu_Flight","Au_Private_Plane_Booking",
-                                                              "wAu_Checkin_Booking","wAu_Visa","wAu_Shopping","wAu_Yacht","wAu_Sun_Trip","wAu_Wallet","wAu_Check_Point","wAuRemark","wFreeHandlingFee","wIsSunAppTransfer",
+                                                              "wAu_Checkin_Booking","wAu_Visa","wAu_Shopping","wAu_Yacht","wAu_Sun_Trip","wAu_Wallet","wAu_Check_Point","wAuRemark","wFreeHandlingFee","wIsSunAppTransfer","wIsCFTransfer",
                                                               "wExcludeSMSNotice"
             };
             List<string> _dateTypeList = new List<string>() { "wCreateDate", "wShareJoinDate", "wBirthDate", "wTerminateDate", "wPassptExpiry", "wExpireDatetime" };

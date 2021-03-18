@@ -2246,12 +2246,14 @@ namespace RollsMary.Rolling.ViewModel {
 
         }
         private bool Save_Checking() {
-
             //戶口必填
             if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
                 ShowMessage(DialogType.Error, Lang.txtMsgInfoAgentRequired);
                 return false;
             }
+
+            __PageAgentCodeIn = UcAgentVM.wAgentCodeIn;
+
 
             //出碼類
             if (string.IsNullOrEmpty(wRollCombo)) {
@@ -2356,16 +2358,17 @@ namespace RollsMary.Rolling.ViewModel {
                 return false;
             }
 
+
             //一配一
             if (wIsOneToOneProgram == 'Y') {
                 if (GetRollingCenterLst_CR.Sum(s => s.wOldAmt) > GetRollingCenterLst_CR.Sum(s => s.wNewAmt) + wDrawCashAmount + wDrawChipAmount) {
-                    if (!ShowDialogMessage(Lang.txtIsOneToOneProgramWarning, DialogType.WarningConfirm)) {
+                    if (!ShowDialogMessage_WithAction(Lang.txtIsOneToOneProgramWarning, DialogType.WarningConfirm, FunctionCd, "SAVE_OTO", __PageAgentCodeIn)) {
                         return false;
                     }
                 }
 
                 if (CardListData.Where(q => q.wProgramCentreRID > 0).Count() == 0) {
-                    if (!ShowDialogMessage(Lang.txtIsOneToOneProgramWarning_MissingProgram, DialogType.WarningConfirm)) {
+                    if (!ShowDialogMessage_WithAction(Lang.txtIsOneToOneProgramWarning_MissingProgram, DialogType.WarningConfirm, FunctionCd, "SAVE_OTO", __PageAgentCodeIn)) {
                         return false;
                     }
                 }

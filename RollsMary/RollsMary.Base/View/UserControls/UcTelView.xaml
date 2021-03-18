@@ -272,9 +272,9 @@
                 <TabItem Header="{x:Static lang:Lang.txtCRMSMS}" Visibility="{Binding IsAgent, Converter={StaticResource BoolToVisibilityConverter}}">
                     <b:ListViewEx
                         Height="300"
+                        IsEnabled="{Binding IsEnabledCRMSMS}"
                         ItemsSource="{Binding SMSCRMData}"
-                        ScrollViewer.VerticalScrollBarVisibility="Visible"
-                        IsEnabled="{Binding IsEnabledCRMSMS}">
+                        ScrollViewer.VerticalScrollBarVisibility="Visible">
                         <b:ListViewEx.View>
                             <GridView>
                                 <GridViewColumn
@@ -312,9 +312,9 @@
                 <TabItem Header="{x:Static lang:Lang.txtEXPSMS}" Visibility="{Binding IsAgent, Converter={StaticResource BoolToVisibilityConverter}}">
                     <b:ListViewEx
                         Height="300"
+                        IsEnabled="{Binding IsEnabledCRMSMS}"
                         ItemsSource="{Binding SMSEXPData}"
-                        ScrollViewer.VerticalScrollBarVisibility="Visible"
-                        IsEnabled="{Binding IsEnabledCRMSMS}">
+                        ScrollViewer.VerticalScrollBarVisibility="Visible">
                         <b:ListViewEx.View>
                             <GridView>
                                 <GridViewColumn

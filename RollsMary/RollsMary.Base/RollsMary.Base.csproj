@@ -454,6 +454,7 @@
     <Compile Include="ViewModel\Popup\PopupMDLeaveFollowReminderViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupMessageQRCodeV2ViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupMessageQRCodeViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupMessage_WithActionViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupMessageViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentRelateViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupFlowWindowViewModel.cs" />
@@ -552,6 +553,9 @@
     </Compile>
     <Compile Include="View\Popup\PopupMessageQRCodeView.xaml.cs">
       <DependentUpon>PopupMessageQRCodeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupMessage_WithActionView.xaml.cs">
+      <DependentUpon>PopupMessage_WithActionView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupModifyBenefitsView.xaml.cs">
       <DependentUpon>PopupModifyBenefitsView.xaml</DependentUpon>
@@ -814,6 +818,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\PopupMessageQRCodeView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupMessage_WithActionView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
