@@ -10948,17 +10948,17 @@ namespace RollsMary.WebAPI.Finance.Info {
 
 
                                     if (_tempLst.ClubManagers != null && _tempLst.ClubManagers.Count > 0) {
-                                        _rp.ClubManagers = _rp.ClubManagers.Concat(_tempLst.ClubManagers).ToList();
+                                        _rp.ClubManagers = _rp.ClubManagers.Concat(_tempLst.ClubManagers).Distinct().ToList();
                                     }
 
 
                                     if (_tempLst.CsManagers != null && _tempLst.CsManagers.Count > 0) {
-                                        _rp.CsManagers = _rp.CsManagers.Concat(_tempLst.CsManagers).ToList();
+                                        _rp.CsManagers = _rp.CsManagers.Concat(_tempLst.CsManagers).Distinct().ToList();
                                     }
 
                                   
                                     if (_tempLst.Agents != null && _tempLst.Agents.Count > 0) {
-                                        _rp.Agents = _rp.Agents.Concat(_tempLst.Agents).ToList();
+                                        _rp.Agents = _rp.Agents.Concat(_tempLst.Agents).Distinct().ToList();
                                     }
 
                                     _totCount -= _loopCount;
@@ -11107,7 +11107,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
      
                                     if (_tempLst.Agents != null && _tempLst.Agents.Count > 0) {
-                                        _rp.Agents = _rp.Agents.Concat(_tempLst.Agents).ToList();
+                                        _rp.Agents = _rp.Agents.Concat(_tempLst.Agents).Distinct().ToList();
                                     }
 
                                     _totCount -= _loopCount;
