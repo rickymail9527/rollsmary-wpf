@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -1110,6 +1110,15 @@ namespace RollsMary.Share.Resources {
         public static string action_RPT_SHARE_LEVEL_type {
             get {
                 return ResourceManager.GetString("action_RPT_SHARE_LEVEL_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特批配碼開工.
+        /// </summary>
+        public static string action_SAVE_OTO_type {
+            get {
+                return ResourceManager.GetString("action_SAVE_OTO_type", resourceCulture);
             }
         }
         
@@ -95406,6 +95415,15 @@ namespace RollsMary.Share.Resources {
         public static string wIsBTM1 {
             get {
                 return ResourceManager.GetString("wIsBTM1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 不達標轉帳.
+        /// </summary>
+        public static string wIsCFTransfer {
+            get {
+                return ResourceManager.GetString("wIsCFTransfer", resourceCulture);
             }
         }
         

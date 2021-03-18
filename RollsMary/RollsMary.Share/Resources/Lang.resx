@@ -35087,5 +35087,10 @@
 	<data name="txtMsgADAccountNotActive" xml:space="preserve">
     <value>AD Account 不是活躍</value>
   </data>
-
+  	<data name="action_SAVE_OTO_type" xml:space="preserve">
+    <value>特批配碼開工</value>
+  </data>
+  <data name="wIsCFTransfer" xml:space="preserve">
+    <value>不達標轉帳</value>
+  </data>
 </root>
