@@ -1579,7 +1579,7 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -2163,7 +2163,7 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PhotoData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PhotoData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary PhotoData
 		{
 			get

@@ -7432,6 +7432,16 @@ namespace RollsMary.Agent.ViewModel {
                 foreach (GetCRMAgentSMSPreferenceResult _rec in UcTelVM.SMSEXPData) {
                     _rec.wStatus = UcTelVM.SetCheckAll2 ? "A" : "T";
                 }
+
+            } else if (e.PropertyName == "SetCheckAll3") {
+                foreach (GetUsrSMSGroupSetResult _rec in UcTelVM.SMSData) {
+                    _rec.wStatus = UcTelVM.SetCheckAll3 ? 'A' : 'T';
+                }
+
+            } else if (e.PropertyName == "SetCheckAll4") {
+                foreach (GetUsrSMSGroupSetResult _rec in UcTelVM.AppData) {
+                    _rec.wStatus = UcTelVM.SetCheckAll4 ? 'A' : 'T';
+                }
             }
         }
 

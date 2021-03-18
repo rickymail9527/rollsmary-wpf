@@ -20,7 +20,8 @@ BEGIN
            a.wCName                                                                                                                     AS AgentName,
            pc.CustName																													AS CustName,
            ISNULL(mla.wTitle, '')                                                                                                       AS LevelType,
-           a.wAccountType                                                                                                               AS AccountType
+           a.wAccountType                                                                                                               AS AccountType,
+		   ISNULL(p.CapitalType, '')	AS CapitalType
     FROM dbo.ProgramCentre                                       AS pc WITH (NOLOCK)
      LEFT JOIN dbo.Program             AS p WITH (NOLOCK)
     ON pc.ProgramRID = p.RowID
@@ -31,27 +32,5 @@ BEGIN
         AND mla.wType = 'AGENTLEVEL'
     WHERE pc.RowID = @pRowID;
 END;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 GO
