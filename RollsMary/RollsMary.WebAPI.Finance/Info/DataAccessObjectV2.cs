@@ -1451,7 +1451,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            string[] _FinanceApps_SysFunction_Lst = { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "TEL_FORGOT_PASSWORD", "OTP_LOGIN",  "SET_TRANSFER_CENTRE", "SET_PRIVATE_PASSWORD", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "RESET_AGENT_LOGIN_PW", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "IVR_PIN_VERIFY", "IVR_PIN_RESET", "FIRST_LOGIN_RESET_PW", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN" };
+            string[] _FinanceApps_SysFunction_Lst = { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "TEL_FORGOT_PASSWORD", "OTP_LOGIN", "SET_TRANSFER_CENTRE", "SET_PRIVATE_PASSWORD", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "RESET_AGENT_LOGIN_PW", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "IVR_PIN_VERIFY", "IVR_PIN_RESET", "FIRST_LOGIN_RESET_PW", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN" };
 
             if (pRt == null || string.IsNullOrEmpty(pRt.pLicenseKey) || string.IsNullOrEmpty(pRt.pSysSource) || string.IsNullOrEmpty(pRt.pSysFunction) ||
                 (pRt.pSysSource == "SFAPPS" && (new string[] { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "TEL_FORGOT_PASSWORD", "SET_TRANSFER_CENTRE", "SET_AGENT_PRIVATE_PERM", "SET_PRIVATE_PASSWORD", "RESET_AGENT_LOGIN_PW", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "FIRST_LOGIN_RESET_PW" }.Contains(pRt.pSysFunction) && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)))) ||
@@ -5251,7 +5251,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.agentExternalIds);
 
                                 List<FinApp_GetAgentSMSByCompNoWithFilterResult> _lst = _dc.FinApp_GetAgentSMSByCompNoWithFilter(_validAgentCodeInList, _telNo, pRt.pCompNo, pRt.pFromDate, pRt.pToDate, _pXML_msgKeywordsList, _pXML_dataList, pRt.pPageNum, pRt.pPageSize).ToList();
-                               //List<FinApp_GetAgentSMSByCompNoWithFilterV2Result> _lst = _dc.FinApp_GetAgentSMSByCompNoWithFilterV2(_validAgentCodeInList, pRt.pCompNo, pRt.pFromDate, pRt.pToDate, _pXML_msgKeywordsList, _pXML_dataList, pRt.pPageNum, pRt.pPageSize).ToList();
+                                //List<FinApp_GetAgentSMSByCompNoWithFilterV2Result> _lst = _dc.FinApp_GetAgentSMSByCompNoWithFilterV2(_validAgentCodeInList, pRt.pCompNo, pRt.pFromDate, pRt.pToDate, _pXML_msgKeywordsList, _pXML_dataList, pRt.pPageNum, pRt.pPageSize).ToList();
 
 
                                 if (_lst != null && _lst.Any()) {
@@ -5541,7 +5541,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.agentExternalIds);
 
                                 List<FinApp_GetAllSMSByCompNoResult> _lst = _dc.FinApp_GetAllSMSByCompNo(_validAgentCodeInList, _telNo, pRt.pCompNo, pRt.pTop, pRt.pStartDate, pRt.pEndDate, _pStartDateMin, _pEndDateMax).ToList();
-                               // List<FinApp_GetAllSMSByCompNoV2Result> _lst = _dc.FinApp_GetAllSMSByCompNoV2(_validAgentCodeInList, pRt.pCompNo, pRt.pTop, pRt.pStartDate, pRt.pEndDate, _pStartDateMin, _pEndDateMax).ToList();
+                                // List<FinApp_GetAllSMSByCompNoV2Result> _lst = _dc.FinApp_GetAllSMSByCompNoV2(_validAgentCodeInList, pRt.pCompNo, pRt.pTop, pRt.pStartDate, pRt.pEndDate, _pStartDateMin, _pEndDateMax).ToList();
 
 
 
@@ -6386,7 +6386,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                             GetPrivateAccConfigPermission _appPermissions = RollsMary.Share.Utils.CallApi_JsonStr<GetPrivateAccConfigPermission>(_SFBOEndPoint, "/api/mary/agent/permission/private", _rt, 5000, 0);
                             Logging("GetPrivateAccConfigPermission (GetPrivateAccConfigPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_appPermissions), _appPermissions.code == 0 ? 200 : 400, 0, "", _appPermissions.code, _appPermissions.message);
-                          
+
                             if (_appPermissions != null && !string.IsNullOrEmpty(_appPermissions.message)) {
                                 _errCode = _appPermissions.code;
                                 _errMsg = _appPermissions.message;
@@ -9779,7 +9779,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pType) || string.IsNullOrEmpty(pRt.pIncludeDown)) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pType) || string.IsNullOrEmpty(pRt.pIncludeDown) || string.IsNullOrEmpty(pRt.pCurrCode)) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -10923,7 +10923,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 if (_loopCount == _maxItem || (_totCount <= _maxItem && _loopCount == _totCount)) {
                                     _rt.AgentFollows = JsonConvert.SerializeObject(_agentFollows);
                                     _rt.AgentAuths = JsonConvert.SerializeObject(_agentAuths);
-                                    _rt.IsIncludeCSManagers = false; 
+                                    _rt.IsIncludeCSManagers = false;
 
                                     if (_tempLst.ClubManagers.Count == 0 && _tempLst.CsManagers.Count == 0) {
                                         _rt.IsIncludeCSManagers = true; //get CSManagers once only
@@ -10933,7 +10933,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                         _tempLst = RollsMary.Share.Utils.CallApi<GetRocketChatUserListRp>(_SFBOEndPoint, "/api/mary/agent/chat/userList", _rt, 5000, Share.Utils.CallApiMethod.POST);
                                     } catch (Exception _ex) {
                                         _rp.code = (int)FinanceErrorCode.SystemFailed;
-                                        _rp.message =  _ex.Message + "(Call Out API Err)";
+                                        _rp.message = _ex.Message + "(Call Out API Err)";
                                     }
 
                                     Logging("AgentGetChatUserList (GetRocketChatUserList)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_tempLst), _tempLst.code == 0 ? 200 : 400, 0, "{Request Temp ID: " + _guid + "}", _tempLst.code, _tempLst.message);
@@ -10956,7 +10956,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                         _rp.CsManagers = _rp.CsManagers.Concat(_tempLst.CsManagers).Distinct().ToList();
                                     }
 
-                                  
+
                                     if (_tempLst.Agents != null && _tempLst.Agents.Count > 0) {
                                         _rp.Agents = _rp.Agents.Concat(_tempLst.Agents).Distinct().ToList();
                                     }
@@ -11019,7 +11019,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             }
                         }
 
-                        
+
                     }
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
@@ -11105,7 +11105,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                         };
                                     }
 
-     
+
                                     if (_tempLst.Agents != null && _tempLst.Agents.Count > 0) {
                                         _rp.Agents = _rp.Agents.Concat(_tempLst.Agents).Distinct().ToList();
                                     }
@@ -11521,7 +11521,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         var _agentAuths = new List<string>();
                         List<FinApp_GetAgentFollowTeamChatUserListResult> _Lst = _dc.FinApp_GetAgentFollowTeamChatUserList(pRt.pRowID).ToList();
 
-                        if (_Lst != null && _Lst.Count > 0) { 
+                        if (_Lst != null && _Lst.Count > 0) {
 
                             int _loopCount = 0, _totCount = _Lst.Count(), _maxItem = 100;
                             GetRocketChatUserListRp _tempLst = new GetRocketChatUserListRp();
