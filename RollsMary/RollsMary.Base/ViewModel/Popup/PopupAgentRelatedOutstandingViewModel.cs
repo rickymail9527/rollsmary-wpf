@@ -117,6 +117,16 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
+        private PopupAgentRelatedOutstandingItemViewModel _RelatedCustPitDataVM;
+        public PopupAgentRelatedOutstandingItemViewModel RelatedCustPitDataVM {
+            get {
+                if (_RelatedCustPitDataVM == null) {
+                    _RelatedCustPitDataVM = new PopupAgentRelatedOutstandingItemViewModel();
+                }
+                return _RelatedCustPitDataVM;
+            }
+        }
+
         private ObservableCollection<Model.AgentRelatedOutstandingItemModel> _OutstandingAgentItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>();
         public ObservableCollection<Model.AgentRelatedOutstandingItemModel> OutstandingAgentItemList {
             get { return _OutstandingAgentItemList; }
@@ -145,6 +155,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         await SetTopBarData(AgentRelatedOutstandingData);
                         await SetRelatedAgentData(AgentRelatedOutstandingData);
                         await SetRelatedAgentCustData(AgentCustRelatedOutstandingData);
+                        await SetRelatedCustPitData(AgentCustRelatedOutstandingData);                        
                     }                    
                 } else {
                     AgentRelatedOutstandingData = new DataList<GetAgentRelatedOutstandingResult>();
@@ -256,7 +267,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                     _rule = GetRelatedRule(item.wIsManual, item.wIsSameIDNo, item.wIsSameDOB);
 
-                    _osItemModel.wCustIdentityDisplay = (AgentRelatedOutstandingIdentityOptLst.Options.Where(q => q.Key == item.wSourceIdentity).Select(q => q.Title + ": ").FirstOrDefault() ?? string.Empty);                    
+                    _osItemModel.wCustIdentityDisplay = (AgentRelatedOutstandingIdentityOptLst.Options.Where(q => q.Key == item.wSourceIdentity).Select(q => q.Title + ": ").FirstOrDefault() ?? string.Empty);
                     _osItemModel.wAgentCode_Display = item.wAgentCode_Display;
                     _osItemModel.wAgentCodeIn = item.wAgentCodeIn;
                     _osItemModel.wRelatedCName = item.wRelatedCName;
@@ -271,6 +282,39 @@ namespace RollsMary.Base.ViewModel.Popup {
                 }
 
                 RelatedAgentCustVM.OutstandingItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>(OutstandingAgentCustItemList);
+            }
+        }
+
+        public async Task SetRelatedCustPitData(DataList<GetAgentRelatedOutstandingResult> pList) {
+            if (pList.Count > 0) {
+                var _RelatedQuery = from item in pList
+                                    where (item.wSourceIdentity == "PIT_CUST")
+                                    group item by new { item.wRefRid } into x
+                                    select new Share.Models.RecentPitTranDataModel {
+                                        CustomerRID = x.Key.wRefRid ?? 0
+                                    };
+
+                GetRecentPitTranDataRt _rt = new GetRecentPitTranDataRt();
+                _rt.pCustomerRidList = _RelatedQuery.ToArray();
+
+                GetRecentPitTranDataRp _u = await __repository.GetRecentPitTranDataAsync(_rt);
+
+                Model.AgentRelatedOutstandingItemModel _osItemModel = new Model.AgentRelatedOutstandingItemModel();
+                OutstandingAgentCustItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>();
+
+                foreach (var item in _u.wLst) {
+                    _osItemModel = new Model.AgentRelatedOutstandingItemModel();
+
+                    _osItemModel.wCustIdentityDisplay = (AgentRelatedOutstandingIdentityOptLst.Options.Where(q => q.Key == "PIT_CUST").Select(q => q.Title + ": ").FirstOrDefault() ?? string.Empty);
+                    _osItemModel.wOutstandingDisplay = GetCustPitDataString(item.wPitTranCount, item.wTotalWinLossAmtHKD, item.wTotalLeaveKTAmtHKD);                    
+                    _osItemModel.wAgentCode_Display = item.wAgentCodeDisplay;
+                    _osItemModel.wAgentCodeIn = item.wAgentCodeIn;
+                    _osItemModel.wRelatedCName = item.wCustName;
+
+                    OutstandingAgentCustItemList.Add(_osItemModel);
+                }
+
+                RelatedCustPitDataVM.OutstandingItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>(OutstandingAgentCustItemList);
             }
         }
 
@@ -329,6 +373,22 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
 
             return Lang.txtOutStandCustStr + _osString + _dayPassString;
+        }
+
+        public string GetCustPitDataString(int? pPitCount, decimal? pWinloss, decimal? pLeaveAmt) {
+            string _amtFmt = "{0:###0.####}" + Lang.global_txt10k;
+            decimal _amtBase = 10000;
+
+            string _osPitCountString = "";
+            string _osWinlossString = "";
+            string _osLeaveAmtString = "";
+
+            _osPitCountString = Lang.txtPitCount_OS + ": " + pPitCount.ToString() + Lang.txtTimes;
+            _osWinlossString = Lang.txtTotalWinLoss_OS + ": " + ((pWinloss ?? 0) > 0 ? Lang.txtUp : (pWinloss ?? 0) < 0 ? Lang.txtDown : "") + string.Format(_amtFmt, Math.Abs(pWinloss ?? 0) / _amtBase) + Lang.txtHKD;
+            _osLeaveAmtString = Lang.txtLeaveAmt_OS + ": " + string.Format(_amtFmt, pLeaveAmt / _amtBase) + Lang.txtHKD;
+
+
+            return _osPitCountString + Environment.NewLine + _osWinlossString + Environment.NewLine + _osLeaveAmtString;
         }
 
         public string GetAgentLabel(string pAgentCodeIn) {

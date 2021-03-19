@@ -19,41 +19,55 @@
     </local:BaseCore.Resources>
     <Grid>
         <AdornerDecorator>
-        <StackPanel
+            <StackPanel
             b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
             b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
-            <StackPanel Orientation="Horizontal" Margin="5,5,5,5" HorizontalAlignment="Right">
-                <TextBlock Text="{x:Static lang:Lang.txtLastUpdateDateTime}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
-                <TextBlock Text="{Binding CurrDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
-            </StackPanel>
-            <DockPanel Background="LightGray">
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="10,5">
-                    <TextBlock Text="{x:Static lang:Lang.txtRelatedAgent}" Style="{StaticResource TextStyle_Data}"/>
-                    <TextBlock Text="{Binding RelatedName}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
-                    <TextBlock Text="{x:Static lang:Lang.txtRelatedRule}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
-                    <TextBlock Text="{Binding RelatedRule}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
+                <StackPanel Orientation="Horizontal" Margin="5,5,5,5" HorizontalAlignment="Right">
+                    <TextBlock Text="{x:Static lang:Lang.txtLastUpdateDateTime}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
+                    <TextBlock Text="{Binding CurrDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="10,5">
-                    <TextBlock Text="{Binding RelatedAgent}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
+                <DockPanel Background="LightGray">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="10,5">
+                        <TextBlock Text="{x:Static lang:Lang.txtRelatedAgent}" Style="{StaticResource TextStyle_Data}"/>
+                        <TextBlock Text="{Binding RelatedName}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
+                        <TextBlock Text="{x:Static lang:Lang.txtRelatedRule}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
+                        <TextBlock Text="{Binding RelatedRule}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="10,5">
+                        <TextBlock Text="{Binding RelatedAgent}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Orientation="Vertical" Margin="5,5,5,5">
+                        <StackPanel Orientation="Horizontal" Margin="10,5,10,5" HorizontalAlignment="Left">
+                            <TextBlock Text="{x:Static lang:Lang.txtRelateAgent}" Style="{StaticResource TextStyle_Data}"/>
+                        </StackPanel>
+                        <StackPanel Margin="5,0,5,0" Orientation="Horizontal">
+                            <bv:PopupAgentRelatedOutstandingItemView MaxHeight="300" MinWidth="500" Margin="20,0,0,0" DataContext="{Binding RelatedAgentVM}" Height="{Binding ActualHeight, ElementName=dpContent, Converter={converter:CalculationConverter OperatorType=Minus}, ConverterParameter=40}"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="10,15,10,5" HorizontalAlignment="Left">
+                            <TextBlock Text="{x:Static lang:Lang.txtRelateAgentCust}" Style="{StaticResource TextStyle_Data}"/>
+                        </StackPanel>
+                        <StackPanel Margin="5,0,5,0" Orientation="Horizontal">
+                            <bv:PopupAgentRelatedOutstandingItemView MaxHeight="300" MinWidth="500" Margin="20,0,0,0" DataContext="{Binding RelatedAgentCustVM}" Height="{Binding ActualHeight, ElementName=dpContent, Converter={converter:CalculationConverter OperatorType=Minus}, ConverterParameter=40}"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Orientation="Vertical" Margin="5,5,5,5">
+                        <StackPanel Orientation="Horizontal" Margin="10,5,10,5" HorizontalAlignment="Left">
+                            <TextBlock Text="{x:Static lang:Lang.txtLastPitData_30}" Style="{StaticResource TextStyle_Data}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,5,0" Orientation="Horizontal">
+                            <bv:PopupAgentRelatedOutstandingItemView MaxHeight="500" MinWidth="500" Margin="20,0,0,0" DataContext="{Binding RelatedCustPitDataVM}" Height="{Binding ActualHeight, ElementName=dpContent, Converter={converter:CalculationConverter OperatorType=Minus}, ConverterParameter=40}"/>
+                        </StackPanel>
+                    </StackPanel>
                 </StackPanel>
-            </DockPanel>
-
-            <StackPanel Orientation="Horizontal" Margin="10,5,10,5" HorizontalAlignment="Left">
-                <TextBlock Text="{x:Static lang:Lang.txtRelateAgent}" Style="{StaticResource TextStyle_Data}"/>                
+                
+                <StackPanel Margin="5,5,5,5">
+                </StackPanel>
+                
             </StackPanel>
-            <StackPanel Margin="5,0,5,0" Orientation="Horizontal">
-                <bv:PopupAgentRelatedOutstandingItemView MaxHeight="300" MinWidth="1000" Margin="20,0,0,0" DataContext="{Binding RelatedAgentVM}" Height="{Binding ActualHeight, ElementName=dpContent, Converter={converter:CalculationConverter OperatorType=Minus}, ConverterParameter=40}"/>
-            </StackPanel>
-
-            <StackPanel Orientation="Horizontal" Margin="10,15,10,5" HorizontalAlignment="Left">
-                <TextBlock Text="{x:Static lang:Lang.txtRelateAgentCust}" Style="{StaticResource TextStyle_Data}"/>
-            </StackPanel>
-            <StackPanel Margin="5,0,5,0" Orientation="Horizontal">
-                <bv:PopupAgentRelatedOutstandingItemView MaxHeight="300" MinWidth="1000" Margin="20,0,0,0" DataContext="{Binding RelatedAgentCustVM}" Height="{Binding ActualHeight, ElementName=dpContent, Converter={converter:CalculationConverter OperatorType=Minus}, ConverterParameter=40}"/>
-            </StackPanel>
-            <StackPanel Margin="5,5,5,5">
-            </StackPanel>
-        </StackPanel>
         </AdornerDecorator>
     </Grid>
 </local:BaseCore>

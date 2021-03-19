@@ -35150,4 +35150,16 @@
   <data name="wEstUnHoldDate" xml:space="preserve">
     <value>解凍日期</value>
   </data>
+  <data name="txtPitCount_OS" xml:space="preserve">
+    <value>開工場數</value>
+  </data>
+  <data name="txtTotalWinLoss_OS" xml:space="preserve">
+    <value>總上下數</value>
+  </data>
+  <data name="txtLeaveAmt_OS" xml:space="preserve">
+    <value>總取袋數</value>
+  </data>
+  <data name="txtLastPitData_30" xml:space="preserve">
+    <value>最近30日場面數據</value>
+  </data>
 </root>

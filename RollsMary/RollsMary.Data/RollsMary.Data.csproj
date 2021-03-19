@@ -2016,6 +2016,7 @@
     <Compile Include="RequestModels\Base\CallModifyBenefitsRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentAuthTelByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentLabelRt.cs" />
+    <Compile Include="RequestModels\Base\GetRecentPitTranDataRt.cs" />
     <Compile Include="RequestModels\Base\GeteSettleTranAdditionalFeeRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentReferrerUCRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentBenefitsLstRt.cs" />

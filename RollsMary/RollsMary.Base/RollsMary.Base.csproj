@@ -2534,6 +2534,9 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetRecentAgentBenefitsListV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetRecentPitTranDataRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetRollComboRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
