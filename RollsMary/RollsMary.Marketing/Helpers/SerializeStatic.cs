@@ -53,4 +53,24 @@ namespace RollsMary.Marketing.Helpers {
             }
         }
     }
+
+    static class SerializeFilterInfo {
+        public static string ToJson(object data) {
+            try {
+                PropertyInfo[] fields = typeof(Base.Model.PreferenceProfileFilterModel).GetProperties();
+                PropertyInfo[] filteredFields = fields.ToArray();
+                dynamic DynamicObj = new System.Dynamic.ExpandoObject();
+                int i = 0;
+                foreach (PropertyInfo field in filteredFields) {
+                    ((IDictionary<String, Object>)DynamicObj).Add(field.Name, field.GetValue(data));
+                    i++;
+                };
+
+                string _str = JsonConvert.SerializeObject(DynamicObj);
+                return _str;
+            } catch {
+                return string.Empty;
+            }
+        }
+    }
 }

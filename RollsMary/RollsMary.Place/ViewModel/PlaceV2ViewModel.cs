@@ -1364,6 +1364,10 @@ namespace RollsMary.Place.ViewModel {
 
             } else if (pFunctionCd == ViewModelCode.AGENTPREFERENCELST) {
                 CreatePage("CRM.Marketing.dll", "CRM.Marketing.View.AgentPreferenceLstView", ViewModelCode.AGENTPREFERENCELST, pParam, pParam.bActionType);
+
+            } else if (pFunctionCd == ViewModelCode.SUNERP_PREFERENCEPROFILE) {
+                CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.PreferenceProfileView", ViewModelCode.SUNERP_PREFERENCEPROFILE, pParam, pParam.bActionType);
+
             } else if (pFunctionCd == ViewModelCode.CUSTOMERLST) {
                 CreatePage("RollsMary.Agent.dll", "RollsMary.Agent.View.CustomerDtlView", ViewModelCode.CUSTOMERDTL, pParam, pParam.bActionType);
 
@@ -1647,11 +1651,18 @@ namespace RollsMary.Place.ViewModel {
 
         private void EditPrefrenceData(object pRecord) {
             var obj = (GetCustWinLossTranByCompV2Result)pRecord;
+            PreferenceProfileFilterModel _filter = new PreferenceProfileFilterModel() {
+                agentCodeIn = obj.wAgentCodeIn,
+                cageCodeIn = obj.wCageCodeIn,
+                customerRID = obj.wCustomerRid ?? 0,
+                custType = "CUST"
+            };
 
             Check_ActionCodeProcess("SEARCH", new ModelBase() {
                 bRowID = obj.wCustomerRid ?? 0,
-                bAgentCodeIn = obj.wAgentCodeIn
-            }, ViewModelCode.AGENTPREFERENCELST);
+                bAgentCodeIn = obj.wAgentCodeIn,
+                bData = _filter
+            }, ViewModelCode.SUNERP_PREFERENCEPROFILE);
         }
 
         private void OnEditWinLossCommand(object param) {
