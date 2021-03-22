@@ -44,10 +44,12 @@
                         <TextBlock Text="{Binding AgentFollowers}"/>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{x:Static lang:Lang.wChildType}"></TextBlock>
+                            <TextBlock Text=" ： "></TextBlock>
                             <TextBlock Text="{Binding SubType}"></TextBlock>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{x:Static lang:Lang.txtRollTypeCode}"></TextBlock>
+                            <TextBlock Text=" ： "></TextBlock>
                             <TextBlock Text="{Binding RollSourceType}"></TextBlock>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">

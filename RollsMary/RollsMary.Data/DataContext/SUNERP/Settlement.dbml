@@ -75,8 +75,8 @@
       <Column Name="AgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="AgntCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="AppliedReason" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="SubType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="RollSourceType" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="SubType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="RollSourceType" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
       <Column Name="UsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="DeptCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="TeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />

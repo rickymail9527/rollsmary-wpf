@@ -942,7 +942,7 @@ namespace RollsMary.Data.DataContext.SUNERP.SettlementDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SubType", DbType="VarChar(30)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SubType", DbType="NVarChar(50)")]
 		public string SubType
 		{
 			get
@@ -958,7 +958,7 @@ namespace RollsMary.Data.DataContext.SUNERP.SettlementDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollSourceType", DbType="NVarChar(500)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollSourceType", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
 		public string RollSourceType
 		{
 			get

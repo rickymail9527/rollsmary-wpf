@@ -11,21 +11,22 @@ BEGIN
 	DECLARE @sIsMainInCharge CHAR(1) = 'Y',
 			@sAgentCodeIn VARCHAR(14),
 			@sAppliedReason NVARCHAR(MAX),
-			@sSubType	   VARCHAR(30),
+			@sSubType	   NVARCHAR(50),
 			@sRollSourceType NVARCHAR(500)
 
 
 			
-  SELECT TOP 1 @sAgentCodeIn=aa.AgentCodeIn,@sAppliedReason=AppliedReason, @sSubType=SubType FROM dbo.AgentApplication	aa
-  INNER JOIN  sunerp.dbo.SpecificCommissionApplication sca	 ON    aa.AppRID=sca.RowID
-INNER JOIN sunerp.dbo.SpecificCommissionApplicationDtl scad ON scad.RefRID=sca.RowID
-WHERE aa.RecType='SPECIFICCOMM_APP'			  AND aa.RowID='10000000011499'
+    SELECT TOP 1 @sAgentCodeIn=aa.AgentCodeIn,@sAppliedReason=AppliedReason, @sSubType=lui.Title FROM dbo.AgentApplication	aa
+    INNER JOIN  sunerp.dbo.SpecificCommissionApplication sca	 ON    aa.AppRID=sca.RowID
+	INNER JOIN sunerp.dbo.SpecificCommissionApplicationDtl scad ON scad.RefRID=sca.RowID
+	LEFT JOIN sunerp.dbo.LookUpItem lui ON lui.RecType='SPECIFIC_COMM_SUB_TYPE' AND lui.RecCode=scad.SubType
+	WHERE aa.RecType='SPECIFICCOMM_APP'			  AND aa.RowID=@pAppRID
 
-SELECT @sRollSourceType=STRING_AGG(CASE WHEN scars.RollSourceType='CASH' THEN N'現金' ELSE scars.RollSourceType END , ',')  FROM dbo.AgentApplication	aa
-INNER JOIN  sunerp.dbo.SpecificCommissionApplication sca	 ON    aa.AppRID=sca.RowID
-INNER JOIN sunerp.dbo.SpecificCommissionApplicationDtl scad ON scad.RefRID=sca.RowID
-INNER JOIN dbo.SpecificCommissionApplicationRollSource scars ON scars.RefRID=scad.RowID
-WHERE aa.RecType='SPECIFICCOMM_APP'	  AND aa.RowID='10000000011499' AND scars.RecStatus='A'
+	SELECT @sRollSourceType=STRING_AGG(CASE WHEN scars.RollSourceType='CASH' THEN N'現金' ELSE scars.RollSourceType END , ',')  FROM dbo.AgentApplication	aa
+	INNER JOIN  sunerp.dbo.SpecificCommissionApplication sca	 ON    aa.AppRID=sca.RowID
+	INNER JOIN sunerp.dbo.SpecificCommissionApplicationDtl scad ON scad.RefRID=sca.RowID
+	INNER JOIN dbo.SpecificCommissionApplicationRollSource scars ON scars.RefRID=scad.RowID
+	WHERE aa.RecType='SPECIFICCOMM_APP'	  AND aa.RowID=@pAppRID AND scars.RecStatus='A'
 				    
    
    ;WITH cteAllTeamMembers AS (
@@ -85,7 +86,7 @@ WHERE aa.RecType='SPECIFICCOMM_APP'	  AND aa.RowID='10000000011499' AND scars.Re
 				agnt.wCName AS AgntCName,
 				@sAppliedReason AS AppliedReason,
 				@sSubType AS SubType,
-				@sRollSourceType AS RollSourceType,
+				ISNULL(@sRollSourceType,'') AS RollSourceType,
 		        UsrCName,
 				DeptCode,
 				TeamName,
