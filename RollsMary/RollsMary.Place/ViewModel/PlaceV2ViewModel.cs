@@ -1655,7 +1655,7 @@ namespace RollsMary.Place.ViewModel {
                 agentCodeIn = obj.wAgentCodeIn,
                 cageCodeIn = obj.wCageCodeIn,
                 customerRID = obj.wCustomerRid ?? 0,
-                custType = "CUST"
+                custType = obj.CustType
             };
 
             Check_ActionCodeProcess("SEARCH", new ModelBase() {

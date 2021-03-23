@@ -638,6 +638,9 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetLastPlaceShiftRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetLookUpItemListByTypesRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMCustomerTelbLogBySessionIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

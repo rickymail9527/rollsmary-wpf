@@ -114,7 +114,7 @@ BEGIN
 		pt.Remark as wRemark,pt.UpdBy as wUpdBy,pt.UpdDT as wUpdDt,ptc.ReferRID as wCustomerRid,ptsy.Rolling as wRollingAmt,'' AS wBatchNo, pt.AgentType AS wAgentType,pts.SeatType wSeatType, '' AS wRouteSessionID,pt.RouteUsrID as wRouteUsrID,	
 		--(CASE WHEN ISNULL(ecwlt.wRelateCustWLTranRID,0)=0 THEN pt.RowID ELSE ecwlt.wRelateCustWLTranRID END) AS wRelateCustWLTranRID,
 		pt.RowID AS wRelateCustWLTranRID,
-		pt.SMSRemark AS wSMSRemark,pt.MDAgentType AS wMDAgentType,'' as wOpenSMSStatus, ISNULL(ma.wCName, ISNULL(ct.CustName,ptc.CustName)) AS CustName
+		pt.SMSRemark AS wSMSRemark,pt.MDAgentType AS wMDAgentType,'' as wOpenSMSStatus, ISNULL(ma.wCName, ISNULL(ct.CustName,ptc.CustName)) AS CustName, ptc.CustType
 		FROM dbo.PitTran AS pt WITH (NOLOCK)
 		LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.PitTranRID=pt.RowID  AND ptc.IsCust = 'Y')
 		INNER JOIN ctePitTranSummary ptsy ON ptsy.RowID=pt.RowID 
@@ -343,6 +343,7 @@ BEGIN
 		 cwt.wRealStartTime AS wFirstRealStartTime,
 		 ISNULL(gvc.wMemberClubID, '') AS wVIPCard,
 		 cwt.wOpenSMSStatus
+		 , cwt.CustType
 	FROM cteWinLossTran AS cwt
 	LEFT OUTER JOIN dbo.PitTranSeat pts
 		ON cwt.RowID = pts.PitTranRID AND pts.RecStatus='A'
@@ -516,6 +517,7 @@ BEGIN
 			wFirstRealStartTime,
 			wVIPCard,
 			wOpenSMSStatus	
+			, cte.CustType
 		 FROM cteResult cte
 		 LEFT JOIN cteCapitalRemark cteRemark ON cte.RowID=cteRemark.PitTranRID
 		 ORDER BY wStatus DESC,
