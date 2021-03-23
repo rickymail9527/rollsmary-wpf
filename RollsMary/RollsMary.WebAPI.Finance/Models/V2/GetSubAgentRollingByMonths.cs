@@ -9,9 +9,6 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "showMth")]
         public int pShowMth { get; set; }
 
-        [JsonProperty(PropertyName = "currCode")]
-        public string pCurrCode { get; set; }
-
         [JsonProperty(PropertyName = "type")]
         public string pType { get; set; }
 
