@@ -4829,6 +4829,7 @@ namespace RollsMary.Agent.ViewModel {
                          _usrSMSTelChangeList,
                          new List<GetUsrSMSGroupSetResult>(UsrSMSGroupSet.GetChange()),
                          new List<GetAgentAccountTypeTranV2LstResult>() { _agentAccountType },
+                         agentDtlTranLogDetailList,
                          ((EditAgentMessage)ParamIn).pActionType,
                          (AgentDtlResult.wType == "AUTH") ? AgentDtlResult.wUpLvlAgentCodeIn : AgentDtlResult.wAgentCodeIn,
                          AgentDtlResult.wAgentCodeIn ?? "",

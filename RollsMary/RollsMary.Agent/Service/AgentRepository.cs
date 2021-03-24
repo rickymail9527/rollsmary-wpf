@@ -987,7 +987,8 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public async Task<SetBaseRp> SetProcessAccountInfoApplication(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType,
+        public async Task<SetBaseRp> SetProcessAccountInfoApplication(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData,
+                                                                      List<GetTranLogDetailResult> pTranLogDetail, char pActionType,
                                                                       string pAgentCodeIn, string pAlteredAgentCodeIn, string pAllAlteredStr, string pAllAlteredManageStr, string pAppliedReason,
                                                                       string pAgentExtDataJson, string pAgentAuthAccessJson, string pDataChangedFieldJson, long? pUpdBy, long? pAuthBy) {
             SetBaseRp _rtn = new SetBaseRp();
@@ -1002,6 +1003,7 @@ namespace RollsMary.Agent.Service {
                         pUsrSMSTelData = pUsrSMSTelData.ToArray(),
                         pUsrSMSGroupSetData = pUsrSMSGroupSetData.ToArray(),
                         pAgentAccountTypeLogData = pAgentAccountTypeLogData.ToArray(),
+                        pTranLogDetail = pTranLogDetail.ToArray(),
                         bActionType = pActionType,
                         bMainCompNo = LoginInfo.wCompMainNo
                     };
