@@ -322,5 +322,22 @@ namespace RollsMary.Data.Infos.Enquiry {
             }
         }
 
+        public List<GetTranLogDetailResult> GetTranLogDetail(GetTranLogDetailRt pRt, ref string pMsg) {
+            List<GetTranLogDetailResult> _rtnList = new List<GetTranLogDetailResult>();
+            try {
+                using (EnquiryDataContext _dc = new EnquiryDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTranLogDetail(pRt.pTranLogRowID).ToList();
+
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTranLogDetail", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

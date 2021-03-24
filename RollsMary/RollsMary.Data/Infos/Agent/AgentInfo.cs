@@ -1,4 +1,14 @@
-﻿using AcsFabric.Data.Helper;
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Text;
+using System.Transactions;
+using System.Web;
+using System.Xml.Linq;
+using System.Xml.Serialization;
+using AcsFabric.Data.Helper;
 using Microsoft.International.Converters.TraditionalChineseToSimplifiedConverter;
 using Newtonsoft.Json;
 using RollsMary.Data.DataContext.AgentContext;
@@ -9,16 +19,6 @@ using RollsMary.Share.Helper.GoogleTranslate;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using StackExchange.Redis;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Net;
-using System.Text;
-using System.Transactions;
-using System.Web;
-using System.Xml.Linq;
-using System.Xml.Serialization;
 
 namespace RollsMary.Data.Infos.Agent {
 
@@ -651,9 +651,13 @@ namespace RollsMary.Data.Infos.Agent {
                 string _pXMLStr_UsrSMSGroupSet = Transform.ToXML<GetUsrSMSGroupSetResult>(pRt.pUsrSMSGroupSetData).InnerXml;
                 pXML_UsrSMSGroupSet = XElement.Parse(_pXMLStr_UsrSMSGroupSet);
 
+                XElement pXML_TranLogDetail = null;
+                string _pXML_TranLogDetail = Transform.ToXML<GetTranLogDetailResult>(pRt.pTranLogDetail).InnerXml;
+                pXML_TranLogDetail = XElement.Parse(_pXML_TranLogDetail);
+
                 var agentCodeIn = pRt.pAgentLstData[0].wAgentCodeIn;
 
-                var obj = _dc.SetAgentInsert("", ref __errorCode, ref __errMsg, pRt.bMainCompNo, pXML, true, pXML_UsrSMSTel, pXML_UsrSMSGroupSet).FirstOrDefault();
+                var obj = _dc.SetAgentInsert("", ref __errorCode, ref __errMsg, pRt.bMainCompNo, pXML, true, pXML_UsrSMSTel, pXML_UsrSMSGroupSet, pXML_TranLogDetail).FirstOrDefault();
                 agentCodeIn = (obj == null) ? string.Empty : obj.wAgentCodeIn;
 
                 var row = _dc.GetAgent_ByKey(agentCodeIn).FirstOrDefault();
@@ -855,8 +859,12 @@ namespace RollsMary.Data.Infos.Agent {
                 string _pXMLStr_UsrSMSGroupSet = Transform.ToXML<GetUsrSMSGroupSetResult>(pRt.pUsrSMSGroupSetData).InnerXml;
                 pXML_UsrSMSGroupSet = XElement.Parse(_pXMLStr_UsrSMSGroupSet);
 
+                XElement pXML_TranLogDetail = null;
+                string _pXML_TranLogDetail = Transform.ToXML<GetTranLogDetailResult>(pRt.pTranLogDetail).InnerXml;
+                pXML_TranLogDetail = XElement.Parse(_pXML_TranLogDetail);
+
                 var agentCodeIn = pRt.pAgentLstData[0].wAgentCodeIn;
-                bool _success = _dc.SetAgentUpdate("", ref __errorCode, ref __errMsg, pRt.bMainCompNo, pRt.bActionType.ToString(), pXML, true, pXML_UsrSMSTel, pXML_UsrSMSGroupSet) >= 0;
+                bool _success = _dc.SetAgentUpdate("", ref __errorCode, ref __errMsg, pRt.bMainCompNo, pRt.bActionType.ToString(), pXML, true, pXML_UsrSMSTel, pXML_UsrSMSGroupSet, pXML_TranLogDetail) >= 0;
                 if (!_success) {
                     int? _ErrorLogCode = 0;
                     string _ErrorMsg = "";
@@ -2862,7 +2870,12 @@ namespace RollsMary.Data.Infos.Agent {
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetAgentExtByAgentCodeInResult>(pRt.pData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    _dc.SetAgentExt(pXML, pRt.bActionType, pRt.bMainCompNo, 'Y', pRt.bNonceToken, ref pErrCode, ref pMsg);
+
+                    XElement pXML_TranLogDetail = null;
+                    string _pXML_TranLogDetail = Transform.ToXML<GetTranLogDetailResult>(pRt.pTranLogDetail).InnerXml;
+                    pXML_TranLogDetail = XElement.Parse(_pXML_TranLogDetail);
+
+                    _dc.SetAgentExt(pXML, pRt.bActionType, pRt.bMainCompNo, 'Y', pRt.bNonceToken, pXML_TranLogDetail, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -5635,6 +5648,42 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
+        public string SetTranLogDetail(SetTranLogDetailRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetTranLogDetailResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetTranLogDetail(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetTranLogDetailResult> GetTranLogDetail(GetTranLogDetailRt pRt, ref string pMsg) {
+            List<GetTranLogDetailResult> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTranLogDetail(pRt.pTranLogRowID).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
         public List<DataContext.SUNERP.AgentContext.CheckAccountInfoApplicationByAgentCodeInResult> CheckAccountInfoApplicationByAgentCodeIn(CheckAccountInfoApplicationByAgentCodeInRt pRt, ref string pMsg) {
             try {
@@ -5720,4 +5769,6 @@ namespace RollsMary.Data.Infos.Agent {
         }
 
     }
+
+
 }

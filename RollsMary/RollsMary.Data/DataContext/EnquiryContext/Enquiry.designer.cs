@@ -265,6 +265,13 @@ namespace RollsMary.Data.DataContext.EnquiryContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pGuid, pSort, pPageNum, pPageSize);
 			return ((ISingleResult<GetCiscoActionHistoryDtl_EnquiryResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTranLogDetail")]
+		public ISingleResult<GetTranLogDetailResult> GetTranLogDetail([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTranLogRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTranLogRowID);
+			return ((ISingleResult<GetTranLogDetailResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetIOEnquiryResult
@@ -4862,6 +4869,194 @@ namespace RollsMary.Data.DataContext.EnquiryContext
 				if ((this._record_count != value))
 				{
 					this._record_count = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetTranLogDetailResult
+	{
+		
+		private long _RowID;
+		
+		private string _wType;
+		
+		private string _wObjectName;
+		
+		private string _wAction;
+		
+		private string _wOldValue;
+		
+		private string _wNewValue;
+		
+		private char _wStatus;
+		
+		private System.Nullable<long> _wTranLogRowID;
+		
+		private System.Nullable<System.DateTime> _wCurDateTime;
+		
+		private System.Nullable<System.DateTime> _wUpdDT;
+		
+		public GetTranLogDetailResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wObjectName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wObjectName
+		{
+			get
+			{
+				return this._wObjectName;
+			}
+			set
+			{
+				if ((this._wObjectName != value))
+				{
+					this._wObjectName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAction", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wAction
+		{
+			get
+			{
+				return this._wAction;
+			}
+			set
+			{
+				if ((this._wAction != value))
+				{
+					this._wAction = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOldValue", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string wOldValue
+		{
+			get
+			{
+				return this._wOldValue;
+			}
+			set
+			{
+				if ((this._wOldValue != value))
+				{
+					this._wOldValue = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNewValue", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string wNewValue
+		{
+			get
+			{
+				return this._wNewValue;
+			}
+			set
+			{
+				if ((this._wNewValue != value))
+				{
+					this._wNewValue = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranLogRowID", DbType="BigInt")]
+		public System.Nullable<long> wTranLogRowID
+		{
+			get
+			{
+				return this._wTranLogRowID;
+			}
+			set
+			{
+				if ((this._wTranLogRowID != value))
+				{
+					this._wTranLogRowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wCurDateTime
+		{
+			get
+			{
+				return this._wCurDateTime;
+			}
+			set
+			{
+				if ((this._wCurDateTime != value))
+				{
+					this._wCurDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDT", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wUpdDT
+		{
+			get
+			{
+				return this._wUpdDT;
+			}
+			set
+			{
+				if ((this._wUpdDT != value))
+				{
+					this._wUpdDT = value;
 				}
 			}
 		}

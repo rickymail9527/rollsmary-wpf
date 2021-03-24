@@ -1379,6 +1379,15 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetFinanceAppsAgentTelLock")]
         GetFinanceAppsAgentTelLockRp GetFinanceAppsAgentTelLock(GetFinanceAppsAgentTelLockRt pRt);
 
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTranLogDetail")]
+        string SetTranLogDetail(SetTranLogDetailRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTranLogDetail")]
+        GetTranLogDetailRp GetTranLogDetail(GetTranLogDetailRt pRt);
+        
+        
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/CheckAccountInfoApplicationByAgentCodeIn")]
@@ -1388,5 +1397,6 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetProcessAccountInfoApplication")]
         ResponseModels.SetBaseRp SetProcessAccountInfoApplication(SetProcessAccountInfoApplicationRt pRt);
+   
     }
 }
