@@ -1016,6 +1016,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRecentPitTranData")]
+        GetRecentPitTranDataRp GetRecentPitTranData(GetRecentPitTranDataRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetSMSAgentCreditLabel")]
         GetSMSAgentCreditLabelRp GetSMSAgentCreditLabel(GetByAgentCodeIn_Base pRt);
 

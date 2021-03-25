@@ -201,15 +201,6 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 			return ((ISingleResult<GetSMSAgentOutstandingResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentRelatedOutstanding")]
-		public ISingleResult<GetAgentRelatedOutstandingResult> GetAgentRelatedOutstanding([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustomerRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNo, pAgentCodeIn, pCustomerRid, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
-			pErrMsg = ((string)(result.GetParameterValue(4)));
-			return ((ISingleResult<GetAgentRelatedOutstandingResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRecentAgentBenefitsListV2")]
 		public ISingleResult<GetRecentAgentBenefitsListV2Result> GetRecentAgentBenefitsListV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
@@ -222,6 +213,22 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<GetAgentMobileStatusResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentRelatedOutstanding")]
+		public ISingleResult<GetAgentRelatedOutstandingResult> GetAgentRelatedOutstanding([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustomerRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNo, pAgentCodeIn, pCustomerRid, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((ISingleResult<GetAgentRelatedOutstandingResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRecentPitTranData")]
+		public ISingleResult<GetRecentPitTranDataResult> GetRecentPitTranData([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pCustomerRIDJson)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCustomerRIDJson);
+			return ((ISingleResult<GetRecentPitTranDataResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -2679,6 +2686,310 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 		}
 	}
 	
+	public partial class GetRecentAgentBenefitsListV2Result
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private string _AgentCodeIn;
+		
+		private string _AgentCodeDisplay;
+		
+		private string _ConditionValue;
+		
+		private string _BenefitTypeName;
+		
+		private System.Nullable<int> _CountUnused;
+		
+		private System.Nullable<int> _CountExchanging;
+		
+		private string _BGColor;
+		
+		private string _FontColor;
+		
+		private System.Nullable<System.DateTime> _UsedTime;
+		
+		public GetRecentAgentBenefitsListV2Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeDisplay", DbType="NVarChar(50)")]
+		public string AgentCodeDisplay
+		{
+			get
+			{
+				return this._AgentCodeDisplay;
+			}
+			set
+			{
+				if ((this._AgentCodeDisplay != value))
+				{
+					this._AgentCodeDisplay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ConditionValue", DbType="VarChar(50)")]
+		public string ConditionValue
+		{
+			get
+			{
+				return this._ConditionValue;
+			}
+			set
+			{
+				if ((this._ConditionValue != value))
+				{
+					this._ConditionValue = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BenefitTypeName", DbType="NVarChar(100)")]
+		public string BenefitTypeName
+		{
+			get
+			{
+				return this._BenefitTypeName;
+			}
+			set
+			{
+				if ((this._BenefitTypeName != value))
+				{
+					this._BenefitTypeName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountUnused", DbType="Int")]
+		public System.Nullable<int> CountUnused
+		{
+			get
+			{
+				return this._CountUnused;
+			}
+			set
+			{
+				if ((this._CountUnused != value))
+				{
+					this._CountUnused = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountExchanging", DbType="Int")]
+		public System.Nullable<int> CountExchanging
+		{
+			get
+			{
+				return this._CountExchanging;
+			}
+			set
+			{
+				if ((this._CountExchanging != value))
+				{
+					this._CountExchanging = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BGColor", DbType="VarChar(15)")]
+		public string BGColor
+		{
+			get
+			{
+				return this._BGColor;
+			}
+			set
+			{
+				if ((this._BGColor != value))
+				{
+					this._BGColor = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FontColor", DbType="VarChar(15)")]
+		public string FontColor
+		{
+			get
+			{
+				return this._FontColor;
+			}
+			set
+			{
+				if ((this._FontColor != value))
+				{
+					this._FontColor = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UsedTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> UsedTime
+		{
+			get
+			{
+				return this._UsedTime;
+			}
+			set
+			{
+				if ((this._UsedTime != value))
+				{
+					this._UsedTime = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentMobileStatusResult
+	{
+		
+		private string _agent_code_in;
+		
+		private string _wCName;
+		
+		private string _wType;
+		
+		private string _tel_code;
+		
+		private string _tel;
+		
+		private string _status;
+		
+		public GetAgentMobileStatusResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_agent_code_in", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string agent_code_in
+		{
+			get
+			{
+				return this._agent_code_in;
+			}
+			set
+			{
+				if ((this._agent_code_in != value))
+				{
+					this._agent_code_in = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(50)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_tel_code", DbType="VarChar(5)")]
+		public string tel_code
+		{
+			get
+			{
+				return this._tel_code;
+			}
+			set
+			{
+				if ((this._tel_code != value))
+				{
+					this._tel_code = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_tel", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string tel
+		{
+			get
+			{
+				return this._tel;
+			}
+			set
+			{
+				if ((this._tel != value))
+				{
+					this._tel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_status", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string status
+		{
+			get
+			{
+				return this._status;
+			}
+			set
+			{
+				if ((this._status != value))
+				{
+					this._status = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetAgentRelatedOutstandingResult
 	{
 		
@@ -2721,6 +3032,8 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 		private System.Nullable<decimal> _wOutstandingHKD;
 		
 		private System.Nullable<int> _wDayPassed;
+		
+		private System.Nullable<long> _wRefRid;
 		
 		public GetAgentRelatedOutstandingResult()
 		{
@@ -3045,307 +3358,153 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 				}
 			}
 		}
-	}
-	
-	public partial class GetRecentAgentBenefitsListV2Result
-	{
 		
-		private System.Nullable<long> _RowID;
-		
-		private string _AgentCodeIn;
-		
-		private string _AgentCodeDisplay;
-		
-		private string _ConditionValue;
-		
-		private string _BenefitTypeName;
-		
-		private System.Nullable<int> _CountUnused;
-		
-		private System.Nullable<int> _CountExchanging;
-		
-		private string _BGColor;
-		
-		private string _FontColor;
-		
-		private System.Nullable<System.DateTime> _UsedTime;
-		
-		public GetRecentAgentBenefitsListV2Result()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefRid", DbType="BigInt")]
+		public System.Nullable<long> wRefRid
 		{
 			get
 			{
-				return this._RowID;
+				return this._wRefRid;
 			}
 			set
 			{
-				if ((this._RowID != value))
+				if ((this._wRefRid != value))
 				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
-		public string AgentCodeIn
-		{
-			get
-			{
-				return this._AgentCodeIn;
-			}
-			set
-			{
-				if ((this._AgentCodeIn != value))
-				{
-					this._AgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeDisplay", DbType="NVarChar(50)")]
-		public string AgentCodeDisplay
-		{
-			get
-			{
-				return this._AgentCodeDisplay;
-			}
-			set
-			{
-				if ((this._AgentCodeDisplay != value))
-				{
-					this._AgentCodeDisplay = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ConditionValue", DbType="VarChar(50)")]
-		public string ConditionValue
-		{
-			get
-			{
-				return this._ConditionValue;
-			}
-			set
-			{
-				if ((this._ConditionValue != value))
-				{
-					this._ConditionValue = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BenefitTypeName", DbType="NVarChar(100)")]
-		public string BenefitTypeName
-		{
-			get
-			{
-				return this._BenefitTypeName;
-			}
-			set
-			{
-				if ((this._BenefitTypeName != value))
-				{
-					this._BenefitTypeName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountUnused", DbType="Int")]
-		public System.Nullable<int> CountUnused
-		{
-			get
-			{
-				return this._CountUnused;
-			}
-			set
-			{
-				if ((this._CountUnused != value))
-				{
-					this._CountUnused = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountExchanging", DbType="Int")]
-		public System.Nullable<int> CountExchanging
-		{
-			get
-			{
-				return this._CountExchanging;
-			}
-			set
-			{
-				if ((this._CountExchanging != value))
-				{
-					this._CountExchanging = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BGColor", DbType="VarChar(15)")]
-		public string BGColor
-		{
-			get
-			{
-				return this._BGColor;
-			}
-			set
-			{
-				if ((this._BGColor != value))
-				{
-					this._BGColor = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FontColor", DbType="VarChar(15)")]
-		public string FontColor
-		{
-			get
-			{
-				return this._FontColor;
-			}
-			set
-			{
-				if ((this._FontColor != value))
-				{
-					this._FontColor = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UsedTime", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> UsedTime
-		{
-			get
-			{
-				return this._UsedTime;
-			}
-			set
-			{
-				if ((this._UsedTime != value))
-				{
-					this._UsedTime = value;
+					this._wRefRid = value;
 				}
 			}
 		}
 	}
 	
-	public partial class GetAgentMobileStatusResult
+	public partial class GetRecentPitTranDataResult
 	{
 		
-		private string _agent_code_in;
+		private System.Nullable<long> _wCustomerRID;
 		
-		private string _wCName;
+		private string _wAgentCodeIn;
 		
-		private string _wType;
+		private string _wAgentCodeDisplay;
 		
-		private string _tel_code;
+		private string _wCustName;
 		
-		private string _tel;
+		private System.Nullable<int> _wPitTranCount;
 		
-		private string _status;
+		private System.Nullable<decimal> _wTotalWinLossAmtHKD;
 		
-		public GetAgentMobileStatusResult()
+		private System.Nullable<decimal> _wTotalLeaveKTAmtHKD;
+		
+		public GetRecentPitTranDataResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_agent_code_in", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string agent_code_in
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustomerRID", DbType="BigInt")]
+		public System.Nullable<long> wCustomerRID
 		{
 			get
 			{
-				return this._agent_code_in;
+				return this._wCustomerRID;
 			}
 			set
 			{
-				if ((this._agent_code_in != value))
+				if ((this._wCustomerRID != value))
 				{
-					this._agent_code_in = value;
+					this._wCustomerRID = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(50)")]
-		public string wCName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
 		{
 			get
 			{
-				return this._wCName;
+				return this._wAgentCodeIn;
 			}
 			set
 			{
-				if ((this._wCName != value))
+				if ((this._wAgentCodeIn != value))
 				{
-					this._wCName = value;
+					this._wAgentCodeIn = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50)")]
-		public string wType
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeDisplay", DbType="NVarChar(30)")]
+		public string wAgentCodeDisplay
 		{
 			get
 			{
-				return this._wType;
+				return this._wAgentCodeDisplay;
 			}
 			set
 			{
-				if ((this._wType != value))
+				if ((this._wAgentCodeDisplay != value))
 				{
-					this._wType = value;
+					this._wAgentCodeDisplay = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_tel_code", DbType="VarChar(5)")]
-		public string tel_code
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustName", DbType="NVarChar(50)")]
+		public string wCustName
 		{
 			get
 			{
-				return this._tel_code;
+				return this._wCustName;
 			}
 			set
 			{
-				if ((this._tel_code != value))
+				if ((this._wCustName != value))
 				{
-					this._tel_code = value;
+					this._wCustName = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_tel", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string tel
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPitTranCount", DbType="Int")]
+		public System.Nullable<int> wPitTranCount
 		{
 			get
 			{
-				return this._tel;
+				return this._wPitTranCount;
 			}
 			set
 			{
-				if ((this._tel != value))
+				if ((this._wPitTranCount != value))
 				{
-					this._tel = value;
+					this._wPitTranCount = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_status", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string status
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalWinLossAmtHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalWinLossAmtHKD
 		{
 			get
 			{
-				return this._status;
+				return this._wTotalWinLossAmtHKD;
 			}
 			set
 			{
-				if ((this._status != value))
+				if ((this._wTotalWinLossAmtHKD != value))
 				{
-					this._status = value;
+					this._wTotalWinLossAmtHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalLeaveKTAmtHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalLeaveKTAmtHKD
+		{
+			get
+			{
+				return this._wTotalLeaveKTAmtHKD;
+			}
+			set
+			{
+				if ((this._wTotalLeaveKTAmtHKD != value))
+				{
+					this._wTotalLeaveKTAmtHKD = value;
 				}
 			}
 		}

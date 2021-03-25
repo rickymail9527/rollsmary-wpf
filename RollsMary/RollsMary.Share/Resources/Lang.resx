@@ -35153,4 +35153,20 @@
   <data name="typeSUNERP_APPROVAL_CREDIT_CONTROL_APPL_Core" xml:space="preserve">
     <value>信貸設定申請</value>
   </data>
+
+  <data name="txtPitCount_OS" xml:space="preserve">
+    <value>開工場數</value>
+  </data>
+  <data name="txtTotalWinLoss_OS" xml:space="preserve">
+    <value>總上下數</value>
+  </data>
+  <data name="txtLeaveAmt_OS" xml:space="preserve">
+    <value>總取袋數</value>
+  </data>
+  <data name="txtLastPitData_30" xml:space="preserve">
+    <value>最近30日場面數據</value>
+  </data>
+  <data name="txtRelateOutstandingLog" xml:space="preserve">
+    <value>關聯欠M確認記錄</value>
+  </data>
 </root>

@@ -1191,6 +1191,12 @@ namespace RollsMary.Share.Global.Constants {
         Ext5Command,
         CloseCommand,
 
+
+        ExportExcel1Command,
+        ExportExcel2Command,
+        ExportExcel3Command,
+        ExportExcel4Command,
+
         /// <summary>
         /// Special command type in Form
         /// </summary>

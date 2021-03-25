@@ -9,6 +9,7 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
+using Newtonsoft.Json;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.Popup;
 using RollsMary.Base.ViewModel.UserControls;
@@ -51,6 +52,8 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private RollingRepository _repository = new RollingRepository();
+        private Base.Service.IBaseRepository _baserepository = new Base.Service.BaseRepository();
+
         private string __Guid = "";
         private string __GuidType = "CRL"; // CRL | BRL | TRL |TBR
         private string _ProvinceCode_Org = "";
@@ -1188,6 +1191,13 @@ namespace RollsMary.Rolling.ViewModel {
 
         }
 
+        public bool VisRelatedOutstandingLog {
+            get {
+                return SysInfo.mSysTable.Where(w => w.wItemCode == "ROLLINGCENTRE_POP_RO").Select(s => s.wValue).FirstOrDefault() == "Y";
+            }
+
+        }
+
         private string _TypeCR = "CASH";
         public string TypeCR {
             get {
@@ -1600,7 +1610,12 @@ namespace RollsMary.Rolling.ViewModel {
         private ObservableCollection<GetRollingCentreInOutResult> __RollingCentreInOut = new ObservableCollection<GetRollingCentreInOutResult>();
         public ObservableCollection<GetRollingCentreInOutResult> RollingCentreInOut { get { return __RollingCentreInOut; } set { Set(() => RollingCentreInOut, ref __RollingCentreInOut, value); } }
 
-
+        //關聯戶口LOG
+        private AgentRelatedOutstandingLogModel __AgentRelatedOutstandingLogData = new AgentRelatedOutstandingLogModel();
+        public AgentRelatedOutstandingLogModel AgentRelatedOutstandingLogData {
+            get { return __AgentRelatedOutstandingLogData; }
+            set { Set(() => AgentRelatedOutstandingLogData, ref __AgentRelatedOutstandingLogData, value); }
+        }
 
 
         private bool _IsDtlBusy;
@@ -1952,6 +1967,17 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private ICommand _RelatedOutstandingLogCommand;
+        public ICommand RelatedOutstandingLogCommand {
+            get {
+                if (_RelatedOutstandingLogCommand == null) {
+                    _RelatedOutstandingLogCommand = new RelayCommand(() => OnRelatedOutstandingLogCommand());
+                }
+                return _RelatedOutstandingLogCommand;
+            }
+        }
+
+
         private ICommand _ReturnPokerChip;
         public ICommand ReturnPokerChip {
             get {
@@ -2123,7 +2149,12 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         public override void Run_SaveCommand() {
-            BeforeSave();
+
+            if (SysInfo.mSysTable.Where(w => w.wItemCode == "ROLLINGCENTRE_POP_RO").Select(s => s.wValue).FirstOrDefault() == "Y") {
+                View_RelatedOutstanding(null, "SAVE");
+            } else {
+                BeforeSave();
+            }
         }
 
         public override bool Before_SavePrintCommand() {
@@ -2137,7 +2168,11 @@ namespace RollsMary.Rolling.ViewModel {
         public override void Run_SavePrintCommand() {
 
             IsSavePrint = true;
-            BeforeSave();
+            if (SysInfo.mSysTable.Where(w => w.wItemCode == "ROLLINGCENTRE_POP_RO").Select(s => s.wValue).FirstOrDefault() == "Y") {
+                View_RelatedOutstanding(null, "SAVE");
+            } else {
+                BeforeSave();
+            }
             base.Run_SavePrintCommand();
 
         }
@@ -2145,13 +2180,22 @@ namespace RollsMary.Rolling.ViewModel {
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pFunctionCd != ViewModelCode.TRANSFERCENTRE.ToString()
                 && pFunctionCd != "Pop_Dialog_Message"
+                && pFunctionCd != ViewModelCode.AGENTRELATEDOUTSTANDING.ToString()
                 && pRtnType == PopupResultType.Success) {
                 LoadInfo(curBatchGuid);
                 LoadData(curBatchGuid);
                 OnSwitchEditCommand();
             }
 
+            if (pFunctionCd == ViewModelCode.AGENTRELATEDOUTSTANDING && pRtn != null) {
+                
+                AgentRelatedOutstandingLogData = (AgentRelatedOutstandingLogModel)pRtn.bData;
+                AgentRelatedOutstandingLogData.wAuthBy = UpdateAuthRid ?? 0;
+                AgentRelatedOutstandingLogData.wUpdBy = UpdateUserRid ?? 0;
 
+                //轉碼後SAVE LOG
+                SaveAgentRelateLog();
+            }
 
 
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
@@ -2180,6 +2224,35 @@ namespace RollsMary.Rolling.ViewModel {
                 LoadData(curBatchGuid);
 
             }
+
+            if (pFunctionCd == ViewModelCode.AGENTRELATEDOUTSTANDING) {
+
+                if (pParam.bPageActionType == "LOG") {
+                    CreatePopup(typeof(PopupRollingCentreAgentRelateLogView), ViewModelCode.AGENTRELATEDOUTSTANDING, new ModelBase() { bGuid = curBatchGuid }, true, ActionType.NONE, false);
+                } else {
+                    if (string.IsNullOrEmpty(pParam.bRefNo)) {
+                        CreatePopup(typeof(Base.View.Popup.PopupAgentRelatedOutstandingView), ViewModelCode.AGENTRELATEDOUTSTANDING, new ModelBase() { bAgentCodeIn = pParam.bAgentCodeIn }, true);
+                    } else {
+                        CreatePopup(typeof(Base.View.Popup.PopupAgentRelatedOutstandingView), ViewModelCode.AGENTRELATEDOUTSTANDING, new ModelBase() { bRefNo = pParam.bRefNo }, true);
+                    }
+                }
+
+                switch (pParam.bPageActionType) {
+                    case "SAVE":
+                        BeforeSave();
+                        break;
+                    case "OnOutsideCommand":
+                        Run_OnOutsideCommand(pParam.bData);
+                        break;
+                    case "OnFundProcessingCommand":
+                        Run_OnFundProcessingCommand(pParam.bData);
+                        break;
+                    default:
+                        break;
+                }
+            }
+
+
             base.px_ProcessAction(pFunctionCd, pActionType, pParam);
         }
 
@@ -2625,6 +2698,12 @@ namespace RollsMary.Rolling.ViewModel {
                     LoadInfo(curBatchGuid);
                     LoadData(curBatchGuid);
                     OnSwitchEditCommand();
+
+                    //轉碼後SAVE LOG
+                    if (SysInfo.mSysTable.Where(w => w.wItemCode == "ROLLINGCENTRE_POP_RO").Select(s => s.wValue).FirstOrDefault() == "Y") {
+                        SaveAgentRelateLog();
+                    }
+
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
@@ -2647,6 +2726,24 @@ namespace RollsMary.Rolling.ViewModel {
                 //__isSaveRolling = false;
                 //__ConfirmSave = false;
                 IsBusy = false;
+            }
+        }
+
+        private async void SaveAgentRelateLog() {
+            SetRollingCentreAgentRelateLogRt rt = new SetRollingCentreAgentRelateLogRt();
+            rt.pData = new List<GetRollingCentreAgentRelateLogResult>() {
+                new GetRollingCentreAgentRelateLogResult(){
+                    wUpdBy = AgentRelatedOutstandingLogData.wUpdBy,
+                    wAuthBy = AgentRelatedOutstandingLogData.wAuthBy,
+                    wBatchGuid = curBatchGuid,
+                    wLogData = JsonConvert.SerializeObject(AgentRelatedOutstandingLogData)
+                }                
+            }.ToArray();
+
+            SetRollingCentreAgentRelateLogRp _rtn = await _repository.SetRollingCentreAgentRelateLogAsync(rt);
+
+            if (_rtn.msg != "OK") {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
             }
         }
 
@@ -3738,6 +3835,15 @@ namespace RollsMary.Rolling.ViewModel {
 
         private void OnOutsideCommand(object pObject) {
 
+            if (SysInfo.mSysTable.Where(w => w.wItemCode == "ROLLINGCENTRE_POP_RO").Select(s => s.wValue).FirstOrDefault() == "Y") {
+                View_RelatedOutstanding(pObject, "OnOutsideCommand");
+            } else {
+                Run_OnOutsideCommand(pObject);
+            }
+        }
+
+        private void Run_OnOutsideCommand(object pObject) {
+
             string pRtnToken = "CounterRollOutSide";
             GetRollingCenterSourceHistoryModel pRecord = (GetRollingCenterSourceHistoryModel)pObject;
 
@@ -4125,9 +4231,8 @@ namespace RollsMary.Rolling.ViewModel {
                     wIDNo = UcCustomerVM.wIDNo;
                     break;
             }
-
-
         }
+
         private void OnInputSourceCommand() {
             //戶口必填
             if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
@@ -4245,6 +4350,15 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void OnFundProcessingCommand(object pObject) {
+
+            if (SysInfo.mSysTable.Where(w => w.wItemCode == "ROLLINGCENTRE_POP_RO").Select(s => s.wValue).FirstOrDefault() == "Y") {
+                View_RelatedOutstanding(pObject, "OnFundProcessingCommand");
+            } else {
+                Run_OnFundProcessingCommand(pObject);
+            }
+        }
+
+        private void Run_OnFundProcessingCommand(object pObject) {
             string pRtnToken = "CounterRollOutSide";
             GetRollingCenterSourceHistoryModel pRecord = (GetRollingCenterSourceHistoryModel)pObject;
 
@@ -4276,6 +4390,12 @@ namespace RollsMary.Rolling.ViewModel {
             selectedItem.wIsSelected = !((GetRollingCenterSourceHistoryModel)pData).wIsSelected;
 
         }
+
+        private void OnRelatedOutstandingLogCommand() {
+            View_RelatedOutstanding(null, "LOG");
+        }
+
+       
         #endregion
 
         private async void SendSMSRollingAsync() {
@@ -4367,7 +4487,8 @@ namespace RollsMary.Rolling.ViewModel {
 
                         byte[] pbyte = null;
                         if (item.PhotoData != null) {
-                            pbyte = item.PhotoData.Bytes;
+                            //pbyte = item.PhotoData.Bytes;
+                            pbyte = item.PhotoData.ToArray();
                         }
                         _BlackListItem.Add(new BlackListItem() {
                             BlackListName = item.BlackListName,
@@ -4425,6 +4546,27 @@ namespace RollsMary.Rolling.ViewModel {
 
             return false;
         }
+
+        private void View_RelatedOutstanding(object pObject, string pPageActionType) {
+
+            string _isSkip = "N";
+            _isSkip = _baserepository.GetIsSkipAgentRelatedOutstandingAuthRight(LoginInfo.wUserRid ?? 0, this.FunctionCd);
+            Set_FunctionEvent("SKIP_AUTH", _isSkip ?? "N", typeof(string));
+
+            Check_ActionCodeProcess(ActionType.SEARCH.ToString(),
+                new ModelBase() { bFunctionCd = ViewModelCode.AGENTRELATEDOUTSTANDING
+                , bRefNo = wRefNo
+                , bAgentCodeIn = UcAgentVM.wAgentCodeIn
+                , bEnquiryAgentCodeIn = UcAgentVM.wAgentCodeIn
+                , bData = pObject
+                , bPageActionType = pPageActionType},
+                ViewModelCode.AGENTRELATEDOUTSTANDING, Authorized);
+        }
+
+
+
+
+
         #endregion
 
 

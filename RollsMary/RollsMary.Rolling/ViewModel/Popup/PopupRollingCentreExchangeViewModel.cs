@@ -826,8 +826,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                             _blackListType = string.IsNullOrWhiteSpace(item.BlackListType) ? "" : RollsMary.Share.Global.OptionLst.LogBlackListTypeOptLst.Options.Where(w => w.Key == item.BlackListType).FirstOrDefault()?.Title;
                             byte[] pbyte = null;
                             if (item.PhotoData != null) {
-                                //pbyte = item.PhotoData.ToArray();
-                                pbyte = item.PhotoData.Bytes;
+                                pbyte = item.PhotoData.ToArray();
+                                //pbyte = item.PhotoData.Bytes;
 
                             }
                             _BlackListItem.Add(new BlackListItem() {

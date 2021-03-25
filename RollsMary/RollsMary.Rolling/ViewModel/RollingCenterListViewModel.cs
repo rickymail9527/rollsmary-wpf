@@ -475,7 +475,9 @@ namespace RollsMary.Rolling.ViewModel {
             _isSkip = _baserepository.GetIsSkipAgentRelatedOutstandingAuthRight(LoginInfo.wUserRid ?? 0, this.FunctionCd);
             Set_FunctionEvent("SKIP_AUTH", _isSkip ?? "N", typeof(string));
 
-            Check_ActionCodeProcess(ActionType.SEARCH.ToString(), new ModelBase() { bFunctionCd = ViewModelCode.AGENTRELATEDOUTSTANDING, bRefNo = pRecord.wRefNo }, ViewModelCode.AGENTRELATEDOUTSTANDING);
+            Check_ActionCodeProcess(ActionType.SEARCH.ToString(),
+                new ModelBase() { bFunctionCd = ViewModelCode.AGENTRELATEDOUTSTANDING, bRefNo = pRecord.wRefNo, bEnquiryAgentCodeIn = pRecord.wAgentCodeIn },
+                ViewModelCode.AGENTRELATEDOUTSTANDING);
         }
         #endregion
 
