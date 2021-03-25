@@ -1089,6 +1089,22 @@ namespace RollsMary.Data.DataContext.RollingContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pLocation, pCompNo, pStartDate, pEndDate, pRefNo, pStatus, pShowOutStanding, pPageSize, pPageNum, pCurrCode, pRefTranNo, pCustomerRID, pDepositor, pSort);
 			return ((ISingleResult<GetRollingCenterLstResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetRollingCentreAgentRelateLog")]
+		public int SetRollingCentreAgentRelateLog([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pMainCompNo, pTestMode, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
+			pErrMsg = ((string)(result.GetParameterValue(5)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRollingCentreAgentRelateLog")]
+		public ISingleResult<GetRollingCentreAgentRelateLogResult> GetRollingCentreAgentRelateLog([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pBatchGuid)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBatchGuid);
+			return ((ISingleResult<GetRollingCentreAgentRelateLogResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetCounterBalResult
@@ -40174,6 +40190,194 @@ namespace RollsMary.Data.DataContext.RollingContext
 				if ((this._wRecordCount != value))
 				{
 					this._wRecordCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRollingCentreAgentRelateLogResult
+	{
+		
+		private long _RowID;
+		
+		private string _wBatchGuid;
+		
+		private System.DateTime _wCurDateTime;
+		
+		private long _wUpdBy;
+		
+		private long _wAuthBy;
+		
+		private string _wLogData;
+		
+		private string _wUpdByUsrId;
+		
+		private string _wUpdByCName;
+		
+		private string _wAuthByUsrId;
+		
+		private string _wAuthByCName;
+		
+		public GetRollingCentreAgentRelateLogResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBatchGuid", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wBatchGuid
+		{
+			get
+			{
+				return this._wBatchGuid;
+			}
+			set
+			{
+				if ((this._wBatchGuid != value))
+				{
+					this._wBatchGuid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wCurDateTime
+		{
+			get
+			{
+				return this._wCurDateTime;
+			}
+			set
+			{
+				if ((this._wCurDateTime != value))
+				{
+					this._wCurDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuthBy", DbType="BigInt NOT NULL")]
+		public long wAuthBy
+		{
+			get
+			{
+				return this._wAuthBy;
+			}
+			set
+			{
+				if ((this._wAuthBy != value))
+				{
+					this._wAuthBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLogData", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string wLogData
+		{
+			get
+			{
+				return this._wLogData;
+			}
+			set
+			{
+				if ((this._wLogData != value))
+				{
+					this._wLogData = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByUsrId", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wUpdByUsrId
+		{
+			get
+			{
+				return this._wUpdByUsrId;
+			}
+			set
+			{
+				if ((this._wUpdByUsrId != value))
+				{
+					this._wUpdByUsrId = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wUpdByCName
+		{
+			get
+			{
+				return this._wUpdByCName;
+			}
+			set
+			{
+				if ((this._wUpdByCName != value))
+				{
+					this._wUpdByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuthByUsrId", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wAuthByUsrId
+		{
+			get
+			{
+				return this._wAuthByUsrId;
+			}
+			set
+			{
+				if ((this._wAuthByUsrId != value))
+				{
+					this._wAuthByUsrId = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuthByCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wAuthByCName
+		{
+			get
+			{
+				return this._wAuthByCName;
+			}
+			set
+			{
+				if ((this._wAuthByCName != value))
+				{
+					this._wAuthByCName = value;
 				}
 			}
 		}

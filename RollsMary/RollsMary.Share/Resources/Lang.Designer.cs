@@ -56947,6 +56947,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 關聯欠M確認記錄.
+        /// </summary>
+        public static string txtRelateOutstandingLog {
+            get {
+                return ResourceManager.GetString("txtRelateOutstandingLog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 關係.
         /// </summary>
         public static string txtRelation {

@@ -2220,6 +2220,7 @@
     <Compile Include="RequestModels\Rolling\GetRollingCenterPitLstRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentOverdueMarkerSummaryByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentProfileConditionSetByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetRollingCentreAgentRelateLogRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingSummaryByTranNoRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollTranDtl_ByGuidRt.cs" />
     <Compile Include="RequestModels\Rolling\GetPitRequestDtlRt.cs" />
@@ -2228,6 +2229,7 @@
     <Compile Include="RequestModels\Rolling\GetRollingCentrePreCheckOutRt.cs" />
     <Compile Include="RequestModels\Rolling\SetPitRequestCageIVRRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreExchangeV2Rt.cs" />
+    <Compile Include="RequestModels\Rolling\SetRollingCentreAgentRelateLogRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreSourceStatusRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentrePokerRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreInOutRt.cs" />

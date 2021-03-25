@@ -35162,4 +35162,7 @@
   <data name="txtLastPitData_30" xml:space="preserve">
     <value>最近30日場面數據</value>
   </data>
+  <data name="txtRelateOutstandingLog" xml:space="preserve">
+    <value>關聯欠M確認記錄</value>
+  </data>
 </root>

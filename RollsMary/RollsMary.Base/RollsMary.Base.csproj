@@ -215,6 +215,7 @@
     <Compile Include="Model\PreferenceProfileModel.cs" />
     <Compile Include="Model\PreferenceTranModel.cs" />
     <Compile Include="Model\CRMBarAgent.cs" />
+    <Compile Include="Model\AgentRelatedOutstandingLogModel.cs" />
     <Compile Include="Service References\BaseService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -527,6 +528,9 @@
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDTransferListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRM\UcDateRangeViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAgentReferrerViewModel.cs" />
+    <Compile Include="View\Popup\PopupAgentRelatedOutstandingLogView.xaml.cs">
+      <DependentUpon>PopupAgentRelatedOutstandingLogView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\Popup\PopupAgentRelatedOutstandingView.xaml.cs">
       <DependentUpon>PopupAgentRelatedOutstandingView.xaml</DependentUpon>
     </Compile>
@@ -782,6 +786,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Skins\Agent\CRMCreditSummaryTemplates.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupAgentRelatedOutstandingLogView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

@@ -48,5 +48,7 @@ namespace RollsMary.Share.Models {
 
         public dynamic bCreditMainType { get; set; }
 
+        public string bEnquiryAgentCodeIn { get; set; }
+
     }
 }
