@@ -2230,10 +2230,16 @@ namespace RollsMary.Rolling.ViewModel {
                 if (pParam.bPageActionType == "LOG") {
                     CreatePopup(typeof(PopupRollingCentreAgentRelateLogView), ViewModelCode.AGENTRELATEDOUTSTANDING, new ModelBase() { bGuid = curBatchGuid }, true, ActionType.NONE, false);
                 } else {
+                    RecentPitTranDataModel _pitData = new RecentPitTranDataModel();
+                    _pitData.CustName = UcCustomerVM.wCustCName;
+                    _pitData.CustomerID = wIDNo;
+                    _pitData.CustomerRID = 0;
+                    _pitData.CustType = "CUST";
+
                     if (string.IsNullOrEmpty(pParam.bRefNo)) {
-                        CreatePopup(typeof(Base.View.Popup.PopupAgentRelatedOutstandingView), ViewModelCode.AGENTRELATEDOUTSTANDING, new ModelBase() { bAgentCodeIn = pParam.bAgentCodeIn }, true);
+                        CreatePopup(typeof(Base.View.Popup.PopupAgentRelatedOutstandingView), ViewModelCode.AGENTRELATEDOUTSTANDING, new ModelBase() { bAgentCodeIn = pParam.bAgentCodeIn, bData = _pitData }, true);
                     } else {
-                        CreatePopup(typeof(Base.View.Popup.PopupAgentRelatedOutstandingView), ViewModelCode.AGENTRELATEDOUTSTANDING, new ModelBase() { bRefNo = pParam.bRefNo }, true);
+                        CreatePopup(typeof(Base.View.Popup.PopupAgentRelatedOutstandingView), ViewModelCode.AGENTRELATEDOUTSTANDING, new ModelBase() { bRefNo = pParam.bRefNo, bData = _pitData }, true);
                     }
                 }
 

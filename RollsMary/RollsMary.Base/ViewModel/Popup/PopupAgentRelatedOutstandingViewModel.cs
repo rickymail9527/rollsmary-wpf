@@ -44,10 +44,18 @@ namespace RollsMary.Base.ViewModel.Popup {
         public override void Preload() {
             _paramInRt = new GetAgentRelatedOutstandingRt();
 
+            _ParamInCustPitData = null;
+
             _paramInRt.pRefNo = ParamIn.bRefNo;
             _paramInRt.pAgentCodeIn = ParamIn.bAgentCodeIn ?? string.Empty;
             _paramInRt.pCustomerRid = ParamIn.bRowID;
-            
+
+            if (ParamIn.bData != null) {
+                if (ParamIn.bData is RecentPitTranDataModel) {
+                    _ParamInCustPitData = ParamIn.bData as RecentPitTranDataModel;
+                }
+            }
+
             LoadData();
             base.Preload();
         }
@@ -141,6 +149,16 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
+        private RecentPitTranDataModel _ParamInCustPitData;
+        public RecentPitTranDataModel ParamInCustPitData {
+            get {
+                if (_ParamInCustPitData == null) {
+                    _ParamInCustPitData = new RecentPitTranDataModel();
+                }
+                return _ParamInCustPitData;
+            }
+        }
+
         private ObservableCollection<Model.AgentRelatedOutstandingItemModel> _OutstandingAgentItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>();
         public ObservableCollection<Model.AgentRelatedOutstandingItemModel> OutstandingAgentItemList {
             get { return _OutstandingAgentItemList; }
@@ -169,12 +187,15 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                     if (AgentRelatedOutstandingData.Count > 0) {
                         await SetTopBarData(AgentRelatedOutstandingData);
-                        await SetRelatedAgentData(AgentRelatedOutstandingData);
+                        await SetRelatedAgentData(AgentRelatedOutstandingData);                                                                      
+                    }
+                    if (AgentCustRelatedOutstandingData.Count > 0) {
                         await SetRelatedAgentCustData(AgentCustRelatedOutstandingData);
-                        await SetRelatedCustPitData(AgentCustRelatedOutstandingData);                        
+                        await SetRelatedCustPitData(AgentCustRelatedOutstandingData, _ParamInCustPitData);
                     }                    
                 } else {
                     AgentRelatedOutstandingData = new DataList<GetAgentRelatedOutstandingResult>();
+                    await SetRelatedCustPitData(AgentRelatedOutstandingData, _ParamInCustPitData);
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
@@ -306,17 +327,22 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
-        public async Task SetRelatedCustPitData(DataList<GetAgentRelatedOutstandingResult> pList) {
-            if (pList.Count > 0) {
+        public async Task SetRelatedCustPitData(DataList<GetAgentRelatedOutstandingResult> pList, RecentPitTranDataModel _rollCust) {
+            if (pList.Count > 0 || _rollCust != null) {
                 var _RelatedQuery = from item in pList
                                     where (item.wSourceIdentity == "PIT_CUST")
                                     group item by new { item.wRefRid } into x
-                                    select new Share.Models.RecentPitTranDataModel {
-                                        CustomerRID = x.Key.wRefRid ?? 0
+                                    select new RecentPitTranDataModel {
+                                        CustomerRID = x.Key.wRefRid ?? 0,
+                                        CustType = "PITCUST"
                                     };
 
                 GetRecentPitTranDataRt _rt = new GetRecentPitTranDataRt();
                 _rt.pCustomerRidList = _RelatedQuery.ToArray();
+
+                if (_rollCust != null) {
+                    _rt.pCustomerRidList = _rt.pCustomerRidList.Concat(new RecentPitTranDataModel[] { _rollCust }).ToArray();
+                }
 
                 GetRecentPitTranDataRp _u = await __repository.GetRecentPitTranDataAsync(_rt);
 
