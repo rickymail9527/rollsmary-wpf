@@ -311,7 +311,9 @@ namespace RollsMary.Base.ViewModel {
         /// </summary>
         public void Check_ActionCodeProcess(string pActionType, ModelBase pParam, string pFunctionCd = "", AuthorizedModel pAuthorizedModel = null, bool IsAsync = false) {
             __checkActionCodeParam = pParam;
-            __EnquiryAgentCodeIn = pParam.bEnquiryAgentCodeIn;
+            if (pParam != null) {
+                __EnquiryAgentCodeIn = pParam.bEnquiryAgentCodeIn;
+            }
             PopUp_Check(Action_CheckingType.ActionCode, pActionType, CommandLst.SpecialCommand, pFunctionCd, false, IVRStatus.NONE, pAuthorizedModel, IsAsync);
         }
 
@@ -399,7 +401,7 @@ namespace RollsMary.Base.ViewModel {
             pFunctionCd = pFunctionCd == "" ? FunctionCd : pFunctionCd;
             if (pCheckType == Action_CheckingType.ActionCode) {
                 UpdateUserRid = null;
-                UpdateUserActionCd = null; 
+                UpdateUserActionCd = null;
             }
             if (pCheckType == Action_CheckingType.AuthCode) {
                 UpdateAuthRid = null;
@@ -874,7 +876,7 @@ namespace RollsMary.Base.ViewModel {
                         if (m.pResult == PopupResultType.Success) {
 
                             ActionByModel _resultModel = (ActionByModel)m.pResultModel;
-                            
+
                             if (_resultModel.pIVRStatus == IVRStatus.BYPASS) {
                                 IsByPassIVR = true;
                             }
