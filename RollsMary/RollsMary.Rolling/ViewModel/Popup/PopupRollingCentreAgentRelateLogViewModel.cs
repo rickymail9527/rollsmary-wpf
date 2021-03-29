@@ -82,7 +82,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         };
 
                         _OutstandingItem.RelatedAgentVM.LoadFromLogData(_LogData.GetAgentRelatedOutstandingData);
-                        _OutstandingItem.RelatedAgentVM.LoadFromLogData_SetRelatedAgentData(_LogData.GetSMSAgentOutstandingData);
+                        _OutstandingItem.RelatedAgentVM.LoadFromLogData_SetRelatedAgentData(_LogData.GetSMSAgentOutstandingData, _LogData.GetSMSAgentCreditLabelData);
                         _OutstandingItem.RelatedAgentVM.LoadFromLogData_SetRelatedCustPitData(_LogData.GetRecentPitTranData);
 
                         OutstandingItemList.Add(_OutstandingItem);

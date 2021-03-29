@@ -446,7 +446,10 @@ namespace RollsMary.Base.ViewModel.Popup {
             _rt.pAgentCodeIn = pAgentCodeIn;
 
             GetSMSAgentCreditLabelRp _u = __repository.GetSMSAgentCreditLabel(_rt);
-            LogData.GetSMSAgentCreditLabelData = _u;
+            if (LogData.GetSMSAgentCreditLabelData == null) {
+                LogData.GetSMSAgentCreditLabelData = new List<Tuple<string, GetSMSAgentCreditLabelRp>>();
+            }
+            LogData.GetSMSAgentCreditLabelData.Add(new Tuple<string, GetSMSAgentCreditLabelRp>(pAgentCodeIn, _u));
 
             if (_u.wRecordCount > 0) {
                 _label = string.Join(", ", _u.wLst.Select(s => "<" + s.wTitle + ">").ToList());
@@ -454,6 +457,8 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             return _label;
         }
+
+
 
         public async void LoadFromLogData(GetAgentRelatedOutstandingRp GetAgentRelatedOutstandingData) {
 
@@ -470,7 +475,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
-        public void LoadFromLogData_SetRelatedAgentData(List<Tuple<string, GetSMSAgentOutstandingRp>> GetSMSAgentOutstandingData) {
+        public void LoadFromLogData_SetRelatedAgentData(List<Tuple<string, GetSMSAgentOutstandingRp>> GetSMSAgentOutstandingData, List<Tuple<string, GetSMSAgentCreditLabelRp>> GetSMSAgentCreditLabelData) {
             DataList<GetAgentRelatedOutstandingResult>  pList = AgentRelatedOutstandingData;
             if (pList.Count > 0) {
                 Model.AgentRelatedOutstandingItemModel _osItemModel = new Model.AgentRelatedOutstandingItemModel();
@@ -494,7 +499,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                             _osItemModel.wOutstandingDisplay = GetAgentOutstandingString(_result.RealOutstanding_Sum, _result.DayPassed, _result.FreezeAmtHKD);
 
                             _rule = GetRelatedRule(item.wIsManual, item.wIsSameIDNo, item.wIsSameDOB);
-                            //_label = GetAgentLabel(item.wAgentCodeIn);
+                            _label = LoadFromLogData_GetAgentLabel(GetSMSAgentCreditLabelData, item.wAgentCodeIn);
 
                             _osItemModel.wAgentCode_Display = item.wAgentCode_Display;
                             _osItemModel.wAgentCodeIn = item.wAgentCodeIn;
@@ -539,6 +544,18 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                 RelatedCustPitDataVM.OutstandingItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>(OutstandingAgentCustItemList);
             }
+        }
+
+        public string LoadFromLogData_GetAgentLabel(List<Tuple<string, GetSMSAgentCreditLabelRp>> GetSMSAgentCreditLabelData, string pAgentCodeIn) {
+            string _label = string.Empty;
+
+            GetSMSAgentCreditLabelRp _u = GetSMSAgentCreditLabelData.Where(q => q.Item1 == pAgentCodeIn).Select(s => s.Item2).First();
+
+            if (_u.wLst.Count() > 0) {
+                _label = string.Join(", ", _u.wLst.Select(s => "<" + s.wTitle + ">").ToList());
+            }
+
+            return _label;
         }
 
 

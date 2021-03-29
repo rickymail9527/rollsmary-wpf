@@ -11,7 +11,7 @@ namespace RollsMary.Base.Model {
         public GetAgentRelatedOutstandingRp GetAgentRelatedOutstandingData { get; set; }
         public List<Tuple<string, GetSMSAgentOutstandingRp>> GetSMSAgentOutstandingData { get; set; }
         public GetRecentPitTranDataRp GetRecentPitTranData { get; set; }
-        public GetSMSAgentCreditLabelRp GetSMSAgentCreditLabelData { get; set; }
+        public List<Tuple<string, GetSMSAgentCreditLabelRp>>  GetSMSAgentCreditLabelData { get; set; }
 
         public long wUpdBy { get; set; }
         public long wAuthBy { get; set; }
