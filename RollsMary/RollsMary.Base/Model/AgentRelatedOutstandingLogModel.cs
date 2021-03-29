@@ -16,5 +16,7 @@ namespace RollsMary.Base.Model {
         public long wUpdBy { get; set; }
         public long wAuthBy { get; set; }
 
+        public string bPageActionType { get; set; }
+
     }
 }

@@ -68,7 +68,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         public override void Run_CloseCommand() {
 
-            ParamOut = new ModelBase() { bData = LogData };
+            ParamOut = new ModelBase() { bData = LogData, bPageActionType = ParamIn.bPageActionType };
 
             base.Run_CloseCommand(PopupResultType.Success);
         }

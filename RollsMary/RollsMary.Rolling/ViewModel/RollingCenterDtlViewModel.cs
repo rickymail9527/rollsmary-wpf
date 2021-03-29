@@ -2194,7 +2194,9 @@ namespace RollsMary.Rolling.ViewModel {
                 AgentRelatedOutstandingLogData.wUpdBy = UpdateUserRid ?? 0;
 
                 //轉碼後SAVE LOG
-                SaveAgentRelateLog();
+                if (pRtn.bPageActionType != null && pRtn.bPageActionType.ToString() != "SAVE") {
+                    SaveAgentRelateLog();
+                }                
             }
 
 
@@ -2736,20 +2738,23 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private async void SaveAgentRelateLog() {
-            SetRollingCentreAgentRelateLogRt rt = new SetRollingCentreAgentRelateLogRt();
-            rt.pData = new List<GetRollingCentreAgentRelateLogResult>() {
+
+            if (AgentRelatedOutstandingLogData != null) {
+                SetRollingCentreAgentRelateLogRt rt = new SetRollingCentreAgentRelateLogRt();
+                rt.pData = new List<GetRollingCentreAgentRelateLogResult>() {
                 new GetRollingCentreAgentRelateLogResult(){
                     wUpdBy = AgentRelatedOutstandingLogData.wUpdBy,
                     wAuthBy = AgentRelatedOutstandingLogData.wAuthBy,
                     wBatchGuid = curBatchGuid,
                     wLogData = JsonConvert.SerializeObject(AgentRelatedOutstandingLogData)
-                }                
+                }
             }.ToArray();
 
-            SetRollingCentreAgentRelateLogRp _rtn = await _repository.SetRollingCentreAgentRelateLogAsync(rt);
+                SetRollingCentreAgentRelateLogRp _rtn = await _repository.SetRollingCentreAgentRelateLogAsync(rt);
 
-            if (_rtn.msg != "OK") {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+                if (_rtn.msg != "OK") {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+                } 
             }
         }
 
