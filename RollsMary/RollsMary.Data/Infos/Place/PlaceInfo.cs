@@ -2723,9 +2723,11 @@ namespace RollsMary.Data.Infos.Place {
                 string _pXMLStr_UsrSMSGroupSet = Transform.ToXML<GetUsrSMSGroupSetResult>(pRt.pUsrSMSGroupSetData).InnerXml;
                 pXML_UsrSMSGroupSet = XElement.Parse(_pXMLStr_UsrSMSGroupSet);
 
+                XElement pXML_TranLogDetail = null;
+
                 var agentCodeIn = pRt.pAgentLstData[0].wAgentCodeIn;
 
-                var obj = _dc.SetAgentInsert("", ref __errorCode, ref __errMsg, pRt.bMainCompNo, pXML, true, pXML_UsrSMSTel, pXML_UsrSMSGroupSet).FirstOrDefault();
+                var obj = _dc.SetAgentInsert("", ref __errorCode, ref __errMsg, pRt.bMainCompNo, pXML, true, pXML_UsrSMSTel, pXML_UsrSMSGroupSet, pXML_TranLogDetail).FirstOrDefault();
                 agentCodeIn = (obj == null) ? string.Empty : obj.wAgentCodeIn;
 
                 var row = _dc.GetAgent_ByKey(agentCodeIn).FirstOrDefault();
@@ -2790,8 +2792,10 @@ namespace RollsMary.Data.Infos.Place {
                 string _pXMLStr_UsrSMSGroupSet = Transform.ToXML<GetUsrSMSGroupSetResult>(pRt.pUsrSMSGroupSetData).InnerXml;
                 pXML_UsrSMSGroupSet = XElement.Parse(_pXMLStr_UsrSMSGroupSet);
 
+                XElement pXML_TranLogDetail = null;
+
                 var agentCodeIn = pRt.pAgentLstData[0].wAgentCodeIn;
-                bool _success = _dc.SetAgentUpdate("", ref __errorCode, ref __errMsg, pRt.bMainCompNo, pRt.bActionType.ToString(), pXML, true, pXML_UsrSMSTel, pXML_UsrSMSGroupSet) >= 0;
+                bool _success = _dc.SetAgentUpdate("", ref __errorCode, ref __errMsg, pRt.bMainCompNo, pRt.bActionType.ToString(), pXML, true, pXML_UsrSMSTel, pXML_UsrSMSGroupSet, pXML_TranLogDetail) >= 0;
                 if (!_success) {
                     int? _ErrorLogCode = 0;
                     string _ErrorMsg = "";

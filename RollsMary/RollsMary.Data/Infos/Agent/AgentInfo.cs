@@ -652,9 +652,10 @@ namespace RollsMary.Data.Infos.Agent {
                 pXML_UsrSMSGroupSet = XElement.Parse(_pXMLStr_UsrSMSGroupSet);
 
                 XElement pXML_TranLogDetail = null;
-                string _pXML_TranLogDetail = Transform.ToXML<GetTranLogDetailResult>(pRt.pTranLogDetail).InnerXml;
-                pXML_TranLogDetail = XElement.Parse(_pXML_TranLogDetail);
-
+                if (pRt.pTranLogDetail != null) {
+                    string _pXML_TranLogDetail = Transform.ToXML<GetTranLogDetailResult>(pRt.pTranLogDetail).InnerXml;
+                    pXML_TranLogDetail = XElement.Parse(_pXML_TranLogDetail);
+                }
                 var agentCodeIn = pRt.pAgentLstData[0].wAgentCodeIn;
 
                 var obj = _dc.SetAgentInsert("", ref __errorCode, ref __errMsg, pRt.bMainCompNo, pXML, true, pXML_UsrSMSTel, pXML_UsrSMSGroupSet, pXML_TranLogDetail).FirstOrDefault();
@@ -860,8 +861,10 @@ namespace RollsMary.Data.Infos.Agent {
                 pXML_UsrSMSGroupSet = XElement.Parse(_pXMLStr_UsrSMSGroupSet);
 
                 XElement pXML_TranLogDetail = null;
-                string _pXML_TranLogDetail = Transform.ToXML<GetTranLogDetailResult>(pRt.pTranLogDetail).InnerXml;
-                pXML_TranLogDetail = XElement.Parse(_pXML_TranLogDetail);
+                if (pRt.pTranLogDetail != null) {
+                    string _pXML_TranLogDetail = Transform.ToXML<GetTranLogDetailResult>(pRt.pTranLogDetail).InnerXml;
+                    pXML_TranLogDetail = XElement.Parse(_pXML_TranLogDetail);
+                }
 
                 var agentCodeIn = pRt.pAgentLstData[0].wAgentCodeIn;
                 bool _success = _dc.SetAgentUpdate("", ref __errorCode, ref __errMsg, pRt.bMainCompNo, pRt.bActionType.ToString(), pXML, true, pXML_UsrSMSTel, pXML_UsrSMSGroupSet, pXML_TranLogDetail) >= 0;
@@ -2872,10 +2875,12 @@ namespace RollsMary.Data.Infos.Agent {
                     pXML = XElement.Parse(_pXMLStr);
 
                     XElement pXML_TranLogDetail = null;
-                    string _pXML_TranLogDetail = Transform.ToXML<GetTranLogDetailResult>(pRt.pTranLogDetail).InnerXml;
-                    pXML_TranLogDetail = XElement.Parse(_pXML_TranLogDetail);
+                    if (pRt.pTranLogDetail != null) {
+                        string _pXML_TranLogDetail = Transform.ToXML<GetTranLogDetailResult>(pRt.pTranLogDetail).InnerXml;
+                        pXML_TranLogDetail = XElement.Parse(_pXML_TranLogDetail);
+                    }
 
-                    _dc.SetAgentExt(pXML, pRt.bActionType, pRt.bMainCompNo, 'Y', pRt.bNonceToken, pXML_TranLogDetail, ref pErrCode, ref pMsg);
+                    _dc.SetAgentExt(pXML, pRt.bActionType, pRt.bMainCompNo, 'Y', pRt.bNonceToken, pXML_TranLogDetail, ref pErrCode, ref pMsg); ;
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
