@@ -119,23 +119,32 @@ namespace RollsMary.Base.ViewModel {
             return _rtn;
         }
 
-        public async Task<SetUserEnquiryLogRp> SetUserEnquiryLog(UserEnquiryType pUserEnquiryType, string pActionType, string pFunctionCd = "") {
+        public async Task<SetUserEnquiryLogRp> SetUserEnquiryLog(UserEnquiryType pUserEnquiryType, string pActionType, string pFunctionCd = "", CommandLst pCommand = CommandLst.ResetCommand) {
             long _UserRID = UpdateUserRid ?? 0;
+            long _AuthID = UpdateAuthRid ?? 0;
             if (pActionType == "Login") {
                 _UserRID = LoginInfo.wUserRid ?? 0;
             }
 
-            SetUserEnquiryLogRp _rtn = await _repository.SetUserEnquiryLogAsync(new SetUserEnquiryLogRt() {
-                bActionType = 'I',
-                bMainCompNo = Share.Global.LoginInfo.wCompMainNo,
-                pLst = new List<Share.Models.UserEnquiryLogModel>(){
+            bool _IsExportExcel = false;
+            switch (pCommand) {
+                case CommandLst.ExportExcel1Command:
+                case CommandLst.ExportExcel2Command:
+                case CommandLst.ExportExcel3Command:
+                case CommandLst.ExportExcel4Command:
+                    _IsExportExcel = true;
+                    break;
+            }
+
+
+            List<Share.Models.UserEnquiryLogModel> InsertLst = new List<Share.Models.UserEnquiryLogModel>(){
                     new Share.Models.UserEnquiryLogModel(){
                         wRecordType = pUserEnquiryType.ToString()
                         ,wComputerName = Share.Global.LoginInfo.wMachineName
-                        ,wAgentCodeIn = __PageAgentCodeIn ?? ""
+                        ,wAgentCodeIn = string.IsNullOrEmpty(__PageAgentCodeIn) ? __EnquiryAgentCodeIn : __PageAgentCodeIn
                         ,wPage = FunctionCd
                         ,wPageName = pFunctionCd
-                        ,wAction = pActionType
+                        ,wAction = _IsExportExcel ? "EXPORT_EXCEL" : pActionType
                         ,wImgType = ""
                         ,wCompNo = Share.Global.LoginInfo.wCompMainNo
                         ,wUserRID = _UserRID
@@ -143,7 +152,31 @@ namespace RollsMary.Base.ViewModel {
                         ,wMacAddress = Share.Global.SysInfo.MacAddress
                         ,wActionDesc = SearchStr
                     }
-                }.ToArray()
+            };
+
+
+            if (_AuthID > 0) {
+                InsertLst.Add(
+                    new Share.Models.UserEnquiryLogModel() {
+                        wRecordType = pUserEnquiryType.ToString()
+                        , wComputerName = Share.Global.LoginInfo.wMachineName
+                        , wAgentCodeIn = string.IsNullOrEmpty(__PageAgentCodeIn) ? __EnquiryAgentCodeIn : __PageAgentCodeIn
+                        , wPage = FunctionCd
+                        , wPageName = pFunctionCd
+                        , wAction = _IsExportExcel ? "EXPORT_EXCEL" : pActionType
+                        , wImgType = ""
+                        , wCompNo = Share.Global.LoginInfo.wCompMainNo
+                        , wUserRID = _AuthID
+                        , wDateTime = DateTime.UtcNow.AddHours(8)
+                        , wMacAddress = Share.Global.SysInfo.MacAddress
+                        , wActionDesc = "授權人 " + SearchStr
+                    });
+            }
+
+            SetUserEnquiryLogRp _rtn = await _repository.SetUserEnquiryLogAsync(new SetUserEnquiryLogRt() {
+                bActionType = 'I',
+                bMainCompNo = Share.Global.LoginInfo.wCompMainNo,
+                pLst = InsertLst.ToArray()
             });
             return _rtn;
         }

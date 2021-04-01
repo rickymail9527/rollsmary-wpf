@@ -41613,6 +41613,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 最近30日場面數據.
+        /// </summary>
+        public static string txtLastPitData_30 {
+            get {
+                return ResourceManager.GetString("txtLastPitData_30", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 最新回應.
         /// </summary>
         public static string txtLastResponse {
@@ -41834,6 +41843,15 @@ namespace RollsMary.Share.Resources {
         public static string txtLeaveAction {
             get {
                 return ResourceManager.GetString("txtLeaveAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總取袋數.
+        /// </summary>
+        public static string txtLeaveAmt_OS {
+            get {
+                return ResourceManager.GetString("txtLeaveAmt_OS", resourceCulture);
             }
         }
         
@@ -50996,6 +51014,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 開工場數.
+        /// </summary>
+        public static string txtPitCount_OS {
+            get {
+                return ResourceManager.GetString("txtPitCount_OS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 場面實名客 (客人).
         /// </summary>
         public static string txtPitCust {
@@ -56916,6 +56943,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRelateIOU {
             get {
                 return ResourceManager.GetString("txtRelateIOU", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 關聯欠M確認記錄.
+        /// </summary>
+        public static string txtRelateOutstandingLog {
+            get {
+                return ResourceManager.GetString("txtRelateOutstandingLog", resourceCulture);
             }
         }
         
@@ -67637,6 +67673,15 @@ namespace RollsMary.Share.Resources {
         public static string txtTotalWinLoss {
             get {
                 return ResourceManager.GetString("txtTotalWinLoss", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總上下數.
+        /// </summary>
+        public static string txtTotalWinLoss_OS {
+            get {
+                return ResourceManager.GetString("txtTotalWinLoss_OS", resourceCulture);
             }
         }
         

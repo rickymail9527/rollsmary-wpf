@@ -15,11 +15,15 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>false</UseIISExpress>
-    <IISExpressSSLPort>44328</IISExpressSSLPort>
-    <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
-    <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
-    <IISExpressUseClassicPipelineMode>false</IISExpressUseClassicPipelineMode>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort>
+    </IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication>
+    </IISExpressAnonymousAuthentication>
+    <IISExpressWindowsAuthentication>
+    </IISExpressWindowsAuthentication>
+    <IISExpressUseClassicPipelineMode>
+    </IISExpressUseClassicPipelineMode>
     <TargetFrameworkProfile />
     <UseGlobalApplicationHostFile />
     <Use64BitIISExpress />
@@ -623,6 +627,7 @@
     <Compile Include="ResponseModels\Base\GetLookUpItemListByTypesRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentByCategoryDocTypeRp.cs" />
     <Compile Include="ResponseModels\Base\GetExpTranCard_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Base\GetRecentPitTranDataRp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSAgentOutstandingRp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSHistoryBySMSTypeRp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSLang_ByAgentCodeInRp.cs" />
@@ -1040,11 +1045,13 @@
     <Compile Include="ResponseModels\Rolling\GetAgentProfileConditionSetByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetPitRequestDtlRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCenterPitLstRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetRollingCentreAgentRelateLogRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCentrePreCheckOutRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingSummaryByTranNoRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollTranDtlByTranNo_PrintRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollTranDtlByTranNo_CheckOutRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreExchangeV2Rp.cs" />
+    <Compile Include="ResponseModels\Rolling\SetRollingCentreAgentRelateLogRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentrePokerRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreResumeRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreInOutRp.cs" />

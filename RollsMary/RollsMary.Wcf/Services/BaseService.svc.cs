@@ -3514,6 +3514,22 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetRecentPitTranDataRp GetRecentPitTranData(GetRecentPitTranDataRt pRt) {
+            GetRecentPitTranDataRp _rp = new GetRecentPitTranDataRp();
+            string _msg = String.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetRecentPitTranData(pRt);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         public GetSMSAgentCreditLabelRp GetSMSAgentCreditLabel(GetByAgentCodeIn_Base pRt) {
             GetSMSAgentCreditLabelRp _rp = new GetSMSAgentCreditLabelRp();
             string pMsg = string.Empty;

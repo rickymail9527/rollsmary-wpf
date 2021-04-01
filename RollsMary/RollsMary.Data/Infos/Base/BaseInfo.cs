@@ -3828,7 +3828,23 @@ namespace RollsMary.Data.Infos.Base {
                 }
                 return _rtn;
             } catch (Exception _ex) {
-                AcsUtils.WriteEvtLog("GetAgentRelatedOutstanding", _ex);
+                AcsUtils.WriteEvtLog("GetSMSAgentOutstanding", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.BaseContext.GetRecentPitTranDataResult> GetRecentPitTranData(GetRecentPitTranDataRt pRt) {
+            List<DataContext.SUNERP.BaseContext.GetRecentPitTranDataResult> _rtn = null;
+
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetRecentPitTranData(JsonConvert.SerializeObject(pRt.pCustomerRidList)).ToList();
+                }
+                return _rtn;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRecentPitTranData", _ex);
                 throw new Exception(_ex.Message);
             }
         }

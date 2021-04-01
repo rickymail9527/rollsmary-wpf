@@ -278,18 +278,28 @@
 
                                     <!--  Column 2  -->
 
-                                    <b:ListBoxEx
-                                        x:Name="RateItems"
+                                    <StackPanel
                                         Grid.Row="1"
                                         Grid.Column="2"
-                                        Margin="80,0,0,0"
-                                        DisplayMemberPath="Title"
-                                        IsEnabled="{Binding IsEnableAgentInfo}"
-                                        ItemContainerStyle="{StaticResource ListBoxItemStyle_CC}"
-                                        ItemsSource="{Binding RateTypeOptions}"
-                                        SelectedValue="{Binding RateType}"
-                                        SelectedValuePath="Key"
-                                        Style="{StaticResource ListBoxStyle}" />
+                                        Orientation="Horizontal">
+                                        <b:ListBoxEx
+                                            x:Name="RateItems"
+                                            Margin="80,0,0,0"
+                                            DisplayMemberPath="Title"
+                                            IsEnabled="{Binding IsEnableAgentInfo}"
+                                            ItemContainerStyle="{StaticResource ListBoxItemStyle_CC}"
+                                            ItemsSource="{Binding RateTypeOptions}"
+                                            SelectedValue="{Binding RateType}"
+                                            SelectedValuePath="Key"
+                                            Style="{StaticResource ListBoxStyle}" />
+                                        <Button
+                                            MinWidth="120"
+                                            Margin="10,0,0,0"
+                                            Command="{Binding RelatedOutstandingLogCommand}"
+                                            Content="{x:Static lang:Lang.txtRelateOutstandingLog}"
+                                            Style="{StaticResource ButtonStyle_Roll}"
+                                            Visibility="{Binding VisRelatedOutstandingLog, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    </StackPanel>
 
                                     <StackPanel
                                         Grid.Row="2"

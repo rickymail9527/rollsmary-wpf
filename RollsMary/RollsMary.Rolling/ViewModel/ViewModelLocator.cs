@@ -48,6 +48,7 @@ namespace RollsMary.Rolling.ViewModel {
             SimpleIoc.Default.Register<ReferrerCefViewModel>();
             SimpleIoc.Default.Register<ReferrerExChangeCefViewModel>();
             SimpleIoc.Default.Register<AgentApplicationTokenViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupRollingCentreAgentRelateLogViewModel>();
         }
 
         public static BuyChipCurrMthViewModel BuyChipCurrMth(string pKey) {
@@ -310,6 +311,13 @@ namespace RollsMary.Rolling.ViewModel {
             return _vm;
         }
 
+        public static Popup.PopupRollingCentreAgentRelateLogViewModel PopupRollingCentreAgentRelateLog(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupRollingCentreAgentRelateLogViewModel>(pKey);
+            Popup.PopupRollingCentreAgentRelateLogViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupRollingCentreAgentRelateLogViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Rolling.Service.IRollingRepository>();
             SimpleIoc.Default.Unregister<BuyChipCurrMthViewModel>();
@@ -351,6 +359,7 @@ namespace RollsMary.Rolling.ViewModel {
             SimpleIoc.Default.Unregister<ReferrerCefViewModel>();
             SimpleIoc.Default.Unregister<ReferrerExChangeCefViewModel>();
             SimpleIoc.Default.Unregister<AgentApplicationTokenViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupRollingCentreAgentRelateLogViewModel>();
         }
     }
 }

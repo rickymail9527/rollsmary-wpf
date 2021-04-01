@@ -2846,6 +2846,18 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public async Task<GetRecentPitTranDataRp> GetRecentPitTranDataAsync(GetRecentPitTranDataRt pRt) {
+            GetRecentPitTranDataRp _rtn = new GetRecentPitTranDataRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRecentPitTranDataAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
         public GetSMSAgentOutstandingRp GetSMSAgentOutstanding(GetSMSAgentOutstandingRt pRt) {
             GetSMSAgentOutstandingRp _rtn = new GetSMSAgentOutstandingRp();
             using (var _client = CreateClient()) {
