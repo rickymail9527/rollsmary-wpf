@@ -671,7 +671,7 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-        public async Task<GetAgentLabelRp> GetAgentLabelAsync(GetByAgentCodeIn_Base pRt) {
+        public async Task<GetAgentLabelRp> GetAgentLabelAsync(GetAgentLabelRt pRt) {
             GetAgentLabelRp _rtn = new GetAgentLabelRp();
             using (var _client = CreateClient()) {
                 try {
@@ -684,7 +684,7 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-        public GetAgentLabelRp GetAgentLabel(GetByAgentCodeIn_Base pRt) {
+        public GetAgentLabelRp GetAgentLabel(GetAgentLabelRt pRt) {
             GetAgentLabelRp _rtn = new GetAgentLabelRp();
             using (var _client = CreateClient()) {
                 try {
@@ -2839,6 +2839,18 @@ namespace RollsMary.Base.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetAgentRelatedOutstandingAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetRecentPitTranDataRp> GetRecentPitTranDataAsync(GetRecentPitTranDataRt pRt) {
+            GetRecentPitTranDataRp _rtn = new GetRecentPitTranDataRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRecentPitTranDataAsync(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }

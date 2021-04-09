@@ -778,19 +778,27 @@ BEGIN
 		END
 
 		
-	  --初始一些null Value
-	  UPDATE ds
+		--初始一些null Value
+		UPDATE ds
 		SET ds.wRecKey = ISNULL(ds.wRecKey,CONVERT(VARCHAR(36), NEWID())),
 			 ds.wSysRemark = CONCAT(@pSysRemark, ' ',ds.wSysRemark),
 			 ds.wRemark = IIF(ISNULL(ds.wRemark,'') <> '', ds.wRemark, @pRemark)
 		FROM #sDataSet_SetProcessAgentAccTypeV4 ds
 
-		 -- 2020-01-05_10:24:23 OP#35351 因為離場後更新了會籍日期已新增記錄
-		 UPDATE ds
-			SET ds.wRemark = N'因為離場後更新了會籍日期已新增記錄'
-			FROM #sDataSet_SetProcessAgentAccTypeV4 ds
-			WHERE ds.wHasUpdate = 'Y' AND ds.wLevelDate_Org = ds.wLevelDate_New AND ds.wAccountType_Org = ds.wAccountType_New AND ds.wMemberDate_Org <> ds.wMemberDate_New
-			AND @pRemark = N'離場升級' AND @pUpdDataAction = 'CHECKOUT'
+		-- 2020-01-05_10:24:23 OP#35351 因為離場後更新了會籍日期已新增記錄
+		UPDATE ds
+		SET ds.wRemark = N'因為離場後更新了會籍日期已新增記錄'
+		FROM #sDataSet_SetProcessAgentAccTypeV4 ds
+		WHERE ds.wHasUpdate = 'Y' AND ds.wLevelDate_Org = ds.wLevelDate_New AND ds.wAccountType_Org = ds.wAccountType_New AND ds.wMemberDate_Org <> ds.wMemberDate_New
+		AND @pRemark = N'離場升級' AND @pUpdDataAction = 'CHECKOUT'
+
+
+		-- 2021-02-24 OP#35351  [新會籍] 在編輯資訊內計算會籍/轉換身份需要在新查易內新增記錄 - 因為延伸了級別時間而新增記錄
+		UPDATE ds
+		SET ds.wRemark = N'因為延伸了級別時間而新增記錄'
+		FROM #sDataSet_SetProcessAgentAccTypeV4 ds
+		WHERE ds.wHasUpdate = 'Y' AND ds.wLevelDate_Org <> ds.wLevelDate_New AND ds.wAccountType_Org = ds.wAccountType_New AND ds.wMemberDate_Org = ds.wMemberDate_New
+		AND @pRemark = N'離場升級' AND @pUpdDataAction = 'CHECKOUT'
 
 		IF @pTestModel = 5
 		BEGIN

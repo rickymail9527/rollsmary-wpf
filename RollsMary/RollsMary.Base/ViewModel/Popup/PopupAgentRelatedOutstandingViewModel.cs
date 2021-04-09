@@ -1,5 +1,6 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
+using RollsMary.Base.Model;
 using RollsMary.Base.Service;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
@@ -35,18 +36,26 @@ namespace RollsMary.Base.ViewModel.Popup {
             ModuleTitle = Lang.typeAGENTRELATEDOUTSTANDING_Core;
             TitleName = Lang.typeAGENTRELATEDOUTSTANDING_Core;
 
+            Set_CommandEnable(CommandLst.SearchCommand, false);
+
             base.Set_ViewModel();
         }
 
         public override void Preload() {
             _paramInRt = new GetAgentRelatedOutstandingRt();
 
+            _ParamInCustPitData = null;
+
             _paramInRt.pRefNo = ParamIn.bRefNo;
             _paramInRt.pAgentCodeIn = ParamIn.bAgentCodeIn ?? string.Empty;
             _paramInRt.pCustomerRid = ParamIn.bRowID;
 
-            //Run_Base_Command(CommandLst.SearchCommand);
-            Set_CommandEnable(CommandLst.SearchCommand, false);
+            if (ParamIn.bData != null) {
+                if (ParamIn.bData is RecentPitTranDataModel) {
+                    _ParamInCustPitData = ParamIn.bData as RecentPitTranDataModel;
+                }
+            }
+
             LoadData();
             base.Preload();
         }
@@ -55,6 +64,13 @@ namespace RollsMary.Base.ViewModel.Popup {
             LoadData();
 
             base.Run_SearchCommand();
+        }
+
+        public override void Run_CloseCommand() {
+
+            ParamOut = new ModelBase() { bData = LogData, bPageActionType = ParamIn.bPageActionType };
+
+            base.Run_CloseCommand(PopupResultType.Success);
         }
         #region Command
 
@@ -83,6 +99,12 @@ namespace RollsMary.Base.ViewModel.Popup {
         public string RelatedName {
             get { return __RelatedName; }
             set { Set(() => RelatedName, ref __RelatedName, value); }
+        }
+
+        private AgentRelatedOutstandingLogModel __LogData = new AgentRelatedOutstandingLogModel();
+        public AgentRelatedOutstandingLogModel LogData {
+            get { return __LogData; }
+            set { Set(() => LogData, ref __LogData, value); }
         }
 
         private DataList<GetAgentRelatedOutstandingResult> __AgentRelatedOutstandingData = new DataList<GetAgentRelatedOutstandingResult>();
@@ -117,6 +139,26 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
+        private PopupAgentRelatedOutstandingItemViewModel _RelatedCustPitDataVM;
+        public PopupAgentRelatedOutstandingItemViewModel RelatedCustPitDataVM {
+            get {
+                if (_RelatedCustPitDataVM == null) {
+                    _RelatedCustPitDataVM = new PopupAgentRelatedOutstandingItemViewModel();
+                }
+                return _RelatedCustPitDataVM;
+            }
+        }
+
+        private RecentPitTranDataModel _ParamInCustPitData;
+        public RecentPitTranDataModel ParamInCustPitData {
+            get {
+                if (_ParamInCustPitData == null) {
+                    _ParamInCustPitData = new RecentPitTranDataModel();
+                }
+                return _ParamInCustPitData;
+            }
+        }
+
         private ObservableCollection<Model.AgentRelatedOutstandingItemModel> _OutstandingAgentItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>();
         public ObservableCollection<Model.AgentRelatedOutstandingItemModel> OutstandingAgentItemList {
             get { return _OutstandingAgentItemList; }
@@ -135,6 +177,8 @@ namespace RollsMary.Base.ViewModel.Popup {
             IsBusy = true;
             try {
                 GetAgentRelatedOutstandingRp _u = await __repository.GetAgentRelatedOutstandingAsync(_paramInRt);
+                LogData.GetAgentRelatedOutstandingData = _u;
+
                 CurrDateTime = DateTime.Now;
 
                 if (_u.wRecordCount > 0) {
@@ -143,11 +187,15 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                     if (AgentRelatedOutstandingData.Count > 0) {
                         await SetTopBarData(AgentRelatedOutstandingData);
-                        await SetRelatedAgentData(AgentRelatedOutstandingData);
+                        await SetRelatedAgentData(AgentRelatedOutstandingData);                                                                      
+                    }
+                    if (AgentCustRelatedOutstandingData.Count > 0) {
                         await SetRelatedAgentCustData(AgentCustRelatedOutstandingData);
+                        await SetRelatedCustPitData(AgentCustRelatedOutstandingData, _ParamInCustPitData);
                     }                    
                 } else {
                     AgentRelatedOutstandingData = new DataList<GetAgentRelatedOutstandingResult>();
+                    await SetRelatedCustPitData(AgentRelatedOutstandingData, _ParamInCustPitData);
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
@@ -201,6 +249,11 @@ namespace RollsMary.Base.ViewModel.Popup {
                 }
 
                 await Task.WhenAll(_tasklist.Select(s => s.Item2));
+
+                LogData.GetSMSAgentOutstandingData = new List<Tuple<string, GetSMSAgentOutstandingRp>>();
+                foreach (var item in _tasklist) {
+                    LogData.GetSMSAgentOutstandingData.Add(new Tuple<string, GetSMSAgentOutstandingRp>(item.Item1, await item.Item2));
+                }
 
                 foreach (var item in pList) {
                     string _rule = "";
@@ -256,7 +309,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                     _rule = GetRelatedRule(item.wIsManual, item.wIsSameIDNo, item.wIsSameDOB);
 
-                    _osItemModel.wCustIdentityDisplay = (AgentRelatedOutstandingIdentityOptLst.Options.Where(q => q.Key == item.wSourceIdentity).Select(q => q.Title + ": ").FirstOrDefault() ?? string.Empty);                    
+                    _osItemModel.wCustIdentityDisplay = (AgentRelatedOutstandingIdentityOptLst.Options.Where(q => q.Key == item.wSourceIdentity).Select(q => q.Title + ": ").FirstOrDefault() ?? string.Empty);
                     _osItemModel.wAgentCode_Display = item.wAgentCode_Display;
                     _osItemModel.wAgentCodeIn = item.wAgentCodeIn;
                     _osItemModel.wRelatedCName = item.wRelatedCName;
@@ -271,6 +324,46 @@ namespace RollsMary.Base.ViewModel.Popup {
                 }
 
                 RelatedAgentCustVM.OutstandingItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>(OutstandingAgentCustItemList);
+            }
+        }
+
+        public async Task SetRelatedCustPitData(DataList<GetAgentRelatedOutstandingResult> pList, RecentPitTranDataModel _rollCust) {
+            if (pList.Count > 0 || _rollCust != null) {
+                var _RelatedQuery = from item in pList
+                                    where (item.wSourceIdentity == "PIT_CUST")
+                                    group item by new { item.wRefRid } into x
+                                    select new RecentPitTranDataModel {
+                                        CustomerRID = x.Key.wRefRid ?? 0,
+                                        CustType = "PITCUST"
+                                    };
+
+                GetRecentPitTranDataRt _rt = new GetRecentPitTranDataRt();
+                _rt.pCustomerRidList = _RelatedQuery.ToArray();
+
+                if (_rollCust != null) {
+                    _rt.pCustomerRidList = _rt.pCustomerRidList.Concat(new RecentPitTranDataModel[] { _rollCust }).ToArray();
+                }
+
+                GetRecentPitTranDataRp _u = await __repository.GetRecentPitTranDataAsync(_rt);
+
+                LogData.GetRecentPitTranData = _u;
+
+                Model.AgentRelatedOutstandingItemModel _osItemModel = new Model.AgentRelatedOutstandingItemModel();
+                OutstandingAgentCustItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>();
+
+                foreach (var item in _u.wLst) {
+                    _osItemModel = new Model.AgentRelatedOutstandingItemModel();
+
+                    _osItemModel.wCustIdentityDisplay = (AgentRelatedOutstandingIdentityOptLst.Options.Where(q => q.Key == "PIT_CUST").Select(q => q.Title + ": ").FirstOrDefault() ?? string.Empty);
+                    _osItemModel.wOutstandingDisplay = GetCustPitDataString(item.wPitTranCount, item.wTotalWinLossAmtHKD, item.wTotalLeaveKTAmtHKD);                    
+                    _osItemModel.wAgentCode_Display = item.wAgentCodeDisplay;
+                    _osItemModel.wAgentCodeIn = item.wAgentCodeIn;
+                    _osItemModel.wRelatedCName = item.wCustName;
+
+                    OutstandingAgentCustItemList.Add(_osItemModel);
+                }
+
+                RelatedCustPitDataVM.OutstandingItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>(OutstandingAgentCustItemList);
             }
         }
 
@@ -331,12 +424,32 @@ namespace RollsMary.Base.ViewModel.Popup {
             return Lang.txtOutStandCustStr + _osString + _dayPassString;
         }
 
+        public string GetCustPitDataString(int? pPitCount, decimal? pWinloss, decimal? pLeaveAmt) {
+            string _amtFmt = "{0:###0.####}" + Lang.global_txt10k;
+            decimal _amtBase = 10000;
+
+            string _osPitCountString = "";
+            string _osWinlossString = "";
+            string _osLeaveAmtString = "";
+
+            _osPitCountString = Lang.txtPitCount_OS + ": " + pPitCount.ToString() + Lang.txtTimes;
+            _osWinlossString = Lang.txtTotalWinLoss_OS + ": " + ((pWinloss ?? 0) > 0 ? Lang.txtUp : (pWinloss ?? 0) < 0 ? Lang.txtDown : "") + string.Format(_amtFmt, Math.Abs(pWinloss ?? 0) / _amtBase) + Lang.txtHKD;
+            _osLeaveAmtString = Lang.txtLeaveAmt_OS + ": " + string.Format(_amtFmt, pLeaveAmt / _amtBase) + Lang.txtHKD;
+
+
+            return _osPitCountString + Environment.NewLine + _osWinlossString + Environment.NewLine + _osLeaveAmtString;
+        }
+
         public string GetAgentLabel(string pAgentCodeIn) {
             string _label = string.Empty;
             GetByAgentCodeIn_Base _rt = new GetByAgentCodeIn_Base();
             _rt.pAgentCodeIn = pAgentCodeIn;
 
             GetSMSAgentCreditLabelRp _u = __repository.GetSMSAgentCreditLabel(_rt);
+            if (LogData.GetSMSAgentCreditLabelData == null) {
+                LogData.GetSMSAgentCreditLabelData = new List<Tuple<string, GetSMSAgentCreditLabelRp>>();
+            }
+            LogData.GetSMSAgentCreditLabelData.Add(new Tuple<string, GetSMSAgentCreditLabelRp>(pAgentCodeIn, _u));
 
             if (_u.wRecordCount > 0) {
                 _label = string.Join(", ", _u.wLst.Select(s => "<" + s.wTitle + ">").ToList());
@@ -344,7 +457,111 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             return _label;
         }
+
+
+
+        public async void LoadFromLogData(GetAgentRelatedOutstandingRp GetAgentRelatedOutstandingData) {
+
+            if (GetAgentRelatedOutstandingData.wLst.Count() > 0) {
+                AgentRelatedOutstandingData = new DataList<GetAgentRelatedOutstandingResult>(GetAgentRelatedOutstandingData.wLst.Where(x => x.wRecCategory == "RELATED_AGENT"));
+                AgentCustRelatedOutstandingData = new DataList<GetAgentRelatedOutstandingResult>(GetAgentRelatedOutstandingData.wLst.Where(x => x.wRecCategory == "RELATED_AGENT_CUST"));
+
+                if (AgentRelatedOutstandingData.Count > 0) {
+                    await SetTopBarData(AgentRelatedOutstandingData);
+                    //await SetRelatedAgentData(AgentRelatedOutstandingData);
+                    await SetRelatedAgentCustData(AgentCustRelatedOutstandingData);
+                    //await SetRelatedCustPitData(AgentCustRelatedOutstandingData);
+                }
+            }
+        }
+
+        public void LoadFromLogData_SetRelatedAgentData(List<Tuple<string, GetSMSAgentOutstandingRp>> GetSMSAgentOutstandingData, List<Tuple<string, GetSMSAgentCreditLabelRp>> GetSMSAgentCreditLabelData) {
+            DataList<GetAgentRelatedOutstandingResult>  pList = AgentRelatedOutstandingData;
+            if (pList.Count > 0) {
+                Model.AgentRelatedOutstandingItemModel _osItemModel = new Model.AgentRelatedOutstandingItemModel();
+                OutstandingAgentItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>();
+
+                List<Tuple<string, GetSMSAgentOutstandingRp>> _tasklist = GetSMSAgentOutstandingData;
+              
+                foreach (var item in pList) {
+                    string _rule = "";
+                    string _label = "";
+                    _osItemModel = new Model.AgentRelatedOutstandingItemModel();
+
+                    GetSMSAgentOutstandingRp _u = _tasklist.Where(s => s.Item1 == item.wAgentCodeIn).Select(s => s.Item2).FirstOrDefault();
+                    if (_u.wRecordCount > 0) {
+                        GetSMSAgentOutstandingResult _result = _u.wLst.FirstOrDefault();
+
+                        if ((_result.RealOutstanding_Sum ?? 0) > 0) {
+                            _osItemModel.wOutstandingHKD = _result.RealOutstanding_Sum ?? 0;
+                            _osItemModel.wDayPassed = _result.DayPassed ?? 0;
+                            _osItemModel.wFreezeAmtHKD = _result.FreezeAmtHKD ?? 0;
+                            _osItemModel.wOutstandingDisplay = GetAgentOutstandingString(_result.RealOutstanding_Sum, _result.DayPassed, _result.FreezeAmtHKD);
+
+                            _rule = GetRelatedRule(item.wIsManual, item.wIsSameIDNo, item.wIsSameDOB);
+                            _label = LoadFromLogData_GetAgentLabel(GetSMSAgentCreditLabelData, item.wAgentCodeIn);
+
+                            _osItemModel.wAgentCode_Display = item.wAgentCode_Display;
+                            _osItemModel.wAgentCodeIn = item.wAgentCodeIn;
+                            _osItemModel.wRelatedCName = item.wRelatedCName;
+                            _osItemModel.wRecIdentityDisplay = "(" + (AgentRelatedOutstandingIdentityOptLst.Options.Where(q => q.Key == item.wRecIdentity).Select(q => q.Title).FirstOrDefault() ?? string.Empty) + ")" + (item.wAgentType == "GAMBLERS" ? "(" + Lang.txtPlayer + ")" : "");
+                            _osItemModel.wRecRuleDisplay = _rule != "" ? "[" + _rule + "]" : "";
+                            _osItemModel.wAgentType = item.wAgentType;
+                            _osItemModel.wIsSameIDNo = item.wIsSameIDNo;
+                            _osItemModel.wIsSameDOB = item.wIsSameDOB;
+                            _osItemModel.wIsManual = item.wIsManual;
+                            _osItemModel.wLabelDisplay = _label;
+
+                            OutstandingAgentItemList.Add(_osItemModel);
+                        }
+                    }
+                }
+
+                RelatedAgentVM.OutstandingItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>(OutstandingAgentItemList);
+            }
+        }
+
+        public void LoadFromLogData_SetRelatedCustPitData(GetRecentPitTranDataRp GetRecentPitTranData) {
+            DataList<GetAgentRelatedOutstandingResult> pList = AgentCustRelatedOutstandingData;
+            if (pList.Count > 0) {
+     
+                GetRecentPitTranDataRp _u = GetRecentPitTranData;
+
+                Model.AgentRelatedOutstandingItemModel _osItemModel = new Model.AgentRelatedOutstandingItemModel();
+                OutstandingAgentCustItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>();
+
+                foreach (var item in _u.wLst) {
+                    _osItemModel = new Model.AgentRelatedOutstandingItemModel();
+
+                    _osItemModel.wCustIdentityDisplay = (AgentRelatedOutstandingIdentityOptLst.Options.Where(q => q.Key == "PIT_CUST").Select(q => q.Title + ": ").FirstOrDefault() ?? string.Empty);
+                    _osItemModel.wOutstandingDisplay = GetCustPitDataString(item.wPitTranCount, item.wTotalWinLossAmtHKD, item.wTotalLeaveKTAmtHKD);
+                    _osItemModel.wAgentCode_Display = item.wAgentCodeDisplay;
+                    _osItemModel.wAgentCodeIn = item.wAgentCodeIn;
+                    _osItemModel.wRelatedCName = item.wCustName;
+
+                    OutstandingAgentCustItemList.Add(_osItemModel);
+                }
+
+                RelatedCustPitDataVM.OutstandingItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>(OutstandingAgentCustItemList);
+            }
+        }
+
+        public string LoadFromLogData_GetAgentLabel(List<Tuple<string, GetSMSAgentCreditLabelRp>> GetSMSAgentCreditLabelData, string pAgentCodeIn) {
+            string _label = string.Empty;
+
+            GetSMSAgentCreditLabelRp _u = GetSMSAgentCreditLabelData.Where(q => q.Item1 == pAgentCodeIn).Select(s => s.Item2).First();
+
+            if (_u.wLst.Count() > 0) {
+                _label = string.Join(", ", _u.wLst.Select(s => "<" + s.wTitle + ">").ToList());
+            }
+
+            return _label;
+        }
+
+
         #endregion
+
+
 
 
 

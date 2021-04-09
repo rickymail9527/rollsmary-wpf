@@ -38,6 +38,8 @@ BEGIN
 			 @sAgentCodeIn_Auth VARCHAR(14),
 			 @sRecStatus        CHAR(1),
 			 @sOneTimePassword  VARCHAR(10),
+			 @sRecType           VARCHAR(10), 
+			 @sProcessType       VARCHAR(50), 
 			 @sLicenseKey       VARCHAR(50)
 
 	DECLARE	 @sTimeOut_LimitKey         VARCHAR(50),
@@ -95,9 +97,11 @@ BEGIN
 			@sAgentCodeIn = AgentCodeIn,
 			@sDialCode = DialCode,
 			@sTel = Tel,
+			@sRecType = RecType,
+			@sProcessType = ProcessType,
 			@sAgentCodeIn_Auth = AgentCodeIn_Auth,
-			@sTimeOut_LimitKey = CASE WHEN ProcessType IN ('BO_TEMP_AGENT_PW', 'BO_RESET_AGENT_PW') THEN 'TEMP_PWD_TIMEOUT' --臨時密碼的有效時間為24h
-									  WHEN RecType = 'SFAPPS' AND ProcessType IN ('TEL_ONETIME_LOGIN','SET_AGENT_LOGIN_PW','APPS_TEL_FIRST_LOGIN','TEL_FORGOT_PASSWORD','AGENT_FORGOT_PASSWORD') THEN 'LOGIN_ONE_TIME_PWD_TIMEOUT' --登錄相關的有效時間為120s
+			@sTimeOut_LimitKey = CASE WHEN ProcessType IN ('BO_TEMP_AGENT_PW') THEN 'TEMP_PWD_TIMEOUT' --臨時密碼的有效時間為24h
+									  WHEN RecType = 'SFAPPS' AND ProcessType IN ('TEL_ONETIME_LOGIN','SET_AGENT_LOGIN_PW','APPS_TEL_FIRST_LOGIN','TEL_FORGOT_PASSWORD','AGENT_FORGOT_PASSWORD', 'BO_RESET_AGENT_PW') THEN 'LOGIN_ONE_TIME_PWD_TIMEOUT' --登錄相關的有效時間為120s
 									  ELSE 'ONE_TIME_PWD_TIMEOUT' END --正常一次性密碼的有效時間是300s
 		FROM #sApiAuthTran
 		IF @sRecStatus = 'C' BEGIN
@@ -105,7 +109,23 @@ BEGIN
 			SET @pErrMsg = N'序號已成功';
 			RAISERROR (@pErrMsg, 16, 1);     
 		END
-		
+		/*
+		IF (@sRecType = 'SFAPPS' AND @sProcessType IN ('BO_TEMP_AGENT_PW','BO_RESET_AGENT_PW')) OR (@sRecType = 'PBX_API' AND @sProcessType IN ('APPS_FORGOT_PASSWORD')) BEGIN
+			DECLARE 
+				@sTempPWDTimeout		int,
+				@sLoginPWDTimeout		int
+				SELECT @sTempPWDTimeout = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = 'TEMP_PWD_TIMEOUT' --臨時密碼的有效時間為24h
+				SELECT @sLoginPWDTimeout = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = 'LOGIN_ONE_TIME_PWD_TIMEOUT' --登錄相關的有效時間為180s
+				IF EXISTS(SELECT TOP(1) * FROM [SUNERP].[dbo].[FinanceAppsApiAuthTran] faat INNER JOIN [SUNERP].[dbo].[FinanceAppsApiAuthTranDtl] aatd ON faat.RowID = aatd.RefRowID WHERE faat.DialCode = @sDialCode AND faat.Tel = @sTel AND faat.RecStatus = 'O' 
+				AND ((faat.RecType = 'SFAPPS' AND faat.ProcessType IN ('BO_TEMP_AGENT_PW','BO_RESET_AGENT_PW')) OR (faat.RecType = 'PBX_API' AND faat.ProcessType IN ('APPS_FORGOT_PASSWORD')))
+				AND aatd.StartDateTime > CASE WHEN faat.ProcessType = 'BO_TEMP_AGENT_PW' THEN DATEADD(SECOND, -1 * @sTempPWDTimeout, @sNow) ELSE DATEADD(SECOND, -1 * @sLoginPWDTimeout, @sNow) END ORDER BY faat.CrtTimestamp DESC)  
+				BEGIN
+					SET @pErrCode = 8045;
+					SET @pErrMsg = 'ERR_VALID_OTP_EXIST';
+					RAISERROR(@pErrMsg, 16, 1);	
+				END
+		END
+		*/
 		/*
 		-- check request timeout
 		SET @sTimeOut_LimitKey = ISNULL(@sTimeOut_LimitKey, 'ONE_TIME_PWD_TIMEOUT');
@@ -153,6 +173,7 @@ BEGIN
 		
 		DECLARE @sQueryStr NVARCHAR(MAX),
 				@sApiAuthTran_Json NVARCHAR(MAX),
+
 				@sApiAuthTranDtl_Json NVARCHAR(MAX);		
 
 		DECLARE @sMaxRetry INT,	@sCurRetry INT;
@@ -183,7 +204,7 @@ BEGIN
 		      aatd.StartDateTime >= DATEADD(MINUTE, @sResetInTime * -1, @sNow) AND --24小時內重發OTP超過6次後, 電話會被LOCK
 			  aatd.StartDateTime >= @sLastSuccessTime AND --成功後重新計算次數
 		      aatd.StartDateTime >= @sLastFreeOTPResetLockTime --解鎖後重新計算次數
-		IF @sMaxRetry <= @sCurRetry	BEGIN
+		IF @sMaxRetry < @sCurRetry	BEGIN
 			SET @pErrCode = 9015;
 			SET @pErrMsg = N'重發次數到達上限，請24小時後重試';
 

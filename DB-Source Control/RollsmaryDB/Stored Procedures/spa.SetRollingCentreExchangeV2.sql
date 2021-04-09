@@ -18,7 +18,7 @@ CREATE PROCEDURE  [spa].[SetRollingCentreExchangeV2]
 @pRtnTable				CHAR(1),
 @pGUID					VARCHAR(30) OUTPUT,
 @pErrCode				INT = 0 OUTPUT,
-@pErrMsg				NVARCHAR(200) OUTPUT
+@pErrMsg				NVARCHAR(1000) OUTPUT
 As
 
 	/*
@@ -86,23 +86,19 @@ As
 	*/
 	
 --DECLARE
---	@pMainCompNo			INT = 10,
---	@pMainCageCodeIn		VARCHAR(14) = '1000000001', 
+--	@pMainCompNo			INT = 25,
+--	@pMainCageCodeIn		VARCHAR(14) = '2500000001', 
 --	@pMainCounter			VARCHAR(2) = '1',
---	@pRollingXML			XML = convert(xml,N'<DataSet><Record wBatchGuid="20191218121814242_5100_CRL" wCompNo="10" wCageCodeIn="1000000001" wCounter="1" wRollTranNo="10000000178390" wAgentCodeIn="1600041286" wUpdBy="1000000124" wAuthBy="0" wOutDateTime="2019-12-18 12:23:16.362893" wCurrCode="HKD" wPreTableCheckOutAmt="0" wTableCheckOutAmt="10575500.00" wTips="0" wCashOut="0" wWinLoss="1575500.0000" wChip="0" wCashChip="10575500.00" wPokerChip="0" wDepositor="鄧振宏" wCustomerRid="61000000030360" wIDNo="7366884(0)" wRtnType="RTN_LOCATION"/></DataSet>'),
---	@pTransferXML			XML = convert(xml,N'<DataSet><Record wRunID="0" wAgentCodeIn="1600041286" wType="CHIP_B" wAmount="1500000" wPenalty="0" wCurrCode="HKD" wRefNo="" wRefRID="0" wRemark=""/>
---	<Record wRunID="0" wAgentCodeIn="1600041286" wType="CASH" wAmount="75500.000" wPenalty="0" wCurrCode="HKD" wRefNo="" wRefRID="0" wRemark=""/>
---	<Record wRunID="0" wAgentCodeIn="1600041286" wType="IOU" wAmount="3000000" wPenalty="0.0000" wCurrCode="HKD" wRefNo="A237728" wRefRID="51000000057502" wRemark=""/>
---	<Record wRunID="0" wAgentCodeIn="1600041286" wType="IOU" wAmount="3000000" wPenalty="0.0000" wCurrCode="HKD" wRefNo="A237727" wRefRID="51000000057501" wRemark=""/>
---	<Record wRunID="0" wAgentCodeIn="1600041286" wType="IOU" wAmount="3000000" wPenalty="0.0000" wCurrCode="HKD" wRefNo="A237726" wRefRID="51000000057500" wRemark=""/></DataSet>'),
+--	@pRollingXML			XML = convert(xml,N'<DataSet><Record wBatchGuid="20210216101204065_2500_CRL" wCompNo="25" wCageCodeIn="2500000001" wCounter="1" wRollTranNo="25000000010077" wAgentCodeIn="1000048718" wUpdBy="1000002503" wAuthBy="0" wOutDateTime="2021-02-16 10:15:48.158953" wCurrCode="HKD" wPreTableCheckOutAmt="0" wTableCheckOutAmt="200000" wTips="0" wCashOut="0" wWinLoss="50000.0000" wChip="0" wCashChip="200000" wPokerChip="0" wDepositor="陳蛋" wCustomerRid="100000010020" wIDNo="12345675r43" wRtnType="RTN_LOCATION"/></DataSet>'),
+--	@pTransferXML			XML = convert(xml,N'<DataSet><Record wRunID="0" wAgentCodeIn="1000048718" wType="CHIP_B" wAmount="200000" wPenalty="0" wCurrCode="HKD" wRefNo="" wRefRID="0" wRemark=""/></DataSet>'),
 --	@pTransferResultXML		XML = '',
 --	@pRCExchangeResultXML	XML = '',
 --	@pNonceToken			VARCHAR(64), 
 --	@pTryRun				CHAR(1) = 'Y',
 --	@pRtnTable				CHAR(1) = 'Y',
---	@pGUID					VARCHAR(30) = '20191218122316713_5100_RCO',
+--	@pGUID					VARCHAR(30) = '20210216101548493_2500_RCO',
 --	@pErrCode				INT = 0,
---	@pErrMsg				NVARCHAR(200)
+--	@pErrMsg				NVARCHAR(1000)
 
 
 
@@ -664,12 +660,22 @@ BEGIN
 			wSourceType VARCHAR(10)
 		)
 
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (0,'WIN')
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (1,'WIN_C')
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (2,'WIN_R')
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (3,'STORE_CH')
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (4,'STORE_CC')
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (5,'STORE_C')
+		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (0,'CASH')
+		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (1,'CASH_CHIP')
+
+		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (2,'WIN_N')
+		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (3,'WIN_C_N')
+		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (4,'WIN_R_N')
+		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (5,'STORE_CH_N')
+		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (6,'STORE_CC_N')
+		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (7,'STORE_C_N')
+
+		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (8,'WIN')
+		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (9,'WIN_C')
+		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (10,'WIN_R')
+		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (11,'STORE_CH')
+		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (12,'STORE_CC')
+		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (13,'STORE_C')
 	END
 	
 	INSERT into #sCurrList (wCurr,wCName,wEName,wFxRate,wFxRateDivide,wFxRate_Mth,wFxRateDivide_Mth,wToCurr,wCurrCodeAvailable)
@@ -1292,6 +1298,7 @@ BEGIN
 				INTO #TransferHeader
 
 				--需要還原既SOURCE
+				--2020-01-27 改為先回海外資金
 				BEGIN
 					INSERT INTO #sRollingCentreDtl
 					(
@@ -1326,7 +1333,7 @@ BEGIN
 						wRtnAmt_NotStore,
 						wRtnAmt_NotStore_Org
 					)
-					SELECT ROW_NUMBER() OVER(PARTITION BY wType ORDER BY ercd.wCurDateTime) AS wRunID
+					SELECT ROW_NUMBER() OVER(PARTITION BY wType ORDER BY rs.wSeqNo, ercd.wCurDateTime) * CASE WHEN stcm.wCompNo = @sCompNo THEN 100 ELSE 1 END AS wRunID
 					,ercd.RowID
 					,ercd.wCompNo
 					,ercd.wCageCodeIn
@@ -1362,15 +1369,21 @@ BEGIN
 					INNER JOIN #sCurrList scl
 					ON scl.wCurr = ercd.wCurrCode_Org
 					AND scl.wToCurr = ercd.wCurrCode
-					--INNER JOIN @sReturnSourceSeq rs
-					--ON ercd.wSourceType = rs.wSourceType
+					INNER JOIN @sReturnSourceSeq rs
+					ON ercd.wSourceType = rs.wSourceType
 					WHERE ercd.wBatchGuid = @sBatchGuid
 					AND ercd.wType IN ('ECHIP_B','CASH')
 					AND (ercd.wTranType = 'CR' OR (ercd.wTranType = 'CS' AND ercd.wType IN ('CASH')))
+
+					;WITH cteReidx AS (
+						SELECT TOP 10000 ROW_NUMBER() OVER(ORDER BY wRunID)  AS wNewRunID, * FROM #sRollingCentreDtl ORDER BY wRunID
+					)
+					UPDATE ni SET wRunID = wNewRunID FROM cteReidx ni
 				END
 
 
 				--需要還原既IOU
+				IF @sRtnType NOT IN ('RTN_B_ALL','RTN_B_LOCATION')
 				BEGIN
 					INSERT INTO #sRollingCentreDtl_IOU
 					(
@@ -1505,18 +1518,6 @@ BEGIN
 				IF (@sLoopCount > 0)
 				BEGIN
 
-					DECLARE
-					@sMarkerHoldCashAmt NUMERIC(18,6) = 0,  --最後HOLD 起數字
-					@sMarkerHoldCashAmt_Org NUMERIC(18,6) = 0, --需要HOLD 起數字
-					@sMarkerHoldCashAmt_tmp NUMERIC(18,6) = 0
-
-					--Hold Return Amt For Return Marker
-					--如果回M而M又未還原需要預留金額去存C
-					--IF (@sRtnType = 'RTN_IOU')
-					--BEGIN
-					--	SELECT @sMarkerHoldCashAmt_Org = SUM(wAmount - wTotSetAmt) FROM #sRollingCentreDtl_IOU						
-					--END 
-
 					WHILE (@sLoopStart <= @sLoopCount)
 					BEGIN
 						IF (SELECT wType FROM #sDataSet_RollingCentreCheckOut_Transfer WHERE rid = @sLoopStart) NOT IN ('CHIP_I','CHIP_I_DEPOSIT')
@@ -1528,22 +1529,11 @@ BEGIN
 							FROM #sDataSet_RollingCentreCheckOut_Transfer rct WHERE wType IN ('CHIP_B','IOU'
 							--,'TIPS','CASH'
 							) AND rct.rid = @sLoopStart
-							
-							--先HOLD 起最後補回
-							--IF @sMarkerHoldCashAmt_Org > 0 
-							--BEGIN
-							--	SET @sMarkerHoldCashAmt_tmp = CASE WHEN @sMarkerHoldCashAmt_Org > @sReturnAmt THEN @sReturnAmt ELSE @sMarkerHoldCashAmt_Org END 
-
-							--	SET @sMarkerHoldCashAmt_Org = @sMarkerHoldCashAmt_Org - @sMarkerHoldCashAmt_tmp
-							--	SET @sReturnAmt = @sReturnAmt - @sMarkerHoldCashAmt_tmp
-
-							--	SET @sMarkerHoldCashAmt = @sMarkerHoldCashAmt + @sMarkerHoldCashAmt_tmp
-							--	SET @sMarkerHoldCashAmt_tmp = 0
-							--END
+						
 
 							SET @sSubLoopStart = 1
 							SET @sSubLoopCount = 0
-							SELECT @sSubLoopCount = COUNT(*) FROM #sRollingCentreDtl WHERE wType = 'CASH'
+							SELECT @sSubLoopCount = COUNT(*) FROM #sRollingCentreDtl
 							WHILE (@sSubLoopStart <= @sSubLoopCount)
 							BEGIN
 
@@ -1568,13 +1558,12 @@ BEGIN
 							END
 
 							SET @sSubLoopStart = 1
-							SET @sSubLoopCount = 0
-							SELECT @sSubLoopCount = COUNT(*) FROM #sRollingCentreDtl WHERE wType = 'ECHIP_B'
 							WHILE (@sSubLoopStart <= @sSubLoopCount)
 							BEGIN
-						
+
 								IF (SELECT COUNT(1) FROM #sRollingCentreDtl WHERE wType = 'ECHIP_B' AND wRunID = @sSubLoopStart AND wTotSetAmt < wAmount AND wAmount - wTotSetAmt - wRtnAmt > 0 AND (wStatus = 'C' OR (wStatus = 'O' AND @sRtnType IN ('RTN_B_ALL','RTN_B_LOCATION')))) > 0
 								BEGIN
+
 									SET @sSubLoopAmt = 0
 
 									UPDATE rcd SET 		
@@ -1605,8 +1594,6 @@ BEGIN
 						SET @sLoopStart = @sLoopStart + 1
 					END
 
-					--加回成未能還原數字
-					--SET @sReturnAmt = @sReturnAmt + @sMarkerHoldCashAmt
 					
 					--Grp Result
 					INSERT INTO #sRollingCentreDtl_Grp
@@ -1928,10 +1915,10 @@ BEGIN
 						--扣減左K錢水錢後先落存卡
 						IF	@sStoreLocalStoreC > 0
 						BEGIN
-							IF (SELECT COUNT(*) FROM #sRollingCentreDtl_Grp WHERE wCompNo = @sCompNo AND wTransferCompNo = @sCompNo AND wCurrCode = wCurrCode_Org AND wSourceType = 'STORE_C') > 0
+							IF (SELECT COUNT(*) FROM #sRollingCentreDtl_Grp WHERE wCompNo = @sCompNo AND wTransferCompNo = @sCompNo AND wCurrCode = wCurrCode_Org AND wSourceType = 'STORE_C_N') > 0
 							BEGIN
 								UPDATE rc SET rc.wRtnAmt = rc.wRtnAmt + @sStoreLocalStoreC
-								FROM #sRollingCentreDtl_Grp rc WHERE wCompNo = @sCompNo AND wTransferCompNo = @sCompNo AND wCurrCode = wCurrCode_Org AND wSourceType = 'STORE_C'
+								FROM #sRollingCentreDtl_Grp rc WHERE wCompNo = @sCompNo AND wTransferCompNo = @sCompNo AND wCurrCode = wCurrCode_Org AND wSourceType = 'STORE_C_N'
 							END
 							ELSE
 							BEGIN
@@ -1944,7 +1931,7 @@ BEGIN
 								,wTransferCompNo = stcm.wCompNo  
 								,wTransferCageCodeIn = stcm.wCageCodeIn  
 								,wCompNo_To = stcm.wCName_Fm 
-								,wSourceType = 'STORE_C'
+								,wSourceType = 'STORE_C_N'
 								,wCurrCode = @sCurrCode
 								,wFxRate = 1
 								,wCurrCode_Org = @sCurrCode
@@ -1960,12 +1947,13 @@ BEGIN
 					END
 					
 					--WIN
-					IF @sStoreLocalWin > 0 
+					--B數WIN 錢係B數存入
+					IF @sStoreLocalWin > 0 AND @sRtnType NOT IN ('RTN_B_ALL','RTN_B_LOCATION')
 					BEGIN
-						IF (SELECT COUNT(*) FROM #sRollingCentreDtl_Grp WHERE wCompNo = @sCompNo AND wTransferCompNo = @sCompNo AND wCurrCode = wCurrCode_Org AND wSourceType = 'WIN') > 0
+						IF (SELECT COUNT(*) FROM #sRollingCentreDtl_Grp WHERE wCompNo = @sCompNo AND wTransferCompNo = @sCompNo AND wCurrCode = wCurrCode_Org AND wSourceType = 'WIN_N') > 0
 						BEGIN
-							UPDATE rc SET rc.wRtnAmt = rc.wRtnAmt + @sStoreLocalWin
-							FROM #sRollingCentreDtl_Grp rc WHERE wCompNo = @sCompNo AND wTransferCompNo = @sCompNo AND wCurrCode = wCurrCode_Org AND wSourceType = 'WIN'
+							UPDATE rc SET rc.wRtnAmt = rc.wRtnAmt + @sStoreLocalWin - CASE WHEN @sReturnAmt > 0 THEN @sReturnAmt ELSE 0 END 
+							FROM #sRollingCentreDtl_Grp rc WHERE wCompNo = @sCompNo AND wTransferCompNo = @sCompNo AND wCurrCode = wCurrCode_Org AND wSourceType = 'WIN_N'
 						END
 						ELSE
 						BEGIN
@@ -1978,18 +1966,40 @@ BEGIN
 							,wTransferCompNo = stcm.wCompNo  
 							,wTransferCageCodeIn = stcm.wCageCodeIn  
 							,wCompNo_To = stcm.wCName_Fm 
-							,wSourceType = 'WIN'
+							,wSourceType = 'WIN_N'
 							,wCurrCode = @sCurrCode
 							,wFxRate = 1
 							,wCurrCode_Org = @sCurrCode
-							,wRtnAmt = @sStoreLocalWin
+							,wRtnAmt = @sStoreLocalWin - CASE WHEN @sReturnAmt > 0 THEN @sReturnAmt ELSE 0 END 
 							,wRtnAmt_Org = 0
 							,wRtnAmt_NotStore = 0
 							,wRtnAmt_NotStore_Org = 0
 							FROM #sTranferCompMap stcm
 							WHERE stcm.wCompNo_Fm = @sCompNo
-						
 						END
+
+						IF	@sReturnAmt > 0 
+						BEGIN
+							INSERT INTO #sRollingCentreDtl_Grp
+							SELECT wRunID = (SELECT COUNT(1) + 1 FROM #sRollingCentreDtl_Grp srcdg)
+							,wAgentCodeIn_Org = @sAgentCodeIn
+							,stcm.wCompNo
+							,stcm.wCName_Fm
+							,stcm.wCageCodeIn
+							,wTransferCompNo = stcm.wCompNo  
+							,wTransferCageCodeIn = stcm.wCageCodeIn  
+							,wCompNo_To = stcm.wCName_Fm 
+							,wSourceType = 'WIN_N'
+							,wCurrCode = @sCurrCode
+							,wFxRate = 1
+							,wCurrCode_Org = @sCurrCode
+							,wRtnAmt = @sReturnAmt 
+							,wRtnAmt_Org = 0
+							,wRtnAmt_NotStore = 0
+							,wRtnAmt_NotStore_Org = 0
+							FROM #sTranferCompMap stcm
+							WHERE stcm.wCompNo_Fm = @sCompNo
+						END 
 					END
 				END
 
@@ -2072,12 +2082,19 @@ BEGIN
 						--	END
 						,wSysRemark = @sRefNo + N' ' + @sRtnString + N'存入' + CAST(CONVERT(real,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬 '
 						+ CASE 
-								WHEN rcd.wSourceType IN ('STORE_C','CASH') THEN N'現金'
-								WHEN rcd.wSourceType IN ('STORE_CC','CASH_CHIP') THEN N'現金碼'
+								WHEN rcd.wSourceType IN ('STORE_C') THEN N'現金'
+								WHEN rcd.wSourceType IN ('STORE_CC') THEN N'現金碼'
 								WHEN rcd.wSourceType = 'STORE_CH' THEN N'本票'
 								WHEN rcd.wSourceType = 'WIN' THEN N'贏錢'
 								WHEN rcd.wSourceType = 'WIN_C' THEN N'佣金'
 								WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
+
+								WHEN rcd.wSourceType IN ('STORE_C_N','CASH') THEN N'新現金'
+								WHEN rcd.wSourceType IN ('STORE_CC_N','CASH_CHIP') THEN N'新現金碼'
+								WHEN rcd.wSourceType = 'STORE_CH_N' THEN N'新本票'
+								WHEN rcd.wSourceType = 'WIN_N' THEN N'新贏錢'
+								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
+								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
 							END 
 						,wLocationGrp = ''
 						,wChipStoreType = ''
@@ -2146,12 +2163,19 @@ BEGIN
 						--	END
 						,wSysRemark = @sRefNo + N' ' + @sRtnString + N'存入' + CAST(CONVERT(real,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬 ' 
 						+ CASE 
-								WHEN rcd.wSourceType IN ('STORE_C','CASH') THEN N'現金'
-								WHEN rcd.wSourceType IN ('STORE_CC','CASH_CHIP') THEN N'現金碼'
+								WHEN rcd.wSourceType IN ('STORE_C') THEN N'現金'
+								WHEN rcd.wSourceType IN ('STORE_CC') THEN N'現金碼'
 								WHEN rcd.wSourceType = 'STORE_CH' THEN N'本票'
 								WHEN rcd.wSourceType = 'WIN' THEN N'贏錢'
 								WHEN rcd.wSourceType = 'WIN_C' THEN N'佣金'
 								WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
+
+								WHEN rcd.wSourceType IN ('STORE_C_N','CASH') THEN N'新現金'
+								WHEN rcd.wSourceType IN ('STORE_CC_N','CASH_CHIP') THEN N'新現金碼'
+								WHEN rcd.wSourceType = 'STORE_CH_N' THEN N'新本票'
+								WHEN rcd.wSourceType = 'WIN_N' THEN N'新贏錢'
+								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
+								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
 							END 
 						,wLocationGrp = ''
 						,wChipStoreType = ''
@@ -2205,7 +2229,7 @@ BEGIN
 
 								(SELECT 
 								DtlID = '2'
-								,wStoreType = CASE WHEN rcd.wSourceType = 'CASH' THEN 'STORE_C' WHEN rcd.wSourceType = 'CASH_CHIP' THEN 'STORE_CC' ELSE rcd.wSourceType END 
+								,wStoreType = CASE WHEN rcd.wSourceType = 'CASH' THEN 'STORE_C_N' WHEN rcd.wSourceType = 'CASH_CHIP' THEN 'STORE_CC_N' ELSE rcd.wSourceType END 
 								FROM #sRollingCentreDtl_Grp rcd
 								WHERE wRunID = @sLoopStart
 								FOR XML RAW('ChipTranDtl'), TYPE) 
@@ -2233,6 +2257,419 @@ BEGIN
 
 						SET @sLoopStart = @sLoopStart + 1 
 					END
+				END
+
+				--B數****** 還原本金------------------------------------------------------------------------------------------------------------------------------------------
+				--只有地區/貨幣/AGENT 唔同先要還原
+				SET @sLoopStart = 1
+				SET @sLoopCount = 0
+				SELECT @sLoopCount = COUNT(*) FROM #sRollingCentreDtl_Grp WHERE @sRtnType IN ('RTN_B_ALL','RTN_B_LOCATION')
+				IF (@sLoopCount > 0)
+				BEGIN
+					WHILE (@sLoopStart <= @sLoopCount)
+					BEGIN
+						SET @sSelfTransfer = 'Y'
+						--SELECT @sSelfTransfer = CASE WHEN COUNT(1) > 0 THEN 'Y' ELSE 'N' END FROM #sRollingCentreDtl_Grp WHERE wAgentCodeIn_Org = @sAgentCodeIn AND wRunID = @sLoopStart 
+
+						TRUNCATE TABLE #TransferData
+						SET @sTranID = 1
+						SET @sDtlID = 1
+
+						INSERT INTO #TransferData
+							( RunData ,
+								TranID ,
+								DtlID ,
+								wTranSeq ,
+								wTransferTranType ,
+								wTransferType ,
+								RowID ,
+								wAgentCodeIn ,
+								wType ,
+								wCompNo ,
+								wCageCodeIn ,
+								wCounter ,
+								wAmount ,
+								wPenalty ,
+								wCurrCode ,
+								wFxRate ,
+								wFxRateToHKD ,
+								wRefNo ,
+								wRemark ,
+								wSysRemark ,
+								wLocationGrp ,
+								wChipStoreType
+							)
+							SELECT 
+							RunData = 'Y'					
+							,TranID = @sTranID
+							,DtlID = @sDtlID
+							,wTranSeq = @sDtlID
+							,wTransferTranType = 'FROM'
+							,wTransferType = 'CHIP'
+							,RowID = 0
+							,wAgentCodeIn = @sAgentCodeIn
+							,wType = 'B'
+							,wCompNo = @sCompNo
+							,wCageCodeIn = @sCageCodeIn
+							,wCounter = @sCounter
+							,wAmount = rcd.wRtnAmt - rcd.wRtnAmt_NotStore
+							,wPenalty = 0
+							,wCurrCode = rcd.wCurrCode  
+							,wFxRate = 1 / rcd.wFxRate
+							,wFxRateToHKD = cl.wFxRate
+							,wRefNo = ''
+							,wRemark = N''							
+							,wSysRemark = @sRefNo + N' 資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(real,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
+							+ N' 還原到 ' + rcd.wCName_To + ' ' + rcd.wCurrCode_Org + ' ' + CAST(CONVERT(real, CASE WHEN rcd.wRtnAmt_Org > 0 THEN (rcd.wRtnAmt_Org - rcd.wRtnAmt_NotStore_Org) ELSE (rcd.wRtnAmt - rcd.wRtnAmt_NotStore) END /@sTenkBase,128) AS VARCHAR(50)) + N'萬 ' 
+							+ CASE 
+								WHEN rcd.wSourceType = 'STORE_C' THEN N'現金'
+								WHEN rcd.wSourceType = 'STORE_CC' THEN N'現金碼'
+								WHEN rcd.wSourceType = 'STORE_CH' THEN N'本票'
+								WHEN rcd.wSourceType = 'WIN' THEN N'贏錢'
+								WHEN rcd.wSourceType = 'WIN_C' THEN N'佣金'
+								WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
+
+								WHEN rcd.wSourceType = 'STORE_C_N' THEN N'新現金'
+								WHEN rcd.wSourceType = 'STORE_CC_N' THEN N'新現金碼'
+								WHEN rcd.wSourceType = 'STORE_CH_N' THEN N'新本票'
+								WHEN rcd.wSourceType = 'WIN_N' THEN N'新贏錢'
+								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
+								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
+							END
+							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END 
+							,wLocationGrp = ''
+							,wChipStoreType = ''
+
+							FROM #sRollingCentreDtl_Grp rcd 
+							INNER JOIN #sCurrList cl
+							ON rcd.wCurrCode = cl.wCurr
+							AND cl.wToCurr = 'HKD'
+							WHERE wRunID = @sLoopStart AND wRtnAmt - rcd.wRtnAmt_NotStore > 0
+							AND rcd.wCompNo = rcd.wTransferCompNo 
+							AND rcd.wCurrCode = rcd.wCurrCode_Org
+							AND rcd.wAgentCodeIn_Org = @sAgentCodeIn
+							AND rcd.wSourceType != 'STORE_C_N'
+
+						INSERT INTO #TransferData
+							( RunData ,
+								TranID ,
+								DtlID ,
+								wTranSeq ,
+								wTransferTranType ,
+								wTransferType ,
+								RowID ,
+								wAgentCodeIn ,
+								wType ,
+								wCompNo ,
+								wCageCodeIn ,
+								wCounter ,
+								wAmount ,
+								wPenalty ,
+								wCurrCode ,
+								wFxRate ,
+								wFxRateToHKD ,
+								wRefNo ,
+								wRemark ,
+								wSysRemark ,
+								wLocationGrp ,
+								wChipStoreType,
+								wShowData
+							)
+							SELECT 
+							RunData = 'Y'					
+							,TranID = @sTranID
+							,DtlID = @sDtlID + 1
+							,wTranSeq = @sDtlID + 1
+							,wTransferTranType = 'TO'
+							,wTransferType = 'CASH'
+							,RowID = 0
+							,wAgentCodeIn = wAgentCodeIn_Org
+							,wType = 'CASH'
+							,wCompNo = rcd.wTransferCompNo
+							,wCageCodeIn = rcd.wTransferCageCodeIn
+							,wCounter = '1'
+							,wAmount = CASE WHEN rcd.wRtnAmt_Org > 0 THEN rcd.wRtnAmt_Org - rcd.wRtnAmt_NotStore_Org ELSE rcd.wRtnAmt - rcd.wRtnAmt_NotStore END 
+							,wPenalty = 0
+							,wCurrCode = rcd.wCurrCode_Org
+							,wFxRate = 1
+							,wFxRateToHKD = cl.wFxRate
+							,wRefNo = ''
+							,wRemark = ''
+							,wSysRemark = @sRefNo + N' 資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(REAL,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
+							+ N' 還原到 ' + rcd.wCName_To + ' ' + rcd.wCurrCode_Org + ' ' + CAST(CONVERT(real, CASE WHEN rcd.wRtnAmt_Org > 0 THEN (rcd.wRtnAmt_Org - rcd.wRtnAmt_NotStore_Org) ELSE (rcd.wRtnAmt - rcd.wRtnAmt_NotStore) END /@sTenkBase,128) AS VARCHAR(50)) + N'萬 '
+							+ CASE 
+								WHEN rcd.wSourceType = 'STORE_C' THEN N'現金'
+								WHEN rcd.wSourceType = 'STORE_CC' THEN N'現金碼'
+								WHEN rcd.wSourceType = 'STORE_CH' THEN N'本票'
+								WHEN rcd.wSourceType = 'WIN' THEN N'贏錢'
+								WHEN rcd.wSourceType = 'WIN_C' THEN N'佣金'
+								WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
+
+								WHEN rcd.wSourceType = 'STORE_C_N' THEN N'新現金'
+								WHEN rcd.wSourceType = 'STORE_CC_N' THEN N'新現金碼'
+								WHEN rcd.wSourceType = 'STORE_CH_N' THEN N'新本票'
+								WHEN rcd.wSourceType = 'WIN_N' THEN N'新贏錢'
+								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
+								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
+							END
+							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END 
+							,wLocationGrp = ''
+							,wChipStoreType = ''
+							,'N'
+							FROM #sRollingCentreDtl_Grp rcd 
+							INNER JOIN #sCurrList cl
+							ON rcd.wCurrCode = cl.wCurr
+							AND cl.wToCurr = 'HKD'		
+							WHERE wRunID = @sLoopStart AND wRtnAmt - rcd.wRtnAmt_NotStore > 0
+							AND rcd.wCompNo = rcd.wTransferCompNo 
+							AND rcd.wCurrCode = rcd.wCurrCode_Org
+							AND rcd.wAgentCodeIn_Org = @sAgentCodeIn
+							AND rcd.wSourceType != 'STORE_C_N'
+						
+						--如果自己還原比自己需要加多一條存入
+						INSERT INTO #TransferData
+							( RunData ,
+								TranID ,
+								DtlID ,
+								wTranSeq ,
+								wTransferTranType ,
+								wTransferType ,
+								RowID ,
+								wAgentCodeIn ,
+								wType ,
+								wCompNo ,
+								wCageCodeIn ,
+								wCounter ,
+								wAmount ,
+								wPenalty ,
+								wCurrCode ,
+								wFxRate ,
+								wFxRateToHKD ,
+								wRefNo ,
+								wRemark ,
+								wSysRemark ,
+								wLocationGrp ,
+								wChipStoreType,
+								wShowData
+							)
+							SELECT 
+							RunData = 'Y'					
+							,TranID = @sTranID + 1
+							,DtlID = @sDtlID + 2
+							,wTranSeq = @sDtlID + 2
+							,wTransferTranType = 'FROM'
+							,wTransferType = 'CASH'
+							,RowID = 0
+							,wAgentCodeIn = wAgentCodeIn_Org
+							,wType = 'CASH'
+							,wCompNo = rcd.wTransferCompNo
+							,wCageCodeIn = rcd.wTransferCageCodeIn
+							,wCounter = '1'
+							,wAmount = CASE WHEN rcd.wRtnAmt_Org > 0 THEN rcd.wRtnAmt_Org - rcd.wRtnAmt_NotStore_Org ELSE rcd.wRtnAmt - rcd.wRtnAmt_NotStore END 
+							,wPenalty = 0
+							,wCurrCode = rcd.wCurrCode_Org
+							,wFxRate = 1
+							,wFxRateToHKD = cl.wFxRate
+							,wRefNo = ''
+							,wRemark = N''
+							,wSysRemark = @sRefNo + N' 資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(real,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
+							+ N' 還原到 ' + rcd.wCName_To + ' ' + rcd.wCurrCode_Org + ' ' + CAST(CONVERT(real, CASE WHEN rcd.wRtnAmt_Org > 0 THEN (rcd.wRtnAmt_Org - rcd.wRtnAmt_NotStore_Org) ELSE (rcd.wRtnAmt - rcd.wRtnAmt_NotStore) END /@sTenkBase,128) AS VARCHAR(50)) + N'萬 '
+							+ CASE 
+								WHEN rcd.wSourceType = 'STORE_C' THEN N'現金'
+								WHEN rcd.wSourceType = 'STORE_CC' THEN N'現金碼'
+								WHEN rcd.wSourceType = 'STORE_CH' THEN N'本票'
+								WHEN rcd.wSourceType = 'WIN' THEN N'贏錢'
+								WHEN rcd.wSourceType = 'WIN_C' THEN N'佣金'
+								WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
+
+								WHEN rcd.wSourceType = 'STORE_C_N' THEN N'新現金'
+								WHEN rcd.wSourceType = 'STORE_CC_N' THEN N'新現金碼'
+								WHEN rcd.wSourceType = 'STORE_CH_N' THEN N'新本票'
+								WHEN rcd.wSourceType = 'WIN_N' THEN N'新贏錢'
+								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
+								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
+							END
+							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END 
+							,wLocationGrp = ''
+							,wChipStoreType = ''
+							,'N'
+							FROM #sRollingCentreDtl_Grp rcd 
+							INNER JOIN #sCurrList cl
+							ON rcd.wCurrCode = cl.wCurr
+							AND cl.wToCurr = 'HKD'		
+							WHERE wRunID = @sLoopStart AND wRtnAmt - rcd.wRtnAmt_NotStore > 0
+							AND rcd.wCompNo = rcd.wTransferCompNo 
+							AND rcd.wCurrCode = rcd.wCurrCode_Org
+							AND rcd.wAgentCodeIn_Org = @sAgentCodeIn
+							AND rcd.wSourceType != 'STORE_C_N'
+
+						INSERT INTO #TransferData
+							( RunData ,
+								TranID ,
+								DtlID ,
+								wTranSeq ,
+								wTransferTranType ,
+								wTransferType ,
+								RowID ,
+								wAgentCodeIn ,
+								wType ,
+								wCompNo ,
+								wCageCodeIn ,
+								wCounter ,
+								wAmount ,
+								wPenalty ,
+								wCurrCode ,
+								wFxRate ,
+								wFxRateToHKD ,
+								wRefNo ,
+								wRemark ,
+								wSysRemark ,
+								wLocationGrp ,
+								wChipStoreType,
+								wShowData
+							)
+							SELECT 
+							RunData = 'Y'					
+							,TranID = @sTranID + 1
+							,DtlID = @sDtlID + 3
+							,wTranSeq = @sDtlID + 3
+							,wTransferTranType = 'TO'
+							,wTransferType = 'CHIP'
+							,RowID = 0
+							,wAgentCodeIn = wAgentCodeIn_Org
+							,wType = 'B'
+							,wCompNo = rcd.wTransferCompNo
+							,wCageCodeIn = rcd.wTransferCageCodeIn
+							,wCounter = '1'
+							,wAmount = CASE WHEN rcd.wRtnAmt_Org > 0 THEN rcd.wRtnAmt_Org - rcd.wRtnAmt_NotStore_Org ELSE rcd.wRtnAmt - rcd.wRtnAmt_NotStore END 
+							,wPenalty = 0
+							,wCurrCode = rcd.wCurrCode_Org
+							,wFxRate = 1
+							,wFxRateToHKD = cl.wFxRate
+							,wRefNo = ''
+							,wRemark = N''
+							,wSysRemark = @sRefNo + N' 資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(real,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
+							+ N' 還原到 ' + rcd.wCName_To + ' ' + rcd.wCurrCode_Org + ' ' + CAST(CONVERT(real, CASE WHEN rcd.wRtnAmt_Org > 0 THEN (rcd.wRtnAmt_Org - rcd.wRtnAmt_NotStore_Org) ELSE (rcd.wRtnAmt - rcd.wRtnAmt_NotStore) END /@sTenkBase,128) AS VARCHAR(50)) + N'萬 '
+							+ CASE 
+								WHEN rcd.wSourceType = 'STORE_C' THEN N'現金'
+								WHEN rcd.wSourceType = 'STORE_CC' THEN N'現金碼'
+								WHEN rcd.wSourceType = 'STORE_CH' THEN N'本票'
+								WHEN rcd.wSourceType = 'WIN' THEN N'贏錢'
+								WHEN rcd.wSourceType = 'WIN_C' THEN N'佣金'
+								WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
+
+								WHEN rcd.wSourceType = 'STORE_C_N' THEN N'新現金'
+								WHEN rcd.wSourceType = 'STORE_CC_N' THEN N'新現金碼'
+								WHEN rcd.wSourceType = 'STORE_CH_N' THEN N'新本票'
+								WHEN rcd.wSourceType = 'WIN_N' THEN N'新贏錢'
+								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
+								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
+							END
+							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END 
+							,wLocationGrp = ''
+							,wChipStoreType = ''
+							,'Y'
+							FROM #sRollingCentreDtl_Grp rcd 
+							INNER JOIN #sCurrList cl
+							ON rcd.wCurrCode = cl.wCurr
+							AND cl.wToCurr = 'HKD'		
+							WHERE wRunID = @sLoopStart AND wRtnAmt - rcd.wRtnAmt_NotStore > 0
+							AND rcd.wCompNo = rcd.wTransferCompNo 
+							AND rcd.wCurrCode = rcd.wCurrCode_Org
+							AND rcd.wAgentCodeIn_Org = @sAgentCodeIn
+							AND rcd.wSourceType != 'STORE_C_N'
+
+						--Insert Result------------------------------------------------------------------------
+						INSERT INTO #ResulteRCExchange
+								( wTranType ,
+									wAgentCodeIn ,
+									wCashChip ,
+									wRemark ,
+									wAgentCode ,
+									wCName ,
+									wCurrCode ,
+									wGUID
+								)
+						SELECT wTranType = CASE WHEN wTransferTranType = 'FROM' THEN 'CR' ELSE 'CS' END,
+								td.wAgentCodeIn ,
+								wCashChip = wAmount,
+								td.wSysRemark AS wRemark,
+								wAgentCode = ma.wAgentCode,
+								wCName = ma.wCName,
+								td.wCurrCode ,
+								wGUID = @pGUID
+						FROM #TransferData td
+						INNER JOIN dbo.mAgent ma
+						ON td.wAgentCodeIn = ma.wAgentCodeIn
+						WHERE td.wTransferType = 'CHIP'
+						AND td.wShowData = 'Y'
+
+						--Insert TransferCentre------------------------------------------------------------------------
+						IF (@pTryRun = 'N' OR @sTestTranferCentre = 'Y')
+						BEGIN
+							IF (SELECT COUNT(1) FROM #TransferData) > 0
+							BEGIN
+								SET @sXMLStr = ''
+
+								SET @sXMLStr = (SELECT
+								(SELECT * , 
+								wIsSkipSMS = 'Y', 
+								wFixStoreType = 'Y' 
+								FROM #TransferHeader
+								FOR XML RAW('TransferModel'), TYPE) ,
+				
+								(SELECT * FROM #TransferData td
+								FOR XML RAW('TransferModelDtl'), TYPE), 
+
+								(SELECT 
+								DtlID = '1'
+								,wStoreType = 'STORE_C_N' 
+								FOR XML RAW('ChipTranDtl'), TYPE),
+
+								(SELECT 
+								DtlID = '2'
+								,wStoreType = rcd.wSourceType
+								FROM #sRollingCentreDtl_Grp rcd
+								WHERE wRunID = @sLoopStart
+								FOR XML RAW('ChipTranDtl'), TYPE) ,
+								
+								(SELECT 
+								DtlID = '3'
+								,wStoreType = rcd.wSourceType
+								FROM #sRollingCentreDtl_Grp rcd
+								WHERE wRunID = @sLoopStart
+								FOR XML RAW('ChipTranDtl'), TYPE) ,
+								
+								(SELECT 
+								DtlID = '4'
+								,wStoreType = rcd.wSourceType
+								FROM #sRollingCentreDtl_Grp rcd
+								WHERE wRunID = @sLoopStart
+								FOR XML RAW('ChipTranDtl'), TYPE) 
+
+								FOR XML PATH('DataSet'))
+
+								INSERT INTO @TransferCentreResult
+								exec [spa].[SetTransferCentre] @sXMLStr, @sTestTranferCentre, '', 'Y', @pGUID output, @pErrCode output, @pErrMsg OUTPUT
+				
+								IF @pErrCode > 0 BEGIN
+									IF @sTestTranferCentre = 'Y'
+									BEGIN
+										SELECT @sXMLStr
+									END
+									RAISERROR (@pErrMsg, 16, 1);
+								END 
+							END					
+						END
+
+						--SELECT @pErrMsg
+						--SELECT * FROM #TransferData td
+
+						--------------------------------------------------------------------------
+						
+						SET @sLoopStart = @sLoopStart + 1 
+					END
+					
 				END
 				
 				--存卡 還原本金------------------------------------------------------------------------------------------------------------------------------------------
@@ -2315,6 +2752,13 @@ BEGIN
 								WHEN rcd.wSourceType = 'WIN' THEN N'贏錢'
 								WHEN rcd.wSourceType = 'WIN_C' THEN N'佣金'
 								WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
+
+								WHEN rcd.wSourceType = 'STORE_C_N' THEN N'新現金'
+								WHEN rcd.wSourceType = 'STORE_CC_N' THEN N'新現金碼'
+								WHEN rcd.wSourceType = 'STORE_CH_N' THEN N'新本票'
+								WHEN rcd.wSourceType = 'WIN_N' THEN N'新贏錢'
+								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
+								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
 							END
 							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END 
 							,wLocationGrp = ''
@@ -2393,6 +2837,13 @@ BEGIN
 								WHEN rcd.wSourceType = 'WIN' THEN N'贏錢'
 								WHEN rcd.wSourceType = 'WIN_C' THEN N'佣金'
 								WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
+
+								WHEN rcd.wSourceType = 'STORE_C_N' THEN N'新現金'
+								WHEN rcd.wSourceType = 'STORE_CC_N' THEN N'新現金碼'
+								WHEN rcd.wSourceType = 'STORE_CH_N' THEN N'新本票'
+								WHEN rcd.wSourceType = 'WIN_N' THEN N'新贏錢'
+								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
+								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
 							END
 							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END 
 							,wLocationGrp = ''
@@ -2475,6 +2926,13 @@ BEGIN
 								WHEN rcd.wSourceType = 'WIN' THEN N'贏錢'
 								WHEN rcd.wSourceType = 'WIN_C' THEN N'佣金'
 								WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
+
+								WHEN rcd.wSourceType = 'STORE_C_N' THEN N'新現金'
+								WHEN rcd.wSourceType = 'STORE_CC_N' THEN N'新現金碼'
+								WHEN rcd.wSourceType = 'STORE_CH_N' THEN N'新本票'
+								WHEN rcd.wSourceType = 'WIN_N' THEN N'新贏錢'
+								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
+								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
 							END
 							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END 
 							,wLocationGrp = ''
@@ -2535,7 +2993,7 @@ BEGIN
 
 								(SELECT 
 								DtlID = '1'
-								,wStoreType = CASE WHEN @sRtnType IN ('RTN_B_ALL','RTN_B_LOCATION') THEN 'STORE_C' ELSE 'WIN' END 
+								,wStoreType = CASE WHEN @sRtnType IN ('RTN_B_ALL','RTN_B_LOCATION') THEN 'STORE_C_N' ELSE 'WIN_N' END 
 								FOR XML RAW('ChipTranDtl'), TYPE),
 
 								(SELECT 
@@ -2601,7 +3059,6 @@ BEGIN
 				AND @sCurrCode != @sReturnCurrCode
 				AND @sRtnType NOT IN ('RTN_LOCATION', 'RTN_R_LOCATION', 'RTN_C_LOCATION', 'RTN_A_LOCATION', 'RTN_IOU', 'RTN_B_LOCATION', 'RTN_T_LOCATION')
 				BEGIN
-					
 					TRUNCATE TABLE #TransferData
 					SET @sTranID = 1
 					SET @sDtlID = 1
@@ -2660,7 +3117,7 @@ BEGIN
 					+ N'贏錢'
 					+ CASE WHEN @sCurrCode <> @sReturnCurrCode THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(@sReturnFxRate,6))) AS VARCHAR(50)) ELSE '' END 
 					,wLocationGrp = ''
-					,wChipStoreType = 'WIN'
+					,wChipStoreType = 'WIN_N'
 					,'Y'
 					FROM dbo.mCompany mc 
 					LEFT JOIN mCompany mc2 ON mc2.wCompNo = @sReturnCompNo
@@ -2720,7 +3177,7 @@ BEGIN
 					+ N'贏錢'
 					+ CASE WHEN @sCurrCode <> @sReturnCurrCode THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(@sReturnFxRate,6))) AS VARCHAR(50)) ELSE '' END 
 					,wLocationGrp = ''
-					,wChipStoreType = 'WIN'
+					,wChipStoreType = 'WIN_N'
 					,'Y'
 					FROM dbo.mCage mc 
 					LEFT JOIN mCage mc2 ON mc2.wCageCodeIn = @sReturnCageCodeIn
@@ -2782,7 +3239,7 @@ BEGIN
 						+ N'贏錢'
 						+ CASE WHEN @sCurrCode <> @sReturnCurrCode THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(@sReturnFxRate,6))) AS VARCHAR(50)) ELSE '' END 
 						,wLocationGrp = ''
-						,wChipStoreType = ''
+						,wChipStoreType = 'WIN_N'
 						,'N'
 						FROM dbo.mCage mc 
 						LEFT JOIN mCage mc2 ON mc2.wCageCodeIn = @sReturnCageCodeIn
@@ -2830,17 +3287,17 @@ BEGIN
 
 							(SELECT 
 								DtlID = '1'
-								,wStoreType = 'WIN'
+								,wStoreType = 'WIN_N'
 								FOR XML RAW('ChipTranDtl'), TYPE),
 
 							(SELECT 
 								DtlID = '2'
-								,wStoreType = 'WIN'
+								,wStoreType = 'WIN_N'
 								FOR XML RAW('ChipTranDtl'), TYPE),
 
 							(SELECT 
 								DtlID = '3'
-								,wStoreType = 'WIN'
+								,wStoreType = 'WIN_N'
 								FOR XML RAW('ChipTranDtl'), TYPE)
 
 							FOR XML PATH('DataSet'))
@@ -3022,7 +3479,7 @@ BEGIN
 								SET @sXMLStr = ''
 
 								SET @sXMLStr = (SELECT
-								(SELECT * FROM #TransferHeader
+								(SELECT *, 'Y' AS wSearchOverSea FROM #TransferHeader
 								FOR XML RAW('TransferModel'), TYPE) ,
 				
 								(SELECT * FROM #TransferData td
@@ -3030,7 +3487,7 @@ BEGIN
 
 								(SELECT 
 								DtlID = @sDtlID 
-								,wStoreType = 'STORE_C'
+								,wStoreType = 'STORE_C_N'
 								FOR XML RAW('ChipTranDtl'), TYPE), 
 
 								(SELECT 
@@ -3232,7 +3689,7 @@ BEGIN
 
 								(SELECT 
 								DtlID = '1'
-								,wStoreType = 'WIN'
+								,wStoreType = 'WIN_N'
 								FOR XML RAW('ChipTranDtl'), TYPE)							
 
 								FOR XML PATH('DataSet'))
@@ -3840,7 +4297,7 @@ BEGIN
 					,wCurrCode = @sCurrCode
 					,wAmount = @sReturnAmt
 					,wTotSetAmt = 0
-					,wSourceType = 'WIN'
+					,wSourceType = 'WIN_N'
 					,wStatus = CASE WHEN @sRtnType IN ('RTN_LOCATION','RTN_R_LOCATION', 'RTN_C_LOCATION', 'RTN_A_LOCATION', 'RTN_B_LOCATION', 'RTN_T_LOCATION') THEN 'C' ELSE 'S' END 
 					,wRemark = ''
 					,wCurrCode_Org = CASE WHEN @sRtnType IN ('RTN_LOCATION','RTN_R_LOCATION', 'RTN_C_LOCATION', 'RTN_A_LOCATION', 'RTN_B_LOCATION', 'RTN_T_LOCATION') THEN @sCurrCode ELSE @sReturnCurrCode END 
@@ -4538,6 +4995,10 @@ BEGIN
 					@pPlayType	= '',-- varchar(15)
 					@pFxRate = NULL,
 					@pRemark = NULL,
+					@pCustomerRid=0,
+					@pDepositor	='',
+					@pIDNo		='',
+					@pIsOneToOneProgram	='N',
 					@pErrCode = @pErrCode OUTPUT,
 					@pErrMsg = @pErrMsg OUTPUT
 

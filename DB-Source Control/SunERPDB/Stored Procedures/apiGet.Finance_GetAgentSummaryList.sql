@@ -8,7 +8,10 @@ CREATE PROCEDURE [apiGet].[Finance_GetAgentSummaryList]
 	@pType        VARCHAR(20)    --類型(ROLLING(轉碼數)/WINLOSS(上下數))
 	/*
         Finance App
-		inance App2.3 Get Agent Summary List 戶口概況-戶口轉碼/戶口上下數
+		2.3 Get Agent Summary List 戶口概況-戶口轉碼/戶口上下數
+
+		Finance App V2
+		7.3 Get Agent Summary List 戶口概況-戶口轉碼/戶口上下數
 
 	   EXEC [apiGet].[Finance_GetAgentSummaryList] '3300010001', 'ROLLING'
 	*/

@@ -316,6 +316,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetUsrCheck_ADAccountRp GetUsrCheck_ADAccount(GetUsrCheck_ADAccountRt pRt) {
+            GetUsrCheck_ADAccountRp _rp = new GetUsrCheck_ADAccountRp();
+            string _msg = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetUsrCheck_ADAccount(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+
         public SetUsrRp SetUsr(SetUsrRt pRt) {
             int? _ErrCode = 0;
             string _msg = String.Empty;

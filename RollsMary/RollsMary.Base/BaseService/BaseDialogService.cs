@@ -36,6 +36,10 @@ namespace RollsMary.Base.ViewModel {
             return CreatePopup(typeof(View.Popup.PopupMessageView), "Pop_Message", new Model.MessageModel() { pMessage = pMessage, dialogType = pDialogType }, false);
         }
 
+        public bool ShowDialogMessage_WithAction(string pMessage, DialogType pDialogType, string pFunctionCode, string pActionType, string pAgentCodeIn) {
+            return CreatePopup(typeof(View.Popup.PopupMessage_WithActionView), "Pop_Message", new Model.MessageModel() { pMessage = pMessage, dialogType = pDialogType, pFunctionCode = pFunctionCode, pActionType = pActionType, bAgentCodeIn = pAgentCodeIn }, false);
+        }
+
         public bool ShowDialogMessage_QRCode(Share.Models.SUNAppQRCodeDtlModel pMessage, string pErrMsg, string pErrType, DialogType pDialogType) {
             return CreatePopup(typeof(View.Popup.PopupMessageQRCodeView), "Pop_Message", new Model.MessageModel() { bData = pMessage, pMessage = pErrMsg, bType = pErrType, dialogType = pDialogType }, false);
         }

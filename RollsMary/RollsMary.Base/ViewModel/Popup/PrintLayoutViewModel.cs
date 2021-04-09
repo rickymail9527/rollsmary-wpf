@@ -1,12 +1,12 @@
-﻿using RollsMary.Base.Helpers;
-using RollsMary.Base.Model.Messages;
-using RollsMary.Base.Service;
-using RollsMary.Share.Global;
-using System;
+﻿using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using RollsMary.Base.Helpers;
+using RollsMary.Base.Model.Messages;
+using RollsMary.Base.Service;
+using RollsMary.Share.Global;
 
 namespace RollsMary.Base.ViewModel.Popup {
     public class PrintLayoutViewModel : RollsMary.Base.ViewModel.ViewModelPrintoutBase<PrintMessageBase> {
@@ -61,9 +61,9 @@ namespace RollsMary.Base.ViewModel.Popup {
                     PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/chipReceipt.jpg")));
                     Width = 680;
                     Height = 452;
-                }              
-             
-                BalanceVisibility = Visibility.Visible;
+                }
+                // OP#42598 列印收據不顯示"顯示結存"
+                // BalanceVisibility = Visibility.Visible;
             } else if (Msg.wTableName == "CapitalTran") {
                 PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/chipDeposit.jpg")));
                 Width = 680;

@@ -1,4 +1,16 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media.Imaging;
+using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using Newtonsoft.Json;
 using RollsMary.Agent.AgentService;
@@ -18,18 +30,6 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Models.SMS;
 using RollsMary.Share.OptionItem;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.IO;
-using System.Linq;
-using System.Reflection;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
-using System.Windows.Media.Imaging;
 
 namespace RollsMary.Agent.ViewModel {
 
@@ -132,6 +132,8 @@ namespace RollsMary.Agent.ViewModel {
         private List<GetCRMAgentSMSPreferenceResult> __SMSEXPData = new List<GetCRMAgentSMSPreferenceResult>();
         private DataList<GetUsrSMSTel_ByAgentCodeInResult> __SMSInputDataList = new DataList<GetUsrSMSTel_ByAgentCodeInResult>();
         private List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+        private List<GetTranLogDetailResult> agentDtlTranLogDetailList = new List<GetTranLogDetailResult>();
+        private List<GetTranLogDetailResult> agentExtTranLogDetailList = new List<GetTranLogDetailResult>();
         //用於記錄Hit中的黑名單
 
         //用於記錄Hit中的黑名單
@@ -280,6 +282,16 @@ namespace RollsMary.Agent.ViewModel {
             if (string.IsNullOrEmpty(AgentDtlResult.wAccountType)) {
                 ShowMessage(DialogType.Error, Lang.statusPlsSelect + Lang.wAccountType);
                 return false;
+            }
+
+            //Check Agent CName
+            if (!string.IsNullOrEmpty(AgentDtlResult.wCName)) {
+                for (int i = 0; i < AgentDtlResult.wCName.Length; i++) {
+                    if (char.IsDigit(AgentDtlResult.wCName[i])) {
+                        ShowMessage(DialogType.Error, Lang.global_txtCName + Lang.global_txtInvalid);
+                        return false;
+                    }
+                }
             }
 
             // Check wAuthIdentity
@@ -3508,6 +3520,7 @@ namespace RollsMary.Agent.ViewModel {
                     wStoreOutPeriodLimitAmt = Decimal.Zero,
                     wSunAppTransferLimit = 1000000,
                     wIsSunAppTransfer = "Y",
+                    wIsCFTransfer = "N",
                     wAuRemark = 'N',
                     wIsSpecialCreateAcct = "N",
                     wIsSpecialCreateQualified = "I",
@@ -3672,7 +3685,7 @@ namespace RollsMary.Agent.ViewModel {
 
         private void AgentExtResult_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             List<string> _AuthList = new List<string> { "wSmallAmount", "wRoll", "wRollSMSUnderAgent", "wBindingSunAppTel", "wIsSupremacy", "wInternalUse",
-                "wLabelCashSecretPlay", "wLabelCreditSecretPlay", "wLabelIsFreeMargin", "wIsExtGrp", "wSunAppTransferLimit", "wIsSunAppTransfer"};
+                "wLabelCashSecretPlay", "wLabelCreditSecretPlay", "wLabelIsFreeMargin", "wIsExtGrp", "wSunAppTransferLimit", "wIsSunAppTransfer", "wIsCFTransfer"};
 
             if (_AuthList.Contains(e.PropertyName))
                 __IsAuthNeeded = true;
@@ -4061,6 +4074,7 @@ namespace RollsMary.Agent.ViewModel {
                             wAgentTypeRemark = "EMPTY",
                             wSunAppTransferLimit = 1000000,
                             wIsSunAppTransfer = "Y",
+                            wIsCFTransfer = "N",
                             wAuRemark = 'N',
                             wIsSpecialCreateAcct = "N",
                             wIsSpecialCreateQualified = "I",
@@ -4670,6 +4684,7 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
         private async void SaveData() {
+
             if (AgentDtlResult.wAuthIdentity == "MDBOSS" && ((EditAgentMessage)ParamIn).pActionType == 'I') {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.txtMDBoss);
             }
@@ -4814,6 +4829,7 @@ namespace RollsMary.Agent.ViewModel {
                          _usrSMSTelChangeList,
                          new List<GetUsrSMSGroupSetResult>(UsrSMSGroupSet.GetChange()),
                          new List<GetAgentAccountTypeTranV2LstResult>() { _agentAccountType },
+                         agentDtlTranLogDetailList,
                          ((EditAgentMessage)ParamIn).pActionType,
                          (AgentDtlResult.wType == "AUTH") ? AgentDtlResult.wUpLvlAgentCodeIn : AgentDtlResult.wAgentCodeIn,
                          AgentDtlResult.wAgentCodeIn ?? "",
@@ -4835,7 +4851,9 @@ namespace RollsMary.Agent.ViewModel {
                              _usrSMSTelChangeList,
                              new List<GetUsrSMSGroupSetResult>(UsrSMSGroupSet.GetChange()),
                              new List<GetAgentAccountTypeTranV2LstResult>() { _agentAccountType },
-                             ((EditAgentMessage)ParamIn).pActionType);
+                             ((EditAgentMessage)ParamIn).pActionType,
+                         agentDtlTranLogDetailList
+                         );
 
                         if (_rtn.msg == "OK") {
                             //if (AgentDtlResult.wType == "AGENT") {
@@ -4977,7 +4995,12 @@ namespace RollsMary.Agent.ViewModel {
                                 var _rp = _repository.SetGroupMarkerSet(s);
 
                                 // #Save.Ext
-                                SetAgentExtRt _rt = new SetAgentExtRt() { pData = _tempResult.ToArray(), bActionType = _actionType, bMainCompNo = LoginInfo.wCompMainNo };
+                                SetAgentExtRt _rt = new SetAgentExtRt() {
+                                    pData = _tempResult.ToArray(),
+                                    bActionType = _actionType,
+                                    bMainCompNo = LoginInfo.wCompMainNo,
+                                    pTranLogDetail = agentExtTranLogDetailList.ToArray()
+                                };
                                 string _msg = await _repository.SetAgentExt(_rt);
                                 if (_msg == "OK") {
                                     if (AgentDtlResult.wType == "AUTH") {
@@ -6947,9 +6970,35 @@ namespace RollsMary.Agent.ViewModel {
                     }
                 }
 
+                agentDtlTranLogDetailList = (from f in _agentChangedField
+                                             select new GetTranLogDetailResult {
+                                                 wType = f.Type,
+                                                 wAction = f.Action,
+                                                 wCurDateTime = DateTime.UtcNow.AddHours(8),
+                                                 wNewValue = f.NewValue,
+                                                 wObjectName = f.ObjectName,
+                                                 wOldValue = f.OldVaue,
+                                                 wStatus = 'I',
+                                                 wTranLogRowID = 0,
+                                                 wUpdDT = DateTime.UtcNow.AddHours(8)
+                                             }).ToList();
+
                 if (_agentExtChangedField.Count() > 0) {
                     _agentChangedField.AddRange(_agentExtChangedField);
                 }
+
+                agentExtTranLogDetailList = (from f in _agentExtChangedField
+                                             select new GetTranLogDetailResult {
+                                                 wType = f.Type,
+                                                 wAction = f.Action,
+                                                 wCurDateTime = DateTime.UtcNow.AddHours(8),
+                                                 wNewValue = f.NewValue,
+                                                 wObjectName = f.ObjectName,
+                                                 wOldValue = f.OldVaue,
+                                                 wStatus = 'I',
+                                                 wTranLogRowID = 0,
+                                                 wUpdDT = DateTime.UtcNow.AddHours(8)
+                                             }).ToList();
 
                 if (_agentAuthAccessChangedField.Count() > 0) {
                     _agentChangedField.AddRange(_agentAuthAccessChangedField);
@@ -7422,6 +7471,16 @@ namespace RollsMary.Agent.ViewModel {
                 foreach (GetCRMAgentSMSPreferenceResult _rec in UcTelVM.SMSEXPData) {
                     _rec.wStatus = UcTelVM.SetCheckAll2 ? "A" : "T";
                 }
+
+            } else if (e.PropertyName == "SetCheckAll3") {
+                foreach (GetUsrSMSGroupSetResult _rec in UcTelVM.SMSData) {
+                    _rec.wStatus = UcTelVM.SetCheckAll3 ? 'A' : 'T';
+                }
+
+            } else if (e.PropertyName == "SetCheckAll4") {
+                foreach (GetUsrSMSGroupSetResult _rec in UcTelVM.AppData) {
+                    _rec.wStatus = UcTelVM.SetCheckAll4 ? 'A' : 'T';
+                }
             }
         }
 
@@ -7605,6 +7664,7 @@ namespace RollsMary.Agent.ViewModel {
                                 }
                             }
                             _BlackListItem.Add(new BlackListItem() {
+                                BlackListRID = item.BlackListRID,
                                 BlackListName = item.BlackListName,
                                 BlackListType = _blackListType,
                                 BlackListCompName = item.BlackListCompName,
@@ -7682,7 +7742,7 @@ namespace RollsMary.Agent.ViewModel {
                                                               "wStoreLock","wStoreNoInt","wNoIVR","wStoreNegative","wInternalUse","wIsActivatePoker","wIsInsurePoker","wIsPokerMNotic","wExcludePokerComm","wIsSupremacy",
                                                               "wStoreOutPeriodLimit","wStoreOutOneTimeLimit","wAu_Comm","wAu_Store","wAu_Store","wAu_IOU","wAuOther","wAu_ALL_Exp_Auth","wAu_Room","wAu_Free_Car",
                                                               "wAu_Charged_Car","wAu_Place_Expense_Cate_F","wAu_Signthe_Bill","wAu_Boat","wAu_Show_Ticket","wAu_Ticket","wAu_Flight","Au_Private_Plane_Booking",
-                                                              "wAu_Checkin_Booking","wAu_Visa","wAu_Shopping","wAu_Yacht","wAu_Sun_Trip","wAu_Wallet","wAu_Check_Point","wAuRemark","wFreeHandlingFee","wIsSunAppTransfer",
+                                                              "wAu_Checkin_Booking","wAu_Visa","wAu_Shopping","wAu_Yacht","wAu_Sun_Trip","wAu_Wallet","wAu_Check_Point","wAuRemark","wFreeHandlingFee","wIsSunAppTransfer","wIsCFTransfer",
                                                               "wExcludeSMSNotice"
             };
             List<string> _dateTypeList = new List<string>() { "wCreateDate", "wShareJoinDate", "wBirthDate", "wTerminateDate", "wPassptExpiry", "wExpireDatetime" };

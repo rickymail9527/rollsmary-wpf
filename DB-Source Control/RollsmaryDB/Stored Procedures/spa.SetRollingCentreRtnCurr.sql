@@ -647,6 +647,13 @@ BEGIN
 								WHEN rcd.wSourceType = 'WIN' THEN N'贏錢'
 								WHEN rcd.wSourceType = 'WIN_C' THEN N'佣金'
 								WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
+
+								WHEN rcd.wSourceType = 'STORE_C_N' THEN N'新現金'
+								WHEN rcd.wSourceType = 'STORE_CC_N' THEN N'新現金碼'
+								WHEN rcd.wSourceType = 'STORE_CH_N' THEN N'新本票'
+								WHEN rcd.wSourceType = 'WIN_N' THEN N'新贏錢'
+								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
+								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
 							END
 							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END
 							,wSysRemark = N'資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(real,rcd.wRtnAmt/10000.00) AS VARCHAR(50)) + N'萬'
@@ -658,6 +665,13 @@ BEGIN
 								WHEN rcd.wSourceType = 'WIN' THEN N'贏錢'
 								WHEN rcd.wSourceType = 'WIN_C' THEN N'佣金'
 								WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
+
+								WHEN rcd.wSourceType = 'STORE_C_N' THEN N'新現金'
+								WHEN rcd.wSourceType = 'STORE_CC_N' THEN N'新現金碼'
+								WHEN rcd.wSourceType = 'STORE_CH_N' THEN N'新本票'
+								WHEN rcd.wSourceType = 'WIN_N' THEN N'新贏錢'
+								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
+								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
 							END
 							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END 
 							,wLocationGrp = ''
@@ -724,6 +738,13 @@ BEGIN
 								WHEN rcd.wSourceType = 'WIN' THEN N'贏錢'
 								WHEN rcd.wSourceType = 'WIN_C' THEN N'佣金'
 								WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
+
+								WHEN rcd.wSourceType = 'STORE_C_N' THEN N'新現金'
+								WHEN rcd.wSourceType = 'STORE_CC_N' THEN N'新現金碼'
+								WHEN rcd.wSourceType = 'STORE_CH_N' THEN N'新本票'
+								WHEN rcd.wSourceType = 'WIN_N' THEN N'新贏錢'
+								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
+								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
 							END
 							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END
 							,wSysRemark = N'資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(real,rcd.wRtnAmt/10000) AS VARCHAR(50)) + N'萬'
@@ -735,6 +756,13 @@ BEGIN
 								WHEN rcd.wSourceType = 'WIN' THEN N'贏錢'
 								WHEN rcd.wSourceType = 'WIN_C' THEN N'佣金'
 								WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
+
+								WHEN rcd.wSourceType = 'STORE_C_N' THEN N'新現金'
+								WHEN rcd.wSourceType = 'STORE_CC_N' THEN N'新現金碼'
+								WHEN rcd.wSourceType = 'STORE_CH_N' THEN N'新本票'
+								WHEN rcd.wSourceType = 'WIN_N' THEN N'新贏錢'
+								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
+								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
 							END
 							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END 
 							,wLocationGrp = ''
@@ -805,6 +833,13 @@ BEGIN
 								WHEN rcd.wSourceType = 'WIN' THEN N'贏錢'
 								WHEN rcd.wSourceType = 'WIN_C' THEN N'佣金'
 								WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
+
+								WHEN rcd.wSourceType = 'STORE_C_N' THEN N'新現金'
+								WHEN rcd.wSourceType = 'STORE_CC_N' THEN N'新現金碼'
+								WHEN rcd.wSourceType = 'STORE_CH_N' THEN N'新本票'
+								WHEN rcd.wSourceType = 'WIN_N' THEN N'新贏錢'
+								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
+								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
 							END
 							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END
 							,wSysRemark = N'資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(real,rcd.wRtnAmt/10000.00) AS VARCHAR(50)) + N'萬'
@@ -816,6 +851,13 @@ BEGIN
 								WHEN rcd.wSourceType = 'WIN' THEN N'贏錢'
 								WHEN rcd.wSourceType = 'WIN_C' THEN N'佣金'
 								WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
+
+								WHEN rcd.wSourceType = 'STORE_C_N' THEN N'新現金'
+								WHEN rcd.wSourceType = 'STORE_CC_N' THEN N'新現金碼'
+								WHEN rcd.wSourceType = 'STORE_CH_N' THEN N'新本票'
+								WHEN rcd.wSourceType = 'WIN_N' THEN N'新贏錢'
+								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
+								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
 							END
 							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END 
 							,wLocationGrp = ''
@@ -1082,6 +1124,10 @@ BEGIN
 				@pPlayType = '',
 				@pFxRate = NULL,
 				@pRemark = NULL,
+				@pCustomerRid=0,
+				@pDepositor='',
+				@pIDNo='',
+				@pIsOneToOneProgram='N',
 				@pErrCode = @pErrCode OUTPUT,
 				@pErrMsg = @pErrMsg OUTPUT
 

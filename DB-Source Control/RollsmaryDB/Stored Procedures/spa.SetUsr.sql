@@ -104,6 +104,7 @@ AS
 			wADAccount varchar(40),
 			wNickName NVARCHAR(40),
 			wDeskTel varchar(20)
+			, wIsLDAP CHAR(1)
 			);
 
 		SELECT TOP 1
@@ -230,7 +231,8 @@ AS
 							  wPrivateTelCountryCode,
 							  wADAccount,
 							  wNickname,
-							  wDeskTel )
+							  wDeskTel,
+							  wIsLDAP )
 							SELECT
 				-- Can use dbo.fnGetAllFieldNameInTable('mUsr','','N','N','N','') to get below string
 								RowID,
@@ -273,6 +275,7 @@ AS
 								ISNULL(wADAccount,''),
 								ISNULL(wNickname,''),
 								wDeskTel
+								, wIsLDAP
 							FROM
 								#sDataSet;
 
@@ -390,6 +393,7 @@ AS
 							wADAccount = ISNULL(tmp.wADAccount,u.wADAccount),
 							u.wNickname  =	ISNULL(tmp.wNickname,''),
 							wDeskTel	= tmp.wDeskTel
+							, u.wIsLDAP = tmp.wIsLDAP
 						FROM
 							[dbo].[mUsr] u
 							INNER JOIN #sDataSet tmp

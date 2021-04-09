@@ -538,7 +538,7 @@ namespace RollsMary.Base.ViewModel {
 
         public async void CreatePopup_AgentRemark(string wAgentCodeIn, GetAgentRemarkHisForAgentSummayResult[] AgentRemarkList) {
 
-            var _Task_agentlabel = _repository.GetAgentLabelAsync(new GetByAgentCodeIn_Base() { pAgentCodeIn = wAgentCodeIn, pType = "AGENTSUMMARY", pLang = "zh-TW" });
+            var _Task_agentlabel = _repository.GetAgentLabelAsync(new GetAgentLabelRt() { pAgentCodeIn = wAgentCodeIn, pType = "AGENTSUMMARY", pLang = "zh-TW", pDept = LoginInfo.wDept });
             var _Task_agentlabelMD = _repository.GetAgentLabelMDAsync(new GetAgentLabelMDRt() { pAgentCodeIn = wAgentCodeIn, pFunctionCd = "AGENT_SUMMARY", pLang = "zh-TW" });
 
             await Task.WhenAll(_Task_agentlabel, _Task_agentlabelMD);

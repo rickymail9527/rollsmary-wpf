@@ -1307,7 +1307,8 @@ namespace RollsMary.Report.ViewModel {
                                         break;
                                     case ParamType.UC_AGENT:
                                         if (UcAgentCdVM == null) UcAgentCdVM = new UcAgentViewModel() { wAgentCodeText = Utils.GetLangByKey(_item.wLabelName) };
-                                        if (pFunctionCd == "RMDWINLOSSRPTV2" || pFunctionCd == "RMDWINLOSSRPTV3" || pFunctionCd == "RMDWINLOSSRPTV4" || pFunctionCd == "RMDWINLOSSRPTV5" || pFunctionCd == "AGENTSTATUSRPT") {
+                                        ///2021-02-26, OP#42671, 戶口卡消費及部門功能解除不活躍限制 -- Add"RAGENTLEVELLSTRPT"
+                                        if (pFunctionCd == "RMDWINLOSSRPTV2" || pFunctionCd == "RMDWINLOSSRPTV3" || pFunctionCd == "RMDWINLOSSRPTV4" || pFunctionCd == "RMDWINLOSSRPTV5" || pFunctionCd == "AGENTSTATUSRPT" || pFunctionCd ==  "RAGENTLEVELLSTRPT") {
                                             UcAgentCdVM.IncludeTerminate = "Y";
                                         }
                                         IsShowUC_AGENT = true;

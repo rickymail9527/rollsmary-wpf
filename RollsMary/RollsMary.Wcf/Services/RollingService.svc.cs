@@ -1869,7 +1869,41 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetRollingCentreAgentRelateLogRp GetRollingCentreAgentRelateLog(GetRollingCentreAgentRelateLogRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
 
+            GetRollingCentreAgentRelateLogRp _rp = new GetRollingCentreAgentRelateLogRp();
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetRollingCentreAgentRelateLog(pRt, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+        public SetRollingCentreAgentRelateLogRp SetRollingCentreAgentRelateLog(SetRollingCentreAgentRelateLogRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+
+            SetRollingCentreAgentRelateLogRp _rp = new SetRollingCentreAgentRelateLogRp();
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wResult = _info.SetRollingCentreAgentRelateLog(pRt, ref _ErrCode, ref _msg);
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
         #region SUNERP
 
         public GetAgentOverdueMarkerSummaryByAgentCodeInRp GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt) {

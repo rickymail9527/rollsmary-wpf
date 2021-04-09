@@ -10,7 +10,8 @@ namespace RollsMary.Share.Global.Constants {
             SHARE_APP,
             POINT_APP,
             SPECIFICCOMM_APP,
-            RETURNCOMM_APP
+            RETURNCOMM_APP,
+            CREDITCONTROL_APP
         }
 
         public enum SubRecType {
@@ -21,7 +22,9 @@ namespace RollsMary.Share.Global.Constants {
             SHARE_APP,
             POINT_APP,
             SPECIFICCOMM_APP,
-            RETURNCOMM_APP
+            RETURNCOMM_APP,
+            CREDITCONTROL_APP
+
         }
 
         public readonly static List<AgentApplicationStatus> VALID_STATUS_LIST = new List<AgentApplicationStatus>() {
@@ -33,7 +36,7 @@ namespace RollsMary.Share.Global.Constants {
         };
 
         public readonly static List<SubRecType> VALID_CAGE_SUB_REC_TYPE_LIST = new List<SubRecType>() {
-            SubRecType.ACCOUNT_APP, SubRecType.CREDIT_LONG_APP, SubRecType.CREDIT_TEMP_APP, SubRecType.SHARE_APP
+            SubRecType.ACCOUNT_APP, SubRecType.CREDIT_LONG_APP, SubRecType.CREDIT_TEMP_APP, SubRecType.SHARE_APP,SubRecType.CREDITCONTROL_APP
         };
 
         public readonly static List<SubRecType> VALID_MEMBER_SUB_REC_TYPE_LIST = new List<SubRecType>() {

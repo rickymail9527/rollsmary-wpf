@@ -1868,6 +1868,28 @@
                             </Border>
                         </Border>
 
+                        <!--  解凍日期  -->
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="0"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_CRM_HOLD, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wEstUnHoldDate}" />
+                            </Border>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="1"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_CRM_HOLD, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                <StackPanel Orientation="Horizontal">
+                                    <uc:UcDateView Margin="0,5,0,0" DataContext="{Binding UcDateVM_wEstUnHoldDate}" />
+                                </StackPanel>
+                            </Border>
+                        </Border>
+
 
                         <Border
                             Grid.Row="12"

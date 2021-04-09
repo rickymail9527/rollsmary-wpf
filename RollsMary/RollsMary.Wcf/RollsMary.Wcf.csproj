@@ -15,7 +15,7 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort>
     </IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>
@@ -469,9 +469,13 @@
     <Content Include="ExcelTemplate\ExRptMEMAGENTFOLLOWMOVEMENTDTL_Template.xlsx" />
     <Content Include="ExcelTemplate\RptRollingGiftRatingByPeriod.xlsx" />
     <Content Include="ExcelTemplate\RptRollingGiftRatingDtlByPeriod.xlsx" />
-    <Content Include="ExcelTemplate\RptMonthTotalPoint.xlsx" />
+    <Content Include="ExcelTemplate\ExRptLatestWinLoss.xlsx" />
+     <Content Include="ExcelTemplate\RptMonthTotalPoint.xlsx" />
+    <Content Include="ExcelTemplate\RptTripPoint.xlsx" />
     <Content Include="ExcelTemplate\RptTripPoint.xlsx" />
     <Content Include="ExcelTemplate\ExRptLatestWinLoss.xlsx" />
+    <Content Include="ExcelTemplate\RptPersonalPerformance.xlsx" />
+    <Content Include="ExcelTemplate\RptProgramCentreSettle.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -550,6 +554,7 @@
     <Compile Include="ResponseModels\Agent\CheckAgentIsCategoryInActiveWhiteListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAccountTypeLabelRp.cs" />
     <Compile Include="ResponseModels\Agent\CheckAgentAccAppFormVisibilityRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentAccTypeLogRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentPointExpCreditRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_TripPointRp.cs" />
     <Compile Include="ResponseModels\Agent\GetBlackListByIDNoInEmployeeBlackListRp.cs" />
@@ -593,6 +598,7 @@
     <Compile Include="ResponseModels\Agent\GetSunPosExpTranDtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetSunPosExpTranListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetSunPosExpTranSummaryByAgentCageRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetTranLogDetailRp.cs" />
     <Compile Include="ResponseModels\Agent\GetUsr_ByRowIDForAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\SendTelbAgentResetWebPasswordSMSRp.cs" />
     <Compile Include="ResponseModels\Agent\SendTelbAgentWebPasswordSMSRp.cs" />
@@ -621,6 +627,7 @@
     <Compile Include="ResponseModels\Base\GetLookUpItemListByTypesRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentByCategoryDocTypeRp.cs" />
     <Compile Include="ResponseModels\Base\GetExpTranCard_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Base\GetRecentPitTranDataRp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSAgentOutstandingRp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSHistoryBySMSTypeRp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSLang_ByAgentCodeInRp.cs" />
@@ -633,6 +640,7 @@
     <Compile Include="ResponseModels\Base\GetTransferAllTran_PrintRp.cs" />
     <Compile Include="ResponseModels\Base\SetApiGoogleTranslateRp.cs" />
     <Compile Include="ResponseModels\BPlay\CheckCanBPlayMaxRatioRp.cs" />
+    <Compile Include="ResponseModels\BPlay\GetBlackListInfoByMatchKeyV2Rp.cs" />
     <Compile Include="ResponseModels\BPlay\GetBPlayTranCommRateHistoryLstRp.cs" />
     <Compile Include="ResponseModels\BPlay\GetBPlayTranCommRateHistoryRp.cs" />
     <Compile Include="ResponseModels\BPlay\SetBPlayTranCommRateHistoryRp.cs" />
@@ -663,6 +671,7 @@
     <Compile Include="ResponseModels\CreditControl\GetTeamMemberList_CreditControlRp.cs" />
     <Compile Include="ResponseModels\CRMBar\BenefitToListRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentSuggestCompAmountRp.cs" />
+    <Compile Include="ResponseModels\Enquiry\GetTranLogDetailRp.cs" />
     <Compile Include="ResponseModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRp.cs" />
     <Compile Include="ResponseModels\Expense\SetExpTranCardRp.cs" />
     <Compile Include="ResponseModels\Foreign\GetIOU_ForeignRp.cs" />
@@ -979,6 +988,7 @@
     <Compile Include="ResponseModels\Master\GetEditableLookUpItemTypesRp.cs" />
     <Compile Include="ResponseModels\Master\GetEditableLookUpItemRp.cs" />
     <Compile Include="ResponseModels\Master\GetUserDeptRp.cs" />
+    <Compile Include="ResponseModels\Master\GetUsrCheck_ADAccountRp.cs" />
     <Compile Include="ResponseModels\Master\SetExcludeUserRp.cs" />
     <Compile Include="ResponseModels\Master\SetSunpplActionCodeFailLogRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTranTripLstRp.cs" />
@@ -1035,11 +1045,13 @@
     <Compile Include="ResponseModels\Rolling\GetAgentProfileConditionSetByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetPitRequestDtlRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCenterPitLstRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetRollingCentreAgentRelateLogRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCentrePreCheckOutRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingSummaryByTranNoRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollTranDtlByTranNo_PrintRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollTranDtlByTranNo_CheckOutRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreExchangeV2Rp.cs" />
+    <Compile Include="ResponseModels\Rolling\SetRollingCentreAgentRelateLogRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentrePokerRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreResumeRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreInOutRp.cs" />

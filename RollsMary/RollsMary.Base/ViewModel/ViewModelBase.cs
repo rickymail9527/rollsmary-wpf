@@ -37,6 +37,7 @@ namespace RollsMary.Base.ViewModel {
         private string __wToken;
         private long? __AgentLock_RowID = null;
         public string __PageAgentCodeIn = ""; // For AgentLock | IVR | eUserEnquiryLog AgentCodeIn, Please pass it before save
+        public string __EnquiryAgentCodeIn = ""; // For eUserEnquiryLog AgentCodeIn, Please pass it when check action code
         public string __PageIVRLang = ""; //OP#19745 IVR 行動語音認證 提交之後 的IVR Lang要跟回行動語音認證, Please pass it before save
         public string __PageUpLvlAgentCodeIn = "";
         public string __PageAgentType = "";
@@ -310,6 +311,9 @@ namespace RollsMary.Base.ViewModel {
         /// </summary>
         public void Check_ActionCodeProcess(string pActionType, ModelBase pParam, string pFunctionCd = "", AuthorizedModel pAuthorizedModel = null, bool IsAsync = false) {
             __checkActionCodeParam = pParam;
+            if (pParam != null) {
+                __EnquiryAgentCodeIn = pParam.bEnquiryAgentCodeIn;
+            }
             PopUp_Check(Action_CheckingType.ActionCode, pActionType, CommandLst.SpecialCommand, pFunctionCd, false, IVRStatus.NONE, pAuthorizedModel, IsAsync);
         }
 
@@ -397,7 +401,7 @@ namespace RollsMary.Base.ViewModel {
             pFunctionCd = pFunctionCd == "" ? FunctionCd : pFunctionCd;
             if (pCheckType == Action_CheckingType.ActionCode) {
                 UpdateUserRid = null;
-                UpdateUserActionCd = null; 
+                UpdateUserActionCd = null;
             }
             if (pCheckType == Action_CheckingType.AuthCode) {
                 UpdateAuthRid = null;
@@ -469,7 +473,7 @@ namespace RollsMary.Base.ViewModel {
 
                                 //Keep Log
                                 if (_rf.wIsKeepLog == 'Y') {
-                                    SetUserEnquiryLog(UserEnquiryType.AGENT, pActionType, pFunctionCd);
+                                    SetUserEnquiryLog(UserEnquiryType.AGENT, pActionType, pFunctionCd, pCommand);
                                 }
 
                                 if (pCommand != CommandLst.SpecialCommand) {
@@ -503,7 +507,7 @@ namespace RollsMary.Base.ViewModel {
                                     } else {
                                         //Keep Log
                                         if (_rf.wIsKeepLog == 'Y') {
-                                            SetUserEnquiryLog(UserEnquiryType.AGENT, pActionType, pFunctionCd);
+                                            SetUserEnquiryLog(UserEnquiryType.AGENT, pActionType, pFunctionCd, pCommand);
                                         }
 
                                         if (pCommand != CommandLst.SpecialCommand) {
@@ -682,7 +686,7 @@ namespace RollsMary.Base.ViewModel {
 
                                 //Keep Log
                                 if (_rf.wIsKeepLog == 'Y') {
-                                    SetUserEnquiryLog(UserEnquiryType.AGENT, pActionType, pFunctionCd);
+                                    SetUserEnquiryLog(UserEnquiryType.AGENT, pActionType, pFunctionCd, pCommand);
                                 }
 
                                 if (pCommand != CommandLst.SpecialCommand) {
@@ -872,7 +876,7 @@ namespace RollsMary.Base.ViewModel {
                         if (m.pResult == PopupResultType.Success) {
 
                             ActionByModel _resultModel = (ActionByModel)m.pResultModel;
-                            
+
                             if (_resultModel.pIVRStatus == IVRStatus.BYPASS) {
                                 IsByPassIVR = true;
                             }
@@ -1085,9 +1089,9 @@ namespace RollsMary.Base.ViewModel {
                         //Keep Log
                         RoleFunctionModel _rf = Get_RoleFunction(pRt.pActionType, pRt.pFunctionCd);
                         if (_rf == null) {
-                            SetUserEnquiryLog(UserEnquiryType.AGENT, pRt.pActionType, pRt.pFunctionCd);
+                            SetUserEnquiryLog(UserEnquiryType.AGENT, pRt.pActionType, pRt.pFunctionCd, pCommand);
                         } else if (_rf.wIsKeepLog == 'Y') {
-                            SetUserEnquiryLog(UserEnquiryType.AGENT, pRt.pActionType, pRt.pFunctionCd);
+                            SetUserEnquiryLog(UserEnquiryType.AGENT, pRt.pActionType, pRt.pFunctionCd, pCommand);
                         }
 
                         if (!RtnSpecial) {

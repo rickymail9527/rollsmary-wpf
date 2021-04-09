@@ -73,6 +73,7 @@
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Data.Linq" />
     <Reference Include="System.IO.Compression" />
     <Reference Include="System.Printing" />
     <Reference Include="System.Runtime.Serialization" />
@@ -150,6 +151,7 @@
     <Compile Include="ViewModel\CounterRollOutSideViewModel.cs" />
     <Compile Include="ViewModel\CustChipTranTBShiftViewModel.cs" />
     <Compile Include="ViewModel\ForeignItemViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupRollingCentreAgentRelateLogViewModel.cs" />
     <Compile Include="ViewModel\ReferrerExChangeCefViewModel.cs" />
     <Compile Include="ViewModel\ReferrerCefViewModel.cs" />
     <Compile Include="ViewModel\ProgramSettingCefViewModel.cs" />
@@ -213,6 +215,9 @@
     </Compile>
     <Compile Include="View\ForeignItemView.xaml.cs">
       <DependentUpon>ForeignItemView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupRollingCentreAgentRelateLogView.xaml.cs">
+      <DependentUpon>PopupRollingCentreAgentRelateLogView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\ReferrerExChangeCefView.xaml.cs">
       <DependentUpon>ReferrerExChangeCefView.xaml</DependentUpon>
@@ -354,6 +359,10 @@
     <Page Include="View\ForeignItemView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupRollingCentreAgentRelateLogView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\ReferrerExChangeCefView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -733,6 +742,9 @@
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCentreAgentIOURp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCentreAgentRelateLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCentreExchangeCurrRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -827,6 +839,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetRollingBatchRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetRollingCentreAgentRelateLogRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetRollingCentreChipIRp.datasource">

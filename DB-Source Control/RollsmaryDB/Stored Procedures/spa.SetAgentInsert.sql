@@ -26,9 +26,10 @@ CREATE PROCEDURE [spa].[SetAgentInsert]
 	@pIsSyncOthLineGrp	BIT = 0,  --- 0 
     --@mAgentTT [dbo].mAgent_TT readonly
 	@pUsrSMSTel		XML,
-	@pUsrSMSGroupSet	XML
+	@pUsrSMSGroupSet	XML,
+	@pLogDetail		XML
 AS 
-SET NOCOUNT ON 
+SET NOCOUNT ON
 	
 BEGIN TRY
     DECLARE @vProc VARCHAR(50) = 'spa.SetAgentInsert'
@@ -1481,10 +1482,13 @@ BEGIN TRY
 	--Tran Log
 	DECLARE @sAgentLogNewXml XML;
 	SELECT @sAgentLogNewXml = 
-	   (SELECT a.* 
+	   (SELECT a.*,
+			@pLogDetail AS LogDetail
+		FROM [dbo].[mAgent] AS a 
 			FROM [dbo].[mAgent] AS a 
-			WHERE RowID = @RowID
-			FOR XML RAW('Record'), ROOT('DataSet'));
+		FROM [dbo].[mAgent] AS a 
+		WHERE RowID = @RowID
+		FOR XML RAW('Record'), ROOT('DataSet'));
 
 	EXEC [spa].[ProcessTranLog] 'mAgent', @RowID, 'I', @sAgentLogNewXml, NULL, @pRtnCode OUTPUT, @pErrMessage OUTPUT;
 

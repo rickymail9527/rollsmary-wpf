@@ -355,7 +355,7 @@ BEGIN
 				SET @pErrMsg = N'請輸入一次性密碼';
 			END
 
-			IF @pErrCode = 0 AND (@sOneTimePassword <> @sOneTimePassword_ByRequest AND @sOneTimePassword <> ISNULL(@sSuperOneTimePasswordForTest,'')) BEGIN
+			IF @pErrCode = 0 AND (@sOneTimePassword <> @sOneTimePassword_ByRequest AND (@sOneTimePassword <> CASE WHEN EXISTS(SELECT 1 FROM dbo.SysTable WHERE ItemCode = 'IS_ENABLE_SUPER_ONE_TIME_PWD') THEN @sSuperOneTimePasswordForTest ELSE '' END)) BEGIN
 				SET @sFailOrError = 'OF' -- OTP Fail
 				SET @pErrCode = 9013;
 				SET @pErrMsg = N'一次性密碼驗證失敗';
@@ -377,7 +377,7 @@ BEGIN
 			IF @sFailOrError = 'OF' AND @pErrCode NOT IN (9009) BEGIN -- 9009 = OTP Lock
 				-- check if continuous failed 5 times
 				;WITH cteFailCnt_Source AS (
-					SELECT TOP (@sOTPMaxFailCnt) aatd.ProcessID
+					SELECT TOP (6) aatd.ProcessID
 					FROM dbo.FinanceAppsApiAuthTranDtl aatd
 					INNER JOIN dbo.FinanceAppsApiAuthTran aat ON aat.RowID = aatd.RefRowID
 					WHERE aatd.StartDateTime >= DATEADD(MINUTE, @sOTPFailInTime * -1,@sNow) AND
@@ -395,7 +395,7 @@ BEGIN
 				FROM cteFailCnt cfc
 				WHERE cfc.ProcessID = 'RESPONSE_FAIL'
 
-				IF @sFailCnt_ByAgent >= @sOTPMaxFailCnt BEGIN
+				IF @sOTPMaxFailCnt < @sFailCnt_ByAgent BEGIN
 					SET @sProcessID = 'OTP_LOCK';
 					SET @pErrCode = 9009;
 					SET @pErrMsg = N'一次性動態密碼失敗並超出重試限制 (5次), 請於10分鐘後重試';

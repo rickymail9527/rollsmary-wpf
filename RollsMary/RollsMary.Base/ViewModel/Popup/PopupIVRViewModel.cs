@@ -192,7 +192,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         break;
                 }
             }
-            if (!string.IsNullOrEmpty(IVRAuthPerson.wTel)) {
+            if (!string.IsNullOrEmpty(IVRAuthPerson.wTel) && !string.IsNullOrEmpty(IVRAuthPerson.wAgentCodeIn)) {
                 AllowSFPwdReset = CheckSFPwdReset(IVRAuthPerson.wAgentCodeIn, IVRAuthPerson.wTel);
             }
             base.Preload();
@@ -1754,7 +1754,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private bool CheckSFPwdReset(string AgentCodeIn, string Tel) {
-            if (!string.IsNullOrEmpty(Tel)) {
+            if (!string.IsNullOrEmpty(Tel) && !string.IsNullOrEmpty(AgentCodeIn)) {
                 GetUsrSMSTel_ByTelRp _telrp = null;
                 string _checkTel = IVRAuthPerson.wTel.Substring(IVRAuthPerson.wTel.IndexOf('-'), IVRAuthPerson.wTel.Length - IVRAuthPerson.wTel.IndexOf('-')).Replace("-", "");
                 _telrp = __IVRrepository.GetUsrSMSTel_ByTel(new GetUsrSMSTel_ByTelRt() { pAgentCodeIn = AgentCodeIn, pTel = _checkTel });
@@ -2014,7 +2014,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                         #endregion
                     }
-                    if (!string.IsNullOrEmpty(IVRAuthPerson.wTel)) {
+                    if (!string.IsNullOrEmpty(IVRAuthPerson.wTel) && !string.IsNullOrEmpty(IVRAuthPerson.wAgentCodeIn)) {
                         AllowSFPwdReset = CheckSFPwdReset(IVRAuthPerson.wAgentCodeIn, IVRAuthPerson.wTel);
                     }
                 } catch (Exception ex) {

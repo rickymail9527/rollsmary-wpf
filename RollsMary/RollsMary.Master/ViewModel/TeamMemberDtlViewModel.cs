@@ -241,6 +241,12 @@ namespace RollsMary.Master.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtCRMDeptCode));
                 return false;
             }
+
+            if (Team.wExcludeMDKPI == 'N' && Team.wKPIDevelopmentRateType == null) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtKPIDevelopmentRate));
+                return false;
+            }
+
             return base.Before_SaveCommand();
         }
 
@@ -281,6 +287,10 @@ namespace RollsMary.Master.ViewModel {
                         TeamMemberTransaction.Add(new SetTeamMemberDTL { wUsrRID = (long)Member.wUsrRID, wTeamRID = ParamIn.bRowID, RecordState = 'U', wStatus = 'A', RowID = Member.RowID ?? 0, wRole = Member.wRole });
                     } else
                         TeamMemberTransaction.Add(new SetTeamMemberDTL { wUsrRID = (long)Member.wUsrRID, wTeamRID = ParamIn.bRowID, RecordState = 'I', wStatus = 'A', RowID = 0, wRole = Member.wRole });
+                }
+
+                if (Team.wExcludeMDKPI == 'Y' && Team.wKPIDevelopmentRateType == null) {
+                    Team.wKPIDevelopmentRateType = "";
                 }
 
                 List<GetTeamListResult> list = new List<GetTeamListResult>();

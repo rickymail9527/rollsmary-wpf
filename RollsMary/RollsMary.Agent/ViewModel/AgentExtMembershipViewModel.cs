@@ -778,7 +778,8 @@ namespace RollsMary.Agent.ViewModel {
                       new List<GetUsrSMSTel_ByUserResult>(),
                      new List<GetUsrSMSGroupSetResult>(),
                      new List<GetAgentAccountTypeTranV2LstResult>() { _agentAccountType },
-                     'U');
+                     'U',
+                     new List<GetTranLogDetailResult> { });
                 if (_rtn.msg == "OK") {
                     if (UcNationVM.EnteredProvince != null) {
                         AgentExtByAgentCodeIn.wProvinceCode = UcNationVM.EnteredProvince.wCountryCode;

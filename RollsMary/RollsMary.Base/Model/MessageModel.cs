@@ -11,6 +11,11 @@ namespace RollsMary.Base.Model {
         public DialogType dialogType { get; set; }
 
         public string pMessage { get; set; }
+
+        public string pActionType {get;set;}
+
+        public string pFunctionCode { get; set; }
+    
         
     }
 }

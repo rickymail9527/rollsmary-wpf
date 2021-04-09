@@ -28,6 +28,7 @@ namespace RollsMary.Store.StoreService {
                         break;
                     case "ONETOONE_CH_PROGRAM":
                         _DisplayRefNo = string.Concat(RefNo, " ( Program "
+                            , ProgramName
                             , (AppliedAmt / 10000).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT)
                             , Share.Resources.Lang.tenk, CurrCode
                             , " 上限提取金額 "

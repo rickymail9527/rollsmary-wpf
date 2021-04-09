@@ -125,8 +125,6 @@ namespace CRM.Marketing.ViewModel {
         }
 
         public override void Preload() {
-            this.SearchStr = null;
-
             this.OnLoaded();
         }
 
@@ -134,6 +132,12 @@ namespace CRM.Marketing.ViewModel {
             this.IsBusy = true;
 
             await this.LoadSearchPanelData();
+
+            if (ParamIn != null) {
+                SearchPanelVM.UcAgentCodeVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
+            } else {
+                this.SearchStr = null;
+            }
 
             SearchPanelVM.UcList1VM.PropertyChanged -= UcList1VM_PropertyChanged;
             SearchPanelVM.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;

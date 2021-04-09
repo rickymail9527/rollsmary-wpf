@@ -187,6 +187,8 @@ namespace CRM.Share.Service {
 
         string GetFollowUsrToSunPeople(GetFollowUsrToSunPeopleRt pRt);
 
+        string GetFollowUsrVIPToSunPeople(GetFollowUsrVIPToSunPeopleRt pRt);
+
         GetAgentAuthTelByCodeInRp GetAgentAuthTelByCodeIn(GetAgentAuthTelByCodeInRt pRt);
         #endregion
 
@@ -293,6 +295,8 @@ namespace CRM.Share.Service {
 
         #region 戶口跟進人
         GetAgentFollowLstRp GetAgentFollowLst(GetAgentFollowLstRt pRt);
+
+        CRM_GetSMSAgentFollowTelRp CRM_GetSMSAgentFollowTel(CRM_GetSMSAgentFollowTelRt pRt);
         #endregion
     }
 }

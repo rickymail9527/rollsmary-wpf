@@ -94,6 +94,9 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "isResetPW")]
         public string IsResetPW { get; set; }
 
+        [JsonProperty(PropertyName = "isTempPW")]
+        public string IsTempPW { get; set; }
+
         [JsonProperty(PropertyName = "requestId")]
         public long? RequestId { get; set; }
 

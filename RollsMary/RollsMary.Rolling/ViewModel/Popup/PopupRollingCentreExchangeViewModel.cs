@@ -1,4 +1,7 @@
-﻿
+﻿using GalaSoft.MvvmLight.CommandWpf;
+using GalaSoft.MvvmLight.Messaging;
+using Microsoft.Win32;
+using Newtonsoft.Json;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Rolling.RollingService;
@@ -7,6 +10,7 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using RollsMary.Base.ViewModel.Popup;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -28,9 +32,9 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         }
 
         private RollingRepository _repository = new RollingRepository();
+        private IRollingRepository __repository;
+
         private long? __UpdateAuthRid;
-
-
 
 
         public override void Set_ViewModel() {
@@ -181,6 +185,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             get {
                 if (__ucCustomerVM == null) {
                     __ucCustomerVM = new UcCustomerViewModel() { ShowUpload = true, IsPopImage = false, IsDisplayImageRight = true };
+
                     __ucCustomerVM.PropertyChanged += __ucCustomerVM_PropertyChanged;
                 }
                 return __ucCustomerVM;
@@ -194,7 +199,15 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                     break;
 
                 case "CustomerData":
+                    break;
 
+
+                case "IsFocusText":
+                    if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName)) {
+                        //2021 - 02 - 03，OP#40521,[黑名單]新增優化
+                        var checklist = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "CUST", CustFromDB = "RollsMary", CustomerRID = UcCustomerVM.wCustomerRID, CustName = UcCustomerVM.wCustCName, CustIDNo = UcCustomerVM.wIDNo } };
+                        LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, checklist);
+                    }
                     break;
             }
         }
@@ -787,6 +800,67 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 //IsBusy4 = false;
             }
 
+        }
+
+        //OP#40521, [黑名單] 黑名單優化 2021-02-03
+        private async void LoadBlackListInfoByMatchKey(int pCompNo, BlackListCheckModel[] pChecklist, bool pIsCheckCust = true) {
+
+            string _hitBlackListTitle = pIsCheckCust ? Lang.txtCusHitBalckLst : Lang.txtAuthHitBlackLst;
+            try {
+                //var _rp = await __repository.GetBlackListInfoByMatchKeyV2(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
+
+                var _rp = await _repository.GetBlackListInfoByMatchKeyV2(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
+
+
+                if (_rp.msg == "OK") {
+                    List<BlackListItem> _BlackListItem = new List<BlackListItem>();
+                    if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                        string _blackCName = Lang.txtAgentBlackCName;
+                        foreach (var item in _rp.wLst) {
+                            string _blackBirthDate = "";
+                            if (item.BirthDate != null) {
+                                _blackBirthDate = ((DateTime)item.BirthDate).ToString(ConstantString.STR_DATE);
+                            }
+
+                            string _blackListType = "";
+                            _blackListType = string.IsNullOrWhiteSpace(item.BlackListType) ? "" : RollsMary.Share.Global.OptionLst.LogBlackListTypeOptLst.Options.Where(w => w.Key == item.BlackListType).FirstOrDefault()?.Title;
+                            byte[] pbyte = null;
+                            if (item.PhotoData != null) {
+                                pbyte = item.PhotoData.ToArray();
+                                //pbyte = item.PhotoData.Bytes;
+
+                            }
+                            _BlackListItem.Add(new BlackListItem() {
+                                BlackListName = item.BlackListName,
+                                BlackListType = _blackListType,
+                                BlackListCompName = item.BlackListCompName,
+                                IDNo = item.IDNo,
+                                IDTypeName = item.IDTypeName,
+                                BirthDate = item.BirthDate,
+                                IsMatchBirthDate = item.IsMatchBirthDate,
+                                IsMatchIDNo = item.IsMatchIDNo,
+                                IsMatchName = item.IsMatchName,
+                                Remark = item.Remark,
+                                RemarkTitle = (!string.IsNullOrWhiteSpace(item.CheckName) ? string.Format(_hitBlackListTitle, item.CheckName, _blackListType) : ""),
+                                IsDisplayRemarkTitle = !string.IsNullOrWhiteSpace(item.CheckName),
+                                //Photo = _image,
+                                PhotoByte = pbyte,
+                                PhotoGuid = item.PhotoUUID
+                            }); ;
+                        }
+
+                        Messenger.Default.Send(new BlackLstMessage {
+                            Title = Lang.txtBalckLst,
+                            BlackList = _BlackListItem
+                        });
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } catch  (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + e.Message);
+            }
+          
         }
 
         private async void LoadRollingCentreInOut(string pBatchGuid, string pTranNo) {

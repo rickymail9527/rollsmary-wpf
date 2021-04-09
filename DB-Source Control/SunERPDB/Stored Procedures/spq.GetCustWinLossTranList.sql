@@ -213,10 +213,10 @@ AS
 				OR 
 					(@pStartDT IS NOT NULL 
 						AND ( pt.CheckInDT >= ISNULL(@pStartDT, '1900-01-01') )
-						AND ( pt.CheckOutDT <= ISNULL(@pEndDT, '2099-12-31') ) )
+						AND ( pt.CheckInDT <= ISNULL(@pEndDT, '2099-12-31') ) )
 			)
 			AND pt.AgentCodeIn = @pAgentCodeIn
-			AND ( @pPlayType = '' OR (@pPlayType = 'LIVE_RM' AND pt.OperateType IN('OP','EXOP')) OR pt.PlayType = @pPlayType)
+			AND ( @pPlayType = '' OR (@pPlayType = 'LIVE_RM' AND pt.OperateType IN('OP','EXOP')) OR (@pPlayType = 'LIVE' AND pt.PlayType IN ('LIVE', '') OR pt.PlayType = @pPlayType))
 			AND ( @pCurrCode = '' OR @pCurrCode = pt.CurrCode )
                                
 
@@ -505,9 +505,10 @@ AS
                                     )
 								--AND ( cwt.wDate >= ISNULL(@pStartDate, '1900-01-01') )
 								--AND ( cwt.wDate <= ISNULL(@pEndDate, '2099-12-31') ) )
-                                AND ( @pPlayType = ''
-                                      OR cwt.wPlayType = @pPlayType
-                                    )
+                                AND ( @pPlayType = '' OR (@pPlayType = 'LIVE' AND cwt.wPlayType IN ('LIVE', '')) OR cwt.wPlayType = @pPlayType)
+								--AND ( @pPlayType = ''
+        --                              OR cwt.wPlayType = @pPlayType
+        --                            )
                                 AND ( @pChipType = ''
                                       OR ( @pChipType = 'A'
                                            AND ISNULL(rt.wShowType, '') IN (

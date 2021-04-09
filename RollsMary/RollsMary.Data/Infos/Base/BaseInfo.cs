@@ -337,11 +337,11 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
-        public List<GetAgentLabelResult> GetAgentLabel(GetByAgentCodeIn_Base pRt, ref string pMsg) {
+        public List<GetAgentLabelResult> GetAgentLabel(GetAgentLabelRt pRt, ref string pMsg) {
             List<GetAgentLabelResult> _rtnList = new List<GetAgentLabelResult>();
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetAgentLabel(pRt.pAgentCodeIn, pRt.pType, pRt.pLang).ToList();
+                    _rtnList = _dc.GetAgentLabel(pRt.pAgentCodeIn, pRt.pType, pRt.pLang, pRt.pDept).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2410,7 +2410,7 @@ namespace RollsMary.Data.Infos.Base {
                     List<DataContext.SUNERP.BaseContext.GetAgentMobileStatusResult> _rp = _dc.GetAgentMobileStatus(pAgentCodeIn).ToList();
                     if (_rp.Any()) {
                         _rp.ForEach(s => _json.data.Add(s.CastWithPropertyNames<CheckAgentIVRResultDtlModel>()));
-                        if (_rp.Where(w => w.status == "A").Any()) {
+                        if (_rp.Count > 0) {
                             _json.has_mapped = "Y";
                         } else {
                             _json.has_mapped = "N";
@@ -3828,7 +3828,23 @@ namespace RollsMary.Data.Infos.Base {
                 }
                 return _rtn;
             } catch (Exception _ex) {
-                AcsUtils.WriteEvtLog("GetAgentRelatedOutstanding", _ex);
+                AcsUtils.WriteEvtLog("GetSMSAgentOutstanding", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.BaseContext.GetRecentPitTranDataResult> GetRecentPitTranData(GetRecentPitTranDataRt pRt) {
+            List<DataContext.SUNERP.BaseContext.GetRecentPitTranDataResult> _rtn = null;
+
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetRecentPitTranData(JsonConvert.SerializeObject(pRt.pCustomerRidList)).ToList();
+                }
+                return _rtn;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRecentPitTranData", _ex);
                 throw new Exception(_ex.Message);
             }
         }

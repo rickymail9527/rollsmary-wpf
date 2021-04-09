@@ -45,6 +45,7 @@ namespace RollsMary.Agent.ViewModel {
                 _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + __function_url);
                 _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
                 _winFormsBrowser.MenuHandler = new MenuHandler();
+                _winFormsBrowser.DownloadHandler = new DownloadHandler();
                 return new WindowsFormsHost() { Child = _winFormsBrowser };
             }
         }

@@ -164,14 +164,33 @@
                     </ListView>
                 </TabItem>
                 <TabItem Header="{x:Static lang:Lang.global_btnSMS}" Visibility="{Binding IsAgent, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <b:ListViewEx ItemsSource="{Binding SMSData}">
+                    <b:ListViewEx 
+                        ItemsSource="{Binding SMSData}"
+                        IsEnabled="{Binding IsEnabledCRMSMS}">
                         <b:ListViewEx.View>
                             <GridView>
                                 <GridViewColumn
                                     Width="200"
                                     DisplayMemberBinding="{Binding wSMSGrp, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SMSGroupTypeLst.Options_Agent}}"
                                     Header="{x:Static lang:Lang.wType}" />
-                                <GridViewColumn Width="60" Header="{x:Static lang:Lang.wStatus}">
+                                <GridViewColumn Width="60">
+                                    <GridViewColumn.HeaderTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <CheckBox Name="chkCheckedAll3">
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="Checked">
+                                                            <i:InvokeCommandAction Command="{Binding DataContext.CheckAllCommand3, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
+                                                        </i:EventTrigger>
+                                                        <i:EventTrigger EventName="Unchecked">
+                                                            <i:InvokeCommandAction Command="{Binding DataContext.UncheckAllCommand3, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </CheckBox>
+                                                <TextBlock Text="{x:Static lang:Lang.wStatus}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.HeaderTemplate>
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <CheckBox IsChecked="{Binding wStatus, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" IsEnabled="{Binding wIsEnable, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
@@ -183,14 +202,33 @@
                     </b:ListViewEx>
                 </TabItem>
                 <TabItem Header="{x:Static lang:Lang.txtApp}" Visibility="{Binding IsAgent, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <b:ListViewEx ItemsSource="{Binding AppData}">
+                    <b:ListViewEx 
+                        ItemsSource="{Binding AppData}"
+                        IsEnabled="{Binding IsEnabledCRMSMS}">
                         <b:ListViewEx.View>
                             <GridView>
                                 <GridViewColumn
                                     Width="200"
                                     DisplayMemberBinding="{Binding wSMSGrp, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SMSGroupTypeLst.Options_Agent}}"
                                     Header="{x:Static lang:Lang.wType}" />
-                                <GridViewColumn Width="60" Header="{x:Static lang:Lang.wStatus}">
+                                <GridViewColumn Width="60">
+                                    <GridViewColumn.HeaderTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <CheckBox Name="chkCheckedAll4">
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="Checked">
+                                                            <i:InvokeCommandAction Command="{Binding DataContext.CheckAllCommand4, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
+                                                        </i:EventTrigger>
+                                                        <i:EventTrigger EventName="Unchecked">
+                                                            <i:InvokeCommandAction Command="{Binding DataContext.UncheckAllCommand4, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </CheckBox>
+                                                <TextBlock Text="{x:Static lang:Lang.wStatus}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.HeaderTemplate>
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <CheckBox IsChecked="{Binding wStatus, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}">
@@ -234,9 +272,9 @@
                 <TabItem Header="{x:Static lang:Lang.txtCRMSMS}" Visibility="{Binding IsAgent, Converter={StaticResource BoolToVisibilityConverter}}">
                     <b:ListViewEx
                         Height="300"
+                        IsEnabled="{Binding IsEnabledCRMSMS}"
                         ItemsSource="{Binding SMSCRMData}"
-                        ScrollViewer.VerticalScrollBarVisibility="Visible"
-                        IsEnabled="{Binding IsEnabledCRMSMS}">
+                        ScrollViewer.VerticalScrollBarVisibility="Visible">
                         <b:ListViewEx.View>
                             <GridView>
                                 <GridViewColumn
@@ -274,9 +312,9 @@
                 <TabItem Header="{x:Static lang:Lang.txtEXPSMS}" Visibility="{Binding IsAgent, Converter={StaticResource BoolToVisibilityConverter}}">
                     <b:ListViewEx
                         Height="300"
+                        IsEnabled="{Binding IsEnabledCRMSMS}"
                         ItemsSource="{Binding SMSEXPData}"
-                        ScrollViewer.VerticalScrollBarVisibility="Visible"
-                        IsEnabled="{Binding IsEnabledCRMSMS}">
+                        ScrollViewer.VerticalScrollBarVisibility="Visible">
                         <b:ListViewEx.View>
                             <GridView>
                                 <GridViewColumn

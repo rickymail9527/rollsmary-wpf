@@ -899,6 +899,7 @@
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetTranTransferFundSCMV3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRTelebWalletTranRemainAmountSCMv3.cs" />
     <Compile Include="Infos\Report\StoreReport\AtRptChipStore1Report_NoLineGrp.cs" />
+    <Compile Include="Infos\Report\StoreReport\ExRptChipTranONReport.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptAccTypeWillUpDn.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptCRMContactTran.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptHighDepositAgent.cs" />
@@ -1973,6 +1974,7 @@
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentAccAppFormVisibilityRt.cs" />
     <Compile Include="RequestModels\Agent\FinAppSetAgentTel.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentAccTypeLogRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_TripPointRt.cs" />
     <Compile Include="RequestModels\Agent\GetBlackListByIDNoInEmployeeBlackListRt.cs" />
     <Compile Include="RequestModels\Agent\GetBlackListImportDtlRt.cs" />
@@ -2003,6 +2005,8 @@
     <Compile Include="RequestModels\Agent\SendTelbAgentResetWebPasswordSMSRt.cs" />
     <Compile Include="RequestModels\Agent\SendTelbAgentWebPasswordSMSRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentAppsAuthAccessRt.cs" />
+    <Compile Include="RequestModels\Agent\GetTranLogDetailRt.cs" />
+    <Compile Include="RequestModels\Agent\SetTranLogDetailRt.cs" />
     <Compile Include="RequestModels\Agent\SetBlackListImportRt.cs" />
     <Compile Include="RequestModels\Agent\SetBlackListRt.cs" />
     <Compile Include="RequestModels\Agent\SetApiGoogleTranslateRt.cs" />
@@ -2013,6 +2017,8 @@
     <Compile Include="RequestModels\Agent\SetProcessManualAgentAccountTypeV4Rt.cs" />
     <Compile Include="RequestModels\Base\CallModifyBenefitsRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentAuthTelByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Base\GetAgentLabelRt.cs" />
+    <Compile Include="RequestModels\Base\GetRecentPitTranDataRt.cs" />
     <Compile Include="RequestModels\Base\GeteSettleTranAdditionalFeeRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentReferrerUCRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentBenefitsLstRt.cs" />
@@ -2046,6 +2052,7 @@
     <Compile Include="RequestModels\Base\SetProcessTelebetTranDtlFundInRefRt.cs" />
     <Compile Include="RequestModels\Base\SetProcessTelebetWalletTranCompleteRt.cs" />
     <Compile Include="RequestModels\BPlay\CheckCanBPlayMaxRatioRt.cs" />
+    <Compile Include="RequestModels\BPlay\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\BPlay\GetBPlayTranCommRateHistoryLstRt.cs" />
     <Compile Include="RequestModels\BPlay\GetBPlayTranCommRateHistoryRt.cs" />
     <Compile Include="RequestModels\BPlay\SetBPlayTranCommRateHistoryRt.cs" />
@@ -2073,6 +2080,7 @@
     <Compile Include="RequestModels\CreditControl\GetCreditControlAgentFollowRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetTeamMemberList_CreditControlRt.cs" />
     <Compile Include="RequestModels\CRMBar\GetSuggestCompAmountRt.cs" />
+    <Compile Include="RequestModels\Enquiry\GetTranLogDetailRt.cs" />
     <Compile Include="RequestModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRt.cs" />
     <Compile Include="RequestModels\Foreign\GetIOU_ForeignRt.cs" />
     <Compile Include="RequestModels\Foreign\SetRollTranSMSStatusForeignRt.cs" />
@@ -2122,6 +2130,7 @@
     <Compile Include="RequestModels\Marketing\GetKPICommSetRt.cs" />
     <Compile Include="RequestModels\Master\GetRollingCentreSpecialSetLstRt.cs" />
     <Compile Include="RequestModels\Master\GetSMSRecoveryRt.cs" />
+    <Compile Include="RequestModels\Master\GetUsrCheck_ADAccountRt.cs" />
     <Compile Include="RequestModels\Master\SetAgentScInfoRt.cs" />
     <Compile Include="RequestModels\Master\SetExcludeUserRt.cs" />
     <Compile Include="RequestModels\Master\SetLookUpItemRt.cs" />
@@ -2214,6 +2223,7 @@
     <Compile Include="RequestModels\Rolling\GetRollingCenterPitLstRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentOverdueMarkerSummaryByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentProfileConditionSetByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetRollingCentreAgentRelateLogRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingSummaryByTranNoRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollTranDtl_ByGuidRt.cs" />
     <Compile Include="RequestModels\Rolling\GetPitRequestDtlRt.cs" />
@@ -2222,6 +2232,7 @@
     <Compile Include="RequestModels\Rolling\GetRollingCentrePreCheckOutRt.cs" />
     <Compile Include="RequestModels\Rolling\SetPitRequestCageIVRRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreExchangeV2Rt.cs" />
+    <Compile Include="RequestModels\Rolling\SetRollingCentreAgentRelateLogRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreSourceStatusRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentrePokerRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreInOutRt.cs" />

@@ -135,6 +135,13 @@
                             Header="{x:Static lang:Lang.global_txtInputDate}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUserName}" Header="{x:Static lang:Lang.wUpdBy}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wDeptCName}" Header="{x:Static lang:Lang.global_txtDept}" />
+                        <GridViewColumn 
+                            b:GridViewSort.PropertyName="wEstUnHoldDate"
+                            Width="{Binding EstUnHoldDateWidth}"
+                            DisplayMemberBinding="{Binding wEstUnHoldDate, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
+                            Header="{x:Static lang:Lang.wEstUnHoldDate}" />
+                           
+                            
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

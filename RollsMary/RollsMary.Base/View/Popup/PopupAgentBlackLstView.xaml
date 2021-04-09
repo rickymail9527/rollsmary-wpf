@@ -38,9 +38,10 @@
                 <TextBlock Visibility="Collapsed" DockPanel.Dock="Top" Margin="10,0" Text="{x:Static lang:Lang.txtNoCreateAcc}" Foreground="Red"  Style="{StaticResource DataTextBlock }" />
                 <Border DockPanel.Dock="Top"  BorderThickness="0,0,1,1" BorderBrush="LightGray">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Background="#CEDCDF"  Width="150" TextAlignment="Center"  Text="{x:Static lang:Lang.txtBalckLstID}" Style="{StaticResource DataTextBlock }" />
-                        <TextBlock Background="#CEDCDF"  Width="120" TextAlignment="Center"  Text="{x:Static lang:Lang.global_txtName}" Style="{StaticResource DataTextBlock }" />
-                        <TextBlock Background="#CEDCDF"  Width="110" TextAlignment="Center"  Text="{x:Static lang:Lang.BlackListType}" Style="{StaticResource DataTextBlock }" />
+                        <!--<TextBlock Background="#CEDCDF"  Width="150" TextAlignment="Center"  Text="{x:Static lang:Lang.txtBalckLstID}" Style="{StaticResource DataTextBlock }" />-->
+                        <TextBlock Background="#CEDCDF"  Width="150" TextAlignment="Center"  Text="{x:Static lang:Lang.txtUploadPhoto}" Style="{StaticResource DataTextBlock }" />
+                        <TextBlock Background="#CEDCDF"  Width="100" TextAlignment="Center"  Text="{x:Static lang:Lang.global_txtName}" Style="{StaticResource DataTextBlock }" />
+                        <TextBlock Background="#CEDCDF"  Width="120" TextAlignment="Center"  Text="{x:Static lang:Lang.BlackListType}" Style="{StaticResource DataTextBlock }" />
                         <TextBlock Background="#CEDCDF"  Width="100" TextAlignment="Center"  Text="{x:Static lang:Lang.global_txtBlackListCompNo}" Style="{StaticResource DataTextBlock }" />
                         <TextBlock Background="#CEDCDF"  Width="100" TextAlignment="Center"  Text="{x:Static lang:Lang.txtBalckLstBirthDate}" Style="{StaticResource DataTextBlock }" />
                         <TextBlock Background="#CEDCDF"  Width="100" TextAlignment="Center"  Text="{x:Static lang:Lang.global_txtIDNo}" Style="{StaticResource DataTextBlock }" />
@@ -65,28 +66,41 @@
                                             <StackPanel DockPanel.Dock="Right">
                                                 <Border BorderThickness="0,0,0,1" BorderBrush="LightGray">
                                                     <StackPanel Orientation="Horizontal">
-                                                        <TextBlock Width="120" TextAlignment="Center"  Text="{Binding BlackListName}" Style="{StaticResource DataTextBlock }" />
-                                                        <TextBlock Width="110" TextAlignment="Center"  Text="{Binding BlackListType}" Style="{StaticResource DataTextBlock }" />
+                                                        <!--<TextBlock Width="150" TextAlignment="Center"  Text="{Binding BlackListRID}" Style="{StaticResource DataTextBlock }" />-->
+                                                        <TextBlock Width="100" TextAlignment="Center"  Text="{Binding BlackListName}" Style="{StaticResource DataTextBlock }" />
+                                                        <TextBlock Width="120" TextAlignment="Center"  Text="{Binding BlackListType}" Style="{StaticResource DataTextBlock }" />
                                                         <TextBlock Width="100" TextAlignment="Center"  Text="{Binding BlackListCompName}" Style="{StaticResource DataTextBlock }" />
                                                         <TextBlock Width="100" TextAlignment="Center"  Text="{Binding BirthDate, StringFormat={x:Static const:ConstantString.STR_DATE }}" Style="{StaticResource DataTextBlock }" />
                                                         <TextBlock Width="100" TextAlignment="Center"  Text="{Binding IDNo}" Style="{StaticResource DataTextBlock }" />
                                                         <TextBlock Width="100" TextAlignment="Center"  Text="{Binding IDTypeName}" Style="{StaticResource DataTextBlock }" />
                                                         <TextBlock Width="110" TextAlignment="Center"  Text="{Binding IsMatchBirthDate}" Style="{StaticResource DataTextBlock }" />
                                                         <TextBlock Width="110" TextAlignment="Center"  Text="{Binding IsMatchIDNo}" Style="{StaticResource DataTextBlock }" />
-                                                        <TextBlock Width="80"  TextAlignment="Center"  Text="{Binding IsMatchName}" Style="{StaticResource DataTextBlock }" />
+                                                        <TextBlock Width="100"  TextAlignment="Center"  Text="{Binding IsMatchName}" Style="{StaticResource DataTextBlock }" />
                                                     </StackPanel>
                                                 </Border>
-                                                <Border>
-                                                    <TextBlock Text="{Binding Remark}" Style="{StaticResource DataTextBlock }" />
+                                                <Border Visibility="{Binding IsDisplayRemarkTitle, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                    <TextBlock Text="{Binding RemarkTitle}" Style="{StaticResource DataTextBlock }" />
                                                 </Border>
-                                            </StackPanel> 
-                                            <StackPanel DockPanel.Dock="Left" Width="150" MinHeight="80" HorizontalAlignment="Left">
-                                                <Button Visibility="{Binding VisPhoto, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" 
+                                                <Border>
+                                                    <TextBlock Width="750" Text="{Binding Remark}"  Style="{StaticResource DataTextBlock }" TextWrapping="WrapWithOverflow" />
+                                                </Border>
+                                            </StackPanel>
+                                            <!--<StackPanel Visibility="{Binding VisPhoto, Converter={StaticResource BoolToVisibilityConverter}}" DockPanel.Dock="Left" Width="150" MinHeight="80" HorizontalAlignment="Left">
+                                                <Button  Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" 
+                                                        Cursor="Hand" Command="{Binding DataContext.PhotoClickCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}, Mode=FindAncestor}}" CommandParameter="{Binding}" >
+                                                    <Image Width="120" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Source="{Binding Photo}"/>
+                                                </Button>
+                                            </StackPanel>-->
+
+                                            <StackPanel DockPanel.Dock="Left" Width="150" Height="auto" HorizontalAlignment="Left">
+                                                <Button  Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" 
                                                         Cursor="Hand" Command="{Binding DataContext.PhotoClickCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}, Mode=FindAncestor}}" CommandParameter="{Binding}" >
                                                     <Image Width="120" HorizontalAlignment="Center" VerticalAlignment="Center"
                                                        Source="{Binding Photo}"/>
                                                 </Button>
                                             </StackPanel>
+                                            
                                         </DockPanel>
                                     </Border>
                                 </DataTemplate>

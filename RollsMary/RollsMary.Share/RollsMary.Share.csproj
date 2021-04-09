@@ -123,6 +123,7 @@
     <Compile Include="Global\Constants\WrittenLang.cs" />
     <Compile Include="Global\Constants\TeamMember.cs" />
     <Compile Include="Global\OptionLst\AgentRelatedOutstandingIdentityOptLst.cs" />
+    <Compile Include="Global\OptionLst\ChipTranOnTypeLst.cs" />
     <Compile Include="Global\OptionLst\CiscoDeviceLst.cs" />
     <Compile Include="Global\OptionLst\AgentCardCreditIdentLst.cs" />
     <Compile Include="Global\OptionLst\CreditApplicationSubTypeLst.cs" />
@@ -983,6 +984,7 @@
     <Compile Include="Helper\XmlUtil.cs" />
     <Compile Include="Models\AgentAccountTypeOption.cs" />
     <Compile Include="Models\AgentAccTypeImportModel.cs" />
+    <Compile Include="Models\RecentPitTranDataModel.cs" />
     <Compile Include="Models\AgentBlackListCheckModel.cs" />
     <Compile Include="Models\AgentFollowImportV2Model.cs" />
     <Compile Include="Models\AgentFollowImportModel.cs" />

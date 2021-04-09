@@ -848,6 +848,9 @@
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetUserRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetUsrCheck_ADAccountRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetUsrSMSTel_ByCompNo_ManageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
