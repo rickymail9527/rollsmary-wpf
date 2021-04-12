@@ -122,6 +122,8 @@
     <Compile Include="Controllers\V1\FinanceController.cs" />
     <Compile Include="Controllers\V2\FinanceInternalController.cs" />
     <Compile Include="Controllers\V2\FinanceV2Controller.cs" />
+    <Compile Include="Controllers\V3\SunSupremeInternalController.cs" />
+    <Compile Include="Controllers\V3\SunSupremeController.cs" />
     <Compile Include="DataContext\Finance.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
