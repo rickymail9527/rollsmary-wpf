@@ -10995,19 +10995,21 @@ namespace RollsMary.WebAPI.Finance.Info {
 
 
                                 //OP#42926,R#7186, 客人查詢的地方要能做查詢
-                                foreach (var item in _rp.AgentFollows) {
-                                    foreach (var subItem in item.Value) {
-                                        string _userCodeIn = subItem.Username;
-                                        if (!string.IsNullOrEmpty(subItem.Username) && subItem.Username.Length > 1) {
-                                            _userCodeIn = _userCodeIn.Substring(1);
+                                if (_rp.AgentFollows != null) {
+                                    foreach (var item in _rp.AgentFollows) {
+                                        foreach (var subItem in item.Value) {
+                                            string _userCodeIn = subItem.Username;
+                                            if (!string.IsNullOrEmpty(subItem.Username) && subItem.Username.Length > 1) {
+                                                _userCodeIn = _userCodeIn.Substring(1);
 
-                                            if (!string.IsNullOrEmpty(_userCodeIn)) {
-                                                var _tmpLst = _Lst.Where(u => u.wUserRid.ToString() == _userCodeIn).ToList().FirstOrDefault();
-                                                subItem.AgentCName = _tmpLst.wCName;
-                                                subItem.AgentEName = _tmpLst.wEName;
-                                                subItem.AgentCode_Old = _tmpLst.wAgentCode_Old;
-                                                subItem.AgentCode_Src = _tmpLst.wAgentCode_Src;
-                                                subItem.UserRid = _tmpLst.wUserRid ?? 0;
+                                                if (!string.IsNullOrEmpty(_userCodeIn)) {
+                                                    var _tmpLst = _Lst.Where(u => u.wUserRid.ToString() == _userCodeIn).ToList().FirstOrDefault();
+                                                    subItem.AgentCName = _tmpLst.wCName;
+                                                    subItem.AgentEName = _tmpLst.wEName;
+                                                    subItem.AgentCode_Old = _tmpLst.wAgentCode_Old;
+                                                    subItem.AgentCode_Src = _tmpLst.wAgentCode_Src;
+                                                    subItem.UserRid = _tmpLst.wUserRid ?? 0;
+                                                }
                                             }
                                         }
                                     }

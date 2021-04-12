@@ -12,8 +12,6 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
-using System.DirectoryServices;
-using System.DirectoryServices.ActiveDirectory;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
@@ -331,9 +329,6 @@ namespace RollsMary.Master.ViewModel {
                     MessageBox.Show(Lang.wActionCode + ":" + _rtn.NewActionCode);
                 }
                 string _rtnmsg = __repository.SetAgentScInfo(new SetAgentScInfoRt() { pRowID = UsrResult.RowID });
-                if (_rtnmsg != "OK") {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
-                }
                 base.Run_CloseCommand();
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
