@@ -94,11 +94,12 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         }
 
                         try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
-                        //TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditApplicationTotalItemRp), __testresultlist);
-                        //if (_testResultDtlModel.wTestResult == "Fail") {
-                        //    TestResult = "Fail";
-                        //    errMsg = _testResultDtlModel.wTestResultMessage;
-                        //}
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNCRMApiResponseBase), __testresultlist);
+
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
                     } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         TestResult = "Fail";
