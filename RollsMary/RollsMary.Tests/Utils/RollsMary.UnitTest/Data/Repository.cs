@@ -88,7 +88,6 @@ namespace RollsMary.UnitTest.Data {
         }
 
         public static List<TestCaseModel> GetUnitTestQueryList(string version, string module, string pDBName = "ROLLSMARY", string projectName = "UNITTEST") {
-            //string _spName = (pDBName == "ROLLSMARY") ? "RollsmarySpq.GetUnitTest_Rm" : "CrmSpq.GetUnitTest_Crm";
             string _spName = "qaSpq.GetUnitTest";
             List<TestCaseModel> _rsltList = new List<TestCaseModel>();
 
