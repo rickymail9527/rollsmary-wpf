@@ -11920,5 +11920,68 @@ namespace RollsMary.WebAPI.Finance.Info {
             return _rp;
         }
         #endregion
+
+        #region 23.4 新增條款Log
+        /// <summary>
+        /// 23.4 新增條款Log
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public SetFinAppTermsLogRp SetFinAppTermsLog(SetFinAppTermsLogRt pRt) {
+            SetFinAppTermsLogRp _rp = new SetFinAppTermsLogRp();
+            string _pBaseJson = string.Empty;
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (pRt.pDataList == null || pRt.pDataList.Count == 0 || pRt.pDataList.Where(s => s.TermsVer < 0 || s.LangCode == "" || s.DialCode == "" || s.Tel == "").Any()) {
+                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+                        BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                            TestMode = 0,
+                            NonceToken = ""
+                        };
+
+                        List<SetFinAppTermsLogModel> _modelLst = new List<SetFinAppTermsLogModel>();
+
+                        pRt.pDataList.ForEach(s => {
+                            _modelLst.Add(new SetFinAppTermsLogModel() {
+                                TermsVer = s.TermsVer,
+                                LangCode = s.LangCode,
+                                MacAddress = s.MacAddress,
+                                IPAddress = s.IPAddress,
+                                MachineName = s.MachineName,
+                                NickName = s.NickName,
+                                DialCode = s.DialCode,
+                                Tel = s.Tel,
+                            });
+                        });
+
+                        _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                        string _listJson = JsonConvert.SerializeObject(_modelLst);
+
+                        _dc.SetFinAppTermsLog(_pBaseJson, _listJson, 'I', 95, 'N', ref _errCode, ref _errMsg).FirstOrDefault();
+                        if (_errCode == (int)FinanceErrorCode.NoError) {
+                            _rp.Message = "Success";
+                        } else {
+                            _errCode = (int)FinanceErrorCode.ERR_USER_CANNOT_CREATE_APPLICATION;
+                            _errMsg = FinanceErrorCode.ERR_USER_CANNOT_CREATE_APPLICATION.ToString();
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("SetFinAppTermsLog", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
     }
 }

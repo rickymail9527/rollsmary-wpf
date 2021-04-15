@@ -962,13 +962,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			return ((ISingleResult<Finance_GetAgentFollowAgentListResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetLatestLoginInfo")]
-		public ISingleResult<Finance_GetLatestLoginInfoResult> Finance_GetLatestLoginInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDialCode, pTel, pAgentCodeIn);
-			return ((ISingleResult<Finance_GetLatestLoginInfoResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.Finance_SetAppsAccountInfo")]
 		public ISingleResult<Finance_SetAppsAccountInfoResult> Finance_SetAppsAccountInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(1)")] string pActionStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(1000)")] ref string pErrMsg, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pReturnRID)
 		{
@@ -1517,6 +1510,13 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
 			return ((ISingleResult<FinApp_GetLastFinAppTermsResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetLatestLoginInfo")]
+		public ISingleResult<Finance_GetLatestLoginInfoResult> Finance_GetLatestLoginInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDialCode, pTel, pAgentCodeIn);
+			return ((ISingleResult<Finance_GetLatestLoginInfoResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -26526,86 +26526,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		}
 	}
 	
-	public partial class Finance_GetLatestLoginInfoResult
-	{
-		
-		private System.Nullable<System.DateTime> _LoginDT;
-		
-		private string _DialCode;
-		
-		private string _Tel;
-		
-		private string _AgentCodeIn;
-		
-		public Finance_GetLatestLoginInfoResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LoginDT", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> LoginDT
-		{
-			get
-			{
-				return this._LoginDT;
-			}
-			set
-			{
-				if ((this._LoginDT != value))
-				{
-					this._LoginDT = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DialCode", DbType="VarChar(5)")]
-		public string DialCode
-		{
-			get
-			{
-				return this._DialCode;
-			}
-			set
-			{
-				if ((this._DialCode != value))
-				{
-					this._DialCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Tel", DbType="VarChar(20)")]
-		public string Tel
-		{
-			get
-			{
-				return this._Tel;
-			}
-			set
-			{
-				if ((this._Tel != value))
-				{
-					this._Tel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
-		public string AgentCodeIn
-		{
-			get
-			{
-				return this._AgentCodeIn;
-			}
-			set
-			{
-				if ((this._AgentCodeIn != value))
-				{
-					this._AgentCodeIn = value;
-				}
-			}
-		}
-	}
-	
 	public partial class Finance_SetAppsAccountInfoResult
 	{
 		
@@ -35013,6 +34933,104 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._UpdDT != value))
 				{
 					this._UpdDT = value;
+				}
+			}
+		}
+	}
+	
+	public partial class Finance_GetLatestLoginInfoResult
+	{
+		
+		private System.Nullable<System.DateTime> _LoginDT;
+		
+		private string _DialCode;
+		
+		private string _Tel;
+		
+		private string _AgentCodeIn;
+		
+		private string _NeedResignTC;
+		
+		public Finance_GetLatestLoginInfoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LoginDT", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> LoginDT
+		{
+			get
+			{
+				return this._LoginDT;
+			}
+			set
+			{
+				if ((this._LoginDT != value))
+				{
+					this._LoginDT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DialCode", DbType="VarChar(5)")]
+		public string DialCode
+		{
+			get
+			{
+				return this._DialCode;
+			}
+			set
+			{
+				if ((this._DialCode != value))
+				{
+					this._DialCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Tel", DbType="VarChar(20)")]
+		public string Tel
+		{
+			get
+			{
+				return this._Tel;
+			}
+			set
+			{
+				if ((this._Tel != value))
+				{
+					this._Tel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NeedResignTC", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string NeedResignTC
+		{
+			get
+			{
+				return this._NeedResignTC;
+			}
+			set
+			{
+				if ((this._NeedResignTC != value))
+				{
+					this._NeedResignTC = value;
 				}
 			}
 		}

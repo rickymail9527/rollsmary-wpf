@@ -1997,5 +1997,18 @@ namespace RollsMary.WebAPI.Finance.Controllers.V3 {
         }
         #endregion
 
+        #region 23.4 新增條款Log
+        //23.4 新增條款Log
+        [ActionName("setFinAppTermsLog")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult SetFinAppTermsLog([FromBody] SetFinAppTermsLogRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.SetFinAppTermsLog(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
     }
 }

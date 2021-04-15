@@ -291,6 +291,7 @@
     <Compile Include="Models\V2\SetAgentFriendLst.cs" />
     <Compile Include="Models\V2\SetAgentPrivatePermission.cs" />
     <Compile Include="Models\V2\ConfirmAppTerms.cs" />
+    <Compile Include="Models\V2\SetFinAppTermsLog.cs" />
     <Compile Include="Models\V2\SetFinAppTerms.cs" />
     <Compile Include="Models\V2\SetAgentTel.cs" />
     <Compile Include="Models\V2\SetAgentTelSysStatus.cs" />

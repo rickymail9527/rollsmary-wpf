@@ -2211,17 +2211,6 @@
       <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.Finance_GetLatestLoginInfo" Method="Finance_GetLatestLoginInfo">
-    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="Finance_GetLatestLoginInfoResult">
-      <Column Name="LoginDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="DialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="Tel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiSet.Finance_SetAppsAccountInfo" Method="Finance_SetAppsAccountInfo">
     <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pTel" Type="System.String" DbType="VarChar(50)" />
@@ -3224,6 +3213,18 @@
       <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="UpdByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetLatestLoginInfo" Method="Finance_GetLatestLoginInfo">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="Finance_GetLatestLoginInfoResult">
+      <Column Name="LoginDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="DialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="Tel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="NeedResignTC" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>
