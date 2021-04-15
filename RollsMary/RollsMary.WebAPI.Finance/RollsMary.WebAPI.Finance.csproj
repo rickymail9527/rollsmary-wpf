@@ -169,6 +169,7 @@
     <Compile Include="Models\V2\GetAgentBal.cs" />
     <Compile Include="Models\V2\GetAgentBFExpenseSummary.cs" />
     <Compile Include="Models\V2\GetAgentBFPointSummary.cs" />
+    <Compile Include="Models\V2\GetLastFinAppTerms.cs" />
     <Compile Include="Models\V2\GetAgentCapital.cs" />
     <Compile Include="Models\V2\GetAgentChipTranDetail.cs" />
     <Compile Include="Models\V2\GetAgentExpenseDetail.cs" />
@@ -289,6 +290,8 @@
     <Compile Include="Models\V2\SetAgentConfigPermission.cs" />
     <Compile Include="Models\V2\SetAgentFriendLst.cs" />
     <Compile Include="Models\V2\SetAgentPrivatePermission.cs" />
+    <Compile Include="Models\V2\ConfirmAppTerms.cs" />
+    <Compile Include="Models\V2\SetFinAppTerms.cs" />
     <Compile Include="Models\V2\SetAgentTel.cs" />
     <Compile Include="Models\V2\SetAgentTelSysStatus.cs" />
     <Compile Include="Models\V2\SetAppsPermission.cs" />

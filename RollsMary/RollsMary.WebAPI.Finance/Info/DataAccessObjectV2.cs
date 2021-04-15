@@ -11740,5 +11740,183 @@ namespace RollsMary.WebAPI.Finance.Info {
             return _rp;
         }
         #endregion
+
+        #region 23.1 [BO] 確定條款
+        /// <summary>
+        /// 23.1 [BO] 確定條款
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public ConfirmAppTermsRp ConfirmAppTerms(ConfirmAppTermsRt pRt) {
+            ConfirmAppTermsRp _rp = new ConfirmAppTermsRp();
+            string _pBaseJson = string.Empty;
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            long? _updBy = 0;            
+
+            if (string.IsNullOrEmpty(pRt.pActionCode) || pRt.pRowID == 0) {
+                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                //Apply Application
+                SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                _symCrpt.Salt = Lang.wSalt;
+
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+                        List<GetUserInfoByActionCodeResult> _lst = new List<GetUserInfoByActionCodeResult>();
+                        _lst = _dc.GetUserInfoByActionCode(_symCrpt.Encrypt(pRt.pActionCode), ref _errCode, ref _errMsg).ToList();
+                        if (_lst.Any() && _errCode == (int)FinanceErrorCode.NoError) {
+                            _updBy = _lst.FirstOrDefault().UserRID;
+                        }
+
+                        BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                            TestMode = 0,
+                            NonceToken = ""
+                        };
+                        _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                        
+                        _dc.FinApp_ConfirmAppTerms(_pBaseJson, pRt.pRowID, _updBy, ref _errCode, ref _errMsg);
+                        if (_errCode == (int)FinanceErrorCode.NoError) {
+                            _rp.Message = "Success";
+                        }
+                        else
+                        {
+                            _errCode = (int)FinanceErrorCode.ERR_USER_CANNOT_CREATE_APPLICATION;
+                            _errMsg = FinanceErrorCode.ERR_USER_CANNOT_CREATE_APPLICATION.ToString();
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("ConfirmAppTerms", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 23.2 最新條款
+        /// <summary>
+        /// 23.2 最新條款
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetLastFinAppTermsRp GetLastFinAppTerms() {
+            GetLastFinAppTermsRp _rp = new GetLastFinAppTermsRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            
+            try {
+                using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    List<FinApp_GetLastFinAppTermsResult> _lst = _dc.FinApp_GetLastFinAppTerms().ToList();
+
+                    if (_lst.Any()) {
+                        _lst.ForEach(s => {
+                            _rp.Lst.Add(new GetLastFinAppTermsModel() {
+                                RowID = s.RowID,
+                                TermsVer = s.TermsVer,
+                                CrtTimestamp = s.CrtTimestamp,
+                                RecStatus = s.RecStatus,
+                                TermsValue = s.TermsValue,
+                                IsConfirm = s.IsConfirm,
+                                UpdBy = s.UpdBy,
+                                UpdByName = s.UpdByName,
+                                UpdDT = s.UpdDT,
+                            });
+                        });
+                    }
+                }
+            } catch (Exception _ex) {
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _ex.Message;
+            }
+
+            Logging("GetLastFinAppTerms", _now, null, JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 23.3 [BO] 新增/修改條款
+        /// <summary>
+        /// 23.3 [BO] 新增/修改條款
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public SetFinAppTermsRp SetFinAppTerms(SetFinAppTermsRt pRt) {
+            SetFinAppTermsRp _rp = new SetFinAppTermsRp();
+            string _pBaseJson = string.Empty;
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            long _updBy = 0;
+
+            if (string.IsNullOrEmpty(pRt.pActionCode) || pRt.pDataList == null || pRt.pDataList.Count == 0 || pRt.pDataList.Where(s => s.RecStatus != 'A' || s.IsConfirm != 'N' || (s.RowID == 0 && s.TermsVer != 0) || (s.RowID != 0 && s.TermsVer == 0)).Any()) {
+                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                //Apply Application
+                SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                _symCrpt.Salt = Lang.wSalt;
+
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+                        List<GetUserInfoByActionCodeResult> _lst = new List<GetUserInfoByActionCodeResult>();
+                        _lst = _dc.GetUserInfoByActionCode(_symCrpt.Encrypt(pRt.pActionCode), ref _errCode, ref _errMsg).ToList();
+                        if (_lst.Any() && _errCode == (int)FinanceErrorCode.NoError) {
+                            _updBy = _lst.FirstOrDefault().UserRID ?? 0;
+
+                            pRt.pDataList.ForEach(s => s.UpdBy = _updBy);
+                        }
+
+                        BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                            TestMode = 0,
+                            NonceToken = ""
+                        };
+
+                        List<SetFinAppTermsModel> _modelLst = new List<SetFinAppTermsModel>();
+
+                        pRt.pDataList.ForEach(s => {
+                            _modelLst.Add(new SetFinAppTermsModel() {
+                                RowID = s.RowID,
+                                TermsVer = s.TermsVer,
+                                RecStatus = s.RecStatus,
+                                TermsValue = s.TermsValue,
+                                IsConfirm = s.IsConfirm,
+                                UpdBy = s.UpdBy,
+                            });
+                        });
+
+                        _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                        string _listJson = JsonConvert.SerializeObject(_modelLst);
+
+                        _dc.FinApp_SetFinAppTerms(_pBaseJson, _listJson, ref _errCode, ref _errMsg).FirstOrDefault();
+                        if (_errCode == (int)FinanceErrorCode.NoError) {
+                            _rp.Message = "Success";
+                        } else {
+                            _errCode = (int)FinanceErrorCode.ERR_USER_CANNOT_CREATE_APPLICATION;
+                            _errMsg = FinanceErrorCode.ERR_USER_CANNOT_CREATE_APPLICATION.ToString();
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("SetFinAppTerms", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
     }
 }

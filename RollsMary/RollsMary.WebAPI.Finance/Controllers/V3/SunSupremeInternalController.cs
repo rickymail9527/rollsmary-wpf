@@ -279,5 +279,38 @@ namespace RollsMary.WebAPI.Finance.Controllers.V3 {
             return Ok(_rp);
         }
         #endregion
+
+        #region 23.1 [BO] 確定條款
+        //23.1 [BO] 確定條款
+        [ActionName("confirmAppTerms")]
+        [HttpPost]
+        public IHttpActionResult ConfirmAppTerms([FromBody] ConfirmAppTermsRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.ConfirmAppTerms(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 23.2 最新條款
+        //23.2 最新條款
+        [ActionName("getLastFinAppTerms")]
+        [HttpPost]
+        public IHttpActionResult GetLastFinAppTerms() {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetLastFinAppTerms();
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 23.3 [BO] 新增/修改條款
+        //23.2 最新條款
+        [ActionName("setFinAppTerms")]
+        [HttpPost]
+        public IHttpActionResult SetFinAppTerms([FromBody] SetFinAppTermsRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.SetFinAppTerms(pRt);
+            return Ok(_rp);
+        }
+        #endregion
     }
 }

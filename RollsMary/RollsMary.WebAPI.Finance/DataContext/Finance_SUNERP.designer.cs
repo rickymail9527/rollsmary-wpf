@@ -1484,6 +1484,31 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			pTotalCount = ((System.Nullable<int>)(result.GetParameterValue(6)));
 			return ((ISingleResult<FinApp_GetAgentTelListResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetLastFinAppTerms")]
+		public ISingleResult<FinApp_GetLastFinAppTermsResult> FinApp_GetLastFinAppTerms()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<FinApp_GetLastFinAppTermsResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.FinApp_SetFinAppTerms")]
+		public ISingleResult<FinApp_SetFinAppTermsResult> FinApp_SetFinAppTerms([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pBaseJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBaseJson, pJson, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((ISingleResult<FinApp_SetFinAppTermsResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.FinApp_ConfirmAppTerms")]
+		public ISingleResult<FinApp_ConfirmAppTermsResult> FinApp_ConfirmAppTerms([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pBaseJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBaseJson, pRowID, pUpdBy, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((ISingleResult<FinApp_ConfirmAppTermsResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class Finance_GetSubAgentRollingResult
@@ -34359,6 +34384,8 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		
 		private string _LastOTPProcessType;
 		
+		private string _HaveApplication;
+		
 		public FinApp_GetAgentTelListResult()
 		{
 		}
@@ -34695,6 +34722,244 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._LastOTPProcessType != value))
 				{
 					this._LastOTPProcessType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HaveApplication", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string HaveApplication
+		{
+			get
+			{
+				return this._HaveApplication;
+			}
+			set
+			{
+				if ((this._HaveApplication != value))
+				{
+					this._HaveApplication = value;
+				}
+			}
+		}
+	}
+	
+	public partial class FinApp_GetLastFinAppTermsResult
+	{
+		
+		private long _RowID;
+		
+		private int _TermsVer;
+		
+		private System.DateTime _CrtTimestamp;
+		
+		private char _RecStatus;
+		
+		private string _TermsValue;
+		
+		private char _IsConfirm;
+		
+		private long _UpdBy;
+		
+		private string _UpdByName;
+		
+		private System.DateTime _UpdDT;
+		
+		public FinApp_GetLastFinAppTermsResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TermsVer", DbType="Int NOT NULL")]
+		public int TermsVer
+		{
+			get
+			{
+				return this._TermsVer;
+			}
+			set
+			{
+				if ((this._TermsVer != value))
+				{
+					this._TermsVer = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CrtTimestamp", DbType="DateTime2 NOT NULL")]
+		public System.DateTime CrtTimestamp
+		{
+			get
+			{
+				return this._CrtTimestamp;
+			}
+			set
+			{
+				if ((this._CrtTimestamp != value))
+				{
+					this._CrtTimestamp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
+		public char RecStatus
+		{
+			get
+			{
+				return this._RecStatus;
+			}
+			set
+			{
+				if ((this._RecStatus != value))
+				{
+					this._RecStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TermsValue", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string TermsValue
+		{
+			get
+			{
+				return this._TermsValue;
+			}
+			set
+			{
+				if ((this._TermsValue != value))
+				{
+					this._TermsValue = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsConfirm", DbType="Char(1) NOT NULL")]
+		public char IsConfirm
+		{
+			get
+			{
+				return this._IsConfirm;
+			}
+			set
+			{
+				if ((this._IsConfirm != value))
+				{
+					this._IsConfirm = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt NOT NULL")]
+		public long UpdBy
+		{
+			get
+			{
+				return this._UpdBy;
+			}
+			set
+			{
+				if ((this._UpdBy != value))
+				{
+					this._UpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdByName", DbType="NVarChar(30)")]
+		public string UpdByName
+		{
+			get
+			{
+				return this._UpdByName;
+			}
+			set
+			{
+				if ((this._UpdByName != value))
+				{
+					this._UpdByName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2 NOT NULL")]
+		public System.DateTime UpdDT
+		{
+			get
+			{
+				return this._UpdDT;
+			}
+			set
+			{
+				if ((this._UpdDT != value))
+				{
+					this._UpdDT = value;
+				}
+			}
+		}
+	}
+	
+	public partial class FinApp_SetFinAppTermsResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public FinApp_SetFinAppTermsResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class FinApp_ConfirmAppTermsResult
+	{
+		
+		private int _RowID;
+		
+		public FinApp_ConfirmAppTermsResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="Int NOT NULL")]
+		public int RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}
