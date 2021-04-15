@@ -11827,6 +11827,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 RecStatus = s.RecStatus,
                                 TermsValue = s.TermsValue,
                                 IsConfirm = s.IsConfirm,
+                                LangCode = s.LangCode,
                                 UpdBy = s.UpdBy,
                                 UpdByName = s.UpdByName,
                                 UpdDT = s.UpdDT,
@@ -11892,6 +11893,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 RecStatus = s.RecStatus,
                                 TermsValue = s.TermsValue,
                                 IsConfirm = s.IsConfirm,
+                                LangCode = s.LangCode,
                                 UpdBy = s.UpdBy,
                             });
                         });

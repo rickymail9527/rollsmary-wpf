@@ -1485,13 +1485,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			return ((ISingleResult<FinApp_GetAgentTelListResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetLastFinAppTerms")]
-		public ISingleResult<FinApp_GetLastFinAppTermsResult> FinApp_GetLastFinAppTerms()
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
-			return ((ISingleResult<FinApp_GetLastFinAppTermsResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.FinApp_SetFinAppTerms")]
 		public ISingleResult<FinApp_SetFinAppTermsResult> FinApp_SetFinAppTerms([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pBaseJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -1508,6 +1501,22 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
 			pErrMsg = ((string)(result.GetParameterValue(4)));
 			return ((ISingleResult<FinApp_ConfirmAppTermsResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetFinAppTermsLog")]
+		public ISingleResult<SetFinAppTermsLogResult> SetFinAppTermsLog([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pBaseJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsReturnRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBaseJson, pJson, pActionType, pMainCompNo, pIsReturnRID, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+			pErrMsg = ((string)(result.GetParameterValue(6)));
+			return ((ISingleResult<SetFinAppTermsLogResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetLastFinAppTerms")]
+		public ISingleResult<FinApp_GetLastFinAppTermsResult> FinApp_GetLastFinAppTerms()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<FinApp_GetLastFinAppTermsResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -34743,6 +34752,84 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		}
 	}
 	
+	public partial class FinApp_SetFinAppTermsResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public FinApp_SetFinAppTermsResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class FinApp_ConfirmAppTermsResult
+	{
+		
+		private int _RowID;
+		
+		public FinApp_ConfirmAppTermsResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="Int NOT NULL")]
+		public int RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetFinAppTermsLogResult
+	{
+		
+		private long _RowID;
+		
+		public SetFinAppTermsLogResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
 	public partial class FinApp_GetLastFinAppTermsResult
 	{
 		
@@ -34757,6 +34844,8 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		private string _TermsValue;
 		
 		private char _IsConfirm;
+		
+		private string _LangCode;
 		
 		private long _UpdBy;
 		
@@ -34864,6 +34953,22 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LangCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string LangCode
+		{
+			get
+			{
+				return this._LangCode;
+			}
+			set
+			{
+				if ((this._LangCode != value))
+				{
+					this._LangCode = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt NOT NULL")]
 		public long UpdBy
 		{
@@ -34908,58 +35013,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._UpdDT != value))
 				{
 					this._UpdDT = value;
-				}
-			}
-		}
-	}
-	
-	public partial class FinApp_SetFinAppTermsResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		public FinApp_SetFinAppTermsResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-	}
-	
-	public partial class FinApp_ConfirmAppTermsResult
-	{
-		
-		private int _RowID;
-		
-		public FinApp_ConfirmAppTermsResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="Int NOT NULL")]
-		public int RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
 				}
 			}
 		}

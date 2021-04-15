@@ -29,6 +29,9 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "isConfirm")]
         public char IsConfirm { get; set; }
 
+        [JsonProperty(PropertyName = "langCode")]
+        public string LangCode { get; set; }
+
         [JsonProperty(PropertyName = "updBy")]
         public long UpdBy { get; set; }
 
