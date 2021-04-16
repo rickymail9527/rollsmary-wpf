@@ -11822,12 +11822,13 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _lst.ForEach(s => {
                             _rp.Lst.Add(new GetLastFinAppTermsModel() {
                                 RowID = s.RowID,
+                                DtlRid = s.DtlRid,
                                 TermsVer = s.TermsVer,
                                 CrtTimestamp = s.CrtTimestamp,
                                 RecStatus = s.RecStatus,
-                                TermsValue = s.TermsValue,
-                                IsConfirm = s.IsConfirm,
                                 LangCode = s.LangCode,
+                                TermsValue = s.TermsValue,
+                                IsConfirm = s.IsConfirm,                                
                                 UpdBy = s.UpdBy,
                                 UpdByName = s.UpdByName,
                                 UpdDT = s.UpdDT,
@@ -11889,10 +11890,11 @@ namespace RollsMary.WebAPI.Finance.Info {
                         pRt.pDataList.ForEach(s => {
                             _modelLst.Add(new SetFinAppTermsModel() {
                                 RowID = s.RowID,
+                                DtlRowID = s.DtlRowID,
                                 TermsVer = s.TermsVer,
                                 RecStatus = s.RecStatus,
-                                TermsValue = s.TermsValue,
                                 IsConfirm = s.IsConfirm,
+                                TermsValue = s.TermsValue,
                                 LangCode = s.LangCode,
                                 UpdBy = s.UpdBy,
                             });

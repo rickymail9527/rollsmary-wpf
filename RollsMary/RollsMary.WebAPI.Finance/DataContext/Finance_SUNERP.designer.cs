@@ -1505,18 +1505,18 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			return ((ISingleResult<SetFinAppTermsLogResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetLastFinAppTerms")]
-		public ISingleResult<FinApp_GetLastFinAppTermsResult> FinApp_GetLastFinAppTerms()
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
-			return ((ISingleResult<FinApp_GetLastFinAppTermsResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetLatestLoginInfo")]
 		public ISingleResult<Finance_GetLatestLoginInfoResult> Finance_GetLatestLoginInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDialCode, pTel, pAgentCodeIn);
 			return ((ISingleResult<Finance_GetLatestLoginInfoResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetLastFinAppTerms")]
+		public ISingleResult<FinApp_GetLastFinAppTermsResult> FinApp_GetLastFinAppTerms()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<FinApp_GetLastFinAppTermsResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -34750,194 +34750,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		}
 	}
 	
-	public partial class FinApp_GetLastFinAppTermsResult
-	{
-		
-		private long _RowID;
-		
-		private int _TermsVer;
-		
-		private System.DateTime _CrtTimestamp;
-		
-		private char _RecStatus;
-		
-		private string _TermsValue;
-		
-		private char _IsConfirm;
-		
-		private string _LangCode;
-		
-		private long _UpdBy;
-		
-		private string _UpdByName;
-		
-		private System.DateTime _UpdDT;
-		
-		public FinApp_GetLastFinAppTermsResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TermsVer", DbType="Int NOT NULL")]
-		public int TermsVer
-		{
-			get
-			{
-				return this._TermsVer;
-			}
-			set
-			{
-				if ((this._TermsVer != value))
-				{
-					this._TermsVer = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CrtTimestamp", DbType="DateTime2 NOT NULL")]
-		public System.DateTime CrtTimestamp
-		{
-			get
-			{
-				return this._CrtTimestamp;
-			}
-			set
-			{
-				if ((this._CrtTimestamp != value))
-				{
-					this._CrtTimestamp = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
-		public char RecStatus
-		{
-			get
-			{
-				return this._RecStatus;
-			}
-			set
-			{
-				if ((this._RecStatus != value))
-				{
-					this._RecStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TermsValue", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
-		public string TermsValue
-		{
-			get
-			{
-				return this._TermsValue;
-			}
-			set
-			{
-				if ((this._TermsValue != value))
-				{
-					this._TermsValue = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsConfirm", DbType="Char(1) NOT NULL")]
-		public char IsConfirm
-		{
-			get
-			{
-				return this._IsConfirm;
-			}
-			set
-			{
-				if ((this._IsConfirm != value))
-				{
-					this._IsConfirm = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LangCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string LangCode
-		{
-			get
-			{
-				return this._LangCode;
-			}
-			set
-			{
-				if ((this._LangCode != value))
-				{
-					this._LangCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt NOT NULL")]
-		public long UpdBy
-		{
-			get
-			{
-				return this._UpdBy;
-			}
-			set
-			{
-				if ((this._UpdBy != value))
-				{
-					this._UpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdByName", DbType="NVarChar(30)")]
-		public string UpdByName
-		{
-			get
-			{
-				return this._UpdByName;
-			}
-			set
-			{
-				if ((this._UpdByName != value))
-				{
-					this._UpdByName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2 NOT NULL")]
-		public System.DateTime UpdDT
-		{
-			get
-			{
-				return this._UpdDT;
-			}
-			set
-			{
-				if ((this._UpdDT != value))
-				{
-					this._UpdDT = value;
-				}
-			}
-		}
-	}
-	
 	public partial class Finance_GetLatestLoginInfoResult
 	{
 		
@@ -35031,6 +34843,212 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._NeedResignTC != value))
 				{
 					this._NeedResignTC = value;
+				}
+			}
+		}
+	}
+	
+	public partial class FinApp_GetLastFinAppTermsResult
+	{
+		
+		private long _RowID;
+		
+		private long _DtlRid;
+		
+		private int _TermsVer;
+		
+		private System.DateTime _CrtTimestamp;
+		
+		private char _RecStatus;
+		
+		private string _LangCode;
+		
+		private string _TermsValue;
+		
+		private char _IsConfirm;
+		
+		private long _UpdBy;
+		
+		private string _UpdByName;
+		
+		private System.DateTime _UpdDT;
+		
+		public FinApp_GetLastFinAppTermsResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DtlRid", DbType="BigInt NOT NULL")]
+		public long DtlRid
+		{
+			get
+			{
+				return this._DtlRid;
+			}
+			set
+			{
+				if ((this._DtlRid != value))
+				{
+					this._DtlRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TermsVer", DbType="Int NOT NULL")]
+		public int TermsVer
+		{
+			get
+			{
+				return this._TermsVer;
+			}
+			set
+			{
+				if ((this._TermsVer != value))
+				{
+					this._TermsVer = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CrtTimestamp", DbType="DateTime2 NOT NULL")]
+		public System.DateTime CrtTimestamp
+		{
+			get
+			{
+				return this._CrtTimestamp;
+			}
+			set
+			{
+				if ((this._CrtTimestamp != value))
+				{
+					this._CrtTimestamp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
+		public char RecStatus
+		{
+			get
+			{
+				return this._RecStatus;
+			}
+			set
+			{
+				if ((this._RecStatus != value))
+				{
+					this._RecStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LangCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string LangCode
+		{
+			get
+			{
+				return this._LangCode;
+			}
+			set
+			{
+				if ((this._LangCode != value))
+				{
+					this._LangCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TermsValue", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string TermsValue
+		{
+			get
+			{
+				return this._TermsValue;
+			}
+			set
+			{
+				if ((this._TermsValue != value))
+				{
+					this._TermsValue = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsConfirm", DbType="Char(1) NOT NULL")]
+		public char IsConfirm
+		{
+			get
+			{
+				return this._IsConfirm;
+			}
+			set
+			{
+				if ((this._IsConfirm != value))
+				{
+					this._IsConfirm = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt NOT NULL")]
+		public long UpdBy
+		{
+			get
+			{
+				return this._UpdBy;
+			}
+			set
+			{
+				if ((this._UpdBy != value))
+				{
+					this._UpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdByName", DbType="NVarChar(30)")]
+		public string UpdByName
+		{
+			get
+			{
+				return this._UpdByName;
+			}
+			set
+			{
+				if ((this._UpdByName != value))
+				{
+					this._UpdByName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2 NOT NULL")]
+		public System.DateTime UpdDT
+		{
+			get
+			{
+				return this._UpdDT;
+			}
+			set
+			{
+				if ((this._UpdDT != value))
+				{
+					this._UpdDT = value;
 				}
 			}
 		}

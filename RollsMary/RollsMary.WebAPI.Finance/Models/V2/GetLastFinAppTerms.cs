@@ -14,6 +14,9 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "rowID")]
         public long RowID { get; set; }
 
+        [JsonProperty(PropertyName = "dtlRid")]
+        public long DtlRid { get; set; }
+
         [JsonProperty(PropertyName = "termsVer")]
         public int TermsVer { get; set; }
 
@@ -23,14 +26,14 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "recStatus")]
         public char RecStatus { get; set; }
 
+        [JsonProperty(PropertyName = "langCode")]
+        public string LangCode { get; set; }
+
         [JsonProperty(PropertyName = "termsValue")]
         public string TermsValue { get; set; }
 
         [JsonProperty(PropertyName = "isConfirm")]
-        public char IsConfirm { get; set; }
-
-        [JsonProperty(PropertyName = "langCode")]
-        public string LangCode { get; set; }
+        public char IsConfirm { get; set; }        
 
         [JsonProperty(PropertyName = "updBy")]
         public long UpdBy { get; set; }

@@ -14,17 +14,20 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "rowID")]
         public long RowID { get; set; }
 
+        [JsonProperty(PropertyName = "dtlRowID")]
+        public long DtlRowID { get; set; }
+
         [JsonProperty(PropertyName = "termsVer")]
         public int TermsVer { get; set; }
 
         [JsonProperty(PropertyName = "recStatus")]
         public char RecStatus { get; set; }
 
-        [JsonProperty(PropertyName = "termsValue")]
-        public string TermsValue { get; set; }
-
         [JsonProperty(PropertyName = "isConfirm")]
         public char IsConfirm { get; set; }
+
+        [JsonProperty(PropertyName = "termsValue")]
+        public string TermsValue { get; set; }        
 
         [JsonProperty(PropertyName = "langCode")]
         public string LangCode { get; set; }
@@ -40,6 +43,7 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
 
     public class SetFinAppTermsModel {
         public long RowID { get; set; }
+        public long DtlRowID { get; set; }
         public int TermsVer { get; set; }
         public char RecStatus { get; set; }
         public string TermsValue { get; set; }
