@@ -43,5 +43,8 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
 
         [JsonProperty(PropertyName = "needSpecialOTP")]
         public string NeedSpecialOTP { get; set; }
+
+        [JsonProperty(PropertyName = "needResignTC")]
+        public string NeedResignTC { get; set; }
     }
 }

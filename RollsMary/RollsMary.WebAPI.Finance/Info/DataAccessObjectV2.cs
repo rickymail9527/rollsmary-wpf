@@ -1011,6 +1011,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     IsPrivatePwdSet = _getTelAgent.IsPrivatePwdSet ?? string.Empty,
                                     IsAcceptAgreement = _getTelAgent.IsAcceptAgreement ?? string.Empty,
                                     //NeedSpecialOTP = _item.NeedSpecialOTP ?? string.Empty
+                                    NeedResignTC = _getTelAgent.NeedResignTC ?? string.Empty,
                                 });
 
                                 //密碼正確才需要返回Lst
@@ -11841,7 +11842,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("GetLastFinAppTerms", _now, null, JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("GetLastFinAppTerms", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
