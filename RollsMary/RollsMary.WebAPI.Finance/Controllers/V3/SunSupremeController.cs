@@ -1984,5 +1984,31 @@ namespace RollsMary.WebAPI.Finance.Controllers.V3 {
         }
         #endregion
 
+        #region 23.2 最新條款
+        //23.2 最新條款
+        [ActionName("getLastFinAppTerms")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult GetLastFinAppTerms() {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetLastFinAppTerms();
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 23.4 新增條款Log
+        //23.4 新增條款Log
+        [ActionName("setFinAppTermsLog")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult SetFinAppTermsLog([FromBody] SetFinAppTermsLogRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.SetFinAppTermsLog(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
     }
 }

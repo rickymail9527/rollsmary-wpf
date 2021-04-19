@@ -102,5 +102,8 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
 
         [JsonProperty(PropertyName = "lastOTPProcessType")]
         public string LastOTPProcessType { get; set; }
+
+        [JsonProperty(PropertyName = "haveApplication")]
+        public string HaveApplication { get; set; }
     }
 }
