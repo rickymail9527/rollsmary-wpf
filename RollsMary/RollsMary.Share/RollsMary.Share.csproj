@@ -946,6 +946,7 @@
     <Compile Include="Helper\Converters\Amount10kConvertor.cs" />
     <Compile Include="Helper\Converters\StatusToColorConverter.cs" />
     <Compile Include="Helper\Converters\ValueSubtractParamConverter.cs" />
+    <Compile Include="Helper\Converters\TelMaskConverter.cs" />
     <Compile Include="Helper\Converters\ValueToVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\VisDataSummaryPeriodConverter.cs" />
     <Compile Include="Helper\Converters\MatchedInBlueElseRedConverter.cs" />

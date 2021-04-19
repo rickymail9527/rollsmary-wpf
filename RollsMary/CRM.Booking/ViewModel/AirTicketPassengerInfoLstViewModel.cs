@@ -254,7 +254,7 @@ namespace CRM.Booking.ViewModel {
             //LoadData(); This command is run inside UcPagerVM Property Changed.
         }
 
-        public async override void Run_ListViewExportAllCommand(object pListView) {
+        public async override void Real_Run_ListViewExportAllCommand(object pListView) {
             try {
                 this.IsBusy = true;
 

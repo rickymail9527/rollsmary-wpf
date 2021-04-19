@@ -138,7 +138,7 @@ namespace CRM.Inventory.ViewModel {
         #endregion
 
         #region ListViewExportAllCommand
-        public async override void Run_ListViewExportAllCommand(object pListView) {
+        public async override void Real_Run_ListViewExportAllCommand(object pListView) {
             this.IsBusy = true;
             var _rp = await Task.Factory.StartNew(() => this.LoadLstData(ItemRid, __ucPagerVM.PageNum, __ucPagerVM.PageSize));
             var list = this.LoadLstDataCallback(_rp);

@@ -35169,4 +35169,7 @@
   <data name="txtRelateOutstandingLog" xml:space="preserve">
     <value>關聯欠M確認記錄</value>
   </data>
+  <data name="action_SEARCH_SECRET_type" xml:space="preserve">
+    <value>檢視敏感資料</value>
+  </data>
 </root>

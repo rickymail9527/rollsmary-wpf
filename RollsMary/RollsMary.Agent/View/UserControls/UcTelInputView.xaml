@@ -16,6 +16,9 @@
     <Grid>
         <Grid.Resources>
             <converter:HideMismatchedStrConverter x:Key="HideMismatchedStrConverter" />
+            <converter:TelMaskConverter x:Key="TelMaskConverter" />
+            <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
         </Grid.Resources>
         <StackPanel>
             <ListView ItemsSource="{Binding InputDataList}">
@@ -66,10 +69,19 @@
                                     <StackPanel Orientation="Horizontal">
                                         <ComboBox
                                             DisplayMemberPath="wCNameAndDialCode"
+                                            IsEnabled="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}}"
                                             ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                             SelectedValue="{Binding wCountryCodeAndDialCode}"
                                             SelectedValuePath="wCountryCodeAndDialCode" />
-                                        <TextBox Style="{StaticResource TextBoxStyle_Text}" Text="{Binding wTel}" />
+                                        <TextBox
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxStyle_Text}"
+                                            Text="{Binding wTel, Converter={StaticResource TelMaskConverter}}"
+                                            Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                        <TextBox
+                                            Style="{StaticResource TextBoxStyle_Text}"
+                                            Text="{Binding wTel}"
+                                            Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>

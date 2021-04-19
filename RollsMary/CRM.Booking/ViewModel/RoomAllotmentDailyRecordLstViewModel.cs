@@ -176,7 +176,7 @@ namespace CRM.Booking.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public async override void Run_ListViewExportAllCommand(object pListView) {
+        public async override void Real_Run_ListViewExportAllCommand(object pListView) {
             this.IsBusy = true;
 
             var list = await this.LoadRoomAllotmentDailyRecordData(1, int.MaxValue);

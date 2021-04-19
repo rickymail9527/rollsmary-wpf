@@ -1159,6 +1159,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 檢視敏感資料.
+        /// </summary>
+        public static string action_SEARCH_SECRET_type {
+            get {
+                return ResourceManager.GetString("action_SEARCH_SECRET_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 顯示電話.
         /// </summary>
         public static string action_SEARCH_TEL_type {

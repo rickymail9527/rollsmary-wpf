@@ -643,13 +643,6 @@ namespace RollsMary.Enquiry.ViewModel {
             }
         }
 
-        //For SMS Record in RollsMarys and SUNCRM DB
-        private async void OnResendSMSIncludeDBSUNCRM(GetSMSDtlResult pData) {
-            if (pData != null) {
-
-            }
-        }
-
 
         private void OnSendSMS() {
             //CreatePopup(typeof(PopupSMSPreviewView), SMSTemplateType.SMS_MANUAL.ToString(), new ModelBase() { });
