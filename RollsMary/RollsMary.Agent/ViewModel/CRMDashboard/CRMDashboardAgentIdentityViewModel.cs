@@ -2416,7 +2416,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 __Authorized = null;
 
                 SearchStr = "查數易 - 授權人表電話號碼";
-                Check_ActionCodeProcess("SEARCH", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowTelNoColumn" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowTelNoColumn" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
                 SearchStr = "";
             }
 
@@ -2429,7 +2429,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
 
                 SearchStr = "查數易 - 電話號碼";
-                Check_ActionCodeProcess("SEARCH", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowTelNo" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowTelNo" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
                 SearchStr = "";
             }
 
@@ -2441,7 +2441,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 __Authorized = null;
 
                 SearchStr = "查數易 - 地址";
-                Check_ActionCodeProcess("SEARCH", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowAddress" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowAddress" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
                 SearchStr = "";
             }
         }

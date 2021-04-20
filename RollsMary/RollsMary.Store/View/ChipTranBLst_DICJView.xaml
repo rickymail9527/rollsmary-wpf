@@ -88,10 +88,10 @@
                             b:GridViewSort.PropertyName="wCashChip"
                             DisplayMemberBinding="{Binding wCashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                             Header="{x:Static lang:Lang.wCashChip_Tenk}" />
-                        <GridViewColumn
+                        <!--<GridViewColumn
                             b:GridViewSort.PropertyName="wGrpTotAmt_Cash"
                             DisplayMemberBinding="{Binding wGrpTotAmt_Cash, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                            Header="{x:Static lang:Lang.wCashChip_ToNew_Tenk}" />
+                            Header="{x:Static lang:Lang.wCashChip_ToNew_Tenk}" />-->
                         <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />
                         <GridViewColumn Header="{x:Static lang:Lang.global_txtIsInternal}">
                             <GridViewColumn.CellTemplate>

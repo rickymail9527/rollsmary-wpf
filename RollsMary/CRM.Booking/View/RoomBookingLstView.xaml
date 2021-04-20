@@ -18,9 +18,15 @@
 
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-            <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.txtRoomBookingLst}" />
-            <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" />
-            <uc:UcPagerView DockPanel.Dock="Bottom" HorizontalAlignment="Right" DataContext="{Binding UcPagerVM}" />
+            <TextBlock
+                DockPanel.Dock="Top"
+                Style="{StaticResource TextStyle_ModuleHeader}"
+                Text="{x:Static lang:Lang.txtRoomBookingLst}" />
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
+            <uc:UcPagerView
+                HorizontalAlignment="Right"
+                DataContext="{Binding UcPagerVM}"
+                DockPanel.Dock="Bottom" />
             <b:ListViewEx
                 b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
                 b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
@@ -35,8 +41,14 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <Button Command="{Binding Path=DataContext.EditBookingRoomCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                        <Button Command="{Binding Path=DataContext.SendSMSCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_SMS}" />
+                                        <Button
+                                            Command="{Binding Path=DataContext.EditBookingRoomCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}"
+                                            Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        <Button
+                                            Command="{Binding Path=DataContext.SendSMSCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}"
+                                            Style="{StaticResource ButtonStyle_ListView_SMS}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
@@ -74,7 +86,10 @@
                         <GridViewColumn Width="200" Header="{x:Static lang:Lang.txtQueryIsExtension}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding wHints}" TextWrapping="Wrap" MinWidth="200" />
+                                    <TextBlock
+                                        MinWidth="200"
+                                        Text="{Binding wHints}"
+                                        TextWrapping="Wrap" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -92,7 +107,10 @@
                         <GridViewColumn Width="300" Header="{x:Static lang:Lang.txtQueryRemark}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding wRemark}" TextWrapping="Wrap" MinWidth="300" />
+                                    <TextBlock
+                                        MinWidth="300"
+                                        Text="{Binding wRemark}"
+                                        TextWrapping="Wrap" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -161,7 +179,10 @@
                         <!--  建立日期  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDate}" />
                         <!--  經手人  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtQueryUpdByCName}" b:GridViewSort.PropertyName="wUpdByCName" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wUpdByCName"
+                            DisplayMemberBinding="{Binding wUpdByCName}"
+                            Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
                         <!--  經手日期  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                         <!--  狀態  -->

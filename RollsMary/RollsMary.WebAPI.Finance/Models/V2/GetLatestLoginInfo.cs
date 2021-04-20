@@ -21,6 +21,5 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
 
         [JsonProperty(PropertyName = "lastLoginDT")]
         public DateTime LoginDT { get; set; }
-
     }
 }

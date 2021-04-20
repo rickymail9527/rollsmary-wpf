@@ -45,7 +45,7 @@ namespace CRM.Inventory.ViewModel {
 
         #endregion private properties
 
-        public async override void Run_ListViewExportAllCommand(object pListView) {
+        public async override void Real_Run_ListViewExportAllCommand(object pListView) {
             this.IsBusy = true;
             var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
             var list = this.LoadDataCallback(_rp);

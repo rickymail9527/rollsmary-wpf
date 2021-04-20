@@ -41,6 +41,18 @@ namespace RollsMary.WebAPI.Finance {
                 defaults: new { action = RouteParameter.Optional }
             );
 
+            config.Routes.MapHttpRoute(
+                name: "SunSupremeApi",
+                routeTemplate: "api/SunSupreme/{namespace}/{action}",
+                defaults: new { controller = "SunSupreme", action = RouteParameter.Optional }
+            );
+
+            config.Routes.MapHttpRoute(
+                name: "SunSupremeInternalApi",
+                routeTemplate: "api/SunSupremeInternal/{namespace}/{action}",
+                defaults: new { controller = "SunSupremeInternal", action = RouteParameter.Optional }
+            );
+
             config.Filters.Add(new ExceptionHandlingAttribute());
         }
 

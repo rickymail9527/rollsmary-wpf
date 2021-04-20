@@ -236,6 +236,13 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
+        private bool _IsTelMask = true;
+        public bool IsTelMask {
+            get { return _IsTelMask; }
+            set { Set(() => IsTelMask, ref _IsTelMask, value); }
+        }
+
+
         private Visibility __isAppAuthEnable = Visibility.Collapsed;
         public Visibility IsAppAuthEnable {
             get {
@@ -997,6 +1004,16 @@ namespace RollsMary.Base.ViewModel.Popup {
                     __appVIP3BOAuthCommand = new RelayCommand<string>((param) => OnAppVIP3BOAuthCommand());
                 }
                 return __appVIP3BOAuthCommand;
+            }
+        }
+
+        private ICommand _ShowTelCommand;
+        public ICommand ShowTelCommand {
+            get {
+                if (_ShowTelCommand == null) {
+                    _ShowTelCommand = new RelayCommand<object>((param) => OnShowTel());
+                }
+                return _ShowTelCommand;
             }
         }
 
@@ -2908,8 +2925,14 @@ namespace RollsMary.Base.ViewModel.Popup {
                         StartedPINReset = false;
                     }
                 }
-            } else
-                base.px_ProcessAction(pFunctionCd, pActionType, pParam);
+            }
+
+            if (pActionType == "SEARCH_SECRET") {
+                IsTelMask = false;
+            }
+
+
+            base.px_ProcessAction(pFunctionCd, pActionType, pParam);
         }
 
         private bool Set_AgentIVRPassword() {
@@ -3719,7 +3742,13 @@ namespace RollsMary.Base.ViewModel.Popup {
                 PopupClose(false);
         }
 
+        private void OnShowTel() {
 
+            SearchStr = "IVR - 電話號碼";
+            Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase() { });
+            SearchStr = "";
+
+        }
 
         #endregion Function
     }

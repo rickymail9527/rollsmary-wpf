@@ -605,8 +605,7 @@ namespace RollsMary.Base.ViewModel {
 
         }
 
-        public virtual void Real_Run_ListViewExportAllCommand() {
-            object pListView = __Export_ListView;
+        public virtual void Real_Run_ListViewExportAllCommand(object pListView) {
         }
 
         public virtual void Real_Run_DataGridViewExportCommand() {
@@ -989,7 +988,7 @@ namespace RollsMary.Base.ViewModel {
                     Real_Run_ListViewExportCommand();
                     break;
                 case CommandLst.ExportExcel2Command:
-                    Real_Run_ListViewExportAllCommand();
+                    Real_Run_ListViewExportAllCommand(__Export_ListView);
                     break;
                 case CommandLst.ExportExcel3Command:
                     Real_Run_DataGridViewExportCommand();

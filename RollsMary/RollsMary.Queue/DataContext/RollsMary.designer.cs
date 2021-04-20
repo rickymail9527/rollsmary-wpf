@@ -1088,13 +1088,6 @@ namespace RollsMary.Queue.DataContext
 			return ((ISingleResult<GetLimoUser_QueueResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUsr_Queue")]
-		public ISingleResult<GetUsr_QueueResult> GetUsr_Queue([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pStatus)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pStatus);
-			return ((ISingleResult<GetUsr_QueueResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetUsr")]
 		public ISingleResult<SetUsrResult> SetUsr([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pReturnRID)
 		{
@@ -1122,6 +1115,13 @@ namespace RollsMary.Queue.DataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
 			pErrMsg = ((string)(result.GetParameterValue(3)));
 			return ((ISingleResult<SetUsrDisableMailResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUsr_Queue")]
+		public ISingleResult<GetUsr_QueueResult> GetUsr_Queue([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pStatus)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pStatus);
+			return ((ISingleResult<GetUsr_QueueResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -63175,6 +63175,84 @@ namespace RollsMary.Queue.DataContext
 		}
 	}
 	
+	public partial class SetUsrResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetUsrResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class UpdateLimoUsrResult
+	{
+		
+		private System.Nullable<int> _userId;
+		
+		public UpdateLimoUsrResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_userId", DbType="Int")]
+		public System.Nullable<int> userId
+		{
+			get
+			{
+				return this._userId;
+			}
+			set
+			{
+				if ((this._userId != value))
+				{
+					this._userId = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetUsrDisableMailResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetUsrDisableMailResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetUsr_QueueResult
 	{
 		
@@ -63265,6 +63343,8 @@ namespace RollsMary.Queue.DataContext
 		private string _wDeskTel;
 		
 		private char _wAutoCheck_SUNPPL;
+		
+		private System.Nullable<char> _wIsLDAP;
 		
 		public GetUsr_QueueResult()
 		{
@@ -63862,7 +63942,7 @@ namespace RollsMary.Queue.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelExt", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelExt", DbType="VarChar(10)")]
 		public string wTelExt
 		{
 			get
@@ -63973,81 +64053,19 @@ namespace RollsMary.Queue.DataContext
 				}
 			}
 		}
-	}
-	
-	public partial class SetUsrResult
-	{
 		
-		private System.Nullable<long> _RowID;
-		
-		public SetUsrResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsLDAP", DbType="Char(1)")]
+		public System.Nullable<char> wIsLDAP
 		{
 			get
 			{
-				return this._RowID;
+				return this._wIsLDAP;
 			}
 			set
 			{
-				if ((this._RowID != value))
+				if ((this._wIsLDAP != value))
 				{
-					this._RowID = value;
-				}
-			}
-		}
-	}
-	
-	public partial class UpdateLimoUsrResult
-	{
-		
-		private System.Nullable<int> _userId;
-		
-		public UpdateLimoUsrResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_userId", DbType="Int")]
-		public System.Nullable<int> userId
-		{
-			get
-			{
-				return this._userId;
-			}
-			set
-			{
-				if ((this._userId != value))
-				{
-					this._userId = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SetUsrDisableMailResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		public SetUsrDisableMailResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
+					this._wIsLDAP = value;
 				}
 			}
 		}
