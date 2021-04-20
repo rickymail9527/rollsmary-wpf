@@ -35,7 +35,7 @@ namespace RollsMary.Queue {
                     if (pMsg == "") {
                         if (LdapUserLst != null) {
                             foreach (GetUsr_QueueResult Usr in CheckUseLst) {
-                                LdapUserModel ldapUser = LdapUserLst.Where(s => s.wSamAccountName == Usr.wADAccount).FirstOrDefault();
+                                LdapUserModel ldapUser = LdapUserLst.Where(s => (s.wSamAccountName).ToLower() == (Usr.wADAccount).ToLower()).FirstOrDefault();
                                 if (ldapUser != null) {
                                     result = ldapUser.wUserAccountControl & _term;
                                     if (result == 2) {
@@ -82,7 +82,7 @@ namespace RollsMary.Queue {
                     if (pMsg == "") {
                         if (LdapUserLst != null) {
                             foreach (GetLimoUser_QueueResult Usr in CheckUseLst) {
-                                LdapUserModel ldapUser = LdapUserLst.Where(s => s.wSamAccountName == Usr.adAccount).FirstOrDefault();
+                                LdapUserModel ldapUser = LdapUserLst.Where(s => (s.wSamAccountName).ToLower() == (Usr.adAccount).ToLower()).FirstOrDefault();
                                 if (ldapUser != null) {
                                     result = ldapUser.wUserAccountControl & _term;
                                     if (result == 2) {
