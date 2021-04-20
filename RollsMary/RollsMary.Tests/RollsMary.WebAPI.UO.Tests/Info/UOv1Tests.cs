@@ -2461,7 +2461,7 @@ namespace RollsMary.WebAPI.UO.Info.Tests {
             }
         }
 
-        [Test()]
+        [Test(), Timeout(80000)]
         public void GetSubAgentPenaltyLstTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetSubAgentPenaltyLst")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetSubAgentPenaltyLst").ToList();

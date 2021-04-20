@@ -2059,48 +2059,48 @@ namespace RollsMary.Data.Infos.Store.Tests {
             }
         }
 
-        //[Test()]
-        //public void GetTelebetPropsChipTranListByRowIDTest() {
-        //    if (__testCaseList.Any(x => x.wFunctionName == "GetTelebetPropsChipTranListByRowID")) {
-        //        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTelebetPropsChipTranListByRowID").ToList();
-        //        DateTime dtStart = DateTime.Now;
-        //        int iTestCaseSeqNo = 1;
-        //        string TestResult = "";
-        //        string rtnMsg = "";
-        //        foreach (TestCaseModel _t in _tcl) {
-        //            string _rtnMsg = "";
-        //            Stopwatch _sw = Stopwatch.StartNew();
-        //            List<DataContext.SUNERP.StoreContext.GetTelebetPropsChipTranListByRowIDResult> _rtnList = null;
-        //            try {
-        //                if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-        //                    _rtnList = __info.GetTelebetPropsChipTranListByRowID(JsonConvert.DeserializeObject<GetTelebetPropsChipTranListByRowIDRt>(_t.wInputJson), ref _rtnMsg);
+        [Test()]
+        public void GetTelebetPropsChipTranListByRowIDTest() {    // no need to test
+            //if (__testCaseList.Any(x => x.wFunctionName == "GetTelebetPropsChipTranListByRowID")) {
+            //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTelebetPropsChipTranListByRowID").ToList();
+            //    DateTime dtStart = DateTime.Now;
+            //    int iTestCaseSeqNo = 1;
+            //    string TestResult = "";
+            //    string rtnMsg = "";
+            //    foreach (TestCaseModel _t in _tcl) {
+            //        string _rtnMsg = "";
+            //        Stopwatch _sw = Stopwatch.StartNew();
+            //        List<DataContext.SUNERP.StoreContext.GetTelebetPropsChipTranListByRowIDResult> _rtnList = null;
+            //        try {
+            //            if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+            //                _rtnList = __info.GetTelebetPropsChipTranListByRowID(JsonConvert.DeserializeObject<GetTelebetPropsChipTranListByRowIDRt>(_t.wInputJson), ref _rtnMsg);
 
-        //                TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(DataContext.SUNERP.TelebetContext.GetTelebetPropsChipTranListByRowIDResult), __testresultlist);
-        //                //__testresultlist.Add(_testResultDtlModel);
-        //                if (_testResultDtlModel.wTestResult == "Fail") {
-        //                    TestResult = "Fail";
-        //                    rtnMsg = _testResultDtlModel.wTestResultMessage;
-        //                }
-        //            } catch (Exception _ex) {
-        //                TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
-        //                //__testresultlist.Add(_testResultDtlModel);
-        //                TestResult = "Fail";
-        //                rtnMsg = _testResultDtlModel.wTestResultMessage;
-        //            }
-        //            iTestCaseSeqNo++;
-        //        }
-        //        if (TestResult == "Fail") {
-        //            Assert.Fail(rtnMsg);
-        //        } else {
-        //            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-        //        }
-        //    } else {
-        //        Stopwatch _sw = Stopwatch.StartNew();
-        //        string msg = "No insert record into qa.mUnitTest table for testing.";
-        //        __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
-        //        Assert.Fail(msg);
-        //    }
-        //}
+            //            TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(DataContext.SUNERP.TelebetContext.GetTelebetPropsChipTranListByRowIDResult), __testresultlist);
+            //            //__testresultlist.Add(_testResultDtlModel);
+            //            if (_testResultDtlModel.wTestResult == "Fail") {
+            //                TestResult = "Fail";
+            //                rtnMsg = _testResultDtlModel.wTestResultMessage;
+            //            }
+            //        } catch (Exception _ex) {
+            //            TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+            //            //__testresultlist.Add(_testResultDtlModel);
+            //            TestResult = "Fail";
+            //            rtnMsg = _testResultDtlModel.wTestResultMessage;
+            //        }
+            //        iTestCaseSeqNo++;
+            //    }
+            //    if (TestResult == "Fail") {
+            //        Assert.Fail(rtnMsg);
+            //    } else {
+            //        Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+            //    }
+            //} else {
+            //    Stopwatch _sw = Stopwatch.StartNew();
+            //    string msg = "No insert record into qa.mUnitTest table for testing.";
+            //    __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+            //    Assert.Fail(msg);
+            //}
+        }
 
         [Test()]
         public void GetProgramCentreAgentTest() {
@@ -2206,7 +2206,7 @@ namespace RollsMary.Data.Infos.Store.Tests {
                         }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(DataContext.SUNERP.StoreContext.GetRollingApplication_ByAgentCodeInResult), __testresultlist);
-                     
+
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;

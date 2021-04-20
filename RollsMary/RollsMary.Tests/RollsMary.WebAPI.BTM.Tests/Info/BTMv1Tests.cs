@@ -54,26 +54,30 @@ namespace RollsMary.WebAPI.BTM.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object _rtnListfin = null;
-                    JsonResult<CheckExpenseRp> _rtnList = null;
+                    //object _rtnListfin = null;
+                    List<CheckExpenseRp> _rtnList = null;
+                    JsonResult<CheckExpenseRp> _rtnLst = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.CheckExpense(JsonConvert.DeserializeObject<CheckExpenseRt>(_t.wInputJson));
+                            _rtnLst = __info.CheckExpense(JsonConvert.DeserializeObject<CheckExpenseRt>(_t.wInputJson));
 
-                        if (_rtnList != null) {
-                            _t.wRtnErrCode = System.Convert.ToInt32(_rtnList.Content.wCode);
-                            if (_rtnList.Content.wCode != 1 && _rtnList.Content.wCode != 1000) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
-                                _rtnMsg = _rtnList.Content.wMessage;
+                        if (_rtnLst != null) {
+                            _t.wRtnErrCode = System.Convert.ToInt32(_rtnLst.Content.wCode);
+                            if (_rtnLst.Content.wCode != 1 && _rtnLst.Content.wCode != 1000) {
+                                _t.wRtnMsg = _rtnLst.Content.wMessage;
+                                _rtnMsg = _rtnLst.Content.wMessage;
                                 _rtnList = null;
                             } else {
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
+                                _rtnList = new List<CheckExpenseRp>();
+                                _rtnList.Add(_rtnLst.Content);
                             }
                         }
 
-                        try { _rtnListfin = _rtnList.Content.wDetail.ToList(); } catch { _rtnListfin = _rtnList; };
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(CheckExpenseRp), __testresultlist);
+                       // try { _rtnListfin = _rtnList.Content.wDetail.ToList(); } catch { _rtnListfin = _rtnList; };
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(CheckExpenseRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
