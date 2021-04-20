@@ -29,6 +29,14 @@ namespace RollsMary.Agent.ViewModel.UserControls {
 
         public List<Share.Models.CountryCodeModel> CountryData { get { return SysInfo.CountryCode; } }
 
+        private bool _isShowTel = false;
+        public bool IsShowTel {
+            get { return _isShowTel; }
+            set {
+                Set(() => IsShowTel, ref _isShowTel, value);
+            }
+        }
+
         #endregion Binding
 
         #region Command

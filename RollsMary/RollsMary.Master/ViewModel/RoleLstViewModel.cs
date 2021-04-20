@@ -136,7 +136,7 @@ namespace RollsMary.Master.ViewModel {
         //    base.Base_ListViewExport<GetRoleListResult>(pListView);
         //}
 
-        public async override void Run_ListViewExportAllCommand(object pListView) {
+        public async override void Real_Run_ListViewExportAllCommand(object pListView) {
             IsBusy = true;
             try {
                 GetRoleRt _rt = new GetRoleRt() { bPageNum = 1, bPageSize = int.MaxValue, pTitle = _spvm.wText1, pUserLineGrp = LoginInfo.wLineGrp };

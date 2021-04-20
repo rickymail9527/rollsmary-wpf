@@ -2150,6 +2150,14 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private bool _isShowTel = false;
+        public bool IsShowTel {
+            get { return _isShowTel; }
+            set {
+                Set(() => IsShowTel, ref _isShowTel, value);
+            }
+        }
+
         private Visibility _visIsSpecialCreateQualified = Visibility.Collapsed;
         public Visibility VisIsSpecialCreateQualified {
             get { return _visIsSpecialCreateQualified; }
@@ -2487,6 +2495,18 @@ namespace RollsMary.Agent.ViewModel {
                 }
 
                 return __addTelCommand;
+            }
+        }
+
+        public ICommand __showTelCommand;
+
+        public ICommand ShowTelCommand {
+            get {
+                if (__showTelCommand == null) {
+                    __showTelCommand = new RelayCommand(() => this.OnShowTelCommand(), () => true);
+                }
+
+                return __showTelCommand;
             }
         }
 
@@ -3245,6 +3265,12 @@ namespace RollsMary.Agent.ViewModel {
         private void OnAddTelCommand() {
             //UcTelInputVM.AddData(new GetUsrSMSTel_ByAgentCodeInResult() { wDialCode = "86", wCountryCode = "CHN", wType = AgentDtlResult.wType, wAgentCodeIn = AgentDtlResult.wAgentCodeIn,SMSGrp = "TEL_GRP_TEL", wSunBinding = 'N', wIsIVR = 'N' });    //wSMSGrp = "TEL_GRP_TEL", wSunBinding = 'N', wIsIVR = 'N'
             UcTelInputVM.AddData(new UcTelInputModel() { wDialCode = "86", wCountryCode = "CHN", wSMSGrpDisplay = "TEL_GRP_TEL" });
+        }
+        private void OnShowTelCommand() {
+            __PageAgentCodeIn = AgentDtlResult.wAgentCodeIn;
+            SearchStr = "編輯戶口 - 電話號碼";
+            Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase() { });
+            SearchStr = "";
         }
 
         private void OnAddSMSTelCommand() {
@@ -7058,6 +7084,10 @@ namespace RollsMary.Agent.ViewModel {
                 }
 
                 CreatePopup(typeof(View.Popup.PopupAgentDtlLogChangeView), ViewModelCode.AGENTLOGCHANGEDTL, new ModelBase() { bData = _agentChangedField.OrderBy(q => q.OrderNum).ToList() }, true);
+            } else if (pActionType == "SEARCH_SECRET") {
+                IsShowTel = true;
+                UcTelVM.IsShowTel = true;
+                UcTelInputVM.IsShowTel = true;
             }
             //else if (pParam is EditAgentMessage) {
             //    Messenger.Default.Send<FunctionMessage>(new FunctionMessage() {

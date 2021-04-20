@@ -307,6 +307,7 @@ namespace RollsMary.Agent.ViewModel {
             TopBarClickCommand = new RelayCommand(OnTopBarClickCommand);
             Call_GroupMarkerInfoCommand = new RelayCommand(Call_GroupMarkerInfo);
             SwitchPageCommand = new RelayCommand(OnSwitchPageCommand);
+            ShowMDBossTelNoCommand = new RelayCommand(OnShowMDBossTelNoCommand);
             ShowTelNoCommand = new RelayCommand(OnShowTelNoCommand);
             ShowTelNoColumnCommand = new RelayCommand(OnShowTelNoColumnCommand);
             ShowAddressCommand = new RelayCommand(OnShowAddressCommand);
@@ -373,7 +374,7 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand Call_GroupMarkerInfoCommand { get; private set; }
 
         public RelayCommand SwitchPageCommand { get; private set; }
-
+        public RelayCommand ShowMDBossTelNoCommand { get; private set; }
         public RelayCommand ShowTelNoCommand { get; private set; }
         public RelayCommand ShowTelNoColumnCommand { get; private set; }
 
@@ -1544,6 +1545,13 @@ namespace RollsMary.Agent.ViewModel {
                 Set(() => FilterRemark, ref __FilterRemark, value);
                 RaisePropertyChanged("AgentRemarkHisForAgentSummayDataList");
             }
+        }
+
+        private bool __VisMDBossTelNo = false;
+
+        public bool VisMDBossTelNo {
+            get { return __VisMDBossTelNo; }
+            set { Set(() => VisMDBossTelNo, ref __VisMDBossTelNo, value); }
         }
 
         private bool __VisTelNo = false;
@@ -4990,6 +4998,19 @@ namespace RollsMary.Agent.ViewModel {
             ShowCRMTopBar = !ShowCRMTopBar;
         }
 
+        private void OnShowMDBossTelNoCommand() {
+
+            if (!VisMDBossTelNo) {
+                AuthorizedModel _Authorized = __Authorized;
+                __Authorized = null;
+
+                SearchStr = "查數易 - 幕老電話號碼";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowMDBossTelNo" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
+                SearchStr = "";
+            }
+
+        }
+
         private void OnShowTelNoCommand() {
 
             if (!VisTelNo) {
@@ -4997,7 +5018,7 @@ namespace RollsMary.Agent.ViewModel {
                 __Authorized = null;
 
                 SearchStr = "查數易 - 電話號碼";
-                Check_ActionCodeProcess("SEARCH", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowTelNo" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowTelNo" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
                 SearchStr = "";
             }
 
@@ -5010,7 +5031,7 @@ namespace RollsMary.Agent.ViewModel {
                 __Authorized = null;
 
                 SearchStr = "查數易 - 授權人表電話號碼";
-                Check_ActionCodeProcess("SEARCH", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowTelNoColumn" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowTelNoColumn" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
                 SearchStr = "";
             }
 
@@ -5024,7 +5045,7 @@ namespace RollsMary.Agent.ViewModel {
                 __Authorized = null;
 
                 SearchStr = "查數易 - 地址";
-                Check_ActionCodeProcess("SEARCH", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowAddress" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowAddress" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
                 SearchStr = "";
             }
         }
@@ -5186,10 +5207,11 @@ namespace RollsMary.Agent.ViewModel {
                         }
                     }
 
-                    if (pActionType == "SEARCH") {
+                    if (pActionType == "SEARCH_SECRET") {
                         if (pParam.bType == "ShowTelNo") VisTelNo = true;
                         else if (pParam.bType == "ShowAddress") VisAddress = true;
                         else if (pParam.bType == "ShowTelNoColumn") VisTelNoColumn = true;
+                        else if (pParam.bType == "ShowMDBossTelNo") VisMDBossTelNo = true;
                     }
 
 

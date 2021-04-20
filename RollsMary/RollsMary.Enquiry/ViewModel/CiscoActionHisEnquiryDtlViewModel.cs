@@ -1,12 +1,15 @@
-﻿using RollsMary.Enquiry.EnquiryService;
+﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Enquiry.EnquiryService;
 using RollsMary.Enquiry.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows.Input;
 
 namespace RollsMary.Enquiry.ViewModel {
     public class CiscoActionHisEnquiryDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -117,6 +120,12 @@ namespace RollsMary.Enquiry.ViewModel {
             set { Set(() => Guid, ref _Guid, value); }
         }
 
+        private bool _IsTelMask = true;
+        public bool IsTelMask {
+            get { return _IsTelMask; }
+            set { Set(() => IsTelMask, ref _IsTelMask, value); }
+        }
+
         public int RecordCount_Tel {
             get { return CiscoActionHistoryDtlResult_Tel != null ? CiscoActionHistoryDtlResult_Tel.Count() : 0; }
         }
@@ -164,6 +173,8 @@ namespace RollsMary.Enquiry.ViewModel {
                 }
                 IsBusy = true;
                 Guid = ((GetCiscoActionHistory_EnquiryResult)ParamIn.bData).wRequest_Guid;
+                __PageAgentCodeIn = ((GetCiscoActionHistory_EnquiryResult)ParamIn.bData).wAgentCodeIn;
+
                 GetCiscoActionHistoryDtl_EnquiryRp _rp =
                          await _repository.GetCiscoActionHistoryDtl_EnquiryAsync(new GetCiscoActionHistoryDtl_EnquiryRt() {
                              pGuid = Guid
@@ -208,7 +219,29 @@ namespace RollsMary.Enquiry.ViewModel {
             }
         }
 
+        private ICommand _ShowTelCommand;
+        public ICommand ShowTelCommand {
+            get {
+                if (_ShowTelCommand == null) {
+                    _ShowTelCommand = new RelayCommand<object>((param) => OnShowTel());
+                }
+                return _ShowTelCommand;
+            }
+        }
 
+        private void OnShowTel() {
+
+            SearchStr = "電話記錄查詢 - 電話號碼 - GUID : " + Guid;
+            Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase() { });
+            SearchStr = "";
+            
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "SEARCH_SECRET") {
+                IsTelMask = false;
+            } 
+        }
 
     }
 }

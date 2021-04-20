@@ -13,6 +13,9 @@
         <Grid.Resources>
             <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <converter:MultiBooleanConverter x:Key="MultiBooleanConverter" />
+            <converter:TelMaskConverter x:Key="TelMaskConverter" />
+            <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
         </Grid.Resources>
         <StackPanel>
             <TabControl>
@@ -36,14 +39,23 @@
                                             <StackPanel Orientation="Horizontal">
                                                 <ComboBox
                                                     DisplayMemberPath="wCNameAndDialCode"
+                                                    IsEnabled="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}}"
                                                     ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                     SelectedValue="{Binding wCountryCodeAndDialCode}"
                                                     SelectedValuePath="wCountryCodeAndDialCode" />
                                                 <TextBox
                                                     Width="auto"
                                                     MinWidth="250"
+                                                    IsEnabled="False"
                                                     Style="{StaticResource TextBoxStyle_Text}"
-                                                    Text="{Binding wTel}" />
+                                                    Text="{Binding wTel, Converter={StaticResource TelMaskConverter}}"
+                                                    Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                                <TextBox
+                                                    Width="auto"
+                                                    MinWidth="250"
+                                                    Style="{StaticResource TextBoxStyle_Text}"
+                                                    Text="{Binding wTel}"
+                                                    Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}" />
                                             </StackPanel>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
@@ -164,9 +176,7 @@
                     </ListView>
                 </TabItem>
                 <TabItem Header="{x:Static lang:Lang.global_btnSMS}" Visibility="{Binding IsAgent, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <b:ListViewEx 
-                        ItemsSource="{Binding SMSData}"
-                        IsEnabled="{Binding IsEnabledCRMSMS}">
+                    <b:ListViewEx IsEnabled="{Binding IsEnabledCRMSMS}" ItemsSource="{Binding SMSData}">
                         <b:ListViewEx.View>
                             <GridView>
                                 <GridViewColumn
@@ -202,9 +212,7 @@
                     </b:ListViewEx>
                 </TabItem>
                 <TabItem Header="{x:Static lang:Lang.txtApp}" Visibility="{Binding IsAgent, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <b:ListViewEx 
-                        ItemsSource="{Binding AppData}"
-                        IsEnabled="{Binding IsEnabledCRMSMS}">
+                    <b:ListViewEx IsEnabled="{Binding IsEnabledCRMSMS}" ItemsSource="{Binding AppData}">
                         <b:ListViewEx.View>
                             <GridView>
                                 <GridViewColumn

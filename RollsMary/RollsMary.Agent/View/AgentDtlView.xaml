@@ -18,6 +18,8 @@
             <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
             <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
+            <converter:TelMaskConverter x:Key="TelMaskConverter" />
             <!--  授權人 List  -->
             <Style x:Key="ListboxItemStyle" TargetType="ListBoxItem">
                 <Setter Property="Margin" Value="0,3,3,3" />
@@ -905,10 +907,34 @@
                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTel}" />
                                 <TextBox
+                                    Width="500"
+                                    IsReadOnly="True"
+                                    MaxLength="150"
+                                    Style="{StaticResource TextBoxStyle}"
+                                    Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction CommandName="SimilarAgentExistsCommand" />
+                                        </i:EventTrigger>
+                                        <!--<i:EventTrigger EventName="KeyDown">
+                                        <i:InvokeCommandAction CommandName="Tel_KeyDownCommand" />
+                                    </i:EventTrigger>-->
+                                    </i:Interaction.Triggers>
+                                    <TextBox.Text>
+                                        <Binding
+                                            Converter="{StaticResource TelMaskConverter}"
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentDtlResult.wTel"
+                                            ValidatesOnExceptions="True" />
+                                    </TextBox.Text>
+                                </TextBox>
+                                <TextBox
                                     x:Name="tbTel"
                                     Width="500"
                                     MaxLength="150"
-                                    Style="{StaticResource TextBoxStyle}">
+                                    Style="{StaticResource TextBoxStyle}"
+                                    Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <i:Interaction.Triggers>
                                         <i:EventTrigger EventName="LostFocus">
                                             <i:InvokeCommandAction CommandName="SimilarAgentExistsCommand" />
@@ -925,6 +951,13 @@
                                             ValidatesOnExceptions="True" />
                                     </TextBox.Text>
                                 </TextBox>
+                                <Button
+                                    MinWidth="24"
+                                    Margin="5,0"
+                                    HorizontalAlignment="Right"
+                                    Command="{Binding ShowTelCommand}"
+                                    Content="{x:Static lang:Lang.btnDisplayTel}"
+                                    Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                             </StackPanel>
                             <StackPanel
                                 Margin="0,0,0,5"
@@ -932,11 +965,28 @@
                                 Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonToValueConverter CompareType=Contains, TrueValue={x:Static Visibility.Visible}, FalseValue={x:Static Visibility.Collapsed}, NullEmptyValue={x:Static Visibility.Visible}}, ConverterParameter='AGENT'}">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTelOther}" />
                                 <TextBox
+                                    Width="500"
+                                    IsReadOnly="True"
+                                    MaxLength="200"
+                                    Style="{StaticResource TextBoxStyle}"
+                                    TextWrapping="Wrap"
+                                    Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                    <TextBox.Text>
+                                        <Binding
+                                            Converter="{StaticResource TelMaskConverter}"
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentDtlResult.wTelOther"
+                                            ValidatesOnExceptions="True" />
+                                    </TextBox.Text>
+                                </TextBox>
+                                <TextBox
                                     x:Name="tbTelOther"
                                     Width="500"
                                     MaxLength="200"
                                     Style="{StaticResource TextBoxStyle}"
-                                    TextWrapping="Wrap">
+                                    TextWrapping="Wrap"
+                                    Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <TextBox.Text>
                                         <Binding
                                             Mode="TwoWay"
@@ -954,7 +1004,8 @@
                                         Margin="5,0"
                                         HorizontalAlignment="Right"
                                         Command="{Binding AddTelCommand}"
-                                        ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                        ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}"
+                                        Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}">
                                         <Image
                                             Width="20"
                                             Height="20"
@@ -980,7 +1031,8 @@
                                             Margin="5,0"
                                             HorizontalAlignment="Right"
                                             Command="{Binding AddSMSTel}"
-                                            ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                            ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}"
+                                            Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Image
                                                 Width="20"
                                                 Height="20"

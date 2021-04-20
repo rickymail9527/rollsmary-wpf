@@ -936,7 +936,7 @@
 
                                                 <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" />
                                             </StackPanel>
-                                            
+
                                             <!--  UcCustomerID  -->
                                             <StackPanel
                                                 Grid.Row="{Binding SeqUcCustomerID}"

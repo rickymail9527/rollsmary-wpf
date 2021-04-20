@@ -51,6 +51,14 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private bool __IsAgent = true;
         public bool IsAgent { get { return __IsAgent; } set { Set(() => IsAgent, ref __IsAgent, value); } }
 
+        private bool _isShowTel = false;
+        public bool IsShowTel {
+            get { return _isShowTel; }
+            set {
+                Set(() => IsShowTel, ref _isShowTel, value);
+            }
+        }
+
         #endregion
 
         #region Command
