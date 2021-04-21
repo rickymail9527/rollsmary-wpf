@@ -43,6 +43,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
         private GetCapitalTranDtl_ByCompRp _PopMthInterestByCompRp = new GetCapitalTranDtl_ByCompRp();
         private GetExpTran_DtlRp __PopExpTranRp = new GetExpTran_DtlRp();
         private GetSunPosExpTranDtlRp __PopSunPosExpTranDtlRp = new GetSunPosExpTranDtlRp();
+        private string _paramCurrCode = string.Empty;
 
         public PopupAgentSummaryListViewModel() {
 
@@ -76,6 +77,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     wMonth = ((PopupAgentSummaryListModel)ParamIn).pMonth;
                     wLocation = ((PopupAgentSummaryListModel)ParamIn).pLocation;
                     RecordCount = DataSet.Count;
+
+                    _paramCurrCode = wCurrCode;
                 } else if ((ParamIn.GetType()).Name == "PopupAgentSummaryListModel") {
                     PopupAgentSummaryListModel _result = Share.Utils.CastWithPropertyNames<PopupAgentSummaryListModel>(ParamIn);
                     DisplayView = _result.pView;
@@ -93,10 +96,12 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     wMonth = _result.pMonth;
                     wLocation = _result.pLocation;
                     RecordCount = DataSet.Count;
+
+                    _paramCurrCode = wCurrCode;
                 }
 
                 if (DataSet.Count() > 0) {
-                    selectedDataSet = DataSet.FirstOrDefault();
+                    selectedDataSet = DataSet.FirstOrDefault();                    
                 }
             }
             Set_CommandEnable(CommandLst.ExportCommand, false);//應為PUPUPLIST這funcitonCd已經有地方用到，而這個界面不需要匯出
@@ -281,6 +286,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     DisplayView_Detail.Columns.Add(_Col_wCashRollC);
                     DisplayView_Detail.Columns.Add(_Col_wIOURoll);
                     DisplayView_Detail.Columns.Add(_Col_wCIOURoll);
+                    DisplayView_Detail.Columns.Add(_Col_wCashRollMI);
                     DisplayView_Detail.Columns.Add(_Col_wTotRollAmt);
                     if (wCompNo != 0) {
                         DisplayView_Detail.Columns.Add(_Col_wCageDailyBal);
@@ -300,6 +306,9 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     DisplayView_Detail.Columns.Add(_Col_wChipCode);
                     DisplayView_Detail.Columns.Add(_Col_wCurrCode);
                     DisplayView_Detail.Columns.Add(_Col_wCashRollC);
+                    DisplayView_Detail.Columns.Add(_Col_wCashRollS);
+                    DisplayView_Detail.Columns.Add(_Col_wIOURoll);
+                    DisplayView_Detail.Columns.Add(_Col_wCIOURoll);
                     DisplayView_Detail.Columns.Add(_Col_wCashRollMI);
                     DisplayView_Detail.Columns.Add(_Col_wTotRollAmt);
                     DisplayView_Detail.Columns.Add(_Col_wUpdByCName);
@@ -352,7 +361,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         case "PopGetExpTranByAgentCage_Ext":
                             if ((selectedDataSet is GetExpTranSummaryByAgentCageResult)) {
                                 wCompNo = (int)((GetExpTranSummaryByAgentCageResult)selectedDataSet).wCompNo;
-                                wCurrCode = ((GetExpTranSummaryByAgentCageResult)selectedDataSet).wCurCode;
+                                wCurrCode = _paramCurrCode != "" ? wCurrCode : ((GetExpTranSummaryByAgentCageResult)selectedDataSet).wCurCode;
                                 InitDetailCol();
                                 __UcPagerVM.PageNum = 1;
                                 //LoadDetail();
@@ -369,7 +378,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         case "PopGetSunPosExpTranSummaryByAgentCage_Ext":
                             if ((selectedDataSet is GetSunPosExpTranSummaryByAgentCageResult)) {
                                 wCompNo = (int)((GetSunPosExpTranSummaryByAgentCageResult)selectedDataSet).wCompNo;
-                                wCurrCode = ((GetSunPosExpTranSummaryByAgentCageResult)selectedDataSet).wCurCode;
+                                wCurrCode = _paramCurrCode != "" ? wCurrCode : ((GetSunPosExpTranSummaryByAgentCageResult)selectedDataSet).wCurCode;
                                 InitDetailCol();
                                 __UcPagerVM.PageNum = 1;
                             } else if (selectedDataSet.GetType().Name == "GetSunPosExpTranSummaryByAgentCageResult") {
@@ -383,7 +392,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         case "PopCS_CA_ChipTranB":
                             if ((selectedDataSet is GetAgentSummary_BAmountByCurrCodeResult)) {
                                 wCompNo = (int)((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wCompNo;
-                                wCurrCode = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wCurrCode;
+                                wCurrCode = _paramCurrCode != "" ? wCurrCode : ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wCurrCode;
                                 wCageCodeIn = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wCageCodeIn;
 
                                 wChip_S_Cash = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wBChip_S_Cash ?? 0;
@@ -417,7 +426,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         case "PopCS_CA_HoldChipAmt":
                             if ((selectedDataSet is GetAgentSummary_BAmountByCurrCodeResult)) {
                                 wCompNo = (int)((GetAgentSummary_HoldChipAmtByCurrCodeResult)selectedDataSet).wCompNo;
-                                wCurrCode = ((GetAgentSummary_HoldChipAmtByCurrCodeResult)selectedDataSet).wCurrCode;
+                                wCurrCode = _paramCurrCode != "" ? wCurrCode : ((GetAgentSummary_HoldChipAmtByCurrCodeResult)selectedDataSet).wCurrCode;
                                 wCageCodeIn = ((GetAgentSummary_HoldChipAmtByCurrCodeResult)selectedDataSet).wCageCodeIn;
 
                                 InitDetailCol();
@@ -447,7 +456,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         case "PopCS_CA_Rolling":
                             wCompNo = (int)((GetAgentSummary_RollingAmtByCompResult)selectedDataSet).wCompNo;
 
-                            wCurrCode = ((GetAgentSummary_RollingAmtByCompResult)selectedDataSet).wCurrCode;
+                            wCurrCode = _paramCurrCode != "" ? wCurrCode : ((GetAgentSummary_RollingAmtByCompResult)selectedDataSet).wCurrCode;
                             wChipCode = ((GetAgentSummary_RollingAmtByCompResult)selectedDataSet).wChipCode;
                             wCageCodeIn = ((GetAgentSummary_RollingAmtByCompResult)selectedDataSet).wCageCodeIn;
                             InitDetailCol();
@@ -457,7 +466,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
                         case "PopCS_CA_Rolling_Instant":
                             wCompNo = (int)((GetAgentSummary_RollingAmtByComp_InstantResult)selectedDataSet).wCompNo;
-                            wCurrCode = ((GetAgentSummary_RollingAmtByComp_InstantResult)selectedDataSet).wCurrCode;
+                            wCurrCode = _paramCurrCode != "" ? wCurrCode : ((GetAgentSummary_RollingAmtByComp_InstantResult)selectedDataSet).wCurrCode;
                             wChipCode = ((GetAgentSummary_RollingAmtByComp_InstantResult)selectedDataSet).wChipCode;
                             wCageCodeIn = ((GetAgentSummary_RollingAmtByComp_InstantResult)selectedDataSet).wCageCodeIn;
                             InitDetailCol();
@@ -467,7 +476,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
                         case "PopCS_CA_ChipTranI":
                             wCompNo = (int)((GetChipTranByCompResult)selectedDataSet).wCompNo;
-                            wCurrCode = ((GetChipTranByCompResult)selectedDataSet).wCurrCode;
+                            wCurrCode = _paramCurrCode != "" ? wCurrCode : ((GetChipTranByCompResult)selectedDataSet).wCurrCode;
                             wCageCodeIn = ((GetChipTranByCompResult)selectedDataSet).wCageCodeIn;
 
                             InitDetailCol();
@@ -476,7 +485,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
                         case "PopCS_CI_M_Amount":
                             wCompNo = (int)((GetAgentSummary_MthInterestByCompResult)selectedDataSet).wCompNo;
-                            wCurrCode = ((GetAgentSummary_MthInterestByCompResult)selectedDataSet).wCurrCode;
+                            wCurrCode = _paramCurrCode != "" ? wCurrCode : ((GetAgentSummary_MthInterestByCompResult)selectedDataSet).wCurrCode;
                             wCageCodeIn = ((GetAgentSummary_MthInterestByCompResult)selectedDataSet).wCageCodeIn;
                             wToCurrCode = ((GetAgentSummary_MthInterestByCompResult)selectedDataSet).wToCurrCode;
                             InitDetailCol();

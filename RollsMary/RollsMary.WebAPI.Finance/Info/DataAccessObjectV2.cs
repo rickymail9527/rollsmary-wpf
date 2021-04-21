@@ -6986,7 +6986,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                             if (ex == null) {
                                 _message = "生成失敗 - 沒有紀錄";
                             } else {
-                                _message = "生成失敗 - " + ex.Message;
+                                _message = "生成失敗";
+                                LoggingTask("SendReportMessage", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, ex.Message);
                             }
                         }
                         var _rt = new AgentFollowRocketChatMessageRt() {
@@ -11961,6 +11962,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 NickName = s.NickName,
                                 DialCode = s.DialCode,
                                 Tel = s.Tel,
+                                AppID = s.AppID,
                             });
                         });
 

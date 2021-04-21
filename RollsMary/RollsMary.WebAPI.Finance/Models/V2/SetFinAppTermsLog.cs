@@ -31,6 +31,9 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
 
         [JsonProperty(PropertyName = "tel")]
         public string Tel { get; set; }
+
+        [JsonProperty(PropertyName = "appID")]
+        public string AppID { get; set; }
     }
 
     public class SetFinAppTermsLogRp {
@@ -47,5 +50,6 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         public string NickName { get; set; }
         public string DialCode { get; set; }
         public string Tel { get; set; }
+        public string AppID { get; set; }
     }
 }
