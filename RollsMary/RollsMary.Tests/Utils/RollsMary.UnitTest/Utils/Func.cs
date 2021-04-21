@@ -786,15 +786,22 @@ namespace RollsMary.UnitTest {
             TestResultDtlModel _testResultDtlModel;
             TestStoreProcInfo _testSPInfo = new TestStoreProcInfo();
 
-            _inputJson = (pTestCase == null) ? "No test data" : pTestCase.wInputJson;  // 有Test case record, 但 input json 可能係 empty
+            _inputJson = (pTestCase == null) ? "No test case" : pTestCase.wInputJson;  // 有Test case record, 但 input json 可能係 empty
             _testRID = (pTestCase == null) ? 0 : (long?)pTestCase.RowID;
             //_dtStart = DateTime.Now.AddMilliseconds(_elapsedMilliseconds * -1).ToString(_datetimeformat); // include sp get result time
             DateTime dtStart = DateTime.Now.AddMilliseconds(_elapsedMilliseconds * -1); // include sp get result time
             bool _recordCountPass = true;
 
+            if (pTestCase == null) {
+                if (isTerminateCase_Existed(TestContext.CurrentContext.Test.ClassName, TestContext.CurrentContext.Test.MethodName) == true) {
+                    _testResultDtlModel = null;
+                    goto SaveDB;
+                }
+            }
+
             try {
                 if (pIsError) {
-                    if (CheckExpectResult(pTestCase.wType, pTestCase.wExpectTestResult, pTestCase.wResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage)) {
+                    if (pTestCase != null && CheckExpectResult(pTestCase.wType, pTestCase.wExpectTestResult, pTestCase.wResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage)) {
                         _checkExpect = true;
                     } else {
                         // 如果已經知係 error, 就直接加入 Test Result
@@ -1068,6 +1075,7 @@ namespace RollsMary.UnitTest {
             if (pTestResultList != null)
                 pTestResultList.Add(_testResultDtlModel);
 
+            SaveDB:
             //Save result to DB.
             if (pTestResultList != null) {
                 if (pTestResultList.Count >= 10) {
@@ -1295,6 +1303,56 @@ namespace RollsMary.UnitTest {
                 pRtnMsg = pTestCaseModel.wRtnMsg;
             }
             //return rtnStatus;
+        }
+
+        public static bool isTerminateCase_Existed(string _className, string _methodName) {
+            bool _isExisted = false;
+            string _env = UnitTest.Data.Repository.GetTestEnvironment;
+            string sConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString; // config from xxx.Data.Tests
+
+            List<TestCaseTerminateInfo> _rsltList = new List<TestCaseTerminateInfo>();
+
+            using (SqlConnection _sqlConn = new SqlConnection(sConnectionString)) {
+                using (SqlCommand _sqlCmd = new SqlCommand()) {
+                    // Open Connection
+                    _sqlCmd.Connection = _sqlConn;
+
+                    if (_sqlCmd.Connection.State != ConnectionState.Open)
+                        _sqlCmd.Connection.Open();
+
+                    // Set Command
+                    string _srcModule = UnitTest.Data.Repository.GetClassModuleDict(_className);
+                    /****** For Rollsmary.Data, Crm.Data 
+                        1. Cut the 'Module' value from _className
+                            eg. RollsMary.Data.Infos.Accounting.Tests.AccountingInfoTests -> Accounting  
+                                CRM.Data.Infos.Booking.Tests.BookingInfoTests -> Booking
+                        2. Cut the 'FunctionName' value From _methodName
+                            eg. SetRoveTest -> SetRove, 
+                                SetCashTransferRefundTest -> SetCashTransferRefund
+                    *******/
+                    _sqlCmd.CommandType = CommandType.Text;
+
+                    if (_className.Contains("RollsMary.Data") || _className.Contains("CRM.Data")) {
+                        _sqlCmd.CommandText = @"SELECT ISNULL(COUNT(*), 0) as wCount FROM Rollsmary.UnitTest_Rm r" +
+                            @" WHERE r.wModule= '" + _srcModule + "'" +
+                            @" AND r.wFunctionName = SUBSTRING('" + _methodName + "', 0, LEN('" + _methodName + "')-3) AND wStatus = 'T';";
+                    }
+
+                    _sqlCmd.Notification = null;
+
+                    DataTable _tbl = new DataTable();
+                    using (SqlDataReader _reader = _sqlCmd.ExecuteReader()) {
+                        _tbl.Load(_reader);
+                        _rsltList = _tbl.DataTableToList<TestCaseTerminateInfo>();
+                    }
+                }
+            }
+
+            if (_rsltList.First().wCount > 0) {
+                _isExisted = true;
+            }
+
+            return _isExisted;
         }
 
     }

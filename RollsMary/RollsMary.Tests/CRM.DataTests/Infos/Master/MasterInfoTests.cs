@@ -1195,6 +1195,11 @@ namespace CRM.Data.Infos.Master.Tests {
         }
 
         [Test()]
+        public void SetVoucher() {
+            // no need to test
+        }
+
+        [Test()]
         public void SetRouteTicketTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "SetRouteTicket")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetRouteTicket").ToList();

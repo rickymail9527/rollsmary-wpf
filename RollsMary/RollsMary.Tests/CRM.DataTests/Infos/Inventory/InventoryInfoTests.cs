@@ -3028,10 +3028,11 @@ namespace CRM.Data.Infos.Inventory.Tests {
         }
 
 
-        //[Test()]
-        //public void ActionInventoryStockSalesTest() {
-        //    Assert.Fail();
-        //}
+        [Test()]
+        public void ActionInventoryStockSalesTest() {
+            // no need to test
+            // Assert.Fail();
+        }
 
         [Test()]
         public void SetStockMovementTest() {

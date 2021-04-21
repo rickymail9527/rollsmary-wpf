@@ -358,6 +358,31 @@ namespace CRM.Data.Infos.IM.Tests {
             }
         }
 
+        [Test()]
+        public void EditMessageTest() {
+            // no need to test
+        }
+
+        [Test()]
+        public void DeleteMessageTest() {
+            // no need to test
+        }
+
+        [Test()]
+        public void SetChatFilesTest() {
+            // no need to test
+        }
+
+        [Test()]
+        public void SetUserReadMessageTest() {
+            // no need to test
+        }
+
+        [Test()]
+        public void SetUserReadMessageByRoomIdTest() {
+            // no need to test
+        }
+
         /// <summary>
         /// This function will run after a test is finished. One test one call.
         /// </summary>

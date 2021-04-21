@@ -275,6 +275,7 @@ namespace RollsMary.Data.Infos.Accounting.Tests {
         }
 
         //[Test()]
+        // No Need: Set Check
         //public void SetGlCoaTest() {
         //    Assert.Fail();
         //}
