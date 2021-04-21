@@ -359,7 +359,14 @@ namespace RollsMary.Base.ViewModel {
 
         public Share.Models.RoleFunctionModel Get_RoleFunction(string pActionType, string pFunctionCd) {
             if (Check_RoleFunction(pActionType, pFunctionCd)) {
-                return LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == pFunctionCd && q.wActionType == pActionType && q.wActionType != "MENU").FirstOrDefault();
+                RoleFunctionModel _rtn = LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == pFunctionCd && q.wActionType == pActionType && q.wActionType != "MENU").FirstOrDefault();
+
+                //OP#43403 [Report] 賬房員工列印 & 匯出報表加入2次授權
+                if (LoginInfo.wDept == "CAGE" && new string[]{ "EXPORT", "PRINT" }.Contains(pActionType) ) {
+                    _rtn.wChkAuthStaffCard = 'Y';
+                }
+
+                return _rtn;
             } else {
                 return null;
             }

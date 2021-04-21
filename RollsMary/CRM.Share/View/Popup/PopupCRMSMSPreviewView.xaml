@@ -13,6 +13,50 @@
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <convert:CRMDateConverter x:Key="DateConverterKey" />
         <convert:CRMSMSStatusConverter x:Key="SMSStatusConverterKey" />
+        <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
+        <convert:InverseBoolToVisibilityConverter x:Key="InverseVisiblityConverter" />
+        <convert:TelMaskConverter x:Key="TelMaskConverter" />
+        <Style
+            x:Key="ButtonStyle_Display"
+            BasedOn="{StaticResource {x:Type Button}}"
+            TargetType="Button">
+            <Setter Property="ToolTip" Value="{x:Static lang:Lang.txtDisplay}" />
+            <Setter Property="MinWidth" Value="30" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="2" />
+
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <Image
+                            Width="20"
+                            Height="20"
+                            HorizontalAlignment="Center"
+                            Source="/RollsMary.Share;Component/Resources/images/Display.png" />
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="Cursor" Value="Hand" />
+
+                    <Setter Property="ContentTemplate">
+                        <Setter.Value>
+                            <DataTemplate>
+                                <Image
+                                    Width="20"
+                                    Height="20"
+                                    Source="/RollsMary.Share;Component/Resources/images/Display.png" />
+                            </DataTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+
+        </Style>
     </local:BaseCore.Resources>
     <AdornerDecorator>
         <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
@@ -41,6 +85,8 @@
                                     Width="100"
                                     Style="{StaticResource LabelStyle}"
                                     Text="{x:Static lang:Lang.txtExtraNumber}" />
+
+
                                 <TextBox
                                     x:Name="tbExtraNumber"
                                     MinWidth="200"
@@ -51,7 +97,20 @@
                                     Width="100"
                                     Style="{StaticResource LabelStyle}"
                                     Text="{x:Static lang:Lang.txtPresetSMSTelNo}" />
-                                <TextBox MinWidth="200" Text="{Binding wExtraTelNo, Mode=TwoWay}" />
+                                <Button
+                                    Margin="-10,0,0,0"
+                                    Command="{Binding DataContext.ShowTelCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}}"
+                                    CommandParameter="{Binding}"
+                                    Style="{StaticResource ButtonStyle_Display}" />
+                                <TextBox
+                                    MinWidth="200"
+                                    Text="{Binding wExtraTelNo, Mode=TwoWay, Converter={StaticResource TelMaskConverter}}"
+                                    Visibility="{Binding DataContext.IsTelMask, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                <TextBox
+                                    MinWidth="200"
+                                    Text="{Binding wExtraTelNo, Mode=TwoWay}"
+                                    Visibility="{Binding DataContext.IsTelMask, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource InverseVisiblityConverter}}" />
+
                             </StackPanel>
                             <TextBlock
                                 Margin="120,0,7,0"
@@ -186,9 +245,9 @@
                             Margin="5,0,5,10"
                             FontSize="12"
                             ItemsSource="{Binding SMSHistoryData}"
+                            ScrollViewer.CanContentScroll="False"
                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
                             ScrollViewer.VerticalScrollBarVisibility="Visible"
-                            ScrollViewer.CanContentScroll="False"
                             SelectedItem="{Binding SMSHistoryRec, Mode=TwoWay}">
                             <b:ListViewEx.View>
                                 <GridView>
