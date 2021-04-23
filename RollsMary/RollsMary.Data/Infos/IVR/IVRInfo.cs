@@ -133,9 +133,9 @@ namespace RollsMary.Data.Infos.IVR {
             try {
                 if (string.IsNullOrEmpty(pRt.pAppCode)) {
                     //OP#21393,APPS撥號需要傳appcode
-                    _url += "/clicktodial/register" + "?extension=" + _TelExt_Out + "&countrycode=" + pRt.pCountryCode + "&phonenum=" + pRt.pTel + "&api_key=" + _apiKey + "&guid=" + _guid.ToString();
+                    _url += "/clicktodial/register" + "?extension=" + _TelExt_Out + "&agentcodein=" + pRt.pAgentCodeIn + "&agentcodeold=" + pRt.pAgentCodeIn_Old + "&countrycode=" + pRt.pCountryCode + "&phonenum=" + pRt.pTel + "&api_key=" + _apiKey + "&guid=" + _guid.ToString();
                 } else {
-                    _url += "/sunpbx/ctd/register" + "?extension=" + _TelExt_Out + "&countrycode=" + pRt.pCountryCode + "&phonenum=" + pRt.pTel + "&api_key=" + _apiKey + "&guid=" + _guid.ToString() + "&appcode=" + pRt.pAppCode;
+                    _url += "/sunpbx/ctd/register" + "?extension=" + _TelExt_Out + "&agentcodein=" + pRt.pAgentCodeIn + "&agentcodeold=" + pRt.pAgentCodeIn_Old + "&countrycode=" + pRt.pCountryCode + "&phonenum=" + pRt.pTel + "&api_key=" + _apiKey + "&guid=" + _guid.ToString() + "&appcode=" + pRt.pAppCode;
                 }
 
                 using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
@@ -269,6 +269,8 @@ namespace RollsMary.Data.Infos.IVR {
                     _url += "/clicktodial/redial"
                     + "?old_guid=" + pRt.pOldGuid
                     + "&extension=" + _TelExt_Out
+                    + "&agentcodein" + pRt.pAgentCodeIn
+                    + "&agentcodeold" + pRt.pAgentCodeIn_Old
                     + "&countrycode=" + pRt.pCountryCode
                     + "&phonenum=" + pRt.pTel
                     + "&guid=" + _guid.ToString()
@@ -278,6 +280,8 @@ namespace RollsMary.Data.Infos.IVR {
                     _url += "/sunpbx/ctd/register"
                     + "?old_guid=" + pRt.pOldGuid
                     + "&extension=" + _TelExt_Out
+                    + "&agentcodein" + pRt.pAgentCodeIn
+                    + "&agentcodeold" + pRt.pAgentCodeIn_Old
                     + "&countrycode=" + pRt.pCountryCode
                     + "&phonenum=" + pRt.pTel
                     + "&guid=" + _guid.ToString()
