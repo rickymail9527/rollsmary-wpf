@@ -123,6 +123,8 @@ namespace RollsMary.Share.Models.SMS {
         public decimal wStoreCashChipHKD { get; set; }
 
         public string wStoreCashStr { get; set; }
+        public string wStoreCashStrLocal { get; set; }
+        public string wStoreCashStrOverSea { get; set; }
 
         public string wStoreType { get; set; }
 

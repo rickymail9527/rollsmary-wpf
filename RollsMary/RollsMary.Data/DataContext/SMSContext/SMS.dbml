@@ -2778,6 +2778,20 @@
       <Column Name="wCFLabel" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSMSAgentFollowTel" Method="GetSMSAgentFollowTel">
+    <Parameter Name="pSmsType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pReferRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDepartment" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pIsMainInCharge" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="GetSMSAgentFollowTelResult">
+      <Column Name="wIDType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wSunPeopleID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTeamRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetSMSChip" Method="GetSMSChip">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetSMSChipResult">
@@ -2831,26 +2845,14 @@
       <Column Name="wAgentLine" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
       <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
       <Column Name="wStoreCashStr" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wStoreCashStrLocal" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wStoreCashStrOverSea" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
       <Column Name="wStoreCashChipHKD" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
       <Column Name="wBPlayRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wBPlayIsSecretPlay" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wBPlayAgentPortionStr" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
       <Column Name="wMthInterestAmtStr" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
       <Column Name="wCFLabel" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetSMSAgentFollowTel" Method="GetSMSAgentFollowTel">
-    <Parameter Name="pSmsType" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pReferRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pDepartment" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pIsMainInCharge" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="GetSMSAgentFollowTelResult">
-      <Column Name="wIDType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wSunPeopleID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wTeamRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

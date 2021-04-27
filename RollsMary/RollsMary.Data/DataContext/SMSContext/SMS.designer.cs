@@ -789,18 +789,18 @@ namespace RollsMary.Data.DataContext.SMSContext
 			return ((ISingleResult<GetSMSCapitalResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSChip")]
-		public ISingleResult<GetSMSChipResult> GetSMSChip([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
-			return ((ISingleResult<GetSMSChipResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSAgentFollowTel")]
 		public ISingleResult<GetSMSAgentFollowTelResult> GetSMSAgentFollowTel([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pSmsType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pReferRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pDepartment, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIsMainInCharge)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSmsType, pReferRid, pAgentCodeIn, pDepartment, pIsMainInCharge);
 			return ((ISingleResult<GetSMSAgentFollowTelResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSChip")]
+		public ISingleResult<GetSMSChipResult> GetSMSChip([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
+			return ((ISingleResult<GetSMSChipResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -24595,7 +24595,7 @@ namespace RollsMary.Data.DataContext.SMSContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wIDCopy
 		{
 			get
@@ -40056,6 +40056,104 @@ namespace RollsMary.Data.DataContext.SMSContext
 		}
 	}
 	
+	public partial class GetSMSAgentFollowTelResult
+	{
+		
+		private string _wIDType;
+		
+		private string _wSunPeopleID;
+		
+		private System.Nullable<char> _wIsMainInCharge;
+		
+		private System.Nullable<long> _wTeamRID;
+		
+		private string _wTeamName;
+		
+		public GetSMSAgentFollowTelResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDType", DbType="VarChar(30)")]
+		public string wIDType
+		{
+			get
+			{
+				return this._wIDType;
+			}
+			set
+			{
+				if ((this._wIDType != value))
+				{
+					this._wIDType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSunPeopleID", DbType="VarChar(50)")]
+		public string wSunPeopleID
+		{
+			get
+			{
+				return this._wSunPeopleID;
+			}
+			set
+			{
+				if ((this._wSunPeopleID != value))
+				{
+					this._wSunPeopleID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsMainInCharge", DbType="Char(1)")]
+		public System.Nullable<char> wIsMainInCharge
+		{
+			get
+			{
+				return this._wIsMainInCharge;
+			}
+			set
+			{
+				if ((this._wIsMainInCharge != value))
+				{
+					this._wIsMainInCharge = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamRID", DbType="BigInt")]
+		public System.Nullable<long> wTeamRID
+		{
+			get
+			{
+				return this._wTeamRID;
+			}
+			set
+			{
+				if ((this._wTeamRID != value))
+				{
+					this._wTeamRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamName", DbType="NVarChar(40)")]
+		public string wTeamName
+		{
+			get
+			{
+				return this._wTeamName;
+			}
+			set
+			{
+				if ((this._wTeamName != value))
+				{
+					this._wTeamName = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetSMSChipResult
 	{
 		
@@ -40158,6 +40256,10 @@ namespace RollsMary.Data.DataContext.SMSContext
 		private string _wCurrCode;
 		
 		private string _wStoreCashStr;
+		
+		private string _wStoreCashStrLocal;
+		
+		private string _wStoreCashStrOverSea;
 		
 		private System.Nullable<decimal> _wStoreCashChipHKD;
 		
@@ -40975,6 +41077,38 @@ namespace RollsMary.Data.DataContext.SMSContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStoreCashStrLocal", DbType="NVarChar(500)")]
+		public string wStoreCashStrLocal
+		{
+			get
+			{
+				return this._wStoreCashStrLocal;
+			}
+			set
+			{
+				if ((this._wStoreCashStrLocal != value))
+				{
+					this._wStoreCashStrLocal = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStoreCashStrOverSea", DbType="NVarChar(500)")]
+		public string wStoreCashStrOverSea
+		{
+			get
+			{
+				return this._wStoreCashStrOverSea;
+			}
+			set
+			{
+				if ((this._wStoreCashStrOverSea != value))
+				{
+					this._wStoreCashStrOverSea = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStoreCashChipHKD", DbType="Decimal(18,6)")]
 		public System.Nullable<decimal> wStoreCashChipHKD
 		{
@@ -41067,104 +41201,6 @@ namespace RollsMary.Data.DataContext.SMSContext
 				if ((this._wCFLabel != value))
 				{
 					this._wCFLabel = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetSMSAgentFollowTelResult
-	{
-		
-		private string _wIDType;
-		
-		private string _wSunPeopleID;
-		
-		private System.Nullable<char> _wIsMainInCharge;
-		
-		private System.Nullable<long> _wTeamRID;
-		
-		private string _wTeamName;
-		
-		public GetSMSAgentFollowTelResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDType", DbType="VarChar(30)")]
-		public string wIDType
-		{
-			get
-			{
-				return this._wIDType;
-			}
-			set
-			{
-				if ((this._wIDType != value))
-				{
-					this._wIDType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSunPeopleID", DbType="VarChar(50)")]
-		public string wSunPeopleID
-		{
-			get
-			{
-				return this._wSunPeopleID;
-			}
-			set
-			{
-				if ((this._wSunPeopleID != value))
-				{
-					this._wSunPeopleID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsMainInCharge", DbType="Char(1)")]
-		public System.Nullable<char> wIsMainInCharge
-		{
-			get
-			{
-				return this._wIsMainInCharge;
-			}
-			set
-			{
-				if ((this._wIsMainInCharge != value))
-				{
-					this._wIsMainInCharge = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamRID", DbType="BigInt")]
-		public System.Nullable<long> wTeamRID
-		{
-			get
-			{
-				return this._wTeamRID;
-			}
-			set
-			{
-				if ((this._wTeamRID != value))
-				{
-					this._wTeamRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamName", DbType="NVarChar(40)")]
-		public string wTeamName
-		{
-			get
-			{
-				return this._wTeamName;
-			}
-			set
-			{
-				if ((this._wTeamName != value))
-				{
-					this._wTeamName = value;
 				}
 			}
 		}
