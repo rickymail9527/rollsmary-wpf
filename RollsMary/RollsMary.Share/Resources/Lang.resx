@@ -35172,4 +35172,7 @@
   <data name="action_SEARCH_SECRET_type" xml:space="preserve">
     <value>檢視敏感資料</value>
   </data>
+  <data name="btnShowAgentPhoto" xml:space="preserve">
+    <value>顯示圖片</value>
+  </data>
 </root>

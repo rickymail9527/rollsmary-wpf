@@ -78,6 +78,7 @@ namespace RollsMary.Enquiry.ViewModel {
             get { return _SMSResult; }
             set {
                 Set(() => SMSResult, ref _SMSResult, value);
+                wIsVisTel = false;
                 LoadSMSDtl();
                 LoadSMSDtlMsg();
             }
@@ -650,7 +651,22 @@ namespace RollsMary.Enquiry.ViewModel {
         }
 
         private void OnShowTel() {
+
+            string _tmpSearchStr = SearchStr;
+
+            if (SMSDtl.Where(q => !string.IsNullOrEmpty(q.wAgentCodeIn)).Count() > 0) {
+                __PageAgentCodeIn = SMSDtl.Where(q => !string.IsNullOrEmpty(q.wAgentCodeIn)).FirstOrDefault().wAgentCodeIn;
+            }
+           
+            if (SMSTypeLst.Options.Where(q => q.Key == SMSResult.wType).Count() > 0) {
+                SearchStr = string.Concat(SMSTypeLst.Options.Where(q => q.Key == SMSResult.wType).First().Title, " | ", ((DateTime)SMSResult.wCurDateTime).ToString(ConstantString.STR_DATETIME_LONG));
+            } else {
+                SearchStr = string.Concat(SMSResult.wType, " | ", ((DateTime)SMSResult.wCurDateTime).ToString(ConstantString.STR_DATETIME_LONG));
+            }
+           
             Check_ActionCodeProcess("SEARCH_TEL", new ModelBase() { }, "SMSENQUIRY");
+            SearchStr = _tmpSearchStr;
+            __PageAgentCodeIn = null;
 
         }
         #endregion

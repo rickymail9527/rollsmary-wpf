@@ -311,6 +311,7 @@ namespace RollsMary.Agent.ViewModel {
             ShowMDBossIDNoCommand = new RelayCommand(OnShowMDBossIDNoCommand);
             ShowIDNoCommand = new RelayCommand(OnIDNoCommand);
             ShowTelNoCommand = new RelayCommand(OnShowTelNoCommand);
+            ShowAgentPhotoCommand = new RelayCommand(OnShowAgentPhotoCommand);            
             ShowTelNoColumnCommand = new RelayCommand(OnShowTelNoColumnCommand);
             ShowAddressCommand = new RelayCommand(OnShowAddressCommand);
             Agent_SelectionChangedCommand = new RelayCommand(OnAgent_SelectionChanged);
@@ -380,6 +381,7 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand ShowMDBossIDNoCommand { get; private set; }        
         public RelayCommand ShowIDNoCommand { get; private set; }
         public RelayCommand ShowTelNoCommand { get; private set; }
+        public RelayCommand ShowAgentPhotoCommand { get; private set; }
         public RelayCommand ShowTelNoColumnCommand { get; private set; }
 
         public RelayCommand ShowAddressCommand { get; private set; }
@@ -1577,6 +1579,12 @@ namespace RollsMary.Agent.ViewModel {
         public bool VisTelNo {
             get { return __VisTelNo; }
             set { Set(() => VisTelNo, ref __VisTelNo, value); }
+        }
+
+        public bool __VisAgentPhoto = false;
+        public bool VisAgentPhoto {
+            get { return __VisAgentPhoto; }
+            set { Set(() => VisAgentPhoto, ref __VisAgentPhoto, value); }
         }
 
         private bool __VisTelNoColumn = false;
@@ -5069,6 +5077,19 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
+        private void OnShowAgentPhotoCommand() {
+
+            if (!VisAgentPhoto) {
+                AuthorizedModel _Authorized = __Authorized;
+                __Authorized = null;
+
+                SearchStr = "查數易 - 相片文件";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowAgentPhoto" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
+                SearchStr = "";
+            }
+
+        }
+
         private void OnShowTelNoColumnCommand() {
 
             if (!VisTelNoColumn) {
@@ -5258,7 +5279,8 @@ namespace RollsMary.Agent.ViewModel {
                         else if (pParam.bType == "ShowTelNoColumn") VisTelNoColumn = true;
                         else if (pParam.bType == "ShowMDBossTelNo") VisMDBossTelNo = true;
                         else if (pParam.bType == "ShowMDBossIDNo") VisMDBossIDNo = true;
-                        else if (pParam.bType == "ShowIDNo") VisIDNo = true;                      
+                        else if (pParam.bType == "ShowIDNo") VisIDNo = true;
+                        else if (pParam.bType == "ShowAgentPhoto") VisAgentPhoto = true;
 
                     }
 

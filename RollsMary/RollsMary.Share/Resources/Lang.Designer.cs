@@ -2689,6 +2689,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 顯示圖片.
+        /// </summary>
+        public static string btnShowAgentPhoto {
+            get {
+                return ResourceManager.GetString("btnShowAgentPhoto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 顯示所有.
         /// </summary>
         public static string btnShowAll {
