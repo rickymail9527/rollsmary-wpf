@@ -44,7 +44,7 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
-        public List<GetRptGiftTicketLstResult> GetRptGiftTicketLst() {
+        public List<GetRptGiftTicketLstResult> GetRptGiftTicketLst(RequestModels.OnlyBaseRt pRt) {
             List<GetRptGiftTicketLstResult> _rtnList = new List<GetRptGiftTicketLstResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(SUNERPconnectionString_rpt)) {

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.ServiceModel;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using RollsMary.Data;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Data.Infos;
@@ -11,6 +7,10 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels.Report;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.ServiceModel;
 
 namespace RollsMary.Wcf.Services {
 
@@ -249,6 +249,20 @@ namespace RollsMary.Wcf.Services {
                 _rp.wLst = _info.GetTeamListByUsrId(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetRptGiftTicketLstRp GetRptGiftTicketLst(Data.RequestModels.OnlyBaseRt rt) {
+            GetRptGiftTicketLstRp _rp = new GetRptGiftTicketLstRp();
+            string _msg = string.Empty;
+            try {
+                ReportInfo _info = new ReportInfo();
+                _rp.wLst = _info.GetRptGiftTicketLst(rt);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;

@@ -1,14 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Linq;
-using System.Reflection;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
-using System.Windows.Controls;
-using System.Windows.Data;
-using GalaSoft.MvvmLight.Command;
+﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Helpers;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -23,6 +13,16 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Reflection;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Windows.Controls;
+using System.Windows.Data;
 
 namespace RollsMary.Report.ViewModel {
 
@@ -1077,6 +1077,21 @@ namespace RollsMary.Report.ViewModel {
                         }
 
                     }
+                    try {
+                        GetRptGiftTicketLstRp _optListRp = await __repository.GetRptGiftTicketLst();
+                        if (_optListRp.msg == "OK") {
+                            List<OptionList> _optList = new List<OptionList>();
+                            if (_optListRp.wLst != null && _optListRp.wLst.Count() > 0) {
+                                _optListRp.wLst.ToList().ForEach(s => _optList.Add(new OptionList() { Key = s.RowID.ToString(), Title = s.Name }));
+                            }
+
+                            SysInfo.RptGiftTicketLst = _optList;
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _optListRp.msg);
+                        }
+                    } catch (Exception) {
+                        SysInfo.ReportAccountingOptLst = new List<OptionList>();
+                    }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
@@ -1159,10 +1174,6 @@ namespace RollsMary.Report.ViewModel {
                                                 _currCodeLst.wSelectIndex = _currCodeLst.wComboBoxOption.FindIndex(x => x.Key == "HKD");
                                             }
                                         }
-
-
-
-
 
                                         break;
                                     case ParamType.LISTBOX:
