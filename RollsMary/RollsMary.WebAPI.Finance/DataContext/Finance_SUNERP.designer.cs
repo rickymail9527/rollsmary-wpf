@@ -1503,13 +1503,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			return ((ISingleResult<Finance_GetLatestLoginInfoResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetLoginTelUser")]
-		public ISingleResult<FinApp_GetLoginTelUserResult> FinApp_GetLoginTelUser([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(80)")] string pAppsId)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDialCode, pTel, pAppsId);
-			return ((ISingleResult<FinApp_GetLoginTelUserResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetFinAppTermsLog")]
 		public ISingleResult<SetFinAppTermsLogResult> SetFinAppTermsLog([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pBaseJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsReturnRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -1517,6 +1510,13 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
 			pErrMsg = ((string)(result.GetParameterValue(6)));
 			return ((ISingleResult<SetFinAppTermsLogResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetLoginTelUser")]
+		public ISingleResult<FinApp_GetLoginTelUserResult> FinApp_GetLoginTelUser([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(80)")] string pAppsId)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDialCode, pTel, pAppsId);
+			return ((ISingleResult<FinApp_GetLoginTelUserResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -34696,6 +34696,32 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		}
 	}
 	
+	public partial class SetFinAppTermsLogResult
+	{
+		
+		private long _RowID;
+		
+		public SetFinAppTermsLogResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
 	public partial class FinApp_GetLoginTelUserResult
 	{
 		
@@ -34734,6 +34760,8 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		private string _AuthIdentityLookup;
 		
 		private string _NeedResignTC;
+		
+		private string _RoutingKeySuffix;
 		
 		public FinApp_GetLoginTelUserResult()
 		{
@@ -35026,29 +35054,19 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				}
 			}
 		}
-	}
-	
-	public partial class SetFinAppTermsLogResult
-	{
 		
-		private long _RowID;
-		
-		public SetFinAppTermsLogResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RoutingKeySuffix", DbType="VarChar(100)")]
+		public string RoutingKeySuffix
 		{
 			get
 			{
-				return this._RowID;
+				return this._RoutingKeySuffix;
 			}
 			set
 			{
-				if ((this._RowID != value))
+				if ((this._RoutingKeySuffix != value))
 				{
-					this._RowID = value;
+					this._RoutingKeySuffix = value;
 				}
 			}
 		}
