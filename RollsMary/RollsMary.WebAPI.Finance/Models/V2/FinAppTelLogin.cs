@@ -46,5 +46,8 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
 
         [JsonProperty(PropertyName = "needResignTC")]
         public string NeedResignTC { get; set; }
+
+        [JsonProperty(PropertyName = "routingKeySuffix")]
+        public string RoutingKeySuffix { get; set; }
     }
 }
