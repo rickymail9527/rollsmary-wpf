@@ -366,6 +366,10 @@ namespace RollsMary.Base.ViewModel {
                     _rtn.wChkAuthStaffCard = 'Y';
                 }
 
+                if (LoginInfo.wDept != "CAGE" && new string[] { "SEARCH_SECRET" }.Contains(pActionType)) {
+                    _rtn.wChkAuthStaffCard = 'N';
+                }
+
                 return _rtn;
             } else {
                 return null;

@@ -123,6 +123,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             AddLangDict("txtRptMonth", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtRptMonth", Lang.month));                                      // 月
             AddLangDict("txtAll", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAll", Lang.All));
             AddLangDict("txtBRefNo", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtBRefNo", ""));                                                  // 所有
+            AddLangDict("txtProgramRefNo", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtProgramRefNo", ""));
             AddLangDict("txtRemark", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtRemark", Lang.global_txtRemark));                               // 備註
             AddLangDict("txtSettleCurrCode", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtSettleCurrCode", Lang.txtSettleCurrCode));              // 結算貨幣
 
@@ -255,14 +256,15 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 _ALChars = "JKLMNO".ToCharArray();
 
                 _tempWS.Cells["I" + _RowNumStr].Value = langDict["txtBRefNo"];
-                _tempWS.Cells["J" + _RowNumStr].Value = langDict["txtRollingAmt"];
-                _tempWS.Cells["K" + _RowNumStr].Value = langDict["txtCashAmt"];
-                _tempWS.Cells["L" + _RowNumStr].Value = langDict["txtShowShareCredit"];
-                _tempWS.Cells["M" + _RowNumStr].Value = langDict["txtIOURoll"];
-                _tempWS.Cells["N" + _RowNumStr].Value = langDict["txtCIOURoll"];
-                _tempWS.Cells["O" + _RowNumStr].Value = langDict["txtMIOURoll"];
-                _tempWS.Cells["P" + _RowNumStr].Value = langDict["txtUpdBy"];
-                _tempWS.Cells["Q" + _RowNumStr].Value = langDict["txtRemark"];
+                _tempWS.Cells["J" + _RowNumStr].Value = langDict["txtProgramRefNo"];
+                _tempWS.Cells["K" + _RowNumStr].Value = langDict["txtRollingAmt"];
+                _tempWS.Cells["L" + _RowNumStr].Value = langDict["txtCashAmt"];
+                _tempWS.Cells["M" + _RowNumStr].Value = langDict["txtShowShareCredit"];
+                _tempWS.Cells["N" + _RowNumStr].Value = langDict["txtIOURoll"];
+                _tempWS.Cells["O" + _RowNumStr].Value = langDict["txtCIOURoll"];
+                _tempWS.Cells["P" + _RowNumStr].Value = langDict["txtMIOURoll"];
+                _tempWS.Cells["Q" + _RowNumStr].Value = langDict["txtUpdBy"];
+                _tempWS.Cells["R" + _RowNumStr].Value = langDict["txtRemark"];
                 //}
 
                 foreach (KeyValuePair<string, List<GetRptRollingLstDtlResult>> _itemLst in _dict) {
@@ -300,14 +302,15 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                         //    _ws.Cells["P" + _rowNumStr].Value = item.wRemark;
                         //} else {
                         _ws.Cells["I" + _rowNumStr].Value = item.wRefNoBPlay;
-                        _ws.Cells["J" + _rowNumStr].Value = item.wRolling;
-                        _ws.Cells["K" + _rowNumStr].Value = item.wCashAmt;
-                        _ws.Cells["L" + _rowNumStr].Value = item.wCapitalAmt;
-                        _ws.Cells["M" + _rowNumStr].Value = item.wIOUAmt;
-                        _ws.Cells["N" + _rowNumStr].Value = item.wCIOUAmt;
-                        _ws.Cells["O" + _rowNumStr].Value = item.wMIOUAmt;
-                        _ws.Cells["P" + _rowNumStr].Value = pShowUsrId ? item.wUsrId : item.wUpdateUser;
-                        _ws.Cells["Q" + _rowNumStr].Value = item.wRemark;
+                        _ws.Cells["J" + _rowNumStr].Value = item.wProgramRefNo;
+                        _ws.Cells["K" + _rowNumStr].Value = item.wRolling;
+                        _ws.Cells["L" + _rowNumStr].Value = item.wCashAmt;
+                        _ws.Cells["M" + _rowNumStr].Value = item.wCapitalAmt;
+                        _ws.Cells["N" + _rowNumStr].Value = item.wIOUAmt;
+                        _ws.Cells["O" + _rowNumStr].Value = item.wCIOUAmt;
+                        _ws.Cells["P" + _rowNumStr].Value = item.wMIOUAmt;
+                        _ws.Cells["Q" + _rowNumStr].Value = pShowUsrId ? item.wUsrId : item.wUpdateUser;
+                        _ws.Cells["R" + _rowNumStr].Value = item.wRemark;
                         //}
 
 
