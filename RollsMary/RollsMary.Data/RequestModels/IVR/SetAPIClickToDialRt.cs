@@ -7,6 +7,8 @@ namespace RollsMary.Data.RequestModels.IVR {
 
         [DataMember]
         public string pAgentCodeIn { get; set; }
+        [DataMember]
+        public string pAgentCodeIn_Old { get; set; }
 
         [DataMember]
         public string pTelExt_In { get; set; }

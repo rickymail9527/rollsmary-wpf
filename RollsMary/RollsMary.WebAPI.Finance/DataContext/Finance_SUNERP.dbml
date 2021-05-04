@@ -3165,18 +3165,6 @@
       <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spa.SetFinAppTermsLog" Method="SetFinAppTermsLog">
-    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pIsReturnRID" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SetFinAppTermsLogResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.FinApp_GetLastFinAppTerms" Method="FinApp_GetLastFinAppTerms">
     <ElementType Name="FinApp_GetLastFinAppTermsResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
@@ -3203,6 +3191,18 @@
       <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spa.SetFinAppTermsLog" Method="SetFinAppTermsLog">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pIsReturnRID" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetFinAppTermsLogResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
   <Function Name="apiGet.FinApp_GetLoginTelUser" Method="FinApp_GetLoginTelUser">
     <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
     <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
@@ -3226,6 +3226,7 @@
       <Column Name="WrittenLang" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="AuthIdentityLookup" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="NeedResignTC" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="RoutingKeySuffix" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

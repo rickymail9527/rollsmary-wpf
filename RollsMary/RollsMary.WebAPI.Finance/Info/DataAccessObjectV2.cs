@@ -70,7 +70,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     App = "SUNFinanceV2",
                     Direction = LoggingDirection.IN,
                     ApiName = pApiName,
-                    ClientRequestTime = (System.DateTime)HttpContext.Current?.Timestamp, //new DateTime(1990, 1, 1), 
+                    ClientRequestTime = HttpContext.Current != null ? (System.DateTime)HttpContext.Current?.Timestamp : DateTime.Now, //new DateTime(1990, 1, 1), 
                     ResponseTimeUTC = DateTime.UtcNow,
                     RequestHeader = HttpContext.Current != null ? HttpContext.Current?.Request?.Headers?.ToString() : "",
                     Authorization = System.Web.HttpContext.Current?.Request?.Headers["Authorization"] ?? string.Empty,
@@ -80,14 +80,14 @@ namespace RollsMary.WebAPI.Finance.Info {
                     UserRID = pUserRid,
                     AdditionalKey = pAdditionalKey,
                     ErrCode = (int)pErrCode,
-                    ErrMsg = pErrMsg
+                    ErrMsg = pErrMsg ?? ""
                 };
                 Share.WebAPI.Helper.Utils.ElasticLoggingApiCall(_elasticEndpoint, _indexName, _log);
             }
         }
 
 
-        private static void LoggingTask(string pApiName, DateTime pRequestTimeUTC, string pRequestBody, string pResponseBody, decimal pResponseStatus, long pUserRid, string pAdditionalKey, int? pErrCode = 0, string pErrMsg = "") {
+        public void LoggingTask(string pApiName, DateTime pRequestTimeUTC, string pRequestBody, string pResponseBody, decimal pResponseStatus, long pUserRid, string pAdditionalKey, int? pErrCode = 0, string pErrMsg = "") {
             if (ConfigurationManager.AppSettings["ElasticSearchEndPoint"] != null) {
                 string _elasticEndpoint = ConfigurationManager.AppSettings["ElasticSearchEndPoint"].ToString();
                 string _indexName = "rollsmary-webapi-finance-" + Share.WebAPI.Helper.Utils.Now.ToString("yyyyMMdd");
@@ -1012,6 +1012,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     IsAcceptAgreement = _getTelAgent.IsAcceptAgreement ?? string.Empty,
                                     //NeedSpecialOTP = _item.NeedSpecialOTP ?? string.Empty
                                     NeedResignTC = _getTelAgent.NeedResignTC ?? string.Empty,
+                                    RoutingKeySuffix = _getTelAgent.RoutingKeySuffix,
                                 });
 
                                 //密碼正確才需要返回Lst
@@ -2078,6 +2079,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                             IsPrivatePwdSet = _getTelAgent.IsPrivatePwdSet ?? string.Empty,
                                                             IsAcceptAgreement = _getTelAgent.IsAcceptAgreement ?? string.Empty,
                                                             //NeedSpecialOTP = _item.NeedSpecialOTP ?? string.Empty
+                                                            NeedResignTC = _getTelAgent.NeedResignTC,
+                                                            RoutingKeySuffix = _getTelAgent.RoutingKeySuffix,
                                                         });
                                                         _rp.Data = JsonConvert.SerializeObject(_rtnLst);
                                                     } else {
@@ -2134,6 +2137,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                         IsPrivatePwdSet = _getTelAgent.IsPrivatePwdSet ?? string.Empty,
                                                         IsAcceptAgreement = _getTelAgent.IsAcceptAgreement ?? string.Empty,
                                                         //NeedSpecialOTP = _item.NeedSpecialOTP ?? string.Empty
+                                                        NeedResignTC = _getTelAgent.NeedResignTC,
+                                                        RoutingKeySuffix = _getTelAgent.RoutingKeySuffix,
                                                     });
 
 
@@ -2206,6 +2211,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                         IsPrivatePwdSet = _getTelAgent.IsPrivatePwdSet ?? string.Empty,
                                                         IsAcceptAgreement = _getTelAgent.IsAcceptAgreement ?? string.Empty,
                                                         //NeedSpecialOTP = _item.NeedSpecialOTP ?? string.Empty
+                                                        NeedResignTC = _getTelAgent.NeedResignTC,
+                                                        RoutingKeySuffix = _getTelAgent.RoutingKeySuffix,
                                                     });
 
 
@@ -6986,7 +6993,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                             if (ex == null) {
                                 _message = "生成失敗 - 沒有紀錄";
                             } else {
-                                _message = "生成失敗 - " + ex.Message;
+                                _message = "生成失敗";
+                                LoggingTask("SendReportMessage", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, ex.Message);
                             }
                         }
                         var _rt = new AgentFollowRocketChatMessageRt() {
@@ -6998,7 +7006,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         };
                         var _sendReportRp = new AgentFollowRocketChatMessageRp();
                         _sendReportRp = RollsMary.Share.Utils.CallApi<AgentFollowRocketChatMessageRp>(_SFBOEndPoint, "/api/mary/agent/follow/chat/message", _rt, 5000, Share.Utils.CallApiMethod.POST);
-                        Logging("SendReportMessage (AgentFollowRocketChatMessage)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_sendReportRp), _sendReportRp.code == 0 ? 200 : 400, 0, "", _sendReportRp.code, _sendReportRp.message);
+                        Logging("SendReportMessage (AgentFollowRocketChatMessage)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_sendReportRp), _sendReportRp.code == 0 ? 200 : 400, 0, "", _sendReportRp.code, _sendReportRp.message ?? "");
 
                         if (_sendReportRp != null && !string.IsNullOrEmpty(_sendReportRp.message)) {
                             _errCode = _sendReportRp.code;
@@ -7071,7 +7079,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         };
                         var _sendReportRp = new AgentFollowSendReportRp();
                         _sendReportRp = RollsMary.Share.Utils.CallApi<AgentFollowSendReportRp>(_SFBOEndPoint, "/api/mary/agent/follow/chat/report", _rt, 5000, Share.Utils.CallApiMethod.POST);
-                        Logging("SendReport (AgentFollowSendReport)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_sendReportRp), _sendReportRp.code == 0 ? 200 : 400, 0, "", _sendReportRp.code, _sendReportRp.message);
+                        Logging("SendReport (AgentFollowSendReport)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_sendReportRp), _sendReportRp.code == 0 ? 200 : 400, 0, "", _sendReportRp.code, _sendReportRp.message ?? "");
 
                         if (_sendReportRp != null && !string.IsNullOrEmpty(_sendReportRp.message)) {
                             _errCode = _sendReportRp.code;
@@ -11961,6 +11969,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 NickName = s.NickName,
                                 DialCode = s.DialCode,
                                 Tel = s.Tel,
+                                AppID = s.AppID,
                             });
                         });
 

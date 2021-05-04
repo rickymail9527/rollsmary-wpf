@@ -36,9 +36,9 @@ namespace RollsMary.Report.Service {
                         _client.Endpoint.Binding.OpenTimeout = new TimeSpan(0, 30, 0);
                         _client.Endpoint.Binding.SendTimeout = new TimeSpan(0, 30, 0);
                         _client.Endpoint.Binding.CloseTimeout = new TimeSpan(0, 30, 0);
-                    }                 
+                    }
                     GetExcelExportRt _rt = new GetExcelExportRt();
-                    _rt.wReportToken = pToken;                    
+                    _rt.wReportToken = pToken;
                     _rtn = await _client.ExcelExportAsync(_rt);
                 }
             } catch (Exception ex) {
@@ -146,6 +146,19 @@ namespace RollsMary.Report.Service {
                     _rtn = await _client.GetTeamListByUsrIdAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetRptGiftTicketLstRp> GetRptGiftTicketLst() {
+            GetRptGiftTicketLstRp _rtn = new GetRptGiftTicketLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    OnlyBaseRt _rt = new OnlyBaseRt() { bUsrId = LoginInfo.wUserId, bIp = LoginInfo.wCurrentIp };
+                    _rtn = await _client.GetRptGiftTicketLstAsync(_rt);
+                } catch (Exception ex) {
+                    throw;
                 }
             }
             return _rtn;

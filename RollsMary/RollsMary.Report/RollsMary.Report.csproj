@@ -387,6 +387,9 @@
     <None Include="Service References\ReportService\ReportService11.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\ReportService\ReportService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\ReportService\ReportService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -447,6 +450,9 @@
     <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetReportListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetRptGiftTicketLstRp3.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetTeamListByUsrIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -468,10 +474,6 @@
     <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
       <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
       <Name>RollsMary.Base</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\RollsMary.Data\RollsMary.Data.csproj">
-      <Project>{A3AD43AE-44FC-4FFD-949C-0DD2B51C7CF5}</Project>
-      <Name>RollsMary.Data</Name>
     </ProjectReference>
     <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>

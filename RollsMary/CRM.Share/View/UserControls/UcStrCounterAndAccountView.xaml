@@ -17,11 +17,54 @@
         <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
         <convert:InverseBoolToVisibilityConverter x:Key="InverseVisiblityConverter" />
         <convert:InverseBoolConverter x:Key="InverseBoolConverter" />
+        <convert:TelMaskConverter x:Key="TelMaskConverter" />
+
         <provider:DepartmentSuggestionProvider x:Key="DepartmentSuggestionProvider" />
         <provider:ServiceCounterSuggestionProvider x:Key="ServiceCounterSuggestionProvider" />
         <DataTemplate x:Key="AutoTemplate">
             <TextBlock Text="{Binding Path=Title}" />
         </DataTemplate>
+        <Style
+            x:Key="ButtonStyle_Display"
+            BasedOn="{StaticResource {x:Type Button}}"
+            TargetType="Button">
+            <Setter Property="ToolTip" Value="{x:Static lang:Lang.txtDisplay}" />
+            <Setter Property="MinWidth" Value="30" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="2" />
+
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <Image
+                            Width="20"
+                            Height="20"
+                            HorizontalAlignment="Center"
+                            Source="/RollsMary.Share;Component/Resources/images/Display.png" />
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="Cursor" Value="Hand" />
+
+                    <Setter Property="ContentTemplate">
+                        <Setter.Value>
+                            <DataTemplate>
+                                <Image
+                                    Width="20"
+                                    Height="20"
+                                    Source="/RollsMary.Share;Component/Resources/images/Display.png" />
+                            </DataTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+
+        </Style>
     </local:BaseCore.Resources>
 
     <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
@@ -312,11 +355,23 @@
                             Width="160"
                             Style="{StaticResource LabelStyle}"
                             Text="{x:Static lang:Lang.wOwnerAuthorizerTelephone}" />
+                        <Button
+                            Margin="-10,0,0,0"
+                            Command="{Binding DataContext.ShowTelCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}}"
+                            CommandParameter="{Binding}"
+                            Style="{StaticResource ButtonStyle_Display}" />
                         <TextBox
                             Width="220"
                             IsEnabled="{Binding IswOwnerAuthTelephoneEnable}"
                             Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding wOwnerAuthTelephone, Mode=TwoWay}" />
+                            Text="{Binding wOwnerAuthTelephone, Mode=TwoWay, Converter={StaticResource TelMaskConverter}}"
+                            Visibility="{Binding DataContext.IsTelMask, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        <TextBox
+                            Width="220"
+                            IsEnabled="{Binding IswOwnerAuthTelephoneEnable}"
+                            Style="{StaticResource TextBoxStyle}"
+                            Text="{Binding wOwnerAuthTelephone, Mode=TwoWay}"
+                            Visibility="{Binding DataContext.IsTelMask, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource InverseVisiblityConverter}}" />
                     </StackPanel>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Visibility="{Binding IsVisibleEventCode, Converter={StaticResource BoolToVisibilityConverter}}">

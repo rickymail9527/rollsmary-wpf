@@ -4291,6 +4291,7 @@ namespace RollsMary.Data.Infos.SMS {
                         //data set
                         SMSCentreModel smsCentreModel = new SMSCentreModel();
                         smsCentreModel.wStoreAmtDict = new Dictionary<string, decimal>();
+                        smsCentreModel.wStoreAmtDictByType = new Dictionary<string, Dictionary<string, decimal>>();
                         smsCentreModel.wStoreChangeAmtDict = new Dictionary<string, decimal>();
                         smsCentreModel.wChipIAmtDict = new Dictionary<string, decimal>();
                         smsCentreModel.wCapitalFAmtDict = new Dictionary<string, decimal>();
@@ -4385,9 +4386,21 @@ namespace RollsMary.Data.Infos.SMS {
                                         if (!smsDataObjDict.ContainsKey("ChipB"))
                                             smsDataObjDict.Add("ChipB", _ChipTranStore);
                                         if (transferResult.wPrtPage == 1) {
-                                            if (!smsCentreModel.wStoreAmtDict.ContainsKey(transferResult.wCurrCode))
+                                            if (!smsCentreModel.wStoreAmtDict.ContainsKey(transferResult.wCurrCode)) {
                                                 smsCentreModel.wStoreAmtDict.Add(transferResult.wCurrCode, decimal.Zero);
+                                            }
                                             smsCentreModel.wStoreAmtDict[transferResult.wCurrCode] += ((transferResult.wAmount ?? 0) * (transferResult.wTranType == "CS" ? 1 : -1));
+
+                                            if (!smsCentreModel.wStoreAmtDictByType.ContainsKey(transferResult.wCurrCode)) {
+                                                smsCentreModel.wStoreAmtDictByType.Add(transferResult.wCurrCode, new Dictionary<string, decimal>());
+                                                
+                                            }
+                                            if (!smsCentreModel.wStoreAmtDictByType[transferResult.wCurrCode].ContainsKey(transferResult.wSubTypeGrp)) {
+                                                smsCentreModel.wStoreAmtDictByType[transferResult.wCurrCode].Add(transferResult.wSubTypeGrp, decimal.Zero);
+                                            }
+
+                                            smsCentreModel.wStoreAmtDictByType[transferResult.wCurrCode][transferResult.wSubTypeGrp] += ((transferResult.wAmount ?? 0) * (transferResult.wTranType == "CS" ? 1 : -1));
+
                                         } else {
                                             if (!smsCentreModel.wStoreChangeAmtDict.ContainsKey(transferResult.wCurrCode))
                                                 smsCentreModel.wStoreChangeAmtDict.Add(transferResult.wCurrCode, decimal.Zero);

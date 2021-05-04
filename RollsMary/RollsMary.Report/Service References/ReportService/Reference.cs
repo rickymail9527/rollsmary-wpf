@@ -1404,6 +1404,88 @@ namespace RollsMary.Report.ReportService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRptGiftTicketLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Report")]
+    [System.SerializableAttribute()]
+    public partial class GetRptGiftTicketLstRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Report.ReportService.GetRptGiftTicketLstResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Report.ReportService.GetRptGiftTicketLstResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRptGiftTicketLstResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.ReportC" +
+        "ontext")]
+    [System.SerializableAttribute()]
+    public partial class GetRptGiftTicketLstResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetTeamMemberList_MarketingRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Report")]
     [System.SerializableAttribute()]
     public partial class GetTeamMemberList_MarketingRp : RollsMary.Base.BaseService.BaseListRp {
@@ -1793,6 +1875,12 @@ namespace RollsMary.Report.ReportService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IReportService/GetTeamListByUsrId", ReplyAction="http://tempuri.org/IReportService/GetTeamListByUsrIdResponse")]
         System.Threading.Tasks.Task<RollsMary.Report.ReportService.GetTeamListByUsrIdRp> GetTeamListByUsrIdAsync(RollsMary.Report.ReportService.GetTeamListByUsrIdRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IReportService/GetRptGiftTicketLst", ReplyAction="http://tempuri.org/IReportService/GetRptGiftTicketLstResponse")]
+        RollsMary.Report.ReportService.GetRptGiftTicketLstRp GetRptGiftTicketLst(RollsMary.Report.ReportService.OnlyBaseRt rt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IReportService/GetRptGiftTicketLst", ReplyAction="http://tempuri.org/IReportService/GetRptGiftTicketLstResponse")]
+        System.Threading.Tasks.Task<RollsMary.Report.ReportService.GetRptGiftTicketLstRp> GetRptGiftTicketLstAsync(RollsMary.Report.ReportService.OnlyBaseRt rt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -1908,6 +1996,14 @@ namespace RollsMary.Report.ReportService {
         
         public System.Threading.Tasks.Task<RollsMary.Report.ReportService.GetTeamListByUsrIdRp> GetTeamListByUsrIdAsync(RollsMary.Report.ReportService.GetTeamListByUsrIdRt pRt) {
             return base.Channel.GetTeamListByUsrIdAsync(pRt);
+        }
+        
+        public RollsMary.Report.ReportService.GetRptGiftTicketLstRp GetRptGiftTicketLst(RollsMary.Report.ReportService.OnlyBaseRt rt) {
+            return base.Channel.GetRptGiftTicketLst(rt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Report.ReportService.GetRptGiftTicketLstRp> GetRptGiftTicketLstAsync(RollsMary.Report.ReportService.OnlyBaseRt rt) {
+            return base.Channel.GetRptGiftTicketLstAsync(rt);
         }
     }
 }

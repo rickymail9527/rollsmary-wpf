@@ -54,6 +54,12 @@ namespace RollsMary.Base.ViewModel.Popup {
                 if (ParamIn.bData is RecentPitTranDataModel) {
                     _ParamInCustPitData = ParamIn.bData as RecentPitTranDataModel;
                 }
+            } else {
+                RecentPitTranDataModel _pitCustModel = new RecentPitTranDataModel();
+                _pitCustModel.CustomerRID = ParamIn.bRowID;
+                _pitCustModel.CustType = "PITCUST";
+
+                _ParamInCustPitData = _pitCustModel;
             }
 
             LoadData();

@@ -1,4 +1,5 @@
-﻿using RollsMary.WebAPI.Finance.Info;
+﻿using Newtonsoft.Json;
+using RollsMary.WebAPI.Finance.Info;
 using RollsMary.WebAPI.Finance.Models.Filter;
 using RollsMary.WebAPI.Finance.Models.V2;
 using System;
@@ -794,6 +795,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         [SystemMaintenanceFilter]
         public IHttpActionResult SendReportMarker([FromBody] GetReportMarkerRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            _dao.LoggingTask("SendReportMessage(SendReportRollingSummary)", DateTime.UtcNow, JsonConvert.SerializeObject(pRt), "", 0, 0, "", 0, "");
 
             var _sendReportRt = new SendReportRt() {
                 pChatRoomId = pRt.pChatRoomId,
@@ -831,6 +833,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         [SystemMaintenanceFilter]
         public IHttpActionResult SendReportMarkerTran([FromBody] GetReportMarkerTranRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            _dao.LoggingTask("SendReportMessage(SendReportRollingSummary)", DateTime.UtcNow, JsonConvert.SerializeObject(pRt), "", 0, 0, "", 0, "");
 
             var _sendReportRt = new SendReportRt() {
                 pChatRoomId = pRt.pChatRoomId,
@@ -867,6 +870,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         [SystemMaintenanceFilter]
         public IHttpActionResult SendReportStore([FromBody] GetReportStoreRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            _dao.LoggingTask("SendReportMessage(SendReportRollingSummary)", DateTime.UtcNow, JsonConvert.SerializeObject(pRt), "", 0, 0, "", 0, "");
 
             var _sendReportRt = new SendReportRt() {
                 pChatRoomId = pRt.pChatRoomId,
@@ -903,6 +907,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         [SystemMaintenanceFilter]
         public IHttpActionResult SendReportRollingSummary([FromBody] GetReportRollingSummaryRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            _dao.LoggingTask("SendReportMessage(SendReportRollingSummary)", DateTime.UtcNow, JsonConvert.SerializeObject(pRt), "", 0, 0, "", 0, "");
 
             var _sendReportRt = new SendReportRt() {
                 pChatRoomId = pRt.pChatRoomId,
@@ -939,6 +944,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         [SystemMaintenanceFilter]
         public IHttpActionResult SendReportRollingDetail([FromBody] GetReportRollingDetailRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            _dao.LoggingTask("SendReportMessage(SendReportRollingDetail)", DateTime.UtcNow, JsonConvert.SerializeObject(pRt), "", 0, 0, "", 0, "");
 
             var _sendReportRt = new SendReportRt() {
                 pChatRoomId = pRt.pChatRoomId,
@@ -975,6 +981,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         [SystemMaintenanceFilter]
         public IHttpActionResult SendReportExpense([FromBody] GetReportExpenseRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            _dao.LoggingTask("SendReportMessage(SendReportExpense)", DateTime.UtcNow, JsonConvert.SerializeObject(pRt), "", 0, 0, "", 0, "");
 
             var _sendReportRt = new SendReportRt() {
                 pChatRoomId = pRt.pChatRoomId,
@@ -1011,6 +1018,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         [SystemMaintenanceFilter]
         public IHttpActionResult SendReportCommission([FromBody] GetReportCommissionRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            _dao.LoggingTask("SendReportMessage(SendReportCommission)", DateTime.UtcNow, JsonConvert.SerializeObject(pRt), "", 0, 0, "", 0, "");
 
             var _sendReportRt = new SendReportRt() {
                 pChatRoomId = pRt.pChatRoomId,

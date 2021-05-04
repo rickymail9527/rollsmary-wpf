@@ -125,6 +125,16 @@ namespace RollsMary.Enquiry.ViewModel {
             get { return _IsTelMask; }
             set { Set(() => IsTelMask, ref _IsTelMask, value); }
         }
+        private bool _IsTelMask_3BO = true;
+        public bool IsTelMask_3BO {
+            get { return _IsTelMask_3BO; }
+            set { Set(() => IsTelMask_3BO, ref _IsTelMask_3BO, value); }
+        }
+        private bool _IsTelMask_Apps = true;
+        public bool IsTelMask_Apps {
+            get { return _IsTelMask_Apps; }
+            set { Set(() => IsTelMask_Apps, ref _IsTelMask_Apps, value); }
+        }
 
         public int RecordCount_Tel {
             get { return CiscoActionHistoryDtlResult_Tel != null ? CiscoActionHistoryDtlResult_Tel.Count() : 0; }
@@ -229,17 +239,67 @@ namespace RollsMary.Enquiry.ViewModel {
             }
         }
 
+        private ICommand _Show3BOTelCommand;
+        public ICommand Show3BOTelCommand {
+            get {
+                if (_Show3BOTelCommand == null) {
+                    _Show3BOTelCommand = new RelayCommand<object>((param) => OnShow3BOTel());
+                }
+                return _Show3BOTelCommand;
+            }
+        }
+
+        private ICommand _ShowAppsTelCommand;
+        public ICommand ShowAppsTelCommand {
+            get {
+                if (_ShowAppsTelCommand == null) {
+                    _ShowAppsTelCommand = new RelayCommand<object>((param) => OnShowAppsTel());
+                }
+                return _ShowAppsTelCommand;
+            }
+        }
+
         private void OnShowTel() {
 
             SearchStr = "電話記錄查詢 - 電話號碼 - GUID : " + Guid;
-            Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase() { });
+            Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase() { bType = "TEL" });
             SearchStr = "";
             
         }
+        private void OnShow3BOTel() {
+
+            SearchStr = "電話記錄查詢 - 電話號碼 - 3BO - GUID : " + Guid;
+            Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase() { bType = "3BO" });
+            SearchStr = "";
+
+        }
+        private void OnShowAppsTel() {
+
+            SearchStr = "電話記錄查詢 - 電話號碼 - APPS - GUID : " + Guid;
+            Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase() { bType = "APPS" });
+            SearchStr = "";
+
+        }
+
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pActionType == "SEARCH_SECRET") {
-                IsTelMask = false;
+
+                switch (pParam.bType) {
+                    case "TEL":
+                        IsTelMask = false;
+                        break;
+                    case "3BO":
+                        IsTelMask_3BO = false;
+                        break;
+                    case "APPS":
+                        IsTelMask_Apps = false;
+                        break;
+
+                    default:
+                        break;
+                }
+                
             } 
         }
 

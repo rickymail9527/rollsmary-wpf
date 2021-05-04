@@ -1202,7 +1202,11 @@
                                 Grid.Column="2"
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_Label}">
-                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtIDNo}" />
+                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.global_txtIDNo}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding Command="{Binding ShowMDBossIDNoCommand}" MouseAction="LeftClick" />
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
                                 </Border>
                             </Border>
 
@@ -1212,7 +1216,10 @@
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_OddRow}">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummary_MDBoss.wIDNo}" />
+                                        <TextBlock
+                                            Style="{StaticResource TextStyle_Data}"
+                                            Text="{Binding Path=AgentSummary_MDBoss.wIDNo}"
+                                            Visibility="{Binding DataContext.VisMDBossIDNo, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}" />
                                     </StackPanel>
                                 </Border>
                             </Border>
@@ -1375,7 +1382,8 @@
                                 VerticalAlignment="Bottom"
                                 Panel.ZIndex="2"
                                 Background="#70000000"
-                                LastChildFill="False">
+                                LastChildFill="False"
+                                Visibility="{Binding VisAgentPhoto, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <TextBlock
                                     Margin="3,0"
                                     VerticalAlignment="Center"
@@ -1399,7 +1407,8 @@
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 Panel.ZIndex="1"
-                                DataContext="{Binding UcPhotoVM}" />
+                                DataContext="{Binding UcPhotoVM}"
+                                Visibility="{Binding DataContext.VisAgentPhoto, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Grid}}, Converter={StaticResource BoolToVisibilityConverter}}" />
 
                             <Button
                                 Grid.RowSpan="6"
@@ -1409,7 +1418,7 @@
                                 Panel.ZIndex="3"
                                 Command="{Binding PreAgentPhotoCommand}"
                                 Style="{StaticResource ButtonStyle_Photo_Previous}"
-                                Visibility="{Binding VisPhotoNext}" />
+                                Visibility="{Binding VisAgentPhoto, Converter={StaticResource BoolToVisibilityConverter}}" />
                             <Button
                                 Grid.RowSpan="6"
                                 Grid.Column="7"
@@ -1418,7 +1427,16 @@
                                 Panel.ZIndex="3"
                                 Command="{Binding NextAgentPhotoCommand}"
                                 Style="{StaticResource ButtonStyle_Photo_Next}"
-                                Visibility="{Binding VisPhotoNext}" />
+                                Visibility="{Binding VisAgentPhoto, Converter={StaticResource BoolToVisibilityConverter}}" />
+                            <Button
+                                Grid.RowSpan="6"
+                                Grid.Column="7"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Panel.ZIndex="3"
+                                Command="{Binding ShowAgentPhotoCommand}"
+                                Content="{x:Static lang:Lang.btnShowAgentPhoto}"
+                                Visibility="{Binding VisAgentPhoto, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                             <!--  Label  -->
 
                             <!--  Column 0  -->
@@ -1527,7 +1545,12 @@
                                 Grid.Column="2"
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_Label}">
-                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtIDNo}" />
+                                    <!--<TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtIDNo}" />-->
+                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.global_txtIDNo}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding Command="{Binding ShowIDNoCommand}" MouseAction="LeftClick" />
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
                                 </Border>
                             </Border>
 
@@ -1969,7 +1992,10 @@
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_OddRow}">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wIDNo}" />
+                                        <TextBlock
+                                            Style="{StaticResource TextStyle_Data}"
+                                            Text="{Binding Path=AgentSummaryData.wIDNo}"
+                                            Visibility="{Binding DataContext.VisIDNo, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}" />
                                     </StackPanel>
                                 </Border>
                             </Border>

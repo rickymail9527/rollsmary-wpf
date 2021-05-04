@@ -341,7 +341,13 @@ namespace CRM.Share.ViewModel.Popup {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            SendSMS();
+
+            if (pActionType == "SEARCH_SECRET") {
+                IsTelMask = false;
+            } else  {
+                SendSMS();
+            }
+            
         }
 
         #region getter and setter
@@ -361,6 +367,12 @@ namespace CRM.Share.ViewModel.Popup {
         private Visibility _VisHold = Visibility.Visible;
         public Visibility VisHold { get { return _VisHold; } set { Set(() => VisHold, ref _VisHold, value); } }
 
+        private bool _IsTelMask = true;
+        public bool IsTelMask {
+            get { return _IsTelMask; }
+            set { Set(() => IsTelMask, ref _IsTelMask, value); }
+        }
+
         #endregion getter and setter
 
         //commands
@@ -372,6 +384,16 @@ namespace CRM.Share.ViewModel.Popup {
         public ICommand PreviewCommand { get; set; }
 
         public ICommand LangConvertCommand { get; set; }
+
+        private ICommand _ShowTelCommand;
+        public ICommand ShowTelCommand {
+            get {
+                if (_ShowTelCommand == null) {
+                    _ShowTelCommand = new RelayCommand<object>((param) => OnShowTel());
+                }
+                return _ShowTelCommand;
+            }
+        }
 
         #endregion "commands"
 
@@ -1032,6 +1054,15 @@ namespace CRM.Share.ViewModel.Popup {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
         }
+
+        private void OnShowTel() {
+            __PageAgentCodeIn = __agent.wAgentCodeIn;
+            SearchStr = "CRM - 訊息預覽 - 電話號碼";
+            Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase() { });
+            SearchStr = "";
+
+        }
+
 
     }
 }

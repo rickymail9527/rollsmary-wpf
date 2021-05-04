@@ -1994,7 +1994,9 @@ namespace RollsMary.Share {
                         maskName = GetSMSMaskClientName(OrgName);
                         pRemark = pRemark.Remove(lastSearchIndex, 1);
                         pRemark = pRemark.Remove(startSearchIndex + 1, 1);
-                        pRemark = pRemark.Replace(OrgName, maskName);
+                        if (OrgName.Length > 0) {
+                            pRemark = pRemark.Replace(OrgName, maskName);
+                        }                       
                     }
                     rtn = pRemark;
                 } else if (pRemark.Contains("轉入")) {

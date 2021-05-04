@@ -762,6 +762,7 @@
     <Compile Include="Extend\SMS\GetSMSChipResult.cs" />
     <Compile Include="Extend\SMS\GetSMSIOUResult.cs" />
     <Compile Include="Extend\SMS\SMSRecoveryBaseModel.cs" />
+    <Compile Include="Extend\SMS\GetTransferAllTran_SMSResult.cs" />
     <Compile Include="Extend\SMS\SMSWinLossTripRecoveryModel.cs" />
     <Compile Include="Extend\Store\GetAgentChipsByCageResult.cs" />
     <Compile Include="Extend\Store\GetCapitalTran_ByAgent_FreezeResult.cs" />
