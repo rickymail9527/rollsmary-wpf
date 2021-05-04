@@ -13561,61 +13561,6 @@
       <Column Name="wShowType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptRollingLstDtl" Method="GetRptRollingLstDtl">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pShowSubLevel" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pCompNoXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pCageXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pShiftDate" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pShift" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pFDate" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pTDate" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pIncludeOthLineGrp" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pGroupByCardCode" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pShowTour" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pRtnCur" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pChipType" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pChipCode" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pPlayType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pCustType" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pAgentCodeIn_CompRelate" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pLang" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pIncludeInactiveAccount" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pIsExcludePropsChipAcctRolling" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pIncludeProgramRolling" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="GetRptRollingLstDtlResult">
-      <Column Name="wCompName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCompCName_TT" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCageCName_TT" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCardCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
-      <Column Name="wAgentName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wShift" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wRollDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(38,13)" CanBeNull="true" />
-      <Column Name="wCashAmt" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
-      <Column Name="wCapitalAmt" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
-      <Column Name="wIOUAmt" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
-      <Column Name="wCIOUAmt" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
-      <Column Name="wMIOUAmt" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
-      <Column Name="wUpdateUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wSettleCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wPlayType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wChipCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wRefNoBPlay" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
-      <Column Name="wShowType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptRollingSumDaily" Method="GetRptRollingSumDaily">
     <Parameter Name="pAgentLevel" Type="System.Int32" DbType="Int" />
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
@@ -15797,6 +15742,62 @@
       <Column Name="wTWD_TripPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wUSD_TripPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wKRW_TripPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptRollingLstDtl" Method="GetRptRollingLstDtl">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pShowSubLevel" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pCompNoXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pCageXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pShiftDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pShift" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pFDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pTDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pIncludeOthLineGrp" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pGroupByCardCode" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pShowTour" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pRtnCur" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pChipType" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pChipCode" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pPlayType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pCustType" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pAgentCodeIn_CompRelate" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pLang" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pIncludeInactiveAccount" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pIsExcludePropsChipAcctRolling" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pIncludeProgramRolling" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="GetRptRollingLstDtlResult">
+      <Column Name="wCompName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCompCName_TT" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCageCName_TT" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCardCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
+      <Column Name="wAgentName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wShift" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wRollDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(38,13)" CanBeNull="true" />
+      <Column Name="wCashAmt" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
+      <Column Name="wCapitalAmt" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
+      <Column Name="wIOUAmt" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
+      <Column Name="wCIOUAmt" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
+      <Column Name="wMIOUAmt" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
+      <Column Name="wUpdateUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wSettleCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wPlayType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wChipCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wRefNoBPlay" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wProgramRefNo" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="wShowType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

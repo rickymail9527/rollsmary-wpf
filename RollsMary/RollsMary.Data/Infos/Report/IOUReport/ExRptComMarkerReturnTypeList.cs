@@ -29,6 +29,7 @@ namespace RollsMary.Data.Infos.Report {
             string pLocationName = "";
             string pReport = "";
             bool pShowUsrId = true;
+            string pIncludeInactiveAccount = "Y";
 
 
             if (__valCollect["pReport"] is string) pReport = __valCollect["pReport"].ToString();
@@ -50,6 +51,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pRollSource"] is string) pRollSource = __valCollect["pRollSource"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
             if (__valCollect["pIncludeNonSettle"] is string) pIncludeNonSettle = __valCollect["pIncludeNonSettle"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             //*wcf start
             ReportInfo _info = new ReportInfo();
@@ -132,7 +134,7 @@ namespace RollsMary.Data.Infos.Report {
                     ExcelWorksheet _tempWS = __excel.Worksheets[0];
 
                     List<GetRptMarkerReturnTypeLstResult> _allLst = _info.GetMarkerReturnTypeList(pAgentCodeIn, pShowSubLevel, pSelectedCompany, pCages, pFDate, pTDate, pRefNo,
-                        pReturnType, pUseCurDateTimeFilter, pLineGrp, pType, pMarkerType, pSettleDate, pRollSource, pLangCode, pIncludeNonSettle);
+                        pReturnType, pUseCurDateTimeFilter, pLineGrp, pType, pMarkerType, pSettleDate, pRollSource, pLangCode, pIncludeNonSettle, pIncludeInactiveAccount);
 
                     Dictionary<string, List<GetRptMarkerReturnTypeLstResult>> _dict = new Dictionary<string, List<GetRptMarkerReturnTypeLstResult>>();
                     if (_allLst.Count() > 0) {
