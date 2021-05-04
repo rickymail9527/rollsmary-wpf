@@ -2010,5 +2010,18 @@ namespace RollsMary.WebAPI.Finance.Controllers.V3 {
         }
         #endregion
 
+        #region 24.1 Setting
+        //24.1 Setting
+        [ActionName("getSupremeSysSetting")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult GetSupremeSysSetting() {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetSupremeSysSetting();
+            return Ok(_rp);
+        }
+        #endregion
+
     }
 }

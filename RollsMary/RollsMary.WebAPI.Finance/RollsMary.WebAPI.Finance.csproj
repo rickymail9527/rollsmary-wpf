@@ -169,6 +169,7 @@
     <Compile Include="Models\V2\GetAgentBal.cs" />
     <Compile Include="Models\V2\GetAgentBFExpenseSummary.cs" />
     <Compile Include="Models\V2\GetAgentBFPointSummary.cs" />
+    <Compile Include="Models\V2\GetSupremeSysSetting.cs" />
     <Compile Include="Models\V2\GetLastFinAppTerms.cs" />
     <Compile Include="Models\V2\GetAgentCapital.cs" />
     <Compile Include="Models\V2\GetAgentChipTranDetail.cs" />

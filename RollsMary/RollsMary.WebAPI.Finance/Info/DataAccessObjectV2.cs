@@ -11995,5 +11995,43 @@ namespace RollsMary.WebAPI.Finance.Info {
             return _rp;
         }
         #endregion
+
+        #region 24.1 Setting
+        /// <summary>
+        /// 24.1 Setting
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetSupremeSysSettingRp GetSupremeSysSetting() {
+            GetSupremeSysSettingRp _rp = new GetSupremeSysSettingRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    List<SupremeApp_GetSupremeSysSettingResult> _lst = _dc.SupremeApp_GetSupremeSysSetting().ToList();
+
+                    if (_lst.Any()) {
+                        _lst.ForEach(s => {
+                            _rp.Lst.Add(new GetSupremeSysSettingModel() {
+                                ItemCode = s.ItemCode,
+                                ItemValue = s.ItemValue,
+                            });
+                        });
+                    }
+                }
+            } catch (Exception _ex) {
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _ex.Message;
+            }
+
+            Logging("GetSupremeSysSetting", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
     }
 }
