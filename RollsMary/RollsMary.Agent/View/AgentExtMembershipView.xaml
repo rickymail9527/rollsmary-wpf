@@ -261,7 +261,8 @@
                                 <StackPanel>
                                     <uc:UcNationView DataContext="{Binding UcNationVM}" Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH'}" />
                                 </StackPanel>
-                                <StackPanel x:Name="spForSMS" Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH'}">
+                                <!--<StackPanel x:Name="spForSMS" Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH'}">-->
+                                <StackPanel x:Name="spForSMS">
                                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wBirthNationality}" />
                                         <TextBox
