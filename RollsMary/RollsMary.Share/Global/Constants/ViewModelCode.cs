@@ -393,6 +393,7 @@
 
         //Rolling
         public const string COUNTERBAL = "COUNTERBAL";
+        public const string COUNTERBAL_DICJ = "COUNTERBAL_DICJ";
         public const string SUNERP_AGENTAPPLICATIONTOKEN = "SUNERP_AGENTAPPLICATIONTOKEN";
 
         //B數 CounterBal

@@ -74798,6 +74798,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 櫃數表.
+        /// </summary>
+        public static string typeCOUNTERBAL_DICJ_Core {
+            get {
+                return ResourceManager.GetString("typeCOUNTERBAL_DICJ_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 好E投櫃數表.
         /// </summary>
         public static string typeCOUNTERBAL_EASYBET_Core {

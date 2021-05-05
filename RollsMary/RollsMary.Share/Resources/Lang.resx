@@ -35175,4 +35175,7 @@
   <data name="btnShowAgentPhoto" xml:space="preserve">
     <value>顯示圖片</value>
   </data>
+  <data name="typeCOUNTERBAL_DICJ_Core" xml:space="preserve">
+    <value>櫃數表</value>
+  </data>
 </root>

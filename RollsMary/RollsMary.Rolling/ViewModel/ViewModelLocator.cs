@@ -15,6 +15,7 @@ namespace RollsMary.Rolling.ViewModel {
             SimpleIoc.Default.Register<CounterBalAuditDtlViewModel>();
             SimpleIoc.Default.Register<CounterBalSettleViewModel>();
             SimpleIoc.Default.Register<CounterBalViewModel>();
+            SimpleIoc.Default.Register<CounterBal_DICJViewModel>();
             SimpleIoc.Default.Register<CounterRollingViewModel>();
             SimpleIoc.Default.Register<CounterRollOutSideViewModel>();
             SimpleIoc.Default.Register<CustChipTranTBShiftViewModel>();
@@ -84,6 +85,13 @@ namespace RollsMary.Rolling.ViewModel {
         public static CounterBalViewModel CounterBal(string pKey) {
             string _key = Func.Get_RealKey<CounterBalViewModel>(pKey);
             CounterBalViewModel _vm = ServiceLocator.Current.GetInstance<CounterBalViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static CounterBal_DICJViewModel CounterBal_DICJ(string pKey) {
+            string _key = Func.Get_RealKey<CounterBal_DICJViewModel>(pKey);
+            CounterBal_DICJViewModel _vm = ServiceLocator.Current.GetInstance<CounterBal_DICJViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -326,6 +334,7 @@ namespace RollsMary.Rolling.ViewModel {
             SimpleIoc.Default.Unregister<CounterBalAuditDtlViewModel>();
             SimpleIoc.Default.Unregister<CounterBalSettleViewModel>();
             SimpleIoc.Default.Unregister<CounterBalViewModel>();
+            SimpleIoc.Default.Unregister<CounterBal_DICJViewModel>();
             SimpleIoc.Default.Unregister<CounterRollingViewModel>();
             SimpleIoc.Default.Unregister<CounterRollOutSideViewModel>();
             SimpleIoc.Default.Unregister<CustChipTranTBShiftViewModel>();
