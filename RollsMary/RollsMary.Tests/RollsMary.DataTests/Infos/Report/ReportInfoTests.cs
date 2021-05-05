@@ -2365,7 +2365,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
         }
 
 
-        [Test()]
+        [Test(), Timeout(800000)]
         public void GetRptMaxRollingKeyTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetRptMaxRollingKey")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptMaxRollingKey").ToList();
@@ -20698,8 +20698,8 @@ namespace RollsMary.Data.Infos.Report.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptGiftTicketLstResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __info.GetRptGiftTicketLst();
+                        if (Func.IsUnitTestCase(_t.wType)) {                            
+                            _rtnList = __info.GetRptGiftTicketLst(JsonConvert.DeserializeObject<RequestModels.OnlyBaseRt>(_t.wInputJson));
                         }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptGiftTicketLstResult), __testresultlist);

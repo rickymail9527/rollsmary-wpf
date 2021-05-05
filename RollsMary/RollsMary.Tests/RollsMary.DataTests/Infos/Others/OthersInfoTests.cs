@@ -1340,7 +1340,7 @@ namespace RollsMary.Data.Infos.Others.Tests {
         }
 
 
-        [Test()]
+        [Test(), Timeout(800000)]
         public void GetMDCreditAgentInfoTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetMDCreditAgentInfo")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMDCreditAgentInfo").ToList();
@@ -1384,7 +1384,7 @@ namespace RollsMary.Data.Infos.Others.Tests {
         }
 
 
-        [Test()]
+        [Test(), Timeout(800000)]
         public void GetMDCashAgentInfoTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetMDCashAgentInfo")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMDCashAgentInfo").ToList();
