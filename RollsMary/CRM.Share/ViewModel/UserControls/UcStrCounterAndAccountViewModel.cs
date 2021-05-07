@@ -675,6 +675,10 @@ namespace CRM.Share.ViewModel.UserControls {
                         wOwnerAuthTelephone = _owners.FirstOrDefault().wTel;
                     }
                 }
+
+                if (string.IsNullOrEmpty(value)) {
+                    wOwnerAuthTelephone = "";
+                }
             }
         }
 
@@ -949,6 +953,8 @@ namespace CRM.Share.ViewModel.UserControls {
                     Utils.SetTelCountryCode(ref value);
 
                 Set(() => wOwnerAuthTelephone, ref __wOwnerAuthTelephone, value);
+
+                IsTelMask = true;
                 //} else {
                 //    ShowMessage(DialogType.Warning, "Incorrect Phone format");
                 //    Set(() => wOwnerAuthTelephone, ref __wOwnerAuthTelephone, "");
@@ -1354,6 +1360,8 @@ namespace CRM.Share.ViewModel.UserControls {
         private void UcAgentVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             if (e.PropertyName == "AgentData") {
                 if (sender != null) {
+
+                    IsTelMask = true;
                     this.IsBusy2 = true;
 
                     // 異步加載戶口代理跟進人RollsMary.dbo.mAgentFollow
