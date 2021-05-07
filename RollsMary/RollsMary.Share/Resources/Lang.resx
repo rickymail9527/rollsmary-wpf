@@ -35178,4 +35178,7 @@
   <data name="typeCOUNTERBAL_DICJ_Core" xml:space="preserve">
     <value>櫃數表</value>
   </data>
+  <data name="txtwTypeDesc" xml:space="preserve">
+    <value>借/還</value>
+  </data>
 </root>

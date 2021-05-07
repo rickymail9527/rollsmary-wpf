@@ -5756,7 +5756,7 @@
                                         <GridViewColumn DisplayMemberBinding="{Binding wIOUTypeDesc}" Header="{x:Static lang:Lang.global_txtTypeCode}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.global_txtAgent}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wCustCName}" Header="{x:Static lang:Lang.global_txtBorrower}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wTypeDesc}" Header="" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wTypeDesc}" Header="{x:Static lang:Lang.txtwTypeDesc}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wAmountHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtHKAmount10k}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wGroupAllTotal_Real, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtIOUAmount_10K}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrency}" />
