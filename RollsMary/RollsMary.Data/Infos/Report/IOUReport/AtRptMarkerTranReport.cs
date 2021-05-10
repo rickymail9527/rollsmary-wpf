@@ -52,6 +52,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pRollSource"] is string) pRollSource = __valCollect["pRollSource"].ToString();
             if (__valCollect["pIsFromAPI"] is string) pIsFromAPI = __valCollect["pIsFromAPI"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             __showReturn = pShowReturn;
 
@@ -60,7 +61,7 @@ namespace RollsMary.Data.Infos.Report {
             //IOU 借貸
             //*wcf start
             var _info = new ReportInfo();
-            List<GetRptMarkerTranResult> _markerDataLst = _info.GetMarkerTran2(pAgentCodeIn, pShowSubLevel, pCompanies, pCages, pFDate, pTDate, pIOUType, pRefNo, pLineGrp, pType, pRollSource, pLangCode);
+            List<GetRptMarkerTranResult> _markerDataLst = _info.GetMarkerTran2(pAgentCodeIn, pShowSubLevel, pCompanies, pCages, pFDate, pTDate, pIOUType, pRefNo, pLineGrp, pType, pRollSource, pLangCode, pIncludeInactiveAccount);
 
             langDict = new Dictionary<string, string>();
             List<GetRptLangResult> _langLst = _info.GetRptLang(pLangCode, "rMarkerTran");
