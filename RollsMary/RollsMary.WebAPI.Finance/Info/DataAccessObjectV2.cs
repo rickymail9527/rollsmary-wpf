@@ -195,6 +195,8 @@ namespace RollsMary.WebAPI.Finance.Info {
             */
 
             int pageCount = 0;
+            if (_rtnArr == null)
+                return pageCount;
 
             MemoryStream stream = new MemoryStream(_rtnArr);
             using (var r = new StreamReader(stream)) {

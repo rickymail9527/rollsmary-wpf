@@ -5445,7 +5445,7 @@
                                     <dxg:GridColumn
                                         Binding="{Binding wCName}"
                                         FieldName="wCName"
-                                        Header="AAA"
+                                        Header="{x:Static lang:Lang.wCName}"
                                         ReadOnly="True">
                                         <dxg:GridColumn.CellTemplate>
                                             <DataTemplate>
