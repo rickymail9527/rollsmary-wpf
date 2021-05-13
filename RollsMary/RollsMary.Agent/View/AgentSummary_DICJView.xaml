@@ -4869,7 +4869,7 @@
                                     <dxg:GridColumn
                                         Binding="{Binding wCName}"
                                         FieldName="wCName"
-                                        Header="AAA"
+                                        Header="{x:Static lang:Lang.wCName}"
                                         ReadOnly="True" />
                                     <!--  總信貸額  -->
                                     <!--<dxg:GridColumn Width="150" Header="{x:Static lang:Lang.wTotalCredit_10K}" DisplayMemberBinding="{Binding wCredit_Sum, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
