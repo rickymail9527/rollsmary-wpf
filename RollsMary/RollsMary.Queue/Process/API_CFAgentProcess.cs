@@ -34,6 +34,9 @@ namespace RollsMary.Queue {
 
                     _agentOld = _agentInfo.GetAgent_ByKey(_agentByKeyRt, ref pErrMsg);
 
+                    //udpate ivr incase agent reset ivrpw when application... OP#43957
+                    _setAgentRt.pAgentLstData.FirstOrDefault().wIVRPwd = _agentOld.wIVRPwd;
+
                     //_agentInfo.SetAgent(_setAgentRt, ref pErrCode, ref pErrMsg);
                     _agentData = _agentInfo.SetAgent(_setAgentRt, ref pErrCode, ref pErrMsg);
 
