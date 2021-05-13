@@ -7,5 +7,7 @@ namespace RollsMary.Wcf.ResponseModels.Enquiry {
     public class GetSMSDtlByIdRp : BaseListRp {
         [DataMember]
         public List<GetSMSDtlByIdResult> wLst { get; set; }
+        [DataMember]
+        public List<RollsMary.Data.DataContext.SUNERP.EnquiryContext.GetSMSDtlByIdResult> wLst_Sunerp { get; set; }
     }
 }

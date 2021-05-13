@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="EnquiryDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.EnquiryContext" ContextNamespace="RollsMary.Data.DataContext.EnquiryContext" Class="EnquiryDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetIOEnquiry" Method="GetIOEnquiry">
     <Parameter Name="pLocation" Type="System.String" DbType="VarChar(5)" />
@@ -77,28 +77,6 @@
       <Column Name="wMthInterestAmt" Type="System.Decimal" DbType="Decimal(38,6) NOT NULL" CanBeNull="false" />
       <Column Name="wDrinkShareAmount" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wDrinkNonShareAmount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetSMSDtlById" Method="GetSMSDtlById">
-    <Parameter Name="pRowId" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetSMSDtlByIdResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wRefRowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wTel" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
-      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wTranID" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
-      <Column Name="wReportDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wDoneDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wLang" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wSeqNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wAppsID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wAppsStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAppReadStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wSendSMS" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wSMSProvider" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spa.SetSMSDtl" Method="SetSMSDtl">
@@ -440,7 +418,7 @@
       <Column Name="wRequest_Guid" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
       <Column Name="wHasIVR" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wRequest_Data" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
-	  <Column Name="wVerificationDT" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wVerificationDT" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
       <Column Name="record_count" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
@@ -486,6 +464,29 @@
       <Column Name="wTranLogRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wUpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSDtlById" Method="GetSMSDtlById">
+    <Parameter Name="pRowId" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetSMSDtlByIdResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRefRowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wTranID" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="wReportDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wDoneDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wLang" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wSeqNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wAppsID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAppsStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAppReadStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wSendSMS" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wSMSProvider" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wSource" Type="System.String" DbType="VarChar(9) NOT NULL" CanBeNull="false" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
