@@ -1,6 +1,6 @@
-﻿using RollsMary.Share.Models;
+﻿using System.Collections.Generic;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System.Collections.Generic;
 
 namespace RollsMary.Share.Global.OptionLst {
 
@@ -9,6 +9,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> _lst_SO = new List<Option>();
         private static List<Option> _lst_CIO = new List<Option>();
         private static List<Option> _lst_Other = new List<Option>();
+        private static List<Option> _lst_RollSource_Operate = new List<Option>();
 
         private static List<RollSourceModel> _lst_RollSource = new List<RollSourceModel>();
         private static List<RollSourceModel> _lst_RollSourceV2 = new List<RollSourceModel>();
@@ -19,6 +20,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<RollSourceModel> _lst_RollSource_All = new List<RollSourceModel>();
         private static List<Option> _lst_RollSource_IOUPenalty = new List<Option>();
         private static List<Option> _lst_RollSource_IOUPenalty_All = new List<Option>();
+
 
         static RollSource() {
             _lst_SO.Add(new Option() { Key = "CAPITAL", Title = Lang.txtCapitalTranS });
@@ -56,7 +58,7 @@ namespace RollsMary.Share.Global.OptionLst {
             //_lst_RollSource_Hold_IOU.Add(new RollSourceModel() { Key = "HOLD_MAXIOU", Title = Lang.typeMarkerActionType_HOLDMAXIOU, wTranType = "CIO" });
 
 
-            
+
             _lst_RollSource_All.Add(new RollSourceModel() { Key = "", Title = "", wTranType = "" });
             _lst_RollSource_All.AddRange(_lst_RollSource);
 
@@ -87,6 +89,11 @@ namespace RollsMary.Share.Global.OptionLst {
 
             _lst_RollSource_IOUPenalty_All.Add(new Option() { Key = "", Title = Lang.All });
             _lst_RollSource_IOUPenalty_All.AddRange(_lst_RollSource_IOUPenalty);
+
+
+            _lst_RollSource_Operate.Add(new Option() { Key = "CIO", Title = Lang.RollSourceType_CIO });
+            _lst_RollSource_Operate.Add(new Option() { Key = "IOU", Title = "IOU" });
+            _lst_RollSource_Operate.Add(new Option() { Key = "CAPITAL", Title = Lang.RollSourceType_CAPITAL });
 
         }
 
@@ -157,6 +164,13 @@ namespace RollsMary.Share.Global.OptionLst {
         public static List<Option> Options_RollSource_IOUPenalty_All {
             get {
                 return _lst_RollSource_IOUPenalty_All;
+            }
+        }
+
+
+        public static List<Option> Options_RollSource_Operate_All {
+            get {
+                return _lst_RollSource_Operate;
             }
         }
     }
