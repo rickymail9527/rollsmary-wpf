@@ -64,6 +64,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLocationName"] is string) pLocationName = __valCollect["pLocationName"].ToString();
             if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             //For display
             string pAgentID = "";
@@ -153,7 +154,7 @@ namespace RollsMary.Data.Infos.Report {
             //+"及"+ ((pIOUType.Equals("Y")) ? "" : "不") + Lang.visible + "歸還資料";
 
             List<GetRptMarkerResult> _markerDataLst = _info.GetMarkerReport(pAgentCodeIn, "N", pSearchType, pShowSubLevel, pCompanies, pCages, pRefNo, pSettleDate, pShift, pLineGrp, pShowLevel,
-                                                                                 pShowOverDueOnly, pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, pType, string.Empty, pLangCode);
+                                                                                 pShowOverDueOnly, pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, pType, string.Empty, pLangCode, pIncludeInactiveAccount);
 
             foreach (GetRptMarkerResult _r in _markerDataLst) {
                 if (pShowSubLevel == "N") {

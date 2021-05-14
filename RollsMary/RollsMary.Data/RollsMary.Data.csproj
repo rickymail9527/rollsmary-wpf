@@ -413,6 +413,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Core.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\SUNERP\Enquiry.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Enquiry.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\SUNERP\Marker.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -4368,6 +4373,14 @@
     </None>
     <None Include="DataContext\SUNERP\Core.dbml.layout">
       <DependentUpon>Core.dbml</DependentUpon>
+    </None>
+    <None Include="DataContext\SUNERP\Enquiry.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>Enquiry.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="DataContext\SUNERP\Enquiry.dbml.layout">
+      <DependentUpon>Enquiry.dbml</DependentUpon>
     </None>
     <None Include="DataContext\SUNERP\Marker.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>

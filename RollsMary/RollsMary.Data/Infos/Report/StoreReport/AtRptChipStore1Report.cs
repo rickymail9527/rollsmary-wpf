@@ -48,6 +48,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pCustomerRid"] is string) int.TryParse(__valCollect["pCustomerRid"].ToString(), out pCustomerRid);
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
             pIsSysTran = "Y";
 
             var _info = new ReportInfo();
@@ -98,7 +99,7 @@ namespace RollsMary.Data.Infos.Report {
 
             List<GetRptChipTranDtlResult> _TranDataLstMain = new List<GetRptChipTranDtlResult>();
             if (!string.IsNullOrEmpty(pAgentCodeIn)) {
-                _TranDataLstMain = _info.GetRptChipTranDtl(pCompNo, pAgentCodeIn, pFDate, pTDate, pSearchType, pLineGrp, pRefNo, _pIsInternal, pLocation, pCustomerRid, pIsSysTran, pLangCode).ToList();
+                _TranDataLstMain = _info.GetRptChipTranDtl(pCompNo, pAgentCodeIn, pFDate, pTDate, pSearchType, pLineGrp, pRefNo, _pIsInternal, pLocation, pCustomerRid, pIsSysTran, pIncludeInactiveAccount, pLangCode).ToList();
 
                 //_TranDataLstMain = _info.GetRptChipTranDtl(0, "1000010180", Convert.ToDateTime("28/10/2014"), Convert.ToDateTime("03/06/2016"), "B", "", "", "N", "", 0, "zh-TW").ToList();
             }

@@ -70766,6 +70766,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 借/還.
+        /// </summary>
+        public static string txtwTypeDesc {
+            get {
+                return ResourceManager.GetString("txtwTypeDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 永利(通用).
         /// </summary>
         public static string txtWynnCommon {

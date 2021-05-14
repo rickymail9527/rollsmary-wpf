@@ -116,6 +116,17 @@ namespace RollsMary.Enquiry.Service {
             }
             return _rtn;
         }
+        public async Task<GetSMSDtlByIdRp> SUNERP_SetSMSDtl(SetSMSDtlRt pRt) {
+            GetSMSDtlByIdRp _rtn = new GetSMSDtlByIdRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SUNERP_SetSMSDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
         public async Task<GetIOEnquiryRp> GetIOEnquiry(GetIOEnquiryRt pRt) {
             GetIOEnquiryRp _rtn = new GetIOEnquiryRp();
