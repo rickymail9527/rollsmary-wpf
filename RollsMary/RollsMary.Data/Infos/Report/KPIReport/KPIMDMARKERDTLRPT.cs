@@ -5,6 +5,7 @@ using System.Linq;
 using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Data.Infos.Report {
     public class KPIMDMARKERDTLRPT : BaseExcelReport, IExcelReport {
@@ -70,8 +71,13 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["J" + _rowNumStr].Value = FormatAmount(item.wSettleMarkerAmt);
                         //_ws.Cells["L" + _rowNumStr].Value = item.wReturnMCommRate;
                         _ws.Cells["K" + _rowNumStr].Value = item.wReturnIOUCommAmt;
-                        _ws.Cells["L" + _rowNumStr].Value = item.wIsMiss;
+                        _ws.Cells["L" + _rowNumStr].Value = item.wDetailRemark;
                         _ws.Cells["M" + _rowNumStr].Value = item.wFinalRoleCommAmt;
+                        _ws.Cells["N" + _rowNumStr].Value = item.wAgentLevelIsStopM == "Y" ? Lang.txtAgentLevelIsStopM : "";
+                        _ws.Cells["O" + _rowNumStr].Value = item.wOperateRefNo;
+                        _ws.Cells["P" + _rowNumStr].Value = Share.Global.OptionLst.RollSource.Options_RollSource_Operate_All.Where(x => x.Key == item.wRollSource).Select(x => x.Title).FirstOrDefault() ?? "";
+                        _ws.Cells["Q" + _rowNumStr].Value = FormatAmount(item.wCapitalAmtHKD);
+
 
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();
@@ -92,7 +98,11 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["K" + _rowNumStr].Value = FormatAmount(item.wSettleMarkerAmt);
                         //_ws.Cells["L" + _rowNumStr].Value = item.wReturnMCommRate;
                         _ws.Cells["L" + _rowNumStr].Value = item.wReturnIOUCommAmt;
-                        _ws.Cells["M" + _rowNumStr].Value = item.wIsMiss;
+                        _ws.Cells["M" + _rowNumStr].Value = item.wDetailRemark;
+                        _ws.Cells["N" + _rowNumStr].Value = item.wAgentLevelIsStopM == "Y" ? Lang.txtAgentLevelIsStopM : "";
+                        _ws.Cells["O" + _rowNumStr].Value = item.wOperateRefNo;
+                        _ws.Cells["P" + _rowNumStr].Value = Share.Global.OptionLst.RollSource.Options_RollSource_Operate_All.Where(x => x.Key == item.wRollSource).Select(x => x.Title).FirstOrDefault() ?? "";
+                        _ws.Cells["Q" + _rowNumStr].Value = FormatAmount(item.wCapitalAmtHKD);
 
 
                         _rowNum++;

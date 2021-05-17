@@ -35108,6 +35108,9 @@
   <data name="txtMsgADAccountNotActive" xml:space="preserve">
     <value>AD Account 不是活躍</value>
   </data>
+	<data name="txtAgentLevelIsStopM" xml:space="preserve">
+    <value>上線戶口停M</value>
+  </data>
   <data name="action_SAVE_OTO_type" xml:space="preserve">
     <value>特批配碼開工</value>
   </data>
@@ -35153,7 +35156,6 @@
   <data name="typeSUNERP_APPROVAL_CREDIT_CONTROL_APPL_Core" xml:space="preserve">
     <value>信貸設定申請</value>
   </data>
-
   <data name="txtPitCount_OS" xml:space="preserve">
     <value>開工場數</value>
   </data>
