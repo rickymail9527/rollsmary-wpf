@@ -74888,6 +74888,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 帳房轉碼.
+        /// </summary>
+        public static string typeCOUNTERROLLING_DICJ_Core {
+            get {
+                return ResourceManager.GetString("typeCOUNTERROLLING_DICJ_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 離場.
         /// </summary>
         public static string typeCOUNTERROLLOUTSIDE_Core {
@@ -78682,6 +78691,15 @@ namespace RollsMary.Share.Resources {
         public static string typeMARKERLST_Core {
             get {
                 return ResourceManager.GetString("typeMARKERLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 貸款管理.
+        /// </summary>
+        public static string typeMARKERLST_DICJ_Core {
+            get {
+                return ResourceManager.GetString("typeMARKERLST_DICJ_Core", resourceCulture);
             }
         }
         

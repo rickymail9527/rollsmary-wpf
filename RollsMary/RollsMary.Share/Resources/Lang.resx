@@ -35181,4 +35181,10 @@
   <data name="txtwTypeDesc" xml:space="preserve">
     <value>借/還</value>
   </data>
+  <data name="typeCOUNTERROLLING_DICJ_Core" xml:space="preserve">
+    <value>帳房轉碼</value>
+  </data>
+  <data name="typeMARKERLST_DICJ_Core" xml:space="preserve">
+    <value>貸款管理</value>
+  </data>
 </root>

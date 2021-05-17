@@ -8,6 +8,7 @@ namespace RollsMary.Share.Global.OptionLst.Financial {
     public class FinancialTranTypeLst {
 
         private static List<Option> __lst = new List<Option>();
+        private static List<Option> __lst_DICJ = new List<Option>();
 
         static FinancialTranTypeLst() {
             __lst.Add(new Option() {
@@ -25,6 +26,8 @@ namespace RollsMary.Share.Global.OptionLst.Financial {
                 Color = new SolidColorBrush(Color.FromArgb(255, 229, 20, 0)),
                 ColorEnd = new SolidColorBrush(Color.FromArgb(255, 140, 20, 0))
             });
+
+            __lst_DICJ.AddRange(__lst);
 
             __lst.Add(new Option() {
                 Key = "MTHINTEREST",
@@ -88,6 +91,15 @@ namespace RollsMary.Share.Global.OptionLst.Financial {
                 return __lst;
             }
         }
+        public static List<Option> Options_DICJ {
+            get {
+                foreach (var item in __lst_DICJ) {
+                    item.IsEnabled = true;
+                }
+                return __lst_DICJ;
+            }
+        }
+
 
     }
 }

@@ -107,6 +107,7 @@
     <Compile Include="ViewModel\MarkerDtlV2_DICJViewModel.cs" />
     <Compile Include="ViewModel\MarkerDtlV2ViewModel.cs" />
     <Compile Include="ViewModel\MarkerDtlViewModel.cs" />
+    <Compile Include="ViewModel\MarkerLstViewModel_DICJ.cs" />
     <Compile Include="ViewModel\MarkerLstViewModel.cs" />
     <Compile Include="ViewModel\MarkerReturnDtlViewModel.cs" />
     <Compile Include="ViewModel\MarkerRoveRefNoLstViewModel.cs" />
@@ -138,6 +139,9 @@
     </Compile>
     <Compile Include="View\MarkerDtlView.xaml.cs">
       <DependentUpon>MarkerDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MarkerLstView_DICJ.xaml.cs">
+      <DependentUpon>MarkerLstView_DICJ.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\MarkerLstView.xaml.cs">
       <DependentUpon>MarkerLstView.xaml</DependentUpon>
@@ -197,6 +201,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\MarkerDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\MarkerLstView_DICJ.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

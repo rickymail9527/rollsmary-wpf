@@ -148,6 +148,7 @@
     <Compile Include="ViewModel\CounterBalViewModel.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ViewModel\CounterRollingViewModel_DICJ.cs" />
     <Compile Include="ViewModel\CounterRollingViewModel.cs" />
     <Compile Include="ViewModel\CounterRollOutSideViewModel.cs" />
     <Compile Include="ViewModel\CustChipTranTBShiftViewModel.cs" />
@@ -207,6 +208,9 @@
     </Compile>
     <Compile Include="View\CounterBalView.xaml.cs">
       <DependentUpon>CounterBalView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CounterRollingView_DICJ.xaml.cs">
+      <DependentUpon>CounterRollingView_DICJ.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\CounterRollingView.xaml.cs">
       <DependentUpon>CounterRollingView.xaml</DependentUpon>
@@ -351,6 +355,10 @@
     <Page Include="View\CounterBalView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CounterRollingView_DICJ.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\CounterRollingView.xaml">
       <Generator>MSBuild:Compile</Generator>

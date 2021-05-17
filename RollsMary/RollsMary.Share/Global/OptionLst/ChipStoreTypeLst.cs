@@ -10,6 +10,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lstB_REPAYMENT = new List<Option>();
         private static List<Option> __lstI_REPAYMENT = new List<Option>();
         private static List<Option> __lstO_REPAYMENT = new List<Option>();
+        private static List<Option> __lst_REPAYMENT_DICJ = new List<Option>();
         private static List<Option> __lst_REPAYMENT = new List<Option>();
         private static List<Option> __lst_FundSource = new List<Option>();
 
@@ -69,6 +70,10 @@ namespace RollsMary.Share.Global.OptionLst {
 
             //其他...
             __lstO_REPAYMENT.Add(new Option() { Key = "C", Title = Lang.txtMarkerReturnTypeC });
+
+            //DICJ
+            __lst_REPAYMENT_DICJ.Add(new Option() { Key = "C", Title = Lang.txtMarkerReturnTypeC });
+            __lst_REPAYMENT_DICJ.Add(new Option() { Key = "W", Title = Lang.txtMarkerReturnTypeW });
 
 
             __lst_FundSource.Add(new Option() { Key = "STORE_C", Title = Lang.txtCash });
@@ -131,6 +136,16 @@ namespace RollsMary.Share.Global.OptionLst {
                     item.IsEnabled = true;
                 }
                 return __lstO_REPAYMENT;
+            }
+        }
+
+
+        public static List<Option> Option_REPAYMENT_DICJ {
+            get {
+                foreach (var item in __lst_REPAYMENT_DICJ) {
+                    item.IsEnabled = true;
+                }
+                return __lst_REPAYMENT_DICJ;
             }
         }
 

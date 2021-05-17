@@ -597,6 +597,11 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     }
                 }
 
+                if (LoginInfo.wIsDICJ) {
+                    __currCodeResult = new List<Option>() { Share.Global.OptionLst.CurrCodeLst.Options.Where(q => q.Key == "HKD").FirstOrDefault() };
+                }
+
+
                 return __currCodeResult;
             }
             set {
