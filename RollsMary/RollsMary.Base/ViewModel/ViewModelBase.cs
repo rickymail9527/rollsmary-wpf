@@ -357,7 +357,7 @@ namespace RollsMary.Base.ViewModel {
             return LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == pFunctionCd && q.wActionType == pActionType && q.wActionType != "MENU").Any();
         }
 
-        public Share.Models.RoleFunctionModel Get_RoleFunction(string pActionType, string pFunctionCd) {
+        public Share.Models.RoleFunctionModel Get_RoleFunction(string pActionType, string pFunctionCd, CommandLst pCommand = CommandLst.ResetCommand) {
             if (Check_RoleFunction(pActionType, pFunctionCd)) {
                 RoleFunctionModel _rtn = LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == pFunctionCd && q.wActionType == pActionType && q.wActionType != "MENU").FirstOrDefault();
 
@@ -368,6 +368,17 @@ namespace RollsMary.Base.ViewModel {
 
                 if (LoginInfo.wDept != "CAGE" && new string[] { "SEARCH_SECRET" }.Contains(pActionType)) {
                     _rtn.wChkAuthStaffCard = 'N';
+                }
+
+                switch (pCommand) {
+                    case CommandLst.ExportExcel1Command:
+                    case CommandLst.ExportExcel2Command:
+                    case CommandLst.ExportExcel3Command:
+                    case CommandLst.ExportExcel4Command:
+                        _rtn.wChkStaffCard = 'Y';
+                        break;
+                    default:
+                        break;
                 }
 
                 return _rtn;
@@ -423,7 +434,7 @@ namespace RollsMary.Base.ViewModel {
                 Authorized = null;
             }
 
-            Share.Models.RoleFunctionModel _rf = Get_RoleFunction(pActionType, pFunctionCd);
+            Share.Models.RoleFunctionModel _rf = Get_RoleFunction(pActionType, pFunctionCd, pCommand);
 
             //Check mSysTable EXCLUDE_AUTH_LINEGRP Skip other Line grp Checking Auth
             string _skipAuthLineGrp = SysInfo.mSysTable.Where(q => q.wItemCode == "EXCLUDE_AUTH_LINEGRP").Select(s => s.wValue).FirstOrDefault();
