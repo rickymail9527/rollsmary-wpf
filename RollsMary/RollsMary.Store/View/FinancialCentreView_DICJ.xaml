@@ -2498,7 +2498,7 @@
                                     </GridViewColumn>
                                     <!--<GridViewColumn DisplayMemberBinding="{Binding wFreezeAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wFreezeAmt}" />-->
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.wFreezeAmt}">
+                                    <!--<GridViewColumn Header="{x:Static lang:Lang.wFreezeAmt}">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock
@@ -2514,7 +2514,7 @@
                                                 </TextBlock>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
+                                    </GridViewColumn>-->
 
                                     <!--<GridViewColumn Header="{x:Static lang:Lang.wRemark}">
                                     <GridViewColumn.CellTemplate>

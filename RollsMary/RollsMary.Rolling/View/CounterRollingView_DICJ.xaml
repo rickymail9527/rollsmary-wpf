@@ -500,7 +500,7 @@
                                         </GridViewColumn>
                                         <GridViewColumn DisplayMemberBinding="{Binding wShowType}" Header="{x:Static lang:Lang.txtChipType}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding TelbTranVer, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbTranVerOptLst.OptionsAll}}" Header="{x:Static lang:Lang.txtTelbTranVer}" />-->
-                                        <GridViewColumn Header="{x:Static lang:Lang.txtATARefNo}">
+                                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtATARefNo}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <TextBlock
@@ -516,7 +516,7 @@
                                                     </TextBlock>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
-                                        </GridViewColumn>
+                                        </GridViewColumn>-->
                                     </GridView>
                                 </sc:ListViewEx.View>
                             </sc:ListViewEx>
