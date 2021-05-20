@@ -47,6 +47,7 @@
       <Column Name="wSendSMS" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wSMSProvider" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="wSource" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wSender" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>

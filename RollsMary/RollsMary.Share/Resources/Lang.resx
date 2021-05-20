@@ -35189,4 +35189,7 @@
   <data name="typeMARKERLST_DICJ_Core" xml:space="preserve">
     <value>貸款管理</value>
   </data>
+  <data name="typeFINANCIAL_CENTRE_DICJ_Core" xml:space="preserve">
+    <value>綜合理財</value>
+  </data>
 </root>

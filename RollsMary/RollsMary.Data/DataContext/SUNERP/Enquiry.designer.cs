@@ -159,6 +159,8 @@ namespace RollsMary.Data.DataContext.SUNERP.EnquiryContext
 		
 		private string _wSource;
 		
+		private string _wSender;
+		
 		private System.Nullable<int> _wRecordCount;
 		
 		public GetSMSDtlByIdResult()
@@ -433,6 +435,22 @@ namespace RollsMary.Data.DataContext.SUNERP.EnquiryContext
 				if ((this._wSource != value))
 				{
 					this._wSource = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSender", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wSender
+		{
+			get
+			{
+				return this._wSender;
+			}
+			set
+			{
+				if ((this._wSender != value))
+				{
+					this._wSender = value;
 				}
 			}
 		}

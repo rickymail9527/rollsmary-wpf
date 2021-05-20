@@ -147,13 +147,6 @@ namespace RollsMary.Data.DataContext.EnquiryContext
 			return ((ISingleResult<GetIVRActionVerifyRequestDtl_EnquiryResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSDtl")]
-		public ISingleResult<GetSMSDtlResult> GetSMSDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pSource)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefRowID, pSource);
-			return ((ISingleResult<GetSMSDtlResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSMessageLang")]
 		public ISingleResult<GetSMSMessageLangResult> GetSMSMessageLang([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pSource)
 		{
@@ -271,6 +264,13 @@ namespace RollsMary.Data.DataContext.EnquiryContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowId);
 			return ((ISingleResult<GetSMSDtlByIdResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSDtl")]
+		public ISingleResult<GetSMSDtlResult> GetSMSDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pSource)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefRowID, pSource);
+			return ((ISingleResult<GetSMSDtlResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -2465,338 +2465,6 @@ namespace RollsMary.Data.DataContext.EnquiryContext
 				if ((this._wToAgentCName != value))
 				{
 					this._wToAgentCName = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetSMSDtlResult
-	{
-		
-		private long _RowID;
-		
-		private long _wRefRowID;
-		
-		private string _wAgentCodeIn;
-		
-		private string _wTel;
-		
-		private System.Nullable<System.DateTime> _wSendDateTime;
-		
-		private string _wStatus;
-		
-		private string _wTranID;
-		
-		private System.Nullable<System.DateTime> _wReportDateTime;
-		
-		private System.Nullable<System.DateTime> _wDoneDateTime;
-		
-		private string _wLang;
-		
-		private string _wSeqNo;
-		
-		private string _wAppsID;
-		
-		private System.Nullable<char> _wAppsStatus;
-		
-		private System.Nullable<char> _wAppReadStatus;
-		
-		private string _wSendSMS;
-		
-		private string _wSMSProvider;
-		
-		private string _wSource;
-		
-		private System.Nullable<int> _wRecordCount;
-		
-		public GetSMSDtlResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefRowID", DbType="BigInt NOT NULL")]
-		public long wRefRowID
-		{
-			get
-			{
-				return this._wRefRowID;
-			}
-			set
-			{
-				if ((this._wRefRowID != value))
-				{
-					this._wRefRowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTel", DbType="VarChar(500) NOT NULL", CanBeNull=false)]
-		public string wTel
-		{
-			get
-			{
-				return this._wTel;
-			}
-			set
-			{
-				if ((this._wTel != value))
-				{
-					this._wTel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSendDateTime", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wSendDateTime
-		{
-			get
-			{
-				return this._wSendDateTime;
-			}
-			set
-			{
-				if ((this._wSendDateTime != value))
-				{
-					this._wSendDateTime = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(2)")]
-		public string wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranID", DbType="VarChar(1000)")]
-		public string wTranID
-		{
-			get
-			{
-				return this._wTranID;
-			}
-			set
-			{
-				if ((this._wTranID != value))
-				{
-					this._wTranID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReportDateTime", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wReportDateTime
-		{
-			get
-			{
-				return this._wReportDateTime;
-			}
-			set
-			{
-				if ((this._wReportDateTime != value))
-				{
-					this._wReportDateTime = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoneDateTime", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wDoneDateTime
-		{
-			get
-			{
-				return this._wDoneDateTime;
-			}
-			set
-			{
-				if ((this._wDoneDateTime != value))
-				{
-					this._wDoneDateTime = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLang", DbType="VarChar(5)")]
-		public string wLang
-		{
-			get
-			{
-				return this._wLang;
-			}
-			set
-			{
-				if ((this._wLang != value))
-				{
-					this._wLang = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="VarChar(20)")]
-		public string wSeqNo
-		{
-			get
-			{
-				return this._wSeqNo;
-			}
-			set
-			{
-				if ((this._wSeqNo != value))
-				{
-					this._wSeqNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAppsID", DbType="VarChar(50)")]
-		public string wAppsID
-		{
-			get
-			{
-				return this._wAppsID;
-			}
-			set
-			{
-				if ((this._wAppsID != value))
-				{
-					this._wAppsID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAppsStatus", DbType="Char(1)")]
-		public System.Nullable<char> wAppsStatus
-		{
-			get
-			{
-				return this._wAppsStatus;
-			}
-			set
-			{
-				if ((this._wAppsStatus != value))
-				{
-					this._wAppsStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAppReadStatus", DbType="Char(1)")]
-		public System.Nullable<char> wAppReadStatus
-		{
-			get
-			{
-				return this._wAppReadStatus;
-			}
-			set
-			{
-				if ((this._wAppReadStatus != value))
-				{
-					this._wAppReadStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSendSMS", DbType="VarChar(1)")]
-		public string wSendSMS
-		{
-			get
-			{
-				return this._wSendSMS;
-			}
-			set
-			{
-				if ((this._wSendSMS != value))
-				{
-					this._wSendSMS = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSProvider", DbType="VarChar(10)")]
-		public string wSMSProvider
-		{
-			get
-			{
-				return this._wSMSProvider;
-			}
-			set
-			{
-				if ((this._wSMSProvider != value))
-				{
-					this._wSMSProvider = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSource", DbType="VarChar(9) NOT NULL", CanBeNull=false)]
-		public string wSource
-		{
-			get
-			{
-				return this._wSource;
-			}
-			set
-			{
-				if ((this._wSource != value))
-				{
-					this._wSource = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
-		public System.Nullable<int> wRecordCount
-		{
-			get
-			{
-				return this._wRecordCount;
-			}
-			set
-			{
-				if ((this._wRecordCount != value))
-				{
-					this._wRecordCount = value;
 				}
 			}
 		}
@@ -5059,6 +4727,356 @@ namespace RollsMary.Data.DataContext.EnquiryContext
 				if ((this._wSource != value))
 				{
 					this._wSource = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
+		public System.Nullable<int> wRecordCount
+		{
+			get
+			{
+				return this._wRecordCount;
+			}
+			set
+			{
+				if ((this._wRecordCount != value))
+				{
+					this._wRecordCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSDtlResult
+	{
+		
+		private long _RowID;
+		
+		private long _wRefRowID;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wTel;
+		
+		private System.Nullable<System.DateTime> _wSendDateTime;
+		
+		private string _wStatus;
+		
+		private string _wTranID;
+		
+		private System.Nullable<System.DateTime> _wReportDateTime;
+		
+		private System.Nullable<System.DateTime> _wDoneDateTime;
+		
+		private string _wLang;
+		
+		private string _wSeqNo;
+		
+		private string _wAppsID;
+		
+		private System.Nullable<char> _wAppsStatus;
+		
+		private System.Nullable<char> _wAppReadStatus;
+		
+		private string _wSendSMS;
+		
+		private string _wSMSProvider;
+		
+		private string _wSource;
+		
+		private string _wSender;
+		
+		private System.Nullable<int> _wRecordCount;
+		
+		public GetSMSDtlResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefRowID", DbType="BigInt NOT NULL")]
+		public long wRefRowID
+		{
+			get
+			{
+				return this._wRefRowID;
+			}
+			set
+			{
+				if ((this._wRefRowID != value))
+				{
+					this._wRefRowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTel", DbType="VarChar(500)")]
+		public string wTel
+		{
+			get
+			{
+				return this._wTel;
+			}
+			set
+			{
+				if ((this._wTel != value))
+				{
+					this._wTel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSendDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wSendDateTime
+		{
+			get
+			{
+				return this._wSendDateTime;
+			}
+			set
+			{
+				if ((this._wSendDateTime != value))
+				{
+					this._wSendDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(2)")]
+		public string wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranID", DbType="VarChar(1000)")]
+		public string wTranID
+		{
+			get
+			{
+				return this._wTranID;
+			}
+			set
+			{
+				if ((this._wTranID != value))
+				{
+					this._wTranID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReportDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wReportDateTime
+		{
+			get
+			{
+				return this._wReportDateTime;
+			}
+			set
+			{
+				if ((this._wReportDateTime != value))
+				{
+					this._wReportDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoneDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wDoneDateTime
+		{
+			get
+			{
+				return this._wDoneDateTime;
+			}
+			set
+			{
+				if ((this._wDoneDateTime != value))
+				{
+					this._wDoneDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLang", DbType="VarChar(5)")]
+		public string wLang
+		{
+			get
+			{
+				return this._wLang;
+			}
+			set
+			{
+				if ((this._wLang != value))
+				{
+					this._wLang = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="VarChar(20)")]
+		public string wSeqNo
+		{
+			get
+			{
+				return this._wSeqNo;
+			}
+			set
+			{
+				if ((this._wSeqNo != value))
+				{
+					this._wSeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAppsID", DbType="VarChar(50)")]
+		public string wAppsID
+		{
+			get
+			{
+				return this._wAppsID;
+			}
+			set
+			{
+				if ((this._wAppsID != value))
+				{
+					this._wAppsID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAppsStatus", DbType="Char(1)")]
+		public System.Nullable<char> wAppsStatus
+		{
+			get
+			{
+				return this._wAppsStatus;
+			}
+			set
+			{
+				if ((this._wAppsStatus != value))
+				{
+					this._wAppsStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAppReadStatus", DbType="Char(1)")]
+		public System.Nullable<char> wAppReadStatus
+		{
+			get
+			{
+				return this._wAppReadStatus;
+			}
+			set
+			{
+				if ((this._wAppReadStatus != value))
+				{
+					this._wAppReadStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSendSMS", DbType="VarChar(1)")]
+		public string wSendSMS
+		{
+			get
+			{
+				return this._wSendSMS;
+			}
+			set
+			{
+				if ((this._wSendSMS != value))
+				{
+					this._wSendSMS = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSProvider", DbType="VarChar(10)")]
+		public string wSMSProvider
+		{
+			get
+			{
+				return this._wSMSProvider;
+			}
+			set
+			{
+				if ((this._wSMSProvider != value))
+				{
+					this._wSMSProvider = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSource", DbType="VarChar(9) NOT NULL", CanBeNull=false)]
+		public string wSource
+		{
+			get
+			{
+				return this._wSource;
+			}
+			set
+			{
+				if ((this._wSource != value))
+				{
+					this._wSource = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSender", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wSender
+		{
+			get
+			{
+				return this._wSender;
+			}
+			set
+			{
+				if ((this._wSender != value))
+				{
+					this._wSender = value;
 				}
 			}
 		}

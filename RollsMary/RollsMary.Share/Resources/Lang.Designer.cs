@@ -76940,6 +76940,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 綜合理財.
+        /// </summary>
+        public static string typeFINANCIAL_CENTRE_DICJ_Core {
+            get {
+                return ResourceManager.GetString("typeFINANCIAL_CENTRE_DICJ_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 跟單人報表.
         /// </summary>
         public static string typeFOLLOWERRPT_ReportGrp {

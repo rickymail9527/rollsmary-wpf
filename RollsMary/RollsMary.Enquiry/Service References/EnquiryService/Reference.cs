@@ -2123,6 +2123,9 @@ namespace RollsMary.Enquiry.EnquiryService {
         private string wSendSMSField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSenderField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSeqNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2312,6 +2315,19 @@ namespace RollsMary.Enquiry.EnquiryService {
                 if ((object.ReferenceEquals(this.wSendSMSField, value) != true)) {
                     this.wSendSMSField = value;
                     this.RaisePropertyChanged("wSendSMS");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSender {
+            get {
+                return this.wSenderField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSenderField, value) != true)) {
+                    this.wSenderField = value;
+                    this.RaisePropertyChanged("wSender");
                 }
             }
         }
@@ -4488,6 +4504,9 @@ namespace RollsMary.Enquiry.EnquiryService {
         private string wSendSMSField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSenderField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSeqNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4677,6 +4696,19 @@ namespace RollsMary.Enquiry.EnquiryService {
                 if ((object.ReferenceEquals(this.wSendSMSField, value) != true)) {
                     this.wSendSMSField = value;
                     this.RaisePropertyChanged("wSendSMS");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSender {
+            get {
+                return this.wSenderField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSenderField, value) != true)) {
+                    this.wSenderField = value;
+                    this.RaisePropertyChanged("wSender");
                 }
             }
         }

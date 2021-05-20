@@ -227,30 +227,6 @@
       <Column Name="wToAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetSMSDtl" Method="GetSMSDtl">
-    <Parameter Name="pRefRowID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pSource" Type="System.String" DbType="VarChar(30)" />
-    <ElementType Name="GetSMSDtlResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wRefRowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wTel" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
-      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wTranID" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
-      <Column Name="wReportDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wDoneDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wLang" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wSeqNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wAppsID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wAppsStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAppReadStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wSendSMS" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wSMSProvider" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wSource" Type="System.String" DbType="VarChar(9) NOT NULL" CanBeNull="false" />
-      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetSMSMessageLang" Method="GetSMSMessageLang">
     <Parameter Name="pRefRowID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pSource" Type="System.String" DbType="VarChar(30)" />
@@ -486,6 +462,31 @@
       <Column Name="wSendSMS" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wSMSProvider" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="wSource" Type="System.String" DbType="VarChar(9) NOT NULL" CanBeNull="false" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSDtl" Method="GetSMSDtl">
+    <Parameter Name="pRefRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pSource" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetSMSDtlResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRefRowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wTranID" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="wReportDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wDoneDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wLang" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wSeqNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wAppsID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAppsStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAppReadStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wSendSMS" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wSMSProvider" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wSource" Type="System.String" DbType="VarChar(9) NOT NULL" CanBeNull="false" />
+      <Column Name="wSender" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>

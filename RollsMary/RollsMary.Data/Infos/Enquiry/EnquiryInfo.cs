@@ -198,7 +198,7 @@ namespace RollsMary.Data.Infos.Enquiry {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _pRowId = _dc.SetSMSDtl(_rt.wRefRowID, _rt.wAgentCodeIn, _rt.wTel, _rt.wSendDateTime, _rt.wStatus.ToString(), _rt.wTranID, _rt.wReportDateTime,
                              _rt.wDoneDateTime, _rt.wLang, _rt.wSeqNo, _rt.wAppsID, _rt.wAppsStatus, _rt.wAppReadStatus, _rt.wSendSMS, "",
-                             _rt.wSMSProvider, "", 'N', "", pRt.bMainCompNo, pRt.pResend, ref pErrCode, ref pMsg).ToList().FirstOrDefault().RowId;
+                             _rt.wSMSProvider, _rt.wSender, 'N', "", pRt.bMainCompNo, pRt.pResend, ref pErrCode, ref pMsg).ToList().FirstOrDefault().RowId;
                     _rtnList = _dc.GetSMSDtlById(_pRowId).ToList();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
