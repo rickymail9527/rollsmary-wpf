@@ -202,13 +202,13 @@ namespace RollsMary.Data.FlowTests {
                 TestFlowResultDtlModel testResultDtlModel = Func.AddToTestFlowResult(rtnList, _sGUIDForTestBatchNo, sw, _iTestCaseSeqNo, t, rtnMsg, false, null, _rstLst);
                 if (testResultDtlModel.wTestResult == "Fail") {
                     currTestRst = "Fail";
-                    _rtnMsg = testResultDtlModel.wTestResultMessage;
+                    _rtnMsg = testResultDtlModel.wMsg;
                 }
             } catch (Exception _ex) {
                 TestFlowResultDtlModel testResultDtlModel = Func.AddToTestFlowResult(rtnList, _sGUIDForTestBatchNo, sw, _iTestCaseSeqNo, t, _ex.Message, true, null, _rstLst);
                 currTestRst = "Fail";
                 _isContinue = false;
-                _rtnMsg = testResultDtlModel.wTestResultMessage;
+                _rtnMsg = testResultDtlModel.wMsg;
             }
 
             if (currTestRst != "") _testResult = currTestRst;
@@ -307,6 +307,7 @@ namespace RollsMary.Data.FlowTests {
         public void AfterAllTest() {
             //Save result to DB.
             Func.SaveTestFlowResult(__dtTestStartTime, __testResultList, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, __testLogConnection, __testProcessID);
+            Func.SaveTestFlowResultDtlCall(__testResultList);
         }
 
         public bool stepStart(string p_processGrp, bool p_runFinishWhenFail) {
