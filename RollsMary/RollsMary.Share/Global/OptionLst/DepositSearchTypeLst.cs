@@ -39,7 +39,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
             __lstDIJC.Add(new Option() { Key = DepCondSearchType.I.ToString(), Title = Lang.global_txtChipTranTypeI });
             __lstDIJC.Add(new Option() { Key = DepCondSearchType.B.ToString(), Title = Lang.txtChipTranTypeB });
-            __lstDIJC.Add(new Option() { Key = DepCondSearchType.F.ToString(), Title = Lang.txtFMSCard });
+            //__lstDIJC.Add(new Option() { Key = DepCondSearchType.F.ToString(), Title = Lang.txtFMSCard });
 
             __lstTelB.Add(new Option() { Key = DepCondSearchType.I.ToString(), Title = Lang.global_txtChipTranTypeI });
             __lstTelB.Add(new Option() { Key = DepCondSearchType.B.ToString(), Title = Lang.txtChipTranTypeB });

@@ -1301,8 +1301,8 @@ namespace RollsMary.Report.ViewModel {
                                                     IsShowCurrCode = _showUcCompanyCurrCodeFilter,
                                                     IsShowChipCode = _showUcCompanyAdvFilter,
                                                     IsShowChipType = LoginInfo.wIsDICJ ? false : _showUcCompanyAdvFilter,
-                                                    IsShowPlayType = _showUcCompanyAdvFilter,
-                                                    IsShowDoubleIdentity = _showUcCompanyAdvFilter
+                                                    IsShowPlayType = LoginInfo.wIsDICJ ? false : _showUcCompanyAdvFilter,
+                                                    IsShowDoubleIdentity = LoginInfo.wIsDICJ ? false : _showUcCompanyAdvFilter
                                                 };
                                                 if (_isLocationSelectedAll) {
                                                     UcCompanyVM.wLocation = "";

@@ -10,7 +10,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
         static RollPlayTypeLst() {
             __lst.Add(new Option() { Key = "LIVE", Title = Lang.typeBPlayMethod_Live });
-            __lst.Add(new Option() { Key = "TEL", Title = Lang.typeBPlayMethod_Tel });
+            //__lst.Add(new Option() { Key = "TEL", Title = Lang.typeBPlayMethod_Tel });
         }
 
         public static List<Option> Options { get { return __lst; } }
