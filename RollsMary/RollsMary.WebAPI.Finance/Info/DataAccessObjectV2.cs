@@ -1119,8 +1119,11 @@ namespace RollsMary.WebAPI.Finance.Info {
                         }
 
                         Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId).FirstOrDefault();
-                        if (_request != null && _request.ProcessType != null && (new string[] { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "APPS_FORGOT_PASSWORD", "FIRST_LOGIN_RESET_PW" }.Contains(_request.ProcessType))) {
-                            _isRequestId = true;
+                        if (_request != null) {
+                            if (_request.ProcessType != null && (new string[] { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "APPS_FORGOT_PASSWORD", "FIRST_LOGIN_RESET_PW" }.Contains(_request.ProcessType))) {
+                                _isRequestId = true;
+
+                            }
                         }
                         //Check request
                         if (_isQrCode || _isRequestId) {
@@ -11764,7 +11767,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
-            long? _updBy = 0;            
+            long? _updBy = 0;
 
             if (string.IsNullOrEmpty(pRt.pActionCode) || pRt.pRowID == 0) {
                 _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
@@ -11788,13 +11791,11 @@ namespace RollsMary.WebAPI.Finance.Info {
                             NonceToken = ""
                         };
                         _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
-                        
+
                         _dc.FinApp_ConfirmAppTerms(_pBaseJson, pRt.pRowID, _updBy, ref _errCode, ref _errMsg);
                         if (_errCode == (int)FinanceErrorCode.NoError) {
                             _rp.Message = "Success";
-                        }
-                        else
-                        {
+                        } else {
                             _errCode = (int)FinanceErrorCode.ERR_USER_CANNOT_CREATE_APPLICATION;
                             _errMsg = FinanceErrorCode.ERR_USER_CANNOT_CREATE_APPLICATION.ToString();
                         }
@@ -11822,7 +11823,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
-            
+
             try {
                 using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                     _dc.CommandTimeout = 45;
@@ -11839,7 +11840,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 RecStatus = s.RecStatus,
                                 LangCode = s.LangCode,
                                 TermsValue = s.TermsValue,
-                                IsConfirm = s.IsConfirm,                                
+                                IsConfirm = s.IsConfirm,
                                 UpdBy = s.UpdBy,
                                 UpdByName = s.UpdByName,
                                 UpdDT = s.UpdDT,
