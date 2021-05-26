@@ -18,6 +18,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<RollSourceModel> _lst_RollSource_Hold_Comm = new List<RollSourceModel>();
         //private static List<RollSourceModel> _lst_RollSource_Hold_IOU = new List<RollSourceModel>();
         private static List<RollSourceModel> _lst_RollSource_All = new List<RollSourceModel>();
+        private static List<RollSourceModel> _lst_RollSource_DICJ = new List<RollSourceModel>();
         private static List<Option> _lst_RollSource_IOUPenalty = new List<Option>();
         private static List<Option> _lst_RollSource_IOUPenalty_All = new List<Option>();
 
@@ -95,6 +96,16 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst_RollSource_Operate.Add(new Option() { Key = "IOU", Title = "IOU" });
             _lst_RollSource_Operate.Add(new Option() { Key = "CAPITAL", Title = Lang.RollSourceType_CAPITAL });
 
+
+            _lst_RollSource_DICJ.Add(new RollSourceModel() { Key = "CAPITAL", Title = Lang.RollSourceType_CAPITAL, wTranType = "SO" });
+            _lst_RollSource_DICJ.Add(new RollSourceModel() { Key = "CAPITAL_M", Title = Lang.RollSourceType_CAPITAL_M, wTranType = "SO" });
+            _lst_RollSource_DICJ.Add(new RollSourceModel() { Key = "CREDIT", Title = Lang.RollSourceType_CREDIT, wTranType = "SO" });
+            _lst_RollSource_DICJ.Add(new RollSourceModel() { Key = "CIO", Title = Lang.RollSourceType_CIO, wTranType = "CIO" });
+            _lst_RollSource_DICJ.Add(new RollSourceModel() { Key = "IOU", Title = Lang.RollSourceType_IOU, wTranType = "IO" });
+
+            _lst_RollSource_DICJ.Add(new RollSourceModel() { Key = "HOLD_STORE", Title = Lang.RollSourceType_HOLD_STORE, wTranType = "SO" });
+            _lst_RollSource_DICJ.Add(new RollSourceModel() { Key = "HOLD_COMM", Title = Lang.RollSourceType_HOLD_COMM, wTranType = "SO" });
+
         }
 
         public static List<Option> Options_IO {
@@ -152,6 +163,12 @@ namespace RollsMary.Share.Global.OptionLst {
         public static List<RollSourceModel> Options_RollSource_All {
             get {
                 return _lst_RollSource_All;
+            }
+        }
+
+        public static List<RollSourceModel> Options_RollSource_DICJ {
+            get {
+                return _lst_RollSource_DICJ;
             }
         }
 

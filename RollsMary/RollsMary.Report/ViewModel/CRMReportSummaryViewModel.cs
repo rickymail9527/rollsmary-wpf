@@ -457,8 +457,8 @@ namespace RollsMary.Report.ViewModel {
                         case ParamType.UC_COMP_D:
                         case ParamType.UC_DISTIC:
                             bool _isShowDropDownComp = paramType.Equals(ParamType.UC_COMP_D);
-                            string[] _reportShowCurrCodeFilter = new string[5] { "ROLLING1RPT", "ROLLING2RPT", "RROLLINGLISTDTLRPT", "RROLLINGDAILYRPT", "RBUSINESSRPT" };
-                            string[] _reportShowFilter = new string[4] { "ROLLING1RPT", "ROLLING2RPT", "RROLLINGLISTDTLRPT", "RROLLINGDAILYRPT" };
+                            string[] _reportShowCurrCodeFilter = new string[6] { "ROLLING1RPT", "ROLLING2RPT", "ROLLING2RPT_DICJ", "RROLLINGLISTDTLRPT", "RROLLINGDAILYRPT", "RBUSINESSRPT" };
+                            string[] _reportShowFilter = new string[5] { "ROLLING1RPT", "ROLLING2RPT", "ROLLING2RPT_DICJ", "RROLLINGLISTDTLRPT", "RROLLINGDAILYRPT" };
                             bool _showUcCompanyCurrCodeFilter = _reportShowCurrCodeFilter.Contains(pFunctionCd);
                             bool _showUcCompanyAdvFilter = _reportShowFilter.Contains(pFunctionCd);
                             if (UcCompanyVM == null)

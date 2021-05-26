@@ -74233,6 +74233,15 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 存碼現況總數表.
         /// </summary>
+        public static string typeCHIPSTORE2RPT_DICJ_Report {
+            get {
+                return ResourceManager.GetString("typeCHIPSTORE2RPT_DICJ_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 存碼現況總數表.
+        /// </summary>
         public static string typeCHIPSTORE2RPT_Report {
             get {
                 return ResourceManager.GetString("typeCHIPSTORE2RPT_Report", resourceCulture);
@@ -81568,6 +81577,15 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 存單報表.
         /// </summary>
+        public static string typeRCHIPTRANRPT_DICJ_Report {
+            get {
+                return ResourceManager.GetString("typeRCHIPTRANRPT_DICJ_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 存單報表.
+        /// </summary>
         public static string typeRCHIPTRANRPT_Report {
             get {
                 return ResourceManager.GetString("typeRCHIPTRANRPT_Report", resourceCulture);
@@ -82297,9 +82315,27 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 借貸現況表.
         /// </summary>
+        public static string typeRMARKERRPT_DICJ_Report {
+            get {
+                return ResourceManager.GetString("typeRMARKERRPT_DICJ_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 借貸現況表.
+        /// </summary>
         public static string typeRMARKERRPT_Report {
             get {
                 return ResourceManager.GetString("typeRMARKERRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 借貸提存表.
+        /// </summary>
+        public static string typeRMARKERTRANRPT_DICJ_Report {
+            get {
+                return ResourceManager.GetString("typeRMARKERTRANRPT_DICJ_Report", resourceCulture);
             }
         }
         
@@ -82750,6 +82786,15 @@ namespace RollsMary.Share.Resources {
         public static string typeROLLING1RPT_Report {
             get {
                 return ResourceManager.GetString("typeROLLING1RPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼細報表.
+        /// </summary>
+        public static string typeROLLING2RPT_DICJ_Report {
+            get {
+                return ResourceManager.GetString("typeROLLING2RPT_DICJ_Report", resourceCulture);
             }
         }
         

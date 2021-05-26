@@ -13159,6 +13159,9 @@
   <data name="typeCHIPSTORE2RPT_Report" xml:space="preserve">
     <value>存碼現況總數表</value>
   </data>
+  <data name="typeCHIPSTORE2RPT_DICJ_Report" xml:space="preserve">
+    <value>存碼現況總數表</value>
+  </data>
   <data name="typeCHIPTRANB_Report" xml:space="preserve">
     <value>存卡報表</value>
   </data>
@@ -14821,6 +14824,9 @@
   <data name="typeRCHIPTRANRPT_Report" xml:space="preserve">
     <value>存單報表</value>
   </data>
+  <data name="typeRCHIPTRANRPT_DICJ_Report" xml:space="preserve">
+    <value>存單報表</value>
+  </data>
   <data name="typeRCOMPWINLOSSRPT_Report" xml:space="preserve">
     <value>賭場上下數報表</value>
   </data>
@@ -14965,7 +14971,13 @@
   <data name="typeRMARKERRPT_Report" xml:space="preserve">
     <value>借貸現況表</value>
   </data>
+  <data name="typeRMARKERRPT_DICJ_Report" xml:space="preserve">
+    <value>借貸現況表</value>
+  </data>
   <data name="typeRMARKERTRANRPT_Report" xml:space="preserve">
+    <value>借貸提存表</value>
+  </data>
+  <data name="typeRMARKERTRANRPT_DICJ_Report" xml:space="preserve">
     <value>借貸提存表</value>
   </data>
   <data name="typeRMARKRETTYFLSTRPT_Report" xml:space="preserve">
@@ -15020,6 +15032,9 @@
     <value>轉碼總數表</value>
   </data>
   <data name="typeROLLING2RPT_Report" xml:space="preserve">
+    <value>轉碼細報表</value>
+  </data>
+  <data name="typeROLLING2RPT_DICJ_Report" xml:space="preserve">
     <value>轉碼細報表</value>
   </data>
   <data name="typeROLLINGAMT_Core" xml:space="preserve">

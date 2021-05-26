@@ -858,6 +858,8 @@
     <Compile Include="Infos\Report\BlackListReport\ExRptBlackListReport.cs" />
     <Compile Include="Infos\Report\BlackListReport\ExRptBlackListTranLog.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRemittanceReportV2_Cage.cs" />
+    <Compile Include="Infos\Report\IOUReport\ExRptMarkerReport_DICJ.cs" />
+    <Compile Include="Infos\Report\IOUReport\ExRptMarkerTran_DICJ.cs" />
     <Compile Include="Infos\Report\MemberShipReport\ExRptGiftApprovalRecord.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptLatestWinLoss.cs" />
     <Compile Include="Infos\Report\ReportInfo.Part3.cs" />
@@ -896,6 +898,7 @@
     <Compile Include="Infos\Report\PokerReport\ExRptPokerAgentAndUpLvlAgentCommAmt.cs" />
     <Compile Include="Infos\Report\PokerReport\ExRptRptPokerTotalRolling.cs" />
     <Compile Include="Infos\Report\PokerReport\ExRptPokerMthWinLoss.cs" />
+    <Compile Include="Infos\Report\RollingReport\AtRptRollingDetailsReport_DICJ.cs" />
     <Compile Include="Infos\Report\RollingReport\ExRptRollingCenterListReport.cs" />
     <Compile Include="Infos\Report\RollingReport\RptProgramCentreSettle.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetRollingSumSCMv3.cs" />
@@ -905,7 +908,10 @@
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetTranTransferFundSCMV3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRTelebWalletTranRemainAmountSCMv3.cs" />
     <Compile Include="Infos\Report\StoreReport\AtRptChipStore1Report_NoLineGrp.cs" />
+    <Compile Include="Infos\Report\StoreReport\ExRptChipStore2_DICJ.cs" />
+    <Compile Include="Infos\Report\StoreReport\ExRptChipTranBReport_DICJ.cs" />
     <Compile Include="Infos\Report\StoreReport\ExRptChipTranONReport.cs" />
+    <Compile Include="Infos\Report\StoreReport\ExRptChipTranReport_DICJ.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptAccTypeWillUpDn.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptCRMContactTran.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptHighDepositAgent.cs" />
@@ -1515,6 +1521,12 @@
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptRolling1.Designer.cs">
       <DependentUpon>AtRptRolling1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptRolling2_dicj.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptRolling2_dicj.designer.cs">
+      <DependentUpon>AtRptRolling2_dicj.cs</DependentUpon>
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptRolling2.cs">
       <SubType>Component</SubType>
@@ -5314,6 +5326,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptRolling1.resx">
       <DependentUpon>AtRptRolling1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptRolling2_dicj.resx">
+      <DependentUpon>AtRptRolling2_dicj.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptRolling2.resx">
       <DependentUpon>AtRptRolling2.cs</DependentUpon>

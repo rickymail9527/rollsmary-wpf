@@ -13,5 +13,17 @@ namespace RollsMary.Report.Helpers.RptOptionLst {
                     Options.Add(new Option(){ Key=iou.Key,Title = iou.Title});
             }
         }
+
+    }
+
+    class RollSourceLst_DICJ : OptionLstBase {
+        public RollSourceLst_DICJ() {
+            if (Options == null) {
+                Options = new List<Option>();
+                foreach (RollSourceModel iou in RollsMary.Share.Global.OptionLst.RollSource.Options_RollSource_DICJ)
+                    Options.Add(new Option() { Key = iou.Key, Title = iou.Title });
+            }
+        }
+
     }
 }
