@@ -111,6 +111,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                 }
 
                 var _Currlst = from q in _lstMain
+                               where q.wCurrCode == "HKD"
                                group q.wCurrCode
                                by new { q.wCurrCode };
 
