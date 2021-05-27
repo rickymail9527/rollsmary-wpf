@@ -261,11 +261,13 @@ namespace RollsMary.Data.Infos.Report {
                 _tempWS.Cells["H" + _headerRowStr].Value = langDict["txtCurrCode"];
                 _tempWS.Cells["I" + _headerRowStr].Value = langDict["txtAmount"];
                 _tempWS.Cells["J" + _headerRowStr].Value = langDict["txtOutstanding"];
-                _tempWS.Cells["K" + _headerRowStr].Value = langDict["txtFreezeAmt"];
-                _tempWS.Cells["L" + _headerRowStr].Value = langDict["txtFreezeOutstanding"];
-                _tempWS.Cells["M" + _headerRowStr].Value = langDict["txtRemark"];
-                _tempWS.Cells["N" + _headerRowStr].Value = langDict["txtIOUSource"];
-                _tempWS.Cells["O" + _headerRowStr].Value = langDict["txtUpdBy"];
+                //_tempWS.Cells["K" + _headerRowStr].Value = langDict["txtFreezeAmt"];
+                //_tempWS.Cells["L" + _headerRowStr].Value = langDict["txtFreezeOutstanding"];
+                _tempWS.Cells["K" + _headerRowStr].Value = langDict["txtRemark"];
+                _tempWS.Cells["L" + _headerRowStr].Value = langDict["txtIOUSource"];
+                _tempWS.Cells["M" + _headerRowStr].Value = langDict["txtUpdBy"];
+                _tempWS.Cells["N" + _headerRowStr].Value = "";
+                _tempWS.Cells["O" + _headerRowStr].Value = "";
 
 
 
@@ -317,12 +319,12 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["H" + startRows.ToString()].Value = item.wCurrCode;
                         _ws.Cells["I" + startRows.ToString()].Value = item.wAmount;
                         _ws.Cells["J" + startRows.ToString()].Value = item.wOutstanding;
-                        _ws.Cells["K" + startRows.ToString()].Value = item.wFreezeAmt;
-                        _ws.Cells["L" + startRows.ToString()].Value = (item.wOutstanding - item.wFreezeAmt);
-                        _ws.Cells["M" + startRows.ToString()].Value = item.wRemark;
-                        _ws.Cells["N" + startRows.ToString()].Value = (!string.IsNullOrEmpty(item.wRollSource)) ? ((langDict.ContainsKey(item.wRollSource)) ? langDict[item.wRollSource] : item.wRollSource) : string.Empty;
+                        //_ws.Cells["K" + startRows.ToString()].Value = item.wFreezeAmt;
+                        //_ws.Cells["L" + startRows.ToString()].Value = (item.wOutstanding - item.wFreezeAmt);
+                        _ws.Cells["K" + startRows.ToString()].Value = item.wRemark;
+                        _ws.Cells["L" + startRows.ToString()].Value = (!string.IsNullOrEmpty(item.wRollSource)) ? ((langDict.ContainsKey(item.wRollSource)) ? langDict[item.wRollSource] : item.wRollSource) : string.Empty;
                         //_ws.Cells["L" + startRows.ToString()].Value = item.wUpdateUser;
-                        _ws.Cells["O" + startRows.ToString()].Value = pShowUsrId ? item.wUsrId : item.wUpdateUser;
+                        _ws.Cells["M" + startRows.ToString()].Value = pShowUsrId ? item.wUsrId : item.wUpdateUser;
                         foreach (var charV in "ABCDEFGHIJKLMNO") {
                             _ws.Cells[charV + startRows.ToString()].SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                         }
@@ -399,8 +401,8 @@ namespace RollsMary.Data.Infos.Report {
                                     String.Format("{0}({1})" + langDict["txtTotAmount"], item.wAgentCode_Display, item.wAgentCName);
                                 _ws.Cells["I" + startRows.ToString()].Value = AgentSum.Select(s => s.wAmount).FirstOrDefault();
                                 _ws.Cells["J" + startRows.ToString()].Value = AgentSum.Select(s => s.wOutstanding).FirstOrDefault();
-                                _ws.Cells["K" + startRows.ToString()].Value = AgentSum.Select(s => s.wFreezeAmt).FirstOrDefault();
-                                _ws.Cells["L" + startRows.ToString()].Value = AgentSum.Select(s => s.wFreezeOutstanding).FirstOrDefault();
+                                //_ws.Cells["K" + startRows.ToString()].Value = AgentSum.Select(s => s.wFreezeAmt).FirstOrDefault();
+                                //_ws.Cells["L" + startRows.ToString()].Value = AgentSum.Select(s => s.wFreezeOutstanding).FirstOrDefault();
                                 //
                                 //foreach (char _c in _ALChars)
                                 //{
@@ -432,8 +434,8 @@ namespace RollsMary.Data.Infos.Report {
                                 String.Format("{0}" + langDict["txtTotAmount"], this.GetTranTypeDisplayName(item.wTranType));
                             _ws.Cells["I" + startRows.ToString()].Value = TranTypeSum.Select(s => s.wAmount).FirstOrDefault();
                             _ws.Cells["J" + startRows.ToString()].Value = TranTypeSum.Select(s => s.wOutstanding).FirstOrDefault();
-                            _ws.Cells["K" + startRows.ToString()].Value = TranTypeSum.Select(s => s.wFreezeAmt).FirstOrDefault();
-                            _ws.Cells["L" + startRows.ToString()].Value = TranTypeSum.Select(s => s.wFreezeOutstanding).FirstOrDefault();
+                            //_ws.Cells["K" + startRows.ToString()].Value = TranTypeSum.Select(s => s.wFreezeAmt).FirstOrDefault();
+                            //_ws.Cells["L" + startRows.ToString()].Value = TranTypeSum.Select(s => s.wFreezeOutstanding).FirstOrDefault();
                             //
                             //foreach (char _c in _ALChars)
                             //{
@@ -461,8 +463,8 @@ namespace RollsMary.Data.Infos.Report {
                                 String.Format("{0}({1})" + langDict["txtTotAmount"], item.wAgentCode_Display, item.wAgentCName);
                             _ws.Cells["I" + startRows.ToString()].Value = AgentSum.Select(s => s.wAmount).FirstOrDefault();
                             _ws.Cells["J" + startRows.ToString()].Value = AgentSum.Select(s => s.wOutstanding).FirstOrDefault();
-                            _ws.Cells["K" + startRows.ToString()].Value = AgentSum.Select(s => s.wFreezeAmt).FirstOrDefault();
-                            _ws.Cells["L" + startRows.ToString()].Value = AgentSum.Select(s => s.wFreezeOutstanding).FirstOrDefault();
+                            //_ws.Cells["K" + startRows.ToString()].Value = AgentSum.Select(s => s.wFreezeAmt).FirstOrDefault();
+                            //_ws.Cells["L" + startRows.ToString()].Value = AgentSum.Select(s => s.wFreezeOutstanding).FirstOrDefault();
                             //
                             //foreach (char _c in _ALChars)
                             //{
@@ -491,8 +493,8 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws.Cells["H" + startRows.ToString()].Value = _rec.wCurrCode;
                                 _ws.Cells["I" + startRows.ToString()].Value = _rec.wAmount;
                                 _ws.Cells["J" + startRows.ToString()].Value = _rec.wOutstanding;
-                                _ws.Cells["K" + startRows.ToString()].Value = _rec.wFreezeAmt;
-                                _ws.Cells["L" + startRows.ToString()].Value = _rec.wFreezeOutstanding;
+                                //_ws.Cells["K" + startRows.ToString()].Value = _rec.wFreezeAmt;
+                                //_ws.Cells["L" + startRows.ToString()].Value = _rec.wFreezeOutstanding;
                                 //
                                 foreach (var charV in "GHIJKL".ToCharArray()) {
                                     _ws.Cells[charV + startRows.ToString()].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
