@@ -470,7 +470,7 @@
     <Content Include="ExcelTemplate\RptRollingGiftRatingByPeriod.xlsx" />
     <Content Include="ExcelTemplate\RptRollingGiftRatingDtlByPeriod.xlsx" />
     <Content Include="ExcelTemplate\ExRptLatestWinLoss.xlsx" />
-     <Content Include="ExcelTemplate\RptMonthTotalPoint.xlsx" />
+    <Content Include="ExcelTemplate\RptMonthTotalPoint.xlsx" />
     <Content Include="ExcelTemplate\RptTripPoint.xlsx" />
     <Content Include="ExcelTemplate\RptTripPoint.xlsx" />
     <Content Include="ExcelTemplate\ExRptLatestWinLoss.xlsx" />
@@ -691,6 +691,7 @@
     <Compile Include="ResponseModels\Marker\GetTelebetWalletTranByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marker\SetCreditTranPresetAmtDateExtendRp.cs" />
     <Compile Include="ResponseModels\Marker\SetProcessTelebetWalletTranRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetAgentByAgentCodeUCRp_MD.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgentFollowByIsCommRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetDocumentByCategoryType_MarketingRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetEAgentMDCompInfoByRowIDRp.cs" />

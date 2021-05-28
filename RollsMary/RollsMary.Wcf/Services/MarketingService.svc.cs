@@ -41,6 +41,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        //2021-05-27 kim
+        public GetAgentByAgentCodeUCRp_MD GetAgentByAgentCodeUC_MD(GetAgentByAgentCodeUCRt_MD pRt) {
+            GetAgentByAgentCodeUCRp_MD _rp = new GetAgentByAgentCodeUCRp_MD();
+
+            string _msg = String.Empty;
+
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.mAgentData = _info.GetAgentByAgentCodeUC_MD(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.mAgentData = null;
+            }
+
+            return _rp;
+        }
         public GetTeam_MDMonthlyReportRp GetTeam_MDMonthlyReport(GetTeam_MDMonthlyReportRt pRt) {
             GetTeam_MDMonthlyReportRp _rp = new GetTeam_MDMonthlyReportRp();
             string _msg = String.Empty;

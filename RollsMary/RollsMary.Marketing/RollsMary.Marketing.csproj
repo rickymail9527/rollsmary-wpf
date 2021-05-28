@@ -496,18 +496,6 @@
     <None Include="Service References\MarketingService\MarketingService13.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MarketingService\MarketingService131.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService132.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService133.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService134.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MarketingService\MarketingService14.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -545,6 +533,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetActiveRptRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetAgentByAgentCodeUCRp_MD.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetAgentFollowByIsCommRp.datasource">

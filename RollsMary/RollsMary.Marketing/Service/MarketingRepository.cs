@@ -28,6 +28,21 @@ namespace RollsMary.Marketing.Service {
             return _rtn;
         }
 
+        //2021-05-27 kim
+        public GetAgentByAgentCodeUCRp_MD GetAgentByAgentCodeUC_MD(GetAgentByAgentCodeUCRt_MD pGetAgentByAgentCodeUCRt_MD) {
+            GetAgentByAgentCodeUCRp_MD _rtn = new GetAgentByAgentCodeUCRp_MD();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentByAgentCodeUC_MD(pGetAgentByAgentCodeUCRt_MD);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+
+
         public async Task<GetTeam_MDMonthlyReportRp> GetTeam_MDMonthlyReportAsync(GetTeam_MDMonthlyReportRt pRt) {
             GetTeam_MDMonthlyReportRp _rtn = new GetTeam_MDMonthlyReportRp();
             using (var _client = CreateClient()) {

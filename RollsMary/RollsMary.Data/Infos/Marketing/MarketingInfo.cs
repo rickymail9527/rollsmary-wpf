@@ -35,6 +35,25 @@ namespace RollsMary.Data.Infos.Marketing {
             }
         }
 
+        //2021-05-27 kim
+        public GetAgentByAgentCode_UserControl_MDResult GetAgentByAgentCodeUC_MD(GetAgentByAgentCodeUCRt_MD pRt, ref string pMsg) {
+            GetAgentByAgentCode_UserControl_MDResult _rtn = null;
+
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
+                    _rtn = _dc.GetAgentByAgentCode_UserControl_MD(pRt.pLineGrp, pRt.pAgentCode, pRt.pAgentCodeIn, pRt.bMainCompNo,
+                            pRt.pUserRid, pRt.pIncludeTerminate, pRt.pLocation).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentByAgentCodeUC_MD", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
         public List<GetTeam_MDMonthlyReportResult> GetTeam_MDMonthlyReport(GetTeam_MDMonthlyReportRt pRt, ref string pMsg) {
             List<GetTeam_MDMonthlyReportResult> _rtnList = null;
             try {

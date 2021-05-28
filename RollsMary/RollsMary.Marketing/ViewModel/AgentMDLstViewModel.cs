@@ -26,6 +26,9 @@ namespace RollsMary.Marketing.ViewModel {
 
         private IMarketingRepository __repository;
 
+        //2021-05-27 kim
+        private MarketingRepository __mrepository = new MarketingRepository();
+
         private string __tmpAgentCode = "";
 
         private DataList<GetAgentMDResult> __tmpAgentMDLst = new DataList<GetAgentMDResult>();
@@ -119,7 +122,8 @@ namespace RollsMary.Marketing.ViewModel {
                 pInputAgentCode = pInputAgentCode ?? SelectedAgentMD.wAgentCode_Display;
                 if (!string.IsNullOrEmpty(pInputAgentCode)) {
                     if (pInputAgentCode != __tmpAgentCode) {
-                        GetAgentByAgentCodeUCRt _rt = new GetAgentByAgentCodeUCRt() {
+                        //2021-05-27 kim
+                        GetAgentByAgentCodeUCRt_MD _rt = new GetAgentByAgentCodeUCRt_MD() {
                             pLineGrp = LoginInfo.wLineGrp,
                             pAgentCode = pInputAgentCode ?? "",
                             pAgentCodeIn = "",
@@ -129,7 +133,8 @@ namespace RollsMary.Marketing.ViewModel {
                             pUserRid = LoginInfo.wUserRid,
                             pIncludeTerminate = ""
                         };
-                        GetAgentByAgentCodeUCRp _rtn = __brepository.GetAgentByAgentCodeUC(_rt);
+                        //2021-05-27 kim
+                        GetAgentByAgentCodeUCRp_MD _rtn = __mrepository.GetAgentByAgentCodeUC_MD(_rt);
                         if (_rtn.mAgentData != null) {
                             SelectedAgentMD.wAgentCodeIn = _rtn.mAgentData.wAgentCodeIn;
                             SelectedAgentMD.wAgentCode_Display = _rtn.mAgentData.wAgentCode_Display;

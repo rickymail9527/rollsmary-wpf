@@ -2035,6 +2035,7 @@
     <Compile Include="RequestModels\Agent\SetProcessManualAgentAccountTypeV4Rt.cs" />
     <Compile Include="RequestModels\Base\CallModifyBenefitsRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentAuthTelByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetAgentByAgentCodeUCRt_MD.cs" />
     <Compile Include="RequestModels\Base\GetAgentLabelRt.cs" />
     <Compile Include="RequestModels\Base\GetRecentPitTranDataRt.cs" />
     <Compile Include="RequestModels\Base\GeteSettleTranAdditionalFeeRt.cs" />
