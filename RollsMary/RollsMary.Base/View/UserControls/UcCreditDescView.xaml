@@ -12876,11 +12876,11 @@
                                         HorizontalAlignment="Right"
                                         VerticalAlignment="Center"
                                         Orientation="Horizontal">
-                                        <TextBlock
+                                        <!--<TextBlock
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
                                             FontSize="17"
-                                            Text="{x:Static lang:Lang.txtTripPoint}" />
+                                            Text="{x:Static lang:Lang.txtTripPoint}" />-->
                                         <TextBlock
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
@@ -12928,11 +12928,11 @@
                                         HorizontalAlignment="Left"
                                         VerticalAlignment="Center"
                                         Orientation="Horizontal">
-                                        <TextBlock
+                                        <!--<TextBlock
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
                                             FontSize="17"
-                                            Text="{x:Static lang:Lang.txtTripPoint}" />
+                                            Text="{x:Static lang:Lang.txtTripPoint}" />-->
                                         <TextBlock
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"

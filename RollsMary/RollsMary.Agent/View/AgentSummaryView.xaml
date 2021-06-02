@@ -3402,6 +3402,11 @@
                                 </Button>
                                 <!--  2021-01-13 OP#42165, [新會籍] 行程積分   END  -->
 
+                                <!--  2021-06-01 kim 行程積分 Total-->
+                                <TextBlock
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{Binding TotpointValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Left" /> 
 
                                 <!--  月結按尊華會卡  -->
                                 <!--  2019-06-05 只需要顯示尊悅尊盈，不需要顯示尊華會  -->

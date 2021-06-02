@@ -1456,8 +1456,15 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
                 //AuShoppingAmt = _totalAuShoppingAmt <= 0 ? 0 : _totalAuShoppingAmt;
 
-                AuShoppingAmt = (_totalTripAmt + _totalSHAREPOINTAmt) * (decimal)0.8;
-
+                //2021-06-01 kim
+                //AuShoppingAmt = (_totalTripAmt + _totalSHAREPOINTAmt) * (decimal)0.8;
+                if (_totalTripAmt > 0) {
+                    AuShoppingAmt = (_totalSHAREPOINTAmt) * (decimal)0.8;
+                }
+                else {
+                    AuShoppingAmt = (_totalTripAmt + _totalSHAREPOINTAmt) * (decimal)0.8;
+                } 
+                
                 /* OP#42165, [新會籍] 行程積分 END */
 
             }

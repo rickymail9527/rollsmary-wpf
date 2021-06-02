@@ -135,6 +135,7 @@ namespace RollsMary.Agent.ViewModel {
         private GetAgentSummaryResult __agentSummaryData = new GetAgentSummaryResult();
 
         private GetAgentExpCreditResult __agentgentExpCreditData = new GetAgentExpCreditResult();
+
         private GetCustomer_UserControlResult __selectedCustItemData = null;
         private int __curAgentPhotoIndex = 0;
         private List<string> __detailTitleLst = new List<string>();
@@ -186,6 +187,8 @@ namespace RollsMary.Agent.ViewModel {
             get { return __CreditControlSummaryCredit_Summary; }
             set { Set(() => CreditControlSummaryCredit_Summary, ref __CreditControlSummaryCredit_Summary, value); }
         }
+
+
 
         //Popup AgentSummary_CompAll 集團概況  For Popup
         private ObservableCollection<GetChipTranResult> __PopCompAll_Summary_ChipTran;
@@ -713,6 +716,18 @@ namespace RollsMary.Agent.ViewModel {
             get { return __ExpCreditTotalAmt; }
             set {
                 Set(() => ExpCreditTotalAmt, ref __ExpCreditTotalAmt, value);
+            }
+        }
+
+        //2021-06-01 kim
+        private decimal? __TotpointValue;
+        public decimal? TotpointValue {
+            get {   
+                return __TotpointValue;
+            }
+            set {
+                Set(() => TotpointValue, ref __TotpointValue, value);
+                RaisePropertyChanged("TotpointValue");
             }
         }
 
@@ -2402,9 +2417,6 @@ namespace RollsMary.Agent.ViewModel {
                         GetAgentSummaryRt = new GetAgentSummaryRt();
                     }
                     GetAgentSummaryRt.pAgentCodeIn = _agentCodeIn;
-
-
-
 
                     _isCorrectParam = true;
                 }
@@ -4295,6 +4307,26 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        //2021-06-01 kim 
+        private void LoadTotpoint() {
+                GetExpenseDtl_BFRp _getAgentSummary_TripPoint = __repository.GetExpenseDtl_BF(
+                   new GetExpenseDtl_BFRt() {
+                       pYearMth = UcCreditDescVM.UcDateVM.wYearMth,
+                       pAgentCodeIn = AgentCodeIn,
+                       pPointType = "TRIP_POINT",
+                       pItemGrp = "DRINK",
+                       pExpGroup = "",
+                       pDrinkGrp = 0,
+                       pCurrCode = "",
+                       pLocationGrp = ""
+                   }
+                   );
+
+                decimal? _Totpoint = _getAgentSummary_TripPoint.wLst.Sum(i => i.wOutstandAmt);
+                TotpointValue = _Totpoint;
+                
+        }    
+
         private async void LoadAgentExpCredit() {
             GetAgentExpCreditRt _rt = new GetAgentExpCreditRt() {
                 pUpLvlAgentCodeIn = "",
@@ -4317,6 +4349,7 @@ namespace RollsMary.Agent.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
             }
         }
+
         //2019-10-17 OP#34202 [新會籍] 消費信用額 Add 消費信用總額 
         private async void LoadAgentPointExpCredit() {
             GetAgentPointExpCreditRt _rt = new GetAgentPointExpCreditRt() {
@@ -5948,6 +5981,7 @@ namespace RollsMary.Agent.ViewModel {
 
                 case "POINTSSTATUS":
                     if (!IsShowPointsStatusDtl) {
+                        LoadTotpoint();
                         LoadDLAgentExpCredit();
                         LoadAgentExpCredit();
                         LoadAgentPointExpCredit();
