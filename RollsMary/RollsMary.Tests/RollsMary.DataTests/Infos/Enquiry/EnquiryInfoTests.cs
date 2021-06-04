@@ -796,6 +796,11 @@ namespace RollsMary.Data.Infos.Enquiry.Tests {
             }
         }
 
+        [Test()]
+        public void SUNERP_SetSMSDtlTest() {
+           // Skip: Set Check   // Date: 2021-06-04
+        }
+
         [OneTimeTearDown]
         public void AfterAllTest() {
             //Save result to DB.
