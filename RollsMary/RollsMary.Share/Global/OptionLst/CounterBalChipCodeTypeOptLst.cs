@@ -155,6 +155,18 @@ namespace RollsMary.Share.Global.OptionLst {
             }
         }
 
+        public static List<Option> Options_DICJ {
+            get {
+                List<Option> __lst = new List<Option>();
+
+                foreach (var item in __lst_org.Where(q => q.Item3 == "A" && q.Item1 == LoginInfo.wCompLocationGrp && string.IsNullOrEmpty(q.Item4))) {
+                    __lst.Add(new Option() { Key = item.Item2, Title = Utils.GetLangByKey(string.Concat("type_CounterChipCode_", item.Item2)) });
+                }
+
+                return __lst;
+            }
+        }
+
         private static bool IsExculdedCage(string pChipCode, string pShowType, string pCageCodeIn) {
             return __ExcludeCageLst.Any(a => a.Item1 == pChipCode && a.Item2 == pShowType && a.Item3 == pCageCodeIn);
         }

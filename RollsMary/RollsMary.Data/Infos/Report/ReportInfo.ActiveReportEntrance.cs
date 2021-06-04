@@ -57,6 +57,11 @@ namespace RollsMary.Data.Infos {
                     // ExportAtRptRollingDetails();
                     _rpt = new AtRptRollingDetailsReport(__valCollect);
                     break;
+                //轉碼細數表-DICJ                             --ok
+                case "ROLLING2RPT_DICJ":
+                    //查詢-->存碼狀況查詢-->tab存碼細/總數表->細數表
+                    _rpt = new AtRptRollingDetailsReport_DICJ(__valCollect);
+                    break;
 
                 //存碼報表-->存碼細數表
                 case "CHIPSTORE1RPT":

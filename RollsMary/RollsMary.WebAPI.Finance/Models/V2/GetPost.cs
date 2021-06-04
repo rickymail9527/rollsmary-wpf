@@ -40,6 +40,9 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
 
         [JsonProperty(PropertyName = "isPublic")]
         public bool IsPublic { get; set; }
+
+        [JsonProperty(PropertyName = "lastModifiedTime")]
+        public string LastModifiedTime { get; set; }
     }
 
     public class GetAgentPostRt {

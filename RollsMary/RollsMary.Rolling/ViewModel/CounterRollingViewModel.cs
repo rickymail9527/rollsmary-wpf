@@ -1700,7 +1700,9 @@ namespace RollsMary.Rolling.ViewModel {
 
         private Visibility _VisPlayType = Visibility.Collapsed;
         public Visibility VisPlayType {
-            get { return _VisPlayType; }
+            get { //return _VisPlayType;
+                return Visibility.Collapsed;
+            }
             set { Set(() => VisPlayType, ref _VisPlayType, value); }
         }
 

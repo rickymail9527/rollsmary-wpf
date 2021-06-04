@@ -93,7 +93,7 @@
                             DisplayMemberBinding="{Binding wGrpTotAmt_Cash, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                             Header="{x:Static lang:Lang.wCashChip_ToNew_Tenk}" />-->
                         <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />
-                        <GridViewColumn Header="{x:Static lang:Lang.global_txtIsInternal}">
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.global_txtIsInternal}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <CheckBox x:Name="chkSending" IsEnabled="False">
@@ -108,7 +108,7 @@
                                     </CheckBox>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
+                        </GridViewColumn>-->
                         <!--<GridViewColumn Header="{x:Static lang:Lang.global_txtIsSystemProcess}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>

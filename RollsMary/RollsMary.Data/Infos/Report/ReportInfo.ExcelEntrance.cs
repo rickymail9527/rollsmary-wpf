@@ -53,9 +53,19 @@ namespace RollsMary.Data.Infos {
                     //  _rtnArr = ExportRptMarkerReport(pIsReturnStream);
                     break;
 
+                case "RMARKERRPT_DICJ":
+                    _rpt = new ExRptMarkerReport_DICJ(__valCollect);
+                    //  _rtnArr = ExportRptMarkerReport(pIsReturnStream);
+                    break;
+
                 // 借貸提存表 (rpt link)     --ok
                 case "RMARKERTRANRPT":
                     _rpt = new ExRptMarkerTran(__valCollect);
+                    //  _rtnArr = ExportRptMarkerTran(pIsReturnStream);
+                    break;
+
+                case "RMARKERTRANRPT_DICJ":
+                    _rpt = new ExRptMarkerTran_DICJ(__valCollect);
                     //  _rtnArr = ExportRptMarkerTran(pIsReturnStream);
                     break;
 
@@ -266,7 +276,7 @@ namespace RollsMary.Data.Infos {
                     break;
 
                 // 轉碼細數表  (rpt link)        --ok
-                case "ROLLING2RPT":
+                case "ROLLING2RPT":               
                     _rpt = new ExRptRolling2(__valCollect);
                     //  _rtnArr = ExportAtRptRolling2(pIsReturnStream);
                     break;
@@ -353,6 +363,11 @@ namespace RollsMary.Data.Infos {
                     //  _rtnArr = ExportChipStore2(pIsReturnStream);
                     break;
 
+                // 存碼現況總數列表 (rpt link)      --ok
+                case "CHIPSTORE2RPT_DICJ":
+                    _rpt = new ExRptChipStore2_DICJ(__valCollect);
+                    break;
+
                 // 存碼細報表 (rpt link)
                 case "CHIPSTORE1RPT":
                     _rpt = new ExRptChipStore1(__valCollect);
@@ -373,6 +388,16 @@ namespace RollsMary.Data.Infos {
                         _rpt = new ExRptCustChipTranTBReport(__valCollect);
                     else
                         _rpt = new ExRptCapitalTranBReport(__valCollect);
+                    break;
+
+                // 存碼出入數表                        --ok
+                case "RCHIPTRANRPT_DICJ":
+                    string _type_dicj = String.Empty;
+                    if (__valCollect["pType"] is string) _type_dicj = __valCollect["pType"].ToString();
+                    if (_type_dicj.Equals(DepCondSearchType.I.ToString()))
+                        _rpt = new ExRptChipTranReport_DICJ(__valCollect);
+                    else if (_type_dicj.Equals(DepCondSearchType.B.ToString()))
+                        _rpt = new ExRptChipTranBReport_DICJ(__valCollect);
                     break;
 
                 //已派月息報表         --ok

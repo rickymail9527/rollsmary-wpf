@@ -190,7 +190,6 @@ namespace RollsMary.Data.Infos.Report {
                 rptRolling2.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pChipType", Value = string.IsNullOrEmpty(pChipType) ? langDict["txtAll"] : pChipType, PromptUser = false });
 
 
-
                 List<GetRptRollRatioEnqResult> _list3 = _rollRatioEnqList.ToList();
                 rptRolling2.DataSource = _list3;
 

@@ -393,6 +393,7 @@
 
         //Rolling
         public const string COUNTERBAL = "COUNTERBAL";
+        public const string COUNTERBAL_DICJ = "COUNTERBAL_DICJ";
         public const string SUNERP_AGENTAPPLICATIONTOKEN = "SUNERP_AGENTAPPLICATIONTOKEN";
 
         //B數 CounterBal
@@ -420,6 +421,7 @@
         public const string BUYCHIPDTL = "BUYCHIPDTL";
         public const string BUYCHIPCURRMTH = "BUYCHIPCURRMTH";
         public const string COUNTERROLLING = "COUNTERROLLING";
+        public const string COUNTERROLLING_DICJ = "COUNTERROLLING_DICJ";
         public const string COUNTERROLLINGCONFIRM = "COUNTERROLLINGCONFIRM";
         public const string ROLLINGEDITREFNO = "ROLLINGEDITREFNO";
         public const string COUNTERBALSETTLE = "COUNTERBALSETTLE";
@@ -447,6 +449,7 @@
         public const string CHIPTRAN_B_LST = "CHIPTRAN_B_LST";
         public const string CHIPTRAN_B_DTL = "CHIPTRAN_B_DTL";
         public const string FINANCIAL_CENTRE = "FINANCIAL_CENTRE";
+        public const string FINANCIAL_CENTRE_DICJ = "FINANCIAL_CENTRE_DICJ";
         public const string CHIPTRAN_CONVERT = "CHIPTRAN_CONVERT";
         public const string CHIPTRAN_I_LST = "CHIPTRAN_I_LST";
         public const string CHIPTRAN_I_DTL = "CHIPTRAN_I_DTL";
@@ -518,6 +521,7 @@
         public const string SPECIALMARKERRETURN_Y = "SPECIALMARKERRETURN_Y";
 
         public const string MARKERLST = "MARKERLST";
+        public const string MARKERLST_DICJ = "MARKERLST_DICJ";
         public const string MARKERDTL = "MARKERDTL";
         public const string MARKERDRETURNDTL = "MARKERDRETURNDTL";
         public const string MARKERLST_C = "MARKERLST_C";

@@ -1181,7 +1181,7 @@ namespace RollsMary.Report.ViewModel {
                                         //包括1.轉碼總數表  2.轉碼細數表, 3.轉碼細數列表  4.轉碼日報表
                                         if (SysInfo.IsTelB) {
                                             if (_item.wParamName == "pShowTour={0}") {
-                                                if (_item.wFunctionCd == "ROLLING1RPT" || _item.wFunctionCd == "ROLLING2RPT" || _item.wFunctionCd == "RROLLINGLISTDTLRPT" || _item.wFunctionCd == "RROLLINGDAILYRPT") {
+                                                if (_item.wFunctionCd == "ROLLING1RPT" || _item.wFunctionCd == "ROLLING2RPT" || _item.wFunctionCd == "ROLLING2RPT_DICJ" || _item.wFunctionCd == "RROLLINGLISTDTLRPT" || _item.wFunctionCd == "RROLLINGDAILYRPT") {
                                                     continue;
                                                 }
 
@@ -1267,8 +1267,8 @@ namespace RollsMary.Report.ViewModel {
                                     case ParamType.UC_COMP_D:
                                     case ParamType.UC_DISTIC:
                                         bool _isShowDropDownComp = _tmpType.Equals(ParamType.UC_COMP_D);
-                                        string[] _reportShowCurrCodeFilter = new string[5] { "ROLLING1RPT", "ROLLING2RPT", "RROLLINGLISTDTLRPT", "RROLLINGDAILYRPT", "RBUSINESSRPT" };
-                                        string[] _reportShowFilter = new string[4] { "ROLLING1RPT", "ROLLING2RPT", "RROLLINGLISTDTLRPT", "RROLLINGDAILYRPT" };
+                                        string[] _reportShowCurrCodeFilter = new string[6] { "ROLLING1RPT", "ROLLING2RPT", "ROLLING2RPT_DICJ", "RROLLINGLISTDTLRPT", "RROLLINGDAILYRPT", "RBUSINESSRPT" };
+                                        string[] _reportShowFilter = new string[5] { "ROLLING1RPT", "ROLLING2RPT", "ROLLING2RPT_DICJ", "RROLLINGLISTDTLRPT", "RROLLINGDAILYRPT" };
                                         string[] _reportNotShowAllLocationFilter = new string[1] { "RACCOUNTRATEDIFFREPORT" };
                                         string[] _reportLocationSelectedAll = new string[1] { "RMDCONTACTNOTESRPT" };
                                         bool _showUcCompanyCurrCodeFilter = _reportShowCurrCodeFilter.Contains(pFunctionCd);
@@ -1301,8 +1301,8 @@ namespace RollsMary.Report.ViewModel {
                                                     IsShowCurrCode = _showUcCompanyCurrCodeFilter,
                                                     IsShowChipCode = _showUcCompanyAdvFilter,
                                                     IsShowChipType = LoginInfo.wIsDICJ ? false : _showUcCompanyAdvFilter,
-                                                    IsShowPlayType = _showUcCompanyAdvFilter,
-                                                    IsShowDoubleIdentity = _showUcCompanyAdvFilter
+                                                    IsShowPlayType = LoginInfo.wIsDICJ ? false : _showUcCompanyAdvFilter,
+                                                    IsShowDoubleIdentity = LoginInfo.wIsDICJ ? false : _showUcCompanyAdvFilter                                                    
                                                 };
                                                 if (_isLocationSelectedAll) {
                                                     UcCompanyVM.wLocation = "";
@@ -1311,6 +1311,10 @@ namespace RollsMary.Report.ViewModel {
                                                 if (pFunctionCd == "VIPROllTRANINTOUCHMANAGEMENTRPT") {
                                                     UcCompanyVM.wLocationText = Utils.GetLangByKey(_item.wLabelName).Split('|')[0];
                                                     UcCompanyVM.wCompanyText = Utils.GetLangByKey(_item.wLabelName).Split('|')[1];
+                                                }
+                                                //DICJ Set Default Value
+                                                if (LoginInfo.wIsDICJ) {
+                                                    UcCompanyVM.wChipCode = "HKD";
                                                 }
                                             }
                                         }
@@ -2164,6 +2168,7 @@ namespace RollsMary.Report.ViewModel {
                         }
                         break;
                     case "ROLLING2RPT":
+                    case "ROLLING2RPT_DICJ":
                         if (pLst != null) {
                             pLst.RemoveAll(q => q.wParamName == "pShowTour={0}");
                         }
@@ -2182,6 +2187,7 @@ namespace RollsMary.Report.ViewModel {
                 switch (pFunctionCd) {
                     case "ROLLING1RPT":
                     case "ROLLING2RPT":
+                    case "ROLLING2RPT_DICJ":
                         if (pLst != null) {
                             pLst.RemoveAll(q => q.wLabelName == "txtShowInterCompanyInfo");
                         }

@@ -1518,6 +1518,13 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDialCode, pTel, pAppsId);
 			return ((ISingleResult<FinApp_GetLoginTelUserResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SupremeApp_GetSupremeSysSetting")]
+		public ISingleResult<SupremeApp_GetSupremeSysSettingResult> SupremeApp_GetSupremeSysSetting()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<SupremeApp_GetSupremeSysSettingResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class Finance_GetSubAgentRollingResult
@@ -35067,6 +35074,50 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._RoutingKeySuffix != value))
 				{
 					this._RoutingKeySuffix = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SupremeApp_GetSupremeSysSettingResult
+	{
+		
+		private string _ItemCode;
+		
+		private string _ItemValue;
+		
+		public SupremeApp_GetSupremeSysSettingResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ItemCode", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string ItemCode
+		{
+			get
+			{
+				return this._ItemCode;
+			}
+			set
+			{
+				if ((this._ItemCode != value))
+				{
+					this._ItemCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ItemValue", DbType="NVarChar(4000) NOT NULL", CanBeNull=false)]
+		public string ItemValue
+		{
+			get
+			{
+				return this._ItemValue;
+			}
+			set
+			{
+				if ((this._ItemValue != value))
+				{
+					this._ItemValue = value;
 				}
 			}
 		}

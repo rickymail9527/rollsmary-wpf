@@ -195,6 +195,8 @@ namespace RollsMary.WebAPI.Finance.Info {
             */
 
             int pageCount = 0;
+            if (_rtnArr == null)
+                return pageCount;
 
             MemoryStream stream = new MemoryStream(_rtnArr);
             using (var r = new StreamReader(stream)) {
@@ -1117,8 +1119,11 @@ namespace RollsMary.WebAPI.Finance.Info {
                         }
 
                         Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId).FirstOrDefault();
-                        if (_request != null && _request.ProcessType != null && (new string[] { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "APPS_FORGOT_PASSWORD", "FIRST_LOGIN_RESET_PW" }.Contains(_request.ProcessType))) {
-                            _isRequestId = true;
+                        if (_request != null) {
+                            if (_request.ProcessType != null && (new string[] { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "APPS_FORGOT_PASSWORD", "FIRST_LOGIN_RESET_PW" }.Contains(_request.ProcessType))) {
+                                _isRequestId = true;
+
+                            }
                         }
                         //Check request
                         if (_isQrCode || _isRequestId) {
@@ -6452,13 +6457,13 @@ namespace RollsMary.WebAPI.Finance.Info {
                         "pSettleDate={6}&pLineGrp={7}&pShift={8}&pAgentID={9}&pAgentCName={10}&" +
                         "pShowSubLevel={11}&pShowOverDueOnly={12}&pAgentSubLevelCName={13}&pShowLevel={14}&pShowLineGrp={15}&" +
                         "pIncludeOthLineGrp={16}&pOverDueDays={17}&pType={18}&pLocation={19}&pLocationName={20}&" +
-                        "pLocationGrp={21}&pLangCode={22}&pKioskType={23}",
+                        "pLocationGrp={21}&pLangCode={22}&pKioskType={23}&pIncludeInactiveAccount={24}",
 
                         "RMARKERRPT", pRt.pAgentCodeIn, pRt.pMarkerType, pRt.pReturnType, pRt.pCompNoStr, "",
                         _date, "", "", "", "",
                         pRt.pIncludeDown, pRt.pShowOverdueOnly, "", 0, "",
                         "Y", null, "IOU", "", "",
-                        "", _lang, "N"
+                        "", _lang, "N", "Y"
                     );
 
                     if (_strExtend != "") {
@@ -6519,11 +6524,11 @@ namespace RollsMary.WebAPI.Finance.Info {
                     string _strExtend = string.Format(
                         "pReport={0}&pAgentCodeIn={1}&pCompanies={2}&pFDate={3}&pTDate={4}&pIOUType={5}&" +
                         "pRefNo={6}&pLineGrp={7}&pAgentID={8}&pAgentCName={9}&pShowSubLevel={10}&" +
-                        "pKioskType={11}&pLangCode={12}&pIsFromAPI={13}",
+                        "pKioskType={11}&pLangCode={12}&pIsFromAPI={13}&pIncludeInactiveAccount={14}",
 
                          "RMARKERTRANRPT", pRt.pAgentCodeIn, pRt.pCompNoStr, _startDate, _endDate, pRt.pMarkerType,
                          "", "", "", "", pRt.pIncludeDown,
-                         "N", _lang, "Y"
+                         "N", _lang, "Y", "Y"
                     );
 
                     if (_strExtend != "") {
@@ -6583,11 +6588,11 @@ namespace RollsMary.WebAPI.Finance.Info {
                     string _strExtend = string.Format(
                         "pReport={0}&pCompNo={1}&pCageCodeIn={2}&pAgentCodeIn={3}&pTAgentCode={4}&pFDate={5}&" +
                         "pTDate={6}&pType={7}&pSearchType={8}&pLineGrp={9}&pCompanies={10}&" +
-                        "pVoucherNo={11}&pIsInternal={12}&pKioskType={13}&pLangCode={14}",
+                        "pVoucherNo={11}&pIsInternal={12}&pKioskType={13}&pLangCode={14}&pIncludeInactiveAccount={15}&pShowPJHold={16}&pShowStoreHoldM={17}",
 
                         "CHIPSTORE1RPT", pRt.pCompNo.ToString(), "", pRt.pAgentCodeIn, "", _startDate,
                         _endDate, "DTL", pRt.pReturnType, "", "",
-                        "", "N", "Y", _lang
+                        "", "N", "Y", _lang, "Y", "N", "N"
                     );
 
                     if (_strExtend != "") {
@@ -6646,7 +6651,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         "pTDate={6}&pYearMth={7}&pAmt={8}&pLineGrp={9}&pAgentCName={10}&" +
                         "pAgentSubLevelCName={11}&pAgentCode={12}&pIncludeOthLineGrp={13}&pShowLineGrp={14}&pGroupByCardCode={15}&" +
                         "pKioskType={16}&pRtnCur={17}&pLocationGrp={18}&pLangCode={19}&pIsFromAPI={20}&" +
-                        "pIsCompAcc={21}&pIsSCMTelB={22}&pCurrCode={23}&pIncludeProgramRolling={24}",
+                        "pIsCompAcc={21}&pIsSCMTelB={22}&pCurrCode={23}&pIncludeProgramRolling={24}&pIncludeInactiveAccount={25}",
 
                         "ROLLING1RPT",        //pReport
                         0,                    //pAgentLevel
@@ -6671,7 +6676,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         "",                   //pRtnCur
                         "", _lang, "Y",
 
-                        "N", "N", pRt.pCurrCode, "Y"
+                        "N", "N", pRt.pCurrCode, "Y", "Y"
                     );
 
                     if (_strExtend != "") {
@@ -6726,11 +6731,11 @@ namespace RollsMary.WebAPI.Finance.Info {
                     string _strExtend = string.Format(
                         "pReport={0}&pAgentCodeIn={1}&pCompanies={2}&pFDate={3}&pTDate={4}&pYearMth={5}&" +
                         "pAmt={6}&pLevelSet={7}&pLineGrp={8}&pGroupByCardCode={9}&pKioskType={10}&" +
-                        "pLangCode={11}&pCurrCode={12}&pIncludeProgramRolling={13}",
+                        "pLangCode={11}&pCurrCode={12}&pIncludeProgramRolling={13}&pIncludeInactiveAccount={14}",
 
                         "Rolling2", pRt.pAgentCodeIn, pRt.pCompNo.ToString(), null, null, pRt.pPeriod,
                         null, 0, "", "N", "N",
-                        _lang, pRt.pCurrCode, "Y"
+                        _lang, pRt.pCurrCode, "Y", "Y"
                     );
 
                     if (_strExtend != "") {
@@ -11762,7 +11767,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
-            long? _updBy = 0;            
+            long? _updBy = 0;
 
             if (string.IsNullOrEmpty(pRt.pActionCode) || pRt.pRowID == 0) {
                 _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
@@ -11786,13 +11791,11 @@ namespace RollsMary.WebAPI.Finance.Info {
                             NonceToken = ""
                         };
                         _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
-                        
+
                         _dc.FinApp_ConfirmAppTerms(_pBaseJson, pRt.pRowID, _updBy, ref _errCode, ref _errMsg);
                         if (_errCode == (int)FinanceErrorCode.NoError) {
                             _rp.Message = "Success";
-                        }
-                        else
-                        {
+                        } else {
                             _errCode = (int)FinanceErrorCode.ERR_USER_CANNOT_CREATE_APPLICATION;
                             _errMsg = FinanceErrorCode.ERR_USER_CANNOT_CREATE_APPLICATION.ToString();
                         }
@@ -11820,7 +11823,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
-            
+
             try {
                 using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                     _dc.CommandTimeout = 45;
@@ -11837,7 +11840,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 RecStatus = s.RecStatus,
                                 LangCode = s.LangCode,
                                 TermsValue = s.TermsValue,
-                                IsConfirm = s.IsConfirm,                                
+                                IsConfirm = s.IsConfirm,
                                 UpdBy = s.UpdBy,
                                 UpdByName = s.UpdByName,
                                 UpdDT = s.UpdDT,
@@ -11991,6 +11994,44 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
 
             Logging("SetFinAppTermsLog", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 24.1 Setting
+        /// <summary>
+        /// 24.1 Setting
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetSupremeSysSettingRp GetSupremeSysSetting() {
+            GetSupremeSysSettingRp _rp = new GetSupremeSysSettingRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    List<SupremeApp_GetSupremeSysSettingResult> _lst = _dc.SupremeApp_GetSupremeSysSetting().ToList();
+
+                    if (_lst.Any()) {
+                        _lst.ForEach(s => {
+                            _rp.Lst.Add(new GetSupremeSysSettingModel() {
+                                ItemCode = s.ItemCode,
+                                ItemValue = s.ItemValue,
+                            });
+                        });
+                    }
+                }
+            } catch (Exception _ex) {
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _ex.Message;
+            }
+
+            Logging("GetSupremeSysSetting", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }

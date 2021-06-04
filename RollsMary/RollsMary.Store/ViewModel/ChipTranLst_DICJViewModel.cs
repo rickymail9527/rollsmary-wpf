@@ -67,15 +67,6 @@ namespace RollsMary.Store.ViewModel {
                     this.wType = 'B';
                     TitleName = Lang.txtChipTranB;
 
-                    if (_spvm != null) {
-                        _spvm.SearchPanelModel.Add(new SearchPanelModel {
-                            pSeq = 7,
-                            pControl = SearchControl.CheckBox2,
-                            pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pCheckBox_Text = Lang.txtShowInternal
-                        });
-                    }
                 }
             }
 
@@ -177,7 +168,7 @@ namespace RollsMary.Store.ViewModel {
         }
 
         public override void Run_AddCommand() {
-            CreatePopup(typeof(FinancialCentreView), "FINANCIALCENTRE_RTN", new FinancialCentreModel { pDisplayType = wType == 'B' ? FinancialDisplayType.CHIP_B : FinancialDisplayType.CHIP_I_DEPOSIT }, true, ActionType.INSERT, false);
+            CreatePopup(typeof(FinancialCentreView_DICJ), "FINANCIALCENTRE_RTN", new FinancialCentreModel { pDisplayType = wType == 'B' ? FinancialDisplayType.CHIP_B : FinancialDisplayType.CHIP_I_DEPOSIT }, true, ActionType.INSERT, false);
             base.Run_AddCommand();
         }
 

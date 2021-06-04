@@ -1520,12 +1520,12 @@
             // textBox2
             // 
             this.textBox2.Height = 1.442F;
-            this.textBox2.Left = 2.771F;
+            this.textBox2.Left = 5.848F;
             this.textBox2.Name = "textBox2";
             this.textBox2.Style = "font-size: 20.25pt; font-weight: bold; text-align: center; vertical-align: middle" +
     "; ddo-char-set: 0";
             this.textBox2.Text = "-";
-            this.textBox2.Top = 0.612F;
+            this.textBox2.Top = 0.64F;
             this.textBox2.Width = 0.4999998F;
             // 
             // textBox34
@@ -2855,12 +2855,12 @@
             // textBox49
             // 
             this.textBox49.Height = 1.442F;
-            this.textBox49.Left = 5.842999F;
+            this.textBox49.Left = 2.785F;
             this.textBox49.Name = "textBox49";
             this.textBox49.Style = "font-size: 20.25pt; font-weight: bold; text-align: center; vertical-align: middle" +
     "; ddo-char-set: 0";
             this.textBox49.Text = "-";
-            this.textBox49.Top = 0.6220001F;
+            this.textBox49.Top = 0.62F;
             this.textBox49.Width = 0.4999998F;
             // 
             // line36

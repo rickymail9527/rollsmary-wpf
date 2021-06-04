@@ -41,6 +41,7 @@ namespace RollsMary.Marker.ViewModel {
             SimpleIoc.Default.Register<IOUBonusLstViewModel>();
             SimpleIoc.Default.Register<MarkerDtlViewModel>();
             SimpleIoc.Default.Register<MarkerLstViewModel>();
+            SimpleIoc.Default.Register<MarkerLstViewModel_DICJ>();
             SimpleIoc.Default.Register<MarkerReturnDtlViewModel>();
             SimpleIoc.Default.Register<SpecialMarkerDtlViewModel>();
             SimpleIoc.Default.Register<SpecialMarkerLstViewModel>();
@@ -145,6 +146,12 @@ namespace RollsMary.Marker.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+        public static MarkerLstViewModel_DICJ MarkerLst_DICJ(string pKey) {
+            string _key = Func.Get_RealKey<MarkerLstViewModel_DICJ>(pKey);
+            MarkerLstViewModel_DICJ _vm = ServiceLocator.Current.GetInstance<MarkerLstViewModel_DICJ>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         public static MarkerReturnDtlViewModel MarkerReturnDtl(string pKey) {
             string _key = Func.Get_RealKey<MarkerReturnDtlViewModel>(pKey);
             MarkerReturnDtlViewModel _vm = ServiceLocator.Current.GetInstance<MarkerReturnDtlViewModel>(_key);
@@ -214,6 +221,7 @@ namespace RollsMary.Marker.ViewModel {
             SimpleIoc.Default.Unregister<IOUBonusLstViewModel>();
             SimpleIoc.Default.Unregister<MarkerDtlViewModel>();
             SimpleIoc.Default.Unregister<MarkerLstViewModel>();
+            SimpleIoc.Default.Unregister<MarkerLstViewModel_DICJ>();
             SimpleIoc.Default.Unregister<MarkerReturnDtlViewModel>();
             SimpleIoc.Default.Unregister<SpecialMarkerDtlViewModel>();
             SimpleIoc.Default.Unregister<SpecialMarkerLstViewModel>();

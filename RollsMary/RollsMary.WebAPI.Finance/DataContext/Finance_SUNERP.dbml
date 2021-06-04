@@ -3229,4 +3229,10 @@
       <Column Name="RoutingKeySuffix" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SupremeApp_GetSupremeSysSetting" Method="SupremeApp_GetSupremeSysSetting">
+    <ElementType Name="SupremeApp_GetSupremeSysSettingResult">
+      <Column Name="ItemCode" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="ItemValue" Type="System.String" DbType="NVarChar(4000) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

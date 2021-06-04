@@ -13159,6 +13159,9 @@
   <data name="typeCHIPSTORE2RPT_Report" xml:space="preserve">
     <value>存碼現況總數表</value>
   </data>
+  <data name="typeCHIPSTORE2RPT_DICJ_Report" xml:space="preserve">
+    <value>存碼現況總數表</value>
+  </data>
   <data name="typeCHIPTRANB_Report" xml:space="preserve">
     <value>存卡報表</value>
   </data>
@@ -14821,6 +14824,9 @@
   <data name="typeRCHIPTRANRPT_Report" xml:space="preserve">
     <value>存單報表</value>
   </data>
+  <data name="typeRCHIPTRANRPT_DICJ_Report" xml:space="preserve">
+    <value>存單報表</value>
+  </data>
   <data name="typeRCOMPWINLOSSRPT_Report" xml:space="preserve">
     <value>賭場上下數報表</value>
   </data>
@@ -14965,7 +14971,13 @@
   <data name="typeRMARKERRPT_Report" xml:space="preserve">
     <value>借貸現況表</value>
   </data>
+  <data name="typeRMARKERRPT_DICJ_Report" xml:space="preserve">
+    <value>借貸現況表</value>
+  </data>
   <data name="typeRMARKERTRANRPT_Report" xml:space="preserve">
+    <value>借貸提存表</value>
+  </data>
+  <data name="typeRMARKERTRANRPT_DICJ_Report" xml:space="preserve">
     <value>借貸提存表</value>
   </data>
   <data name="typeRMARKRETTYFLSTRPT_Report" xml:space="preserve">
@@ -15020,6 +15032,9 @@
     <value>轉碼總數表</value>
   </data>
   <data name="typeROLLING2RPT_Report" xml:space="preserve">
+    <value>轉碼細報表</value>
+  </data>
+  <data name="typeROLLING2RPT_DICJ_Report" xml:space="preserve">
     <value>轉碼細報表</value>
   </data>
   <data name="typeROLLINGAMT_Core" xml:space="preserve">
@@ -35108,6 +35123,9 @@
   <data name="txtMsgADAccountNotActive" xml:space="preserve">
     <value>AD Account 不是活躍</value>
   </data>
+	<data name="txtAgentLevelIsStopM" xml:space="preserve">
+    <value>上線戶口停M</value>
+  </data>
   <data name="action_SAVE_OTO_type" xml:space="preserve">
     <value>特批配碼開工</value>
   </data>
@@ -35153,7 +35171,6 @@
   <data name="typeSUNERP_APPROVAL_CREDIT_CONTROL_APPL_Core" xml:space="preserve">
     <value>信貸設定申請</value>
   </data>
-
   <data name="txtPitCount_OS" xml:space="preserve">
     <value>開工場數</value>
   </data>
@@ -35174,5 +35191,20 @@
   </data>
   <data name="btnShowAgentPhoto" xml:space="preserve">
     <value>顯示圖片</value>
+  </data>
+  <data name="typeCOUNTERBAL_DICJ_Core" xml:space="preserve">
+    <value>櫃數表</value>
+  </data>
+  <data name="txtwTypeDesc" xml:space="preserve">
+    <value>借/還</value>
+  </data>
+  <data name="typeCOUNTERROLLING_DICJ_Core" xml:space="preserve">
+    <value>帳房轉碼</value>
+  </data>
+  <data name="typeMARKERLST_DICJ_Core" xml:space="preserve">
+    <value>貸款管理</value>
+  </data>
+  <data name="typeFINANCIAL_CENTRE_DICJ_Core" xml:space="preserve">
+    <value>綜合理財</value>
   </data>
 </root>

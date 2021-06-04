@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" EntityNamespace="RollsMary.Data.DataContext.SUNERP.EnquiryContext" ContextNamespace="RollsMary.Data.DataContext.SUNERP.EnquiryContext" Class="EnquiryDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Function Name="spa.SetSMSDtl" Method="SetSMSDtl">
+    <Parameter Name="pRefRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(500)" />
+    <Parameter Name="pSendDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTranID" Type="System.String" DbType="VarChar(1000)" />
+    <Parameter Name="pReportDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pDoneDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pLang" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pSeqNo" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pAppsID" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pAppsStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pAppReadStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pSendSMS" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pOutputFlag" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pSMSProvider" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pSender" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pIsExpiredSMS" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pExtraPostData" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pResend" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetSMSDtlResult">
+      <Column Name="RowId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSDtlById" Method="GetSMSDtlById">
+    <Parameter Name="pRowId" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetSMSDtlByIdResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRefRowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wTranID" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="wReportDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wDoneDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wLang" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wSeqNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wAppsID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAppsStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAppReadStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wSendSMS" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wSMSProvider" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wSource" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wSender" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

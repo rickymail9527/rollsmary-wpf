@@ -726,6 +726,7 @@ namespace RollsMary.Share.Global.Constants {
         /// 轉碼報表-->轉碼細數表
         /// </summary>
         ROLLING2RPT,
+        ROLLING2RPT_DICJ,
 
         /// <summary>
         /// 私營報表

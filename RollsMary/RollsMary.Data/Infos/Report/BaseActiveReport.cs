@@ -108,6 +108,7 @@ namespace RollsMary.Data.Infos.Report {
         protected string pDrinkRateLst = "";
         protected string pLangCode = "";
         protected string pRollSource = "";
+        protected string pIncludeInactiveAccount = "N";
 
         #endregion Properties
 

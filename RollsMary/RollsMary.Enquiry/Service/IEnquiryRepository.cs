@@ -19,6 +19,7 @@ namespace RollsMary.Enquiry.Service {
         Task<GetPotentialAgentRp> GetPotentialAgent(GetPotentialAgentRt pRt);
 
         Task<GetSMSDtlByIdRp> SetSMSDtl(SetSMSDtlRt pRt);
+        Task<GetSMSDtlByIdRp> SUNERP_SetSMSDtl(SetSMSDtlRt pRt);
 
         Task<GetIOEnquiryRp> GetIOEnquiry(GetIOEnquiryRt pRt);
 

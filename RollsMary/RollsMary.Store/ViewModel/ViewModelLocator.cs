@@ -41,6 +41,7 @@ namespace RollsMary.Store.ViewModel {
             SimpleIoc.Default.Register<ChipTranDtlViewModel>();
             SimpleIoc.Default.Register<ChipTranLstViewModel>();
             SimpleIoc.Default.Register<FinancialCentreViewModel>();
+            SimpleIoc.Default.Register<FinancialCentreViewModel_DICJ>();
             SimpleIoc.Default.Register<FinancialCentreViewModel_Inactive>();
             SimpleIoc.Default.Register<MthInterWorkLstViewModel>();
             SimpleIoc.Default.Register<ChipTranWithdrawViewModel>();
@@ -129,6 +130,12 @@ namespace RollsMary.Store.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+        public static FinancialCentreViewModel_DICJ FinancialCentre_DICJ(string pKey) {
+            string _key = Func.Get_RealKey<FinancialCentreViewModel_DICJ>(pKey);
+            FinancialCentreViewModel_DICJ _vm = ServiceLocator.Current.GetInstance<FinancialCentreViewModel_DICJ>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         public static FinancialCentreViewModel_Inactive FinancialCentre_Inactive(string pKey) {
             string _key = Func.Get_RealKey<FinancialCentreViewModel_Inactive>(pKey);
             FinancialCentreViewModel_Inactive _vm = ServiceLocator.Current.GetInstance<FinancialCentreViewModel_Inactive>(_key);
@@ -207,6 +214,7 @@ namespace RollsMary.Store.ViewModel {
             SimpleIoc.Default.Unregister<ChipTranDtlViewModel>();
             SimpleIoc.Default.Unregister<ChipTranLstViewModel>();
             SimpleIoc.Default.Unregister<FinancialCentreViewModel>();
+            SimpleIoc.Default.Unregister<FinancialCentreViewModel_DICJ>();
             SimpleIoc.Default.Unregister<FinancialCentreViewModel_Inactive>();
             SimpleIoc.Default.Unregister<MthInterWorkLstViewModel>();
             SimpleIoc.Default.Unregister<ChipTranWithdrawViewModel>();
