@@ -47,7 +47,7 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
             }
         }
 
-        [Test(), Timeout(800000)]
+        [Test(), Timeout(8000000)]
         public void GetCiscoActionHistoryTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetCiscoActionHistory")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCiscoActionHistory").ToList();

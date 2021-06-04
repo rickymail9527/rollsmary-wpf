@@ -10010,7 +10010,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
             }
         }
 
-        [Test(), Timeout(800000)]
+        [Test(), Timeout(8000000)]
         public void GetUoCompCommByAgentTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetUoCompCommByAgent")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetUoCompCommByAgent").ToList();
@@ -11956,7 +11956,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
             }
         }
 
-        [Test(), Timeout(800000)]
+        [Test(), Timeout(8000000)]
         public void LIMO_GetPointCommInfoTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "LIMO_GetPointCommInfo")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "LIMO_GetPointCommInfo").ToList();

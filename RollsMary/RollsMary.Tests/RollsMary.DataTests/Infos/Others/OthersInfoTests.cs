@@ -1384,7 +1384,7 @@ namespace RollsMary.Data.Infos.Others.Tests {
         }
 
 
-        [Test(), Timeout(800000)]
+        [Test(), Timeout(8000000)]
         public void GetMDCashAgentInfoTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetMDCashAgentInfo")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMDCashAgentInfo").ToList();

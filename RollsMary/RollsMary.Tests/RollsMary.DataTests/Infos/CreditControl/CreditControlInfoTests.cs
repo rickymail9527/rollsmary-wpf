@@ -926,7 +926,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
             }
         }
         //**************************************************************************************************
-        [Test(), Timeout(80000)]
+        [Test(), Timeout(800000)]
         public void GetCreditControlAgentListV2Test() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetCreditControlAgentListV2")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCreditControlAgentListV2").ToList();
