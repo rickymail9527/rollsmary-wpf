@@ -128,7 +128,7 @@
                                 Foreground="red"
                                 Style="{StaticResource TextStyle_Header_Sub}"
                                 Text="{Binding wChip_S_Cheque, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <TextBlock
+                            <!--<TextBlock
                                 Margin="5,0,0,0"
                                 Foreground="red"
                                 Style="{StaticResource TextStyle_Header_Sub}"
@@ -137,7 +137,7 @@
                                 Margin="5,0,0,0"
                                 Foreground="red"
                                 Style="{StaticResource TextStyle_Header_Sub}"
-                                Text="{Binding wChip_W_Remittance, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                Text="{Binding wChip_W_Remittance, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />-->
                             <TextBlock
                                 Margin="5,0,0,0"
                                 Foreground="red"

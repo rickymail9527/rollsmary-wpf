@@ -239,7 +239,10 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     }
                     DisplayView_Detail.Columns.Add(_Col_wIsSysTran);
                     DisplayView_Detail.Columns.Add(_Col_wRemark);
-                    DisplayView_Detail.Columns.Add(_Col_wSysRemark);
+
+                    if (!LoginInfo.wIsDICJ) {
+                        DisplayView_Detail.Columns.Add(_Col_wSysRemark);
+                    }                    
                     DisplayView_Detail.Columns.Add(_Col_wDate);
                     DisplayView_Detail.Columns.Add(_Col_wUpdByCName);
 
@@ -259,7 +262,9 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     DisplayView_Detail.Columns.Add(_Col_wCurrCode);
                     DisplayView_Detail.Columns.Add(_Col_wAmount_CashChip);
                     DisplayView_Detail.Columns.Add(_Col_wRemark);
-                    DisplayView_Detail.Columns.Add(_Col_wSysRemark);
+                    if (!LoginInfo.wIsDICJ) {
+                        DisplayView_Detail.Columns.Add(_Col_wSysRemark);
+                    }
                     DisplayView_Detail.Columns.Add(_Col_wDate);
                     DisplayView_Detail.Columns.Add(_Col_wUpdByCName);
                     DisplayView_Detail.Columns.Add(_Col_wDept);
@@ -324,7 +329,10 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     DisplayView_Detail.Columns.Add(_Col_wCurrCode);
                     DisplayView_Detail.Columns.Add(_Col_wCashChip);
                     DisplayView_Detail.Columns.Add(_Col_wRemark);
-                    DisplayView_Detail.Columns.Add(_Col_wSysRemark);
+
+                    if (!LoginInfo.wIsDICJ) {
+                        DisplayView_Detail.Columns.Add(_Col_wSysRemark);
+                    }
                     DisplayView_Detail.Columns.Add(_Col_wDate);
                     DisplayView_Detail.Columns.Add(_Col_wUpdByCName);
                     break;
@@ -341,7 +349,9 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     DisplayView_Detail.Columns.Add(_Col_wToCurrCode);
                     DisplayView_Detail.Columns.Add(_Col_wAmountRatedTo);
                     DisplayView_Detail.Columns.Add(_Col_wRemark);
-                    DisplayView_Detail.Columns.Add(_Col_wSysRemark);
+                    if (!LoginInfo.wIsDICJ) {
+                        DisplayView_Detail.Columns.Add(_Col_wSysRemark);
+                    }
                     DisplayView_Detail.Columns.Add(_Col_wUpdDt);
                     DisplayView_Detail.Columns.Add(_Col_wUpdByCName);
                     break;

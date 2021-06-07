@@ -37,7 +37,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_CHIPSTORE2RPT.Add(new Option() { Key = DepCondSearchType.TB.ToString(), Title = Lang.txtCustChipTranTypeTB });
             __lst_CHIPSTORE2RPT.Add(new Option() { Key = DepCondSearchType.G.ToString(), Title = Lang.txtGMCard });
 
-            __lstDIJC.Add(new Option() { Key = DepCondSearchType.I.ToString(), Title = Lang.global_txtChipTranTypeI });
+            //__lstDIJC.Add(new Option() { Key = DepCondSearchType.I.ToString(), Title = Lang.global_txtChipTranTypeI });
             __lstDIJC.Add(new Option() { Key = DepCondSearchType.B.ToString(), Title = Lang.txtChipTranTypeB });
             //__lstDIJC.Add(new Option() { Key = DepCondSearchType.F.ToString(), Title = Lang.txtFMSCard });
 

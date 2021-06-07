@@ -1611,7 +1611,10 @@
                                             </Border.Background>
                                             <TextBlock Text="{x:Static lang:Lang.wIsSpecialAccount}" />
                                         </Border>
-                                        <Border Background="#222222" Visibility="{Binding ShowHighlyValued, Converter={StaticResource BoolToVisibilityConverter}}" ToolTip="{Binding HighlyValuedRemark}">
+                                        <Border
+                                            Background="#222222"
+                                            ToolTip="{Binding HighlyValuedRemark}"
+                                            Visibility="{Binding ShowHighlyValued, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <TextBlock Foreground="#FABB28" Text="{x:Static lang:Lang.wIsHighlyValued}" />
                                         </Border>
                                     </StackPanel>
@@ -2150,7 +2153,10 @@
                     </StackPanel>
                 </DockPanel>
 
-                <StackPanel Margin="10,0,0,10" Orientation="Horizontal" Visibility="{Binding IsShowAgentRelate_OtherData, Converter={StaticResource BoolToVisibilityConverter}}">
+                <StackPanel
+                    Margin="10,0,0,10"
+                    Orientation="Horizontal"
+                    Visibility="{Binding IsShowAgentRelate_OtherData, Converter={StaticResource BoolToVisibilityConverter}}">
                     <b:ListBoxEx
                         HorizontalAlignment="Left"
                         DisplayMemberPath="Title"
@@ -2194,7 +2200,7 @@
                         </Border>
                         <!--<StackPanel Visibility="{Binding IsShowAgentRemarkDtl, Converter={StaticResource BoolToVisibilityConverter}}">-->
                         <DockPanel>
-                            <StackPanel
+                            <!--<StackPanel
                                 Width="1000"
                                 HorizontalAlignment="Left"
                                 DockPanel.Dock="Top">
@@ -2225,7 +2231,7 @@
                                         </i:EventTrigger>
                                     </i:Interaction.Triggers>
                                 </b:ListBoxEx>
-                            </StackPanel>
+                            </StackPanel>-->
                             <StackPanel DockPanel.Dock="Top">
                                 <b:ListViewEx
                                     x:Name="lvAgentSummaryAgentRemark"
@@ -2329,7 +2335,7 @@
                                             <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wCurDateTime}" />
                                             <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
                                             <GridViewColumn DisplayMemberBinding="{Binding wDeptDesc}" Header="{x:Static lang:Lang.wDept}" />
-                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtRemarkForFunc}">
+                                            <!--<GridViewColumn Header="{x:Static lang:Lang.global_txtRemarkForFunc}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <Border Padding="3">
@@ -2341,7 +2347,7 @@
                                                         </Border>
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
+                                            </GridViewColumn>-->
                                         </GridView>
                                     </b:ListViewEx.View>
                                 </b:ListViewEx>
@@ -2456,9 +2462,26 @@
                         <StackPanel Visibility="{Binding IsShowCompAllStatusDtl, Converter={StaticResource BoolToVisibilityConverter}}">
                             <StackPanel Orientation="Horizontal">
                                 <uc:UcCompanyView DataContext="{Binding UcCompAllStatusVM}" />
-                                <TextBlock Text="{x:Static lang:Lang.txtCallBeforeIOU}" Visibility="{Binding IsReturnIOUNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="{x:Static lang:Lang.txtApproveWithdrawa}" Visibility="{Binding IsChipBNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="{x:Static lang:Lang.txtApproveRolling}" Visibility="{Binding IsBeforeMarkerNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
+                                <TextBlock
+                                    Margin="30,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtCallBeforeIOU}"
+                                    Visibility="{Binding IsReturnIOUNotify, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                <TextBlock
+                                    Margin="30,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtApproveWithdrawa}"
+                                    Visibility="{Binding IsChipBNotify, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                <TextBlock
+                                    Margin="30,0,0,0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtApproveRolling}"
+                                    Visibility="{Binding IsBeforeMarkerNotify, Converter={StaticResource BoolToVisibilityConverter}}" />
                             </StackPanel>
                             <b:ListViewEx
                                 x:Name="lvAgentSummaryComp"
@@ -4759,7 +4782,12 @@
                                         </Button.InputBindings>
                                     </Button>
                                 </StackPanel>
-                                <TextBlock Text="{x:Static lang:Lang.txtCallBeforeIOU}" Visibility="{Binding IsReturnIOUNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
+                                <TextBlock
+                                    Margin="30,0,0,0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtCallBeforeIOU}"
+                                    Visibility="{Binding IsReturnIOUNotify, Converter={StaticResource BoolToVisibilityConverter}}" />
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal">
@@ -4796,8 +4824,18 @@
                                         </i:Interaction.Triggers>
                                     </TextBlock>
                                 </Border>
-                                <TextBlock Text="{x:Static lang:Lang.txtApproveWithdrawa}" Visibility="{Binding IsChipBNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
-                                <TextBlock Text="{x:Static lang:Lang.txtApproveRolling}" Visibility="{Binding IsBeforeMarkerNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
+                                <TextBlock
+                                    Margin="30,0,0,0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtApproveWithdrawa}"
+                                    Visibility="{Binding IsChipBNotify, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                <TextBlock
+                                    Margin="30,0,0,0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtApproveRolling}"
+                                    Visibility="{Binding IsBeforeMarkerNotify, Converter={StaticResource BoolToVisibilityConverter}}" />
                             </StackPanel>
 
                             <dxg:GridControl
@@ -5194,22 +5232,41 @@
                                         SelectedValue="{Binding CustWinLossPlayType}"
                                         SelectedValuePath="Key" />
 
-                                    <TextBlock 
-                                       Margin="-40,0,10,0"
-                                         Text="{x:Static lang:Lang.txtLocation}" Style="{StaticResource LabelStyle}"/>
-                                    <ComboBox  x:Name="cbWinLossLocation" ItemsSource="{x:Static opt:LocationLst.OptionsAll}" DisplayMemberPath="Title"
-                                        SelectedValuePath="Key" SelectedValue="{Binding Path=CustWinLossLocation,Mode=TwoWay}" IsEnabled="True"/>
+                                    <TextBlock
+                                        Margin="-40,0,10,0"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.txtLocation}" />
+                                    <ComboBox
+                                        x:Name="cbWinLossLocation"
+                                        DisplayMemberPath="Title"
+                                        IsEnabled="True"
+                                        ItemsSource="{x:Static opt:LocationLst.OptionsAll}"
+                                        SelectedValue="{Binding Path=CustWinLossLocation, Mode=TwoWay}"
+                                        SelectedValuePath="Key" />
 
-                                    <TextBlock 
-                                                      Margin="-40,0,10,0"
-                                        Text="{x:Static lang:Lang.txtCompany}" Style="{StaticResource LabelStyle}"/>
-                                    <ComboBox  x:Name="cbWinLossCompany" ItemsSource="{x:Static opt:CompanyLst.OptionsAll}" DisplayMemberPath="Title"
-                                        SelectedValuePath="Key" SelectedValue="{Binding Path=CustWinLossCompany,Mode=TwoWay}" IsEnabled="True"/>
+                                    <TextBlock
+                                        Margin="-40,0,10,0"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.txtCompany}" />
+                                    <ComboBox
+                                        x:Name="cbWinLossCompany"
+                                        DisplayMemberPath="Title"
+                                        IsEnabled="True"
+                                        ItemsSource="{x:Static opt:CompanyLst.OptionsAll}"
+                                        SelectedValue="{Binding Path=CustWinLossCompany, Mode=TwoWay}"
+                                        SelectedValuePath="Key" />
 
-                                    <TextBlock               Margin="-40,0,10,0" Text="{x:Static lang:Lang.txtCurrency}" Style="{StaticResource LabelStyle}"/>
-                                    <ComboBox x:Name="cbWinLossCurrency" 
-                                                                                           ItemsSource="{x:Static opt:CurrCodeLst.OptionsAll}" DisplayMemberPath="Title"
-                                        SelectedValuePath="Key" SelectedValue="{Binding Path=CustWinLossCurrency,Mode=TwoWay}" IsEnabled="True"/>
+                                    <TextBlock
+                                        Margin="-40,0,10,0"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.txtCurrency}" />
+                                    <ComboBox
+                                        x:Name="cbWinLossCurrency"
+                                        DisplayMemberPath="Title"
+                                        IsEnabled="True"
+                                        ItemsSource="{x:Static opt:CurrCodeLst.OptionsAll}"
+                                        SelectedValue="{Binding Path=CustWinLossCurrency, Mode=TwoWay}"
+                                        SelectedValuePath="Key" />
 
                                     <StackPanel Margin="10,0,0,0" Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.global_txtDatePeriod}" />
@@ -5331,7 +5388,7 @@
                                         <GridViewColumn DisplayMemberBinding="{Binding wCardNo}" Header="{x:Static lang:Lang.global_txtMemberCardNo}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wFullCName}" Header="{x:Static lang:Lang.global_txtCName}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wIdNo}" Header="{x:Static lang:Lang.global_txtIDNo}" />
-                                        <!-- OP#35914 [Mary] 介面欄位調整 -->
+                                        <!--  OP#35914 [Mary] 介面欄位調整  -->
                                         <!--<GridViewColumn DisplayMemberBinding="{Binding wTelNo}" Header="{x:Static lang:Lang.global_txtTel}" />-->
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtCardExp_Int}">
                                             <GridViewColumn.CellTemplate>
