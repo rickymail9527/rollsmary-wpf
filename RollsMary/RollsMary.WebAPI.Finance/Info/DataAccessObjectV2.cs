@@ -5402,6 +5402,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     _rp.wTotUnreadCnt = 0;
                                 }
                             }
+                        } else {
+                            _rp.wTotUnreadCnt = 0;
                         }
                     }
                 } catch (Exception _ex) {

@@ -312,5 +312,16 @@ namespace RollsMary.WebAPI.Finance.Controllers.V3 {
             return Ok(_rp);
         }
         #endregion
+
+        #region 24.1 獲取未讀訊息Badge總數
+        //24.1 獲取未讀訊息Badge總數
+        [ActionName("getSMSBadgeCountByTel")]
+        [HttpPost]
+        public IHttpActionResult GetSMSBadgeCountByTel([FromBody] GetSMSTotUnreadByTelRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetSMSTotUnreadByTel(pRt);
+            return Ok(_rp);
+        }
+        #endregion
     }
 }
