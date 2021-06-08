@@ -2,11 +2,13 @@
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
+
 
 namespace RollsMary.Data.Infos.Report.Store {
     class ExRptChipTranONReport : BaseExcelReport, IExcelReport {
@@ -142,7 +144,12 @@ namespace RollsMary.Data.Infos.Report.Store {
                             if (item.wCurrCode == Curr) {
 
                                 if (j == 0) {
-                                    _wsnew.Cells["E2"].Value = item.wCName;
+                                    //2021-06-08 kim
+                                    string _lang = "zh-TW";
+                                    string _Type = "rChipTranON";
+                                    List<GetRptLangResult> _langLstChip = _info.GetRptLang(pLangCode, _Type);
+                                    _wsnew.Cells["E2"].Value = _info.GetRptTranslatedCode(_langLstChip, _lang, item.wCurrCode, item.wCurrCode, "rChipTranON");
+                                    
                                     j++;
                                 }
                                 _wsnew.Cells["A" + _rowNumStr].Value = Convert.ToDateTime(item.wCurDateTime).ToString(ConstantString.STR_DATEMINUTE);
