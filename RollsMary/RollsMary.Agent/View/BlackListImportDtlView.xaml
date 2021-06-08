@@ -72,7 +72,7 @@
                                                     Header="{x:Static lang:Lang.txtCrtTimestamp}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding BlackListType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:BlackListTypeOptionLst.Options}}" 
                                                     Header="{x:Static lang:Lang.BlackListType}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding wCompCName}" 
+                            <GridViewColumn DisplayMemberBinding="{Binding CompCName}" 
                                                     Header="{x:Static lang:Lang.BlackListCompNo}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding BlackListName}" 
                                                     Header="{x:Static lang:Lang.BlackListName}" />
@@ -126,7 +126,7 @@
                                                     Header="{x:Static lang:Lang.txtCrtTimestamp}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding BlackListType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:BlackListTypeOptionLst.Options}}" 
                                                     Header="{x:Static lang:Lang.BlackListType}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding wCompCName}" 
+                            <GridViewColumn DisplayMemberBinding="{Binding CompCName}" 
                                                     Header="{x:Static lang:Lang.BlackListCompNo}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding BlackListName}" 
                                                     Header="{x:Static lang:Lang.BlackListName}" />

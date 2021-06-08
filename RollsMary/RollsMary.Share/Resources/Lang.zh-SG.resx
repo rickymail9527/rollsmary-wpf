@@ -21949,6 +21949,9 @@
   <data name="wInactivated" xml:space="preserve">
     <value>已停用</value>
   </data>
+  <data name="global_msgWrongBlackListType" xml:space="preserve">
+    <value>不正確的黑名單來源</value>
+  </data>
   <data name="global_msgErrSMS" xml:space="preserve">
     <value>SMS錯誤</value>
   </data>

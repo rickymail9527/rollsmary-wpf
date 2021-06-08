@@ -1689,6 +1689,9 @@
   <data name="global_msgErrRtnTotalAmt" xml:space="preserve">
     <value>Moving points more than total points</value>
   </data>
+  <data name="global_msgWrongBlackListType" xml:space="preserve">
+    <value>Incorrect black list type</value>
+  </data>	
   <data name="global_msgErrSMS" xml:space="preserve">
     <value>SMS error</value>
   </data>

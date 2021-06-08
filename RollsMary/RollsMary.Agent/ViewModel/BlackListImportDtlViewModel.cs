@@ -91,12 +91,14 @@ namespace RollsMary.Agent.ViewModel {
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.global_txtBlackListName });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.global_txtIDNo });
+                    //2021-06-07 kim
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.BlackListTypeOptionLst.Options, pUcList_ItemListName = Lang.global_txtBlackListType });
                     _spvm.PropertyChanged += _spvm_PropertyChanged;
                 }
                 return _spvm;
             }
 
-        }
+        }   
 
 
         private UcPagerViewModel _UcPagerVM;
@@ -280,6 +282,7 @@ namespace RollsMary.Agent.ViewModel {
         public override void Run_SaveCommand() {
             SaveBlackListImport();
             base.Run_SaveCommand();
+            base.Run_CloseCommand();
         }
 
         private void _spvm_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -304,7 +307,8 @@ namespace RollsMary.Agent.ViewModel {
                     _List = BlackListImportDataList;
                     DateTime? _maxClearDateTime = null;
                     if (GetBlackListClearDataPageList != null) {
-                        _maxClearDateTime = GetBlackListClearDataPageList.Max(s => s.CrtTimestamp);
+                        if (GetBlackListClearDataPageList.Count > 0) 
+                            _maxClearDateTime = GetBlackListClearDataPageList.Max(s => s.CrtTimestamp);
                     }
                     int _totalClearData = GetBlackListImportDatalLst_ALL.Select(s=>s.TotalClearData).FirstOrDefault() ?? 0;
                     // GetBlackListImportDatalLst_ALL.ToList().ForEach(q => _List.Add(q.CastWithPropertyNames<BlackListImportDataModel>()));
@@ -402,13 +406,28 @@ namespace RollsMary.Agent.ViewModel {
             int _startIndex = (UcPager.PageNum - 1) * UcPager.PageSize;
             int _endIndex = (UcPager.PageNum) * UcPager.PageSize - 1;
             if (UcPager == UcPagerVM) {
+                if (GetBlackListImportDataPageList != null)
                 GetBlackListImportDataPagePvList = new DataList<GetBlackListImportDtlResult>(GetBlackListImportDataPageList.Where(s => s.wIndex_z >= _startIndex && s.wIndex_z <= _endIndex));
             } else {
-                GetBlackListClearDataPagePvList = new DataList<GetBlackListImportDtlResult>(GetBlackListClearDataPageList.Where(s => s.wIndex_z >= _startIndex && s.wIndex_z <= _endIndex));
+                if (GetBlackListClearDataPageList != null)
+                    GetBlackListClearDataPagePvList = new DataList<GetBlackListImportDtlResult>(GetBlackListClearDataPageList.Where(s => s.wIndex_z >= _startIndex && s.wIndex_z <= _endIndex));
             }
         }
 
         private async void OnImportCommand() {
+
+            //2021-06-07 kim
+            if (GetBlackListImportDataPageList != null) 
+                GetBlackListImportDataPageList.Clear();
+
+            if (GetBlackListClearDataPageList != null) 
+                GetBlackListClearDataPageList.Clear();
+
+            ResetIndexOfPageList(GetBlackListImportDataPageList, UcPagerVM, true);
+            ResetIndexOfPageList(GetBlackListClearDataPageList, UcPagerVM1, true);
+            LoadPagerFilterAndSetPageNum(GetBlackListImportDataPageList, UcPagerVM, true);
+            LoadPagerFilterAndSetPageNum(GetBlackListClearDataPageList, UcPagerVM1, true);
+
             bool IsVaild = true;
             List<BlackListImportDataModel> lst = new List<BlackListImportDataModel>();
             OpenFileDialog openFileDialog1 = new OpenFileDialog();
@@ -423,47 +442,54 @@ namespace RollsMary.Agent.ViewModel {
                         SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT");
                         var __excel = ExcelFile.Load(file);
                         ExcelWorksheet _ws = __excel.Worksheets[0];
-                        for (int i = 2; i < 99999; i++) {
-                            if (_ws.Cells["A" + i.ToString()].Value == null && _ws.Cells["C" + i.ToString()].Value == null && _ws.Cells["D" + i.ToString()].Value == null && _ws.Cells["G" + i.ToString()].Value == null) {
-                                break;
-                            }
-                            BlackListImportDataModel item = new BlackListImportDataModel();
-                            item.BlackListTypeName = _ws.Cells["A" + i.ToString()].Value == null ? "" : _ws.Cells["A" + i.ToString()].Value.ToString();
-                            item.BlackListCompName = _ws.Cells["B" + i.ToString()].Value == null ? "" : _ws.Cells["B" + i.ToString()].Value.ToString();
-                            item.BlackListName = _ws.Cells["C" + i.ToString()].Value == null ? "" : _ws.Cells["C" + i.ToString()].Value.ToString();
-                            item.BlackListTransliterate = _ws.Cells["D" + i.ToString()].Value == null ? "" : _ws.Cells["D" + i.ToString()].Value.ToString();
-                            try {
-                                if (_ws.Cells["E" + i.ToString()].Value != null&& _ws.Cells["E" + i.ToString()].Value.ToString()!= "N/A"&& _ws.Cells["E" + i.ToString()].Value.ToString().Trim()!="") {
-                                    item.BirthDateStr = DateTime.Parse(_ws.Cells["E" + i.ToString()].Value.ToString()).ToShortDateString();
-                                } else {
-                                    item.BirthDateStr = "";
-                                }
-                            } catch {
 
-                                item.BirthDateStr = _ws.Cells["E" + i.ToString()].Value == null ? "" : _ws.Cells["E" + i.ToString()].Value.ToString();
-                            }
+                         for (int i = 2; i < 99999; i++) {
+                             if (_ws.Cells["A" + i.ToString()].Value == null && _ws.Cells["C" + i.ToString()].Value == null && _ws.Cells["D" + i.ToString()].Value == null && _ws.Cells["G" + i.ToString()].Value == null) {
+                                 break;
+                             }
+                             BlackListImportDataModel item = new BlackListImportDataModel();
+                             item.BlackListTypeName = _ws.Cells["A" + i.ToString()].Value == null ? "" : _ws.Cells["A" + i.ToString()].Value.ToString();
 
-                            item.IDTypeName = _ws.Cells["F" + i.ToString()].Value == null ? "" : _ws.Cells["F" + i.ToString()].Value.ToString();
-                            item.IDNo = _ws.Cells["G" + i.ToString()].Value == null ? "" : _ws.Cells["G" + i.ToString()].Value.ToString();
+                             //2021-06-07 kim
+                             if (item.BlackListTypeName == Lang.IsCompBlackList)
+                                    item.BlackListCompName = _ws.Cells["B" + i.ToString()].Value == null ? "" : _ws.Cells["B" + i.ToString()].Value.ToString();
+                             else
+                                    item.BlackListCompName = "";
 
-                            try {
-                                if (_ws.Cells["H" + i.ToString()].Value != null && _ws.Cells["H" + i.ToString()].Value.ToString().Trim()!= "永久"&& _ws.Cells["H" + i.ToString()].Value.ToString().Trim() != "") {
-                                    item.ProhibitEndDateStr = DateTime.Parse(_ws.Cells["H" + i.ToString()].Value.ToString()).ToShortDateString();
-                                } else {
-                                    item.ProhibitEndDateStr = "";
-                                }
-                            } catch {
-                                item.ProhibitEndDateStr = _ws.Cells["H" + i.ToString()].Value == null ? "" : _ws.Cells["H" + i.ToString()].Value.ToString();
-                            }
+                             item.BlackListName = _ws.Cells["C" + i.ToString()].Value == null ? "" : _ws.Cells["C" + i.ToString()].Value.ToString();
+                             item.BlackListTransliterate = _ws.Cells["D" + i.ToString()].Value == null ? "" : _ws.Cells["D" + i.ToString()].Value.ToString();
+                             try {
+                                 if (_ws.Cells["E" + i.ToString()].Value != null && _ws.Cells["E" + i.ToString()].Value.ToString() != "N/A" && _ws.Cells["E" + i.ToString()].Value.ToString().Trim() != "") {
+                                     item.BirthDateStr = DateTime.Parse(_ws.Cells["E" + i.ToString()].Value.ToString()).ToShortDateString();
+                                 } else {
+                                     item.BirthDateStr = "";
+                                 }
+                             } catch {
 
-                            item.Remark = _ws.Cells["I" + i.ToString()].Value == null ? "" : _ws.Cells["I" + i.ToString()].Value.ToString();
+                                 item.BirthDateStr = _ws.Cells["E" + i.ToString()].Value == null ? "" : _ws.Cells["E" + i.ToString()].Value.ToString();
+                             }
 
-                            IsVaild = CheckBlackListImportData(item);
-                            if (!IsVaild) {
-                                break;
-                            }
-                            impLst.Add(item);
-                        }
+                             item.IDTypeName = _ws.Cells["F" + i.ToString()].Value == null ? "" : _ws.Cells["F" + i.ToString()].Value.ToString();
+                             item.IDNo = _ws.Cells["G" + i.ToString()].Value == null ? "" : _ws.Cells["G" + i.ToString()].Value.ToString();
+
+                             try {
+                                 if (_ws.Cells["H" + i.ToString()].Value != null && _ws.Cells["H" + i.ToString()].Value.ToString().Trim() != "永久" && _ws.Cells["H" + i.ToString()].Value.ToString().Trim() != "") {
+                                     item.ProhibitEndDateStr = DateTime.Parse(_ws.Cells["H" + i.ToString()].Value.ToString()).ToShortDateString();
+                                 } else {
+                                     item.ProhibitEndDateStr = "";
+                                 }
+                             } catch {
+                                 item.ProhibitEndDateStr = _ws.Cells["H" + i.ToString()].Value == null ? "" : _ws.Cells["H" + i.ToString()].Value.ToString();
+                             }
+
+                             item.Remark = _ws.Cells["I" + i.ToString()].Value == null ? "" : _ws.Cells["I" + i.ToString()].Value.ToString();
+
+                             IsVaild = CheckBlackListImportData(item);
+                             if (!IsVaild) {
+                                 break;
+                             }
+                             impLst.Add(item);
+                         }                           
                         return impLst;
                     });
                   
@@ -482,9 +508,33 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
+        //2021-06-07 kim
+        private ObservableCollection<Option> LoadCompany() {
+            var _companyLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "" } };
+            _companyLst.AddRange(SysInfo.UcCompany?.Select(item => new Option { Title = string.Compare(LoginInfo.wUsrSysLang, "en-gb", true) == 0 ? item.wEName : item.wCName, Key = item.wCompNo.ToString() }));
+
+            return _companyLst;
+        }
 
         private bool CheckBlackListImportData(BlackListImportDataModel ImportData) {
-            if (ImportData.BlackListName == "" && ImportData.BlackListTransliterate == "" && ImportData.IDNo == "") {
+
+            //2021-06-07 kim
+            ObservableCollection<Option> _companyLst = null;
+            _companyLst = this.LoadCompany();
+            var _company = _companyLst.FirstOrDefault(i => i.Title == ImportData.BlackListCompName);
+
+            string _ImportType = _spvm.UcList1VM.SelectedItem.Title.ToString();
+
+            if (_ImportType != ImportData.BlackListTypeName) {
+                ShowMessage(DialogType.Error, Lang.global_msgWrongBlackListType);
+                return false;
+            } else if (_company == null) {
+                ShowMessage(DialogType.Error, Lang.msgServiceCounterError);
+                return false;
+            } else if ((ImportData.BlackListTypeName == Lang.IsCompBlackList && _company.Title == "") || (ImportData.BlackListTypeName != Lang.IsCompBlackList && _company.Title != "")) {
+                ShowMessage(DialogType.Error, Lang.msgServiceCounterError);
+                return false;
+            } else if (ImportData.BlackListName == "" && ImportData.BlackListTransliterate == "" && ImportData.IDNo == "") {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoBlackListNameOrTransliterateOrIDNo);
                 return false;
             } else if (ImportData.BlackListTypeName == "") {
