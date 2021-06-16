@@ -1,0 +1,4 @@
+[SUNERP].[spq].[GetAgentOverdueMarkerSummaryByAgentCodeIn]
+[SUNERP].[spq].[GetAgentProfileConditionSetByAgentCodeIn]
+[SUNERP].[spq].[GetAgentSummaryProfileNotifyByAgentCodeIn]
+[SUNERP].[spq].[CheckCanBPlayMaxRatio]

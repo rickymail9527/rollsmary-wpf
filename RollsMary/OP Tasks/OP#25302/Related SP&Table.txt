@@ -1,0 +1,125 @@
+2019/02/14 16:01 
+
+INSERT INTO dbo.mFunction
+(
+    wFunctionCd,
+    wParentCd,
+    wNamespace,
+    wActionType,
+    wStatus,
+    wDllName,
+    wSort,
+    wChkStaffCard,
+    wChkActionCode,
+    wChkAuthStaffCard,
+    wChkAuthActionCode,
+    wChkIVR,
+    wIsKeepLog,
+    wReqAgentLock,
+    wDesc
+)
+VALUES
+(   'RREMITTANCETRANLISTREPORT', -- wFunctionCd - varchar(40)
+    'ACCOUNTINGRPT', -- wParentCd - varchar(40)
+    'RollsMary.Report.View.ReportSummaryView', -- wNamespace - varchar(100)
+    'EXPORT', -- wActionType - varchar(15)
+    'A', -- wStatus - char(1)
+    'RollsMary.Report.dll', -- wDllName - varchar(30)
+    9,  -- wSort - int
+    'Y', -- wChkStaffCard - char(1)
+    'N', -- wChkActionCode - char(1)
+    'N', -- wChkAuthStaffCard - char(1)
+    'N', -- wChkAuthActionCode - char(1)
+    'N', -- wChkIVR - char(1)
+    'Y', -- wIsKeepLog - char(1)
+    'N', -- wReqAgentLock - char(1)
+    N'' -- wDesc - nvarchar(50)
+    ),
+(   'RREMITTANCETRANLISTREPORT', -- wFunctionCd - varchar(40)
+    'ACCOUNTINGRPT', -- wParentCd - varchar(40)
+    'RollsMary.Report.View.ReportSummaryView', -- wNamespace - varchar(100)
+    'REPORT', -- wActionType - varchar(15)
+    'A', -- wStatus - char(1)
+    'RollsMary.Report.dll', -- wDllName - varchar(30)
+    9,  -- wSort - int
+    'Y', -- wChkStaffCard - char(1)
+    'N', -- wChkActionCode - char(1)
+    'N', -- wChkAuthStaffCard - char(1)
+    'N', -- wChkAuthActionCode - char(1)
+    'N', -- wChkIVR - char(1)
+    'Y', -- wIsKeepLog - char(1)
+    'N', -- wReqAgentLock - char(1)
+    N'' -- wDesc - nvarchar(50)
+    );
+
+INSERT INTO dbo.mRoleFunction
+(
+    wRoleRid,
+    wCompNo,
+    wCageCodeIn,
+    wRoleCd,
+    wFunctionCd,
+    wActionType,
+    wStatus,
+    wCrtBy,
+    wCrtDt,
+    wUpdBy,
+    wUpdDt
+)
+VALUES
+(   1000000001,             -- wRoleRid - bigint
+    10,             -- wCompNo - int
+    '1000000001',            -- wCageCodeIn - varchar(14)
+    'Administrator',            -- wRoleCd - varchar(15)
+    'RREMITTANCETRANLISTREPORT',            -- wFunctionCd - varchar(40)
+    'EXPORT',            -- wActionType - varchar(15)
+    'A',            -- wStatus - char(1)
+    NULL,             -- wCrtBy - bigint
+    SYSDATETIME(), -- wCrtDt - datetime2(7)
+    NULL,             -- wUpdBy - bigint
+    NULL  -- wUpdDt - datetime2(7)
+    ),
+(   1000000001,             -- wRoleRid - bigint
+    10,             -- wCompNo - int
+    '1000000001',            -- wCageCodeIn - varchar(14)
+    'Administrator',            -- wRoleCd - varchar(15)
+    'RREMITTANCETRANLISTREPORT',            -- wFunctionCd - varchar(40)
+    'REPORT',            -- wActionType - varchar(15)
+    'A',            -- wStatus - char(1)
+    NULL,             -- wCrtBy - bigint
+    SYSDATETIME(), -- wCrtDt - datetime2(7)
+    NULL,             -- wUpdBy - bigint
+    NULL  -- wUpdDt - datetime2(7)
+    );
+
+INSERT INTO dbo.mParam
+(
+    wFunctionCd,
+    wParamName,
+    wLabelName,
+    wParamType,
+    wDesc,
+    wSourceType,
+    wSource,
+    wInputValidation,
+    wIsNull,
+    wInternalRemark,
+    wHasAllOption,
+    wSort
+)
+VALUES
+(   'RREMITTANCETRANLISTREPORT',  -- wFunctionCd - varchar(40)
+    'pAgentCodeIn={0}',  -- wParamName - varchar(200)
+    'global_txtAgent',  -- wLabelName - varchar(50)
+    'UC_AGENT',  -- wParamType - varchar(10)
+    N'', -- wDesc - nvarchar(50)
+    null,  -- wSourceType - varchar(10)
+    null,  -- wSource - varchar(100)
+    null,  -- wInputValidation - varchar(300)
+    'N',  -- wIsNull - char(1)
+    N'дсдf', -- wInternalRemark - nvarchar(30)
+    'N',  -- wHasAllOption - char(1)
+    null   -- wSort - int
+    );
+
+[spq].[GetRptRemittanceTranList]

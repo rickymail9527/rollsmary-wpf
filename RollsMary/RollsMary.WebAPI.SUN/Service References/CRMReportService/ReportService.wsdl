@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ReportService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsp:Policy wsu:Id="CustomBinding_IReportService_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <msb:BinaryEncoding xmlns:msb="http://schemas.microsoft.com/ws/06/2004/mspolicy/netbinary1" />
+        <wsaw:UsingAddressing />
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Report" />
+      <xsd:import schemaLocation="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels" />
+      <xsd:import schemaLocation="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/RollsMary.Share.Models" />
+      <xsd:import schemaLocation="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Report" />
+      <xsd:import schemaLocation="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels" />
+      <xsd:import schemaLocation="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ReportDataContext" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IReportService_GetTravelAgencyList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTravelAgencyList" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetTravelAgencyList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTravelAgencyListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetExpenseType_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetExpenseType" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetExpenseType_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetExpenseTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetHotel_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetHotel" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetHotel_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetHotelResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetRoute_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRoute" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetRoute_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRouteResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetCRMReportLst_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCRMReportLst" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetCRMReportLst_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCRMReportLstResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetFilterParamLst_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetFilterParamLst" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetFilterParamLst_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetFilterParamLstResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetAccessToken_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAccessToken" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetAccessToken_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAccessTokenResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetExcelReport_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetExcelReport" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetExcelReport_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetExcelReportResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetServiceCounter_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetServiceCounter" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetServiceCounter_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetServiceCounterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetEventLst_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEventLst" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetEventLst_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEventLstResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetCompanyLst_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyLst" />
+  </wsdl:message>
+  <wsdl:message name="IReportService_GetCompanyLst_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyLstResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IReportService">
+    <wsdl:operation name="GetTravelAgencyList">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReportService/GetTravelAgencyList" message="tns:IReportService_GetTravelAgencyList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReportService/GetTravelAgencyListResponse" message="tns:IReportService_GetTravelAgencyList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetExpenseType">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReportService/GetExpenseType" message="tns:IReportService_GetExpenseType_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReportService/GetExpenseTypeResponse" message="tns:IReportService_GetExpenseType_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHotel">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReportService/GetHotel" message="tns:IReportService_GetHotel_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReportService/GetHotelResponse" message="tns:IReportService_GetHotel_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRoute">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReportService/GetRoute" message="tns:IReportService_GetRoute_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReportService/GetRouteResponse" message="tns:IReportService_GetRoute_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCRMReportLst">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReportService/GetCRMReportLst" message="tns:IReportService_GetCRMReportLst_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReportService/GetCRMReportLstResponse" message="tns:IReportService_GetCRMReportLst_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFilterParamLst">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReportService/GetFilterParamLst" message="tns:IReportService_GetFilterParamLst_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReportService/GetFilterParamLstResponse" message="tns:IReportService_GetFilterParamLst_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAccessToken">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReportService/GetAccessToken" message="tns:IReportService_GetAccessToken_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReportService/GetAccessTokenResponse" message="tns:IReportService_GetAccessToken_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetExcelReport">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReportService/GetExcelReport" message="tns:IReportService_GetExcelReport_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReportService/GetExcelReportResponse" message="tns:IReportService_GetExcelReport_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceCounter">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReportService/GetServiceCounter" message="tns:IReportService_GetServiceCounter_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReportService/GetServiceCounterResponse" message="tns:IReportService_GetServiceCounter_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEventLst">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReportService/GetEventLst" message="tns:IReportService_GetEventLst_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReportService/GetEventLstResponse" message="tns:IReportService_GetEventLst_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCompanyLst">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReportService/GetCompanyLst" message="tns:IReportService_GetCompanyLst_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReportService/GetCompanyLstResponse" message="tns:IReportService_GetCompanyLst_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="CustomBinding_IReportService" type="tns:IReportService">
+    <wsp:PolicyReference URI="#CustomBinding_IReportService_policy" />
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetTravelAgencyList">
+      <soap12:operation soapAction="http://tempuri.org/IReportService/GetTravelAgencyList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetExpenseType">
+      <soap12:operation soapAction="http://tempuri.org/IReportService/GetExpenseType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHotel">
+      <soap12:operation soapAction="http://tempuri.org/IReportService/GetHotel" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRoute">
+      <soap12:operation soapAction="http://tempuri.org/IReportService/GetRoute" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCRMReportLst">
+      <soap12:operation soapAction="http://tempuri.org/IReportService/GetCRMReportLst" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFilterParamLst">
+      <soap12:operation soapAction="http://tempuri.org/IReportService/GetFilterParamLst" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAccessToken">
+      <soap12:operation soapAction="http://tempuri.org/IReportService/GetAccessToken" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetExcelReport">
+      <soap12:operation soapAction="http://tempuri.org/IReportService/GetExcelReport" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceCounter">
+      <soap12:operation soapAction="http://tempuri.org/IReportService/GetServiceCounter" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEventLst">
+      <soap12:operation soapAction="http://tempuri.org/IReportService/GetEventLst" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCompanyLst">
+      <soap12:operation soapAction="http://tempuri.org/IReportService/GetCompanyLst" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ReportService">
+    <wsdl:port name="CustomBinding_IReportService" binding="tns:CustomBinding_IReportService">
+      <soap12:address location="http://localhost/CRM.Wcf/Services/ReportService.svc" />
+      <wsa10:EndpointReference>
+        <wsa10:Address>http://localhost/CRM.Wcf/Services/ReportService.svc</wsa10:Address>
+      </wsa10:EndpointReference>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,405 @@
+﻿1.[RollsMary].[telb].[SCMv3_GetSMSTelbAgentWebPw]
+2.insert data into mSysTable
+IF NOT EXISTS(SELECT 1 FROM Rollsmary.dbo.mSysTable WHERE wItemCode = 'TELEBET_SCMV3_AGENT_WEBSITE')
+BEGIN
+	INSERT INTO Rollsmary.dbo.mSysTable
+	(
+	    wItemCode,
+	    wDesc,
+	    wValue,
+	    wType,
+	    wCompNo,
+	    wIsEditByUser,
+	    wLocationGrp
+	)
+	VALUES
+	(   'TELEBET_SCMV3_AGENT_WEBSITE',  -- ItemCode - varchar(50)
+	    N'環球E城代理網址', -- ItemDesc - nvarchar(200)
+	    N'https://agent.ue-888.com', -- ItemValue - nvarchar(4000)
+	    'SYS',  -- ItemType - varchar(10)
+	    0,   -- CompNo - int
+	    0,   -- IsEditByUser - smallint
+	    ''   -- LocationGrp - varchar(15)
+	    )
+END
+
+3.update SMS Template
+UPDATE RollsMary.dbo.mSMSLexL1
+SET wTemplateValue = N'尊敬的客戶：
+
+歡迎<wCName><w2Sex>(<wAgentCode>)成為環球集團尊貴的客戶，本集團在世界各地為您提供多選擇的貴賓會娛樂設施。集團旗下“環球e城”現正隆重推出，一個手機應用程式，即可同時連上“好運來”及“UE電投”娛樂平台。
+
+如慾查詢，請致電24小時客戶服務熱線﹕400 842 6688
+環球e城：<wSCMv3WebSite>
+環球e城代理網: <wSCMv3AgentWebSite>
+閣下登入名稱: <wAgentLoginID>
+閣下登入密碼: <wAgentLoginPW>'
+WHERE wTemplateType = 'SMS_SCMV3_TELB_AGENT_WEBPW' AND wLang = 'zh-TW'
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL2 WHERE wTemplateType = 'SMS_SCMV3_TELB_AGENT_WEBPW' AND wTemplateName = 'w2Sex')
+BEGIN
+INSERT INTO RollsMary.dbo.mSMSLexL2 (wSMSLex2Id, wTemplateType, wLang, wRecipientType, wTemplateName, wPreCondition, wIfCondition, wIfTrueTemplateValue,
+                        wIfFalseTemplateValue, wL2FunctionCall, wL3FormatCode, wPostPrependText, wPostAppendText, wRemarks, wIfTrueTemplateFunctionCall,
+                        wIfFalseTemplateFunctionCall, wFinalTemplateFunctionCall)
+VALUES
+		(NULL, -- wSMSLex2Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Sex', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'vwAgent.wSex == ''F''', -- wIfCondition - nvarchar(1000)
+         '<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         '<wtxtMister>', -- wIfFalseTemplateValue - nvarchar(1000)
+		 NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Sex', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'vwAgent.wSex == ''F''', -- wIfCondition - nvarchar(1000)
+         '<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         '<wtxtMister>', -- wIfFalseTemplateValue - nvarchar(1000)
+		 NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Sex', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'vwAgent.wSex == ''F''', -- wIfCondition - nvarchar(1000)
+         '<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         '<wtxtMister>', -- wIfFalseTemplateValue - nvarchar(1000)
+		 NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Sex', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'vwAgent.wSex == ''F''', -- wIfCondition - nvarchar(1000)
+         '<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         '<wtxtMister>', -- wIfFalseTemplateValue - nvarchar(1000)
+		 NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Sex', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'vwAgent.wSex == ''F''', -- wIfCondition - nvarchar(1000)
+         '<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         '<wtxtMister>', -- wIfFalseTemplateValue - nvarchar(1000)
+		 NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+	  (NULL, -- wSMSLex2Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wSCMv3WebSite', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+		 N'vwAgent.wSCMv3WebSite', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+	(NULL, -- wSMSLex2Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wSCMv3WebSite', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+		 N'vwAgent.wSCMv3WebSite', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wSCMv3WebSite', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+		 N'vwAgent.wSCMv3WebSite', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wSCMv3WebSite', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+		 N'vwAgent.wSCMv3WebSite', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wSCMv3WebSite', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+		 N'vwAgent.wSCMv3WebSite', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+	(NULL, -- wSMSLex2Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wSCMv3AgentWebSite', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+		 N'vwAgent.wSCMv3AgentWebSite', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wSCMv3AgentWebSite', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+		 N'vwAgent.wSCMv3AgentWebSite', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wSCMv3AgentWebSite', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+		 N'vwAgent.wSCMv3AgentWebSite', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wSCMv3AgentWebSite', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+		 N'vwAgent.wSCMv3AgentWebSite', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wSCMv3AgentWebSite', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+		 N'vwAgent.wSCMv3AgentWebSite', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         )
+
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL3 WHERE wTemplateType = 'SMS_SCMV3_TELB_AGENT_WEBPW' AND wTemplateName = 'txtMister')
+BEGIN
+INSERT INTO RollsMary.dbo.mSMSLexL3 (wSMSLex3Id, wTemplateType, wLang, wRecipientType, wTemplateName, wTemplateDesc, wValue)
+VALUES  (NULL, -- wSMSLex3Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMister', -- wTemplateName - nvarchar(40)
+         N'先生 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'先生'  -- wValue - nvarchar(3000)
+         ),
+		(NULL, -- wSMSLex3Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMiss', -- wTemplateName - nvarchar(40)
+         N'小姐 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'小姐'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMister', -- wTemplateName - nvarchar(40)
+         N'先生 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'Mr.'  -- wValue - nvarchar(3000)
+         ),
+		(NULL, -- wSMSLex3Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMiss', -- wTemplateName - nvarchar(40)
+         N'小姐 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'Ms.'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMister', -- wTemplateName - nvarchar(40)
+         N'先生 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'様'  -- wValue - nvarchar(3000)
+         ),
+		(NULL, -- wSMSLex3Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMiss', -- wTemplateName - nvarchar(40)
+         N'小姐 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'様'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMister', -- wTemplateName - nvarchar(40)
+         N'先生 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'님'  -- wValue - nvarchar(3000)
+         ),
+		(NULL, -- wSMSLex3Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMiss', -- wTemplateName - nvarchar(40)
+         N'小姐 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'님'  -- wValue - nvarchar(3000)
+         ),
+
+		  (NULL, -- wSMSLex3Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMister', -- wTemplateName - nvarchar(40)
+         N'先生 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'เรียนคุณ'  -- wValue - nvarchar(3000)
+         ),
+		(NULL, -- wSMSLex3Id - int
+         'SMS_SCMV3_TELB_AGENT_WEBPW', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMiss', -- wTemplateName - nvarchar(40)
+         N'小姐 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'เรียนคุณ'  -- wValue - nvarchar(3000)
+         )
+END

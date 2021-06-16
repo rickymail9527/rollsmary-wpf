@@ -1,0 +1,31 @@
+{
+	"variables": [],
+	"info": {
+		"name": "CER",
+		"_postman_id": "e9e309ac-041a-8d79-33e2-65477f8cdd0f",
+		"description": "",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1.1 NewCardResult",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.CustER/CustBuyChip/",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"license_key\":\"123456\",\r\n    \"comp_no\": \"1\",\r\n    \"customer_id\": \"1\",\r\n    \"cust_cname\": \"123\",\r\n    \"amount\": \"123\"\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		}
+	]
+}

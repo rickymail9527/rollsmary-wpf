@@ -1,0 +1,134 @@
+﻿<local:BaseCore
+    x:Class="CRM.Agent.View.AlterationOfShareLstView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d ignore">
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
+                </ResourceDictionary.MergedDictionaries>
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <Style x:Key="flatButton" TargetType="Button">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}">
+                                    <ContentPresenter />
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="Foreground" Value="Blue" />
+                    <Setter Property="Cursor" Value="Hand" />
+                </Style>
+            </ResourceDictionary>
+        </DockPanel.Resources>
+        <TextBlock
+            DockPanel.Dock="Top"
+            Style="{StaticResource TextStyle_ModuleHeader}"
+            Text="{x:Static lang:Lang.typeALTERATIONOFSHARELST_Core}" />
+        <local:SearchPanelView
+            d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True,
+                                             Type=design:SearchPanelViewModel}"
+            DataContext="{Binding SearchPanelVM}"
+            DockPanel.Dock="Top" />
+        <StackPanel DockPanel.Dock="Bottom">
+            <uc:UcPagerView
+                x:Name="pvRoom"
+                HorizontalAlignment="Right"
+                DataContext="{Binding UcPagerVM}" />
+        </StackPanel>
+        <AdornerDecorator>
+            <DockPanel>
+                <DockPanel.Resources>
+                    <convert:CRMStatusConverter x:Key="StatusConverterKey" />
+                    <convert:CRMDateConverter x:Key="DateConverterKey" />
+                    <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
+                </DockPanel.Resources>
+                <b:ListViewEx
+                    x:Name="lvAlterationOfShare"
+                    VerticalAlignment="Stretch"
+                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                    b:GridViewSort.DataSort="True"
+                    b:GridViewSort.PagerObj="{Binding ElementName=lvHotelRoomPrice}"
+                    ItemsSource="{Binding AlterationOfShareResult}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                    SelectionMode="Single"
+                    Tag="AlterationOfShareResult"
+                    VirtualizingPanel.IsVirtualizing="False">
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button
+                                                Command="{Binding Path=DataContext.editAlterationOfShare, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                            <Button
+                                                Command="{Binding Path=DataContext.removeAlterationOfShare, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                                CommandParameter="{Binding}"
+                                                IsEnabled="{Binding wStatus, Converter={StaticResource CRMStatusIsDisableKey}}"
+                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}" />
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wAction"
+                                DisplayMemberBinding="{Binding wAction}"
+                                Header="{x:Static lang:Lang.wAction}" />
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wRegion"
+                                DisplayMemberBinding="{Binding wRegion}"
+                                Header="{x:Static lang:Lang.wRegion}" />
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wCurrency"
+                                DisplayMemberBinding="{Binding wCurrCode}"
+                                Header="{x:Static lang:Lang.wCurrency}" />
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wNumberOfSharesChanged"
+                                DisplayMemberBinding="{Binding wNumberOfSharesChanged, StringFormat={}{0:N0}}"
+                                Header="{x:Static lang:Lang.wNumberOfShares}" />
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wCurrentShares"
+                                DisplayMemberBinding="{Binding wCurrentShares, StringFormat={}{0:N0}}"
+                                Header="{x:Static lang:Lang.wCurrentShares}" />
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wReasonForAlteration"
+                                DisplayMemberBinding="{Binding wReasonOfAlteration}"
+                                Header="{x:Static lang:Lang.wReasonForAlteration}" />
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wUpdByCName"
+                                DisplayMemberBinding="{Binding wUpdByCName}"
+                                Header="{x:Static lang:Lang.wUpdBy}" />
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wUpdDt"
+                                DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
+                                Header="{x:Static lang:Lang.wUpdDt}" />
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

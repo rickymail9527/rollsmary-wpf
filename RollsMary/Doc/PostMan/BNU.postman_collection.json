@@ -1,0 +1,91 @@
+{
+	"variables": [],
+	"info": {
+		"name": "BNU",
+		"_postman_id": "f6c9c257-9e3e-4d9a-1f26-fa089982b575",
+		"description": "",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1.1 NewCardResult",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.BNUVisa/v1/NewCardResult/",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"formId\":\"123456\",\r\n    \"wMsgNo\": \"123\"\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.2 ChangeCreditResult",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.BNUVisa/v1/ChangeCreditResult/",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"formId\":\"123456\",\r\n    \"wMsgNo\": \"123\"\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.3 UpdateCardProfile",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.BNUVisa/v1/UpdateCardProfile/",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"formId\":\"123456\",\r\n    \"wMsgNo\": \"123\"\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.4 SyncExpense",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.BNUVisa/v1/SyncExpense",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"acsId\":\"123456\",\r\n    \"btmSysId\": \"123\",\r\n    \"compNo\": \"12\",\r\n    \"agentCodeIn\": \"1234123\"\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		}
+	]
+}
