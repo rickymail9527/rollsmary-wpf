@@ -1194,6 +1194,34 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         }
         #endregion
 
+        #region 7.12 戶口概況-戶口總回贈 (上月/本月)
+        //7.12  Get Agent total commission 戶口概況-戶口總回贈 (上月/本月)
+        [ActionName("getAgentTotCommission")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentTotCommission([FromBody] GetAgentTotCommissionRt pRt) {
+            DataAccessObjectV4 _dao = new DataAccessObjectV4();
+            var _rp = _dao.GetAgentTotCommission(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 7.13 戶口概況-戶口總回贈明細 (上月/本月)
+        //7.13  Get Agent total commission detail 戶口概況-戶口總回贈明細 (上月/本月)
+        [ActionName("getAgentTotCommissionDtl")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentTotCommissionDtl([FromBody] GetAgentTotCommissionDtlRt pRt) {
+            DataAccessObjectV4 _dao = new DataAccessObjectV4();
+            var _rp = _dao.GetAgentTotCommissionDtl(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
         #region 8.1 戶口股本
         //8.1 Get Agent Capital 戶口股本
         [ActionName("getAgentCapital")]

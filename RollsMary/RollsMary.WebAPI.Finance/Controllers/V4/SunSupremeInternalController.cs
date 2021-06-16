@@ -313,13 +313,24 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         }
         #endregion
 
-        #region 24.1 獲取未讀訊息Badge總數
-        //24.1 獲取未讀訊息Badge總數
+        #region 24.2 獲取未讀訊息Badge總數
+        //24.2 獲取未讀訊息Badge總數
         [ActionName("getSMSBadgeCountByTel")]
         [HttpPost]
         public IHttpActionResult GetSMSBadgeCountByTel([FromBody] GetSMSTotUnreadByTelRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetSMSTotUnreadByTel(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 24.3 get look up
+        //24.3 get look up
+        [ActionName("getSupremeLookUp")]
+        [HttpPost]
+        public IHttpActionResult GetSupremeLookUp() {
+            DataAccessObjectV4 _dao = new DataAccessObjectV4();
+            var _rp = _dao.GetSupremeLookUp();
             return Ok(_rp);
         }
         #endregion

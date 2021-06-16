@@ -11,6 +11,9 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "tel")]
         public string pTel { get; set; }
 
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string pAgentCodeIn { get; set; }
+
         [JsonProperty(PropertyName = "appType")]
         public string pAppType { get; set; }
     }

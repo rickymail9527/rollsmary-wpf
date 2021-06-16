@@ -1525,6 +1525,20 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDialCode, pTel, pAppsId, pAgentCodeIn, pAppType);
 			return ((ISingleResult<FinApp_GetLoginTelUserResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetAgentTotCommission")]
+		public ISingleResult<FinApp_GetAgentTotCommissionResult> FinApp_GetAgentTotCommission([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodein, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pAppType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodein, pAppType);
+			return ((ISingleResult<FinApp_GetAgentTotCommissionResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SupremeApp_GetSupremeLookUp")]
+		public ISingleResult<SupremeApp_GetSupremeLookUpResult> SupremeApp_GetSupremeLookUp()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<SupremeApp_GetSupremeLookUpResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class Finance_GetSubAgentRollingResult
@@ -35108,6 +35122,130 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._RoutingKeySuffix != value))
 				{
 					this._RoutingKeySuffix = value;
+				}
+			}
+		}
+	}
+	
+	public partial class FinApp_GetAgentTotCommissionResult
+	{
+		
+		private decimal _TotalPrevMthCommHKD;
+		
+		private decimal _TotalCurMthCommHKD;
+		
+		public FinApp_GetAgentTotCommissionResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalPrevMthCommHKD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal TotalPrevMthCommHKD
+		{
+			get
+			{
+				return this._TotalPrevMthCommHKD;
+			}
+			set
+			{
+				if ((this._TotalPrevMthCommHKD != value))
+				{
+					this._TotalPrevMthCommHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalCurMthCommHKD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal TotalCurMthCommHKD
+		{
+			get
+			{
+				return this._TotalCurMthCommHKD;
+			}
+			set
+			{
+				if ((this._TotalCurMthCommHKD != value))
+				{
+					this._TotalCurMthCommHKD = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SupremeApp_GetSupremeLookUpResult
+	{
+		
+		private string _RecType;
+		
+		private string _RecCode;
+		
+		private short _SeqNo;
+		
+		private string _Title;
+		
+		public SupremeApp_GetSupremeLookUpResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string RecType
+		{
+			get
+			{
+				return this._RecType;
+			}
+			set
+			{
+				if ((this._RecType != value))
+				{
+					this._RecType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string RecCode
+		{
+			get
+			{
+				return this._RecCode;
+			}
+			set
+			{
+				if ((this._RecCode != value))
+				{
+					this._RecCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SeqNo", DbType="SmallInt NOT NULL")]
+		public short SeqNo
+		{
+			get
+			{
+				return this._SeqNo;
+			}
+			set
+			{
+				if ((this._SeqNo != value))
+				{
+					this._SeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string Title
+		{
+			get
+			{
+				return this._Title;
+			}
+			set
+			{
+				if ((this._Title != value))
+				{
+					this._Title = value;
 				}
 			}
 		}

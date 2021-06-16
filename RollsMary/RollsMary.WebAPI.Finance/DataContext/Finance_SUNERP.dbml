@@ -3269,4 +3269,20 @@
       <Column Name="RoutingKeySuffix" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.FinApp_GetAgentTotCommission" Method="FinApp_GetAgentTotCommission">
+    <Parameter Name="pAgentCodein" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="FinApp_GetAgentTotCommissionResult">
+      <Column Name="TotalPrevMthCommHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="TotalCurMthCommHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SupremeApp_GetSupremeLookUp" Method="SupremeApp_GetSupremeLookUp">
+    <ElementType Name="SupremeApp_GetSupremeLookUpResult">
+      <Column Name="RecType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="RecCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="SeqNo" Type="System.Int16" DbType="SmallInt NOT NULL" CanBeNull="false" />
+      <Column Name="Title" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>
