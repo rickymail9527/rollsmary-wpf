@@ -754,7 +754,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
         }
 
-        private void FinanceAppsValidateJWTToken(string pAppsID, string pDialCode, string pTel, string pToken, ref int? pErrCode, ref string pErrMsg) {
+        private void FinanceAppsValidateJWTToken(string pAppType, string pAppsID, string pDialCode, string pTel, string pToken, ref int? pErrCode, ref string pErrMsg) {
             string _basePath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
             string _filePath = _basePath + "Key\\publicKey.pem";
             string _tokenUID = "";
@@ -796,7 +796,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 AgentLogoutChatRt _rt = new AgentLogoutChatRt() {
                                     CountryDialingCd = pDialCode,
                                     PhoneNo = pTel,
-                                    AppType = "MACAU",
+                                    AppType = pAppType,
                                 };
                                 AgentLogoutChatRp _chatRp = RollsMary.Share.Utils.CallApi<AgentLogoutChatRp>(_SFBOEndPoint, "/api/mary/agent/chat/logout", _rt, 5000, Share.Utils.CallApiMethod.POST);
                                 Logging("FinanceAppsValidateJWTToken (AgentLogoutChat)", DateTime.UtcNow, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_chatRp), _chatRp.code == 0 ? 200 : 400, 0, "", _chatRp.code, _chatRp.message);
@@ -4464,7 +4464,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             AgentLogoutChatRt _rt = new AgentLogoutChatRt() {
                                 CountryDialingCd = pRt.pDialCode,
                                 PhoneNo = pRt.pTel,
-                                AppType = "MACAU",
+                                AppType = pRt.pAppType,
                             };
                             AgentLogoutChatRp _chatRp = RollsMary.Share.Utils.CallApi<AgentLogoutChatRp>(_SFBOEndPoint, "/api/mary/agent/chat/logout", _rt, 5000, Share.Utils.CallApiMethod.POST);
                             Logging("LogoutAndExpireCurrentJWTToken (AgentLogoutChat)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_chatRp), _chatRp.code == 0 ? 200 : 400, 0, "", _chatRp.code, _chatRp.message);
@@ -10608,7 +10608,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _dc.CommandTimeout = 45;
 
                         if (!string.IsNullOrEmpty(token)) {
-                            FinanceAppsValidateJWTToken(pRt.pBaseAppsId, pRt.pBaseDialCode, pRt.pBaseTel, token, ref _errCode, ref _errMsg);
+                            FinanceAppsValidateJWTToken(pRt.pBaseAppType, pRt.pBaseAppsId, pRt.pBaseDialCode, pRt.pBaseTel, token, ref _errCode, ref _errMsg);
                             if (_errCode == (int)FinanceErrorCode.NoError) {
                                 _dialCd = pRt.pBaseDialCode;
                                 _tel = pRt.pBaseTel;
@@ -10681,7 +10681,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _dc.CommandTimeout = 45;
 
                         if (!string.IsNullOrEmpty(token)) {
-                            FinanceAppsValidateJWTToken(pRt.pBaseAppsId, pRt.pBaseDialCode, pRt.pBaseTel, token, ref _errCode, ref _errMsg);
+                            FinanceAppsValidateJWTToken(pRt.pBaseAppType, pRt.pBaseAppsId, pRt.pBaseDialCode, pRt.pBaseTel, token, ref _errCode, ref _errMsg);
                             if (_errCode == (int)FinanceErrorCode.NoError) {
                                 _dialCd = pRt.pBaseDialCode;
                                 _tel = pRt.pBaseTel;
@@ -10750,7 +10750,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _dc.CommandTimeout = 45;
 
                         if (!string.IsNullOrEmpty(token)) {
-                            FinanceAppsValidateJWTToken(pRt.pBaseAppsId, pRt.pBaseDialCode, pRt.pBaseTel, token, ref _errCode, ref _errMsg);
+                            FinanceAppsValidateJWTToken(pRt.pBaseAppType, pRt.pBaseAppsId, pRt.pBaseDialCode, pRt.pBaseTel, token, ref _errCode, ref _errMsg);
                             if (_errCode == (int)FinanceErrorCode.NoError) {
                                 _dialCd = pRt.pBaseDialCode;
                                 _tel = pRt.pBaseTel;
@@ -10822,7 +10822,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _dc.CommandTimeout = 45;
 
                         if (!string.IsNullOrEmpty(token)) {
-                            FinanceAppsValidateJWTToken(pRt.pBaseAppsId, pRt.pBaseDialCode, pRt.pBaseTel, token, ref _errCode, ref _errMsg);
+                            FinanceAppsValidateJWTToken(pRt.pBaseAppType, pRt.pBaseAppsId, pRt.pBaseDialCode, pRt.pBaseTel, token, ref _errCode, ref _errMsg);
                             if (_errCode == (int)FinanceErrorCode.NoError) {
                                 _dialCd = pRt.pBaseDialCode;
                                 _tel = pRt.pBaseTel;
