@@ -805,15 +805,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			return ((ISingleResult<SetProcessFinAppsLoginInfoResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.FinApp_LogoutAndExpireCurrentJWTToken")]
-		public ISingleResult<FinApp_LogoutAndExpireCurrentJWTTokenResult> FinApp_LogoutAndExpireCurrentJWTToken([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(80)")] string pAppsId, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDialCode, pTel, pAppsId, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
-			pErrMsg = ((string)(result.GetParameterValue(4)));
-			return ((ISingleResult<FinApp_LogoutAndExpireCurrentJWTTokenResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetTransferCentreDetail")]
 		public ISingleResult<FinApp_GetTransferCentreDetailResult> FinApp_GetTransferCentreDetail([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pRowID)
 		{
@@ -1538,6 +1529,15 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
 			return ((ISingleResult<SupremeApp_GetSupremeLookUpResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.FinApp_LogoutAndExpireCurrentJWTToken")]
+		public ISingleResult<FinApp_LogoutAndExpireCurrentJWTTokenResult> FinApp_LogoutAndExpireCurrentJWTToken([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(80)")] string pAppsId, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pAppType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDialCode, pTel, pAppsId, pAppType, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
+			pErrMsg = ((string)(result.GetParameterValue(5)));
+			return ((ISingleResult<FinApp_LogoutAndExpireCurrentJWTTokenResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -22219,32 +22219,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		}
 	}
 	
-	public partial class FinApp_LogoutAndExpireCurrentJWTTokenResult
-	{
-		
-		private System.Nullable<int> _ErrCode;
-		
-		public FinApp_LogoutAndExpireCurrentJWTTokenResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ErrCode", DbType="Int")]
-		public System.Nullable<int> ErrCode
-		{
-			get
-			{
-				return this._ErrCode;
-			}
-			set
-			{
-				if ((this._ErrCode != value))
-				{
-					this._ErrCode = value;
-				}
-			}
-		}
-	}
-	
 	public partial class FinApp_GetTransferCentreDetailResult
 	{
 		
@@ -35246,6 +35220,32 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._Title != value))
 				{
 					this._Title = value;
+				}
+			}
+		}
+	}
+	
+	public partial class FinApp_LogoutAndExpireCurrentJWTTokenResult
+	{
+		
+		private System.Nullable<int> _ErrCode;
+		
+		public FinApp_LogoutAndExpireCurrentJWTTokenResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ErrCode", DbType="Int")]
+		public System.Nullable<int> ErrCode
+		{
+			get
+			{
+				return this._ErrCode;
+			}
+			set
+			{
+				if ((this._ErrCode != value))
+				{
+					this._ErrCode = value;
 				}
 			}
 		}

@@ -4427,7 +4427,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        _dc.FinApp_LogoutAndExpireCurrentJWTToken(pRt.pDialCode, pRt.pTel, pRt.pAppsId, ref _errCode, ref _errMsg);
+                        _dc.FinApp_LogoutAndExpireCurrentJWTToken(pRt.pDialCode, pRt.pTel, pRt.pAppsId, pRt.pAppType, ref _errCode, ref _errMsg);
 
                         #region Remove Redis Key
                         ConnectionMultiplexer _redis = null;
