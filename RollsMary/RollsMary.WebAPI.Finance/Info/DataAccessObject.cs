@@ -927,7 +927,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 };
 
                                 //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                                _dc.Finance_SetProcessAppsLoginInfoDtl(JsonConvert.SerializeObject(_baseJsonModel), JsonConvert.SerializeObject(_setRequestIdModel), 0, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                                _dc.Finance_SetProcessAppsLoginInfoDtl(JsonConvert.SerializeObject(_baseJsonModel), JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                                 if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                     _errCode = _appsLoginInfoDtl_ErrCode;
@@ -2302,7 +2302,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
 
                                                 //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                                                _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                                                _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                                                 if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                                     _errCode = _appsLoginInfoDtl_ErrCode;
@@ -2378,7 +2378,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 };
 
                                                 //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                                                _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                                                _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                                                 if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                                     _errCode = _appsLoginInfoDtl_ErrCode;
@@ -2465,7 +2465,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 };
 
                                                 //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                                                _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                                                _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel),  0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                                                 if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                                     _errCode = _appsLoginInfoDtl_ErrCode;
@@ -3674,7 +3674,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 };
 
                                                 //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                                                _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                                                _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel),  0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                                                 if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                                     _errCode = _appsLoginInfoDtl_ErrCode;
@@ -3853,7 +3853,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 };
 
                                                 //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                                                _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                                                _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                                                 if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                                     _errCode = _appsLoginInfoDtl_ErrCode;
@@ -3918,7 +3918,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 };
 
                                                 //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                                                _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                                                _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                                                 if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                                     _errCode = _appsLoginInfoDtl_ErrCode;
@@ -5318,7 +5318,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         int? _appsLoginInfoDtl_ErrCode = 0;
                         string _appsLoginInfoDtl_ErrMsg = "";
 
-                        _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                        _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                         if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                             _errCode = _appsLoginInfoDtl_ErrCode;
@@ -5480,7 +5480,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             };
 
                             //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                            _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                            _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                             if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                 _errCode = _appsLoginInfoDtl_ErrCode;
