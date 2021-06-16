@@ -1,0 +1,208 @@
+{
+	"info": {
+		"_postman_id": "6edeaf49-c722-4cad-a194-c9cd9c539715",
+		"name": "SUNPOS_QRCODE",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. SUNPOS_GetAgentQRCodeImage(生成並顯示QR Code(圖片))",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agent_codein\":\"1000031235\",\r\n    \"device_id\":\"5DF596E5-80A4-4EFA-969E-20441079F97B\",\r\n    \"sys_source\":\"SUN\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{URL_SUN}}/apiSUN/V1/SUNPOS_GetAgentQRCodeImage/",
+					"host": [
+						"{{URL_SUN}}"
+					],
+					"path": [
+						"apiSUN",
+						"V1",
+						"SUNPOS_GetAgentQRCodeImage",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2. SUNPOS_GetAgentQRCodeStr(生成并顯示QR Code(string))",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agent_codein\":\"1000031235\",\r\n    \"device_id\":\"5DF596E5-80A4-4EFA-969E-20441079F97B\",\r\n    \"sys_source\":\"SUN\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{URL_SUN}}/apiSUN/V1/SUNPOS_GetAgentQRCodeStr/",
+					"host": [
+						"{{URL_SUN}}"
+					],
+					"path": [
+						"apiSUN",
+						"V1",
+						"SUNPOS_GetAgentQRCodeStr",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3. SUNPOS_GetAgentInfoByQR(通過QR Code查詢戶口信息)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"qr_string\":\"``a-dd14rx-a0-ropu-yc-p-c-j-o7-qx-mr-imn-l-e-dm2-t-x-v4q-kq-o-cu-zv4-a-aw84cuzzu-buv-bf/l-p+1-t-fo5-c-b-r27-p-oty-a-cu-f13a-j-p-zj-d-ts-k0-bb-f-tt3fb92-o-en6x6-j/zy8-nwv-hkq-q-m-j-hffql-j5-s-iy-hj-a-y-vr-ve-p4g-t-t-d-ponq57t/-eji5f-cpa-xrc9-h2-n0;``z\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{URL_SC}}/apiSC/V1/SUNPOS_GetAgentInfoByQR",
+					"host": [
+						"{{URL_SC}}"
+					],
+					"path": [
+						"apiSC",
+						"V1",
+						"SUNPOS_GetAgentInfoByQR"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "4. SUNPOS_CheckAgentPoint(POS查詢戶口BTM積分)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agent_codein\": \"4000029818\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{URL_SC}}/apiSC/V1/SUNPOS_CheckAgentPoint",
+					"host": [
+						"{{URL_SC}}"
+					],
+					"path": [
+						"apiSC",
+						"V1",
+						"SUNPOS_CheckAgentPoint"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5. SUNPOS_CheckExpense(檢查交易狀態)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \"request_id\": \"99000000011793\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{URL_SC}}/apiSC/V1/SUNPOS_CheckExpense",
+					"host": [
+						"{{URL_SC}}"
+					],
+					"path": [
+						"apiSC",
+						"V1",
+						"SUNPOS_CheckExpense"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "6. SetRequestIDV2(sys_function = QR_EXPENSE,SunAPP提交消費)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \"license_key\":\"42e1b32782cf58bc453499d5177c6c7d\",\r\n   \"sys_source\":\"SUNPOS\",\r\n   \"sys_function\":\"QR_EXPENSE\",\r\n   \"agentcodein\":\"1000010266\",\r\n   \"agentcodein_auth\":\"\",\r\n   \"dial_code\":\"853\",\r\n   \"tel\":\"63775959\",\r\n   \"guid\":\"333423436\",\r\n   \"btm_submitexpense_data\":[\r\n      {\r\n         \"agent_codein\":\"1000010266\",\r\n         \"location\":\"macau\",\r\n         \"currency\":\"HKD\",\r\n         \"amount\":\"10\",\r\n         \"tx_type\":\"i\",\r\n         \"pos_position\":\"126880342\",\r\n         \"exp_remarks\":\"AppleStore Brian\",\r\n         \"token\":\"``a5h-w-ye-mw0-p-q2-cy-rw8/qxa-l9-p40r-o2p-z-th-f-fjg-rqa6-uii-v-y-hv-qd8z-y-ja-k-dv-tp08-h-f2s-s-lm-t1u1y-y/b-mw-qk7-ulc1-f-pw-h/1zi-g-n918pq-y-n-ef-owy-i-w-rc-d-c7-x-xawt-j-q-u-x-u-e-cb4lo/shp5pr-mdx-k-fdb-n-fvr-k-a;;``z\"\r\n      }\r\n   ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{URL_SC}}/apiSC/V1/SetRequestIDV2",
+					"host": [
+						"{{URL_SC}}"
+					],
+					"path": [
+						"apiSC",
+						"V1",
+						"SetRequestIDV2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "7. SetVerifyAllPass_Ext(IVR密碼認證)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"sctoken\": \"Ch0gY2Pni5IMNl0t0v2ACCZ8JK+/t29N540FQASptgeX5t7m+H/euQKJxT9sEc0e5uoXNl0diNdTJ4vJ27RWNVzKcjbemEhwm78+3QQKtKHh4uyExRy95nUj7Cl5eLEnpZxdSOIJmxoV3QInr4lH7aeUwTLpOy+m6eFgZ2p9Kap9/PLSqu+OipXTILBLg4bawDNJcBBwoHfA423ZuTqEOlp+51aES860bgNT7sfEA+YwnbjLln/dZGBSL1JJoDzQFEmgewgiNSX+BtSwt6pVA/xYm7ki1vOZ3zKgJeDGHg0PJXEOSuEIhiKQVNwkdyrnxfb2THexTup8oaECHp/cBg==\",\r\n    \"wIVRPassword\": \"PbautBP574IVeRe/qGQIqIuAeN6xHE4r5jeH84c9Zh4l9bbWlXlq4d1d9fFK3z9BN18oQe7zzwKmmaAFoXermGarC7wwnwICuywbl8A282GejZse51F7hOz/to8LWP9sjVyn/cko3iR2g/t2HaYeL7hXV2ogFRR0V8cHlQfiHOs=\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{URL_SC}}/apiSC/V1/SetVerifyAllPass_Ext",
+					"host": [
+						"{{URL_SC}}"
+					],
+					"path": [
+						"apiSC",
+						"V1",
+						"SetVerifyAllPass_Ext"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"protocolProfileBehavior": {}
+}

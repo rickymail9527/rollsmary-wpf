@@ -1,0 +1,27 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcCRMAgentFollowListView"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:local="clr-namespace:RollsMary.Base.View"
+            xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+            xmlns:bv="clr-namespace:RollsMary.Base.View"
+            xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls">
+    <bv:BaseCore.Resources>
+        <buc:UcBusyCtrl x:Key="BusyCtrl1" />
+    </bv:BaseCore.Resources>
+    <Grid>
+        <StackPanel>
+            <!--<b:ListBoxEx ItemsSource="{Binding ShiftItemSource}" SelectedValue="{Binding wNumOfMonth}"
+                         DisplayMemberPath="Title" SelectedValuePath="Key" 
+                         Width="240" Margin="5,0,0,0" >
+            </b:ListBoxEx>-->
+            <TextBlock Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
+            <AdornerDecorator>
+                <StackPanel b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl1}" Margin="0,0,0,10">
+                    <Grid Margin="0,0,0,3">
+                        <Image x:Name="image" Height="200" Width="280" Source="/RollsMary.Share;Component/Resources/images/CRMAgentFollow.png"/>
+                    </Grid>
+                </StackPanel>
+            </AdornerDecorator>
+        </StackPanel>
+    </Grid>
+</local:BaseCore>

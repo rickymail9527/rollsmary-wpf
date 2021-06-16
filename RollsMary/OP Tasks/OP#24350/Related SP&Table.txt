@@ -1,0 +1,18 @@
+﻿1.[RollsMary].[dbo].[eCustWinLossTran]
+2.[SUNERP].[dbo].[PitGamingInfo]
+3.[SUNERP].[spa].[SetPitGamingInfo]
+4.[SUNERP].[apiSet].[SCM_SetPitGamingInfo]
+5.[SUNERP].[spq].[GetPitGamingInfoTotalAmt]
+6.insert data into mSysTable
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_CHECK_PITGAMINGINFO')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('IS_ENABLE_CHECK_PITGAMINGINFO', -- wItemCode - varchar(50)
+	         N'海外現場路紙機 ON/OFF', -- wDesc - nvarchar(100)
+	         N'N', -- wValue - nvarchar(3000)
+	         'SYS', -- wType - varchar(10)
+	         0, -- wCompNo - int
+	         0, -- wIsEditByUser - smallint
+	         ''  -- wLocationGrp - varchar(15)
+	         )
+END

@@ -1,0 +1,5 @@
+﻿[RollsMary_Operate].[dbo].[eOperateTranTrip]
+[RollsMary_Operate].[spq].[GetOperateTranTirpLst]
+[RollsMary_Operate].[spa].[SetOperateTranTrip]
+[RollsMary_Operate].[spa].[SetProcessOperateTranTrip]
+[RollsMary_Operate].[spa].[eOperateTranInsertUpdate]

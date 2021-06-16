@@ -1,0 +1,5 @@
+[spa].[SetAgentAccountTypeTranV2]
+[spq].[GetAgentAccountTypeTranV2Lst]
+[spq].[GetMthAccTypeUpDn]
+[spa].[SetCounterRollingCheckOut]
+[spa].[DailyAgentAccountTypeUpDownV3]

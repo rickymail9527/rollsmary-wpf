@@ -1,0 +1,2 @@
+[apiGet].[SUNCRM_GetAgentCreditHistory]
+[apiGet].[SUNCRM_GetAgentCreditHistoryPreset]

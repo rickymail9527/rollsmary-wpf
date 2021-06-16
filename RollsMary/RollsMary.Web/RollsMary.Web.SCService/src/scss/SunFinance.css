@@ -1,0 +1,325 @@
+﻿@font-face {
+  font-family: myFont;
+  src: url("../fonts/myfont.ttf");
+}
+@font-face {
+  font-family: "PingFangHK-Regular";
+  src: url("../fonts/PingFangHK-Regular.ttf");
+}
+
+
+body {
+  background-image: url(../images/SunBG.png);
+  background-color: rgba(168, 2, 154, 1);
+  background-size: cover;
+  background-repeat: repeat;
+  background-position: center center;
+  font-family: "PingFangHK-Regular", sans-serif;
+}
+
+.span-color {
+  color: red;
+}
+
+.sc-header {
+  color: white;
+  padding-top: 2%;
+  height: 3rem;
+  margin: 0px;
+  font-weight: 900;
+  font-size: 115%;
+  color: rgb(175, 160, 119);
+}
+
+.sc-title-bg {
+  background-image: url(../images/setcredit-title-bg.png);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+}
+
+.sc-title {
+  color: white;
+  padding-top: 30px;
+  padding-bottom: 30px;
+  height: 100%;
+  font-size: 16pt;
+  font-weight: 300;
+  margin: 0px 0px 30px 0px;
+}
+
+table {
+  height: 50px;
+}
+.sunTable {
+  height: 45px;
+}
+
+.remark {
+  font-family: "PingFangHK-Regular";
+  color: rgb(182, 168, 127);
+  display: block;
+  font-size: 70%;
+}
+
+.title {
+  color: white;
+  padding: 0px;
+  height: 100%;
+  margin: 0px;
+  font-size: 1.15%;
+  margin-bottom: 7%;
+}
+
+.title_margin {
+  margin-bottom: 3%;
+}
+
+table > tbody > tr > th {
+  text-align: center;
+  vertical-align: middle;
+  font-size: 105%;
+  color: white;
+  text-align: center;
+  padding: 0px;
+  height: 100%;
+  font-weight: 300;
+  padding-left: 15px;
+  margin: 0px;
+}
+
+table > tbody > tr > th.pw-left {
+  text-align: left;
+  padding-left: 34px;
+}
+
+canvas {
+  background-color: dimgray;
+  height: 50px;
+}
+
+.iconStyle {
+  color: #ffffff;
+  font-size: 115%;
+}
+
+#Refresh {
+  height: 50px;
+  padding: 0px;
+  margin: 0px;
+  background-color: #444444;
+  border: 0;
+}
+
+button:focus {
+  outline: 0;
+}
+
+#textCanvas {
+  display: none;
+  width: 0px;
+  height: 0px;
+}
+
+#image {
+  height: 50px;
+  padding: 0px;
+  margin: 0px;
+  border-right: solid rgba(255, 255, 255, 0.3);
+  border-right-width: 1px;
+
+  border-left: solid rgba(0, 0, 0, 0);
+  border-left-width: 2px;
+}
+
+.firstDiv {
+  display: table;
+  margin: 0 auto;
+}
+
+.mainDiv {
+  text-align: center;
+  /* vertical-align: middle; */
+  height: 100vh;
+  width: 100vh;
+  display: table-cell;
+  max-width: 500px;
+}
+.inputDiv {
+  height: 50px;
+  padding: 0px;
+  margin-bottom: 0px;
+}
+
+.inputDivSun {
+  height: 40px;
+  padding: 0px;
+  margin-bottom: 0px;
+}
+
+.resultDiv {
+  height: 25px;
+  padding: 0px;
+  margin: 15px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.valDiv {
+  height: auto; /*30px*/
+  padding: 0px;
+  margin: 0px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  pointer-events: none;
+}
+
+.valDivSun {
+  height: 10px; /*10px*/
+  padding: 0px;
+  margin: 0px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  pointer-events: none;
+}
+
+.valClass {
+  height: auto;
+  padding: 0px;
+  text-align: left;
+  color: white;
+  font-size: 125%;
+
+  padding-top: 5px;
+}
+
+label {
+  color: white;
+  text-align: right;
+  padding: 0px;
+  height: 100%;
+  padding-left: 15px;
+  margin: 0px;
+}
+
+/*.textFont{
+     font-size:120%;
+     line-height:250%;
+}*/
+
+.myButtonStyle[disabled] {
+  opacity: 0.6;
+}
+
+/*input[type=submit]*/
+.myButtonStyle {
+  width: 100%;
+  /*background-color: #A48F68;*/
+  color: white;
+  height: 100%;
+  padding: 8px 0px 8px 0px;
+  margin: 8px 0;
+  border: none;
+  cursor: pointer;
+  font-size: 170%;
+
+  /* background: #a48f68;
+  background: -webkit-linear-gradient(left, #6d5f45, #c6b38f);
+  background: -o-linear-gradient(right, #6d5f45, #c6b38f);
+  background: -moz-linear-gradient(right, #6d5f45, #c6b38f);
+  background: linear-gradient(to right, #6d5f45, #c6b38f); */
+  background-image: url(../images/confirmBtn.png);
+  background-size: auto;
+  background-repeat: no-repeat;
+  background-position: center center;
+  opacity: 1;
+}
+/*input[type=submit]:hover*/
+.myButtonStyle:hover[disabled] {
+  opacity: 0.6;
+}
+/* 
+.myButtonStyle:hover {
+  background-color: #847350;
+  background: -webkit-linear-gradient(left, #4c4537, #c6b38f);
+  background: -o-linear-gradient(right, #4c4537, #c6b38f);
+  background: -moz-linear-gradient(right, #4c4537, #c6b38f);
+  background: linear-gradient(to right, #4c4537, #c6b38f);
+} */
+
+.sunButton {
+  margin: 20px 0;
+}
+
+.sunButton:disabled {
+  opacity: 1;
+}
+
+.wrapper {
+  text-align: center;
+}
+
+.lwrapper {
+  text-align: left;
+  padding-left: 5%;
+}
+
+input[type="text"] {
+  -webkit-text-security: disc;
+}
+
+input[type="tel"] {
+  -webkit-text-security: disc;
+}
+
+.inputClass {
+  border-width: 0px;
+  border: 1px;
+  border-color: rgba(0, 0, 0, 0.3);
+  border-style: solid;
+  padding: 0px;
+  height: 110%;
+  font-size: 100%;
+  color: white; /*white*/
+  background-color: rgba(21, 7, 26, 0.6);
+}
+.inputClass.captcha {
+  height: 100%;
+}
+.inputClass::placeholder {
+  font-family: "PingFangHK-Regular";
+
+  padding-left: 6px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ----------- iPhone 5 and 5S ----------- */
+@media screen and (min-width: 320px) {
+  table > tbody > tr > th {
+    font-size: 87.5%;
+  }
+
+  .title {
+    font-size: 85%;
+  }
+}
+/* ----------- iPhone 6,7 ----------- */
+@media screen and (min-width: 375px) {
+  table > tbody > tr > th {
+    font-size: 100%;
+  }
+
+  .title {
+    font-size: 100%;
+  }
+}
+/* ----------- iPhone 6+,7+ ----------- */
+@media screen and (min-width: 414px) {
+  table > tbody > tr > th {
+    font-size: 115%;
+  }
+
+  .title {
+    font-size: 115%;
+  }
+}

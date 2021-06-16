@@ -1,0 +1,61 @@
+﻿1.[SUNERP].[spq].[GetTeleBetApprovalFundInCompleteByRowID]
+2.update mSysTable data
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSysTable WHERE wItemCode = 'SCMV3_STORE_CARD')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('SCMV3_STORE_CARD', -- wItemCode - varchar(50)
+	         N'聯盟E城無佔成分卡', -- wDesc - nvarchar(100)
+	         N'3000028169', -- wValue - nvarchar(3000)
+	         'SYS', -- wType - varchar(10)
+	         0, -- wCompNo - int
+	         0, -- wIsEditByUser - smallint
+	         ''  -- wLocationGrp - varchar(15)
+	         )
+END
+ELSE
+BEGIN
+	UPDATE dbo.mSysTable
+	SET wDesc = N'聯盟E城無佔成分卡'
+	WHERE wItemCode = 'SCMV3_STORE_CARD'
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSysTable WHERE wItemCode = 'SCMV3_B_STORE_CARD')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('SCMV3_B_STORE_CARD', -- wItemCode - varchar(50)
+	         N'聯盟E城有佔成分卡', -- wDesc - nvarchar(100)
+	         N'1000048634', -- wValue - nvarchar(3000)
+	         'SYS', -- wType - varchar(10)
+	         0, -- wCompNo - int
+	         0, -- wIsEditByUser - smallint
+	         ''  -- wLocationGrp - varchar(15)
+	         )
+END
+
+3.update  mFlowSet data
+UPDATE dbo.mFlowSet
+SET wParamField = N'pTelebetWalletRowID,pType,pTelebetTranDtlRowID',
+	wValueField = N'pTelebetWalletRowID,bType,pTelebetTranDtlRowID',
+	wParamInField = 'wTelebetWalletRowID=wTelebetWalletRowID,bFunctionCd=bFunctionCd,wAmount=wAmount,wCurrCode=wCurrCode,bAgentCodeIn=bAgentCodeIn,wSessionID=wSessionID,wSessionIDStr=wSessionIDStr,wFinancialServiceType=wFinancialServiceType,wPropsChipAgentCodeIn=wPropsChipAgentCodeIn,wRemark=wRemark,wExtendSysRemark=wExtendSysRemark,bType=bType,wTelebetTranDtlRowID=wTelebetTranDtlRowID',
+    wQueryForNew = N'DECLARE @sAgentCodeIn VARCHAR(14)
+DECLARE @sAgentCodeIn_B VARCHAR(14)
+SELECT @sAgentCodeIn = mst.wValue FROM dbo.mSysTable mst
+WHERE mst.wItemCode = ''SCMV3_STORE_CARD''
+SELECT @sAgentCodeIn_B = mst.wValue FROM dbo.mSysTable mst
+WHERE mst.wItemCode = ''SCMV3_B_STORE_CARD''
+SELECT TOP 1 wFunctionCd = ''FINANCIAL_CENTRE'',
+       bAgentCodeIn = (CASE WHEN (taw.UUIDMarker = '''') THEN taw.AgentCodeIn ELSE (CASE WHEN taw.Ratio > 0 THEN @sAgentCodeIn_B ELSE @sAgentCodeIn END) END),
+        (CASE WHEN taw.Ratio > 0 THEN @sAgentCodeIn_B ELSE @sAgentCodeIn END)  AS wPropsChipAgentCodeIn,
+       (taw.Amount * (1-taw.Ratio/100)) AS wAmount,
+       taw.CurrCode AS wCurrCode,
+       taw.CompNo AS wCompNo,
+       taw.RowID AS wTelebetWalletRowID,
+       (CASE WHEN (taw.UUIDMarker = '''') THEN ''TRANSFER'' ELSE ''DEPOSIT'' END) AS wFinancialServiceType,
+       m.wAgentCode_Display + N'' 聯盟E城好易投存入'' AS wRemark,
+       CONCAT(N''[錢包:'',m.wAgentCode_Old,''-'',FORMAT(taw.Ratio,''#,##0.##''),''%]'') AS wExtendSysRemark,
+	   bType = @pType,
+	   wTelebetTranDtlRowID = @pTelebetTranDtlRowID
+FROM SUNERP.dbo.TelebetWalletTran taw
+LEFT JOIN dbo.mAgent m ON m.wAgentCodeIn = taw.AgentCodeIn
+WHERE taw.RowID = @pTelebetWalletRowID'
+WHERE wFlowCd = 'EasyBetWallet_V3' AND wSeq = 3 AND wFunctionCd = 'FINANCIAL_CENTRE'

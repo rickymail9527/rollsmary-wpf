@@ -1,0 +1,14 @@
+CREATE TABLE [dbo].[mSeqNoOperateDtl]
+(
+[RowID] [bigint] NOT NULL IDENTITY(1, 1),
+[wDate] [date] NULL,
+[wSeqNo] [int] NOT NULL CONSTRAINT [DF__mSeqNoOpe__wSeqN__48082D7C] DEFAULT ((1)),
+[wCompNo] [int] NULL
+) ON [OLTP_DFG]
+WITH
+(
+DATA_COMPRESSION = PAGE
+)
+GO
+ALTER TABLE [dbo].[mSeqNoOperateDtl] ADD CONSTRAINT [mSeqNoOperateDtl_pk] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
+GO

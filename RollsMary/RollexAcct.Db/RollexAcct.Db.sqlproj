@@ -1,0 +1,209 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>RollexAcct.Db</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{5a686314-9d96-49f2-ab56-091c38a75044}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql120DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>RollexAcct.Db</RootNamespace>
+    <AssemblyName>RollexAcct.Db</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="dbo\" />
+    <Folder Include="dbo\Tables\" />
+    <Folder Include="dbo\Views\" />
+    <Folder Include="Security\" />
+    <Folder Include="fns\" />
+    <Folder Include="fns\Functions\" />
+    <Folder Include="dbo\Stored Procedures\" />
+    <Folder Include="test\" />
+    <Folder Include="test\Stored Procedures\" />
+    <Folder Include="spq\" />
+    <Folder Include="spq\Stored Procedures\" />
+    <Folder Include="spa\" />
+    <Folder Include="spa\Stored Procedures\" />
+    <Folder Include="rollex\" />
+    <Folder Include="rollex\Synonyms\" />
+    <Folder Include="Database Triggers\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="dbo\Tables\VouPrefix.sql" />
+    <Build Include="dbo\Tables\TestTbl.sql" />
+    <Build Include="dbo\Tables\SysTable.sql" />
+    <Build Include="dbo\Tables\SysSeqNo.sql" />
+    <Build Include="dbo\Tables\SysPeriod.sql" />
+    <Build Include="dbo\Tables\SysErrorLog.sql" />
+    <Build Include="dbo\Tables\SysAccount.sql" />
+    <Build Include="dbo\Tables\Sheet1_.sql" />
+    <Build Include="dbo\Tables\mMessage.sql" />
+    <Build Include="dbo\Tables\mErrorLog.sql" />
+    <Build Include="dbo\Tables\GlVouImage.sql" />
+    <Build Include="dbo\Tables\GlVouDtl.sql" />
+    <Build Include="dbo\Tables\GlVou.sql" />
+    <Build Include="dbo\Tables\GlSys.sql" />
+    <Build Include="dbo\Tables\GlPost.sql" />
+    <Build Include="dbo\Tables\GlMth.sql" />
+    <Build Include="dbo\Tables\GlHistm.sql" />
+    <Build Include="dbo\Tables\GlHistd.sql" />
+    <Build Include="dbo\Tables\GlDept.sql" />
+    <Build Include="dbo\Tables\GlCoa.sql" />
+    <Build Include="dbo\Tables\GlBalTran.sql" />
+    <Build Include="dbo\Tables\GlBalance.sql" />
+    <Build Include="dbo\Tables\FxRate.sql" />
+    <Build Include="dbo\Tables\FxMaster.sql" />
+    <Build Include="dbo\Tables\eUniqueID.sql" />
+    <Build Include="dbo\Tables\CompExpShare.sql" />
+    <Build Include="dbo\Tables\CompExpGrp.sql" />
+    <Build Include="dbo\Views\vwVouDtl.sql" />
+    <Build Include="dbo\Views\vwVouBal.sql" />
+    <Build Include="dbo\Views\vwFxRate.sql" />
+    <Build Include="dbo\Views\vwCompExpShare.sql" />
+    <Build Include="fns\Functions\MainCurrency.sql" />
+    <Build Include="fns\Functions\coaCurYearProfit.sql" />
+    <Build Include="fns\Functions\coaRetainProfit.sql" />
+    <Build Include="fns\Functions\CompDept.sql" />
+    <Build Include="fns\Functions\CurMonth.sql" />
+    <Build Include="fns\Functions\CurYear.sql" />
+    <Build Include="fns\Functions\ToString.sql" />
+    <Build Include="dbo\Stored Procedures\sp2.sql" />
+    <Build Include="dbo\Stored Procedures\sp1.sql" />
+    <Build Include="test\Stored Procedures\GlVouCUD.sql" />
+    <Build Include="test\Stored Procedures\GetProfitAndLossReport.sql" />
+    <Build Include="spq\Stored Procedures\GetRptBalanceSheet.sql" />
+    <Build Include="spq\Stored Procedures\GetRptCOAOptions.sql" />
+    <Build Include="spq\Stored Procedures\GetRptLatestCurrent.sql" />
+    <Build Include="spq\Stored Procedures\GetProfitAndLossReport.sql" />
+    <Build Include="spq\Stored Procedures\GetRptVouDtlEventCode.sql" />
+    <Build Include="spq\Stored Procedures\GetRptVouList.sql" />
+    <Build Include="spq\Stored Procedures\GetRptYearMthVouDtlReport.sql" />
+    <Build Include="spq\Stored Procedures\GetCompExpShareGrp.sql" />
+    <Build Include="spq\Stored Procedures\GetRptVouDtl.sql" />
+    <Build Include="spq\Stored Procedures\GetRptGlDept.sql" />
+    <Build Include="spq\Stored Procedures\GetRptCompExpShare.sql" />
+    <Build Include="spa\Stored Procedures\GlVouCUD.sql" />
+    <Build Include="spa\Stored Procedures\ReCalCoa.sql" />
+    <Build Include="spa\Stored Procedures\BalUpdate.sql" />
+    <Build Include="spa\Stored Procedures\BalUpdateProcess.sql" />
+    <Build Include="spa\Stored Procedures\GlCoaCUD.sql" />
+    <Build Include="spa\Stored Procedures\BalCreateProcess.sql" />
+    <Build Include="spa\Stored Procedures\WriteErrorLog.sql" />
+    <Build Include="spa\Stored Procedures\GetSeqNo.sql" />
+    <Build Include="spa\Stored Procedures\GetUniqueID.sql" />
+    <Build Include="Security\trashed.sql" />
+    <Build Include="Security\test.sql" />
+    <Build Include="Security\spq.sql" />
+    <Build Include="Security\spa.sql" />
+    <Build Include="Security\rollex.sql" />
+    <Build Include="Security\fns.sql" />
+    <Build Include="spq\Stored Procedures\GetRoleProgDtlList.sql" />
+    <Build Include="spq\Stored Procedures\GetGlDeptList.sql" />
+    <Build Include="spq\Stored Procedures\GetGlVouImageList.sql" />
+    <Build Include="spa\Stored Procedures\SetGlVouImage.sql" />
+    <Build Include="dbo\Tables\RollsMary.dbo.mCompany.sql" />
+    <Build Include="spq\Stored Procedures\GetRoleProgDtlList.sql" />
+    <Build Include="spq\Stored Procedures\GetGlDeptList.sql" />
+    <Build Include="dbo\Tables\RollsMary.dbo.mCompany.sql" />
+    <Build Include="spq\Stored Procedures\GetGlCoaLst.sql" />
+    <Build Include="spq\Stored Procedures\GetGlDeptList.sql" />
+    <Build Include="dbo\Tables\RollsMary.dbo.mCompany.sql" />
+    <Build Include="spq\Stored Procedures\GetRoleProgDtlList.sql" />
+    <Build Include="spq\Stored Procedures\GetGlDeptList.sql" />
+    <Build Include="dbo\Tables\RollsMary.dbo.mCompany.sql" />
+    <Build Include="spq\Stored Procedures\GetRoleProgDtlList.sql" />
+    <Build Include="spq\Stored Procedures\GetGlDeptList.sql" />
+    <Build Include="dbo\Tables\RollsMary.dbo.mCompany.sql" />
+    <Build Include="spq\Stored Procedures\GetRoleProgDtlList.sql" />
+    <Build Include="spq\Stored Procedures\GetGlDeptList.sql" />
+    <Build Include="spq\Stored Procedures\GetNormalFxMaster.sql" />
+    <Build Include="spa\Stored Procedures\SetFxRate.sql" />
+    <Build Include="spa\Stored Procedures\SetGlDept.sql" />
+    <Build Include="spq\Stored Procedures\GetCOAOptions.sql" />
+    <Build Include="spq\Stored Procedures\GetVouDtlEventCode.sql" />
+    <Build Include="spq\Stored Procedures\GetVouDtl.sql" />
+    <Build Include="spq\Stored Procedures\GetVouList.sql" />
+    <Build Include="spq\Stored Procedures\GetCOAOptions.sql" />
+    <Build Include="spq\Stored Procedures\GetVouDtlEventCode.sql" />
+    <Build Include="spq\Stored Procedures\GetVouDtl.sql" />
+    <Build Include="spa\Stored Procedures\SetCompExpShare.sql" />
+    <Build Include="spq\Stored Procedures\GetCompExpGrp.sql" />
+    <Build Include="spq\Stored Procedures\GetVouPrefixList.sql" />
+    <Build Include="spq\Stored Procedures\GetGlVou_ByRowID.sql" />
+    <Build Include="spq\Stored Procedures\GetGlDept.sql" />
+    <Build Include="spq\Stored Procedures\GetLatestCurrent.sql" />
+    <Build Include="spq\Stored Procedures\GetYearMthVouDtlReport.sql" />
+    <Build Include="spq\Stored Procedures\GetSysPeriodList.sql" />
+    <Build Include="spq\Stored Procedures\GetFxMasterLst.sql" />
+    <Build Include="spq\Stored Procedures\GetRptProfitAndLoss.sql" />
+    <Build Include="spq\Stored Procedures\GetGlVouDtl_ByVouID.sql" />
+    <Build Include="spa\Stored Procedures\SetVoucherReviewStatus.sql" />
+    <Build Include="spq\Stored Procedures\GetCompExpShareList.sql" />
+    <Build Include="spq\Stored Procedures\GetCompExpShare_ByRowID.sql" />
+    <Build Include="spq\Stored Procedures\GetFxRateList.sql" />
+    <Build Include="spq\Stored Procedures\GetFxRate_ByRowID.sql" />
+    <Build Include="spq\Stored Procedures\GetRptCompExpShareGrpList.sql" />
+    <Build Include="spq\Stored Procedures\GetVouDtlList.sql" />
+    <Build Include="dbo\Views\RollsMary_RoleProgDtl.sql" />
+    <Build Include="dbo\Views\RollsMary_Company.sql" />
+    <Build Include="spq\Stored Procedures\GetReportAccountingOptLst_REPORT.sql" />
+    <Build Include="Database Triggers\CaptureCodeChanges.sql" />
+    <Build Include="rollex\Synonyms\mCompany.sql" />
+    <Build Include="spq\Stored Procedures\GetBalanceSheetReport.sql" />
+    <Build Include="spq\Stored Procedures\GetGlDept_ByRowID.sql" />
+    <Build Include="spq\Stored Procedures\GetRptRoleProgDtlList.sql" />
+    <Build Include="spq\Stored Procedures\GetVwCompExpShare.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <SqlCmdVariable Include="RollsMary">
+      <DefaultValue>RollsMary</DefaultValue>
+      <Value>$(SqlCmdVar__1)</Value>
+    </SqlCmdVariable>
+  </ItemGroup>
+</Project>

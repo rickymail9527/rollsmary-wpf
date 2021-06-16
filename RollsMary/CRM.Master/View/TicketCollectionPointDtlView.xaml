@@ -1,0 +1,151 @@
+﻿<local:BaseCore
+    x:Class="CRM.Master.View.TicketCollectionPointDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
+    mc:Ignorable="d ignore">
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
+                </ResourceDictionary.MergedDictionaries>
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            </ResourceDictionary>
+        </DockPanel.Resources>
+        <StackPanel Margin="10,0,0,10" DockPanel.Dock="Top">
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeCRMTICKETCOLLECTIONPOINTDTL_Core}" />
+        </StackPanel>
+        <AdornerDecorator>
+            <DockPanel>
+                <DockPanel.Resources>
+                    <ResourceDictionary>
+                        <ResourceDictionary.MergedDictionaries>
+                            <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
+                        </ResourceDictionary.MergedDictionaries>
+                    </ResourceDictionary>
+                </DockPanel.Resources>
+                <StackPanel Orientation="Vertical">
+                    <StackPanel.Resources>
+                        <Style x:Key="LabelStyle" TargetType="TextBlock">
+                            <Setter Property="FontSize" Value="16" />
+                            <Setter Property="VerticalAlignment" Value="Top" />
+                            <Setter Property="Padding" Value="5" />
+                            <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                            <Setter Property="TextAlignment" Value="Right" />
+                            <Setter Property="Width" Value="170" />
+                        </Style>
+                        <Style
+                            x:Key="TextBoxDerivedStyle"
+                            BasedOn="{StaticResource TextBoxStyle}"
+                            TargetType="TextBox">
+                            <Setter Property="Width" Value="220" />
+                            <Setter Property="Margin" Value="5,0,0,0" />
+                        </Style>
+                    </StackPanel.Resources>
+                    <DockPanel IsEnabled="{Binding IsActive}">
+                        <StackPanel Margin="10,0,0,10" Orientation="Vertical">
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wCode}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding TicketCollectionPointResultData.wCode,StringFormat='#,#'.}" />
+                            </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wName}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding TicketCollectionPointResultData.wName,StringFormat='#,#'.}" />
+                            </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wHasFerryTic}" />
+                                <CheckBox Margin="5,8,0,0" IsChecked="{Binding HasFerryTic}" />
+                            </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wHasAirTic}" />
+                                <CheckBox Margin="5,8,0,0" IsChecked="{Binding HasAirTic}" />
+                            </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wHasCheckInService}" />
+                                <CheckBox Margin="5,8,0,0" IsChecked="{Binding HasCheckInService}" />
+                            </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wHasShowTic}" />
+                                <CheckBox Margin="5,8,0,0" IsChecked="{Binding HasShowTic}" />
+                            </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wHasVisa}" />
+                                <CheckBox Margin="5,8,0,0" IsChecked="{Binding HasVisa}" />
+                            </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTicketCollectionPointAddress}" />
+                                <TextBox
+                                        Width="220"
+                                        Height="90"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        AcceptsReturn="True"                                      
+                                        Style="{StaticResource TextBoxMultiple}"
+                                        Text="{Binding TicketCollectionPointResultData.wAddress, Mode=TwoWay}"
+                                        TextWrapping="Wrap" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wStatus}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <ComboBox
+                                    Width="220"
+                                    Margin="5,0,0,0"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding StatusLst}"
+                                    SelectedValue="{Binding TicketCollectionPointResultData.wStatus, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />
+                            </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wSeqNo}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <b:TextBoxEx
+                                    RegularText="[0-9]"
+                                    Style="{StaticResource TextBoxDerivedStyle}"
+                                    Text="{Binding SequenceNo, Mode=TwoWay, TargetNullValue=''}" />
+                            </StackPanel>
+                        </StackPanel>
+                        <!--  Updated By User Control  -->
+                        <DockPanel Margin="10,4,0,10" DockPanel.Dock="Top">
+                            <TextBlock
+                                Margin="10,0,0,0"
+                                DockPanel.Dock="Top"
+                                FontWeight="Bold"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{x:Static lang:Lang.wCreateDate}" />
+                            <Border
+                                Width="auto"
+                                Margin="10,3,0,0"
+                                BorderBrush="Black"
+                                BorderThickness="1"
+                                DockPanel.Dock="Top" />
+                            <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM}" DockPanel.Dock="Top" />
+                        </DockPanel>
+                    </DockPanel>
+                </StackPanel>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

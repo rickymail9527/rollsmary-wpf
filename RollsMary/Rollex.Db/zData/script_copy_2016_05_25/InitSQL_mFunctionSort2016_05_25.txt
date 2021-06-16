@@ -1,0 +1,99 @@
+--CAPITALTRAN_M_LST
+INSERT mFunctionSort(wFunctionCd,wDataType,wDefaultSort,wAvailableSort)
+VALUES('CAPITALTRAN_M_LST', 'GetCapitalTran_Store', '|wCurDateTime_DESC|','|wCurDateTime_DESC|')
+--CAPITALTRAN_H_LST
+INSERT mFunctionSort(wFunctionCd,wDataType,wDefaultSort,wAvailableSort)
+VALUES('CAPITALTRAN_H_LST', 'GetCapitalTran_Store', '|wCurDateTime_DESC|','|wCurDateTime_DESC|')
+
+
+
+
+
+UPDATE mFunctionSort SET wAvailableSort = '|wRefNo_DESC|wCurDateTime_DESC|wAgentCode_DESC|wCashChip_DESC|wTotalAmount_DESC|wDate_DESC|'
+WHERE wFunctionCd = 'CHIPTRAN_I_LST'
+
+--|wAgentCode_DESC|wCurDateTime_DESC|wCashChip_DESC|wGrpTotAmt_Cash_DESC|wDate_DESC|
+UPDATE mFunctionSort SET wAvailableSort = '|wAgentCode_DESC|wCurDateTime_DESC|wCashChip_DESC|wGrpTotAmt_Cash_DESC|wDate_DESC|'
+WHERE wFunctionCd = 'CHIPTRAN_B_LST'
+
+--CAPITALTRAN_M_LST
+UPDATE mFunctionSort SET wAvailableSort = '|wOrgDate_DESC|wCurDateTime_DESC|wRefNo_DESC|wAgentCode_DESC|wAmount_DESC|wDayIssueInterest_DESC|wDate_DESC|'
+WHERE wFunctionCd = 'CAPITALTRAN_M_LST'
+
+--CAPITALTRAN_H_LST
+UPDATE mFunctionSort SET wAvailableSort = '|wOrgDate_DESC|wCurDateTime_DESC|wRefNo_DESC|wAgentCode_DESC|wAmount_DESC|wDate_DESC|'
+WHERE wFunctionCd = 'CAPITALTRAN_H_LST'
+
+
+--COMPEXPSHARELST
+INSERT INTO mFunctionSort(wFunctionCd, wDataType,wDefaultSort, wAvailableSort)
+VALUES('COMPEXPSHARELST','GetCompExpShareList','|wUpdDt_DESC|','|RowID_DESC|wCompNo_DESC|wShareRate_DESC|wEffectYearMth_DESC|wExpireYearMth_DESC|wGrpName_DESC|')
+
+--CAPITALTRAN_F_LST
+INSERT mFunctionSort(wFunctionCd,wDataType,wDefaultSort,wAvailableSort)
+VALUES('CAPITALTRAN_F_LST', 'GetCapitalTran_Store', '|wCurDateTime_DESC|','|wCurDateTime_DESC|wAgentCode_DESC|wAmount_DESC|wDate_DESC|')
+
+--CAPITALTRAN_S_LST
+INSERT mFunctionSort(wFunctionCd,wDataType,wDefaultSort,wAvailableSort)
+VALUES('CAPITALTRAN_S_LST', 'GetCapitalTran_Store', '|wCurDateTime_DESC|','|wCurDateTime_DESC|wAgentCode_DESC|wAmount_DESC|wDate_DESC|')=======
+
+--CAPITALTRAN_F_LST
+INSERT mFunctionSort(wFunctionCd,wDataType,wDefaultSort,wAvailableSort)
+VALUES('CAPITALTRAN_F_LST', 'GetCapitalTran_Store', '|wCurDateTime_DESC|','|wCurDateTime_DESC|wAgentCode_DESC|wAmount_DESC|wDate_DESC|')
+
+--CAPITALTRAN_S_LST
+INSERT mFunctionSort(wFunctionCd,wDataType,wDefaultSort,wAvailableSort)
+VALUES('CAPITALTRAN_S_LST', 'GetCapitalTran_Store', '|wCurDateTime_DESC|','|wCurDateTime_DESC|wAgentCode_DESC|wAmount_DESC|wDate_DESC|')
+
+--SYSTABLE_LST
+INSERT mFunctionSort(wFunctionCd,wDataType,wDefaultSort,wAvailableSort)
+VALUES('SYSTABLE_LST', 'GetSysTableLst', '|CompName_DESC|','|CompName_DESC|wType_DESC|wItemCode_DESC|')
+
+--COMPANY_LST
+INSERT mFunctionSort(wFunctionCd,wDataType,wDefaultSort,wAvailableSort)
+VALUES('COMPANY_LST', 'GetCompany', '|wCompNo|','|wCompNo_DESC|wCName_DESC|wEName_DESC|wCurrCode_DESC|wStatus_DESC|')
+
+--USER_LST
+INSERT mFunctionSort(wFunctionCd,wDataType,wDefaultSort,wAvailableSort)
+VALUES('USER_LST', 'GetUsrList', '|wUsrId_DESC|','|wUsrId_DESC|wCName_DESC|wDeptDesc_DESC|wLstLogin_DESC|wRoleCd_DESC|wStatus_DESC|wTerminationDate_DESC|')
+
+--ROLE_LST
+INSERT mFunctionSort(wFunctionCd,wDataType,wDefaultSort,wAvailableSort)
+VALUES('ROLE_LST', 'GetRoleList', '|wRoleCd|','|wRoleCd_DESC|wTitle_DESC|wUpdDt_DESC|')
+
+--INTERESTRATE_LST
+INSERT mFunctionSort(wFunctionCd,wDataType,wDefaultSort,wAvailableSort)
+VALUES('INTERESTRATE_LST', 'GetInterestRateList', '|wMonth_DESC|','|wMonth_DESC|wCurrCodeName_DESC|')
+
+--CURRENCYRATE_LST
+INSERT mFunctionSort(wFunctionCd,wDataType,wDefaultSort,wAvailableSort)
+VALUES('CURRENCYRATE_LST', 'GetCurrencyRate', '|wCurrCode_DESC|','|wCurrCode_DESC|wCName_DESC|wDate_DESC|wToCurrCode_DESC|')
+
+--COMPEXPSHARELST
+UPDATE mFunctionSort SET wAvailableSort='|RowID_DESC|wCompNo_DESC|wCompName_DESC|wShareRate_DESC|wEffectYearMth_DESC|wExpireYearMth_DESC|wGrpName_DESC|'
+  WHERE wFunctionCd='COMPEXPSHARELST'
+
+--FXRATE_LIST
+INSERT mFunctionSort(wFunctionCd,wDataType,wDefaultSort,wAvailableSort)
+VALUES('FXRATE_LIST', 'GetFxRateList', '|RowID|','|wCurrCode_DESC|wCurrDesc_DESC|wYearMth_DESC|wCurrRate_DESC|wCurrRateDivide_DESC|wToCurrCode_DESC|')
+
+--DEPARTMENT_LST
+INSERT mFunctionSort(wFunctionCd,wDataType,wDefaultSort,wAvailableSort)
+VALUES('DEPARTMENT_LST', 'GetGlDeptList', '|RowID|','|wDeptCode_DESC|wDeptName_DESC|')
+
+--VOU_LST
+INSERT mFunctionSort(wFunctionCd,wDataType,wDefaultSort,wAvailableSort)
+VALUES('VOU_LST', 'GetVouList', '|wVouId_DESC|','|wVouDate_DESC|wCurrCode_DESC|wVouAmtD_DESC|wVouAmtC_DESC|')
+
+--VOUENQUIRY_LST
+INSERT mFunctionSort(wFunctionCd,wDataType,wDefaultSort,wAvailableSort)
+VALUES('VOUENQUIRY_LST', 'GetVouDtl', '|wVouId_DESC|','|wVouId_DESC|wCompName_DESC|wEventCode_DESC|wUpdDt_DESC|')  
+
+--FXRATE_LIST
+UPDATE dbo.mFunctionSort SET wDefaultSort='|wYearMth_DESC|wCurrCode|wToCurrCode|' WHERE wFunctionCd='FXRATE_LIST'
+
+--COMPEXPSHARELST
+UPDATE dbo.mFunctionSort SET wDefaultSort='|RowID_DESC|' WHERE wFunctionCd='COMPEXPSHARELST'
+
+--VOUENQUIRY_LST
+UPDATE dbo.mFunctionSort SET wDataType='GetVouDtlList' WHERE wFunctionCd='VOUENQUIRY_LST'

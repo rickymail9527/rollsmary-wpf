@@ -1,0 +1,449 @@
+﻿<local:BaseCore x:Class="RollsMary.CreditControl.View.CreditControlLstV3View"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:ccctl="clr-namespace:RollsMary.CreditControl.View.UserControls"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+	    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base" 
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        mc:Ignorable="d ignore"
+        d:DesignWidth="2000" d:DesignHeight="2000">
+    <local:BaseCore.Resources>
+        <buc:UcBusyCtrl x:Key="BusyCtrl" />
+        <converter:AmountConvertor x:Key="AmountConvertor" />
+    </local:BaseCore.Resources>
+    <DockPanel x:Name="CreditControlV3_Root"
+               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+               b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+               >
+        <!--Title-->
+        <DockPanel DockPanel.Dock="Top">
+            <TextBlock DockPanel.Dock="Left" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeCREDITCONTROLLSTV3_Core}" />
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                <b:ListBoxEx SelectedValue="{Binding IsShowSubsidiary}" ItemsSource="{x:Static opt:CreditControlSearchV3Lst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" HorizontalAlignment="Left" IsEnabled="{Binding IsEnabled}"/>
+                <uc:UcAgentView DataContext="{Binding UcAgentVM}" MaxWidth="900" />
+            </StackPanel>
+        </DockPanel>
+        <!--Header-->
+        <DockPanel DockPanel.Dock="Top" >
+            <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto">
+                <StackPanel Orientation="Horizontal">
+                    <!--股本-->
+                    <Grid Margin="0,0,0,3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="350" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Background="#D0E1F2">
+                            <Border Grid.Row="0" Grid.Column="0" Height="55" Margin="10">
+                                <Border>
+                                    <StackPanel Orientation="Horizontal">
+                                        <StackPanel.ToolTip>
+                                            <ToolTip>
+                                                <StackPanel Orientation="Vertical">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{x:Static lang:Lang.txtUsed}" />
+                                                        <TextBlock Text="{Binding HeaderData.wCapitalUsedPercentage, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" FontWeight="Bold" Margin="3,0" />
+                                                        <TextBlock Text="%" />
+                                                    </StackPanel>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{x:Static lang:Lang.txtRemain}" />
+                                                        <TextBlock Text="{Binding HeaderData.wCapitalRemainPercentage, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" FontWeight="Bold" Margin="3,0" />
+                                                        <TextBlock Text="%" />
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </ToolTip>
+                                        </StackPanel.ToolTip>
+                                        <Grid>
+                                            <Rectangle HorizontalAlignment="Center" Width="{Binding HeaderData.wCapitalNonOverDueWidth}" Fill="#09509B" />
+                                            <StackPanel HorizontalAlignment="Right" Visibility="{Binding HeaderData.wCapitalNonOverDueVis}">
+                                                <TextBlock Text="{Binding HeaderData.wCapitalNonOverDuePercentage, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Foreground="White" FontSize="22"/>
+                                                <TextBlock Text="%" Foreground="White" FontSize="20" HorizontalAlignment="Right"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <Grid>
+                                            <Rectangle HorizontalAlignment="Center" Width="{Binding HeaderData.wCapitalOverDueWidth}" Fill="#D34818" />
+                                            <StackPanel HorizontalAlignment="Right" Visibility="{Binding HeaderData.wCapitalOverDueVis}">
+                                                <TextBlock Text="{Binding HeaderData.wCapitalOverDuePercentage, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Foreground="White" FontSize="22"/>
+                                                <TextBlock Text="%" Foreground="White" FontSize="20" HorizontalAlignment="Right"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <Grid>
+                                            <Rectangle HorizontalAlignment="Center" Width="{Binding HeaderData.wCapitalOutstandingWidth}" Fill="WhiteSmoke" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="0" Height="Auto" Margin="10,0,0,5">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                    <StackPanel.ToolTip>
+                                        <ToolTip>
+                                            <StackPanel Orientation="Vertical">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{x:Static lang:Lang.txtUsed}" />
+                                                    <TextBlock Text="{Binding HeaderData.wTotIOUCapitalAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" FontWeight="Bold" Margin="3,0" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{x:Static lang:Lang.txtRemain}" />
+                                                    <TextBlock Text="{Binding HeaderData.wCapitalOutstandingAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" FontWeight="Bold" Margin="3,0" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </ToolTip>
+                                    </StackPanel.ToolTip>
+                                    <TextBlock Text="{x:Static lang:Lang.txtShortFormCapital}" FontWeight="Bold" FontSize="22" Foreground="#09509B"/>
+                                    <TextBlock Text="{Binding HeaderData.wTotCapitalAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" 
+                                           Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                    <TextBlock Text="{Binding HeaderData.wTotIOUCapitalAmtNonOverDue, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" 
+                                           Margin="15,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="#09509B" FontSize="16"/>
+                                    <TextBlock Text="|" Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                    <TextBlock Text="{Binding HeaderData.wTotIOUCapitalAmtOverDue, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" 
+                                           Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="#D34818" FontSize="16"/>
+                                </StackPanel>
+
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                    <!--月息-->
+                    <Grid Margin="10,0,0,3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="350" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Background="#D0E1F2">
+                            <Border Grid.Row="0" Grid.Column="0" Height="55" Margin="10">
+                                <Border>
+                                    <StackPanel Orientation="Horizontal">
+                                        <StackPanel.ToolTip>
+                                            <ToolTip>
+                                                <StackPanel Orientation="Vertical">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{x:Static lang:Lang.txtUsed}" />
+                                                        <TextBlock Text="{Binding HeaderData.wMthIntUsedPercentage, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" FontWeight="Bold" Margin="3,0" />
+                                                        <TextBlock Text="%" />
+                                                    </StackPanel>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{x:Static lang:Lang.txtRemain}" />
+                                                        <TextBlock Text="{Binding HeaderData.wMthIntRemainPercentage, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" FontWeight="Bold" Margin="3,0" />
+                                                        <TextBlock Text="%" />
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </ToolTip>
+                                        </StackPanel.ToolTip>
+                                        <Grid>
+                                            <Rectangle HorizontalAlignment="Center" Width="{Binding HeaderData.wMthIntNonOverDueWidth}" Fill="#09509B" />
+                                            <StackPanel HorizontalAlignment="Right" Visibility="{Binding HeaderData.wMthIntNonOverDueVis}">
+                                                <TextBlock Text="{Binding HeaderData.wMthIntNonOverDuePercentage, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Foreground="White" FontSize="22"/>
+                                                <TextBlock Text="%" Foreground="White" FontSize="20" HorizontalAlignment="Right"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <Grid>
+                                            <Rectangle HorizontalAlignment="Center" Width="{Binding HeaderData.wMthIntOverDueWidth}" Fill="#D34818" />
+                                            <StackPanel HorizontalAlignment="Right" Visibility="{Binding HeaderData.wMthIntOverDueVis}">
+                                                <TextBlock Text="{Binding HeaderData.wMthIntOverDuePercentage, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Foreground="White" FontSize="22"/>
+                                                <TextBlock Text="%" Foreground="White" FontSize="20" HorizontalAlignment="Right"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <Grid>
+                                            <Rectangle HorizontalAlignment="Center" Width="{Binding HeaderData.wMthIntOutstandingWidth}" Fill="WhiteSmoke" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="0" Height="Auto">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="10,0,0,5">
+                                    <StackPanel.ToolTip>
+                                        <ToolTip>
+                                            <StackPanel Orientation="Vertical">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{x:Static lang:Lang.txtUsed}" />
+                                                    <TextBlock Text="{Binding HeaderData.wTotIOUMthIntAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" FontWeight="Bold" Margin="3,0" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{x:Static lang:Lang.txtRemain}" />
+                                                    <TextBlock Text="{Binding HeaderData.wMthIntOutstandingAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" FontWeight="Bold" Margin="3,0" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </ToolTip>
+                                    </StackPanel.ToolTip>
+                                    <TextBlock Text="{x:Static lang:Lang.txtShortFormMthInt}" FontWeight="Bold" FontSize="22" Foreground="#09509B"/>
+                                    <TextBlock Text="{Binding HeaderData.wTotMthIntAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" 
+                                           Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                    <TextBlock Text="{Binding HeaderData.wTotIOUMthIntAmtNonOverDue, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" 
+                                           Margin="15,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="#09509B" FontSize="16"/>
+                                    <TextBlock Text="|" Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                    <TextBlock Text="{Binding HeaderData.wTotIOUMthIntAmtOverDue, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" 
+                                           Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="#D34818" FontSize="16"/>
+                                </StackPanel>
+
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                    <!--現金-->
+                    <Grid Margin="10,0,0,3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="350" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Background="#D0E1F2">
+                            <Border Grid.Row="0" Grid.Column="0" Height="55" Margin="10">
+                                <Border>
+                                    <StackPanel Orientation="Horizontal">
+                                        <StackPanel.ToolTip>
+                                            <ToolTip>
+                                                <StackPanel Orientation="Vertical">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{x:Static lang:Lang.txtUsed}" />
+                                                        <TextBlock Text="{Binding HeaderData.wCashUsedPercentage, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" FontWeight="Bold" Margin="3,0" />
+                                                        <TextBlock Text="%" />
+                                                    </StackPanel>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{x:Static lang:Lang.txtRemain}" />
+                                                        <TextBlock Text="{Binding HeaderData.wCashRemainPercentage, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" FontWeight="Bold" Margin="3,0" />
+                                                        <TextBlock Text="%" />
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </ToolTip>
+                                        </StackPanel.ToolTip>
+                                        <Grid>
+                                            <Rectangle HorizontalAlignment="Center" Width="{Binding HeaderData.wCashNonOverDueWidth}" Fill="#09509B" />
+                                            <StackPanel HorizontalAlignment="Right" Visibility="{Binding HeaderData.wCashNonOverDueVis}">
+                                                <TextBlock Text="{Binding HeaderData.wCashNonOverDuePercentage, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Foreground="White" FontSize="22"/>
+                                                <TextBlock Text="%" Foreground="White" FontSize="20" HorizontalAlignment="Right"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <Grid>
+                                            <Rectangle HorizontalAlignment="Center" Width="{Binding HeaderData.wCashOverDueWidth}" Fill="#D34818" />
+                                            <StackPanel HorizontalAlignment="Right" Visibility="{Binding HeaderData.wCashOverDueVis}">
+                                                <TextBlock Text="{Binding HeaderData.wCashOverDuePercentage, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Foreground="White" FontSize="22"/>
+                                                <TextBlock Text="%" Foreground="White" FontSize="20" HorizontalAlignment="Right"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="0" Height="Auto">
+                                <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left" Margin="10,0,0,5">
+                                    <StackPanel.ToolTip>
+                                        <ToolTip>
+                                            <StackPanel Orientation="Vertical">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{x:Static lang:Lang.txtUsed}" />
+                                                    <TextBlock Text="{Binding HeaderData.wTotIOUCashAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" FontWeight="Bold" Margin="3,0" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{x:Static lang:Lang.txtRemain}" />
+                                                    <TextBlock Text="{Binding HeaderData.wCashOutstandingAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" FontWeight="Bold" Margin="3,0" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </ToolTip>
+                                    </StackPanel.ToolTip>
+                                    <TextBlock Text="{x:Static lang:Lang.txtShortFormCash}" FontWeight="Bold" FontSize="22" Foreground="#09509B"/>
+                                    <TextBlock Text="{Binding HeaderData.wTotIOUCashAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" 
+                                           Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                    <TextBlock Text="{Binding HeaderData.wTotIOUCashAmtNonOverDue, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" 
+                                           Margin="15,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="#09509B" FontSize="16"/>
+                                    <TextBlock Text="|" Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                    <TextBlock Text="{Binding HeaderData.wTotIOUCashAmtOverDue, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" 
+                                           Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="#D34818" FontSize="16"/>
+                                </StackPanel>
+
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                    <!--批額-->
+                    <Grid Margin="10,0,0,3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="600" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Background="#F4D2C6">
+                            <Border Grid.Row="0" Grid.Column="0" Height="55" Margin="10">
+                                <Border>
+                                    <StackPanel Orientation="Horizontal">
+                                        <StackPanel.ToolTip>
+                                            <ToolTip>
+                                                <StackPanel Orientation="Vertical">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{x:Static lang:Lang.txtUsed}" />
+                                                        <TextBlock Text="{Binding HeaderData.wCreditUsedPercentage, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" FontWeight="Bold" Margin="3,0" />
+                                                        <TextBlock Text="%" />
+                                                    </StackPanel>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{x:Static lang:Lang.txtRemain}" />
+                                                        <TextBlock Text="{Binding HeaderData.wCreditRemainPercentage, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" FontWeight="Bold" Margin="3,0" />
+                                                        <TextBlock Text="%" />
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </ToolTip>
+                                        </StackPanel.ToolTip>
+                                        <Grid>
+                                            <Rectangle HorizontalAlignment="Center" Width="{Binding HeaderData.wCreditNonOverDueWidth}" Fill="#09509B" />
+                                            <StackPanel HorizontalAlignment="Right" Visibility="{Binding HeaderData.wCreditNonOverDueVis}">
+                                                <TextBlock Text="{Binding HeaderData.wCreditNonOverDuePercentage, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Foreground="White" FontSize="22"/>
+                                                <TextBlock Text="%" Foreground="White" FontSize="20" HorizontalAlignment="Right"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <Grid>
+                                            <Rectangle HorizontalAlignment="Center" Width="{Binding HeaderData.wCreditOverDueWidth}" Fill="#D34818" />
+                                            <StackPanel HorizontalAlignment="Right" Visibility="{Binding HeaderData.wCreditOverDueVis}">
+                                                <TextBlock Text="{Binding HeaderData.wCreditOverDuePercentage, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Foreground="White" FontSize="22"/>
+                                                <TextBlock Text="%" Foreground="White" FontSize="20" HorizontalAlignment="Right"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <Grid>
+                                            <Rectangle HorizontalAlignment="Center" Width="{Binding HeaderData.wCreditBadDebtWidth}" Fill="Black" />
+                                            <StackPanel HorizontalAlignment="Right" Visibility="{Binding HeaderData.wCreditBadDebtVis}">
+                                                <TextBlock Text="{Binding HeaderData.wCreditBadDebtPercentage, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Foreground="White" FontSize="22"/>
+                                                <TextBlock Text="%" Foreground="White" FontSize="20" HorizontalAlignment="Right"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <Grid>
+                                            <Rectangle HorizontalAlignment="Center" Width="{Binding HeaderData.wCreditOutstandingWidth}" Fill="WhiteSmoke" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="0" Height="Auto">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="10,0,0,5">
+                                    <StackPanel Orientation="Horizontal">
+                                        <StackPanel.ToolTip>
+                                            <ToolTip>
+                                                <StackPanel Orientation="Vertical">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{x:Static lang:Lang.txtUsed}" />
+                                                        <TextBlock Text="{Binding HeaderData.wTotIOUCreditAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" FontWeight="Bold" Margin="3,0" />
+                                                    </StackPanel>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{x:Static lang:Lang.txtRemain}" />
+                                                        <TextBlock Text="{Binding HeaderData.wCreditOutstandingAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" FontWeight="Bold" Margin="3,0" />
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </ToolTip>
+                                        </StackPanel.ToolTip>
+                                        <TextBlock Text="{x:Static lang:Lang.txtShortFormCredit}" FontWeight="Bold" FontSize="22" Foreground="#D34818"/>
+                                        <TextBlock Text="{Binding HeaderData.wTotCreditAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" 
+                                           Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                        <TextBlock Text="{Binding HeaderData.wTotIOUCreditAmtNonOverDue, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" 
+                                           Margin="15,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="#09509B" FontSize="16"/>
+                                        <TextBlock Text="|" Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                        <TextBlock Text="{Binding HeaderData.wTotIOUCreditAmtOverDue, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" 
+                                           Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="#D34818" FontSize="16"/>
+
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <StackPanel.ToolTip>
+                                            <ToolTip>
+                                                <StackPanel Orientation="Vertical">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{x:Static lang:Lang.txtRemain}" />
+                                                        <TextBlock Text="{Binding HeaderData.wDirectCreditAcctNoIOUTotCnt}" FontWeight="Bold" Margin="3,0" />
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </ToolTip>
+                                        </StackPanel.ToolTip>
+                                        <Image Source="/RollsMary.Share;Component/Resources/images/iconRedHead.png" Height="20" VerticalAlignment="Center" Margin="30,0,0,0" />
+                                        <TextBlock Text="{x:Static lang:Lang.txtUsed}" Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16" Foreground="#D34818"/>
+                                        <TextBlock Text="(" Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16" Foreground="#D34818"/>
+                                        <TextBlock Text="{Binding HeaderData.wDirectCreditAcctHasIOUTotCnt}" FontSize="16"
+                                           HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="#D34818"/>
+                                        <TextBlock Text=")" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16" Foreground="#D34818"/>
+                                        <TextBlock Text=" | " Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                        <TextBlock Text="{x:Static lang:Lang.txtTtl}" Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"  FontSize="16"/>
+                                        <TextBlock Text="(" Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                        <TextBlock Text="{Binding HeaderData.wDirectCreditAcctTotCnt}"  FontSize="16"
+                                           HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        <TextBlock Text=")" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+
+        <!--Filter display-->
+        <DockPanel DockPanel.Dock="Top" Visibility="{Binding VisSelectedFilter}">
+            <TextBlock DockPanel.Dock="Left" Style="{StaticResource TextStyle_Data}" FontSize="20" Text="{Binding SelectedFilterStr}" Margin="0,10,0,0"/>
+
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                <TextBlock Style="{StaticResource TextStyle_Data}" FontSize="20" Text="{x:Static lang:Lang.wTime}" Foreground="#D34818"/>
+                <TextBlock Style="{StaticResource TextStyle_Data}" FontSize="20" Text="{x:Static lang:Lang.txtCutoff}" Foreground="#D34818"/>
+                <TextBlock Style="{StaticResource TextStyle_Data}" FontSize="20" Text="{Binding LastLoadDataTimeStr}" Foreground="#D34818" Margin="10,0,0,0"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!--Content-->
+        <DockPanel Margin="0,10,0,0">
+            <DockPanel Margin="5,0,0,0" Visibility="{Binding VisVersionTwo}">
+                <Button Style="{StaticResource ButtonStyle_UnHidden}" VerticalAlignment="Center" HorizontalAlignment="Left" Command="{Binding BackCommand}" Panel.ZIndex="3"></Button>
+                <ccctl:CreditControlDtlView DataContext="{Binding UcCreditControlDtlVM}"></ccctl:CreditControlDtlView>
+            </DockPanel>
+            <DockPanel x:Name="dpFilter_Day" Visibility="{Binding VisDataList}">
+                <Border BorderBrush="LightBlue" BorderThickness="3" Background="LightGray" Width="220">
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.wMaxIOULoanDay}" Margin="0,10,10,10"/>
+                        </StackPanel>
+                        <ccctl:FilterDayView DataContext="{Binding FilterDayVM}" Height="{Binding ActualHeight, ElementName=dpFilter_Day, Converter={converter:CalculationConverter OperatorType=Minus}, ConverterParameter=40}"/>
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+            <DockPanel x:Name="dpFilter_Amount" Margin="5,0,0,0" Visibility="{Binding VisDataList}">
+                <Border BorderBrush="LightBlue" BorderThickness="3" Background="LightGray" Width="260">
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.wTotIOULoanAmount}" Margin="0,10,10,10"/>
+                        </StackPanel>
+                        <ccctl:FilterAmountView DataContext="{Binding FilterAmountVM}" Height="{Binding ActualHeight, ElementName=dpFilter_Amount, Converter={converter:CalculationConverter OperatorType=Minus}, ConverterParameter=40}"/>
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+            <DockPanel x:Name="dpFilter_Category" Margin="5,0,0,0" Visibility="{Binding VisDataList}">
+                <Border BorderBrush="LightBlue" BorderThickness="3" Background="LightGray" Width="210">
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.global_txtType}" Margin="0,10,10,10"/>
+                        </StackPanel>
+                        <ccctl:FilterCategoryView DataContext="{Binding FilterCategoryVM}" Height="{Binding ActualHeight, ElementName=dpFilter_Category, Converter={converter:CalculationConverter OperatorType=Minus}, ConverterParameter=40}"/>
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+            <!--<DockPanel x:Name="dpFilter_Label" Margin="5,0,0,0" Visibility="{Binding VisDataList}">
+                <Border BorderBrush="LightBlue" BorderThickness="3" Background="LightGray" Width="175">
+                    <StackPanel Orientation="Vertical">
+                        <ccctl:FilterLabelView DataContext="{Binding FilterLabelVM}" Height="{Binding ActualHeight, ElementName=dpFilter_Category, Converter={converter:CalculationConverter OperatorType=Minus}, ConverterParameter=40}"/>
+                    </StackPanel>
+                </Border>
+            </DockPanel>-->
+            <DockPanel x:Name="dpContent" Margin="5,0,0,0" Visibility="{Binding VisDataList}">
+                <Border BorderBrush="LightBlue" BorderThickness="3" Background="LightBlue">
+                    <StackPanel>
+                        <ccctl:Agent_V3View DataContext="{Binding AllDataAgentVM}" Height="{Binding ActualHeight, ElementName=dpContent, Converter={converter:CalculationConverter OperatorType=Minus}, ConverterParameter=40}"/>
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+        </DockPanel>
+    </DockPanel>
+</local:BaseCore>
