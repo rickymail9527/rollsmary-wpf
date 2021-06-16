@@ -4020,8 +4020,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 userLogin = _rcUserLogin,
                                                 userCode = _rcUserCode,
                                                 userName = _getTelAgent.AgentCName,
-                                                appsId = pRt.pAppsId,
-                                                globalAppsId = "",
+                                                appsId = pRt.pAppType != "INTERNATIONAL" ? pRt.pAppsId : "",
+                                                globalAppsId = pRt.pAppType == "INTERNATIONAL" ? pRt.pAppsId : "",
                                                 languageCd = string.IsNullOrEmpty(_getTelAgent.WrittenLang) ? "HKG" : _getTelAgent.WrittenLang,
                                             };
                                             List<FinApp_GetAgentDefaultChatUserListResult> _Lst = _dc.FinApp_GetAgentDefaultChatUserList(pRt.pDialCode, pRt.pTel).ToList();
@@ -9244,7 +9244,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             AgentLogoutChatRt _rt = new AgentLogoutChatRt() {
                                 CountryDialingCd = pRt.pDialCode,
                                 PhoneNo = pRt.pTel,
-                                AppType = "MACAU",
+                                AppType = "",
                             };
                             AgentLogoutChatRp _chatRp = RollsMary.Share.Utils.CallApi<AgentLogoutChatRp>(_SFBOEndPoint, "/api/mary/agent/chat/logout", _rt, 5000, Share.Utils.CallApiMethod.POST);
                             Logging("SetAgentTelSysStatus (AgentLogoutChatRp)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_chatRp), _chatRp.code == 0 ? 200 : 400, 0, "", _chatRp.code, _chatRp.message);
@@ -10621,7 +10621,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 PageSize = pRt.pPageSize,
                                 DialCd = _dialCd,
                                 Tel = _tel,
-                                LanguageCd = pRt.pLangCd
+                                LanguageCd = pRt.pLangCd,
+                                ShowType = pRt.pBaseAppsId
                             };
                             var __rp = new GetAgentPostRp();
                             __rp = RollsMary.Share.Utils.CallApi_JsonStr<GetAgentPostRp>(_SFBOEndPoint, "/api/mary/agent/post", _rt, 5000, Share.Utils.CallApiMethod.GET);
@@ -11390,8 +11391,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 phoneNo = pRt.pBaseTel,
                                 userLogin = _rcUserLogin,
                                 userName = _getTelAgent.AgentCName,
-                                appsId = pRt.pBaseAppsId,
-                                globalAppsId = "",
+                                appsId = pRt.pBaseAppsId != "INTERNATIONAL" ? pRt.pBaseAppsId : "",
+                                globalAppsId = pRt.pBaseAppsId == "INTERNATIONAL" ? pRt.pBaseAppsId : "",
                                 languageCd = string.IsNullOrEmpty(_getTelAgent.WrittenLang) ? "HKG" : _getTelAgent.WrittenLang,
                             };
                             List<FinApp_GetAgentDefaultChatUserListResult> _Lst = _dc.FinApp_GetAgentDefaultChatUserList(pRt.pBaseDialCode, pRt.pBaseTel).ToList();
