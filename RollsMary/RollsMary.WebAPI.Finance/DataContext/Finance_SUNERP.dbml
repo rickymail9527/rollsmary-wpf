@@ -3117,33 +3117,6 @@
       <Column Name="ErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.FinApp_GetLoginTelUser" Method="FinApp_GetLoginTelUser">
-    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pAppsId" Type="System.String" DbType="VarChar(80)" />
-    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
-    <ElementType Name="FinApp_GetLoginTelUserResult">
-      <Column Name="AppsStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="IsFirstLogin" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="AppsPassword" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
-      <Column Name="AppsPrivatePassword" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
-      <Column Name="IsPrivatePwdSet" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="IsAcceptAgreement" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="NeedSpecialOTP" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="InactiveLogout" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="NeedAuth" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="Type" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="AuthIdentity" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
-      <Column Name="WrittenLang" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="AuthIdentityLookup" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="NeedResignTC" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="RoutingKeySuffix" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiSet.FinApp_SetProccesRefreshToken" Method="FinApp_SetProccesRefreshToken">
     <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
     <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
@@ -3281,6 +3254,34 @@
       <Column Name="RecCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="SeqNo" Type="System.Int16" DbType="SmallInt NOT NULL" CanBeNull="false" />
       <Column Name="Title" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetLoginTelUser" Method="FinApp_GetLoginTelUser">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pAppsId" Type="System.String" DbType="VarChar(80)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="FinApp_GetLoginTelUserResult">
+      <Column Name="AppsStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsFirstLogin" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="AppsPassword" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="AppsPrivatePassword" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="IsPrivatePwdSet" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="IsAcceptAgreement" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="NeedSpecialOTP" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="InactiveLogout" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="NeedAuth" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Type" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AuthIdentity" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="WrittenLang" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="AuthIdentityLookup" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="NeedResignTC" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="RoutingKeySuffix" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

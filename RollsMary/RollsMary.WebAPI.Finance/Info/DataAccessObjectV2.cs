@@ -467,7 +467,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
         }
 
-        private void FinanceAppsSetIVRStatus(string pActionName, string pGuid, string pIVRVerify, string pIVRNew, string pPartialDigitStr, string pOriData, long pRequestID, string pLicenseKey,string pAppType, ref int? pRtnCode, ref string pRtnMessage) {
+        private void FinanceAppsSetIVRStatus(string pActionName, string pGuid, string pIVRVerify, string pIVRNew, string pPartialDigitStr, string pOriData, long pRequestID, string pLicenseKey, string pAppType, ref int? pRtnCode, ref string pRtnMessage) {
             SetVerifyAllPassRt _requestData = null;
 
 
@@ -982,7 +982,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                         //string _appsPassword = API_Cryptography.Decrypt(__privatekey_FinanceApps, pRt.pAppsPassword);
                         string _appsPassword = pRt.pAppsPassword;
-                        FinApp_GetLoginTelUserResult _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "MACAU").ToList().FirstOrDefault();
+                        FinApp_GetLoginTelUserResult _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").ToList().FirstOrDefault();
                         bool _checkPassword = false;
                         bool _checkPrivatePassword = false;
                         List<FinAppTelLoginModel> _rtnLst = new List<FinAppTelLoginModel>();
@@ -1119,7 +1119,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             _isQrCode = true;
                         }
 
-                        Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId,"MACAU").FirstOrDefault();
+                        Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId, "MACAU").FirstOrDefault();
                         if (_request != null) {
                             if (_request.ProcessType != null && (new string[] { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "APPS_FORGOT_PASSWORD", "FIRST_LOGIN_RESET_PW" }.Contains(_request.ProcessType))) {
                                 _isRequestId = true;
@@ -1132,7 +1132,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             string _newAppsPassword = pRt.pNewAppsPassword;
                             string _dbAppsPassword = FinanceAppsLoginPasswordHash(_newAppsPassword);
 
-                            FinApp_GetLoginTelUserResult _checkAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "MACAU").FirstOrDefault();
+                            FinApp_GetLoginTelUserResult _checkAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").FirstOrDefault();
                             if (_checkAgent != null) {
                                 if (_checkAgent.AppsStatus == "A" || _checkAgent.AppsStatus == "I") {
                                     if (pRt.pActionType == "RESET") {
@@ -1151,7 +1151,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                         _dc.FinApp_SetUserLoginPassword(pRt.pDialCode, pRt.pTel, _dbAppsPassword, "MACAU", ref _errCode, ref _errMsg);
 
                                         if (_errCode == (int)FinanceErrorCode.NoError) {
-                                            FinApp_GetLoginTelUserResult _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "MACAU").ToList().FirstOrDefault();
+                                            FinApp_GetLoginTelUserResult _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").ToList().FirstOrDefault();
                                             List<FinAppTelLoginModel> _rtnLst = new List<FinAppTelLoginModel>();
 
                                             _rtnLst.Add(new FinAppTelLoginModel() {
@@ -1886,7 +1886,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                     _dc.CommandTimeout = 10;
 
-                    Finance_GetRequestIDResult _requestID = _dc.Finance_GetRequestID(pRt.pTel, pRt.pDialCode, pRt.pSysSource, pRt.pSysFunction,"MACAU").First();
+                    Finance_GetRequestIDResult _requestID = _dc.Finance_GetRequestID(pRt.pTel, pRt.pDialCode, pRt.pSysSource, pRt.pSysFunction, "MACAU").First();
                     pRt.pRequestId = _requestID?.RequestId ?? 0;
                 }
             }
@@ -2075,7 +2075,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                         switch (pRt.pSysFunction) {
                                             case "TEL_ONETIME_LOGIN":
                                                 #region TEL_ONETIME_LOGIN
-                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "MACAU").ToList().FirstOrDefault();
+                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").ToList().FirstOrDefault();
 
                                                 if (_getTelAgent != null) {
                                                     if (_getTelAgent.AppsStatus != "A") {
@@ -2127,7 +2127,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 #region APPS_TEL_FIRST_LOGIN
                                                 //_appsPassword = API_Cryptography.Decrypt(__privatekey_FinanceApps, pRt.pAppsPassword);
                                                 _appsPassword = pRt.pAppsPassword;
-                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId,"MACAU").ToList().FirstOrDefault();
+                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").ToList().FirstOrDefault();
 
                                                 if (_getTelAgent != null) {
                                                     bool _isCorrectPassword = false;//判斷密碼是否正確，條件是密碼一樣，並且AppsStatus="A"
@@ -2190,7 +2190,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                                 //_appsPassword = API_Cryptography.Decrypt(__privatekey_FinanceApps, pRt.pAppsPassword);
                                                 _appsPassword = pRt.pAppsPassword;
-                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "MACAU").ToList().FirstOrDefault();
+                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").ToList().FirstOrDefault();
 
                                                 if (_getTelAgent != null) {
                                                     bool _isCorrectPassword = false;//判斷密碼是否正確，條件是密碼一樣，並且AppsStatus="A"
@@ -2949,7 +2949,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 #region SET_PRIVATE_PASSWORD
 
                                                 string _appsPrivatePwd = pRt.pNewAppsPrivatePassword;
-                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "MACAU").FirstOrDefault();
+                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").FirstOrDefault();
                                                 if (_getTelAgent != null) {
                                                     if (_getTelAgent.AppsStatus == "A") {
 
@@ -3010,7 +3010,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                             case "RESET_PRIVATE_PASSWORD":
                                                 #region RESET_PRIVATE_PASSWORD
                                                 string _newAppsPrivatePassword = pRt.pNewAppsPrivatePassword;
-                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "MACAU").FirstOrDefault();
+                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").FirstOrDefault();
                                                 if (_getTelAgent != null) {
                                                     if (_getTelAgent.AppsStatus == "A") {
                                                         _isSameAppsPassword = FinanceAppsLoginPasswordVerify(_newAppsPrivatePassword, _getTelAgent.AppsPassword);
@@ -3054,7 +3054,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                     string _newAppsPassword = pRt.pNewAppsPassword;
                                                     string _dbOrgAppsPassword = FinanceAppsLoginPasswordHash(_newAppsPassword);
 
-                                                    _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "MACAU").FirstOrDefault();
+                                                    _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").FirstOrDefault();
                                                     if (_getTelAgent != null) {
                                                         if (_getTelAgent.AppsStatus == "A") {
                                                             if (pRt.pActionType == "RESET") {
@@ -3281,7 +3281,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             return _rp;
         }
 
-        public void SetProcessFinanceAppsAccountInfo(string pDialCode, string pTel, string pAgentCodeIn, string pActionType, string pActionStatus, string pAppType , ref int? pErrCode, ref string pErrMsg, ref long? pReturnRID) {
+        public void SetProcessFinanceAppsAccountInfo(string pDialCode, string pTel, string pAgentCodeIn, string pActionType, string pActionStatus, string pAppType, ref int? pErrCode, ref string pErrMsg, ref long? pReturnRID) {
             try {
                 using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                     _dc.Finance_SetAppsAccountInfo(pDialCode, pTel, pAgentCodeIn, pActionType, pActionStatus, pAppType, ref pErrCode, ref pErrMsg, ref pReturnRID);
@@ -3891,7 +3891,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     try {
                         using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                             _dc.CommandTimeout = 45;
-                            List<FinApp_GetLoginTelUserResult> _userLst = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "MACAU").ToList();
+                            List<FinApp_GetLoginTelUserResult> _userLst = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").ToList();
                             FinApp_GetLoginTelUserResult _getTelAgent = _userLst.FirstOrDefault();
 
                             string _appsPassword = pRt.pAppsPassword;
@@ -4512,7 +4512,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         string _appsPassword = pRt.pAppsPassword;
                         string returnID = string.Empty;
 
-                        FinApp_GetLoginTelUserResult _result = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "MACAU").ToList().FirstOrDefault();
+                        FinApp_GetLoginTelUserResult _result = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").ToList().FirstOrDefault();
 
                         //Check that it is a app pwd or not.
                         if (!string.IsNullOrEmpty(_appsPassword)) {
@@ -4982,7 +4982,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        List<FinApp_GetLoginTelUserResult> _userLst = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "MACAU").ToList();
+                        List<FinApp_GetLoginTelUserResult> _userLst = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").ToList();
                         FinApp_GetLoginTelUserResult _getTelAgent = _userLst.FirstOrDefault();
 
                         if (_getTelAgent != null) {
@@ -7864,7 +7864,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                         List<AgentSummaryIOUModel> _list = new List<AgentSummaryIOUModel>();
 
-                        List<Finance_GetAgentMarkerSummaryResult> _resultLst = _dc.Finance_GetAgentMarkerSummary(pRt.pAgentCodeIn,"MACAU").ToList();
+                        List<Finance_GetAgentMarkerSummaryResult> _resultLst = _dc.Finance_GetAgentMarkerSummary(pRt.pAgentCodeIn, "MACAU").ToList();
 
                         if (_resultLst != null && _resultLst.Any()) {
                             _rp.wTotalMarkerinHKD = _resultLst.FirstOrDefault()?.wTotalMarkerinHKD;
@@ -11288,7 +11288,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        List<FinApp_GetLoginTelUserResult> _userLst = _dc.FinApp_GetLoginTelUser(pRt.pBaseDialCode, pRt.pBaseTel, pRt.pBaseAppsId, "MACAU").ToList();
+                        List<FinApp_GetLoginTelUserResult> _userLst = _dc.FinApp_GetLoginTelUser(pRt.pBaseDialCode, pRt.pBaseTel, pRt.pBaseAppsId, "", "MACAU").ToList();
                         FinApp_GetLoginTelUserResult _getTelAgent = _userLst.FirstOrDefault();
                         if (_getTelAgent == null) {
                             _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
