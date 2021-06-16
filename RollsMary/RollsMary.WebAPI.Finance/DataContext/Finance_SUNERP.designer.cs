@@ -1539,6 +1539,13 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			pErrMsg = ((string)(result.GetParameterValue(5)));
 			return ((ISingleResult<FinApp_LogoutAndExpireCurrentJWTTokenResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetAgentTotCommissionDtl")]
+		public ISingleResult<FinApp_GetAgentTotCommissionDtlResult> FinApp_GetAgentTotCommissionDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pAppType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pAppType);
+			return ((ISingleResult<FinApp_GetAgentTotCommissionDtlResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class Finance_GetSubAgentRollingResult
@@ -35246,6 +35253,122 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._ErrCode != value))
 				{
 					this._ErrCode = value;
+				}
+			}
+		}
+	}
+	
+	public partial class FinApp_GetAgentTotCommissionDtlResult
+	{
+		
+		private string _CurrCode;
+		
+		private string _AgentCodeIn;
+		
+		private string _AgentCode_Display;
+		
+		private string _AgentCName;
+		
+		private System.Nullable<decimal> _CurMthComm;
+		
+		private System.Nullable<decimal> _PrevMthComm;
+		
+		public FinApp_GetAgentTotCommissionDtlResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3)")]
+		public string CurrCode
+		{
+			get
+			{
+				return this._CurrCode;
+			}
+			set
+			{
+				if ((this._CurrCode != value))
+				{
+					this._CurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Display", DbType="NVarChar(30)")]
+		public string AgentCode_Display
+		{
+			get
+			{
+				return this._AgentCode_Display;
+			}
+			set
+			{
+				if ((this._AgentCode_Display != value))
+				{
+					this._AgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCName", DbType="NVarChar(50)")]
+		public string AgentCName
+		{
+			get
+			{
+				return this._AgentCName;
+			}
+			set
+			{
+				if ((this._AgentCName != value))
+				{
+					this._AgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurMthComm", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> CurMthComm
+		{
+			get
+			{
+				return this._CurMthComm;
+			}
+			set
+			{
+				if ((this._CurMthComm != value))
+				{
+					this._CurMthComm = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PrevMthComm", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> PrevMthComm
+		{
+			get
+			{
+				return this._PrevMthComm;
+			}
+			set
+			{
+				if ((this._PrevMthComm != value))
+				{
+					this._PrevMthComm = value;
 				}
 			}
 		}

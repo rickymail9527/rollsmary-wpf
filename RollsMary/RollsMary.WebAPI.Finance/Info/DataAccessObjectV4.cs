@@ -7661,7 +7661,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
 
                             _rp.TotalPrevMthCommHKD = _lst.FirstOrDefault()?.TotalPrevMthCommHKD ?? 0;
-                            _rp.TotalCurMthCommHKD = _lst.FirstOrDefault()?.TotalPrevMthCommHKD ?? 0;
+                            _rp.TotalCurMthCommHKD = _lst.FirstOrDefault()?.TotalCurMthCommHKD ?? 0;
                         }
                     }
                 } catch (Exception _ex) {
@@ -7697,11 +7697,14 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _dc.CommandTimeout = 45;
 
                         List<FinApp_GetAgentTotCommissionResult> _lst = _dc.FinApp_GetAgentTotCommission(pRt.pAgentCodeIn, pRt.pBaseAppType).ToList();
+                        List<FinApp_GetAgentTotCommissionDtlResult> _dtlLst = _dc.FinApp_GetAgentTotCommissionDtl(pRt.pAgentCodeIn, pRt.pBaseAppType).ToList();
 
                         if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
-
                             _rp.TotalPrevMthCommHKD = _lst.FirstOrDefault()?.TotalPrevMthCommHKD ?? 0;
-                            _rp.TotalCurMthCommHKD = _lst.FirstOrDefault()?.TotalPrevMthCommHKD ?? 0;
+                            _rp.TotalCurMthCommHKD = _lst.FirstOrDefault()?.TotalCurMthCommHKD ?? 0;
+                        }
+                        if (_dtlLst != null && _dtlLst.Any() && _dtlLst.FirstOrDefault() != null) {
+                            _dtlLst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<GetAgentTotCommissionDtlModel>()));
                         }
                     }
                 } catch (Exception _ex) {
