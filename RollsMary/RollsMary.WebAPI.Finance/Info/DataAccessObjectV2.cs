@@ -10541,7 +10541,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 PageSize = pRt.pPageSize,
                                 DialCd = _dialCd,
                                 Tel = _tel,
-                                LanguageCd = pRt.pLangCd
+                                LanguageCd = pRt.pLangCd,
+                                ShowType = "MACAU"
                             };
                             var __rp = new GetAgentPostRp();
                             __rp = RollsMary.Share.Utils.CallApi_JsonStr<GetAgentPostRp>(_SFBOEndPoint, "/api/mary/agent/post", _rt, 5000, Share.Utils.CallApiMethod.GET);
