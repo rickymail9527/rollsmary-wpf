@@ -1552,7 +1552,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                     _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
                                                 }
 
-                                                List<FinApp_GetAgentStoreCashChipByLocationResult> _balSubLst = _dc.FinApp_GetAgentStoreCashChipByLocation(pRt.pAgentCodeIn, subItem.wLocation, subItem.wCurrCode).ToList();
+                                                List<FinApp_GetAgentStoreCashChipByLocationResult> _balSubLst = _dc.FinApp_GetAgentStoreCashChipByLocation(pRt.pAgentCodeIn, subItem.wLocation, subItem.wCurrCode, pRt.pAppType).ToList();
                                                 if (_balSubLst == null || _balSubLst.FirstOrDefault() == null || _balSubLst.FirstOrDefault().wAmount == null || _balSubLst.FirstOrDefault().wAmount < subItem.wAmount) {
                                                     _errCode = 9017;
                                                     _errMsg = subItem.wLocation + "地區" + item.wCurrCode + "結存不足 (金額:" + subItem.wAmount + "結存:" + _balSubLst.FirstOrDefault().wAmount + ")";
@@ -5954,7 +5954,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
                         List<FinApp_GetAgentStoreCashChipByLocationResult> _lst = new List<FinApp_GetAgentStoreCashChipByLocationResult>();
-                        _lst = _dc.FinApp_GetAgentStoreCashChipByLocation(pRt.pAgentCodeIn, pRt.pLocation, pRt.pCurrCode).ToList();
+                        _lst = _dc.FinApp_GetAgentStoreCashChipByLocation(pRt.pAgentCodeIn, pRt.pLocation, pRt.pCurrCode, pRt.pBaseAppType).ToList();
 
                         if (_lst != null && _lst.Any()) {
                             _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentStoreCashChipByLocationModel>()));
@@ -8175,8 +8175,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                         ChipIAmt = s.ChipIAmt,
                                         ChipBAmt = s.ChipBAmt,
                                         MthInterestAmt = s.MthInterestAmt,
-                                        CapitalAmt = s.CapitalAmt,
-                                        CommissionAmt = s.CommissionAmt
+                                        CapitalAmt = s.CapitalAmt
                                     })
                                 );
 

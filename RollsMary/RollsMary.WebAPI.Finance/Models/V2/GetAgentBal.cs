@@ -1,5 +1,4 @@
 ﻿using Newtonsoft.Json;
-using System;
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.Finance.Models.V2 {
@@ -45,9 +44,6 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
 
         [JsonProperty(PropertyName = "capitalAmt")]
         public decimal CapitalAmt { get; set; }
-
-        [JsonProperty(PropertyName = "commAmt")]
-        public decimal CommissionAmt { get; set; }
 
     }
 }

@@ -1552,7 +1552,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                     _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
                                                 }
 
-                                                List<FinApp_GetAgentStoreCashChipByLocationResult> _balSubLst = _dc.FinApp_GetAgentStoreCashChipByLocation(pRt.pAgentCodeIn, subItem.wLocation, subItem.wCurrCode).ToList();
+                                                List<FinApp_GetAgentStoreCashChipByLocationResult> _balSubLst = _dc.FinApp_GetAgentStoreCashChipByLocation(pRt.pAgentCodeIn, subItem.wLocation, subItem.wCurrCode, "").ToList();
                                                 if (_balSubLst == null || _balSubLst.FirstOrDefault() == null || _balSubLst.FirstOrDefault().wAmount == null || _balSubLst.FirstOrDefault().wAmount < subItem.wAmount) {
                                                     _errCode = 9017;
                                                     _errMsg = subItem.wLocation + "地區" + item.wCurrCode + "結存不足 (金額:" + subItem.wAmount + "結存:" + _balSubLst.FirstOrDefault().wAmount + ")";
