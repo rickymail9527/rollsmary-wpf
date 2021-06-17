@@ -4649,7 +4649,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        _dc.Finance_ResetOneTimePassword(pRt.pLicenseKey, pRt.pSysSource, pRt.pRequestId, ref _errCode, ref _errMsg);
+                        _dc.Finance_ResetOneTimePassword(pRt.pLicenseKey, pRt.pSysSource, pRt.pRequestId, pRt.pAppType , ref _errCode, ref _errMsg);
                     }
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
@@ -8964,7 +8964,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _lst = _dc.GetUserInfoByActionCode(_symCrpt.Encrypt(pRt.pActionCode), ref _errCode, ref _errMsg).ToList();
                         if (_lst.Any() && _errCode == (int)FinanceErrorCode.NoError && _lst.FirstOrDefault().IsSCGunner.ToString() == "N") {
                             _updBy = _lst.FirstOrDefault().UserRID;
-                            _dc.Finance_TempOneTimePassword(pRt.pRequestId, _updBy, ref _errCode, ref _errMsg);
+                            _dc.Finance_TempOneTimePassword(pRt.pRequestId, _updBy, pRt.pAppType, ref _errCode, ref _errMsg);
                         }
                     }
                 } catch (Exception _ex) {

@@ -3308,7 +3308,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pLicenseKey) || string.IsNullOrEmpty(pRt.pSysSource)) {
+            if (string.IsNullOrEmpty(pRt.pLicenseKey) || string.IsNullOrEmpty(pRt.pSysSource) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else if (pRt.pRequestId <= 0) {
