@@ -2251,7 +2251,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 };
 
                                                 //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                                                _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                                                _dc.FinApp_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                                                 if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                                     _errCode = _appsLoginInfoDtl_ErrCode;
@@ -2771,7 +2771,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                                     if (_errCode == (int)FinanceErrorCode.NoError) {
                                                         long? _historyID = 0;
-                                                        _transferCentreResultLst = _dc.FinApp_SetTransferCentre(pRt.pLicenseKey, _pJSON_fm, _pJSON_to, _pJSON_preview, pRt.pRequestId, _dialCode, _tel, ref _historyID, ref _errCode, ref _errMsg).ToList();
+                                                        _transferCentreResultLst = _dc.FinApp_SetTransferCentre(pRt.pLicenseKey, _pJSON_fm, _pJSON_to, _pJSON_preview, pRt.pRequestId, _dialCode, _tel, "MACAU", ref _historyID, ref _errCode, ref _errMsg).ToList();
 
                                                         var _requestItem = _requestQueryData?.pSFAppsSetTransferCentreData?.FirstOrDefault();
 
@@ -3316,7 +3316,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        _dc.Finance_ResetOneTimePassword(pRt.pLicenseKey, pRt.pSysSource, pRt.pRequestId, ref _errCode, ref _errMsg);
+                        _dc.Finance_ResetOneTimePassword(pRt.pLicenseKey, pRt.pSysSource, pRt.pRequestId, "MACAU", ref _errCode, ref _errMsg);
                     }
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
@@ -9609,7 +9609,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _lst = _dc.GetUserInfoByActionCode(_symCrpt.Encrypt(pRt.pActionCode), ref _errCode, ref _errMsg).ToList();
                         if (_lst.Any() && _errCode == (int)FinanceErrorCode.NoError) {
                             _updBy = _lst.FirstOrDefault().UserRID;
-                            _dc.FinApp_UnlockAgentTel(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, pRt.pProcessID, _updBy, ref _errCode, ref _errMsg);
+                            _dc.FinApp_UnlockAgentTel(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, pRt.pProcessID, _updBy, "MACAU", ref _errCode, ref _errMsg);
                         }
                     }
                 } catch (Exception _ex) {
@@ -9652,7 +9652,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _lst = _dc.GetUserInfoByActionCode(_symCrpt.Encrypt(pRt.pActionCode), ref _errCode, ref _errMsg).ToList();
                         if (_lst.Any() && _errCode == (int)FinanceErrorCode.NoError) {
                             _updBy = _lst.FirstOrDefault().UserRID;
-                            _dc.Finance_TempOneTimePassword(pRt.pRequestId, _updBy, ref _errCode, ref _errMsg);
+                            _dc.Finance_TempOneTimePassword(pRt.pRequestId, _updBy,"MACAU", ref _errCode, ref _errMsg);
                         }
                     }
                 } catch (Exception _ex) {

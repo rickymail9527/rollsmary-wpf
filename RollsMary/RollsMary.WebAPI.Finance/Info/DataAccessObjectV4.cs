@@ -115,7 +115,7 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
 
 
-        private string RefreshTokenJWTToken(string pAppsID, string pDialCode, string pTel, string pIsInactiveLogout, string pHashKey, string pDeviceType, string pDeviceName, bool pIsPrivateMode, string _pAppType, ref int? pErrCode, ref string pErrMsg) {
+        private string RefreshTokenJWTToken(string pAppsID, string pDialCode, string pTel, string pIsInactiveLogout, string pHashKey, string pDeviceType, string pDeviceName, bool pIsPrivateMode, string pAppType, ref int? pErrCode, ref string pErrMsg) {
             string _pBaseJson = string.Empty;
             string _pJson = string.Empty;
             string _basePath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
@@ -158,7 +158,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
                     _pJson = JsonConvert.SerializeObject(_FinanceAppsToken);
 
-                    _dc.FinApp_SetProccesRefreshToken(_pBaseJson, _pJson, _pAppType, ref pErrCode, ref pErrMsg);
+                    _dc.FinApp_SetProccesRefreshToken(_pBaseJson, _pJson, pAppType, ref pErrCode, ref pErrMsg);
                     if (pErrCode != 0) {
                         _token = "";
                     }
@@ -903,7 +903,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             bool _isCapPass = false;
 
 
-            if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)) {
+            if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -972,7 +972,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             string _errMsg = string.Empty;
             bool _isPrivate = false;
 
-            if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pAppsPassword)) {
+            if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pAppsPassword) || (pRt.pAppType != "MACAU" && pRt.pAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -1099,7 +1099,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             bool _isSamePassword = false;
             bool _isQrCode = false;
             bool _isRequestId = false;
-            if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pActionType) || string.IsNullOrEmpty(pRt.pNewAppsPassword)) {
+            if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pActionType) || string.IsNullOrEmpty(pRt.pNewAppsPassword) || (pRt.pAppType != "MACAU" && pRt.pAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else if ((!new string[] { "SET", "RESET" }.Contains(pRt.pActionType)) || (pRt.pActionType == "RESET" && string.IsNullOrEmpty(pRt.pOldAppsPassword))) {
@@ -1461,7 +1461,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
             string[] _FinanceApps_SysFunction_Lst = { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "TEL_FORGOT_PASSWORD", "OTP_LOGIN", "SET_TRANSFER_CENTRE", "SET_PRIVATE_PASSWORD", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "RESET_AGENT_LOGIN_PW", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "IVR_PIN_VERIFY", "IVR_PIN_RESET", "FIRST_LOGIN_RESET_PW", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN" };
 
-            if (pRt == null || string.IsNullOrEmpty(pRt.pLicenseKey) || string.IsNullOrEmpty(pRt.pSysSource) || string.IsNullOrEmpty(pRt.pSysFunction) ||
+            if (pRt == null || string.IsNullOrEmpty(pRt.pLicenseKey) || string.IsNullOrEmpty(pRt.pSysSource) || string.IsNullOrEmpty(pRt.pSysFunction) || (pRt.pAppType != "MACAU" && pRt.pAppType != "INTERNATIONAL") ||
                 (pRt.pSysSource == "SFAPPS" && (new string[] { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "TEL_FORGOT_PASSWORD", "SET_TRANSFER_CENTRE", "SET_AGENT_PRIVATE_PERM", "SET_PRIVATE_PASSWORD", "RESET_AGENT_LOGIN_PW", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "FIRST_LOGIN_RESET_PW" }.Contains(pRt.pSysFunction) && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)))) ||
                 (pRt.pSysSource == "SFAPPS" && (new string[] { "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "OTP_LOGIN", "RESET_AGENT_LOGIN_PW" }.Contains(pRt.pSysFunction) && (string.IsNullOrEmpty(pRt.pAppsId))))
             ) {
@@ -1882,7 +1882,8 @@ namespace RollsMary.WebAPI.Finance.Info {
             if (pRt.pSysSource == "PBX_API"
                 && pRt.pSysFunction == "APPS_FORGOT_PASSWORD"
                 && !string.IsNullOrEmpty(pRt.pTel)
-                && !string.IsNullOrEmpty(pRt.pDialCode)) {
+                && !string.IsNullOrEmpty(pRt.pDialCode) 
+                && (pRt.pAppType == "MACAU" || pRt.pAppType == "INTERNATIONAL")) {
                 using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                     _dc.CommandTimeout = 10;
 
@@ -1897,6 +1898,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 || string.IsNullOrEmpty(pRt.pSysSource)
                 || string.IsNullOrEmpty(pRt.pSysFunction)
                 || string.IsNullOrEmpty(pRt.pOneTimePassword)
+                || (pRt.pAppType != "MACAU" && pRt.pAppType != "INTERNATIONAL")
                 ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "TEL_ONETIME_LOGIN" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "APPS_TEL_FIRST_LOGIN" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pAppsPassword))) ||
@@ -1931,7 +1933,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 _isValid = false;
             }
 
-            if (pRt.pRequestId > 0) {//因為有case,參數錯誤的情況下還要做相關的處理，例如有關IVR部分，如果有wGuid的話，參數錯誤要Close
+            if (pRt.pRequestId > 0 && (pRt.pAppType == "MACAU" || pRt.pAppType == "INTERNATIONAL")) {//因為有case,參數錯誤的情況下還要做相關的處理，例如有關IVR部分，如果有wGuid的話，參數錯誤要Close
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
@@ -2251,7 +2253,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 };
 
                                                 //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                                                _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, pRt.pAppType, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                                                _dc.FinApp_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, pRt.pAppType, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                                                 if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                                     _errCode = _appsLoginInfoDtl_ErrCode;
@@ -2771,7 +2773,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                                     if (_errCode == (int)FinanceErrorCode.NoError) {
                                                         long? _historyID = 0;
-                                                        _transferCentreResultLst = _dc.FinApp_SetTransferCentre(pRt.pLicenseKey, _pJSON_fm, _pJSON_to, _pJSON_preview, pRt.pRequestId, _dialCode, _tel, ref _historyID, ref _errCode, ref _errMsg).ToList();
+                                                        _transferCentreResultLst = _dc.FinApp_SetTransferCentre(pRt.pLicenseKey, _pJSON_fm, _pJSON_to, _pJSON_preview, pRt.pRequestId, _dialCode, _tel, pRt.pAppType , ref _historyID, ref _errCode, ref _errMsg).ToList();
 
                                                         var _requestItem = _requestQueryData?.pSFAppsSetTransferCentreData?.FirstOrDefault();
 
@@ -3316,7 +3318,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        _dc.Finance_ResetOneTimePassword(pRt.pLicenseKey, pRt.pSysSource, pRt.pRequestId, ref _errCode, ref _errMsg);
+                        _dc.Finance_ResetOneTimePassword(pRt.pLicenseKey, pRt.pSysSource, pRt.pRequestId, pRt.pBaseAppType , ref _errCode, ref _errMsg);
                     }
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
@@ -3880,7 +3882,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             string _errMsg = string.Empty;
             bool _isPrivate = false;
 
-            if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pAppsPassword)) {
+            if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pAppsPassword) || (pRt.pAppType != "MACAU" && pRt.pAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -4317,7 +4319,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _appsLoginInfoDtl_ErrCode = 0;
             string _appsLoginInfoDtl_ErrMsg = "";
 
-            if (string.IsNullOrEmpty(pRt.pQRCodeStr) || string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDeviceType) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)) {
+            if (string.IsNullOrEmpty(pRt.pQRCodeStr) || string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDeviceType) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || (pRt.pAppType != "MACAU" && pRt.pAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -4420,7 +4422,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)) {
+            if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || (pRt.pAppType != "MACAU" && pRt.pAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -4975,7 +4977,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)) {
+            if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || (pRt.pAppType != "MACAU" && pRt.pAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -7275,7 +7277,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL") ) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -7413,7 +7415,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -7455,7 +7457,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -7508,7 +7510,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode)) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else if (pRt.pPointsType != 1 && pRt.pPointsType != 0) {
@@ -7566,7 +7568,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || pRt.pPointsType > 1 || string.IsNullOrEmpty(pRt.pExpiryType)) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || pRt.pPointsType > 1 || string.IsNullOrEmpty(pRt.pExpiryType) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -7605,7 +7607,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || pRt.pPointsType > 1) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || pRt.pPointsType > 1 || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -7648,7 +7650,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pBaseAppType)) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pBaseAppType) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -7688,7 +7690,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pBaseAppType)) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pBaseAppType) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -7937,7 +7939,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -8008,7 +8010,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pShowType) || string.IsNullOrEmpty(pRt.pIncludeDown)) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pShowType) || string.IsNullOrEmpty(pRt.pIncludeDown) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -8057,7 +8059,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || string.IsNullOrEmpty(pRt.pIncludeDown)) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || string.IsNullOrEmpty(pRt.pIncludeDown) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -8107,7 +8109,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pShowType)) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pShowType) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -8149,7 +8151,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -8208,7 +8210,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -9692,7 +9694,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _lst = _dc.GetUserInfoByActionCode(_symCrpt.Encrypt(pRt.pActionCode), ref _errCode, ref _errMsg).ToList();
                         if (_lst.Any() && _errCode == (int)FinanceErrorCode.NoError) {
                             _updBy = _lst.FirstOrDefault().UserRID;
-                            _dc.FinApp_UnlockAgentTel(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, pRt.pProcessID, _updBy, ref _errCode, ref _errMsg);
+                            _dc.FinApp_UnlockAgentTel(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, pRt.pProcessID, _updBy, pRt.pAppType, ref _errCode, ref _errMsg);
                         }
                     }
                 } catch (Exception _ex) {
@@ -9735,7 +9737,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _lst = _dc.GetUserInfoByActionCode(_symCrpt.Encrypt(pRt.pActionCode), ref _errCode, ref _errMsg).ToList();
                         if (_lst.Any() && _errCode == (int)FinanceErrorCode.NoError) {
                             _updBy = _lst.FirstOrDefault().UserRID;
-                            _dc.Finance_TempOneTimePassword(pRt.pRequestId, _updBy, ref _errCode, ref _errMsg);
+                            _dc.Finance_TempOneTimePassword(pRt.pRequestId, _updBy, pRt.pAppType, ref _errCode, ref _errMsg);
                         }
                     }
                 } catch (Exception _ex) {
