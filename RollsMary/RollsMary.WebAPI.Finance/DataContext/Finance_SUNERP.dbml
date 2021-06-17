@@ -2150,15 +2150,6 @@
       <Column Name="WrittenLang" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.FinApp_GetAgentStoreCashChip" Method="FinApp_GetAgentStoreCashChip">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <ElementType Name="FinApp_GetAgentStoreCashChipResult">
-      <Column Name="StoreCashChipHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="StoreCashChip" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.FinApp_GetAgentStoreCashChipByLocation" Method="FinApp_GetAgentStoreCashChipByLocation">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
@@ -3308,5 +3299,14 @@
     <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiGet.FinApp_GetAgentStoreCashChip" Method="FinApp_GetAgentStoreCashChip">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="FinApp_GetAgentStoreCashChipResult">
+      <Column Name="StoreCashChipHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
   </Function>
 </Database>

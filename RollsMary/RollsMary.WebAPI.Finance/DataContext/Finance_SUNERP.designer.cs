@@ -968,13 +968,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			return ((ISingleResult<FinApp_GetLoginTelAgentListResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetAgentStoreCashChip")]
-		public ISingleResult<FinApp_GetAgentStoreCashChipResult> FinApp_GetAgentStoreCashChip([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pLocation, pCurrCode);
-			return ((ISingleResult<FinApp_GetAgentStoreCashChipResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetAgentStoreCashChipByLocation")]
 		public ISingleResult<FinApp_GetAgentStoreCashChipByLocationResult> FinApp_GetAgentStoreCashChipByLocation([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode)
 		{
@@ -1554,6 +1547,13 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
 			pErrMsg = ((string)(result.GetParameterValue(5)));
 			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetAgentStoreCashChip")]
+		public ISingleResult<FinApp_GetAgentStoreCashChipResult> FinApp_GetAgentStoreCashChip([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pAppType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pLocation, pCurrCode, pAppType);
+			return ((ISingleResult<FinApp_GetAgentStoreCashChipResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -24961,50 +24961,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		}
 	}
 	
-	public partial class FinApp_GetAgentStoreCashChipResult
-	{
-		
-		private decimal _StoreCashChipHKD;
-		
-		private decimal _StoreCashChip;
-		
-		public FinApp_GetAgentStoreCashChipResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StoreCashChipHKD", DbType="Decimal(18,4) NOT NULL")]
-		public decimal StoreCashChipHKD
-		{
-			get
-			{
-				return this._StoreCashChipHKD;
-			}
-			set
-			{
-				if ((this._StoreCashChipHKD != value))
-				{
-					this._StoreCashChipHKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StoreCashChip", DbType="Decimal(18,4) NOT NULL")]
-		public decimal StoreCashChip
-		{
-			get
-			{
-				return this._StoreCashChip;
-			}
-			set
-			{
-				if ((this._StoreCashChip != value))
-				{
-					this._StoreCashChip = value;
-				}
-			}
-		}
-	}
-	
 	public partial class FinApp_GetAgentStoreCashChipByLocationResult
 	{
 		
@@ -35352,6 +35308,32 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._wHistoryID != value))
 				{
 					this._wHistoryID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class FinApp_GetAgentStoreCashChipResult
+	{
+		
+		private decimal _StoreCashChipHKD;
+		
+		public FinApp_GetAgentStoreCashChipResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StoreCashChipHKD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal StoreCashChipHKD
+		{
+			get
+			{
+				return this._StoreCashChipHKD;
+			}
+			set
+			{
+				if ((this._StoreCashChipHKD != value))
+				{
+					this._StoreCashChipHKD = value;
 				}
 			}
 		}

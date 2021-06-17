@@ -11838,7 +11838,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                     _dc.CommandTimeout = 45;
 
-                    List<FinApp_GetLastFinAppTermsResult> _lst = _dc.FinApp_GetLastFinAppTerms("APP_LOGIN_MAC").ToList();
+                    List<FinApp_GetLastFinAppTermsResult> _lst = _dc.FinApp_GetLastFinAppTerms("APP_LOGIN_MACAU").ToList();
 
                     if (_lst.Any()) {
                         _lst.ForEach(s => {
@@ -11917,7 +11917,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 DtlRowID = s.DtlRowID,
                                 TermsVer = s.TermsVer,
                                 RecStatus = s.RecStatus,
-                                TermType = s.TermType ?? "APP_LOGIN_MAC",
+                                TermType = s.TermType ?? "APP_LOGIN_MACAU",
                                 IsConfirm = s.IsConfirm,
                                 TermsValue = s.TermsValue,
                                 LangCode = s.LangCode,
@@ -11986,7 +11986,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 DialCode = s.DialCode,
                                 Tel = s.Tel,
                                 AppID = s.AppID,
-                                TermType = "APP_LOGIN_MAC"
+                                TermType = "APP_LOGIN_MACAU"
                             });
                         });
 

@@ -5913,8 +5913,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        List<Finance_GetAgentStoreCashChipResult> _lst = new List<Finance_GetAgentStoreCashChipResult>();
-                        _lst = _dc.Finance_GetAgentStoreCashChip(pRt.pAgentCodeIn, pRt.pLocation, pRt.pCurrCode).ToList();
+                        List<FinApp_GetAgentStoreCashChipResult> _lst = new List<FinApp_GetAgentStoreCashChipResult>();
+                        _lst = _dc.FinApp_GetAgentStoreCashChip(pRt.pAgentCodeIn, pRt.pLocation, pRt.pCurrCode, pRt.pBaseAppType).ToList();
 
                         if (_lst != null && _lst.Any()) {
                             _rp = _lst.FirstOrDefault()?.CastWithPropertyNames<GetAgentStoreCashChipRp>();
@@ -5953,8 +5953,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        List<Finance_GetAgentStoreCashChipByLocationResult> _lst = new List<Finance_GetAgentStoreCashChipByLocationResult>();
-                        _lst = _dc.Finance_GetAgentStoreCashChipByLocation(pRt.pAgentCodeIn, pRt.pLocation, pRt.pCurrCode).ToList();
+                        List<FinApp_GetAgentStoreCashChipByLocationResult> _lst = new List<FinApp_GetAgentStoreCashChipByLocationResult>();
+                        _lst = _dc.FinApp_GetAgentStoreCashChipByLocation(pRt.pAgentCodeIn, pRt.pLocation, pRt.pCurrCode).ToList();
 
                         if (_lst != null && _lst.Any()) {
                             _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentStoreCashChipByLocationModel>()));
