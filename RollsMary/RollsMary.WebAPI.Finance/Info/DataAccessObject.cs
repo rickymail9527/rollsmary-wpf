@@ -988,7 +988,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId,"MACAU").FirstOrDefault();
+                        Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId, "MACAU").FirstOrDefault();
                         //Check request 
                         if (_request != null && _request.RecStatus == "C" && _request.ProcessType != null && (new string[] { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "BO_TEMP_AGENT_PW", "BO_RESET_AGENT_PW" }.Contains(_request.ProcessType))) {
                             string _oldAppsPassword = string.Empty;
@@ -1110,7 +1110,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId,"MACAU").FirstOrDefault();
+                        Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId, "MACAU").FirstOrDefault();
                         //Check request 
                         if (_request != null && _request.RecStatus == "C" && _request.ProcessType == "APPS_FORGOT_PASSWORD") {
 
@@ -2230,7 +2230,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                 _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
                                 _pJson = JsonConvert.SerializeObject(_setVerifyAllPassJsonModel);
-                                _dc.Finance_SetVerifyAllPass(_pBaseJson, _pJson, 99,  "MACAU", ref _errCode, ref _errMsg);
+                                _dc.Finance_SetVerifyAllPass(_pBaseJson, _pJson, 99, "MACAU", ref _errCode, ref _errMsg);
                             }
 
                             if (_errCode == (int)FinanceErrorCode.NoError) {
@@ -2465,7 +2465,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 };
 
                                                 //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                                                _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel),  0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                                                _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                                                 if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                                     _errCode = _appsLoginInfoDtl_ErrCode;
@@ -3674,7 +3674,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 };
 
                                                 //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                                                _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel),  0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                                                _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                                                 if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                                     _errCode = _appsLoginInfoDtl_ErrCode;
@@ -4649,7 +4649,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        _dc.Finance_ResetOneTimePassword(pRt.pLicenseKey, pRt.pSysSource, pRt.pRequestId, pRt.pAppType , ref _errCode, ref _errMsg);
+                        _dc.Finance_ResetOneTimePassword(pRt.pLicenseKey, pRt.pSysSource, pRt.pRequestId, "MACAU", ref _errCode, ref _errMsg);
                     }
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
@@ -5532,7 +5532,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             return _rp;
         }
         #endregion
-         
+
         #region  6.1 報表-借貸現況表
         /// <summary>
         /// 6.1 Get Marker Report  報表-借貸現況表
@@ -6135,7 +6135,7 @@ namespace RollsMary.WebAPI.Finance.Info {
         //    return _rp;
         //}
         #endregion
-        
+
 
         #region 8.1 轉賬-戶口存卡結餘
         /// <summary>
@@ -8964,7 +8964,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _lst = _dc.GetUserInfoByActionCode(_symCrpt.Encrypt(pRt.pActionCode), ref _errCode, ref _errMsg).ToList();
                         if (_lst.Any() && _errCode == (int)FinanceErrorCode.NoError && _lst.FirstOrDefault().IsSCGunner.ToString() == "N") {
                             _updBy = _lst.FirstOrDefault().UserRID;
-                            _dc.Finance_TempOneTimePassword(pRt.pRequestId, _updBy, pRt.pAppType, ref _errCode, ref _errMsg);
+                            _dc.Finance_TempOneTimePassword(pRt.pRequestId, _updBy, "MACAU", ref _errCode, ref _errMsg);
                         }
                     }
                 } catch (Exception _ex) {
@@ -9852,7 +9852,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                 _dc.CommandTimeout = 45;
 
-                Finance_GetRequestIDResult _requestID = _dc.Finance_GetRequestID(pRt.pTel, pRt.pDialCode, pRt.pSysSource, pRt.pSysFunction,"MACAU").First();
+                Finance_GetRequestIDResult _requestID = _dc.Finance_GetRequestID(pRt.pTel, pRt.pDialCode, pRt.pSysSource, pRt.pSysFunction, "MACAU").First();
                 if (_requestID != null) {
                     Finance_GetRequestResult _request = _dc.Finance_GetRequest(_requestID.RequestId, "MACAU").First();
                     Data.RequestModels.IVR.SetAPIPinVerifyRt _requestQueryData = null;

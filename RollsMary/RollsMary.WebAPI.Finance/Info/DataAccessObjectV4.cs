@@ -1882,7 +1882,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             if (pRt.pSysSource == "PBX_API"
                 && pRt.pSysFunction == "APPS_FORGOT_PASSWORD"
                 && !string.IsNullOrEmpty(pRt.pTel)
-                && !string.IsNullOrEmpty(pRt.pDialCode) 
+                && !string.IsNullOrEmpty(pRt.pDialCode)
                 && (pRt.pAppType == "MACAU" || pRt.pAppType == "INTERNATIONAL")) {
                 using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                     _dc.CommandTimeout = 10;
@@ -2773,7 +2773,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                                     if (_errCode == (int)FinanceErrorCode.NoError) {
                                                         long? _historyID = 0;
-                                                        _transferCentreResultLst = _dc.FinApp_SetTransferCentre(pRt.pLicenseKey, _pJSON_fm, _pJSON_to, _pJSON_preview, pRt.pRequestId, _dialCode, _tel, pRt.pAppType , ref _historyID, ref _errCode, ref _errMsg).ToList();
+                                                        _transferCentreResultLst = _dc.FinApp_SetTransferCentre(pRt.pLicenseKey, _pJSON_fm, _pJSON_to, _pJSON_preview, pRt.pRequestId, _dialCode, _tel, pRt.pAppType, ref _historyID, ref _errCode, ref _errMsg).ToList();
 
                                                         var _requestItem = _requestQueryData?.pSFAppsSetTransferCentreData?.FirstOrDefault();
 
@@ -3318,7 +3318,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        _dc.Finance_ResetOneTimePassword(pRt.pLicenseKey, pRt.pSysSource, pRt.pRequestId, pRt.pBaseAppType , ref _errCode, ref _errMsg);
+                        _dc.Finance_ResetOneTimePassword(pRt.pLicenseKey, pRt.pSysSource, pRt.pRequestId, pRt.pBaseAppType, ref _errCode, ref _errMsg);
                     }
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
@@ -7277,7 +7277,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL") ) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {

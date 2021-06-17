@@ -115,7 +115,7 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
 
 
-        private string RefreshTokenJWTToken(string pAppsID, string pDialCode, string pTel, string pIsInactiveLogout, string pHashKey, string pDeviceType, string pDeviceName, bool pIsPrivateMode,  ref int? pErrCode, ref string pErrMsg) {
+        private string RefreshTokenJWTToken(string pAppsID, string pDialCode, string pTel, string pIsInactiveLogout, string pHashKey, string pDeviceType, string pDeviceName, bool pIsPrivateMode, ref int? pErrCode, ref string pErrMsg) {
             string _pBaseJson = string.Empty;
             string _pJson = string.Empty;
             string _basePath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
@@ -559,7 +559,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                         pRtnCode = (int)FinanceErrorCode.ERR_IVR_VERIFY_FAILED;
                                         pRtnMessage = FinanceErrorCode.ERR_IVR_VERIFY_FAILED.ToString();
 
-                                        SetApiAuthDone(pRequestID, "", 'N', pOriData,  ref _code, ref _msg);
+                                        SetApiAuthDone(pRequestID, "", 'N', pOriData, ref _code, ref _msg);
                                         return;
                                     } else {
                                         _model.status = "0007";
@@ -573,7 +573,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 pRtnCode = (int)FinanceErrorCode.ERR_AGENT_NOT_FOUND;
                                 pRtnMessage = FinanceErrorCode.ERR_AGENT_NOT_FOUND.ToString();
 
-                                SetApiAuthDone(pRequestID, "", 'N', pOriData,  ref _code, ref _msg);
+                                SetApiAuthDone(pRequestID, "", 'N', pOriData, ref _code, ref _msg);
                                 return;
                             }
                         } else if (pActionName == "IVR_RESET") { //0001
@@ -585,7 +585,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 pRtnCode = (int)FinanceErrorCode.ERR_IVR_NEW_PWD_CANNOT_BE_EMPTY;
                                 pRtnMessage = FinanceErrorCode.ERR_IVR_NEW_PWD_CANNOT_BE_EMPTY.ToString();
 
-                                SetApiAuthDone(pRequestID, "", 'N', pOriData,  ref _code, ref _msg);
+                                SetApiAuthDone(pRequestID, "", 'N', pOriData, ref _code, ref _msg);
 
                                 return;
                             }
@@ -599,7 +599,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 pRtnCode = (int)FinanceErrorCode.ERR_IVR_NEW_PWD_SHOULD_BE_6_TO_10_NUMBER;
                                 pRtnMessage = FinanceErrorCode.ERR_IVR_NEW_PWD_SHOULD_BE_6_TO_10_NUMBER.ToString();
 
-                                SetApiAuthDone(pRequestID, "", 'N', pOriData,  ref _code, ref _msg);
+                                SetApiAuthDone(pRequestID, "", 'N', pOriData, ref _code, ref _msg);
 
                                 return;
                             }
@@ -648,7 +648,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 pRtnCode = (int)FinanceErrorCode.ERR_AGENT_NOT_FOUND;
                                 pRtnMessage = FinanceErrorCode.ERR_AGENT_NOT_FOUND.ToString();
 
-                                SetApiAuthDone(pRequestID, "", 'N', pOriData,  ref _code, ref _msg);
+                                SetApiAuthDone(pRequestID, "", 'N', pOriData, ref _code, ref _msg);
                                 return;
                             }
                         } else if (pActionName == "IVR_CHANGE") { //0009
@@ -659,7 +659,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 pRtnCode = (int)FinanceErrorCode.ERR_IVR_NEW_PWD_CANNOT_BE_EMPTY;
                                 pRtnMessage = FinanceErrorCode.ERR_IVR_NEW_PWD_CANNOT_BE_EMPTY.ToString();
 
-                                SetApiAuthDone(pRequestID, "", 'N', pOriData,  ref _code, ref _msg);
+                                SetApiAuthDone(pRequestID, "", 'N', pOriData, ref _code, ref _msg);
 
                                 return;
                             } else if (pIVRVerify == _symCrpt.Encrypt(pIVRNew)) {
@@ -667,7 +667,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 SetPushData(_model, _tr, _dcMary);
                                 pRtnCode = (int)FinanceErrorCode.ERR_OLD_PW_AND_NEW_PW_CAN_NOT_BE_THE_SAME;
                                 pRtnMessage = FinanceErrorCode.ERR_OLD_PW_AND_NEW_PW_CAN_NOT_BE_THE_SAME.ToString();
-                                SetApiAuthDone(pRequestID, "", 'N', pOriData,  ref _code, ref _msg);
+                                SetApiAuthDone(pRequestID, "", 'N', pOriData, ref _code, ref _msg);
 
                                 return;
                             }
@@ -719,7 +719,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     pRtnCode = (int)FinanceErrorCode.ERR_IVR_NEW_PWD_SAVE_FAILED;
                                     pRtnMessage = FinanceErrorCode.ERR_IVR_NEW_PWD_SAVE_FAILED.ToString() + " (" + _msg.ToString() + ")";
 
-                                    SetApiAuthDone(pRequestID, "", 'N', pOriData,  ref _code, ref _msg);
+                                    SetApiAuthDone(pRequestID, "", 'N', pOriData, ref _code, ref _msg);
 
                                     return;
                                 }
@@ -731,7 +731,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 pRtnCode = (int)FinanceErrorCode.ERR_AGENT_NOT_FOUND;
                                 pRtnMessage = FinanceErrorCode.ERR_AGENT_NOT_FOUND.ToString();
 
-                                SetApiAuthDone(pRequestID, "", 'N', pOriData,  ref _code, ref _msg);
+                                SetApiAuthDone(pRequestID, "", 'N', pOriData, ref _code, ref _msg);
                                 return;
                             }
                         }
@@ -739,7 +739,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         //Set ePushData
                         SetPushData(_model, _tr, _dcMary);
 
-                        SetApiAuthDone(pRequestID, "", 'Y', pOriData,  ref _code, ref _msg);
+                        SetApiAuthDone(pRequestID, "", 'Y', pOriData, ref _code, ref _msg);
 
                     }
                 }
@@ -2022,7 +2022,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 string _logErrMsg = string.Empty;
 
                                 string _isIVRPass = (_errCode == (int)FinanceErrorCode.NoError) ? "S" : "F";
-                                SetProcessFinanceAppsAccountInfo(pRt.pDialCode, pRt.pTel, pRt.pAgentCodeIn, "PW_AUTH", _isIVRPass,  ref _logErrCode, ref _logErrMsg, ref _returnID);
+                                SetProcessFinanceAppsAccountInfo(pRt.pDialCode, pRt.pTel, pRt.pAgentCodeIn, "PW_AUTH", _isIVRPass, ref _logErrCode, ref _logErrMsg, ref _returnID);
                                 if (_logErrCode != (int)FinanceErrorCode.NoError) {
                                     _errCode = _logErrCode;
                                     _errMsg = _logErrMsg;
@@ -2120,7 +2120,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 }
 
                                                 //一次性密碼認證之後就不可以再用了
-                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt),  ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                                 #endregion
                                                 break;
                                             case "APPS_TEL_FIRST_LOGIN":
@@ -2180,7 +2180,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 }
 
                                                 //一次性密碼認證之後就不可以再用了
-                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt),  ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                                 #endregion
                                                 break;
                                             case "OTP_LOGIN":
@@ -2259,7 +2259,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 }
 
                                                 //一次性密碼認證之後就不可以再用了
-                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt),  ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                                 #endregion
                                                 break;
                                             case "SET_PIT_REQUEST":
@@ -2433,7 +2433,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                                     /* End - Set SetPitRequestApiAction */
                                                 }
-                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt),  ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                                 #endregion
                                                 break;
                                             case "SET_PIT_REQUEST_NON_CHECKIN":
@@ -2612,7 +2612,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                         }
                                                     }
                                                 }
-                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt),  ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                                 #endregion
                                                 break;
                                             case "SET_TRANSFER_CENTRE":
@@ -2912,7 +2912,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 }
 
                                                 //一次性密碼認證之後就不可以再用了
-                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt),  ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                                 #endregion
                                                 break;
                                             case "SET_AGENT_PRIVATE_PERM":
@@ -2942,7 +2942,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                         _errMsg = _setAgentPrivatePermRtn.message;
                                                     }
                                                 }
-                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt),  ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                                 #endregion
                                                 break;
                                             case "SET_PRIVATE_PASSWORD":
@@ -2987,7 +2987,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                                     _errMsg = _rtn.message;
                                                                 }
 
-                                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt),  ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                                             }
                                                         } else {
                                                             _errCode = (int)FinanceErrorCode.ERR_SAME_AS_APPS_PASSWORD;
@@ -3003,7 +3003,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 }
 
                                                 //一次性密碼認證之後就不可以再用了
-                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt),  ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
 
                                                 #endregion
                                                 break;
@@ -3032,7 +3032,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
 
                                                 //一次性密碼認證之後就不可以再用了
-                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt),  ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                                 #endregion
                                                 break;
                                             case "RESET_AGENT_LOGIN_PW":
@@ -3100,7 +3100,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                                 }
                                                 //一次性密碼認證之後就不可以再用了
-                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt),  ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                                 #endregion
                                                 break;
                                             case "BO_RESET_AGENT_PW":
@@ -3126,7 +3126,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
 
                                                 //一次性密碼認證之後就不可以再用了
-                                                SetApiAuthDone(pRt.pRequestId, "", 'Y', JsonConvert.SerializeObject(pRt),  ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                SetApiAuthDone(pRt.pRequestId, "", 'Y', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                                 #endregion
                                                 break;
                                             case "BO_TEMP_AGENT_PW":
@@ -3151,17 +3151,17 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 }
 
                                                 //一次性密碼認證之後就不可以再用了
-                                                SetApiAuthDone(pRt.pRequestId, "", 'Y', JsonConvert.SerializeObject(pRt),  ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                SetApiAuthDone(pRt.pRequestId, "", 'Y', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                                 #endregion
                                                 break;
                                             case "IVR_PIN_VERIFY":
                                                 #region IVR_PIN_VERIFY
-                                                FinanceAppsSetIVRStatus(pRt.pSysFunction, _guid, _request.wIVRPwd, _IVRPasswordNew, _partialDigitStr, JsonConvert.SerializeObject(pRt), pRt.pRequestId, pRt.pLicenseKey,  ref _errCode, ref _errMsg);
+                                                FinanceAppsSetIVRStatus(pRt.pSysFunction, _guid, _request.wIVRPwd, _IVRPasswordNew, _partialDigitStr, JsonConvert.SerializeObject(pRt), pRt.pRequestId, pRt.pLicenseKey, ref _errCode, ref _errMsg);
                                                 #endregion
                                                 break;
                                             case "IVR_PIN_RESET":
                                                 #region IVR_PIN_VERIFY
-                                                FinanceAppsSetIVRStatus(pRt.pSysFunction, _guid, _request.wIVRPwd, _IVRPasswordNew, _partialDigitStr, JsonConvert.SerializeObject(pRt), pRt.pRequestId, pRt.pLicenseKey,  ref _errCode, ref _errMsg);
+                                                FinanceAppsSetIVRStatus(pRt.pSysFunction, _guid, _request.wIVRPwd, _IVRPasswordNew, _partialDigitStr, JsonConvert.SerializeObject(pRt), pRt.pRequestId, pRt.pLicenseKey, ref _errCode, ref _errMsg);
                                                 #endregion
                                                 break;
                                             case "FIRST_LOGIN_RESET_PW":
@@ -3249,7 +3249,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
 
                                                 //一次性密碼認證之後就不可以再用了
-                                                SetApiAuthDone(pRt.pRequestId, "", 'Y', JsonConvert.SerializeObject(pRt),  ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                SetApiAuthDone(pRt.pRequestId, "", 'Y', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                                 #endregion
                                                 break;
                                         }
@@ -3262,7 +3262,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
                     _errMsg = _ex.Message;
-                    SetApiAuthDone(pRt.pRequestId, "", 'N', "pErrCode:" + _errCode.ToString() + ",pErrMsg:" + _errMsg + ",pRequest:" + JsonConvert.SerializeObject(pRt),  ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                    SetApiAuthDone(pRt.pRequestId, "", 'N', "pErrCode:" + _errCode.ToString() + ",pErrMsg:" + _errMsg + ",pRequest:" + JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                 }
             }
             //Encrypt Password before logging
@@ -3623,7 +3623,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                                 /* End - Set SetPitRequestApiAction */
                                             }
-                                            SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt),  ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                            SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                             #endregion
                                             break;
                                         case "SET_PIT_REQUEST_NON_CHECKIN":
@@ -3801,7 +3801,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                         }
                                                     }
                                                 }
-                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt),  ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                             }
 
                                             #endregion
@@ -3974,7 +3974,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                         }
 
                                         _rp.isPrivate = _isPrivate;
-                                        _rp.token = RefreshTokenJWTToken(pRt.pAppsId, pRt.pDialCode, pRt.pTel, _isInactiveLogout, pRt.pHashKey, pRt.pDeviceType, pRt.pDeviceName, _isPrivate,  ref _errCode, ref _errMsg);
+                                        _rp.token = RefreshTokenJWTToken(pRt.pAppsId, pRt.pDialCode, pRt.pTel, _isInactiveLogout, pRt.pHashKey, pRt.pDeviceType, pRt.pDeviceName, _isPrivate, ref _errCode, ref _errMsg);
 
                                         //Call API Get Permission and Update Rocketchat
                                         string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
@@ -4427,7 +4427,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        _dc.FinApp_LogoutAndExpireCurrentJWTToken(pRt.pDialCode, pRt.pTel, pRt.pAppsId,"MACAU", ref _errCode, ref _errMsg);
+                        _dc.FinApp_LogoutAndExpireCurrentJWTToken(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "MACAU", ref _errCode, ref _errMsg);
 
                         #region Remove Redis Key
                         ConnectionMultiplexer _redis = null;
@@ -9652,7 +9652,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _lst = _dc.GetUserInfoByActionCode(_symCrpt.Encrypt(pRt.pActionCode), ref _errCode, ref _errMsg).ToList();
                         if (_lst.Any() && _errCode == (int)FinanceErrorCode.NoError) {
                             _updBy = _lst.FirstOrDefault().UserRID;
-                            _dc.Finance_TempOneTimePassword(pRt.pRequestId, _updBy,"MACAU", ref _errCode, ref _errMsg);
+                            _dc.Finance_TempOneTimePassword(pRt.pRequestId, _updBy, "MACAU", ref _errCode, ref _errMsg);
                         }
                     }
                 } catch (Exception _ex) {
