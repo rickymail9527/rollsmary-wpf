@@ -26,7 +26,7 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         public string CurrCode { get; set; }
 
         [JsonProperty(PropertyName = "agentCodein")]
-        public string AgentCodein { get; set; }
+        public string AgentCodeIn { get; set; }
 
         [JsonProperty(PropertyName = "agentCodeDisplay")]
         public string AgentCode_Display { get; set; }
