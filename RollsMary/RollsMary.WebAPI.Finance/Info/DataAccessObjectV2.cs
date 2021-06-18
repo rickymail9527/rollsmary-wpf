@@ -8090,8 +8090,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                         ChipIAmt = s.ChipIAmt,
                                         ChipBAmt = s.ChipBAmt,
                                         MthInterestAmt = s.MthInterestAmt,
-                                        CapitalAmt = s.CapitalAmt,
-                                        CommissionAmt = s.CommissionAmt
+                                        CapitalAmt = s.CapitalAmt
                                     })
                                 );
 

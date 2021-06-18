@@ -434,14 +434,8 @@ namespace RollsMary.WebAPI.Finance.Info {
             try {
                 using (FinanceDataContext _dcMary = new FinanceDataContext(__csMary)) {
                     _dcMary.CommandTimeout = 180;
-                    for (int i = 0; i < 10; i++) {
-                        _dcMary.SetMthEndInfo(10, pYearMth, pAgentCodeIn, "", "H", "Y", "Y", "1", "ALL", 1, 0, null, pUpdBy, ref pErrCode, ref pMsg);
-                        if (pMsg == "OK") {
-                            break;
-                        } else {
-                            System.Threading.Thread.Sleep(5000);
-                        }
-                    }
+                    _dcMary.SetMthEndInfo(10, pYearMth, pAgentCodeIn, "", "H", "Y", "Y", "1", "ALL", 1, 0, null, pUpdBy, ref pErrCode, ref pMsg);
+
                 }
 
             } catch (System.Exception _ex) {
@@ -7521,28 +7515,28 @@ namespace RollsMary.WebAPI.Finance.Info {
                     if (string.IsNullOrEmpty(pRt.pYearMth)) {
                         using (FinanceDataContext _dcMary = new FinanceDataContext(__csMary)) {
                             _dcMary.CommandTimeout = 180;
-                            GetCompShiftResult _compShift = _dcMary.GetCompShift(10, "", "", 20, 1)?.OrderByDescending(q => q.wYear)?.ThenByDescending(q => q.wMonth)?.FirstOrDefault();
+                            GetCompShiftResult _compShift = _dcMary.GetCompShift(95, "", "", 20, 1)?.OrderByDescending(q => q.wYear)?.ThenByDescending(q => q.wMonth)?.FirstOrDefault();
                             pRt.pYearMth = _compShift?.wYear + _compShift?.wMonth;
                         }
                     }
 
-                    int? _mthErrCode = 0;
-                    string _mthErrMsg = string.Empty;
+                    //int? _mthErrCode = 0;
+                    //string _mthErrMsg = string.Empty;
 
-                    MthEndInfoGenerate(pRt.pYearMth, pRt.pAgentCodeIn, 1000000000, ref _mthErrCode, ref _mthErrMsg);
+                    //MthEndInfoGenerate(pRt.pYearMth, pRt.pAgentCodeIn, 1000000000, ref _mthErrCode, ref _mthErrMsg);
 
-                    if (_mthErrCode == (int)FinanceErrorCode.NoError) {
-                        using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
-                            _dc.CommandTimeout = 45;
-                            List<Finance_GetAgentPointDtlByMthResult> _lst = _dc.Finance_GetAgentPointDtlByMth(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCurrCode, pRt.pPointsType, pRt.pBaseAppType).ToList();
-                            if (_lst != null && _lst.Any()) {
-                                _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentPointDtlByMthModel>()));
-                            }
+                    //if (_mthErrCode == (int)FinanceErrorCode.NoError) {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+                        List<Finance_GetAgentPointDtlByMthResult> _lst = _dc.Finance_GetAgentPointDtlByMth(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCurrCode, pRt.pPointsType, pRt.pBaseAppType).ToList();
+                        if (_lst != null && _lst.Any()) {
+                            _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentPointDtlByMthModel>()));
                         }
-                    } else {
-                        _errCode = _mthErrCode;
-                        _errMsg = _mthErrMsg;
                     }
+                    //} else {
+                    //    _errCode = _mthErrCode;
+                    //    _errMsg = _mthErrMsg;
+                    //}
 
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
@@ -7655,17 +7649,35 @@ namespace RollsMary.WebAPI.Finance.Info {
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
                 try {
-                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
-                        _dc.CommandTimeout = 45;
-
-                        List<FinApp_GetAgentTotCommissionResult> _lst = _dc.FinApp_GetAgentTotCommission(pRt.pAgentCodeIn, pRt.pBaseAppType).ToList();
-
-                        if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
-
-                            _rp.TotalPrevMthCommHKD = _lst.FirstOrDefault()?.TotalPrevMthCommHKD ?? 0;
-                            _rp.TotalCurMthCommHKD = _lst.FirstOrDefault()?.TotalCurMthCommHKD ?? 0;
-                        }
+                    string _yearMth = "";
+                    using (FinanceDataContext _dcMary = new FinanceDataContext(__csMary)) {
+                        _dcMary.CommandTimeout = 180;
+                        GetCompShiftResult _compShift = _dcMary.GetCompShift(95, "", "", 20, 1)?.OrderByDescending(q => q.wYear)?.ThenByDescending(q => q.wMonth)?.FirstOrDefault();
+                        _yearMth = _compShift?.wYear + _compShift?.wMonth;
                     }
+
+                    int? _mthErrCode = 0;
+                    string _mthErrMsg = string.Empty;
+
+                    MthEndInfoGenerate(_yearMth, pRt.pAgentCodeIn, 1000000000, ref _mthErrCode, ref _mthErrMsg);
+
+                    if (_mthErrCode == (int)FinanceErrorCode.NoError) {
+                        using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                            _dc.CommandTimeout = 45;
+
+                            List<FinApp_GetAgentTotCommissionResult> _lst = _dc.FinApp_GetAgentTotCommission(pRt.pAgentCodeIn, pRt.pBaseAppType).ToList();
+
+                            if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
+
+                                _rp.TotalPrevMthCommHKD = _lst.FirstOrDefault()?.TotalPrevMthCommHKD ?? 0;
+                                _rp.TotalCurMthCommHKD = _lst.FirstOrDefault()?.TotalCurMthCommHKD ?? 0;
+                            }
+                        }
+                    } else {
+                        _errCode = _mthErrCode;
+                        _errMsg = _mthErrMsg;
+                    }
+
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
                     _errMsg = _ex.Message;
