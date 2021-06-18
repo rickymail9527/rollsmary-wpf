@@ -954,13 +954,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			return ((ISingleResult<FinApp_CheckTempAgentPasswordStatusResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetAgentTelLock")]
-		public ISingleResult<FinApp_GetAgentTelLockResult> FinApp_GetAgentTelLock([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDialCode, pTel);
-			return ((ISingleResult<FinApp_GetAgentTelLockResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetLoginTelAgentList")]
 		public ISingleResult<FinApp_GetLoginTelAgentListResult> FinApp_GetLoginTelAgentList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel)
 		{
@@ -1554,6 +1547,13 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pLocation, pCurrCode, pAppType);
 			return ((ISingleResult<Finance_GetAgentBalResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetAgentTelLock")]
+		public ISingleResult<FinApp_GetAgentTelLockResult> FinApp_GetAgentTelLock([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDialCode, pTel);
+			return ((ISingleResult<FinApp_GetAgentTelLockResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -24567,68 +24567,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		}
 	}
 	
-	public partial class FinApp_GetAgentTelLockResult
-	{
-		
-		private string _ProcessType;
-		
-		private string _ProcessID;
-		
-		private System.Nullable<System.DateTime> _StartDateTime;
-		
-		public FinApp_GetAgentTelLockResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProcessType", DbType="VarChar(50)")]
-		public string ProcessType
-		{
-			get
-			{
-				return this._ProcessType;
-			}
-			set
-			{
-				if ((this._ProcessType != value))
-				{
-					this._ProcessType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProcessID", DbType="VarChar(50)")]
-		public string ProcessID
-		{
-			get
-			{
-				return this._ProcessID;
-			}
-			set
-			{
-				if ((this._ProcessID != value))
-				{
-					this._ProcessID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StartDateTime", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> StartDateTime
-		{
-			get
-			{
-				return this._StartDateTime;
-			}
-			set
-			{
-				if ((this._StartDateTime != value))
-				{
-					this._StartDateTime = value;
-				}
-			}
-		}
-	}
-	
 	public partial class FinApp_GetLoginTelAgentListResult
 	{
 		
@@ -35316,6 +35254,86 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._CapitalAmt != value))
 				{
 					this._CapitalAmt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class FinApp_GetAgentTelLockResult
+	{
+		
+		private string _ProcessType;
+		
+		private string _ProcessID;
+		
+		private string _AppType;
+		
+		private System.Nullable<System.DateTime> _StartDateTime;
+		
+		public FinApp_GetAgentTelLockResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProcessType", DbType="VarChar(50)")]
+		public string ProcessType
+		{
+			get
+			{
+				return this._ProcessType;
+			}
+			set
+			{
+				if ((this._ProcessType != value))
+				{
+					this._ProcessType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProcessID", DbType="VarChar(50)")]
+		public string ProcessID
+		{
+			get
+			{
+				return this._ProcessID;
+			}
+			set
+			{
+				if ((this._ProcessID != value))
+				{
+					this._ProcessID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AppType", DbType="VarChar(20)")]
+		public string AppType
+		{
+			get
+			{
+				return this._AppType;
+			}
+			set
+			{
+				if ((this._AppType != value))
+				{
+					this._AppType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StartDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> StartDateTime
+		{
+			get
+			{
+				return this._StartDateTime;
+			}
+			set
+			{
+				if ((this._StartDateTime != value))
+				{
+					this._StartDateTime = value;
 				}
 			}
 		}

@@ -2116,16 +2116,6 @@
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.FinApp_GetAgentTelLock" Method="FinApp_GetAgentTelLock">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
-    <ElementType Name="FinApp_GetAgentTelLockResult">
-      <Column Name="ProcessType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="ProcessID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="StartDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.FinApp_GetLoginTelAgentList" Method="FinApp_GetLoginTelAgentList">
     <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
     <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
@@ -3307,6 +3297,17 @@
       <Column Name="ChipIAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
       <Column Name="MthInterestAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
       <Column Name="CapitalAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetAgentTelLock" Method="FinApp_GetAgentTelLock">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="FinApp_GetAgentTelLockResult">
+      <Column Name="ProcessType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ProcessID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AppType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="StartDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
