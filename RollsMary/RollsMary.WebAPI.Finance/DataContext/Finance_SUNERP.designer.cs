@@ -968,20 +968,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			return ((ISingleResult<FinApp_GetLoginTelAgentListResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetAgentStoreCashChip")]
-		public ISingleResult<FinApp_GetAgentStoreCashChipResult> FinApp_GetAgentStoreCashChip([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pLocation, pCurrCode);
-			return ((ISingleResult<FinApp_GetAgentStoreCashChipResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetAgentStoreCashChipByLocation")]
-		public ISingleResult<FinApp_GetAgentStoreCashChipByLocationResult> FinApp_GetAgentStoreCashChipByLocation([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pLocation, pCurrCode);
-			return ((ISingleResult<FinApp_GetAgentStoreCashChipByLocationResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetAgentSMSByTelWithFilterDtl")]
 		public ISingleResult<FinApp_GetAgentSMSByTelWithFilterDtlResult> FinApp_GetAgentSMSByTelWithFilterDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(MAX)")] string pAgentCodeIns, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFromDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pMsgKeywords, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pFilterJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
 		{
@@ -1269,13 +1255,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			return ((ISingleResult<Finance_GetAgentCapitalResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetAgentBal")]
-		public ISingleResult<Finance_GetAgentBalResult> Finance_GetAgentBal([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pAppType)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pLocation, pCurrCode, pAppType);
-			return ((ISingleResult<Finance_GetAgentBalResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetAgentChipTranDetail")]
 		public ISingleResult<Finance_GetAgentChipTranDetailResult> Finance_GetAgentChipTranDetail([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pAppType)
 		{
@@ -1554,6 +1533,27 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
 			pErrMsg = ((string)(result.GetParameterValue(5)));
 			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetAgentStoreCashChip")]
+		public ISingleResult<FinApp_GetAgentStoreCashChipResult> FinApp_GetAgentStoreCashChip([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pAppType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pLocation, pCurrCode, pAppType);
+			return ((ISingleResult<FinApp_GetAgentStoreCashChipResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetAgentStoreCashChipByLocation")]
+		public ISingleResult<FinApp_GetAgentStoreCashChipByLocationResult> FinApp_GetAgentStoreCashChipByLocation([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pAppType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pLocation, pCurrCode, pAppType);
+			return ((ISingleResult<FinApp_GetAgentStoreCashChipByLocationResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetAgentBal")]
+		public ISingleResult<Finance_GetAgentBalResult> Finance_GetAgentBal([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pAppType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pLocation, pCurrCode, pAppType);
+			return ((ISingleResult<Finance_GetAgentBalResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -24961,148 +24961,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		}
 	}
 	
-	public partial class FinApp_GetAgentStoreCashChipResult
-	{
-		
-		private decimal _StoreCashChipHKD;
-		
-		private decimal _StoreCashChip;
-		
-		public FinApp_GetAgentStoreCashChipResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StoreCashChipHKD", DbType="Decimal(18,4) NOT NULL")]
-		public decimal StoreCashChipHKD
-		{
-			get
-			{
-				return this._StoreCashChipHKD;
-			}
-			set
-			{
-				if ((this._StoreCashChipHKD != value))
-				{
-					this._StoreCashChipHKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StoreCashChip", DbType="Decimal(18,4) NOT NULL")]
-		public decimal StoreCashChip
-		{
-			get
-			{
-				return this._StoreCashChip;
-			}
-			set
-			{
-				if ((this._StoreCashChip != value))
-				{
-					this._StoreCashChip = value;
-				}
-			}
-		}
-	}
-	
-	public partial class FinApp_GetAgentStoreCashChipByLocationResult
-	{
-		
-		private string _wAgentCodeIn;
-		
-		private string _wCurrCode;
-		
-		private System.Nullable<decimal> _wAmount;
-		
-		private System.Nullable<decimal> _wAmountHKD;
-		
-		private string _wLocation;
-		
-		public FinApp_GetAgentStoreCashChipByLocationResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
-		public string wCurrCode
-		{
-			get
-			{
-				return this._wCurrCode;
-			}
-			set
-			{
-				if ((this._wCurrCode != value))
-				{
-					this._wCurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmount", DbType="Decimal(38,6)")]
-		public System.Nullable<decimal> wAmount
-		{
-			get
-			{
-				return this._wAmount;
-			}
-			set
-			{
-				if ((this._wAmount != value))
-				{
-					this._wAmount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmountHKD", DbType="Decimal(38,6)")]
-		public System.Nullable<decimal> wAmountHKD
-		{
-			get
-			{
-				return this._wAmountHKD;
-			}
-			set
-			{
-				if ((this._wAmountHKD != value))
-				{
-					this._wAmountHKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocation", DbType="VarChar(50)")]
-		public string wLocation
-		{
-			get
-			{
-				return this._wLocation;
-			}
-			set
-			{
-				if ((this._wLocation != value))
-				{
-					this._wLocation = value;
-				}
-			}
-		}
-	}
-	
 	public partial class FinApp_GetAgentSMSByTelWithFilterDtlResult
 	{
 		
@@ -30417,212 +30275,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		}
 	}
 	
-	public partial class Finance_GetAgentBalResult
-	{
-		
-		private int _RowNum;
-		
-		private string _JsonType;
-		
-		private string _AgentCodeIn;
-		
-		private decimal _TotalAmountHKD;
-		
-		private string _CurrCode;
-		
-		private decimal _Amount;
-		
-		private decimal _ChipBAmt;
-		
-		private decimal _ChipIAmt;
-		
-		private decimal _MthInterestAmt;
-		
-		private decimal _CapitalAmt;
-		
-		private decimal _CommissionAmt;
-		
-		public Finance_GetAgentBalResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowNum", DbType="Int NOT NULL")]
-		public int RowNum
-		{
-			get
-			{
-				return this._RowNum;
-			}
-			set
-			{
-				if ((this._RowNum != value))
-				{
-					this._RowNum = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_JsonType", DbType="VarChar(10)")]
-		public string JsonType
-		{
-			get
-			{
-				return this._JsonType;
-			}
-			set
-			{
-				if ((this._JsonType != value))
-				{
-					this._JsonType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
-		public string AgentCodeIn
-		{
-			get
-			{
-				return this._AgentCodeIn;
-			}
-			set
-			{
-				if ((this._AgentCodeIn != value))
-				{
-					this._AgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalAmountHKD", DbType="Decimal(18,4) NOT NULL")]
-		public decimal TotalAmountHKD
-		{
-			get
-			{
-				return this._TotalAmountHKD;
-			}
-			set
-			{
-				if ((this._TotalAmountHKD != value))
-				{
-					this._TotalAmountHKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3)")]
-		public string CurrCode
-		{
-			get
-			{
-				return this._CurrCode;
-			}
-			set
-			{
-				if ((this._CurrCode != value))
-				{
-					this._CurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amount", DbType="Decimal(18,4) NOT NULL")]
-		public decimal Amount
-		{
-			get
-			{
-				return this._Amount;
-			}
-			set
-			{
-				if ((this._Amount != value))
-				{
-					this._Amount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChipBAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal ChipBAmt
-		{
-			get
-			{
-				return this._ChipBAmt;
-			}
-			set
-			{
-				if ((this._ChipBAmt != value))
-				{
-					this._ChipBAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChipIAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal ChipIAmt
-		{
-			get
-			{
-				return this._ChipIAmt;
-			}
-			set
-			{
-				if ((this._ChipIAmt != value))
-				{
-					this._ChipIAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MthInterestAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal MthInterestAmt
-		{
-			get
-			{
-				return this._MthInterestAmt;
-			}
-			set
-			{
-				if ((this._MthInterestAmt != value))
-				{
-					this._MthInterestAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CapitalAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal CapitalAmt
-		{
-			get
-			{
-				return this._CapitalAmt;
-			}
-			set
-			{
-				if ((this._CapitalAmt != value))
-				{
-					this._CapitalAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CommissionAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal CommissionAmt
-		{
-			get
-			{
-				return this._CommissionAmt;
-			}
-			set
-			{
-				if ((this._CommissionAmt != value))
-				{
-					this._CommissionAmt = value;
-				}
-			}
-		}
-	}
-	
 	public partial class Finance_GetAgentChipTranDetailResult
 	{
 		
@@ -35352,6 +35004,318 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._wHistoryID != value))
 				{
 					this._wHistoryID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class FinApp_GetAgentStoreCashChipResult
+	{
+		
+		private decimal _StoreCashChipHKD;
+		
+		public FinApp_GetAgentStoreCashChipResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StoreCashChipHKD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal StoreCashChipHKD
+		{
+			get
+			{
+				return this._StoreCashChipHKD;
+			}
+			set
+			{
+				if ((this._StoreCashChipHKD != value))
+				{
+					this._StoreCashChipHKD = value;
+				}
+			}
+		}
+	}
+	
+	public partial class FinApp_GetAgentStoreCashChipByLocationResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wCurrCode;
+		
+		private System.Nullable<decimal> _wAmount;
+		
+		private System.Nullable<decimal> _wAmountHKD;
+		
+		private string _wLocation;
+		
+		public FinApp_GetAgentStoreCashChipByLocationResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmount", DbType="Decimal(38,6)")]
+		public System.Nullable<decimal> wAmount
+		{
+			get
+			{
+				return this._wAmount;
+			}
+			set
+			{
+				if ((this._wAmount != value))
+				{
+					this._wAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmountHKD", DbType="Decimal(38,6)")]
+		public System.Nullable<decimal> wAmountHKD
+		{
+			get
+			{
+				return this._wAmountHKD;
+			}
+			set
+			{
+				if ((this._wAmountHKD != value))
+				{
+					this._wAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocation", DbType="VarChar(50)")]
+		public string wLocation
+		{
+			get
+			{
+				return this._wLocation;
+			}
+			set
+			{
+				if ((this._wLocation != value))
+				{
+					this._wLocation = value;
+				}
+			}
+		}
+	}
+	
+	public partial class Finance_GetAgentBalResult
+	{
+		
+		private int _RowNum;
+		
+		private string _JsonType;
+		
+		private string _AgentCodeIn;
+		
+		private decimal _TotalAmountHKD;
+		
+		private string _CurrCode;
+		
+		private decimal _Amount;
+		
+		private decimal _ChipBAmt;
+		
+		private decimal _ChipIAmt;
+		
+		private decimal _MthInterestAmt;
+		
+		private decimal _CapitalAmt;
+		
+		public Finance_GetAgentBalResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowNum", DbType="Int NOT NULL")]
+		public int RowNum
+		{
+			get
+			{
+				return this._RowNum;
+			}
+			set
+			{
+				if ((this._RowNum != value))
+				{
+					this._RowNum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_JsonType", DbType="VarChar(10)")]
+		public string JsonType
+		{
+			get
+			{
+				return this._JsonType;
+			}
+			set
+			{
+				if ((this._JsonType != value))
+				{
+					this._JsonType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalAmountHKD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal TotalAmountHKD
+		{
+			get
+			{
+				return this._TotalAmountHKD;
+			}
+			set
+			{
+				if ((this._TotalAmountHKD != value))
+				{
+					this._TotalAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3)")]
+		public string CurrCode
+		{
+			get
+			{
+				return this._CurrCode;
+			}
+			set
+			{
+				if ((this._CurrCode != value))
+				{
+					this._CurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amount", DbType="Decimal(18,4) NOT NULL")]
+		public decimal Amount
+		{
+			get
+			{
+				return this._Amount;
+			}
+			set
+			{
+				if ((this._Amount != value))
+				{
+					this._Amount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChipBAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal ChipBAmt
+		{
+			get
+			{
+				return this._ChipBAmt;
+			}
+			set
+			{
+				if ((this._ChipBAmt != value))
+				{
+					this._ChipBAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChipIAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal ChipIAmt
+		{
+			get
+			{
+				return this._ChipIAmt;
+			}
+			set
+			{
+				if ((this._ChipIAmt != value))
+				{
+					this._ChipIAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MthInterestAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal MthInterestAmt
+		{
+			get
+			{
+				return this._MthInterestAmt;
+			}
+			set
+			{
+				if ((this._MthInterestAmt != value))
+				{
+					this._MthInterestAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CapitalAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal CapitalAmt
+		{
+			get
+			{
+				return this._CapitalAmt;
+			}
+			set
+			{
+				if ((this._CapitalAmt != value))
+				{
+					this._CapitalAmt = value;
 				}
 			}
 		}
