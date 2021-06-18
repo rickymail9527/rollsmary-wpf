@@ -9240,8 +9240,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             string _errMsg = string.Empty;
             long? _updBy = 0;
 
-            if (string.IsNullOrEmpty(pRt.pActionCode) || string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pSysStatus) )
-                {
+            if (string.IsNullOrEmpty(pRt.pActionCode) || string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pSysStatus)) {
                 _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -11381,7 +11380,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pToken) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
+            if (string.IsNullOrEmpty(pRt.pToken)) {
                 _errCode = (int)FinanceErrorCode.ERR_JWT_INVALID_TOKEN;
                 _errMsg = FinanceErrorCode.ERR_JWT_INVALID_TOKEN.ToString();
             } else {
@@ -11389,7 +11388,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        List<FinApp_GetLoginTelUserResult> _userLst = _dc.FinApp_GetLoginTelUser(pRt.pBaseDialCode, pRt.pBaseTel, pRt.pBaseAppsId, "", pRt.pBaseAppType).ToList();
+                        List<FinApp_GetLoginTelUserResult> _userLst = _dc.FinApp_GetLoginTelUser(pRt.pBaseDialCode, pRt.pBaseTel, pRt.pBaseAppsId, "", "MACAU").ToList();
                         FinApp_GetLoginTelUserResult _getTelAgent = _userLst.FirstOrDefault();
                         if (_getTelAgent == null) {
                             _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;

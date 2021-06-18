@@ -101,8 +101,12 @@ namespace RollsMary.WebAPI.Finance {
                     throw new HttpResponseException(HttpStatusCode.NotFound);
                 }
             } else {
+                string controllerName = GetRouteVariable<string>(routeData, ControllerKey);
+                if (controllerName == null) {
+                    throw new HttpResponseException(HttpStatusCode.NotFound);
+                }
                 HttpControllerDescriptor controllerDescriptor;
-                _controllers.Value.TryGetValue("V2.FinanceV2", out controllerDescriptor);
+                _controllers.Value.TryGetValue("V2." + controllerName, out controllerDescriptor);
                 return controllerDescriptor;
             }
         }
