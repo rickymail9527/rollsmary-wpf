@@ -14,6 +14,9 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "tel")]
         public string pTel { get; set; }
 
+        [JsonProperty(PropertyName = "appType")]
+        public string pAppType { get; set; }
+
     }
 
     public class GetAgentTelLockStatusRp {
@@ -35,6 +38,8 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "processID")]
         public string ProcessID { get; set; }
 
+        [JsonProperty(PropertyName = "appType")]
+        public string AppType { get; set; }
     }
 
 }
