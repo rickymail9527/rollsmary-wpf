@@ -30,6 +30,7 @@ namespace RollsMary.Others.ViewModel {
             SimpleIoc.Default.Register<RemittanceTranExchangeViewModel>();
             SimpleIoc.Default.Register<Popup.RemittanceExchangeCancelViewModel>();
             SimpleIoc.Default.Register<ReferrerProfileCefViewModel>();
+            SimpleIoc.Default.Register<InstantRebateApplTokenCefViewModel>();
         }
 
         public static CustExternalRollApprovalViewModel CustExternalRollApproval(string pKey) {
@@ -183,6 +184,12 @@ namespace RollsMary.Others.ViewModel {
             return _vm;
         }
 
+        public static InstantRebateApplTokenCefViewModel InstantRebateApplTokenCef(string pKey) {
+            string _key = Func.Get_OrgTypeKey(typeof(InstantRebateApplTokenCefViewModel));
+            InstantRebateApplTokenCefViewModel _vm = ServiceLocator.Current.GetInstance<InstantRebateApplTokenCefViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Others.Service.IOthersRepository>();

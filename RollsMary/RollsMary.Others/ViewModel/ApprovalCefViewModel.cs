@@ -1,8 +1,4 @@
-﻿using System;
-using System.Linq;
-using System.Windows;
-using System.Windows.Forms.Integration;
-using CefSharp;
+﻿using CefSharp;
 using RollsMary.Base.Model;
 using RollsMary.Others.Helper;
 using RollsMary.Others.Service;
@@ -10,6 +6,10 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
+using System.Linq;
+using System.Windows;
+using System.Windows.Forms.Integration;
 
 namespace RollsMary.Others.ViewModel {
 
@@ -28,6 +28,7 @@ namespace RollsMary.Others.ViewModel {
         }
 
         private OthersRepository _repository = new OthersRepository();
+        private Base.Service.IBaseRepository _baserepository = new Base.Service.BaseRepository();
 
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.SUNERP_APPROVAL;
@@ -162,6 +163,12 @@ namespace RollsMary.Others.ViewModel {
             ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('{pActionType}','{pFunctionCd}','{UpdateUserRid}','{UpdateAuthRid}')");
         }
 
+        public void PopupAgentRelatedOutstanding(string pFunctionCd, string pAgentCodeIn, long pCustomerRid) {
+            string _isSkip = "N";
+            _isSkip = _baserepository.GetIsSkipAgentRelatedOutstandingAuthRight(LoginInfo.wUserRid ?? 0, pFunctionCd);
+            Set_FunctionEvent("SKIP_AUTH", _isSkip ?? "N", typeof(string));
 
+            Check_ActionCodeProcess(ActionType.SEARCH.ToString(), new ModelBase() { bFunctionCd = ViewModelCode.AGENTRELATEDOUTSTANDING, bRefNo = "", bAgentCodeIn = pAgentCodeIn, bRowID = pCustomerRid, bEnquiryAgentCodeIn = pAgentCodeIn }, ViewModelCode.AGENTRELATEDOUTSTANDING);
+        }
     }
 }

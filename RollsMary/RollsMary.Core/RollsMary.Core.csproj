@@ -505,6 +505,9 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetIOURefNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetIRAgentApplicationCountRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetLevelSetLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

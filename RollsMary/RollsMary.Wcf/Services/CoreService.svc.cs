@@ -1730,6 +1730,22 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetIRAgentApplicationCountRp GetIRAgentApplicationCount(GetIRAgentApplicationCountRt pRt) {
+            GetIRAgentApplicationCountRp _rp = new GetIRAgentApplicationCountRp();
+            string _msg = string.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.Result = _info.GetIRAgentApplicationCount(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.Result = null;
+            }
+
+            return _rp;
+        }
+
         #region SUN APPS
         public string SUNAPPS_GetQRCodeData(string pRt) {
             string _rp = string.Empty;
@@ -1770,7 +1786,7 @@ namespace RollsMary.Wcf.Services {
 
             try {
                 CoreInfo _info = new CoreInfo();
-                _rp.wLst = _info.GetFinanceAppsLivePitRequestContent(pRt,  ref _msg);
+                _rp.wLst = _info.GetFinanceAppsLivePitRequestContent(pRt, ref _msg);
                 _rp.msg = _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
