@@ -35207,4 +35207,10 @@
   <data name="typeFINANCIAL_CENTRE_DICJ_Core" xml:space="preserve">
     <value>綜合理財</value>
   </data>
+  <data name="txtRC_InstantCard" xml:space="preserve">
+    <value>轉碼離場即出咭</value>
+  </data>
+  <data name="txtRCSettle" xml:space="preserve">
+    <value>轉碼離場即出</value>
+  </data>
 </root>

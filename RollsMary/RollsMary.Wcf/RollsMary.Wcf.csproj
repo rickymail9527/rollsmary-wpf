@@ -15,7 +15,7 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort>
     </IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>
@@ -470,7 +470,7 @@
     <Content Include="ExcelTemplate\RptRollingGiftRatingByPeriod.xlsx" />
     <Content Include="ExcelTemplate\RptRollingGiftRatingDtlByPeriod.xlsx" />
     <Content Include="ExcelTemplate\ExRptLatestWinLoss.xlsx" />
-     <Content Include="ExcelTemplate\RptMonthTotalPoint.xlsx" />
+    <Content Include="ExcelTemplate\RptMonthTotalPoint.xlsx" />
     <Content Include="ExcelTemplate\RptTripPoint.xlsx" />
     <Content Include="ExcelTemplate\RptTripPoint.xlsx" />
     <Content Include="ExcelTemplate\ExRptLatestWinLoss.xlsx" />
@@ -1683,6 +1683,8 @@
     <Compile Include="ResponseModels\Settlement\GetAgentByCodeInRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentByCodeWithStatusRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentCommByDrinkGrpRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetSettleInstantPointExpense_ByTranNoRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetSettleInstantRollingV3_ByTranNoRp.cs" />
     <Compile Include="ResponseModels\Settlement\SetAdditionalFeeExpTranRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentSummary_IOUStatusRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentWynnPointSpecialSetByRowIDRp.cs" />
@@ -1737,6 +1739,7 @@
     <Compile Include="ResponseModels\Settlement\GetSpecificCommissionApplicationAgentAndAgentFollowDetailRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetWynnPointByAgentRp.cs" />
     <Compile Include="ResponseModels\Settlement\SetProcessAgentWynnPointSpecialSetRp.cs" />
+    <Compile Include="ResponseModels\Settlement\SetSettleInstantV3_ByTranNoRp.cs" />
     <Compile Include="ResponseModels\Settlement\SetSettleInstantV3Rp.cs" />
     <Compile Include="ResponseModels\Settlement\SetSettleItemSetRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleTranByGuidRp.cs" />

@@ -56406,6 +56406,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 轉碼離場即出咭.
+        /// </summary>
+        public static string txtRC_InstantCard {
+            get {
+                return ResourceManager.GetString("txtRC_InstantCard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼離場即出.
+        /// </summary>
+        public static string txtRCSettle {
+            get {
+                return ResourceManager.GetString("txtRCSettle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 顯示部門.
         /// </summary>
         public static string txtReadDept {
