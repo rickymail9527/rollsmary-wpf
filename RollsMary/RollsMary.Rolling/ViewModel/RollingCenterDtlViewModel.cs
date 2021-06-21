@@ -150,7 +150,7 @@ namespace RollsMary.Rolling.ViewModel {
                 LoadAgentProfileConditionSet(UcAgentVM.AgentData == null ? null : UcAgentVM.AgentData.wAgentCodeIn);
                 LoadAgentProfileOverdueMarkerSet(UcAgentVM.AgentData == null ? null : UcAgentVM.AgentData.wAgentCodeIn);
                 //2020-02-19 填寫戶口當戶口為黑名單時需要彈出提示並顯示
-                if (UcAgentVM.wIsEnabled) {
+                if (UcAgentVM.wIsEnabled && UcAgentVM.AgentData != null) {
                     LoadBlackListInfoByMatchKey(_UcCompanyVM.wCompNo, new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT", AgentCodeIn = UcAgentVM.AgentData.wAgentCodeIn } }, true);
                 }
             }
@@ -2918,7 +2918,7 @@ namespace RollsMary.Rolling.ViewModel {
                                 wAmount = cl.Sum(c => c.wAmount),
                                 wStatus = cl.First().wStatus,
                                 wTotSetAmt = cl.Sum(c => c.wTotSetAmt),
-                                wNewAmt = cl.Where(q => new string[] { "STORE_C_N", "STORE_CC_N", "STORE_CH_N", "WIN_R_N", "WIN_C_N", "WIN_N", "CASH", "CASH_CHIP" }.Contains(q.wSourceType)).Sum(c => c.wAmount),
+                                wNewAmt = cl.Where(q => new string[] { "STORE_C_N", "STORE_CC_N", "STORE_CH_N", "WIN_R_N", "WIN_C_N", "WIN_N", "CASH", "CASH_CHIP", "CHIP_DIS" }.Contains(q.wSourceType)).Sum(c => c.wAmount),
                                 wOldAmt = cl.Where(q => new string[] { "STORE_C", "STORE_CC", "STORE_CH", "WIN_R", "WIN_C", "WIN" }.Contains(q.wSourceType)).Sum(c => c.wAmount)
                             }).ToList();
 

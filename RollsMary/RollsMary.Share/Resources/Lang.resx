@@ -35059,6 +35059,9 @@
   <data name="txtCommission_New" xml:space="preserve">
     <value>新佣金</value>
   </data>
+  <data name="txtDiscountChip" xml:space="preserve">
+    <value>交易碼</value>
+  </data>
   <data name="txt48hrs" xml:space="preserve">
     <value>48小時</value>
   </data>
@@ -35206,5 +35209,17 @@
   </data>
   <data name="typeFINANCIAL_CENTRE_DICJ_Core" xml:space="preserve">
     <value>綜合理財</value>
+  </data>
+  <data name="txtDiscountChip_10k" xml:space="preserve">
+    <value>交易碼(萬)</value>
+  </data>
+  <data name="typeCHIPTRAN_DISCOUNTCHIP_EXCHANGE_Core" xml:space="preserve">
+    <value>買/賣 交易碼</value>
+  </data>
+  <data name="txtDiscountChip_BUY" xml:space="preserve">
+    <value>買入交易碼</value>
+  </data>
+  <data name="txtDiscountChip_SELL" xml:space="preserve">
+    <value>賣出交易碼</value>
   </data>
 </root>

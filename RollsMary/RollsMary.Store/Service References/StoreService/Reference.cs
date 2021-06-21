@@ -11902,6 +11902,9 @@ namespace RollsMary.Store.StoreService {
         private string wCageCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wChip_DiscountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCompCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -11924,6 +11927,12 @@ namespace RollsMary.Store.StoreService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wWithdrawAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wWithdrawAmt_Can_Exchange_DiscountChipField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wWithdrawAmt_DiscountChipField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wWithdrawAmt_StoreField;
@@ -12232,6 +12241,19 @@ namespace RollsMary.Store.StoreService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wChip_Discount {
+            get {
+                return this.wChip_DiscountField;
+            }
+            set {
+                if ((this.wChip_DiscountField.Equals(value) != true)) {
+                    this.wChip_DiscountField = value;
+                    this.RaisePropertyChanged("wChip_Discount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCompCName {
             get {
                 return this.wCompCNameField;
@@ -12331,6 +12353,32 @@ namespace RollsMary.Store.StoreService {
                 if ((this.wWithdrawAmtField.Equals(value) != true)) {
                     this.wWithdrawAmtField = value;
                     this.RaisePropertyChanged("wWithdrawAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wWithdrawAmt_Can_Exchange_DiscountChip {
+            get {
+                return this.wWithdrawAmt_Can_Exchange_DiscountChipField;
+            }
+            set {
+                if ((this.wWithdrawAmt_Can_Exchange_DiscountChipField.Equals(value) != true)) {
+                    this.wWithdrawAmt_Can_Exchange_DiscountChipField = value;
+                    this.RaisePropertyChanged("wWithdrawAmt_Can_Exchange_DiscountChip");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wWithdrawAmt_DiscountChip {
+            get {
+                return this.wWithdrawAmt_DiscountChipField;
+            }
+            set {
+                if ((this.wWithdrawAmt_DiscountChipField.Equals(value) != true)) {
+                    this.wWithdrawAmt_DiscountChipField = value;
+                    this.RaisePropertyChanged("wWithdrawAmt_DiscountChip");
                 }
             }
         }
@@ -14132,10 +14180,10 @@ namespace RollsMary.Store.StoreService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDeptCodeField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wEstUnHoldDateField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wFBPlayRefNoField;
         
@@ -14785,24 +14833,20 @@ namespace RollsMary.Store.StoreService {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> wEstUnHoldDate
-        {
-            get
-            {
+        public System.Nullable<System.DateTime> wEstUnHoldDate {
+            get {
                 return this.wEstUnHoldDateField;
             }
-            set
-            {
-                if ((this.wEstUnHoldDateField.Equals(value) != true))
-                {
+            set {
+                if ((this.wEstUnHoldDateField.Equals(value) != true)) {
                     this.wEstUnHoldDateField = value;
                     this.RaisePropertyChanged("wEstUnHoldDate");
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string wFBPlayRefNo {
             get {
@@ -16717,10 +16761,10 @@ namespace RollsMary.Store.StoreService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDepositorField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wEstUnHoldDateField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wFBPlayRefNoField;
         
@@ -17151,24 +17195,20 @@ namespace RollsMary.Store.StoreService {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> wEstUnHoldDate
-        {
-            get
-            {
+        public System.Nullable<System.DateTime> wEstUnHoldDate {
+            get {
                 return this.wEstUnHoldDateField;
             }
-            set
-            {
-                if ((this.wEstUnHoldDateField.Equals(value) != true))
-                {
+            set {
+                if ((this.wEstUnHoldDateField.Equals(value) != true)) {
                     this.wEstUnHoldDateField = value;
                     this.RaisePropertyChanged("wEstUnHoldDate");
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string wFBPlayRefNo {
             get {

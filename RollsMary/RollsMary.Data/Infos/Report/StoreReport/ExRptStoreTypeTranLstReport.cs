@@ -69,6 +69,8 @@ namespace RollsMary.Data.Infos.Report.Store {
                 AddLangDict("WIN_C_N", Lang.txtCommission_New);
                 AddLangDict("WIN_N", Lang.typeChip_Win_New);
 
+                AddLangDict("CHIP_DIS", Lang.txtDiscountChip);
+
 
 
                 if (pCompNo == 0)

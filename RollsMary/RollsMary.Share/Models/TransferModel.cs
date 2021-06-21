@@ -245,6 +245,11 @@ namespace RollsMary.Share.Models {
         public char wBypassInactive { get { return _wBypassInactive; } set { _wBypassInactive = value; } }
 
 
+        private char _wIsBuyDiscountChip = 'N';
+        /// <summary>
+        /// 買交易碼時不能勾取交易碼
+        /// </summary>
+        public char wIsBuyDiscountChip { get { return _wIsBuyDiscountChip; } set { _wIsBuyDiscountChip = value; } }
 
 
         /// <summary>

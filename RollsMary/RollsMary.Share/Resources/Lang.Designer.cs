@@ -33457,6 +33457,42 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 交易碼.
+        /// </summary>
+        public static string txtDiscountChip {
+            get {
+                return ResourceManager.GetString("txtDiscountChip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 交易碼(萬).
+        /// </summary>
+        public static string txtDiscountChip_10k {
+            get {
+                return ResourceManager.GetString("txtDiscountChip_10k", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 買入交易碼.
+        /// </summary>
+        public static string txtDiscountChip_BUY {
+            get {
+                return ResourceManager.GetString("txtDiscountChip_BUY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 賣出交易碼.
+        /// </summary>
+        public static string txtDiscountChip_SELL {
+            get {
+                return ResourceManager.GetString("txtDiscountChip_SELL", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 優惠條件-簽碼傭金每份多100.
         /// </summary>
         public static string txtDiscountCom100 {
@@ -74317,6 +74353,15 @@ namespace RollsMary.Share.Resources {
         public static string typeChipTran_CS {
             get {
                 return ResourceManager.GetString("typeChipTran_CS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 買/賣 交易碼.
+        /// </summary>
+        public static string typeCHIPTRAN_DISCOUNTCHIP_EXCHANGE_Core {
+            get {
+                return ResourceManager.GetString("typeCHIPTRAN_DISCOUNTCHIP_EXCHANGE_Core", resourceCulture);
             }
         }
         

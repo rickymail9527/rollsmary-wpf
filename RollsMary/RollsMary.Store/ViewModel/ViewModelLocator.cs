@@ -46,6 +46,7 @@ namespace RollsMary.Store.ViewModel {
             SimpleIoc.Default.Register<MthInterWorkLstViewModel>();
             SimpleIoc.Default.Register<ChipTranWithdrawViewModel>();
             SimpleIoc.Default.Register<ChipTranConvertViewModel>();
+            SimpleIoc.Default.Register<ChipTranDiscountChipExchangeViewModel>();
             SimpleIoc.Default.Register<ChipTranCurrExchangeViewModel>();
             SimpleIoc.Default.Register<GroupMarkerInfoViewModel>();
             SimpleIoc.Default.Register<ChipTranLst_DICJViewModel>();
@@ -160,6 +161,12 @@ namespace RollsMary.Store.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+        public static ChipTranDiscountChipExchangeViewModel ChipTranDiscountChipExchange(string pKey) {
+            string _key = Func.Get_RealKey<ChipTranDiscountChipExchangeViewModel>(pKey);
+            ChipTranDiscountChipExchangeViewModel _vm = ServiceLocator.Current.GetInstance<ChipTranDiscountChipExchangeViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         public static ChipTranCurrExchangeViewModel ChipTranCurrExchange(string pKey) {
             string _key = Func.Get_RealKey<ChipTranCurrExchangeViewModel>(pKey);
             ChipTranCurrExchangeViewModel _vm = ServiceLocator.Current.GetInstance<ChipTranCurrExchangeViewModel>(_key);
@@ -219,6 +226,7 @@ namespace RollsMary.Store.ViewModel {
             SimpleIoc.Default.Unregister<MthInterWorkLstViewModel>();
             SimpleIoc.Default.Unregister<ChipTranWithdrawViewModel>();
             SimpleIoc.Default.Unregister<ChipTranConvertViewModel>();
+            SimpleIoc.Default.Unregister<ChipTranDiscountChipExchangeViewModel>();
             SimpleIoc.Default.Unregister<ChipTranCurrExchangeViewModel>();
             SimpleIoc.Default.Unregister<GroupMarkerInfoViewModel>();
             SimpleIoc.Default.Unregister<ChipTranLst_DICJViewModel>();

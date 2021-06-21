@@ -451,6 +451,7 @@
         public const string FINANCIAL_CENTRE = "FINANCIAL_CENTRE";
         public const string FINANCIAL_CENTRE_DICJ = "FINANCIAL_CENTRE_DICJ";
         public const string CHIPTRAN_CONVERT = "CHIPTRAN_CONVERT";
+        public const string CHIPTRAN_DISCOUNTCHIP_EXCHANGE = "CHIPTRAN_DISCOUNTCHIP_EXCHANGE";
         public const string CHIPTRAN_I_LST = "CHIPTRAN_I_LST";
         public const string CHIPTRAN_I_DTL = "CHIPTRAN_I_DTL";
         public const string CAPITALTRAN_M_LST = "CAPITALTRAN_M_LST";

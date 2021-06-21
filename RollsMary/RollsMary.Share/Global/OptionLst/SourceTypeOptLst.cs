@@ -26,6 +26,8 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "WIN_R_N", Title = Lang.txtRemittanceTran_New });
             __lst.Add(new Option() { Key = "WIN_C_N", Title = Lang.txtCommission_New });
 
+            __lst.Add(new Option() { Key = "CHIP_DIS", Title = Lang.txtDiscountChip });
+
             __lst.Add(new Option() { Key = "CAPITAL", Title = Lang.RollSourceType_CAPITAL });
             __lst.Add(new Option() { Key = "CAPITAL_M", Title = Lang.RollSourceType_CAPITAL_M });
             __lst.Add(new Option() { Key = "MTHINT", Title = Lang.RollSourceType_MTHINT });
