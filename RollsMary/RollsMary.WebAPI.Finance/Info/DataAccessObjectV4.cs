@@ -7466,7 +7466,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                             int? _rmErrCode = 0;
                             string _rmErrMsg = string.Empty;
-                            List<GetAgentPointExp_V2Result> _agentPointLst = _dcMary.GetAgentPointExp_V2(pRt.pYearMth, pRt.pAgentCodeIn, "", pRt.pBaseAppType, ref _rmErrCode, ref _rmErrMsg).ToList();
+                            List<GetAgentPointExp_V2Result> _agentPointLst = _dcMary.GetAgentPointExp_V2(pRt.pYearMth, pRt.pAgentCodeIn, "", ref _rmErrCode, ref _rmErrMsg).ToList();
                             if (_errCode != (int)FinanceErrorCode.NoError) {
                                 _errCode = _rmErrCode;
                                 _errMsg = _rmErrMsg;
@@ -7510,9 +7510,6 @@ namespace RollsMary.WebAPI.Finance.Info {
             if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-            } else if (pRt.pPointsType != 1 && pRt.pPointsType != 0) {
-                _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
-                _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
             } else {
                 try {
                     if (string.IsNullOrEmpty(pRt.pYearMth)) {
@@ -7525,13 +7522,13 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                     //int? _mthErrCode = 0;
                     //string _mthErrMsg = string.Empty;
-
+                    //
                     //MthEndInfoGenerate(pRt.pYearMth, pRt.pAgentCodeIn, 1000000000, ref _mthErrCode, ref _mthErrMsg);
-
+                    //
                     //if (_mthErrCode == (int)FinanceErrorCode.NoError) {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        List<Finance_GetAgentPointDtlByMthResult> _lst = _dc.Finance_GetAgentPointDtlByMth(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCurrCode, pRt.pPointsType, pRt.pBaseAppType).ToList();
+                        List<Finance_GetAgentPointDtlByMthResult> _lst = _dc.Finance_GetAgentPointDtlByMth(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCurrCode, pRt.pBaseAppType).ToList();
                         if (_lst != null && _lst.Any()) {
                             _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentPointDtlByMthModel>()));
                         }
@@ -7565,7 +7562,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || pRt.pPointsType > 1 || string.IsNullOrEmpty(pRt.pExpiryType) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || string.IsNullOrEmpty(pRt.pExpiryType) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -7573,7 +7570,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        List<Finance_GetAgentBFSummaryResult> _lst = _dc.Finance_GetAgentBFSummary(pRt.pAgentCodeIn, "DRINK", pRt.pCurrCode, pRt.pPointsType, pRt.pExpiryType, pRt.pYearMth, "", pRt.pBaseAppType).ToList();
+                        List<Finance_GetAgentBFSummaryResult> _lst = _dc.Finance_GetAgentBFSummary(pRt.pAgentCodeIn, "DRINK", pRt.pCurrCode, pRt.pExpiryType, pRt.pYearMth, "", pRt.pBaseAppType).ToList();
 
                         if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
                             _rp.wTotalExp = _lst.FirstOrDefault()?.wTotalExp;
@@ -7604,7 +7601,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || pRt.pPointsType > 1 || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -7612,7 +7609,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        List<Finance_GetAgentBFSummaryResult> _lst = _dc.Finance_GetAgentBFSummary(pRt.pAgentCodeIn, "BFEXP", pRt.pCurrCode, pRt.pPointsType, "", pRt.pYearMth, "", pRt.pBaseAppType).ToList();
+                        List<Finance_GetAgentBFSummaryResult> _lst = _dc.Finance_GetAgentBFSummary(pRt.pAgentCodeIn, "BFEXP", pRt.pCurrCode, "", pRt.pYearMth, "", pRt.pBaseAppType).ToList();
 
                         if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
                             _rp.wTotalExp = _lst.FirstOrDefault()?.wTotalExp;
@@ -7662,7 +7659,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     int? _mthErrCode = 0;
                     string _mthErrMsg = string.Empty;
 
-                    MthEndInfoGenerate(_yearMth, pRt.pAgentCodeIn, 1000000000, ref _mthErrCode, ref _mthErrMsg);
+                    //MthEndInfoGenerate(_yearMth, pRt.pAgentCodeIn, 1000000000, ref _mthErrCode, ref _mthErrMsg);
 
                     if (_mthErrCode == (int)FinanceErrorCode.NoError) {
                         using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
@@ -11844,7 +11841,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             pRt.pActionStatus = "ALL";
                         }
 
-                        List<Finance_GetAccountActionHistWithFilterResult> _lst = _dc.Finance_GetAccountActionHistWithFilter(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, pRt.pActionStatus, pRt.pFromDate, pRt.pToDate, pRt.pTop, JsonConvert.SerializeObject(pRt.pMsgKeywords)).ToList();
+                        List<Finance_GetAccountActionHistWithFilterResult> _lst = _dc.Finance_GetAccountActionHistWithFilter(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, pRt.pActionStatus, pRt.pFromDate, pRt.pToDate, pRt.pTop, JsonConvert.SerializeObject(pRt.pMsgKeywords), pRt.pBaseAppType).ToList();
 
                         if (_lst != null && _lst.Any()) {
                             List<AccountActionHistListModel> _rpDataList = new List<AccountActionHistListModel>();

@@ -1,5 +1,4 @@
 ﻿using Newtonsoft.Json;
-using System;
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.Finance.Models.V2 {
@@ -19,8 +18,8 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
 
         [JsonProperty(PropertyName = "pointsType")]
         public int pPointsType { get; set; }
-		
-		 [JsonProperty(PropertyName = "yearMth")]
+
+        [JsonProperty(PropertyName = "yearMth")]
         public string pYearMth { get; set; }
 
         //[JsonProperty(PropertyName = "expType")]
@@ -39,7 +38,7 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
 
         [JsonProperty(PropertyName = "dataList")]
         public List<AgentBFPointSummaryModel> Lst { get { return _DataLst; } set { _DataLst = value; } }
-       
+
     }
 
 
@@ -49,10 +48,10 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         public string wAgentCodeIn { get; set; }
 
         [JsonProperty(PropertyName = "compNo")]
-		public int? wCompNo { get; set; }
+        public int? wCompNo { get; set; }
 
-		[JsonProperty(PropertyName = "compCName")]
-		public string wCompCName { get; set; }
+        [JsonProperty(PropertyName = "compCName")]
+        public string wCompCName { get; set; }
 
         [JsonProperty(PropertyName = "cageCodeIn")]
         public string wCageCodeIn { get; set; }

@@ -7223,7 +7223,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             pRt.pActionStatus = "ALL";
                         }
 
-                        List<Finance_GetAccountActionHistWithFilterResult> _lst = _dc.Finance_GetAccountActionHistWithFilter(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, pRt.pActionStatus, pRt.pFromDate, pRt.pToDate, pRt.pTop, JsonConvert.SerializeObject(pRt.pMsgKeywords)).ToList();
+                        List<Finance_GetAccountActionHistWithFilterResult> _lst = _dc.Finance_GetAccountActionHistWithFilter(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, pRt.pActionStatus, pRt.pFromDate, pRt.pToDate, pRt.pTop, JsonConvert.SerializeObject(pRt.pMsgKeywords), "").ToList();
 
                         if (_lst != null && _lst.Any()) {
                             List<AccountActionHistListModel> _rpDataList = new List<AccountActionHistListModel>();
