@@ -139,7 +139,7 @@
                                         </GridViewColumn>
                                         <GridViewColumn Header="{x:Static lang:Lang.txtBettingMethod}" DisplayMemberBinding="{Binding wPlayType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PlayTypeCodeLst.Options}}" Width="80" >
                                         </GridViewColumn>
-                                        <GridViewColumn Header="{x:Static lang:Lang.txtATARefNo}" DisplayMemberBinding="{Binding wATARefNo}" Width="80" >
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtATARefNo}" DisplayMemberBinding="{Binding wATARefNo}" Width="Auto" >
                                         </GridViewColumn>
                                         <GridViewColumn Header="{x:Static lang:Lang.txtTableCurrency}" DisplayMemberBinding="{Binding wChipCode}" Width="80" >
                                         </GridViewColumn>

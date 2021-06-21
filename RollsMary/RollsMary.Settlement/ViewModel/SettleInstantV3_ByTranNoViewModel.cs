@@ -474,8 +474,8 @@ namespace RollsMary.Settlement.ViewModel {
             UcCustomerVM.wIsEnabled = true;
             UcCustomerVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
             AgentBPlayVM.wIsEnabled = false;
-            //__rollTranNo = ParamIn.bRefNo;
-            __rollTranNo = "50000000086871";
+            __rollTranNo = ParamIn.bRefNo;
+            //__rollTranNo = "50000000086871";
             /*
                 Index No.
 
@@ -834,8 +834,8 @@ namespace RollsMary.Settlement.ViewModel {
                     base.UpdateAuthRid ?? 0,
                     LoginInfo.wCounter,
                     wRemark,
-                    IsMonSettle ? "MI" : "I",
-                    IsHavePoint ? "Y" : "N",
+                    "RI",
+                    "N",
                     SerializeCurrListXML(),
                     SerializeObj_CompCurrencyLstXML(),
                     SettleInstantInfoLst.FirstOrDefault().wGuid
