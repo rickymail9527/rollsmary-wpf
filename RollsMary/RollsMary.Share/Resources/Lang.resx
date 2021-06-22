@@ -35222,4 +35222,10 @@
   <data name="txtDiscountChip_SELL" xml:space="preserve">
     <value>賣出交易碼</value>
   </data>
+  <data name="txtRC_InstantCard" xml:space="preserve">
+    <value>轉碼離場即出咭</value>
+  </data>
+  <data name="txtRCSettle" xml:space="preserve">
+    <value>轉碼離場即出</value>
+  </data>
 </root>

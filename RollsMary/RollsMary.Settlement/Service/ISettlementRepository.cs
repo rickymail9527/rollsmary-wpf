@@ -84,6 +84,7 @@ namespace RollsMary.Settlement.Service {
         Task<SettleInstantSetRp> GetSettleInstantSet(string pSettleType, string pItemCode);
 
         Task<GetSettleInstantPointExpenseRp> GetSettleInstantPointExpense(GetSettleInstantPointExpenseRt pRt);
+        Task<GetSettleInstantPointExpense_ByTranNoRp> GetSettleInstantPointExpense_ByTranNo(GetSettleInstantPointExpense_ByTranNoRt pRt);
 
         /// <summary>
         /// Only Update
@@ -275,7 +276,11 @@ namespace RollsMary.Settlement.Service {
 
         Task<GetSettleInstantRollingV3Rp> GetSettleInstantRollingV3(GetSettleInstantRollingV3Rt pRt);
 
+        Task<GetSettleInstantRollingV3_ByTranNoRp> GetSettleInstantRollingV3_ByTranNo(GetSettleInstantRollingV3_ByTranNoRt pRt);
+
         Task<SetSettleInstantV3Rp> SetSettleInstantV3(SetSettleInstantV3Rt pRt);
+
+        Task<SetSettleInstantV3_ByTranNoRp> SetSettleInstantV3_ByTranNo(SetSettleInstantV3_ByTranNoRt pRt);
 
         GetChip_ByCompNoRp GetChip_ByCompNo(GetChip_ByCompNoRt pRt);
 

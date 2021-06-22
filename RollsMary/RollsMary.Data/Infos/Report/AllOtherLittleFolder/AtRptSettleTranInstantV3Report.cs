@@ -90,10 +90,31 @@ namespace RollsMary.Data.Infos.Report {
                 sCompNo = pCompNo;
 
             if (pIsConfirm != "Y") {
-                List<SetSettleInstantV3Result> _instantLst = _info.GetSettleInstantRptHeaderV3(sCompNo, pCageCodeIn, pDate, pShift, pYearMth, pAgentCodeIns, pLineGrp, pMode, pSettleTranNo, pUpdBy, pDeductExpOpt, pInstantCardCodeIn,
+                List<SetSettleInstantV3Result> _instantLst = new List<SetSettleInstantV3Result>();
+                List<SetSettleInstantV3Result> _instantDtlLst = new List<SetSettleInstantV3Result>();
+
+                if (pSettleType == "RI") {
+                    List<SetSettleInstantV3_ByTranNoResult> _instantLst_ByTranNo = _info.GetSettleInstantRptHeaderV3_ByTranNo(sCompNo, pCageCodeIn, pDate, pShift, pYearMth, pAgentCodeIns, pLineGrp, pMode, pSettleTranNo, pUpdBy, pDeductExpOpt, pInstantCardCodeIn,
                                                                                                pLocationGrp, pGlobalPointFxRate, 0, pAuthBy, pCounter, string.Empty, pSettleType, pHavePoint, pCurrLst, pCommLst, pGuid).Where(q => q.wCompNo != 30 && q.wCompNo != 35).ToList();
-                List<SetSettleInstantV3Result> _instantDtlLst = _info.GetSettleInstantRptDetailV3(sCompNo, pCageCodeIn, pDate, pShift, pYearMth, pAgentCodeIns, pLineGrp, pMode, pSettleTranNo, pUpdBy, pDeductExpOpt, pInstantCardCodeIn,
-                                                                                               pLocationGrp, pGlobalPointFxRate, 0, pAuthBy, pCounter, string.Empty, pSettleType, pHavePoint, pCurrLst, pCommLst, pGuid).ToList();
+                    List<SetSettleInstantV3_ByTranNoResult> _instantDtlLst_ByTranNo = _info.GetSettleInstantRptDetailV3_ByTranNo(sCompNo, pCageCodeIn, pDate, pShift, pYearMth, pAgentCodeIns, pLineGrp, pMode, pSettleTranNo, pUpdBy, pDeductExpOpt, pInstantCardCodeIn,
+                                                                                                   pLocationGrp, pGlobalPointFxRate, 0, pAuthBy, pCounter, string.Empty, pSettleType, pHavePoint, pCurrLst, pCommLst, pGuid).ToList();
+
+
+                    foreach (SetSettleInstantV3_ByTranNoResult _item in _instantLst_ByTranNo) {
+                        _instantLst.Add(Share.Utils.CastWithPropertyNames<SetSettleInstantV3Result>(_item));
+                    }
+
+                    foreach (SetSettleInstantV3_ByTranNoResult _item in _instantDtlLst_ByTranNo) {
+                        _instantDtlLst.Add(Share.Utils.CastWithPropertyNames<SetSettleInstantV3Result>(_item));
+                    }
+                }
+                else {
+                    _instantLst = _info.GetSettleInstantRptHeaderV3(sCompNo, pCageCodeIn, pDate, pShift, pYearMth, pAgentCodeIns, pLineGrp, pMode, pSettleTranNo, pUpdBy, pDeductExpOpt, pInstantCardCodeIn,
+                                                                                               pLocationGrp, pGlobalPointFxRate, 0, pAuthBy, pCounter, string.Empty, pSettleType, pHavePoint, pCurrLst, pCommLst, pGuid).Where(q => q.wCompNo != 30 && q.wCompNo != 35).ToList();
+                    _instantDtlLst = _info.GetSettleInstantRptDetailV3(sCompNo, pCageCodeIn, pDate, pShift, pYearMth, pAgentCodeIns, pLineGrp, pMode, pSettleTranNo, pUpdBy, pDeductExpOpt, pInstantCardCodeIn,
+                                                                                                   pLocationGrp, pGlobalPointFxRate, 0, pAuthBy, pCounter, string.Empty, pSettleType, pHavePoint, pCurrLst, pCommLst, pGuid).ToList();
+                }
+                
                 if (_instantLst.Count() > 0 || _instantDtlLst.Count() > 0) {
                     if (!__isMacauTime) {
                         foreach (SetSettleInstantV3Result _rec in _instantLst) {

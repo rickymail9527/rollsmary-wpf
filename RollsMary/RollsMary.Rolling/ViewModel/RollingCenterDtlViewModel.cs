@@ -1758,14 +1758,14 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        private ICommand _OnCheckOutSettleCommandCommand;
-        public ICommand OnCheckOutSettleCommandCommand {
+        private ICommand _CheckOutSettleCommand;
+        public ICommand CheckOutSettleCommand {
             get {
-                if (_OnCheckOutSettleCommandCommand == null)
+                if (_CheckOutSettleCommand == null)
 
-                    _OnCheckOutSettleCommandCommand = new RelayCommand<Object>((param) => OnCheckOutSettleCommand(param));
+                    _CheckOutSettleCommand = new RelayCommand<Object>((param) => OnCheckOutSettleCommand(param));
 
-                return _OnCheckOutSettleCommandCommand;
+                return _CheckOutSettleCommand;
             }
         }
 
@@ -3926,7 +3926,12 @@ namespace RollsMary.Rolling.ViewModel {
 
             GetRollingCenterSourceHistoryModel pRecord = (GetRollingCenterSourceHistoryModel)pObject;
 
-
+            CreatePopup("RollsMary.Settlement.dll", "RollsMary.Settlement.View.SettleInstantV3_ByTranNoView", pRtnToken,
+                new ModelBase() {
+                bAgentCodeIn = pRecord.wAgentCodeIn,
+                bRefNo = pRecord.wTranNo,
+                bData = LoginInfo.wYearMth
+            }, true);
 
         }
 
