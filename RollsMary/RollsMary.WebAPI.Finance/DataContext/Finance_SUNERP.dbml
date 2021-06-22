@@ -1182,19 +1182,6 @@
       <Column Name="ErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.Finance_GetTransferPreview" Method="Finance_GetTransferPreview">
-    <Parameter Name="pLicense_Key" Type="System.String" DbType="VarChar(100)" />
-    <Parameter Name="pXMLFm" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pXMLTo" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
-    <ElementType Name="Finance_GetTransferPreviewResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wLocation" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiSet.Finance_SetSMSReadByCompNo" Method="Finance_SetSMSReadByCompNo">
     <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
     <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
@@ -3300,6 +3287,20 @@
       <Column Name="ProcessID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="AppType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="StartDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetTransferPreview" Method="Finance_GetTransferPreview">
+    <Parameter Name="pLicense_Key" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pXMLFm" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pXMLTo" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
+    <ElementType Name="Finance_GetTransferPreviewResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

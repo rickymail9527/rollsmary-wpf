@@ -1598,8 +1598,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                             wCName_Auth = _agnetCNameFromAuth ?? string.Empty,
                                             wAmount = item.wAmount,
                                             wCurrCode = item.wCurrCode,
-                                            wUpdBy = 10000000,
-                                            wAuthBy = 10000000
+                                            wUpdBy = 1000000000,
+                                            wAuthBy = 1000000000
                                         });
 
                                         foreach (var Subitem in item.Sub_Data) {
@@ -1629,7 +1629,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     _pXML_to = XElement.Parse(_XMLStr_to);
 
 
-                                    _dc.Finance_GetTransferPreview(pRt.pLicenseKey, _pXML_fm, _pXML_to, ref _errCode, ref _errMsg).ToList();
+                                    _dc.Finance_GetTransferPreview(pRt.pLicenseKey, _pXML_fm, _pXML_to, pRt.pAppType, ref _errCode, ref _errMsg).ToList();
 
                                 }
 
@@ -2340,7 +2340,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                             wIVRPwd = _IVRPassword ?? string.Empty,
                                                             wUUID = string.Empty,
                                                             //wTicketNumber = string.Empty,
-                                                            wUpdBy = item.UpdBy >= 1 ? item.UpdBy : 100000001
+                                                            wUpdBy = item.UpdBy >= 1 ? item.UpdBy : 1000000000
                                                         });
 
                                                         _appCode = "";
@@ -2404,7 +2404,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                                 CurrCode = _pitRequestItem.CurrCode ?? string.Empty,
                                                                 Amt = _pitRequestItem.Amt != null ? (decimal)_pitRequestItem.Amt : 0,
                                                                 LoginAppAgentCodeIn = _pitRequestItem.LoginAppAgentCodeIn ?? string.Empty,
-                                                                UpdBy = _pitRequestItem.UpdBy != null && _pitRequestItem.UpdBy >= 1 ? (long)_pitRequestItem.UpdBy : 100000001,
+                                                                UpdBy = _pitRequestItem.UpdBy != null && _pitRequestItem.UpdBy >= 1 ? (long)_pitRequestItem.UpdBy : 1000000000,
                                                                 UpdDT = DateTime.Now,
                                                                 AgentName = _pitRequestItem.AgentName ?? string.Empty
                                                             });
@@ -2519,7 +2519,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                                         wUUID = string.Empty,
                                                                         wImportUUID = _liveLstItem.UUID,
                                                                         //wTicketNumber = string.Empty,
-                                                                        wUpdBy = 100000001
+                                                                        wUpdBy = 1000000000
                                                                     });
 
                                                                     _appCode = "";
@@ -2585,7 +2585,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                                         CurrCode = _pitRequestItem.CurrCode ?? string.Empty,
                                                                         Amt = _pitRequestItem.Amt != null ? (decimal)_pitRequestItem.Amt : 0,
                                                                         LoginAppAgentCodeIn = _pitRequestItem.LoginAppAgentCodeIn ?? string.Empty,
-                                                                        UpdBy = _pitRequestItem.UpdBy != null ? (long)_pitRequestItem.UpdBy : 100000001,
+                                                                        UpdBy = _pitRequestItem.UpdBy != null ? (long)_pitRequestItem.UpdBy : 1000000000,
                                                                         UpdDT = DateTime.Now,
                                                                         AgentName = _pitRequestItem.AgentName ?? string.Empty
                                                                     });
@@ -2622,13 +2622,13 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                         _FinAppsUpdateBy = _rtnList.Select(s => s.wValue).FirstOrDefault();
 
                                                         if (string.IsNullOrEmpty(_FinAppsUpdateBy)) {
-                                                            _FinAppsUpdateBy = "100000001";
+                                                            _FinAppsUpdateBy = "1000000000";
                                                         }
 
                                                     } catch (Exception _ex) {
                                                         _errCode = (int)FinanceErrorCode.SystemFailed;
                                                         _errMsg = "Update User Not Found" + _ex.Message;
-                                                    } finally { _FinAppsUpdateBy = "100000001"; }
+                                                    } finally { _FinAppsUpdateBy = "1000000000"; }
                                                 }
 
                                                 List<SetTransferModel> _fromData = new List<SetTransferModel>();
@@ -3528,7 +3528,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                         wIVRType = string.Empty,
                                                         wIVRPwd = string.Empty,
                                                         wUUID = string.Empty,
-                                                        wUpdBy = item.UpdBy != null && item.UpdBy >= 1 ? item.UpdBy : 100000001
+                                                        wUpdBy = item.UpdBy != null && item.UpdBy >= 1 ? item.UpdBy : 1000000000
                                                     });
 
                                                     _appCode = "";
@@ -3594,7 +3594,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                             CurrCode = _pitRequestItem.CurrCode ?? string.Empty,
                                                             Amt = _pitRequestItem.Amt != null ? (decimal)_pitRequestItem.Amt : 0,
                                                             LoginAppAgentCodeIn = _pitRequestItem.LoginAppAgentCodeIn ?? string.Empty,
-                                                            UpdBy = _pitRequestItem.UpdBy != null && _pitRequestItem.UpdBy >= 1 ? (long)_pitRequestItem.UpdBy : 100000001,
+                                                            UpdBy = _pitRequestItem.UpdBy != null && _pitRequestItem.UpdBy >= 1 ? (long)_pitRequestItem.UpdBy : 1000000000,
                                                             UpdDT = DateTime.Now,
                                                             AgentName = _pitRequestItem.AgentName ?? string.Empty
                                                         });
@@ -3709,7 +3709,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                                     wUUID = string.Empty,
                                                                     wImportUUID = _liveLstItem.UUID,
                                                                     //wTicketNumber = string.Empty,
-                                                                    wUpdBy = 100000001
+                                                                    wUpdBy = 1000000000
                                                                 });
 
                                                                 _appCode = "";
@@ -3775,7 +3775,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                                     CurrCode = _pitRequestItem.CurrCode ?? string.Empty,
                                                                     Amt = _pitRequestItem.Amt != null ? (decimal)_pitRequestItem.Amt : 0,
                                                                     LoginAppAgentCodeIn = _pitRequestItem.LoginAppAgentCodeIn ?? string.Empty,
-                                                                    UpdBy = _pitRequestItem.UpdBy != null ? (long)_pitRequestItem.UpdBy : 100000001,
+                                                                    UpdBy = _pitRequestItem.UpdBy != null ? (long)_pitRequestItem.UpdBy : 1000000000,
                                                                     UpdDT = DateTime.Now,
                                                                     AgentName = _pitRequestItem.AgentName ?? string.Empty
                                                                 });
@@ -4691,7 +4691,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             NeedSpecialOTP = pRt.pNeedSpecialOTP,
                             InactiveLogout = pRt.InactiveLogout,
                             NeedAuth = pRt.NeedAuth,
-                            UpdBy = 100000001
+                            UpdBy = 1000000000
                         };
 
                         BaseJsonModel _baseJsonModel = new BaseJsonModel() {
@@ -6066,8 +6066,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     wCName_Auth = _agnetCNameFromAuth ?? string.Empty,
                                     wAmount = item.wAmount,
                                     wCurrCode = item.wCurrCode,
-                                    wUpdBy = 10000000,
-                                    wAuthBy = 10000000
+                                    wUpdBy = 1000000000,
+                                    wAuthBy = 1000000000
                                 });
 
                                 if (item.Sub_Data != null && item.Sub_Data.Count > 0) {
@@ -6106,7 +6106,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             string _XMLStr_to = Transform.ToXML<SetTransferModel>(_toData).InnerXml;
                             _pXML_to = XElement.Parse(_XMLStr_to);
 
-                            List<Finance_GetTransferPreviewResult> _lst = _dc.Finance_GetTransferPreview(pRt.pLicenseKey, _pXML_fm, _pXML_to, ref _errCode, ref _errMsg).ToList();
+                            List<Finance_GetTransferPreviewResult> _lst = _dc.Finance_GetTransferPreview(pRt.pLicenseKey, _pXML_fm, _pXML_to, pRt.pBaseAppType, ref _errCode, ref _errMsg).ToList();
 
                             if (_lst != null && _lst.Any()) {
                                 _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<GetTransferPreviewModel>()));

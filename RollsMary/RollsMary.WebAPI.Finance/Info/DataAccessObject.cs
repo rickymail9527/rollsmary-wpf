@@ -1556,7 +1556,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                             string _XMLStr_to = Transform.ToXML<SetTransferModel>(_toData).InnerXml;
                                             _pXML_to = XElement.Parse(_XMLStr_to);
 
-                                            _dc.Finance_GetTransferPreview(pRt.pLicenseKey, _pXML_fm, _pXML_to, ref _errCode, ref _errMsg).ToList();
+                                            _dc.Finance_GetTransferPreview(pRt.pLicenseKey, _pXML_fm, _pXML_to, "", ref _errCode, ref _errMsg).ToList();
 
                                             if (_errCode != (int)FinanceErrorCode.NoError || !string.IsNullOrEmpty(_errMsg)) {
                                                 _errCode = (int)FinanceErrorCode.ERR_TRANSFER_FAIL;

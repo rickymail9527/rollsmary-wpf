@@ -1635,7 +1635,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     _pXML_to = XElement.Parse(_XMLStr_to);
 
 
-                                    _dc.Finance_GetTransferPreview(pRt.pLicenseKey, _pXML_fm, _pXML_to, ref _errCode, ref _errMsg).ToList();
+                                    _dc.Finance_GetTransferPreview(pRt.pLicenseKey, _pXML_fm, _pXML_to, "", ref _errCode, ref _errMsg).ToList();
 
                                 }
 
@@ -6107,7 +6107,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             string _XMLStr_to = Transform.ToXML<SetTransferModel>(_toData).InnerXml;
                             _pXML_to = XElement.Parse(_XMLStr_to);
 
-                            List<Finance_GetTransferPreviewResult> _lst = _dc.Finance_GetTransferPreview(pRt.pLicenseKey, _pXML_fm, _pXML_to, ref _errCode, ref _errMsg).ToList();
+                            List<Finance_GetTransferPreviewResult> _lst = _dc.Finance_GetTransferPreview(pRt.pLicenseKey, _pXML_fm, _pXML_to, "", ref _errCode, ref _errMsg).ToList();
 
                             if (_lst != null && _lst.Any()) {
                                 _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<GetTransferPreviewModel>()));
