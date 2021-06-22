@@ -4190,54 +4190,6 @@
       <Column Name="wRewardsDrinkRate01" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetSettleTranInstant" Method="GetSettleTranInstant">
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pUserLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pPaidCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPaidCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pAgentCName" Type="System.String" DbType="NVarChar(30)" />
-    <Parameter Name="pFromDt" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pToDt" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pSettleType" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pEliteMember" Type="System.String" DbType="VarChar(15)" />
-    <ElementType Name="GetSettleTranInstantResult">
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wSettleTranNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
-      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wShift" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wSettleType" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wPaidCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wPaidDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wPaidShift" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wPaidBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wPaidDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wPaidByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wPaidCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wViewGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wToAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wIsRunMonthEnd" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wRecByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wRemarkCancel" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wEliteMember" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wInstantVersion" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wCommDtlSum_Display" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wCommissionCutoff" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetSettleInstantRollingV2" Method="GetSettleInstantRollingV2">
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pDate" Type="System.DateTime" DbType="DateTime" />
@@ -5470,6 +5422,56 @@
       <Column Name="wStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSettleTranInstant" Method="GetSettleTranInstant">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pUserLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pPaidCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPaidCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentCName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pFromDt" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pToDt" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pSettleType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pEliteMember" Type="System.String" DbType="VarChar(15)" />
+    <ElementType Name="GetSettleTranInstantResult">
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wSettleTranNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wShift" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wSettleType" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wPaidCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPaidDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wPaidShift" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wPaidBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wPaidDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wPaidByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wPaidCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wViewGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wToAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wIsRunMonthEnd" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wRecByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wRemarkCancel" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wEliteMember" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wInstantVersion" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wCommDtlSum_Display" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wCommissionCutoff" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wATARefNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wBatchGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
