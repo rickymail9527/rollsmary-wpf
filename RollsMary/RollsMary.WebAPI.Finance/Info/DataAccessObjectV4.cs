@@ -434,7 +434,17 @@ namespace RollsMary.WebAPI.Finance.Info {
             try {
                 using (FinanceDataContext _dcMary = new FinanceDataContext(__csMary)) {
                     _dcMary.CommandTimeout = 180;
-                    _dcMary.SetMthEndInfo(10, pYearMth, pAgentCodeIn, "", "H", "Y", "Y", "1", "ALL", 1, 0, null, pUpdBy, ref pErrCode, ref pMsg);
+
+                    FinApp_GetServiceLogResult _data = new FinApp_GetServiceLogResult();
+                    _data = _dcMary.FinApp_GetServiceLog(pAgentCodeIn).FirstOrDefault();
+
+                    if (_data != null) {
+                        if ((_data.wStartDateTime ?? DateTime.Now).AddMinutes(20) < DateTime.Now) {
+                            _dcMary.SetMthEndInfo(10, pYearMth, pAgentCodeIn, "", "H", "Y", "Y", "1", "ALL", 1, 0, null, pUpdBy, ref pErrCode, ref pMsg);
+                        }
+                    } else {
+                        _dcMary.SetMthEndInfo(10, pYearMth, pAgentCodeIn, "", "H", "Y", "Y", "1", "ALL", 1, 0, null, pUpdBy, ref pErrCode, ref pMsg);
+                    }
 
                 }
 
@@ -7520,23 +7530,23 @@ namespace RollsMary.WebAPI.Finance.Info {
                         }
                     }
 
-                    //int? _mthErrCode = 0;
-                    //string _mthErrMsg = string.Empty;
-                    //
-                    //MthEndInfoGenerate(pRt.pYearMth, pRt.pAgentCodeIn, 1000000000, ref _mthErrCode, ref _mthErrMsg);
-                    //
-                    //if (_mthErrCode == (int)FinanceErrorCode.NoError) {
-                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
-                        _dc.CommandTimeout = 45;
-                        List<Finance_GetAgentPointDtlByMthResult> _lst = _dc.Finance_GetAgentPointDtlByMth(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCurrCode, pRt.pBaseAppType).ToList();
-                        if (_lst != null && _lst.Any()) {
-                            _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentPointDtlByMthModel>()));
+                    int? _mthErrCode = 0;
+                    string _mthErrMsg = string.Empty;
+
+                    MthEndInfoGenerate(pRt.pYearMth, pRt.pAgentCodeIn, 1000000000, ref _mthErrCode, ref _mthErrMsg);
+
+                    if (_mthErrCode == (int)FinanceErrorCode.NoError) {
+                        using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                            _dc.CommandTimeout = 45;
+                            List<Finance_GetAgentPointDtlByMthResult> _lst = _dc.Finance_GetAgentPointDtlByMth(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCurrCode, pRt.pBaseAppType).ToList();
+                            if (_lst != null && _lst.Any()) {
+                                _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentPointDtlByMthModel>()));
+                            }
                         }
+                    } else {
+                        _errCode = _mthErrCode;
+                        _errMsg = _mthErrMsg;
                     }
-                    //} else {
-                    //    _errCode = _mthErrCode;
-                    //    _errMsg = _mthErrMsg;
-                    //}
 
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
@@ -7659,7 +7669,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     int? _mthErrCode = 0;
                     string _mthErrMsg = string.Empty;
 
-                    //MthEndInfoGenerate(_yearMth, pRt.pAgentCodeIn, 1000000000, ref _mthErrCode, ref _mthErrMsg);
+                    MthEndInfoGenerate(_yearMth, pRt.pAgentCodeIn, 1000000000, ref _mthErrCode, ref _mthErrMsg);
 
                     if (_mthErrCode == (int)FinanceErrorCode.NoError) {
                         using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
