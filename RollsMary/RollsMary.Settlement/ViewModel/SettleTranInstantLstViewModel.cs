@@ -232,6 +232,16 @@ namespace RollsMary.Settlement.ViewModel {
             }
         }
 
+        private ICommand __EditRollingCentreCommand;
+        public ICommand EditRollingCentreCommand {
+            get {
+                if (__EditRollingCentreCommand == null) {
+                    __EditRollingCentreCommand = new RelayCommand<object>((param) => OnEditRollingCentre(param));
+                }
+                return __EditRollingCentreCommand;
+            }
+        }
+
         //private ICommand _RecByCNameCommand;
         //public ICommand RecByCNameCommand {
         //    get {
@@ -861,6 +871,19 @@ namespace RollsMary.Settlement.ViewModel {
             Delete
         }
 
+        private void OnEditRollingCentre(object pObject) {
+
+            GetSettleTranInstantResult rst = (GetSettleTranInstantResult)pObject;
+
+            CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView", ViewModelCode.ROLLCENTERDTL
+                   , new ModelBase() {
+                       bActionType = ActionType.EDIT
+                                       , bAgentCodeIn = rst.wAgentCodeIn
+                                       , bGuid = rst.wBatchGuid
+                                       , bRefNo = rst.wATARefNo
+                   }, ActionType.EDIT);
+
+        }
         #endregion private functions
     }
 }
