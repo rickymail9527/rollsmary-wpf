@@ -58,12 +58,12 @@ namespace RollsMary.Agent.ViewModel {
         public override void Cleanup() {
 
 
-
             if (__UcTopDateVM != null) {
                 __UcTopDateVM.PropertyChanged -= __UcTopDateVM_PropertyChanged;
                 __UcTopDateVM = null;
             }
             if (__UcAgentLabelVM != null) {
+                __UcAgentLabelVM.PropertyChanged -= __UcAgentLabelVM_PropertyChanged;
                 __UcAgentLabelVM.Cleanup();
                 __UcAgentLabelVM = null;
             }
@@ -903,8 +903,27 @@ namespace RollsMary.Agent.ViewModel {
             get {
                 if (__UcAgentLabelVM == null) {
                     __UcAgentLabelVM = new UcAgentLabelViewModel();
+                    __UcAgentLabelVM.PropertyChanged += __UcAgentLabelVM_PropertyChanged;
                 }
                 return __UcAgentLabelVM;
+            }
+        }
+
+        private void __UcAgentLabelVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+      
+            switch (e.PropertyName) {
+                case "AgentLabelList":
+
+                    if (__UcAgentLabelVM.AgentLabelList != null) {
+                        //現金客 不能於查數易即出..改為一條龍離場即出
+                        if ((__UcAgentLabelVM.AgentLabelList.Where(q => q.wLabel == "CASHCUST").Count() > 0) &&
+                            (__UcAgentLabelVM.AgentLabelList.Where(q => q.wLabel == "CASHCUST_MTH").Count() == 0)) {
+                            VisSettleTranInstant_V3 = Visibility.Collapsed;
+                        }
+                    }
+                    break;
+                default:
+                    break;
             }
         }
 
@@ -2919,7 +2938,11 @@ namespace RollsMary.Agent.ViewModel {
                         Load_AgentData(_rtn.wAgentCodeIn);
 
 
-                        VisAgentAuth = VisChipTranConvert = VisChipTranDiscountChipExchange = Visibility.Visible;
+
+                        VisChipTranDiscountChipExchange = LoginInfo.wCompLocationGrp == "mac01" ? Visibility.Visible : Visibility.Collapsed;
+
+
+                        VisAgentAuth = VisChipTranConvert = Visibility.Visible;
                         VisGroupMarkerInfo = AgentSummaryData.wIsExtGrp == 'Y' && !base.IsPopup ? Visibility.Visible : Visibility.Collapsed;
 
                         VisChipTranCurrExchange = SysInfo.mSysTable.Where(w => w.wItemCode == "RATE_CARD").Select(m => m.wValue).FirstOrDefault() == AgentCodeIn ? Visibility.Visible : Visibility.Collapsed;

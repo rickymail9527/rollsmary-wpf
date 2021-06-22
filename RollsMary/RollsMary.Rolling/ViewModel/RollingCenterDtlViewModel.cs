@@ -1758,6 +1758,18 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private ICommand _OnCheckOutSettleCommandCommand;
+        public ICommand OnCheckOutSettleCommandCommand {
+            get {
+                if (_OnCheckOutSettleCommandCommand == null)
+
+                    _OnCheckOutSettleCommandCommand = new RelayCommand<Object>((param) => OnCheckOutSettleCommand(param));
+
+                return _OnCheckOutSettleCommandCommand;
+            }
+        }
+
+        
         private ICommand _TipsCommand;
         public ICommand TipsCommand {
             get {
@@ -3186,6 +3198,7 @@ namespace RollsMary.Rolling.ViewModel {
                             wType = "ROLLING",
                             IsSuspend = (item.wIsSuspend == "Y"),
                             wCanRtnLastMthRolling = item.wCanRtnLastMthRolling,
+                            wIsCheckOutSettle = item.wIsCheckOutSettle.ToString(),
                             wExchangeGuid = item.wExchangeGuid,
                             VisExchangeLogBtn = !string.IsNullOrEmpty(item.wExchangeGuid),
                             VisReExchangeLogBtn = item.wCanReExchange == "Y",
@@ -3905,6 +3918,15 @@ namespace RollsMary.Rolling.ViewModel {
                 wRateType = Convert.ToChar(RateType),
                 wChipCode = wChipCode
             }, true);
+
+        }
+
+        private void OnCheckOutSettleCommand(object pObject) {
+            string pRtnToken = "RollICenterCheckOutSettle";
+
+            GetRollingCenterSourceHistoryModel pRecord = (GetRollingCenterSourceHistoryModel)pObject;
+
+
 
         }
 

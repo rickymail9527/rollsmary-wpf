@@ -39899,6 +39899,9 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<System.DateTime> wInDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsCheckOutSettleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool wIsEditableField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -40135,6 +40138,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.wInDateTimeField.Equals(value) != true)) {
                     this.wInDateTimeField = value;
                     this.RaisePropertyChanged("wInDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsCheckOutSettle {
+            get {
+                return this.wIsCheckOutSettleField;
+            }
+            set {
+                if ((this.wIsCheckOutSettleField.Equals(value) != true)) {
+                    this.wIsCheckOutSettleField = value;
+                    this.RaisePropertyChanged("wIsCheckOutSettle");
                 }
             }
         }
