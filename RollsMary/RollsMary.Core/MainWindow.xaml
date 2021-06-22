@@ -336,9 +336,9 @@
                         Width="Auto"
                         MaxWidth="280"
                         Margin="0,0,3,0"
-                        Background="{Binding CFAPPBtnBackgroundColor}"
+                        Background="{Binding IRAPPBtnBackgroundColor}"
                         Command="{Binding IRAPPCommand}"
-                        Foreground="{Binding CFAPPBtnForegroundColor}"
+                        Foreground="{Binding IRAPPBtnForegroundColor}"
                         Style="{StaticResource ButtonStyle_CoreFooter}"
                         Visibility="{Binding ConverterParameter=SUNERP_INSREBATEAPPLICATIONTOKEN, Converter={StaticResource RoleFunctionToVisibilityConverter}}">
                         <StackPanel Orientation="Horizontal">

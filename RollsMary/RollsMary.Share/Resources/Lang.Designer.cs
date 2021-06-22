@@ -10240,7 +10240,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 快批M.
+        ///   Looks up a localized string similar to 及時碼.
         /// </summary>
         public static string global_txtIRAPP {
             get {

@@ -157,10 +157,13 @@ namespace RollsMary.Others.ViewModel {
             base.Run_PrintCommand();
         }
 
-
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            // Core View            
-            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('{pActionType}','{pFunctionCd}','{UpdateUserRid}','{UpdateAuthRid}')");
+            // Core View 
+            if (pFunctionCd == ViewModelCode.AGENTRELATEDOUTSTANDING) {
+                CreatePopup(typeof(Base.View.Popup.PopupAgentRelatedOutstandingView), ViewModelCode.AGENTRELATEDOUTSTANDING, new ModelBase() { bRefNo = pParam.bRefNo, bAgentCodeIn = pParam.bAgentCodeIn, bRowID = pParam.bRowID }, true);
+            } else {
+                ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('{pActionType}','{pFunctionCd}','{UpdateUserRid}','{UpdateAuthRid}')");
+            }
         }
 
         public void PopupAgentRelatedOutstanding(string pFunctionCd, string pAgentCodeIn, long pCustomerRid) {

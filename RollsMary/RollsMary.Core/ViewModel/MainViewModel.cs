@@ -75,6 +75,7 @@ namespace RollsMary.Core.ViewModel {
         private DispatcherTimer __agentApplicationTimer;
         private DispatcherTimer __pitTimer;
         private DispatcherTimer __CFAPPTimer;
+        private DispatcherTimer __IRAPPTimer;
         private DispatcherTimer __exchangeTimer;
         private bool __cardReaderInited = false;
         private volatile bool __isQRDataNamedPipeServerStreamStarted = false;
@@ -134,6 +135,11 @@ namespace RollsMary.Core.ViewModel {
             __CFAPPTimer.Tick += CFAPPTimer_Tick;
             __CFAPPTimer.Interval = new TimeSpan(0, 0, 0, 0, 550);
             __CFAPPTimer.Start();
+
+            __IRAPPTimer = new DispatcherTimer();
+            __IRAPPTimer.Tick += IRAPPTimer_Tick;
+            __IRAPPTimer.Interval = new TimeSpan(0, 0, 0, 0, 550);
+            __IRAPPTimer.Start();
 
             __exchangeTimer = new DispatcherTimer();
             __exchangeTimer.Tick += ExchangeTimer_Tick;
@@ -1739,6 +1745,20 @@ namespace RollsMary.Core.ViewModel {
         public SolidColorBrush CFAPPBtnBackgroundColor {
             get { return __CFAPPBtnBackgroundColor; }
             set { Set(() => CFAPPBtnBackgroundColor, ref __CFAPPBtnBackgroundColor, value); }
+        }
+
+        private SolidColorBrush __IRAPPBtnForegroundColor = new SolidColorBrush(Colors.White);
+
+        public SolidColorBrush IRAPPBtnForegroundColor {
+            get { return __IRAPPBtnForegroundColor; }
+            set { Set(() => IRAPPBtnForegroundColor, ref __IRAPPBtnForegroundColor, value); }
+        }
+
+        private SolidColorBrush __IRAPPBtnBackgroundColor = new SolidColorBrush(Colors.Black);
+
+        public SolidColorBrush IRAPPBtnBackgroundColor {
+            get { return __IRAPPBtnBackgroundColor; }
+            set { Set(() => IRAPPBtnBackgroundColor, ref __IRAPPBtnBackgroundColor, value); }
         }
 
         private SolidColorBrush __exchangeBtnForegroundColor = new SolidColorBrush(Colors.White);
@@ -4617,6 +4637,21 @@ namespace RollsMary.Core.ViewModel {
                 Color color = (Color)ColorConverter.ConvertFromString("#545554");
                 CFAPPBtnBackgroundColor = new SolidColorBrush(color);
                 CFAPPBtnForegroundColor = new SolidColorBrush(Colors.White);
+            }
+        }
+
+        private void IRAPPTimer_Tick(object sender, EventArgs e) {
+            if (IRAPPCnt > 0) {
+                if (Colors.Red.Equals(IRAPPBtnBackgroundColor.Color)) {
+                    Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                    IRAPPBtnBackgroundColor = new SolidColorBrush(color);
+                } else {
+                    IRAPPBtnBackgroundColor = new SolidColorBrush(Colors.Red);
+                }
+            } else {
+                Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                IRAPPBtnBackgroundColor = new SolidColorBrush(color);
+                IRAPPBtnForegroundColor = new SolidColorBrush(Colors.White);
             }
         }
 
