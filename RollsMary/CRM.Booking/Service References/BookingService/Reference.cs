@@ -48539,7 +48539,43 @@ namespace CRM.Booking.BookingService {
         private decimal wBAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wBAmount_S_CashField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wBAmount_S_CashChipField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wBAmount_S_CashChip_NewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wBAmount_S_Cash_NewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wBAmount_S_ChequeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wBAmount_S_Cheque_NewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wBAmount_StoreField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wBAmount_W_CommField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wBAmount_W_Comm_NewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wBAmount_W_RemittanceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wBAmount_W_Remittance_NewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wBAmount_W_WinField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wBAmount_W_Win_NewField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wBAmount_WinField;
@@ -48552,6 +48588,9 @@ namespace CRM.Booking.BookingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wChip_DiscountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCompCNameField;
@@ -48572,13 +48611,52 @@ namespace CRM.Booking.BookingService {
         private string wLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLocationGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wWithdrawAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wWithdrawAmt_StoreField;
+        private decimal wWithdrawAmt_Can_Exchange_DiscountChipField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wWithdrawAmt_WinField;
+        private decimal wWithdrawAmt_DiscountChipField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wWithdrawAmt_StoreField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wWithdrawAmt_Store_CCField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wWithdrawAmt_Store_CC_NewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wWithdrawAmt_Store_CHField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wWithdrawAmt_Store_CH_NewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wWithdrawAmt_Store_NewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wWithdrawAmt_WinField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wWithdrawAmt_Win_CField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wWithdrawAmt_Win_C_NewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wWithdrawAmt_Win_NewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wWithdrawAmt_Win_RField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wWithdrawAmt_Win_R_NewField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -48630,6 +48708,84 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wBAmount_S_Cash {
+            get {
+                return this.wBAmount_S_CashField;
+            }
+            set {
+                if ((this.wBAmount_S_CashField.Equals(value) != true)) {
+                    this.wBAmount_S_CashField = value;
+                    this.RaisePropertyChanged("wBAmount_S_Cash");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wBAmount_S_CashChip {
+            get {
+                return this.wBAmount_S_CashChipField;
+            }
+            set {
+                if ((this.wBAmount_S_CashChipField.Equals(value) != true)) {
+                    this.wBAmount_S_CashChipField = value;
+                    this.RaisePropertyChanged("wBAmount_S_CashChip");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wBAmount_S_CashChip_New {
+            get {
+                return this.wBAmount_S_CashChip_NewField;
+            }
+            set {
+                if ((this.wBAmount_S_CashChip_NewField.Equals(value) != true)) {
+                    this.wBAmount_S_CashChip_NewField = value;
+                    this.RaisePropertyChanged("wBAmount_S_CashChip_New");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wBAmount_S_Cash_New {
+            get {
+                return this.wBAmount_S_Cash_NewField;
+            }
+            set {
+                if ((this.wBAmount_S_Cash_NewField.Equals(value) != true)) {
+                    this.wBAmount_S_Cash_NewField = value;
+                    this.RaisePropertyChanged("wBAmount_S_Cash_New");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wBAmount_S_Cheque {
+            get {
+                return this.wBAmount_S_ChequeField;
+            }
+            set {
+                if ((this.wBAmount_S_ChequeField.Equals(value) != true)) {
+                    this.wBAmount_S_ChequeField = value;
+                    this.RaisePropertyChanged("wBAmount_S_Cheque");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wBAmount_S_Cheque_New {
+            get {
+                return this.wBAmount_S_Cheque_NewField;
+            }
+            set {
+                if ((this.wBAmount_S_Cheque_NewField.Equals(value) != true)) {
+                    this.wBAmount_S_Cheque_NewField = value;
+                    this.RaisePropertyChanged("wBAmount_S_Cheque_New");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wBAmount_Store {
             get {
                 return this.wBAmount_StoreField;
@@ -48638,6 +48794,84 @@ namespace CRM.Booking.BookingService {
                 if ((this.wBAmount_StoreField.Equals(value) != true)) {
                     this.wBAmount_StoreField = value;
                     this.RaisePropertyChanged("wBAmount_Store");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wBAmount_W_Comm {
+            get {
+                return this.wBAmount_W_CommField;
+            }
+            set {
+                if ((this.wBAmount_W_CommField.Equals(value) != true)) {
+                    this.wBAmount_W_CommField = value;
+                    this.RaisePropertyChanged("wBAmount_W_Comm");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wBAmount_W_Comm_New {
+            get {
+                return this.wBAmount_W_Comm_NewField;
+            }
+            set {
+                if ((this.wBAmount_W_Comm_NewField.Equals(value) != true)) {
+                    this.wBAmount_W_Comm_NewField = value;
+                    this.RaisePropertyChanged("wBAmount_W_Comm_New");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wBAmount_W_Remittance {
+            get {
+                return this.wBAmount_W_RemittanceField;
+            }
+            set {
+                if ((this.wBAmount_W_RemittanceField.Equals(value) != true)) {
+                    this.wBAmount_W_RemittanceField = value;
+                    this.RaisePropertyChanged("wBAmount_W_Remittance");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wBAmount_W_Remittance_New {
+            get {
+                return this.wBAmount_W_Remittance_NewField;
+            }
+            set {
+                if ((this.wBAmount_W_Remittance_NewField.Equals(value) != true)) {
+                    this.wBAmount_W_Remittance_NewField = value;
+                    this.RaisePropertyChanged("wBAmount_W_Remittance_New");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wBAmount_W_Win {
+            get {
+                return this.wBAmount_W_WinField;
+            }
+            set {
+                if ((this.wBAmount_W_WinField.Equals(value) != true)) {
+                    this.wBAmount_W_WinField = value;
+                    this.RaisePropertyChanged("wBAmount_W_Win");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wBAmount_W_Win_New {
+            get {
+                return this.wBAmount_W_Win_NewField;
+            }
+            set {
+                if ((this.wBAmount_W_Win_NewField.Equals(value) != true)) {
+                    this.wBAmount_W_Win_NewField = value;
+                    this.RaisePropertyChanged("wBAmount_W_Win_New");
                 }
             }
         }
@@ -48690,6 +48924,19 @@ namespace CRM.Booking.BookingService {
                 if ((object.ReferenceEquals(this.wCageCodeInField, value) != true)) {
                     this.wCageCodeInField = value;
                     this.RaisePropertyChanged("wCageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wChip_Discount {
+            get {
+                return this.wChip_DiscountField;
+            }
+            set {
+                if ((this.wChip_DiscountField.Equals(value) != true)) {
+                    this.wChip_DiscountField = value;
+                    this.RaisePropertyChanged("wChip_Discount");
                 }
             }
         }
@@ -48773,6 +49020,19 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLocationGrp {
+            get {
+                return this.wLocationGrpField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLocationGrpField, value) != true)) {
+                    this.wLocationGrpField = value;
+                    this.RaisePropertyChanged("wLocationGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wWithdrawAmt {
             get {
                 return this.wWithdrawAmtField;
@@ -48786,7 +49046,33 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wWithdrawAmt_Store {
+        public decimal wWithdrawAmt_Can_Exchange_DiscountChip {
+            get {
+                return this.wWithdrawAmt_Can_Exchange_DiscountChipField;
+            }
+            set {
+                if ((this.wWithdrawAmt_Can_Exchange_DiscountChipField.Equals(value) != true)) {
+                    this.wWithdrawAmt_Can_Exchange_DiscountChipField = value;
+                    this.RaisePropertyChanged("wWithdrawAmt_Can_Exchange_DiscountChip");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wWithdrawAmt_DiscountChip {
+            get {
+                return this.wWithdrawAmt_DiscountChipField;
+            }
+            set {
+                if ((this.wWithdrawAmt_DiscountChipField.Equals(value) != true)) {
+                    this.wWithdrawAmt_DiscountChipField = value;
+                    this.RaisePropertyChanged("wWithdrawAmt_DiscountChip");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wWithdrawAmt_Store {
             get {
                 return this.wWithdrawAmt_StoreField;
             }
@@ -48799,7 +49085,72 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wWithdrawAmt_Win {
+        public decimal wWithdrawAmt_Store_CC {
+            get {
+                return this.wWithdrawAmt_Store_CCField;
+            }
+            set {
+                if ((this.wWithdrawAmt_Store_CCField.Equals(value) != true)) {
+                    this.wWithdrawAmt_Store_CCField = value;
+                    this.RaisePropertyChanged("wWithdrawAmt_Store_CC");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wWithdrawAmt_Store_CC_New {
+            get {
+                return this.wWithdrawAmt_Store_CC_NewField;
+            }
+            set {
+                if ((this.wWithdrawAmt_Store_CC_NewField.Equals(value) != true)) {
+                    this.wWithdrawAmt_Store_CC_NewField = value;
+                    this.RaisePropertyChanged("wWithdrawAmt_Store_CC_New");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wWithdrawAmt_Store_CH {
+            get {
+                return this.wWithdrawAmt_Store_CHField;
+            }
+            set {
+                if ((this.wWithdrawAmt_Store_CHField.Equals(value) != true)) {
+                    this.wWithdrawAmt_Store_CHField = value;
+                    this.RaisePropertyChanged("wWithdrawAmt_Store_CH");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wWithdrawAmt_Store_CH_New {
+            get {
+                return this.wWithdrawAmt_Store_CH_NewField;
+            }
+            set {
+                if ((this.wWithdrawAmt_Store_CH_NewField.Equals(value) != true)) {
+                    this.wWithdrawAmt_Store_CH_NewField = value;
+                    this.RaisePropertyChanged("wWithdrawAmt_Store_CH_New");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wWithdrawAmt_Store_New {
+            get {
+                return this.wWithdrawAmt_Store_NewField;
+            }
+            set {
+                if ((this.wWithdrawAmt_Store_NewField.Equals(value) != true)) {
+                    this.wWithdrawAmt_Store_NewField = value;
+                    this.RaisePropertyChanged("wWithdrawAmt_Store_New");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wWithdrawAmt_Win {
             get {
                 return this.wWithdrawAmt_WinField;
             }
@@ -48807,6 +49158,71 @@ namespace CRM.Booking.BookingService {
                 if ((this.wWithdrawAmt_WinField.Equals(value) != true)) {
                     this.wWithdrawAmt_WinField = value;
                     this.RaisePropertyChanged("wWithdrawAmt_Win");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wWithdrawAmt_Win_C {
+            get {
+                return this.wWithdrawAmt_Win_CField;
+            }
+            set {
+                if ((this.wWithdrawAmt_Win_CField.Equals(value) != true)) {
+                    this.wWithdrawAmt_Win_CField = value;
+                    this.RaisePropertyChanged("wWithdrawAmt_Win_C");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wWithdrawAmt_Win_C_New {
+            get {
+                return this.wWithdrawAmt_Win_C_NewField;
+            }
+            set {
+                if ((this.wWithdrawAmt_Win_C_NewField.Equals(value) != true)) {
+                    this.wWithdrawAmt_Win_C_NewField = value;
+                    this.RaisePropertyChanged("wWithdrawAmt_Win_C_New");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wWithdrawAmt_Win_New {
+            get {
+                return this.wWithdrawAmt_Win_NewField;
+            }
+            set {
+                if ((this.wWithdrawAmt_Win_NewField.Equals(value) != true)) {
+                    this.wWithdrawAmt_Win_NewField = value;
+                    this.RaisePropertyChanged("wWithdrawAmt_Win_New");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wWithdrawAmt_Win_R {
+            get {
+                return this.wWithdrawAmt_Win_RField;
+            }
+            set {
+                if ((this.wWithdrawAmt_Win_RField.Equals(value) != true)) {
+                    this.wWithdrawAmt_Win_RField = value;
+                    this.RaisePropertyChanged("wWithdrawAmt_Win_R");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wWithdrawAmt_Win_R_New {
+            get {
+                return this.wWithdrawAmt_Win_R_NewField;
+            }
+            set {
+                if ((this.wWithdrawAmt_Win_R_NewField.Equals(value) != true)) {
+                    this.wWithdrawAmt_Win_R_NewField = value;
+                    this.RaisePropertyChanged("wWithdrawAmt_Win_R_New");
                 }
             }
         }

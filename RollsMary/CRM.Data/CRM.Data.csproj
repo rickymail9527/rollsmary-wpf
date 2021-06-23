@@ -156,6 +156,7 @@
     </Compile>
     <Compile Include="Extend\Agent\ActionAccountRelationshipsAnalysisResult.cs" />
     <Compile Include="Extend\Booking\AdditionalExpensesResult.cs" />
+    <Compile Include="Extend\Booking\GetAgentChipsByCage_CRMResult.cs" />
     <Compile Include="Extend\Booking\GetAirticketDetailsByOrderNoResult.cs" />
     <Compile Include="Extend\Booking\GetAirTicketPassengerLstResult.cs" />
     <Compile Include="Extend\Booking\GetAirTicketRouteLstResult.cs" />

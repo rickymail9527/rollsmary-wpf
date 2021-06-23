@@ -610,7 +610,7 @@ namespace CRM.Booking.ViewModel {
                     return 0;
                 } else {
                     if (!IsAutoAdjust && !IsWithStore) {
-                        return AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt_Win > 0).Sum(q => q.wWithdrawAmt_Win) ?? 0;
+                        return AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt_Win > 0).Sum(q => q.wWithdrawAmt_Win);
                     } else {
                         return AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt > 0).Sum(q => q.wWithdrawAmt) ?? 0;
                     }
@@ -1755,7 +1755,7 @@ namespace CRM.Booking.ViewModel {
                         }
 
                         //Hide 不要選擇全部
-                        AgentChipsByCage_Data = new ObservableCollection<GetAgentChipsByCage_CRMResult>(AgentChipsByCage_Full_Data.Where(q => q.wBAmount != 0).ToList());
+                        AgentChipsByCage_Data = new ObservableCollection<GetAgentChipsByCage_CRMResult>(AgentChipsByCage_Full_Data.Where(q => q.wBAmount != 0 || q.wChip_Discount != 0).ToList());
 
                     } else {
                         if (AgentChipsByCage_Full_Data != null) {
@@ -1826,8 +1826,8 @@ namespace CRM.Booking.ViewModel {
                 RaisePropertyChanged("wTotalWithDraw");
 
                 if (ParamIn.bActionType.Equals(ActionType.INSERT) && !IsStoreCard && !IsStoreNegative) {
-                    if (_data.wWithdrawAmt > _data.wBAmount) {
-                        _data.wWithdrawAmt = _data.wBAmount;
+                    if (_data.wWithdrawAmt > _data.wBAmount + _data.wChip_Discount) {
+                        _data.wWithdrawAmt = _data.wBAmount + _data.wChip_Discount;
                     }
                 }
             }
