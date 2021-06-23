@@ -8239,7 +8239,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        List<Finance_GetAgentChipTranDetailResult> _lst = _dc.Finance_GetAgentChipTranDetail(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pBaseAppType).ToList();
+                        List<Finance_GetAgentChipTranDetailResult> _lst = _dc.Finance_GetAgentChipTranDetail(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pChipType, pRt.pBaseAppType).ToList();
 
                         if (_lst != null && _lst.Any()) {
 
