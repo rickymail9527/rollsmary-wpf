@@ -10648,7 +10648,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 DialCd = _dialCd,
                                 Tel = _tel,
                                 LanguageCd = pRt.pLangCd,
-                                ShowType = pRt.pBaseAppsId
+                                ShowType = pRt.pBaseAppType
                             };
                             var __rp = new GetAgentPostRp();
                             __rp = RollsMary.Share.Utils.CallApi_JsonStr<GetAgentPostRp>(_SFBOEndPoint, "/api/mary/agent/post", _rt, 5000, Share.Utils.CallApiMethod.GET);
