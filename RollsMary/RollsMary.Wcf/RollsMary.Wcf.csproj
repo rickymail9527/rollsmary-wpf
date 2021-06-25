@@ -15,7 +15,7 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort>
     </IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>
@@ -691,6 +691,7 @@
     <Compile Include="ResponseModels\Marker\GetBPlayTranDtl_MarkerRp.cs" />
     <Compile Include="ResponseModels\Marker\GetCreditApplicationListRp.cs" />
     <Compile Include="ResponseModels\Marker\GetBlackListInfoByMatchKeyV2Rp.cs" />
+    <Compile Include="ResponseModels\Marker\GetInstantRebateApplication_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Marker\GetTelebetWalletTranByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marker\SetCreditTranPresetAmtDateExtendRp.cs" />
     <Compile Include="ResponseModels\Marker\SetProcessTelebetWalletTranRp.cs" />

@@ -1466,6 +1466,25 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetInstantRebateApplication_ByAgentCodeInRp GetInstantRebateApplication_ByAgentCodeIn(GetInstantRebateApplication_ByAgentCodeInRt pRt) {
+            GetInstantRebateApplication_ByAgentCodeInRp _rp = new GetInstantRebateApplication_ByAgentCodeInRp();
+
+            string _msg = String.Empty;
+
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.wLst = _info.GetInstantRebateApplication_ByAgentCodeIn(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
         #endregion "SUNERP"
     }
 }

@@ -556,6 +556,17 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private decimal _InputTimely = 0;
+        public decimal InputTimely {
+            get { return _InputTimely; }
+            set {
+                if (value < 0) {
+                    value = 0;
+                }
+                Set(() => InputTimely, ref _InputTimely, value);
+            }
+        }
+
         private decimal _InputHoldMAXIOU = 0;
         public decimal InputHoldMAXIOU {
             get { return _InputHoldMAXIOU; }
@@ -3513,7 +3524,7 @@ namespace RollsMary.Rolling.ViewModel {
             //未轉碼--------------------------------------------------
 
             //SOURCE             
-            wCashAmt = ChipTranLst.Select(x => x.wAmount).Sum() + IOULst.Where(x => x.wSourceType == "HOLD_STORE").Select(x => x.wAmount).Sum();
+            wCashAmt = ChipTranLst.Select(x => x.wAmount).Sum() + IOULst.Where(x => new string[] { "HOLD_STORE", "TIMELY" }.Contains(x.wSourceType)).Select(x => x.wAmount).Sum();
             wCashAmt = wCashAmt + wDrawAmount;
 
             wCapitalAmt = IOULst.Where(x => new string[] { "CAPITAL", "CAPITAL_M", "CREDIT", "HOLD_COMM", "MTHINT_M" }.Contains(x.wSourceType)).Select(x => x.wAmount).Sum();
@@ -4309,6 +4320,10 @@ namespace RollsMary.Rolling.ViewModel {
 
             if (InputHoldComm > 0) {
                 OnAddNewIOUCommand(InputHoldComm, "HOLD_COMM");
+            }
+
+            if (InputTimely > 0) {
+                OnAddNewIOUCommand(InputTimely, "TIMELY");
             }
 
             if (InputHoldMAXIOU > 0) {

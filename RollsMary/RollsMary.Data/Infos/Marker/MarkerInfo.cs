@@ -1676,48 +1676,28 @@ namespace RollsMary.Data.Infos.Marker {
             }
         }
 
+        public List<DataContext.SUNERP.MarkerContext.GetInstantRebateApplication_ByAgentCodeInResult> GetInstantRebateApplication_ByAgentCodeIn(GetInstantRebateApplication_ByAgentCodeInRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.MarkerContext.GetInstantRebateApplication_ByAgentCodeInResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.MarkerContext.MarkerDataContext _dc = new DataContext.SUNERP.MarkerContext.MarkerDataContext(SUNERPRptConnectionString)) {
+                    _rtnList = _dc.GetInstantRebateApplication_ByAgentCodeIn(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pMainType).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetInstantRebateApplication_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
         #endregion  "SUNERP db"
 
 
-        //Move to Base
-        //public string GetCentroidPersonCheckHTML(GetCentroidPersonCheckHTMLRt pRt, ref string pMsg) {
-        //    //GetCentroidPersonCheckHTMLRp _rtn = new GetCentroidPersonCheckHTMLRp();
-        //    string _rtn;
-        //    CentroidPersonCheckHTMLRt _postContent = new CentroidPersonCheckHTMLRt() {
-        //        junket_code = "SUNCITY",
-        //        person_code = pRt.pAgentCode,
-        //        person_name = pRt.pAgentName,
-        //        person_id_type = pRt.pIDType,
-        //        person_id_no = pRt.pIDNo,
-        //        person_birthdate = pRt.pBirthDate,
-        //        search_mode = pRt.pMode.ToString(),
-        //        company_name_json = pRt.pCompanyName
-        //    };
 
-        //    try {
-        //        string _clientCertPath = HttpContext.Current.Server.MapPath("./Cert/CentroidClientCert.cer");
-        //        string _endPoint = StaticSysInfo.mSysTable.Where(q => q.wItemCode == "CENTROID_WEBAPI_ENDPOINT").FirstOrDefault().wValue;
-        //        _rtn = PostCentroid(_endPoint + "/V1/person_check_html/", JsonConvert.SerializeObject(_postContent), _clientCertPath);
-        //        pMsg = "OK";
-        //    } catch (Exception _ex) {
-        //        pMsg = _ex.Message;
-        //        AcsUtils.WriteEvtLog("", _ex);
-        //        throw new Exception(_ex.Message);
-        //    }
-        //    return _rtn;
-        //}
     }
 
-    //Move to Base
-    //class CentroidPersonCheckHTMLRt {
-    //    public string junket_code { get; set; }
-    //    public string person_code { get; set; }
-    //    public string person_name { get; set; }
-    //    public string person_id_type { get; set; }
-    //    public string person_id_no { get; set; }
-    //    public DateTime person_birthdate { get; set; }
-    //    public string search_mode { get; set; }
-    //    public string[] company_name_json { get; set; }
 
-    //}
 }

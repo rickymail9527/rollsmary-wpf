@@ -35234,4 +35234,10 @@
 	<data name="global_txtIRAPP" xml:space="preserve">
     <value>及時碼</value>
   </data>
+  <data name="RollSourceType_TIMELY" xml:space="preserve">
+    <value>及時M</value>
+  </data>
+  <data name="typeMarkerActionType_TIMELY" xml:space="preserve">
+    <value>及時M</value>
+  </data>
 </root>

@@ -154,6 +154,8 @@ namespace RollsMary.Marker.Service {
         SetProcessTelebetWalletTranRp SetProcessTelebetWalletTran(SetProcessTelebetWalletTranRt pRt);
 
         Task<GetAgentOverdueMarkerSummaryByAgentCodeInRp> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt);
+
+        Task<GetInstantRebateApplication_ByAgentCodeInRp> GetInstantRebateApplication_ByAgentCodeInAsync(GetInstantRebateApplication_ByAgentCodeInRt pRt);
         #endregion "SUNERP"
     }
 }
