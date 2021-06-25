@@ -11,7 +11,8 @@ namespace RollsMary.Share.Global.Constants {
             POINT_APP,
             SPECIFICCOMM_APP,
             RETURNCOMM_APP,
-            CREDITCONTROL_APP
+            CREDITCONTROL_APP,
+            INSREBATE_APP
         }
 
         public enum SubRecType {
@@ -23,8 +24,8 @@ namespace RollsMary.Share.Global.Constants {
             POINT_APP,
             SPECIFICCOMM_APP,
             RETURNCOMM_APP,
-            CREDITCONTROL_APP
-
+            CREDITCONTROL_APP,
+            INSREBATE_APP
         }
 
         public readonly static List<AgentApplicationStatus> VALID_STATUS_LIST = new List<AgentApplicationStatus>() {

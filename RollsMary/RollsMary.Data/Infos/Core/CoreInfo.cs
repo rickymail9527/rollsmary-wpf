@@ -1333,6 +1333,22 @@ namespace RollsMary.Data.Infos.Core {
             }
         }
 
+        public DataContext.SUNERP.CoreContext.GetIRAgentApplicationCountResult GetIRAgentApplicationCount(GetIRAgentApplicationCountRt pRt, ref string pMsg) {
+            DataContext.SUNERP.CoreContext.GetIRAgentApplicationCountResult _rtn = new DataContext.SUNERP.CoreContext.GetIRAgentApplicationCountResult();
+            try {
+                using (DataContext.SUNERP.CoreContext.CoreDataContext _dc = new DataContext.SUNERP.CoreContext.CoreDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetIRAgentApplicationCount(pRt.pCompNo).FirstOrDefault();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetIRAgentApplicationCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
         #region Private Function
 
         public Boolean GetSuncityGrpEmployeeID(String pUserWindowLoginId, ref string pRtnEmployeeID) {
