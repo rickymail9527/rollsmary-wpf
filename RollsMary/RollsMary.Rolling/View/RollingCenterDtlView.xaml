@@ -1703,6 +1703,12 @@
                                                         Style="{StaticResource TextBoxStyle}"
                                                         Text="{Binding InputHoldMAXIOU, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
 
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.typeMarkerActionType_TIMELY}" />
+                                                    <b:TextBoxEx
+                                                        MinWidth="50"
+                                                        Style="{StaticResource TextBoxStyle}"
+                                                        Text="{Binding InputTimely, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+
                                                 </StackPanel>
                                                 <StackPanel Orientation="Horizontal" Visibility="{Binding VisICRSource, Converter={StaticResource BoolToVisibilityConverter}}">
                                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtRollTypeCodeCash}" />

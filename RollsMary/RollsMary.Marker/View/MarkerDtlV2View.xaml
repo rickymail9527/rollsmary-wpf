@@ -565,6 +565,37 @@
                             </Border>
                         </Border>
 
+
+                        <!--  Row 12 核准單號  -->
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="0"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_APPRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtAPPRefNo}" />
+                            </Border>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="1"
+                            Grid.ColumnSpan="3"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_APPRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                <ComboBox
+                                    Width="500"
+                                    HorizontalAlignment="Left"
+                                    DisplayMemberPath="DisplayRefNo"
+                                    IsEnabled="{Binding IsEnabled}"
+                                    ItemsSource="{Binding InstantRebateApplicationLst}"
+                                    SelectedValue="{Binding InstantRebateApplication}" />
+                            </Border>
+                        </Border>
+
                         <!--  Row 13 凍結金額  -->
                         <Border
                             Grid.Row="13"

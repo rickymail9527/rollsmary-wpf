@@ -35228,4 +35228,10 @@
   <data name="txtRCSettle" xml:space="preserve">
     <value>轉碼離場即出</value>
   </data>
+  <data name="RollSourceType_TIMELY" xml:space="preserve">
+    <value>及時M</value>
+  </data>
+  <data name="typeMarkerActionType_TIMELY" xml:space="preserve">
+    <value>及時M</value>
+  </data>
 </root>

@@ -16,6 +16,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<RollSourceModel> _lst_RollSource_Poker = new List<RollSourceModel>();
         private static List<RollSourceModel> _lst_RollSource_Hold_Store = new List<RollSourceModel>();
         private static List<RollSourceModel> _lst_RollSource_Hold_Comm = new List<RollSourceModel>();
+        private static List<RollSourceModel> _lst_RollSource_timely = new List<RollSourceModel>();
         //private static List<RollSourceModel> _lst_RollSource_Hold_IOU = new List<RollSourceModel>();
         private static List<RollSourceModel> _lst_RollSource_All = new List<RollSourceModel>();
         private static List<RollSourceModel> _lst_RollSource_DICJ = new List<RollSourceModel>();
@@ -53,9 +54,11 @@ namespace RollsMary.Share.Global.OptionLst {
 
             _lst_RollSource.Add(new RollSourceModel() { Key = "HOLD_STORE", Title = Lang.RollSourceType_HOLD_STORE, wTranType = "SO" });
             _lst_RollSource.Add(new RollSourceModel() { Key = "HOLD_COMM", Title = Lang.RollSourceType_HOLD_COMM, wTranType = "SO" });
+            _lst_RollSource.Add(new RollSourceModel() { Key = "TIMELY", Title = Lang.RollSourceType_TIMELY, wTranType = "SO" });
 
             _lst_RollSource_Hold_Store.Add(new RollSourceModel() { Key = "HOLD_STORE", Title = Lang.RollSourceType_HOLD_STORE, wTranType = "SO" });
             _lst_RollSource_Hold_Comm.Add(new RollSourceModel() { Key = "HOLD_COMM", Title = Lang.RollSourceType_HOLD_COMM, wTranType = "SO" });
+            _lst_RollSource_timely.Add(new RollSourceModel() { Key = "TIMELY", Title = Lang.RollSourceType_TIMELY, wTranType = "SO" });
             //_lst_RollSource_Hold_IOU.Add(new RollSourceModel() { Key = "HOLD_MAXIOU", Title = Lang.typeMarkerActionType_HOLDMAXIOU, wTranType = "CIO" });
 
 
@@ -87,6 +90,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst_RollSource_IOUPenalty.Add(new Option() { Key = "IOU", Title = Lang.RollSourceType_IOU });
             _lst_RollSource_IOUPenalty.Add(new Option() { Key = "HOLD_STORE", Title = Lang.RollSourceType_HOLD_STORE });
             _lst_RollSource_IOUPenalty.Add(new Option() { Key = "HOLD_COMM", Title = Lang.RollSourceType_HOLD_COMM });
+            _lst_RollSource_IOUPenalty.Add(new Option() { Key = "TIMELY", Title = Lang.RollSourceType_TIMELY });
 
             _lst_RollSource_IOUPenalty_All.Add(new Option() { Key = "", Title = Lang.All });
             _lst_RollSource_IOUPenalty_All.AddRange(_lst_RollSource_IOUPenalty);
@@ -153,6 +157,11 @@ namespace RollsMary.Share.Global.OptionLst {
         public static List<RollSourceModel> Options_RollSource_Hold_Comm {
             get {
                 return _lst_RollSource_Hold_Comm;
+            }
+        }
+        public static List<RollSourceModel> Options_RollSource_Timely {
+            get {
+                return _lst_RollSource_timely;
             }
         }
         //public static List<RollSourceModel> Options_RollSource_Hold_IOU {

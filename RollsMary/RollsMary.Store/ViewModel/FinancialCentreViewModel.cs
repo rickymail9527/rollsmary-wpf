@@ -2069,7 +2069,7 @@ namespace RollsMary.Store.ViewModel {
                         AgentChipsByCage_Data = AgentChipsByCage_Full_Data;
                     } else {
                         //Hide
-                        AgentChipsByCage_Data = new ObservableCollection<GetAgentChipsByCageResult>(AgentChipsByCage_Full_Data.Where(q => q.wBAmount != 0).ToList());
+                        AgentChipsByCage_Data = new ObservableCollection<GetAgentChipsByCageResult>(AgentChipsByCage_Full_Data.Where(q => q.wBAmount != 0 || q.wChip_Discount != 0).ToList());
                     }
                 }
             }
@@ -5837,7 +5837,7 @@ namespace RollsMary.Store.ViewModel {
                             AgentChipsByCage_Data = AgentChipsByCage_Full_Data;
                         } else {
                             //Hide
-                            AgentChipsByCage_Data = new ObservableCollection<GetAgentChipsByCageResult>(AgentChipsByCage_Full_Data.Where(q => q.wBAmount != 0).ToList());
+                            AgentChipsByCage_Data = new ObservableCollection<GetAgentChipsByCageResult>(AgentChipsByCage_Full_Data.Where(q => q.wBAmount != 0 || q.wChip_Discount != 0).ToList());
                         }
 
                     } else {

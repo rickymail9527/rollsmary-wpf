@@ -16630,6 +16630,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 及時M.
+        /// </summary>
+        public static string RollSourceType_TIMELY {
+            get {
+                return ResourceManager.GetString("RollSourceType_TIMELY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 離場.
         /// </summary>
         public static string RollStatusOptC {
@@ -78691,6 +78700,15 @@ namespace RollsMary.Share.Resources {
         public static string typeMarkerActionType_POKERPROS {
             get {
                 return ResourceManager.GetString("typeMarkerActionType_POKERPROS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 及時M.
+        /// </summary>
+        public static string typeMarkerActionType_TIMELY {
+            get {
+                return ResourceManager.GetString("typeMarkerActionType_TIMELY", resourceCulture);
             }
         }
         

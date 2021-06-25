@@ -1112,6 +1112,7 @@ namespace RollsMary.Rolling.ViewModel {
                     case "CREDIT":
                     case "HOLD_COMM":
                     case "MTHINT_M":
+                    case "TIMELY":
                         wShareCreditAmount = IOURecordSelected.wAmount;
                         break;
                     case "HOLD_STORE":
