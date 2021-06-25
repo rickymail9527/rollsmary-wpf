@@ -33,11 +33,11 @@ namespace RollsMary.Share.Global.Constants {
         };
 
         public readonly static List<SubRecType> VALID_SUB_REC_TYPE_LIST = new List<SubRecType>() {
-            SubRecType.ACCOUNT_APP, SubRecType.CREDIT_LONG_APP, SubRecType.CREDIT_TEMP_APP, SubRecType.PENALTY_APP, SubRecType.SHARE_APP, SubRecType.POINT_APP, SubRecType.SPECIFICCOMM_APP, SubRecType.RETURNCOMM_APP, SubRecType.INSREBATE_APP
+            SubRecType.ACCOUNT_APP, SubRecType.CREDIT_LONG_APP, SubRecType.CREDIT_TEMP_APP, SubRecType.PENALTY_APP, SubRecType.SHARE_APP, SubRecType.POINT_APP, SubRecType.SPECIFICCOMM_APP, SubRecType.RETURNCOMM_APP
         };
 
         public readonly static List<SubRecType> VALID_CAGE_SUB_REC_TYPE_LIST = new List<SubRecType>() {
-            SubRecType.ACCOUNT_APP, SubRecType.CREDIT_LONG_APP, SubRecType.CREDIT_TEMP_APP, SubRecType.SHARE_APP,SubRecType.CREDITCONTROL_APP, SubRecType.INSREBATE_APP
+            SubRecType.ACCOUNT_APP, SubRecType.CREDIT_LONG_APP, SubRecType.CREDIT_TEMP_APP, SubRecType.SHARE_APP,SubRecType.CREDITCONTROL_APP
         };
 
         public readonly static List<SubRecType> VALID_MEMBER_SUB_REC_TYPE_LIST = new List<SubRecType>() {

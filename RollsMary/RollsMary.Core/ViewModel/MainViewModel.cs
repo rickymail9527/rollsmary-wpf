@@ -5550,7 +5550,6 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private void OnIRAPPCommand() {
-            GetIRAPPRequestCount(); // For TESTING Only
             CreatePage("RollsMary.Others.dll", "RollsMary.Others.View.InstantRebateApplTokenCefView", ViewModelCode.SUNERP_INSREBATEAPPLICATIONTOKEN, new ModelBase() { });
         }
 
