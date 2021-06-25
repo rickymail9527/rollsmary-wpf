@@ -4551,7 +4551,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 IDatabase _redisDB = _redis.GetDatabase(6);
                                 Guid _guid = Guid.NewGuid();
 
-                                string _redisKey = pRt.pDialCode + "|" + pRt.pTel + "|MACAU";
+                                string _redisKey = pRt.pDialCode + "|" + pRt.pTel + "|" + pRt.pBaseAppType;
 
                                 if (!_redisDB.KeyExists(_redisKey)) {
                                     _redisDB.StringSet(_redisKey, pRt.pAppsId, new TimeSpan(0, 30, 0));

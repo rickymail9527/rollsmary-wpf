@@ -22,7 +22,7 @@ namespace RollsMary.Share.WebAPI.Models {
             this.ErrMessage = message;
         }
 
-        public FinanceException(SCMv3ErrorCode code, string message) : base(message) {
+        public FinanceException(FinanceErrorCode code, string message) : base(message) {
             this.Code = (int)code;
             this.ErrMessage = message;
         }
@@ -33,7 +33,7 @@ namespace RollsMary.Share.WebAPI.Models {
             this.Extra = extra;
         }
 
-        public FinanceException(SCMv3ErrorCode code, string message, object extra) : base(message) {
+        public FinanceException(FinanceErrorCode code, string message, object extra) : base(message) {
             this.Code = (int)code;
             this.ErrMessage = message;
             this.Extra = extra;
