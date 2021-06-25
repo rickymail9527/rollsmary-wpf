@@ -125,6 +125,13 @@ namespace RollsMary.Data.DataContext.SUNERP.CoreContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo);
 			return ((ISingleResult<GetCFAgentApplicationCountResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetIRAgentApplicationCount")]
+		public ISingleResult<GetIRAgentApplicationCountResult> GetIRAgentApplicationCount([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo);
+			return ((ISingleResult<GetIRAgentApplicationCountResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetTelebetTranFundInRequestCountResult
@@ -745,6 +752,32 @@ namespace RollsMary.Data.DataContext.SUNERP.CoreContext
 		private System.Nullable<int> _Total;
 		
 		public GetCFAgentApplicationCountResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Total", DbType="Int")]
+		public System.Nullable<int> Total
+		{
+			get
+			{
+				return this._Total;
+			}
+			set
+			{
+				if ((this._Total != value))
+				{
+					this._Total = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetIRAgentApplicationCountResult
+	{
+		
+		private System.Nullable<int> _Total;
+		
+		public GetIRAgentApplicationCountResult()
 		{
 		}
 		

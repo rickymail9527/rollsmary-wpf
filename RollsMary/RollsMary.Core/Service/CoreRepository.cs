@@ -1002,6 +1002,18 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
+        public async Task<GetIRAgentApplicationCountRp> GetIRAgentApplicationCount(GetIRAgentApplicationCountRt pRt) {
+            GetIRAgentApplicationCountRp _rtnList = new GetIRAgentApplicationCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = await _client.GetIRAgentApplicationCountAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
+
         #region SUNAPPS
         public string SUNAPPS_GetQRCodeData(string pRt) {
             using (var _client = CreateClient()) {
@@ -1031,7 +1043,7 @@ namespace RollsMary.Core.Service {
 
 
         #region financeapps
-      
+
         public GetFinanceAppsLivePitRequestContentRp GetFinanceAppsLivePitRequestContent(GetFinanceAppsLivePitRequestContentRt pRt) {
             GetFinanceAppsLivePitRequestContentRp _rtn = new GetFinanceAppsLivePitRequestContentRp();
 

@@ -134,7 +134,7 @@ namespace RollsMary.Core {
                 }
 
                 __connection = new HubConnection(SysInfo.mSysTable.Where(w => w.wItemCode == "SIGNAL_R_URL").Select(s => s.wValue).FirstOrDefault() ?? "", "group=" + pCompNo + "," + "cage=" + pCageCodeIn + _channelStr);
-                //__connection = new HubConnection("http://192.168.0.50:9900", "group =" + pCompNo + _channelStr);
+                //__connection = new HubConnection("http://192.168.1.170:9900", "group=" + pCompNo + "," + "cage=" + pCageCodeIn + _channelStr);
 
                 __proxy = __connection.CreateHubProxy("RollsMaryHub");
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateCount", OnUpdateCount);
@@ -145,6 +145,7 @@ namespace RollsMary.Core {
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetV2Count", OnUpdateTelebetV2Count);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdatePitRequestCount", OnUpdatePitRequestCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateCFAgentApplicationCount", OnUpdateCFAgentApplicationCount);
+                __proxy.On<string, int, DateTime, char?, string>("pushUpdateIRAgentApplicationCount", OnUpdateIRAgentApplicationCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateRemittanceTranExchangeCount", OnUpdateRemittanceTranExchangeCount);
                 __proxy.On<string, int, DateTime, string>("pushUpdateRemittanceShiftCount", OnUpdateRemittanceShiftCount);
                 __proxy.On<string, char>("pushRollsMaryVersion", OnPushRollsMaryVersion);
@@ -421,6 +422,19 @@ namespace RollsMary.Core {
             });
 
             OnPushMessage(new UpdateCountMessage {
+                Type = pType,
+                Count = pCount,
+                UpdByName = pUpdByName
+            });
+        }
+
+        private static void OnUpdateIRAgentApplicationCount(string pType, int pCount, DateTime pShiftDate, char? pShift, string pUpdByName) {
+            Messenger.Default.Send(new UpdateIRApplTokenCountMessage {
+                Type = pType,
+                Count = pCount
+            });
+
+            OnPushMessage(new UpdateIRApplTokenCountMessage {
                 Type = pType,
                 Count = pCount,
                 UpdByName = pUpdByName

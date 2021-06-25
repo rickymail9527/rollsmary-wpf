@@ -211,6 +211,7 @@
     <Compile Include="Model\AgentRelatedOutstandingItemModel.cs" />
     <Compile Include="Model\AgentRelatedOutstandingModel.cs" />
     <Compile Include="Model\Extend\GetRecentAgentBenefitsListV2Result.cs" />
+    <Compile Include="Model\Messages\UpdateIRApplTokenCountMessage.cs" />
     <Compile Include="Model\Messages\UpdateCreditApplicationCountMessage.cs" />
     <Compile Include="Model\PreferenceProfileModel.cs" />
     <Compile Include="Model\PreferenceTranModel.cs" />
