@@ -1863,6 +1863,7 @@ namespace RollsMary.Store.ViewModel {
                 RaisePropertyChanged("wTotalStore");
                 RaisePropertyChanged("wTotalAmount_Store");
                 RaisePropertyChanged("wTotalAmount_Win");
+                RaisePropertyChanged("wTotalChip_Discount");
                 RaisePropertyChanged("wAvailableAmt");
             }
         }
@@ -1956,7 +1957,7 @@ namespace RollsMary.Store.ViewModel {
                 if (AgentChipsByCage_Full_Data == null) {
                     return 0;
                 } else {
-                    return wTotalStore - wHoldAmt + wStoreNegativeAmt;
+                    return wTotalStore + wTotalChip_Discount - wHoldAmt + wStoreNegativeAmt;
                 }
             }
         }
@@ -2037,6 +2038,16 @@ namespace RollsMary.Store.ViewModel {
                     return 0;
                 } else {
                     return AgentChipsByCage_Full_Data.Sum(q => q.wBAmount_Win);
+                }
+            }
+        }
+
+        public decimal wTotalChip_Discount {
+            get {
+                if (AgentChipsByCage_Full_Data == null) {
+                    return 0;
+                } else {
+                    return AgentChipsByCage_Full_Data.Sum(q => q.wChip_Discount);
                 }
             }
         }

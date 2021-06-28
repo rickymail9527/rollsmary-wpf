@@ -380,6 +380,13 @@
                                                                     Text="{x:Static lang:Lang.txtStore_Win10K}" />
                                                                 <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding wTotalAmount_Win, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                             </StackPanel>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Margin="15,0,0,0"
+                                                                    Style="{StaticResource LabelStyle}"
+                                                                    Text="{x:Static lang:Lang.txtDiscountChip_10k}" />
+                                                                <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding wTotalChip_Discount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                            </StackPanel>
                                                             <StackPanel Orientation="Horizontal" Visibility="{Binding wStoreNegativeAmt, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='0'}">
                                                                 <TextBlock
                                                                     Width="15"
