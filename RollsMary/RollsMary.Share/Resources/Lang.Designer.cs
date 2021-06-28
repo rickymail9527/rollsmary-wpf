@@ -85454,7 +85454,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 快速批核借貸單申請.
+        ///   Looks up a localized string similar to 及時碼申請.
         /// </summary>
         public static string typeSUNERP_INSREBATEAPPLICATIONTOKEN_Core {
             get {
