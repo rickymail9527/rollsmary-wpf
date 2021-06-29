@@ -274,10 +274,7 @@
                     Style="{StaticResource BorderStyle_LeftTop}">
                     <Border Style="{StaticResource BorderStyle_OddRow}">
                         <StackPanel HorizontalAlignment="Left">
-                            <b:TextBoxEx
-                                Margin="5,2"
-                                IsReadOnly="True"
-                                Style="{StaticResource TextBoxStyle}">
+                            <b:TextBoxEx Margin="5,2" Style="{StaticResource TextBoxStyle}">
                                 <TextBox.Text>
                                     <Binding Path="wDiscountChipExchangeFxRate" />
                                 </TextBox.Text>

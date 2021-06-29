@@ -285,7 +285,10 @@ namespace RollsMary.Store.ViewModel {
         private decimal? __wDiscountChipExchangeFxRate = 1;
         public decimal? wDiscountChipExchangeFxRate {
             get { return __wDiscountChipExchangeFxRate; }
-            set { Set(() => wDiscountChipExchangeFxRate, ref __wDiscountChipExchangeFxRate, value); }
+            set {
+                Set(() => wDiscountChipExchangeFxRate, ref __wDiscountChipExchangeFxRate, value);
+                SetAmount("TO");
+            }
         }
 
         private string __wCustIDNo;
