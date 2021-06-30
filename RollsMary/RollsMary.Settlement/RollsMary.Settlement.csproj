@@ -100,6 +100,8 @@
     <Compile Include="Helper\SerializeStatic.cs" />
     <Compile Include="Model\ErrorMessageLstViewResult.cs" />
     <Compile Include="Model\GetSettleInstantCommSetLstResult.cs" />
+    <Compile Include="Model\GetSettleInstantRollingV3_ByTranNoResult.cs" />
+    <Compile Include="Model\InstantRollingModelV2_ByTranNo.cs" />
     <Compile Include="Model\InstantRollingModelV2.cs" />
     <Compile Include="Model\InstantRollingModel.cs" />
     <Compile Include="Model\GetSettleInstantRollingV3Result.cs" />
@@ -126,6 +128,7 @@
     </Compile>
     <Compile Include="Service\ISettlementRepository.cs" />
     <Compile Include="Service\SettlementRepository.cs" />
+    <Compile Include="ViewModel\SettleInstantV3_ByTranNoViewModel.cs" />
     <Compile Include="ViewModel\SettleTranAdditionalFeeSetDtlViewModel.cs" />
     <Compile Include="ViewModel\AWPointSpecialSetDtlViewModel.cs" />
     <Compile Include="ViewModel\SettleTranAdditionalFeeSetLstViewModel.cs" />
@@ -178,6 +181,9 @@
     <Compile Include="ViewModel\SettleTranLstViewModel.cs" />
     <Compile Include="ViewModel\ShowErrorMsgLstViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\SettleInstantV3_ByTranNoView.xaml.cs">
+      <DependentUpon>SettleInstantV3_ByTranNoView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\SettleTranAdditionalFeeSetDtlView.xaml.cs">
       <DependentUpon>SettleTranAdditionalFeeSetDtlView.xaml</DependentUpon>
     </Compile>
@@ -332,6 +338,10 @@
       <DependentUpon>ShowErrorMsgLstView.xaml</DependentUpon>
     </Compile>
     <Page Include="Skins\MainSkin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SettleInstantV3_ByTranNoView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -760,6 +770,9 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantPointExpenseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantPointExpense_ByTranNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantPrintOutRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -773,6 +786,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantRollingV3Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantRollingV3_ByTranNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantSetManilaRp.datasource">
@@ -890,6 +906,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetSettleInstantV3Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetSettleInstantV3_ByTranNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetSettleItemSetRp.datasource">

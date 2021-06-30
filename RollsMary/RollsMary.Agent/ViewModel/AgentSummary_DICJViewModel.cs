@@ -6943,14 +6943,14 @@ namespace RollsMary.Agent.ViewModel {
                             pCageCodeIn = UcCompAllStatusVM.wCageCodeIn,
                             pLocation = UcCompAllStatusVM.wLocation
                         });
-                    if (((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode != "HKD")
-                        _GridView.Columns.Add(_Col_wBAmountHKD);
+                    //if (((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode != "HKD")
+                    //    _GridView.Columns.Add(_Col_wBAmountHKD);
                     if (_PopBAmountByCurrCodeRp.msg == "OK") {
                         if (_PopBAmountByCurrCodeRp.wRecordCount > 0) {
                             CreatePopup(typeof(View.Popup.PopupAgentSummaryListView), "",
                             new PopupAgentSummaryListModel() {
                                 pView = _GridView,
-                                pDataSet = new List<object>(_PopBAmountByCurrCodeRp.wLst),
+                                pDataSet = new List<object>(_PopBAmountByCurrCodeRp.wLst.Where(q => q.wCurrCode == "HKD" && q.wLocation == "macau")),
                                 pTitle = Lang.txtDetailInfo,
                                 pAgentCodeIn = AgentCodeIn,
                                 pYear = UcTopDateVM.wYear,
@@ -7024,14 +7024,14 @@ namespace RollsMary.Agent.ViewModel {
                             pLocationGrp = UcCompAllStatusVM.SelectedLocation.wLocationGrp,
                             pCurrCode = ((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode
                         });
-                    if (((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode != "HKD")
-                        _GridView.Columns.Add(_Col_wIAmountHKD);
+                    //if (((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode != "HKD")
+                    //    _GridView.Columns.Add(_Col_wIAmountHKD);
                     if (_PopGetChipTranByCompRp.msg == "OK") {
                         if (_PopGetChipTranByCompRp.wRecordCount > 0) {
                             CreatePopup(typeof(View.Popup.PopupAgentSummaryListView), "",
                             new PopupAgentSummaryListModel() {
                                 pView = _GridView,
-                                pDataSet = new List<object>(_PopGetChipTranByCompRp.wLst),
+                                pDataSet = new List<object>(_PopGetChipTranByCompRp.wLst.Where(q => q.wCurrCode == "HKD" && SysInfo.UcCompany.Where(c => c.wCageCodeIn == q.wCageCodeIn).Count() > 0)),
                                 pTitle = Lang.txtDetailInfo,
                                 pAgentCodeIn = AgentCodeIn,
                                 pYear = UcTopDateVM.wYear,
@@ -7114,14 +7114,14 @@ namespace RollsMary.Agent.ViewModel {
                             pCurrCode = ((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode,
                             pLocation = UcCompAllStatusVM.wLocation
                         });
-                    if (((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode != "HKD")
-                        _GridView.Columns.Add(_Col_wHoldChipAmtHKD);
+                    //if (((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode != "HKD")
+                    //    _GridView.Columns.Add(_Col_wHoldChipAmtHKD);
                     if (_PopHoldChipAmtByCurrCodeRp.msg == "OK") {
                         if (_PopHoldChipAmtByCurrCodeRp.wRecordCount > 0) {
                             CreatePopup(typeof(View.Popup.PopupAgentSummaryListView), "",
                             new PopupAgentSummaryListModel() {
                                 pView = _GridView,
-                                pDataSet = new List<object>(_PopHoldChipAmtByCurrCodeRp.wLst),
+                                pDataSet = new List<object>(_PopHoldChipAmtByCurrCodeRp.wLst.Where(q => q.wCurrCode == "HKD" && q.wLocation == "macau")),
                                 pTitle = Lang.txtDetailInfo,
                                 pAgentCodeIn = AgentCodeIn,
                                 pYear = UcTopDateVM.wYear,

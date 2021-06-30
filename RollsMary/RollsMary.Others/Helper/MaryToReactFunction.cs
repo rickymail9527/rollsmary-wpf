@@ -3,6 +3,7 @@ using System.Web.Script.Serialization;
 using Newtonsoft.Json;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
+using RollsMary.Others.ViewModel;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -10,6 +11,7 @@ using RollsMary.Share.Resources;
 namespace RollsMary.Others.Helper {
     public class MaryToReactFunction {
         private ViewModelBase __callbackVM;
+        private ApprovalCefViewModel _appCefVM = new ApprovalCefViewModel();
 
         public MaryToReactFunction(ViewModelBase callbackVM) {
             __callbackVM = callbackVM;
@@ -101,6 +103,10 @@ namespace RollsMary.Others.Helper {
             var convertRID = Convert.ToInt64(agentAppRID);
             SettleItemSetFilterModel specCommRID = new SettleItemSetFilterModel { SpecificCommissionApplicationRID = convertRID };
             __callbackVM.CreatePopup("RollsMary.Settlement.dll", "RollsMary.Settlement.View.SettleItemSetLstView", "SettleItemSetLstView", new ModelBase() { bFunctionCd = ViewModelCode.SUNERP_APPROVAL, bData = specCommRID, bType = actionCode }, true, ActionType.INSERT, true, true);
+        }
+
+        public void popupAgentRelatedOutstanding(string pFunctionCd, string pAgentCodeIn, string pCustomerRid) {
+            _appCefVM.PopupAgentRelatedOutstanding(pFunctionCd, pAgentCodeIn, long.Parse(pCustomerRid));
         }
     }
 }

@@ -17,6 +17,10 @@ namespace RollsMary.Data.DataContext.StoreContext {
         private decimal _wWithdrawAmt_Win_C_New = 0;
         private decimal _wWithdrawAmt_Win_New = 0;
 
+        private decimal _wWithdrawAmt_DiscountChip = 0;
+        private decimal _wWithdrawAmt_Can_Exchange_DiscountChip = 0;
+
+
         [DataMember]
         public decimal wWithdrawAmt_Store { get { return _wWithdrawAmt_Store; } set { _wWithdrawAmt_Store = value; } }
         [DataMember]
@@ -42,5 +46,12 @@ namespace RollsMary.Data.DataContext.StoreContext {
         public decimal wWithdrawAmt_Win_C_New { get { return _wWithdrawAmt_Win_C_New; } set { _wWithdrawAmt_Win_C_New = value; } }
         [DataMember]
         public decimal wWithdrawAmt_Win_New { get { return _wWithdrawAmt_Win_New; } set { _wWithdrawAmt_Win_New = value; } }
+
+
+        [DataMember]
+        public decimal wWithdrawAmt_DiscountChip { get { return _wWithdrawAmt_DiscountChip; } set { _wWithdrawAmt_DiscountChip = value; } }
+
+        [DataMember]
+        public decimal wWithdrawAmt_Can_Exchange_DiscountChip { get { return wBAmount_S_Cash_New + wBAmount_W_Comm_New + wBAmount_W_Win_New; } set { _wWithdrawAmt_Can_Exchange_DiscountChip = value; } }
     }
 }

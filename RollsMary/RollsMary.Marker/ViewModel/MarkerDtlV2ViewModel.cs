@@ -299,6 +299,9 @@ namespace RollsMary.Marker.ViewModel {
                     case "POKERPROS":
                         IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource_Poker);
                         break;
+                    case "TIMELY":
+                        IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource_Timely);
+                        break;
                 }
 
                 //UcAgentVM.Reset();
@@ -313,6 +316,7 @@ namespace RollsMary.Marker.ViewModel {
                 RaisePropertyChanged("Vis_MaxIOUHoldAmt");
                 RaisePropertyChanged("Vis_TTLMaxIOUHoldAmt");
                 RaisePropertyChanged("Vis_HoldYearMth");
+                RaisePropertyChanged("Vis_APPRefNo");
 
             }
         }
@@ -541,6 +545,10 @@ namespace RollsMary.Marker.ViewModel {
                         wCreditAgentCodeIn = __UcAgentVM.AgentData.wAgentCodeIn;
                         wCreditAgentCode_Display = __UcAgentVM.AgentData.wAgentCode_Display;
 
+                        if (Vis_APPRefNo) {
+                            GetInstantRebateApplication_ByAgentCodeIn(UcAgentVM.wAgentCodeIn, UcAmountVM.wCurrCode, "QUICK_IOU");
+                        }
+
                         LoadIOUCreditSummary();
                         LoadAuth();
                     }
@@ -625,6 +633,11 @@ namespace RollsMary.Marker.ViewModel {
                             UcAmountVM_Hold.wAmount = UcAmountVM.wAmount * wHoldStoreRate;
                             AmountTrigger = true;
                         }
+
+                        if (Vis_APPRefNo) {
+                            GetInstantRebateApplication_ByAgentCodeIn(UcAgentVM.wAgentCodeIn, UcAmountVM.wCurrCode, "QUICK_IOU");
+                        }
+
 
                         LoadIOUCreditSummary();
                         Cal_RollSource();
@@ -1074,6 +1087,37 @@ namespace RollsMary.Marker.ViewModel {
             set { Set(() => IOUSplitLst_SubIOUSource, ref __IOUSplitLst_SubIOUSource, value); }
         }
 
+        private ObservableCollection<GetInstantRebateApplication_ByAgentCodeInResult> _InstantRebateApplicationLst;
+        public ObservableCollection<GetInstantRebateApplication_ByAgentCodeInResult> InstantRebateApplicationLst {
+            get {
+                return _InstantRebateApplicationLst;
+            }
+
+            set {
+                Set(() => InstantRebateApplicationLst, ref _InstantRebateApplicationLst, value);
+            }
+        }
+
+
+        private GetInstantRebateApplication_ByAgentCodeInResult __InstantRebateApplication;
+        public GetInstantRebateApplication_ByAgentCodeInResult InstantRebateApplication {
+            get { return __InstantRebateApplication; }
+            set {
+                Set(() => InstantRebateApplication, ref __InstantRebateApplication, value);
+
+                if (InstantRebateApplication != null) {
+                    switch (InstantRebateApplication.MainType) {
+                        case "QUICK_IOU":
+                                UcAmountVM.wAmount = InstantRebateApplication.AppliedAmt;
+                            break;
+                        default:
+                            break;
+                    }
+                }
+
+            }
+        }
+
         private void IOUSplitLst_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e) {
             if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Remove) {
                 foreach (IOUSplitModel item in e.OldItems) {
@@ -1352,6 +1396,14 @@ namespace RollsMary.Marker.ViewModel {
         }
 
         public bool Vis_HoldYearMth { get { return MarkerActionType == "HOLD_COMM"; } }
+
+        public bool Vis_Timely_Application { get { return MarkerActionType == "TIMELY"; } }
+
+        public bool Vis_APPRefNo {
+            get {
+                return MarkerActionType == "TIMELY" && IsPageActionNew;
+                }
+        }
         #endregion Visibility
 
         #region ReadOnly
@@ -1839,6 +1891,8 @@ namespace RollsMary.Marker.ViewModel {
 
                         if (IOUTranResult.wRollSource == "HOLD_COMM") {
                             MarkerActionType = "HOLD_COMM";
+                        } else if (IOUTranResult.wRollSource == "TIMELY") {
+                            MarkerActionType = "TIMELY";
                         } else if (IOUTranResult.wRollSource == "HOLD_STORE") {
                             MarkerActionType = "HOLD_STORE";
                         } else if (IOUTranResult.wMaxIOUHoldAmt > 0) {
@@ -1913,6 +1967,8 @@ namespace RollsMary.Marker.ViewModel {
 
                         if (SPIOUTranResult.wRollSource == "HOLD_COMM") {
                             MarkerActionType = "HOLD_COMM";
+                        } else if (SPIOUTranResult.wRollSource == "TIMELY") {
+                            MarkerActionType = "TIMELY";
                         } else if (SPIOUTranResult.wHoldStoreRate > 0) {
                             MarkerActionType = "HOLD_STORE";
 
@@ -2030,6 +2086,15 @@ namespace RollsMary.Marker.ViewModel {
                 return MessageBox.Show(Lang.msgAskConfirmTelInformUpLvl, "", MessageBoxButton.OKCancel) == MessageBoxResult.OK;
             }
 
+            //* 14. ONETIME_ROLLING - 金額必需一樣
+            if (InstantRebateApplication != null) {
+                if (Math.Round(UcAmountVM.wAmount) != InstantRebateApplication.AppliedAmt) {
+                    ShowMessage(DialogType.Caution, string.Concat(Lang.global_msgInputAmountError, "-", Lang.txRollingApplicationAmt));
+                    return false;
+                }
+
+            }
+
             return true;
         }
 
@@ -2086,6 +2151,11 @@ namespace RollsMary.Marker.ViewModel {
             pTM.wRequestRID = wRequestRID;
             //是否中了黑名單
             pTM.wIsBlackListTran = CheckIsBlackListTran(UcAgentVM.wAgentCodeIn, UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName);
+
+            //及時M
+            if (InstantRebateApplication != null && Vis_APPRefNo) {
+                pTM.wAppRID = InstantRebateApplication.RowID;
+            }
 
             TransferModelExtend TCME = new TransferModelExtend();
             TCME.FinancialTranType = "";
@@ -2802,6 +2872,49 @@ namespace RollsMary.Marker.ViewModel {
             }
         }
 
+        private async void GetInstantRebateApplication_ByAgentCodeIn(string pAgentCodeIn, string pCurrCode, string pMainType) {
+            try {
+
+                GetInstantRebateApplication_ByAgentCodeInRt _rt = new GetInstantRebateApplication_ByAgentCodeInRt() {
+                    pAgentCodeIn = pAgentCodeIn
+                    , pCurrCode = pCurrCode
+                    , pMainType = pMainType
+                };
+
+                GetInstantRebateApplication_ByAgentCodeInRp _rp = await __repository.GetInstantRebateApplication_ByAgentCodeInAsync(_rt);
+                if (_rp.msg == "OK") {
+
+                    GetInstantRebateApplication_ByAgentCodeInResult _tmpresult = null;
+                    if (InstantRebateApplication != null) {
+                        _tmpresult = InstantRebateApplication;
+                    }
+
+                    if (_rp.wLst != null && _rp.wLst.Any()) {
+                        InstantRebateApplicationLst = new ObservableCollection<GetInstantRebateApplication_ByAgentCodeInResult>() { new GetInstantRebateApplication_ByAgentCodeInResult() { RowID = 0, RefNo = "" } };
+
+                        foreach (var item in _rp.wLst) {
+                            InstantRebateApplicationLst.Add(item);
+                        }
+
+                        if (_tmpresult != null) {
+                            if (InstantRebateApplicationLst.Where(q => q.RowID == _tmpresult.RowID).Count() > 0) {
+                                InstantRebateApplication = InstantRebateApplicationLst.Where(q => q.RowID == _tmpresult.RowID).First();
+                                RaisePropertyChanged("InstantRebateApplication");
+                            }
+                        }
+
+                    } else {
+                        InstantRebateApplicationLst = null;
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, _rp.msg);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, ex.Message);
+            } finally {
+            }
+        }
+
         private void InitYearMth() {
             string _array = null;
             if (!String.IsNullOrWhiteSpace(LoginInfo.wPeriodCodeIn)) {
@@ -3271,6 +3384,8 @@ namespace RollsMary.Marker.ViewModel {
                             _wRollSource = "HOLD_STORE";
                         } else if (MarkerActionType == "HOLD_COMM") {
                             _wRollSource = "HOLD_COMM";
+                        } else if (MarkerActionType == "TIMELY") {
+                            _wRollSource = "TIMELY";
                         } else {
                             for (int i = _startAgentLv; i > 2; i--) {
                                 _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentLevel == i).FirstOrDefault();
@@ -3557,8 +3672,8 @@ namespace RollsMary.Marker.ViewModel {
 
                         //------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-                        //凍卡出M | 凍佣出M | 凍柴出M
-                        if (new string[] { "HOLD_STORE", "HOLD_COMM", "CIO" }.Contains(_wRollSource)) {
+                        //凍卡出M | 凍佣出M | 凍柴出M | 及時M
+                        if (new string[] { "HOLD_STORE", "HOLD_COMM", "TIMELY", "CIO" }.Contains(_wRollSource)) {
                             if (IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).Count() > 0) {
                                 _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
                             }
@@ -3811,6 +3926,8 @@ namespace RollsMary.Marker.ViewModel {
                             _wIOUSource = "HOLD_STORE";
                         } else if (MarkerActionType == "HOLD_COMM") {
                             _wIOUSource = "HOLD_COMM";
+                        } else if (MarkerActionType == "TIMELY") {
+                            _wIOUSource = "TIMELY";
                         } else {
                             for (int i = _startAgentLv; i > 2; i--) {
                                 _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentLevel == i).FirstOrDefault();
@@ -4064,8 +4181,8 @@ namespace RollsMary.Marker.ViewModel {
 
                         //------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-                        //凍卡出M | 凍佣出M | 凍柴出M
-                        if (new string[] { "HOLD_STORE", "HOLD_COMM", "CIO" }.Contains(_wIOUSource)) {
+                        //凍卡出M | 凍佣出M | 凍柴出M | 及時M
+                        if (new string[] { "HOLD_STORE", "HOLD_COMM", "TIMELY", "CIO" }.Contains(_wIOUSource)) {
                             if (IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).Count() > 0) {
                                 _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
                             }

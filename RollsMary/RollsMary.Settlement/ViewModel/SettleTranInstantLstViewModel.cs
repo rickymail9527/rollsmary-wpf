@@ -127,6 +127,7 @@ namespace RollsMary.Settlement.ViewModel {
                     options2.Add(new Option() { Key = "", Title = Lang.global_txtAll });
                     options2.Add(new Option() { Key = "MI", Title = Lang.txtMonSettle });
                     options2.Add(new Option() { Key = "I", Title = Lang.txtQuickSettle });
+                    options2.Add(new Option() { Key = "RI", Title = Lang.txtRCSettle });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList2,
                         pVisibility = true,
@@ -228,6 +229,16 @@ namespace RollsMary.Settlement.ViewModel {
                     _ViewRollDtlCommand = new RelayCommand<object>(OnViewRollDtlCommand);
                 }
                 return _ViewRollDtlCommand;
+            }
+        }
+
+        private ICommand __EditRollingCentreCommand;
+        public ICommand EditRollingCentreCommand {
+            get {
+                if (__EditRollingCentreCommand == null) {
+                    __EditRollingCentreCommand = new RelayCommand<object>((param) => OnEditRollingCentre(param));
+                }
+                return __EditRollingCentreCommand;
             }
         }
 
@@ -860,6 +871,19 @@ namespace RollsMary.Settlement.ViewModel {
             Delete
         }
 
+        private void OnEditRollingCentre(object pObject) {
+
+            GetSettleTranInstantResult rst = (GetSettleTranInstantResult)pObject;
+
+            CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView", ViewModelCode.ROLLCENTERDTL
+                   , new ModelBase() {
+                       bActionType = ActionType.EDIT
+                                       , bAgentCodeIn = rst.wAgentCodeIn
+                                       , bGuid = rst.wBatchGuid
+                                       , bRefNo = rst.wATARefNo
+                   }, ActionType.EDIT);
+
+        }
         #endregion private functions
     }
 }

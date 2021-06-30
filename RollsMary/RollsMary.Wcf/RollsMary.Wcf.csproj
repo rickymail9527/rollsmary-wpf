@@ -470,12 +470,14 @@
     <Content Include="ExcelTemplate\RptRollingGiftRatingByPeriod.xlsx" />
     <Content Include="ExcelTemplate\RptRollingGiftRatingDtlByPeriod.xlsx" />
     <Content Include="ExcelTemplate\ExRptLatestWinLoss.xlsx" />
-     <Content Include="ExcelTemplate\RptMonthTotalPoint.xlsx" />
+    <Content Include="ExcelTemplate\RptMonthTotalPoint.xlsx" />
     <Content Include="ExcelTemplate\RptTripPoint.xlsx" />
     <Content Include="ExcelTemplate\RptTripPoint.xlsx" />
     <Content Include="ExcelTemplate\ExRptLatestWinLoss.xlsx" />
     <Content Include="ExcelTemplate\RptPersonalPerformance.xlsx" />
     <Content Include="ExcelTemplate\RptProgramCentreSettle.xlsx" />
+    <Content Include="ExcelTemplate\RptChipTranTemp_DICJ.xlsx" />
+    <Content Include="ExcelTemplate\RptChipTranBTemp_DICJ.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -646,6 +648,7 @@
     <Compile Include="ResponseModels\BPlay\SetBPlayTranCommRateHistoryRp.cs" />
     <Compile Include="ResponseModels\Core\GetFinanceAppsLivePitRequestContentRp.cs" />
     <Compile Include="ResponseModels\Core\GetCFAgentApplicationCountRp.cs" />
+    <Compile Include="ResponseModels\Core\GetIRAgentApplicationCountRp.cs" />
     <Compile Include="ResponseModels\Core\SetQRCodeRp.cs" />
     <Compile Include="ResponseModels\Core\SetQRCodeInfoRp.cs" />
     <Compile Include="ResponseModels\Core\GetAgentCNameRp.cs" />
@@ -688,6 +691,7 @@
     <Compile Include="ResponseModels\Marker\GetBPlayTranDtl_MarkerRp.cs" />
     <Compile Include="ResponseModels\Marker\GetCreditApplicationListRp.cs" />
     <Compile Include="ResponseModels\Marker\GetBlackListInfoByMatchKeyV2Rp.cs" />
+    <Compile Include="ResponseModels\Marker\GetInstantRebateApplication_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Marker\GetTelebetWalletTranByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marker\SetCreditTranPresetAmtDateExtendRp.cs" />
     <Compile Include="ResponseModels\Marker\SetProcessTelebetWalletTranRp.cs" />
@@ -1683,6 +1687,8 @@
     <Compile Include="ResponseModels\Settlement\GetAgentByCodeInRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentByCodeWithStatusRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentCommByDrinkGrpRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetSettleInstantPointExpense_ByTranNoRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetSettleInstantRollingV3_ByTranNoRp.cs" />
     <Compile Include="ResponseModels\Settlement\SetAdditionalFeeExpTranRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentSummary_IOUStatusRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentWynnPointSpecialSetByRowIDRp.cs" />
@@ -1737,6 +1743,7 @@
     <Compile Include="ResponseModels\Settlement\GetSpecificCommissionApplicationAgentAndAgentFollowDetailRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetWynnPointByAgentRp.cs" />
     <Compile Include="ResponseModels\Settlement\SetProcessAgentWynnPointSpecialSetRp.cs" />
+    <Compile Include="ResponseModels\Settlement\SetSettleInstantV3_ByTranNoRp.cs" />
     <Compile Include="ResponseModels\Settlement\SetSettleInstantV3Rp.cs" />
     <Compile Include="ResponseModels\Settlement\SetSettleItemSetRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleTranByGuidRp.cs" />

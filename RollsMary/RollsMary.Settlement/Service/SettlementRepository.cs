@@ -604,6 +604,18 @@ namespace RollsMary.Settlement.Service {
             return _rtn;
         }
 
+        public async Task<GetSettleInstantPointExpense_ByTranNoRp> GetSettleInstantPointExpense_ByTranNo(GetSettleInstantPointExpense_ByTranNoRt pRt) {
+            var _rtn = new GetSettleInstantPointExpense_ByTranNoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetSettleInstantPointExpense_ByTranNoAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<SettleInstantSetRp> SetSettleInstantSet(List<GetSettleInstantSetResult> pData) {
             SettleInstantSetRp _rtn = new SettleInstantSetRp();
             using (var _client = CreateClient()) {
@@ -1754,11 +1766,37 @@ namespace RollsMary.Settlement.Service {
             return _rtn;
         }
 
+        public async Task<GetSettleInstantRollingV3_ByTranNoRp> GetSettleInstantRollingV3_ByTranNo(GetSettleInstantRollingV3_ByTranNoRt pRt) {
+            var _rtn = new GetSettleInstantRollingV3_ByTranNoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetSettleInstantRollingV3_ByTranNoAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
+
         public async Task<SetSettleInstantV3Rp> SetSettleInstantV3(SetSettleInstantV3Rt pRt) {
             var _rtn = new SetSettleInstantV3Rp();
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.SetSettleInstantV3Async(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<SetSettleInstantV3_ByTranNoRp> SetSettleInstantV3_ByTranNo(SetSettleInstantV3_ByTranNoRt pRt) {
+            var _rtn = new SetSettleInstantV3_ByTranNoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetSettleInstantV3_ByTranNoAsync(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }

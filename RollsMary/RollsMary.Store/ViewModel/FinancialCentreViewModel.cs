@@ -185,6 +185,7 @@ namespace RollsMary.Store.ViewModel {
                 if (!string.IsNullOrEmpty(wRollingBatchGuid)) {
                     GenTransferGuid("RTC");
                     IsWithStore = true;
+                    CanUseDiscountChip = true;
                 }
 
                 wRollingAgentCodeIn = ((FinancialCentreModel)ParamIn).wRollingAgentCodeIn;
@@ -1365,6 +1366,13 @@ namespace RollsMary.Store.ViewModel {
                     IsWithStore = false;
                 }
 
+                if (new string[] { "FREEZE", "REPAYMENT" }.Contains(FinancialActionType) || !string.IsNullOrEmpty(wRollingBatchGuid)) {
+                    CanUseDiscountChip = true;
+                } else {
+                    CanUseDiscountChip = false;
+                }
+                
+
             }
         }
 
@@ -1855,6 +1863,7 @@ namespace RollsMary.Store.ViewModel {
                 RaisePropertyChanged("wTotalStore");
                 RaisePropertyChanged("wTotalAmount_Store");
                 RaisePropertyChanged("wTotalAmount_Win");
+                RaisePropertyChanged("wTotalChip_Discount");
                 RaisePropertyChanged("wAvailableAmt");
             }
         }
@@ -1935,13 +1944,20 @@ namespace RollsMary.Store.ViewModel {
         }
 
         #region Chips ByCage
+        private bool __CanUseDiscountChip = false;
+        public bool CanUseDiscountChip {
+            get { return __CanUseDiscountChip; }
+            set {
+                Set(() => CanUseDiscountChip, ref __CanUseDiscountChip, value);
+            }
+        }
 
         public decimal wAvailableAmt {
             get {
                 if (AgentChipsByCage_Full_Data == null) {
                     return 0;
                 } else {
-                    return wTotalStore - wHoldAmt + wStoreNegativeAmt;
+                    return wTotalStore + wTotalChip_Discount - wHoldAmt + wStoreNegativeAmt;
                 }
             }
         }
@@ -2026,12 +2042,24 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
+        public decimal wTotalChip_Discount {
+            get {
+                if (AgentChipsByCage_Full_Data == null) {
+                    return 0;
+                } else {
+                    return AgentChipsByCage_Full_Data.Sum(q => q.wChip_Discount);
+                }
+            }
+        }
+
         public decimal wTotalWithDraw {
             get {
                 if (AgentChipsByCage_Full_Data == null) {
                     return 0;
                 } else {
-                    if (!IsAutoAdjust && (!IsWithStore && Vis_WithStore) && AreaType == "O") {
+                    if ((!IsAutoAdjust && (!IsWithStore && Vis_WithStore) && AreaType == "O") && CanUseDiscountChip) {
+                        return AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt_Win > 0 || q.wWithdrawAmt_Win_C > 0 || q.wWithdrawAmt_Win_New > 0 || q.wWithdrawAmt_Win_C_New > 0 || q.wWithdrawAmt_DiscountChip > 0).Sum(q => q.wWithdrawAmt_Win + q.wWithdrawAmt_Win_C + q.wWithdrawAmt_Win_New + q.wWithdrawAmt_Win_C_New + q.wWithdrawAmt_DiscountChip);
+                    } else if (!IsAutoAdjust && (!IsWithStore && Vis_WithStore) && AreaType == "O") {
                         return AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt_Win > 0 || q.wWithdrawAmt_Win_C > 0 || q.wWithdrawAmt_Win_New > 0 || q.wWithdrawAmt_Win_C_New > 0).Sum(q => q.wWithdrawAmt_Win + q.wWithdrawAmt_Win_C + q.wWithdrawAmt_Win_New + q.wWithdrawAmt_Win_C_New);
                     } else {
                         return AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt > 0).Sum(q => q.wWithdrawAmt) ?? 0;
@@ -2052,7 +2080,7 @@ namespace RollsMary.Store.ViewModel {
                         AgentChipsByCage_Data = AgentChipsByCage_Full_Data;
                     } else {
                         //Hide
-                        AgentChipsByCage_Data = new ObservableCollection<GetAgentChipsByCageResult>(AgentChipsByCage_Full_Data.Where(q => q.wBAmount != 0).ToList());
+                        AgentChipsByCage_Data = new ObservableCollection<GetAgentChipsByCageResult>(AgentChipsByCage_Full_Data.Where(q => q.wBAmount != 0 || q.wChip_Discount != 0).ToList());
                     }
                 }
             }
@@ -3681,12 +3709,12 @@ namespace RollsMary.Store.ViewModel {
 
                                         } else {
 
-                                            string[] _StoreTypeCol = new string[] { "wWithdrawAmt_Store", "wWithdrawAmt_Store_CC", "wWithdrawAmt_Store_CH", "wWithdrawAmt_Win_R", "wWithdrawAmt_Win_C", "wWithdrawAmt_Win"
+                                            string[] _StoreTypeCol = new string[] { "wWithdrawAmt_DiscountChip", "wWithdrawAmt_Store", "wWithdrawAmt_Store_CC", "wWithdrawAmt_Store_CH", "wWithdrawAmt_Win_R", "wWithdrawAmt_Win_C", "wWithdrawAmt_Win"
                                                 , "wWithdrawAmt_Store_New", "wWithdrawAmt_Store_CC_New", "wWithdrawAmt_Store_CH_New", "wWithdrawAmt_Win_R_New", "wWithdrawAmt_Win_C_New", "wWithdrawAmt_Win_New" };
-                                            string[] _StoreTypeList = new string[] { "STORE_C", "STORE_CC", "STORE_CH", "WIN_R", "WIN_C", "WIN"
+                                            string[] _StoreTypeList = new string[] { "CHIP_DIS", "STORE_C", "STORE_CC", "STORE_CH", "WIN_R", "WIN_C", "WIN"
                                                 , "STORE_C_N", "STORE_CC_N", "STORE_CH_N", "WIN_R_N", "WIN_C_N", "WIN_N" };
 
-                                            for (int i = 0; i < 12; i++) {
+                                            for (int i = 0; i < 13; i++) {
 
 
                                                 if (decimal.Parse(item.GetType().GetProperty(_StoreTypeCol[i]).GetValue(item).ToString()) > 0) {
@@ -5820,7 +5848,7 @@ namespace RollsMary.Store.ViewModel {
                             AgentChipsByCage_Data = AgentChipsByCage_Full_Data;
                         } else {
                             //Hide
-                            AgentChipsByCage_Data = new ObservableCollection<GetAgentChipsByCageResult>(AgentChipsByCage_Full_Data.Where(q => q.wBAmount != 0).ToList());
+                            AgentChipsByCage_Data = new ObservableCollection<GetAgentChipsByCageResult>(AgentChipsByCage_Full_Data.Where(q => q.wBAmount != 0 || q.wChip_Discount != 0).ToList());
                         }
 
                     } else {
@@ -5860,14 +5888,25 @@ namespace RollsMary.Store.ViewModel {
                 RaisePropertyChanged("wTotalWithDraw");
 
                 if (!IsStoreCard && !IsStoreNegative) {
-                    //if (AreaType == "O" && !IsWithStore && _data.wLocationGrp != LoginInfo.wCompLocationGrp) {
                     if (AreaType == "O" && !IsWithStore && _data.wLocationGrp != UcAmountVM_To.wLocationGrp) {
-                        if (_data.wWithdrawAmt > _data.wBAmount_Win) {
-                            _data.wWithdrawAmt = _data.wBAmount_Win;
-                        }
+                        if (CanUseDiscountChip) {
+                            if (_data.wWithdrawAmt > _data.wBAmount_Win + _data.wChip_Discount) {
+                                _data.wWithdrawAmt = _data.wBAmount_Win + _data.wChip_Discount;
+                            }
+                        } else {
+                            if (_data.wWithdrawAmt > _data.wBAmount_Win) {
+                                _data.wWithdrawAmt = _data.wBAmount_Win;
+                            }
+                        }                        
                     } else {
-                        if (_data.wWithdrawAmt > _data.wBAmount) {
-                            _data.wWithdrawAmt = _data.wBAmount;
+                        if (CanUseDiscountChip) {
+                            if (_data.wWithdrawAmt > _data.wBAmount + _data.wChip_Discount) {
+                                _data.wWithdrawAmt = _data.wBAmount + _data.wChip_Discount;
+                            }
+                        } else {
+                            if (_data.wWithdrawAmt > _data.wBAmount) {
+                                _data.wWithdrawAmt = _data.wBAmount;
+                            }
                         }
                     }
                     
@@ -5883,10 +5922,14 @@ namespace RollsMary.Store.ViewModel {
 
                 }
             }
-            if (new string[] { "wWithdrawAmt_Store", "wWithdrawAmt_Store_CC", "wWithdrawAmt_Store_CH", "wWithdrawAmt_Win_R", "wWithdrawAmt_Win_C", "wWithdrawAmt_Win"
+            if (new string[] { "wWithdrawAmt_DiscountChip", "wWithdrawAmt_Store", "wWithdrawAmt_Store_CC", "wWithdrawAmt_Store_CH", "wWithdrawAmt_Win_R", "wWithdrawAmt_Win_C", "wWithdrawAmt_Win"
                 , "wWithdrawAmt_Store_New", "wWithdrawAmt_Store_CC_New", "wWithdrawAmt_Store_CH_New", "wWithdrawAmt_Win_R_New", "wWithdrawAmt_Win_C_New", "wWithdrawAmt_Win_New" }.Contains(e.PropertyName)) {
 
                 if (!IsStoreCard) {
+                    if (_data.wWithdrawAmt_DiscountChip > _data.wChip_Discount) {
+                        _data.wWithdrawAmt_DiscountChip = _data.wChip_Discount;
+                    }
+
                     if (_data.wWithdrawAmt_Store > _data.wBAmount_S_Cash) {
                         _data.wWithdrawAmt_Store = _data.wBAmount_S_Cash;
                     }
@@ -5926,7 +5969,7 @@ namespace RollsMary.Store.ViewModel {
                     }
                 }
 
-                _data.wWithdrawAmt = _data.wWithdrawAmt_Store + _data.wWithdrawAmt_Store_CC + _data.wWithdrawAmt_Store_CH + _data.wWithdrawAmt_Win_R + _data.wWithdrawAmt_Win_C + _data.wWithdrawAmt_Win
+                _data.wWithdrawAmt = _data.wWithdrawAmt_DiscountChip + _data.wWithdrawAmt_Store + _data.wWithdrawAmt_Store_CC + _data.wWithdrawAmt_Store_CH + _data.wWithdrawAmt_Win_R + _data.wWithdrawAmt_Win_C + _data.wWithdrawAmt_Win
                     + _data.wWithdrawAmt_Store_New + _data.wWithdrawAmt_Store_CC_New + _data.wWithdrawAmt_Store_CH_New + _data.wWithdrawAmt_Win_R_New + _data.wWithdrawAmt_Win_C_New + _data.wWithdrawAmt_Win_New;
             }
         }

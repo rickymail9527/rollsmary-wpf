@@ -36,6 +36,8 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_ALL.Add(new Option() { Key = "WIN_R_N", Title = Lang.txtRemittanceTran_New });
             __lst_ALL.Add(new Option() { Key = "WIN_C_N", Title = Lang.txtCommission_New });
 
+            __lst_ALL.Add(new Option() { Key = "CHIP_DIS", Title = Lang.txtDiscountChip });
+
             __lst_ALL.Add(new Option() { Key = "STORE_M", Title = Lang.typeChip_StoreM });
             __lst_ALL.Add(new Option() { Key = "R", Title = Lang.txtMarkerReturnTypeR });
             __lst_ALL.Add(new Option() { Key = "M", Title = Lang.txtMarkerReturnTypeM });
@@ -89,6 +91,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_FundSource.Add(new Option() { Key = "WIN_N", Title = Lang.typeChip_Win_New });
             __lst_FundSource.Add(new Option() { Key = "WIN_R_N", Title = Lang.txtRemittanceTran_New });
             __lst_FundSource.Add(new Option() { Key = "WIN_C_N", Title = Lang.txtCommission_New });
+            __lst_FundSource.Add(new Option() { Key = "CHIP_DIS", Title = Lang.txtDiscountChip });
 
         }
 

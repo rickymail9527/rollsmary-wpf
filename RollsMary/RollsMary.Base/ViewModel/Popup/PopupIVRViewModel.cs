@@ -2052,112 +2052,112 @@ namespace RollsMary.Base.ViewModel.Popup {
 
 
         private void OnAppAuthCommand() {
-            if (IVRAuthPerson == null) {
-                MessageBox.Show(Lang.txtNo + Lang.txtSelect + Lang.global_txtAgent);
-                return;
-            }
+            //if (IVRAuthPerson == null) {
+            //    MessageBox.Show(Lang.txtNo + Lang.txtSelect + Lang.global_txtAgent);
+            //    return;
+            //}
 
-            try {
-                string _tel = IVRAuthPerson.wTel;
-                string _action = "";
-                bool _IsPassReset = false;
+            //try {
+            //    string _tel = IVRAuthPerson.wTel;
+            //    string _action = "";
+            //    bool _IsPassReset = false;
 
-                if (string.IsNullOrEmpty(_tel)) {
-                    ShowMessage(DialogType.Warning, Lang.global_txtAgent + Lang.txtNo + Lang.global_txtTelNo);
-                    return;
-                }
+            //    if (string.IsNullOrEmpty(_tel)) {
+            //        ShowMessage(DialogType.Warning, Lang.global_txtAgent + Lang.txtNo + Lang.global_txtTelNo);
+            //        return;
+            //    }
 
-                string[] _telArr = _tel.Replace("+", "").Split('-');
+            //    string[] _telArr = _tel.Replace("+", "").Split('-');
 
-                string _telNo = "";
-                string _countryCode = "";
-                if (_telArr.Length == 2) {
-                    _countryCode = _telArr[0];
-                    _telNo = _telArr[1];
-                } else {
-                    ShowMessage(DialogType.Warning, Lang.txtPhone + Lang.txtNo + Lang.txtCountryCode);
-                    return;
-                }
+            //    string _telNo = "";
+            //    string _countryCode = "";
+            //    if (_telArr.Length == 2) {
+            //        _countryCode = _telArr[0];
+            //        _telNo = _telArr[1];
+            //    } else {
+            //        ShowMessage(DialogType.Warning, Lang.txtPhone + Lang.txtNo + Lang.txtCountryCode);
+            //        return;
+            //    }
 
-                //if (_tel.Contains("-"))
-                //    _tel = _tel.Substring(IVRAuthPerson.wTel.IndexOf('-'), IVRAuthPerson.wTel.Length - IVRAuthPerson.wTel.IndexOf('-')).Replace("-", "");
-
-
-                // Set action
-                switch (IVRType) {
-                    case IVRType.CHECKING_PWD:
-                        _action = "P";
-
-                        if (NeedCheck_IVRPWD_And_NotMatch() == true) {
-                            _action = "C";
-                            _IsPassReset = true;
-                        }
-
-                        break;
-                    case IVRType.FIRST_SET_PWD:
-                        _action = "R";
-                        break;
-                    case IVRType.RESET_PWD:
-                        _action = "C";
-                        break;
-                }
-
-                GetAppsLatestStatusRt _rt = new GetAppsLatestStatusRt();
-                _rt.pAgentCodeIn = __PageAgentType == "AGENT" || string.IsNullOrEmpty(__PageAgentType) ? __PageAgentCodeIn : IVRAuthPerson.wUpLvlAgentCodeIn;
-                _rt.pAgentCodeIn_Auth = _rt.pAgentCodeIn == IVRAuthPerson.wAgentCodeIn ? "" : IVRAuthPerson.wAgentCodeIn;
-                _rt.pRequestAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
-                _rt.pGuid = IVRMethod == "TEL" ?
-                        SysInfo.CiscoOut != null ? SysInfo.CiscoOut.Guid :
-                        SysInfo.CiscoIn != null ? SysInfo.CiscoIn.Guid :
-                        SysInfo.CiscoIOU != null ? SysInfo.CiscoIOU.Guid :
-                        "" : //  CiscoOut, CiscoIn 都無 GUID
-                        ""; // New GUID
-
-                _rt.pExtIn = LoginInfo.TelExt;
-                _rt.pExtOut = wExt;
-                _rt.pTelNo = _telNo;
-                _rt.pCountryCode = _countryCode;
-                _rt.pAction = _action;
-
-                if (SysInfo.mSysTable.Where(q => q.wItemCode == "APPS_IVR_FULLPW_On_Off").Select(s => s.wValue).FirstOrDefault() == "Y") {
-                    _rt.pVerifyDigits = "";
-                } else {
-                    _rt.pVerifyDigits = Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
-                }
+            //    //if (_tel.Contains("-"))
+            //    //    _tel = _tel.Substring(IVRAuthPerson.wTel.IndexOf('-'), IVRAuthPerson.wTel.Length - IVRAuthPerson.wTel.IndexOf('-')).Replace("-", "");
 
 
-                GetAppsLatestStatusRp _rp = new GetAppsLatestStatusRp();
-                SC_SetRequestIDResult _requestLst = new SC_SetRequestIDResult();
+            //    // Set action
+            //    switch (IVRType) {
+            //        case IVRType.CHECKING_PWD:
+            //            _action = "P";
 
-                _rp = __IVRrepository.GetAppsLatestStatus(_rt);
+            //            if (NeedCheck_IVRPWD_And_NotMatch() == true) {
+            //                _action = "C";
+            //                _IsPassReset = true;
+            //            }
 
-                if (_rp != null) {
-                    if (_rp.msg == "OK") {
-                        _requestLst = _rp._RequestIDLst.FirstOrDefault();
+            //            break;
+            //        case IVRType.FIRST_SET_PWD:
+            //            _action = "R";
+            //            break;
+            //        case IVRType.RESET_PWD:
+            //            _action = "C";
+            //            break;
+            //    }
 
-                        if (_rp.wStatus == "A") {
-                            this.SendSMS(_requestLst.wOneTimePassword, _requestLst.wRequestID);
+            //    GetAppsLatestStatusRt _rt = new GetAppsLatestStatusRt();
+            //    _rt.pAgentCodeIn = __PageAgentType == "AGENT" || string.IsNullOrEmpty(__PageAgentType) ? __PageAgentCodeIn : IVRAuthPerson.wUpLvlAgentCodeIn;
+            //    _rt.pAgentCodeIn_Auth = _rt.pAgentCodeIn == IVRAuthPerson.wAgentCodeIn ? "" : IVRAuthPerson.wAgentCodeIn;
+            //    _rt.pRequestAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
+            //    _rt.pGuid = IVRMethod == "TEL" ?
+            //            SysInfo.CiscoOut != null ? SysInfo.CiscoOut.Guid :
+            //            SysInfo.CiscoIn != null ? SysInfo.CiscoIn.Guid :
+            //            SysInfo.CiscoIOU != null ? SysInfo.CiscoIOU.Guid :
+            //            "" : //  CiscoOut, CiscoIn 都無 GUID
+            //            ""; // New GUID
 
-                            if (_rt.pGuid == "") {
-                                SysInfo.CiscoAppIVR = null;
-                                SysInfo.CiscoAppIVR = new CiscoModel() { Guid = _rp.Guid, AgentCodeIn = _rt.pRequestAgentCodeIn, AgentCode = IVRAuthPerson.wAgentCode_Display, AgentIVR = IVRAuthPerson.wIVRPwd, TargetAgentCodeIn = __PageAgentCodeIn, TelExt = LoginInfo.TelExt, Status = "1200", RequestID = _requestLst.wRequestID, IsPassReset = _IsPassReset };
-                            }
+            //    _rt.pExtIn = LoginInfo.TelExt;
+            //    _rt.pExtOut = wExt;
+            //    _rt.pTelNo = _telNo;
+            //    _rt.pCountryCode = _countryCode;
+            //    _rt.pAction = _action;
 
-                            Messenger.Default.Send(new CiscoStatusMessage {
-                                IsStatusMonitor = true,
-                                IsHandled = true
-                            });
+            //    if (SysInfo.mSysTable.Where(q => q.wItemCode == "APPS_IVR_FULLPW_On_Off").Select(s => s.wValue).FirstOrDefault() == "Y") {
+            //        _rt.pVerifyDigits = "";
+            //    } else {
+            //        _rt.pVerifyDigits = Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
+            //    }
 
-                            RaisePropertyChanged("AllowAppIVRAction");
-                        }
-                    } else {
-                        ShowMessage(DialogType.Error, _rp.msg);
-                    }
-                }
 
-            } catch (Exception ex) {
-                MessageBox.Show(string.Concat(Lang.global_msgError, ex.Message));
-            }
+            //    GetAppsLatestStatusRp _rp = new GetAppsLatestStatusRp();
+            //    SC_SetRequestIDResult _requestLst = new SC_SetRequestIDResult();
+
+            //    _rp = __IVRrepository.GetAppsLatestStatus(_rt);
+
+            //    if (_rp != null) {
+            //        if (_rp.msg == "OK") {
+            //            _requestLst = _rp._RequestIDLst.FirstOrDefault();
+
+            //            if (_rp.wStatus == "A") {
+            //                this.SendSMS(_requestLst.wOneTimePassword, _requestLst.wRequestID);
+
+            //                if (_rt.pGuid == "") {
+            //                    SysInfo.CiscoAppIVR = null;
+            //                    SysInfo.CiscoAppIVR = new CiscoModel() { Guid = _rp.Guid, AgentCodeIn = _rt.pRequestAgentCodeIn, AgentCode = IVRAuthPerson.wAgentCode_Display, AgentIVR = IVRAuthPerson.wIVRPwd, TargetAgentCodeIn = __PageAgentCodeIn, TelExt = LoginInfo.TelExt, Status = "1200", RequestID = _requestLst.wRequestID, IsPassReset = _IsPassReset };
+            //                }
+
+            //                Messenger.Default.Send(new CiscoStatusMessage {
+            //                    IsStatusMonitor = true,
+            //                    IsHandled = true
+            //                });
+
+            //                RaisePropertyChanged("AllowAppIVRAction");
+            //            }
+            //        } else {
+            //            ShowMessage(DialogType.Error, _rp.msg);
+            //        }
+            //    }
+
+            //} catch (Exception ex) {
+            //    MessageBox.Show(string.Concat(Lang.global_msgError, ex.Message));
+            //}
         }
 
         private void OnIpad3BOAuthCommand(string pDevice = "") {
@@ -2301,91 +2301,91 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             #region App Auth
 
-            try {
-                string _tel = IVRAuthPerson.wTel;
+            //try {
+            //    string _tel = IVRAuthPerson.wTel;
 
-                if (string.IsNullOrEmpty(_tel)) {
-                    ShowMessage(DialogType.Warning, Lang.global_txtAgent + Lang.txtNo + Lang.global_txtTelNo);
-                    return;
-                }
+            //    if (string.IsNullOrEmpty(_tel)) {
+            //        ShowMessage(DialogType.Warning, Lang.global_txtAgent + Lang.txtNo + Lang.global_txtTelNo);
+            //        return;
+            //    }
 
-                string[] _telArr = _tel.Replace("+", "").Split('-');
+            //    string[] _telArr = _tel.Replace("+", "").Split('-');
 
-                string _telNo = "";
-                string _countryCode = "";
-                if (_telArr.Length == 2) {
-                    _countryCode = _telArr[0];
-                    _telNo = _telArr[1];
-                } else {
-                    ShowMessage(DialogType.Warning, Lang.txtPhone + Lang.txtNo + Lang.txtCountryCode);
-                    return;
-                }
+            //    string _telNo = "";
+            //    string _countryCode = "";
+            //    if (_telArr.Length == 2) {
+            //        _countryCode = _telArr[0];
+            //        _telNo = _telArr[1];
+            //    } else {
+            //        ShowMessage(DialogType.Warning, Lang.txtPhone + Lang.txtNo + Lang.txtCountryCode);
+            //        return;
+            //    }
 
-                GetAppsLatestStatusRt _rt = new GetAppsLatestStatusRt();
-                _rt.pAgentCodeIn = __PageAgentType == "AGENT" || string.IsNullOrEmpty(__PageAgentType) ? __PageAgentCodeIn : IVRAuthPerson.wUpLvlAgentCodeIn;
-                _rt.pAgentCodeIn_Auth = _rt.pAgentCodeIn == IVRAuthPerson.wAgentCodeIn ? "" : IVRAuthPerson.wAgentCodeIn;
-                _rt.pRequestAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
-                _rt.pGuid = IVRMethod == "TEL" ?
-                        SysInfo.CiscoOut != null ? SysInfo.CiscoOut.Guid :
-                        SysInfo.CiscoIOU != null ? SysInfo.CiscoIOU.Guid :
-                        SysInfo.CiscoIn != null ? SysInfo.CiscoIn.Guid :
-                        "" : //  CiscoOut, CiscoIn 都無 GUID
-                        ""; // New GUID
+            //    GetAppsLatestStatusRt _rt = new GetAppsLatestStatusRt();
+            //    _rt.pAgentCodeIn = __PageAgentType == "AGENT" || string.IsNullOrEmpty(__PageAgentType) ? __PageAgentCodeIn : IVRAuthPerson.wUpLvlAgentCodeIn;
+            //    _rt.pAgentCodeIn_Auth = _rt.pAgentCodeIn == IVRAuthPerson.wAgentCodeIn ? "" : IVRAuthPerson.wAgentCodeIn;
+            //    _rt.pRequestAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
+            //    _rt.pGuid = IVRMethod == "TEL" ?
+            //            SysInfo.CiscoOut != null ? SysInfo.CiscoOut.Guid :
+            //            SysInfo.CiscoIOU != null ? SysInfo.CiscoIOU.Guid :
+            //            SysInfo.CiscoIn != null ? SysInfo.CiscoIn.Guid :
+            //            "" : //  CiscoOut, CiscoIn 都無 GUID
+            //            ""; // New GUID
 
-                _rt.pExtIn = LoginInfo.TelExt;
-                _rt.pExtOut = wExt;
-                _rt.pTelNo = _telNo;
-                _rt.pCountryCode = _countryCode;
-                _rt.pAction = _action;
+            //    _rt.pExtIn = LoginInfo.TelExt;
+            //    _rt.pExtOut = wExt;
+            //    _rt.pTelNo = _telNo;
+            //    _rt.pCountryCode = _countryCode;
+            //    _rt.pAction = _action;
 
-                if (SysInfo.mSysTable.Where(q => q.wItemCode == "APPS_IVR_FULLPW_On_Off").Select(s => s.wValue).FirstOrDefault() == "Y") {
-                    _rt.pVerifyDigits = "";
-                } else {
-                    _rt.pVerifyDigits = Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
-                }
+            //    if (SysInfo.mSysTable.Where(q => q.wItemCode == "APPS_IVR_FULLPW_On_Off").Select(s => s.wValue).FirstOrDefault() == "Y") {
+            //        _rt.pVerifyDigits = "";
+            //    } else {
+            //        _rt.pVerifyDigits = Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
+            //    }
 
-                GetAppsLatestStatusRp _rp = new GetAppsLatestStatusRp();
-                SC_SetRequestIDResult _requestLst = new SC_SetRequestIDResult();
+            //    GetAppsLatestStatusRp _rp = new GetAppsLatestStatusRp();
+            //    SC_SetRequestIDResult _requestLst = new SC_SetRequestIDResult();
 
-                _rp = __IVRrepository.GetAppsLatestStatus(_rt);
+            //    _rp = __IVRrepository.GetAppsLatestStatus(_rt);
 
-                if (_rp != null) {
-                    if (_rp.msg == "OK") {
-                        _requestLst = _rp._RequestIDLst.FirstOrDefault();
-                        generatedGUID = _rp.Guid;
-                        if (_rp.wStatus == "A") {
-                            this.SendSMS(_requestLst.wOneTimePassword, _requestLst.wRequestID);
+            //    if (_rp != null) {
+            //        if (_rp.msg == "OK") {
+            //            _requestLst = _rp._RequestIDLst.FirstOrDefault();
+            //            generatedGUID = _rp.Guid;
+            //            if (_rp.wStatus == "A") {
+            //                this.SendSMS(_requestLst.wOneTimePassword, _requestLst.wRequestID);
 
-                            if (_rt.pGuid == "") {
-                                SysInfo.CiscoAppIVR = null;
-                                SysInfo.CiscoAppIVR = new CiscoModel() { Guid = _rp.Guid, AgentCodeIn = _rt.pRequestAgentCodeIn, AgentCode = IVRAuthPerson.wAgentCode_Display, AgentIVR = IVRAuthPerson.wIVRPwd, TargetAgentCodeIn = __PageAgentCodeIn, TelExt = LoginInfo.TelExt, Status = "1200", RequestID = _requestLst.wRequestID, IsPassReset = _IsPassReset };
-                            }
+            //                if (_rt.pGuid == "") {
+            //                    SysInfo.CiscoAppIVR = null;
+            //                    SysInfo.CiscoAppIVR = new CiscoModel() { Guid = _rp.Guid, AgentCodeIn = _rt.pRequestAgentCodeIn, AgentCode = IVRAuthPerson.wAgentCode_Display, AgentIVR = IVRAuthPerson.wIVRPwd, TargetAgentCodeIn = __PageAgentCodeIn, TelExt = LoginInfo.TelExt, Status = "1200", RequestID = _requestLst.wRequestID, IsPassReset = _IsPassReset };
+            //                }
 
-                            Messenger.Default.Send(new CiscoStatusMessage {
-                                IsStatusMonitor = true,
-                                IsHandled = true
-                            });
+            //                Messenger.Default.Send(new CiscoStatusMessage {
+            //                    IsStatusMonitor = true,
+            //                    IsHandled = true
+            //                });
 
-                            RaisePropertyChanged("AllowAppIVRAction");
-                        }
-                    } else {
+            //                RaisePropertyChanged("AllowAppIVRAction");
+            //            }
+            //        } else {
 
-                        switch (_rp.msg) {
-                            case "INACTIVE":
-                                ShowMessage(DialogType.Error, Lang.global_msgSUNAPPS_INACTIVE);
-                                break;
-                            default:
-                                ShowMessage(DialogType.Error, _rp.msg);
-                                break;
-                        }
+            //            switch (_rp.msg) {
+            //                case "INACTIVE":
+            //                    ShowMessage(DialogType.Error, Lang.global_msgSUNAPPS_INACTIVE);
+            //                    break;
+            //                default:
+            //                    ShowMessage(DialogType.Error, _rp.msg);
+            //                    break;
+            //            }
 
-                    }
-                }
+            //        }
+            //    }
 
-            } catch (Exception ex) {
-                MessageBox.Show(string.Concat(Lang.global_msgError, ex.Message));
-                return;
-            }
+            //} catch (Exception ex) {
+            //    MessageBox.Show(string.Concat(Lang.global_msgError, ex.Message));
+            //    return;
+            //}
 
             #endregion
 

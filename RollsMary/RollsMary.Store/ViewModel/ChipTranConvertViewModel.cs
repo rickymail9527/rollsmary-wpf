@@ -155,7 +155,6 @@ namespace RollsMary.Store.ViewModel {
                 _Rtn.Add(new Option() { Key = "W_N", Title = Lang.typeChip_Win_New, wDescr = "WIN_N" });
 
 
-
                 return _Rtn;
             }
         }
@@ -320,6 +319,7 @@ namespace RollsMary.Store.ViewModel {
             pTCM.pGUID = TransferGuid;
 
             TransferModel pTM = new TransferModel();
+            pTM.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
             pTM.wCustomerRid = UcCustomerVM.wCustomerRID;
             pTM.wDepositor = UcCustomerVM.wCustCName;
             pTM.wIDNo = UcCustomerVM.CustomerData == null ? "" : UcCustomerVM.CustomerData.wIDNo;
