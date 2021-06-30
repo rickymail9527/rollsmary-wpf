@@ -25,8 +25,8 @@ namespace CRM.DataTests.StepDefinitions {
             }
         }
 
-        [Given(@"do SetTestFlowTranDel")]
-        public void GivenDoSetTestFlowTranDel() {
+        [Given(@"do SetFlowTestTranDel")]
+        public void GivenDoSetFlowTestTranDel() {
             if (_isPass) {
                 _isPass = _flowTest.stepFinish();
                 try { Assert.IsTrue(_isPass, "stepFinish: it is OK?"); } catch { }

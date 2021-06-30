@@ -612,7 +612,7 @@ namespace RollsMary.UnitTest {
             }
             return _rtn;
         }
-        public static void SetTestFlowTranDel(string pBatchID, long pFlowRID, TestFlowCaseModel pTestFlowCase, string sConnectionString, ref string pRtnMsg) {
+        public static void SetFlowTestTranDel(string pBatchID, long pFlowRID, TestFlowCaseModel pTestFlowCase, string sConnectionString, ref string pRtnMsg) {
             //bool _rtn = false;
             try {
                 sConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString; // config from xxx.Data.Tests
