@@ -544,31 +544,32 @@ namespace RollsMary.Base.ViewModel {
         //Export Excel------------------------------------------------------------------------------------
 
         private object __Export_ListView;
-        public virtual void Run_ListViewExportCommand(object pListView) {
+        private void Base_ListViewExportCommand(object pListView) {
             __Export_ListView = pListView;
             PopUp_Check(Action_CheckingType.ActionCode, SysInfo.CommandTypeLst.GetActionType(CommandLst.SearchCommand), CommandLst.ExportExcel1Command);
         }
 
-        public virtual void Run_ListViewExportAllCommand(object pListView) {
+        private void Base_ListViewExportAllCommand(object pListView) {
             __Export_ListView = pListView;
             PopUp_Check(Action_CheckingType.ActionCode, SysInfo.CommandTypeLst.GetActionType(CommandLst.SearchCommand), CommandLst.ExportExcel2Command);
         }
 
-        public virtual void Run_DataGridViewExportCommand(object pDataGridView) {
+        private void Base_DataGridViewExportCommand(object pDataGridView) {
             __Export_ListView = pDataGridView;
             PopUp_Check(Action_CheckingType.ActionCode, SysInfo.CommandTypeLst.GetActionType(CommandLst.SearchCommand), CommandLst.ExportExcel3Command);
         }
 
-        public virtual void Run_GridControlExportCommand(object pListView) {
+        private void Base_GridControlExportCommand(object pListView) {
             __Export_ListView = pListView;
             PopUp_Check(Action_CheckingType.ActionCode, SysInfo.CommandTypeLst.GetActionType(CommandLst.SearchCommand), CommandLst.ExportExcel4Command);
 
         }
 
-        public virtual void Real_Run_ListViewExportCommand() {
+        //----------------------------------
+
+        public virtual void Run_ListViewExportCommand(object pListView) {
 
             try {
-                object pListView = __Export_ListView;
                 ListView _listView = pListView as ListView;
                 if (_listView == null) {
                     ListViewEx _listViewEx = pListView as ListViewEx;
@@ -605,12 +606,12 @@ namespace RollsMary.Base.ViewModel {
 
         }
 
-        public virtual void Real_Run_ListViewExportAllCommand(object pListView) {
+        public virtual void Run_ListViewExportAllCommand(object pListView) {
         }
 
-        public virtual void Real_Run_DataGridViewExportCommand() {
+        public virtual void Run_DataGridViewExportCommand(object pListView) {
             try {
-                object pDataGridView = __Export_ListView;
+                object pDataGridView = pListView;
                 DataGrid _listView = pDataGridView as DataGrid;
 
 
@@ -635,9 +636,8 @@ namespace RollsMary.Base.ViewModel {
             }
         }
 
-        public virtual void Real_Run_GridControlExportCommand() {
+        public virtual void Run_GridControlExportCommand(object pListView) {
             try {
-                object pListView = __Export_ListView;
                 GridControl _listView = pListView as GridControl;
 
                 List<object> _listSource = new List<object>();
@@ -985,16 +985,16 @@ namespace RollsMary.Base.ViewModel {
                     Run_CloseCommand();
                     break;
                 case CommandLst.ExportExcel1Command:
-                    Real_Run_ListViewExportCommand();
+                    Run_ListViewExportCommand(__Export_ListView);
                     break;
                 case CommandLst.ExportExcel2Command:
-                    Real_Run_ListViewExportAllCommand(__Export_ListView);
+                    Run_ListViewExportAllCommand(__Export_ListView);
                     break;
                 case CommandLst.ExportExcel3Command:
-                    Real_Run_DataGridViewExportCommand();
+                    Run_DataGridViewExportCommand(__Export_ListView);
                     break;
                 case CommandLst.ExportExcel4Command:
-                    Real_Run_GridControlExportCommand();
+                    Run_GridControlExportCommand(__Export_ListView);
                     break;
             }
         }
@@ -1084,7 +1084,7 @@ namespace RollsMary.Base.ViewModel {
         public RelayCommand<object> ListViewExportCommand {
             get {
                 if (_ListViewExportCommand == null) {
-                    _ListViewExportCommand = new RelayCommand<object>((param) => Run_ListViewExportCommand(param));
+                    _ListViewExportCommand = new RelayCommand<object>((param) => Base_ListViewExportCommand(param));
                 }
                 return _ListViewExportCommand;
             }
@@ -1094,7 +1094,7 @@ namespace RollsMary.Base.ViewModel {
         public RelayCommand<object> ListViewExportAllCommand {
             get {
                 if (_ListViewExportAllCommand == null) {
-                    _ListViewExportAllCommand = new RelayCommand<object>((param) => Run_ListViewExportAllCommand(param));
+                    _ListViewExportAllCommand = new RelayCommand<object>((param) => Base_ListViewExportAllCommand(param));
                 }
                 return _ListViewExportAllCommand;
             }
@@ -1104,7 +1104,7 @@ namespace RollsMary.Base.ViewModel {
         public RelayCommand<object> GridControlExportCommand {
             get {
                 if (_GridControlExportCommand == null) {
-                    _GridControlExportCommand = new RelayCommand<object>((param) => Run_GridControlExportCommand(param));
+                    _GridControlExportCommand = new RelayCommand<object>((param) => Base_GridControlExportCommand(param));
                 }
                 return _GridControlExportCommand;
             }

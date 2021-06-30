@@ -1366,11 +1366,11 @@ namespace RollsMary.Store.ViewModel {
                     IsWithStore = false;
                 }
 
-                if (new string[] { "FREEZE", "REPAYMENT" }.Contains(FinancialActionType) || !string.IsNullOrEmpty(wRollingBatchGuid)) {
-                    CanUseDiscountChip = true;
-                } else {
-                    CanUseDiscountChip = false;
-                }
+                //if (new string[] { "FREEZE", "REPAYMENT" }.Contains(FinancialActionType) || !string.IsNullOrEmpty(wRollingBatchGuid)) {
+                //    CanUseDiscountChip = true;
+                //} else {
+                    //CanUseDiscountChip = false;
+                //}
                 
 
             }

@@ -59935,7 +59935,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 個人借貸報表.
+        ///   Looks up a localized string similar to 個人借貸現況表.
         /// </summary>
         public static string txtRSpecialMarkerRpt_C {
             get {
@@ -77156,7 +77156,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 海外借貸報表.
+        ///   Looks up a localized string similar to 海外借貸現況表.
         /// </summary>
         public static string typeFORSPECMARKRPT_ReportGrp {
             get {
@@ -84806,7 +84806,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 營運借貸報表.
+        ///   Looks up a localized string similar to 營運借貸現況表.
         /// </summary>
         public static string typeSPECIALMARKERRPT_ReportGrp {
             get {
