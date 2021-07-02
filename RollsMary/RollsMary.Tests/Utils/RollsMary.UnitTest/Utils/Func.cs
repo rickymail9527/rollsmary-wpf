@@ -584,7 +584,7 @@ namespace RollsMary.UnitTest {
                 //_sqlCmd.Parameters.Add("@pXML", SqlDbType.Xml).Value = pXML.ToString();
                 _sqlCmd.Parameters.Add("@pBatchID", SqlDbType.VarChar).Value = pBatchID;
                 _sqlCmd.Parameters.Add("@pFlowRID", SqlDbType.BigInt).Value = pFlowRID;
-                _sqlCmd.Parameters.Add("@pRefKey", SqlDbType.NVarChar).Value = pRefKey;
+                _sqlCmd.Parameters.Add("@pRefKeyJson", SqlDbType.NVarChar).Value = pRefKey;
                 _sqlCmd.Parameters.Add("@pProjectName", SqlDbType.VarChar).Value = pProjectName;
                 _sqlCmd.Parameters.Add("@pErrCode", SqlDbType.Int);
                 _sqlCmd.Parameters.Add("@pErrMsg", SqlDbType.NVarChar, 3000);
