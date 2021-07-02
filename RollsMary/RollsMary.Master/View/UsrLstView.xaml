@@ -1,45 +1,67 @@
-﻿<local:BaseCore x:Class="RollsMary.Master.View.UsrLstView"
-            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-            xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-            xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-            xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-            xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-            xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-            mc:Ignorable="d"
-            xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-            xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
-            xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-            xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-            xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
-            d:DesignHeight="300" d:DesignWidth="300">
+﻿<local:BaseCore
+    x:Class="RollsMary.Master.View.UsrLstView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    d:DesignHeight="300"
+    d:DesignWidth="300"
+    mc:Ignorable="d">
     <DockPanel>
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
         </DockPanel.Resources>
-        <!--系統>用戶管理-->
-        <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.txtUsrLst}" Style="{StaticResource TextStyle_ModuleHeader}" />
-        <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
-            <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}"  d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" />
-            <Button Command="{Binding CheckUserIDCommand}" Content="{x:Static lang:Lang.btnCheckUserID}" Padding="5" Margin="5,0,0,0" MinWidth="120" Style="{StaticResource ButtonStyle_Global}" Height="35" VerticalAlignment="Top" />
+        <!--  系統>用戶管理  -->
+        <TextBlock
+            DockPanel.Dock="Top"
+            Style="{StaticResource TextStyle_ModuleHeader}"
+            Text="{x:Static lang:Lang.txtUsrLst}" />
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+            <local:SearchPanelView
+                d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True,
+                                                 Type=design:SearchPanelViewModel}"
+                DataContext="{Binding SearchPanelVM}"
+                DockPanel.Dock="Top" />
+            <Button
+                Height="35"
+                MinWidth="120"
+                Margin="5,0,0,0"
+                Padding="5"
+                VerticalAlignment="Top"
+                Command="{Binding CheckUserIDCommand}"
+                Content="{x:Static lang:Lang.btnCheckUserID}"
+                Style="{StaticResource ButtonStyle_Global}" />
         </StackPanel>
 
         <StackPanel DockPanel.Dock="Bottom">
-            <uc:UcPagerView x:Name="pvUser" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right" />
+            <uc:UcPagerView
+                x:Name="pvUser"
+                HorizontalAlignment="Right"
+                DataContext="{Binding UcPagerVM}" />
         </StackPanel>
 
         <AdornerDecorator>
-            <b:ListViewEx x:Name="lvUserList" ItemsSource="{Binding UserLstResult}"
-                              SelectionMode="Single"
-                              ScrollViewer.VerticalScrollBarVisibility="Auto"
-                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                              b:GridViewSort.DataSort="True"
-                              b:GridViewSort.DataDetails="USER_LST|GetUsrList"
-                              b:GridViewSort.PagerObj="{Binding ElementName=pvUser}"
-                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                              VerticalAlignment="Stretch">
+            <b:ListViewEx
+                x:Name="lvUserList"
+                VerticalAlignment="Stretch"
+                b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                b:GridViewSort.DataDetails="USER_LST|GetUsrList"
+                b:GridViewSort.DataSort="True"
+                b:GridViewSort.PagerObj="{Binding ElementName=pvUser}"
+                ItemsSource="{Binding UserLstResult}"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                SelectionMode="Single">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="SelectionChanged">
                         <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvUserList}" />
@@ -50,34 +72,80 @@
                         <GridViewColumn Header="">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <Button Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
-                                        CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                    <Button
+                                        Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                        CommandParameter="{Binding}"
+                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
-                        <GridViewColumn DisplayMemberBinding="{Binding Path=wUsrId}" Header="{x:Static lang:Lang.wUsrId}" b:GridViewSort.PropertyName="wUsrId" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wUsrId"
+                            DisplayMemberBinding="{Binding Path=wUsrId}"
+                            Header="{x:Static lang:Lang.wUsrId}" />
 
-                        <GridViewColumn DisplayMemberBinding="{Binding Path=wCName}" Header="{x:Static lang:Lang.wName}" b:GridViewSort.PropertyName="wCName" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wCName"
+                            DisplayMemberBinding="{Binding Path=wCName}"
+                            Header="{x:Static lang:Lang.wName}" />
 
                         <GridViewColumn DisplayMemberBinding="{Binding Path=wEmail}" Header="{x:Static lang:Lang.wEmail}" />
 
-                        <GridViewColumn DisplayMemberBinding="{Binding Path=wDeptDesc}"  Header="{x:Static lang:Lang.txtDept}" b:GridViewSort.PropertyName="wDeptDesc" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wDeptDesc"
+                            DisplayMemberBinding="{Binding Path=wDeptDesc}"
+                            Header="{x:Static lang:Lang.txtDept}" />
 
-                        <GridViewColumn DisplayMemberBinding="{Binding Path=wLstLogin,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wDtLastLogin}"
-                                        b:GridViewSort.PropertyName="wLstLogin" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wLstLogin"
+                            DisplayMemberBinding="{Binding Path=wLstLogin, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"
+                            Header="{x:Static lang:Lang.wDtLastLogin}" />
 
-                        <GridViewColumn DisplayMemberBinding="{Binding wRoleCd,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:RoleOptLst.Options}}" Header="{x:Static lang:Lang.wRoleCd}"
-                                        b:GridViewSort.PropertyName="wRoleCd" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wRoleCd"
+                            DisplayMemberBinding="{Binding wRoleCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RoleOptLst.Options}}"
+                            Header="{x:Static lang:Lang.wRoleCd}" />
 
-                        <GridViewColumn DisplayMemberBinding="{Binding Path=wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:UserStatusLst.Options}}" Header="{x:Static lang:Lang.wStatus}"
-                                        b:GridViewSort.PropertyName="wStatus" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wStatus"
+                            DisplayMemberBinding="{Binding Path=wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:UserStatusLst.Options}}"
+                            Header="{x:Static lang:Lang.wStatus}" />
 
-                        <GridViewColumn DisplayMemberBinding="{Binding Path=wTerminationDate,StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wTerminationDate}"
-                                        b:GridViewSort.PropertyName="wTerminationDate" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wTerminationDate"
+                            DisplayMemberBinding="{Binding Path=wTerminationDate, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                            Header="{x:Static lang:Lang.wTerminationDate}" />
+
                         <GridViewColumn DisplayMemberBinding="{Binding Path=wTelExt}" Header="{x:Static lang:Lang.global_txtTelExtIn}" />
 
-                        <GridViewColumn DisplayMemberBinding="{Binding Path=wUpdCName}"  Header="{x:Static lang:Lang.wUpdBy}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding Path=wUpdCName}" Header="{x:Static lang:Lang.wUpdBy}" />
+
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wADAccount"
+                            DisplayMemberBinding="{Binding Path=wADAccount}"
+                            Header="{x:Static lang:Lang.txtADAccount}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wCheckActionMode"
+                            DisplayMemberBinding="{Binding Path=wCheckActionMode}"
+                            Header="{x:Static lang:Lang.txtPersonalActionCodeSettings}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wPrivateTelCountryCode"
+                            DisplayMemberBinding="{Binding Path=wPrivateTelCountryCode}"
+                            Header="{x:Static lang:Lang.txtBTM_TelCountryCode}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wPrivateTel"
+                            DisplayMemberBinding="{Binding Path=wPrivateTel}"
+                            Header="{x:Static lang:Lang.txtCRMPrivateTel}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wIsLDAP"
+                            DisplayMemberBinding="{Binding Path=wIsLDAP}"
+                            Header="{x:Static lang:Lang.txtIsLDAP}" />
+
+
+
+
+
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

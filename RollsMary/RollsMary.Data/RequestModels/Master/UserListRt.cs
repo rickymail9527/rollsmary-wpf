@@ -1,9 +1,11 @@
 ﻿using System.Runtime.Serialization;
 
-namespace RollsMary.Data.RequestModels.Master {
+namespace RollsMary.Data.RequestModels.Master
+{
 
     [DataContract]
-    public class UserListRt : BaseListRt {
+    public class UserListRt : BaseListRt
+    {
 
         [DataMember]
         public string wLineGrp { get; set; }
@@ -12,7 +14,7 @@ namespace RollsMary.Data.RequestModels.Master {
         public string wUserGrp { get; set; }
 
         [DataMember]
-        public string wSearchUsrId { get; set; }
+        public string wUsrId { get; set; }
 
         [DataMember]
         public string wCName { get; set; }
@@ -25,5 +27,7 @@ namespace RollsMary.Data.RequestModels.Master {
 
         [DataMember]
         public long RowID { get; set; }
+        [DataMember]
+        public string wStatus { get; set; }
     }
 }
