@@ -2657,10 +2657,13 @@ namespace RollsMary.Master.MasterService {
         private string wRoleCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wSearchUsrIdField;
+        private string wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUserGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUsrIdField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public long RowID {
@@ -2728,14 +2731,14 @@ namespace RollsMary.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wSearchUsrId {
+        public string wStatus {
             get {
-                return this.wSearchUsrIdField;
+                return this.wStatusField;
             }
             set {
-                if ((object.ReferenceEquals(this.wSearchUsrIdField, value) != true)) {
-                    this.wSearchUsrIdField = value;
-                    this.RaisePropertyChanged("wSearchUsrId");
+                if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
                 }
             }
         }
@@ -2749,6 +2752,19 @@ namespace RollsMary.Master.MasterService {
                 if ((object.ReferenceEquals(this.wUserGrpField, value) != true)) {
                     this.wUserGrpField = value;
                     this.RaisePropertyChanged("wUserGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUsrId {
+            get {
+                return this.wUsrIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUsrIdField, value) != true)) {
+                    this.wUsrIdField = value;
+                    this.RaisePropertyChanged("wUsrId");
                 }
             }
         }
@@ -14015,6 +14031,9 @@ namespace RollsMary.Master.MasterService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wADAccountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wActionCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14025,6 +14044,9 @@ namespace RollsMary.Master.MasterService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wCardActCodeCrtDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCheckActionModeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCompCNameField;
@@ -14057,6 +14079,9 @@ namespace RollsMary.Master.MasterService {
         private short wFailCntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsLDAPField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14070,6 +14095,12 @@ namespace RollsMary.Master.MasterService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPassField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPrivateTelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPrivateTelCountryCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
@@ -14137,6 +14168,19 @@ namespace RollsMary.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wADAccount {
+            get {
+                return this.wADAccountField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wADAccountField, value) != true)) {
+                    this.wADAccountField = value;
+                    this.RaisePropertyChanged("wADAccount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wActionCode {
             get {
                 return this.wActionCodeField;
@@ -14184,6 +14228,19 @@ namespace RollsMary.Master.MasterService {
                 if ((this.wCardActCodeCrtDtField.Equals(value) != true)) {
                     this.wCardActCodeCrtDtField = value;
                     this.RaisePropertyChanged("wCardActCodeCrtDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCheckActionMode {
+            get {
+                return this.wCheckActionModeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCheckActionModeField, value) != true)) {
+                    this.wCheckActionModeField = value;
+                    this.RaisePropertyChanged("wCheckActionMode");
                 }
             }
         }
@@ -14319,6 +14376,19 @@ namespace RollsMary.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsLDAP {
+            get {
+                return this.wIsLDAPField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsLDAPField, value) != true)) {
+                    this.wIsLDAPField = value;
+                    this.RaisePropertyChanged("wIsLDAP");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wLineGrp {
             get {
                 return this.wLineGrpField;
@@ -14379,6 +14449,32 @@ namespace RollsMary.Master.MasterService {
                 if ((object.ReferenceEquals(this.wPassField, value) != true)) {
                     this.wPassField = value;
                     this.RaisePropertyChanged("wPass");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPrivateTel {
+            get {
+                return this.wPrivateTelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPrivateTelField, value) != true)) {
+                    this.wPrivateTelField = value;
+                    this.RaisePropertyChanged("wPrivateTel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPrivateTelCountryCode {
+            get {
+                return this.wPrivateTelCountryCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPrivateTelCountryCodeField, value) != true)) {
+                    this.wPrivateTelCountryCodeField = value;
+                    this.RaisePropertyChanged("wPrivateTelCountryCode");
                 }
             }
         }

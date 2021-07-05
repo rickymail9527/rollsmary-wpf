@@ -121,13 +121,14 @@
 
                         <GridViewColumn DisplayMemberBinding="{Binding Path=wUpdCName}" Header="{x:Static lang:Lang.wUpdBy}" />
 
-                        <GridViewColumn
-                            b:GridViewSort.PropertyName="wADAccount"
-                            DisplayMemberBinding="{Binding Path=wADAccount}"
-                            Header="{x:Static lang:Lang.txtADAccount}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding Path=wADAccount}" Header="{x:Static lang:Lang.txtADAccount}" />
+
+
+
+
                         <GridViewColumn
                             b:GridViewSort.PropertyName="wCheckActionMode"
-                            DisplayMemberBinding="{Binding Path=wCheckActionMode}"
+                            DisplayMemberBinding="{Binding Path=wCheckActionMode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CheckActionModeLst.Options}}"
                             Header="{x:Static lang:Lang.txtPersonalActionCodeSettings}" />
                         <GridViewColumn
                             b:GridViewSort.PropertyName="wPrivateTelCountryCode"

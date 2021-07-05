@@ -80,7 +80,8 @@ namespace RollsMary.Master.ViewModel
                     //   _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Company, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Role, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.DepartmentLst.OptionsAll, pUcList_ItemListName = Lang.global_txtDept, pUcList_ShowType = UcListShowType.ComboBox });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text3, pSeq = 5, pText_Text = Lang.wStatus, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.UserStatusLst.Options, pUcList_ItemListName = Lang.global_txtStatus, pUcList_ShowType = UcListShowType.ComboBox });
+                    //_spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text3, pSeq = 5, pText_Text = Lang.wStatus, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
                     //_spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text3, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
                     //_spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.DateTimePeriod, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
 
@@ -173,8 +174,11 @@ namespace RollsMary.Master.ViewModel
                 _rt.bPageSize = _UcPagerVM.PageSize;
                 _rt.wRoleCd = (_spvm != null && _spvm.UcRoleVM != null) ? _spvm.UcRoleVM.wRoleCd : string.Empty;
                 _rt.wDept = _spvm.UcList1VM.SelectedItem.Key;
-                _rt.wSearchUsrId = _spvm.wText1;
+                _rt.wUsrId = _spvm.wText1;
                 _rt.wCName = _spvm.wText2;
+                _rt.wStatus = _spvm.UcList2VM.SelectedItem.Key;
+
+
                 _rt.wLineGrp = LoginInfo.wLineGrp;
 
 
