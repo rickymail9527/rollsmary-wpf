@@ -4632,25 +4632,19 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                             string _redisKey = pRt.pDialCode + "|" + pRt.pTel + "|" + pRt.pBaseAppType;
 
-                            if (_redisDB.KeyExists(_redisKey)) {
+                            if (!_redisDB.KeyExists(_redisKey)) {
+                                _redisDB.StringSet(_redisKey, pRt.pAppsId, new TimeSpan(0, 30, 0));
+                            } else {
                                 string _keyAppid = _redisDB.StringGet(_redisKey);
-                                if (_keyAppid != pRt.pAppsId) {
-                                    _errCode = (int)FinanceErrorCode.ERR_MULTI_LOGIN_FAIL;
-                                    _errMsg = FinanceErrorCode.ERR_MULTI_LOGIN_FAIL.ToString();
-                                } else {
+                                if (_keyAppid == pRt.pAppsId) {
                                     //_redisDB.LockExtend(_redisKey, pRt.pAppsId, new TimeSpan(0, 30, 0));
                                     //_redisDB.KeyDelete(_redisKey);
                                     //_redisDB.StringSet(_redisKey, pRt.pAppsId, new TimeSpan(0, 30, 0));
-
                                     _redisDB.KeyExpire(_redisKey, new TimeSpan(0, 30, 0));
-
-                                    TimeSpan? _keyTimeSpan = _redisDB.KeyTimeToLive(_redisKey);
-                                    System.DateTime today = System.DateTime.Now;
-                                    _rp.pKeyDeadline = _keyTimeSpan != null ? today.Add((TimeSpan)_keyTimeSpan) : DateTime.MaxValue;
+                                } else {
+                                    // _redisDB.KeyDelete(_redisKey);
+                                    _redisDB.StringSet(_redisKey, pRt.pAppsId, new TimeSpan(0, 30, 0));
                                 }
-                            } else {
-                                _errCode = (int)FinanceErrorCode.ERR_VERIFY_KEY_NOT_EXISTS;
-                                _errMsg = FinanceErrorCode.ERR_VERIFY_KEY_NOT_EXISTS.ToString();
                             }
                             _redis.Close();
                         } else {
