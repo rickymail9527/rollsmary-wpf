@@ -1,5 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="Rollsmary" Class="FinanceDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="WebSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=Rollsmary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsmaryConnectionString" Provider="System.Data.SqlClient" />
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="FinanceDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=ACS-SQL17-SVR01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetCompShift" Method="GetCompShift">
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
@@ -496,35 +496,6 @@
       <Column Name="wFreezePenaltyUnderLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.Finance_GetAgentMarkerDetailByType" Method="Finance_GetAgentMarkerDetailByType">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pShowType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pIncludeDown" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
-    <ElementType Name="Finance_GetAgentMarkerDetailByTypeResult">
-      <Column Name="TotalIouAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="MarkerType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="MarkerTypeTotalIouAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="CurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="IsExpired" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="Borrower" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="IouType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="Outstanding" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="Penalty" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="IouAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="PassedDays" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="RefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="CreditDays" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="CompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="CompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="Remark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.Finance_GetFreezeMarkerDtl" Method="Finance_GetFreezeMarkerDtl">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
@@ -817,6 +788,36 @@
       <Column Name="wEndDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAgentMarkerDetailByType" Method="Finance_GetAgentMarkerDetailByType">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pShowType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pIncludeDown" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetAgentMarkerDetailByTypeResult">
+      <Column Name="TotalIouAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="MarkerType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="MarkerTypeTotalIouAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="IsExpired" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="Borrower" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="IouType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="Outstanding" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="Penalty" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="IouAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="PassedDays" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="CreditDays" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+      <Column Name="ExpiryDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

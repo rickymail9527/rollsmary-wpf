@@ -81,6 +81,9 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "creditDays")]
         public int CreditDays { get; set; }
 
+        [JsonProperty(PropertyName = "expiryDate")]
+        public DateTime ExpiryDate { get; set; }
+
         [JsonProperty(PropertyName = "compNo")]
         public int CompNo { get; set; }
 

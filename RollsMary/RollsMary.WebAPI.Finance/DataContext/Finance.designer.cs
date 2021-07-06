@@ -22,7 +22,7 @@ namespace RollsMary.WebAPI.Finance.DataContext
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="Rollsmary")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="RollsMary")]
 	public partial class FinanceDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.Finance.DataContext
     #endregion
 		
 		public FinanceDataContext() : 
-				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsmaryConnectionString"].ConnectionString, mappingSource)
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -192,13 +192,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			return ((ISingleResult<Finance_GetAgentMarkerSummaryResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetAgentMarkerDetailByType")]
-		public ISingleResult<Finance_GetAgentMarkerDetailByTypeResult> Finance_GetAgentMarkerDetailByType([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pShowType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIncludeDown, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pAppType)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCurrCode, pShowType, pIncludeDown, pAppType);
-			return ((ISingleResult<Finance_GetAgentMarkerDetailByTypeResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetFreezeMarkerDtl")]
 		public ISingleResult<Finance_GetFreezeMarkerDtlResult> Finance_GetFreezeMarkerDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIncludeDown, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pAppType)
 		{
@@ -276,6 +269,13 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<FinApp_GetServiceLogResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetAgentMarkerDetailByType")]
+		public ISingleResult<Finance_GetAgentMarkerDetailByTypeResult> Finance_GetAgentMarkerDetailByType([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pShowType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIncludeDown, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pAppType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCurrCode, pShowType, pIncludeDown, pAppType);
+			return ((ISingleResult<Finance_GetAgentMarkerDetailByTypeResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -6751,374 +6751,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		}
 	}
 	
-	public partial class Finance_GetAgentMarkerDetailByTypeResult
-	{
-		
-		private decimal _TotalIouAmount;
-		
-		private string _MarkerType;
-		
-		private decimal _MarkerTypeTotalIouAmt;
-		
-		private string _AgentCodeIn;
-		
-		private string _AgentCode_Display;
-		
-		private string _AgentCName;
-		
-		private System.DateTime _CurDateTime;
-		
-		private string _IsExpired;
-		
-		private string _Borrower;
-		
-		private string _IouType;
-		
-		private decimal _Outstanding;
-		
-		private decimal _Penalty;
-		
-		private decimal _IouAmount;
-		
-		private int _PassedDays;
-		
-		private string _RefNo;
-		
-		private int _CreditDays;
-		
-		private int _CompNo;
-		
-		private string _CompCName;
-		
-		private string _UpdByCName;
-		
-		private string _Remark;
-		
-		public Finance_GetAgentMarkerDetailByTypeResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalIouAmount", DbType="Decimal(18,4) NOT NULL")]
-		public decimal TotalIouAmount
-		{
-			get
-			{
-				return this._TotalIouAmount;
-			}
-			set
-			{
-				if ((this._TotalIouAmount != value))
-				{
-					this._TotalIouAmount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MarkerType", DbType="VarChar(1)")]
-		public string MarkerType
-		{
-			get
-			{
-				return this._MarkerType;
-			}
-			set
-			{
-				if ((this._MarkerType != value))
-				{
-					this._MarkerType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MarkerTypeTotalIouAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal MarkerTypeTotalIouAmt
-		{
-			get
-			{
-				return this._MarkerTypeTotalIouAmt;
-			}
-			set
-			{
-				if ((this._MarkerTypeTotalIouAmt != value))
-				{
-					this._MarkerTypeTotalIouAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
-		public string AgentCodeIn
-		{
-			get
-			{
-				return this._AgentCodeIn;
-			}
-			set
-			{
-				if ((this._AgentCodeIn != value))
-				{
-					this._AgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Display", DbType="NVarChar(30)")]
-		public string AgentCode_Display
-		{
-			get
-			{
-				return this._AgentCode_Display;
-			}
-			set
-			{
-				if ((this._AgentCode_Display != value))
-				{
-					this._AgentCode_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCName", DbType="NVarChar(50)")]
-		public string AgentCName
-		{
-			get
-			{
-				return this._AgentCName;
-			}
-			set
-			{
-				if ((this._AgentCName != value))
-				{
-					this._AgentCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurDateTime", DbType="DateTime2 NOT NULL")]
-		public System.DateTime CurDateTime
-		{
-			get
-			{
-				return this._CurDateTime;
-			}
-			set
-			{
-				if ((this._CurDateTime != value))
-				{
-					this._CurDateTime = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsExpired", DbType="VarChar(1)")]
-		public string IsExpired
-		{
-			get
-			{
-				return this._IsExpired;
-			}
-			set
-			{
-				if ((this._IsExpired != value))
-				{
-					this._IsExpired = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Borrower", DbType="NVarChar(100)")]
-		public string Borrower
-		{
-			get
-			{
-				return this._Borrower;
-			}
-			set
-			{
-				if ((this._Borrower != value))
-				{
-					this._Borrower = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IouType", DbType="VarChar(10)")]
-		public string IouType
-		{
-			get
-			{
-				return this._IouType;
-			}
-			set
-			{
-				if ((this._IouType != value))
-				{
-					this._IouType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Outstanding", DbType="Decimal(18,4) NOT NULL")]
-		public decimal Outstanding
-		{
-			get
-			{
-				return this._Outstanding;
-			}
-			set
-			{
-				if ((this._Outstanding != value))
-				{
-					this._Outstanding = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Penalty", DbType="Decimal(18,4) NOT NULL")]
-		public decimal Penalty
-		{
-			get
-			{
-				return this._Penalty;
-			}
-			set
-			{
-				if ((this._Penalty != value))
-				{
-					this._Penalty = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IouAmount", DbType="Decimal(18,4) NOT NULL")]
-		public decimal IouAmount
-		{
-			get
-			{
-				return this._IouAmount;
-			}
-			set
-			{
-				if ((this._IouAmount != value))
-				{
-					this._IouAmount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PassedDays", DbType="Int NOT NULL")]
-		public int PassedDays
-		{
-			get
-			{
-				return this._PassedDays;
-			}
-			set
-			{
-				if ((this._PassedDays != value))
-				{
-					this._PassedDays = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefNo", DbType="VarChar(15)")]
-		public string RefNo
-		{
-			get
-			{
-				return this._RefNo;
-			}
-			set
-			{
-				if ((this._RefNo != value))
-				{
-					this._RefNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreditDays", DbType="Int NOT NULL")]
-		public int CreditDays
-		{
-			get
-			{
-				return this._CreditDays;
-			}
-			set
-			{
-				if ((this._CreditDays != value))
-				{
-					this._CreditDays = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompNo", DbType="Int NOT NULL")]
-		public int CompNo
-		{
-			get
-			{
-				return this._CompNo;
-			}
-			set
-			{
-				if ((this._CompNo != value))
-				{
-					this._CompNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompCName", DbType="NVarChar(30)")]
-		public string CompCName
-		{
-			get
-			{
-				return this._CompCName;
-			}
-			set
-			{
-				if ((this._CompCName != value))
-				{
-					this._CompCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdByCName", DbType="NVarChar(30)")]
-		public string UpdByCName
-		{
-			get
-			{
-				return this._UpdByCName;
-			}
-			set
-			{
-				if ((this._UpdByCName != value))
-				{
-					this._UpdByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(1500)")]
-		public string Remark
-		{
-			get
-			{
-				return this._Remark;
-			}
-			set
-			{
-				if ((this._Remark != value))
-				{
-					this._Remark = value;
-				}
-			}
-		}
-	}
-	
 	public partial class Finance_GetFreezeMarkerDtlResult
 	{
 		
@@ -10892,6 +10524,392 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._wAgentCodeIn != value))
 				{
 					this._wAgentCodeIn = value;
+				}
+			}
+		}
+	}
+	
+	public partial class Finance_GetAgentMarkerDetailByTypeResult
+	{
+		
+		private decimal _TotalIouAmount;
+		
+		private string _MarkerType;
+		
+		private decimal _MarkerTypeTotalIouAmt;
+		
+		private string _AgentCodeIn;
+		
+		private string _AgentCode_Display;
+		
+		private string _AgentCName;
+		
+		private System.DateTime _CurDateTime;
+		
+		private string _IsExpired;
+		
+		private string _Borrower;
+		
+		private string _IouType;
+		
+		private decimal _Outstanding;
+		
+		private decimal _Penalty;
+		
+		private decimal _IouAmount;
+		
+		private int _PassedDays;
+		
+		private string _RefNo;
+		
+		private int _CreditDays;
+		
+		private int _CompNo;
+		
+		private string _CompCName;
+		
+		private string _UpdByCName;
+		
+		private string _Remark;
+		
+		private System.Nullable<System.DateTime> _ExpiryDate;
+		
+		public Finance_GetAgentMarkerDetailByTypeResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalIouAmount", DbType="Decimal(18,4) NOT NULL")]
+		public decimal TotalIouAmount
+		{
+			get
+			{
+				return this._TotalIouAmount;
+			}
+			set
+			{
+				if ((this._TotalIouAmount != value))
+				{
+					this._TotalIouAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MarkerType", DbType="VarChar(1)")]
+		public string MarkerType
+		{
+			get
+			{
+				return this._MarkerType;
+			}
+			set
+			{
+				if ((this._MarkerType != value))
+				{
+					this._MarkerType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MarkerTypeTotalIouAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal MarkerTypeTotalIouAmt
+		{
+			get
+			{
+				return this._MarkerTypeTotalIouAmt;
+			}
+			set
+			{
+				if ((this._MarkerTypeTotalIouAmt != value))
+				{
+					this._MarkerTypeTotalIouAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Display", DbType="NVarChar(30)")]
+		public string AgentCode_Display
+		{
+			get
+			{
+				return this._AgentCode_Display;
+			}
+			set
+			{
+				if ((this._AgentCode_Display != value))
+				{
+					this._AgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCName", DbType="NVarChar(50)")]
+		public string AgentCName
+		{
+			get
+			{
+				return this._AgentCName;
+			}
+			set
+			{
+				if ((this._AgentCName != value))
+				{
+					this._AgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurDateTime", DbType="DateTime2 NOT NULL")]
+		public System.DateTime CurDateTime
+		{
+			get
+			{
+				return this._CurDateTime;
+			}
+			set
+			{
+				if ((this._CurDateTime != value))
+				{
+					this._CurDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsExpired", DbType="VarChar(1)")]
+		public string IsExpired
+		{
+			get
+			{
+				return this._IsExpired;
+			}
+			set
+			{
+				if ((this._IsExpired != value))
+				{
+					this._IsExpired = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Borrower", DbType="NVarChar(100)")]
+		public string Borrower
+		{
+			get
+			{
+				return this._Borrower;
+			}
+			set
+			{
+				if ((this._Borrower != value))
+				{
+					this._Borrower = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IouType", DbType="VarChar(10)")]
+		public string IouType
+		{
+			get
+			{
+				return this._IouType;
+			}
+			set
+			{
+				if ((this._IouType != value))
+				{
+					this._IouType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Outstanding", DbType="Decimal(18,4) NOT NULL")]
+		public decimal Outstanding
+		{
+			get
+			{
+				return this._Outstanding;
+			}
+			set
+			{
+				if ((this._Outstanding != value))
+				{
+					this._Outstanding = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Penalty", DbType="Decimal(18,4) NOT NULL")]
+		public decimal Penalty
+		{
+			get
+			{
+				return this._Penalty;
+			}
+			set
+			{
+				if ((this._Penalty != value))
+				{
+					this._Penalty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IouAmount", DbType="Decimal(18,4) NOT NULL")]
+		public decimal IouAmount
+		{
+			get
+			{
+				return this._IouAmount;
+			}
+			set
+			{
+				if ((this._IouAmount != value))
+				{
+					this._IouAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PassedDays", DbType="Int NOT NULL")]
+		public int PassedDays
+		{
+			get
+			{
+				return this._PassedDays;
+			}
+			set
+			{
+				if ((this._PassedDays != value))
+				{
+					this._PassedDays = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefNo", DbType="VarChar(15)")]
+		public string RefNo
+		{
+			get
+			{
+				return this._RefNo;
+			}
+			set
+			{
+				if ((this._RefNo != value))
+				{
+					this._RefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreditDays", DbType="Int NOT NULL")]
+		public int CreditDays
+		{
+			get
+			{
+				return this._CreditDays;
+			}
+			set
+			{
+				if ((this._CreditDays != value))
+				{
+					this._CreditDays = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompNo", DbType="Int NOT NULL")]
+		public int CompNo
+		{
+			get
+			{
+				return this._CompNo;
+			}
+			set
+			{
+				if ((this._CompNo != value))
+				{
+					this._CompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompCName", DbType="NVarChar(30)")]
+		public string CompCName
+		{
+			get
+			{
+				return this._CompCName;
+			}
+			set
+			{
+				if ((this._CompCName != value))
+				{
+					this._CompCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdByCName", DbType="NVarChar(30)")]
+		public string UpdByCName
+		{
+			get
+			{
+				return this._UpdByCName;
+			}
+			set
+			{
+				if ((this._UpdByCName != value))
+				{
+					this._UpdByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(1500)")]
+		public string Remark
+		{
+			get
+			{
+				return this._Remark;
+			}
+			set
+			{
+				if ((this._Remark != value))
+				{
+					this._Remark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ExpiryDate", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> ExpiryDate
+		{
+			get
+			{
+				return this._ExpiryDate;
+			}
+			set
+			{
+				if ((this._ExpiryDate != value))
+				{
+					this._ExpiryDate = value;
 				}
 			}
 		}
