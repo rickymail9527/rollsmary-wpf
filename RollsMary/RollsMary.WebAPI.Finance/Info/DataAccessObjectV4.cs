@@ -8258,7 +8258,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                 _rp.AgentCName = _getAgentInfo.AgentCName ?? string.Empty;
                                 _rp.TotalBalance = _getAgentInfo.TotalBalance;
-                                _rp.Lst = _dataList;
+                                _rp.Lst = _dataList.OrderByDescending(o => o.CurDateTime).ToList();
                             }
                         }
                     }
