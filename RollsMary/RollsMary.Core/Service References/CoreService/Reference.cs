@@ -3456,6 +3456,51 @@ namespace RollsMary.Core.CoreService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetIRAgentApplicationCountRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class GetIRAgentApplicationCountRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pCompNoField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetQRCodeRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
     [System.SerializableAttribute()]
     public partial class SetQRCodeRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -11051,6 +11096,72 @@ namespace RollsMary.Core.CoreService {
             }
             set {
                 this.wUpdateEndPointField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetIRAgentApplicationCountRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class GetIRAgentApplicationCountRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Core.CoreService.GetIRAgentApplicationCountResult ResultField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Core.CoreService.GetIRAgentApplicationCountResult Result {
+            get {
+                return this.ResultField;
+            }
+            set {
+                this.ResultField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetIRAgentApplicationCountResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.CoreCon" +
+        "text")]
+    [System.SerializableAttribute()]
+    public partial class GetIRAgentApplicationCountResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> TotalField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> Total {
+            get {
+                return this.TotalField;
+            }
+            set {
+                if ((this.TotalField.Equals(value) != true)) {
+                    this.TotalField = value;
+                    this.RaisePropertyChanged("Total");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
     }
@@ -19536,6 +19647,12 @@ namespace RollsMary.Core.CoreService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetUpdateEndPoint", ReplyAction="http://tempuri.org/ICoreService/GetUpdateEndPointResponse")]
         System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetUpdateEndPointRp> GetUpdateEndPointAsync(RollsMary.Core.CoreService.GetUpdateEndPointRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetIRAgentApplicationCount", ReplyAction="http://tempuri.org/ICoreService/GetIRAgentApplicationCountResponse")]
+        RollsMary.Core.CoreService.GetIRAgentApplicationCountRp GetIRAgentApplicationCount(RollsMary.Core.CoreService.GetIRAgentApplicationCountRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetIRAgentApplicationCount", ReplyAction="http://tempuri.org/ICoreService/GetIRAgentApplicationCountResponse")]
+        System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetIRAgentApplicationCountRp> GetIRAgentApplicationCountAsync(RollsMary.Core.CoreService.GetIRAgentApplicationCountRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/SUNAPPS_GetQRCodeData", ReplyAction="http://tempuri.org/ICoreService/SUNAPPS_GetQRCodeDataResponse")]
         string SUNAPPS_GetQRCodeData(string pRt);
         
@@ -20140,6 +20257,14 @@ namespace RollsMary.Core.CoreService {
         
         public System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetUpdateEndPointRp> GetUpdateEndPointAsync(RollsMary.Core.CoreService.GetUpdateEndPointRt pRt) {
             return base.Channel.GetUpdateEndPointAsync(pRt);
+        }
+        
+        public RollsMary.Core.CoreService.GetIRAgentApplicationCountRp GetIRAgentApplicationCount(RollsMary.Core.CoreService.GetIRAgentApplicationCountRt pRt) {
+            return base.Channel.GetIRAgentApplicationCount(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetIRAgentApplicationCountRp> GetIRAgentApplicationCountAsync(RollsMary.Core.CoreService.GetIRAgentApplicationCountRt pRt) {
+            return base.Channel.GetIRAgentApplicationCountAsync(pRt);
         }
         
         public string SUNAPPS_GetQRCodeData(string pRt) {

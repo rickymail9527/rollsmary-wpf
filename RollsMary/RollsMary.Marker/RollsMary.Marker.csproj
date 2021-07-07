@@ -80,6 +80,7 @@
     <Compile Include="Model\CreditDtlPresetModel.cs" />
     <Compile Include="Model\DataItem.cs" />
     <Compile Include="Model\DataService.cs" />
+    <Compile Include="Model\Extend\GetInstantRebateApplication_ByAgentCodeInResult.cs" />
     <Compile Include="Model\GetCreditApplicationListResult.cs" />
     <Compile Include="Model\GetIOUTranForRoveRefNoResult.cs" />
     <Compile Include="Model\GetSpecialIOUTranByCageResult.cs" />
@@ -420,6 +421,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetExcelExportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetInstantRebateApplication_ByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetIOUBonusStatusRp.datasource">

@@ -15,7 +15,8 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-    d:DesignWidth="1300"
+    Width="1400"
+    d:DesignWidth="1400"
     mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
         <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
@@ -71,7 +72,7 @@
                             <ColumnDefinition Width="100" />
                             <ColumnDefinition Width="230" />
                             <ColumnDefinition Width="11" />
-                            <ColumnDefinition Width="600" />
+                            <ColumnDefinition Width="700" />
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
                             <!--  Row 0 服務類型  -->
@@ -138,7 +139,7 @@
                             <ColumnDefinition Width="100" />
                             <ColumnDefinition Width="230" />
                             <ColumnDefinition Width="11" />
-                            <ColumnDefinition Width="600" />
+                            <ColumnDefinition Width="700" />
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
                             <!--  Row 0 服務類型  -->
@@ -312,7 +313,7 @@
                         <!--  右手邊LIST  -->
                         <Border
                             Grid.Row="3"
-                            Grid.RowSpan="16"
+                            Grid.RowSpan="17"
                             Grid.Column="5"
                             Height="auto"
                             Style="{StaticResource BorderStyle_LeftTop}">
@@ -378,6 +379,13 @@
                                                                     Style="{StaticResource LabelStyle}"
                                                                     Text="{x:Static lang:Lang.txtStore_Win10K}" />
                                                                 <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding wTotalAmount_Win, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                            </StackPanel>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Margin="15,0,0,0"
+                                                                    Style="{StaticResource LabelStyle}"
+                                                                    Text="{x:Static lang:Lang.txtDiscountChip_10k}" />
+                                                                <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding wTotalChip_Discount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                             </StackPanel>
                                                             <StackPanel Orientation="Horizontal" Visibility="{Binding wStoreNegativeAmt, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='0'}">
                                                                 <TextBlock
@@ -494,6 +502,11 @@
                                                             Style="{StaticResource DataTextBlock}"
                                                             Text="{x:Static lang:Lang.txtStore_Win10K}" />
                                                         <TextBlock
+                                                            Width="105"
+                                                            Style="{StaticResource DataTextBlock}"
+                                                            Text="{x:Static lang:Lang.txtDiscountChip_10k}"
+                                                            Visibility="{Binding DataContext.CanUseDiscountChip, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type AdornerDecorator}}, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                        <TextBlock
                                                             Width="90"
                                                             Style="{StaticResource DataTextBlock}"
                                                             Text="{x:Static lang:Lang.txtWithDrawAmt_10K}"
@@ -501,7 +514,7 @@
                                                     </StackPanel>
 
                                                     <b:ListViewEx
-                                                        MaxHeight="250"
+                                                        MaxHeight="290"
                                                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl1}"
                                                         b:AdornerBehaviour.ShowAdorner="{Binding IsBusy1}"
                                                         ItemsSource="{Binding AgentChipsByCage_Data}"
@@ -563,6 +576,11 @@
                                                                             Width="105"
                                                                             Style="{StaticResource DataTextBlock}"
                                                                             Text="{Binding wBAmount_Win, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                                        <TextBlock
+                                                                            Width="105"
+                                                                            Style="{StaticResource DataTextBlock}"
+                                                                            Text="{Binding wChip_Discount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                            Visibility="{Binding DataContext.CanUseDiscountChip, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type AdornerDecorator}}, Converter={StaticResource BoolToVisibilityConverter}}" />
                                                                         <b:TextBoxEx
                                                                             Width="90"
                                                                             IsEnabled="{Binding wHasRight, Converter={StaticResource CheckBoxValConverter}}"
@@ -1078,6 +1096,63 @@
                                                                                     IsEnabled="{Binding wHasRight, Converter={StaticResource CheckBoxValConverter}}"
                                                                                     MinTextValue="0"
                                                                                     Text="{Binding wWithdrawAmt_Win_New, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                                                <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.tenk}" />
+                                                                            </StackPanel>
+                                                                        </Grid>
+
+                                                                        <Grid Margin="5,0">
+                                                                            <Grid.ColumnDefinitions>
+                                                                                <ColumnDefinition Width="60" />
+                                                                                <ColumnDefinition Width="120" />
+                                                                                <ColumnDefinition Width="70" />
+                                                                                <ColumnDefinition Width="120" />
+                                                                                <ColumnDefinition Width="60" />
+                                                                                <ColumnDefinition Width="120" />
+                                                                            </Grid.ColumnDefinitions>
+                                                                            <Grid.RowDefinitions>
+                                                                                <RowDefinition Height="20" />
+                                                                                <RowDefinition Height="28" />
+                                                                            </Grid.RowDefinitions>
+
+
+                                                                            <StackPanel
+                                                                                Grid.Row="0"
+                                                                                Grid.Column="4"
+                                                                                Orientation="Horizontal"
+                                                                                Visibility="{Binding DataContext.CanUseDiscountChip, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type AdornerDecorator}}, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                                <TextBlock
+                                                                                    Width="60"
+                                                                                    Style="{StaticResource DataTextBlock}"
+                                                                                    Text="{x:Static lang:Lang.txtDiscountChip}"
+                                                                                    TextAlignment="Right" />
+                                                                            </StackPanel>
+
+                                                                            <StackPanel
+                                                                                Grid.Row="0"
+                                                                                Grid.Column="5"
+                                                                                HorizontalAlignment="Right"
+                                                                                Orientation="Horizontal"
+                                                                                Visibility="{Binding DataContext.CanUseDiscountChip, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type AdornerDecorator}}, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                                <TextBlock
+                                                                                    Width="90"
+                                                                                    Style="{StaticResource DataTextBlock}"
+                                                                                    Text="{Binding wChip_Discount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                                    TextAlignment="Right" />
+                                                                                <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.tenk}" />
+                                                                            </StackPanel>
+
+
+                                                                            <StackPanel
+                                                                                Grid.Row="1"
+                                                                                Grid.Column="5"
+                                                                                HorizontalAlignment="Right"
+                                                                                Orientation="Horizontal"
+                                                                                Visibility="{Binding DataContext.CanUseDiscountChip, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type AdornerDecorator}}, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                                <b:TextBoxEx
+                                                                                    Width="90"
+                                                                                    IsEnabled="{Binding wHasRight, Converter={StaticResource CheckBoxValConverter}}"
+                                                                                    MinTextValue="0"
+                                                                                    Text="{Binding wWithdrawAmt_DiscountChip, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                                                 <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.tenk}" />
                                                                             </StackPanel>
                                                                         </Grid>

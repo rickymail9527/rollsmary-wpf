@@ -89111,6 +89111,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<decimal> wBFExpAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wChip_DiscountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wCommAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -89238,6 +89241,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wBFExpAmountField.Equals(value) != true)) {
                     this.wBFExpAmountField = value;
                     this.RaisePropertyChanged("wBFExpAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wChip_Discount {
+            get {
+                return this.wChip_DiscountField;
+            }
+            set {
+                if ((this.wChip_DiscountField.Equals(value) != true)) {
+                    this.wChip_DiscountField = value;
+                    this.RaisePropertyChanged("wChip_Discount");
                 }
             }
         }
@@ -89541,6 +89557,12 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<decimal> wBAmountHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_DiscountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_DiscountHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wBChip_S_CashField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -89712,6 +89734,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wBAmountHKDField.Equals(value) != true)) {
                     this.wBAmountHKDField = value;
                     this.RaisePropertyChanged("wBAmountHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_Discount {
+            get {
+                return this.wBChip_DiscountField;
+            }
+            set {
+                if ((this.wBChip_DiscountField.Equals(value) != true)) {
+                    this.wBChip_DiscountField = value;
+                    this.RaisePropertyChanged("wBChip_Discount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_DiscountHKD {
+            get {
+                return this.wBChip_DiscountHKDField;
+            }
+            set {
+                if ((this.wBChip_DiscountHKDField.Equals(value) != true)) {
+                    this.wBChip_DiscountHKDField = value;
+                    this.RaisePropertyChanged("wBChip_DiscountHKD");
                 }
             }
         }

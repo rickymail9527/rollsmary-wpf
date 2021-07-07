@@ -22,6 +22,7 @@ namespace RollsMary.Data.DataContext.SMSContext {
                     case "STORE_CC_N":
                     case "STORE_CH_N":
                     case "WIN_R_N":
+                    case "CHIP_DIS":
                         return "STORE_CC";
                     default:
                         return wSubType;

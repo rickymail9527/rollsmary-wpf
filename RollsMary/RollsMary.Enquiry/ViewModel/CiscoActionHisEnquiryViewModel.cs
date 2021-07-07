@@ -263,7 +263,7 @@ namespace RollsMary.Enquiry.ViewModel {
             // Core View
             if (pFunctionCd == ViewModelCode.CISCOACTIONHISENQUIRY) {
                 // PopDetail(pParam.bData);
-                CreatePopup(typeof(CiscoActionHisEnquiryDtlView).Module.Name, typeof(CiscoActionHisEnquiryDtlView).FullName, "", pParam, true, pParam.bActionType);
+                CreatePopup(typeof(CiscoActionHisEnquiryDtlView).Module.Name, typeof(CiscoActionHisEnquiryDtlView).FullName, "", pParam, true, pParam.bActionType,true, false);
             }
         }
 

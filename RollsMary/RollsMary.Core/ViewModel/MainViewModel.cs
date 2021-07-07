@@ -34,6 +34,7 @@ using System.Management;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Web.Script.Serialization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -42,8 +43,6 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using static RollsMary.Share.Global.Constants.AgentApplication;
 using static RollsMary.Share.Global.Constants.Department;
-
-using System.Web.Script.Serialization;
 
 namespace RollsMary.Core.ViewModel {
 
@@ -76,6 +75,7 @@ namespace RollsMary.Core.ViewModel {
         private DispatcherTimer __agentApplicationTimer;
         private DispatcherTimer __pitTimer;
         private DispatcherTimer __CFAPPTimer;
+        private DispatcherTimer __IRAPPTimer;
         private DispatcherTimer __exchangeTimer;
         private bool __cardReaderInited = false;
         private volatile bool __isQRDataNamedPipeServerStreamStarted = false;
@@ -135,6 +135,11 @@ namespace RollsMary.Core.ViewModel {
             __CFAPPTimer.Tick += CFAPPTimer_Tick;
             __CFAPPTimer.Interval = new TimeSpan(0, 0, 0, 0, 550);
             __CFAPPTimer.Start();
+
+            __IRAPPTimer = new DispatcherTimer();
+            __IRAPPTimer.Tick += IRAPPTimer_Tick;
+            __IRAPPTimer.Interval = new TimeSpan(0, 0, 0, 0, 550);
+            __IRAPPTimer.Start();
 
             __exchangeTimer = new DispatcherTimer();
             __exchangeTimer.Tick += ExchangeTimer_Tick;
@@ -238,6 +243,7 @@ namespace RollsMary.Core.ViewModel {
                 GetUnCompletedApprovedAgentApplicationCount();
                 GetPitRequestCount();
                 GetCFAPPRequestCount();
+                GetIRAPPRequestCount();
                 GetRemittanceTranExchangeCount();
                 GetCustomerCountTelebetTran();
                 GetTelebetTranFundInRequestCount();
@@ -754,7 +760,7 @@ namespace RollsMary.Core.ViewModel {
                         //    + "-----END RSA PRIVATE KEY-----";
                         //string _decryptedStr = Share.Helper.API_Cryptography.DecryptAppsQRCode(__privateKey_apps, __QRDataResult);
 
-                         Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                        Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
                         _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
                         string _decryptedStr = _symCrpt.Decrypt(__QRDataResult);
 
@@ -822,11 +828,11 @@ namespace RollsMary.Core.ViewModel {
                             }
 
 
-                        } else { 
-                            ShowMessage(DialogType.Error, "QRCode" + Lang.global_msgErrRecordNotFound ); 
+                        } else {
+                            ShowMessage(DialogType.Error, "QRCode" + Lang.global_msgErrRecordNotFound);
                         }
 
-                    
+
 
 
                     } catch (Exception ex) {
@@ -1608,6 +1614,13 @@ namespace RollsMary.Core.ViewModel {
             set { Set(() => CFAPPCnt, ref __CFAPPCnt, value); }
         }
 
+        private int __IRAPPCnt = 0;
+
+        public int IRAPPCnt {
+            get { return __IRAPPCnt; }
+            set { Set(() => IRAPPCnt, ref __IRAPPCnt, value); }
+        }
+
         private int __exchangeCnt = 0;
 
         public int ExchangeCnt {
@@ -1732,6 +1745,20 @@ namespace RollsMary.Core.ViewModel {
         public SolidColorBrush CFAPPBtnBackgroundColor {
             get { return __CFAPPBtnBackgroundColor; }
             set { Set(() => CFAPPBtnBackgroundColor, ref __CFAPPBtnBackgroundColor, value); }
+        }
+
+        private SolidColorBrush __IRAPPBtnForegroundColor = new SolidColorBrush(Colors.White);
+
+        public SolidColorBrush IRAPPBtnForegroundColor {
+            get { return __IRAPPBtnForegroundColor; }
+            set { Set(() => IRAPPBtnForegroundColor, ref __IRAPPBtnForegroundColor, value); }
+        }
+
+        private SolidColorBrush __IRAPPBtnBackgroundColor = new SolidColorBrush(Colors.Black);
+
+        public SolidColorBrush IRAPPBtnBackgroundColor {
+            get { return __IRAPPBtnBackgroundColor; }
+            set { Set(() => IRAPPBtnBackgroundColor, ref __IRAPPBtnBackgroundColor, value); }
         }
 
         private SolidColorBrush __exchangeBtnForegroundColor = new SolidColorBrush(Colors.White);
@@ -2095,6 +2122,7 @@ namespace RollsMary.Core.ViewModel {
                 GetUnCompletedApprovedAgentApplicationCount();
                 GetPitRequestCount();
                 GetCFAPPRequestCount();
+                GetIRAPPRequestCount();
                 GetRemittanceTranExchangeCount();
                 GetCustomerCountTelebetTran();
                 GetTelebetTranFundInRequestCount();
@@ -2149,6 +2177,7 @@ namespace RollsMary.Core.ViewModel {
             Messenger.Default.Register<UpdateAgentApplicationCountMessage>(this, OnUpdateAgentApplicationCountMessage);
             Messenger.Default.Register<UpdatePitRequestCountMessage>(this, OnUpdatePitRequestCountMessage);
             Messenger.Default.Register<UpdateCountMessage>(this, OnUpdateCFAgentApplicationCountMessage);
+            Messenger.Default.Register<UpdateIRApplTokenCountMessage>(this, OnUpdateIRAgentApplicationCountMessage);
             Messenger.Default.Register<UpdateRemittanceTranExchangeCountMessage>(this, OnUpdateRemittanceTranExchangeCountMessage);
 
             // 需求訂務
@@ -2930,6 +2959,10 @@ namespace RollsMary.Core.ViewModel {
 
         private void OnUpdateCFAgentApplicationCountMessage(UpdateCountMessage pMessage) {
             GetCFAPPRequestCount();
+        }
+
+        private void OnUpdateIRAgentApplicationCountMessage(UpdateIRApplTokenCountMessage pMessage) {
+            GetIRAPPRequestCount();
         }
 
         private void OnUpdateRemittanceTranExchangeCountMessage(UpdateRemittanceTranExchangeCountMessage pMessage) {
@@ -4082,6 +4115,22 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
+        private async void GetIRAPPRequestCount() {
+            try {
+                GetIRAgentApplicationCountRt _rt = new GetIRAgentApplicationCountRt() { pCompNo = LoginInfo.wCompNo };
+                GetIRAgentApplicationCountRp _u = await __repository.GetIRAgentApplicationCount(_rt);
+                if (_u.msg == "OK") {
+                    if (_u.Result == null) {
+                        ShowMessage(DialogType.Information, Lang.txtNoData);
+                    } else {
+                        IRAPPCnt = _u.Result.Total ?? 0;
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            }
+        }
+
         private async void GetRemittanceTranExchangeCount() {
             try {
                 GetRemittanceTranExchangeCountRt _rt = new GetRemittanceTranExchangeCountRt() { pCompNo = LoginInfo.wCompNo, pCageCodeIn = LoginInfo.wCageCodeIn };
@@ -4591,6 +4640,21 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
+        private void IRAPPTimer_Tick(object sender, EventArgs e) {
+            if (IRAPPCnt > 0) {
+                if (Colors.Red.Equals(IRAPPBtnBackgroundColor.Color)) {
+                    Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                    IRAPPBtnBackgroundColor = new SolidColorBrush(color);
+                } else {
+                    IRAPPBtnBackgroundColor = new SolidColorBrush(Colors.Red);
+                }
+            } else {
+                Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                IRAPPBtnBackgroundColor = new SolidColorBrush(color);
+                IRAPPBtnForegroundColor = new SolidColorBrush(Colors.White);
+            }
+        }
+
         private void ExchangeTimer_Tick(object sender, EventArgs e) {
             if (ExchangeCnt > 0) {
                 if (Colors.Red.Equals(ExchangeBtnBackgroundColor.Color)) {
@@ -5002,6 +5066,17 @@ namespace RollsMary.Core.ViewModel {
                     _CFAPPCommand = new RelayCommand(OnCFAPPCommand);
                 }
                 return _CFAPPCommand;
+            }
+        }
+
+        private ICommand _IRAPPCommand;
+
+        public ICommand IRAPPCommand {
+            get {
+                if (_IRAPPCommand == null) {
+                    _IRAPPCommand = new RelayCommand(OnIRAPPCommand);
+                }
+                return _IRAPPCommand;
             }
         }
 
@@ -5472,6 +5547,10 @@ namespace RollsMary.Core.ViewModel {
 
         private void OnCFAPPCommand() {
             CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.AgentApplicationTokenView", ViewModelCode.SUNERP_AGENTAPPLICATIONTOKEN, new ModelBase() { });
+        }
+
+        private void OnIRAPPCommand() {
+            CreatePage("RollsMary.Others.dll", "RollsMary.Others.View.InstantRebateApplTokenCefView", ViewModelCode.SUNERP_INSREBATEAPPLICATIONTOKEN, new ModelBase() { });
         }
 
         private void OnRemittanceCommand() {

@@ -10240,6 +10240,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 及時碼.
+        /// </summary>
+        public static string global_txtIRAPP {
+            get {
+                return ResourceManager.GetString("global_txtIRAPP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 繁忙中.
         /// </summary>
         public static string global_txtIsBusy {
@@ -16626,6 +16635,15 @@ namespace RollsMary.Share.Resources {
         public static string RollSourceType_POKER {
             get {
                 return ResourceManager.GetString("RollSourceType_POKER", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 及時M.
+        /// </summary>
+        public static string RollSourceType_TIMELY {
+            get {
+                return ResourceManager.GetString("RollSourceType_TIMELY", resourceCulture);
             }
         }
         
@@ -33453,6 +33471,42 @@ namespace RollsMary.Share.Resources {
         public static string txtDiscountCash {
             get {
                 return ResourceManager.GetString("txtDiscountCash", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 交易碼.
+        /// </summary>
+        public static string txtDiscountChip {
+            get {
+                return ResourceManager.GetString("txtDiscountChip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 交易碼(萬).
+        /// </summary>
+        public static string txtDiscountChip_10k {
+            get {
+                return ResourceManager.GetString("txtDiscountChip_10k", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 買入交易碼.
+        /// </summary>
+        public static string txtDiscountChip_BUY {
+            get {
+                return ResourceManager.GetString("txtDiscountChip_BUY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 賣出交易碼.
+        /// </summary>
+        public static string txtDiscountChip_SELL {
+            get {
+                return ResourceManager.GetString("txtDiscountChip_SELL", resourceCulture);
             }
         }
         
@@ -56406,6 +56460,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 轉碼離場即出咭.
+        /// </summary>
+        public static string txtRC_InstantCard {
+            get {
+                return ResourceManager.GetString("txtRC_InstantCard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼離場即出.
+        /// </summary>
+        public static string txtRCSettle {
+            get {
+                return ResourceManager.GetString("txtRCSettle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 顯示部門.
         /// </summary>
         public static string txtReadDept {
@@ -59863,7 +59935,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 個人借貸報表.
+        ///   Looks up a localized string similar to 個人借貸現況表.
         /// </summary>
         public static string txtRSpecialMarkerRpt_C {
             get {
@@ -74321,6 +74393,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 買/賣 交易碼.
+        /// </summary>
+        public static string typeCHIPTRAN_DISCOUNTCHIP_EXCHANGE_Core {
+            get {
+                return ResourceManager.GetString("typeCHIPTRAN_DISCOUNTCHIP_EXCHANGE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 凍M卡.
         /// </summary>
         public static string typeChipTran_FREEZE {
@@ -77075,7 +77156,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 海外借貸報表.
+        ///   Looks up a localized string similar to 海外借貸現況表.
         /// </summary>
         public static string typeFORSPECMARKRPT_ReportGrp {
             get {
@@ -78628,6 +78709,15 @@ namespace RollsMary.Share.Resources {
         public static string typeMarkerActionType_POKERPROS {
             get {
                 return ResourceManager.GetString("typeMarkerActionType_POKERPROS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 及時M.
+        /// </summary>
+        public static string typeMarkerActionType_TIMELY {
+            get {
+                return ResourceManager.GetString("typeMarkerActionType_TIMELY", resourceCulture);
             }
         }
         
@@ -84716,7 +84806,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 營運借貸報表.
+        ///   Looks up a localized string similar to 營運借貸現況表.
         /// </summary>
         public static string typeSPECIALMARKERRPT_ReportGrp {
             get {
@@ -85360,6 +85450,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_FoodCategorySetting_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_FoodCategorySetting_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 及時碼申請.
+        /// </summary>
+        public static string typeSUNERP_INSREBATEAPPLICATIONTOKEN_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_INSREBATEAPPLICATIONTOKEN_Core", resourceCulture);
             }
         }
         

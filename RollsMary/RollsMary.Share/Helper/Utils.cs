@@ -1996,7 +1996,7 @@ namespace RollsMary.Share {
                         pRemark = pRemark.Remove(startSearchIndex + 1, 1);
                         if (OrgName.Length > 0) {
                             pRemark = pRemark.Replace(OrgName, maskName);
-                        }                       
+                        }
                     }
                     rtn = pRemark;
                 } else if (pRemark.Contains("轉入")) {
@@ -2005,6 +2005,8 @@ namespace RollsMary.Share {
                     OrgName = pRemark.Substring(indexOfNameStart, NameLength);
                     maskName = GetSMSMaskClientName(OrgName);
                     rtn = pRemark.Replace(OrgName, maskName);
+                } else {
+                    rtn = pRemark;
                 }
             }
             return rtn;

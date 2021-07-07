@@ -150,7 +150,7 @@ namespace RollsMary.Rolling.ViewModel {
                 LoadAgentProfileConditionSet(UcAgentVM.AgentData == null ? null : UcAgentVM.AgentData.wAgentCodeIn);
                 LoadAgentProfileOverdueMarkerSet(UcAgentVM.AgentData == null ? null : UcAgentVM.AgentData.wAgentCodeIn);
                 //2020-02-19 填寫戶口當戶口為黑名單時需要彈出提示並顯示
-                if (UcAgentVM.wIsEnabled) {
+                if (UcAgentVM.wIsEnabled && UcAgentVM.AgentData != null) {
                     LoadBlackListInfoByMatchKey(_UcCompanyVM.wCompNo, new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT", AgentCodeIn = UcAgentVM.AgentData.wAgentCodeIn } }, true);
                 }
             }
@@ -553,6 +553,17 @@ namespace RollsMary.Rolling.ViewModel {
                     value = 0;
                 }
                 Set(() => InputHoldComm, ref _InputHoldComm, value);
+            }
+        }
+
+        private decimal _InputTimely = 0;
+        public decimal InputTimely {
+            get { return _InputTimely; }
+            set {
+                if (value < 0) {
+                    value = 0;
+                }
+                Set(() => InputTimely, ref _InputTimely, value);
             }
         }
 
@@ -1758,6 +1769,18 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private ICommand _CheckOutSettleCommand;
+        public ICommand CheckOutSettleCommand {
+            get {
+                if (_CheckOutSettleCommand == null)
+
+                    _CheckOutSettleCommand = new RelayCommand<Object>((param) => OnCheckOutSettleCommand(param));
+
+                return _CheckOutSettleCommand;
+            }
+        }
+
+        
         private ICommand _TipsCommand;
         public ICommand TipsCommand {
             get {
@@ -2918,7 +2941,7 @@ namespace RollsMary.Rolling.ViewModel {
                                 wAmount = cl.Sum(c => c.wAmount),
                                 wStatus = cl.First().wStatus,
                                 wTotSetAmt = cl.Sum(c => c.wTotSetAmt),
-                                wNewAmt = cl.Where(q => new string[] { "STORE_C_N", "STORE_CC_N", "STORE_CH_N", "WIN_R_N", "WIN_C_N", "WIN_N", "CASH", "CASH_CHIP" }.Contains(q.wSourceType)).Sum(c => c.wAmount),
+                                wNewAmt = cl.Where(q => new string[] { "STORE_C_N", "STORE_CC_N", "STORE_CH_N", "WIN_R_N", "WIN_C_N", "WIN_N", "CASH", "CASH_CHIP", "CHIP_DIS" }.Contains(q.wSourceType)).Sum(c => c.wAmount),
                                 wOldAmt = cl.Where(q => new string[] { "STORE_C", "STORE_CC", "STORE_CH", "WIN_R", "WIN_C", "WIN" }.Contains(q.wSourceType)).Sum(c => c.wAmount)
                             }).ToList();
 
@@ -3186,6 +3209,7 @@ namespace RollsMary.Rolling.ViewModel {
                             wType = "ROLLING",
                             IsSuspend = (item.wIsSuspend == "Y"),
                             wCanRtnLastMthRolling = item.wCanRtnLastMthRolling,
+                            wIsCheckOutSettle = item.wIsCheckOutSettle.ToString(),
                             wExchangeGuid = item.wExchangeGuid,
                             VisExchangeLogBtn = !string.IsNullOrEmpty(item.wExchangeGuid),
                             VisReExchangeLogBtn = item.wCanReExchange == "Y",
@@ -3500,7 +3524,7 @@ namespace RollsMary.Rolling.ViewModel {
             //未轉碼--------------------------------------------------
 
             //SOURCE             
-            wCashAmt = ChipTranLst.Select(x => x.wAmount).Sum() + IOULst.Where(x => x.wSourceType == "HOLD_STORE").Select(x => x.wAmount).Sum();
+            wCashAmt = ChipTranLst.Select(x => x.wAmount).Sum() + IOULst.Where(x => new string[] { "HOLD_STORE", "TIMELY" }.Contains(x.wSourceType)).Select(x => x.wAmount).Sum();
             wCashAmt = wCashAmt + wDrawAmount;
 
             wCapitalAmt = IOULst.Where(x => new string[] { "CAPITAL", "CAPITAL_M", "CREDIT", "HOLD_COMM", "MTHINT_M" }.Contains(x.wSourceType)).Select(x => x.wAmount).Sum();
@@ -3908,6 +3932,20 @@ namespace RollsMary.Rolling.ViewModel {
 
         }
 
+        private void OnCheckOutSettleCommand(object pObject) {
+            string pRtnToken = "RollICenterCheckOutSettle";
+
+            GetRollingCenterSourceHistoryModel pRecord = (GetRollingCenterSourceHistoryModel)pObject;
+
+            CreatePopup("RollsMary.Settlement.dll", "RollsMary.Settlement.View.SettleInstantV3_ByTranNoView", pRtnToken,
+                new ModelBase() {
+                bAgentCodeIn = pRecord.wAgentCodeIn,
+                bRefNo = pRecord.wTranNo,
+                bData = LoginInfo.wYearMth
+            }, true);
+
+        }
+
         private void OnTipsCommand(object pObject) {
             string pRtnToken = "RollICenterTips";
 
@@ -4282,6 +4320,10 @@ namespace RollsMary.Rolling.ViewModel {
 
             if (InputHoldComm > 0) {
                 OnAddNewIOUCommand(InputHoldComm, "HOLD_COMM");
+            }
+
+            if (InputTimely > 0) {
+                OnAddNewIOUCommand(InputTimely, "TIMELY");
             }
 
             if (InputHoldMAXIOU > 0) {

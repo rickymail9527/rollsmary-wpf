@@ -124,6 +124,20 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     _GridView.Columns.Add(_Col_wDaysPassed);
                     _GridView.Columns.Add(_Col_wUpdBy);
                     break;
+                case "MARKERTIMELY":
+                    _GridView.Columns.Add(_Col_wCageCName);
+                    _GridView.Columns.Add(_Col_wAgentCode);
+                    _GridView.Columns.Add(_Col_wAgentCName);
+                    _GridView.Columns.Add(_Col_wCheckOutDateTime);
+                    _GridView.Columns.Add(_Col_wBorrower);
+                    _GridView.Columns.Add(_Col_wRefNo);
+                    _GridView.Columns.Add(_Col_wAmount);
+                    _GridView.Columns.Add(_Col_wPendingAmount);
+                    _GridView.Columns.Add(_Col_wRemark);
+                    _GridView.Columns.Add(_Col_wCreditDay);
+                    _GridView.Columns.Add(_Col_wDaysPassed);
+                    _GridView.Columns.Add(_Col_wUpdBy);
+                    break;
             }
 
             switch (_pPage) {
@@ -136,6 +150,17 @@ namespace RollsMary.Base.ViewModel.UserControls {
                         pDataSet = new List<object>(_u),
                         pTitle = Lang.txtDetailInfo,
                         pDataSet_Summary = new List<PopupList_Summary>() { new PopupList_Summary() { Title = Lang.wTotMarkerOutstandingAmt, Value = string.Format(ConstantString.STR_NUM_FORMAT, new Share.Helper.Converters.Amount10kConvertor().Convert(_u.Sum(s => s.wOutstanding), null, null, null)) } }
+                    });
+                    break;
+                case "MARKERTIMELY":
+
+                    ObservableCollection<GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommResult> _u_t = new ObservableCollection<GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommResult>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm(wAgentCodeIn, 'N', "ALL", "TY", "HKD").wLst);
+
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = new List<object>(_u_t),
+                        pTitle = Lang.txtDetailInfo,
+                        pDataSet_Summary = new List<PopupList_Summary>() { new PopupList_Summary() { Title = Lang.wTotMarkerOutstandingAmt, Value = string.Format(ConstantString.STR_NUM_FORMAT, new Share.Helper.Converters.Amount10kConvertor().Convert(_u_t.Sum(s => s.wOutstanding), null, null, null)) } }
                     });
                     break;
 

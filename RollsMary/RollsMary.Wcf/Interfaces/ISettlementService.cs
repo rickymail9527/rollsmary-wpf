@@ -216,6 +216,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSettleInstantPointExpense_ByTranNo")]
+        GetSettleInstantPointExpense_ByTranNoRp GetSettleInstantPointExpense_ByTranNo(GetSettleInstantPointExpense_ByTranNoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCompRateByLineGrp")]
         GetCompRateByLineGrpRp GetCompRateByLineGrp(GetCompRateByLineGrpRt pRt);
 
@@ -677,8 +682,18 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSettleInstantRollingV3_ByTranNo")]
+        GetSettleInstantRollingV3_ByTranNoRp GetSettleInstantRollingV3_ByTranNo(GetSettleInstantRollingV3_ByTranNoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetSettleInstantV3")]
         SetSettleInstantV3Rp SetSettleInstantV3(SetSettleInstantV3Rt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetSettleInstantV3_ByTranNo")]
+        SetSettleInstantV3_ByTranNoRp SetSettleInstantV3_ByTranNo(SetSettleInstantV3_ByTranNoRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

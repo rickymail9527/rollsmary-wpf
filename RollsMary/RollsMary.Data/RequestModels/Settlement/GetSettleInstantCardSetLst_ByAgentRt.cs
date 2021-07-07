@@ -11,5 +11,8 @@ namespace RollsMary.Data.RequestModels.Settlement {
 
         [DataMember]
         public string pLocationGrp { get; set; }
+
+        [DataMember]
+        public string pSettleType { get; set; }
     }
 }

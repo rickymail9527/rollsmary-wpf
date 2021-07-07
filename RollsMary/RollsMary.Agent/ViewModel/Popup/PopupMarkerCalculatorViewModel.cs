@@ -667,6 +667,10 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource_Hold_Comm);
                         break;
 
+                    case "TIMELY":
+                        IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource_Timely);
+                        break;
+
                     case "HOLD_MAXIOU":
                         IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource);
                         break;
@@ -872,6 +876,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         _wRollSource = "HOLD_STORE";
                     } else if (MarkerActionType == "HOLD_COMM") {
                         _wRollSource = "HOLD_COMM";
+                    } else if (MarkerActionType == "TIMELY") {
+                        _wRollSource = "TIMELY";
                     } else {
                         for (int i = _startAgentLv; i > 2; i--) {
                             _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentLevel == i).FirstOrDefault();
@@ -1123,8 +1129,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
                     //------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-                    //凍卡出M | 凍佣出M | 凍柴出M
-                    if (new string[] { "HOLD_STORE", "HOLD_COMM", "CIO" }.Contains(_wRollSource)) {
+                    //凍卡出M | 凍佣出M | 凍柴出M | 及時M
+                    if (new string[] { "HOLD_STORE", "HOLD_COMM", "CIO", "TIMELY" }.Contains(_wRollSource)) {
                         if (IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).Count() > 0) {
                             _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
                         }

@@ -1,8 +1,6 @@
-﻿using GalaSoft.MvvmLight.Command;
-using RollsMary.Base.BaseService;
+﻿using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
 using RollsMary.Base.Service;
-using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
@@ -13,7 +11,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Input;
 
 namespace RollsMary.Base.ViewModel.Popup {
     public class PopupAgentRelatedOutstandingViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -193,12 +190,12 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                     if (AgentRelatedOutstandingData.Count > 0) {
                         await SetTopBarData(AgentRelatedOutstandingData);
-                        await SetRelatedAgentData(AgentRelatedOutstandingData);                                                                      
+                        await SetRelatedAgentData(AgentRelatedOutstandingData);
                     }
                     if (AgentCustRelatedOutstandingData.Count > 0) {
                         await SetRelatedAgentCustData(AgentCustRelatedOutstandingData);
                         await SetRelatedCustPitData(AgentCustRelatedOutstandingData, _ParamInCustPitData);
-                    }                    
+                    }
                 } else {
                     AgentRelatedOutstandingData = new DataList<GetAgentRelatedOutstandingResult>();
                     await SetRelatedCustPitData(AgentRelatedOutstandingData, _ParamInCustPitData);
@@ -242,7 +239,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         public async Task SetRelatedAgentData(DataList<GetAgentRelatedOutstandingResult> pList) {
-            if (pList.Count > 0) {    
+            if (pList.Count > 0) {
                 Model.AgentRelatedOutstandingItemModel _osItemModel = new Model.AgentRelatedOutstandingItemModel();
                 OutstandingAgentItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>();
 
@@ -361,7 +358,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                     _osItemModel = new Model.AgentRelatedOutstandingItemModel();
 
                     _osItemModel.wCustIdentityDisplay = (AgentRelatedOutstandingIdentityOptLst.Options.Where(q => q.Key == "PIT_CUST").Select(q => q.Title + ": ").FirstOrDefault() ?? string.Empty);
-                    _osItemModel.wOutstandingDisplay = GetCustPitDataString(item.wPitTranCount, item.wTotalWinLossAmtHKD, item.wTotalLeaveKTAmtHKD);                    
+                    _osItemModel.wOutstandingDisplay = GetCustPitDataString(item.wPitTranCount, item.wTotalWinLossAmtHKD, item.wTotalLeaveKTAmtHKD);
                     _osItemModel.wAgentCode_Display = item.wAgentCodeDisplay;
                     _osItemModel.wAgentCodeIn = item.wAgentCodeIn;
                     _osItemModel.wRelatedCName = item.wCustName;
@@ -403,7 +400,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             } else if (pDayPassed < 0) {
                 _dayPassString = string.Format("(" + Lang.txtOSDayPassExpiryDate + ")", Math.Abs(pDayPassed.Value).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT));
             } else {
-                _dayPassString = string.Format("(" + Lang.txtOSDayPassFreezeAmt + ")", Math.Abs(pDayPassed.Value).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), string.Format(_amtFmt, pOutstanding / _amtBase));
+                _dayPassString = string.Format("(" + Lang.txtOSDayPassFreezeAmt + ")", Math.Abs(pDayPassed.Value).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), string.Format(_amtFmt, (pFreezeAmt ?? 0) / _amtBase));
             }
 
             return Lang.txtOutStandStr + _osString + _dayPassString;
@@ -482,13 +479,13 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         public void LoadFromLogData_SetRelatedAgentData(List<Tuple<string, GetSMSAgentOutstandingRp>> GetSMSAgentOutstandingData, List<Tuple<string, GetSMSAgentCreditLabelRp>> GetSMSAgentCreditLabelData) {
-            DataList<GetAgentRelatedOutstandingResult>  pList = AgentRelatedOutstandingData;
+            DataList<GetAgentRelatedOutstandingResult> pList = AgentRelatedOutstandingData;
             if (pList.Count > 0) {
                 Model.AgentRelatedOutstandingItemModel _osItemModel = new Model.AgentRelatedOutstandingItemModel();
                 OutstandingAgentItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>();
 
                 List<Tuple<string, GetSMSAgentOutstandingRp>> _tasklist = GetSMSAgentOutstandingData;
-              
+
                 foreach (var item in pList) {
                     string _rule = "";
                     string _label = "";
@@ -530,7 +527,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         public void LoadFromLogData_SetRelatedCustPitData(GetRecentPitTranDataRp GetRecentPitTranData) {
             DataList<GetAgentRelatedOutstandingResult> pList = AgentCustRelatedOutstandingData;
             if (pList.Count > 0) {
-     
+
                 GetRecentPitTranDataRp _u = GetRecentPitTranData;
 
                 Model.AgentRelatedOutstandingItemModel _osItemModel = new Model.AgentRelatedOutstandingItemModel();

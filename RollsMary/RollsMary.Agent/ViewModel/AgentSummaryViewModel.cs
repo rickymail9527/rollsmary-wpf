@@ -58,12 +58,12 @@ namespace RollsMary.Agent.ViewModel {
         public override void Cleanup() {
 
 
-
             if (__UcTopDateVM != null) {
                 __UcTopDateVM.PropertyChanged -= __UcTopDateVM_PropertyChanged;
                 __UcTopDateVM = null;
             }
             if (__UcAgentLabelVM != null) {
+                __UcAgentLabelVM.PropertyChanged -= __UcAgentLabelVM_PropertyChanged;
                 __UcAgentLabelVM.Cleanup();
                 __UcAgentLabelVM = null;
             }
@@ -293,6 +293,7 @@ namespace RollsMary.Agent.ViewModel {
             New2ndShareHolderGroupCommand = new RelayCommand(OnNew2ndShareHolderGroupCommand);
             StoreCTransferToCommand = new RelayCommand(OnStoreCTransferToCommand);
             ChipTranConvertCommand = new RelayCommand(OnChipTranConvertCommand);
+            ChipTranDiscountChipExchangeCommand = new RelayCommand(OnChipTranDiscountChipExchangeCommand);
             ChipTranCurrExchangeCommand = new RelayCommand(OnChipTranCurrExchangeCommand);
             AddNewAgentDocCommand = new RelayCommand(OnAddNewAgentDocCommand);
             AddNewAgentRelatedDocCommand = new RelayCommand(OnAddNewAgentRelatedDocCommand);
@@ -360,6 +361,7 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand New2ndShareHolderGroupCommand { get; private set; }
         public RelayCommand StoreCTransferToCommand { get; private set; }
         public RelayCommand ChipTranConvertCommand { get; private set; }
+        public RelayCommand ChipTranDiscountChipExchangeCommand { get; private set; }
         public RelayCommand ChipTranCurrExchangeCommand { get; private set; }
         public RelayCommand AddNewAgentDocCommand { get; private set; }
         public RelayCommand AddNewAgentRelatedDocCommand { get; private set; }
@@ -901,8 +903,29 @@ namespace RollsMary.Agent.ViewModel {
             get {
                 if (__UcAgentLabelVM == null) {
                     __UcAgentLabelVM = new UcAgentLabelViewModel();
+                    __UcAgentLabelVM.PropertyChanged += __UcAgentLabelVM_PropertyChanged;
                 }
                 return __UcAgentLabelVM;
+            }
+        }
+
+        private void __UcAgentLabelVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+      
+            switch (e.PropertyName) {
+                case "AgentLabelList":
+
+                    if (__UcAgentLabelVM.AgentLabelList != null) {
+                        //現金客 不能於查數易即出..改為一條龍離場即出
+                        //離場即出只限澳門
+                        if ((__UcAgentLabelVM.AgentLabelList.Where(q => q.wLabel == "CASHCUST").Count() > 0) &&
+                            (__UcAgentLabelVM.AgentLabelList.Where(q => q.wLabel == "CASHCUST_MTH").Count() == 0) &&
+                            LoginInfo.wCompLocationGrp == "mac01") {
+                            VisSettleTranInstant_V3 = Visibility.Collapsed;
+                        }
+                    }
+                    break;
+                default:
+                    break;
             }
         }
 
@@ -2915,6 +2938,10 @@ namespace RollsMary.Agent.ViewModel {
                         Load_RelateAgentData(_rtn.wAgentCodeIn);
                         Load_RelateAgent_OtherData(_rtn.wAgentCodeIn);
                         Load_AgentData(_rtn.wAgentCodeIn);
+
+
+
+                        VisChipTranDiscountChipExchange = LoginInfo.wCompLocationGrp == "philip02" ? Visibility.Visible : Visibility.Collapsed;
 
 
                         VisAgentAuth = VisChipTranConvert = Visibility.Visible;
@@ -4950,6 +4977,13 @@ namespace RollsMary.Agent.ViewModel {
             }, true, ActionType.NONE, false);
         }
 
+        private void OnChipTranDiscountChipExchangeCommand() {
+            CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.ChipTranDiscountChipExchangeView", "CHIPTRANDISCOUNTCHIPVIEW_RTN", new ModelBase {
+                bAgentCodeIn = AgentSummaryData.wAgentCodeIn
+            }, true, ActionType.NONE, false);
+        }
+        
+
         private void OnChipTranCurrExchangeCommand() {
             CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.ChipTranCurrExchangeView", "CHIPTRANCURREXCHANGEVIEW_RTN", new FinancialCentreModel {
                 bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
@@ -5846,6 +5880,9 @@ namespace RollsMary.Agent.ViewModel {
         private Visibility _VisChipTranCurrExchange = Visibility.Collapsed;
         public Visibility VisChipTranCurrExchange { get { return _VisChipTranCurrExchange; } set { Set(() => VisChipTranCurrExchange, ref _VisChipTranCurrExchange, value); } }
 
+        private Visibility _VisChipTranDiscountChipExchange = Visibility.Collapsed;
+        public Visibility VisChipTranDiscountChipExchange { get { return _VisChipTranDiscountChipExchange; } set { Set(() => VisChipTranDiscountChipExchange, ref _VisChipTranDiscountChipExchange, value); } }
+
         //private string _wDisplay = "N";
         //public string wDisplay { get { return _wDisplay; } set { Set(() => wDisplay, ref _wDisplay, value); } }
 
@@ -6241,6 +6278,9 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wBChip_Active = new GridViewColumn { Header = Lang.txtBChipWin, DisplayMemberBinding = new Binding("wBChip_Win") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wBChip_NotActive = new GridViewColumn { Header = Lang.txtBChipStore, DisplayMemberBinding = new Binding("wBChip_Store") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
+            GridViewColumn _Col_wChip_Discount = new GridViewColumn { Header = Lang.txtDiscountChip, DisplayMemberBinding = new Binding("wBChip_Discount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wChip_DiscountHKD = new GridViewColumn { Header = Lang.txtToHKD, DisplayMemberBinding = new Binding("wBChip_DiscountHKD") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+
             //還款方案
             GridViewColumn _Col_wIOUNonOutstandingExpire = new GridViewColumn { Header = Lang.wIOUNonOutstandingExpire, DisplayMemberBinding = new Binding("wIOUNonOutstandingExpire") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wIOUOutstandingExpire = new GridViewColumn { Header = Lang.wIOUOutstandingExpire, DisplayMemberBinding = new Binding("wIOUOutstandingExpire") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
@@ -6600,6 +6640,12 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wBChip_Active);
                     _GridView.Columns.Add(_Col_wBChip_NotActive);
                     //_GridView.Columns.Add(_Col_wBAmount);
+                    break;
+                case "PopCS_CA_Chip_Discount":
+
+                    _GridView.Columns.Add(_Col_wCageCName);
+                    _GridView.Columns.Add(_Col_wCurrCode);
+                    _GridView.Columns.Add(_Col_wChip_Discount);
                     break;
                 case "PopCustWinLossChange":
 
@@ -8107,6 +8153,68 @@ namespace RollsMary.Agent.ViewModel {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _PopBAmountByCurrCodeRp.msg);
                     }
 
+                    #endregion "PopCS_CA_ChipTran"
+
+                    break;
+                case "PopCS_CA_Chip_Discount":
+
+                    #region "PopCS_CA_Chip_Discount"
+
+                    GetAgentSummary_BAmountByCurrCodeRp _PopBAmountByCurrCode_disRp =
+                        __repository.GetAgentSummary_BAmountByCurrCode(new GetAgentSummary_BAmountByCurrCodeRt() {
+                            pAgentCodeIn = AgentCodeIn,
+                            pYear = UcTopDateVM.wYear,
+                            pMonth = UcTopDateVM.wMonth,
+                            pCompNo = UcCompAllStatusVM.wCompNo,
+                            pCurrCode = ((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode,
+                            pCageCodeIn = UcCompAllStatusVM.wCageCodeIn,
+                            pLocation = UcCompAllStatusVM.wLocation
+                        });
+                    if (((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode != "HKD")
+                        _GridView.Columns.Add(_Col_wChip_DiscountHKD);
+
+                    if (_PopBAmountByCurrCode_disRp.msg == "OK") {
+                        if (_PopBAmountByCurrCode_disRp.wRecordCount > 0) {
+                            CreatePopup(typeof(View.Popup.PopupAgentSummaryListView), "",
+                            new PopupAgentSummaryListModel() {
+                                pView = _GridView,
+                                pDataSet = new List<object>(_PopBAmountByCurrCode_disRp.wLst.Where(q => q.wBChip_Discount != 0 || q.wBChip_DiscountHKD != 0)),
+                                pHeaderSet = new List<object>(_PopBAmountByCurrCode_disRp.wLst.GroupBy(x => new {
+                                    x.wLocation,
+                                    x.wCurrCName
+                                }).Select(a => new GetAgentSummary_BAmountByCurrCodeResult {
+                                    wLocation = a.Key.wLocation,
+                                    wCurrCName = a.Key.wCurrCName,
+                                    //wBChip_Win = a.Sum(b => b.wBChip_Win),
+                                    //wBChip_Store = a.Sum(b => b.wBChip_Store),
+                                    wBChip_Discount = a.Sum(b => b.wBChip_Discount),
+                                    //wBAmountHKD = a.Sum(b => b.wBAmountHKD),
+                                    wBChip_DiscountHKD = a.Sum(b => b.wBChip_DiscountHKD),
+                                    wIsSelected = false,
+                                    wSubList = _PopBAmountByCurrCode_disRp.wLst.Where(x => (x.wLocation == a.Key.wLocation) && (x.wCurrCName == a.Key.wCurrCName)).ToList()
+
+                                })),
+                                pTitle = Lang.txtDetailInfo,
+                                pAgentCodeIn = AgentCodeIn,
+                                pYear = UcTopDateVM.wYear,
+                                pMonth = UcTopDateVM.wMonth,
+                                pCompNo = UcCompAllStatusVM.wCompNo,
+                                pCageCodeIn = UcCompAllStatusVM.wCageCodeIn,
+                                pCurrCode = ((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode,
+                                pLocation = UcCompAllStatusVM.wLocation,
+                                pPage = _pPage
+                            },
+                            true, ActionType.INSERT);
+
+                        } else {
+                            ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                        }
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _PopBAmountByCurrCode_disRp.msg);
+                    }
+
+                    #endregion "PopCS_CA_Chip_Discount"
+
                     break;
 
                 case "PopCS_CA_ChipTranI":
@@ -8139,6 +8247,8 @@ namespace RollsMary.Agent.ViewModel {
                     //    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _PopChipTranRp.msg);
                     //}
                     #endregion Old
+
+                    #region "PopCS_CA_ChipTran"
 
                     _pRecord.ToString();
                     GetChipTranByCompRp _PopGetChipTranByCompRp =

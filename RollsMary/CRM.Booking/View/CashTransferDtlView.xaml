@@ -362,6 +362,7 @@
                                                                     Header="{x:Static lang:Lang.global_txtCageCName}" />
                                                                 <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
                                                                 <GridViewColumn DisplayMemberBinding="{Binding wBAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtChipTranTypeB_10K}" />
+                                                                <GridViewColumn DisplayMemberBinding="{Binding wChip_Discount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtDiscountChip_10k}" />
                                                                 <GridViewColumn Header="{x:Static lang:Lang.txtWithDrawAmt_10K}">
                                                                     <GridViewColumn.CellTemplate>
                                                                         <DataTemplate>

@@ -723,7 +723,7 @@ namespace CRM.Master.ViewModel {
         #endregion
 
         #region 匯出全部
-        public async override void Real_Run_ListViewExportAllCommand(object pListView) {
+        public async override void Run_ListViewExportAllCommand(object pListView) {
             this.IsBusy = true;
 
             var list = await this.LoadVoucherData(1, int.MaxValue);

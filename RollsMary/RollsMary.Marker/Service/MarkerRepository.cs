@@ -1157,6 +1157,18 @@ namespace RollsMary.Marker.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetInstantRebateApplication_ByAgentCodeInRp> GetInstantRebateApplication_ByAgentCodeInAsync(GetInstantRebateApplication_ByAgentCodeInRt pRt) {
+            GetInstantRebateApplication_ByAgentCodeInRp _rtn = new GetInstantRebateApplication_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetInstantRebateApplication_ByAgentCodeInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         #endregion
     }
 }

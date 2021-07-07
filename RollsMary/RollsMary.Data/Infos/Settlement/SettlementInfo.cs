@@ -1617,6 +1617,21 @@ namespace RollsMary.Data.Infos.Settlement {
             return _result;
         }
 
+        public List<GetSettleInstantPointExpense_ByTranNoResult> GetSettleInstantPointExpense_ByTranNo(GetSettleInstantPointExpense_ByTranNoRt pRt, ref string pMsg) {
+            List<GetSettleInstantPointExpense_ByTranNoResult> _result = new List<GetSettleInstantPointExpense_ByTranNoResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _result = _dc.GetSettleInstantPointExpense_ByTranNo(pRt.pYearMth, pRt.pAgentCodeIn, pRt.pRollTranNo, pRt.pLineGrp).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSettleInstantPointExpense_ByTranNo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+
         public List<GetCustomerByAgentCodeInResult> GetCustomerByAgentCodeIn(GetCustomerByAgentCodeInRt pRt, ref string pMsg) {
             List<GetCustomerByAgentCodeInResult> _result = new List<GetCustomerByAgentCodeInResult>();
             try {
@@ -2639,12 +2654,29 @@ namespace RollsMary.Data.Infos.Settlement {
             return _rtn;
         }
 
+        public List<GetSettleInstantRollingV3_ByTranNoResult> GetSettleInstantRollingV3_ByTranNo(GetSettleInstantRollingV3_ByTranNoRt pRt, ref string pMsg) {
+            List<GetSettleInstantRollingV3_ByTranNoResult> _rtn = new List<GetSettleInstantRollingV3_ByTranNoResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetSettleInstantRollingV3_ByTranNo(pRt.pCompNo, pRt.pCageCodeIn, pRt.pDate, pRt.pYearMth, pRt.pAgentCodeIn, pRt.pRollTranNo, pRt.pLineGrp, pRt.pUpdBy, pRt.pLocationGrp, pRt.pSettleType).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSettleInstantRollingV3_ByTranNo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
         public List<GetSettleInstantCardSetLst_ByAgentResult> GetSettleInstantCardSetLst_ByAgent(GetSettleInstantCardSetLst_ByAgentRt pRt, ref string pMsg) {
             List<GetSettleInstantCardSetLst_ByAgentResult> _rtn = new List<GetSettleInstantCardSetLst_ByAgentResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetSettleInstantCardSetLst_ByAgent(pRt.pAgentCodeIn, pRt.pLocationGrp).ToList();
+                    _rtn = _dc.GetSettleInstantCardSetLst_ByAgent(pRt.pAgentCodeIn, pRt.pLocationGrp, pRt.pSettleType).ToList();
                     pMsg = "OK";
 
                 }
@@ -2673,6 +2705,28 @@ namespace RollsMary.Data.Infos.Settlement {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetSettleInstantV3", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<SetSettleInstantV3_ByTranNoResult> SetSettleInstantV3_ByTranNo(SetSettleInstantV3_ByTranNoRt pRt, ref string pMsg) {
+            List<SetSettleInstantV3_ByTranNoResult> _rtn = new List<SetSettleInstantV3_ByTranNoResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement _pCurrXML = XElement.Parse(string.IsNullOrEmpty(pRt.pCurrLst) ? "<CurrList><Curr/></CurrList>" : pRt.pCurrLst);
+                    XElement _pCommXML = XElement.Parse(string.IsNullOrEmpty(pRt.pCommLst) ? "<CommSetLst><CommSet/></CommSetLst>" : pRt.pCommLst);
+
+                    _rtn = _dc.SetSettleInstantV3_ByTranNo(pRt.pCompNo, pRt.pCageCodeIn, pRt.pDate, pRt.pShift, pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pShowType,
+                        pRt.pCreateRec, pRt.pMode, pRt.pSettleTranNo, pRt.pUpdBy, pRt.pDeductExpOpt, pRt.pInstantCardCodeIn, pRt.pLocationGrp, pRt.pGlobalPointFxRate,
+                        pRt.pCustomerRid, pRt.pAuthBy, pRt.pCounter, pRt.pRemark, pRt.pSettleType, pRt.pHavePoint, _pCurrXML, _pCommXML, pRt.pGuid).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetSettleInstantV3_ByTranNo", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtn;
