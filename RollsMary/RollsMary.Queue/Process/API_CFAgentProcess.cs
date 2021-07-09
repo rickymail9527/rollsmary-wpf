@@ -16,11 +16,11 @@ namespace RollsMary.Queue {
         public void ProcessCFAgent(long pAccountInfoApplicationRid, ref int? pErrCode, ref string pErrMsg) {
             long? _RecRowID = 0;
             GetAccountInfoApplicationByRowIDResult _data = __info.GetAccountInfoApplicationByRowID(pAccountInfoApplicationRid);
-            
+
             if (_data != null) {
                 AgentInfo _agentInfo = new AgentInfo();
                 var _agentData = new Data.DataContext.AgentContext.GetAgent_ByKeyResult();
-                
+
                 if (!string.IsNullOrEmpty(_data.AgentUpdateJson)) {
                     //Data Update 
                     SetAgentRt _setAgentRt = new SetAgentRt();
@@ -35,7 +35,9 @@ namespace RollsMary.Queue {
                     _agentOld = _agentInfo.GetAgent_ByKey(_agentByKeyRt, ref pErrMsg);
 
                     //udpate ivr incase agent reset ivrpw when application... OP#43957
-                    _setAgentRt.pAgentLstData.FirstOrDefault().wIVRPwd = _agentOld.wIVRPwd;
+                    if (_agentOld != null) {
+                        _setAgentRt.pAgentLstData.FirstOrDefault().wIVRPwd = _agentOld.wIVRPwd;
+                    }
 
                     //_agentInfo.SetAgent(_setAgentRt, ref pErrCode, ref pErrMsg);
                     _agentData = _agentInfo.SetAgent(_setAgentRt, ref pErrCode, ref pErrMsg);
@@ -202,7 +204,7 @@ namespace RollsMary.Queue {
                     //__info.SUN_SetAgentApplication(_data.AgentAppRowID, "ACCTINFO_APP", "ACCTINFO_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref pErrCode, ref pErrMsg);
 
                 }
-                if (pErrMsg == "OK" ) {
+                if (pErrMsg == "OK") {
                     if (!string.IsNullOrEmpty(_data.AgentAuthAccessJson)) {
                         if (_agentData != null && !string.IsNullOrEmpty(_agentData.wAgentCodeIn)) {
                             //Data Update 
@@ -223,7 +225,7 @@ namespace RollsMary.Queue {
                             }
 
                         }
-                        
+
                     }
 
                 }

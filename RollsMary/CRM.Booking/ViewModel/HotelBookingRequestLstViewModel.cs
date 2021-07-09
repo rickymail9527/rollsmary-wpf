@@ -427,7 +427,7 @@ namespace CRM.Booking.ViewModel {
                 MessageBox.Show(Lang.statusPlsSelect, Lang.global_btnSelect, MessageBoxButton.OK);
         }
 
-        public async override void Real_Run_ListViewExportAllCommand(object pListView) {
+        public async override void Run_ListViewExportAllCommand(object pListView) {
             try {
                 this.IsBusy = true;
                 var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));

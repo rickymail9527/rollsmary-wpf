@@ -918,7 +918,8 @@ namespace RollsMary.Agent.ViewModel {
                         //現金客 不能於查數易即出..改為一條龍離場即出
                         //離場即出只限澳門
                         if ((__UcAgentLabelVM.AgentLabelList.Where(q => q.wLabel == "CASHCUST").Count() > 0) &&
-                            (__UcAgentLabelVM.AgentLabelList.Where(q => q.wLabel == "CASHCUST_MTH").Count() == 0)) {
+                            (__UcAgentLabelVM.AgentLabelList.Where(q => q.wLabel == "CASHCUST_MTH").Count() == 0) &&
+                            LoginInfo.wCompLocationGrp == "mac01") {
                             VisSettleTranInstant_V3 = Visibility.Collapsed;
                         }
                     }
