@@ -3624,7 +3624,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
             }
         }
 
-        [Test()]
+        [Test(), Timeout(800000)]
         public void GetAgentCommDrinkDtlByAgentCodeTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetAgentCommDrinkDtlByAgentCode")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentCommDrinkDtlByAgentCode").ToList();
