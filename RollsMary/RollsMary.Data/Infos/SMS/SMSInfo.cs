@@ -2514,6 +2514,8 @@ namespace RollsMary.Data.Infos.SMS {
                                     _agent = _dc.GetAgent_ByKey(_SMSSettleTranInstant.wAgentCodeIn).FirstOrDefault();
                                 }
 
+      
+
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 _smsEbolaKey = "SettleInstant";
                                 _smsEbolaTemplateType = pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT || pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_TO ?
@@ -2528,6 +2530,13 @@ namespace RollsMary.Data.Infos.SMS {
 
                                 _globalModel.wGlobalUpdBy = _displayUserIdOnly ? _SMSSettleTranInstant.wPaidByUsrId : (_SMSSettleTranInstant.wPaidByUsrId + " " + _SMSSettleTranInstant.wPaidByCName);
                                 _globalModel.wGlobalAuthBy = _displayUserIdOnly ? _SMSSettleTranInstant.wAuthByUsrId : (_SMSSettleTranInstant.wAuthByUsrId + " " + _SMSSettleTranInstant.wAuthByCName);
+
+                                //OP#44563 現金客實時回贈即出佣金 即出訊息
+                                if (pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT && _SMSSettleTranInstant.wIsCashCust == "Y") {
+                                    _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "Y").ToList();
+                                    _SMSSettleTranInstant.wSMSAgentFollowList = _agentFollowLst;
+                                }
+                                
                                 break;
                             #endregion
                             case SMSTemplateType.SMS_FOREIGN_OPEN:
