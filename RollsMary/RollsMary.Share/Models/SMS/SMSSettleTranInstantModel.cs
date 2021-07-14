@@ -142,6 +142,17 @@ namespace RollsMary.Share.Models.SMS {
             }
         }
 
+        private string __wAgentNickName;
+        public string wAgentNickName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentNickName);
+            }
+            set {
+                __wAgentNickName = value;
+            }
+        }
+
+
 
         public string wLineGrp { get; set; }
 
