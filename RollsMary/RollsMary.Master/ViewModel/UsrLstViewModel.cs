@@ -17,16 +17,12 @@ using RollsMary.Share.Helpers.CardReader;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 
-namespace RollsMary.Master.ViewModel
-{
-    public class UsrLstViewModel : RollsMary.Base.ViewModel.ViewModelBase
-    {
+namespace RollsMary.Master.ViewModel {
+    public class UsrLstViewModel : RollsMary.Base.ViewModel.ViewModelBase {
         //Cleanup Action
-        public override void Cleanup()
-        {
+        public override void Cleanup() {
             //Clean all the vm which u use in this vm
-            if (_UcPagerVM != null)
-            {
+            if (_UcPagerVM != null) {
                 _UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
                 _UcPagerVM.Cleanup();
             }
@@ -40,8 +36,7 @@ namespace RollsMary.Master.ViewModel
         private const string SALT = "P2MC8N1B-E852-4F8I-4J68-C43E27C042E3";
 
         private MasterRepository _repository = new MasterRepository();
-        public override void Set_ViewModel()
-        {
+        public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.USRLST;
             TitleName = Lang.txtUsrLst;
@@ -49,8 +44,18 @@ namespace RollsMary.Master.ViewModel
             base.Set_ViewModel();
         }
 
-        public override void Preload()
-        {
+        private string _roleCd = null;
+
+        public override void Preload() {
+
+            if (ParamIn.bData != null) {
+                _roleCd = ParamIn.bData.ToString();
+            }
+
+            if (_roleCd != null) {
+
+                _spvm.UcRoleVM.wRoleCd = _roleCd;
+            }
 
             Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
@@ -58,20 +63,16 @@ namespace RollsMary.Master.ViewModel
 
         private ObservableCollection<GetUsrListResult> _UserLstResult;
 
-        public ObservableCollection<GetUsrListResult> UserLstResult
-        {
+        public ObservableCollection<GetUsrListResult> UserLstResult {
             get { return _UserLstResult; }
             set { Set(() => UserLstResult, ref _UserLstResult, value); }
         }
 
         //Search Panel Binding
         private SearchPanelViewModel _spvm;
-        public SearchPanelViewModel SearchPanelVM
-        {
-            get
-            {
-                if (_spvm == null)
-                {
+        public SearchPanelViewModel SearchPanelVM {
+            get {
+                if (_spvm == null) {
                     _spvm = new SearchPanelViewModel(this.FunctionCd);
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 1, pText_Text = Lang.wUsrId, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
@@ -86,18 +87,16 @@ namespace RollsMary.Master.ViewModel
                     //_spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.DateTimePeriod, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
 
                 }
+
                 return _spvm;
             }
         }
 
         private UcPagerViewModel _UcPagerVM;
 
-        public UcPagerViewModel UcPagerVM
-        {
-            get
-            {
-                if (_UcPagerVM == null)
-                {
+        public UcPagerViewModel UcPagerVM {
+            get {
+                if (_UcPagerVM == null) {
                     _UcPagerVM = new UcPagerViewModel();
                     _UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
                 }
@@ -106,16 +105,13 @@ namespace RollsMary.Master.ViewModel
         }
 
         //Command Function
-        public override void Run_AddCommand()
-        {
+        public override void Run_AddCommand() {
             ModelBase _param = new EditUsrMessage() { RowId = -1, bActionType = ActionType.INSERT, pActionType = 'I' };
             CreatePageUsrDtl(_param);
             base.Run_AddCommand();
         }
-        public override void Run_ResetCommand()
-        {
-            if (_spvm != null)
-            {
+        public override void Run_ResetCommand() {
+            if (_spvm != null) {
                 _spvm.Reset();
                 _spvm.UcRoleVM.wRoleCd = string.Empty;
             }
@@ -123,15 +119,13 @@ namespace RollsMary.Master.ViewModel
             base.Run_ResetCommand();
         }
 
-        public override bool Before_SearchCommand()
-        {
+        public override bool Before_SearchCommand() {
             SearchStr = _spvm.GetSearchStr();
 
             return base.Before_SearchCommand();
         }
 
-        public override void Run_SearchCommand()
-        {
+        public override void Run_SearchCommand() {
             SearchStr_Org = _spvm.GetSearchStr();
             //LoadData();
             _UcPagerVM.PageNum = 1;
@@ -144,12 +138,9 @@ namespace RollsMary.Master.ViewModel
 
         //Grid Command
         private RelayCommand<object> __editGrid;
-        public RelayCommand<object> editGrid
-        {
-            get
-            {
-                if (__editGrid == null)
-                {
+        public RelayCommand<object> editGrid {
+            get {
+                if (__editGrid == null) {
                     __editGrid = new RelayCommand<object>((param) => EditData(param));
                 }
                 return __editGrid;
@@ -157,17 +148,14 @@ namespace RollsMary.Master.ViewModel
         }
 
         private RelayCommand __checkUserIDCommand;
-        public RelayCommand CheckUserIDCommand
-        {
+        public RelayCommand CheckUserIDCommand {
             get { return __checkUserIDCommand ?? (__checkUserIDCommand = new RelayCommand(CheckStaffCardValid)); }
         }
         #region Function
 
-        private async void LoadData()
-        {
+        private async void LoadData() {
             IsBusy = true;
-            try
-            {
+            try {
                 UserListRt _rt = new UserListRt() { };
                 _rt.bSort = _UcPagerVM.SortParam;
                 _rt.bPageNum = _UcPagerVM.PageNum;
@@ -183,35 +171,25 @@ namespace RollsMary.Master.ViewModel
 
 
                 GetUserLstRp _u = await _repository.GetUserLst(_rt);
-                if (_u.msg == "OK")
-                {
-                    if (_u.wRecordCount > 0)
-                    {
+                if (_u.msg == "OK") {
+                    if (_u.wRecordCount > 0) {
                         UserLstResult = new ObservableCollection<GetUsrListResult>(_u.mLst);
                         _UcPagerVM.RecordCount = UserLstResult.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-                        if (_spvm != null)
-                        {
+                        if (_spvm != null) {
                             _spvm.ShowShortSearchPanel();
                         }
-                    }
-                    else
-                    {
+                    } else {
                         _UcPagerVM.RecordCount = 0;
-                        if (UserLstResult != null)
-                        {
+                        if (UserLstResult != null) {
                             UserLstResult.Clear();
                         }
 
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
-                }
-                else
-                {
+                } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
-            }
-            finally
-            {
+            } finally {
                 IsBusy = false;
             }
         }
@@ -239,36 +217,28 @@ namespace RollsMary.Master.ViewModel
                     Share.Global.SysInfo.mRole = _convertList;
                 }
          * */
-        private void EditData(object pRecord)
-        {
+        private void EditData(object pRecord) {
             Check_ActionCodeProcess("EDIT", new EditUsrMessage() { RowId = ((GetUsrListResult)pRecord).RowID, pActionType = 'U', bActionType = ActionType.EDIT });
         }
-        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam)
-        {
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             // Core View
             CreatePageUsrDtl(pParam);
         }
 
-        private void CreatePageUsrDtl(ModelBase pParam)
-        {
+        private void CreatePageUsrDtl(ModelBase pParam) {
 
             CreatePage(typeof(UsrDtlView).Module.Name, typeof(UsrDtlView).FullName, "USRDTL", pParam, pParam.bActionType);
 
         }
 
-        void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
-        {
-            switch (e.PropertyName)
-            {
+        void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    if (SearchStr_Org != _spvm.GetSearchStr())
-                    {
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
                         Run_Base_Command(CommandLst.SearchCommand);
-                    }
-                    else
-                    {
+                    } else {
                         LoadData();
                     }
                     break;
@@ -309,30 +279,25 @@ namespace RollsMary.Master.ViewModel
         //    }
         //}
 
-        private async void CheckStaffCardValid()
-        {
+        private async void CheckStaffCardValid() {
             string _cardActionCode = "";
             string _userID = "";
 
-            try
-            {
-                using (CardReader _c = new CardReader())
-                {
+            try {
+                using (CardReader _c = new CardReader()) {
                     long _detectCardResult = 0;
                     _detectCardResult = _c.DetectCard(null, false, true);
 
                     string _errMsg = "";
                     string _encryptData = "";
 
-                    if (_detectCardResult == 0)
-                    {
+                    if (_detectCardResult == 0) {
                         _c.SetBuzzer(true);
 
 
                         _encryptData = _c.ReadStaffCard(CardReader.ENUM_CODE_TYPE.CARD_ACTION_CODE, null, ref _errMsg, true);
 
-                        if (!string.IsNullOrEmpty(_encryptData))
-                        {
+                        if (!string.IsNullOrEmpty(_encryptData)) {
                             //SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
                             //_symCrpt.Salt = Lang.wSaltStaffCard;
                             _cardActionCode = _encryptData;
@@ -342,30 +307,24 @@ namespace RollsMary.Master.ViewModel
 
                     _encryptData = _c.ReadStaffCard(CardReader.ENUM_CODE_TYPE.USER_ID, null, ref _errMsg, true);
 
-                    if (!string.IsNullOrEmpty(_encryptData))
-                    {
+                    if (!string.IsNullOrEmpty(_encryptData)) {
                         SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
                         _symCrpt.Salt = SALT;
                         _userID = _symCrpt.Decrypt(_encryptData);
                     }
 
-                    if (string.IsNullOrEmpty(_userID))
-                    {
+                    if (string.IsNullOrEmpty(_userID)) {
                         //ShowMessage(DialogType.Caution, Lang.msgInfoCardReaderWriteFailed + " :" + _errMsg);
                         return;
-                    }
-                    else
-                    {
+                    } else {
                         ShowMessage(DialogType.Information, Lang.global_txtUserID + ": " + (_userID));
                     }
                 }
 
-                if (_userID != "")
-                {
+                if (_userID != "") {
                     int _month = 3;
 
-                    if (SysInfo.mSysTable.Where(w => w.wItemCode == "STAFFCARD_CODE_EXPIRY_MTH").Any())
-                    {
+                    if (SysInfo.mSysTable.Where(w => w.wItemCode == "STAFFCARD_CODE_EXPIRY_MTH").Any()) {
                         if (!int.TryParse(SysInfo.mSysTable.Where(w => w.wItemCode == "STAFFCARD_CODE_EXPIRY_MTH").Select(s => s.wValue).FirstOrDefault() ?? "", out _month))
                             _month = 3;
                     }
@@ -373,48 +332,34 @@ namespace RollsMary.Master.ViewModel
                     DateTime _createDateTime = new DateTime();
                     GetUserRp _getRp = await _repository.GetUser(new GetUserRt() { pLineGrp = "", pUsrID = _userID });
 
-                    if (_getRp != null && _getRp.wLst != null && _getRp.wLst.Count() > 0)
-                    {
+                    if (_getRp != null && _getRp.wLst != null && _getRp.wLst.Count() > 0) {
                         GetUsrResult _usr = _getRp.wLst.Where(w => w.wStatus == "ACTIVE").FirstOrDefault();
 
-                        if (_usr != null)
-                        {
+                        if (_usr != null) {
                             _createDateTime = _usr.wCardActCodeCrtDt ?? DateTime.MinValue;
 
-                            if (_createDateTime.AddMonths(_month) < DateTime.UtcNow.AddHours(8))
-                            {
+                            if (_createDateTime.AddMonths(_month) < DateTime.UtcNow.AddHours(8)) {
                                 ShowMessage(DialogType.Caution, Lang.txtStaff + Lang.global_txtCard + Lang.global_txtExpired);
                                 return;
-                            }
-                            else
-                            {
-                                if (_usr.wStaffCardActionCode != _cardActionCode)
-                                {
+                            } else {
+                                if (_usr.wStaffCardActionCode != _cardActionCode) {
                                     ShowMessage(DialogType.Caution, Lang.txtStaff + Lang.global_txtCard + Lang.global_txtInvalid);
                                     return;
-                                }
-                                else
+                                } else
                                     ShowMessage(DialogType.Information, Lang.global_txtUserID + ": " + (_userID) + Lang.global_txtData + Lang.global_txtCorrect);
                             }
                         }
-                    }
-                    else
+                    } else
                         ShowMessage(DialogType.Caution, Lang.txtStaff + Lang.txtNumber + Lang.global_txtInvalid);
-                }
-                else
-                {
+                } else {
                     ShowMessage(DialogType.Caution, Lang.msgCardDateInvalid);
 
                     return;
                 }
-            }
-            catch (Exception _ex)
-            {
+            } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, _ex.Message);
                 return;
-            }
-            finally
-            {
+            } finally {
             }
 
             return;

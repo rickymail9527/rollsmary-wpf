@@ -1,4 +1,13 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Data;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Windows;
+using System.Windows.Controls;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
@@ -11,15 +20,6 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Data;
-using System.Linq;
-using System.Text.RegularExpressions;
-using System.Threading;
-using System.Windows;
-using System.Windows.Controls;
 
 namespace RollsMary.Master.ViewModel {
     public class RoleDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -290,6 +290,7 @@ namespace RollsMary.Master.ViewModel {
             base.Run_SearchCommand();
         }
 
+
         public override bool Before_SaveCommand() {
             if (RoleResult.wRoleCd == null || RoleResult.wTitle == null) {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
@@ -326,6 +327,7 @@ namespace RollsMary.Master.ViewModel {
             SaveData('D');
             base.Run_DelCommand();
         }
+
         #endregion public function
 
         #region private Function
@@ -834,7 +836,8 @@ namespace RollsMary.Master.ViewModel {
             TextBox _txtBox = obj as TextBox;
             string _labelName = string.Empty;
             if (_txtBox.Name == "txtRoleCd")
-                _labelName = Lang.wRoleCd;
+                if (_txtBox.Name == "txtRoleCd")
+                    _labelName = Lang.wRoleCd;
             if (!String.IsNullOrEmpty(_txtBox.Text)) {
                 Regex _reg = new Regex("[\u4e00-\u9fa5]");
                 if (_reg.IsMatch(_txtBox.Text)) {

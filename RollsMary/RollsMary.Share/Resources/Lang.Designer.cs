@@ -85373,7 +85373,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 顯示賬房處理按鍵.
+        ///   Looks up a localized string similar to 顯示部門處理按鍵.
         /// </summary>
         public static string typeSUNERP_APPROVAL_SHOWDEPTBTN_Core {
             get {
