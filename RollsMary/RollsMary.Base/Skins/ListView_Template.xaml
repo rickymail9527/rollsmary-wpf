@@ -770,4 +770,23 @@
             </TextBlock>
         </Border>
     </DataTemplate>
+    <DataTemplate x:Key="Template_RoleCd">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wUserCount}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.UsrLstCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="RoleListResult" />
+                                <Binding Path="wRoleCd" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+    
 </ResourceDictionary>
+
+

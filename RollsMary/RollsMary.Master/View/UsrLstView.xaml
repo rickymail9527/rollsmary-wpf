@@ -30,16 +30,18 @@
         </StackPanel>
 
         <AdornerDecorator>
-            <b:ListViewEx x:Name="lvUserList" ItemsSource="{Binding UserLstResult}"
-                              SelectionMode="Single"
-                              ScrollViewer.VerticalScrollBarVisibility="Auto"
-                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                              b:GridViewSort.DataSort="True"
-                              b:GridViewSort.DataDetails="USER_LST|GetUsrList"
-                              b:GridViewSort.PagerObj="{Binding ElementName=pvUser}"
-                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                              VerticalAlignment="Stretch">
+            <b:ListViewEx
+                x:Name="lvUserList"
+                VerticalAlignment="Stretch"
+                b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                b:GridViewSort.DataDetails="USER_LST|GetUsrList"
+                b:GridViewSort.DataSort="True"
+                b:GridViewSort.PagerObj="{Binding ElementName=pvUser}"
+                ItemsSource="{Binding UserLstResult}"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                SelectionMode="Single">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="SelectionChanged">
                         <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvUserList}" />
@@ -77,7 +79,31 @@
                                         b:GridViewSort.PropertyName="wTerminationDate" />
                         <GridViewColumn DisplayMemberBinding="{Binding Path=wTelExt}" Header="{x:Static lang:Lang.global_txtTelExtIn}" />
 
-                        <GridViewColumn DisplayMemberBinding="{Binding Path=wUpdCName}"  Header="{x:Static lang:Lang.wUpdBy}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding Path=wUpdCName}" Header="{x:Static lang:Lang.wUpdBy}" />
+                        
+
+                        <GridViewColumn DisplayMemberBinding="{Binding Path=wADAccount}" Header="{x:Static lang:Lang.txtADAccount}" />
+                        
+
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wCheckActionMode"
+                            DisplayMemberBinding="{Binding Path=wCheckActionMode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CheckActionModeLst.Options}}"
+                            Header="{x:Static lang:Lang.txtPersonalActionCodeSettings}" />
+                           
+                            <GridViewColumn
+                            b:GridViewSort.PropertyName="wPrivateTelCountryCode"
+                            DisplayMemberBinding="{Binding Path=wPrivateTelCountryCode}"
+                            Header="{x:Static lang:Lang.txtBTM_TelCountryCode}" />
+                                
+                                <GridViewColumn
+                            b:GridViewSort.PropertyName="wPrivateTel"
+                            DisplayMemberBinding="{Binding Path=wPrivateTel}"
+                            Header="{x:Static lang:Lang.txtCRMPrivateTel}" />
+                                    
+                                    <GridViewColumn
+                            b:GridViewSort.PropertyName="wIsLDAP"
+                            DisplayMemberBinding="{Binding Path=wIsLDAP}"
+                            Header="{x:Static lang:Lang.txtIsLDAP}" />
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

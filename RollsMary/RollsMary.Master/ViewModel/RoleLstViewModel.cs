@@ -1,4 +1,9 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows.Controls;
+using System.Windows.Input;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
@@ -10,11 +15,6 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Windows.Controls;
-using System.Windows.Input;
 
 namespace RollsMary.Master.ViewModel {
     public class RoleLstViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -88,6 +88,20 @@ namespace RollsMary.Master.ViewModel {
                 return _editGrid;
             }
         }
+
+        private ICommand __UsrLstCommand;
+        public ICommand UsrLstCommand {
+
+            get {
+                if (__UsrLstCommand == null) {
+                    __UsrLstCommand = new RelayCommand<object>((param) => UsrLst_Data(param));
+                }
+                return __UsrLstCommand;
+            }
+        }
+
+
+
         #endregion  "Command"
 
 
@@ -201,6 +215,10 @@ namespace RollsMary.Master.ViewModel {
         private void CreatePageRoleDtl(ModelBase pParam) {
 
             CreatePage(typeof(RoleDtlView).Module.Name, typeof(RoleDtlView).FullName, "ROLEDTL", pParam, pParam.bActionType);
+
+        }
+        private void UsrLst_Data(object pRecord) {
+            CreatePage(typeof(UsrLstView).Module.Name, typeof(UsrLstView).FullName, ViewModelCode.USRLST, new ModelBase() { bData = ((object[])pRecord)[1].ToString() }, ActionType.CONTINUE);
 
         }
 
