@@ -62,6 +62,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetLoginTelAgentList([FromBody] FinAppGetLoginTelAgentListRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetLoginTelAgentList(pRt);
@@ -129,6 +130,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentBySearchStr([FromBody] GetAgentBySearchStrRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentBySearchStr(pRt);
@@ -174,6 +177,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetCompanyList([FromBody] GetCompanyListRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetCompanyList(pRt);
@@ -188,6 +192,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult SetAgentConfigPermission([FromBody] SetAgentConfigPermissionRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.SetAgentConfigPermission(pRt);
@@ -202,6 +208,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentInfoByAgentCodeIn([FromBody] GetAgentInfoByAgentCodeInRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentInfoByAgentCodeIn(pRt);
@@ -216,6 +224,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult SetAcceptAppAgreement([FromBody] SetAcceptAppAgreementRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.SetAcceptAppAgreement(pRt);
@@ -230,6 +240,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetLatestLoginInfo([FromBody] GetLatestLoginInfoRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetLatestLoginInfo(pRt);
@@ -268,6 +280,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppTokenExtendFilter]
         public IHttpActionResult AccountPasswordVerify([FromBody] AccountPasswordVerifyRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.AccountPasswordVerify(pRt);
@@ -282,6 +295,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult ExtendTimeSpanOfVerifiedAcPwd([FromBody] ExtendTimeSpanOfVerifiedAcPwdRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.ExtendTimeSpanOfVerifiedAcPwd(pRt);
@@ -296,6 +311,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult SetLoginAppSettings([FromBody] SetLoginAppSettingsRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.SetLoginAppSettings(pRt);
@@ -310,6 +327,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetLoginAppSettings([FromBody] GetLoginAppSettingsRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetLoginAppSettings(pRt);
@@ -323,6 +341,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [HttpPost]
         [SystemMaintenanceFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult ValidateJwtToken([FromBody] ValidateeJwtTokenRt pRt) {
             ValidateeJwtTokenRp _rp = new ValidateeJwtTokenRp();
             return Ok(_rp);
@@ -336,6 +356,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAccountPasswordVerifyStatus([FromBody] GetAccountPasswordVerifyStatusRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAccountPasswordVerifyStatus(pRt);
@@ -350,6 +371,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult CheckIVRStatus([FromBody] FinAppGetIVRStatusRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.CheckIVRStatus(pRt);
@@ -403,6 +426,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetSMSGroupOptionsList([FromBody] GetSMSGroupOptionsListRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetSMSGroupOptionsList(pRt);
@@ -417,6 +442,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentSMSByTelWithFilter([FromBody] GetAgentSMSByTelWithFilterRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentSMSByTelWithFilter(pRt);
@@ -431,6 +458,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentSMSByCompNoWithFilter([FromBody] GetAgentSMSByCompNoWithFilterRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentSMSByCompNoWithFilter(pRt);
@@ -445,6 +474,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult SetSMSReadByMessageId([FromBody] SetSMSReadByMessageIdRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.SetSMSReadByMessageId(pRt);
@@ -459,6 +490,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetSMSTotUnreadByTel([FromBody] GetSMSTotUnreadByTelRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetSMSTotUnreadByTel(pRt);
@@ -484,6 +516,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAllSMSByCompNo([FromBody] GetAllSMSByCompNoRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAllSMSByCompNo(pRt);
@@ -498,6 +532,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetLatestAndUnreadSMS([FromBody] GetLatestAndUnreadSMSRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetLatestAndUnreadSMS(pRt);
@@ -512,6 +548,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult SetSMSReadByCompNo([FromBody] SetSMSReadByCompNoRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.SetSMSReadByCompNo(pRt);
@@ -526,6 +564,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetTenMessageByMessageId([FromBody] GetTenMessageByMessageIdRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetTenMessageByMessageId(pRt);
@@ -540,6 +580,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentSMSByTelWithFilterDtl([FromBody] GetAgentSMSByTelWithFilterDtlRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentSMSByTelWithFilterDtl(pRt);
@@ -554,6 +596,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentStoreCashChip([FromBody] GetAgentStoreCashChipRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentStoreCashChip(pRt);
@@ -569,6 +613,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentStoreCashChipByLocation([FromBody] GetAgentStoreCashChipByLocationRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentStoreCashChipByLocation(pRt);
@@ -583,6 +629,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetTransferCentreDetail([FromBody] GetTransferCentreDetailRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetTransferCentreDetail(pRt);
@@ -597,6 +645,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetTransferPreview([FromBody] GetTransferPreviewRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetTransferPreview(pRt);
@@ -611,6 +661,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentFriendLst([FromBody] GetAgentFriendLstRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentFriendLst(pRt);
@@ -625,6 +677,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult SetAgentFriendLst([FromBody] SetAgentFriendLstRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.SetAgentFriendLst(pRt);
@@ -639,6 +693,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult RemoveAgentFriendLst([FromBody] RemoveAgentFriendLstRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.RemoveAgentFriendLst(pRt);
@@ -653,6 +709,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetTransferCentreAccHistory([FromBody] GetTransferCentreAccHistoryRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetTransferCentreAccHistory(pRt);
@@ -667,6 +725,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentAccWithFrdRelList([FromBody] GetAgentAccWithFrdRelListRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentAccWithFrdRelList(pRt);
@@ -681,6 +741,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult SetCancelTransferCentreAccHistory([FromBody] SetCancelTransferCentreAccHistoryRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.SetCancelTransferCentreAccHistory(pRt);
@@ -695,6 +757,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetPrivateAccConfigPermission([FromBody] GetPrivateAccConfigPermissionRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetPrivateAccConfigPermission(pRt);
@@ -1047,6 +1111,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentSummaryInHKD([FromBody] GetAgentSummaryInHKDRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentSummaryInHKD(pRt);
@@ -1061,6 +1127,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentMarkerInHKD([FromBody] GetAgentMarkerInHKDRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentMarkerInHKD(pRt);
@@ -1075,6 +1143,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentSummaryList([FromBody] GetAgentSummaryListRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentSummaryList(pRt);
@@ -1089,6 +1159,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentSummaryTotalInHKD([FromBody] GetAgentSummaryTotalInHKDRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentSummaryTotalInHKD(pRt);
@@ -1103,6 +1175,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentSummaryDetail([FromBody] GetAgentSummaryDetailRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentSummaryDetail(pRt);
@@ -1117,6 +1191,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentQRCode([FromBody] GetAgentQRCodeRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentQRCode(pRt);
@@ -1131,6 +1207,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentExpenseDetail([FromBody] GetAgentExpenseDetailRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentExpenseDetail(pRt);
@@ -1145,6 +1223,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentPoint([FromBody] GetAgentPointRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentPoint(pRt);
@@ -1159,6 +1239,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentPointDtlByMth([FromBody] GetAgentPointDtlByMthRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentPointDtlByMth(pRt);
@@ -1173,6 +1255,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentBFPointSummary([FromBody] GetAgentBFPointSummaryRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentBFPointSummary(pRt);
@@ -1187,6 +1271,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentBFExpenseSummary([FromBody] GetAgentBFExpenseSummaryRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentBFExpenseSummary(pRt);
@@ -1201,6 +1287,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentTotCommission([FromBody] GetAgentTotCommissionRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentTotCommission(pRt);
@@ -1215,6 +1303,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentTotCommissionDtl([FromBody] GetAgentTotCommissionDtlRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentTotCommissionDtl(pRt);
@@ -1229,6 +1319,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentCapital([FromBody] GetAgentCapitalRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentCapital(pRt);
@@ -1243,6 +1335,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentInHouseSummary([FromBody] GetAgentInHouseSummaryRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentInHouseSummary(pRt);
@@ -1257,6 +1351,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentInHouseSummaryByCage([FromBody] GetAgentInHouseSummaryByCageRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentInHouseSummaryByCage(pRt);
@@ -1271,6 +1367,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentMarkerSummary([FromBody] GetAgentMarkerSummaryRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentMarkerSummary(pRt);
@@ -1285,6 +1383,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentMarkerDetailByType([FromBody] GetAgentMarkerDetailByTypeRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentMarkerDetailByType(pRt);
@@ -1299,6 +1399,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetFreezeMarkerDtl([FromBody] GetFreezeMarkerDtlRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetFreezeMarkerDtl(pRt);
@@ -1313,6 +1415,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetPenaltyDetail([FromBody] GetPenaltyDetailRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetPenaltyDetail(pRt);
@@ -1327,6 +1431,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentBal([FromBody] GetAgentBalRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentBal(pRt);
@@ -1341,6 +1447,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAgentChipTranDetail([FromBody] GetAgentChipTranDetailRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAgentChipTranDetail(pRt);
@@ -1355,6 +1463,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult SetLivePitRequest([FromBody] SetLivePitRequestRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.SetLivePitRequest(pRt);
@@ -1369,6 +1479,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult CancelLivePitRequest([FromBody] CancelLivePitRequestRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.CancelLivePitRequest(pRt);
@@ -1383,6 +1495,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetLivePitRequestList([FromBody] GetLivePitRequestListRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetLivePitRequestList(pRt);
@@ -1397,6 +1511,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetLivePitRequestDtl([FromBody] GetLivePitRequestDtlRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetLivePitRequestDtl(pRt);
@@ -1411,6 +1527,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAppointmentPitRequestList([FromBody] GetAppointmentPitRequestListRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAppointmentPitRequestList(pRt);
@@ -1425,6 +1543,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAppointmentPitRequestDtl([FromBody] GetAppointmentPitRequestDtlRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAppointmentPitRequestDtl(pRt);
@@ -1439,6 +1559,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult SetCancelAppointmentPitRequest([FromBody] SetCancelAppointmentPitRequestRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.SetCancelAppointmentPitRequest(pRt);
@@ -1453,6 +1575,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetActiveAppointmentPitRequestList([FromBody] GetActiveAppointmentPitRequestListRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetActiveAppointmentPitRequestList(pRt);
@@ -1467,6 +1591,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetTableTranList([FromBody] GetTableTranListRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetTableTranList(pRt);
@@ -1481,6 +1607,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetTableSummary([FromBody] GetTableSummaryRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetTableSummary(pRt);
@@ -1495,6 +1623,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetImageByKey([FromBody] GetImageByKeyRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetImageByKey(pRt);
@@ -1582,6 +1712,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetSubAgentMarkerDetail([FromBody] GetSubAgentMarkerDetailRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetSubAgentMarkerDetail(pRt);
@@ -1596,6 +1728,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetSubAgentRollingDetail([FromBody] GetSubAgentRollingDetailRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetSubAgentRollingDetail(pRt);
@@ -1610,6 +1744,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetSubAgentCommission([FromBody] GetSubAgentCommissionRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetSubAgentCommission(pRt);
@@ -1624,6 +1760,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetSubAgentLatestList([FromBody] GetSubAgentLatestListRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetSubAgentLatestList(pRt);
@@ -1638,6 +1776,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetSubAgentInfo([FromBody] GetSubAgentInfoRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetSubAgentInfo(pRt);
@@ -1652,6 +1792,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetSubAgentCredit([FromBody] GetSubAgentCreditRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetSubAgentCredit(pRt);
@@ -1666,6 +1808,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetSubAgentRollingByMonths([FromBody] GetSubAgentRollingByMonthsRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetSubAgentRollingByMonths(pRt);
@@ -1680,6 +1824,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetSubAgentLevelInfo([FromBody] GetSubAgentLevelInfoRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetSubAgentLevelInfo(pRt);
@@ -1694,6 +1840,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetSubAgentCommDetail([FromBody] GetSubAgentCommDetailRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetSubAgentCommDetail(pRt);
@@ -1708,6 +1856,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetSubAgentCreditTotal([FromBody] GetSubAgentCreditTotalRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetSubAgentCreditTotal(pRt);
@@ -1722,6 +1872,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetSubAgentLatstRecords([FromBody] GetSubAgentLatestRecordsRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetSubAgentLatestRecords(pRt);
@@ -1736,6 +1888,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetSubAgentInfoDtlByType([FromBody] GetSubAgentInfoDtlByTypeRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetSubAgentInfoDtlByType(pRt);
@@ -1750,6 +1904,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetSubAgentInfoByType([FromBody] GetSubAgentInfoByTypeRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetSubAgentInfoByType(pRt);
@@ -1764,6 +1920,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetSubAgentSummary([FromBody] GetSubAgentSummaryRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetSubAgentSummary(pRt);
@@ -1778,6 +1936,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult AddAppOpinion([FromBody] AddAppOpinionRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.AddAppOpinion(pRt);
@@ -1856,6 +2016,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult LikePost([FromBody] LikePostRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             string token = string.Empty;
@@ -1874,6 +2036,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult UnlikePost([FromBody] LikePostRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             string token = string.Empty;
@@ -1891,6 +2055,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [HttpPost]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult AgentGetChatUserList([FromBody] AgentGetChatUserListRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             if (Request.Headers.Authorization != null) {
@@ -1929,6 +2095,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [HttpPost]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult AgentChatLogin([FromBody] AgentChatLoginRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             if (Request.Headers.Authorization != null) {
@@ -2005,6 +2173,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V4 {
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
+        [AppIdleFilter]
+        [AppTokenExtendFilter]
         public IHttpActionResult GetAccountActionHistWithFilter([FromBody] GetAccountActionHistWithFilterRt pRt) {
             DataAccessObjectV4 _dao = new DataAccessObjectV4();
             var _rp = _dao.GetAccountActionHistWithFilter(pRt);

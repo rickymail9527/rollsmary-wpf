@@ -143,6 +143,8 @@
     <Compile Include="Info\DataAccessObjectV4.cs" />
     <Compile Include="Info\DataAccessObjectV2.cs" />
     <Compile Include="Models\Attributes\ExceptionHandlingAttribute.cs" />
+    <Compile Include="Models\Filter\AppTokenExtendFilter.cs" />
+    <Compile Include="Models\Filter\AppIdleFilter.cs" />
     <Compile Include="Models\Filter\DeviceHashActionFilter.cs" />
     <Compile Include="Models\Filter\JwtAuthActionFilterV2.cs" />
     <Compile Include="Models\Filter\JwtAuthActionFilter.cs" />

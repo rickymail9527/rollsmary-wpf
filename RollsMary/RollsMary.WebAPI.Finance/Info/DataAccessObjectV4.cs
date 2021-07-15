@@ -345,7 +345,7 @@ namespace RollsMary.WebAPI.Finance.Info {
         private bool AccountPasswordVerifyChecking(string pDialCode, string pTel, string pAppsId, string pAppType, ref int? _errCode, ref string _errMsg) {
             bool _status = false;
 
-            if (string.IsNullOrEmpty(pDialCode) || string.IsNullOrEmpty(pTel) || string.IsNullOrEmpty(pAppsId)) {
+            if (string.IsNullOrEmpty(pDialCode) || string.IsNullOrEmpty(pTel) || string.IsNullOrEmpty(pAppsId) || (pAppType != "MACAU" && pAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -4609,7 +4609,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)) {
+            if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -4784,7 +4784,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             string _keyStatus = string.Empty;
             TimeSpan? _keyTimeSpan = TimeSpan.Zero;
 
-            if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)) {
+            if (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || (pRt.pBaseAppType != "MACAU" && pRt.pBaseAppType != "INTERNATIONAL")) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
