@@ -35240,4 +35240,12 @@
   <data name="typeMarkerActionType_TIMELY" xml:space="preserve">
     <value>及時M</value>
   </data>
+	<data name="typeRCHECKOUTSETTLEINSTANTRPT_Report" xml:space="preserve">
+    <value>實時回贈即出佣金報表</value>
+  </data>
+	<data name="btnPrintCheckOutSettleInstantRpt" xml:space="preserve">
+    <value>列印實時回贈即出佣金報表</value>
+  </data>
+	
+	
 </root>

@@ -2545,6 +2545,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 列印實時回贈即出佣金報表.
+        /// </summary>
+        public static string btnPrintCheckOutSettleInstantRpt {
+            get {
+                return ResourceManager.GetString("btnPrintCheckOutSettleInstantRpt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 印QR.
         /// </summary>
         public static string btnPrintQRCode {
@@ -81652,6 +81661,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRBUSINESSRPT_Report {
             get {
                 return ResourceManager.GetString("typeRBUSINESSRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 實時回贈即出佣金報表.
+        /// </summary>
+        public static string typeRCHECKOUTSETTLEINSTANTRPT_Report {
+            get {
+                return ResourceManager.GetString("typeRCHECKOUTSETTLEINSTANTRPT_Report", resourceCulture);
             }
         }
         
