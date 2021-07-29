@@ -461,6 +461,9 @@ namespace RollsMary.Enquiry.EnquiryService {
         private string pIncludeDownAgentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIncludeIsCheckOutSettleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pIncludeLineGrpTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -635,6 +638,19 @@ namespace RollsMary.Enquiry.EnquiryService {
                 if ((object.ReferenceEquals(this.pIncludeDownAgentField, value) != true)) {
                     this.pIncludeDownAgentField = value;
                     this.RaisePropertyChanged("pIncludeDownAgent");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIncludeIsCheckOutSettle {
+            get {
+                return this.pIncludeIsCheckOutSettleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pIncludeIsCheckOutSettleField, value) != true)) {
+                    this.pIncludeIsCheckOutSettleField = value;
+                    this.RaisePropertyChanged("pIncludeIsCheckOutSettle");
                 }
             }
         }

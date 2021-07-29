@@ -35244,8 +35244,18 @@
     <value>實時回贈即出佣金報表</value>
   </data>
 	<data name="btnPrintCheckOutSettleInstantRpt" xml:space="preserve">
-    <value>列印實時回贈即出佣金報表</value>
+    <value>列印實時回贈即出佣金報表</value>	
   </data>
-	
-	
+	<data name="txtSettleTranInstant" xml:space="preserve">
+    <value>現金客即出轉碼</value>
+  </data>
+	<data name="txtIncludeSettleTranInstant" xml:space="preserve">
+    <value>包括</value>
+  </data>
+	<data name="txtNotIncludeSettleTranInstant" xml:space="preserve">
+    <value>不包括</value>
+  </data>
+	<data name="txtOnlyIncludeSettleTranInstant" xml:space="preserve">
+    <value>只顯示現金客即出轉碼</value>
+  </data>
 </root>
