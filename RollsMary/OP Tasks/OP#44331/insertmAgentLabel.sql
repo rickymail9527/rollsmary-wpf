@@ -1,5 +1,8 @@
 -- insertmAgentLabel.sql
 USE [RollsMary]
+
+IF (SELECT COUNT(1) FROM dbo.mAgentLabel WHERE wLabelCode IN('FIELD_SERVICE', 'LANGUAGE_SERVICE'))=0 
+
 BEGIN
 INSERT INTO dbo.mAgentLabel
 (
@@ -20,5 +23,5 @@ END
 
 SELECT * 
 FROM dbo.mAgentLabel AS al
-WHERE al.wLabelCode IN ('HOUSEKEEPER')
+WHERE al.wDepartmentCD = 'HOUSEKEEPER'
 

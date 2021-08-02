@@ -1,7 +1,7 @@
 -- insertmLookup.sql
-USE [RollsMary]
 
-BEGIN
+USE [RollsMary]
+IF (SELECT COUNT(1) FROM dbo.mLookUp WHERE wCode IN ('FIELD_SERVICE' , 'LANGUAGE_SERVICE'))=0 BEGIN
 
 INSERT INTO dbo.mLookUp
 (
