@@ -2815,5 +2815,24 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetRptCheckOutSettleInstantResult> GetCheckOutSettleInstant(decimal ? pAmtFm, decimal ? pAmtTo, string pAgentCodeIn, string pCompNo,
+            string pCurrCode, string pDepositor, DateTime? pFDate, DateTime? pTDate) {
+            try {
+                XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
+
+                List<GetRptCheckOutSettleInstantResult> _return = null;
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
+                    _return = _spDbCtx.GetRptCheckOutSettleInstant(pAmtFm, pAmtTo, pAgentCodeIn, _XMLCompNo, pCurrCode, pDepositor, pFDate, pTDate).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+
     }
 }

@@ -75,6 +75,7 @@ namespace RollsMary.Data.RequestModels.Enquiry {
         [DataMember]
         public string pIncludeProgramRolling { get; set; }
 
-
+        [DataMember]
+        public string pIncludeIsCheckOutSettle { get; set; }
     }
 }
