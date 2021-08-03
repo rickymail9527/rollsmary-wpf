@@ -1044,7 +1044,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public ObservableCollection<GetAgentSummary_AgentAuthResult> AgentAuthByCodeInDataList {
-            get { return __agentAuthByCodeInDataList; }
+            get { return new ObservableCollection<GetAgentSummary_AgentAuthResult>(__agentAuthByCodeInDataList.Where(q => !new string[] { "BOSS", "MDBOSS" }.Contains(q.wAuthIdentity))); }
             private set {
                 Set(() => AgentAuthByCodeInDataList, ref __agentAuthByCodeInDataList, value);
             }

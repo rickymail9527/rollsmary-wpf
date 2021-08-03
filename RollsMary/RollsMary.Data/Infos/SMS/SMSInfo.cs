@@ -2514,6 +2514,11 @@ namespace RollsMary.Data.Infos.SMS {
                                     _agent = _dc.GetAgent_ByKey(_SMSSettleTranInstant.wAgentCodeIn).FirstOrDefault();
                                 }
 
+                                _SMSSettleTranInstant.wAgentCode_Display = _agent.wAgentCode_Display;
+                                _SMSSettleTranInstant.wAgentCName = _agent.wCName;
+                                _SMSSettleTranInstant.wAgentNickName = _agent.wNickName;
+                                
+
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 _smsEbolaKey = "SettleInstant";
                                 _smsEbolaTemplateType = pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT || pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_TO ?
@@ -2528,6 +2533,15 @@ namespace RollsMary.Data.Infos.SMS {
 
                                 _globalModel.wGlobalUpdBy = _displayUserIdOnly ? _SMSSettleTranInstant.wPaidByUsrId : (_SMSSettleTranInstant.wPaidByUsrId + " " + _SMSSettleTranInstant.wPaidByCName);
                                 _globalModel.wGlobalAuthBy = _displayUserIdOnly ? _SMSSettleTranInstant.wAuthByUsrId : (_SMSSettleTranInstant.wAuthByUsrId + " " + _SMSSettleTranInstant.wAuthByCName);
+
+                                //OP#44563 現金客實時回贈即出佣金 即出訊息
+                                if (pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT && _SMSSettleTranInstant.wIsCashCust == "Y") {
+                                    ManageSMSTypeList.Add(_smsType);
+                                    _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "Y").ToList();
+                                    _agentFollowLst = _SMSAgentFollow.Select(s => s.CastWithPropertyNames<SMSAgentFollowModel>()).ToList();
+                                    _SMSSettleTranInstant.wSMSAgentFollowList = _agentFollowLst;
+                                }
+                                
                                 break;
                             #endregion
                             case SMSTemplateType.SMS_FOREIGN_OPEN:
@@ -3112,13 +3126,17 @@ namespace RollsMary.Data.Infos.SMS {
                             }
                         }
                         #endregion
+                        // 呢堆SMS DEFAULT  *唔發*    管理層SMS 
+                        // 有機會係自己SMS TYPE 加左 例如 SMSTemplateType.SMS_SETTLE_TRAN_INSTANT
                         if (pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP &&
                             pRt.pSMSType != SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF && pRt.pSMSType != SMSTemplateType.SMS_BECOMESHAREHOLDER &&
                             pRt.pSMSType != SMSTemplateType.SMS_TELB_AGENT_WALLET && pRt.pSMSType != SMSTemplateType.SMS_CHANGEPWD &&
                             pRt.pSMSType != SMSTemplateType.SMS_SCMV3_CUSTSTORE && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELB_WALLET &&
                             pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET &&
                             pRt.pSMSType != SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT &&
-                         pRt.pSMSType != SMSTemplateType.SMS_EXPENSE)
+                            pRt.pSMSType != SMSTemplateType.SMS_EXPENSE &&
+                            pRt.pSMSType != SMSTemplateType.SMS_SETTLE_TRAN_INSTANT 
+                            )
                             ManageSMSTypeList.Add(_smsType);
 
                         _SMSEbola = new SMSEbola() {

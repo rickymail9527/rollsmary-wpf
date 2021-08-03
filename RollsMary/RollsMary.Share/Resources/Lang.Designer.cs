@@ -2545,6 +2545,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 列印實時回贈即出佣金報表.
+        /// </summary>
+        public static string btnPrintCheckOutSettleInstantRpt {
+            get {
+                return ResourceManager.GetString("btnPrintCheckOutSettleInstantRpt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 印QR.
         /// </summary>
         public static string btnPrintQRCode {
@@ -38922,6 +38931,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 包括.
+        /// </summary>
+        public static string txtIncludeSettleTranInstant {
+            get {
+                return ResourceManager.GetString("txtIncludeSettleTranInstant", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 包括二線股東股本.
         /// </summary>
         public static string txtIncludeShareS2 {
@@ -48546,6 +48564,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 不包括.
+        /// </summary>
+        public static string txtNotIncludeSettleTranInstant {
+            get {
+                return ResourceManager.GetString("txtNotIncludeSettleTranInstant", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不包臨時額.
         /// </summary>
         public static string txtNotIncludeTmpCredit {
@@ -49001,6 +49028,15 @@ namespace RollsMary.Share.Resources {
         public static string txtOnlyIncludeProgramRolling {
             get {
                 return ResourceManager.GetString("txtOnlyIncludeProgramRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 只顯示現金客即出轉碼.
+        /// </summary>
+        public static string txtOnlyIncludeSettleTranInstant {
+            get {
+                return ResourceManager.GetString("txtOnlyIncludeSettleTranInstant", resourceCulture);
             }
         }
         
@@ -61204,7 +61240,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 即出數.
+        ///   Looks up a localized string similar to 現金客即出轉碼.
         /// </summary>
         public static string txtSettleTranInstant {
             get {
@@ -81652,6 +81688,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRBUSINESSRPT_Report {
             get {
                 return ResourceManager.GetString("typeRBUSINESSRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 實時回贈即出佣金報表.
+        /// </summary>
+        public static string typeRCHECKOUTSETTLEINSTANTRPT_Report {
+            get {
+                return ResourceManager.GetString("typeRCHECKOUTSETTLEINSTANTRPT_Report", resourceCulture);
             }
         }
         

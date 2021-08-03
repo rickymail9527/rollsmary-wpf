@@ -142,6 +142,17 @@ namespace RollsMary.Share.Models.SMS {
             }
         }
 
+        private string __wAgentNickName;
+        public string wAgentNickName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentNickName);
+            }
+            set {
+                __wAgentNickName = value;
+            }
+        }
+
+
 
         public string wLineGrp { get; set; }
 
@@ -309,5 +320,36 @@ namespace RollsMary.Share.Models.SMS {
         public string wRollingStr { get; set; }
 
         public string wIsInstantTo { get; set; }
+        public string wIsCashCust { get; set; }
+
+        public List<SMSAgentFollowModel> wSMSAgentFollowList { get; set; }
+
+        public string wSMSAgentFollowStr {
+            get {
+                string _rtnStr = "";
+
+                if (wSMSAgentFollowList?.Count > 0) {
+                    _rtnStr += Environment.NewLine + "跟進組別/人員 : ";
+
+                    foreach (var _af in wSMSAgentFollowList) {
+                        if (_af.wIsMainInCharge == 'Y') {
+                            _rtnStr += Environment.NewLine + string.Format("{0} - {1} - {2}{3}{4}",
+                                "[" + _af.wDeptCName,
+                                _af.wTeamName,
+                                _af.wCName,
+                                (_af.wIsMainInCharge == 'Y' ? " (主)" : ""),
+                                "](user://" + _af.wUsrId + ")"
+                                );
+                        }
+                    }
+
+                    _rtnStr += " \r\n";
+                }
+
+                return _rtnStr;
+            }
+
+            set { wSMSAgentFollowStr = value; }
+        }
     }
 }
