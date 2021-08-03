@@ -662,7 +662,7 @@ namespace RollsMary.Data.Infos.Agent.Tests {
 
 
 
-        [Test()]
+        [Test(), Timeout(80000)]
         public void GetAgentSummary_AmountByCageTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetAgentSummary_AmountByCage")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentSummary_AmountByCage").ToList();
