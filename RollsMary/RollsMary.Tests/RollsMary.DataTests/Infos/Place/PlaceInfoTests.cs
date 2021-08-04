@@ -453,7 +453,7 @@ namespace RollsMary.Data.Infos.Place.Tests {
         }
 
 
-        [Test()]
+        [Test(), Timeout(800000)]
         public void GetCustWinLossIPadTableAmtTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetCustWinLossIPadTableAmt")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustWinLossIPadTableAmt").ToList();

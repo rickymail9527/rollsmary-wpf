@@ -126,6 +126,7 @@
     <Compile Include="Global\OptionLst\ChipTranOnTypeLst.cs" />
     <Compile Include="Global\OptionLst\CiscoDeviceLst.cs" />
     <Compile Include="Global\OptionLst\AgentCardCreditIdentLst.cs" />
+    <Compile Include="Global\OptionLst\RollingIncludeSettleTranInstantOptLst.cs" />
     <Compile Include="Global\OptionLst\CreditApplicationSubTypeLst.cs" />
     <Compile Include="Global\OptionLst\CreditApplicationMainTypeLst.cs" />
     <Compile Include="Global\Constants\CashTransferRefundStatus.cs" />

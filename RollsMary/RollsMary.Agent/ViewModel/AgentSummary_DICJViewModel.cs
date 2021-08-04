@@ -1044,7 +1044,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public ObservableCollection<GetAgentSummary_AgentAuthResult> AgentAuthByCodeInDataList {
-            get { return __agentAuthByCodeInDataList; }
+            get { return new ObservableCollection<GetAgentSummary_AgentAuthResult>(__agentAuthByCodeInDataList.Where(q => !new string[] { "BOSS", "MDBOSS" }.Contains(q.wAuthIdentity))); }
             private set {
                 Set(() => AgentAuthByCodeInDataList, ref __agentAuthByCodeInDataList, value);
             }
@@ -3634,7 +3634,8 @@ namespace RollsMary.Agent.ViewModel {
                     pCardCodeIn = "",
                     pShowCommDrink = "N",
                     //pLocation = "", --2015年7月28日09:26:53
-                    pLocation = UcCompAllStatusVM.SelectedLocation == null ? "" : UcCompAllStatusVM.SelectedLocation.wLocation,
+                    //pLocation = UcCompAllStatusVM.SelectedLocation == null ? "" : UcCompAllStatusVM.SelectedLocation.wLocation,
+                    pLocation = "macau",
                     //pCompNo = LoginInfo.wCompNo --2015年7月28日09:28:54
                     pCompNo = UcCompAllStatusVM.SelectedCompany == null ? 0 : UcCompAllStatusVM.SelectedCompany.wCompNo,
                     pCageCodeIn = UcCompAllStatusVM.SelectedCompany == null ? "" : UcCompAllStatusVM.SelectedCompany.wCageCodeIn
@@ -3643,8 +3644,7 @@ namespace RollsMary.Agent.ViewModel {
                 };
                 GetAgentSummary_AmountByCurrCodeRp _compAllRp = await __repository.GetAgentSummary_AmountByCurrCodeAsync(_compAllRt);
                 if (_compAllRp.msg == "OK") {
-                    AgentSummaryCompAll_Summary = new ObservableCollection<GetAgentSummary_AmountByCurrCodeResult>();
-                    AgentSummaryCompAll_Summary.Add(_compAllRp.wLst.FirstOrDefault());
+                    AgentSummaryCompAll_Summary = new ObservableCollection<GetAgentSummary_AmountByCurrCodeResult>(_compAllRp.wLst.Where(q => q.wCurrCode == "HKD"));
                     AgentSummaryCompAll_Penalty = new ObservableCollection<GetAgentSummary_AmountByCurrCodeResult>(AgentSummaryCompAll_Summary.Where(c => c.wIOUPenalty > 0 && !string.IsNullOrEmpty(c.wCurrCode)));
                     if (AgentSummaryCompAll_Penalty == null || AgentSummaryCompAll_Penalty.Count() == 0) {
                         AgentSummaryCompAll_Penalty = new ObservableCollection<GetAgentSummary_AmountByCurrCodeResult>(AgentSummaryCompAll_Summary.Where(c => c.wCurrCode == "HKD"));

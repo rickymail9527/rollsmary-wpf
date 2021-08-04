@@ -995,7 +995,7 @@ namespace RollsMary.Data.Infos.Base.Tests {
         }
 
 
-        [Test()]
+        [Test(), Timeout(80000)]
         public void GetBFPointSummary_ByAgentCodeInTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetBFPointSummary_ByAgentCodeIn")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBFPointSummary_ByAgentCodeIn").ToList();
@@ -3237,7 +3237,7 @@ namespace RollsMary.Data.Infos.Base.Tests {
         }
 
 
-        [Test()]
+        [Test(), Timeout(80000)]
         public void GetAgentTreeViewTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetAgentTreeView")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentTreeView").ToList();

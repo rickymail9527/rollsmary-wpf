@@ -2009,7 +2009,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
             }
         }
 
-        [Test()]
+        [Test(), Timeout(800000)]
         public void CRM_GetExpDrinkTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "CRM_GetExpDrink")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "CRM_GetExpDrink").ToList();
@@ -3624,7 +3624,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
             }
         }
 
-        [Test()]
+        [Test(), Timeout(800000)]
         public void GetAgentCommDrinkDtlByAgentCodeTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetAgentCommDrinkDtlByAgentCode")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentCommDrinkDtlByAgentCode").ToList();
@@ -10010,7 +10010,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
             }
         }
 
-        [Test(), Timeout(180000)]
+        [Test(), Timeout(8000000)]
         public void GetUoCompCommByAgentTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetUoCompCommByAgent")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetUoCompCommByAgent").ToList();
@@ -11956,7 +11956,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
             }
         }
 
-        [Test(), Timeout(800000)]
+        [Test(), Timeout(8000000)]
         public void LIMO_GetPointCommInfoTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "LIMO_GetPointCommInfo")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "LIMO_GetPointCommInfo").ToList();
@@ -17191,7 +17191,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
             }
         }
 
-        [Test(), Timeout(300000)]
+        [Test(), Timeout(800000)]
         public void UO_GetPenaltySummaryTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "UO_GetPenaltySummary")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "UO_GetPenaltySummary").ToList();

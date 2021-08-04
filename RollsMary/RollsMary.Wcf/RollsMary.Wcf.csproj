@@ -478,6 +478,7 @@
     <Content Include="ExcelTemplate\RptProgramCentreSettle.xlsx" />
     <Content Include="ExcelTemplate\RptChipTranTemp_DICJ.xlsx" />
     <Content Include="ExcelTemplate\RptChipTranBTemp_DICJ.xlsx" />
+    <Content Include="ExcelTemplate\RptCheckOutSettleInstant.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
