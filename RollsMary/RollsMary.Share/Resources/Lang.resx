@@ -35240,4 +35240,11 @@
   <data name="typeMarkerActionType_TIMELY" xml:space="preserve">
     <value>及時M</value>
   </data>
+  <data name="txt_MD" xml:space="preserve">
+    <value>MD</value>
+  </data>
+  <data name="txt_CM" xml:space="preserve">
+    <value>CM</value>
+  </data>
+	
 </root>
