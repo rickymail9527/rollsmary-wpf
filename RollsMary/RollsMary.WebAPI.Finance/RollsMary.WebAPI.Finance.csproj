@@ -146,6 +146,7 @@
     <Compile Include="Models\Filter\AppTokenExtendFilter.cs" />
     <Compile Include="Models\Filter\AppIdleFilter.cs" />
     <Compile Include="Models\Filter\DeviceHashActionFilter.cs" />
+    <Compile Include="Models\Filter\JwtAuthActionFilterV4.cs" />
     <Compile Include="Models\Filter\JwtAuthActionFilterV2.cs" />
     <Compile Include="Models\Filter\JwtAuthActionFilter.cs" />
     <Compile Include="Models\Filter\SystemMaintenanceFilter.cs" />
@@ -157,6 +158,7 @@
     <Compile Include="Models\V1\CancelLivePitRequest.cs" />
     <Compile Include="Models\V1\CheckTelBindingStatus.cs" />
     <Compile Include="Models\V2\AddAppOpinion.cs" />
+    <Compile Include="Models\V2\AutoExtendToken.cs" />
     <Compile Include="Models\V2\AutoExpireToken.cs" />
     <Compile Include="Models\V2\CageLogin.cs" />
     <Compile Include="Models\V2\AgentRocketChatMessage.cs" />

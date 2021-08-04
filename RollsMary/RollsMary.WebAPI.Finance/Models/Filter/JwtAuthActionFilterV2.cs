@@ -107,7 +107,8 @@ namespace RollsMary.WebAPI.Finance.Models.Filter {
                                 string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                                 AgentLogoutChatRt _rt = new AgentLogoutChatRt() {
                                     CountryDialingCd = _brt.pBaseDialCode,
-                                    PhoneNo = _brt.pBaseTel
+                                    PhoneNo = _brt.pBaseTel,
+                                    AppType = "MACAU"
                                 };
                                 AgentLogoutChatRp _chatRp = RollsMary.Share.Utils.CallApi<AgentLogoutChatRp>(_SFBOEndPoint, "/api/mary/agent/chat/logout", _rt, 5000, Share.Utils.CallApiMethod.POST);
                                 //should not affect errCode return even if have error when calling logout rocketchat

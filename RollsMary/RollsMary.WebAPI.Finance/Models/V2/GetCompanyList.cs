@@ -43,6 +43,12 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "currCodeAvailable")]
         public string wCurrCodeAvailable { get; set; }
 
+        [JsonProperty(PropertyName = "isForGeneral")]
+        public bool? wIsForGeneral { get; set; }
+
+        [JsonProperty(PropertyName = "isForSMS")]
+        public bool? wIsForSMS { get; set; }
+
 
     }
 }

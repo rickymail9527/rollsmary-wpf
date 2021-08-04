@@ -1271,6 +1271,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                         IsPrivatePwdSet = _item.IsPrivatePwdSet,
                                         AuthCode = _item.AuthCode,
                                         AuthIdentity = _item.AuthIdentity,
+                                        IsForSwitchAcct = _item.IsForSwitchAcct ?? false,
                                         Permissions = _permissions,
                                     });
                                 }
@@ -4986,32 +4987,18 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
                         List<FinApp_GetLoginTelUserResult> _userLst = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, pRt.pAgentCodeIn, pRt.pAppType).ToList();
-                        FinApp_GetLoginTelUserResult _getTelAgent = _userLst.FirstOrDefault();
 
-                        if (_getTelAgent != null) {
+                        if (_userLst.Any()) {
                             //Call API Get Permission and Update Rocketchat
                             string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
 
                             List<AgentInfo> _agents = new List<AgentInfo>();
-                            string _rcUserLogin = "";
-                            List<string> _rcUserCodeList = new List<string>();
-                            string _rcUserCode = "";
                             _userLst.ForEach(s => {
                                 if (s.AppsStatus == "A") {
                                     _agents.Add(s.CastWithPropertyNames<AgentInfo>());
-                                    string _userLogin = s.AgentCode_Display + " | " + s.AuthIdentityLookup;
-                                    _rcUserLogin = string.IsNullOrEmpty(_rcUserLogin) ? _userLogin : _rcUserLogin + "," + _userLogin;
-
-                                    // _rcUserCodeList need to save the distinct value, so ignore duplicated data
-                                    if (!_rcUserCodeList.Any() || !_rcUserCodeList.Exists(u => u == s.AgentCode_Old)) {
-                                        _rcUserCodeList.Add(s.AgentCode_Old);
-                                    }
                                 }
                             });
 
-                            _rcUserCodeList.ForEach(s => {
-                                _rcUserCode = string.IsNullOrEmpty(_rcUserCode) ? s : _rcUserCode + "," + s;
-                            });
                             var agentInfoJson = JsonConvert.SerializeObject(_agents);
 
                             _rt = new GetAgentSelfPermissionRt() {
@@ -5112,7 +5099,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             if (string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-            } else if (!AccountPasswordVerifyChecking(pRt.pDialCode, pRt.pTel, pRt.pAppsId, pRt.pBaseAppType, ref _errCode, ref _errMsg)) {
+                //} else if (!AccountPasswordVerifyChecking(pRt.pDialCode, pRt.pTel, pRt.pAppsId, pRt.pBaseAppType, ref _errCode, ref _errMsg)) {
             } else {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
@@ -5216,7 +5203,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             if (string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || pRt.pCompNo == null) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-            } else if (!AccountPasswordVerifyChecking(pRt.pDialCode, pRt.pTel, pRt.pAppsId, pRt.pBaseAppType, ref _errCode, ref _errMsg)) {
+                //} else if (!AccountPasswordVerifyChecking(pRt.pDialCode, pRt.pTel, pRt.pAppsId, pRt.pBaseAppType, ref _errCode, ref _errMsg)) {
             } else {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
@@ -5519,7 +5506,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             if (string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || pRt.pCompNo == null) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-            } else if (!AccountPasswordVerifyChecking(pRt.pDialCode, pRt.pTel, pRt.pAppsId, pRt.pBaseAppType, ref _errCode, ref _errMsg)) {
+                //} else if (!AccountPasswordVerifyChecking(pRt.pDialCode, pRt.pTel, pRt.pAppsId, pRt.pBaseAppType, ref _errCode, ref _errMsg)) {
             } else {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
@@ -5609,7 +5596,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             if (string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || pRt.pCompNo == null) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-            } else if (!AccountPasswordVerifyChecking(pRt.pDialCode, pRt.pTel, pRt.pAppsId, pRt.pBaseAppType, ref _errCode, ref _errMsg)) {
+                //} else if (!AccountPasswordVerifyChecking(pRt.pDialCode, pRt.pTel, pRt.pAppsId, pRt.pBaseAppType, ref _errCode, ref _errMsg)) {
             } else {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
@@ -5734,7 +5721,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             if (string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pMessageId) || string.IsNullOrEmpty(pRt.pSMSType) || pRt.pCompNo == null) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-            } else if (!AccountPasswordVerifyChecking(pRt.pDialCode, pRt.pTel, pRt.pAppsId, pRt.pBaseAppType, ref _errCode, ref _errMsg)) {
+                //} else if (!AccountPasswordVerifyChecking(pRt.pDialCode, pRt.pTel, pRt.pAppsId, pRt.pBaseAppType, ref _errCode, ref _errMsg)) {
             } else {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
@@ -5811,7 +5798,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             if (string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-            } else if (!AccountPasswordVerifyChecking(pRt.pDialCode, pRt.pTel, pRt.pAppsId, pRt.pBaseAppType, ref _errCode, ref _errMsg)) {
+                //} else if (!AccountPasswordVerifyChecking(pRt.pDialCode, pRt.pTel, pRt.pAppsId, pRt.pBaseAppType, ref _errCode, ref _errMsg)) {
             } else {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
