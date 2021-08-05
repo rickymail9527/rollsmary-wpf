@@ -877,13 +877,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 			return ((ISingleResult<GetIOUDialDtlResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentLabel")]
-		public ISingleResult<GetAgentLabelResult> GetAgentLabel([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLang, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDept)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pType, pLang, pDept);
-			return ((ISingleResult<GetAgentLabelResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMD_AgentDataAnalysis_V2_Manage_Dinner")]
 		public ISingleResult<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult> GetMD_AgentDataAnalysis_V2_Manage_Dinner([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pRole, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTeamRID)
 		{
@@ -1304,6 +1297,13 @@ namespace RollsMary.Data.DataContext.BaseContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<GetIVRAuthPersonResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentLabel")]
+		public ISingleResult<GetAgentLabelResult> GetAgentLabel([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLang, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDept)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pType, pLang, pDept);
+			return ((ISingleResult<GetAgentLabelResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -38605,158 +38605,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 		}
 	}
 	
-	public partial class GetAgentLabelResult
-	{
-		
-		private string _wAgentCodeIn;
-		
-		private string _wLabel;
-		
-		private System.Nullable<int> _wSeq;
-		
-		private string _wColorA;
-		
-		private string _wColorB;
-		
-		private string _wTitle;
-		
-		private string _wTextColor;
-		
-		private string _wRemark;
-		
-		public GetAgentLabelResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLabel", DbType="NVarChar(20)")]
-		public string wLabel
-		{
-			get
-			{
-				return this._wLabel;
-			}
-			set
-			{
-				if ((this._wLabel != value))
-				{
-					this._wLabel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeq", DbType="Int")]
-		public System.Nullable<int> wSeq
-		{
-			get
-			{
-				return this._wSeq;
-			}
-			set
-			{
-				if ((this._wSeq != value))
-				{
-					this._wSeq = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wColorA", DbType="VarChar(20)")]
-		public string wColorA
-		{
-			get
-			{
-				return this._wColorA;
-			}
-			set
-			{
-				if ((this._wColorA != value))
-				{
-					this._wColorA = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wColorB", DbType="VarChar(20)")]
-		public string wColorB
-		{
-			get
-			{
-				return this._wColorB;
-			}
-			set
-			{
-				if ((this._wColorB != value))
-				{
-					this._wColorB = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(100)")]
-		public string wTitle
-		{
-			get
-			{
-				return this._wTitle;
-			}
-			set
-			{
-				if ((this._wTitle != value))
-				{
-					this._wTitle = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTextColor", DbType="VarChar(20)")]
-		public string wTextColor
-		{
-			get
-			{
-				return this._wTextColor;
-			}
-			set
-			{
-				if ((this._wTextColor != value))
-				{
-					this._wTextColor = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(2000)")]
-		public string wRemark
-		{
-			get
-			{
-				return this._wRemark;
-			}
-			set
-			{
-				if ((this._wRemark != value))
-				{
-					this._wRemark = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetMD_AgentDataAnalysis_V2_Manage_DinnerResult
 	{
 		
@@ -62906,6 +62754,158 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wUpLvlAgentCodeIn != value))
 				{
 					this._wUpLvlAgentCodeIn = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentLabelResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wLabel;
+		
+		private System.Nullable<int> _wSeq;
+		
+		private string _wColorA;
+		
+		private string _wColorB;
+		
+		private string _wTitle;
+		
+		private string _wTextColor;
+		
+		private string _wRemark;
+		
+		public GetAgentLabelResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLabel", DbType="NVarChar(20)")]
+		public string wLabel
+		{
+			get
+			{
+				return this._wLabel;
+			}
+			set
+			{
+				if ((this._wLabel != value))
+				{
+					this._wLabel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeq", DbType="Int")]
+		public System.Nullable<int> wSeq
+		{
+			get
+			{
+				return this._wSeq;
+			}
+			set
+			{
+				if ((this._wSeq != value))
+				{
+					this._wSeq = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wColorA", DbType="VarChar(20)")]
+		public string wColorA
+		{
+			get
+			{
+				return this._wColorA;
+			}
+			set
+			{
+				if ((this._wColorA != value))
+				{
+					this._wColorA = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wColorB", DbType="VarChar(20)")]
+		public string wColorB
+		{
+			get
+			{
+				return this._wColorB;
+			}
+			set
+			{
+				if ((this._wColorB != value))
+				{
+					this._wColorB = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(100)")]
+		public string wTitle
+		{
+			get
+			{
+				return this._wTitle;
+			}
+			set
+			{
+				if ((this._wTitle != value))
+				{
+					this._wTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTextColor", DbType="VarChar(20)")]
+		public string wTextColor
+		{
+			get
+			{
+				return this._wTextColor;
+			}
+			set
+			{
+				if ((this._wTextColor != value))
+				{
+					this._wTextColor = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(2000)")]
+		public string wRemark
+		{
+			get
+			{
+				return this._wRemark;
+			}
+			set
+			{
+				if ((this._wRemark != value))
+				{
+					this._wRemark = value;
 				}
 			}
 		}
