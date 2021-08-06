@@ -1569,7 +1569,7 @@ namespace RollsMary.WebAPI.SC.Info.Tests {
             }
         }
 
-        [Test()]
+        [Test(), Timeout(80000)]
         public void SUNPOS_CheckAgentPointTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "SUNPOS_CheckAgentPoint")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SUNPOS_CheckAgentPoint").ToList();

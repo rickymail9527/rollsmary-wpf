@@ -472,5 +472,7 @@ namespace RollsMary.Data.RequestModels.Report {
         public DateTime? pSettleTDate { get; set; }
         public DateTime? pStartDT { get; set; }
         public DateTime? pEndDT { get; set; }
+        public decimal? pAmtFm { get; set; }
+        public decimal? pAmtTo { get; set; }
     }
 }

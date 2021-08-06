@@ -17492,7 +17492,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
             }
         }
 
-        [Test()]
+        [Test(), Timeout(80000)]
         public void UO_GetSubAgentInfoSummaryTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "UO_GetSubAgentInfoSummary")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "UO_GetSubAgentInfoSummary").ToList();
