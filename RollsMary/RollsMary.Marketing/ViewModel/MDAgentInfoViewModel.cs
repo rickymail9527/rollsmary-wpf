@@ -1,4 +1,9 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows.Input;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
@@ -11,11 +16,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Windows.Input;
 
 namespace RollsMary.Marketing.ViewModel {
     public class MDAgentInfoViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -34,8 +34,11 @@ namespace RollsMary.Marketing.ViewModel {
 
         private IMarketingRepository _repository;
 
+        private AuthorizedModel __Authorized = null;
+
         public MDAgentInfoViewModel(IMarketingRepository pRepository) {
             _repository = pRepository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
 
         }
 
@@ -180,6 +183,22 @@ namespace RollsMary.Marketing.ViewModel {
                 Set(() => SelectedGetEAgentMDLstList, ref _SelectedGetEAgentMDLstList, value);
             }
         }
+
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
+
+
+
+
+
+
 
         #endregion "getters and setters"
 
@@ -431,17 +450,26 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            GetEAgentMDLstResult _model = (GetEAgentMDLstResult)pParam.bData;
-            SearchStr = "";
-            MDAgentInfoModel _mdAgentInfoModel = new MDAgentInfoModel {
-                AgentCodeIn = _model.wAgentCodeIn,
-                AgentCode_Display = _model.wAgentCode_Display,
-                AgentCName = _model.wCName
-            };
 
-            CreatePopup(typeof(Marketing.View.PopUp.PopUpMDAgentInfoDtlCefView), "PopUpMDAgentInfoDtlCefView", new ModelBase() { bData = _mdAgentInfoModel }, true, ActionType.NONE, true, false);
-            //CreatePage(typeof(MDAgentInfoDtlView).Module.Name, typeof(MDAgentInfoDtlView).FullName, ViewModelCode.MDAGENTINFODTL, new ModelBase() { bRowID = _model.RowID, bData = _model, bActionType = ActionType.UPDATE }, ActionType.EDIT);
+            if ((GetEAgentMDLstResult)pParam.bData != null) {
+                GetEAgentMDLstResult _model = (GetEAgentMDLstResult)pParam.bData;
+                SearchStr = "";
+                MDAgentInfoModel _mdAgentInfoModel = new MDAgentInfoModel {
+                    AgentCodeIn = _model.wAgentCodeIn,
+                    AgentCode_Display = _model.wAgentCode_Display,
+                    AgentCName = _model.wCName
+                };
+
+                CreatePopup(typeof(Marketing.View.PopUp.PopUpMDAgentInfoDtlCefView), "PopUpMDAgentInfoDtlCefView", new ModelBase() { bData = _mdAgentInfoModel }, true, ActionType.NONE, true, false);
+                //CreatePage(typeof(MDAgentInfoDtlView).Module.Name, typeof(MDAgentInfoDtlView).FullName, ViewModelCode.MDAGENTINFODTL, new ModelBase() { bRowID = _model.RowID, bData = _model, bActionType = ActionType.UPDATE }, ActionType.EDIT);
+            }
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.MDAGENTINFO) {
+                if (pParam.bType == "ShowNameColumn") VisNameColumn = true;
+
+            }
+
         }
+
 
         private async void LogUserEnquiry() {
             await SetUserEnquiryLog(UserEnquiryType.AGENT, "EDIT");
@@ -595,6 +623,23 @@ namespace RollsMary.Marketing.ViewModel {
                 IsBusy = false;
             }
         }
+
+
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+                AuthorizedModel _Authorized = __Authorized;
+                __Authorized = null;
+
+                SearchStr = "客戶背景資料報告管理 - 戶口名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.MDAGENTINFO, bType = "ShowNameColumn" }, ViewModelCode.MDAGENTINFO, _Authorized);
+
+                SearchStr = "";
+
+            }
+
+        }
+
 
         #endregion "private function"
 
