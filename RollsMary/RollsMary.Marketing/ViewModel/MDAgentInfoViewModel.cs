@@ -39,7 +39,8 @@ namespace RollsMary.Marketing.ViewModel {
         public MDAgentInfoViewModel(IMarketingRepository pRepository) {
             _repository = pRepository;
             ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
-
+            ShowIDNoColumnCommand = new RelayCommand(OnShowIDNoColumnCommand);
+            ShowBirthDayColumnCommand = new RelayCommand(OnShowBirthDayColumnCommand);
         }
 
         #region "getters and setters"
@@ -193,12 +194,23 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
         }
 
+        public RelayCommand ShowIDNoColumnCommand { get; private set; }
 
+        private bool __VisIDNoColumn = false;
 
+        public bool VisIDNoColumn {
+            get { return __VisIDNoColumn; }
+            set { Set(() => VisIDNoColumn, ref __VisIDNoColumn, value); }
+        }
 
+        public RelayCommand ShowBirthDayColumnCommand { get; private set; }
 
+        private bool __VisBirthDayColumn = false;
 
-
+        public bool VisBirthDayColumn {
+            get { return __VisBirthDayColumn; }
+            set { Set(() => VisBirthDayColumn, ref __VisBirthDayColumn, value); }
+        }
 
         #endregion "getters and setters"
 
@@ -297,7 +309,6 @@ namespace RollsMary.Marketing.ViewModel {
                         long _rowID = 0;
                         long.TryParse(_spvm.UcList2VM.SelectedItem.Key, out _rowID);
                         _spvm.UcList3VM.ItemList = LoadTeamMemberOptionList(_rowID);
-
 
                     }
                     break;
@@ -465,9 +476,9 @@ namespace RollsMary.Marketing.ViewModel {
             }
             if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.MDAGENTINFO) {
                 if (pParam.bType == "ShowNameColumn") VisNameColumn = true;
-
+                if (pParam.bType == "ShowIDNoColumn") VisIDNoColumn = true;
+                if (pParam.bType == "ShowBirthDayColumn") VisBirthDayColumn = true;
             }
-
         }
 
 
@@ -637,6 +648,35 @@ namespace RollsMary.Marketing.ViewModel {
                 SearchStr = "";
 
             }
+        }
+
+        private void OnShowIDNoColumnCommand() {
+
+            if (!VisIDNoColumn) {
+                AuthorizedModel _Authorized = __Authorized;
+                __Authorized = null;
+
+                SearchStr = "客戶背景資料報告管理 - 證件號碼";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.MDAGENTINFO, bType = "ShowIDNoColumn" }, ViewModelCode.MDAGENTINFO, _Authorized);
+
+                SearchStr = "";
+
+            }
+        }
+
+        private void OnShowBirthDayColumnCommand() {
+
+            if (!VisBirthDayColumn) {
+                AuthorizedModel _Authorized = __Authorized;
+                __Authorized = null;
+
+                SearchStr = "客戶背景資料報告管理 - 出生日期";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.MDAGENTINFO, bType = "ShowBirthDayColumn" }, ViewModelCode.MDAGENTINFO, _Authorized);
+
+                SearchStr = "";
+
+            }
+
 
         }
 
