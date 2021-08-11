@@ -28,7 +28,8 @@ namespace RollsMary.Enquiry.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<RollingEnquiryViewModel>(TypeKey);
         }
 
-        private EnquiryRepository _repository = new EnquiryRepository();
+        //private EnquiryRepository _repository = new EnquiryRepository();
+        private IEnquiryRepository _repository;
         private string _showLevel = string.Empty;
 
         public override void Set_ViewModel() {
@@ -40,8 +41,10 @@ namespace RollsMary.Enquiry.ViewModel {
             base.Set_ViewModel();
         }
 
+
         private AuthorizedModel __Authorized = null;
         public RollingEnquiryViewModel(IEnquiryRepository pRepository) {
+            _repository = pRepository;
             ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
         }
 
