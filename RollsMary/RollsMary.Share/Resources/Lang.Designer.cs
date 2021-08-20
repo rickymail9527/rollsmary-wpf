@@ -80864,7 +80864,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 详情.
+        ///   Looks up a localized string similar to 詳情.
         /// </summary>
         public static string typePOPUPLIST_Core {
             get {
