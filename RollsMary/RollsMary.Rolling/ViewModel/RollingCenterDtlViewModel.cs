@@ -214,6 +214,14 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private bool _IsEnableSecretPlay = true;
+        public bool IsEnableSecretPlay {
+            get { return _IsEnableSecretPlay; }
+            set {
+                Set(() => IsEnableSecretPlay, ref _IsEnableSecretPlay, value);
+            }
+        }
+
         private Visibility _VisPlayType = Visibility.Collapsed;
         public Visibility VisPlayType {
             get { return _VisPlayType; }
@@ -913,6 +921,15 @@ namespace RollsMary.Rolling.ViewModel {
             get { return _wIsOneToOneProgram; }
             set {
                 Set(() => wIsOneToOneProgram, ref _wIsOneToOneProgram, value);
+            }
+        }
+
+
+        private char _wIsSecretPlay = 'N';
+        public char wIsSecretPlay {
+            get { return _wIsSecretPlay; }
+            set {
+                Set(() => wIsSecretPlay, ref _wIsSecretPlay, value);
             }
         }
 
@@ -2126,6 +2143,7 @@ namespace RollsMary.Rolling.ViewModel {
                         //2020-04-15，OP#37040,查看紀錄時HIT中黑名單時需要彈出提示 
                         var checklist = new List<BlackListCheckModel> { new BlackListCheckModel { LogType = "AGENT", AgentCodeIn = UcAgentVM.wAgentCodeIn } };
                         LoadBlackListInfoByMatchKey(_UcCompanyVM.wCompNo, checklist.ToArray(), false);
+                        IsEnableSecretPlay = false;
                         break;
                     case ActionType.INSERT:
                         curBatchGuid = GenGuid(__GuidType);
@@ -2599,7 +2617,9 @@ namespace RollsMary.Rolling.ViewModel {
                     wRemark = wRemark,
                     wIDNo = wIDNo,
                     wCustomerRid = UcCustomerVM.wCustomerRID ?? 0,
-                    wDepositor = UcCustomerVM.wCustCName
+                    wDepositor = UcCustomerVM.wCustCName,
+                    wIsSecretPlay = wIsSecretPlay
+
                 });
 
                 string _iouRemark = string.Empty;
@@ -3788,7 +3808,9 @@ namespace RollsMary.Rolling.ViewModel {
                     RequestRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().PitTranRequestRID : 0) : 0),
                     wCustomerRID = UcCustomerVM.wCustomerRID ?? 0,
                     wCustName = UcCustomerVM.wCustCName,
-                    wIDNo = wIDNo
+                    wIDNo = wIDNo,
+                    wIsSecretPlay = wIsSecretPlay
+
                 }, true, ActionType.NONE, false);
             } else {
 

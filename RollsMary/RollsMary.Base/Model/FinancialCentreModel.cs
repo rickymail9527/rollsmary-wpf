@@ -85,6 +85,7 @@ namespace RollsMary.Base.Model {
         public string wCustName { get; set; }
 
         public string wIDNo { get; set; }
+        public char wIsSecretPlay { get; set; }
 
     }
 }

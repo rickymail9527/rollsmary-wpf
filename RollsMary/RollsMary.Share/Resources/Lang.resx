@@ -35258,4 +35258,7 @@
 	<data name="txtOnlyIncludeSettleTranInstant" xml:space="preserve">
     <value>只顯示現金客即出轉碼</value>
   </data>
+  <data name="wIsSecretPlay_APlay" xml:space="preserve">
+    <value>保密玩</value>
+  </data>
 </root>

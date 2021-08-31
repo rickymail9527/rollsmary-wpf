@@ -96391,6 +96391,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 保密玩.
+        /// </summary>
+        public static string wIsSecretPlay_APlay {
+            get {
+                return ResourceManager.GetString("wIsSecretPlay_APlay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 資深戶口.
         /// </summary>
         public static string wIsSeniorAc {
