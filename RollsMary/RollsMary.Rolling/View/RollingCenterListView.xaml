@@ -48,7 +48,7 @@
 
 
         <AdornerDecorator>
-            <ScrollViewer>
+            <ScrollViewer ScrollViewer.HorizontalScrollBarVisibility="Auto">
                 <Grid Margin="0" b:IgnoreMouseWheelGridBehavior.IgnoreMouseWheel="True">
                     <DataGrid
                         x:Name="DataGrid"

@@ -192,7 +192,7 @@ namespace RollsMary.Store.ViewModel {
                 wRequestRID = ((FinancialCentreModel)ParamIn).RequestRID;
                 RollingDtl = ((FinancialCentreModel)ParamIn).RollingDtl;
                 RequestDtl = ((FinancialCentreModel)ParamIn).RequestDtl;
-                wIsSecretPlay = ((FinancialCentreModel)ParamIn).wIsSecretPlay;
+                wIsSecretPlay = ((FinancialCentreModel)ParamIn).wIsHiddenPlay;
 
                 __DisplayType = ((FinancialCentreModel)ParamIn).pDisplayType;
                 __DisplayModel = FinancialDisplayLst.Options.Where(q => q.DisplayType == __DisplayType).FirstOrDefault();
@@ -3544,7 +3544,7 @@ namespace RollsMary.Store.ViewModel {
                 pTM.wRollingAgentCodeIn = wRollingAgentCodeIn;
                 pTM.wProgramCentreRID = wProgramCentreRID;
                 pTM.wRequestRID = wRequestRID;
-                pTM.wIsSecretPlay = wIsSecretPlay;
+                pTM.wIsHiddenPlay = wIsSecretPlay;
                 pTM.wRequestSkipIVR = RequestDtl != null ? RequestDtl.HaveIVR : 'N';
                 pTM.wCRMSkipAuth = _wCRMSkipAuth ? 'Y' : 'N'; // CRM 凍結SKIP 二次 OP#36973
                 pTM.wCRMSkipIVR = _wCRMSkipIVR ? 'Y' : 'N'; // CRM 凍結SKIP IVR OP#36973

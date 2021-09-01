@@ -1,13 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using GalaSoft.MvvmLight.Command;
+﻿using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using Newtonsoft.Json;
 using RollsMary.Base.Model;
@@ -24,6 +15,15 @@ using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
 
 namespace RollsMary.Rolling.ViewModel {
     public class RollingCenterDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -214,11 +214,11 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        private bool _IsEnableSecretPlay = true;
-        public bool IsEnableSecretPlay {
-            get { return _IsEnableSecretPlay; }
+        private bool _IsEnablewHiddenPlay = true;
+        public bool IsEnablewHiddenPlay {
+            get { return _IsEnablewHiddenPlay; }
             set {
-                Set(() => IsEnableSecretPlay, ref _IsEnableSecretPlay, value);
+                Set(() => IsEnablewHiddenPlay, ref _IsEnablewHiddenPlay, value);
             }
         }
 
@@ -925,11 +925,11 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
 
-        private char _wIsSecretPlay = 'N';
-        public char wIsSecretPlay {
-            get { return _wIsSecretPlay; }
+        private char _wIsHiddenPlay = 'N';
+        public char wIsHiddenPlay {
+            get { return _wIsHiddenPlay; }
             set {
-                Set(() => wIsSecretPlay, ref _wIsSecretPlay, value);
+                Set(() => wIsHiddenPlay, ref _wIsHiddenPlay, value);
             }
         }
 
@@ -1797,7 +1797,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        
+
         private ICommand _TipsCommand;
         public ICommand TipsCommand {
             get {
@@ -2143,7 +2143,7 @@ namespace RollsMary.Rolling.ViewModel {
                         //2020-04-15，OP#37040,查看紀錄時HIT中黑名單時需要彈出提示 
                         var checklist = new List<BlackListCheckModel> { new BlackListCheckModel { LogType = "AGENT", AgentCodeIn = UcAgentVM.wAgentCodeIn } };
                         LoadBlackListInfoByMatchKey(_UcCompanyVM.wCompNo, checklist.ToArray(), false);
-                        IsEnableSecretPlay = false;
+                        IsEnablewHiddenPlay = false;//OP#44927[保密玩], disable update after insert
                         break;
                     case ActionType.INSERT:
                         curBatchGuid = GenGuid(__GuidType);
@@ -2229,7 +2229,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
 
             if (pFunctionCd == ViewModelCode.AGENTRELATEDOUTSTANDING && pRtn != null) {
-                
+
                 AgentRelatedOutstandingLogData = (AgentRelatedOutstandingLogModel)pRtn.bData;
                 AgentRelatedOutstandingLogData.wAuthBy = UpdateAuthRid ?? 0;
                 AgentRelatedOutstandingLogData.wUpdBy = UpdateUserRid ?? 0;
@@ -2237,7 +2237,7 @@ namespace RollsMary.Rolling.ViewModel {
                 //轉碼後SAVE LOG
                 if (pRtn.bPageActionType != null && pRtn.bPageActionType.ToString() != "SAVE") {
                     SaveAgentRelateLog();
-                }                
+                }
             }
 
 
@@ -2618,7 +2618,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wIDNo = wIDNo,
                     wCustomerRid = UcCustomerVM.wCustomerRID ?? 0,
                     wDepositor = UcCustomerVM.wCustCName,
-                    wIsSecretPlay = wIsSecretPlay
+                    wIsHiddenPlay = wIsHiddenPlay
 
                 });
 
@@ -2797,7 +2797,7 @@ namespace RollsMary.Rolling.ViewModel {
 
                 if (_rtn.msg != "OK") {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
-                } 
+                }
             }
         }
 
@@ -3028,7 +3028,7 @@ namespace RollsMary.Rolling.ViewModel {
                                     wCurrCode = cl.First().wCurrCode,
                                     wAmount = cl.Sum(c => c.wAmount),
                                     wCurDateTime = cl.First().wCurDateTime
-                                   
+
                                 }).ToList();
 
 
@@ -3809,7 +3809,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wCustomerRID = UcCustomerVM.wCustomerRID ?? 0,
                     wCustName = UcCustomerVM.wCustCName,
                     wIDNo = wIDNo,
-                    wIsSecretPlay = wIsSecretPlay
+                    wIsHiddenPlay = wIsHiddenPlay
 
                 }, true, ActionType.NONE, false);
             } else {
@@ -3961,10 +3961,10 @@ namespace RollsMary.Rolling.ViewModel {
 
             CreatePopup("RollsMary.Settlement.dll", "RollsMary.Settlement.View.SettleInstantV3_ByTranNoView", pRtnToken,
                 new ModelBase() {
-                bAgentCodeIn = pRecord.wAgentCodeIn,
-                bRefNo = pRecord.wTranNo,
-                bData = LoginInfo.wYearMth
-            }, true);
+                    bAgentCodeIn = pRecord.wAgentCodeIn,
+                    bRefNo = pRecord.wTranNo,
+                    bData = LoginInfo.wYearMth
+                }, true);
 
         }
 
@@ -4470,7 +4470,7 @@ namespace RollsMary.Rolling.ViewModel {
             View_RelatedOutstanding(null, "LOG");
         }
 
-       
+
         #endregion
 
         private async void SendSMSRollingAsync() {
@@ -4629,12 +4629,14 @@ namespace RollsMary.Rolling.ViewModel {
             Set_FunctionEvent("SKIP_AUTH", _isSkip ?? "N", typeof(string));
 
             Check_ActionCodeProcess(ActionType.SEARCH.ToString(),
-                new ModelBase() { bFunctionCd = ViewModelCode.AGENTRELATEDOUTSTANDING
+                new ModelBase() {
+                    bFunctionCd = ViewModelCode.AGENTRELATEDOUTSTANDING
                 , bRefNo = wRefNo
                 , bAgentCodeIn = UcAgentVM.wAgentCodeIn
                 , bEnquiryAgentCodeIn = UcAgentVM.wAgentCodeIn
                 , bData = pObject
-                , bPageActionType = pPageActionType},
+                , bPageActionType = pPageActionType
+                },
                 ViewModelCode.AGENTRELATEDOUTSTANDING, Authorized);
         }
 

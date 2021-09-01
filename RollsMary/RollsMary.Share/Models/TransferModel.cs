@@ -251,11 +251,11 @@ namespace RollsMary.Share.Models {
         /// </summary>
         public char wIsBuyDiscountChip { get { return _wIsBuyDiscountChip; } set { _wIsBuyDiscountChip = value; } }
 
-        private char _wIsSecretPlay = 'N';
+        private char _wIsHiddenPlay = 'N';
         /// <summary>
         /// 一條龍入場保密玩
         /// </summary>
-        public char wIsSecretPlay { get { return _wIsSecretPlay; } set { _wIsSecretPlay = value; } }
+        public char wIsHiddenPlay { get { return _wIsHiddenPlay; } set { _wIsHiddenPlay = value; } }
         
         /// <summary>
         /// Transfer Detail
