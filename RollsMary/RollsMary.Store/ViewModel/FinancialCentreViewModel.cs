@@ -7982,7 +7982,7 @@ namespace RollsMary.Store.ViewModel {
                     && FinancialTranType == "CHIPB"
                     && FinancialServiceType != "DEPOSIT"
                     && new string[] { "CHIPB" }.Contains(FinancialTranType)
-                    && new string[] { "REPAYMENT", "CASH", "" }.Contains(FinancialActionType);
+                    && new string[] { "REPAYMENT", "CASH", "", "MTHINTEREST", "CAPITAL" }.Contains(FinancialActionType);
                 //&& !string.IsNullOrEmpty(wRollingBatchGuid)
             } }
 

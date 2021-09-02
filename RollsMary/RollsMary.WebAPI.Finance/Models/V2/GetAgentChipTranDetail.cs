@@ -9,6 +9,9 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
 
         [JsonProperty(PropertyName = "currCode")]
         public string pCurrCode { get; set; }
+
+        [JsonProperty(PropertyName = "chipType")]
+        public string pChipType { get; set; }
     }
 
     public class GetAgentChipTranDetailRp {

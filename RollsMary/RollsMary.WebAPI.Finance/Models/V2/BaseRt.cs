@@ -11,10 +11,15 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "bTel")]
         public string pBaseTel { get; set; }
 
+        [JsonProperty(PropertyName = "bAppType")]
+        public string pBaseAppType { get; set; }
+
+
         public BaseRt() {
             this.pBaseAppsId = "";
             this.pBaseDialCode = "";
             this.pBaseTel = "";
+            this.pBaseAppType = "";
         }
     }
 }

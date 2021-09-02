@@ -22,6 +22,9 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
 
         [JsonProperty(PropertyName = "deviceType")]
         public string pDeviceType { get; set; }
+
+        [JsonProperty(PropertyName = "appType")]
+        public string pAppType { get; set; }
     }
 
     public class UserTelLoginRp {

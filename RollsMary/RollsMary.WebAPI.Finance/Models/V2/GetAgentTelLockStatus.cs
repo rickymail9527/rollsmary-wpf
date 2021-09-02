@@ -35,6 +35,8 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "processID")]
         public string ProcessID { get; set; }
 
+        [JsonProperty(PropertyName = "appType")]
+        public string AppType { get; set; }
     }
 
 }

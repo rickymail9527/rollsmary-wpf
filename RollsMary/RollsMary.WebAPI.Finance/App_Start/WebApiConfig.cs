@@ -5,6 +5,7 @@ using System.Linq;
 using System.Net.Http.Formatting;
 using RollsMary.WebAPI.Finance.Models.Attributes;
 using System.Web.Http;
+using System.Web.Http.Dispatcher;
 
 namespace RollsMary.WebAPI.Finance {
     public static class WebApiConfig {
@@ -31,6 +32,7 @@ namespace RollsMary.WebAPI.Finance {
 
             // Web API configuration and services
             config.Services.Replace(typeof(IContentNegotiator), new CryptContentNegotiator());
+            config.Services.Replace(typeof(IHttpControllerSelector), new NamespaceHttpControllerSelector(config));
 
             // Web API routes
             config.MapHttpAttributeRoutes();

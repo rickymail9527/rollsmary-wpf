@@ -23,6 +23,9 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "recStatus")]
         public char RecStatus { get; set; }
 
+        [JsonProperty(PropertyName = "termType")]
+        public string TermType { get; set; }
+
         [JsonProperty(PropertyName = "isConfirm")]
         public char IsConfirm { get; set; }
 
@@ -46,8 +49,9 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         public long DtlRowID { get; set; }
         public int TermsVer { get; set; }
         public char RecStatus { get; set; }
-        public string TermsValue { get; set; }
+        public string TermType { get; set; }       
         public char IsConfirm { get; set; }
+        public string TermsValue { get; set; }
         public string LangCode { get; set; }
         public long UpdBy { get; set; }
     }

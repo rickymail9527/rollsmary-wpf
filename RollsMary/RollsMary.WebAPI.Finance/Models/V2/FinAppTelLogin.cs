@@ -18,6 +18,9 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
 
         [JsonProperty(PropertyName = "appsPassword")]
         public string pAppsPassword { get; set; }
+
+        [JsonProperty(PropertyName = "appType")]
+        public string pAppType { get; set; }
     }
 
     public class FinAppTelLoginRp {

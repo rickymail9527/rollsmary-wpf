@@ -58,6 +58,10 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "newAppsPassword")]
         public string pNewAppsPassword { get; set; }
 
+        [JsonProperty(PropertyName = "appType")]
+        public string pAppType { get; set; }
+
+
     }
 
     public class SetVerifyAllPassRp {

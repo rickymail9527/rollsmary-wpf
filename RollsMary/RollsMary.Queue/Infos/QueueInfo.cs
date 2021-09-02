@@ -459,6 +459,20 @@ namespace RollsMary.Queue.Infos {
             return _value;
         }
 
+        public string GetSysTableValue_ByItemCode_SUNERP(string pItemCode) {
+            string _value = string.Empty;
+            try {
+                using (SUNERPDataContext _dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                    GetSysTableValue_ByItemCodeResult _rtn = _dc.GetSysTableValue_ByItemCode(pItemCode).FirstOrDefault();
+                    _value = (_rtn != null) ? _rtn.ItemValue : null;
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message); ;
+            }
+            return _value;
+        }
+
         public void SetApiLogProcessCRMAgentActivities(long pBookingRid, string pBookingType, string pBookingStatus, ref int? pErrCode, ref string pMsg) {
             try {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {

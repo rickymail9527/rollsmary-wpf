@@ -193,9 +193,9 @@ namespace RollsMary.Base.ViewModel.Popup {
                         await SetRelatedAgentData(AgentRelatedOutstandingData);
                     }
                     if (AgentCustRelatedOutstandingData.Count > 0) {
-                        await SetRelatedAgentCustData(AgentCustRelatedOutstandingData);
-                        await SetRelatedCustPitData(AgentCustRelatedOutstandingData, _ParamInCustPitData);
+                        await SetRelatedAgentCustData(AgentCustRelatedOutstandingData);                        
                     }
+                    await SetRelatedCustPitData(AgentCustRelatedOutstandingData, _ParamInCustPitData);
                 } else {
                     AgentRelatedOutstandingData = new DataList<GetAgentRelatedOutstandingResult>();
                     await SetRelatedCustPitData(AgentRelatedOutstandingData, _ParamInCustPitData);

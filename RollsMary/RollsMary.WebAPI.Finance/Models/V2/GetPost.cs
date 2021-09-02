@@ -60,6 +60,9 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
 
         [JsonProperty(PropertyName = "languageCd")]
         public string LanguageCd { get; set; }
+
+        [JsonProperty(PropertyName = "showType")]
+        public string ShowType { get; set; }
     }
     public class GetAgentPostRp : BaseReponseModel {
         [JsonProperty(PropertyName = "banners")]
