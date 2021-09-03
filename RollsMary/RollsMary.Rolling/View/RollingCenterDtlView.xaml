@@ -272,11 +272,11 @@
                                         Margin="0,0,0,5"
                                         VerticalAlignment="Center"
                                         Orientation="Horizontal">
-                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wIsSecretPlay_APlay}" />
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wIsHiddenPlay}" />
                                         <CheckBox
                                             Margin="5,0,0,0"
-                                            IsChecked="{Binding Path=wIsSecretPlay, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}"
-                                            IsEnabled="{Binding Path=IsEnableSecretPlay}" />
+                                            IsChecked="{Binding Path=wIsHiddenPlay, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}"
+                                            IsEnabled="{Binding Path=IsEnableHiddenPlay}" />
                                         <TextBlock
                                             Margin="70,0,0,0"
                                             Style="{StaticResource LabelStyle}"

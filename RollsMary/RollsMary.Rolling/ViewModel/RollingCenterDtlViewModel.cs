@@ -214,11 +214,11 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        private bool _IsEnablewHiddenPlay = true;
-        public bool IsEnablewHiddenPlay {
-            get { return _IsEnablewHiddenPlay; }
+        private bool _IsEnableHiddenPlay = true;
+        public bool IsEnableHiddenPlay {
+            get { return _IsEnableHiddenPlay; }
             set {
-                Set(() => IsEnablewHiddenPlay, ref _IsEnablewHiddenPlay, value);
+                Set(() => IsEnableHiddenPlay, ref _IsEnableHiddenPlay, value);
             }
         }
 
@@ -2143,7 +2143,7 @@ namespace RollsMary.Rolling.ViewModel {
                         //2020-04-15，OP#37040,查看紀錄時HIT中黑名單時需要彈出提示 
                         var checklist = new List<BlackListCheckModel> { new BlackListCheckModel { LogType = "AGENT", AgentCodeIn = UcAgentVM.wAgentCodeIn } };
                         LoadBlackListInfoByMatchKey(_UcCompanyVM.wCompNo, checklist.ToArray(), false);
-                        IsEnablewHiddenPlay = false;//OP#44927[保密玩], disable update after insert
+                        IsEnableHiddenPlay = false;//OP#44927[保密玩], disable update after insert
                         break;
                     case ActionType.INSERT:
                         curBatchGuid = GenGuid(__GuidType);
@@ -2522,6 +2522,7 @@ namespace RollsMary.Rolling.ViewModel {
             pTM.wSMSRemark = "";
             pTM.wRateBase = 'D';
             pTM.wCanVoid = 'Y';
+            pTM.wIsHiddenPlay = wIsHiddenPlay;
 
             //是否中了黑名單
             pTM.wIsBlackListTran = CheckIsBlackListTran(UcAgentVM.wAgentCodeIn, null, null);
@@ -2667,6 +2668,7 @@ namespace RollsMary.Rolling.ViewModel {
                             wRollSource = "",
                             wRecordStage = 'I',
                             wProgramCentreRID = (rollData.wProgramCentreRID ?? 0) <= 0 ? null : rollData.wProgramCentreRID
+
                         });
                     }
                 }
@@ -2749,6 +2751,7 @@ namespace RollsMary.Rolling.ViewModel {
                     LoadInfo(curBatchGuid);
                     LoadData(curBatchGuid);
                     OnSwitchEditCommand();
+                    IsEnableHiddenPlay = false;
 
                     //轉碼後SAVE LOG
                     if (SysInfo.mSysTable.Where(w => w.wItemCode == "ROLLINGCENTRE_POP_RO").Select(s => s.wValue).FirstOrDefault() == "Y") {
@@ -2849,6 +2852,8 @@ namespace RollsMary.Rolling.ViewModel {
                     UcCustomerVM.wAgentCodeIn = _info.wAgentCodeIn;
                     UcCustomerVM.wCustomerRID = _info.wCustomerRid;
                     UcCustomerVM.wCustCName = _info.wDepositor;
+                    wIsHiddenPlay = _info.wIsHiddenPlay;
+
 
                     if (GetRollingCentreAgentInfoLst.FirstOrDefault().wCompNo != LoginInfo.wCompNo) {
                         Set_CommandEnable(CommandLst.SaveCommand, false);
@@ -4272,8 +4277,10 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void OnSwitchEditCommand() {
-            if (ParamIn.bActionType == ActionType.EDIT)
+            if (ParamIn.bActionType == ActionType.EDIT) {
                 __bInputBtnClicked = false;
+                IsEnableHiddenPlay = false;
+            }
             VisCardDtl = Visibility.Collapsed;
             VisEditForm = Visibility.Visible;
             VisHistoryDtl = Visibility.Collapsed;
@@ -4482,7 +4489,7 @@ namespace RollsMary.Rolling.ViewModel {
                 if (_rp.wLst.Any()) {
                     List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
-                    if (__TmpCashAmt != 0) {
+                    if (__TmpCashAmt != 0) {//skip sms if HiddenPlay
                         Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel {
                             wAgentCodeIn = UcAgentVM.wAgentCodeIn,
                             SMSType = SMSTemplateType.SMS_ROLLING_CASH,
