@@ -312,7 +312,7 @@ namespace RollsMary.Agent.ViewModel {
             ShowMDBossIDNoCommand = new RelayCommand(OnShowMDBossIDNoCommand);
             ShowIDNoCommand = new RelayCommand(OnIDNoCommand);
             ShowTelNoCommand = new RelayCommand(OnShowTelNoCommand);
-            ShowAgentPhotoCommand = new RelayCommand(OnShowAgentPhotoCommand);            
+            ShowAgentPhotoCommand = new RelayCommand(OnShowAgentPhotoCommand);
             ShowTelNoColumnCommand = new RelayCommand(OnShowTelNoColumnCommand);
             ShowAddressCommand = new RelayCommand(OnShowAddressCommand);
             Agent_SelectionChangedCommand = new RelayCommand(OnAgent_SelectionChanged);
@@ -380,7 +380,7 @@ namespace RollsMary.Agent.ViewModel {
 
         public RelayCommand SwitchPageCommand { get; private set; }
         public RelayCommand ShowMDBossTelNoCommand { get; private set; }
-        public RelayCommand ShowMDBossIDNoCommand { get; private set; }        
+        public RelayCommand ShowMDBossIDNoCommand { get; private set; }
         public RelayCommand ShowIDNoCommand { get; private set; }
         public RelayCommand ShowTelNoCommand { get; private set; }
         public RelayCommand ShowAgentPhotoCommand { get; private set; }
@@ -910,7 +910,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void __UcAgentLabelVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-      
+
             switch (e.PropertyName) {
                 case "AgentLabelList":
 
@@ -2281,8 +2281,11 @@ namespace RollsMary.Agent.ViewModel {
         private string __wPokerTotalWinLoss;
         public string wPokerTotalWinLoss { get { return __wPokerTotalWinLoss; } set { Set(() => wPokerTotalWinLoss, ref __wPokerTotalWinLoss, value); } }
 
-
-
+        // 保密玩
+        private char __wIsHiddenPlay_WL = 'N';
+        public char wIsHiddenPlay_WL { get { return __wIsHiddenPlay_WL; } set { Set(() => wIsHiddenPlay_WL, ref __wIsHiddenPlay_WL, value); /*Load_CustWinLossTran();*/ _LastWinLoss_UcPagerVM.PageNum = 1; } }
+        private char __wIsHiddenPlay_Rb = 'N';
+        public char wIsHiddenPlay_Rb { get { return __wIsHiddenPlay_Rb; } set { Set(() => wIsHiddenPlay_Rb, ref __wIsHiddenPlay_Rb, value); } }
 
 
         private int __creditAmtFirstWidth = 100;
@@ -3331,7 +3334,8 @@ namespace RollsMary.Agent.ViewModel {
                     pEndDT = _endDT,
                     bSort = _LastWinLoss_UcPagerVM.SortParam,
                     bPageNum = _LastWinLoss_UcPagerVM.PageNum,
-                    bPageSize = _LastWinLoss_UcPagerVM.PageSize
+                    bPageSize = _LastWinLoss_UcPagerVM.PageSize,
+                    pWithHiddenPlay = wIsHiddenPlay_WL
                 }); ;
 
                 if (_custWinLossTranRp != null && _custWinLossTranRp.wLst != null && _custWinLossTranRp.wLst.Count() > 0) {
@@ -3521,7 +3525,8 @@ namespace RollsMary.Agent.ViewModel {
                     pYearMth = __UcDateVM.wYearMth,
                     pPlayMethod = PlayMethod,
                     pShowSubLevel = wRbStanda ? "N" : "Y",
-                    pIncludeProgramRolling = ProgramRolling
+                    pIncludeProgramRolling = ProgramRolling,
+                    pWithHiddenPlay = wIsHiddenPlay_Rb
 
                 });
 
@@ -4982,7 +4987,7 @@ namespace RollsMary.Agent.ViewModel {
                 bAgentCodeIn = AgentSummaryData.wAgentCodeIn
             }, true, ActionType.NONE, false);
         }
-        
+
 
         private void OnChipTranCurrExchangeCommand() {
             CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.ChipTranCurrExchangeView", "CHIPTRANCURREXCHANGEVIEW_RTN", new FinancialCentreModel {
@@ -5457,6 +5462,7 @@ namespace RollsMary.Agent.ViewModel {
             IsShowCreditStatusDtl = false;
             IsShowCreditControlDtl = false;
             IsShowLastestWinLossDtl = false;
+            IsShowHiddenPlay = false;//保密玩
             IsShowPokerLastestWinLossDtl = false;
             IsShowMemberCardDtl = false;
             IsShowSunPosExpDtl = false;
@@ -5697,7 +5703,9 @@ namespace RollsMary.Agent.ViewModel {
         public bool IsShowLastestWinLoss { get { return __IsShowLastestWinLoss; } set { Set(() => IsShowLastestWinLoss, ref __IsShowLastestWinLoss, value); } }
         public bool IsShowLastestWinLossDtl { get { return __IsShowLastestWinLossDtl; } set { Set(() => IsShowLastestWinLossDtl, ref __IsShowLastestWinLossDtl, value); } }
 
+        private bool __IsShowHiddenPlay = false;
 
+        public bool IsShowHiddenPlay { get { return __IsShowHiddenPlay; } set { Set(() => IsShowHiddenPlay, ref __IsShowHiddenPlay, value); } }
         private bool __IsShowPokerLastestWinLoss = false;
         private bool __IsShowPokerLastestWinLossDtl = false;
         public bool IsShowPokerLastestWinLoss { get { return __IsShowPokerLastestWinLoss; } set { Set(() => IsShowPokerLastestWinLoss, ref __IsShowPokerLastestWinLoss, value); } }

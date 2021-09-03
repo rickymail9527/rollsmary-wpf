@@ -37,5 +37,7 @@ namespace RollsMary.Data.RequestModels.Agent {
 
         [DataMember]
         public System.DateTime? pEndDT { get; set; }
+        [DataMember]
+        public char? pWithHiddenPlay { get; set; }
     }
 }

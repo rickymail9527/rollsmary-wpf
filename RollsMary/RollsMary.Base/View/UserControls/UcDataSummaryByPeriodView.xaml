@@ -125,6 +125,15 @@
                             Content="{x:Static lang:Lang.global_txtWithUnderAgent}"
                             GroupName="ShowAgentLevel"
                             IsChecked="{Binding wRbNameShow, Mode=TwoWay}" />
+                        <StackPanel Margin="0,0,0,0" DockPanel.Dock="Left" Orientation="Horizontal" Visibility="{Binding IsShowHiddenPlay, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBlock
+                                        Margin="10,0,0,0"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.wIsHiddenPlay}" />
+                            <CheckBox
+                                            Margin="5,0,0,0"
+                                            IsChecked="{Binding Path=WithHiddenPlay_Rb, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}"/>
+                        </StackPanel>
                     </StackPanel>
                 </Border>
                 <Border

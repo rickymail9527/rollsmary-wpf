@@ -3008,17 +3008,6 @@
       <Column Name="wCambodia_USD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentSummary_RollingMonthLst" Method="GetAgentSummary_RollingMonthLst">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pYear" Type="System.String" DbType="VarChar(4)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pShowSubLevel" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="GetAgentSummary_RollingMonthLstResult">
-      <Column Name="wMonth" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRollCombo" Method="GetRollCombo">
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <ElementType Name="GetRollComboResult">
@@ -4686,6 +4675,18 @@
       <Column Name="wIsCF_INACTIVE" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wIsCF_NON_STANDARD" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wIsCF_NON_STANDARD_Label" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentSummary_RollingMonthLst" Method="GetAgentSummary_RollingMonthLst">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pYear" Type="System.String" DbType="VarChar(4)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pShowSubLevel" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pWithHiddenPlay" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="GetAgentSummary_RollingMonthLstResult">
+      <Column Name="wMonth" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

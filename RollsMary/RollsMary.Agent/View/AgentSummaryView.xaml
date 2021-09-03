@@ -6036,6 +6036,7 @@
                 <AdornerDecorator Visibility="{Binding IsShowLastestWinLoss, Converter={StaticResource BoolToVisibilityConverter}}">
                     <StackPanel
                         Margin="0,0,0,10"
+                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl6}"
                         b:AdornerBehaviour.ShowAdorner="{Binding IsLastestWinLossBusy}">
                         <Border Style="{StaticResource BorderStyle_Header_Summary}">
@@ -6131,7 +6132,15 @@
                                         <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.global_txtDatePeriod}" />
                                         <uc:UcDateTimePeriodView x:Name="ucperiod" DataContext="{Binding LastWinLoss_UcDateTimePeriodVM}" />
                                     </StackPanel>
-
+                                    <StackPanel Margin="0,0,0,0" DockPanel.Dock="Left" Orientation="Horizontal" Visibility="{Binding IsShowHiddenPlay, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <TextBlock
+                                        Margin="-40,0,0,0"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.wIsHiddenPlay}" />
+                                        <CheckBox
+                                            Margin="5,0,0,0"
+                                            IsChecked="{Binding Path=wIsHiddenPlay_WL, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}"/>
+                                    </StackPanel>
 
                                 </StackPanel>
                                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -6256,6 +6265,10 @@
                                         </GridViewColumn>
 
                                         <GridViewColumn DisplayMemberBinding="{Binding wCustRemark}" Header="{x:Static lang:Lang.wCustRemark}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wIsHiddenPlay, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:YesNoOptLst.Options_AllNoEmptyList}}"  >
+                                            <GridViewColumnHeader Content="{x:Static lang:Lang.wIsHiddenPlay}" Visibility="{Binding IsShowHiddenPlay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                               />
+                                        </GridViewColumn>
 
 
                                     </GridView>
@@ -6837,6 +6850,15 @@
                                         GroupName="ShowSubAgentLevel"
                                         IsChecked="{Binding wRbNameShow, Mode=TwoWay}" />
                                 </StackPanel>
+                                <StackPanel Margin="0,0,0,0" DockPanel.Dock="Left" Orientation="Horizontal" Visibility="{Binding IsShowHiddenPlay, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <TextBlock
+                                        Margin="10,0,0,0"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.wIsHiddenPlay}" />
+                                    <CheckBox
+                                            Margin="5,0,0,0"
+                                            IsChecked="{Binding Path=wIsHiddenPlay_Rb, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}"/>
+                                </StackPanel>
                                 <Button
                                     x:Name="btnSearch"
                                     MinWidth="24"
@@ -6984,6 +7006,10 @@
                                                     <TextBlock Text="{Binding wRollingHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn DisplayMemberBinding="{Binding wIsHiddenPlay, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:YesNoOptLst.Options_AllNoEmptyList}}"  >
+                                            <GridViewColumnHeader Content="{x:Static lang:Lang.wIsHiddenPlay}" Visibility="{Binding IsShowHiddenPlay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                               />
                                         </GridViewColumn>
                                         <!--<GridViewColumn Header="{x:Static lang:Lang.wDaysPassed}" DisplayMemberBinding="{Binding wDaysPassed}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.wLastSettleDate}" DisplayMemberBinding="{Binding wLastSettleDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" />-->

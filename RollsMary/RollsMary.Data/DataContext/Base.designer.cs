@@ -33,7 +33,7 @@ namespace RollsMary.Data.DataContext.BaseContext
     #endregion
 		
 		public BaseDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString1, mappingSource)
 		{
 			OnCreated();
 		}
@@ -905,13 +905,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 			return ((ISingleResult<GetSettleTranDtlSumPointExpDtl_BaseResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentSummary_RollingMonthLst")]
-		public ISingleResult<GetAgentSummary_RollingMonthLstResult> GetAgentSummary_RollingMonthLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(4)")] string pYear, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowSubLevel)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYear, pCompNo, pCageCodeIn, pLocationGrp, pShowSubLevel);
-			return ((ISingleResult<GetAgentSummary_RollingMonthLstResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRollCombo")]
 		public ISingleResult<GetRollComboResult> GetRollCombo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo)
 		{
@@ -1304,6 +1297,13 @@ namespace RollsMary.Data.DataContext.BaseContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLineGrp, pAgentCode, pAgentCodeIn, pCompNo, pUserRid, pIncludeTerminate, pLocation);
 			return ((ISingleResult<GetAgentByAgentCode_UserControlResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentSummary_RollingMonthLst")]
+		public ISingleResult<GetAgentSummary_RollingMonthLstResult> GetAgentSummary_RollingMonthLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(4)")] string pYear, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowSubLevel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pWithHiddenPlay)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYear, pCompNo, pCageCodeIn, pLocationGrp, pShowSubLevel, pWithHiddenPlay);
+			return ((ISingleResult<GetAgentSummary_RollingMonthLstResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -39951,32 +39951,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 		}
 	}
 	
-	public partial class GetAgentSummary_RollingMonthLstResult
-	{
-		
-		private string _wMonth;
-		
-		public GetAgentSummary_RollingMonthLstResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMonth", DbType="VarChar(2)")]
-		public string wMonth
-		{
-			get
-			{
-				return this._wMonth;
-			}
-			set
-			{
-				if ((this._wMonth != value))
-				{
-					this._wMonth = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetRollComboResult
 	{
 		
@@ -62924,6 +62898,32 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wIsCF_NON_STANDARD_Label != value))
 				{
 					this._wIsCF_NON_STANDARD_Label = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentSummary_RollingMonthLstResult
+	{
+		
+		private string _wMonth;
+		
+		public GetAgentSummary_RollingMonthLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMonth", DbType="VarChar(2)")]
+		public string wMonth
+		{
+			get
+			{
+				return this._wMonth;
+			}
+			set
+			{
+				if ((this._wMonth != value))
+				{
+					this._wMonth = value;
 				}
 			}
 		}

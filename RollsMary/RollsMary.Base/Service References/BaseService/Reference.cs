@@ -11568,6 +11568,9 @@ namespace RollsMary.Base.BaseService {
         private string pShowSubLevelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> pWithHiddenPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -11641,6 +11644,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pShowSubLevelField, value) != true)) {
                     this.pShowSubLevelField = value;
                     this.RaisePropertyChanged("pShowSubLevel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> pWithHiddenPlay {
+            get {
+                return this.pWithHiddenPlayField;
+            }
+            set {
+                if ((this.pWithHiddenPlayField.Equals(value) != true)) {
+                    this.pWithHiddenPlayField = value;
+                    this.RaisePropertyChanged("pWithHiddenPlay");
                 }
             }
         }
