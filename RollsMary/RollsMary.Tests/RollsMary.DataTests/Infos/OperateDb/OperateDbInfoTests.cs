@@ -1076,7 +1076,7 @@ namespace RollsMary.Data.Infos.OperateDb.Tests {
         }
 
 
-        [Test()]
+        [Test(), Timeout(80000)]
         public void OP_GetRollTranDtlByOperateTranDtlRIDTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "OP_GetRollTranDtlByOperateTranDtlRID")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "OP_GetRollTranDtlByOperateTranDtlRID").ToList();

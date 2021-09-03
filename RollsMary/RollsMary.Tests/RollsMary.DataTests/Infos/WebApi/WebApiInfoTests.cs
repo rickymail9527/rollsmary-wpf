@@ -14649,7 +14649,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
             }
         }
 
-        [Test(), Timeout(180000)]
+        [Test(), Timeout(800000)]
         public void SUN_GetFreezePenaltySummaryTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "SUN_GetFreezePenaltySummary")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SUN_GetFreezePenaltySummary").ToList();
@@ -15208,7 +15208,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
             }
         }
 
-        [Test(), Timeout(180000)]
+        [Test(), Timeout(800000)]
         public void SUN_GetSubAgentInfoSummaryTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "SUN_GetSubAgentInfoSummary")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SUN_GetSubAgentInfoSummary").ToList();
