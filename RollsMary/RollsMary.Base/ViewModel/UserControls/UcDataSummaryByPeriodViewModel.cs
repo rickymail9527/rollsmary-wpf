@@ -33,8 +33,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
         #endregion constructor
 
         #region getter and setter
-        private bool _IsShowHiddenPlay = false;
-        public bool IsShowHiddenPlay { get { return _IsShowHiddenPlay; } set { Set(() => IsShowHiddenPlay, ref _IsShowHiddenPlay, value); } }
+        private bool _WithHiddenPlay_Rb = false;
+        public bool WithHiddenPlay_Rb { get { return _WithHiddenPlay_Rb; } set { Set(() => WithHiddenPlay_Rb, ref _WithHiddenPlay_Rb, value); } }
+        public bool IsShowHiddenPlay { get { return Check_RoleFunction("VIEW", "HIDDEN_PLAY"); } set { } }
         private Visibility _VisTotalTitle_Rolling = Visibility.Collapsed;
         public Visibility VisTotalTitle_Rolling {
             get { return _VisTotalTitle_Rolling; }
@@ -188,7 +189,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 Title = Lang.txtAgentRollingMonth;
                 NumberTitle = Lang.txtRollingMonth;
                 TotalTitle = Lang.txtTotalMonth;
-                IsShowHiddenPlay = false;//check right to check hiddenPlay
             }
             LoadData();
         }
@@ -261,7 +261,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     pCageCodeIn = __UcCompanyVM.wCageCodeIn,//wCageCodeIn, R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
                     pLocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp,//LocationGrp R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
                     pShowSubLevel = wRbNameShow ? "Y" : "N",
-                    pWithHiddenPlay = IsShowHiddenPlay ? 'Y' : 'N'//OP#44927,保密玩
+                    pWithHiddenPlay = WithHiddenPlay_Rb ? 'Y' : 'N'//OP#44927,保密玩
                 });
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {

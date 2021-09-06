@@ -2154,6 +2154,8 @@ namespace RollsMary.Rolling.ViewModel {
                         if (!string.IsNullOrEmpty(ParamIn.bAgentCodeIn)) {
                             UcAgentVM.wIsEnabled = false;
                             UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
+                            wIsHiddenPlay = 'N';//OP#44927,保密玩reset
+                            IsEnableHiddenPlay = UcAgentVM.AgentData != null ? UcAgentVM.AgentData.wIsDirectCreditAcc == 'Y' : false;//OP#44927,保密玩只限有"直接授信" LABEL戶口
                         } else {
                             UcAgentVM.wIsEnabled = true;
                         }
@@ -3312,6 +3314,8 @@ namespace RollsMary.Rolling.ViewModel {
                         ProgramCentreAgentLst = programCentreAgentLst;
                         if (ParamIn.bActionType == ActionType.INSERT && totalProgramCentres > 0) {
                             ShowDialogMessage(Lang.txtAgentHaveProgramCentreMsg, DialogType.Warning);
+                            wIsHiddenPlay = 'N';//OP#44927,保密玩reset
+                            IsEnableHiddenPlay = UcAgentVM.AgentData != null ? UcAgentVM.AgentData.wIsDirectCreditAcc == 'Y' : false;//OP#44927,保密玩只限有"直接授信" LABEL戶口
                         }
                     } else {
                         totalProgramCentres = 0;

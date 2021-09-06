@@ -3298,6 +3298,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (AgentSummaryData == null)
                     return;
 
+
                 DateTime? _startDate = DateTime.Today;
                 DateTime? _endDate = null;
                 DateTime? _startDT = null;
@@ -5462,7 +5463,6 @@ namespace RollsMary.Agent.ViewModel {
             IsShowCreditStatusDtl = false;
             IsShowCreditControlDtl = false;
             IsShowLastestWinLossDtl = false;
-            IsShowHiddenPlay = false;//保密玩
             IsShowPokerLastestWinLossDtl = false;
             IsShowMemberCardDtl = false;
             IsShowSunPosExpDtl = false;
@@ -5703,9 +5703,8 @@ namespace RollsMary.Agent.ViewModel {
         public bool IsShowLastestWinLoss { get { return __IsShowLastestWinLoss; } set { Set(() => IsShowLastestWinLoss, ref __IsShowLastestWinLoss, value); } }
         public bool IsShowLastestWinLossDtl { get { return __IsShowLastestWinLossDtl; } set { Set(() => IsShowLastestWinLossDtl, ref __IsShowLastestWinLossDtl, value); } }
 
-        private bool __IsShowHiddenPlay = false;
 
-        public bool IsShowHiddenPlay { get { return __IsShowHiddenPlay; } set { Set(() => IsShowHiddenPlay, ref __IsShowHiddenPlay, value); } }
+        public bool IsShowHiddenPlay { get { return Check_RoleFunction("VIEW", "HIDDEN_PLAY"); } set { } }
         private bool __IsShowPokerLastestWinLoss = false;
         private bool __IsShowPokerLastestWinLossDtl = false;
         public bool IsShowPokerLastestWinLoss { get { return __IsShowPokerLastestWinLoss; } set { Set(() => IsShowPokerLastestWinLoss, ref __IsShowPokerLastestWinLoss, value); } }
