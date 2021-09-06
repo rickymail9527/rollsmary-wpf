@@ -33,7 +33,7 @@ namespace RollsMary.Data.DataContext.AgentContext
     #endregion
 		
 		public AgentDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString1, mappingSource)
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
