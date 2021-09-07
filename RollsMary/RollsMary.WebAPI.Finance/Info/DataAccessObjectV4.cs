@@ -2633,13 +2633,13 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                         _FinAppsUpdateBy = _rtnList.Select(s => s.wValue).FirstOrDefault();
 
                                                         if (string.IsNullOrEmpty(_FinAppsUpdateBy)) {
-                                                            _FinAppsUpdateBy = "1000000000";
+                                                            _FinAppsUpdateBy = "100000001"; // Fix User 
                                                         }
 
                                                     } catch (Exception _ex) {
                                                         _errCode = (int)FinanceErrorCode.SystemFailed;
                                                         _errMsg = "Update User Not Found" + _ex.Message;
-                                                    } finally { _FinAppsUpdateBy = "1000000000"; }
+                                                    } finally { _FinAppsUpdateBy = "100000001"; } // Fix User 
                                                 }
 
                                                 List<SetTransferModel> _fromData = new List<SetTransferModel>();
