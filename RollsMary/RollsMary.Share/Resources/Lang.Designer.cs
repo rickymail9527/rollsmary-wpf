@@ -70694,6 +70694,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 包含保密玩.
+        /// </summary>
+        public static string txtWithHiddenPlay {
+            get {
+                return ResourceManager.GetString("txtWithHiddenPlay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 內.
         /// </summary>
         public static string txtWithin {

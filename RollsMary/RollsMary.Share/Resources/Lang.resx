@@ -35264,4 +35264,7 @@
   <data name="typeHIDDEN_PLAY_Core" xml:space="preserve">
     <value>保密玩</value>
   </data>
+  <data name="txtWithHiddenPlay" xml:space="preserve">
+    <value>包含保密玩</value>
+  </data>
 </root>
