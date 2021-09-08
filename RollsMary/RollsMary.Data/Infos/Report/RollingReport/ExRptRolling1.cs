@@ -51,6 +51,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             string pIncludeInactiveAccount = "Y";
             string pIsExcludePropsChipAcctRolling = "";
             string pIncludeProgramRolling = "N";
+            string pWithHiddenPlay = "N";//OP#44927,保密玩
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pAgentID"] is string) pAgentCode = __valCollect["pAgentID"].ToString();
@@ -94,6 +95,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             if (__valCollect["pSheetBySettleCurrency"] is string) pSheetBySettleCurrency = __valCollect["pSheetBySettleCurrency"].ToString();
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
             if (__valCollect["pIncludeProgramRolling"] is string) pIncludeProgramRolling = __valCollect["pIncludeProgramRolling"].ToString();
+            if (__valCollect["pWithHiddenPlay"] is string) pWithHiddenPlay = __valCollect["pWithHiddenPlay"].ToString();
 
             if (pLocation == null) {
                 pLocation = "";
@@ -152,6 +154,8 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             AddLangDict("txtNotAbroad", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtNotAbroad", Lang.txtNotAbroad, "rRolling1"));           //非海外團
             AddLangDict("txtAbroad", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAbroad", Lang.txtAbroad, "rRolling1"));                   //海外團
             AddLangDict("txtCompAll", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtCompAll", Lang.typeCompAll, "rRolling1"));                //集團
+            if (!string.IsNullOrEmpty(pWithHiddenPlay) && pWithHiddenPlay == "Y")
+                AddLangDict("txtWithHiddenPlay", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWithHiddenPlay", Lang.txtWithHiddenPlay, "WithHiddenPlay")); //包含保密玩
             try {
                 CellRange _cr;
                 // string[] companyList = _info.GetArrayCompanys(pLocation, String.Empty, pCompanies, StatusType.ALL, pLangCode);
@@ -198,7 +202,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                                                                        (pAmt * 10000), pIncludeOthLineGrp, pLineGrp, _groupByCardCode, _groupByMType, pShowTour, pRtnCur, pLocationGrp, pChipType,
                                                                        pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, "", pIsSpecialCashAcc, pIsSpecialMAcc, pIsSpecAppMAcc,
                                                                        pIsEasyBet, pLangCode, pIsIncludeSecLine, pIncludeInactiveAccount,
-                                                                       pIsExcludePropsChipAcctRolling, pIncludeProgramRolling).ToList();
+                                                                       pIsExcludePropsChipAcctRolling, pIncludeProgramRolling, pWithHiddenPlay).ToList();
                 Dictionary<string, List<GetRptRollingSumResult>> _dict = new Dictionary<string, List<GetRptRollingSumResult>>();
                 //Dictionary<string, List<GetRptRollingSumResult>> _dictSettle = new Dictionary<string, List<GetRptRollingSumResult>>();
                 //Sort By Company
@@ -256,7 +260,11 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 _tempWS.Cells["M4"].Value = langDict["txtLineGrp"] + ":";
                 _tempWS.Cells["M5"].Value = langDict["txtTypeGrp"] + ":";
                 _tempWS.Cells["M6"].Value = langDict["txtRollOver"] + ":";
-                _tempWS.Cells["M7"].Value = langDict["txtPrintDate"] + ":";
+                _tempWS.Cells["M2"].Value = langDict["txtPrintDate"] + ":";
+                //if (!string.IsNullOrEmpty(pWithHiddenPlay) && pWithHiddenPlay == "Y") {
+                //    _tempWS.Cells.GetSubrange("G2", "H2").Merged = true;
+                //    _tempWS.Cells["G2"].Value = langDict["txtWithHiddenPlay"] + ":";//OP#44927,保密玩
+                //}
 
 
                 switch (pAgentSubLevelCName) {
@@ -351,6 +359,8 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                         lookUplangDict["TT_COMPANY_" + __compMainNo.ToString()]
                     //(pLangCode=="en-US" ? __compMainEName: __compMainName) 
                     + ")";
+                //if (!string.IsNullOrEmpty(pWithHiddenPlay) && pWithHiddenPlay == "Y")
+                //    _tempWS.Cells["I2"].Value = pWithHiddenPlay; //OP#44927,保密玩
 
                 _tempWS.Cells["B3"].Value = string.IsNullOrEmpty(pChipCode) ? _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAll", Lang.All) : pChipCode;
                 _tempWS.Cells["F3"].Value = string.IsNullOrEmpty(pPlayType) ? _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAll", Lang.All) : pPlayType;
