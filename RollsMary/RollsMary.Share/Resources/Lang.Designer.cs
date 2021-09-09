@@ -1294,6 +1294,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 顯示保密玩.
+        /// </summary>
+        public static string action_SHOWHIDDENPLAY_type {
+            get {
+                return ResourceManager.GetString("action_SHOWHIDDENPLAY_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 顯示持卡人姓名.
         /// </summary>
         public static string action_SHOWHOLDERCNAME_type {
