@@ -1168,13 +1168,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 			return ((ISingleResult<SUNCRM_GetAgentCalendarResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentActivityList")]
-		public ISingleResult<SUNCRM_GetAgentActivityListResult> SUNCRM_GetAgentActivityList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pEndDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pActivityType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pInterval, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUserID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pEndDate, pActivityType, pInterval, pUserID);
-			return ((ISingleResult<SUNCRM_GetAgentActivityListResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUsrInfo_ByRowID")]
 		public ISingleResult<GetUsrInfo_ByRowIDResult> GetUsrInfo_ByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
 		{
@@ -1304,6 +1297,13 @@ namespace RollsMary.Data.DataContext.BaseContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYear, pCompNo, pCageCodeIn, pLocationGrp, pShowSubLevel, pWithHiddenPlay);
 			return ((ISingleResult<GetAgentSummary_RollingMonthLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentActivityList")]
+		public ISingleResult<SUNCRM_GetAgentActivityListResult> SUNCRM_GetAgentActivityList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pEndDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pActivityType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pInterval, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUserID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pEndDate, pActivityType, pInterval, pUserID);
+			return ((ISingleResult<SUNCRM_GetAgentActivityListResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -56099,230 +56099,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 		}
 	}
 	
-	public partial class SUNCRM_GetAgentActivityListResult
-	{
-		
-		private long _RowID;
-		
-		private string _ActivityType;
-		
-		private string _SubType;
-		
-		private string _RecSource;
-		
-		private string _ShowStatus;
-		
-		private System.DateTime _StartTimestamp;
-		
-		private System.Nullable<System.DateTime> _EndTimestamp;
-		
-		private string _Title;
-		
-		private string _SubTitle;
-		
-		private string _Remark;
-		
-		private int _FreeExpandFlag;
-		
-		private System.Nullable<long> _SortingNum;
-		
-		public SUNCRM_GetAgentActivityListResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ActivityType", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string ActivityType
-		{
-			get
-			{
-				return this._ActivityType;
-			}
-			set
-			{
-				if ((this._ActivityType != value))
-				{
-					this._ActivityType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SubType", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string SubType
-		{
-			get
-			{
-				return this._SubType;
-			}
-			set
-			{
-				if ((this._SubType != value))
-				{
-					this._SubType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecSource", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
-		public string RecSource
-		{
-			get
-			{
-				return this._RecSource;
-			}
-			set
-			{
-				if ((this._RecSource != value))
-				{
-					this._RecSource = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ShowStatus", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string ShowStatus
-		{
-			get
-			{
-				return this._ShowStatus;
-			}
-			set
-			{
-				if ((this._ShowStatus != value))
-				{
-					this._ShowStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StartTimestamp", DbType="DateTime2 NOT NULL")]
-		public System.DateTime StartTimestamp
-		{
-			get
-			{
-				return this._StartTimestamp;
-			}
-			set
-			{
-				if ((this._StartTimestamp != value))
-				{
-					this._StartTimestamp = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EndTimestamp", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> EndTimestamp
-		{
-			get
-			{
-				return this._EndTimestamp;
-			}
-			set
-			{
-				if ((this._EndTimestamp != value))
-				{
-					this._EndTimestamp = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
-		public string Title
-		{
-			get
-			{
-				return this._Title;
-			}
-			set
-			{
-				if ((this._Title != value))
-				{
-					this._Title = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SubTitle", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
-		public string SubTitle
-		{
-			get
-			{
-				return this._SubTitle;
-			}
-			set
-			{
-				if ((this._SubTitle != value))
-				{
-					this._SubTitle = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(4000) NOT NULL", CanBeNull=false)]
-		public string Remark
-		{
-			get
-			{
-				return this._Remark;
-			}
-			set
-			{
-				if ((this._Remark != value))
-				{
-					this._Remark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FreeExpandFlag", DbType="Int NOT NULL")]
-		public int FreeExpandFlag
-		{
-			get
-			{
-				return this._FreeExpandFlag;
-			}
-			set
-			{
-				if ((this._FreeExpandFlag != value))
-				{
-					this._FreeExpandFlag = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SortingNum", DbType="BigInt")]
-		public System.Nullable<long> SortingNum
-		{
-			get
-			{
-				return this._SortingNum;
-			}
-			set
-			{
-				if ((this._SortingNum != value))
-				{
-					this._SortingNum = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetUsrInfo_ByRowIDResult
 	{
 		
@@ -62924,6 +62700,248 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wMonth != value))
 				{
 					this._wMonth = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNCRM_GetAgentActivityListResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private string _ActivityType;
+		
+		private string _SubType;
+		
+		private string _RecSource;
+		
+		private string _ShowStatus;
+		
+		private System.DateTime _StartTimestamp;
+		
+		private System.Nullable<System.DateTime> _EndTimestamp;
+		
+		private string _Title;
+		
+		private string _SubTitle;
+		
+		private string _Remark;
+		
+		private int _FreeExpandFlag;
+		
+		private char _IsHiddenPlay;
+		
+		private long _SortingNum;
+		
+		public SUNCRM_GetAgentActivityListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ActivityType", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string ActivityType
+		{
+			get
+			{
+				return this._ActivityType;
+			}
+			set
+			{
+				if ((this._ActivityType != value))
+				{
+					this._ActivityType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SubType", DbType="VarChar(20)")]
+		public string SubType
+		{
+			get
+			{
+				return this._SubType;
+			}
+			set
+			{
+				if ((this._SubType != value))
+				{
+					this._SubType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecSource", DbType="VarChar(50)")]
+		public string RecSource
+		{
+			get
+			{
+				return this._RecSource;
+			}
+			set
+			{
+				if ((this._RecSource != value))
+				{
+					this._RecSource = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ShowStatus", DbType="VarChar(20)")]
+		public string ShowStatus
+		{
+			get
+			{
+				return this._ShowStatus;
+			}
+			set
+			{
+				if ((this._ShowStatus != value))
+				{
+					this._ShowStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StartTimestamp", DbType="DateTime2 NOT NULL")]
+		public System.DateTime StartTimestamp
+		{
+			get
+			{
+				return this._StartTimestamp;
+			}
+			set
+			{
+				if ((this._StartTimestamp != value))
+				{
+					this._StartTimestamp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EndTimestamp", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> EndTimestamp
+		{
+			get
+			{
+				return this._EndTimestamp;
+			}
+			set
+			{
+				if ((this._EndTimestamp != value))
+				{
+					this._EndTimestamp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title", DbType="NVarChar(100)")]
+		public string Title
+		{
+			get
+			{
+				return this._Title;
+			}
+			set
+			{
+				if ((this._Title != value))
+				{
+					this._Title = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SubTitle", DbType="NVarChar(200)")]
+		public string SubTitle
+		{
+			get
+			{
+				return this._SubTitle;
+			}
+			set
+			{
+				if ((this._SubTitle != value))
+				{
+					this._SubTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(4000)")]
+		public string Remark
+		{
+			get
+			{
+				return this._Remark;
+			}
+			set
+			{
+				if ((this._Remark != value))
+				{
+					this._Remark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FreeExpandFlag", DbType="Int NOT NULL")]
+		public int FreeExpandFlag
+		{
+			get
+			{
+				return this._FreeExpandFlag;
+			}
+			set
+			{
+				if ((this._FreeExpandFlag != value))
+				{
+					this._FreeExpandFlag = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsHiddenPlay", DbType="Char(1) NOT NULL")]
+		public char IsHiddenPlay
+		{
+			get
+			{
+				return this._IsHiddenPlay;
+			}
+			set
+			{
+				if ((this._IsHiddenPlay != value))
+				{
+					this._IsHiddenPlay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SortingNum", DbType="BigInt NOT NULL")]
+		public long SortingNum
+		{
+			get
+			{
+				return this._SortingNum;
+			}
+			set
+			{
+				if ((this._SortingNum != value))
+				{
+					this._SortingNum = value;
 				}
 			}
 		}

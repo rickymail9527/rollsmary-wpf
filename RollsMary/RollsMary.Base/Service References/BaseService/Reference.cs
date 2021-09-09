@@ -54924,19 +54924,22 @@ namespace RollsMary.Base.BaseService {
         private int FreeExpandFlagField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char IsHiddenPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RecSourceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long RowIDField;
+        private System.Nullable<long> RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ShowStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> SortingNumField;
+        private long SortingNumField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime StartTimestampField;
@@ -55000,6 +55003,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public char IsHiddenPlay {
+            get {
+                return this.IsHiddenPlayField;
+            }
+            set {
+                if ((this.IsHiddenPlayField.Equals(value) != true)) {
+                    this.IsHiddenPlayField = value;
+                    this.RaisePropertyChanged("IsHiddenPlay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string RecSource {
             get {
                 return this.RecSourceField;
@@ -55026,7 +55042,7 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long RowID {
+        public System.Nullable<long> RowID {
             get {
                 return this.RowIDField;
             }
@@ -55052,7 +55068,7 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> SortingNum {
+        public long SortingNum {
             get {
                 return this.SortingNumField;
             }

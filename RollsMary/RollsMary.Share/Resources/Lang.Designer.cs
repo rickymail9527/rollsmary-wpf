@@ -40677,6 +40677,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 密.
+        /// </summary>
+        public static string txtIsHiddenPlay {
+            get {
+                return ResourceManager.GetString("txtIsHiddenPlay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 大額批額 - 是/否 : .
         /// </summary>
         public static string txtIsHighDepositCredit {

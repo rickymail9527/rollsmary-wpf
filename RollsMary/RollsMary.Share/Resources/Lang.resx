@@ -35270,4 +35270,8 @@
   <data name="action_SHOWHIDDENPLAY_type" xml:space="preserve">
     <value>顯示保密玩</value>
   </data>
+  <data name="txtIsHiddenPlay" xml:space="preserve">
+    <value>密</value>
+  </data>
+  
 </root>
