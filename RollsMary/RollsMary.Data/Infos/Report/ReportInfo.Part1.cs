@@ -1454,11 +1454,11 @@ namespace RollsMary.Data.Infos {
             }
         }
         //GetRptCusWinLossResult
-        public List<DataContext.SUNERP.ReportContext.GetRptCustWinLossResult> GetWinLoss(string pLocation, string pLocationGrp, int pCompNo, string pCageCodeIn, string pAgentCode, DateTime? pFDate, DateTime? pTDate, decimal? pAmt, string pLineGrp, string pIncludeOthLineGrp, string pIncludeInactiveAccount = "Y") {
+        public List<DataContext.SUNERP.ReportContext.GetRptCustWinLossResult> GetWinLoss(string pLocation, string pLocationGrp, int pCompNo, string pCageCodeIn, string pAgentCode, DateTime? pFDate, DateTime? pTDate, decimal? pAmt, string pLineGrp, string pIncludeOthLineGrp, string pIncludeInactiveAccount = "Y", string pWithHiddenPlay = "N") {
             try {
                 List<DataContext.SUNERP.ReportContext.GetRptCustWinLossResult> _return = null;
                 using (DataContext.SUNERP.ReportContext.ReportDataContext _spDbSUNERPCtx = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
-                    _return = _spDbSUNERPCtx.GetRptCustWinLoss(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentCode, pFDate, pTDate, pAmt, pLineGrp, pIncludeOthLineGrp, pIncludeInactiveAccount).ToList();
+                    _return = _spDbSUNERPCtx.GetRptCustWinLoss(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentCode, pFDate, pTDate, pAmt, pLineGrp, pIncludeOthLineGrp, pIncludeInactiveAccount, pWithHiddenPlay).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
