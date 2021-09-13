@@ -28,6 +28,7 @@ namespace RollsMary.Data.Infos.Report {
             int pVIP = 0;
             int pGolden = 0;
             int pNormal = 0;
+            string pWithHiddenPlay = "N";//OP#44929,保密玩
 
             if (__valCollect["pCompNo"] is string) if (!Int32.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo)) pCompNo = -1;
             if (__valCollect["pCageCodeIn"] is string) pCageCodeIn = __valCollect["pCageCodeIn"].ToString();
@@ -39,10 +40,11 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pVVIP"] is string) if (__valCollect["pVVIP"].ToString().Equals(ConstantString.CHECKBOXVALUE_Y)) pVVIP = 1;
             if (__valCollect["pGolden"] is string) if (__valCollect["pGolden"].ToString().Equals(ConstantString.CHECKBOXVALUE_Y)) pGolden = 1;
             if (__valCollect["pNormal"] is string) if (__valCollect["pNormal"].ToString().Equals(ConstantString.CHECKBOXVALUE_Y)) pNormal = 1;
+            if (__valCollect["pWithHiddenPlay"] is string) pWithHiddenPlay = __valCollect["pWithHiddenPlay"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptTopVIPRollTree.xlsx"; // Server.MapPath("~/ExcelTemplate/RptTopVIPRollTree.xlsx");
             ReportInfo _info = new ReportInfo();
-            List<GetRptTopVIPRollTreeResult> _allLst = _info.GetTopVIPRollTree(pCompNo, pCageCodeIn, pLineGrp, pAgentCodeIn, pVIP, pVVIP, pHolder, pGolden, pNormal);
+            List<GetRptTopVIPRollTreeResult> _allLst = _info.GetTopVIPRollTree(pCompNo, pCageCodeIn, pLineGrp, pAgentCodeIn, pVIP, pVVIP, pHolder, pGolden, pNormal, pWithHiddenPlay);
             Dictionary<string, List<GetRptTopVIPRollTreeResult>> _dict = new Dictionary<string, List<GetRptTopVIPRollTreeResult>>();
             if (_allLst.Count() > 0) {
                 string _curCode = "";

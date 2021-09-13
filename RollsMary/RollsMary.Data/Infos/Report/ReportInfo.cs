@@ -944,11 +944,11 @@ namespace RollsMary.Data.Infos {
         }
 
         //GetRptTopVIPRollTree
-        public List<GetRptTopVIPRollTreeResult> GetTopVIPRollTree(int pCompNo, string pCageCodeIn, string pLineGrp, string pAgentCode, int pVIP, int pVVIP, int pHolder, int pGolden, int pNormal) {
+        public List<GetRptTopVIPRollTreeResult> GetTopVIPRollTree(int pCompNo, string pCageCodeIn, string pLineGrp, string pAgentCode, int pVIP, int pVVIP, int pHolder, int pGolden, int pNormal, string pWithHiddenPlay = "N") {
             try {
                 List<GetRptTopVIPRollTreeResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptTopVIPRollTree(pCompNo, pCageCodeIn, pLineGrp, pAgentCode, pVIP, pVVIP, pHolder, pGolden, pNormal).ToList();
+                    _return = _db.GetRptTopVIPRollTree(pCompNo, pCageCodeIn, pLineGrp, pAgentCode, pVIP, pVVIP, pHolder, pGolden, pNormal, pWithHiddenPlay).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

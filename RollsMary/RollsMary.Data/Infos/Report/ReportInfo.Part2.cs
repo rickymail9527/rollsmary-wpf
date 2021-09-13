@@ -192,11 +192,11 @@ namespace RollsMary.Data.Infos {
         }
 
         //GetRptAgWLYearMthResult
-        public List<GetRptAgWLYearMthResult> GetAgWLYearMth(string pLocation, string pLocationGrp, int pCompNo, string pCageCodeIn, string pAgentCodeIn, string pYearMth, string pLineGrp, string pIncludeInactiveAccount = "Y") {
+        public List<GetRptAgWLYearMthResult> GetAgWLYearMth(string pLocation, string pLocationGrp, int pCompNo, string pCageCodeIn, string pAgentCodeIn, string pYearMth, string pLineGrp, string pIncludeInactiveAccount = "Y", string pWithHiddenPlay = "N") {
             try {
                 List<GetRptAgWLYearMthResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptAgWLYearMth(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentCodeIn, pYearMth, pLineGrp, pIncludeInactiveAccount).ToList();
+                    _return = _db.GetRptAgWLYearMth(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentCodeIn, pYearMth, pLineGrp, pIncludeInactiveAccount, pWithHiddenPlay).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
