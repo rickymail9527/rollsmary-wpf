@@ -22,6 +22,8 @@ namespace RollsMary.Data.RequestModels.Master {
 
         [DataMember]
         public string wDept { get; set; }
+        [DataMember]
+        public string wStatus { get; set; }
 
         [DataMember]
         public long RowID { get; set; }

@@ -97,11 +97,28 @@
                                                 <TextBlock Width="260" TextAlignment="Center" VerticalAlignment="Center" Text="{x:Static lang:Lang.wRoleCd}" Foreground="{StaticResource Brush_Foreground_ListView}" />
                                             </Border>
                                             <Thumb  HorizontalAlignment="Right" Margin="0,0,-5,0" Style="{StaticResource GridViewColumnHeaderGripper}"/>
+                                            <!--  權限號碼 title  -->
+
+                                            <Border BorderThickness="0">
+                                                <TextBlock
+                                                    Width="260"
+                                                    VerticalAlignment="Center"
+                                                    Foreground="{StaticResource Brush_Foreground_ListView}"
+                                                    Text="{x:Static lang:Lang.wFunctionCd}"
+                                                    TextAlignment="Center" />
+                                            </Border>
+
+
                                             <!--複製 title-->
+
                                             <Border  BorderThickness="0">
-                                                <TextBlock Width="50" TextAlignment="Center" Text="   "  VerticalAlignment="Center"  Foreground="White" />
+                                                <TextBlock Width="55" TextAlignment="Center" Text="   "  VerticalAlignment="Center"  Foreground="White" />
                                             </Border>
                                             <Thumb  HorizontalAlignment="Right" Style="{StaticResource GridViewColumnHeaderGripper}"/>
+
+                                            
+                                            
+                                            
                                             <!--全選 title-->
                                             <Border  BorderThickness="0">
                                                 <StackPanel Width="50"  VerticalAlignment="Center">
@@ -181,8 +198,39 @@
                                                     </Button>
                                                 </StackPanel>
                                             </Border>
+                                            <!--  權限號碼  -->
+                                            <Border
+                                                x:Name="itemSubBorder2"
+                                                Width="270"
+                                                BorderBrush="{StaticResource Brush_GripperBorder_ListView}"
+                                                BorderThickness="0,0,0,1">
+                                                <StackPanel
+                                                    Width="270"
+                                                    VerticalAlignment="Center"
+                                                    Orientation="Horizontal">
+                                                    <Button
+                                                        Margin="2,0,0,0"
+                                                        HorizontalContentAlignment="Left"
+                                                        Background="Transparent"
+                                                        BorderThickness="0"
+                                                        Command="{Binding Path=DataContext.OpenCloseCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
+                                                        CommandParameter="{Binding}">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock
+                                                                MinWidth="20"
+                                                                MaxWidth="240"
+                                                                Margin="2,2,0,0"
+                                                                VerticalAlignment="Center"
+                                                                Foreground="{StaticResource Brush_Data_Text}"
+                                                                Text="{Binding wFunctionCd}"
+                                                                TextWrapping="Wrap" />
+                                                        </StackPanel>
+                                                    </Button>
+                                                </StackPanel>
+                                            </Border>
+
                                             <!--複製 -->
-                                            <Border x:Name="itemSubBorder2"  BorderBrush="{StaticResource Brush_GripperBorder_ListView}" BorderThickness="0,0,0,1">
+                                            <Border x:Name="itemSubBorder3"  BorderBrush="{StaticResource Brush_GripperBorder_ListView}" BorderThickness="0,0,0,1">
                                                 <StackPanel Width="70"  Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
                                                     <i:Interaction.Triggers>
                                                         <i:EventTrigger EventName="MouseLeftButtonUp">
@@ -201,13 +249,13 @@
                                                 </StackPanel>
                                             </Border>
                                             <!--全選 -->
-                                            <Border x:Name="itemSubBorder3" BorderBrush="{StaticResource Brush_GripperBorder_ListView}" BorderThickness="0,0,0,1">
+                                            <Border x:Name="itemSubBorder4" BorderBrush="{StaticResource Brush_GripperBorder_ListView}" BorderThickness="0,0,0,1">
                                                 <StackPanel Width="70"  Orientation="Horizontal"  VerticalAlignment="Center">
                                                     <CheckBox IsChecked="{Binding wIsSelectRowAll}" VerticalAlignment="Center"  VerticalContentAlignment="Center" Foreground="{StaticResource Brush_Data_Text}" Content="{x:Static lang:Lang.global_txtSelectAll}"/>
                                                 </StackPanel>
                                             </Border>
                                             <!--Actions -->
-                                            <Border x:Name="itemSubBorder4" BorderBrush="{StaticResource Brush_GripperBorder_ListView}" BorderThickness="0,0,0,1">
+                                            <Border x:Name="itemSubBorder5" BorderBrush="{StaticResource Brush_GripperBorder_ListView}" BorderThickness="0,0,0,1">
                                                 <ItemsControl x:Name="itemAction" ItemsSource="{Binding ActionTypeList}"  >
                                                     <ItemsControl.ItemsPanel>
                                                         <ItemsPanelTemplate>
@@ -230,7 +278,7 @@
                                             </Border>
                                             <!--Other actions -->
                                             <StackPanel MinWidth="390"  Orientation="Horizontal">
-                                                <Border x:Name="itemSubBorder5" MinWidth="390"  BorderBrush="{StaticResource Brush_GripperBorder_ListView}" BorderThickness="0,0,0,1">
+                                                <Border x:Name="itemSubBorder6" MinWidth="390"  BorderBrush="{StaticResource Brush_GripperBorder_ListView}" BorderThickness="0,0,0,1">
                                                     <ItemsControl  x:Name="itemOtherAction" ItemsSource="{Binding OtherActionTypeList}"  >
                                                         <ItemsControl.ItemsPanel>
                                                             <ItemsPanelTemplate>
@@ -300,6 +348,8 @@
                                                 <Setter Property="BorderBrush" Value="{StaticResource Brush_Border_ListViewItemOver}" TargetName="itemSubBorder3"/>
                                                 <Setter Property="BorderBrush" Value="{StaticResource Brush_Border_ListViewItemOver}" TargetName="itemSubBorder4"/>
                                                 <Setter Property="BorderBrush" Value="{StaticResource Brush_Border_ListViewItemOver}" TargetName="itemSubBorder5"/>
+                                                <Setter Property="BorderBrush" Value="{StaticResource Brush_Border_ListViewItemOver}" TargetName="itemSubBorder6"/>
+
                                             </Trigger>
                                             <Trigger Property="ItemsControl.AlternationIndex" Value="0">
                                                 <Setter Property="Background" Value="{StaticResource Brush_Background_ListViewItem}"  TargetName="itemBorder" />
