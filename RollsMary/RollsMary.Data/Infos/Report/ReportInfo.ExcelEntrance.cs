@@ -1,4 +1,6 @@
-﻿using GemBox.Spreadsheet;
+﻿using System;
+using System.Web;
+using GemBox.Spreadsheet;
 using RollsMary.Data.Infos.Report;
 using RollsMary.Data.Infos.Report.CounterReport;
 using RollsMary.Data.Infos.Report.MarketingReport;
@@ -7,8 +9,6 @@ using RollsMary.Data.Infos.Report.Rolling;
 using RollsMary.Data.Infos.Report.Store;
 using RollsMary.Data.Infos.Report.VIPReport;
 using RollsMary.Share.Global.Constants;
-using System;
-using System.Web;
 
 namespace RollsMary.Data.Infos {
 
@@ -276,7 +276,7 @@ namespace RollsMary.Data.Infos {
                     break;
 
                 // 轉碼細數表  (rpt link)        --ok
-                case "ROLLING2RPT":               
+                case "ROLLING2RPT":
                     _rpt = new ExRptRolling2(__valCollect);
                     //  _rtnArr = ExportAtRptRolling2(pIsReturnStream);
                     break;
@@ -654,6 +654,12 @@ namespace RollsMary.Data.Infos {
                 case "RSETTTRANINSLSTRPT":
                     _rpt = new ExRptSettleTranInstantLst(__valCollect);
                     // _rtnArr = ExportRptSettleTranInstantLst(pIsReturnStream);
+                    break;
+
+                // 實時回贈即出佣金報表                        
+                case "RCHECKOUTSETTLEINSTANTRPT":
+                    _rpt = new ExRptCheckOutSettleInstant(__valCollect);
+                    // _rtnArr = ExRptCheckOutSettleInstant(pIsReturnStream);
                     break;
 
                 #endregion GrpReport_SettleTranInstant

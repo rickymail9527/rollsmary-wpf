@@ -26,6 +26,9 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
 
         [JsonProperty(PropertyName = "serectStr")]
         public string pSerectStr { get; set; }
+
+        [JsonProperty(PropertyName = "appType")]
+        public string pAppType { get; set; }
     }
     public class FinAppSetAgentLoginPasswordRp {
         private List<FinAppTelLoginModel> _Lst = new List<FinAppTelLoginModel>();

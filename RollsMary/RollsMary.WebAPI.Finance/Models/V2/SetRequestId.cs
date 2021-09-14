@@ -37,6 +37,10 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "passwordType")]
         public string pPasswordType { get; set; }
 
+        [JsonProperty(PropertyName = "appType")]
+        public string pAppType { get; set; }
+
+
         //[JsonProperty(PropertyName = "ueAppsSetTelebetTranFundConfirmData")]
         //public List<UEAppsSetTelebetTranFundConfirmData> pUEAppsSetTelebetTranFundConfirmData { get; set; }
 

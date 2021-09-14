@@ -211,8 +211,8 @@ namespace RollsMary.Data.FlowTests {
         }
 
         //  [Test()]
-        public void TestSetTestFlowTranDel() {
-            runSetTestFlowTranDel("SetSmsIOUTran", "6cdcb808-905f-47c6-804f-bb09a3f0a32d");
+        public void TestSetFlowTestTranDel() {
+            runSetFlowTestTranDel("SetSmsIOUTran", "6cdcb808-905f-47c6-804f-bb09a3f0a32d");
         }
 
         //  [Test()]

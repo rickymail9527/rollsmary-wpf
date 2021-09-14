@@ -227,6 +227,14 @@ namespace RollsMary.Enquiry.ViewModel {
                         pUcList_ItemList = Share.Global.OptionLst.RollingIncludeProgramOptLst.Options,
                         pUcList_ItemListName = Lang.txtProgramRolling
                     });
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.UcList5,
+                        pSeq = 14,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ItemList = Share.Global.OptionLst.RollingIncludeCheckoutSettleOptLst.Options,
+                        pUcList_ItemListName = Lang.txtSettleTranInstant
+                    });
                     __spvm.UcAgentCodeVM.IsShowAgentRemark = false;
                     __spvm.UcAgentCodeVM.VisCompRelate = Visibility.Visible;
                     SetInitSearchPanel();
@@ -379,7 +387,8 @@ namespace RollsMary.Enquiry.ViewModel {
                 pIncludeLineGrpType = __spvm.wCheckBox6,
                 pExcludePropsChipAcct = __spvm.wCheckBox11,
                 pIncludeDownAgent = __spvm.wCheckBox16,
-                pIncludeProgramRolling = __spvm.UcList4VM.SelectedItem.Key
+                pIncludeProgramRolling = __spvm.UcList4VM.SelectedItem.Key,
+                pIncludeIsCheckOutSettle = __spvm.UcList5VM.SelectedItem.Key,
             };
             TotRollingTxt = Lang.global_txtTotalAmount + " : " + Lang.wRolling_10K;
             TotRollingSettleTxt = Lang.txtSettleCurrCode + " : ";

@@ -13,6 +13,9 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
         [JsonProperty(PropertyName = "actionCd")]
         public string pActionCode { get; set; }
+
+        [JsonProperty(PropertyName = "appType")]
+        public string pAppType { get; set; }
     }
 
     public class TempOneTimePasswordRp {

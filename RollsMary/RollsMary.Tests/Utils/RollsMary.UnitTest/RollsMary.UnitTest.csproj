@@ -71,7 +71,7 @@
     <Compile Include="Models\TestCaseModel.cs" />
     <Compile Include="Models\TestInfoDtlModel.cs" />
     <Compile Include="Models\TestInfoModel.cs" />
-    <Compile Include="Models\TestFlowResultModel.cs">
+    <Compile Include="Models\TestFlowResultDtlModel.cs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
     <Compile Include="Models\TestReturnDtlModel.cs" />

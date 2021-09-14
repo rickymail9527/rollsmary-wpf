@@ -120,6 +120,9 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "appsId")]
         public string appsId { get; set; }
 
+        [JsonProperty(PropertyName = "globalAppsId")]
+        public string globalAppsId { get; set; }
+
         [JsonProperty(PropertyName = "languageCd")]
         public string languageCd { get; set; }
 
@@ -236,6 +239,9 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
 
         [JsonProperty(PropertyName = "phoneNo")]
         public string PhoneNo { get; set; }
+
+        [JsonProperty(PropertyName = "appType")]
+        public string AppType { get; set; }
     }
 
     public class AgentLogoutChatRp : BaseReponseModel {

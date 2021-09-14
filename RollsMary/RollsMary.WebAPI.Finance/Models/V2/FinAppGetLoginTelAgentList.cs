@@ -68,6 +68,9 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "authIdentity")]
         public string AuthIdentity { get; set; }
 
+        [JsonProperty(PropertyName = "isForSwitchAcct")]
+        public bool IsForSwitchAcct { get; set; }
+
         [JsonProperty(PropertyName = "permissions")]
         public List<string> Permissions { get { return _permissions; } set { _permissions = value; } }
     }

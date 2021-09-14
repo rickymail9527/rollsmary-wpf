@@ -248,6 +248,7 @@
     <Compile Include="Model\OpsCurrencyPeriodParamModel.cs" />
     <Compile Include="Model\OpsTotalWinLossRollingDateParamModel.cs" />
     <Compile Include="Model\MDAgentFollowUpdModel.cs" />
+    <Compile Include="Process\API_SFLogout.cs" />
     <Compile Include="Process\API_LDAP_AD_Check.cs" />
     <Compile Include="Process\API_CFAgentChipIntProcess.cs" />
     <Compile Include="Process\API_CFAgentProcess.cs" />

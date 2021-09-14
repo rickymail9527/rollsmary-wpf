@@ -11,6 +11,9 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "requestId")]
         public long pRequestId { get; set; }
 
+        [JsonProperty(PropertyName = "appType")]
+        public string pAppType { get; set; }
+
     }
 
     public class ResetOneTimePasswordRp {

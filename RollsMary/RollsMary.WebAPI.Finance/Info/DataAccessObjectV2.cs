@@ -158,7 +158,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
                     _pJson = JsonConvert.SerializeObject(_FinanceAppsToken);
 
-                    _dc.FinApp_SetProccesRefreshToken(_pBaseJson, _pJson, ref pErrCode, ref pErrMsg);
+                    _dc.FinApp_SetProccesRefreshToken(_pBaseJson, _pJson, "MACAU", ref pErrCode, ref pErrMsg);
                     if (pErrCode != 0) {
                         _token = "";
                     }
@@ -795,7 +795,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                                 AgentLogoutChatRt _rt = new AgentLogoutChatRt() {
                                     CountryDialingCd = pDialCode,
-                                    PhoneNo = pTel
+                                    PhoneNo = pTel,
+                                    AppType = "MACAU",
                                 };
                                 AgentLogoutChatRp _chatRp = RollsMary.Share.Utils.CallApi<AgentLogoutChatRp>(_SFBOEndPoint, "/api/mary/agent/chat/logout", _rt, 5000, Share.Utils.CallApiMethod.POST);
                                 Logging("FinanceAppsValidateJWTToken (AgentLogoutChat)", DateTime.UtcNow, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_chatRp), _chatRp.code == 0 ? 200 : 400, 0, "", _chatRp.code, _chatRp.message);
@@ -876,7 +877,7 @@ namespace RollsMary.WebAPI.Finance.Info {
         private void SetApiAuthDone(long pRequestID, string pUUID, char pIsSuccess, string pQueryStr, ref int? pErrCode, ref string pErrMsg) {
             try {
                 using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
-                    _dc.SetFinanceAppsApiAuthDone(pRequestID, pUUID, pIsSuccess, pQueryStr, ref pErrCode, ref pErrMsg);
+                    _dc.SetFinanceAppsApiAuthDone(pRequestID, pUUID, pIsSuccess, pQueryStr, "MACAU", ref pErrCode, ref pErrMsg);
                 }
             } catch (Exception _ex) {
                 pErrCode = (int)FinanceErrorCode.SystemFailed;
@@ -912,7 +913,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                         using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                             _dc.CommandTimeout = 45;
-                            FinApp_GetLoginTelStatusResult _result = _dc.FinApp_GetLoginTelStatus(pRt.pAppsId, pRt.pDialCode, pRt.pTel).ToList().FirstOrDefault();
+                            FinApp_GetLoginTelStatusResult _result = _dc.FinApp_GetLoginTelStatus(pRt.pAppsId, pRt.pDialCode, pRt.pTel, "MACAU").ToList().FirstOrDefault();
 
                             if (_result != null) {
                                 if (_result.AppsStatus == "T" && _result.SysStatus == "T") {
@@ -981,7 +982,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                         //string _appsPassword = API_Cryptography.Decrypt(__privatekey_FinanceApps, pRt.pAppsPassword);
                         string _appsPassword = pRt.pAppsPassword;
-                        FinApp_GetLoginTelUserResult _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId).ToList().FirstOrDefault();
+                        FinApp_GetLoginTelUserResult _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").ToList().FirstOrDefault();
                         bool _checkPassword = false;
                         bool _checkPrivatePassword = false;
                         List<FinAppTelLoginModel> _rtnLst = new List<FinAppTelLoginModel>();
@@ -1048,7 +1049,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 };
 
                                 //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                                _dc.FinApp_SetProcessAppsLoginInfoDtl(JsonConvert.SerializeObject(_baseJsonModel), JsonConvert.SerializeObject(_setRequestIdModel), 0, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                                _dc.FinApp_SetProcessAppsLoginInfoDtl(JsonConvert.SerializeObject(_baseJsonModel), JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                                 if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                     _errCode = _appsLoginInfoDtl_ErrCode;
@@ -1118,7 +1119,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             _isQrCode = true;
                         }
 
-                        Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId).FirstOrDefault();
+                        Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId, "MACAU").FirstOrDefault();
                         if (_request != null) {
                             if (_request.ProcessType != null && (new string[] { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "APPS_FORGOT_PASSWORD", "FIRST_LOGIN_RESET_PW" }.Contains(_request.ProcessType))) {
                                 _isRequestId = true;
@@ -1131,7 +1132,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             string _newAppsPassword = pRt.pNewAppsPassword;
                             string _dbAppsPassword = FinanceAppsLoginPasswordHash(_newAppsPassword);
 
-                            FinApp_GetLoginTelUserResult _checkAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId).FirstOrDefault();
+                            FinApp_GetLoginTelUserResult _checkAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").FirstOrDefault();
                             if (_checkAgent != null) {
                                 if (_checkAgent.AppsStatus == "A" || _checkAgent.AppsStatus == "I") {
                                     if (pRt.pActionType == "RESET") {
@@ -1147,10 +1148,10 @@ namespace RollsMary.WebAPI.Finance.Info {
                                         _errCode = (int)FinanceErrorCode.ERR_SAME_AS_APPS_PRIVATE_PWD;
                                         _errMsg = FinanceErrorCode.ERR_SAME_AS_APPS_PRIVATE_PWD.ToString();
                                     } else if (_isSamePassword && _errCode == (int)FinanceErrorCode.NoError) {
-                                        _dc.FinApp_SetUserLoginPassword(pRt.pDialCode, pRt.pTel, _dbAppsPassword, ref _errCode, ref _errMsg);
+                                        _dc.FinApp_SetUserLoginPassword(pRt.pDialCode, pRt.pTel, _dbAppsPassword, "MACAU", ref _errCode, ref _errMsg);
 
                                         if (_errCode == (int)FinanceErrorCode.NoError) {
-                                            FinApp_GetLoginTelUserResult _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId).ToList().FirstOrDefault();
+                                            FinApp_GetLoginTelUserResult _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").ToList().FirstOrDefault();
                                             List<FinAppTelLoginModel> _rtnLst = new List<FinAppTelLoginModel>();
 
                                             _rtnLst.Add(new FinAppTelLoginModel() {
@@ -1551,7 +1552,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                     _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
                                                 }
 
-                                                List<FinApp_GetAgentStoreCashChipByLocationResult> _balSubLst = _dc.FinApp_GetAgentStoreCashChipByLocation(pRt.pAgentCodeIn, subItem.wLocation, subItem.wCurrCode).ToList();
+                                                List<FinApp_GetAgentStoreCashChipByLocationResult> _balSubLst = _dc.FinApp_GetAgentStoreCashChipByLocation(pRt.pAgentCodeIn, subItem.wLocation, subItem.wCurrCode, "").ToList();
                                                 if (_balSubLst == null || _balSubLst.FirstOrDefault() == null || _balSubLst.FirstOrDefault().wAmount == null || _balSubLst.FirstOrDefault().wAmount < subItem.wAmount) {
                                                     _errCode = 9017;
                                                     _errMsg = subItem.wLocation + "地區" + item.wCurrCode + "結存不足 (金額:" + subItem.wAmount + "結存:" + _balSubLst.FirstOrDefault().wAmount + ")";
@@ -1634,7 +1635,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     _pXML_to = XElement.Parse(_XMLStr_to);
 
 
-                                    _dc.Finance_GetTransferPreview(pRt.pLicenseKey, _pXML_fm, _pXML_to, ref _errCode, ref _errMsg).ToList();
+                                    _dc.Finance_GetTransferPreview(pRt.pLicenseKey, _pXML_fm, _pXML_to, "", ref _errCode, ref _errMsg).ToList();
 
                                 }
 
@@ -1820,7 +1821,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 QueryStr = JsonConvert.SerializeObject(pRt),
                             };
 
-                            List<FinApp_SetRequestIdResult> _lst = _dc.FinApp_SetRequestId(JsonConvert.SerializeObject(_baseJsonModel), JsonConvert.SerializeObject(_setRequestIdModel), 0, 'Y', ref _errCode, ref _errMsg).ToList();
+                            List<FinApp_SetRequestIdResult> _lst = _dc.FinApp_SetRequestId(JsonConvert.SerializeObject(_baseJsonModel), JsonConvert.SerializeObject(_setRequestIdModel), 0, 'Y', "MACAU", ref _errCode, ref _errMsg).ToList();
 
                             if (_lst != null && _lst.Any() && _errCode == (int)FinanceErrorCode.NoError) {
                                 _rp.RequestId = _lst.Select(s => s.RequestId ?? 0).FirstOrDefault();
@@ -1885,7 +1886,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                     _dc.CommandTimeout = 10;
 
-                    Finance_GetRequestIDResult _requestID = _dc.Finance_GetRequestID(pRt.pTel, pRt.pDialCode, pRt.pSysSource, pRt.pSysFunction).First();
+                    Finance_GetRequestIDResult _requestID = _dc.Finance_GetRequestID(pRt.pTel, pRt.pDialCode, pRt.pSysSource, pRt.pSysFunction, "MACAU").First();
                     pRt.pRequestId = _requestID?.RequestId ?? 0;
                 }
             }
@@ -1935,7 +1936,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId).FirstOrDefault();
+                        Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId, "MACAU").FirstOrDefault();
                         SetRequestIdRt _requestQueryData = null;
                         Data.RequestModels.IVR.SetAPIPinVerifyRt _requestData = null;
 
@@ -2057,7 +2058,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                 _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
                                 _pJson = JsonConvert.SerializeObject(_setVerifyAllPassJsonModel);
-                                _dc.Finance_SetVerifyAllPass(_pBaseJson, _pJson, 99, ref _errCode, ref _errMsg);
+                                _dc.Finance_SetVerifyAllPass(_pBaseJson, _pJson, 99, "MACAU", ref _errCode, ref _errMsg);
                             }
 
                             if (_errCode == (int)FinanceErrorCode.NoError) {
@@ -2074,7 +2075,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                         switch (pRt.pSysFunction) {
                                             case "TEL_ONETIME_LOGIN":
                                                 #region TEL_ONETIME_LOGIN
-                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId).ToList().FirstOrDefault();
+                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").ToList().FirstOrDefault();
 
                                                 if (_getTelAgent != null) {
                                                     if (_getTelAgent.AppsStatus != "A") {
@@ -2111,7 +2112,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
 
                                                 //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                                                _dc.FinApp_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                                                _dc.FinApp_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                                                 if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                                     _errCode = _appsLoginInfoDtl_ErrCode;
@@ -2126,7 +2127,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 #region APPS_TEL_FIRST_LOGIN
                                                 //_appsPassword = API_Cryptography.Decrypt(__privatekey_FinanceApps, pRt.pAppsPassword);
                                                 _appsPassword = pRt.pAppsPassword;
-                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId).ToList().FirstOrDefault();
+                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").ToList().FirstOrDefault();
 
                                                 if (_getTelAgent != null) {
                                                     bool _isCorrectPassword = false;//判斷密碼是否正確，條件是密碼一樣，並且AppsStatus="A"
@@ -2171,7 +2172,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 };
 
                                                 //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                                                _dc.FinApp_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                                                _dc.FinApp_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                                                 if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                                     _errCode = _appsLoginInfoDtl_ErrCode;
@@ -2189,7 +2190,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                                 //_appsPassword = API_Cryptography.Decrypt(__privatekey_FinanceApps, pRt.pAppsPassword);
                                                 _appsPassword = pRt.pAppsPassword;
-                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId).ToList().FirstOrDefault();
+                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").ToList().FirstOrDefault();
 
                                                 if (_getTelAgent != null) {
                                                     bool _isCorrectPassword = false;//判斷密碼是否正確，條件是密碼一樣，並且AppsStatus="A"
@@ -2250,7 +2251,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 };
 
                                                 //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                                                _dc.Finance_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                                                _dc.FinApp_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                                                 if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                                     _errCode = _appsLoginInfoDtl_ErrCode;
@@ -2770,7 +2771,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                                     if (_errCode == (int)FinanceErrorCode.NoError) {
                                                         long? _historyID = 0;
-                                                        _transferCentreResultLst = _dc.FinApp_SetTransferCentre(pRt.pLicenseKey, _pJSON_fm, _pJSON_to, _pJSON_preview, pRt.pRequestId, _dialCode, _tel, ref _historyID, ref _errCode, ref _errMsg).ToList();
+                                                        _transferCentreResultLst = _dc.FinApp_SetTransferCentre(pRt.pLicenseKey, _pJSON_fm, _pJSON_to, _pJSON_preview, pRt.pRequestId, _dialCode, _tel, "MACAU", ref _historyID, ref _errCode, ref _errMsg).ToList();
 
                                                         var _requestItem = _requestQueryData?.pSFAppsSetTransferCentreData?.FirstOrDefault();
 
@@ -2948,7 +2949,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 #region SET_PRIVATE_PASSWORD
 
                                                 string _appsPrivatePwd = pRt.pNewAppsPrivatePassword;
-                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId).FirstOrDefault();
+                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").FirstOrDefault();
                                                 if (_getTelAgent != null) {
                                                     if (_getTelAgent.AppsStatus == "A") {
 
@@ -3009,7 +3010,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                             case "RESET_PRIVATE_PASSWORD":
                                                 #region RESET_PRIVATE_PASSWORD
                                                 string _newAppsPrivatePassword = pRt.pNewAppsPrivatePassword;
-                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId).FirstOrDefault();
+                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").FirstOrDefault();
                                                 if (_getTelAgent != null) {
                                                     if (_getTelAgent.AppsStatus == "A") {
                                                         _isSameAppsPassword = FinanceAppsLoginPasswordVerify(_newAppsPrivatePassword, _getTelAgent.AppsPassword);
@@ -3053,7 +3054,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                     string _newAppsPassword = pRt.pNewAppsPassword;
                                                     string _dbOrgAppsPassword = FinanceAppsLoginPasswordHash(_newAppsPassword);
 
-                                                    _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId).FirstOrDefault();
+                                                    _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").FirstOrDefault();
                                                     if (_getTelAgent != null) {
                                                         if (_getTelAgent.AppsStatus == "A") {
                                                             if (pRt.pActionType == "RESET") {
@@ -3070,7 +3071,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                                 _errCode = (int)FinanceErrorCode.ERR_SAME_AS_APPS_PRIVATE_PWD;
                                                                 _errMsg = FinanceErrorCode.ERR_SAME_AS_APPS_PRIVATE_PWD.ToString();
                                                             } else if (_isSamePassword && _errCode == (int)FinanceErrorCode.NoError) {
-                                                                _dc.FinApp_SetUserLoginPassword(pRt.pDialCode, pRt.pTel, _dbOrgAppsPassword, ref _errCode, ref _errMsg);
+                                                                _dc.FinApp_SetUserLoginPassword(pRt.pDialCode, pRt.pTel, _dbOrgAppsPassword, "MACAU", ref _errCode, ref _errMsg);
 
                                                                 if (_errCode == (int)FinanceErrorCode.NoError) {
                                                                     List<FinAppTelLoginModel> _rtnLst = new List<FinAppTelLoginModel>();
@@ -3116,7 +3117,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 };
 
                                                 //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                                                _dc.FinApp_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                                                _dc.FinApp_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                                                 if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                                     _errCode = _appsLoginInfoDtl_ErrCode;
@@ -3142,7 +3143,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 };
 
                                                 //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                                                _dc.FinApp_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                                                _dc.FinApp_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                                                 if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                                     _errCode = _appsLoginInfoDtl_ErrCode;
@@ -3239,7 +3240,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 };
 
                                                 //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                                                _dc.FinApp_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                                                _dc.FinApp_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                                                 if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                                     _errCode = _appsLoginInfoDtl_ErrCode;
@@ -3283,7 +3284,7 @@ namespace RollsMary.WebAPI.Finance.Info {
         public void SetProcessFinanceAppsAccountInfo(string pDialCode, string pTel, string pAgentCodeIn, string pActionType, string pActionStatus, ref int? pErrCode, ref string pErrMsg, ref long? pReturnRID) {
             try {
                 using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
-                    _dc.Finance_SetAppsAccountInfo(pDialCode, pTel, pAgentCodeIn, pActionType, pActionStatus, ref pErrCode, ref pErrMsg, ref pReturnRID);
+                    _dc.Finance_SetAppsAccountInfo(pDialCode, pTel, pAgentCodeIn, pActionType, pActionStatus, "MACAU", ref pErrCode, ref pErrMsg, ref pReturnRID);
                 }
             } catch (Exception _ex) {
                 pErrCode = (int)FinanceErrorCode.SystemFailed;
@@ -3315,7 +3316,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        _dc.Finance_ResetOneTimePassword(pRt.pLicenseKey, pRt.pSysSource, pRt.pRequestId, ref _errCode, ref _errMsg);
+                        _dc.Finance_ResetOneTimePassword(pRt.pLicenseKey, pRt.pSysSource, pRt.pRequestId, "MACAU", ref _errCode, ref _errMsg);
                     }
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
@@ -3406,7 +3407,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId).FirstOrDefault();
+                        Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId, "MACAU").FirstOrDefault();
                         SetRequestIdRt _requestQueryData = null;
 
                         if (_request != null) {
@@ -3890,7 +3891,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     try {
                         using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                             _dc.CommandTimeout = 45;
-                            List<FinApp_GetLoginTelUserResult> _userLst = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId).ToList();
+                            List<FinApp_GetLoginTelUserResult> _userLst = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").ToList();
                             FinApp_GetLoginTelUserResult _getTelAgent = _userLst.FirstOrDefault();
 
                             string _appsPassword = pRt.pAppsPassword;
@@ -4020,12 +4021,13 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 userCode = _rcUserCode,
                                                 userName = _getTelAgent.AgentCName,
                                                 appsId = pRt.pAppsId,
+                                                globalAppsId = "",
                                                 languageCd = string.IsNullOrEmpty(_getTelAgent.WrittenLang) ? "HKG" : _getTelAgent.WrittenLang,
                                             };
                                             List<FinApp_GetAgentDefaultChatUserListResult> _Lst = _dc.FinApp_GetAgentDefaultChatUserList(pRt.pDialCode, pRt.pTel).ToList();
                                             _loginRt.chatUsers = JsonConvert.SerializeObject(_Lst);
                                             _rp.rocketChat = RollsMary.Share.Utils.CallApi<LoginChatRoomRp>(_SFBOEndPoint, "/api/mary/agent/chat/login", _loginRt, 15000, Share.Utils.CallApiMethod.POST);
-                                            Logging("UserTelLogin (LoginChatRoom)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_rp.rocketChat), _rp.rocketChat.code == 0 ? 200 : 400, 0, "", _rp.rocketChat.code, _rp.rocketChat.message);
+                                            Logging("UserTelLogin (LoginChatRoom)", _now, JsonConvert.SerializeObject(_loginRt), JsonConvert.SerializeObject(_rp.rocketChat), _rp.rocketChat.code == 0 ? 200 : 400, 0, "", _rp.rocketChat.code, _rp.rocketChat.message);
                                         } else {
                                             _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
                                             _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
@@ -4061,7 +4063,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             };
 
                             //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
-                            _dc.FinApp_SetProcessAppsLoginInfoDtl(JsonConvert.SerializeObject(_baseJsonModel), JsonConvert.SerializeObject(_setRequestIdModel), 0, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                            _dc.FinApp_SetProcessAppsLoginInfoDtl(JsonConvert.SerializeObject(_baseJsonModel), JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                             if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                                 _errCode = _appsLoginInfoDtl_ErrCode;
@@ -4386,7 +4388,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             ErrCode = _errCode ?? 0,
                             ErrMsg = _errMsg
                         };
-                        _dc.FinApp_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
+                        _dc.FinApp_SetProcessAppsLoginInfoDtl(_pBaseJson, JsonConvert.SerializeObject(_setRequestIdModel), 0, "MACAU", ref _appsLoginInfoDtl_ErrCode, ref _appsLoginInfoDtl_ErrMsg);
 
                         if (_appsLoginInfoDtl_ErrCode != (int)FinanceErrorCode.NoError) {
                             _errCode = _appsLoginInfoDtl_ErrCode;
@@ -4425,7 +4427,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        _dc.FinApp_LogoutAndExpireCurrentJWTToken(pRt.pDialCode, pRt.pTel, pRt.pAppsId, ref _errCode, ref _errMsg);
+                        _dc.FinApp_LogoutAndExpireCurrentJWTToken(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "MACAU", ref _errCode, ref _errMsg);
 
                         #region Remove Redis Key
                         ConnectionMultiplexer _redis = null;
@@ -4462,6 +4464,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             AgentLogoutChatRt _rt = new AgentLogoutChatRt() {
                                 CountryDialingCd = pRt.pDialCode,
                                 PhoneNo = pRt.pTel,
+                                AppType = "MACAU",
                             };
                             AgentLogoutChatRp _chatRp = RollsMary.Share.Utils.CallApi<AgentLogoutChatRp>(_SFBOEndPoint, "/api/mary/agent/chat/logout", _rt, 5000, Share.Utils.CallApiMethod.POST);
                             Logging("LogoutAndExpireCurrentJWTToken (AgentLogoutChat)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_chatRp), _chatRp.code == 0 ? 200 : 400, 0, "", _chatRp.code, _chatRp.message);
@@ -4509,7 +4512,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         string _appsPassword = pRt.pAppsPassword;
                         string returnID = string.Empty;
 
-                        FinApp_GetLoginTelUserResult _result = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId).ToList().FirstOrDefault();
+                        FinApp_GetLoginTelUserResult _result = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").ToList().FirstOrDefault();
 
                         //Check that it is a app pwd or not.
                         if (!string.IsNullOrEmpty(_appsPassword)) {
@@ -4742,7 +4745,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        FinApp_GetLoginTelStatusResult _result = _dc.FinApp_GetLoginTelStatus(pRt.pAppsId, pRt.pDialCode, pRt.pTel).ToList().FirstOrDefault();
+                        FinApp_GetLoginTelStatusResult _result = _dc.FinApp_GetLoginTelStatus(pRt.pAppsId, pRt.pDialCode, pRt.pTel, "MACAU").ToList().FirstOrDefault();
 
                         if (_result != null) {
                             _rp.NeedSpecialOTP = _result?.NeedSpecialOTP ?? "N";
@@ -4937,7 +4940,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             try {
                 using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                     _dc.CommandTimeout = 45;
-                    Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId).FirstOrDefault();
+                    Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId, "MACAU").FirstOrDefault();
                     if (_request == null) {
                         _errCode = (int)FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS;
                         _errMsg = FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS.ToString();
@@ -4979,7 +4982,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        List<FinApp_GetLoginTelUserResult> _userLst = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId).ToList();
+                        List<FinApp_GetLoginTelUserResult> _userLst = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId, "", "MACAU").ToList();
                         FinApp_GetLoginTelUserResult _getTelAgent = _userLst.FirstOrDefault();
 
                         if (_getTelAgent != null) {
@@ -6104,7 +6107,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             string _XMLStr_to = Transform.ToXML<SetTransferModel>(_toData).InnerXml;
                             _pXML_to = XElement.Parse(_XMLStr_to);
 
-                            List<Finance_GetTransferPreviewResult> _lst = _dc.Finance_GetTransferPreview(pRt.pLicenseKey, _pXML_fm, _pXML_to, ref _errCode, ref _errMsg).ToList();
+                            List<Finance_GetTransferPreviewResult> _lst = _dc.Finance_GetTransferPreview(pRt.pLicenseKey, _pXML_fm, _pXML_to, "", ref _errCode, ref _errMsg).ToList();
 
                             if (_lst != null && _lst.Any()) {
                                 _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<GetTransferPreviewModel>()));
@@ -7138,8 +7141,9 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 GetCompShiftResult _compShift = _dc.GetCompShift(10, "", "", 20, 1)?.OrderByDescending(q => q.wYear)?.ThenByDescending(q => q.wMonth)?.FirstOrDefault();
                                 pRt.pYearMth = _compShift.wYear + _compShift.wMonth;
                             }
-
-                            List<Finance_GetAgentSummaryInHKDResult> _resultLst = _dc.Finance_GetAgentSummaryInHKD(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pType).ToList();
+                            //2021 Add AppType -kim
+                            //List<Finance_GetAgentSummaryInHKDResult> _resultLst = _dc.Finance_GetAgentSummaryInHKD(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pType).ToList();
+                            List<Finance_GetAgentSummaryInHKDResult> _resultLst = _dc.Finance_GetAgentSummaryInHKD(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pType, "MACAU").ToList();
 
                             if (_resultLst != null && _resultLst.Any()) {
                                 _resultLst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentSummaryInHKDModel>()));
@@ -7185,8 +7189,9 @@ namespace RollsMary.WebAPI.Finance.Info {
                             GetCompShiftResult _compShift = _dc.GetCompShift(10, "", "", 20, 1)?.OrderByDescending(q => q.wYear)?.ThenByDescending(q => q.wMonth)?.FirstOrDefault();
                             pRt.pYearMth = _compShift.wYear + _compShift.wMonth;
                         }
-
-                        List<Finance_GetAgentMarkerInHKDResult> _resultLst = _dc.Finance_GetAgentMarkerInHKD(pRt.pAgentCodeIn, pRt.pYearMth).ToList();
+                        //2021 Add AppType -kim
+                        //List<Finance_GetAgentMarkerInHKDResult> _resultLst = _dc.Finance_GetAgentMarkerInHKD(pRt.pAgentCodeIn, pRt.pYearMth).ToList();
+                        List<Finance_GetAgentMarkerInHKDResult> _resultLst = _dc.Finance_GetAgentMarkerInHKD(pRt.pAgentCodeIn, pRt.pYearMth, "MACAU").ToList();
                         if (_resultLst != null && _resultLst.Any()) {
                             _resultLst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentMarkerInHKDModel>()));
                         }
@@ -7225,7 +7230,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        List<Finance_GetAgentSummaryListResult> _lst = _dc.Finance_GetAgentSummaryList(pRt.pAgentCodeIn, pRt.pType).ToList();
+                        List<Finance_GetAgentSummaryListResult> _lst = _dc.Finance_GetAgentSummaryList(pRt.pAgentCodeIn, pRt.pType, "MACAU").ToList();
 
                         if (_lst != null && _lst.Any()) {
                             _rp.TotalAmountHKDCurMth = _lst.Select(s => s.TotalAmountHKDCurMth).FirstOrDefault();
@@ -7278,7 +7283,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
                         List<Finance_GetAgentSummaryTotInHKDResult> _lst = new List<Finance_GetAgentSummaryTotInHKDResult>();
-                        _lst = _dc.Finance_GetAgentSummaryTotInHKD(pRt.pAgentCodeIn).ToList();
+                        _lst = _dc.Finance_GetAgentSummaryTotInHKD(pRt.pAgentCodeIn, "MACAU").ToList();
 
                         if (_lst != null && _lst.Any()) {
                             _rp = _lst.FirstOrDefault()?.CastWithPropertyNames<GetAgentSummaryTotalInHKDRp>();
@@ -7317,7 +7322,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        List<Finance_GetAgentSummaryDetailResult> _lst = _dc.Finance_GetAgentSummaryDetail(pRt.pAgentCodeIn, pRt.pShowType, pRt.pMthType, pRt.pPlayType, pRt.pCurrCode, pRt.pIncludeDown).ToList();
+                        List<Finance_GetAgentSummaryDetailResult> _lst = _dc.Finance_GetAgentSummaryDetail(pRt.pAgentCodeIn, pRt.pShowType, pRt.pMthType, pRt.pPlayType, pRt.pCurrCode, pRt.pIncludeDown, "MACAU").ToList();
 
                         if (_lst != null && _lst.Any()) {
                             _rp.TotalAmount = _lst.Select(s => s.TotalAmount).FirstOrDefault();
@@ -7356,7 +7361,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        Finance_GetAgentResult _resultLst = _dc.Finance_GetAgent(pRt.pAgentCodeIn, "", null)?.FirstOrDefault();
+                        Finance_GetAgentResult _resultLst = _dc.Finance_GetAgent(pRt.pAgentCodeIn, "", null, "MACAU")?.FirstOrDefault();
 
                         if (_resultLst != null) {
                             var createdDateTime = DateTime.Now;
@@ -7416,7 +7421,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        List<Finance_GetAgentExpenseDetailResult> _lst = _dc.Finance_GetAgentExpenseDetail(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pYearMth, pRt.pExpType).ToList();
+                        List<Finance_GetAgentExpenseDetailResult> _lst = _dc.Finance_GetAgentExpenseDetail(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pYearMth, pRt.pExpType, "MACAU").ToList();
 
                         if (_lst != null && _lst.Any()) {
                             _rp.wTotalAmt = _lst.FirstOrDefault()?.wTotalAmt ?? 0;
@@ -7469,7 +7474,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             }
 
                             if (_agentPointLst != null && _agentPointLst.Any() && _agentPointLst.FirstOrDefault() != null) {
-                                List<Finance_GetAgentPointResult> _lst = _dc.Finance_GetAgentPoint(pRt.pAgentCodeIn, pRt.pYearMth, JsonConvert.SerializeObject(_agentPointLst)).ToList();
+                                List<Finance_GetAgentPointResult> _lst = _dc.Finance_GetAgentPoint(pRt.pAgentCodeIn, pRt.pYearMth, JsonConvert.SerializeObject(_agentPointLst), "MACAU").ToList();
                                 if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
                                     _rp.wTotalExpenseinHKD = _lst.FirstOrDefault()?.wTotalExpenseinHKD ?? 0;
                                     _rp.wTotalSharePointinHKD = _lst.FirstOrDefault()?.wTotalSharePointinHKD ?? 0;
@@ -7527,7 +7532,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     if (_mthErrCode == (int)FinanceErrorCode.NoError) {
                         using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                             _dc.CommandTimeout = 45;
-                            List<Finance_GetAgentPointDtlByMthResult> _lst = _dc.Finance_GetAgentPointDtlByMth(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCurrCode, pRt.pPointsType).ToList();
+                            List<Finance_GetAgentPointDtlByMthResult> _lst = _dc.Finance_GetAgentPointDtlByMth(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCurrCode, "MACAU").ToList();
                             if (_lst != null && _lst.Any()) {
                                 _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentPointDtlByMthModel>()));
                             }
@@ -7561,7 +7566,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || pRt.pPointsType > 1 || string.IsNullOrEmpty(pRt.pExpiryType)) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || string.IsNullOrEmpty(pRt.pExpiryType)) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -7569,7 +7574,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        List<Finance_GetAgentBFSummaryResult> _lst = _dc.Finance_GetAgentBFSummary(pRt.pAgentCodeIn, "DRINK", pRt.pCurrCode, pRt.pPointsType, pRt.pExpiryType, pRt.pYearMth, "").ToList();
+                        List<Finance_GetAgentBFSummaryResult> _lst = _dc.Finance_GetAgentBFSummary(pRt.pAgentCodeIn, "DRINK", pRt.pCurrCode, pRt.pExpiryType, pRt.pYearMth, "", "MACAU").ToList();
 
                         if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
                             _rp.wTotalExp = _lst.FirstOrDefault()?.wTotalExp;
@@ -7600,7 +7605,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || pRt.pPointsType > 1) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode)) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else {
@@ -7608,7 +7613,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        List<Finance_GetAgentBFSummaryResult> _lst = _dc.Finance_GetAgentBFSummary(pRt.pAgentCodeIn, "BFEXP", pRt.pCurrCode, pRt.pPointsType, "", pRt.pYearMth, "").ToList();
+                        List<Finance_GetAgentBFSummaryResult> _lst = _dc.Finance_GetAgentBFSummary(pRt.pAgentCodeIn, "BFEXP", pRt.pCurrCode, "", pRt.pYearMth, "", "MACAU").ToList();
 
                         if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
                             _rp.wTotalExp = _lst.FirstOrDefault()?.wTotalExp;
@@ -7651,7 +7656,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 180;
 
-                        List<Finance_GetAgentCapitalResult> _resultLst = _dc.Finance_GetAgentCapital(pRt.pAgentCodeIn).ToList();
+                        List<Finance_GetAgentCapitalResult> _resultLst = _dc.Finance_GetAgentCapital(pRt.pAgentCodeIn, "MACAU").ToList();
                         if (_resultLst != null && _resultLst.Any()) {
 
                             Finance_GetAgentCapitalResult _getAgentInfo = _resultLst.Where(s => s.JsonType == "TOTAL").FirstOrDefault();
@@ -7859,7 +7864,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                         List<AgentSummaryIOUModel> _list = new List<AgentSummaryIOUModel>();
 
-                        List<Finance_GetAgentMarkerSummaryResult> _resultLst = _dc.Finance_GetAgentMarkerSummary(pRt.pAgentCodeIn).ToList();
+                        List<Finance_GetAgentMarkerSummaryResult> _resultLst = _dc.Finance_GetAgentMarkerSummary(pRt.pAgentCodeIn, "MACAU").ToList();
 
                         if (_resultLst != null && _resultLst.Any()) {
                             _rp.wTotalMarkerinHKD = _resultLst.FirstOrDefault()?.wTotalMarkerinHKD;
@@ -7928,7 +7933,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
                         _dc.CommandTimeout = 45;
 
-                        List<Finance_GetAgentMarkerDetailByTypeResult> _lst = _dc.Finance_GetAgentMarkerDetailByType(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pShowType, pRt.pIncludeDown).ToList();
+                        List<Finance_GetAgentMarkerDetailByTypeResult> _lst = _dc.Finance_GetAgentMarkerDetailByType(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pShowType, pRt.pIncludeDown, "MACAU").ToList();
 
                         if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
                             _rp.TotalIouAmount = _lst.Select(s => s.TotalIouAmount).FirstOrDefault();
@@ -7977,7 +7982,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
                         _dc.CommandTimeout = 180;
 
-                        List<Finance_GetFreezeMarkerDtlResult> _lst = _dc.Finance_GetFreezeMarkerDtl(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pIncludeDown).ToList();
+                        List<Finance_GetFreezeMarkerDtlResult> _lst = _dc.Finance_GetFreezeMarkerDtl(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pIncludeDown, "MACAU").ToList();
 
                         if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
                             _rp.TotalFreezeAmount = _lst.Select(s => s.TotalFreezeAmount).FirstOrDefault();
@@ -8027,7 +8032,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
                         _dc.CommandTimeout = 180;
 
-                        List<Finance_GetPenaltySummaryResult> _resultLst = _dc.Finance_GetPenaltySummary(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pShowType).ToList();
+                        List<Finance_GetPenaltySummaryResult> _resultLst = _dc.Finance_GetPenaltySummary(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pShowType, "MACAU").ToList();
 
                         if (_resultLst != null && _resultLst.Any()) {
                             _rp.wTotalAmount = _resultLst.FirstOrDefault()?.wTotalAmount;
@@ -8069,7 +8074,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        List<Finance_GetAgentBalResult> _lst = _dc.Finance_GetAgentBal(pRt.pAgentCodeIn, pRt.pLocation, pRt.pCurrCode).ToList();
+                        List<Finance_GetAgentBalResult> _lst = _dc.Finance_GetAgentBal(pRt.pAgentCodeIn, pRt.pLocation, pRt.pCurrCode, "MACAU").ToList();
 
                         if (_lst.Any()) {
 
@@ -8085,8 +8090,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                         ChipIAmt = s.ChipIAmt,
                                         ChipBAmt = s.ChipBAmt,
                                         MthInterestAmt = s.MthInterestAmt,
-                                        CapitalAmt = s.CapitalAmt,
-                                        CommissionAmt = s.CommissionAmt
+                                        CapitalAmt = s.CapitalAmt
                                     })
                                 );
 
@@ -8128,7 +8132,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        List<Finance_GetAgentChipTranDetailResult> _lst = _dc.Finance_GetAgentChipTranDetail(pRt.pAgentCodeIn, pRt.pCurrCode).ToList();
+                        List<Finance_GetAgentChipTranDetailResult> _lst = _dc.Finance_GetAgentChipTranDetail(pRt.pAgentCodeIn, pRt.pCurrCode, "B", "MACAU").ToList();
 
                         if (_lst != null && _lst.Any()) {
 
@@ -9159,6 +9163,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             AgentLogoutChatRt _rt = new AgentLogoutChatRt() {
                                 CountryDialingCd = pRt.pDialCode,
                                 PhoneNo = pRt.pTel,
+                                AppType = "MACAU",
                             };
                             AgentLogoutChatRp _chatRp = RollsMary.Share.Utils.CallApi<AgentLogoutChatRp>(_SFBOEndPoint, "/api/mary/agent/chat/logout", _rt, 5000, Share.Utils.CallApiMethod.POST);
                             Logging("SetAgentTelSysStatus (AgentLogoutChatRp)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_chatRp), _chatRp.code == 0 ? 200 : 400, 0, "", _chatRp.code, _chatRp.message);
@@ -9603,7 +9608,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _lst = _dc.GetUserInfoByActionCode(_symCrpt.Encrypt(pRt.pActionCode), ref _errCode, ref _errMsg).ToList();
                         if (_lst.Any() && _errCode == (int)FinanceErrorCode.NoError) {
                             _updBy = _lst.FirstOrDefault().UserRID;
-                            _dc.FinApp_UnlockAgentTel(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, pRt.pProcessID, _updBy, ref _errCode, ref _errMsg);
+                            _dc.FinApp_UnlockAgentTel(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, pRt.pProcessID, _updBy, "MACAU", ref _errCode, ref _errMsg);
                         }
                     }
                 } catch (Exception _ex) {
@@ -9646,7 +9651,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _lst = _dc.GetUserInfoByActionCode(_symCrpt.Encrypt(pRt.pActionCode), ref _errCode, ref _errMsg).ToList();
                         if (_lst.Any() && _errCode == (int)FinanceErrorCode.NoError) {
                             _updBy = _lst.FirstOrDefault().UserRID;
-                            _dc.Finance_TempOneTimePassword(pRt.pRequestId, _updBy, ref _errCode, ref _errMsg);
+                            _dc.Finance_TempOneTimePassword(pRt.pRequestId, _updBy, "MACAU", ref _errCode, ref _errMsg);
                         }
                     }
                 } catch (Exception _ex) {
@@ -9754,7 +9759,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 180;
 
-                        List<Finance_GetSubAgentMarkerDetailResult> _lst = _dc.Finance_GetSubAgentMarkerDetail(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pIncludeDown).ToList();
+                        List<Finance_GetSubAgentMarkerDetailResult> _lst = _dc.Finance_GetSubAgentMarkerDetail(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pIncludeDown, "MACAU").ToList();
 
                         if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
                             _rp.TotalIouAmount = _lst.Select(s => s.TotalIouAmount).FirstOrDefault();
@@ -9803,7 +9808,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 350;
 
-                        List<Finance_GetSubAgentRollingDetailResult> _lst = _dc.Finance_GetSubAgentRollingDetail(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pType, pRt.pIncludeDown).ToList();
+                        List<Finance_GetSubAgentRollingDetailResult> _lst = _dc.Finance_GetSubAgentRollingDetail(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pType, pRt.pIncludeDown, "MACAU").ToList();
 
                         if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
                             _rp.TotalRolling = _lst.Select(s => s.TotalRolling).FirstOrDefault();
@@ -9857,7 +9862,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _dc.CommandTimeout = 180;
 
                         List<SubAgentCommissionDtlModel> _list = new List<SubAgentCommissionDtlModel>();
-                        List<Finance_GetSubAgentInfoByTypeDtlResult> _resultLst = _dc.Finance_GetSubAgentInfoByTypeDtl(pRt.pAgentCodeIn, pRt.pDnAgentCodeIn, pRt.pYearmth, pRt.pCompNo, pRt.pSelectType, pRt.pCurrCode, pRt.pLocationGrp).ToList();
+                        List<Finance_GetSubAgentInfoByTypeDtlResult> _resultLst = _dc.Finance_GetSubAgentInfoByTypeDtl(pRt.pAgentCodeIn, pRt.pDnAgentCodeIn, pRt.pYearmth, pRt.pCompNo, pRt.pSelectType, pRt.pCurrCode, pRt.pLocationGrp, "MACAU").ToList();
 
                         if (_resultLst != null && _resultLst.Any()) {
                             _rp.wTotDrinkShare = _resultLst.FirstOrDefault().wTotDrinkShare;
@@ -9916,14 +9921,14 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                         _rp.wAgentCodeIn_up = pRt.pAgentCodeIn;
 
-                        GetAgentByCodeInResult _agent = _dc.GetAgentByCodeIn(pRt.pAgentCodeIn)?.FirstOrDefault();
+                        GetAgentByCodeInResult _agent = _dc.GetAgentByCodeIn(pRt.pAgentCodeIn, "MACAU")?.FirstOrDefault();
                         if (_agent != null) {
                             _rp.wAgentCode_up = _agent.wAgentCode;
                             _rp.wAgentCName_up = _agent.wCName;
                             _rp.wAgentCode_Display_up = _agent.wAgentCode_Display;
                         }
 
-                        List<Finance_GetSubAgentLatestListResult> _resultLst = _dc.Finance_GetSubAgentLatestList(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pShowType, "", pRt.pAgentCName, pRt.pType).ToList();
+                        List<Finance_GetSubAgentLatestListResult> _resultLst = _dc.Finance_GetSubAgentLatestList(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pShowType, "", pRt.pAgentCName, pRt.pType, "MACAU").ToList();
 
                         if (_resultLst != null && _resultLst.Any()) {
                             Finance_GetSubAgentLatestListResult _agent_up = _resultLst.FirstOrDefault();
@@ -9969,7 +9974,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
                         _dc.CommandTimeout = 180;
 
-                        Finance_GetAgentInfoResult _result = _dc.Finance_GetAgentInfo(pRt.pAgentCodeIn)?.FirstOrDefault();
+                        Finance_GetAgentInfoResult _result = _dc.Finance_GetAgentInfo(pRt.pAgentCodeIn, "MACAU")?.FirstOrDefault();
 
                         if (_result != null) {
                             _rp.wAgentCode = _result.wAgentCode ?? string.Empty;
@@ -10021,7 +10026,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
                         _dc.CommandTimeout = 180;
 
-                        List<Finance_GetSubAgentCreditResult> _resultLst = _dc.Finance_GetSubAgentCredit(pRt.pAgentCodeIn, pRt.pCurrCode, "").ToList();
+                        List<Finance_GetSubAgentCreditResult> _resultLst = _dc.Finance_GetSubAgentCredit(pRt.pAgentCodeIn, pRt.pCurrCode, "", "MACAU").ToList();
 
                         List<SubAgentCreditModel> _list = new List<SubAgentCreditModel>();
                         if (_resultLst != null && _resultLst.Any()) {
@@ -10080,7 +10085,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             pRt.pShowMth = 3;
                         }
 
-                        List<Finance_GetAgentRollingByMonthsResult> _resultLst = _dc.Finance_GetAgentRollingByMonths(pRt.pAgentCodeIn, pRt.pShowMth, pRt.pType).ToList();
+                        List<Finance_GetAgentRollingByMonthsResult> _resultLst = _dc.Finance_GetAgentRollingByMonths(pRt.pAgentCodeIn, pRt.pShowMth, pRt.pType, "MACAU").ToList();
 
                         List<AgentRollingByMonthsModel> _list = new List<AgentRollingByMonthsModel>();
                         if (_resultLst != null && _resultLst.Any()) {
@@ -10120,9 +10125,9 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
                         _dc.CommandTimeout = 180;
 
-                        List<GetAgentByCodeInResult> _agentInfo = _dc.GetAgentByCodeIn(pRt.pAgentCodeIn).ToList();
+                        List<GetAgentByCodeInResult> _agentInfo = _dc.GetAgentByCodeIn(pRt.pAgentCodeIn, "MACAU").ToList();
                         if (_agentInfo != null && _agentInfo.Any()) {
-                            List<Finance_GetSubAgentLevelInfoResult> _resultLst = _dc.Finance_GetSubAgentLevelInfo(pRt.pAgentCodeIn, 0, 200).ToList();
+                            List<Finance_GetSubAgentLevelInfoResult> _resultLst = _dc.Finance_GetSubAgentLevelInfo(pRt.pAgentCodeIn, 0, 200, "MACAU").ToList();
                             if (_resultLst != null || _resultLst.Any()) {
 
                                 Finance_GetSubAgentLevelInfoResult _hdr = _resultLst.Where(q => q.wLevel == 0)?.FirstOrDefault();
@@ -10191,7 +10196,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        List<Finance_GetSubAgentCommDetailResult> _lst = _dc.Finance_GetSubAgentCommDetail(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pIncludeDown).ToList();
+                        List<Finance_GetSubAgentCommDetailResult> _lst = _dc.Finance_GetSubAgentCommDetail(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pIncludeDown, "MACAU").ToList();
 
                         if (_lst != null && _lst.Any()) {
                             _rp.TotalComm = _lst.Select(s => s.TotalComm).FirstOrDefault();
@@ -10241,7 +10246,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        List<Finance_GetSubAgentCreditTotalResult> _lst = _dc.Finance_GetSubAgentCreditTotal(pRt.pAgentCodeIn).ToList();
+                        List<Finance_GetSubAgentCreditTotalResult> _lst = _dc.Finance_GetSubAgentCreditTotal(pRt.pAgentCodeIn, "MACAU").ToList();
 
                         if (_lst != null && _lst.Any()) {
                             _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentCreditTotalModel>()));
@@ -10278,7 +10283,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        List<Finance_GetSubAgentLatestRecordsResult> _lst = _dc.Finance_GetSubAgentLatestRecords(pRt.pAgentCodeIn).ToList();
+                        List<Finance_GetSubAgentLatestRecordsResult> _lst = _dc.Finance_GetSubAgentLatestRecords(pRt.pAgentCodeIn, "MACAU").ToList();
                         if (_lst != null && _lst.Any()) {
                             _rp.Lst = _lst.Select(s => s.CastWithPropertyNames<SubAgentLatestRecordsModel>()).ToList();
                         }
@@ -10315,7 +10320,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        List<Finance_GetSubAgentInfoDtlByTypeResult> _lst = _dc.Finance_GetSubAgentInfoDtlByType(pRt.pAgentCodeIn, pRt.pShowType, pRt.pCurrCode).ToList();
+                        List<Finance_GetSubAgentInfoDtlByTypeResult> _lst = _dc.Finance_GetSubAgentInfoDtlByType(pRt.pAgentCodeIn, pRt.pShowType, pRt.pCurrCode, "MACAU").ToList();
 
                         if (_lst != null && _lst.Any()) {
                             Finance_GetSubAgentInfoDtlByTypeResult _healder = _lst.Where(s => s.AgentCodeIn == pRt.pAgentCodeIn).FirstOrDefault();
@@ -10365,7 +10370,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        List<Finance_GetSubAgentInfoByTypeResult> _lst = _dc.Finance_GetSubAgentInfoByType(pRt.pAgentCodeIn, pRt.pShowType).ToList();
+                        List<Finance_GetSubAgentInfoByTypeResult> _lst = _dc.Finance_GetSubAgentInfoByType(pRt.pAgentCodeIn, pRt.pShowType, "MACAU").ToList();
 
                         if (_lst != null && _lst.Any()) {
                             _rp.AmountHKD = _lst.Select(s => s.AmountHKD).FirstOrDefault();
@@ -10412,7 +10417,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        Finance_GetSubAgentSummaryResult _result = _dc.Finance_GetSubAgentSummary(pRt.pAgentCodeIn).FirstOrDefault();
+                        Finance_GetSubAgentSummaryResult _result = _dc.Finance_GetSubAgentSummary(pRt.pAgentCodeIn, "MACAU").FirstOrDefault();
                         if (_result != null) {
                             _rp = _result.CastWithPropertyNames<GetSubAgentSummaryRp>();
                         }
@@ -10535,7 +10540,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 PageSize = pRt.pPageSize,
                                 DialCd = _dialCd,
                                 Tel = _tel,
-                                LanguageCd = pRt.pLangCd
+                                LanguageCd = pRt.pLangCd,
+                                ShowType = "MACAU"
                             };
                             var __rp = new GetAgentPostRp();
                             __rp = RollsMary.Share.Utils.CallApi_JsonStr<GetAgentPostRp>(_SFBOEndPoint, "/api/mary/agent/post", _rt, 5000, Share.Utils.CallApiMethod.GET);
@@ -11232,6 +11238,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 userExternalId = _agentFollow.wUserCodeIn,
                                 userName = _agentFollow.wCName,
                                 appsId = pRt.pAppsId,
+                                globalAppsId = "",
                                 adAccount = _agentFollow.wADAccount,
                             };
 
@@ -11281,7 +11288,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        List<FinApp_GetLoginTelUserResult> _userLst = _dc.FinApp_GetLoginTelUser(pRt.pBaseDialCode, pRt.pBaseTel, pRt.pBaseAppsId).ToList();
+                        List<FinApp_GetLoginTelUserResult> _userLst = _dc.FinApp_GetLoginTelUser(pRt.pBaseDialCode, pRt.pBaseTel, pRt.pBaseAppsId, "", "MACAU").ToList();
                         FinApp_GetLoginTelUserResult _getTelAgent = _userLst.FirstOrDefault();
                         if (_getTelAgent == null) {
                             _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
@@ -11736,7 +11743,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             pRt.pActionStatus = "ALL";
                         }
 
-                        List<Finance_GetAccountActionHistWithFilterResult> _lst = _dc.Finance_GetAccountActionHistWithFilter(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, pRt.pActionStatus, pRt.pFromDate, pRt.pToDate, pRt.pTop, JsonConvert.SerializeObject(pRt.pMsgKeywords)).ToList();
+                        List<Finance_GetAccountActionHistWithFilterResult> _lst = _dc.Finance_GetAccountActionHistWithFilter(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, pRt.pActionStatus, pRt.pFromDate, pRt.pToDate, pRt.pTop, JsonConvert.SerializeObject(pRt.pMsgKeywords), "").ToList();
 
                         if (_lst != null && _lst.Any()) {
                             List<AccountActionHistListModel> _rpDataList = new List<AccountActionHistListModel>();
@@ -11830,7 +11837,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                     _dc.CommandTimeout = 45;
 
-                    List<FinApp_GetLastFinAppTermsResult> _lst = _dc.FinApp_GetLastFinAppTerms().ToList();
+                    List<FinApp_GetLastFinAppTermsResult> _lst = _dc.FinApp_GetLastFinAppTerms("APP_LOGIN_MACAU").ToList();
 
                     if (_lst.Any()) {
                         _lst.ForEach(s => {
@@ -11838,6 +11845,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 RowID = s.RowID,
                                 DtlRid = s.DtlRid,
                                 TermsVer = s.TermsVer,
+                                TermType = s.TermType,
+                                TermTypeDesc = s.TermTypeDesc,
                                 CrtTimestamp = s.CrtTimestamp,
                                 RecStatus = s.RecStatus,
                                 LangCode = s.LangCode,
@@ -11907,6 +11916,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 DtlRowID = s.DtlRowID,
                                 TermsVer = s.TermsVer,
                                 RecStatus = s.RecStatus,
+                                TermType = s.TermType ?? "APP_LOGIN_MACAU",
                                 IsConfirm = s.IsConfirm,
                                 TermsValue = s.TermsValue,
                                 LangCode = s.LangCode,
@@ -11975,6 +11985,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 DialCode = s.DialCode,
                                 Tel = s.Tel,
                                 AppID = s.AppID,
+                                TermType = "APP_LOGIN_MACAU"
                             });
                         });
 

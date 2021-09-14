@@ -3,6 +3,12 @@ using System;
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.Finance.Models.V2 {
+
+    public class GetLastFinAppTermsRt : BaseRt {
+        [JsonProperty(PropertyName = "termType")]
+        public string pTermType { get; set; }
+
+    }
     public class GetLastFinAppTermsRp {
         private List<GetLastFinAppTermsModel> _Lst = new List<GetLastFinAppTermsModel>();
 
@@ -19,6 +25,12 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
 
         [JsonProperty(PropertyName = "termsVer")]
         public int TermsVer { get; set; }
+
+        [JsonProperty(PropertyName = "termType")]
+        public string TermType { get; set; }
+
+        [JsonProperty(PropertyName = "termTypeDesc")]
+        public string TermTypeDesc { get; set; }
 
         [JsonProperty(PropertyName = "crtTimestamp")]
         public DateTime CrtTimestamp { get; set; }

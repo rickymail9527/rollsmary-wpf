@@ -28,5 +28,8 @@ namespace RollsMary.Queue.Model.Api.RequestModels {
 
         [JsonProperty(PropertyName = "typeCd")]
         public string typeCd { get; set; }
+
+        [JsonProperty(PropertyName = "appType")]
+        public string appType { get; set; }
     }
 }

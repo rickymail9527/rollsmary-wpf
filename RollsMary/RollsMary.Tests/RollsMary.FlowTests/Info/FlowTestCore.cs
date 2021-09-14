@@ -22,7 +22,7 @@ namespace RollsMary.Data.FlowTests {
 
         bool stepDataCompare();
 
-        bool stepSetTestFlowTranDel();
+        bool stepSetFlowTestTranDel();
 
         List<TestFlowResultDtlModel> getRstLst();
 
@@ -149,8 +149,8 @@ namespace RollsMary.Data.FlowTests {
             return runStep("Set", "DataCompare", 0);
         }
 
-        public bool stepSetTestFlowTranDel() {
-            return runStep("Set", "SetTestFlowTranDel", 0);
+        public bool stepSetFlowTestTranDel() {
+            return runStep("Set", "SetFlowTestTranDel", 0);
         }
 
         public List<TestFlowResultDtlModel> getRstLst() {
@@ -193,8 +193,8 @@ namespace RollsMary.Data.FlowTests {
             try {
                 if (keyUq == "Set:DataCompare".ToLower()) {
                     Func.DataCompare(_sGUIDForTestBatchNo, t, getSetKeyJsonStr(), _isContinue, _testLogConnection, _projectName, ref rtnMsg);
-                } else if (keyUq == "Set:SetTestFlowTranDel".ToLower()) {
-                    Func.SetTestFlowTranDel(_sGUIDForTestBatchNo, t.RowID, t, _testLogConnection, ref rtnMsg);
+                } else if (keyUq == "Set:SetFlowTestTranDel".ToLower()) {
+                    Func.SetFlowTestTranDel(_sGUIDForTestBatchNo, t.RowID, t, _testLogConnection, ref rtnMsg);
                 } else if (!onRunStep(keyUq, ref t, ref rtnList, ref rtnMsg)) {
                     Console.WriteLine("-- Test Message -- unknown runStep : " + keyUq);
                 }
@@ -202,13 +202,13 @@ namespace RollsMary.Data.FlowTests {
                 TestFlowResultDtlModel testResultDtlModel = Func.AddToTestFlowResult(rtnList, _sGUIDForTestBatchNo, sw, _iTestCaseSeqNo, t, rtnMsg, false, null, _rstLst);
                 if (testResultDtlModel.wTestResult == "Fail") {
                     currTestRst = "Fail";
-                    _rtnMsg = testResultDtlModel.wTestResultMessage;
+                    _rtnMsg = testResultDtlModel.wMsg;
                 }
             } catch (Exception _ex) {
                 TestFlowResultDtlModel testResultDtlModel = Func.AddToTestFlowResult(rtnList, _sGUIDForTestBatchNo, sw, _iTestCaseSeqNo, t, _ex.Message, true, null, _rstLst);
                 currTestRst = "Fail";
                 _isContinue = false;
-                _rtnMsg = testResultDtlModel.wTestResultMessage;
+                _rtnMsg = testResultDtlModel.wMsg;
             }
 
             if (currTestRst != "") _testResult = currTestRst;
@@ -265,15 +265,15 @@ namespace RollsMary.Data.FlowTests {
             }
         }
 
-        protected void runSetTestFlowTranDel(string p_processGrp, string p_batchNo) {
+        protected void runSetFlowTestTranDel(string p_processGrp, string p_batchNo) {
             _processGrp = p_processGrp;
             __sGUIDForTestBatchNo = p_batchNo;
             __testLogConnection = System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString;
             List<TestFlowCaseModel> tcl = __testCaseList.Where(w => w.wProcessGrp == _processGrp && w.wStep > 0).OrderBy(s => s.wStep).ToList();
             foreach (TestFlowCaseModel t in tcl) {
-                if (t.wMethod == "SetTestFlowTranDel") {
+                if (t.wMethod == "SetFlowTestTranDel") {
                     string rtnMsg = "";
-                    Func.SetTestFlowTranDel(__sGUIDForTestBatchNo, t.RowID, t, __testLogConnection, ref rtnMsg);
+                    Func.SetFlowTestTranDel(__sGUIDForTestBatchNo, t.RowID, t, __testLogConnection, ref rtnMsg);
                 }
             }
         }
@@ -307,6 +307,7 @@ namespace RollsMary.Data.FlowTests {
         public void AfterAllTest() {
             //Save result to DB.
             Func.SaveTestFlowResult(__dtTestStartTime, __testResultList, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, __testLogConnection, __testProcessID);
+            Func.SaveTestFlowResultDtlCall(__testResultList);
         }
 
         public bool stepStart(string p_processGrp, bool p_runFinishWhenFail) {
@@ -322,7 +323,7 @@ namespace RollsMary.Data.FlowTests {
         }
 
         public bool stepFinish() {
-            if (!_ctrl.stepSetTestFlowTranDel()) return false;
+            if (!_ctrl.stepSetFlowTestTranDel()) return false;
 
             if (!_ctrl.stepFinish(false)) return false;
 

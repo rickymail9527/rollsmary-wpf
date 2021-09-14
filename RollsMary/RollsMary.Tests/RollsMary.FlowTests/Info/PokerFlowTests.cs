@@ -465,8 +465,8 @@ namespace RollsMary.Data.FlowTests {
         }
 
         //  [Test()]
-        public void TestSetTestFlowTranDel() {
-            runSetTestFlowTranDel("SetProcessPokerTran", "a713d28d-8b75-4970-95a4-a9b58cab912d");
+        public void TestSetFlowTestTranDel() {
+            runSetFlowTestTranDel("SetProcessPokerTran", "a713d28d-8b75-4970-95a4-a9b58cab912d");
         }
 
         //  [Test()]

@@ -14639,7 +14639,7 @@
     <value>詳情</value>
   </data>
 	<data name="typePOPUPLIST_Core" xml:space="preserve">
-    <value>详情</value>
+    <value>詳情</value>
   </data>
 	<data name="typePopupNameCard_Core" xml:space="preserve">
     <value>名片</value>
@@ -35240,11 +35240,28 @@
   <data name="typeMarkerActionType_TIMELY" xml:space="preserve">
     <value>及時M</value>
   </data>
+	<data name="typeRCHECKOUTSETTLEINSTANTRPT_Report" xml:space="preserve">
+    <value>實時回贈即出佣金報表</value>
+  </data>
+	<data name="btnPrintCheckOutSettleInstantRpt" xml:space="preserve">
+    <value>列印實時回贈即出佣金報表</value>	
+  </data>
+	<data name="txtSettleTranInstant" xml:space="preserve">
+    <value>現金客即出轉碼</value>
+  </data>
+	<data name="txtIncludeSettleTranInstant" xml:space="preserve">
+    <value>包括</value>
+  </data>
+	<data name="txtNotIncludeSettleTranInstant" xml:space="preserve">
+    <value>不包括</value>
+  </data>
+	<data name="txtOnlyIncludeSettleTranInstant" xml:space="preserve">
+    <value>只顯示現金客即出轉碼</value>
+  </data>
   <data name="txt_MD" xml:space="preserve">
     <value>MD</value>
   </data>
   <data name="txt_CM" xml:space="preserve">
     <value>CM</value>
   </data>
-	
 </root>

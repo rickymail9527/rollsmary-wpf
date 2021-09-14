@@ -124,6 +124,8 @@
     <Compile Include="Controllers\V2\FinanceV2Controller.cs" />
     <Compile Include="Controllers\V3\SunSupremeInternalController.cs" />
     <Compile Include="Controllers\V3\SunSupremeController.cs" />
+    <Compile Include="Controllers\V4\SunSupremeController.cs" />
+    <Compile Include="Controllers\V4\SunSupremeInternalController.cs" />
     <Compile Include="DataContext\Finance.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -138,9 +140,13 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Info\DataAccessObject.cs" />
+    <Compile Include="Info\DataAccessObjectV4.cs" />
     <Compile Include="Info\DataAccessObjectV2.cs" />
     <Compile Include="Models\Attributes\ExceptionHandlingAttribute.cs" />
+    <Compile Include="Models\Filter\AppTokenExtendFilter.cs" />
+    <Compile Include="Models\Filter\AppIdleFilter.cs" />
     <Compile Include="Models\Filter\DeviceHashActionFilter.cs" />
+    <Compile Include="Models\Filter\JwtAuthActionFilterV4.cs" />
     <Compile Include="Models\Filter\JwtAuthActionFilterV2.cs" />
     <Compile Include="Models\Filter\JwtAuthActionFilter.cs" />
     <Compile Include="Models\Filter\SystemMaintenanceFilter.cs" />
@@ -152,6 +158,7 @@
     <Compile Include="Models\V1\CancelLivePitRequest.cs" />
     <Compile Include="Models\V1\CheckTelBindingStatus.cs" />
     <Compile Include="Models\V2\AddAppOpinion.cs" />
+    <Compile Include="Models\V2\AutoExtendToken.cs" />
     <Compile Include="Models\V2\AutoExpireToken.cs" />
     <Compile Include="Models\V2\CageLogin.cs" />
     <Compile Include="Models\V2\AgentRocketChatMessage.cs" />
@@ -169,6 +176,8 @@
     <Compile Include="Models\V2\GetAgentBal.cs" />
     <Compile Include="Models\V2\GetAgentBFExpenseSummary.cs" />
     <Compile Include="Models\V2\GetAgentBFPointSummary.cs" />
+    <Compile Include="Models\V2\GetAgentTotCommissionDtl.cs" />
+    <Compile Include="Models\V2\GetSupremeLookUp.cs" />
     <Compile Include="Models\V2\GetSupremeSysSetting.cs" />
     <Compile Include="Models\V2\GetLastFinAppTerms.cs" />
     <Compile Include="Models\V2\GetAgentCapital.cs" />
@@ -444,6 +453,8 @@
     <Compile Include="Models\V2\GetAgentPermission.cs" />
     <Compile Include="Models\V2\UserTelLogin.cs" />
     <Compile Include="Models\V2\ValidateJwtToken.cs" />
+    <Compile Include="Models\V2\GetAgentTotCommission.cs" />
+    <Compile Include="NamespaceHttpControllerSelector.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SystemClass\Crypt.cs" />
     <Compile Include="SystemClass\AcceptNonCryptAttribute.cs" />
