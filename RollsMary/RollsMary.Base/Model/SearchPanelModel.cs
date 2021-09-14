@@ -334,6 +334,12 @@ namespace RollsMary.Base.Model {
         CheckBox19,
         CheckBox20,
 
+        CheckBox21,
+        CheckBox22,
+        CheckBox23,
+        CheckBox24,
+        CheckBox25,
+
         UcIntRange,
         UcIntRange2,
         UcIntRange3,

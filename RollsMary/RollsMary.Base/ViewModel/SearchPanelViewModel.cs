@@ -455,6 +455,11 @@ namespace RollsMary.Base.ViewModel {
             RaisePropertyChanged("NViswCheckBox18");
             RaisePropertyChanged("NViswCheckBox19");
             RaisePropertyChanged("NViswCheckBox20");
+            RaisePropertyChanged("NViswCheckBox21");
+            RaisePropertyChanged("NViswCheckBox22");
+            RaisePropertyChanged("NViswCheckBox23");
+            RaisePropertyChanged("NViswCheckBox24");
+            RaisePropertyChanged("NViswCheckBox25");
             RaisePropertyChanged("NVisUcIntRange");
             RaisePropertyChanged("NVisUcIntRange2");
             RaisePropertyChanged("NVisUcIntRange3");
@@ -538,6 +543,11 @@ namespace RollsMary.Base.ViewModel {
             RaisePropertyChanged("SeqwCheckBox18");
             RaisePropertyChanged("SeqwCheckBox19");
             RaisePropertyChanged("SeqwCheckBox20");
+            RaisePropertyChanged("SeqwCheckBox21");
+            RaisePropertyChanged("SeqwCheckBox22");
+            RaisePropertyChanged("SeqwCheckBox23");
+            RaisePropertyChanged("SeqwCheckBox24");
+            RaisePropertyChanged("SeqwCheckBox25");
             RaisePropertyChanged("SeqUcIntRange");
             RaisePropertyChanged("SeqUcIntRange2");
             RaisePropertyChanged("SeqUcIntRange3");
@@ -889,6 +899,31 @@ namespace RollsMary.Base.ViewModel {
                                             wCheckBox20 = _Value;
                                         }
                                         break;
+                                    case SearchControl.CheckBox21:
+                                        if (_Name == "CheckValue") {
+                                            wCheckBox21 = _Value;
+                                        }
+                                        break;
+                                    case SearchControl.CheckBox22:
+                                        if (_Name == "CheckValue") {
+                                            wCheckBox22 = _Value;
+                                        }
+                                        break;
+                                    case SearchControl.CheckBox23:
+                                        if (_Name == "CheckValue") {
+                                            wCheckBox23 = _Value;
+                                        }
+                                        break;
+                                    case SearchControl.CheckBox24:
+                                        if (_Name == "CheckValue") {
+                                            wCheckBox24 = _Value;
+                                        }
+                                        break;
+                                    case SearchControl.CheckBox25:
+                                        if (_Name == "CheckValue") {
+                                            wCheckBox25 = _Value;
+                                        }
+                                        break;
                                     case SearchControl.UcIntRange:
                                         Set_UcIntRange_Config(_Name, _Value, UcIntRangeVM);
                                         break;
@@ -1194,6 +1229,21 @@ namespace RollsMary.Base.ViewModel {
                         break;
                     case SearchControl.CheckBox20:
                         _ConfigStr += "CheckValue" + "=" + wCheckBox20;
+                        break;
+                    case SearchControl.CheckBox21:
+                        _ConfigStr += "CheckValue" + "=" + wCheckBox21;
+                        break;
+                    case SearchControl.CheckBox22:
+                        _ConfigStr += "CheckValue" + "=" + wCheckBox22;
+                        break;
+                    case SearchControl.CheckBox23:
+                        _ConfigStr += "CheckValue" + "=" + wCheckBox23;
+                        break;
+                    case SearchControl.CheckBox24:
+                        _ConfigStr += "CheckValue" + "=" + wCheckBox24;
+                        break;
+                    case SearchControl.CheckBox25:
+                        _ConfigStr += "CheckValue" + "=" + wCheckBox25;
                         break;
                     case SearchControl.UcIntRange:
                         _ConfigStr += Get_UcIntRange_Config(item, UcIntRangeVM);
@@ -1666,6 +1716,36 @@ namespace RollsMary.Base.ViewModel {
                             AddShortItem("", wCheckBox20Text, wCheckBox20Content);
                         }
                         //_ConfigStr += "CheckValue" + "=" + wCheckBox20;
+                        break;
+                    case SearchControl.CheckBox21:
+                        if (wCheckBox20 == "Y") {
+                            AddShortItem("", wCheckBox21Text, wCheckBox21Content);
+                        }
+                        //_ConfigStr += "CheckValue" + "=" + wCheckBox21;
+                        break;
+                    case SearchControl.CheckBox22:
+                        if (wCheckBox22 == "Y") {
+                            AddShortItem("", wCheckBox22Text, wCheckBox22Content);
+                        }
+                        //_ConfigStr += "CheckValue" + "=" + wCheckBox22;
+                        break;
+                    case SearchControl.CheckBox23:
+                        if (wCheckBox23 == "Y") {
+                            AddShortItem("", wCheckBox23Text, wCheckBox23Content);
+                        }
+                        //_ConfigStr += "CheckValue" + "=" + wCheckBox23;
+                        break;
+                    case SearchControl.CheckBox24:
+                        if (wCheckBox24 == "Y") {
+                            AddShortItem("", wCheckBox24Text, wCheckBox24Content);
+                        }
+                        //_ConfigStr += "CheckValue" + "=" + wCheckBox24;
+                        break;
+                    case SearchControl.CheckBox25:
+                        if (wCheckBox25 == "Y") {
+                            AddShortItem("", wCheckBox25Text, wCheckBox25Content);
+                        }
+                        //_ConfigStr += "CheckValue" + "=" + wCheckBox25;
                         break;
                     case SearchControl.UcIntRange:
                         AddShortItem(UcIntRangeVM);
@@ -4613,6 +4693,185 @@ namespace RollsMary.Base.ViewModel {
 
         #endregion wCheckBox20
 
+        #region wCheckBox21
+
+        private string _wCheckBox21 = "N";
+        public string wCheckBox21 {
+            get { return _wCheckBox21; }
+            set { Set(() => wCheckBox21, ref _wCheckBox21, value); }
+        }
+
+        public string wCheckBox21Text {
+            get { return Get_Record(SearchControl.CheckBox21).pCheckBox_Text; }
+        }
+
+        public string wCheckBox21Content {
+            get { return Get_Record(SearchControl.CheckBox21).pCheckBox_Content; }
+        }
+
+        public int SeqwCheckBox21 {
+            get {
+                return Get_Seq(SearchControl.CheckBox21);
+            }
+        }
+
+        public Visibility NViswCheckBox21 {
+            get {
+                return Get_Vis(SearchControl.CheckBox21, ParentPanel.NormalPanel);
+            }
+        }
+
+        public Visibility AViswCheckBox21 {
+            get {
+                return Get_Vis(SearchControl.CheckBox21, ParentPanel.AdvPanel);
+            }
+        }
+
+        #endregion wCheckBox21
+
+        #region wCheckBox22
+
+        private string _wCheckBox22 = "N";
+        public string wCheckBox22 {
+            get { return _wCheckBox22; }
+            set { Set(() => wCheckBox22, ref _wCheckBox22, value); }
+        }
+
+        public string wCheckBox22Text {
+            get { return Get_Record(SearchControl.CheckBox22).pCheckBox_Text; }
+        }
+
+        public string wCheckBox22Content {
+            get { return Get_Record(SearchControl.CheckBox22).pCheckBox_Content; }
+        }
+
+        public int SeqwCheckBox22 {
+            get {
+                return Get_Seq(SearchControl.CheckBox22);
+            }
+        }
+
+        public Visibility NViswCheckBox22 {
+            get {
+                return Get_Vis(SearchControl.CheckBox22, ParentPanel.NormalPanel);
+            }
+        }
+
+        public Visibility AViswCheckBox22 {
+            get {
+                return Get_Vis(SearchControl.CheckBox22, ParentPanel.AdvPanel);
+            }
+        }
+
+        #endregion wCheckBox22
+
+        #region wCheckBox23
+
+        private string _wCheckBox23 = "N";
+        public string wCheckBox23 {
+            get { return _wCheckBox23; }
+            set { Set(() => wCheckBox23, ref _wCheckBox23, value); }
+        }
+
+        public string wCheckBox23Text {
+            get { return Get_Record(SearchControl.CheckBox23).pCheckBox_Text; }
+        }
+
+        public string wCheckBox23Content {
+            get { return Get_Record(SearchControl.CheckBox23).pCheckBox_Content; }
+        }
+
+        public int SeqwCheckBox23 {
+            get {
+                return Get_Seq(SearchControl.CheckBox23);
+            }
+        }
+
+        public Visibility NViswCheckBox23 {
+            get {
+                return Get_Vis(SearchControl.CheckBox23, ParentPanel.NormalPanel);
+            }
+        }
+
+        public Visibility AViswCheckBox23 {
+            get {
+                return Get_Vis(SearchControl.CheckBox23, ParentPanel.AdvPanel);
+            }
+        }
+
+        #endregion wCheckBox23
+
+        #region wCheckBox24
+
+        private string _wCheckBox24 = "N";
+        public string wCheckBox24 {
+            get { return _wCheckBox24; }
+            set { Set(() => wCheckBox24, ref _wCheckBox24, value); }
+        }
+
+        public string wCheckBox24Text {
+            get { return Get_Record(SearchControl.CheckBox24).pCheckBox_Text; }
+        }
+
+        public string wCheckBox24Content {
+            get { return Get_Record(SearchControl.CheckBox24).pCheckBox_Content; }
+        }
+
+        public int SeqwCheckBox24 {
+            get {
+                return Get_Seq(SearchControl.CheckBox24);
+            }
+        }
+
+        public Visibility NViswCheckBox24 {
+            get {
+                return Get_Vis(SearchControl.CheckBox24, ParentPanel.NormalPanel);
+            }
+        }
+
+        public Visibility AViswCheckBox24 {
+            get {
+                return Get_Vis(SearchControl.CheckBox24, ParentPanel.AdvPanel);
+            }
+        }
+
+        #endregion wCheckBox24
+
+        #region wCheckBox25
+
+        private string _wCheckBox25 = "N";
+        public string wCheckBox25 {
+            get { return _wCheckBox25; }
+            set { Set(() => wCheckBox25, ref _wCheckBox25, value); }
+        }
+
+        public string wCheckBox25Text {
+            get { return Get_Record(SearchControl.CheckBox25).pCheckBox_Text; }
+        }
+
+        public string wCheckBox25Content {
+            get { return Get_Record(SearchControl.CheckBox25).pCheckBox_Content; }
+        }
+
+        public int SeqwCheckBox25 {
+            get {
+                return Get_Seq(SearchControl.CheckBox25);
+            }
+        }
+
+        public Visibility NViswCheckBox25 {
+            get {
+                return Get_Vis(SearchControl.CheckBox25, ParentPanel.NormalPanel);
+            }
+        }
+
+        public Visibility AViswCheckBox25 {
+            get {
+                return Get_Vis(SearchControl.CheckBox25, ParentPanel.AdvPanel);
+            }
+        }
+
+        #endregion wCheckBox25
 
         #region UcIntRange
         public int SeqUcIntRange {
@@ -5471,6 +5730,11 @@ namespace RollsMary.Base.ViewModel {
             wCheckBox18 = "N";
             wCheckBox19 = "N";
             wCheckBox20 = "N";
+            wCheckBox21 = "N";
+            wCheckBox22 = "N";
+            wCheckBox23 = "N";
+            wCheckBox24 = "N";
+            wCheckBox25 = "N";
 
             if (_UcIntRangeVM != null) {
                 _UcIntRangeVM.Reset();

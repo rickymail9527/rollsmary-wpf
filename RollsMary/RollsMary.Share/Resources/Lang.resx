@@ -35273,5 +35273,13 @@
   <data name="txtIsHiddenPlay" xml:space="preserve">
     <value>密</value>
   </data>
-  
+  <data name="txtNormalRolling" xml:space="preserve">
+    <value>普通轉碼</value>
+  </data>
+ <data name="txtWithProgramRolling" xml:space="preserve">
+    <value>包含Program轉碼</value>
+  </data>
+ <data name="txtWithSettleTranInstant" xml:space="preserve">
+    <value>包含現金客即出轉碼</value>
+  </data>
 </root>

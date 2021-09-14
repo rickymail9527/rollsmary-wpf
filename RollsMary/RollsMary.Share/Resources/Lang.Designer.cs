@@ -48330,6 +48330,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 普通轉碼.
+        /// </summary>
+        public static string txtNormalRolling {
+            get {
+                return ResourceManager.GetString("txtNormalRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 一般.
         /// </summary>
         public static string txtNormalTitle {
@@ -70744,6 +70753,24 @@ namespace RollsMary.Share.Resources {
         public static string txtWithOutAccountingRole {
             get {
                 return ResourceManager.GetString("txtWithOutAccountingRole", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 包含Program轉碼.
+        /// </summary>
+        public static string txtWithProgramRolling {
+            get {
+                return ResourceManager.GetString("txtWithProgramRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 包含現金客即出轉碼.
+        /// </summary>
+        public static string txtWithSettleTranInstant {
+            get {
+                return ResourceManager.GetString("txtWithSettleTranInstant", resourceCulture);
             }
         }
         

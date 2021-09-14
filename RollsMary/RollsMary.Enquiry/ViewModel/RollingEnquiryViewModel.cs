@@ -198,22 +198,43 @@ namespace RollsMary.Enquiry.ViewModel {
                         pCheckBox_Text = Lang.txtGLAcc
 
                     });
+
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pControl = SearchControl.UcList4,
+                        pControl = SearchControl.CheckBox21,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
                         pSeq = 13,
-                        pVisibility = true,
-                        pParentPanel = ParentPanel.NormalPanel,
-                        pUcList_ItemList = Share.Global.OptionLst.RollingIncludeProgramOptLst.Options,
-                        pUcList_ItemListName = Lang.txtProgramRolling
+                        pCheckBox_Text = Lang.txtNormalRolling,
+
                     });
+
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pControl = SearchControl.UcList5,
-                        pSeq = 14,
+                        pControl = SearchControl.CheckBox22,
                         pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel,
-                        pUcList_ItemList = Share.Global.OptionLst.RollingIncludeCheckoutSettleOptLst.Options,
-                        pUcList_ItemListName = Lang.txtSettleTranInstant
+                        pSeq = 14,
+                        pCheckBox_Text = Lang.txtWithProgramRolling
+
                     });
+
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.CheckBox23,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pSeq = 15,
+                        pCheckBox_Text = Lang.txtWithSettleTranInstant
+
+                    });
+
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.CheckBox24,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pSeq = 16,
+                        pCheckBox_Text = Lang.txtWithHiddenPlay
+
+                    });
+
                     __spvm.UcAgentCodeVM.IsShowAgentRemark = false;
                     __spvm.UcAgentCodeVM.VisCompRelate = Visibility.Visible;
                     SetInitSearchPanel();
@@ -366,8 +387,11 @@ namespace RollsMary.Enquiry.ViewModel {
                 pIncludeLineGrpType = __spvm.wCheckBox6,
                 pExcludePropsChipAcct = __spvm.wCheckBox11,
                 pIncludeDownAgent = __spvm.wCheckBox16,
-                pIncludeProgramRolling = __spvm.UcList4VM.SelectedItem.Key,
-                pIncludeIsCheckOutSettle = __spvm.UcList5VM.SelectedItem.Key,
+                pIsNormalEnq = __spvm.wCheckBox21,
+                pIncludeProgramRolling = __spvm.wCheckBox22,
+                pIncludeIsCheckOutSettle = __spvm.wCheckBox23,
+                pWithHiddenPlay = __spvm.wCheckBox24
+
             };
             TotRollingTxt = Lang.global_txtTotalAmount + " : " + Lang.wRolling_10K;
             TotRollingSettleTxt = Lang.txtSettleCurrCode + " : ";
@@ -621,6 +645,8 @@ namespace RollsMary.Enquiry.ViewModel {
             __spvm.UcCompanyVM.wCompNo = LoginInfo.wCompNo;
             __spvm.UcCompanyVM.wCageCodeIn = LoginInfo.wCageCodeIn;
             __spvm.UcDateVM.wYearMth = LoginInfo.wYearMth;
+            __spvm.wCheckBox21 = "Y";
+
         }
         #endregion
 
