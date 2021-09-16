@@ -5704,7 +5704,7 @@ namespace RollsMary.Agent.ViewModel {
         public bool IsShowLastestWinLossDtl { get { return __IsShowLastestWinLossDtl; } set { Set(() => IsShowLastestWinLossDtl, ref __IsShowLastestWinLossDtl, value); } }
 
 
-        public bool IsShowHiddenPlay { get { return Check_RoleFunction("VIEW", "HIDDEN_PLAY"); } set { } }
+        public bool IsShowHiddenPlay { get { return Check_RoleFunction("SHOWHIDDENPLAY", "AGENT_SUMMARY"); } set { } }
         private bool __IsShowPokerLastestWinLoss = false;
         private bool __IsShowPokerLastestWinLossDtl = false;
         public bool IsShowPokerLastestWinLoss { get { return __IsShowPokerLastestWinLoss; } set { Set(() => IsShowPokerLastestWinLoss, ref __IsShowPokerLastestWinLoss, value); } }

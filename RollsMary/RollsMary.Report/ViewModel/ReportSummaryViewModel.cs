@@ -1129,7 +1129,7 @@ namespace RollsMary.Report.ViewModel {
                             SetTelB(pFunctionCd, __paramList);
                             IsSelected = true;
                             if (__paramList.Count(x => x.wLabelName.Equals("txtWithHiddenPlay")) > 0) {//OP#44929,保密玩
-                                if (!Check_RoleFunction("REPORT", "HIDDEN_PLAY")) {
+                                if (!Check_RoleFunction("SHOWHIDDENPLAY", "REPORT") && !Check_RoleFunction("SHOWHIDDENPLAY", pFunctionCd)) {
                                     __paramList = __paramList.Where(x => x.wLabelName != "txtWithHiddenPlay").ToList();//remove checkbox when no auth
                                 }
                             }

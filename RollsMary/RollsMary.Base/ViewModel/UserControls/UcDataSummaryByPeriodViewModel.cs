@@ -35,7 +35,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         #region getter and setter
         private bool _WithHiddenPlay_Rb = false;
         public bool WithHiddenPlay_Rb { get { return _WithHiddenPlay_Rb; } set { Set(() => WithHiddenPlay_Rb, ref _WithHiddenPlay_Rb, value); } }
-        public bool IsShowHiddenPlay { get { return Check_RoleFunction("VIEW", "HIDDEN_PLAY"); } set { } }
+        public bool IsShowHiddenPlay { get { return Check_RoleFunction("SHOWHIDDENPLAY", "AGENT_SUMMARY"); } set { } }
         private Visibility _VisTotalTitle_Rolling = Visibility.Collapsed;
         public Visibility VisTotalTitle_Rolling {
             get { return _VisTotalTitle_Rolling; }

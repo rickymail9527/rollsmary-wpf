@@ -132,6 +132,7 @@ namespace RollsMary.Rolling.ViewModel {
 
                     if (UcAgentVM.AgentData != null) {
                         GetRollingCentreSpecialRatioCheck(UcAgentVM.AgentData.wAgentCodeIn);
+                        IsEnableHiddenPlay = UcAgentVM.AgentData != null ? UcAgentVM.AgentData.wIsDirectCreditAcc == 'Y' : false;//OP#44927,保密玩只限有"直接授信" LABEL戶口
                     }
 
                 } else {
@@ -3536,6 +3537,7 @@ namespace RollsMary.Rolling.ViewModel {
             SelectedCardData = new GetRollTranDtlByTranNoResult();
             TypeCR = "CASH";
             IsEnableTypeCR = true;
+            IsEnableHiddenPlay = false;//OP#44927,保密玩
 
             wCashAmt = 0;
             wCapitalAmt = 0;
