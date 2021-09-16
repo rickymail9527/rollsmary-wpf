@@ -9,6 +9,7 @@ using RollsMary.Enquiry.EnquiryService;
 using RollsMary.Enquiry.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 
 namespace RollsMary.Enquiry.ViewModel {
@@ -28,7 +29,7 @@ namespace RollsMary.Enquiry.ViewModel {
 
         private EnquiryRepository _repository = new EnquiryRepository();
         private string _showLevel = string.Empty;
-
+               
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.ROLLINGENQUIRY;
@@ -38,6 +39,15 @@ namespace RollsMary.Enquiry.ViewModel {
             base.Set_ViewModel();
         }
 
+
+        private bool _IsHiddenMask = false;
+
+        public bool IsHiddenMask {
+            get { return _IsHiddenMask; }
+            set { Set(() => IsHiddenMask, ref _IsHiddenMask, value); }
+        }
+
+       
         public override void Preload() {
             //LoadData();
             __spvm.wText1 = "0";
@@ -87,6 +97,10 @@ namespace RollsMary.Enquiry.ViewModel {
             set { Set(() => DisplayDtlData, ref _DisplayDtlData, value); }
         }
 
+
+
+
+
         //Search Panel Binding
         private SearchPanelViewModel __spvm;
         public SearchPanelViewModel SearchPanelVM {
@@ -94,6 +108,10 @@ namespace RollsMary.Enquiry.ViewModel {
                 if (__spvm == null) {
                     __spvm = new SearchPanelViewModel(this.FunctionCd);
                     __spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
+                    __spvm.wCheckBox24 = null;
+                    IsHiddenMask = Check_RoleFunction("SHOWHIDDENPLAY", FunctionCd);
+                    base.Set_ViewModel();
+
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pSeq = 1,
                         pVisibility = true,
@@ -228,7 +246,7 @@ namespace RollsMary.Enquiry.ViewModel {
 
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.CheckBox24,
-                        pVisibility = true,
+                        pVisibility = IsHiddenMask,
                         pParentPanel = ParentPanel.NormalPanel,
                         pSeq = 16,
                         pCheckBox_Text = Lang.txtWithHiddenPlay
@@ -358,7 +376,8 @@ namespace RollsMary.Enquiry.ViewModel {
 
         #region Function
 
-        private void LoadData() {
+
+    private void LoadData() {
             GetRollEnqRt _rt = new GetRollEnqRt();
             decimal _rollingAmt = decimal.Zero;
             decimal.TryParse(__spvm.wText1, out _rollingAmt);
@@ -407,6 +426,7 @@ namespace RollsMary.Enquiry.ViewModel {
             else
                 LoadRollEnqData(_rt);
         }
+
 
         private async void LoadRollEnqData(GetRollEnqRt _rt) {
             IsBusy = true;

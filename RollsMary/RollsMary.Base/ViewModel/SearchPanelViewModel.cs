@@ -1718,7 +1718,7 @@ namespace RollsMary.Base.ViewModel {
                         //_ConfigStr += "CheckValue" + "=" + wCheckBox20;
                         break;
                     case SearchControl.CheckBox21:
-                        if (wCheckBox20 == "Y") {
+                        if (wCheckBox21 == "Y") {
                             AddShortItem("", wCheckBox21Text, wCheckBox21Content);
                         }
                         //_ConfigStr += "CheckValue" + "=" + wCheckBox21;
