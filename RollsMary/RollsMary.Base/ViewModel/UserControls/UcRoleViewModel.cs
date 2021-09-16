@@ -1,4 +1,5 @@
 ﻿using RollsMary.Base.Model;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -21,9 +22,14 @@ namespace RollsMary.Base.ViewModel.UserControls {
             ModuleTitle = "Uc Role";
         }
 
+        private List<mRoleModel> __clst = new List<mRoleModel>();
         public List<mRoleModel> RoleResult {
             get {
-                return Share.Global.SysInfo.mRole;
+                                                                                                                if (SysInfo.mRole.Count > 0)
+                __clst = SysInfo.mRole;
+
+                __clst.Sort();
+                return __clst;
             }
         }
 

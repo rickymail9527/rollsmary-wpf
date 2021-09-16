@@ -328,14 +328,6 @@
                                                             </i:EventTrigger>
                                                         </i:Interaction.Triggers>
                                                     </MenuItem>
-                                                    <MenuItem 
-                                    Header="{x:Static lang:Lang.wRoleCd}">
-                                                        <i:Interaction.Triggers>
-                                                            <i:EventTrigger EventName="Click">
-                                                                <i:InvokeCommandAction Command="{Binding ExportCustWinLossCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
-                                                            </i:EventTrigger>
-                                                        </i:Interaction.Triggers>
-                                                    </MenuItem>
                                                 </ContextMenu>
                                             </StackPanel.ContextMenu>
                                         </StackPanel>
