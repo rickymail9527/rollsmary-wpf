@@ -262,8 +262,10 @@ namespace RollsMary.Rolling.ViewModel {
 
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            GetRollingCenterLstRst = null;
-            Run_Base_Command(CommandLst.SearchCommand);
+            if (pFunctionCd == "ROLLCENTERDTL" && pRtnType == PopupResultType.Success) {
+                GetRollingCenterLstRst = null;
+                Run_Base_Command(CommandLst.SearchCommand);
+            }            
         }
 
         public override void Run_ResetCommand() {

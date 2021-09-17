@@ -49,7 +49,7 @@ namespace RollsMary.Share.Global.Constants {
         };
 
         public readonly static List<SubRecType> VALID_ACCOUNT_SUB_REC_TYPE_LIST = new List<SubRecType>() {
-            SubRecType.SPECIFICCOMM_APP
+            SubRecType.SPECIFICCOMM_APP, SubRecType.RETURNCOMM_APP
         };
     }
 }
