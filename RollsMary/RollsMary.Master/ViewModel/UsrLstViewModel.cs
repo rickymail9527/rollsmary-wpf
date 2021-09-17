@@ -48,17 +48,18 @@ namespace RollsMary.Master.ViewModel {
 
         public override void Preload() {
 
-            if (ParamIn.bData != null) {
-                _roleCd = ParamIn.bData.ToString();
+
+            if (ParamIn != null)
+            {
+                if (ParamIn.bData != null)
+                {
+                    _roleCd = ParamIn.bData.ToString();
+                    _spvm.UcRoleVM.wRoleCd = _roleCd;
+                }
+
             }
-
-            if (_roleCd != null) {
-
-                _spvm.UcRoleVM.wRoleCd = _roleCd;
-            }
-
-            Run_Base_Command(CommandLst.SearchCommand);
-            base.Preload();
+                Run_Base_Command(CommandLst.SearchCommand);
+                base.Preload(); 
         }
 
         private ObservableCollection<GetUsrListResult> _UserLstResult;
