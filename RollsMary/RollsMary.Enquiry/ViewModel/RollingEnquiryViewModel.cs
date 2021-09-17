@@ -108,7 +108,6 @@ namespace RollsMary.Enquiry.ViewModel {
                 if (__spvm == null) {
                     __spvm = new SearchPanelViewModel(this.FunctionCd);
                     __spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
-                    __spvm.wCheckBox24 = null;
                     IsHiddenMask = Check_RoleFunction("SHOWHIDDENPLAY", FunctionCd);
                     base.Set_ViewModel();
 
