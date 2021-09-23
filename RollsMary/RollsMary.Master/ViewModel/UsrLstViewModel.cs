@@ -1,7 +1,9 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows.Controls;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -69,6 +71,15 @@ namespace RollsMary.Master.ViewModel {
             set { Set(() => UserLstResult, ref _UserLstResult, value); }
         }
 
+
+        private ObservableCollection<GetUsrListResult> _UserLstExportResult;
+
+        public ObservableCollection<GetUsrListResult> UserLstExportResult {
+            get { return _UserLstExportResult; }
+            set { Set(() => UserLstExportResult, ref _UserLstExportResult, value); }
+        }
+
+
         //Search Panel Binding
         private SearchPanelViewModel _spvm;
         public SearchPanelViewModel SearchPanelVM {
@@ -130,12 +141,56 @@ namespace RollsMary.Master.ViewModel {
             base.Run_SearchCommand();
         }
 
-        //public override void Run_ListViewExportCommand(object pListView) {
-        //    base.Base_ListViewExport<GetUsrListResult>(pListView);
-        //}
+        
 
-        //Grid Command
-        private RelayCommand<object> __editGrid;
+
+        public async override void Run_ListViewExportCommand(object pListView) {
+            IsBusy = true;
+            try
+            {
+                UserListRt _rt = new UserListRt()
+                {
+                    bSort = _UcPagerVM.SortParam,
+                    bPageNum = 1,
+                    bPageSize = int.MaxValue,
+                    wRoleCd = (_spvm != null && _spvm.UcRoleVM != null) ? _spvm.UcRoleVM.wRoleCd : string.Empty,
+                    wDept = _spvm.UcList1VM.SelectedItem.Key,
+                    wSearchUsrId = _spvm.wText1,
+                    wCName = _spvm.wText2,
+                    wStatus = _spvm.UcList2VM.SelectedItem.Key,
+                    wLineGrp = LoginInfo.wLineGrp
+                };
+                GetUserLstRp _u = await _repository.GetUserLst(_rt);
+
+                if (_u.msg == "OK")
+                {
+                    if (_u.wRecordCount > 0)
+                    {
+                        Share.Helper.Report.ExportToExcel.ExportFromListView<GetUsrListResult>(pListView as ListView, _u.mLst);
+
+                    }
+
+                    else
+                    {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                }
+                else
+                {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                }
+            }
+            finally
+            {
+                IsBusy = false;
+            }
+            base.Run_ListViewExportAllCommand(pListView);
+           
+        }
+
+
+//Grid Command
+private RelayCommand<object> __editGrid;
         public RelayCommand<object> editGrid {
             get {
                 if (__editGrid == null) {
