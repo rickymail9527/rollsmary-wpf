@@ -10,6 +10,7 @@ namespace RollsMary.Share.Models.SMS {
         public string wIsUpAgent { get; set; }
 
         public Dictionary<string, decimal> wStoreAmtDict { get; set; }
+        public Dictionary<string, Dictionary<string, decimal>> wStoreAmtDictByType { get; set; }
 
         public Dictionary<string, decimal> wStoreChangeAmtDict { get; set; }
 
@@ -137,6 +138,36 @@ namespace RollsMary.Share.Models.SMS {
                 //        rtnStr += (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreChangeAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currCodeDisplay;
                 //    rtnStr += ")";
                 //}
+                return rtnStr;
+            }
+            set { wChipBAmountStr = value; }
+        }
+
+        public string wChipBAmountStrByType {
+            get {
+                string rtnStr = string.Empty;
+                string currCodeDisplay;
+                string currTypeDisplay;
+                foreach (string currKey in wStoreAmtDictByType.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
+
+                    foreach (string StoreTypeKey in wStoreAmtDictByType[currKey].Keys) {
+
+                        currTypeDisplay = StoreTypeKey.ToSMSLvl3Tag();
+
+                        if (wStoreAmtDictByType[currKey][StoreTypeKey] > 0) {
+                            rtnStr += (isNoSpaceAfterAction ? "<wtxtDeposit>" : "<wtxtDeposit> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDictByType[currKey][StoreTypeKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currTypeDisplay;
+                        } else if (wStoreAmtDictByType[currKey][StoreTypeKey] < 0) {
+                            rtnStr += (isNoSpaceAfterAction ? "<wtxtWithdraw>" : "<wtxtWithdraw> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDictByType[currKey][StoreTypeKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currTypeDisplay;
+                        }
+                    }
+
+                    rtnStr += " " + currCodeDisplay;
+
+                }
+             
                 return rtnStr;
             }
             set { wChipBAmountStr = value; }

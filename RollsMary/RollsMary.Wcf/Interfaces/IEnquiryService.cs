@@ -53,6 +53,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SUNERP_SetSMSDtl")]
+        GetSMSDtlByIdRp SUNERP_SetSMSDtl(SetSMSDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetIOEnquiry")]
         GetIOEnquiryRp GetIOEnquiry(GetIOEnquiryRt pRt);
 
@@ -94,5 +99,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetIVRActionVerifyRequestDtl_Enquiry")]
         GetIVRActionVerifyRequestDtl_EnquiryRp GetIVRActionVerifyRequestDtl_Enquiry(GetIVRActionVerifyRequestDtl_EnquiryRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTranLogDetail")]
+        GetTranLogDetailRp GetTranLogDetail(GetTranLogDetailRt pRt);
     }
 }

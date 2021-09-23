@@ -156,6 +156,7 @@
     </Compile>
     <Compile Include="Extend\Agent\ActionAccountRelationshipsAnalysisResult.cs" />
     <Compile Include="Extend\Booking\AdditionalExpensesResult.cs" />
+    <Compile Include="Extend\Booking\GetAgentChipsByCage_CRMResult.cs" />
     <Compile Include="Extend\Booking\GetAirticketDetailsByOrderNoResult.cs" />
     <Compile Include="Extend\Booking\GetAirTicketPassengerLstResult.cs" />
     <Compile Include="Extend\Booking\GetAirTicketRouteLstResult.cs" />
@@ -654,9 +655,11 @@
     <Compile Include="RequestModels\Report\GetServiceCounterRt.cs" />
     <Compile Include="RequestModels\Report\GetTravelAgencyList_ReportRt.cs" />
     <Compile Include="RequestModels\Share\CRM_GetUsrSMSGroupBySMSTypeRt.cs" />
+    <Compile Include="RequestModels\Share\CRM_GetSMSAgentFollowTelRt.cs" />
     <Compile Include="RequestModels\Share\GetAgentAuthTelByCodeInRt.cs" />
     <Compile Include="RequestModels\Share\GetAgentAuthList_ByAgentCodeInForPassenger_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetAgentFollowLstRt.cs" />
+    <Compile Include="RequestModels\Share\GetFollowUsrVIPToSunPeopleRt.cs" />
     <Compile Include="RequestModels\Share\GetPurchaseLotNoForShareRt.cs" />
     <Compile Include="RequestModels\Share\GetSMSAdditionalExpensesBookingRt.cs" />
     <Compile Include="RequestModels\Share\GetAirportListForShareRt.cs" />

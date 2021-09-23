@@ -21,5 +21,6 @@ namespace RollsMary.Report.Service {
         Task<GetTeamMemberList_MarketingRp> GetTeamMemberList_MarketingAsync(GetTeamMemberList_MarketingRt pRt);
 
         Task<GetTeamListByUsrIdRp> GetTeamListByUsrId(GetTeamListByUsrIdRt pRt);
+        Task<GetRptGiftTicketLstRp> GetRptGiftTicketLst();
     }
 }

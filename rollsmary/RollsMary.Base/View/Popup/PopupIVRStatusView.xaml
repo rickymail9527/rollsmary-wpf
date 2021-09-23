@@ -38,7 +38,7 @@
                 <b:ListViewEx.View>
                     <GridView>
                         <GridViewColumn Header="{x:Static lang:Lang.wCName}" DisplayMemberBinding="{Binding wCName}" />
-                        <GridViewColumn Header="{x:Static lang:Lang.txtAgentType}" DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentTypeOptLst.Options}}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.txtAgentType}" DisplayMemberBinding="{Binding wType}" />
                         <GridViewColumn Header="{x:Static lang:Lang.txtBTM_TelCountryCode}" DisplayMemberBinding="{Binding tel_code}" />
                         <GridViewColumn Header="{x:Static lang:Lang.wTel}" DisplayMemberBinding="{Binding tel}" />
                         <GridViewColumn Header="{x:Static lang:Lang.txtIVRTelStatus}" DisplayMemberBinding="{Binding status,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:IVRTelStatusOptLst.Options}}" />

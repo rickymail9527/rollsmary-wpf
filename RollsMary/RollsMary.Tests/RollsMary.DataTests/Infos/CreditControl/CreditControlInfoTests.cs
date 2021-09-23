@@ -926,7 +926,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
             }
         }
         //**************************************************************************************************
-        [Test()]
+        [Test(), Timeout(800000)]
         public void GetCreditControlAgentListV2Test() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetCreditControlAgentListV2")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCreditControlAgentListV2").ToList();
@@ -1980,7 +1980,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
         }
 
 
-        [Test()]
+        [Test(), Timeout(80000)]
         public void GetCreditControl_ChipTran_DtlTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetCreditControl_ChipTran_Dtl")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCreditControl_ChipTran_Dtl").ToList();
@@ -2330,7 +2330,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
         }
 
 
-        [Test()]
+        [Test(), Timeout(600000)]
         public void GetCreditControlAgentRollingTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetCreditControlAgentRolling")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCreditControlAgentRolling").ToList();

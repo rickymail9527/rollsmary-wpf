@@ -93,6 +93,13 @@ namespace RollsMary.Data.DataContext.SUNERP.MarkerContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCurrCode, pSubRecType, pRecStatusKeys, pIsCompleted);
 			return ((ISingleResult<GetCreditApplicationListResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetInstantRebateApplication_ByAgentCodeIn")]
+		public ISingleResult<GetInstantRebateApplication_ByAgentCodeInResult> GetInstantRebateApplication_ByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pMainType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCurrCode, pMainType);
+			return ((ISingleResult<GetInstantRebateApplication_ByAgentCodeInResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetTelebetWalletTranByRowIDResult
@@ -1416,6 +1423,104 @@ namespace RollsMary.Data.DataContext.SUNERP.MarkerContext
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AppliedAmt", DbType="Decimal(18,4)")]
 		public System.Nullable<decimal> AppliedAmt
+		{
+			get
+			{
+				return this._AppliedAmt;
+			}
+			set
+			{
+				if ((this._AppliedAmt != value))
+				{
+					this._AppliedAmt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetInstantRebateApplication_ByAgentCodeInResult
+	{
+		
+		private long _RowID;
+		
+		private string _RefNo;
+		
+		private string _MainType;
+		
+		private string _CurrCode;
+		
+		private decimal _AppliedAmt;
+		
+		public GetInstantRebateApplication_ByAgentCodeInResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string RefNo
+		{
+			get
+			{
+				return this._RefNo;
+			}
+			set
+			{
+				if ((this._RefNo != value))
+				{
+					this._RefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MainType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string MainType
+		{
+			get
+			{
+				return this._MainType;
+			}
+			set
+			{
+				if ((this._MainType != value))
+				{
+					this._MainType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3)")]
+		public string CurrCode
+		{
+			get
+			{
+				return this._CurrCode;
+			}
+			set
+			{
+				if ((this._CurrCode != value))
+				{
+					this._CurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AppliedAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal AppliedAmt
 		{
 			get
 			{

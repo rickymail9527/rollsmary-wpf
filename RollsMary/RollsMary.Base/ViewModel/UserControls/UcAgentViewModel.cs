@@ -430,7 +430,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 //GetAgentLabelRp _u = __repository.GetAgentLabel(new GetByAgentCodeIn_Base() { pAgentCodeIn = pAgentCodeIn, pType = "AGENTSUMMARY", pLang = LoginInfo.wUsrSysLang });
                 //GetAgentLabelMDRp _umd = __repository.GetAgentLabelMDAsync(new GetAgentLabelMDRt() { pAgentCodeIn = wAgentCodeIn, pFunctionCd = "AGENT_SUMMARY", pLang = "zh-TW" });
 
-                var _Task_agentlabel = __repository.GetAgentLabelAsync(new GetByAgentCodeIn_Base() { pAgentCodeIn = pAgentCodeIn, pType = "AGENTSUMMARY", pLang = LoginInfo.wUsrSysLang });
+                var _Task_agentlabel = __repository.GetAgentLabelAsync(new GetAgentLabelRt() { pAgentCodeIn = pAgentCodeIn, pType = "AGENTSUMMARY", pLang = LoginInfo.wUsrSysLang, pDept = LoginInfo.wDept});
                 var _Task_agentlabelMD = __repository.GetAgentLabelMDAsync(new GetAgentLabelMDRt() { pAgentCodeIn = pAgentCodeIn, pFunctionCd = "AGENT_SUMMARY", pLang = LoginInfo.wUsrSysLang });
 
                 await Task.WhenAll(_Task_agentlabel, _Task_agentlabelMD);
@@ -838,7 +838,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public Visibility VisInActive { get { return AgentData != null && AgentData.wStatus == 'I' ? Visibility.Visible : Visibility.Collapsed; } }
 
         public Visibility VisCF_INACTIVE { get { return AgentData != null && AgentData.wIsCF_INACTIVE == 'Y' ? Visibility.Visible : Visibility.Collapsed; } }
-        public Visibility VisCF_NON_STANDARD { get { return AgentData != null && AgentData.wIsCF_NON_STANDARD == 'Y' ? Visibility.Visible : Visibility.Collapsed; } }
+        public Visibility VisCF_NON_STANDARD { get { return AgentData != null && AgentData.wIsCF_NON_STANDARD_Label == 'Y' ? Visibility.Visible : Visibility.Collapsed; } }
 
         private bool __Vis_AgentRemark = false;
 

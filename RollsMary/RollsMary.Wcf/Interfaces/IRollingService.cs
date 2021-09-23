@@ -568,6 +568,16 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetBlackListInfoByMatchKeyV2")]
         GetBlackListInfoByMatchKeyV2Rp GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentreAgentRelateLog")]
+        SetRollingCentreAgentRelateLogRp SetRollingCentreAgentRelateLog(SetRollingCentreAgentRelateLogRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCentreAgentRelateLog")]
+        GetRollingCentreAgentRelateLogRp GetRollingCentreAgentRelateLog(GetRollingCentreAgentRelateLogRt pRt);
+
         #region SUNERP
 
         [OperationInspectorBehavior]

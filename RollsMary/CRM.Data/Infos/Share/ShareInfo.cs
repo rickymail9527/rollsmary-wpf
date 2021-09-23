@@ -586,6 +586,22 @@ namespace CRM.Data.Infos.Share {
             }
         }
 
+        public String GetFollowUsrVIPToSunPeople(GetFollowUsrVIPToSunPeopleRt pRt, ref string pMsg) {
+            var _pFollowUsr = string.Empty;
+            try {
+                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.GetFollowUsrVIPToSunPeople(pRt.pAgentCodeIn, ref _pFollowUsr);
+                }
+                pMsg = "OK";
+                return _pFollowUsr;
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ShareInfo.GetFollowUsrVIPToSunPeople", e);
+                throw new Exception(e.Message);
+            }
+        }
+
         public List<GetAgentAuthTelByCodeInResult> GetAgentAuthTelByCodeIn(GetAgentAuthTelByCodeInRt pRt, ref string pMsg) {
             List<GetAgentAuthTelByCodeInResult> list = null;
 
@@ -1255,6 +1271,24 @@ namespace CRM.Data.Infos.Share {
 
             return list;
         }
+
+        public List<CRM_GetSMSAgentFollowTelResult> CRM_GetSMSAgentFollowTel(CRM_GetSMSAgentFollowTelRt pRt, ref string pMsg) {
+            List<CRM_GetSMSAgentFollowTelResult> _rtnList = null;
+            try {
+                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.CRM_GetSMSAgentFollowTel(pRt.pSMSType, pRt.pReferRid, pRt.pAgentCodeIn, pRt.pDepartment, pRt.pIsMainInCharge).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ShareInfo.CRM_GetSMSAgentFollowTel", e);
+                throw new Exception(e.Message);
+            }
+        }
+
+
         #endregion
     }
 }

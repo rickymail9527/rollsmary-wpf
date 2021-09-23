@@ -114,8 +114,8 @@ namespace CRM.Data.FlowTests {
         }
 
         //  [Test()]
-        public void TestSetTestFlowTranDel() {
-            runSetTestFlowTranDel("SetCorpEventProcess", "a713d28d-8b75-4970-95a4-a9b58cab912d");
+        public void TestSetFlowTestTranDel() {
+            runSetFlowTestTranDel("SetCorpEventProcess", "a713d28d-8b75-4970-95a4-a9b58cab912d");
         }
 
         //  [Test()]

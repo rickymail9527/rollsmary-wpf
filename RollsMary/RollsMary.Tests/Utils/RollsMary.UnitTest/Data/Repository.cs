@@ -4,12 +4,13 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
-using System.IO;
+using System.Linq;
 
 namespace RollsMary.UnitTest.Data {
 
     public class Repository {
         private static Dictionary<string, string> __connectionStrDict = new Dictionary<string, string>();
+        private static Dictionary<string, string> __classModule = new Dictionary<string, string>();
         private static string __testEnvironment = "";
         private static string __testDBName = "";
         //private static string __tableNameStr = "";
@@ -31,9 +32,11 @@ namespace RollsMary.UnitTest.Data {
             //__testFlowtableNameStr_CRM = ConfigurationManager.AppSettings["CRM_TEST_FLOW_TABLE_NAME"];
 
             UnitTest.Data.Repository.InitRepository("UNITTEST");
+            SetClassModuleDict();
         }
 
         public static void InitRepository(string projectName) {
+
             if (!__connectionStrDict.ContainsKey(projectName)) {
                 string _dbStrName = ConfigurationManager.AppSettings[projectName + "_CONNECTION_STR"];
 
@@ -85,7 +88,6 @@ namespace RollsMary.UnitTest.Data {
         }
 
         public static List<TestCaseModel> GetUnitTestQueryList(string version, string module, string pDBName = "ROLLSMARY", string projectName = "UNITTEST") {
-            //string _spName = (pDBName == "ROLLSMARY") ? "RollsmarySpq.GetUnitTest_Rm" : "CrmSpq.GetUnitTest_Crm";
             string _spName = "qaSpq.GetUnitTest";
             List<TestCaseModel> _rsltList = new List<TestCaseModel>();
 
@@ -265,7 +267,107 @@ AND wStatus = 'A'";
 
             return _rsltList;
         }
+
+        public static void SetClassModuleDict() {
+            // RollsMary.Data
+            __classModule.Add("RollsMary.Data.Infos.Accounting.Tests.AccountingInfoTests", "Accounting");
+            __classModule.Add("RollsMary.Data.Infos.Agent.Tests.AgentInfoTests", "Agent");
+            __classModule.Add("RollsMary.Data.Infos.Base.Tests.BaseInfoTests", "Base");
+            __classModule.Add("RollsMary.Data.Infos.BPlay.Tests.BPlayInfoTests", "BPlay");
+            __classModule.Add("RollsMary.Data.Infos.Core.Tests.CoreInfoTests", "Core");
+            __classModule.Add("RollsMary.Data.Infos.CreditControl.Tests.CreditControlInfoTests", "CreditControl");
+            __classModule.Add("RollsMary.Data.Infos.EMI.Tests.EMIInfoTests", "EMI");
+            __classModule.Add("RollsMary.Data.Infos.Enquiry.Tests.EnquiryInfoTests", "Enquiry");
+            __classModule.Add("RollsMary.Data.Infos.Expense.Tests.ExpenseInfoTests", "Expense");
+            __classModule.Add("RollsMary.Data.Infos.Foreign.Tests.ForeignInfoTests", "Foreign");
+            __classModule.Add("RollsMary.Data.Infos.IVR.Tests.IVRInfoTests", "IVR");
+            __classModule.Add("RollsMary.Data.Infos.Marker.Tests.MarkerInfoTests", "Marker");
+            __classModule.Add("RollsMary.Data.Infos.Marketing.Tests.MarketingInfoTests", "Marketing");
+            __classModule.Add("RollsMary.Data.Infos.Master.Tests.MasterInfoTests", "Master");
+            __classModule.Add("RollsMary.Data.Infos.OpCentralDb.Tests.OpCentralInfoTests", "OpCentral");
+            __classModule.Add("RollsMary.Data.Infos.Operate.Tests.OperateInfoTests", "Operate");
+            __classModule.Add("RollsMary.Data.Infos.OperateDb.Tests.OperateDbInfoTests", "OperateDb");
+            __classModule.Add("RollsMary.Data.Infos.OpWSDb.Tests.OpWSDbInfoTests", "OpWsDb");
+            __classModule.Add("RollsMary.Data.Infos.Others.Tests.OthersInfoTests", "Others");
+            __classModule.Add("RollsMary.Data.Infos.Place.Tests.PlaceInfoTests", "Place");
+            __classModule.Add("RollsMary.Data.Infos.Poker.Tests.PokerInfoTests", "Poker");
+            __classModule.Add("RollsMary.Data.Infos.Report.Tests.ReportInfoTests", "Report");
+            __classModule.Add("RollsMary.Data.Infos.ReportOperateDb.Tests.ReportOperateDbInfoTests", "ReportOperateDb");
+            __classModule.Add("RollsMary.Data.Infos.Rolling.Tests.RollingInfoTests", "Rolling");
+            __classModule.Add("RollsMary.Data.Infos.Settlement.Tests.SettlementInfoTests", "Settlement");
+            __classModule.Add("RollsMary.Data.Infos.SMS.Tests.SMSInfoTests", "SMS");
+            __classModule.Add("RollsMary.Data.Infos.SMSOperateDb.Tests.SMSOperateDbInfoTests", "SMSOperateDb");
+            __classModule.Add("RollsMary.Data.Infos.Store.Tests.StoreInfoTests", "Store");
+            __classModule.Add("RollsMary.Data.Infos.Telebet.Tests.TelebetInfoTests", "Telebet");
+            __classModule.Add("RollsMary.Data.Infos.UpdateClient.Tests.UpdateClientInfoTests", "UpdateClient");
+            __classModule.Add("RollsMary.Data.Infos.VIP.Tests.VIPInfoTests", "VIP");
+            __classModule.Add("RollsMary.Data.Infos.WebApi.Tests.WebApiInfoTests", "WebApi");
+            __classModule.Add("RollsMary.Data.Infos.WebApiOperateDb.Tests.WebApiOperateDbInfoTests", "WebApiOperateDb");
+            // Crm.Data
+            __classModule.Add("CRM.Data.Infos.Agent.Tests.AgentInfoTests", "Agent");
+            __classModule.Add("CRM.Data.Infos.Booking.Tests.BookingInfoTests", "Booking");
+            __classModule.Add("CRM.Data.Infos.IM.Tests.IMInfoTests", "IM");
+            __classModule.Add("CRM.Data.Infos.Inventory.Tests.InventoryInfoTests", "Inventory");
+            __classModule.Add("CRM.Data.Infos.Marketing.Tests.MarketingInfoTests", "Marketing");
+            __classModule.Add("CRM.Data.Infos.Master.Tests.MasterInfoTests", "Master");
+            __classModule.Add("CRM.Data.Infos.Other.Tests.OtherInfoTests", "Other");
+            __classModule.Add("CRM.Data.Infos.Share.Tests.ShareInfoTests", "Share");
+            __classModule.Add("CRM.DataTests.Infos.Report.ReportInfoTest", "Report");
+            // WebAPI
+            __classModule.Add("RollsMary.WebAPI.BNU.Info.Tests.BNUv1Tests", "WebAPI_BNU");
+            __classModule.Add("RollsMary.WebAPI.BTM.Info.Tests.BTMv1Tests", "WebAPI_BTM");
+            __classModule.Add("RollsMary.WebAPI.CER.Info.Tests.CERv1Tests", "WebAPI_CER");
+            __classModule.Add("RollsMary.WebAPI.CISCO.Info.Tests.CISCOv1Tests", "WebAPI_CISCO");
+            __classModule.Add("RollsMary.WebAPI.CRM.Info.Tests.CRMv1Tests", "WebAPI_CRM");
+            __classModule.Add("RollsMary.WebAPI.CRMDB.Info.Tests.CRMDBv1Tests", "WebAPI_CRMDB");
+            __classModule.Add("RollsMary.WebAPI.EMI.Info.Tests.EMIv1Tests", "WebAPI_EMI");
+            __classModule.Add("RollsMary.WebAPI.LIMO.Info.Tests.LIMOv1Tests", "WebAPI_LIMO");
+            __classModule.Add("RollsMary.WebAPI.Lyncson.Info.Tests.Lyncsonv1Tests", "WebAPI_Lyncson");
+            __classModule.Add("RollsMary.WebAPI.OPAPI.Info.Tests.OPAPIv1Tests", "WebAPI_OPAPI");
+            __classModule.Add("RollsMary.WebAPI.POKER.Info.Tests.POKERv1Tests", "WebAPI_POKER");
+            __classModule.Add("RollsMary.WebAPI.Route.Info.Tests.Routev1Tests", "WebAPI_Route");
+            __classModule.Add("RollsMary.WebAPI.SC.Info.Tests.SCv1Tests", "WebAPI_SC");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.AccountAppv1Tests", "WebAPI_SUN_AccountApp");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.AgentAppv1Tests", "WebAPI_SUN_AgentApp");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.Agentv1Tests", "WebAPI_SUN_AGENT");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.AgentMDv1Tests", "WebAPI_SUN_AGENTMD");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.CreditAppv1Tests", "WebAPI_SUN_CREDITAPP");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.CreditControlv1Tests", "WebAPI_SUN_CreditControl");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.NonStandardLossNoticev1Tests", "WebAPI_SUN_NonStdLossNotice");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.PenaltyAppv1Tests", "WebAPI_SUN_PenaltyApp");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.PointAppv1Tests", "WebAPI_SUN_PointApp");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.ReturnedCommAppv1Tests", "WebAPI_SUN_ReturnCommApp");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.ShareAppv1Tests", "WebAPI_SUN_ShareApp");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.SpecificCommAppv1Tests", "WebAPI_SUN_SpecificCommApp");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.SUNv1Tests", "WebAPI_SUN");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.SUNCRMv1Tests", "WebAPI_SUN_CRM");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.SUNHRv1Tests", "WebAPI_SUN_HR");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.SUNMDv1Tests", "WebAPI_SUN_MD");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.SUNMDKPIv1Tests", "WebAPI_SUN_MDKPI");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.SUNTripv1Tests", "WebAPI_SUN_TRIP");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.SUNVIPv1Tests", "WebAPI_SUN_VIP");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.SUNMDv2Tests", "WebAPI_SUN_MD_V2");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.SUNv2Tests", "WebAPI_SUN_V2");
+            __classModule.Add("RollsMary.WebAPI.SUN.Info.Tests.SUNMDv3Tests", "WebAPI_SUN_MD_V3");
+            __classModule.Add("RollsMary.WebAPI.SUNKitchen.Info.Tests.SUNKitchenv1Tests", "WebAPI_SUNKitchen");
+            __classModule.Add("RollsMary.WebAPI.TG.Info.Tests.SunTripv1Tests", "WebAPI_TG_SunTrip");
+            __classModule.Add("RollsMary.WebAPI.TG.Info.Tests.TGv1Tests", "WebAPI_TG");
+            __classModule.Add("RollsMary.WebAPI.UO.Info.Tests.UOv1Tests", "WebAPI_UO");
+            __classModule.Add("RollsMary.WebAPI.YEALINK.Info.Tests.YEALINKv1Tests", "WebAPI_YEALINK");
+        }
+
+        public static string GetClassModuleDict(string _className) {
+            string _module = "";
+            try {
+                _module = __classModule[_className];
+            } catch {
+                _module = "Unknown";
+            }
+            return _module;
+        }
     }
+
+
 }
 
 

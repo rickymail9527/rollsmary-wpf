@@ -1,6 +1,6 @@
-﻿using RollsMary.Agent.AgentService;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
+using RollsMary.Agent.AgentService;
 
 namespace RollsMary.Agent.Service {
 
@@ -74,10 +74,13 @@ namespace RollsMary.Agent.Service {
 
         Task<GetAgentLst_ByRowIDRp> GetAgentLst_ByRowId(long RowID);
         Task<GetAgent_ByKeyRp> GetAgent_ByKey(long? RowID, string agentCode = null);
-        Task<GetAgent_ByFollowRp> GetAgent_ByFollowAsync(GetAgent_ByFollowRt pRt);
-        Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType);
 
-        Task<SetBaseRp> SetProcessAccountInfoApplication(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType,
+
+        Task<GetAgent_ByFollowRp> GetAgent_ByFollowAsync(GetAgent_ByFollowRt pRt);
+        Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType, List<GetTranLogDetailResult> pTranLogDetail);
+
+        Task<SetBaseRp> SetProcessAccountInfoApplication(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData,
+                                                                      List<GetTranLogDetailResult> pTranLogDetail, char pActionType,
                                                                       string pAgentCodeIn, string pAlteredAgentCodeIn, string pAllAlteredStr, string pAllAlteredManageStr, string pAppliedReason,
                                                                       string pAgentExtDataJson, string pAgentAuthAccessJson, string pDataChangedFieldJson, long? pUpdBy, long? pAuthBy);
 
@@ -425,6 +428,8 @@ namespace RollsMary.Agent.Service {
         Task<SendTelbAgentResetWebPasswordSMSRp> SendTelbAgentResetWebPasswordSMSAsync(SendTelbAgentResetWebPasswordSMSRt pRt);
         SetBaseRp ImmediatelyAgentAccountTypeUpDownV4(ImmediatelyAgentAccountTypeUpDownV4Rt pRt);
 
+        GetAgentAccTypeLogRp GetAgentAccTypeLog(GetAgentAccTypeLogRt pRt);
+
         CheckAgentIsCategoryInActiveWhiteListRp CheckAgentIsCategoryInActiveWhiteList(CheckAgentIsCategoryInActiveWhiteListRt pRt);
 
         GetBlackListInfoByMatchKeyV2Rp GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt);
@@ -445,6 +450,10 @@ namespace RollsMary.Agent.Service {
 
         Task<GetSunPosExpTranDtlRp> GetSunPosExpTranDtl(GetSunPosExpTranDtlRt pRt);
 
+        SetUnlockFinanceAppAgentTelRp SetUnlockFinanceAppAgentTel(SetUnlockFinanceAppAgentTelRt pRt);
+
+        GetFinanceAppsAgentTelLockRp GetFinanceAppsAgentTelLock(GetFinanceAppsAgentTelLockRt pRt);
+		
         CheckAccountInfoApplicationByAgentCodeInRp CheckAccountInfoApplicationByAgentCodeIn(CheckAccountInfoApplicationByAgentCodeInRt pRt);
 
     }

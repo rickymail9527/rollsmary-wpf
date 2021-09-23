@@ -96,6 +96,7 @@
     <Reference Include="System.Configuration.Install" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Linq" />
+    <Reference Include="System.DirectoryServices" />
     <Reference Include="System.IO.Compression" />
     <Reference Include="System.Management" />
     <Reference Include="System.Runtime.Serialization" />
@@ -239,6 +240,7 @@
     <Compile Include="Model\Api\RequestModels\ZoneDayCutOffRt.cs" />
     <Compile Include="Model\Api\ResponseModels\PokerSyncEventIDRp.cs" />
     <Compile Include="Model\Api\ResponseModels\ZoneDayCutOffRp.cs" />
+    <Compile Include="Model\BaseJsonModel.cs" />
     <Compile Include="Model\DailyExpModelV3.cs" />
     <Compile Include="Model\DailyFollowTipModel.cs" />
     <Compile Include="Model\DailyExpModel.cs" />
@@ -246,6 +248,8 @@
     <Compile Include="Model\OpsCurrencyPeriodParamModel.cs" />
     <Compile Include="Model\OpsTotalWinLossRollingDateParamModel.cs" />
     <Compile Include="Model\MDAgentFollowUpdModel.cs" />
+    <Compile Include="Process\API_SFLogout.cs" />
+    <Compile Include="Process\API_LDAP_AD_Check.cs" />
     <Compile Include="Process\API_CFAgentChipIntProcess.cs" />
     <Compile Include="Process\API_CFAgentProcess.cs" />
     <Compile Include="Process\API_MaryOther_Process.cs" />

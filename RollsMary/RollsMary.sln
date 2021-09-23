@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 15
-VisualStudioVersion = 15.0.28307.902
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.30104.148
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "RollsMary.Service", "RollsMary.Service", "{7CCA2C00-D0C4-419D-86F4-3C9759A9C517}"
 EndProject
@@ -292,6 +292,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XDMessaging", "Tools.XDMess
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CRM.Agent", "CRM.Agent\CRM.Agent.csproj", "{0FA3C4D1-FB20-47C3-AEF5-18AD2889BD55}"
 	ProjectSection(ProjectDependencies) = postProject
+		{E39A806B-0999-47FF-9CB4-56D13B10A0E5} = {E39A806B-0999-47FF-9CB4-56D13B10A0E5}
 		{C4107FA0-3B87-4B37-AC1E-D297801E9558} = {C4107FA0-3B87-4B37-AC1E-D297801E9558}
 	EndProjectSection
 EndProject

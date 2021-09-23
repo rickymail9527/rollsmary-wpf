@@ -3081,6 +3081,50 @@ namespace RollsMary.Data.Infos.Rolling {
             }
         }
 
+        public List<GetRollingCentreAgentRelateLogResult> GetRollingCentreAgentRelateLog(GetRollingCentreAgentRelateLogRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<GetRollingCentreAgentRelateLogResult> _rtn = new List<GetRollingCentreAgentRelateLogResult>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtn = _dc.GetRollingCentreAgentRelateLog(pRt.pBatchGuid).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollingCentreAgentRelateLog", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public int SetRollingCentreAgentRelateLog(SetRollingCentreAgentRelateLogRt pRt, ref int? pErrCode, ref string pMsg) {
+            int _rtn = 0;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetRollingCentreAgentRelateLogResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtn = _dc.SetRollingCentreAgentRelateLog(pXML, pRt.bMainCompNo, 0, "", ref pErrCode, ref pMsg);
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreAgentRelateLog", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         #region sunerp
 
         public List<DataContext.SUNERP.RollingContext.GetAgentOverdueMarkerSummaryByAgentCodeInResult> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt, ref string pMsg) {

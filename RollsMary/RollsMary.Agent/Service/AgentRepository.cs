@@ -1,11 +1,11 @@
-﻿using Newtonsoft.Json;
-using RollsMary.Agent.AgentService;
-using RollsMary.Share.Class;
-using RollsMary.Share.Global;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
+using RollsMary.Agent.AgentService;
+using RollsMary.Share.Class;
+using RollsMary.Share.Global;
 
 namespace RollsMary.Agent.Service {
 
@@ -965,7 +965,7 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public async Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType) {
+        public async Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType, List<GetTranLogDetailResult> pTranLogDetail) {
             SetAgentRp _rtn = new SetAgentRp();
             using (var _client = CreateClient()) {
                 try {
@@ -976,7 +976,8 @@ namespace RollsMary.Agent.Service {
                         pUsrSMSGroupSetData = pUsrSMSGroupSetData.ToArray(),
                         pAgentAccountTypeLogData = pAgentAccountTypeLogData.ToArray(),
                         bActionType = pActionType,
-                        bMainCompNo = LoginInfo.wCompMainNo
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        pTranLogDetail = pTranLogDetail.ToArray()
                     });
                 } catch (Exception ex) {
                     throw ex;
@@ -986,7 +987,8 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public async Task<SetBaseRp> SetProcessAccountInfoApplication(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType,
+        public async Task<SetBaseRp> SetProcessAccountInfoApplication(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData,
+                                                                      List<GetTranLogDetailResult> pTranLogDetail, char pActionType,
                                                                       string pAgentCodeIn, string pAlteredAgentCodeIn, string pAllAlteredStr, string pAllAlteredManageStr, string pAppliedReason,
                                                                       string pAgentExtDataJson, string pAgentAuthAccessJson, string pDataChangedFieldJson, long? pUpdBy, long? pAuthBy) {
             SetBaseRp _rtn = new SetBaseRp();
@@ -1001,6 +1003,7 @@ namespace RollsMary.Agent.Service {
                         pUsrSMSTelData = pUsrSMSTelData.ToArray(),
                         pUsrSMSGroupSetData = pUsrSMSGroupSetData.ToArray(),
                         pAgentAccountTypeLogData = pAgentAccountTypeLogData.ToArray(),
+                        pTranLogDetail = pTranLogDetail.ToArray(),
                         bActionType = pActionType,
                         bMainCompNo = LoginInfo.wCompMainNo
                     };
@@ -3549,6 +3552,18 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+        public GetAgentAccTypeLogRp GetAgentAccTypeLog(GetAgentAccTypeLogRt pRt) {
+            GetAgentAccTypeLogRp _rtn = new GetAgentAccTypeLogRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentAccTypeLog(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
         public CheckAgentIsCategoryInActiveWhiteListRp CheckAgentIsCategoryInActiveWhiteList(CheckAgentIsCategoryInActiveWhiteListRt pRt) {
             CheckAgentIsCategoryInActiveWhiteListRp _rtn = new CheckAgentIsCategoryInActiveWhiteListRp();
             using (var _client = CreateClient()) {
@@ -3683,6 +3698,30 @@ namespace RollsMary.Agent.Service {
             }
         }
 
+        public SetUnlockFinanceAppAgentTelRp SetUnlockFinanceAppAgentTel(SetUnlockFinanceAppAgentTelRt pRt) {
+            SetUnlockFinanceAppAgentTelRp _rtn = new SetUnlockFinanceAppAgentTelRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetUnlockFinanceAppAgentTel(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+
+        public GetFinanceAppsAgentTelLockRp GetFinanceAppsAgentTelLock(GetFinanceAppsAgentTelLockRt pRt) {
+            GetFinanceAppsAgentTelLockRp _rtn = new GetFinanceAppsAgentTelLockRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetFinanceAppsAgentTelLock(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+
         public CheckAccountInfoApplicationByAgentCodeInRp CheckAccountInfoApplicationByAgentCodeIn(CheckAccountInfoApplicationByAgentCodeInRt pRt) {
             CheckAccountInfoApplicationByAgentCodeInRp _rtn = new CheckAccountInfoApplicationByAgentCodeInRp();
             using (var _client = CreateClient()) {
@@ -3694,7 +3733,5 @@ namespace RollsMary.Agent.Service {
             }
             return _rtn;
         }
-
-
     }
 }

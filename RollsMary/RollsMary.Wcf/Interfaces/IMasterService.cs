@@ -28,6 +28,12 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUsrCheck_ADAccount")]
+        GetUsrCheck_ADAccountRp GetUsrCheck_ADAccount(GetUsrCheck_ADAccountRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetUsr")]
         SetUsrRp SetUsr(SetUsrRt pRt);
 
@@ -561,6 +567,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetAgentScInfoRt")]
+        string SetAgentScInfo(SetAgentScInfoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetExcludeUser")]
         GetExcludeUserRp GetExcludeUser(GetExcludeUserRt pRt);
 
@@ -574,6 +585,9 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetUserDept")]
         GetUserDeptRp GetUserDept(GetUserDeptRt pRt);
 
-
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetLDAP")]
+        string GetLDAP(GetLDAPRt pRt);
     }
 }

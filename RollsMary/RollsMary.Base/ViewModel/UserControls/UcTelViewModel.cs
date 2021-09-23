@@ -51,6 +51,14 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private bool __IsAgent = true;
         public bool IsAgent { get { return __IsAgent; } set { Set(() => IsAgent, ref __IsAgent, value); } }
 
+        private bool _isShowTel = false;
+        public bool IsShowTel {
+            get { return _isShowTel; }
+            set {
+                Set(() => IsShowTel, ref _isShowTel, value);
+            }
+        }
+
         #endregion
 
         #region Command
@@ -131,6 +139,68 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private bool __SetCheckAll2 = false;
         public bool SetCheckAll2 { get { return __SetCheckAll2; } set { Set(() => SetCheckAll2, ref __SetCheckAll2, value); } }
 
+
+        private ICommand _CheckAllCommand3;
+        public ICommand CheckAllCommand3 {
+            get {
+                if (_CheckAllCommand3 == null) {
+                    _CheckAllCommand3 = new RelayCommand(() => OnCheckAllCommand3());
+                }
+                return _CheckAllCommand3;
+            }
+        }
+
+        private ICommand _UncheckAllCommand3;
+        public ICommand UncheckAllCommand3 {
+            get {
+                if (_UncheckAllCommand3 == null) {
+                    _UncheckAllCommand3 = new RelayCommand(() => OnUnCheckAllCommand3());
+                }
+                return _UncheckAllCommand3;
+            }
+        }
+
+        private void OnUnCheckAllCommand3() {
+            SetCheckAll3 = false;
+        }
+        private void OnCheckAllCommand3() {
+            SetCheckAll3 = true;
+        }
+
+        private bool __SetCheckAll3 = false;
+        public bool SetCheckAll3 { get { return __SetCheckAll3; } set { Set(() => SetCheckAll3, ref __SetCheckAll3, value); } }
+
+
+        private ICommand _CheckAllCommand4;
+        public ICommand CheckAllCommand4 {
+            get {
+                if (_CheckAllCommand4 == null) {
+                    _CheckAllCommand4 = new RelayCommand(() => OnCheckAllCommand4());
+                }
+                return _CheckAllCommand4;
+            }
+        }
+
+        private ICommand _UncheckAllCommand4;
+        public ICommand UncheckAllCommand4 {
+            get {
+                if (_UncheckAllCommand4 == null) {
+                    _UncheckAllCommand4 = new RelayCommand(() => OnUnCheckAllCommand4());
+                }
+                return _UncheckAllCommand4;
+            }
+        }
+
+        private void OnUnCheckAllCommand4() {
+            SetCheckAll4 = false;
+        }
+        private void OnCheckAllCommand4() {
+            SetCheckAll4 = true;
+        }
+
+        private bool __SetCheckAll4 = false;
+        public bool SetCheckAll4 { get { return __SetCheckAll4; } set { Set(() => SetCheckAll4, ref __SetCheckAll4, value); } }
+
         private bool _IsEnabledCageUpdate = false;
         public bool IsEnabledCageUpdate {
             get { return _IsEnabledCageUpdate; }
@@ -138,6 +208,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 Set(() => IsEnabledCageUpdate, ref _IsEnabledCageUpdate, value);
             }
         }
+
         #endregion
 
         #region Function

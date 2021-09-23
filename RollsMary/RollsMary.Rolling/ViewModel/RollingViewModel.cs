@@ -398,6 +398,7 @@ namespace RollsMary.Rolling.ViewModel {
                     case "CAPITAL_M":
                     case "CREDIT":
                     case "HOLD_COMM":
+                    case "TIMELY":
                         RollTranDtl.wCapitalAmt = SelectedIOUTranForRollingRef.wAmount;
                         break;
                     case "HOLD_STORE":

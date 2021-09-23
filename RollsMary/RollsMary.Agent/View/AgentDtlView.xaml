@@ -18,6 +18,8 @@
             <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
             <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
+            <converter:TelMaskConverter x:Key="TelMaskConverter" />
             <!--  授權人 List  -->
             <Style x:Key="ListboxItemStyle" TargetType="ListBoxItem">
                 <Setter Property="Margin" Value="0,3,3,3" />
@@ -905,10 +907,34 @@
                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTel}" />
                                 <TextBox
+                                    Width="500"
+                                    IsReadOnly="True"
+                                    MaxLength="150"
+                                    Style="{StaticResource TextBoxStyle}"
+                                    Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction CommandName="SimilarAgentExistsCommand" />
+                                        </i:EventTrigger>
+                                        <!--<i:EventTrigger EventName="KeyDown">
+                                        <i:InvokeCommandAction CommandName="Tel_KeyDownCommand" />
+                                    </i:EventTrigger>-->
+                                    </i:Interaction.Triggers>
+                                    <TextBox.Text>
+                                        <Binding
+                                            Converter="{StaticResource TelMaskConverter}"
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentDtlResult.wTel"
+                                            ValidatesOnExceptions="True" />
+                                    </TextBox.Text>
+                                </TextBox>
+                                <TextBox
                                     x:Name="tbTel"
                                     Width="500"
                                     MaxLength="150"
-                                    Style="{StaticResource TextBoxStyle}">
+                                    Style="{StaticResource TextBoxStyle}"
+                                    Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <i:Interaction.Triggers>
                                         <i:EventTrigger EventName="LostFocus">
                                             <i:InvokeCommandAction CommandName="SimilarAgentExistsCommand" />
@@ -925,6 +951,13 @@
                                             ValidatesOnExceptions="True" />
                                     </TextBox.Text>
                                 </TextBox>
+                                <Button
+                                    MinWidth="24"
+                                    Margin="5,0"
+                                    HorizontalAlignment="Right"
+                                    Command="{Binding ShowTelCommand}"
+                                    Content="{x:Static lang:Lang.btnDisplayTel}"
+                                    Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                             </StackPanel>
                             <StackPanel
                                 Margin="0,0,0,5"
@@ -932,11 +965,28 @@
                                 Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonToValueConverter CompareType=Contains, TrueValue={x:Static Visibility.Visible}, FalseValue={x:Static Visibility.Collapsed}, NullEmptyValue={x:Static Visibility.Visible}}, ConverterParameter='AGENT'}">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTelOther}" />
                                 <TextBox
+                                    Width="500"
+                                    IsReadOnly="True"
+                                    MaxLength="200"
+                                    Style="{StaticResource TextBoxStyle}"
+                                    TextWrapping="Wrap"
+                                    Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                    <TextBox.Text>
+                                        <Binding
+                                            Converter="{StaticResource TelMaskConverter}"
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentDtlResult.wTelOther"
+                                            ValidatesOnExceptions="True" />
+                                    </TextBox.Text>
+                                </TextBox>
+                                <TextBox
                                     x:Name="tbTelOther"
                                     Width="500"
                                     MaxLength="200"
                                     Style="{StaticResource TextBoxStyle}"
-                                    TextWrapping="Wrap">
+                                    TextWrapping="Wrap"
+                                    Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <TextBox.Text>
                                         <Binding
                                             Mode="TwoWay"
@@ -954,7 +1004,8 @@
                                         Margin="5,0"
                                         HorizontalAlignment="Right"
                                         Command="{Binding AddTelCommand}"
-                                        ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                        ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}"
+                                        Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}">
                                         <Image
                                             Width="20"
                                             Height="20"
@@ -980,7 +1031,8 @@
                                             Margin="5,0"
                                             HorizontalAlignment="Right"
                                             Command="{Binding AddSMSTel}"
-                                            ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                            ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}"
+                                            Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Image
                                                 Width="20"
                                                 Height="20"
@@ -994,7 +1046,8 @@
                             <StackPanel>
                                 <uc:UcNationView DataContext="{Binding UcNationVM}" Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH'}" />
                             </StackPanel>
-                            <StackPanel x:Name="spForSMS" Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH'}">
+                            <!--<StackPanel x:Name="spForSMS" Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH'}">-->
+                            <StackPanel x:Name="spForSMS">
                                 <!--<StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wNationality}" />
                                     <TextBox
@@ -1531,17 +1584,17 @@
                                     Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOccupation}" />
                                     <ComboBox
-                                            x:Name="cbProfessionCode"
-                                            MinWidth="120"
-                                            DisplayMemberPath="wTitle"
-                                            ItemsSource="{Binding ProfessionList}"
-                                            SelectedValuePath="wCode">
+                                        x:Name="cbProfessionCode"
+                                        MinWidth="120"
+                                        DisplayMemberPath="wTitle"
+                                        ItemsSource="{Binding ProfessionList}"
+                                        SelectedValuePath="wCode">
                                         <ComboBox.SelectedValue>
                                             <Binding
-                                                    Mode="TwoWay"
-                                                    NotifyOnValidationError="True"
-                                                    Path="AgentExtResult.wProfessionCode"
-                                                    ValidatesOnExceptions="True" />
+                                                Mode="TwoWay"
+                                                NotifyOnValidationError="True"
+                                                Path="AgentExtResult.wProfessionCode"
+                                                ValidatesOnExceptions="True" />
                                         </ComboBox.SelectedValue>
                                     </ComboBox>
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtRemark}" />
@@ -1575,19 +1628,22 @@
                                     Margin="0,0,0,5"
                                     IsEnabled="{Binding IsEnabledOtherC}"
                                     Orientation="Horizontal">
-                                    <TextBlock FontSize="10.5" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSourceOfFund_Roli}" />
+                                    <TextBlock
+                                        FontSize="10.5"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.wSourceOfFund_Roli}" />
                                     <ComboBox
-                                            x:Name="cbSourceOfFundCode"
-                                            MinWidth="120"
-                                            DisplayMemberPath="wTitle"
-                                            ItemsSource="{Binding SourceOfFundList}"
-                                            SelectedValuePath="wCode">
+                                        x:Name="cbSourceOfFundCode"
+                                        MinWidth="120"
+                                        DisplayMemberPath="wTitle"
+                                        ItemsSource="{Binding SourceOfFundList}"
+                                        SelectedValuePath="wCode">
                                         <ComboBox.SelectedValue>
                                             <Binding
-                                                    Mode="TwoWay"
-                                                    NotifyOnValidationError="True"
-                                                    Path="AgentExtResult.wSourceOfFundCode"
-                                                    ValidatesOnExceptions="True" />
+                                                Mode="TwoWay"
+                                                NotifyOnValidationError="True"
+                                                Path="AgentExtResult.wSourceOfFundCode"
+                                                ValidatesOnExceptions="True" />
                                         </ComboBox.SelectedValue>
                                     </ComboBox>
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtRemark}" />
@@ -1949,7 +2005,7 @@
                                     </b:ListBoxEx>
                                 </StackPanel>
 
-                                <StackPanel IsEnabled="{Binding IsEnabledOtherG}">
+                                <!--<StackPanel IsEnabled="{Binding IsEnabledOtherG}">
                                     <StackPanel
                                         Name="spWebPassword"
                                         Margin="0,0,0,5"
@@ -2003,7 +2059,7 @@
                                             </ComboBox.SelectedValue>
                                         </ComboBox>
                                     </StackPanel>
-                                </StackPanel>
+                                </StackPanel>-->
 
                                 <StackPanel
                                     Margin="0,0,0,5"
@@ -2277,13 +2333,13 @@
                                             VerticalAlignment="Top"
                                             Style="{StaticResource LabelStyle}"
                                             Text="{x:Static lang:Lang.txtExpAuth}" />
-                                        <TextBlock
+                                        <!--<TextBlock
                                             Grid.Row="2"
                                             Grid.Column="0"
                                             Margin="0,0,10,0"
                                             VerticalAlignment="Top"
                                             Style="{StaticResource LabelStyle}"
-                                            Text="{x:Static lang:Lang.txtSunAppAuth}" />
+                                            Text="{x:Static lang:Lang.txtSunAppAuth}" />-->
                                         <StackPanel Grid.Row="0" Grid.Column="1">
                                             <StackPanel
                                                 Margin="0,2,0,5"
@@ -2407,11 +2463,11 @@
                                                     VerticalAlignment="Center"
                                                     Content="{x:Static lang:Lang.txtAu_Sun_Trip}"
                                                     IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Sun_Trip, Mode=TwoWay}" />
-                                                <CheckBox
+                                                <!--<CheckBox
                                                     Width="100"
                                                     VerticalAlignment="Center"
                                                     Content="{x:Static lang:Lang.txtAu_Wallet}"
-                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Wallet, Mode=TwoWay}" />
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Wallet, Mode=TwoWay}" />-->
                                                 <CheckBox
                                                     Width="100"
                                                     VerticalAlignment="Center"
@@ -2439,7 +2495,7 @@
                                                     Text="{x:Static lang:Lang.wAuShoppingHint}" />
                                             </StackPanel>-->
                                         </StackPanel>
-                                        <StackPanel Grid.Row="2" Grid.Column="1">
+                                        <!--<StackPanel Grid.Row="2" Grid.Column="1">
                                             <StackPanel
                                                 Margin="0,0,0,0"
                                                 IsEnabled="{Binding IsEnabledCageUpdate}"
@@ -2487,14 +2543,16 @@
                                                     </ListBox.ItemContainerStyle>
 
                                                 </ListBox>
-                                                <!--<StackPanel Margin="0" Orientation="Horizontal">
+                                        -->
+                                        <!--<StackPanel Margin="0" Orientation="Horizontal">
                                                 <TextBlock
                                                     Width="auto"
                                                     Style="{StaticResource LabelStyle}"
                                                     Text="{x:Static lang:Lang.wAuShoppingHint}" />
                                             </StackPanel>-->
+                                        <!--
                                             </StackPanel>
-                                        </StackPanel>
+                                        </StackPanel>-->
                                     </Grid>
                                 </Border>
                             </StackPanel>
@@ -2790,6 +2848,22 @@
                                         VerticalAlignment="Center"
                                         Text="{x:Static lang:Lang.global_txtTenk}"
                                         Visibility="{Binding Path=AgentDtlResult.wSunAppTransferLimit_Enabled, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                                    <CheckBox
+                                        Margin="10,0,0,0"
+                                        VerticalAlignment="Center"
+                                        VerticalContentAlignment="Center"
+                                        Content="{x:Static lang:Lang.wIsCFTransfer}"
+                                        Visibility="{Binding Path=AgentDtlResult.wSunAppTransferLimit_Enabled, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <CheckBox.IsChecked>
+                                            <Binding
+                                                Converter="{StaticResource CheckBoxValConverter}"
+                                                Mode="TwoWay"
+                                                NotifyOnValidationError="True"
+                                                Path="AgentExtResult.wIsCFTransfer"
+                                                ValidatesOnExceptions="True" />
+                                        </CheckBox.IsChecked>
+                                    </CheckBox>
                                 </StackPanel>
                             </StackPanel>
                             <!--  特別設定  -->

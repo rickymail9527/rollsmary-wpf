@@ -295,6 +295,32 @@
       <Column Name="FreezeAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRecentAgentBenefitsListV2" Method="GetRecentAgentBenefitsListV2">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRecentAgentBenefitsListV2Result">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCodeDisplay" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ConditionValue" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="BenefitTypeName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CountUnused" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CountExchanging" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BGColor" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="FontColor" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="UsedTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentMobileStatus" Method="GetAgentMobileStatus">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetAgentMobileStatusResult">
+      <Column Name="agent_code_in" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="tel_code" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="tel" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="status" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetAgentRelatedOutstanding" Method="GetAgentRelatedOutstanding">
     <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(30)" />
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
@@ -322,21 +348,19 @@
       <Column Name="wIsManual" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wOutstandingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wDayPassed" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRefRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRecentAgentBenefitsListV2" Method="GetRecentAgentBenefitsListV2">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="GetRecentAgentBenefitsListV2Result">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCodeDisplay" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="ConditionValue" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="BenefitTypeName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="CountUnused" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="CountExchanging" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="BGColor" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="FontColor" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="UsedTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+  <Function Name="spq.GetRecentPitTranData" Method="GetRecentPitTranData">
+    <Parameter Name="pCustomerRIDJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <ElementType Name="GetRecentPitTranDataResult">
+      <Column Name="wCustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCodeDisplay" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCustName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wPitTranCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTotalWinLossAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalLeaveKTAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

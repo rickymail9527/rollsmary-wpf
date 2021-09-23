@@ -1310,28 +1310,31 @@ namespace RollsMary.Marker.ViewModel {
             _bwForCheckBlackList.DoWork += Bw_DoWork;
             GenTransferGuid();
 
-            if (ParamIn is MarkerModel) {
-                PageMarkerType = ((MarkerModel)ParamIn).wMarkerType;
-            } else {
-                switch (ParamIn.bFunctionCd) {
-                    case "MARKERDTLV2":
-                    case "MARKERIVR":
-                        PageMarkerType = MarkerType.IOU;
-                        break;
+            //if (ParamIn is MarkerModel) {
+            //    PageMarkerType = ((MarkerModel)ParamIn).wMarkerType;
+            //} else {
+            //    switch (ParamIn.bFunctionCd) {
+            //        case "MARKERDTLV2":
+            //        case "MARKERIVR":
+            //            PageMarkerType = MarkerType.IOU;
+            //            break;
 
-                    case "MARKERDTLV2_C":
-                        PageMarkerType = MarkerType.CH;
-                        break;
+            //        case "MARKERDTLV2_C":
+            //            PageMarkerType = MarkerType.CH;
+            //            break;
 
-                    case "MARKERDTLV2_Y":
-                        PageMarkerType = MarkerType.Y;
-                        break;
+            //        case "MARKERDTLV2_Y":
+            //            PageMarkerType = MarkerType.Y;
+            //            break;
 
-                    case "MARKERDTLV2_F":
-                        PageMarkerType = MarkerType.F;
-                        break;
-                }
-            }
+            //        case "MARKERDTLV2_F":
+            //            PageMarkerType = MarkerType.F;
+            //            break;
+            //    }
+            //}
+
+            PageMarkerType = MarkerType.IOU;
+
             PageActionType = ParamIn.bActionType;
             RaisePropertyChanged("IsPageActionNew");
 

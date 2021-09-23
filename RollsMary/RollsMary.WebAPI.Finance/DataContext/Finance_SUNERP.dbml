@@ -25,74 +25,6 @@
       <Column Name="wType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.Finance_GetAgentCapital" Method="Finance_GetAgentCapital">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="Finance_GetAgentCapitalResult">
-      <Column Name="RowNum" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="JsonType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="TotalAmountHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetSubAgentCommDetail" Method="Finance_GetSubAgentCommDetail">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pIncludeDown" Type="System.String" DbType="VarChar(3)" />
-    <ElementType Name="Finance_GetSubAgentCommDetailResult">
-      <Column Name="TotalComm" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="RollingCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="CommCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="CompNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="CompCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetSubAgentCreditTotal" Method="Finance_GetSubAgentCreditTotal">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="Finance_GetSubAgentCreditTotalResult">
-      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="Credit" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="CreditUsed" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="CreditBal" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetAgentChipTranDetail" Method="Finance_GetAgentChipTranDetail">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <ElementType Name="Finance_GetAgentChipTranDetailResult">
-      <Column Name="RowNum" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="JsonType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="TotalBalance" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="CurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="TranType" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="CustCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="StoreType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="CashChipAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="Balance" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="CompCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="Remark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetAgentSummaryTotInHKD" Method="Finance_GetAgentSummaryTotInHKD">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="Finance_GetAgentSummaryTotInHKDResult">
-      <Column Name="TotalIOUHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="TotalCapitalHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="TotalStoreCashChipHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="TotalRollingHKDCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="TotalRollingHKDLastMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="TotalWinLossHKDCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="TotalWinLossHKDLastMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="TotalExpenseHKDCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.Finance_GetAgentFriendLst" Method="Finance_GetAgentFriendLst">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="Finance_GetAgentFriendLstResult">
@@ -152,54 +84,6 @@
       <Column Name="wAgentCName_Friend" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiSet.Finance_SetProcessAppsLoginInfoDtl" Method="Finance_SetProcessAppsLoginInfoDtl">
-    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <Return Type="System.Int32" />
-  </Function>
-  <Function Name="apiGet.Finance_GetAgentSummaryList" Method="Finance_GetAgentSummaryList">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(20)" />
-    <ElementType Name="Finance_GetAgentSummaryListResult">
-      <Column Name="TotalAmountHKDCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="TotalAmountHKDLastMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="AmountCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="AmountLastMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="AmountAPlayCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="AmountAPlayLastMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="AmountBPlayCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="AmountBPlayLastMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="ShowType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="SelfAmountAPlayCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="SelfAmountAPlayLastMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="SubAmountAPlayCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="SubAmountAPlayLastMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="SelfAmountBPlayCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="SelfAmountBPlayLastMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="SubAmountBPlayCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="SubAmountBPlayLastMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetAgentSummaryDetail" Method="Finance_GetAgentSummaryDetail">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pShowType" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pMthType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pPlayType" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pIncludeDown" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="Finance_GetAgentSummaryDetailResult">
-      <Column Name="TotalAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="Date" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.Finance_GetSMSGrpOptionList" Method="Finance_GetSMSGrpOptionList">
     <Parameter Name="pSMSCode" Type="System.String" DbType="VarChar(30)" />
     <Parameter Name="pSMSType" Type="System.String" DbType="VarChar(50)" />
@@ -241,111 +125,6 @@
       <Column Name="wIVRPwd" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.Finance_GetSubAgentLatestRecords" Method="Finance_GetSubAgentLatestRecords">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="Finance_GetSubAgentLatestRecordsResult">
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="Marker" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="Rolling" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="Comm" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="DrinkShare" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="DrinkWynn" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetSubAgentMarkerDetail" Method="Finance_GetSubAgentMarkerDetail">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pIncludeDown" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="Finance_GetSubAgentMarkerDetailResult">
-      <Column Name="TotalIouAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="MarkerType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="MarkerTypeTotalIouAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="MarkerTypeTotalPenalty" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="CurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="IsExpired" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="Borrower" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="IouType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="Outstanding" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="Penalty" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="IouAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="PassedDays" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="RefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="CreditDays" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="CompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="CompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="Remark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetSubAgentRollingDetail" Method="Finance_GetSubAgentRollingDetail">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pIncludeDown" Type="System.String" DbType="VarChar(3)" />
-    <ElementType Name="Finance_GetSubAgentRollingDetailResult">
-      <Column Name="CustCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="TotalRolling" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="Type" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="CheckInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="CheckOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="Rolling" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="WinLoss" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetSubAgentInfoDtlByType" Method="Finance_GetSubAgentInfoDtlByType">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pShowType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <ElementType Name="Finance_GetSubAgentInfoDtlByTypeResult">
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="TotalAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="SelfAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="SubDirectDownCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="SubAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="AmountAPlay" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="AmountBPlay" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetSubAgentSummary" Method="Finance_GetSubAgentSummary">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="Finance_GetSubAgentSummaryResult">
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="SubDirectDownCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="SubTotalCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="IouAmountHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="RollingAPlayHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="RollingBPlayHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="CommHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetSubAgentInfoByType" Method="Finance_GetSubAgentInfoByType">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pShowType" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="Finance_GetSubAgentInfoByTypeResult">
-      <Column Name="AmountHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="TotalAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="SelfAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="SubDirectDownCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="SubAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="AmountAPlay" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="AmountBPlay" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="apiSet.Finance_ActionCageLogin" Method="Finance_ActionCageLogin">
     <Parameter Name="pLoginID" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pLoginPW" Type="System.String" DbType="VarChar(64)" />
@@ -357,21 +136,6 @@
       <Column Name="CageUserCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiSet.Finance_ResetOneTimePassword" Method="Finance_ResetOneTimePassword">
-    <Parameter Name="pLicenseKey" Type="System.String" DbType="VarChar(100)" />
-    <Parameter Name="pSysSource" Type="System.String" DbType="VarChar(80)" />
-    <Parameter Name="pRequestId" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <Return Type="System.Int32" />
-  </Function>
-  <Function Name="apiGet.Finance_GetRequest" Method="Finance_GetRequest">
-    <Parameter Name="pRequestID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="Finance_GetRequestResult">
-      <Column Name="QueryStr" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-      <Column Name="wIVRPwd" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.Finance_GetTelRequest" Method="Finance_GetTelRequest">
     <Parameter Name="pKey" Type="System.String" DbType="VarChar(200)" />
     <ElementType Name="Finance_GetTelRequestResult">
@@ -380,15 +144,6 @@
       <Column Name="TelExt_In" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spa.SetFinanceAppsApiAuthDone" Method="SetFinanceAppsApiAuthDone">
-    <Parameter Name="pRequestID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pUUID" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pIsSuccess" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pQueryStr" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
-    <Return Type="System.Int32" />
-  </Function>
   <Function Name="apiSet.Finance_SetIVR" Method="Finance_SetIVR">
     <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
     <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
@@ -396,26 +151,6 @@
     <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <Return Type="System.Int32" />
-  </Function>
-  <Function Name="apiGet.Finance_GetAccountActionHistWithFilter" Method="Finance_GetAccountActionHistWithFilter">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pActionStatus" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pTop" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pMsgKeywords" Type="System.String" DbType="NVarChar(20)" />
-    <ElementType Name="Finance_GetAccountActionHistWithFilterResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="DialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="Tel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="ActionType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="ActionStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="Remarks" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-    </ElementType>
   </Function>
   <Function Name="apiSet.Finance_SetAgentInsert" Method="Finance_SetAgentInsert">
     <Parameter Name="pSessionInfo" Type="System.String" DbType="NVarChar(255)" />
@@ -593,50 +328,6 @@
       <Column Name="wGroupID" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.Finance_GetAgent" Method="Finance_GetAgent">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
-    <Parameter Name="pStartDatetime" Type="System.DateTime" DbType="DateTime2" />
-    <ElementType Name="Finance_GetAgentResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wNationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wIDNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wIDType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wTel" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wDialCode" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wSunBinding" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
-      <Column Name="wTelStatus" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
-      <Column Name="wWrittenLang" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wMemberCardNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wAgentTiers" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wAccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAccountSubTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wHighlyValued" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wCardNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wIsActivatePoker" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wMthEnd_AccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wMthEnd_AccountSubTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wMthEnd_AccountTypeCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wArrears_100_days" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wmembership_due_dateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wmembership_level_dueDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wBigPlayer_1000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wBigPlayer_3000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wBigPlayer_5000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.Finance_GetAgentAuthByAgentCodeIn" Method="Finance_GetAgentAuthByAgentCodeIn">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(100)" />
     <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
@@ -778,66 +469,6 @@
       <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.Finance_GetAgentBFSummary" Method="Finance_GetAgentBFSummary">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pItemType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pDrinkGrp" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pExpireType" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pExpType" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="Finance_GetAgentBFSummaryResult">
-      <Column Name="wTotalExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotalBFExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotalBFCardExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCompNo_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCageCodeIn_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCurrCode_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
-      <Column Name="wBal" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wExpirePeriod" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
-      <Column Name="wItemType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wDrinkGrp" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wExpireType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wExpType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetAgentExpenseDetail" Method="Finance_GetAgentExpenseDetail">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pExpType" Type="System.String" DbType="VarChar(7)" />
-    <ElementType Name="Finance_GetAgentExpenseDetailResult">
-      <Column Name="wTotalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotalCardExpAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotalExpAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wCustName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCompNo_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCageCodeIn_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wVoucherNo" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
-      <Column Name="wCurrCode_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wExpTypeCode_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wExpTypeCode" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wExpTypeDesc" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wShopName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wBonusPtType_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wBonusPtType" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wExpType" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.Finance_GetAgentByAgentCodeIn" Method="Finance_GetAgentByAgentCodeIn">
     <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
     <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
@@ -856,58 +487,6 @@
       <Column Name="NickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="Type" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="AuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiSet.Finance_SetTransferCentre" Method="Finance_SetTransferCentre">
-    <Parameter Name="pLicense_Key" Type="System.String" DbType="VarChar(100)" />
-    <Parameter Name="pJsonFm" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pJsonTo" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pJsonPreView" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pRequestID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pDeviceType" Type="System.String" DbType="NVarChar(50)" />
-    <Parameter Name="pDeviceName" Type="System.String" DbType="NVarChar(50)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
-    <ElementType Name="Finance_SetTransferCentreResult">
-      <Column Name="TranID" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="DtlID" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wTranSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wTranSubSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wTransferTranType" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
-      <Column Name="wTranType" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
-      <Column Name="wTransferType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wStoreType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wTranAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wTranAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wTranAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wRelateAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wRelateAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCounter" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
-      <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
-      <Column Name="wIsInternalTran" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
-      <Column Name="wFxRateToHKD" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
-      <Column Name="wPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wPenaltyHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAction" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wCustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCustomer" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.Finance_GetGiftDisplayItemList" Method="Finance_GetGiftDisplayItemList">
@@ -1102,61 +681,6 @@
       <Column Name="UUID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.Finance_GetAgentSMSByMessageId" Method="Finance_GetAgentSMSByMessageId">
-    <Parameter Name="pMessageId" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pSMSType" Type="System.String" DbType="NVarChar(20)" />
-    <ElementType Name="Finance_GetAgentSMSByMessageIdResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wTel" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
-      <Column Name="wSMSType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wSMSTypeName" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wMessageId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wMessage" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetCompanyList" Method="Finance_GetCompanyList">
-    <Parameter Name="pLocation" Type="System.String" DbType="NVarChar(14)" />
-    <Parameter Name="pLang" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="Finance_GetCompanyListResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCompName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
-      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="CageName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="CageAddress" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
-      <Column Name="CageDesc" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
-      <Column Name="wCurrCodeAvailable" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spa.SetProcessFinanceAppsAccountInfo" Method="SetProcessFinanceAppsAccountInfo" IsComposable="true">
-    <Parameter Name="pActionType" Type="System.String" DbType="Char(30)" />
-    <Parameter Name="pJsonData" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <Parameter Name="pReturnRID" Type="System.Int64" DbType="BigInt" Direction="InOut" />
-    <Return Type="object" />
-  </Function>
-  <Function Name="spq.Finance_SetAppsAccountInfo" Method="Finance_SetAppsAccountInfo">
-    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pActionType" Type="System.String" DbType="NVarChar(50)" />
-    <Parameter Name="pActionStatus" Type="System.String" DbType="NVarChar(1)" />
-    <Parameter Name="pDeviceType" Type="System.String" DbType="NVarChar(50)" />
-    <Parameter Name="pDeviceName" Type="System.String" DbType="NVarChar(50)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
-    <Parameter Name="pReturnRID" Type="System.Int64" DbType="BigInt" Direction="InOut" />
-    <ElementType Name="Finance_SetAppsAccountInfoResult">
-      <Column Name="" Member="Column1" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.Finance_GetGiftIcon" Method="Finance_GetGiftIcon">
     <Parameter Name="pGiftTicketRID" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="Finance_GetGiftIconResult">
@@ -1176,19 +700,6 @@
       <Column Name="GiftTranNo" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="ErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="ErrMsg" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetLatestLoginInfo" Method="Finance_GetLatestLoginInfo">
-    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(50)" />
-    <ElementType Name="Finance_GetLatestLoginInfoResult">
-      <Column Name="LoginDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="DialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="Tel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="DeviceName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="DeviceType" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.Finance_GetGiftTranList" Method="Finance_GetGiftTranList">
@@ -1245,28 +756,6 @@
       <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wTel" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetAgentPointDtlByMth" Method="Finance_GetAgentPointDtlByMth">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pDrinkGrp" Type="System.Int32" DbType="Int" />
-    <ElementType Name="Finance_GetAgentPointDtlByMthResult">
-      <Column Name="wCompNo_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wCurrCode_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wDrinkAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wRollAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wExpAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wDrinkGrp" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.Finance_GetLivePitRequestDtl" Method="Finance_GetLivePitRequestDtl">
@@ -1436,24 +925,6 @@
       <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.Finance_GetAgentBal" Method="Finance_GetAgentBal">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <ElementType Name="Finance_GetAgentBalResult">
-      <Column Name="RowNum" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="JsonType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="TotalAmountHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="ChipBAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="ChipIAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="MthInterestAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="CapitalAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="CommissionAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.Finance_GetAgentStoreCashChip" Method="Finance_GetAgentStoreCashChip">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
@@ -1537,65 +1008,6 @@
       <Column Name="wDialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
       <Column Name="wCountryCode" Type="System.String" DbType="Char(3) NOT NULL" CanBeNull="false" />
       <Column Name="wCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetAgentPoint" Method="Finance_GetAgentPoint">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <ElementType Name="Finance_GetAgentPointResult">
-      <Column Name="wTotalExpenseinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotalSharePointinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotalNonSharePointinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCurrCode_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wShareNetPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSharePoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSubTotShareExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wShareCurrentExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wShareBFExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wNonShareNetPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wNonSharePoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSubTotNonShareExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wNonShareCurrentExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wNonShareBFExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetLatestAndUnreadSMS" Method="Finance_GetLatestAndUnreadSMS">
-    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <ElementType Name="Finance_GetLatestAndUnreadSMSResult">
-      <Column Name="type" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wTel" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wMessage" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-      <Column Name="wMessageId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wSMSType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wDesc" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="IsReaded" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetAllSMSByCompNo" Method="Finance_GetAllSMSByCompNo">
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pTop" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pStartDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pEndDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pStartDateMin" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pEndDateMax" Type="System.Char" DbType="Char(1)" />
-    <ElementType Name="Finance_GetAllSMSByCompNoResult">
-      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wSMSType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wMessageId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wMessage" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
-      <Column Name="wDesc" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wIsReaded" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.Finance_GetAppointmentPitRequestDtl" Method="Finance_GetAppointmentPitRequestDtl">
@@ -1745,48 +1157,6 @@
       <Column Name="ErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.Finance_GetRequestID" Method="Finance_GetRequestID">
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pDailCode" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pRecType" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pProcessType" Type="System.String" DbType="VarChar(50)" />
-    <ElementType Name="Finance_GetRequestIDResult">
-      <Column Name="RequestId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetAgentSMSByCompNoWithFilter" Method="Finance_GetAgentSMSByCompNoWithFilter">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pMsgKeywords" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pFilterJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <ElementType Name="Finance_GetAgentSMSByCompNoWithFilterResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wTel" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wMessage" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
-      <Column Name="wMessageID" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wDesc" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="IsReaded" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetAgentSearch" Method="Finance_GetAgentSearch">
-    <Parameter Name="pAgentSearchStr" Type="System.String" DbType="NVarChar(30)" />
-    <Parameter Name="pTop" Type="System.Int32" DbType="Int" />
-    <ElementType Name="Finance_GetAgentSearchResult">
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiSet.Finance_UnlockIVR" Method="Finance_UnlockIVR">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
@@ -1795,19 +1165,6 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <ElementType Name="Finance_UnlockIVRResult">
       <Column Name="ErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetTransferPreview" Method="Finance_GetTransferPreview">
-    <Parameter Name="pLicense_Key" Type="System.String" DbType="VarChar(100)" />
-    <Parameter Name="pXMLFm" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pXMLTo" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
-    <ElementType Name="Finance_GetTransferPreviewResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wLocation" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiSet.Finance_SetSMSReadByCompNo" Method="Finance_SetSMSReadByCompNo">
@@ -1827,13 +1184,6 @@
       <Column Name="Acknowledge" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="ReadDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="AcknowledgeDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetSMSTotUnreadByTel" Method="Finance_GetSMSTotUnreadByTel">
-    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
-    <ElementType Name="Finance_GetSMSTotUnreadByTelResult">
-      <Column Name="wTotUnreadCnt" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
   <Function Name="apiGet.Finance_GetAgentInHouseSummary" Method="Finance_GetAgentInHouseSummary">
@@ -2089,24 +1439,6 @@
       <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.Finance_GetLoginTelStatus" Method="Finance_GetLoginTelStatus">
-    <Parameter Name="pAppsId" Type="System.String" DbType="VarChar(80)" />
-    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
-    <ElementType Name="Finance_GetLoginTelStatusResult">
-      <Column Name="AppsStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="IsFirstLogin" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="NeedSpecialOTP" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="InactiveLogout" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="NeedAuth" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="IsResetPW" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="IsTempPW" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="IsAppForgetPw" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="TargetAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="RequestId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="SysStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="apiSet.Finance_UnlockAgentTel" Method="Finance_UnlockAgentTel">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
@@ -2158,25 +1490,6 @@
       <Column Name="IsResetPW" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
       <Column Name="RequestId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="LastOTPProcessType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiSet.Finance_TempOneTimePassword" Method="Finance_TempOneTimePassword">
-    <Parameter Name="pRequestId" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="Finance_TempOneTimePasswordResult">
-      <Column Name="ErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiSet.Finance_SetVerifyAllPass" Method="Finance_SetVerifyAllPass">
-    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="Finance_SetVerifyAllPassResult">
-      <Column Name="ErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.Finance_GetAgentTelLock" Method="Finance_GetAgentTelLock">
@@ -2304,33 +1617,6 @@
       <Column Name="wNonShareBFExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.Finance_GetAgentSMSByTelWithFilter" Method="Finance_GetAgentSMSByTelWithFilter">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pTop" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pMsgKeywords" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pFilterJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pCompanyFilterJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <ElementType Name="Finance_GetAgentSMSByTelWithFilterResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wSMSType_TT" Type="System.String" DbType="VarChar(11)" CanBeNull="true" />
-      <Column Name="wSMSType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wSMSTypeName" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wSMSGrp_TT" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCompNo_TT" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wMessageId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wMessage" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
-      <Column Name="wCompMsgCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wUnreadMsgCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.Finance_GetTableSummary" Method="Finance_GetTableSummary">
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
@@ -2374,17 +1660,6 @@
       <Column Name="wDocExt" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.Finance_GetAgentDefaultChatUserList" Method="Finance_GetAgentDefaultChatUserList">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="Finance_GetAgentDefaultChatUserListResult">
-      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wUserCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wIsMainInCharge" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiSet.Finance_LogoutAndExpireCurrentJWTToken" Method="Finance_LogoutAndExpireCurrentJWTToken">
     <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
     <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
@@ -2418,6 +1693,1628 @@
       <Column Name="Acknowledge" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="ReadDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="AcknowledgeDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAgentFollowAgentList" Method="Finance_GetAgentFollowAgentList">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="Finance_GetAgentFollowAgentListResult">
+      <Column Name="wUserCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.Finance_AgentFollowLogin" Method="Finance_AgentFollowLogin">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="Finance_AgentFollowLoginResult">
+      <Column Name="wUserCodeIn" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wADAccount" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.FinApp_SetAcceptAppAggreement" Method="FinApp_SetAcceptAppAggreement">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pIsAgree" Type="System.String" DbType="NVarChar(1)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="FinApp_SetAcceptAppAggreementResult">
+      <Column Name="DialCode" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="Tel" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="AppsPassword" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="AppsPrivatePassword" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="AcceptAgreement" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="NeedAuth" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="InactiveLogout" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="NeedSpecialOTP" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="IsActive" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="SysStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetProcessFinAppsLoginInfo" Method="SetProcessFinAppsLoginInfo">
+    <Parameter Name="pActionType" Type="System.String" DbType="Char(30)" />
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJsonData" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetProcessFinAppsLoginInfoResult">
+      <Column Name="DialCode" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="Tel" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="AppsPassword" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="AppsPrivatePassword" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="AcceptAgreement" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="NeedAuth" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="InactiveLogout" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="NeedSpecialOTP" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="IsActive" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="SysStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetTransferCentreDetail" Method="FinApp_GetTransferCentreDetail">
+    <Parameter Name="pRowID" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="FinApp_GetTransferCentreDetailResult">
+      <Column Name="TransferDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="CurrCode" Type="System.String" DbType="Char(5)" CanBeNull="true" />
+      <Column Name="TotalAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFromAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wFromAgentCode_Src" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wFromAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wFromAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wFromAgentCodeDisplay" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wFromAgentCodeDisplay1" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wFromLocation" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="CurrCode1" Type="System.String" DbType="Char(5) NOT NULL" CanBeNull="false" />
+      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wToLocation" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetSysMaint" Method="FinApp_GetSysMaint">
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="FinApp_GetSysMaintResult">
+      <Column Name="IsMaintenance" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="MessageText" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetRefreshToken" Method="FinApp_GetRefreshToken">
+    <Parameter Name="pAppsID" Type="System.String" DbType="VarChar(80)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pTokenUID" Type="System.String" DbType="NVarChar(256)" />
+    <ElementType Name="FinApp_GetRefreshTokenResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="AppsId" Type="System.String" DbType="VarChar(80) NOT NULL" CanBeNull="false" />
+      <Column Name="DialCode" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="Tel" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="HashKey" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="DeviceName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="DeviceType" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="TokenUID" Type="System.String" DbType="NVarChar(256) NOT NULL" CanBeNull="false" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="IsPrivateMode" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="ExpireDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="ExpireReasonCd" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.FinApp_SetSysMaint" Method="FinApp_SetSysMaint">
+    <Parameter Name="pIsMaintenance" Type="System.Boolean" DbType="Bit" />
+    <Parameter Name="pDataJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiSet.FinApp_SetUserPrivateLoginPassword" Method="FinApp_SetUserPrivateLoginPassword">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pNewAppsPrivatePassword" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiSet.FinApp_SetAgentTel" Method="FinApp_SetAgentTel">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="FinApp_SetAgentTelResult">
+      <Column Name="ErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.FinApp_SetAgentTelSysStatus" Method="FinApp_SetAgentTelSysStatus">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pSysStatus" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="FinApp_SetAgentTelSysStatusResult">
+      <Column Name="ErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.FinApp_LogoutAgentTel" Method="FinApp_LogoutAgentTel">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="FinApp_LogoutAgentTelResult">
+      <Column Name="ErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetAgentTelDetail" Method="FinApp_GetAgentTelDetail">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pCrtTimestamp" Type="System.DateTime" DbType="DateTime2" Direction="InOut" />
+    <Parameter Name="pActivateDt" Type="System.DateTime" DbType="DateTime2" Direction="InOut" />
+    <Parameter Name="pLastResetPwDt" Type="System.DateTime" DbType="DateTime2" Direction="InOut" />
+    <Parameter Name="pLastLoginDt" Type="System.DateTime" DbType="DateTime2" Direction="InOut" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiGet.FinApp_GetTelLoginDeviceList" Method="FinApp_GetTelLoginDeviceList">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <ElementType Name="FinApp_GetTelLoginDeviceListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="DeviceType" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="DeviceName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="LogoutTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="TotalCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.FinApp_AgentFollowLogin" Method="FinApp_AgentFollowLogin">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="FinApp_AgentFollowLoginResult">
+      <Column Name="wUserCodeIn" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDeptCode_Display" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wADAccount" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wDialCode" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAgentSMSByCompNoWithFilter" Method="Finance_GetAgentSMSByCompNoWithFilter">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pMsgKeywords" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pFilterJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Finance_GetAgentSMSByCompNoWithFilterResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMessage" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wMessageID" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wDesc" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="IsReaded" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetSMSTotUnreadByTel" Method="Finance_GetSMSTotUnreadByTel">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetSMSTotUnreadByTelResult">
+      <Column Name="wTotUnreadCnt" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAllSMSByCompNo" Method="Finance_GetAllSMSByCompNo">
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pTop" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pStartDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pEndDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pStartDateMin" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pEndDateMax" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="Finance_GetAllSMSByCompNoResult">
+      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wSMSType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMessageId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wMessage" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wDesc" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wIsReaded" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetLatestAndUnreadSMS" Method="Finance_GetLatestAndUnreadSMS">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Finance_GetLatestAndUnreadSMSResult">
+      <Column Name="type" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wMessage" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wMessageId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wSMSType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wDesc" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="IsReaded" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetTenMessageByMessageId" Method="FinApp_GetTenMessageByMessageId">
+    <Parameter Name="pAgentCodeIns" Type="System.String" DbType="VarChar(MAX)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pMessageId" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pSMSType" Type="System.String" DbType="NVarChar(50)" />
+    <ElementType Name="FinApp_GetTenMessageByMessageIdResult">
+      <Column Name="type" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wMessage" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wMessageId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wSMSType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wDesc" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="IsReaded" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetAgentSMSByCompNoWithFilter" Method="FinApp_GetAgentSMSByCompNoWithFilter">
+    <Parameter Name="pAgentCodeIns" Type="System.String" DbType="VarChar(MAX)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pMsgKeywords" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pFilterJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="FinApp_GetAgentSMSByCompNoWithFilterResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMessage" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wMessageID" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wDesc" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="IsReaded" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetSMSTotUnreadByTel" Method="FinApp_GetSMSTotUnreadByTel">
+    <Parameter Name="pAgentCodeIns" Type="System.String" DbType="VarChar(MAX)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="FinApp_GetSMSTotUnreadByTelResult">
+      <Column Name="wTotUnreadCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetAllSMSByCompNo" Method="FinApp_GetAllSMSByCompNo">
+    <Parameter Name="pAgentCodeIns" Type="System.String" DbType="VarChar(MAX)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pTop" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pStartDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pEndDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pStartDateMin" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pEndDateMax" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="FinApp_GetAllSMSByCompNoResult">
+      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wSMSType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMessageId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wMessage" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wDesc" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wIsReaded" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetLatestAndUnreadSMS" Method="FinApp_GetLatestAndUnreadSMS">
+    <Parameter Name="pAgentCodeIns" Type="System.String" DbType="VarChar(MAX)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <ElementType Name="FinApp_GetLatestAndUnreadSMSResult">
+      <Column Name="type" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wMessage" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wMessageId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wSMSType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wDesc" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="IsReaded" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_CheckTempAgentPasswordStatus" Method="FinApp_CheckTempAgentPasswordStatus">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="FinApp_CheckTempAgentPasswordStatusResult">
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetAgentSMSByTelWithFilterDtl" Method="FinApp_GetAgentSMSByTelWithFilterDtl">
+    <Parameter Name="pAgentCodeIns" Type="System.String" DbType="VarChar(MAX)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pMsgKeywords" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pFilterJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="FinApp_GetAgentSMSByTelWithFilterDtlResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wSMSType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMessageId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMessage" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="IsReaded" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetDeviceHash" Method="FinApp_GetDeviceHash">
+    <Parameter Name="pDeviceType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="FinApp_GetDeviceHashResult">
+      <Column Name="Hash" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetAgentTypeList" Method="FinApp_GetAgentTypeList">
+    <ElementType Name="FinApp_GetAgentTypeListResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.FinApp_AutoExpireToken" Method="FinApp_AutoExpireToken">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="FinApp_AutoExpireTokenResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetAgentSMSByTelWithFilter" Method="FinApp_GetAgentSMSByTelWithFilter">
+    <Parameter Name="pAgentCodeIns" Type="System.String" DbType="VarChar(MAX)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pTop" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pMsgKeywords" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pFilterJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pCompanyFilterJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <ElementType Name="FinApp_GetAgentSMSByTelWithFilterResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wSMSType_TT" Type="System.String" DbType="VarChar(11)" CanBeNull="true" />
+      <Column Name="wSMSType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wSMSTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wSMSGrp_TT" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCompNo_TT" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMessageId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMessage" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wCompMsgCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wUnreadMsgCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAgentSMSByMessageId" Method="Finance_GetAgentSMSByMessageId">
+    <Parameter Name="pMessageId" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pSMSType" Type="System.String" DbType="NVarChar(50)" />
+    <ElementType Name="Finance_GetAgentSMSByMessageIdResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="wSMSType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wSMSTypeName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wMessageId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wMessage" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAgentSMSByTelWithFilter" Method="Finance_GetAgentSMSByTelWithFilter">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pTop" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pMsgKeywords" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pFilterJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pCompanyFilterJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <ElementType Name="Finance_GetAgentSMSByTelWithFilterResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wSMSType_TT" Type="System.String" DbType="VarChar(11)" CanBeNull="true" />
+      <Column Name="wSMSType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wSMSTypeName" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wSMSGrp_TT" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCompNo_TT" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMessageId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMessage" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wCompMsgCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wUnreadMsgCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_CheckResetAgentPasswordStatus" Method="FinApp_CheckResetAgentPasswordStatus">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="FinApp_CheckResetAgentPasswordStatusResult">
+      <Column Name="DialCode" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="Tel" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetIVRInfo" Method="FinApp_GetIVRInfo">
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAppsId" Type="System.String" DbType="VarChar(80)" />
+    <Parameter Name="pActionType" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="FinApp_GetIVRInfoResult">
+      <Column Name="RefGuid" Type="System.String" DbType="NVarChar(256) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.CheckAccountInfoApplicationByAgentCodeIn" Method="CheckAccountInfoApplicationByAgentCodeIn">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAlteredAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="CheckAccountInfoApplicationByAgentCodeInResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetAgentCurrentTelList" Method="FinApp_GetAgentCurrentTelList">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="FinApp_GetAgentCurrentTelListResult">
+      <Column Name="wDialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetProcessAccountInfoApplication" Method="SetProcessAccountInfoApplication">
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pMainCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAlteredAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentDataJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pAgentExtDataJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pAgentAuthAccessJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pAllAlteredStr" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pAllAlteredManageStr" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pAppliedReason" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pDataChangedFieldJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pAgentTelUpdateJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAuthBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiGet.FinApp_GetTelAgentList" Method="FinApp_GetTelAgentList">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="FinApp_GetTelAgentListResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="CName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="Type" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="AuthIdentity" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="AuthIdentityLookup" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetTelReportAgentList" Method="FinApp_GetTelReportAgentList">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="FinApp_GetTelReportAgentListResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="Type" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="AuthIdentityLookup" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_CheckIVRPwd" Method="FinApp_CheckIVRPwd">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pIVRPwd" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiSet.FinApp_SetFirstResetPwdDone" Method="FinApp_SetFirstResetPwdDone">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiGet.Finance_GetAgentSearch" Method="Finance_GetAgentSearch">
+    <Parameter Name="pAgentSearchStr" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pTop" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Finance_GetAgentSearchResult">
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.FinApp_SetSMSIVRInputRemind" Method="FinApp_SetSMSIVRInputRemind">
+    <Parameter Name="pRequestID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiGet.FinApp_GetAgentFollowDefaultChatUserList" Method="FinApp_GetAgentFollowDefaultChatUserList">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="FinApp_GetAgentFollowDefaultChatUserListResult">
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wUserRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wDialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wDeptCode_Display" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetAgentFollowTeamChatUserList" Method="FinApp_GetAgentFollowTeamChatUserList">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="FinApp_GetAgentFollowTeamChatUserListResult">
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wUserRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wDialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wDeptCode_Display" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAgentDefaultChatUserList" Method="Finance_GetAgentDefaultChatUserList">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="Finance_GetAgentDefaultChatUserListResult">
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wUserCodeIn" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetAgentDefaultChatUserList" Method="FinApp_GetAgentDefaultChatUserList">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="FinApp_GetAgentDefaultChatUserListResult">
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wUserRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wDialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wDeptCode_Display" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wADAccount" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetAgentTelList" Method="FinApp_GetAgentTelList">
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pAuthIdentity" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pSearchOption" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pPageNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pTotalCount" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <ElementType Name="FinApp_GetAgentTelListResult">
+      <Column Name="wSeq" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCountryCode" Type="System.String" DbType="Char(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wDialCode" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AppsStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="NeedSpecialOTP" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="SysStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="SunBinding" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAccountStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="IsResetPW" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="IsTempPW" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="RequestId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="LastOTPProcessType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="HaveApplication" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.FinApp_SetFinAppTerms" Method="FinApp_SetFinAppTerms">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="FinApp_SetFinAppTermsResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.FinApp_ConfirmAppTerms" Method="FinApp_ConfirmAppTerms">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="FinApp_ConfirmAppTermsResult">
+      <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetLatestLoginInfo" Method="Finance_GetLatestLoginInfo">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="Finance_GetLatestLoginInfoResult">
+      <Column Name="LoginDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="DialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="Tel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetFinAppTermsLog" Method="SetFinAppTermsLog">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pIsReturnRID" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetFinAppTermsLogResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SupremeApp_GetSupremeSysSetting" Method="SupremeApp_GetSupremeSysSetting">
+    <ElementType Name="SupremeApp_GetSupremeSysSettingResult">
+      <Column Name="ItemCode" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="ItemValue" Type="System.String" DbType="NVarChar(4000) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAgentSummaryList" Method="Finance_GetAgentSummaryList">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetAgentSummaryListResult">
+      <Column Name="TotalAmountHKDCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="TotalAmountHKDLastMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="AmountCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AmountLastMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AmountAPlayCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AmountAPlayLastMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AmountBPlayCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AmountBPlayLastMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="ShowType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="SelfAmountAPlayCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="SelfAmountAPlayLastMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="SubAmountAPlayCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="SubAmountAPlayLastMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="SelfAmountBPlayCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="SelfAmountBPlayLastMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="SubAmountBPlayCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="SubAmountBPlayLastMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAgentSummaryDetail" Method="Finance_GetAgentSummaryDetail">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pShowType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pMthType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pPlayType" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pIncludeDown" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetAgentSummaryDetailResult">
+      <Column Name="TotalAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Date" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAgent" Method="Finance_GetAgent">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pStartDatetime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetAgentResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wNationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wIDNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wIDType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wDialCode" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wSunBinding" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="wTelStatus" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="wWrittenLang" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wMemberCardNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentTiers" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAccountSubTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wHighlyValued" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wCardNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wIsActivatePoker" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wMthEnd_AccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wMthEnd_AccountSubTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wMthEnd_AccountTypeCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wArrears_100_days" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wmembership_due_dateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wmembership_level_dueDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wBigPlayer_1000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wBigPlayer_3000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wBigPlayer_5000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAgentExpenseDetail" Method="Finance_GetAgentExpenseDetail">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pExpType" Type="System.String" DbType="VarChar(7)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetAgentExpenseDetailResult">
+      <Column Name="wTotalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalCardExpAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalExpAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCustName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCompNo_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCageCodeIn_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wVoucherNo" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
+      <Column Name="wCurrCode_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wExpTypeCode_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wExpTypeCode" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wExpTypeDesc" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wShopName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wBonusPtType_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wBonusPtType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wExpType" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAgentPoint" Method="Finance_GetAgentPoint">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetAgentPointResult">
+      <Column Name="wTotalExpenseinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalSharePointinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalNonSharePointinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCurrCode_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wShareNetPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSharePoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSubTotShareExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wShareCurrentExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wShareBFExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wNonShareNetPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wNonSharePoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSubTotNonShareExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wNonShareCurrentExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wNonShareBFExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAgentCapital" Method="Finance_GetAgentCapital">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetAgentCapitalResult">
+      <Column Name="RowNum" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="JsonType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="TotalAmountHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetSubAgentMarkerDetail" Method="Finance_GetSubAgentMarkerDetail">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pIncludeDown" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetSubAgentMarkerDetailResult">
+      <Column Name="TotalIouAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="MarkerType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="MarkerTypeTotalIouAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="MarkerTypeTotalPenalty" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="IsExpired" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="Borrower" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="IouType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="Outstanding" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="Penalty" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="IouAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="PassedDays" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="CreditDays" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetSubAgentRollingDetail" Method="Finance_GetSubAgentRollingDetail">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pIncludeDown" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetSubAgentRollingDetailResult">
+      <Column Name="CustCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="TotalRolling" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="Type" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="CheckInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="CheckOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="Rolling" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="WinLoss" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetSubAgentCommDetail" Method="Finance_GetSubAgentCommDetail">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pIncludeDown" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetSubAgentCommDetailResult">
+      <Column Name="TotalComm" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="RollingCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="CommCurMth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="CompNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CompCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetSubAgentCreditTotal" Method="Finance_GetSubAgentCreditTotal">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetSubAgentCreditTotalResult">
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="Credit" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="CreditUsed" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="CreditBal" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetSubAgentLatestRecords" Method="Finance_GetSubAgentLatestRecords">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetSubAgentLatestRecordsResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="Marker" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="Rolling" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="Comm" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="DrinkShare" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="DrinkWynn" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetSubAgentInfoDtlByType" Method="Finance_GetSubAgentInfoDtlByType">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pShowType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetSubAgentInfoDtlByTypeResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="TotalAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="SelfAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="SubDirectDownCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SubAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AmountAPlay" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AmountBPlay" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetSubAgentInfoByType" Method="Finance_GetSubAgentInfoByType">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pShowType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetSubAgentInfoByTypeResult">
+      <Column Name="AmountHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="TotalAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="SelfAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="SubDirectDownCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SubAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AmountAPlay" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AmountBPlay" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetSubAgentSummary" Method="Finance_GetSubAgentSummary">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetSubAgentSummaryResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="SubDirectDownCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SubTotalCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="IouAmountHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="RollingAPlayHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="RollingBPlayHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="CommHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="DrinkShareAmtHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="DrinkNonShareAmtHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetRequest" Method="Finance_GetRequest">
+    <Parameter Name="pRequestID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetRequestResult">
+      <Column Name="QueryStr" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="wIVRPwd" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
+      <Column Name="RecStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="ProcessType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetRequestID" Method="Finance_GetRequestID">
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pDailCode" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pRecType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pProcessType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetRequestIDResult">
+      <Column Name="RequestId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.Finance_SetAppsAccountInfo" Method="Finance_SetAppsAccountInfo">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pActionType" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pActionStatus" Type="System.String" DbType="NVarChar(1)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
+    <Parameter Name="pReturnRID" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <ElementType Name="Finance_SetAppsAccountInfoResult">
+      <Column Name="" Member="Column1" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.Finance_SetVerifyAllPass" Method="Finance_SetVerifyAllPass">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="Finance_SetVerifyAllPassResult">
+      <Column Name="ErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.FinApp_SetProccesRefreshToken" Method="FinApp_SetProccesRefreshToken">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="FinApp_SetProccesRefreshTokenResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.FinApp_SetRequestId" Method="FinApp_SetRequestId">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pReturnResultSet" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="FinApp_SetRequestIdResult">
+      <Column Name="RequestId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.FinApp_SetProcessAppsLoginInfoDtl" Method="FinApp_SetProcessAppsLoginInfoDtl">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiSet.FinApp_SetUserLoginPassword" Method="FinApp_SetUserLoginPassword">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pNewAppsPassword" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spa.SetFinanceAppsApiAuthDone" Method="SetFinanceAppsApiAuthDone">
+    <Parameter Name="pRequestID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pUUID" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pIsSuccess" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pQueryStr" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiGet.Finance_GetLoginTelStatus" Method="Finance_GetLoginTelStatus">
+    <Parameter Name="pAppsId" Type="System.String" DbType="VarChar(80)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetLoginTelStatusResult">
+      <Column Name="AppsStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="IsFirstLogin" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="NeedSpecialOTP" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="InactiveLogout" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="NeedAuth" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="IsResetPW" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="IsTempPW" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="IsAppForgetPw" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="TargetAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="RequestId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="SysStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetLoginTelStatus" Method="FinApp_GetLoginTelStatus">
+    <Parameter Name="pAppsId" Type="System.String" DbType="VarChar(80)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="FinApp_GetLoginTelStatusResult">
+      <Column Name="AppsStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsFirstLogin" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="NeedSpecialOTP" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="InactiveLogout" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="NeedAuth" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsResetPW" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsTempPW" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsAppForgetPw" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsFirstLoginResetPw" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="TargetAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="RequestId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SysStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAgentSummaryTotInHKD" Method="Finance_GetAgentSummaryTotInHKD">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetAgentSummaryTotInHKDResult">
+      <Column Name="TotalIOUHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="TotalStoreCashChipHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetLastFinAppTerms" Method="FinApp_GetLastFinAppTerms">
+    <Parameter Name="pTermType" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="FinApp_GetLastFinAppTermsResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="DtlRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="TermsVer" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TermType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="TermTypeDesc" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="LangCode" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="TermsValue" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="IsConfirm" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetLoginTelUser" Method="FinApp_GetLoginTelUser">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pAppsId" Type="System.String" DbType="VarChar(80)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="FinApp_GetLoginTelUserResult">
+      <Column Name="AppsStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsFirstLogin" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="AppsPassword" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="AppsPrivatePassword" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="IsPrivatePwdSet" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="IsAcceptAgreement" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="NeedSpecialOTP" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="InactiveLogout" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="NeedAuth" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Type" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AuthIdentity" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="WrittenLang" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="AuthIdentityLookup" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="NeedResignTC" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="RoutingKeySuffix" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetAgentTotCommission" Method="FinApp_GetAgentTotCommission">
+    <Parameter Name="pAgentCodein" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="FinApp_GetAgentTotCommissionResult">
+      <Column Name="TotalPrevMthCommHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="TotalCurMthCommHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SupremeApp_GetSupremeLookUp" Method="SupremeApp_GetSupremeLookUp">
+    <ElementType Name="SupremeApp_GetSupremeLookUpResult">
+      <Column Name="RecType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="RecCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="SeqNo" Type="System.Int16" DbType="SmallInt NOT NULL" CanBeNull="false" />
+      <Column Name="Title" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.FinApp_LogoutAndExpireCurrentJWTToken" Method="FinApp_LogoutAndExpireCurrentJWTToken">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pAppsId" Type="System.String" DbType="VarChar(80)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="FinApp_LogoutAndExpireCurrentJWTTokenResult">
+      <Column Name="ErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetAgentTotCommissionDtl" Method="FinApp_GetAgentTotCommissionDtl">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="FinApp_GetAgentTotCommissionDtlResult">
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CurMthComm" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="PrevMthComm" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetProcessFinanceAppsAccountInfo" Method="SetProcessFinanceAppsAccountInfo">
+    <Parameter Name="pActionType" Type="System.String" DbType="Char(30)" />
+    <Parameter Name="pJsonData" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Parameter Name="pReturnRID" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiSet.Finance_ResetOneTimePassword" Method="Finance_ResetOneTimePassword">
+    <Parameter Name="pLicenseKey" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pSysSource" Type="System.String" DbType="VarChar(80)" />
+    <Parameter Name="pRequestId" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiSet.Finance_TempOneTimePassword" Method="Finance_TempOneTimePassword">
+    <Parameter Name="pRequestId" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiSet.FinApp_SetProcessAppsLoginInfoDtl" Method="FinApp_SetProcessAppsLoginInfoDtl1">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiSet.FinApp_UnlockAgentTel" Method="FinApp_UnlockAgentTel">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pLockType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="FinApp_UnlockAgentTelResult">
+      <Column Name="ErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.Finance_SetTransferCentre" Method="Finance_SetTransferCentre">
+    <Parameter Name="pLicense_Key" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pJsonFm" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJsonTo" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJsonPreView" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pRequestID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
+    <ElementType Name="Finance_SetTransferCentreResult">
+      <Column Name="TranID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DtlID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTranSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTranSubSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTransferTranType" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wTransferType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wStoreType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTranAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTranAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wTranAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRelateAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wRelateAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCounter" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+      <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+      <Column Name="wIsInternalTran" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wFxRateToHKD" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wPenaltyHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAction" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wCustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCustomer" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wHistoryID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.FinApp_SetTransferCentre" Method="FinApp_SetTransferCentre">
+    <Parameter Name="pLicense_Key" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pJsonFm" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJsonTo" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJsonPreView" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pRequestID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pHistoryID" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
+    <ElementType Name="FinApp_SetTransferCentreResult">
+      <Column Name="TranID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DtlID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTranSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTranSubSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTransferTranType" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wTransferType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wStoreType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTranAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTranAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wTranAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRelateAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wRelateAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCounter" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+      <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+      <Column Name="wIsInternalTran" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wFxRateToHKD" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wPenaltyHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAction" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wCustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCustomer" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wHistoryID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.Finance_SetProcessAppsLoginInfoDtl" Method="Finance_SetProcessAppsLoginInfoDtl">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiGet.FinApp_GetAgentStoreCashChip" Method="FinApp_GetAgentStoreCashChip">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="FinApp_GetAgentStoreCashChipResult">
+      <Column Name="StoreCashChipHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetAgentStoreCashChipByLocation" Method="FinApp_GetAgentStoreCashChipByLocation">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="FinApp_GetAgentStoreCashChipByLocationResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(38,6)" CanBeNull="true" />
+      <Column Name="wAmountHKD" Type="System.Decimal" DbType="Decimal(38,6)" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAgentBal" Method="Finance_GetAgentBal">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetAgentBalResult">
+      <Column Name="RowNum" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="JsonType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="TotalAmountHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="ChipBAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="ChipIAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="MthInterestAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="CapitalAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAccountActionHistWithFilter" Method="Finance_GetAccountActionHistWithFilter">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pActionStatus" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pTop" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pMsgKeywords" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetAccountActionHistWithFilterResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="DialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="Tel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="ActionType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="ActionStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="NVarChar(160)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAgentPointDtlByMth" Method="Finance_GetAgentPointDtlByMth">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetAgentPointDtlByMthResult">
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wDrinkAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAgentBFSummary" Method="Finance_GetAgentBFSummary">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pItemType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pExpireType" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pExpType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetAgentBFSummaryResult">
+      <Column Name="wTotalExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalBFExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalBFCardExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wBal" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wExpirePeriod" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wItemType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wDrinkGrp" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wExpireType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wExpType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetAgentTelLock" Method="FinApp_GetAgentTelLock">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="FinApp_GetAgentTelLockResult">
+      <Column Name="ProcessType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ProcessID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AppType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="StartDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetTransferPreview" Method="Finance_GetTransferPreview">
+    <Parameter Name="pLicense_Key" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pXMLFm" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pXMLTo" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
+    <ElementType Name="Finance_GetTransferPreviewResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAgentChipTranDetail" Method="Finance_GetAgentChipTranDetail">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pChipType" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Finance_GetAgentChipTranDetailResult">
+      <Column Name="RowNum" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="JsonType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="TotalBalance" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="CurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="TranType" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="CustCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="StoreType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="CashChipAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="Balance" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="CompCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetLoginTelAgentList" Method="FinApp_GetLoginTelAgentList">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="FinApp_GetLoginTelAgentListResult">
+      <Column Name="ParentAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="ParentAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ParentAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ParentAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ParentAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ParentAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="AccountTypeCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Type" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="IsPrivatePwdSet" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="AuthCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="AuthIdentity" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="WrittenLang" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="IsForSwitchAcct" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetCompanyList" Method="Finance_GetCompanyList">
+    <Parameter Name="pLocation" Type="System.String" DbType="NVarChar(14)" />
+    <Parameter Name="pLang" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="Finance_GetCompanyListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CageName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CageAddress" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="CageDesc" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="wCurrCodeAvailable" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wIsForGeneral" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="wIsForSMS" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.FinApp_AutoExtendToken" Method="FinApp_AutoExtendToken">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pAppType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="FinApp_AutoExtendTokenResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

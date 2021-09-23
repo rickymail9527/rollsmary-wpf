@@ -216,6 +216,13 @@ namespace RollsMary.Data.DataContext.IVRContext
 			pReturnRID = ((System.Nullable<long>)(result.GetParameterValue(6)));
 			return ((ISingleResult<SetTelRequestResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUsrSMSTel_ByTel")]
+		public ISingleResult<GetUsrSMSTel_ByTelResult> GetUsrSMSTel_ByTel([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pTel);
+			return ((ISingleResult<GetUsrSMSTel_ByTelResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class Setdb_ivr1_bufferResult
@@ -2797,6 +2804,32 @@ namespace RollsMary.Data.DataContext.IVRContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetUsrSMSTel_ByTelResult
+	{
+		
+		private char _wStatus;
+		
+		public GetUsrSMSTel_ByTelResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
 				}
 			}
 		}

@@ -202,6 +202,16 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             }
         }
 
+        private ICommand __CorpEventLstCommand;
+        public ICommand CorpEventLstCommand {
+            get {
+                if (__CorpEventLstCommand == null) {
+                    __CorpEventLstCommand = new RelayCommand<object>((param) => CorpEventLstCommandAction(param));
+                }
+                return __CorpEventLstCommand;
+            }
+        }
+
         private RelayCommand<object> __SetSortingCommand;
 
         public RelayCommand<object> SetSortingCommand {
@@ -613,6 +623,11 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private void GiftManageCommandAction(object pRecord) {
             GetMDAgentList_MDD_V2Result AgentResult = (GetMDAgentList_MDD_V2Result)pRecord;
             CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.GiftLstView", "MEMBERCARD_RTN", new ModelBase() { bAgentCodeIn = AgentResult.wAgentCodeIn }, true, ActionType.EDIT, true, false);
+        }
+
+        private void CorpEventLstCommandAction(object pRecord) {
+            GetMDAgentList_MDD_V2Result AgentResult = (GetMDAgentList_MDD_V2Result)pRecord;
+            CreatePopup("CRM.Marketing.dll", "CRM.Marketing.View.CorpEventLstView", "CORPEVENTLST", new ModelBase() { bAgentCodeIn = AgentResult.wAgentCodeIn }, true, ActionType.PREVIEW, true, false);
         }
 
         public void SetViewSize(bool pIsShowChart) {

@@ -1,12 +1,15 @@
-﻿using RollsMary.Data.DataContext.EnquiryContext;
-using RollsMary.Data.RequestModels.Enquiry;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using RollsMary.Data.DataContext.EnquiryContext;
+using RollsMary.Data.RequestModels.Enquiry;
 
 namespace RollsMary.Data.Infos.Enquiry {
     public class EnquiryInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+
+
         public List<GetEnquiryTranLogResult> GetEnquiryTranLog(GetEnquiryTranLogRt pRt, ref string pMsg) {
             List<GetEnquiryTranLogResult> _rtnList = new List<GetEnquiryTranLogResult>();
 
@@ -116,7 +119,7 @@ namespace RollsMary.Data.Infos.Enquiry {
                     _dc.CommandTimeout = 180;
                     _rtnList = _dc.GetRollEnq(pRt.pAgentCodeIn, pRt.pCompNoLst, pRt.pCageLst, pRt.pFromDate, pRt.pToDate, pRt.pYearMth,
                         pRt.pRollingAmt, pRt.pLineGrp, pRt.pRtnCur, pRt.pLocationGrp, pRt.pChipCode, pRt.pCurrCode,
-                        pRt.pPlayType, pRt.pCustType, pRt.pChipType, pRt.pIncludeRollingInstant, pRt.pIncludeLineGrpType, pRt.pSettleCurrCode, pRt.pExcludePropsChipAcct, pRt.pIncludeDownAgent, pRt.pIncludeProgramRolling).ToList();
+                        pRt.pPlayType, pRt.pCustType, pRt.pChipType, pRt.pIncludeRollingInstant, pRt.pIncludeLineGrpType, pRt.pSettleCurrCode, pRt.pExcludePropsChipAcct, pRt.pIncludeDownAgent, pRt.pIncludeProgramRolling, pRt.pIncludeIsCheckOutSettle).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -135,7 +138,7 @@ namespace RollsMary.Data.Infos.Enquiry {
                     _dc.CommandTimeout = 180;
                     _rtnList = _dc.GetRollEnq_Grp(pRt.pAgentCodeIn, pRt.pCompNoLst, pRt.pCageLst, pRt.pFromDate, pRt.pToDate, pRt.pYearMth,
                         pRt.pRollingAmt, pRt.pShowLevel, pRt.pLineGrp, pRt.pRtnCur, pRt.pLocationGrp, pRt.pChipCode, pRt.pCurrCode,
-                        pRt.pPlayType, pRt.pCustType, pRt.pChipType, pRt.pAgentCodeIn_CompRelate, pRt.pIncludeRollingInstant, pRt.pIncludeLineGrpType, pRt.pSettleCurrCode, pRt.pExcludePropsChipAcct, pRt.pIncludeDownAgent, pRt.pIncludeProgramRolling).ToList();
+                        pRt.pPlayType, pRt.pCustType, pRt.pChipType, pRt.pAgentCodeIn_CompRelate, pRt.pIncludeRollingInstant, pRt.pIncludeLineGrpType, pRt.pSettleCurrCode, pRt.pExcludePropsChipAcct, pRt.pIncludeDownAgent, pRt.pIncludeProgramRolling, pRt.pIncludeIsCheckOutSettle).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -163,9 +166,9 @@ namespace RollsMary.Data.Infos.Enquiry {
             }
         }
 
-        public List<GetSMSDtlByIdResult> SetSMSDtl(SetSMSDtlRt pRt, ref string pMsg, ref int? pErrCode) {
+        public List<RollsMary.Data.DataContext.EnquiryContext.GetSMSDtlByIdResult> SetSMSDtl(SetSMSDtlRt pRt, ref string pMsg, ref int? pErrCode) {
             long? _pRowId = 0;
-            List<GetSMSDtlByIdResult> _rtnList = new List<GetSMSDtlByIdResult>();
+            List<RollsMary.Data.DataContext.EnquiryContext.GetSMSDtlByIdResult> _rtnList = new List<RollsMary.Data.DataContext.EnquiryContext.GetSMSDtlByIdResult>();
             GetSMSDtlResult _rt = pRt.pData;
             try {
                 using (EnquiryDataContext _dc = new EnquiryDataContext(connectionString)) {
@@ -173,6 +176,29 @@ namespace RollsMary.Data.Infos.Enquiry {
                     _pRowId = _dc.SetSMSDtl(_rt.wRefRowID, _rt.wAgentCodeIn, _rt.wTel, _rt.wSendDateTime, _rt.wStatus.ToString(), _rt.wTranID, _rt.wReportDateTime,
                              _rt.wDoneDateTime, _rt.wLang, _rt.wSeqNo, _rt.wAppsID, _rt.wAppsStatus, _rt.wAppReadStatus, _rt.wSendSMS, "",
                              _rt.wSMSProvider, pRt.bMainCompNo, pRt.pResend, ref pErrCode, ref pMsg).ToList().FirstOrDefault().RowId;
+                    _rtnList = _dc.GetSMSDtlById(_pRowId).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetSMSDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.EnquiryContext.GetSMSDtlByIdResult> SUNERP_SetSMSDtl(SetSMSDtlRt pRt, ref string pMsg, ref int? pErrCode) {
+            long? _pRowId = 0;
+            List<DataContext.SUNERP.EnquiryContext.GetSMSDtlByIdResult> _rtnList = new List<DataContext.SUNERP.EnquiryContext.GetSMSDtlByIdResult>();
+            GetSMSDtlResult _rt = pRt.pData;
+            try {
+                using (DataContext.SUNERP.EnquiryContext.EnquiryDataContext _dc = new DataContext.SUNERP.EnquiryContext.EnquiryDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _pRowId = _dc.SetSMSDtl(_rt.wRefRowID, _rt.wAgentCodeIn, _rt.wTel, _rt.wSendDateTime, _rt.wStatus.ToString(), _rt.wTranID, _rt.wReportDateTime,
+                             _rt.wDoneDateTime, _rt.wLang, _rt.wSeqNo, _rt.wAppsID, _rt.wAppsStatus, _rt.wAppReadStatus, _rt.wSendSMS, "",
+                             _rt.wSMSProvider, _rt.wSender, 'N', "", pRt.bMainCompNo, pRt.pResend, ref pErrCode, ref pMsg).ToList().FirstOrDefault().RowId;
                     _rtnList = _dc.GetSMSDtlById(_pRowId).ToList();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
@@ -318,6 +344,23 @@ namespace RollsMary.Data.Infos.Enquiry {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetIVRActionVerifyRequestDtl_Enquiry", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetTranLogDetailResult> GetTranLogDetail(GetTranLogDetailRt pRt, ref string pMsg) {
+            List<GetTranLogDetailResult> _rtnList = new List<GetTranLogDetailResult>();
+            try {
+                using (EnquiryDataContext _dc = new EnquiryDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTranLogDetail(pRt.pTranLogRowID).ToList();
+
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTranLogDetail", _ex);
                 throw new Exception(_ex.Message);
             }
         }

@@ -118,7 +118,7 @@
                                     HorizontalAlignment="Left"
                                     DisplayMemberPath="Title"
                                     IsEnabled="{Binding IsPageActionNew}"
-                                    ItemsSource="{x:Static optMarker:MarkerActionTypeLst.Options}"
+                                    ItemsSource="{x:Static optMarker:MarkerActionTypeLst.Options_DICJ}"
                                     SelectedValue="{Binding MarkerActionType}"
                                     SelectedValuePath="Key" />
                             </Border>
@@ -129,7 +129,7 @@
                             Grid.Row="1"
                             Grid.Column="0"
                             Style="{StaticResource BorderStyle_LeftTop}"
-                            Visibility="{Binding Vis_wRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
+                            Visibility="Collapsed">
                             <Border Style="{StaticResource BorderStyle_Label}">
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock
@@ -152,7 +152,7 @@
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Style="{StaticResource BorderStyle_LeftTop}"
-                            Visibility="{Binding Vis_wRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
+                            Visibility="Collapsed">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                 <StackPanel HorizontalAlignment="Left">
                                     <TextBox
@@ -463,7 +463,8 @@
                         <Border
                             Grid.Row="11"
                             Grid.Column="0"
-                            Style="{StaticResource BorderStyle_LeftTop}">
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="Collapsed">
                             <Border Style="{StaticResource BorderStyle_Label}">
                                 <TextBlock
                                     VerticalAlignment="Center"
@@ -474,7 +475,8 @@
                         <Border
                             Grid.Row="11"
                             Grid.Column="1"
-                            Style="{StaticResource BorderStyle_LeftTop}">
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="Collapsed">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                 <ComboBox
                                     Width="120"
@@ -1352,23 +1354,21 @@
                                 StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT10k}" />
                         </TextBox.Text>
                     </TextBox>
-                    <!--OP#38950 新增現金M單利息到期日 綜合借貸 (當個人借貸時才顯示) Vis_PenaltyCHExpiryDate-->
+                    <!--  OP#38950 新增現金M單利息到期日 綜合借貸 (當個人借貸時才顯示) Vis_PenaltyCHExpiryDate  -->
                     <TextBox
                         Margin="2,0,0,0"
                         HorizontalAlignment="Right"
                         Background="RosyBrown"
                         IsReadOnly="True"
-                        Text="{x:Static lang:Lang.global_txtCash_CH_Penalty}" 
-                         Visibility="{Binding Vis_PenaltyCHExpiryDate, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        Text="{x:Static lang:Lang.global_txtCash_CH_Penalty}"
+                        Visibility="{Binding Vis_PenaltyCHExpiryDate, Converter={StaticResource BoolToVisibilityConverter}}" />
                     <TextBox
                         MinWidth="80"
-                        IsReadOnly="True"      
+                        IsReadOnly="True"
                         TextAlignment="Center"
                         Visibility="{Binding Vis_PenaltyCHExpiryDate, Converter={StaticResource BoolToVisibilityConverter}}">
                         <TextBox.Text>
-                            <Binding
-                                Path="wTTLPenalty_CH_ExpiryDate"
-                                StringFormat="{x:Static const:ConstantString.STR_DATE}" />
+                            <Binding Path="wTTLPenalty_CH_ExpiryDate" StringFormat="{x:Static const:ConstantString.STR_DATE}" />
                         </TextBox.Text>
                     </TextBox>
                 </StackPanel>

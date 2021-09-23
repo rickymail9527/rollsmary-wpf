@@ -175,7 +175,7 @@
                 </StackPanel>
 
                 <!--  匯款  -->
-                <StackPanel Orientation="Horizontal">
+                <StackPanel Orientation="Horizontal" Visibility="{Binding VisDICJ, Converter={StaticResource BoolToVisibilityConverter}}">
                     <StackPanel Width="300" Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wTxtAmount_RemittanceTran}" />
 

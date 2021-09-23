@@ -26,6 +26,23 @@ namespace RollsMary.Enquiry.EnquiryService {
 
         }
 
+        private bool __IsDtlBtnVisible;
+        public bool IsDtlBtnVisible
+        {
+            get
+            {          
+                if (wDeviceField == "PITPAD" || string.IsNullOrEmpty(wRequest_GuidField) == true)
+                {
+                    __IsDtlBtnVisible = false;
+                }
+                else
+                {
+                    __IsDtlBtnVisible = true;
+                }
+                return __IsDtlBtnVisible;
+            }
+
+        }
 
         //private string __wStatusDatetimeStr;
         //public string wStatusDatetimeStr {

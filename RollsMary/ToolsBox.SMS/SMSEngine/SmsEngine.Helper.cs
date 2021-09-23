@@ -25,6 +25,7 @@ namespace SMSEngine {
             Func<object, DateTime> AsDateTime = SCalc.AsDateTime;
             Func<string, decimal, string, string> CurrencyAmtToAmtCurrencyStr = SCalc.CurrencyAmtToAmtCurrencyStr;
             Func<string, decimal, string, string> CurrencyAmtToListStr = SCalc.CurrencyAmtToListStr;
+            Func<string, string, string> TypeAmtToListStrLocal = SCalc.TypeAmtToListStrLocal;
             Func<string, decimal, string, string> IOUCurrencyAmtToListStr = SCalc.IOUCurrencyAmtToListStr;
             Func<string, decimal, string, string> IOUUpLevelCurrencyAmtToListStr = SCalc.IOUUpLevelCurrencyAmtToListStr;
             Func<string, decimal, string, string> IOUUpLevelCurrencyAmtToListStrNew = SCalc.IOUUpLevelCurrencyAmtToListStrNew;
@@ -42,6 +43,7 @@ namespace SMSEngine {
                 {"GetTS", GetTS},
                 {"CurrencyAmtToAmtCurrencyStr", CurrencyAmtToAmtCurrencyStr },
                 {"CurrencyAmtToListStr", CurrencyAmtToListStr},
+                {"TypeAmtToListStrLocal", TypeAmtToListStrLocal},
                 {"IOUCurrencyAmtToListStr", IOUCurrencyAmtToListStr},
                 {"IOUUpLevelCurrencyAmtToListStr", IOUUpLevelCurrencyAmtToListStr},
                 {"IOUUpLevelCurrencyAmtToListStrNew", IOUUpLevelCurrencyAmtToListStrNew},

@@ -221,5 +221,7 @@ namespace RollsMary.Rolling.Service {
 
         Task<GetPokerAgentRollInfoRp> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt);
         Task<GetBlackListInfoByMatchKeyV2Rp> GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt);
+        Task<SetRollingCentreAgentRelateLogRp> SetRollingCentreAgentRelateLogAsync(SetRollingCentreAgentRelateLogRt pRt);
+        Task<GetRollingCentreAgentRelateLogRp> GetRollingCentreAgentRelateLogAsync(GetRollingCentreAgentRelateLogRt pRt);
     }
 }

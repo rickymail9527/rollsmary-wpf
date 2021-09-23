@@ -1710,6 +1710,53 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<SetSettleInstantV3_ByTranNoResult> GetSettleInstantRptHeaderV3_ByTranNo(int? pCompNo, string pCageCodeIn, DateTime? pDate, string pShift, string pYearMth, string pAgentCodeIn, string pLineGrp, string pMode, string pSettleTranNo, long? pUpdBy,
+                                                            int pDeductExpOpt, string pInstantCardCodeIn, string pLocationGrp, decimal? pGlobalPointFxRate, long? pCustomerRid, string pAuthBy, string pCounter, string pRemark,
+                                                            string pSettleType, string pHavePoint, string pCurrLst, string pCommLst, string pGuid) {
+            return this.GetSettleInstantRptV3_ByTranNo(pCompNo, pCageCodeIn, pDate, pShift, pYearMth, pAgentCodeIn, pLineGrp, "H", pMode, pSettleTranNo, pUpdBy,
+                                                        pDeductExpOpt, pInstantCardCodeIn, pLocationGrp, pGlobalPointFxRate, pCustomerRid, pAuthBy, pCounter, pRemark,
+                                                        pSettleType, pHavePoint, pCurrLst, pCommLst, pGuid).ToList();
+        }
+
+        public List<SetSettleInstantV3_ByTranNoResult> GetSettleInstantRptDetailV3_ByTranNo(int? pCompNo, string pCageCodeIn, DateTime? pDate, string pShift, string pYearMth, string pAgentCodeIn, string pLineGrp, string pMode, string pSettleTranNo, long? pUpdBy,
+                                                int pDeductExpOpt, string pInstantCardCodeIn, string pLocationGrp, decimal? pGlobalPointFxRate, long? pCustomerRid, string pAuthBy, string pCounter, string pRemark,
+                                                string pSettleType, string pHavePoint, string pCurrLst, string pCommLst, string pGuid) {
+            return this.GetSettleInstantRptV3_ByTranNo(pCompNo, pCageCodeIn, pDate, pShift, pYearMth, pAgentCodeIn, pLineGrp, "D", pMode, pSettleTranNo, pUpdBy,
+                                                        pDeductExpOpt, pInstantCardCodeIn, pLocationGrp, pGlobalPointFxRate, pCustomerRid, pAuthBy, pCounter, pRemark,
+                                                        pSettleType, pHavePoint, pCurrLst, pCommLst, pGuid).ToList();
+        }
+
+        public List<SetSettleInstantV3_ByTranNoResult> GetSettleInstantRptV3_ByTranNo(int? pCompNo, string pCageCodeIn, DateTime? pDate, string pShift, string pYearMth, string pAgentCodeIn, string pLineGrp, string pShowType, string pMode, string pSettleTranNo, long? pUpdBy,
+                                                int pDeductExpOpt, string pInstantCardCodeIn, string pLocationGrp, decimal? pGlobalPointFxRate, long? pCustomerRid, string pAuthBy, string pCounter, string pRemark,
+                                                string pSettleType, string pHavePoint, string pCurrLst, string pCommLst, string pGuid) {
+            using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString)) {
+                int _backup = 0;
+                try {
+                    List<SetSettleInstantV3_ByTranNoResult> _rslt;
+
+                    _backup = _spDbCtx.CommandTimeout;
+                    _spDbCtx.CommandTimeout = 600;
+                    long? _updBy = Convert.ToInt64(pUpdBy);
+                    long? _authBy = string.IsNullOrEmpty(pAuthBy) ? 0 : Convert.ToInt64(pAuthBy);
+
+                    pCurrLst = string.IsNullOrEmpty(pCurrLst) ? "<CurrList><Curr/></CurrList>" : pCurrLst;
+                    XElement _pEle = XElement.Parse(pCurrLst);
+
+                    pCommLst = string.IsNullOrEmpty(pCommLst) ? "<CommSetLst><CommSet/></CommSetLst>" : pCommLst;
+                    XElement _pCompCurr = XElement.Parse(pCommLst);
+
+                    _rslt = _spDbCtx.SetSettleInstantV3_ByTranNo(pCompNo, pCageCodeIn, pDate, pShift, pYearMth, pAgentCodeIn, pLineGrp, pShowType, "N", pMode, pSettleTranNo, pUpdBy,
+                                                        pDeductExpOpt, pInstantCardCodeIn, pLocationGrp, pGlobalPointFxRate, pCustomerRid, _authBy, pCounter, pRemark,
+                                                        pSettleType, pHavePoint, _pEle, _pCompCurr, pGuid).ToList();
+                    return _rslt;
+                } catch (Exception _ex) {
+                    throw new Exception(_ex.Message);
+                } finally {
+                    _spDbCtx.CommandTimeout = _backup;
+                }
+            }
+        }
+
         public List<GetSettleInstantPrintOutV3Result> GetSettleInstantRptV3(string pYearMth, string pLineGrp, string pShowType, string pSettleTranNo, string pLocationGrp) {
             using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
                 int _backup = 0;
@@ -2768,5 +2815,24 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetRptCheckOutSettleInstantResult> GetCheckOutSettleInstant(decimal ? pAmtFm, decimal ? pAmtTo, string pAgentCodeIn, string pCompNo,
+            string pCurrCode, string pDepositor, DateTime? pFDate, DateTime? pTDate) {
+            try {
+                XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
+
+                List<GetRptCheckOutSettleInstantResult> _return = null;
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
+                    _return = _spDbCtx.GetRptCheckOutSettleInstant(pAmtFm, pAmtTo, pAgentCodeIn, _XMLCompNo, pCurrCode, pDepositor, pFDate, pTDate).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+
     }
 }

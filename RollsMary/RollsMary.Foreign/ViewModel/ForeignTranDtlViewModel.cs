@@ -2,7 +2,6 @@
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Foreign.ForeignService;
 using RollsMary.Foreign.Service;
-using RollsMary.Place.PlaceService;
 using RollsMary.Foreign.View;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;

@@ -1044,7 +1044,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public ObservableCollection<GetAgentSummary_AgentAuthResult> AgentAuthByCodeInDataList {
-            get { return __agentAuthByCodeInDataList; }
+            get { return new ObservableCollection<GetAgentSummary_AgentAuthResult>(__agentAuthByCodeInDataList.Where(q => !new string[] { "BOSS", "MDBOSS" }.Contains(q.wAuthIdentity))); }
             private set {
                 Set(() => AgentAuthByCodeInDataList, ref __agentAuthByCodeInDataList, value);
             }
@@ -3634,7 +3634,8 @@ namespace RollsMary.Agent.ViewModel {
                     pCardCodeIn = "",
                     pShowCommDrink = "N",
                     //pLocation = "", --2015年7月28日09:26:53
-                    pLocation = UcCompAllStatusVM.SelectedLocation == null ? "" : UcCompAllStatusVM.SelectedLocation.wLocation,
+                    //pLocation = UcCompAllStatusVM.SelectedLocation == null ? "" : UcCompAllStatusVM.SelectedLocation.wLocation,
+                    pLocation = "macau",
                     //pCompNo = LoginInfo.wCompNo --2015年7月28日09:28:54
                     pCompNo = UcCompAllStatusVM.SelectedCompany == null ? 0 : UcCompAllStatusVM.SelectedCompany.wCompNo,
                     pCageCodeIn = UcCompAllStatusVM.SelectedCompany == null ? "" : UcCompAllStatusVM.SelectedCompany.wCageCodeIn
@@ -3643,8 +3644,7 @@ namespace RollsMary.Agent.ViewModel {
                 };
                 GetAgentSummary_AmountByCurrCodeRp _compAllRp = await __repository.GetAgentSummary_AmountByCurrCodeAsync(_compAllRt);
                 if (_compAllRp.msg == "OK") {
-                    AgentSummaryCompAll_Summary = new ObservableCollection<GetAgentSummary_AmountByCurrCodeResult>();
-                    AgentSummaryCompAll_Summary.Add(_compAllRp.wLst.FirstOrDefault());
+                    AgentSummaryCompAll_Summary = new ObservableCollection<GetAgentSummary_AmountByCurrCodeResult>(_compAllRp.wLst.Where(q => q.wCurrCode == "HKD"));
                     AgentSummaryCompAll_Penalty = new ObservableCollection<GetAgentSummary_AmountByCurrCodeResult>(AgentSummaryCompAll_Summary.Where(c => c.wIOUPenalty > 0 && !string.IsNullOrEmpty(c.wCurrCode)));
                     if (AgentSummaryCompAll_Penalty == null || AgentSummaryCompAll_Penalty.Count() == 0) {
                         AgentSummaryCompAll_Penalty = new ObservableCollection<GetAgentSummary_AmountByCurrCodeResult>(AgentSummaryCompAll_Summary.Where(c => c.wCurrCode == "HKD"));
@@ -4270,7 +4270,7 @@ namespace RollsMary.Agent.ViewModel {
                 __Authorized = null;
 
                 SearchStr = "查數易 - 電話號碼";
-                Check_ActionCodeProcess("SEARCH", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowTelNo" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowTelNo" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
                 SearchStr = "";
             }
 
@@ -4283,7 +4283,7 @@ namespace RollsMary.Agent.ViewModel {
                 __Authorized = null;
 
                 SearchStr = "查數易 - 授權人表電話號碼";
-                Check_ActionCodeProcess("SEARCH", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowTelNoColumn" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowTelNoColumn" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
                 SearchStr = "";
             }
 
@@ -4297,7 +4297,7 @@ namespace RollsMary.Agent.ViewModel {
                 __Authorized = null;
 
                 SearchStr = "查數易 - 地址";
-                Check_ActionCodeProcess("SEARCH", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowAddress" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowAddress" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
                 SearchStr = "";
             }
         }
@@ -6943,14 +6943,14 @@ namespace RollsMary.Agent.ViewModel {
                             pCageCodeIn = UcCompAllStatusVM.wCageCodeIn,
                             pLocation = UcCompAllStatusVM.wLocation
                         });
-                    if (((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode != "HKD")
-                        _GridView.Columns.Add(_Col_wBAmountHKD);
+                    //if (((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode != "HKD")
+                    //    _GridView.Columns.Add(_Col_wBAmountHKD);
                     if (_PopBAmountByCurrCodeRp.msg == "OK") {
                         if (_PopBAmountByCurrCodeRp.wRecordCount > 0) {
                             CreatePopup(typeof(View.Popup.PopupAgentSummaryListView), "",
                             new PopupAgentSummaryListModel() {
                                 pView = _GridView,
-                                pDataSet = new List<object>(_PopBAmountByCurrCodeRp.wLst),
+                                pDataSet = new List<object>(_PopBAmountByCurrCodeRp.wLst.Where(q => q.wCurrCode == "HKD" && q.wLocation == "macau")),
                                 pTitle = Lang.txtDetailInfo,
                                 pAgentCodeIn = AgentCodeIn,
                                 pYear = UcTopDateVM.wYear,
@@ -7024,14 +7024,14 @@ namespace RollsMary.Agent.ViewModel {
                             pLocationGrp = UcCompAllStatusVM.SelectedLocation.wLocationGrp,
                             pCurrCode = ((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode
                         });
-                    if (((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode != "HKD")
-                        _GridView.Columns.Add(_Col_wIAmountHKD);
+                    //if (((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode != "HKD")
+                    //    _GridView.Columns.Add(_Col_wIAmountHKD);
                     if (_PopGetChipTranByCompRp.msg == "OK") {
                         if (_PopGetChipTranByCompRp.wRecordCount > 0) {
                             CreatePopup(typeof(View.Popup.PopupAgentSummaryListView), "",
                             new PopupAgentSummaryListModel() {
                                 pView = _GridView,
-                                pDataSet = new List<object>(_PopGetChipTranByCompRp.wLst),
+                                pDataSet = new List<object>(_PopGetChipTranByCompRp.wLst.Where(q => q.wCurrCode == "HKD" && SysInfo.UcCompany.Where(c => c.wCageCodeIn == q.wCageCodeIn).Count() > 0)),
                                 pTitle = Lang.txtDetailInfo,
                                 pAgentCodeIn = AgentCodeIn,
                                 pYear = UcTopDateVM.wYear,
@@ -7114,14 +7114,14 @@ namespace RollsMary.Agent.ViewModel {
                             pCurrCode = ((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode,
                             pLocation = UcCompAllStatusVM.wLocation
                         });
-                    if (((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode != "HKD")
-                        _GridView.Columns.Add(_Col_wHoldChipAmtHKD);
+                    //if (((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode != "HKD")
+                    //    _GridView.Columns.Add(_Col_wHoldChipAmtHKD);
                     if (_PopHoldChipAmtByCurrCodeRp.msg == "OK") {
                         if (_PopHoldChipAmtByCurrCodeRp.wRecordCount > 0) {
                             CreatePopup(typeof(View.Popup.PopupAgentSummaryListView), "",
                             new PopupAgentSummaryListModel() {
                                 pView = _GridView,
-                                pDataSet = new List<object>(_PopHoldChipAmtByCurrCodeRp.wLst),
+                                pDataSet = new List<object>(_PopHoldChipAmtByCurrCodeRp.wLst.Where(q => q.wCurrCode == "HKD" && q.wLocation == "macau")),
                                 pTitle = Lang.txtDetailInfo,
                                 pAgentCodeIn = AgentCodeIn,
                                 pYear = UcTopDateVM.wYear,

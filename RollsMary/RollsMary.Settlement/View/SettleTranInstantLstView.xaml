@@ -115,6 +115,24 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wPaidDt}" 
                                                 DisplayMemberBinding="{Binding wPaidDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
 
+                            <GridViewColumn Header="{x:Static lang:Lang.txtRelatedRefNo}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                                        MinWidth="150"
+                                                        Style="{StaticResource TextStyle_Path}"
+                                                        Text="{Binding wATARefNo}">
+                                            <TextBlock.InputBindings>
+                                                <MouseBinding
+                                                                Command="{Binding DataContext.EditRollingCentreCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                                                CommandParameter="{Binding}"
+                                                                MouseAction="LeftClick" />
+                                            </TextBlock.InputBindings>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

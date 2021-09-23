@@ -223,7 +223,7 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wCName}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wNickName}" Header="{x:Static lang:Lang.wNickName}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" Header="{x:Static lang:Lang.wSex}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wTel}">
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.wTel}">
                                 <GridViewColumn.HeaderTemplate>
                                     <DataTemplate>
                                         <StackPanel HorizontalAlignment="left" Orientation="Horizontal">
@@ -244,7 +244,7 @@
                                         <TextBlock Text="{Binding wTel}" Visibility="{Binding wIsShowTel, Converter={StaticResource BoolToVisibilityConverter}}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
+                            </GridViewColumn>-->
                             <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentTypeOptLst.Options}}" Header="{x:Static lang:Lang.txtAgentType}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" Header="{x:Static lang:Lang.wAccountType}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAgentLevel}" Header="{x:Static lang:Lang.wAgentLevel}" />

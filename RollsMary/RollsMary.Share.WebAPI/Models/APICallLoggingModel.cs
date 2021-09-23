@@ -38,6 +38,13 @@ namespace RollsMary.Share.WebAPI.Models {
 
         public string ErrMsg { get; set; }
 
+        public string Authorization { get; set; }
+
+        public string DeviceTag { get; set; }
+
+        public string DeviceType { get; set; }
+
+
     }
 
     public enum LoggingDirection {

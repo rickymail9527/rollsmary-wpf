@@ -68,4 +68,20 @@
       <Column Name="RecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSpecificCommissionApplicationAgentAndAgentFollowDetail" Method="GetSpecificCommissionApplicationAgentAndAgentFollowDetail">
+    <Parameter Name="pAppRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AgntCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AppliedReason" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SubType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="RollSourceType" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="UsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DeptCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="TeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="TeamRole" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="PrivateTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

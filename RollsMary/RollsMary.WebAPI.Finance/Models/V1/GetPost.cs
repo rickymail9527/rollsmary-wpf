@@ -13,9 +13,6 @@ namespace RollsMary.WebAPI.Finance.Models.V1
 
         [JsonProperty(PropertyName = "langCd")]
         public string pLangCd { get; set; }
-
-        [JsonProperty(PropertyName = "token")]
-        public string pToken { get; set; }
     }
 
     public class AgentPost

@@ -8,6 +8,12 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
         [JsonProperty(PropertyName = "language")]
         public string pLang { get; set; }
+
+        public GetCompanyListRt() {
+            this.pLocation = string.Empty;
+            this.pLang = string.Empty;
+
+        }
     }
 
     public class GetCompanyListRp {

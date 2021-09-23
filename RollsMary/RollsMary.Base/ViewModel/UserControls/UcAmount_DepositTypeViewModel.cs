@@ -88,6 +88,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public bool VisFxRate { get { return wCurrCode != "HKD" ; } }
 
         public bool VisAmountHKD { get { return wCurrCode != "HKD"; } }
+
+        public bool VisDICJ { get { return !LoginInfo.wIsDICJ; } }
         
 
         public List<CurrencyModel> CurrCodeResult {

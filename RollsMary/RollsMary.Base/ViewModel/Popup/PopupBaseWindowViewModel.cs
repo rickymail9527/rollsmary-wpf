@@ -529,7 +529,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 Messenger.Default.Unregister<PopupBindingMessage>(this);
                 PopupWindowState = m.IsFullScreen ? WindowState.Maximized : WindowState.Normal;
                 PopupMaxHeight = m.IsFullScreen ? System.Windows.Forms.Screen.PrimaryScreen.WorkingArea.Height : SystemParameters.PrimaryScreenHeight * 90 / 100;
-                PopupMaxWidth = m.IsFullScreen ? System.Windows.Forms.Screen.PrimaryScreen.WorkingArea.Width : 1300;
+                PopupMaxWidth = m.IsFullScreen ? System.Windows.Forms.Screen.PrimaryScreen.WorkingArea.Width : 1400;
 
                 ChildTypeKey = m.pTypeKey;
                 Messenger.Default.Register<ReinitializeCommandStateMessage>(ChildTypeKey, OnReinitializeCommandStateMessage);
@@ -593,10 +593,10 @@ namespace RollsMary.Base.ViewModel.Popup {
         private WindowState __popupWindowState = WindowState.Normal;
         public WindowState PopupWindowState { get { return __popupWindowState; } set { Set(() => PopupWindowState, ref __popupWindowState, value); } }
 
-        private double __popupMaxWidth = 1300;
+        private double __popupMaxWidth = 1400;
         public double PopupMaxWidth { get { return __popupMaxWidth; } set { Set(() => PopupMaxWidth, ref __popupMaxWidth, value); } }
 
-        private double __popupMaxHeight = 1300;
+        private double __popupMaxHeight = 1400;
         public double PopupMaxHeight { get { return __popupMaxHeight; } set { Set(() => PopupMaxHeight, ref __popupMaxHeight, value); } }
 
 

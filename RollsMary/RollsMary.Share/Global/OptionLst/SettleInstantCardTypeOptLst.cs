@@ -15,6 +15,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "EASYBET_CARD", Title = Lang.txtInstantCardTypeEASYBET });
             __lst.Add(new Option() { Key = "EXP_CARD2", Title = Lang.txtInstantCardTypeEXP });
             __lst.Add(new Option() { Key = "INST_CARD", Title = Lang.txtInstantCard });
+            __lst.Add(new Option() { Key = "RC_INST_CARD", Title = Lang.txtRC_InstantCard });
 
             __filterLst.AddRange(__lst);
             __filterLst.Insert(0, new Option() { Key = "", Title = Lang.txtAll });

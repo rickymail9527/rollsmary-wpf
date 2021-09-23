@@ -202,7 +202,11 @@ namespace RollsMary.Expense.ViewModel {
             get {
                 //Load when using control
                 if (_UcAgentCodeVM == null) {
-                    _UcAgentCodeVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    //2021-02-26, OP#42671, 戶口卡消費及部門功能解除不活躍限制
+                    //_UcAgentCodeVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    _UcAgentCodeVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd) {
+                        IncludeTerminate = "I"
+                    };
                     _UcAgentCodeVM.PropertyChanged += _UcAgentCodeVM_PropertyChanged;
                 }
                 return _UcAgentCodeVM;

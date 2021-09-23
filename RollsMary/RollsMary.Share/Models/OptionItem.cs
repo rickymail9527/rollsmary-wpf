@@ -60,6 +60,8 @@ namespace RollsMary.Share.Models {
 
         public string Icon { get; set; }
 
+        public DateTime? Birthdate { get; set; }
+
         public SolidColorBrush ColorEnd { get; set; }
     };
 }

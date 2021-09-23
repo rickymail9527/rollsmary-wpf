@@ -450,6 +450,11 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentOverdueMarkerSummaryByAgentCodeIn")]
         GetAgentOverdueMarkerSummaryByAgentCodeInRp GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetInstantRebateApplication_ByAgentCodeIn")]
+        GetInstantRebateApplication_ByAgentCodeInRp GetInstantRebateApplication_ByAgentCodeIn(GetInstantRebateApplication_ByAgentCodeInRt pRt);
         #endregion "SUNERP"
 
     }

@@ -37,6 +37,7 @@
         public const string PitRequest = "PitRequest";
         public const string CFAgentApplication = "CFAgentApplication";
         public const string PitShift = "PitShift";
+        public const string IRAgentApplToken = "IRAgentApplToken";
 
         public const string SUNERP_TelebetTranFundInRequest = "TelebetTranFundInRequest";
         public const string SUNERP_TelebetTranList = "TelebetTranList";

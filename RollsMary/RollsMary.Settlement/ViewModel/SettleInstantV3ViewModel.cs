@@ -572,7 +572,8 @@ namespace RollsMary.Settlement.ViewModel {
 
             GetSettleInstantCardSetLst_ByAgentRt pCRt = new GetSettleInstantCardSetLst_ByAgentRt() {
                 pAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                pLocationGrp = LoginInfo.wCompLocationGrp
+                pLocationGrp = LoginInfo.wCompLocationGrp,
+                pSettleType = "",
             };
 
             __curYearMth = YearMonthVM.YearMth;

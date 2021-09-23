@@ -11,4 +11,4 @@ Scenario: Test SetCorpEventProcess
 
 	Given do DataCompare
 
-	Given do SetTestFlowTranDel
+	Given do SetFlowTestTranDel

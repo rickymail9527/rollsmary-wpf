@@ -640,7 +640,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     CheckAppChangeRp _result = null;
                     List<CheckAppChangeRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {  
+                        if (Func.IsUnitTestCase(_t.wType)) {
                             _result = __info.CheckAppChange();
                             if (_result != null) {
                                 _rtnList = new List<CheckAppChangeRp>();
@@ -1477,9 +1477,9 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetPokerReserveLstRp _rtnList = null;
-                    
+
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) 
+                        if (Func.IsUnitTestCase(_t.wType))
                             _rtnList = __info.GetPokerReserveLst(JsonConvert.DeserializeObject<GetPokerReserveLstRt>(_t.wInputJson));
 
 
@@ -1627,7 +1627,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                             _req.Headers.Add("X-Client-Timestamp", "");
                             _req.Headers.Add("X-Client-Nonce", "");
                             _req.Headers.Add("Authorization", "UT");
-                        
+
                             _rtnList = __info.GetPokerSwitchAccountInfo(JsonConvert.DeserializeObject<GetPokerSwitchAccountInfoRt>(_t.wInputJson), _req);
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerLoginAccountLstResult), __testresultlist);
@@ -1671,7 +1671,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
                             HttpRequestMessage _req = new HttpRequestMessage();
-                            _req.Headers.Add("Accept","application/vnd.twitchtv.v3+json");
+                            _req.Headers.Add("Accept", "application/vnd.twitchtv.v3+json");
                             _req.Headers.Add("X-Client-Model", "");
                             _req.Headers.Add("X-Client-Version", "");
                             _req.Headers.Add("X-Client-Type", "");
@@ -1892,6 +1892,11 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
                 Assert.Fail(msg);
             }
+        }
+
+        [Test()]
+        public void GetOneTimePasswordTest() {
+            // no need to test
         }
 
         [OneTimeTearDown]

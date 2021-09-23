@@ -726,6 +726,7 @@ namespace RollsMary.Share.Global.Constants {
         /// 轉碼報表-->轉碼細數表
         /// </summary>
         ROLLING2RPT,
+        ROLLING2RPT_DICJ,
 
         /// <summary>
         /// 私營報表
@@ -1190,6 +1191,12 @@ namespace RollsMary.Share.Global.Constants {
         Ext4Command,
         Ext5Command,
         CloseCommand,
+
+
+        ExportExcel1Command,
+        ExportExcel2Command,
+        ExportExcel3Command,
+        ExportExcel4Command,
 
         /// <summary>
         /// Special command type in Form

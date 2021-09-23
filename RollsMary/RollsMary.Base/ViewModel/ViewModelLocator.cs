@@ -58,6 +58,8 @@ namespace RollsMary.Base.ViewModel {
             SimpleIoc.Default.Register<Popup.PopupAgentRelatedOutstandingViewModel>();
 
             SimpleIoc.Default.Register<Popup.PopupMessageConfirmViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupMessage_WithActionViewModel>();
+
         }
 
 
@@ -237,6 +239,15 @@ namespace RollsMary.Base.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        public static Popup.PopupMessage_WithActionViewModel PopupMessage_WithAction(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupMessage_WithActionViewModel>(pKey);
+            Popup.PopupMessage_WithActionViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupMessage_WithActionViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        
 
         public static Popup.PopupAddressViewModel PopupAddress(string pKey) {
             string _key = Func.Get_RealKey<Popup.PopupAddressViewModel>(pKey);
@@ -423,6 +434,7 @@ namespace RollsMary.Base.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopupAgentRelatedOutstandingViewModel>();
 
             SimpleIoc.Default.Unregister<Popup.PopupMessageConfirmViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupMessage_WithActionViewModel>();
         }
     }
 }

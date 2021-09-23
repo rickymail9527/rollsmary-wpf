@@ -1,4 +1,6 @@
-﻿using GemBox.Spreadsheet;
+﻿using System;
+using System.Web;
+using GemBox.Spreadsheet;
 using RollsMary.Data.Infos.Report;
 using RollsMary.Data.Infos.Report.CounterReport;
 using RollsMary.Data.Infos.Report.MarketingReport;
@@ -7,8 +9,6 @@ using RollsMary.Data.Infos.Report.Rolling;
 using RollsMary.Data.Infos.Report.Store;
 using RollsMary.Data.Infos.Report.VIPReport;
 using RollsMary.Share.Global.Constants;
-using System;
-using System.Web;
 
 namespace RollsMary.Data.Infos {
 
@@ -53,9 +53,19 @@ namespace RollsMary.Data.Infos {
                     //  _rtnArr = ExportRptMarkerReport(pIsReturnStream);
                     break;
 
+                case "RMARKERRPT_DICJ":
+                    _rpt = new ExRptMarkerReport_DICJ(__valCollect);
+                    //  _rtnArr = ExportRptMarkerReport(pIsReturnStream);
+                    break;
+
                 // 借貸提存表 (rpt link)     --ok
                 case "RMARKERTRANRPT":
                     _rpt = new ExRptMarkerTran(__valCollect);
+                    //  _rtnArr = ExportRptMarkerTran(pIsReturnStream);
+                    break;
+
+                case "RMARKERTRANRPT_DICJ":
+                    _rpt = new ExRptMarkerTran_DICJ(__valCollect);
                     //  _rtnArr = ExportRptMarkerTran(pIsReturnStream);
                     break;
 
@@ -353,6 +363,11 @@ namespace RollsMary.Data.Infos {
                     //  _rtnArr = ExportChipStore2(pIsReturnStream);
                     break;
 
+                // 存碼現況總數列表 (rpt link)      --ok
+                case "CHIPSTORE2RPT_DICJ":
+                    _rpt = new ExRptChipStore2_DICJ(__valCollect);
+                    break;
+
                 // 存碼細報表 (rpt link)
                 case "CHIPSTORE1RPT":
                     _rpt = new ExRptChipStore1(__valCollect);
@@ -373,6 +388,16 @@ namespace RollsMary.Data.Infos {
                         _rpt = new ExRptCustChipTranTBReport(__valCollect);
                     else
                         _rpt = new ExRptCapitalTranBReport(__valCollect);
+                    break;
+
+                // 存碼出入數表                        --ok
+                case "RCHIPTRANRPT_DICJ":
+                    string _type_dicj = String.Empty;
+                    if (__valCollect["pType"] is string) _type_dicj = __valCollect["pType"].ToString();
+                    if (_type_dicj.Equals(DepCondSearchType.I.ToString()))
+                        _rpt = new ExRptChipTranReport_DICJ(__valCollect);
+                    else if (_type_dicj.Equals(DepCondSearchType.B.ToString()))
+                        _rpt = new ExRptChipTranBReport_DICJ(__valCollect);
                     break;
 
                 //已派月息報表         --ok
@@ -629,6 +654,12 @@ namespace RollsMary.Data.Infos {
                 case "RSETTTRANINSLSTRPT":
                     _rpt = new ExRptSettleTranInstantLst(__valCollect);
                     // _rtnArr = ExportRptSettleTranInstantLst(pIsReturnStream);
+                    break;
+
+                // 實時回贈即出佣金報表                        
+                case "RCHECKOUTSETTLEINSTANTRPT":
+                    _rpt = new ExRptCheckOutSettleInstant(__valCollect);
+                    // _rtnArr = ExRptCheckOutSettleInstant(pIsReturnStream);
                     break;
 
                 #endregion GrpReport_SettleTranInstant
@@ -1793,6 +1824,12 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 新舊存款報表(RIOUPENASETTLERPT)
+                // 新舊存款報表
+                case "RCHIPTRANON":
+                    _rpt = new ExRptChipTranONReport(__valCollect);
+                    break;
+                #endregion
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

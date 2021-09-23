@@ -323,6 +323,12 @@ namespace CRM.Share.ViewModel.UserControls {
             set { Set(() => StaffReqID, ref __staffReqID, value); }
         }
 
+        private bool _IsTelMask = true;
+        public bool IsTelMask {
+            get { return _IsTelMask; }
+            set { Set(() => IsTelMask, ref _IsTelMask, value); }
+        }
+
         private StaffSuggestionProvider __staffReqLstProvide;
         public StaffSuggestionProvider StaffReqLstProvide {
             get { return __staffReqLstProvide; }
@@ -669,6 +675,10 @@ namespace CRM.Share.ViewModel.UserControls {
                         wOwnerAuthTelephone = _owners.FirstOrDefault().wTel;
                     }
                 }
+
+                if (string.IsNullOrEmpty(value)) {
+                    wOwnerAuthTelephone = "";
+                }
             }
         }
 
@@ -943,6 +953,8 @@ namespace CRM.Share.ViewModel.UserControls {
                     Utils.SetTelCountryCode(ref value);
 
                 Set(() => wOwnerAuthTelephone, ref __wOwnerAuthTelephone, value);
+
+                IsTelMask = true;
                 //} else {
                 //    ShowMessage(DialogType.Warning, "Incorrect Phone format");
                 //    Set(() => wOwnerAuthTelephone, ref __wOwnerAuthTelephone, "");
@@ -1042,6 +1054,17 @@ namespace CRM.Share.ViewModel.UserControls {
         public ICommand CleanAssistantBookerPhnCommand {
             get { return __cleanAssistantBookerPhnCommand ?? (__cleanAssistantBookerPhnCommand = new RelayCommand<object>((param) => OnCleanAssistantBookerPhnCommand())); }
         }
+
+        private ICommand _ShowTelCommand;
+        public ICommand ShowTelCommand {
+            get {
+                if (_ShowTelCommand == null) {
+                    _ShowTelCommand = new RelayCommand<object>((param) => OnShowTel());
+                }
+                return _ShowTelCommand;
+            }
+        }
+
         #endregion
 
         public UcStrCounterAndAccountViewModel(Visibility isVisibleDebitAccount, bool isUpdate, bool isDebitAgentEnabled) {
@@ -1054,7 +1077,7 @@ namespace CRM.Share.ViewModel.UserControls {
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.UCCOMPANY;
+            FunctionCd = "CRM_SETTINGS";
             ModuleTitle = "Uc Service Counter And Account";
 
             LoadData(IsUpdate);
@@ -1322,6 +1345,14 @@ namespace CRM.Share.ViewModel.UserControls {
             EventCodeAllList = CRM.Share.Global.OptionLst.EventCodeLst.GetEvenCodeLstResult(isIncludeTerminate: true);
         }
 
+        private void OnShowTel() {
+            __PageAgentCodeIn = UcAgentVM.wAgentCodeIn;
+            SearchStr = "CRM - 電話號碼";
+            Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase() { });
+            SearchStr = "";
+
+        }
+
         #endregion Function
 
         #region Event
@@ -1329,6 +1360,8 @@ namespace CRM.Share.ViewModel.UserControls {
         private void UcAgentVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             if (e.PropertyName == "AgentData") {
                 if (sender != null) {
+
+                    IsTelMask = true;
                     this.IsBusy2 = true;
 
                     // 異步加載戶口代理跟進人RollsMary.dbo.mAgentFollow
@@ -1808,6 +1841,10 @@ namespace CRM.Share.ViewModel.UserControls {
             //_oldStrValues.pEventCodeRid = wEventCodeRid;
         }
 
+
+
+
+
         #endregion Event
 
         private void LoadAgentFollow(string pAgentCodeIn) {
@@ -1829,6 +1866,12 @@ namespace CRM.Share.ViewModel.UserControls {
                     // MD跟進戶口
                     this.__isMDFollow = true; //_rp.wLst.Any(item => item.wDeptCd == "DEVELOP");
                 }
+            }
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "SEARCH_SECRET") {
+                IsTelMask = false;
             }
         }
     }

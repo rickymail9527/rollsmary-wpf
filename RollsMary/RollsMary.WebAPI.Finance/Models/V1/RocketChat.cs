@@ -3,15 +3,41 @@ using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.Finance.Models.V1 {
 
-    public class AgentLoginChatRoomRt {
-        [JsonProperty(PropertyName = "agentLogin")]
-        public string agentLogin { get; set; }
 
-        [JsonProperty(PropertyName = "agentExternalId")]
-        public string agentExternalId { get; set; }
+    public class AgentFollowChatLoginRt {
+        [JsonProperty(PropertyName = "rowID")]
+        public long pRowID { get; set; }
 
-        [JsonProperty(PropertyName = "agentName")]
-        public string agentName { get; set; }
+        [JsonProperty(PropertyName = "appsId")]
+        public string pAppsId { get; set; }
+    }
+
+    public class AgentFollowChatLoginRp {
+        [JsonProperty(PropertyName = "rocketChat")]
+        public LoginChatRoomRp RocketChat { get; set; }
+    }
+
+    public class GetRocketChatUserListRt
+    {
+        [JsonProperty(PropertyName = "token")]
+        public string pToken { get; set; }
+    }
+
+    public class GetRocketChatAgentListRt {
+        [JsonProperty(PropertyName = "rowID")]
+        public long pRowID { get; set; }
+    }
+
+    /* -------- C# <-> Go models -------- */
+    public class LoginChatRoomRt {
+        [JsonProperty(PropertyName = "userLogin")]
+        public string userLogin { get; set; }
+
+        [JsonProperty(PropertyName = "userExternalId")]
+        public string userExternalId { get; set; }
+
+        [JsonProperty(PropertyName = "userName")]
+        public string userName { get; set; }
 
         [JsonProperty(PropertyName = "appsId")]
         public string appsId { get; set; }
@@ -19,11 +45,14 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "languageCd")]
         public string languageCd { get; set; }
 
-        [JsonProperty(PropertyName = "agentDefaultChatUsers")]
-        public string agentDefaultChatUsers { get; set; }
+        [JsonProperty(PropertyName = "chatUsers")]
+        public string chatUsers { get; set; }
+
+        [JsonProperty(PropertyName = "adAccount")]
+        public string adAccount { get; set; }
     }
 
-    public class AgentLoginChatRoomRp : BaseReponseModel {
+    public class LoginChatRoomRp : BaseReponseModel {
         [JsonProperty(PropertyName = "userId")]
         public string UserId { get; set; }
 
@@ -31,12 +60,10 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         public string AuthToken { get; set; }
     }
 
-    public class GetRocketChatUserListRt {
-        [JsonProperty(PropertyName = "token")]
-        public string pToken { get; set; }
-    }
-
     public class GetChatUserListRt {
+        [JsonProperty(PropertyName = "isIncludeCSManager")]
+        public bool IsIncludeCSManager { get; set; }
+
         [JsonProperty(PropertyName = "agentMDFollows")]
         public string AgentMDFollows { get; set; }
 
@@ -67,4 +94,5 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         public string Name { get; set; }
 
     }
+
 }

@@ -878,6 +878,13 @@ namespace RollsMary.Share.Global {
 
         public static bool IsTelB { get { return (SysInfo.mSysTable.Where(x => x.wItemCode == "ON_TELB" && x.wCompNo == 0 && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "N") == "Y"; } }
 
+        private static List<OptionList> __RptGiftTicketLst = new List<OptionList>();
+
+        public static List<OptionList> RptGiftTicketLst {
+            get { return __RptGiftTicketLst; }
+            set { __RptGiftTicketLst = value; }
+        }
+
 
         //private static List<RollsMary.Share.Models.GlDeptModel> __GlDept = new List<RollsMary.Share.Models.GlDeptModel>();
 

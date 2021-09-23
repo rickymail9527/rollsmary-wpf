@@ -227,6 +227,15 @@ namespace RollsMary.Rolling.Model {
             }
         }
 
+        private string _wIsCheckOutSettle;
+        public string wIsCheckOutSettle {
+            get { return _wIsCheckOutSettle; }
+            set {
+                _wIsCheckOutSettle = value;
+                OnPropertyChanged("wIsCheckOutSettle");
+            }
+        }
+
         private string _wExchangeGuid;
         public string wExchangeGuid {
             get { return _wExchangeGuid; }
@@ -305,6 +314,24 @@ namespace RollsMary.Rolling.Model {
             set {
                 _wProgramName = value;
                 OnPropertyChanged("wProgramName");
+            }
+        }
+
+        private decimal _wNewAmt;
+        public decimal wNewAmt {
+            get { return _wNewAmt; }
+            set {
+                _wNewAmt = value;
+                OnPropertyChanged("wNewAmt");
+            }
+        }
+
+        private decimal _wOldAmt;
+        public decimal wOldAmt {
+            get { return _wOldAmt; }
+            set {
+                _wOldAmt = value;
+                OnPropertyChanged("wOldAmt");
             }
         }
 

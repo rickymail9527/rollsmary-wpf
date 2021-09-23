@@ -3531,6 +3531,52 @@ namespace RollsMary.Data.Infos.Rolling.Tests {
             }
         }
 
+
+        [Test()]
+        public void GetRollingCentreAgentRelateLogTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetRollingCentreAgentRelateLog")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRollingCentreAgentRelateLog").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    int? _rtnCode = 0;
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetRollingCentreAgentRelateLogResult> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetRollingCentreAgentRelateLog(JsonConvert.DeserializeObject<GetRollingCentreAgentRelateLogRt>(_t.wInputJson), ref _rtnCode, ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRollingCentreAgentRelateLogResult), __testresultlist);
+
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(errMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                Assert.Fail(msg);
+            }
+        }
+
+
         [Test()]
         public void SetActionRemoteOperationTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "SetActionRemoteOperation")) {
@@ -4813,6 +4859,13 @@ namespace RollsMary.Data.Infos.Rolling.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
                 Assert.Fail(msg);
             }
+        }
+
+
+        [Test()]
+        public void SetRollingCentreAgentRelateLogTest() {
+           // Skip: Not to handle Set
+
         }
 
         /// <summary>

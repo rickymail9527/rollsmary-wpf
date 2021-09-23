@@ -1525,6 +1525,36 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
+        public async Task<GetRollingCentreAgentRelateLogRp> GetRollingCentreAgentRelateLogAsync(GetRollingCentreAgentRelateLogRt pRt) {
+            GetRollingCentreAgentRelateLogRp _rtn = new GetRollingCentreAgentRelateLogRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    pRt.bMainCageCodeIn = LoginInfo.wCageMainCodeIn;
+                    pRt.bMainCounter = LoginInfo.wCounterMain;
+                    _rtn = await _client.GetRollingCentreAgentRelateLogAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetRollingCentreAgentRelateLogRp> SetRollingCentreAgentRelateLogAsync(SetRollingCentreAgentRelateLogRt pRt) {
+            SetRollingCentreAgentRelateLogRp _rtn = new SetRollingCentreAgentRelateLogRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    pRt.bMainCageCodeIn = LoginInfo.wCageMainCodeIn;
+                    pRt.bMainCounter = LoginInfo.wCounterMain;
+                    _rtn = await _client.SetRollingCentreAgentRelateLogAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         #region "SUNERP"
 
         public async Task<GetAgentOverdueMarkerSummaryByAgentCodeInRp> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt) {

@@ -131,14 +131,14 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock
-                                                        MinWidth="150"
-                                                        Style="{StaticResource TextStyle_Path}"
-                                                        Text="{Binding wRelatedRefNo}">
+                                        MinWidth="150"
+                                        Style="{StaticResource TextStyle_Path}"
+                                        Text="{Binding wRelatedRefNo}">
                                         <TextBlock.InputBindings>
                                             <MouseBinding
-                                                                Command="{Binding DataContext.EditRollingCentreCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
-                                                                CommandParameter="{Binding}"
-                                                                MouseAction="LeftClick" />
+                                                Command="{Binding DataContext.EditRollingCentreCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                                CommandParameter="{Binding}"
+                                                MouseAction="LeftClick" />
                                         </TextBlock.InputBindings>
                                     </TextBlock>
                                 </DataTemplate>

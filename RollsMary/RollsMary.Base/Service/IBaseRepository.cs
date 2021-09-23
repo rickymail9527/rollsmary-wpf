@@ -87,9 +87,9 @@ namespace RollsMary.Base.Service {
 
         SetAgentRelationRp SetAgentRelation(SetAgentRelationRt pRt);
 
-        Task<GetAgentLabelRp> GetAgentLabelAsync(GetByAgentCodeIn_Base pRt);
+        Task<GetAgentLabelRp> GetAgentLabelAsync(GetAgentLabelRt pRt);
 
-        GetAgentLabelRp GetAgentLabel(GetByAgentCodeIn_Base pRt);
+        GetAgentLabelRp GetAgentLabel(GetAgentLabelRt pRt);
 
         Task<GetAgentRemarkHistoryRp> GetAgentRemarkHistoryListAsync(GetAgentRemarkHistoryRt pRt);
 
@@ -372,6 +372,7 @@ namespace RollsMary.Base.Service {
         Task<GetBlackListInfoByMatchKeyV2Rp> GetBlackListInfoByMatchKeyV2Async(GetBlackListInfoByMatchKeyV2Rt pRt);
 
         Task<GetAgentRelatedOutstandingRp> GetAgentRelatedOutstandingAsync(GetAgentRelatedOutstandingRt pRt);
+        Task<GetRecentPitTranDataRp> GetRecentPitTranDataAsync(GetRecentPitTranDataRt pRt);
         GetSMSAgentOutstandingRp GetSMSAgentOutstanding(GetSMSAgentOutstandingRt pRt);
         Task<GetSMSAgentOutstandingRp> GetSMSAgentOutstandingAsync(GetSMSAgentOutstandingRt pRt);
         GetSMSAgentCreditLabelRp GetSMSAgentCreditLabel(GetByAgentCodeIn_Base pRt);

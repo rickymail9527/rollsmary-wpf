@@ -1965,6 +1965,11 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
              }*/
         }
 
+        [Test()]
+        public void SendSunPeopleIMMessageTest() {
+            // no need to test
+        }
+
         [OneTimeTearDown]
         public void AfterAllTest() {
             //Save result to DB.

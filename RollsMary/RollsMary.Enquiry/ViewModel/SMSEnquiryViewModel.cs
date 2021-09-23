@@ -78,6 +78,7 @@ namespace RollsMary.Enquiry.ViewModel {
             get { return _SMSResult; }
             set {
                 Set(() => SMSResult, ref _SMSResult, value);
+                wIsVisTel = false;
                 LoadSMSDtl();
                 LoadSMSDtlMsg();
             }
@@ -626,27 +627,34 @@ namespace RollsMary.Enquiry.ViewModel {
         private async void OnResendSMS(GetSMSDtlResult pData) {
             if (pData != null) {
                 if (pData is GetSMSDtlResult) {
-                    GetSMSDtlResult obj = pData as GetSMSDtlResult;
+                    GetSMSDtlResult obj = pData.CastWithPropertyNames<GetSMSDtlResult>();                    
                     obj.wSendDateTime = DateTime.UtcNow.AddHours(8);
+
                     SetSMSDtlRt _rt = new SetSMSDtlRt() {
                         pData = obj,
                         pResend = "Y",
                         bMainCompNo = LoginInfo.wCompMainNo
                     };
-                    GetSMSDtlByIdRp _u = await __repository.SetSMSDtl(_rt);
-                    if (_u.wRecordCount > 0) {
-                        _u.wLst.ToList().ForEach(e => SMSDtl.Add(e.CastWithPropertyNames<GetSMSDtlResult>()));
-                    } else {
-                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _u.msg);
+
+                    if (obj.wSource == "RollsMary") {                        
+
+                        GetSMSDtlByIdRp _u = await __repository.SetSMSDtl(_rt);
+                        if (_u.wRecordCount > 0) {
+                            _u.wLst.ToList().ForEach(e => SMSDtl.Add(e.CastWithPropertyNames<GetSMSDtlResult>()));
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _u.msg);
+                        }
+                    } else {                     
+
+                        GetSMSDtlByIdRp _u = await __repository.SUNERP_SetSMSDtl(_rt);
+                        if (_u.wRecordCount > 0) {
+                            _u.wLst_Sunerp.ToList().ForEach(e => SMSDtl.Add(e.CastWithPropertyNames<GetSMSDtlResult>()));
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _u.msg);
+                        }
                     }
+                   
                 }
-            }
-        }
-
-        //For SMS Record in RollsMarys and SUNCRM DB
-        private async void OnResendSMSIncludeDBSUNCRM(GetSMSDtlResult pData) {
-            if (pData != null) {
-
             }
         }
 
@@ -657,8 +665,23 @@ namespace RollsMary.Enquiry.ViewModel {
         }
 
         private void OnShowTel() {
-            Check_ActionCodeProcess("SEARCH_TEL", new ModelBase() { }, "SMSENQUIRY");
+            if (SMSDtl != null) {
 
+                string _tmpSearchStr = SearchStr;
+                if (SMSDtl.Where(q => !string.IsNullOrEmpty(q.wAgentCodeIn)).Count() > 0) {
+                    __PageAgentCodeIn = SMSDtl.Where(q => !string.IsNullOrEmpty(q.wAgentCodeIn)).FirstOrDefault().wAgentCodeIn;
+                }
+
+                if (SMSTypeLst.Options.Where(q => q.Key == SMSResult.wType).Count() > 0) {
+                    SearchStr = string.Concat(SMSTypeLst.Options.Where(q => q.Key == SMSResult.wType).First().Title, " | ", ((DateTime)SMSResult.wCurDateTime).ToString(ConstantString.STR_DATETIME_LONG));
+                } else {
+                    SearchStr = string.Concat(SMSResult.wType, " | ", ((DateTime)SMSResult.wCurDateTime).ToString(ConstantString.STR_DATETIME_LONG));
+                }
+
+                Check_ActionCodeProcess("SEARCH_TEL", new ModelBase() { }, "SMSENQUIRY");
+                SearchStr = _tmpSearchStr;
+                __PageAgentCodeIn = null;
+            }
         }
         #endregion
     }

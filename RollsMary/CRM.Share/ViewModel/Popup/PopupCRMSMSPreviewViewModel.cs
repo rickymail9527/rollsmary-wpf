@@ -341,7 +341,13 @@ namespace CRM.Share.ViewModel.Popup {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            SendSMS();
+
+            if (pActionType == "SEARCH_SECRET") {
+                IsTelMask = false;
+            } else  {
+                SendSMS();
+            }
+            
         }
 
         #region getter and setter
@@ -361,6 +367,12 @@ namespace CRM.Share.ViewModel.Popup {
         private Visibility _VisHold = Visibility.Visible;
         public Visibility VisHold { get { return _VisHold; } set { Set(() => VisHold, ref _VisHold, value); } }
 
+        private bool _IsTelMask = true;
+        public bool IsTelMask {
+            get { return _IsTelMask; }
+            set { Set(() => IsTelMask, ref _IsTelMask, value); }
+        }
+
         #endregion getter and setter
 
         //commands
@@ -372,6 +384,16 @@ namespace CRM.Share.ViewModel.Popup {
         public ICommand PreviewCommand { get; set; }
 
         public ICommand LangConvertCommand { get; set; }
+
+        private ICommand _ShowTelCommand;
+        public ICommand ShowTelCommand {
+            get {
+                if (_ShowTelCommand == null) {
+                    _ShowTelCommand = new RelayCommand<object>((param) => OnShowTel());
+                }
+                return _ShowTelCommand;
+            }
+        }
 
         #endregion "commands"
 
@@ -667,6 +689,12 @@ namespace CRM.Share.ViewModel.Popup {
                             _followUsr = _followUsr.Replace("\\r\\n", "\r\n");
                             wMessage = $"{wMessage}\r\n{_followUsr}";
                         }
+                        var _followUsrVIP = __repository.GetFollowUsrVIPToSunPeople(new GetFollowUsrVIPToSunPeopleRt() { pAgentCodeIn = __agentCodeIn, bIp = LoginInfo.wCurrentIp });
+                        if (!string.IsNullOrEmpty(_followUsrVIP)) {
+                            _followUsrVIP = _followUsrVIP.Replace("\\r\\n", "\r\n");
+                            wMessage = $"{wMessage}\r\n{_followUsrVIP}";
+                        }
+
                     }
 
                     RollsMary.Share.Models.SMS.eSMSExten _sundata = new RollsMary.Share.Models.SMS.eSMSExten() {
@@ -718,6 +746,36 @@ namespace CRM.Share.ViewModel.Popup {
                             }
                         }
                         //--- 添加 group 的 dtl
+
+                        // ++ Follower in VIP Team
+                        CRM_GetSMSAgentFollowTelRt _telRt = new CRM_GetSMSAgentFollowTelRt() {
+                            pSMSType = ParamIn.bPageActionType?.ToString(),
+                            pReferRid = 0,
+                            pAgentCodeIn = __agentCodeIn,
+                            pDepartment = "HOUSEKEEPER",
+                            pIsMainInCharge = "N"
+                        };
+
+                        CRM_GetSMSAgentFollowTelRp _telRp = __repository.CRM_GetSMSAgentFollowTel(_telRt);
+                        if (_telRp.msg == "" || _telRp.msg == "OK") {
+                            ObservableCollection<CRM_GetSMSAgentFollowTelResult> _SMSAgentFollowTel = new ObservableCollection<CRM_GetSMSAgentFollowTelResult>(_telRp.wLst);
+                            List<CRM_GetSMSAgentFollowTelResult> AgentFollowLst = new List<CRM_GetSMSAgentFollowTelResult>();
+                            AgentFollowLst = _SMSAgentFollowTel.Where(s => s.wIDType == "AD" && s.wSunPeopleID != "").ToList();
+
+                            foreach (var _telRecord in AgentFollowLst) {
+                                _eSMSTelDtlLst.Add(new RollsMary.Share.Models.SMS.eSMSTelDtl {
+                                    wTelNo = _telRecord.wSunPeopleID,
+                                    wSMSGrp = "",
+                                    wIsIntApp = 'N',
+                                    wIsSunPeople = 'N',
+                                    wIsUOApp = 'N',
+                                    wIsUOSMS = 'N',
+                                    wIsSunPeopleID = 'A'
+                                });
+                            }
+                        }
+                        // --
+
                     }
                     //為smsdtl的wLang賦值
                     foreach (string _l in _lang) {
@@ -996,6 +1054,15 @@ namespace CRM.Share.ViewModel.Popup {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
         }
+
+        private void OnShowTel() {
+            __PageAgentCodeIn = __agent.wAgentCodeIn;
+            SearchStr = "CRM - 訊息預覽 - 電話號碼";
+            Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase() { });
+            SearchStr = "";
+
+        }
+
 
     }
 }

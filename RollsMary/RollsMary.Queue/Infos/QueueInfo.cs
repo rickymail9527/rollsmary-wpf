@@ -459,6 +459,20 @@ namespace RollsMary.Queue.Infos {
             return _value;
         }
 
+        public string GetSysTableValue_ByItemCode_SUNERP(string pItemCode) {
+            string _value = string.Empty;
+            try {
+                using (SUNERPDataContext _dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                    GetSysTableValue_ByItemCodeResult _rtn = _dc.GetSysTableValue_ByItemCode(pItemCode).FirstOrDefault();
+                    _value = (_rtn != null) ? _rtn.ItemValue : null;
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message); ;
+            }
+            return _value;
+        }
+
         public void SetApiLogProcessCRMAgentActivities(long pBookingRid, string pBookingType, string pBookingStatus, ref int? pErrCode, ref string pMsg) {
             try {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
@@ -6828,6 +6842,80 @@ namespace RollsMary.Queue.Infos {
                 }
             } catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetUsr_QueueResult> GetUsr_Queue(string pStatus) {
+            List<GetUsr_QueueResult> _rtn = null;
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    _rtn = _dc.GetUsr_Queue(pStatus).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetFundInBPlayInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public void SetUsr(List<GetUsr_QueueResult> pUsrLst, ref int? pErrCode, ref string pErrMsg) {
+            long? _rtnRowId = -1;
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetUsr_QueueResult>(pUsrLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetUsr(pXML, 'U', 95, "", ref pErrCode, ref pErrMsg, ref _rtnRowId);
+                }
+                pErrMsg = string.IsNullOrEmpty(pErrMsg) ? "OK" : pErrMsg;
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex); ;
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetUsrDisableMail(List<GetUsr_QueueResult> pUsrLst, ref int? pErrCode, ref string pErrMsg) {
+            long? _rtnRowId = -1;
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetUsr_QueueResult>(pUsrLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetUsrDisableMail(pXML, "", ref pErrCode, ref pErrMsg);
+                }
+                pErrMsg = string.IsNullOrEmpty(pErrMsg) ? "OK" : pErrMsg;
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex); ;
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetLimoUser_QueueResult> GetLimoUser_Queue(string pStatus) {
+            List<GetLimoUser_QueueResult> _rtn = null;
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    _rtn = _dc.GetLimoUser_Queue(pStatus).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetFundInBPlayInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public void UpdateLimoUsr(List<GetLimoUser_QueueResult> pUsrLst, ref int? pErrCode, ref string pErrMsg) {
+            long? _rtnRowId = -1;
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetLimoUser_QueueResult>(pUsrLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.UpdateLimoUsr(pXML, 'U', 95, "", ref pErrCode, ref pErrMsg, ref _rtnRowId);
+                }
+                pErrMsg = string.IsNullOrEmpty(pErrMsg) ? "OK" : pErrMsg;
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex); ;
                 throw new Exception(_ex.Message);
             }
         }

@@ -159,6 +159,8 @@ namespace RollsMary.Core.Service {
 
         GetUpdateEndPointRp GetUpdateEndPoint(GetUpdateEndPointRt pRt);
 
+        Task<GetIRAgentApplicationCountRp> GetIRAgentApplicationCount(GetIRAgentApplicationCountRt pRt);
+
         #region sunapps
         string SUNAPPS_GetQRCodeData(string pRt);
 

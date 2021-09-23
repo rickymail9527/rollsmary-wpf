@@ -1654,7 +1654,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
             }
         }
 
-        [Test()]
+        [Test(), Timeout(180000)]
         public void SUNCRM_GetAgentScheduleTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "SUNCRM_GetAgentSchedule")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SUNCRM_GetAgentSchedule").ToList();

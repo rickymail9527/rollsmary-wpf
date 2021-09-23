@@ -290,8 +290,6 @@ namespace RollsMary.UnitTest {
                 _sqlCmd.Parameters.Add("@pTestBatchID", SqlDbType.VarChar).Value = _testInfoDtlRec.TestBatchID;
                 _sqlCmd.Parameters.Add("@pTestEnvironment", SqlDbType.VarChar).Value = UnitTest.Data.Repository.GetTestEnvironment;
                 _sqlCmd.Parameters.Add("@pTestStartTime", SqlDbType.DateTime2).Value = _testInfoDtlRec.TestStartTime;
-                _sqlCmd.Parameters.Add("@pPassCount", SqlDbType.Int).Value = iPassCount;
-                _sqlCmd.Parameters.Add("@pFailcount", SqlDbType.Int).Value = iFailCount;
                 _sqlCmd.Parameters.Add("@pUpdDt", SqlDbType.DateTime).Value = _dtNow;
                 _sqlCmd.Parameters.Add("@pUpdBy", SqlDbType.VarChar).Value = _sUserName;
                 _sqlCmd.Parameters.Add("@pMachineName", SqlDbType.VarChar).Value = _sMachineName;
@@ -307,6 +305,49 @@ namespace RollsMary.UnitTest {
 
                 _sErrCode = (int)_sqlCmd.Parameters["@pErrCode"].Value;
                 _sErrMsg = _sqlCmd.Parameters["@pErrMsg"].Value.ToString();
+
+                _rtn = true;
+
+            } catch (Exception) {
+                _rtn = false;
+                throw;
+            }
+            return _rtn;
+        }
+
+        public static bool SaveTestFlowResultDtlCall(List<TestFlowResultDtlModel> listTestResult) {
+            bool _rtn = false;
+
+            try {
+                string _sConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString; // config from xxx.Data.Tests
+
+                // Insert to DB
+                TestInfoDtlModel _testInfoDtlRec;
+                _testInfoDtlRec = RollsMary.UnitTest.Global.TestInfo.Info().TestInfoDtl.Where(q => q.ClassName == TestContext.CurrentContext.Test.ClassName).FirstOrDefault();
+                //
+                TestFlowResultDtlModel _rec = listTestResult.FirstOrDefault();
+                //
+                SqlConnection _sqlConn = new SqlConnection(_sConnectionString);
+                SqlCommand _sqlCmd = new SqlCommand("qaSpa.FlowTest_AddTestResultDtlCall", _sqlConn);
+                _sqlCmd.CommandType = CommandType.StoredProcedure;
+                _sqlCmd.Parameters.Clear();
+
+                _sqlCmd.Parameters.Add("@pBatchID", SqlDbType.VarChar).Value = _testInfoDtlRec.TestBatchID;
+                _sqlCmd.Parameters.Add("@pTestFlowRID", SqlDbType.Int).Value = _rec.wTestFlowRID;
+                _sqlCmd.Parameters.Add("@pError", SqlDbType.VarChar).Value = _rec.wError;
+                _sqlCmd.Parameters.Add("@pMsg", SqlDbType.VarChar).Value = _rec.wMsg;
+                _sqlCmd.Parameters.Add("@pCode", SqlDbType.Int).Value = _rec.wCode;
+                _sqlCmd.Parameters.Add("@pInputJson", SqlDbType.VarChar).Value = _rec.wInputJson;
+                _sqlCmd.Parameters.Add("@pResultJson", SqlDbType.VarChar).Value = _rec.wResultJson;
+                _sqlCmd.Parameters.Add("@pResultLen", SqlDbType.Int).Value = _rec.wCode;
+                _sqlCmd.Parameters.Add("@pUrlPath", SqlDbType.VarChar).Value = _rec.wResultJson;
+                _sqlCmd.Parameters.Add("@pTimestamp", SqlDbType.DateTime).Value = _rec.wTimestamp;
+                _sqlCmd.Parameters.Add("@pLatency", SqlDbType.VarChar).Value = _rec.wLatency;
+                _sqlCmd.Parameters.Add("@pGUID", SqlDbType.VarChar).Value = _rec.wGUID;
+
+                _sqlConn.Open();
+                _sqlCmd.ExecuteNonQuery();
+                _sqlConn.Close();
 
                 _rtn = true;
 
@@ -543,7 +584,7 @@ namespace RollsMary.UnitTest {
                 //_sqlCmd.Parameters.Add("@pXML", SqlDbType.Xml).Value = pXML.ToString();
                 _sqlCmd.Parameters.Add("@pBatchID", SqlDbType.VarChar).Value = pBatchID;
                 _sqlCmd.Parameters.Add("@pFlowRID", SqlDbType.BigInt).Value = pFlowRID;
-                _sqlCmd.Parameters.Add("@pRefKey", SqlDbType.NVarChar).Value = pRefKey;
+                _sqlCmd.Parameters.Add("@pRefKeyJson", SqlDbType.NVarChar).Value = pRefKey;
                 _sqlCmd.Parameters.Add("@pProjectName", SqlDbType.VarChar).Value = pProjectName;
                 _sqlCmd.Parameters.Add("@pErrCode", SqlDbType.Int);
                 _sqlCmd.Parameters.Add("@pErrMsg", SqlDbType.NVarChar, 3000);
@@ -571,7 +612,7 @@ namespace RollsMary.UnitTest {
             }
             return _rtn;
         }
-        public static void SetTestFlowTranDel(string pBatchID, long pFlowRID, TestFlowCaseModel pTestFlowCase, string sConnectionString, ref string pRtnMsg) {
+        public static void SetFlowTestTranDel(string pBatchID, long pFlowRID, TestFlowCaseModel pTestFlowCase, string sConnectionString, ref string pRtnMsg) {
             //bool _rtn = false;
             try {
                 sConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString; // config from xxx.Data.Tests
@@ -786,15 +827,22 @@ namespace RollsMary.UnitTest {
             TestResultDtlModel _testResultDtlModel;
             TestStoreProcInfo _testSPInfo = new TestStoreProcInfo();
 
-            _inputJson = (pTestCase == null) ? "No test data" : pTestCase.wInputJson;  // 有Test case record, 但 input json 可能係 empty
+            _inputJson = (pTestCase == null) ? "No test case" : pTestCase.wInputJson;  // 有Test case record, 但 input json 可能係 empty
             _testRID = (pTestCase == null) ? 0 : (long?)pTestCase.RowID;
             //_dtStart = DateTime.Now.AddMilliseconds(_elapsedMilliseconds * -1).ToString(_datetimeformat); // include sp get result time
             DateTime dtStart = DateTime.Now.AddMilliseconds(_elapsedMilliseconds * -1); // include sp get result time
             bool _recordCountPass = true;
 
+            if (pTestCase == null) {
+                if (isTerminateCase_Existed(TestContext.CurrentContext.Test.ClassName, TestContext.CurrentContext.Test.MethodName) == true) {
+                    _testResultDtlModel = null;
+                    goto SaveDB;
+                }
+            }
+
             try {
                 if (pIsError) {
-                    if (CheckExpectResult(pTestCase.wType, pTestCase.wExpectTestResult, pTestCase.wResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage)) {
+                    if (pTestCase != null && CheckExpectResult(pTestCase.wType, pTestCase.wExpectTestResult, pTestCase.wResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage)) {
                         _checkExpect = true;
                     } else {
                         // 如果已經知係 error, 就直接加入 Test Result
@@ -1068,6 +1116,7 @@ namespace RollsMary.UnitTest {
             if (pTestResultList != null)
                 pTestResultList.Add(_testResultDtlModel);
 
+            SaveDB:
             //Save result to DB.
             if (pTestResultList != null) {
                 if (pTestResultList.Count >= 10) {
@@ -1177,7 +1226,9 @@ namespace RollsMary.UnitTest {
                 // flow test need to write result at each step, otherwise can't know which step fail when write result cash at last
                 //if (pTestResultList.Count >= 10) {    
                 if (Func.SaveTestFlowResult(null, pTestResultList, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, "", "") == true) {
-                    pTestResultList.Clear();
+                    if (Func.SaveTestFlowResultDtlCall(pTestResultList) == true) {
+                        pTestResultList.Clear();
+                    }
                 }
                 //}
             }
@@ -1188,20 +1239,32 @@ namespace RollsMary.UnitTest {
         public static TestFlowResultDtlModel GetTestFlowResultObject(string sTestBatchID, DateTime dtStart, DateTime dtEnd, int iDuration,
                                                              string sInputJson, string sOutputJson, string sTestResult, string sTestResultMessage, long? sTestRID = null) {
             TestFlowResultDtlModel testresult = new TestFlowResultDtlModel() {
+                wProjectName = RollsMary.UnitTest.Global.TestInfo.Info().TestInfoDtl.Select(s => s.ProjectName).FirstOrDefault(),
                 wTestBatchID = sTestBatchID,
                 wTestFlowRID = sTestRID,
                 wTestStartDt = dtStart,
                 wTestEndDt = dtEnd,
                 wDuration = iDuration,
-                wProjectName = RollsMary.UnitTest.Global.TestInfo.Info().TestInfoDtl.Select(s => s.ProjectName).FirstOrDefault(),
+                wTestResult = sTestResult,
+                wCallCnt = 1,
+                wFailCnt = (sTestResult == "Pass" ? 0 : 1),
+                wPassCnt = (sTestResult == "Pass" ? 1 : 0),
+                wTimestamp = DateTime.Now,
+                // For DtlCall Table
+                wError = (sTestResult == "Pass" ? "" : sTestResultMessage),
+                wMsg = sTestResultMessage,
+                wCode = (sTestResult == "Pass" ? 200 : 400),
                 wInputJson = sInputJson,
                 wResultJson = sOutputJson,
-                wTestResult = sTestResult,
-                wTestResultMessage = sTestResultMessage
+                wResultLen = sOutputJson.Length,
+                wUrlPath = "",
+                wLatency = (int)(dtEnd - dtStart).TotalMilliseconds,
+                wGUID = ""
             };
             return testresult;
 
         }
+
         private static int GetObjectSize(object TestObject) {
             /*
             Calculates the lenght in bytes of an object and returns the size  
@@ -1295,6 +1358,56 @@ namespace RollsMary.UnitTest {
                 pRtnMsg = pTestCaseModel.wRtnMsg;
             }
             //return rtnStatus;
+        }
+
+        public static bool isTerminateCase_Existed(string _className, string _methodName) {
+            bool _isExisted = false;
+            string _env = UnitTest.Data.Repository.GetTestEnvironment;
+            string sConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString; // config from xxx.Data.Tests
+
+            List<TestCaseTerminateInfo> _rsltList = new List<TestCaseTerminateInfo>();
+
+            using (SqlConnection _sqlConn = new SqlConnection(sConnectionString)) {
+                using (SqlCommand _sqlCmd = new SqlCommand()) {
+                    // Open Connection
+                    _sqlCmd.Connection = _sqlConn;
+
+                    if (_sqlCmd.Connection.State != ConnectionState.Open)
+                        _sqlCmd.Connection.Open();
+
+                    // Set Command
+                    string _srcModule = UnitTest.Data.Repository.GetClassModuleDict(_className);
+                    /****** For Rollsmary.Data, Crm.Data 
+                        1. Cut the 'Module' value from _className
+                            eg. RollsMary.Data.Infos.Accounting.Tests.AccountingInfoTests -> Accounting  
+                                CRM.Data.Infos.Booking.Tests.BookingInfoTests -> Booking
+                        2. Cut the 'FunctionName' value From _methodName
+                            eg. SetRoveTest -> SetRove, 
+                                SetCashTransferRefundTest -> SetCashTransferRefund
+                    *******/
+                    _sqlCmd.CommandType = CommandType.Text;
+
+                    if (_className.Contains("RollsMary.Data") || _className.Contains("CRM.Data")) {
+                        _sqlCmd.CommandText = @"SELECT ISNULL(COUNT(*), 0) as wCount FROM Rollsmary.UnitTest_Rm r" +
+                            @" WHERE r.wModule= '" + _srcModule + "'" +
+                            @" AND r.wFunctionName = SUBSTRING('" + _methodName + "', 0, LEN('" + _methodName + "')-3) AND wStatus = 'T';";
+                    }
+
+                    _sqlCmd.Notification = null;
+
+                    DataTable _tbl = new DataTable();
+                    using (SqlDataReader _reader = _sqlCmd.ExecuteReader()) {
+                        _tbl.Load(_reader);
+                        _rsltList = _tbl.DataTableToList<TestCaseTerminateInfo>();
+                    }
+                }
+            }
+
+            if (_rsltList.First().wCount > 0) {
+                _isExisted = true;
+            }
+
+            return _isExisted;
         }
 
     }

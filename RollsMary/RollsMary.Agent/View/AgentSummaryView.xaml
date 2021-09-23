@@ -189,7 +189,7 @@
                 </Style.Triggers>
             </Style>
 
-            <Style
+            <!--<Style
                 x:Key="ToggleButtonIndicatorStyle"
                 BasedOn="{StaticResource {x:Type ToggleButton}}"
                 TargetType="ToggleButton">
@@ -218,7 +218,7 @@
                         <Setter Property="Content" Value="{x:Static lang:Lang.wNotActivated}" />
                     </Trigger>
                 </Style.Triggers>
-            </Style>
+            </Style>-->
 
             <Style x:Key="CustomPopupStyle" TargetType="Popup">
                 <Style.Triggers>
@@ -540,11 +540,19 @@
                 Orientation="Horizontal"
                 Visibility="{Binding ShowAgentSummaryAuthButton, Converter={StaticResource BoolToVisibilityConverter}}">
 
-                <ToggleButton
+                <!--<ToggleButton
                     Margin="2,0,0,2"
                     Command="{Binding ShowIVRStatusCommand}"
                     IsChecked="{Binding Path=IsActivated}"
                     Style="{StaticResource ToggleButtonIndicatorStyle}"
+                    Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />-->
+                <Button
+                    Margin="2,0,0,2"
+                    Background="{Binding CheckAgentMobileStatusBackgroundColor}"
+                    Command="{Binding ShowIVRStatusCommand}"
+                    Content="{Binding CheckAgentMobileStatusContent}"
+                    Foreground="#FFFFFF"
+                    Style="{StaticResource ButtonStyle_Default}"
                     Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                 <Button
                     Margin="2,0,0,2"
@@ -732,12 +740,18 @@
                     Style="{StaticResource ButtonStyle_Default}"
                     Visibility="{Binding VisChipTranConvert, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=CHIPTRAN_CONVERT}" />
                 <Button
-                    Margin="2,0,27,2"
+                    Margin="2,0,0,2"
                     Command="{Binding ChipTranCurrExchangeCommand}"
                     Content="{x:Static lang:Lang.txtCHIPTRANCURREXCHANGE}"
                     Style="{StaticResource ButtonStyle_Default}"
                     Visibility="{Binding VisChipTranCurrExchange, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=CHIPTRANCURREXCHANGE}" />
-
+                <Button
+                    Width="130"
+                    Margin="2,0,0,2"
+                    Command="{Binding ChipTranDiscountChipExchangeCommand}"
+                    Content="{x:Static lang:Lang.typeCHIPTRAN_DISCOUNTCHIP_EXCHANGE_Core}"
+                    Style="{StaticResource ButtonStyle_Default}"
+                    Visibility="{Binding VisChipTranDiscountChipExchange, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=CHIPTRAN_DISCOUNTCHIP_EXCHANGE}" />
                 <Button
                     Margin="2,0,0,2"
                     Command="{Binding AddRollingCentreCommand}"
@@ -746,12 +760,30 @@
                     Visibility="{Binding VisRollingCentre}" />
                 <Button
                     Width="100"
-                    Margin="2,0,27,2"
+                    Margin="2,0,0,2"
                     Command="{Binding EditMDAgentCommand}"
                     Content="{x:Static lang:Lang.txtMDAGENTINFO}"
                     Style="{StaticResource ButtonStyle_Default}"
                     Visibility="{Binding VisEditMDAgentCommand}" />
                 <!--  , Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=EditMDAgent}" />  -->
+
+                <Button
+                    Width="110"
+                    Margin="2,0,0,2"
+                    Padding="5"
+                    Command="{Binding UnlockAgentAccLockCommand}"
+                    Content="{x:Static lang:Lang.btnAppLoginUnlock}"
+                    Style="{StaticResource ButtonStyle_Default}"
+                    Visibility="{Binding VisUnlockAgentAccLockButton, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTACCOUNTLOCK}" />
+
+                <Button
+                    Margin="2,0,0,2"
+                    Padding="5"
+                    Command="{Binding UnlockAgentIVRLockCommand}"
+                    Content="{x:Static lang:Lang.btnIVRUnlock}"
+                    Style="{StaticResource ButtonStyle_Default}"
+                    Visibility="{Binding VisUnlockAgentIVRLockButton, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTACCOUNTLOCK}" />
+
             </WrapPanel>
 
             <!--  scroll method  -->
@@ -1117,7 +1149,11 @@
                                 Grid.Column="4"
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_Label}">
-                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtTelNo}" />
+                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.global_txtTelNo}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding Command="{Binding ShowMDBossTelNoCommand}" MouseAction="LeftClick" />
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
                                 </Border>
                             </Border>
 
@@ -1127,7 +1163,10 @@
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummary_MDBoss.wTel}" />
+                                        <TextBlock
+                                            Style="{StaticResource TextStyle_Data}"
+                                            Text="{Binding Path=AgentSummary_MDBoss.wTel}"
+                                            Visibility="{Binding DataContext.VisMDBossTelNo, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}" />
                                     </StackPanel>
                                 </Border>
                             </Border>
@@ -1169,7 +1208,11 @@
                                 Grid.Column="2"
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_Label}">
-                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtIDNo}" />
+                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.global_txtIDNo}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding Command="{Binding ShowMDBossIDNoCommand}" MouseAction="LeftClick" />
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
                                 </Border>
                             </Border>
 
@@ -1179,7 +1222,10 @@
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_OddRow}">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummary_MDBoss.wIDNo}" />
+                                        <TextBlock
+                                            Style="{StaticResource TextStyle_Data}"
+                                            Text="{Binding Path=AgentSummary_MDBoss.wIDNo}"
+                                            Visibility="{Binding DataContext.VisMDBossIDNo, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}" />
                                     </StackPanel>
                                 </Border>
                             </Border>
@@ -1342,7 +1388,8 @@
                                 VerticalAlignment="Bottom"
                                 Panel.ZIndex="2"
                                 Background="#70000000"
-                                LastChildFill="False">
+                                LastChildFill="False"
+                                Visibility="{Binding VisAgentPhoto, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <TextBlock
                                     Margin="3,0"
                                     VerticalAlignment="Center"
@@ -1366,7 +1413,8 @@
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 Panel.ZIndex="1"
-                                DataContext="{Binding UcPhotoVM}" />
+                                DataContext="{Binding UcPhotoVM}"
+                                Visibility="{Binding DataContext.VisAgentPhoto, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Grid}}, Converter={StaticResource BoolToVisibilityConverter}}" />
 
                             <Button
                                 Grid.RowSpan="6"
@@ -1376,7 +1424,7 @@
                                 Panel.ZIndex="3"
                                 Command="{Binding PreAgentPhotoCommand}"
                                 Style="{StaticResource ButtonStyle_Photo_Previous}"
-                                Visibility="{Binding VisPhotoNext}" />
+                                Visibility="{Binding VisAgentPhoto, Converter={StaticResource BoolToVisibilityConverter}}" />
                             <Button
                                 Grid.RowSpan="6"
                                 Grid.Column="7"
@@ -1385,7 +1433,16 @@
                                 Panel.ZIndex="3"
                                 Command="{Binding NextAgentPhotoCommand}"
                                 Style="{StaticResource ButtonStyle_Photo_Next}"
-                                Visibility="{Binding VisPhotoNext}" />
+                                Visibility="{Binding VisAgentPhoto, Converter={StaticResource BoolToVisibilityConverter}}" />
+                            <Button
+                                Grid.RowSpan="6"
+                                Grid.Column="7"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Panel.ZIndex="3"
+                                Command="{Binding ShowAgentPhotoCommand}"
+                                Content="{x:Static lang:Lang.btnShowAgentPhoto}"
+                                Visibility="{Binding VisAgentPhoto, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                             <!--  Label  -->
 
                             <!--  Column 0  -->
@@ -1494,7 +1551,12 @@
                                 Grid.Column="2"
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_Label}">
-                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtIDNo}" />
+                                    <!--<TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtIDNo}" />-->
+                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.global_txtIDNo}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding Command="{Binding ShowIDNoCommand}" MouseAction="LeftClick" />
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
                                 </Border>
                             </Border>
 
@@ -1936,7 +1998,10 @@
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_OddRow}">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wIDNo}" />
+                                        <TextBlock
+                                            Style="{StaticResource TextStyle_Data}"
+                                            Text="{Binding Path=AgentSummaryData.wIDNo}"
+                                            Visibility="{Binding DataContext.VisIDNo, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}" />
                                     </StackPanel>
                                 </Border>
                             </Border>
@@ -2972,6 +3037,26 @@
                                                                     <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                         <Binding Source="PopCS_CA_HoldChipAmt" />
                                                                         <Binding Path="wCurrCode" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <!--  wIAmount 交易碼  -->
+                                        <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtDiscountChip_10k}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wChip_Discount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="PopCS_CA_Chip_Discount" />
+                                                                        <Binding Source="wCurrCode" />
                                                                         <Binding />
                                                                     </MultiBinding>
                                                                 </MouseBinding.CommandParameter>
@@ -5386,7 +5471,7 @@
                                     <dxg:GridColumn
                                         Binding="{Binding wCName}"
                                         FieldName="wCName"
-                                        Header="AAA"
+                                        Header="{x:Static lang:Lang.wCName}"
                                         ReadOnly="True">
                                         <dxg:GridColumn.CellTemplate>
                                             <DataTemplate>
@@ -5697,7 +5782,7 @@
                                         <GridViewColumn DisplayMemberBinding="{Binding wIOUTypeDesc}" Header="{x:Static lang:Lang.global_txtTypeCode}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.global_txtAgent}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wCustCName}" Header="{x:Static lang:Lang.global_txtBorrower}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wTypeDesc}" Header="" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wTypeDesc}" Header="{x:Static lang:Lang.txtwTypeDesc}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wAmountHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtHKAmount10k}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wGroupAllTotal_Real, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtIOUAmount_10K}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrency}" />
@@ -6131,6 +6216,7 @@
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
 
+                                        <GridViewColumn DisplayMemberBinding="{Binding wIsOneToOneProgram, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:YesNoOptLst.Options_AllNoEmptyList}}" Header="{x:Static lang:Lang.txtIsOneToOneProgram}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wOperateTranNo}" Header="{x:Static lang:Lang.txtOperateTranNo}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wSecretPlay}" Header="{x:Static lang:Lang.txtIsSecretPlay}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrency}" />

@@ -168,6 +168,34 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
             return _msgStoretttl;
         }
 
+        public static string TypeAmtToListStrLocal(string pCash,  string pLangCode) {
+
+            List<MultiAmt> _multiStoreAmountLst = new List<MultiAmt>();
+            string _msgStoretttl = "";
+            string[] _multiAmt = pCash.Split("||".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
+            for (int i = 0; i < _multiAmt.Length; i++) {
+                MultiAmt _multiStoretotalAmount = new MultiAmt();
+                string[] _multiCurrAmtLst = _multiAmt[i].Split(",".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
+                _multiStoretotalAmount.wType = _multiCurrAmtLst[0];
+                _multiStoretotalAmount.wAmount = Convert.ToDecimal(_multiCurrAmtLst[1]);
+                _multiStoreAmountLst.Add(_multiStoretotalAmount);
+            }
+            if (_multiStoreAmountLst.Any()) {
+                foreach (var _multiStoretotalAmt in _multiStoreAmountLst.OrderBy(o => o.wSeq)) {
+                    _msgStoretttl += Environment.NewLine;
+                    _msgStoretttl += _multiStoretotalAmt.wType.ToSMSLvl3Tag() + "：";
+                    if (pLangCode == "zh-TW") {
+                        _msgStoretttl += formatHKGAmtWithString(_multiStoretotalAmt.wAmount);
+                    } else {
+                        _msgStoretttl += formatAmtWithString(_multiStoretotalAmt.wAmount);
+                    }
+
+                }
+  
+            }
+            return _msgStoretttl;
+        }
+
         public static string IOUCurrencyAmtToListStr(string pCash, decimal pCashChipHKD, string pLangCode) {
 
             List<MultiCurrAmt> _multiStoreAmountLst = new List<MultiCurrAmt>();
@@ -449,6 +477,25 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
                         wCurrCode = "DONG";
 
                     return (int)Enum.Parse(typeof(Currency), wCurrCode);
+                }
+            }
+        }
+
+        public class MultiAmt {
+            public string wType { get; set; }
+            public decimal wAmount { get; set; }
+            public int wSeq {
+                get {
+                    switch (wType) {
+                        case "ALLSTORE":
+                            return 1;
+                        case "STORE_C":
+                            return 2;
+                        case "STORE_CC":
+                            return 3;
+                        default:
+                            return 4;
+                    }
                 }
             }
         }

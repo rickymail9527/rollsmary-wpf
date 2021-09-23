@@ -321,7 +321,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
                 }
 
-
+                if (LoginInfo.wIsDICJ) {
+                    _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' && q.wCurrCode == "HKD").ToList();
+                    wCurrCode = "HKD";
+                }
                 return _rtn;
             }
         }

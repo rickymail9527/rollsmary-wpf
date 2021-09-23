@@ -116,6 +116,17 @@ namespace RollsMary.Enquiry.Service {
             }
             return _rtn;
         }
+        public async Task<GetSMSDtlByIdRp> SUNERP_SetSMSDtl(SetSMSDtlRt pRt) {
+            GetSMSDtlByIdRp _rtn = new GetSMSDtlByIdRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SUNERP_SetSMSDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
         public async Task<GetIOEnquiryRp> GetIOEnquiry(GetIOEnquiryRt pRt) {
             GetIOEnquiryRp _rtn = new GetIOEnquiryRp();
@@ -256,6 +267,19 @@ namespace RollsMary.Enquiry.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetIVRActionVerifyRequestDtl_EnquiryAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTranLogDetailRp> GetTranLogDetail(GetTranLogDetailRt pRt) {
+            GetTranLogDetailRp _rtn = new GetTranLogDetailRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetTranLogDetailAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

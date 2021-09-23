@@ -10,6 +10,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lstB_REPAYMENT = new List<Option>();
         private static List<Option> __lstI_REPAYMENT = new List<Option>();
         private static List<Option> __lstO_REPAYMENT = new List<Option>();
+        private static List<Option> __lst_REPAYMENT_DICJ = new List<Option>();
         private static List<Option> __lst_REPAYMENT = new List<Option>();
         private static List<Option> __lst_FundSource = new List<Option>();
 
@@ -34,6 +35,8 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_ALL.Add(new Option() { Key = "WIN_N", Title = Lang.typeChip_Win_New });
             __lst_ALL.Add(new Option() { Key = "WIN_R_N", Title = Lang.txtRemittanceTran_New });
             __lst_ALL.Add(new Option() { Key = "WIN_C_N", Title = Lang.txtCommission_New });
+
+            __lst_ALL.Add(new Option() { Key = "CHIP_DIS", Title = Lang.txtDiscountChip });
 
             __lst_ALL.Add(new Option() { Key = "STORE_M", Title = Lang.typeChip_StoreM });
             __lst_ALL.Add(new Option() { Key = "R", Title = Lang.txtMarkerReturnTypeR });
@@ -70,6 +73,10 @@ namespace RollsMary.Share.Global.OptionLst {
             //其他...
             __lstO_REPAYMENT.Add(new Option() { Key = "C", Title = Lang.txtMarkerReturnTypeC });
 
+            //DICJ
+            __lst_REPAYMENT_DICJ.Add(new Option() { Key = "C", Title = Lang.txtMarkerReturnTypeC });
+            __lst_REPAYMENT_DICJ.Add(new Option() { Key = "W", Title = Lang.txtMarkerReturnTypeW });
+
 
             __lst_FundSource.Add(new Option() { Key = "STORE_C", Title = Lang.txtCash });
             __lst_FundSource.Add(new Option() { Key = "STORE_CC", Title = Lang.txtCashTypeCC });
@@ -84,6 +91,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_FundSource.Add(new Option() { Key = "WIN_N", Title = Lang.typeChip_Win_New });
             __lst_FundSource.Add(new Option() { Key = "WIN_R_N", Title = Lang.txtRemittanceTran_New });
             __lst_FundSource.Add(new Option() { Key = "WIN_C_N", Title = Lang.txtCommission_New });
+            __lst_FundSource.Add(new Option() { Key = "CHIP_DIS", Title = Lang.txtDiscountChip });
 
         }
 
@@ -131,6 +139,16 @@ namespace RollsMary.Share.Global.OptionLst {
                     item.IsEnabled = true;
                 }
                 return __lstO_REPAYMENT;
+            }
+        }
+
+
+        public static List<Option> Option_REPAYMENT_DICJ {
+            get {
+                foreach (var item in __lst_REPAYMENT_DICJ) {
+                    item.IsEnabled = true;
+                }
+                return __lst_REPAYMENT_DICJ;
             }
         }
 

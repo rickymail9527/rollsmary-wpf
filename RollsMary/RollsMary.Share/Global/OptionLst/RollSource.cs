@@ -1,6 +1,6 @@
-﻿using RollsMary.Share.Models;
+﻿using System.Collections.Generic;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System.Collections.Generic;
 
 namespace RollsMary.Share.Global.OptionLst {
 
@@ -9,16 +9,20 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> _lst_SO = new List<Option>();
         private static List<Option> _lst_CIO = new List<Option>();
         private static List<Option> _lst_Other = new List<Option>();
+        private static List<Option> _lst_RollSource_Operate = new List<Option>();
 
         private static List<RollSourceModel> _lst_RollSource = new List<RollSourceModel>();
         private static List<RollSourceModel> _lst_RollSourceV2 = new List<RollSourceModel>();
         private static List<RollSourceModel> _lst_RollSource_Poker = new List<RollSourceModel>();
         private static List<RollSourceModel> _lst_RollSource_Hold_Store = new List<RollSourceModel>();
         private static List<RollSourceModel> _lst_RollSource_Hold_Comm = new List<RollSourceModel>();
+        private static List<RollSourceModel> _lst_RollSource_timely = new List<RollSourceModel>();
         //private static List<RollSourceModel> _lst_RollSource_Hold_IOU = new List<RollSourceModel>();
         private static List<RollSourceModel> _lst_RollSource_All = new List<RollSourceModel>();
+        private static List<RollSourceModel> _lst_RollSource_DICJ = new List<RollSourceModel>();
         private static List<Option> _lst_RollSource_IOUPenalty = new List<Option>();
         private static List<Option> _lst_RollSource_IOUPenalty_All = new List<Option>();
+
 
         static RollSource() {
             _lst_SO.Add(new Option() { Key = "CAPITAL", Title = Lang.txtCapitalTranS });
@@ -50,13 +54,15 @@ namespace RollsMary.Share.Global.OptionLst {
 
             _lst_RollSource.Add(new RollSourceModel() { Key = "HOLD_STORE", Title = Lang.RollSourceType_HOLD_STORE, wTranType = "SO" });
             _lst_RollSource.Add(new RollSourceModel() { Key = "HOLD_COMM", Title = Lang.RollSourceType_HOLD_COMM, wTranType = "SO" });
+            _lst_RollSource.Add(new RollSourceModel() { Key = "TIMELY", Title = Lang.RollSourceType_TIMELY, wTranType = "SO" });
 
             _lst_RollSource_Hold_Store.Add(new RollSourceModel() { Key = "HOLD_STORE", Title = Lang.RollSourceType_HOLD_STORE, wTranType = "SO" });
             _lst_RollSource_Hold_Comm.Add(new RollSourceModel() { Key = "HOLD_COMM", Title = Lang.RollSourceType_HOLD_COMM, wTranType = "SO" });
+            _lst_RollSource_timely.Add(new RollSourceModel() { Key = "TIMELY", Title = Lang.RollSourceType_TIMELY, wTranType = "SO" });
             //_lst_RollSource_Hold_IOU.Add(new RollSourceModel() { Key = "HOLD_MAXIOU", Title = Lang.typeMarkerActionType_HOLDMAXIOU, wTranType = "CIO" });
 
 
-            
+
             _lst_RollSource_All.Add(new RollSourceModel() { Key = "", Title = "", wTranType = "" });
             _lst_RollSource_All.AddRange(_lst_RollSource);
 
@@ -84,9 +90,25 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst_RollSource_IOUPenalty.Add(new Option() { Key = "IOU", Title = Lang.RollSourceType_IOU });
             _lst_RollSource_IOUPenalty.Add(new Option() { Key = "HOLD_STORE", Title = Lang.RollSourceType_HOLD_STORE });
             _lst_RollSource_IOUPenalty.Add(new Option() { Key = "HOLD_COMM", Title = Lang.RollSourceType_HOLD_COMM });
+            _lst_RollSource_IOUPenalty.Add(new Option() { Key = "TIMELY", Title = Lang.RollSourceType_TIMELY });
 
             _lst_RollSource_IOUPenalty_All.Add(new Option() { Key = "", Title = Lang.All });
             _lst_RollSource_IOUPenalty_All.AddRange(_lst_RollSource_IOUPenalty);
+
+
+            _lst_RollSource_Operate.Add(new Option() { Key = "CIO", Title = Lang.RollSourceType_CIO });
+            _lst_RollSource_Operate.Add(new Option() { Key = "IOU", Title = "IOU" });
+            _lst_RollSource_Operate.Add(new Option() { Key = "CAPITAL", Title = Lang.RollSourceType_CAPITAL });
+
+
+            _lst_RollSource_DICJ.Add(new RollSourceModel() { Key = "CAPITAL", Title = Lang.RollSourceType_CAPITAL, wTranType = "SO" });
+            _lst_RollSource_DICJ.Add(new RollSourceModel() { Key = "CAPITAL_M", Title = Lang.RollSourceType_CAPITAL_M, wTranType = "SO" });
+            _lst_RollSource_DICJ.Add(new RollSourceModel() { Key = "CREDIT", Title = Lang.RollSourceType_CREDIT, wTranType = "SO" });
+            _lst_RollSource_DICJ.Add(new RollSourceModel() { Key = "CIO", Title = Lang.RollSourceType_CIO, wTranType = "CIO" });
+            _lst_RollSource_DICJ.Add(new RollSourceModel() { Key = "IOU", Title = Lang.RollSourceType_IOU, wTranType = "IO" });
+
+            _lst_RollSource_DICJ.Add(new RollSourceModel() { Key = "HOLD_STORE", Title = Lang.RollSourceType_HOLD_STORE, wTranType = "SO" });
+            _lst_RollSource_DICJ.Add(new RollSourceModel() { Key = "HOLD_COMM", Title = Lang.RollSourceType_HOLD_COMM, wTranType = "SO" });
 
         }
 
@@ -137,6 +159,11 @@ namespace RollsMary.Share.Global.OptionLst {
                 return _lst_RollSource_Hold_Comm;
             }
         }
+        public static List<RollSourceModel> Options_RollSource_Timely {
+            get {
+                return _lst_RollSource_timely;
+            }
+        }
         //public static List<RollSourceModel> Options_RollSource_Hold_IOU {
         //    get {
         //        return _lst_RollSource_Hold_IOU;
@@ -145,6 +172,12 @@ namespace RollsMary.Share.Global.OptionLst {
         public static List<RollSourceModel> Options_RollSource_All {
             get {
                 return _lst_RollSource_All;
+            }
+        }
+
+        public static List<RollSourceModel> Options_RollSource_DICJ {
+            get {
+                return _lst_RollSource_DICJ;
             }
         }
 
@@ -157,6 +190,13 @@ namespace RollsMary.Share.Global.OptionLst {
         public static List<Option> Options_RollSource_IOUPenalty_All {
             get {
                 return _lst_RollSource_IOUPenalty_All;
+            }
+        }
+
+
+        public static List<Option> Options_RollSource_Operate_All {
+            get {
+                return _lst_RollSource_Operate;
             }
         }
     }

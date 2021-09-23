@@ -24,8 +24,8 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_org.Add(new Tuple<string, string, string, string>("mac01", "HKDA", "A", ""));
             __lst_org.Add(new Tuple<string, string, string, string>("mac01", "HKDB", "B", ""));
 
-            __lst_org.Add(new Tuple<string, string, string, string>("mac01", "CNYA", "A", "27,80,50,23,28"));
-            __lst_org.Add(new Tuple<string, string, string, string>("mac01", "CNYB", "B", "27,80,50,23,28"));
+            __lst_org.Add(new Tuple<string, string, string, string>("mac01", "CNYA", "A", "80,23"));
+            __lst_org.Add(new Tuple<string, string, string, string>("mac01", "CNYB", "B", "80,23"));
 
             __lst_org.Add(new Tuple<string, string, string, string>("philip02", "CNYA", "A", "30"));
             __lst_org.Add(new Tuple<string, string, string, string>("philip02", "CNYB", "B", "30"));
@@ -148,6 +148,18 @@ namespace RollsMary.Share.Global.OptionLst {
                 foreach (var item in __lst_org.Where(q => q.Item3 == "POKER" && q.Item1 == LoginInfo.wCompLocationGrp && (q.Item4.Contains(LoginInfo.wCompNo.ToString()) || string.IsNullOrEmpty(q.Item4)))) {
                     if (IsExculdedCage(item.Item2, item.Item3, LoginInfo.wCageCodeIn))
                         continue;
+                    __lst.Add(new Option() { Key = item.Item2, Title = Utils.GetLangByKey(string.Concat("type_CounterChipCode_", item.Item2)) });
+                }
+
+                return __lst;
+            }
+        }
+
+        public static List<Option> Options_DICJ {
+            get {
+                List<Option> __lst = new List<Option>();
+
+                foreach (var item in __lst_org.Where(q => q.Item3 == "A" && q.Item1 == LoginInfo.wCompLocationGrp && string.IsNullOrEmpty(q.Item4))) {
                     __lst.Add(new Option() { Key = item.Item2, Title = Utils.GetLangByKey(string.Concat("type_CounterChipCode_", item.Item2)) });
                 }
 

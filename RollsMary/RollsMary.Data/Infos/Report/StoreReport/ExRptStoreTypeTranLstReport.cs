@@ -24,7 +24,8 @@ namespace RollsMary.Data.Infos.Report.Store {
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());//DateTime.TryParse(__valCollect["pFDate"].ToString(), out pFDate);
             if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());//DateTime.TryParse(__valCollect["pTDate"].ToString(), out pTDate);
-            if (__valCollect["pType"] is string) pType = __valCollect["pType"].ToString();
+            // if (__valCollect["pType"] is string) pType = __valCollect["pType"].ToString();
+            pType = "";
             if (__valCollect["pCurrCode"] is string) pCurrCode = __valCollect["pCurrCode"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
@@ -52,6 +53,25 @@ namespace RollsMary.Data.Infos.Report.Store {
                 AddLangDict("txtAll", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAll", Lang.All));                                                         // 所有
                 AddLangDict("C_TO_W", _info.GetRptTranslatedCode(_langLst, pLangCode, "C_TO_W", Lang.txtC_TO_W));                                             // 存C轉WINC
                 AddLangDict("W_TO_C", _info.GetRptTranslatedCode(_langLst, pLangCode, "W_TO_C", Lang.txtW_TO_C));                                             // WINC轉存C
+                // new ChipTran from/ to types
+                AddLangDict("STORE_C", Lang.txtCash);
+                AddLangDict("STORE_CC", Lang.txtCashTypeCC);
+                AddLangDict("STORE_CH", Lang.txtCashierCheck);
+                AddLangDict("WIN_R", Lang.txtRemittanceTran);
+                AddLangDict("WIN_C", Lang.txtCommission);
+                AddLangDict("WIN", Lang.typeChip_Win);
+                
+
+                AddLangDict("STORE_C_N", Lang.txtCash_New);
+                AddLangDict("STORE_CC_N", Lang.txtCashTypeCC_New);
+                AddLangDict("STORE_CH_N", Lang.txtCashierCheck_New);
+                AddLangDict("WIN_R_N", Lang.txtRemittanceTran_New);
+                AddLangDict("WIN_C_N", Lang.txtCommission_New);
+                AddLangDict("WIN_N", Lang.typeChip_Win_New);
+
+                AddLangDict("CHIP_DIS", Lang.txtDiscountChip);
+
+
 
                 if (pCompNo == 0)
                     pCompaniesStr = langDict["txtAll"];
@@ -75,12 +95,23 @@ namespace RollsMary.Data.Infos.Report.Store {
                 _ws.Cells["B3"].Value = langDict["txtCompany"];
                 _ws.Cells["C3"].Value = langDict["txtAccount"];
                 _ws.Cells["D3"].Value = langDict["txtAccountCName"];
-                _ws.Cells["E3"].Value = langDict["txtCurrCode"];
-                _ws.Cells["F3"].Value = langDict["txtAmount10k"];
-                _ws.Cells["G3"].Value = langDict["txtAction"];
-                _ws.Cells["H3"].Value = langDict["txtUpdBy"];
-                _ws.Cells["I3"].Value = langDict["txtAuthBy"];
+
+                // txtQualifyLabel
+                _ws.Cells["E3"].Value = Lang.txtQualifyLabel;
+                _ws.Cells["F3"].Value = langDict["txtCurrCode"];
+                _ws.Cells["G3"].Value = langDict["txtAmount10k"];
+                //_ws.Cells["G3"].Value = langDict["txtAction"];
+                // 提取類型 / 存款類型 
+                _ws.Cells["H3"].Value = Lang.txtStoreFromType; // 提取類型
+                _ws.Cells["I3"].Value = Lang.txtStoreToType; // 存款類型
                 _ws.Cells["J3"].Value = langDict["txtRemark"];
+                _ws.Cells["K3"].Value = Lang.wInternalRemark;
+                
+                _ws.Cells["L3"].Value = Lang.wInputDate;
+                _ws.Cells["M3"].Value = langDict["txtUpdBy"];
+                _ws.Cells["N3"].Value = langDict["txtAuthBy"];
+                _ws.Cells["O3"].Value = Lang.global_txtDept;
+                
 
                 if (_lstMain.Count == 0) {
                     _ws.Cells["A4"].Value = langDict["txtNoRecord"];
@@ -101,7 +132,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                         _ws.Name = string.IsNullOrWhiteSpace(_Curr.Key.wCurrCode) ? "NIL" : _Curr.Key.wCurrCode;
                     }
 
-                    _ws.Cells["E2"].Value = _Curr.Key.wCurrCode;//__wcf.GetCurrCode(pLocation);
+                    _ws.Cells["F2"].Value = _Curr.Key.wCurrCode;//__wcf.GetCurrCode(pLocation);
 
                     _CurWorksheets++;
                 }
@@ -125,12 +156,17 @@ namespace RollsMary.Data.Infos.Report.Store {
                             _ws.Cells["B" + _rowNumStr].Value = item.wCompCName;
                             _ws.Cells["C" + _rowNumStr].Value = item.Agent;
                             _ws.Cells["D" + _rowNumStr].Value = item.AgentName;
-                            _ws.Cells["E" + _rowNumStr].Value = item.wCurrCName;
-                            _ws.Cells["F" + _rowNumStr].Value = (item.wCashChip / (decimal)10000); //* ((item.wTranType == "CS") ? 1 : -1));
-                            _ws.Cells["G" + _rowNumStr].Value = langDict[item.wType];
-                            _ws.Cells["H" + _rowNumStr].Value = pShowUsrId ? item.wUpdUsrId : item.wUpdBy;
-                            _ws.Cells["I" + _rowNumStr].Value = pShowUsrId ? item.wAuthUsrId : item.wAuthBy;
+                            _ws.Cells["E" + _rowNumStr].Value = item.wLabel;
+                            _ws.Cells["F" + _rowNumStr].Value = item.wCurrCName;
+                            _ws.Cells["G" + _rowNumStr].Value = item.wCash10k;
+                            _ws.Cells["H" + _rowNumStr].Value = langDict[item.wFromType];
+                            _ws.Cells["I" + _rowNumStr].Value = langDict[item.wToType];
                             _ws.Cells["J" + _rowNumStr].Value = item.wRemark;
+                            _ws.Cells["K" + _rowNumStr].Value = item.wSysRemark;
+                            _ws.Cells["L" + _rowNumStr].Value = Convert.ToDateTime(item.wDate).ToString(ConstantString.STR_DATEMINUTE);
+                            _ws.Cells["M" + _rowNumStr].Value = pShowUsrId ? item.wUpdUsrId : item.wUpdBy;
+                            _ws.Cells["N" + _rowNumStr].Value = pShowUsrId ? item.wAuthUsrId : item.wAuthBy;
+                            _ws.Cells["O" + _rowNumStr].Value = item.wDeptCName;
 
 
                             //foreach (char _c in _ALChars) {

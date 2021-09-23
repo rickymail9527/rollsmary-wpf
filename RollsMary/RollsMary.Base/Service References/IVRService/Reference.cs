@@ -26,6 +26,9 @@ namespace RollsMary.Base.IVRService {
         private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeIn_OldField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAppCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -62,6 +65,19 @@ namespace RollsMary.Base.IVRService {
                 if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
                     this.pAgentCodeInField = value;
                     this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn_Old {
+            get {
+                return this.pAgentCodeIn_OldField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeIn_OldField, value) != true)) {
+                    this.pAgentCodeIn_OldField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn_Old");
                 }
             }
         }
@@ -167,6 +183,9 @@ namespace RollsMary.Base.IVRService {
         private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeIn_OldField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAppCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -206,6 +225,19 @@ namespace RollsMary.Base.IVRService {
                 if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
                     this.pAgentCodeInField = value;
                     this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn_Old {
+            get {
+                return this.pAgentCodeIn_OldField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeIn_OldField, value) != true)) {
+                    this.pAgentCodeIn_OldField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn_Old");
                 }
             }
         }
@@ -896,6 +928,7 @@ namespace RollsMary.Base.IVRService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.IVRService.SetProcessIVRActionVerifyRequestRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.IVRService.SetIVRActionVerifyRequestRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.IVRService.GetApiLookUpRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.IVRService.GetUsrSMSTel_ByTelRt))]
     public partial class BaseIVRListRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -1120,6 +1153,45 @@ namespace RollsMary.Base.IVRService {
                 if ((object.ReferenceEquals(this.pDataLstField, value) != true)) {
                     this.pDataLstField = value;
                     this.RaisePropertyChanged("pDataLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetUsrSMSTel_ByTelRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.IVR")]
+    [System.SerializableAttribute()]
+    public partial class GetUsrSMSTel_ByTelRt : RollsMary.Base.IVRService.BaseIVRListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTelField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTel {
+            get {
+                return this.pTelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTelField, value) != true)) {
+                    this.pTelField = value;
+                    this.RaisePropertyChanged("pTel");
                 }
             }
         }
@@ -5362,6 +5434,67 @@ namespace RollsMary.Base.IVRService {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetUsrSMSTel_ByTelRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.IVR")]
+    [System.SerializableAttribute()]
+    public partial class GetUsrSMSTel_ByTelRp : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string msgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wStatusField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string msg {
+            get {
+                return this.msgField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.msgField, value) != true)) {
+                    this.msgField = value;
+                    this.RaisePropertyChanged("msg");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((this.wStatusField.Equals(value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="IVRService.IIVRService")]
     public interface IIVRService {
@@ -5473,6 +5606,12 @@ namespace RollsMary.Base.IVRService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IIVRService/GetApiLookUp", ReplyAction="http://tempuri.org/IIVRService/GetApiLookUpResponse")]
         System.Threading.Tasks.Task<RollsMary.Base.IVRService.GetApiLookUpRp> GetApiLookUpAsync(RollsMary.Base.IVRService.GetApiLookUpRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IIVRService/GetUsrSMSTel_ByTel", ReplyAction="http://tempuri.org/IIVRService/GetUsrSMSTel_ByTelResponse")]
+        RollsMary.Base.IVRService.GetUsrSMSTel_ByTelRp GetUsrSMSTel_ByTel(RollsMary.Base.IVRService.GetUsrSMSTel_ByTelRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IIVRService/GetUsrSMSTel_ByTel", ReplyAction="http://tempuri.org/IIVRService/GetUsrSMSTel_ByTelResponse")]
+        System.Threading.Tasks.Task<RollsMary.Base.IVRService.GetUsrSMSTel_ByTelRp> GetUsrSMSTel_ByTelAsync(RollsMary.Base.IVRService.GetUsrSMSTel_ByTelRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -5644,6 +5783,14 @@ namespace RollsMary.Base.IVRService {
         
         public System.Threading.Tasks.Task<RollsMary.Base.IVRService.GetApiLookUpRp> GetApiLookUpAsync(RollsMary.Base.IVRService.GetApiLookUpRt pRt) {
             return base.Channel.GetApiLookUpAsync(pRt);
+        }
+        
+        public RollsMary.Base.IVRService.GetUsrSMSTel_ByTelRp GetUsrSMSTel_ByTel(RollsMary.Base.IVRService.GetUsrSMSTel_ByTelRt pRt) {
+            return base.Channel.GetUsrSMSTel_ByTel(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Base.IVRService.GetUsrSMSTel_ByTelRp> GetUsrSMSTel_ByTelAsync(RollsMary.Base.IVRService.GetUsrSMSTel_ByTelRt pRt) {
+            return base.Channel.GetUsrSMSTel_ByTelAsync(pRt);
         }
     }
 }

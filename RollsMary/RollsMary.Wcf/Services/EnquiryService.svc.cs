@@ -158,6 +158,24 @@ namespace RollsMary.Wcf.Services {
 
             return _rtn;
         }
+        public GetSMSDtlByIdRp SUNERP_SetSMSDtl(SetSMSDtlRt pRt) {
+            GetSMSDtlByIdRp _rtn = new GetSMSDtlByIdRp();
+            string _msg = String.Empty;
+            int? _errCode = 0;
+
+            try {
+                EnquiryInfo _info = new EnquiryInfo();
+                _rtn.wLst_Sunerp = _info.SUNERP_SetSMSDtl(pRt, ref _msg, ref _errCode);
+                _rtn.wRecordCount = _rtn.wLst_Sunerp.Count;
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rtn.wLst_Sunerp = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+
+            return _rtn;
+        }
 
         public GetIOEnquiryRp GetIOEnquiry(GetIOEnquiryRt pRt) {
             GetIOEnquiryRp _rp = new GetIOEnquiryRp();
@@ -314,5 +332,24 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+        public GetTranLogDetailRp GetTranLogDetail(GetTranLogDetailRt pRt) {
+            GetTranLogDetailRp _rp = new GetTranLogDetailRp();
+
+            string _msg = String.Empty;
+
+            try {
+                EnquiryInfo _info = new EnquiryInfo();
+                _rp.wLst = _info.GetTranLogDetail(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+
+            return _rp;
+        }
+
     }
 }
