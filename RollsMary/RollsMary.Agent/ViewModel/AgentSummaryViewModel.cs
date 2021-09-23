@@ -1,4 +1,16 @@
-﻿using DevExpress.Xpf.Grid;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using DevExpress.Xpf.Grid;
 using GalaSoft.MvvmLight.CommandWpf;
 using GalaSoft.MvvmLight.Messaging;
 using Microsoft.Win32;
@@ -19,18 +31,6 @@ using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Helper.GoogleTranslate;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 //using RollsMary.Base.View.Popup;
 
@@ -312,7 +312,7 @@ namespace RollsMary.Agent.ViewModel {
             ShowMDBossIDNoCommand = new RelayCommand(OnShowMDBossIDNoCommand);
             ShowIDNoCommand = new RelayCommand(OnIDNoCommand);
             ShowTelNoCommand = new RelayCommand(OnShowTelNoCommand);
-            ShowAgentPhotoCommand = new RelayCommand(OnShowAgentPhotoCommand);            
+            ShowAgentPhotoCommand = new RelayCommand(OnShowAgentPhotoCommand);
             ShowTelNoColumnCommand = new RelayCommand(OnShowTelNoColumnCommand);
             ShowAddressCommand = new RelayCommand(OnShowAddressCommand);
             Agent_SelectionChangedCommand = new RelayCommand(OnAgent_SelectionChanged);
@@ -327,6 +327,7 @@ namespace RollsMary.Agent.ViewModel {
             UnlockAgentIVRLockCommand = new RelayCommand(OnUnlockAgentIVRLockCommand);
             UnlockAgentAccLockCommand = new RelayCommand(OnUnlockAgentAccLockCommand);
             ExportCustWinLossCommand = new RelayCommand(OnExportCustWinLossCommand);
+            //ShowMDBossDtlCommand = new RelayCommand(OnShowMDBossDtlCommand);
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
             Messenger.Default.Register<MessengerAction>(this, OnReladData);
@@ -380,7 +381,7 @@ namespace RollsMary.Agent.ViewModel {
 
         public RelayCommand SwitchPageCommand { get; private set; }
         public RelayCommand ShowMDBossTelNoCommand { get; private set; }
-        public RelayCommand ShowMDBossIDNoCommand { get; private set; }        
+        public RelayCommand ShowMDBossIDNoCommand { get; private set; }
         public RelayCommand ShowIDNoCommand { get; private set; }
         public RelayCommand ShowTelNoCommand { get; private set; }
         public RelayCommand ShowAgentPhotoCommand { get; private set; }
@@ -397,7 +398,7 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand ShowAgentFollowHistoryCommand { get; private set; }
 
         public RelayCommand ExportCustWinLossCommand { get; private set; }
-
+        //public RelayCommand ShowMDBossDtlCommand { get; private set; }
         public RelayCommand AddRollingCentreCommand { get; private set; }
         public RelayCommand ShowIOURejectLogCommand { get; private set; }
 
@@ -910,7 +911,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void __UcAgentLabelVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-      
+
             switch (e.PropertyName) {
                 case "AgentLabelList":
 
@@ -1354,6 +1355,14 @@ namespace RollsMary.Agent.ViewModel {
         public bool ShowMDBoss {
             get { return __showMDBoss; }
             set { Set(() => ShowMDBoss, ref __showMDBoss, value); }
+        }
+
+
+        private bool __showMDBossDtl = false;
+
+        public bool ShowMDBossDtl {
+            get { return __showMDBossDtl; }
+            set { Set(() => ShowMDBossDtl, ref __showMDBossDtl, value); }
         }
 
         private bool __selectedIOUTraceIncl_IOU = true;
@@ -4982,7 +4991,7 @@ namespace RollsMary.Agent.ViewModel {
                 bAgentCodeIn = AgentSummaryData.wAgentCodeIn
             }, true, ActionType.NONE, false);
         }
-        
+
 
         private void OnChipTranCurrExchangeCommand() {
             CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.ChipTranCurrExchangeView", "CHIPTRANCURREXCHANGEVIEW_RTN", new FinancialCentreModel {
@@ -5096,7 +5105,6 @@ namespace RollsMary.Agent.ViewModel {
             }
 
         }
-
 
         private void OnShowTelNoCommand() {
 
@@ -5259,6 +5267,7 @@ namespace RollsMary.Agent.ViewModel {
                     }
                     break;
 
+                case "MDBOSS":
                 case "AGENTREMARK":
                 case "CUSTOMER":
                 case "COMPALLSTATUS":
@@ -5307,6 +5316,7 @@ namespace RollsMary.Agent.ViewModel {
                         }
                     }
 
+
                     if (pActionType == "SEARCH_SECRET") {
                         if (pParam.bType == "ShowTelNo") VisTelNo = true;
                         else if (pParam.bType == "ShowAddress") VisAddress = true;
@@ -5315,7 +5325,7 @@ namespace RollsMary.Agent.ViewModel {
                         else if (pParam.bType == "ShowMDBossIDNo") VisMDBossIDNo = true;
                         else if (pParam.bType == "ShowIDNo") VisIDNo = true;
                         else if (pParam.bType == "ShowAgentPhoto") VisAgentPhoto = true;
-
+                        //else if (pParam.bType == "ShowMDBossDtl") ShowMDBossDtl = true;
                     }
 
 
@@ -5465,6 +5475,7 @@ namespace RollsMary.Agent.ViewModel {
             IsShowCreditStatus_V2Dtl = false;
             IsShowAgentRelatedDocDtl = false;
             IsShowRemittanceDtl = false;
+            IsShowMDBossDtl = false;
         }
 
         private void OnSwitchPageCommand() {
@@ -5798,6 +5809,15 @@ namespace RollsMary.Agent.ViewModel {
         public bool IsShowAccLabelA { get { return __IsShowAccLabelA; } set { Set(() => IsShowAccLabelA, ref __IsShowAccLabelA, value); } }
         private bool __IsShowAccLabelS = false;
         public bool IsShowAccLabelS { get { return __IsShowAccLabelS; } set { Set(() => IsShowAccLabelS, ref __IsShowAccLabelS, value); } }
+
+        private bool __IsShowMDBoss = false;
+        private bool __IsShowMDBossDtl = false;
+
+        public bool IsShowMDBoss { get { return __IsShowMDBoss; } set { Set(() => IsShowMDBoss, ref __IsShowMDBoss, value); } }
+        public bool IsShowMDBossDtl { get { return __IsShowMDBossDtl; } set { Set(() => IsShowMDBossDtl, ref __IsShowMDBossDtl, value); } }
+
+
+
         #endregion Header Visibilty
 
         #region Button Visibilty
@@ -5947,6 +5967,7 @@ namespace RollsMary.Agent.ViewModel {
             IsShowCreditStatus_V2 = Check_RoleFunction("VIEW", "CREDITSTATUS_V2");
             IsShowAgentRelate_OtherData = Check_RoleFunction("VIEW", "AGENTRELATED_OTHERDATA");
             IsShowRemittance = Check_RoleFunction("VIEW", "REMITTANCE");
+            IsShowMDBoss = Check_RoleFunction("VIEW", "MDBOSS");
             if (SysInfo.mSysTable.Where(x => x.wItemCode == "IS_ENABLE_CRM_AGENT_CONTRACT" && x.wValue == "Y").Any()) {
                 IsShowAgentRelatedDoc = Check_RoleFunction("VIEW", "AGENTRELATEDDOC");
             }
@@ -6079,7 +6100,12 @@ namespace RollsMary.Agent.ViewModel {
                     }
                     IsShowRemittanceDtl = !IsShowRemittanceDtl;
                     break;
-
+                case "MDBOSS":
+                    if (!IsShowMDBossDtl) {
+                        Load_AgentMDBoss(GetAgentSummaryRt.pAgentCodeIn);
+                    }
+                    IsShowMDBossDtl = !IsShowMDBossDtl;
+                    break;
 
 
 
@@ -10757,6 +10783,7 @@ namespace RollsMary.Agent.ViewModel {
                     __detailTitleLst.Add(ShowTypeLst.CreditControl);
                     __detailTitleLst.Add(ShowTypeLst.LastestWinLoss);
                     __detailTitleLst.Add(ShowTypeLst.RollingAmt);
+                    __detailTitleLst.Add(ShowTypeLst.MDBoss);
                     break;
 
                 case "T": // 存/取/轉帳
@@ -10769,6 +10796,7 @@ namespace RollsMary.Agent.ViewModel {
                     //__detailTitleLst.Add(ShowTypeLst.CreditStatus);
                     __detailTitleLst.Add(ShowTypeLst.CreditStatus_V2);
                     __detailTitleLst.Add(ShowTypeLst.RollingAmt);
+                    __detailTitleLst.Add(ShowTypeLst.MDBoss);
                     break;
 
                 case "C": // 出佣
@@ -10783,6 +10811,7 @@ namespace RollsMary.Agent.ViewModel {
                     __detailTitleLst.Add(ShowTypeLst.MemberCard);
                     __detailTitleLst.Add(ShowTypeLst.SunPosExp);
                     __detailTitleLst.Add(ShowTypeLst.RollingAmt);
+                    __detailTitleLst.Add(ShowTypeLst.MDBoss);
                     break;
 
                 case "O": // 訂務
@@ -10798,6 +10827,7 @@ namespace RollsMary.Agent.ViewModel {
                     __detailTitleLst.Add(ShowTypeLst.MemberCard);
                     __detailTitleLst.Add(ShowTypeLst.SunPosExp);
                     __detailTitleLst.Add(ShowTypeLst.RollingAmt);
+                    __detailTitleLst.Add(ShowTypeLst.MDBoss);
                     break;
 
                 case "A": // 全部
@@ -10816,6 +10846,7 @@ namespace RollsMary.Agent.ViewModel {
                     __detailTitleLst.Add(ShowTypeLst.RollingAmt);
                     __detailTitleLst.Add(ShowTypeLst.AgentDoc);
                     __detailTitleLst.Add(ShowTypeLst.Remittance);
+                    __detailTitleLst.Add(ShowTypeLst.MDBoss);
                     break;
             }
 
@@ -11075,6 +11106,9 @@ namespace RollsMary.Agent.ViewModel {
     }
 
     public class ShowTypeLst {
+
+
+
         public static string AGENT_SUMMARY = "AGENT_SUMMARY";
 
         /// <summary>
@@ -11146,6 +11180,13 @@ namespace RollsMary.Agent.ViewModel {
         /// 匯款概況
         /// </summary>
         public static string Remittance = "REMITTANCE";
+
+        /// <summary>
+        /// MDBOSS
+        /// </summary>
+        public static string MDBoss = "MDBOSS";
+
+
     }
 
     public class AgentSummaryDetailLstModel : ModelBase {
