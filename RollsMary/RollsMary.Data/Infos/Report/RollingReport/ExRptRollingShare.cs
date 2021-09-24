@@ -39,18 +39,20 @@ namespace RollsMary.Data.Infos.Report.Rolling {
         public byte[] CompGroupRollingShare_ExportExcelReport() {
             int _sBase = 10000;
             string pIncludeProgramRolling = "N";
+            string pWithHiddenPlay = "N";//OP#44929,保密玩
 
             if (__valCollect["pDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pDate"].ToString());
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
             if (__valCollect["pIncludeProgramRolling"] is string) pIncludeProgramRolling = __valCollect["pIncludeProgramRolling"].ToString();
+            if (__valCollect["pWithHiddenPlay"] is string) pWithHiddenPlay = __valCollect["pWithHiddenPlay"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\AtRptRollingShare_CompGroupTemp.xlsx";
             ReportInfo _info = new ReportInfo();
             try {
                 List<GetRptRollingShareResult> _lst = new List<GetRptRollingShareResult>();
 
-                _lst = _info.GetRptRollingShare(pTDate, pLineGrp, pIncludeInactiveAccount, pIncludeProgramRolling).ToList<GetRptRollingShareResult>();
+                _lst = _info.GetRptRollingShare(pTDate, pLineGrp, pIncludeInactiveAccount, pIncludeProgramRolling, pWithHiddenPlay).ToList<GetRptRollingShareResult>();
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];

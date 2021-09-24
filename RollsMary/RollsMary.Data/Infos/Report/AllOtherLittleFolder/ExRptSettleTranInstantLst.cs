@@ -28,6 +28,7 @@ namespace RollsMary.Data.Infos.Report {
             DateTime? pShiftDate = null;
             string pSettleType = "";
             string pEliteMember = "All";
+            string pWithHiddenPlay = "N";//OP#44929,保密玩
 
             if (__valCollect["pCompNo"] is string) int.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo);
             if (__valCollect["pCompanies"] is string) pCompanies = __valCollect["pCompanies"].ToString();
@@ -46,9 +47,20 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pSettleType"] is string) pSettleType = __valCollect["pSettleType"].ToString();
             if (__valCollect["pEliteMember"] is string) pEliteMember = __valCollect["pEliteMember"].ToString();
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
+            if (__valCollect["pWithHiddenPlay"] is string) pWithHiddenPlay = __valCollect["pWithHiddenPlay"].ToString();
 
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptSettleTranInstantLst.xlsx";// Server.MapPath("~/ExcelTemplate/RptSettleTranInstantLst.xlsx");
+
+            #region OP#44929,保密玩handle
+            if (pWithHiddenPlay == "Y" && pSettleType != "") {
+                switch (pSettleType) {
+                    case "I": pSettleType = "HI"; break; //保密玩即出
+                    case "MI": pSettleType = "HM"; break;//保密玩月結即出
+                        //RI -- 現金客即出 沒保密玩，不處理
+                }
+            }
+            #endregion
 
             try {
                 ReportInfo rpt = new ReportInfo();

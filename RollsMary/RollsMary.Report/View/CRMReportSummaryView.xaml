@@ -145,6 +145,7 @@
                     <StackPanel Visibility="{Binding IsFilterParamVisible, Converter={StaticResource BoolToVisibilityConverter}}">
                         <!--  戶口  -->
                         <uc:UcAgentView DataContext="{Binding UcAgentCdVM}" Visibility="{Binding Value.IsUC_AGENTVisible, Source={StaticResource DataContextProxy}, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        <uc:UcAgentView DataContext="{Binding UcAgentCd_I_VM}" Visibility="{Binding Value.IsUC_AGENT_IVisible, Source={StaticResource DataContextProxy}, Converter={StaticResource BoolToVisibilityConverter}}" />
                         <!--<uc:UcCustomerIDView DataContext="{Binding UcCustVM}" Visibility="{Binding Value.IsShowUC_CUST, Source={StaticResource DataContextProxy}, Converter={StaticResource BoolToVisibilityConverter}}"/>-->
                         <!-- <uc:UcLevelSetView DataContext="{Binding UcLevelSetVM}" Visibility="{Binding IsShowUC_LEVELSET, Converter={StaticResource BoolToVisibilityConverter}}"/> -->
                         <!-- <uc:UcCompanyView DataContext="{Binding UcCompanyVM}" Visibility="{Binding IsShowUC_COMP, Converter={StaticResource BoolToVisibilityConverter}}"/> -->

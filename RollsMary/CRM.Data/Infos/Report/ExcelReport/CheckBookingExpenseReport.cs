@@ -42,6 +42,8 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 int pCompMainNo = int.Parse(@params["pCompMainNo"]);
                 //戶口
                 string pAgentCodeIn = @params.AllKeys.Contains("pAgentCodeIn") ? @params["pAgentCodeIn"] : null;
+                //使用戶口
+                string pReqAgentCodeIn = @params.AllKeys.Contains("pReqAgentCodeIn") ? @params["pReqAgentCodeIn"] : null;
                 //扣數櫃檯
                 string pDebitCounter = @params["pDebitCounter"];
                 //預訂類型
@@ -55,16 +57,17 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 if (pTDate.Subtract(pFDate).TotalDays < 0) {
                     msg = "The {pTDate} must equal or greater than {pFDate}.";
                 } else {
-                    buffer = this.Export(pReport, pCompMainNo, pAgentCodeIn, pDebitCounter, pBookingType, pFDate, pTDate, pLangCode, ref msg);
+                    buffer = this.Export(pReport, pCompMainNo, pAgentCodeIn, pReqAgentCodeIn, pDebitCounter, pBookingType, pFDate, pTDate, pLangCode, ref msg);
                 }
             }
 
             return new Tuple<string, byte[]>(msg, buffer);
         }
 
-        private byte[] Export(string pReport, int pCompMainNo, string pAgentCodeIn, string pDebitCounter, string pBookingType, DateTime pFDate, DateTime pTDate, string pLangCode, ref string msg) {
+        private byte[] Export(string pReport, int pCompMainNo, string pAgentCodeIn, string pReqAgentCodeIn, string pDebitCounter, string pBookingType, DateTime pFDate, DateTime pTDate, string pLangCode, ref string msg) {
             var pRt = new GetRptCheckBookingExpenseRt {
                 pAgentCodeIn = pAgentCodeIn,
+                pReqAgentCodeIn = pReqAgentCodeIn,
                 pDebitCounter = pDebitCounter,
                 pBookingType = pBookingType,
                 pFDate = pFDate,

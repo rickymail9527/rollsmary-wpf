@@ -1294,6 +1294,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 顯示保密玩.
+        /// </summary>
+        public static string action_SHOWHIDDENPLAY_type {
+            get {
+                return ResourceManager.GetString("action_SHOWHIDDENPLAY_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 顯示持卡人姓名.
         /// </summary>
         public static string action_SHOWHOLDERCNAME_type {
@@ -40668,6 +40677,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 密.
+        /// </summary>
+        public static string txtIsHiddenPlay {
+            get {
+                return ResourceManager.GetString("txtIsHiddenPlay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 大額批額 - 是/否 : .
         /// </summary>
         public static string txtIsHighDepositCredit {
@@ -48308,6 +48326,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNormalCageRequest {
             get {
                 return ResourceManager.GetString("txtNormalCageRequest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 普通轉碼.
+        /// </summary>
+        public static string txtNormalRolling {
+            get {
+                return ResourceManager.GetString("txtNormalRolling", resourceCulture);
             }
         }
         
@@ -70694,6 +70721,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 包含保密玩.
+        /// </summary>
+        public static string txtWithHiddenPlay {
+            get {
+                return ResourceManager.GetString("txtWithHiddenPlay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 內.
         /// </summary>
         public static string txtWithin {
@@ -70717,6 +70753,24 @@ namespace RollsMary.Share.Resources {
         public static string txtWithOutAccountingRole {
             get {
                 return ResourceManager.GetString("txtWithOutAccountingRole", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 包含Program轉碼.
+        /// </summary>
+        public static string txtWithProgramRolling {
+            get {
+                return ResourceManager.GetString("txtWithProgramRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 包含現金客即出轉碼.
+        /// </summary>
+        public static string txtWithSettleTranInstant {
+            get {
+                return ResourceManager.GetString("txtWithSettleTranInstant", resourceCulture);
             }
         }
         
@@ -77539,6 +77593,15 @@ namespace RollsMary.Share.Resources {
         public static string typeHELIRPT_CRMReport {
             get {
                 return ResourceManager.GetString("typeHELIRPT_CRMReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 保密玩.
+        /// </summary>
+        public static string typeHIDDEN_PLAY_Core {
+            get {
+                return ResourceManager.GetString("typeHIDDEN_PLAY_Core", resourceCulture);
             }
         }
         
@@ -96063,6 +96126,15 @@ namespace RollsMary.Share.Resources {
         public static string wIsGroupBlackList {
             get {
                 return ResourceManager.GetString("wIsGroupBlackList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 保密玩.
+        /// </summary>
+        public static string wIsHiddenPlay {
+            get {
+                return ResourceManager.GetString("wIsHiddenPlay", resourceCulture);
             }
         }
         

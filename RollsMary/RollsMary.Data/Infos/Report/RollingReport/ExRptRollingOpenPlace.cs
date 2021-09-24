@@ -19,17 +19,19 @@ namespace RollsMary.Data.Infos.Report.Rolling {
         public byte[] ExportExcelReport() {
             string pShareGrpStr = "";
             string pIncludeProgramRolling = "N";
+            string pWithHiddenPlay = "N";//OP#44929,保密玩
 
             if (__valCollect["pShareGrpStr"] is string) pShareGrpStr = __valCollect["pShareGrpStr"].ToString();
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
             if (__valCollect["pIncludeProgramRolling"] is string) pIncludeProgramRolling = __valCollect["pIncludeProgramRolling"].ToString();
+            if (__valCollect["pWithHiddenPlay"] is string) pWithHiddenPlay = __valCollect["pWithHiddenPlay"].ToString();
 
 
             ReportInfo _info = new ReportInfo();
             try {
 
-                List<GetRptRollingSummaryByShareGrpResult> allList = _info.GetRptRollingSummaryByShareGrp(pYearMth, pShareGrpStr, pIncludeInactiveAccount, pIncludeProgramRolling);
+                List<GetRptRollingSummaryByShareGrpResult> allList = _info.GetRptRollingSummaryByShareGrp(pYearMth, pShareGrpStr, pIncludeInactiveAccount, pIncludeProgramRolling, pWithHiddenPlay);
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\AtRptRollingOpenPlace.xlsx";
                 __excel.LoadXlsx(_templatePath, XlsxOptions.None);
