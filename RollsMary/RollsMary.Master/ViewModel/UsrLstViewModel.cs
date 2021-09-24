@@ -1,4 +1,10 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows.Controls;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
@@ -12,10 +18,6 @@ using RollsMary.Share.Helper;
 using RollsMary.Share.Helpers.CardReader;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
 
 namespace RollsMary.Master.ViewModel {
     public class UsrLstViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -44,10 +46,22 @@ namespace RollsMary.Master.ViewModel {
             base.Set_ViewModel();
         }
 
+        private string _roleCd;
+
         public override void Preload() {
 
-            Run_Base_Command(CommandLst.SearchCommand);
-            base.Preload();
+
+            if (ParamIn != null)
+            {
+                if (ParamIn.bData != null)
+                {
+                    _roleCd = ParamIn.bData.ToString();
+                    _spvm.UcRoleVM.wRoleCd = _roleCd;
+                }
+
+            }
+                Run_Base_Command(CommandLst.SearchCommand);
+                base.Preload(); 
         }
 
         private ObservableCollection<GetUsrListResult> _UserLstResult;
@@ -56,6 +70,15 @@ namespace RollsMary.Master.ViewModel {
             get { return _UserLstResult; }
             set { Set(() => UserLstResult, ref _UserLstResult, value); }
         }
+
+
+        private ObservableCollection<GetUsrListResult> _UserLstExportResult;
+
+        public ObservableCollection<GetUsrListResult> UserLstExportResult {
+            get { return _UserLstExportResult; }
+            set { Set(() => UserLstExportResult, ref _UserLstExportResult, value); }
+        }
+
 
         //Search Panel Binding
         private SearchPanelViewModel _spvm;
@@ -70,6 +93,7 @@ namespace RollsMary.Master.ViewModel {
                     //   _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Company, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Role, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.DepartmentLst.OptionsAll, pUcList_ItemListName = Lang.global_txtDept, pUcList_ShowType = UcListShowType.ComboBox });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.UserStatusLst.Options, pUcList_ItemListName = Lang.global_txtStatus, pUcList_ShowType = UcListShowType.ComboBox });
                     //_spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.DateTimePeriod, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
 
                 }
@@ -117,12 +141,56 @@ namespace RollsMary.Master.ViewModel {
             base.Run_SearchCommand();
         }
 
-        //public override void Run_ListViewExportCommand(object pListView) {
-        //    base.Base_ListViewExport<GetUsrListResult>(pListView);
-        //}
+        
 
-        //Grid Command
-        private RelayCommand<object> __editGrid;
+
+        public async override void Run_ListViewExportCommand(object pListView) {
+            IsBusy = true;
+            try
+            {
+                UserListRt _rt = new UserListRt()
+                {
+                    bSort = _UcPagerVM.SortParam,
+                    bPageNum = 1,
+                    bPageSize = int.MaxValue,
+                    wRoleCd = (_spvm != null && _spvm.UcRoleVM != null) ? _spvm.UcRoleVM.wRoleCd : string.Empty,
+                    wDept = _spvm.UcList1VM.SelectedItem.Key,
+                    wSearchUsrId = _spvm.wText1,
+                    wCName = _spvm.wText2,
+                    wStatus = _spvm.UcList2VM.SelectedItem.Key,
+                    wLineGrp = LoginInfo.wLineGrp
+                };
+                GetUserLstRp _u = await _repository.GetUserLst(_rt);
+
+                if (_u.msg == "OK")
+                {
+                    if (_u.wRecordCount > 0)
+                    {
+                        Share.Helper.Report.ExportToExcel.ExportFromListView<GetUsrListResult>(pListView as ListView, _u.mLst);
+
+                    }
+
+                    else
+                    {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                }
+                else
+                {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                }
+            }
+            finally
+            {
+                IsBusy = false;
+            }
+            base.Run_ListViewExportAllCommand(pListView);
+           
+        }
+
+
+//Grid Command
+private RelayCommand<object> __editGrid;
         public RelayCommand<object> editGrid {
             get {
                 if (__editGrid == null) {
@@ -149,6 +217,7 @@ namespace RollsMary.Master.ViewModel {
                 _rt.wDept = _spvm.UcList1VM.SelectedItem.Key;
                 _rt.wSearchUsrId = _spvm.wText1;
                 _rt.wCName = _spvm.wText2;
+                _rt.wStatus = _spvm.UcList2VM.SelectedItem.Key;
                 _rt.wLineGrp = LoginInfo.wLineGrp;
 
                 GetUserLstRp _u = await _repository.GetUserLst(_rt);

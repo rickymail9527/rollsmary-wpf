@@ -14,6 +14,9 @@
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+
+
         mc:Ignorable="d">
     <DockPanel>
         <DockPanel.Resources>
@@ -59,9 +62,14 @@
                 </i:Interaction.Triggers>
                 <DataGrid.Columns>
 
-                    <DataGridTextColumn Binding="{Binding  RowID}" Visibility="Collapsed"
+                    <DataGridTextColumn Binding="{Binding RowID}" Visibility="Collapsed"
                                                 Header="" />
 
+
+                    <DataGridTextColumn Binding ="{Binding rAgentCode}" Visibility="Hidden"
+                                        Header="{x:Static lang:Lang.global_txtAgent}" SortMemberPath="rAgentCode"
+     
+                    />
                     <DataGridTemplateColumn  Header="{x:Static lang:Lang.global_txtAgent}" SortMemberPath="rAgentCode">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -82,10 +90,79 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
+
+
+                    <DataGridTemplateColumn SortMemberPath="rCName" >
+                        <DataGridTemplateColumn.Header >
+                            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wCName}" >
+                                <TextBlock.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.ShowCNameColumnCommand , RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                                </TextBlock.InputBindings>
+                            </TextBlock>
+                        </DataGridTemplateColumn.Header>
+                        
+                        <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                <TextBlock 
+                                    Text="{Binding rCName, Mode=TwoWay}"
+                                    Visibility="{Binding DataContext.VisCNameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn SortMemberPath="rEName" >
+                        <DataGridTemplateColumn.Header >
+                            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wEName}" >
+                                <TextBlock.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.ShowENameColumnCommand , RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                                </TextBlock.InputBindings>
+                            </TextBlock>
+                        </DataGridTemplateColumn.Header>
+
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock 
+                                    Text="{Binding rEName, Mode=TwoWay}"
+                                    Visibility="{Binding DataContext.VisENameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+
+
+                    <!--<DataGridTemplateColumn Header="{x:Static lang:Lang.wEName}" SortMemberPath="rEName">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding rEName}" >
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding ShowENameColumnCommand}" MouseAction="LeftClick"/>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>-->
+
+
+
+                    <!--<DataGridTextColumn 
+                        SortMemberPath="rCName" 
+                        Binding="{Binding rCName, Mode=TwoWay}"
+                    >
+                        <DataGridTextColumn.Header>
+                            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wCName}" >
+                                <TextBlock.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.ShowCNameColumnCommand , RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                                </TextBlock.InputBindings>
+                            </TextBlock>
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+
+
                     <DataGridTextColumn Binding="{Binding rCName}" 
                                                 Header="{x:Static lang:Lang.wName}" SortMemberPath="rCName"/>
                     <DataGridTextColumn Binding="{Binding rEName}" 
-                                                Header="" SortMemberPath="rEName"/>
+                                                Header="" SortMemberPath="rEName"/>-->
+                    
                     <DataGridTextColumn Binding="{Binding rOutBefAmt,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}"
                                                 Header="{x:Static lang:Lang.txtOutAmt}" SortMemberPath="rOutBefAmt"/>
 
