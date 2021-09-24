@@ -35258,10 +35258,4 @@
 	<data name="txtOnlyIncludeSettleTranInstant" xml:space="preserve">
     <value>只顯示現金客即出轉碼</value>
   </data>
-  <data name="txt_MD" xml:space="preserve">
-    <value>MD</value>
-  </data>
-  <data name="txt_CM" xml:space="preserve">
-    <value>CM</value>
-  </data>
 </root>

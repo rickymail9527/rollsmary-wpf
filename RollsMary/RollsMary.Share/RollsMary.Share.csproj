@@ -124,7 +124,6 @@
     <Compile Include="Global\Constants\TeamMember.cs" />
     <Compile Include="Global\OptionLst\AgentRelatedOutstandingIdentityOptLst.cs" />
     <Compile Include="Global\OptionLst\CheckActionModeLst.cs" />
-    <Compile Include="Global\OptionLst\AgentSummaryAuthIdentityLst.cs" />
     <Compile Include="Global\OptionLst\ChipTranOnTypeLst.cs" />
     <Compile Include="Global\OptionLst\CiscoDeviceLst.cs" />
     <Compile Include="Global\OptionLst\AgentCardCreditIdentLst.cs" />
