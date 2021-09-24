@@ -1052,7 +1052,8 @@
                     <StackPanel
                         Margin="0,0,0,10"
                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl_MDBoss}"
-                        b:AdornerBehaviour.ShowAdorner="{Binding IsMDBossBusy}">
+                        b:AdornerBehaviour.ShowAdorner="{Binding IsMDBossBusy}"
+                        Visibility="{Binding ShowMDBoss, Converter={StaticResource BoolToVisibilityConverter}}">
                         <Border Style="{StaticResource BorderStyle_Header}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="MouseLeftButtonDown">
