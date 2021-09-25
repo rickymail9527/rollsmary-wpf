@@ -18718,15 +18718,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to CM.
-        /// </summary>
-        public static string txt_CM {
-            get {
-                return ResourceManager.GetString("txt_CM", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 客人存卡各廳結存.
         /// </summary>
         public static string txt_CustChipBCageBalance {
@@ -18822,15 +18813,6 @@ namespace RollsMary.Share.Resources {
         public static string txt_IOUData {
             get {
                 return ResourceManager.GetString("txt_IOUData", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to MD.
-        /// </summary>
-        public static string txt_MD {
-            get {
-                return ResourceManager.GetString("txt_MD", resourceCulture);
             }
         }
         
