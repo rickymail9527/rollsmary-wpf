@@ -1,0 +1,11 @@
+﻿[spa].[SetProcessAgentAccountType]
+[spa].[SetAgentAccountTypeTranV2]
+[spq].[GetAgentUpLvlAccountTypeByAgentCodeIn]
+
+Insert data to table:
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd = 'POPUPAGENTACCOUNTTYPEDTL') BEGIN
+	INSERT INTO dbo.mFunction(wFunctionCd,wParentCd,wNamespace,wActionType,wStatus,wDllName,wSort,wChkStaffCard,wChkActionCode,wChkAuthStaffCard,wChkAuthActionCode,wChkIVR,wIsKeepLog,wReqAgentLock,wDesc)
+	SELECT 'POPUPAGENTACCOUNTTYPEDTL','AGENTDTL','RollsMary.Agent.View.Popup.PopupAgentAccountTypeDtlView','UPDATE','A','RollsMary.Agent.dll',1,'Y','N','N','N','N','Y','N',N'' UNION ALL
+	SELECT 'POPUPAGENTACCOUNTTYPEDTL','AGENTDTL','RollsMary.Agent.View.Popup.PopupAgentAccountTypeDtlView','VIEW','A','RollsMary.Agent.dll',1,'Y','N','N','N','N','Y','N',N'' 
+END

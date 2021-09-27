@@ -1,0 +1,149 @@
+﻿@using RollexSupportTools.Models
+@using RollexSupportTools.Controllers
+@using RollexSupportTools.Resources
+@model IEnumerable<RollexSupportTools.Models.ReCalAgentBalModel>
+
+@{
+    ViewBag.Title = RollexSupportTools.Resources.Lang.txtFnRecalAgentBalance;
+}
+
+<h2>@ViewBag.Title.</h2>
+<div class="row">
+    <div class="col-md-8">
+        <section id="ReCalAgentBalForm">
+            @using (Html.BeginForm()) {
+                <fieldset>
+                    <label class="col-md-2 control-label">@Lang.txtDatabase </label> 
+                    <select id="dbConnect" name="dbConnect">
+                        <option @ViewData["SelectSuncity"] @ViewData["HiddenSuncity"] value="1">Rollex Suncity</option>
+                        <option @ViewData["SelectCali"] @ViewData["HiddenCali"] value="2">Rollex Cali</option>
+                        @*<option @ViewData["SelectJiuDing"] @ViewData["HiddenJiuDing"] value="3">Rollex JiuDing</option>*@
+                    </select>
+                </fieldset>
+                <br />
+
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Preview" name="button" />  <input type="submit" value="Submit" name="button" @ViewData["ReCalSubmitCrl"] />
+                    </div>
+                </div>
+                <br />
+
+                <table border="1">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wAgentCodeIn)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wCompNo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wCurrency)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.oldStoreCashChip)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.oldMthInterestAmt)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.oldCapitalAmt)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.oldFreezeAmt)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.oldYellowAmt)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.oldOperateAmt)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.oldHoldChip)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wSep)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wBal)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.newMthInterestAmt)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.newFreezeAmt)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.newYellowAmt)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.newCapitalAmt)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.newHoldChipAmt)
+                        </th>
+                    </tr>
+
+                    @foreach (var item in Model) {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wAgentCodeIn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wCompNo)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wCurrency)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.oldStoreCashChip)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.oldMthInterestAmt)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.oldCapitalAmt)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.oldFreezeAmt)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.oldYellowAmt)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.oldOperateAmt)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.oldHoldChip)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wSep)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wBal)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.newMthInterestAmt)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.newFreezeAmt)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.newYellowAmt)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.newCapitalAmt)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.newHoldChipAmt)
+                            </td>
+                        </tr>
+                    }
+                </table>
+            }
+        </section>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

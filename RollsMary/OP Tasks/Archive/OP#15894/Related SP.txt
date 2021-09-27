@@ -1,0 +1,18 @@
+(1)sp:
+
+1.[RollsMary].[spq].[GetTelebCustList]
+
+2.[RollsMary].[spq].[GetCustomerTelebetReservation_Telebet]
+
+3.[RollsMary].[spa].[WriteCustTelebetLog]
+
+4.[RollsMary].[spa].[ActionTelebetMovement]
+
+5.[RollsMary].[spq].[GetCustomerTelebetTran_Telebet]
+
+6.[RollsMary].[spq].[GetTelbCustLogin]
+
+
+
+(2)Table : 
+1. [RollsMary].[dbo].[mCustomerTelebetLog]

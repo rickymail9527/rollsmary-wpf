@@ -1,0 +1,443 @@
+﻿<base:BaseCore x:Class="RollsMary.CreditControl.View.UserControls.Agent_V3View"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:baseRouted="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"    
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+        xmlns:cmd="clr-namespace:GalaSoft.MvvmLight.Command;assembly=GalaSoft.MvvmLight.Platform"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:cc="clr-namespace:RollsMary.CreditControl.Design"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"               
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:c="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:baseView="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+        mc:Ignorable="d ignore"
+        x:Name="controlRoot" MinWidth="10"
+        d:DesignWidth="1070" d:DesignHeight="300"
+        d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type={x:Type cc:AgentViewViewModel}}"
+        >
+    <base:BaseCore.Resources>
+        <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
+        <Style x:Key="ListBoxItemStyle" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="Width" Value="1070" />
+            <Setter Property="Height" Value="Auto" />
+            <Setter Property="Background" Value="Transparent" />
+
+            <Style.Triggers>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsEnabled" Value="True" />
+                        <Condition Property="IsSelected" Value="True" />
+                    </MultiTrigger.Conditions>
+                    <MultiTrigger.Setters>
+                        <Setter Property="Background" Value="#E7F0F8" />
+                        <Setter Property="Foreground" Value="{StaticResource Brush_Foreground_ListBoxSelected}" />
+                    </MultiTrigger.Setters>
+                </MultiTrigger>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsEnabled" Value="False" />
+                        <Condition Property="IsSelected" Value="True" />
+                    </MultiTrigger.Conditions>
+                    <MultiTrigger.Setters>
+                        <Setter Property="Background" Value="{StaticResource DisabledBrush}" />
+                        <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}" />
+                    </MultiTrigger.Setters>
+                </MultiTrigger>
+            </Style.Triggers>
+        </Style>
+    </base:BaseCore.Resources>
+
+    <b:ListBoxEx Padding="0" ItemsSource="{Binding AgentList}" SelectedItem="{Binding AgentItem}" 
+             Style="{StaticResource ListBoxStyle_Vertical}" 
+             ItemContainerStyle="{StaticResource ListBoxItemStyle}">
+        <i:Interaction.Behaviors>
+            <baseView:ScrollIntoViewForListBox />
+        </i:Interaction.Behaviors>
+        <!--<i:Interaction.Triggers>
+            <baseRouted:RoutedEventTrigger RoutedEvent="{x:Static ScrollViewer.ScrollChangedEvent}">
+                <cmd:EventToCommand Command="{Binding LoadRecord}" PassEventArgsToCommand="True" />
+            </baseRouted:RoutedEventTrigger>
+        </i:Interaction.Triggers>-->
+        <b:ListBoxEx.ItemTemplate>
+            <DataTemplate>
+                <Border BorderThickness="0" BorderBrush="Black" Margin="0,5,0,5" >
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="75"/>
+                            <ColumnDefinition Width="230"/>
+                            <ColumnDefinition Width="75"/>
+                            <ColumnDefinition Width="130"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="40"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="55"/>
+                            <ColumnDefinition Width="60"/>
+                            <ColumnDefinition Width="60"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" >
+                            <TextBlock Text="{Binding wTitle}" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}" >
+                                        <MouseBinding.CommandParameter>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="AgentSummary" />
+                                                <Binding Path="wAgentCodeIn"/>
+                                            </MultiBinding>
+                                        </MouseBinding.CommandParameter>
+                                    </MouseBinding>
+                                </TextBlock.InputBindings>
+                            </TextBlock>
+                        </StackPanel>
+
+                        <!--總借貸-->
+                        <StackPanel Grid.Row="1" Grid.Column="0" >
+                            <TextBlock Text="{Binding DataContext.Title1, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
+                            <TextBlock Text="{Binding wAmountHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Path}">
+                                <!--<TextBlock.ToolTip>
+                                    <ToolTip>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding wAmountHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" />
+                                            <TextBlock Text="-" Margin="3,0" />
+                                            <TextBlock Text="{Binding wIsFreezedAmtHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" />
+                                            <TextBlock Text="=" Margin="3,0" />
+                                            <TextBlock Text="{Binding wIOUExcludeFrozenAmtHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" FontWeight="Bold" />
+                                        </StackPanel>
+                                    </ToolTip>
+                                </TextBlock.ToolTip>-->
+                                <TextBlock.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}" >
+                                        <MouseBinding.CommandParameter>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="IOUOutstanding_ALL" />
+                                                <Binding Path="wAgentCodeIn"/>
+                                            </MultiBinding>
+                                        </MouseBinding.CommandParameter>
+                                    </MouseBinding>
+                                </TextBlock.InputBindings>
+                            </TextBlock>
+                            <!--凍結-->
+                            <TextBlock Text="{x:Static lang:Lang.txtCapitalTranF}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="5,0,0,0" Style="{StaticResource TextStyle_Data}"/>
+                            <TextBlock Text="(" VerticalAlignment="Center" HorizontalAlignment="Right" Style="{StaticResource TextStyle_Data}"/>
+                            <TextBlock Text="{Binding wIsFreezedAmtHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}" >
+                                        <MouseBinding.CommandParameter>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="IsFreezed" />
+                                                <Binding Path="wAgentCodeIn"/>
+                                            </MultiBinding>
+                                        </MouseBinding.CommandParameter>
+                                    </MouseBinding>
+                                </TextBlock.InputBindings>
+                            </TextBlock>
+                            <TextBlock Text=")" VerticalAlignment="Center" HorizontalAlignment="Right" Style="{StaticResource TextStyle_Data}"/>
+                        </StackPanel>
+
+                        <!--結存-->
+                        <StackPanel Grid.Row="1" Grid.Column="2" >
+                            <TextBlock Text="{Binding DataContext.Title2, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="3" Orientation="Horizontal">
+                            <TextBlock Text="{Binding wTtlStoreHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}" >
+                                        <MouseBinding.CommandParameter>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="IOUOutstanding_TtlStore" />
+                                                <Binding Path="wAgentCodeIn"/>
+                                            </MultiBinding>
+                                        </MouseBinding.CommandParameter>
+                                    </MouseBinding>
+                                </TextBlock.InputBindings>
+                            </TextBlock>
+                        </StackPanel>
+
+                        <!--Line-->
+                        <StackPanel Grid.Row="1" Grid.Column="4" Grid.RowSpan="4">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Image Source="/RollsMary.Share;Component/Resources/images/iconGrayLine.png" Height="60" />
+                            </StackPanel>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Row="1" Grid.Column="5">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Image Source="/RollsMary.Share;Component/Resources/images/iconNoPhoneResponse.png" Visibility="{Binding wNonVisResponse}"/>
+                                <Image Source="/RollsMary.Share;Component/Resources/images/iconPhoneBlue.png" Visibility="{Binding wVisResponse}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.Column="6">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <TextBlock Text="{Binding wTotPhoneContactCount}" Style="{StaticResource TextStyle_Data}"/>
+
+                                <TextBlock Text=" | " Style="{StaticResource TextStyle_Data}" />
+
+                                <TextBlock Text="{Binding wPhoneContactCount_Success}" Style="{StaticResource TextStyle_Data}" Foreground="Green"/>
+
+                                <TextBlock Text=" | " Style="{StaticResource TextStyle_Data}" />
+
+                                <TextBlock Text="{Binding wPhoneContactCount_Fail}" Style="{StaticResource TextStyle_Data}" Foreground="Red"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.Column="7">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <TextBlock Text="{x:Static lang:Lang.txtPhoneResposeDate}" HorizontalAlignment="Right" Style="{StaticResource TextStyle_Data}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.Column="8" Margin="10,0,0,0">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                <TextBlock Text="{Binding wCannotContactDateStr}" Style="{StaticResource TextStyle_Data}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.Column="9" Grid.RowSpan="4" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <Button ToolTipService.ToolTip="{x:Static lang:Lang.typeCREDITCONTROLLST_Core}" VerticalAlignment="Center" HorizontalAlignment="Center" Height="50" Width="50">
+                                <Button.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}" >
+                                        <MouseBinding.CommandParameter>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="CreditControlV2" />
+                                                <Binding Path="wAgentCodeIn"/>
+                                            </MultiBinding>
+                                        </MouseBinding.CommandParameter>
+                                    </MouseBinding>
+                                </Button.InputBindings>
+                                <Image Source="/RollsMary.Share;Component/Resources/images/iconCreditControlV2Btn.png" Stretch="None"/>
+                            </Button>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.Column="10" Grid.RowSpan="4" Margin="10,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" >
+                            
+                            <Button ToolTipService.ToolTip="{x:Static lang:Lang.btnNewContacts}" VerticalAlignment="Center" HorizontalAlignment="Center" Height="50" Width="50" >
+                                <Button.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}" >
+                                        <MouseBinding.CommandParameter>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="CCContact" />
+                                                <Binding Path="wAgentCodeIn"/>
+                                            </MultiBinding>
+                                        </MouseBinding.CommandParameter>
+                                    </MouseBinding>
+                                </Button.InputBindings>
+                                <Image Source="/RollsMary.Share;Component/Resources/images/iconCreditControlAccessBtn.png" Stretch="None"/>
+                            </Button>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.Column="11" Grid.RowSpan="4" Margin="10,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" >
+
+                            <Button ToolTipService.ToolTip="{x:Static lang:Lang.btnNewContacts}" VerticalAlignment="Center" HorizontalAlignment="Center" Height="50" Width="50" >
+                                <Button.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}" >
+                                        <MouseBinding.CommandParameter>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="CCAgentReturn" />
+                                                <Binding Path="wAgentCodeIn"/>
+                                            </MultiBinding>
+                                        </MouseBinding.CommandParameter>
+                                    </MouseBinding>
+                                </Button.InputBindings>
+                                <Image Source="/RollsMary.Share;Component/Resources/images/iconCCReturn.png" Stretch="None"/>
+                            </Button>
+                        </StackPanel>
+
+                        <!--已過期-->
+                        <StackPanel Grid.Row="2" Grid.Column="0" >
+                            <TextBlock Text="{Binding DataContext.Title3, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
+                            <!-- 個人 / 下線 用 -->
+                            <TextBlock Text="{Binding wOverdueHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" ToolTipService.ShowDuration="20000" Style="{StaticResource TextStyle_Path}" 
+                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='D'}">
+                                <TextBlock.ToolTip>
+                                    <ToolTip>
+                                        <StackPanel Orientation="Horizontal">
+                                            <!--<TextBlock Text="{Binding wOverdueHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" />
+                                            <TextBlock Text="-" Margin="3,0" />
+                                            <TextBlock Text="{Binding wIsFreezedAmtHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" />
+                                            <TextBlock Text="=" Margin="3,0" />-->
+                                            <TextBlock Text="{x:Static lang:Lang.wOverdueExcludeFrozenAmtHKD}" />
+                                            <TextBlock Text="{Binding wActualOverdueAmtHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" FontWeight="Bold" Margin="3,0" />
+                                        </StackPanel>
+                                    </ToolTip>
+                                </TextBlock.ToolTip>
+                                <TextBlock.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}" >
+                                        <MouseBinding.CommandParameter>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="IOUOutstanding_Overdue" />
+                                                <Binding Path="wAgentCodeIn"/>
+                                            </MultiBinding>
+                                        </MouseBinding.CommandParameter>
+                                    </MouseBinding>
+                                </TextBlock.InputBindings>
+                            </TextBlock>
+                            <!-- 直接信貸用, 因為tooltip入面binding 唔到 SubsidiaryMode, 所以要重覆兩次 -->
+                            <TextBlock Text="{Binding wOverdueHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" ToolTipService.ShowDuration="20000" Style="{StaticResource TextStyle_Path}" 
+                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='D'}">
+                                <TextBlock.ToolTip>
+                                    <ToolTip>
+                                        <StackPanel Orientation="Horizontal">
+                                            <!--<TextBlock Text="{Binding wOverdueHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" />
+                                            <TextBlock Text="-" Margin="3,0" />
+                                            <TextBlock Text="{Binding wIsFreezedAmtHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" />
+                                            <TextBlock Text="=" Margin="3,0" />-->
+                                            <TextBlock Text="{x:Static lang:Lang.wOverdueExcludeFrozenAmtHKD}" />
+                                            <TextBlock Text="{Binding wActualOverdueAmtHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" FontWeight="Bold" Margin="3,0" />
+                                        </StackPanel>
+                                    </ToolTip>
+                                </TextBlock.ToolTip>
+                                <TextBlock.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}" >
+                                        <MouseBinding.CommandParameter>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="IOUOutstanding_Overdue" />
+                                                <Binding Path="wAgentCodeIn"/>
+                                            </MultiBinding>
+                                        </MouseBinding.CommandParameter>
+                                    </MouseBinding>
+                                </TextBlock.InputBindings>
+                            </TextBlock>
+
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="(" Style="{StaticResource TextStyle_Data}"/>
+                                <TextBlock Text="{Binding wDayPassed}" Style="{StaticResource TextStyle_Data}"/>
+                                <TextBlock Text="{x:Static lang:Lang.txtday}" Style="{StaticResource TextStyle_Data}"/>
+                                <TextBlock Text=")" Style="{StaticResource TextStyle_Data}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!--總信貸額-->
+                        <StackPanel Grid.Row="2" Grid.Column="2" >
+                            <TextBlock Text="{Binding DataContext.Title4, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="3" Orientation="Horizontal">
+                            <TextBlock Text="{Binding wCredit, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Data}"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Grid.Column="5">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Image Source="/RollsMary.Share;Component/Resources/images/iconNoAppointment.png" Visibility="{Binding wNonVisAppointment}"/>
+                                <Image Source="/RollsMary.Share;Component/Resources/images/iconHasAppointment .png" Visibility="{Binding wVisAppointment}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Grid.Column="6">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <TextBlock Text="{Binding wAppointmentCount}" Style="{StaticResource TextStyle_Data}"/>
+
+                                <TextBlock Text=" | " Style="{StaticResource TextStyle_Data}" />
+
+                                <TextBlock Text="{Binding wAppointmentCount_Success}" Style="{StaticResource TextStyle_Data}" Foreground="Green"/>
+
+                                <TextBlock Text=" | " Style="{StaticResource TextStyle_Data}" />
+
+                                <TextBlock Text="{Binding wFailCount}" Style="{StaticResource TextStyle_Data}" Foreground="Red"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Grid.Column="7">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <TextBlock Text="{x:Static lang:Lang.txtAppointmentDate}" HorizontalAlignment="Right" Style="{StaticResource TextStyle_Data}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Grid.Column="8" Margin="10,0,0,0">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                <TextBlock Text="{Binding wLastAppointmentDateStr}" Style="{StaticResource TextStyle_Data}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!--到期數-->
+                        <StackPanel Grid.Row="3" Grid.Column="0" >
+                            <TextBlock Text="{Binding DataContext.Title5, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
+                            <TextBlock Text="{Binding wAlmostDueHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Data}"/>
+                        </StackPanel>
+
+                        <!--罰息-->
+                        <StackPanel Grid.Row="3" Grid.Column="2" >
+                            <TextBlock Text="{Binding DataContext.Title6, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="3" Grid.Column="3" Orientation="Horizontal">
+                            <TextBlock Text="{Binding wPenaltyHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}" >
+                                        <MouseBinding.CommandParameter>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="IOUOutstanding_Penalty" />
+                                                <Binding Path="wAgentCodeIn"/>
+                                            </MultiBinding>
+                                        </MouseBinding.CommandParameter>
+                                    </MouseBinding>
+                                </TextBlock.InputBindings>
+                            </TextBlock>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="3" Grid.Column="5">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Image Source="/RollsMary.Share;Component/Resources/images/iconNoSolusion.png" Visibility="{Binding wNonVisSolusion}"/>
+                                <Image Source="/RollsMary.Share;Component/Resources/images/iconHasSolusion.png" Visibility="{Binding wVisSolusion}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="3" Grid.Column="6">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Visibility="{Binding wVisHasPlan}">
+                                <Image Source="/RollsMary.Share;Component/Resources/images/iconTick.png"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="20,0,0,0">
+                                    <TextBlock Text="{x:Static lang:Lang.txtHasPlan}" HorizontalAlignment="Right" Style="{StaticResource TextStyle_Data}"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Visibility="{Binding wVisNoPlan}">
+                                <Image Source="/RollsMary.Share;Component/Resources/images/iconCross.png"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="5,0,0,0">
+                                    <TextBlock Text="{x:Static lang:Lang.txtNoPlan}" HorizontalAlignment="Right" Style="{StaticResource TextStyle_Data}"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Visibility="{Binding wVisFailPlan}">
+                                <Image Source="/RollsMary.Share;Component/Resources/images/iconFYellow.png"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="5,0,0,0">
+                                    <TextBlock Text="{x:Static lang:Lang.txtFailPlan}" HorizontalAlignment="Right" Style="{StaticResource TextStyle_Data}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="3" Grid.Column="7">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <TextBlock Text="{x:Static lang:Lang.txtSolutionExpDate}" HorizontalAlignment="Right" Style="{StaticResource TextStyle_Data}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="3" Grid.Column="8" Margin="10,0,0,0">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                <TextBlock Text="{Binding wLastSolutionExpDateStr}" Style="{StaticResource TextStyle_Data}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </b:ListBoxEx.ItemTemplate>
+    </b:ListBoxEx>
+
+</base:BaseCore>
+

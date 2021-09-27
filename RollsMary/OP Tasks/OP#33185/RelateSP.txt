@@ -1,0 +1,15 @@
+--OP#33185, OP#26107 黑名單管理
+
+sunerp.dbo.BlackList
+sunerp.dbo.BlackListTranLog
+sunerp.spa.SetBlackList
+sunerp.spa.SetProcessBlackList
+sunerp.spq.GetBlackList_ByRowID
+sunerp.spq.GetBlackListInfoByMatchKey
+sunerp.spq.GetBlackListList
+sunerp.spa.SetBlackListTranLog
+sunerp.spq.GetRptBlackListTranLog
+
+UPDATE  dbo.mFunction SET wStatus  = 'T' WHERE wFunctionCd IN('CUSTBLACKLISTLST','CUSTBLACKLISTDTL')
+SELECT *  FROM mFunction f WHERE f.wFunctionCd in('BLACKLISTDTL','BLACKLISTLST','BLACKLISTRPT','RCUSTBLACKLISTTRANLOGRPT')
+SELECT *  FROM mParam p WHERE p.wFunctionCd = 'RCUSTBLACKLISTTRANLOGRPT'

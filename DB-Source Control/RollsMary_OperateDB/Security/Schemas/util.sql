@@ -1,0 +1,15 @@
+CREATE SCHEMA [util]
+AUTHORIZATION [dbo]
+GO
+GRANT DELETE ON SCHEMA:: [util] TO [acsTest]
+GO
+GRANT EXECUTE ON SCHEMA:: [util] TO [acsTest]
+GO
+GRANT INSERT ON SCHEMA:: [util] TO [acsTest]
+GO
+GRANT SELECT ON SCHEMA:: [util] TO [acsTest]
+GO
+GRANT UPDATE ON SCHEMA:: [util] TO [acsTest]
+GO
+GRANT VIEW DEFINITION ON SCHEMA:: [util] TO [acsTest]
+GO

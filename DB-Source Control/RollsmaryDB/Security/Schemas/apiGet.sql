@@ -1,0 +1,3 @@
+CREATE SCHEMA [apiGet]
+AUTHORIZATION [dbo]
+GO
