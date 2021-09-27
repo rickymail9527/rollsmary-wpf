@@ -12566,6 +12566,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         },
                         AgentCodeIn = pRt.AgentCodeIn,
                         YearMth = pRt.YearMth,
+                        CurrCode = pRt.CurrCode,
                     };
 
                     GetAgentCommissionDetailResult _commissionDetailList = RollsMary.Share.Utils.CallApi<GetAgentCommissionDetailResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/get_agent_commission_detail", _apiRt);

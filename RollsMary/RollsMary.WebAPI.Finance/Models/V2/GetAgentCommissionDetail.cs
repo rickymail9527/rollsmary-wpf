@@ -10,7 +10,8 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
 
         [JsonProperty(PropertyName = "yearMth")]
         public String YearMth { get; set; }
-
+        [JsonProperty(PropertyName = "currCode")]
+        public String CurrCode { get; set; }
 
     }
 
