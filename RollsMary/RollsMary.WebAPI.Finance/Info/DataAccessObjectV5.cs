@@ -5583,7 +5583,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             };
                             string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                             Supreme_CheckAgentPermissionResult _permissionRp = RollsMary.Share.Utils.CallApi<Supreme_CheckAgentPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/check_agent_permission", _rt);
-                            Logging("GetAgentSMSByMessageId (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                            Logging("GetAllSMSByCompNo (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                             if (_permissionRp != null && _permissionRp.BaseRp != null && _permissionRp.BaseRp.ErrCode != "0") {
                                 _errCode = Int32.Parse(_permissionRp.BaseRp.ErrCode);
@@ -5676,7 +5676,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             };
                             string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                             Supreme_CheckAgentPermissionResult _permissionRp = RollsMary.Share.Utils.CallApi<Supreme_CheckAgentPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/check_agent_permission", _rt);
-                            Logging("GetAgentSMSByMessageId (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                            Logging("GetLatestAndUnreadSMS (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                             if (_permissionRp != null && _permissionRp.BaseRp != null && _permissionRp.BaseRp.ErrCode != "0") {
                                 _errCode = Int32.Parse(_permissionRp.BaseRp.ErrCode);
