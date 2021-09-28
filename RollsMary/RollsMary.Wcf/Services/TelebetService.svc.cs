@@ -1867,6 +1867,7 @@ namespace RollsMary.Wcf.Services {
 
                 //MTB Version Confirm FUND_IN_REQUEST
                 _info.SetMTBActionWalletFundIn(pRt, ref _errCode, ref _msg);
+                _rp.ErrCode = _errCode;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
