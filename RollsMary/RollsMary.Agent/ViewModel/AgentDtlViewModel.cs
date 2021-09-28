@@ -222,8 +222,6 @@ namespace RollsMary.Agent.ViewModel {
                 IsShowAgentContract = Visibility.Collapsed;
             }
 
-            bool IsShowMTB = base.Check_RoleFunction("MTB_SMS", "AGENTDTL");
-            VisEditMTBSMS = IsShowMTB ? Visibility.Visible : Visibility.Collapsed;
 
         }
 
