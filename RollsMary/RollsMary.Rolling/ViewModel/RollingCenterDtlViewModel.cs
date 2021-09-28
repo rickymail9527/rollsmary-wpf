@@ -132,6 +132,7 @@ namespace RollsMary.Rolling.ViewModel {
 
                     if (UcAgentVM.AgentData != null) {
                         GetRollingCentreSpecialRatioCheck(UcAgentVM.AgentData.wAgentCodeIn);
+                        wIsHiddenPlay = 'N';
                         IsEnableHiddenPlay = UcAgentVM.AgentData != null ? UcAgentVM.AgentData.wIsDirectCreditAcc == 'Y' : false;//OP#44927,保密玩只限有"直接授信" LABEL戶口
                     }
 
@@ -2229,6 +2230,8 @@ namespace RollsMary.Rolling.ViewModel {
                 LoadInfo(curBatchGuid);
                 LoadData(curBatchGuid);
                 OnSwitchEditCommand();
+
+                IsEnableHiddenPlay = false;
             }
 
             if (pFunctionCd == ViewModelCode.AGENTRELATEDOUTSTANDING && pRtn != null) {
@@ -3315,8 +3318,6 @@ namespace RollsMary.Rolling.ViewModel {
                         ProgramCentreAgentLst = programCentreAgentLst;
                         if (ParamIn.bActionType == ActionType.INSERT && totalProgramCentres > 0) {
                             ShowDialogMessage(Lang.txtAgentHaveProgramCentreMsg, DialogType.Warning);
-                            wIsHiddenPlay = 'N';//OP#44927,保密玩reset
-                            IsEnableHiddenPlay = UcAgentVM.AgentData != null ? UcAgentVM.AgentData.wIsDirectCreditAcc == 'Y' : false;//OP#44927,保密玩只限有"直接授信" LABEL戶口
                         }
                     } else {
                         totalProgramCentres = 0;
@@ -3892,7 +3893,8 @@ namespace RollsMary.Rolling.ViewModel {
                         RequestRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().PitTranRequestRID : 0) : 0),
                         wCustomerRID = UcCustomerVM.wCustomerRID ?? 0,
                         wCustName = UcCustomerVM.wCustCName,
-                        wIDNo = wIDNo
+                        wIDNo = wIDNo,
+                        wIsHiddenPlay = wIsHiddenPlay
                     }, true, ActionType.INSERT, false);
 
             } else {
