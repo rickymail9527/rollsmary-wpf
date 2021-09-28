@@ -38,10 +38,13 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
     }
 
     public class Supreme_CheckAgentPermissionModel {
-        [JsonProperty(PropertyName = "agentCodeIns")]
+        [JsonProperty(PropertyName = "agentExternalIds")]
         public List<string> agentExternalIds { get; set; }
 
-    }
 
+ 
+
+    }
+    
 
 }
