@@ -1,0 +1,121 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.UserControls.UcDateTimePeriodView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:inputTookkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share">
+    <Grid>
+        <StackPanel>
+            <StackPanel x:Name="spDateRange" Orientation="Horizontal">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock
+                        Style="{StaticResource LabelStyle}"
+                        Text="{Binding txtDate}"
+                        Visibility="{Binding VisTxtDate}" />
+                    <ComboBox
+                        MinWidth="100"
+                        DisplayMemberPath="Title"
+                        IsEnabled="{Binding wIsEnabled}"
+                        ItemsSource="{x:Static opt:CompShiftLst.Options}"
+                        SelectedValue="{Binding wDateShift}"
+                        SelectedValuePath="Key"
+                        Visibility="{Binding VisShowDateShift}" />
+                    <ComboBox
+                        MinWidth="100"
+                        DisplayMemberPath="Title"
+                        IsEnabled="{Binding wIsEnabled}"
+                        ItemsSource="{x:Static opt:CompShiftLst.OptionsAll}"
+                        SelectedValue="{Binding wDateShift}"
+                        SelectedValuePath="Key"
+                        Visibility="{Binding VisShowDateShiftAll}" />
+                </StackPanel>
+                <StackPanel
+                    x:Name="spFromDate"
+                    Margin="3,0,0,0"
+                    Orientation="Horizontal">
+                    <DatePicker
+                        MinWidth="109"
+                        IsEnabled="{Binding wIsEnabled}"
+                        SelectedDate="{Binding wFmDate}"
+                        Style="{StaticResource DatePickerStyle}"
+                        Visibility="{Binding VisShowDate}" />
+                    <inputTookkit:TimePicker
+                        x:Name="tpFm"
+                        Width="100"
+                        Format="{Binding TimeFormat}"
+                        FormatString="{Binding TimeFormatString}"
+                        IsEnabled="{Binding wIsEnabled}"
+                        Text="{Binding wFmTimeText, Mode=TwoWay}"
+                        UpdateValueOnEnterKey="True"
+                        Visibility="{Binding VisShowTime}"
+                        Value="{Binding wFmTime}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="PreviewLostKeyboardFocus">
+                                <i:InvokeCommandAction Command="{Binding LostKeyFocusFmCommand}" CommandParameter="{Binding Text, ElementName=tpFm}" />
+                            </i:EventTrigger>
+                            <i:EventTrigger EventName="KeyDown">
+                                <i:InvokeCommandAction Command="{Binding KeyDownFmCommand}" CommandParameter="{Binding Text, ElementName=tpFm}" />
+                            </i:EventTrigger>
+                            <i:EventTrigger EventName="KeyUp">
+                                <i:InvokeCommandAction Command="{Binding KeyUpFmCommand}" CommandParameter="{Binding ElementName=tpFm}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <inputTookkit:TimePicker.InputBindings>
+                            <KeyBinding
+                                Key="Enter"
+                                Command="{Binding LostKeyFocusFmCommand}"
+                                CommandParameter="{Binding Text, ElementName=tpFm}" />
+                        </inputTookkit:TimePicker.InputBindings>
+                    </inputTookkit:TimePicker>
+                </StackPanel>
+                <StackPanel
+                    x:Name="spToDate"
+                    Orientation="Horizontal"
+                    Visibility="{Binding ShowToDate, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <TextBlock
+                        Margin="3,0"
+                        VerticalAlignment="Center"
+                        Text="{x:Static lang:Lang.global_txtTo}" />
+                    <DatePicker
+                        MinWidth="109"
+                        IsEnabled="{Binding wIsEnabled}"
+                        SelectedDate="{Binding wToDate}"
+                        Style="{StaticResource DatePickerStyle}"
+                        Visibility="{Binding VisShowDate}" />
+                    <inputTookkit:TimePicker
+                        x:Name="tpTo"
+                        Width="100"
+                        Format="{Binding TimeFormat}"
+                        FormatString="{Binding TimeFormatString}"
+                        IsEnabled="{Binding wIsEnabled}"
+                        Text="{Binding wToTimeText, Mode=TwoWay}"
+                        UpdateValueOnEnterKey="True"
+                        Visibility="{Binding VisShowTime}"
+                        Value="{Binding wToTime}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="PreviewLostKeyboardFocus">
+                                <i:InvokeCommandAction Command="{Binding LostKeyFocusToCommand}" CommandParameter="{Binding Text, ElementName=tpTo}" />
+                            </i:EventTrigger>
+                            <i:EventTrigger EventName="KeyDown">
+                                <i:InvokeCommandAction Command="{Binding KeyDownToCommand}" CommandParameter="{Binding Text, ElementName=tpTo}" />
+                            </i:EventTrigger>
+                            <i:EventTrigger EventName="KeyUp">
+                                <i:InvokeCommandAction Command="{Binding KeyUpToCommand}" CommandParameter="{Binding ElementName=tpTo}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <inputTookkit:TimePicker.InputBindings>
+                            <KeyBinding
+                                Key="Enter"
+                                Command="{Binding LostKeyFocusToCommand}"
+                                CommandParameter="{Binding Text, ElementName=tpTo}" />
+                        </inputTookkit:TimePicker.InputBindings>
+                    </inputTookkit:TimePicker>
+                </StackPanel>
+                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding txtRemark}" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</local:BaseCore>

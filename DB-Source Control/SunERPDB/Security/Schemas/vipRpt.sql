@@ -1,0 +1,3 @@
+CREATE SCHEMA [vipRpt]
+AUTHORIZATION [dbo]
+GO

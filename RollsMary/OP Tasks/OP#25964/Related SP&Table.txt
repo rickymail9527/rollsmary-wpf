@@ -1,0 +1,39 @@
+﻿1.[SUNERP].[apiSet].[SCM_ActionEasybetFundInRequest]
+2.insert data into mSysTable
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSysTable WHERE wItemCode = 'SCMV3_SHOW_EASYBET_COMPLST')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('SCMV3_SHOW_EASYBET_COMPLST', -- wItemCode - varchar(50)
+	         N'E城出碼可以顯示好E投部分的公司', -- wDesc - nvarchar(100)
+	         N'97', -- wValue - nvarchar(3000)
+	         'SYS', -- wType - varchar(10)
+	         0, -- wCompNo - int
+	         0, -- wIsEditByUser - smallint
+	         ''  -- wLocationGrp - varchar(15)
+	         )
+END
+
+3.insert data into SUNERP.dbo.TelebetCompSet
+IF NOT EXISTS (SELECT 1 FROM SUNERP.dbo.TelebetCompSet WHERE CompNo = 97 AND CageCodeIn = '9700000001')
+BEGIN
+	INSERT INTO SUNERP.dbo.TelebetCompSet
+	(
+		ZoneCD,
+		CompNo,
+		CageCodeIn
+	)
+	VALUES
+	(   'PC', -- ZoneCD - varchar(10)
+		97,  -- CompNo - int
+		'9700000001'  -- CageCodeIn - varchar(14)
+		)
+END
+
+4.update RollsMary.dbo.mCompanyLineGrp
+IF EXISTS(SELECT 1 FROM RollsMary.dbo.mCompanyLineGrp WHERE wCompNo = 97 AND wCageCodeIn = '9700000001' AND wIsTelbSite = 'N')
+BEGIN
+	UPDATE RollsMary.dbo.mCompanyLineGrp
+	SET wIsTelbSite = 'Y'
+	WHERE wCompNo = 97 AND
+		  wCageCodeIn = '9700000001'
+END

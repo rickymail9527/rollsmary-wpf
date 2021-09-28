@@ -1,0 +1,2 @@
+[SUNERP].[spq].[GetAgentWynnPointSpecialSetLst]
+[RollsMary].[spq].[GetWynnPointByAgent]

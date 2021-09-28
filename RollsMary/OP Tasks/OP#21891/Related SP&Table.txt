@@ -1,0 +1,54 @@
+﻿1.[spq].[GetIOUTran_Base_PrintData]
+2.insert data into mSysTable
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_PRINT_MARKER_CAGE')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('IS_ENABLE_PRINT_MARKER_CAGE', -- wItemCode - varchar(50)
+	         N'星際場館Marker單用新的背景', -- wDesc - nvarchar(100)
+	         N'N', -- wValue - nvarchar(3000)
+	         'SYS', -- wType - varchar(10)
+	         0, -- wCompNo - int
+	         0, -- wIsEditByUser - smallint
+	         ''  -- wLocationGrp - varchar(15)
+	         )
+END
+
+3.insert data into mPrintoutAlign
+IF NOT EXISTS(SELECT 1 FROM dbo.mPrintoutAlign WHERE wTableName = 'Marker_Cage')
+BEGIN
+INSERT INTO dbo.mPrintoutAlign
+(
+    wCompGroupID,
+    wCompNo,
+    wCageCodeIn,
+    wLineGrp,
+    wTableName,
+    wFieldName,
+    wLeft,
+    wTop,
+    wIsHeader,
+    wWidth,
+    wHeight,
+    wFontSize,
+    wConverter,
+    wConverterParam,
+    wStringFormat
+)
+VALUES
+('SUNCITY', -1, '', N'', 'Marker_Cage', 'wAgentCName', 378, 77, 'N', 0, 0, 14, '', '', '' ), 
+('SUNCITY', -1, '', N'', 'Marker_Cage', 'wAgentCode', 296, 76, 'N', 0, 0, 14, '', '', '' ), 
+('SUNCITY', -1, '', N'', 'Marker_Cage', 'wAgentStaff', 10, 10, 'N', 0, 0, 14, '', '', '' ), 
+('SUNCITY', -1, '', N'', 'Marker_Cage', 'wAmount', 155, 176, 'N', 0, 0, 22, '', '', '#,##0.##' ), 
+('SUNCITY', -1, '', N'', 'Marker_Cage', 'wAmount', 343, 174, 'N', 0, 0, 22, 'AmountWordConvertor', '', '' ), 
+('SUNCITY', -1, '', N'', 'Marker_Cage', 'wBorrower', 80, 99, 'N', 0, 0, 22, '', '', '' ), 
+('SUNCITY', -1, '', N'', 'Marker_Cage', 'wCompCName_IOU', 10, 10, 'N', 0, 0, 14, '', '', '' ), 
+('SUNCITY', -1, '', N'', 'Marker_Cage', 'wCurDateTime', 538, 61, 'N', 0, 0, 14, 'DateTimeToLocalConverter', 'yyyy-MM-dd', '' ), 
+('SUNCITY', -1, '', N'', 'Marker_Cage', 'wCurDateTime', 561, 81, 'N', 0, 0, 14, 'DateTimeToLocalConverter', 'HH:mm', '' ), 
+('SUNCITY', -1, '', N'', 'Marker_Cage', 'wCustIDNo', 386, 142, 'N', 0, 0, 22, '', '', '' ), 
+('SUNCITY', -1, '', N'', 'Marker_Cage', 'wRefNo', 537, 2, 'N', 0, 0, 14, '', '', '' ), 
+('SUNCITY', -1, '', N'', 'Marker_Cage', 'wRemark', 79, 204, 'N', 0, 0, 22, '', '', '' ), 
+('SUNCITY', -1, '', N'', 'Marker_Cage', 'wRmkIOUOutStanding', 55, 316, 'N', 0, 0, 22, '', '', '' ), 
+('SUNCITY', -1, '', N'', 'Marker_Cage', 'wTitle', 15, 30, 'N', 0, 0, 24, '', '', '' ), 
+('SUNCITY', -1, '', N'', 'Marker_Cage', 'wTitleContractNo', 478, 18, 'N', 0, 0, 12, '', '', '' ), 
+('SUNCITY', -1, '', N'', 'Marker_Cage', 'wTitleRefNo', 478, 1, 'N', 0, 0, 12, '', '', '' )
+END

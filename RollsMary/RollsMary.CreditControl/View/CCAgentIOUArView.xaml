@@ -1,0 +1,122 @@
+﻿<local:BaseCore x:Class="RollsMary.CreditControl.View.CCAgentIOUArView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:xcdg="http://schemas.xceed.com/wpf/xaml/datagrid"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"  
+        mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        <converter:SumValue10KConverter x:Key="SumValue10KConverter" />
+        <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        <buc:UcBusyCtrl x:Key="BusyCtrl" />
+    </local:BaseCore.Resources>
+    <AdornerDecorator>
+        <StackPanel b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+            <StackPanel>
+                <TextBlock Text="{Binding HeaderText}" Style="{StaticResource TextStyle_ModuleHeader}" />
+            </StackPanel>
+            <StackPanel>
+                <StackPanel.Resources>
+                    <CollectionViewSource  x:Key="OutstandingData_Orders" Source="{Binding OutstandingData}">
+                        <CollectionViewSource.SortDescriptions>
+                            <scm:SortDescription PropertyName="wCurrCode" />
+                        </CollectionViewSource.SortDescriptions>
+                        <CollectionViewSource.GroupDescriptions>
+                            <PropertyGroupDescription PropertyName="wMType">
+                                <PropertyGroupDescription.Converter>
+                                    <converter:GroupStatusToStrConverter GroupParameter="{x:Static opt:BFItemGrpTypeLst.Options}" />
+                                </PropertyGroupDescription.Converter>
+                            </PropertyGroupDescription>
+                            <PropertyGroupDescription PropertyName="wCurrCode">
+                                <PropertyGroupDescription.Converter>
+                                    <converter:GroupStatusToStrConverter GroupParameter="{x:Static opt:CurrCodeLst.Options}" />
+                                </PropertyGroupDescription.Converter>
+                            </PropertyGroupDescription>
+                        </CollectionViewSource.GroupDescriptions>
+                    </CollectionViewSource>
+                </StackPanel.Resources>
+
+                <b:ListViewEx ItemsSource="{Binding Source={StaticResource OutstandingData_Orders}}"  Height="500">
+                    <b:ListViewEx.GroupStyle>
+                        <GroupStyle>
+                            <GroupStyle.ContainerStyle>
+                                <Style TargetType="{x:Type GroupItem}">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="{x:Type GroupItem}">
+                                                <ControlTemplate.Triggers>
+                                                    <DataTrigger Binding="{Binding Path=IsBottomLevel}" Value="True">
+                                                        <Setter TargetName="gridTemplate" Property="Grid.Background" Value="SteelBlue" />
+                                                    </DataTrigger>
+                                                </ControlTemplate.Triggers>
+                                                <Grid>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition />
+                                                        <RowDefinition />
+                                                    </Grid.RowDefinitions>
+                                                    <Grid Background="Black" x:Name="gridTemplate" Height="26" VerticalAlignment="Center">
+                                                        <Grid.Resources>
+                                                            <Style TargetType="{x:Type TextBlock}">
+                                                                <Setter Property="Foreground" Value="White" />
+                                                                <Setter Property="VerticalAlignment" Value="Center" />
+                                                            </Style>
+                                                        </Grid.Resources>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="150" />
+                                                            <ColumnDefinition Width="200" />
+                                                            <ColumnDefinition Width="100" />
+                                                            <ColumnDefinition Width="100" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+
+                                                        <ToggleButton x:Name="btnShowHide" Style="{StaticResource ListViewGroupExpander}" IsChecked="True" />
+                                                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                                            <TextBlock Text="{Binding Path=Name}" />
+                                                            <TextBlock Text="{Binding Path=ItemCount, StringFormat=({0})}" Margin="3,0,0,0" />
+                                                        </StackPanel>
+                                                        <TextBlock Grid.Column="3" Text="{x:Static lang:Lang.txtToHKD}"  Margin="0,0,30,0"/>
+                                                        <TextBlock Grid.Column="4" Text="{Binding Converter={StaticResource SumValue10KConverter}, ConverterParameter=wOutstandAmtHKD}" HorizontalAlignment="Left" />
+                                                        </Grid>
+
+                                                    <ItemsPresenter Visibility="{Binding ElementName=btnShowHide, Path=IsChecked, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Row="1" />
+
+                                                </Grid>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </GroupStyle.ContainerStyle>
+
+
+                        </GroupStyle>
+                    </b:ListViewEx.GroupStyle>
+
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtName}" DisplayMemberBinding="{Binding wCName}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                            <GridViewColumn Width="80" Header="{x:Static lang:Lang.txtArrearageAmount}" DisplayMemberBinding="{Binding wOutstandAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wYearMth}" DisplayMemberBinding="{Binding wYearMth}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wLastSettleDate}" DisplayMemberBinding="{Binding wLastSettleDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                        </GridView>
+                    </b:ListViewEx.View>
+
+                </b:ListViewEx>
+
+            </StackPanel>
+        </StackPanel>
+    </AdornerDecorator>
+</local:BaseCore>

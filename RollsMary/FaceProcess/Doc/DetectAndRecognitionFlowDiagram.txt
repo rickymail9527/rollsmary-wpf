@@ -1,0 +1,18 @@
+graph TD
+    new_image(New Image)-->api_detect{-API- Detect Sucess?}
+    api_detect-->|yes, return cropped image list|select_image[-Mary- Select Image]
+    api_detect-->|no|new_image
+    select_image-->is_group_exists{Group Exists?}
+    is_group_exists-->|no|create_group[-API- Add Group, eg GroupName=YTA123]
+    is_group_exists-->|yes|add_photo_to_group[-API- Add Photos to Group]
+    create_group-->add_photo_to_group[-API- Add Photos to Group]
+    add_photo_to_group-->is_more_image{More Image?}
+    is_more_image-->|yes|api_detect
+
+
+    identify_image[Identify Image]-->indentify_process[-API- Identify]
+    indentify_process-->is_similar_in_group{Similar to any group?}
+    is_similar_in_group-->|no|identify_image
+    is_similar_in_group-->|yes, return Group Name|get_customer[-Mary- Get Customer]
+    get_customer-->get_customer_orders[-Mary- Get Orders by CustomerRID]
+    get_customer_orders-->return_summary_result[-Mary- Return Summary Result]

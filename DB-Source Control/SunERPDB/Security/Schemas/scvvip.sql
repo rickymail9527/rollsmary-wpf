@@ -1,0 +1,3 @@
+CREATE SCHEMA [scvvip]
+AUTHORIZATION [dbo]
+GO

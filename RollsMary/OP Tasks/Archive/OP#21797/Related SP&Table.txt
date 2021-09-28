@@ -1,0 +1,19 @@
+﻿1. [RollsMaryOperate].[apiGet].[OPDB_GetValue_GetOpTeleBetMonitoringSMS]
+2. [RollsMary].[spa].[GenOpTeleBetMonitoringSMS]
+3. [RollsMary].[spa].[SetProcessOpTeleBetMonitoringSMS]
+4. [RollsMary].[spa].[SetQueProcs]
+5. [RollsMary].[spa].[WriteApiLog]
+
+6.insert data into mSysTable 
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'OP_TELEBET_MONITORING_SMS_GROUPID')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('OP_TELEBET_MONITORING_SMS_GROUPID', -- wItemCode - varchar(50)
+	         N'營運電投轉枱追蹤訊息GroupID', -- wDesc - nvarchar(100)
+	         N'=bw55O', -- wValue - nvarchar(3000)
+	         'SYS', -- wType - varchar(10)
+	         0, -- wCompNo - int
+	         0, -- wIsEditByUser - smallint
+	         ''  -- wLocationGrp - varchar(15)
+	         )
+END

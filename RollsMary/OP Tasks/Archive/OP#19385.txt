@@ -1,0 +1,9 @@
+OP#19385, API : VIP - 服務記錄系統, 
+SP:
+SUNMD_GetVIPLiveOnSiteRollTranList
+SUNMD_GetVIPLiveOnSiteRollTranList_Label
+SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollow
+SUNMD_GetVIPRollTranInTouchList_Identity
+SUNMD_GetVIPRollTranInTouchList_Staff
+SUNMD_GetVIPRollTranInTouchList
+SUNMD_GetVIPTouchOption

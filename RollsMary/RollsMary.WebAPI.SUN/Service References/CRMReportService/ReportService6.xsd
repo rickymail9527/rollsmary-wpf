@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:tns="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ReportDataContext" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ReportDataContext" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="ArrayOfGetTravelAgencyList_ReportResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GetTravelAgencyList_ReportResult" nillable="true" type="tns:GetTravelAgencyList_ReportResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGetTravelAgencyList_ReportResult" nillable="true" type="tns:ArrayOfGetTravelAgencyList_ReportResult" />
+  <xs:complexType name="GetTravelAgencyList_ReportResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="RowID" type="xs:long" />
+      <xs:element minOccurs="0" name="wCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wCrtBy" type="xs:long" />
+      <xs:element minOccurs="0" name="wCrtDt" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="wIsAirTic" type="ser:char" />
+      <xs:element minOccurs="0" name="wIsCheckIn" type="ser:char" />
+      <xs:element minOccurs="0" name="wIsHelicopter" type="ser:char" />
+      <xs:element minOccurs="0" name="wIsHotel" type="ser:char" />
+      <xs:element minOccurs="0" name="wIsLeading" type="ser:char" />
+      <xs:element minOccurs="0" name="wIsPickup" type="ser:char" />
+      <xs:element minOccurs="0" name="wIsPrivatePlane" type="ser:char" />
+      <xs:element minOccurs="0" name="wIsRestaurant" type="ser:char" />
+      <xs:element minOccurs="0" name="wIsShip" type="ser:char" />
+      <xs:element minOccurs="0" name="wIsShowTic" type="ser:char" />
+      <xs:element minOccurs="0" name="wIsTourGuide" type="ser:char" />
+      <xs:element minOccurs="0" name="wIsTravelPac" type="ser:char" />
+      <xs:element minOccurs="0" name="wIsVisa" type="ser:char" />
+      <xs:element minOccurs="0" name="wName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wSeqNo" type="xs:int" />
+      <xs:element minOccurs="0" name="wStatus" type="ser:char" />
+      <xs:element minOccurs="0" name="wUpdBy" type="xs:long" />
+      <xs:element minOccurs="0" name="wUpdDt" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetTravelAgencyList_ReportResult" nillable="true" type="tns:GetTravelAgencyList_ReportResult" />
+  <xs:complexType name="ArrayOfGetExpenseType_ReportResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GetExpenseType_ReportResult" nillable="true" type="tns:GetExpenseType_ReportResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGetExpenseType_ReportResult" nillable="true" type="tns:ArrayOfGetExpenseType_ReportResult" />
+  <xs:complexType name="GetExpenseType_ReportResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="RowID" type="xs:long" />
+      <xs:element minOccurs="0" name="wCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wCreatedByCName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wCrtBy" type="xs:long" />
+      <xs:element minOccurs="0" name="wCrtDt" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="wExpenseCategory" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wExpenseTypeName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wGiftSubtype" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wGiftType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wGiftTypeName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wRecordCount" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="wSeqNo" type="xs:int" />
+      <xs:element minOccurs="0" name="wStatus" type="ser:char" />
+      <xs:element minOccurs="0" name="wSubGiftTypeName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wUpdBy" type="xs:long" />
+      <xs:element minOccurs="0" name="wUpdByCName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wUpdDt" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetExpenseType_ReportResult" nillable="true" type="tns:GetExpenseType_ReportResult" />
+  <xs:complexType name="ArrayOfGetHotel_ReportResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GetHotel_ReportResult" nillable="true" type="tns:GetHotel_ReportResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGetHotel_ReportResult" nillable="true" type="tns:ArrayOfGetHotel_ReportResult" />
+  <xs:complexType name="GetHotel_ReportResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="RowID" type="xs:long" />
+      <xs:element minOccurs="0" name="wCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wCurrCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wEname" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wIsBase" type="ser:char" />
+      <xs:element minOccurs="0" name="wJname" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wKname" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wRegion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wSeqNo" type="xs:int" />
+      <xs:element minOccurs="0" name="wStatus" type="ser:char" />
+      <xs:element minOccurs="0" name="wThname" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetHotel_ReportResult" nillable="true" type="tns:GetHotel_ReportResult" />
+  <xs:complexType name="ArrayOfGetRoute_ReportResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GetRoute_ReportResult" nillable="true" type="tns:GetRoute_ReportResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGetRoute_ReportResult" nillable="true" type="tns:ArrayOfGetRoute_ReportResult" />
+  <xs:complexType name="GetRoute_ReportResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="RowID" type="xs:long" />
+      <xs:element minOccurs="0" name="wCreatedByCName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wCrtBy" type="xs:long" />
+      <xs:element minOccurs="0" name="wCrtDt" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="wIsTwoWay" type="ser:char" />
+      <xs:element minOccurs="0" name="wRecordCount" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="wRouteFrom" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wRouteFromCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wRouteTitle" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wRouteTo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wRouteToCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wSeqNo" type="xs:int" />
+      <xs:element minOccurs="0" name="wStatus" nillable="true" type="ser:char" />
+      <xs:element minOccurs="0" name="wUpdBy" type="xs:long" />
+      <xs:element minOccurs="0" name="wUpdByCName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wUpdDt" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="wVehicle" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetRoute_ReportResult" nillable="true" type="tns:GetRoute_ReportResult" />
+  <xs:complexType name="ArrayOfGetCRMReportLstResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GetCRMReportLstResult" nillable="true" type="tns:GetCRMReportLstResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGetCRMReportLstResult" nillable="true" type="tns:ArrayOfGetCRMReportLstResult" />
+  <xs:complexType name="GetCRMReportLstResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="wCanExport" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wCanPrint" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wCheckAgent" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wFunctionCd" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wParentCd" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wParentSort" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="wSort" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetCRMReportLstResult" nillable="true" type="tns:GetCRMReportLstResult" />
+  <xs:complexType name="ArrayOfGetParamListResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GetParamListResult" nillable="true" type="tns:GetParamListResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGetParamListResult" nillable="true" type="tns:ArrayOfGetParamListResult" />
+  <xs:complexType name="GetParamListResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="RowID" type="xs:long" />
+      <xs:element minOccurs="0" name="wDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wFunctionCd" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wHasAllOption" type="ser:char" />
+      <xs:element minOccurs="0" name="wInputValidation" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wIsNull" type="ser:char" />
+      <xs:element minOccurs="0" name="wLabelName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wParamName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wParamType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wSource" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wSourceType" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetParamListResult" nillable="true" type="tns:GetParamListResult" />
+  <xs:complexType name="ArrayOfGetServiceCounterResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GetServiceCounterResult" nillable="true" type="tns:GetServiceCounterResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGetServiceCounterResult" nillable="true" type="tns:ArrayOfGetServiceCounterResult" />
+  <xs:complexType name="GetServiceCounterResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="RegionTitle" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RowID" type="xs:long" />
+      <xs:element minOccurs="0" name="wCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wCollectionPointCd" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wCreatedByCName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wCrtBy" type="xs:long" />
+      <xs:element minOccurs="0" name="wCrtDt" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="wCurrCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wDefaultHotelCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wHandlingFee" type="xs:decimal" />
+      <xs:element minOccurs="0" name="wName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wRecordCount" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="wRegion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wRemark" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wRollexCompName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wRollexCompNo" type="xs:int" />
+      <xs:element minOccurs="0" name="wSeqNo" type="xs:int" />
+      <xs:element minOccurs="0" name="wSmsRoomID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="wStatus" type="ser:char" />
+      <xs:element minOccurs="0" name="wStoreAgentCodeIn" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wStoreAgentCodeIn_Display" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wUpdBy" type="xs:long" />
+      <xs:element minOccurs="0" name="wUpdByCName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wUpdDt" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetServiceCounterResult" nillable="true" type="tns:GetServiceCounterResult" />
+  <xs:complexType name="ArrayOfGetEventLst_ReportResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GetEventLst_ReportResult" nillable="true" type="tns:GetEventLst_ReportResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGetEventLst_ReportResult" nillable="true" type="tns:ArrayOfGetEventLst_ReportResult" />
+  <xs:complexType name="GetEventLst_ReportResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="RowID" type="xs:long" />
+      <xs:element minOccurs="0" name="wName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetEventLst_ReportResult" nillable="true" type="tns:GetEventLst_ReportResult" />
+  <xs:complexType name="ArrayOfGetCompanyLstForReportResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GetCompanyLstForReportResult" nillable="true" type="tns:GetCompanyLstForReportResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGetCompanyLstForReportResult" nillable="true" type="tns:ArrayOfGetCompanyLstForReportResult" />
+  <xs:complexType name="GetCompanyLstForReportResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="RowID" type="xs:long" />
+      <xs:element minOccurs="0" name="wCName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wCompNo" type="xs:int" />
+      <xs:element minOccurs="0" name="wEName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wShortName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetCompanyLstForReportResult" nillable="true" type="tns:GetCompanyLstForReportResult" />
+</xs:schema>

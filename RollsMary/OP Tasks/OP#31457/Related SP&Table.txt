@@ -1,0 +1,12 @@
+﻿1.[RollsMary].[telb].[SCMv3_GetSMSMoreThanEightMillionDaily]
+2.[RollsMary].[spa].[SetQueProcs]
+3.[SUNERP].[spa].[SetQueProcsSCMv3MoreThanEightMillionDailySMS]
+4.update template
+
+IF EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY')
+BEGIN
+	UPDATE msl
+	SET msl.wTemplateValue = N'<wDetailStr>'
+	FROM RollsMary.dbo.mSMSLexL1 msl
+	WHERE wTemplateType = 'SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY'
+END

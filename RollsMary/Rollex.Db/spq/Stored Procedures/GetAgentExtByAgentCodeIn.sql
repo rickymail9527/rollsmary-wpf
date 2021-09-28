@@ -1,0 +1,56 @@
+﻿
+CREATE PROCEDURE [spq].[GetAgentExtByAgentCodeIn] (@pAgentCodeIn VARCHAR(14))
+AS
+BEGIN
+	SET NOCOUNT ON;
+
+	SELECT mae.wAgentCodeIn,
+		mae.wOutsideCreditRemark,
+		mae.wIntroducerCredit,
+		mae.wUpdBy,
+		mae.wUpdDt,
+		mae.wStopM,
+		mae.wStopMRecoverCount,
+		mae.wStopSettleTran,
+		mae.wCreditBlackList,
+		mae.wLastSettleDt,
+		mae.wLastOverdueSettleDt,
+		mae.wExpCreditAmt,
+		mae.wStopExp,
+		mae.wExpAutoPay,
+		mae.wMarketLevelType,
+		mae.wAccAppFormData, 
+		mae.wAccAppFormSignRID,		
+		mae.wSmallAmount,
+		mae.wRollSMSUnderAgent,
+		mae.wDownloadSunCityApp,
+		mae.wSubscribeSunCity,
+		mae.wIntroSunChat,
+		mae.wDoNotDistrubList,
+		mae.wCardValidFrom,
+		mae.wFirstChoiceMessage,
+		mae.wMembershipClubRemark,
+		mae.wInternalUse,
+		mae.wPlaceOfIssue,
+		mae.wBindingSunAppTel,
+		mae.wIsSupremacy,
+        mae.wStoreOutPeriodLimit,
+        mae.wStoreOutPeriodLimitAmt,
+        mae.wStoreOutOneTimeLimit,
+        mae.wStoreOutOneTimeLimitAmt,
+		mae.wIsManualAgentType,
+		mae.wIsPatron,
+		mae.wIsMDCount,
+		mae.wMDAdjust,
+		mae.wIsNewsSubscripted,
+		mae.wIsIntroSunChat,
+		mae.wIsOnDontDisturbList,
+		mae.wAgentTypeRemark,
+		mae.wExtGrpProfitRate,
+		mae.wIsExtGrp,
+		mae.wLabelCashSecretPlay,
+		mae.wLabelCreditSecretPlay,
+		mae.wLabelIsFreeMargin
+	FROM dbo.mAgentExt mae
+	WHERE mae.wAgentCodeIn = @pAgentCodeIn
+END
