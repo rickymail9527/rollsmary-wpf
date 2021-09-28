@@ -5203,24 +5203,38 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                             string _agentCodeIns = JsonConvert.SerializeObject(_agentCodeInList);
 
-                            CheckAgentPermissionRt _rt = new CheckAgentPermissionRt() {
-                                agentExternalIds = _agentCodeIns,
-                                permission = "SMS"
-                            };
-
                             string _validAgentCodeInList = string.Empty;
-                            string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
-                            CheckAgentPermissionRp _permissionRp = RollsMary.Share.Utils.CallApi<CheckAgentPermissionRp>(_SFBOEndPoint, "/api/mary/agent/permission/check", _rt, 5000, Share.Utils.CallApiMethod.POST);
-                            Logging("GetAgentSMSByTelWithFilter (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _permissionRp.code == 0 ? 200 : 400, 0, "", _permissionRp.code, _permissionRp.message);
 
-                            if (_permissionRp != null && !string.IsNullOrEmpty(_permissionRp.message)) {
-                                _errCode = _permissionRp.code;
-                                _errMsg = _permissionRp.message;
-                            } else if (_permissionRp.agentExternalIds == null) {
+                            // CheckAgentPermission from dotnet core api
+                            Supreme_CheckAgentPermissionRt _rt = new Supreme_CheckAgentPermissionRt()
+                            {
+                                BaseRequest = new BaseRequestModel()
+                                {
+                                    MacAddress = "MacAddress",
+                                    IpAddr = "IpAddr",
+                                    Datetime = DateTime.Now,
+                                    UpdBy = 0,
+                                    LastUpdDt = null,
+                                    AppType = pRt.pBaseAppType,
+                                },
+                                AgentCodeInJson = _agentCodeIns,
+                                DialCode = pRt.pDialCode,
+                                Tel = pRt.pTel,
+                                Permission = "SMS"
+                            };
+                            string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+                            Supreme_CheckAgentPermissionResult _permissionRp = RollsMary.Share.Utils.CallApi<Supreme_CheckAgentPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/check_agent_permission", _rt);
+                            Logging("GetAgentSMSByTelWithFilter (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+
+                            if (_permissionRp != null && _permissionRp.BaseRp != null && _permissionRp.BaseRp.ErrCode != "0") {
+                                _errCode = Int32.Parse(_permissionRp.BaseRp.ErrCode);
+                                _errMsg = _permissionRp.BaseRp.ErrMsg;
+                            } else if (_permissionRp.Result[0].agentExternalIds == null) {
                                 _errCode = (int)FinanceErrorCode.ERR_PERMISSION_DENIED;
                                 _errMsg = FinanceErrorCode.ERR_PERMISSION_DENIED.ToString();
                             } else {
-                                _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.agentExternalIds);
+                                _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.Result[0].agentExternalIds);
 
                                 List<FinApp_GetAgentSMSByTelWithFilterResult> _lst = _dc.FinApp_GetAgentSMSByTelWithFilter(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pFromDate, pRt.pToDate, pRt.pTop, _pKeywords, _pXML_dataList, _pXML_compList, "MACAU").ToList();
                                 //List<FinApp_GetAgentSMSByTelWithFilterV2Result> _lst = _dc.FinApp_GetAgentSMSByTelWithFilterV2(_validAgentCodeInList, pRt.pFromDate, pRt.pToDate, pRt.pTop, _pKeywords, _pXML_dataList, _pXML_compList).ToList();
