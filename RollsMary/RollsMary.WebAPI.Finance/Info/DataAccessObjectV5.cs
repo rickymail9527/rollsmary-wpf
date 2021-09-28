@@ -5181,7 +5181,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             } else {
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.agentExternalIds);
 
-                                List<FinApp_GetAgentSMSByTelWithFilterResult> _lst = _dc.FinApp_GetAgentSMSByTelWithFilter(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pFromDate, pRt.pToDate, pRt.pTop, _pKeywords, _pXML_dataList, _pXML_compList).ToList();
+                                List<FinApp_GetAgentSMSByTelWithFilterResult> _lst = _dc.FinApp_GetAgentSMSByTelWithFilter(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pFromDate, pRt.pToDate, pRt.pTop, _pKeywords, _pXML_dataList, _pXML_compList, "MACAU").ToList();
                                 //List<FinApp_GetAgentSMSByTelWithFilterV2Result> _lst = _dc.FinApp_GetAgentSMSByTelWithFilterV2(_validAgentCodeInList, pRt.pFromDate, pRt.pToDate, pRt.pTop, _pKeywords, _pXML_dataList, _pXML_compList).ToList();
 
                                 if (_lst != null && _lst.Any()) {
@@ -5279,7 +5279,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             } else {
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.agentExternalIds);
 
-                                List<FinApp_GetAgentSMSByCompNoWithFilterResult> _lst = _dc.FinApp_GetAgentSMSByCompNoWithFilter(_validAgentCodeInList, _telNo, pRt.pCompNo, pRt.pFromDate, pRt.pToDate, _pXML_msgKeywordsList, _pXML_dataList, pRt.pPageNum, pRt.pPageSize).ToList();
+                                List<FinApp_GetAgentSMSByCompNoWithFilterResult> _lst = _dc.FinApp_GetAgentSMSByCompNoWithFilter(_validAgentCodeInList, _telNo, pRt.pCompNo, pRt.pFromDate, pRt.pToDate, _pXML_msgKeywordsList, _pXML_dataList, "MACAU", pRt.pPageNum, pRt.pPageSize).ToList();
                                 //List<FinApp_GetAgentSMSByCompNoWithFilterV2Result> _lst = _dc.FinApp_GetAgentSMSByCompNoWithFilterV2(_validAgentCodeInList, pRt.pCompNo, pRt.pFromDate, pRt.pToDate, _pXML_msgKeywordsList, _pXML_dataList, pRt.pPageNum, pRt.pPageSize).ToList();
 
 
@@ -5594,7 +5594,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             } else {
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.Result[0].agentExternalIds);
 
-                                List<FinApp_GetAllSMSByCompNoResult> _lst = _dc.FinApp_GetAllSMSByCompNo(_validAgentCodeInList, _telNo, pRt.pCompNo, pRt.pTop, pRt.pStartDate, pRt.pEndDate, _pStartDateMin, _pEndDateMax).ToList();
+                                List<FinApp_GetAllSMSByCompNoResult> _lst = _dc.FinApp_GetAllSMSByCompNo(_validAgentCodeInList, _telNo, pRt.pCompNo, pRt.pTop, pRt.pStartDate, pRt.pEndDate, _pStartDateMin, _pEndDateMax, "MACAU").ToList();
                                 // List<FinApp_GetAllSMSByCompNoV2Result> _lst = _dc.FinApp_GetAllSMSByCompNoV2(_validAgentCodeInList, pRt.pCompNo, pRt.pTop, pRt.pStartDate, pRt.pEndDate, _pStartDateMin, _pEndDateMax).ToList();
 
 
@@ -5687,7 +5687,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             } else {
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.Result[0].agentExternalIds);
 
-                                List<FinApp_GetLatestAndUnreadSMSResult> _lst = _dc.FinApp_GetLatestAndUnreadSMS(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pCompNo).ToList();
+                                List<FinApp_GetLatestAndUnreadSMSResult> _lst = _dc.FinApp_GetLatestAndUnreadSMS(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pCompNo, "MACAU").ToList();
                                 //List<FinApp_GetLatestAndUnreadSMSV2Result> _lst = _dc.FinApp_GetLatestAndUnreadSMSV2(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pCompNo).ToList();
 
 
@@ -5745,7 +5745,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     if (_errCode == (int)FinanceErrorCode.NoError) {
                         using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                             _dc.CommandTimeout = 45;
-                            _dc.Finance_SetSMSReadByCompNo(pRt.pDialCode, pRt.pTel, pRt.pCompNo, ref _errCode, ref _errMsg).ToList();
+                            _dc.Finance_SetSMSReadByCompNo(pRt.pDialCode, pRt.pTel, pRt.pCompNo, "MACAU", ref _errCode, ref _errMsg).ToList();
                         }
                     }
 
@@ -5822,7 +5822,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 _errMsg = FinanceErrorCode.ERR_PERMISSION_DENIED.ToString();
                             } else {
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.Result[0].agentExternalIds);
-                                List<FinApp_GetTenMessageByMessageIdResult> _lst = _dc.FinApp_GetTenMessageByMessageId(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pCompNo, pRt.pMessageId, pRt.pSMSType).ToList();
+                                List<FinApp_GetTenMessageByMessageIdResult> _lst = _dc.FinApp_GetTenMessageByMessageId(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pCompNo, pRt.pMessageId, pRt.pSMSType, "MACAU").ToList();
                                 //List<FinApp_GetTenMessageByMessageIdV2Result> _lst = _dc.FinApp_GetTenMessageByMessageV2Id(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pCompNo, pRt.pMessageId, pRt.pSMSType).ToList();
                                 if (_lst != null && _lst.Any()) {
                                     foreach (var item in _lst) {
@@ -5928,7 +5928,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.Result[0].agentExternalIds);
 
-                                List<FinApp_GetAgentSMSByTelWithFilterDtlResult> _lst = _dc.FinApp_GetAgentSMSByTelWithFilterDtl(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pFromDate, pRt.pToDate, _pKeywords, _pXML_dataList, pRt.pCompNo, pRt.pPageNum, pRt.pPageSize).ToList();
+                                List<FinApp_GetAgentSMSByTelWithFilterDtlResult> _lst = _dc.FinApp_GetAgentSMSByTelWithFilterDtl(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pFromDate, pRt.pToDate, _pKeywords, _pXML_dataList, pRt.pCompNo, "MACAU", pRt.pPageNum, pRt.pPageSize).ToList();
                                 //List<FinApp_GetAgentSMSByTelWithFilterDtlV2Result> _lst = _dc.FinApp_GetAgentSMSByTelWithFilterDtlV2(_validAgentCodeInList, pRt.pFromDate, pRt.pToDate, _pKeywords, _pXML_dataList, pRt.pCompNo, pRt.pPageNum, pRt.pPageSize).ToList();
 
                                 if (_lst != null && _lst.Any()) {
