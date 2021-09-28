@@ -1497,166 +1497,185 @@ namespace RollsMary.WebAPI.Finance.Info {
                             _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                             _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
                         } else {
-                            //List<Finance_GetAgentAuthTelStatusListResult> _lst = _dc.Finance_GetAgentAuthTelStatusList(pRt.pAgentCodeIn).ToList();
-                            //// Checking pDialCode & pTel
-                            //if (_lst == null || !_lst.Any() || !_lst.Any(s => s.wTel == pRt.pTel && s.wDialCode == pRt.pDialCode)) {
-                            //    _errCode = (int)FinanceErrorCode.ERR_TEL_NOT_EXISTS;
-                            //    _errMsg = FinanceErrorCode.ERR_TEL_NOT_EXISTS.ToString();
-                            //}
 
-                            //Check SF BO Transfer permission
-                            List<string> _agentExternalIdList = pRt.pAgentCodeIn == null ? new List<string> { } : new List<string> { pRt.pAgentCodeIn };
-                            string _agentExternalIds = JsonConvert.SerializeObject(_agentExternalIdList);
-                            CheckAgentPermissionRt _rt = new CheckAgentPermissionRt() {
-                                agentExternalIds = _agentExternalIds,
-                                permission = "Transfer"
-                            };
+                            List<FinApp_GetLoginTelAgentListResult> _getLoginTelAgentlst = _dc.FinApp_GetLoginTelAgentList(pRt.pDialCode, pRt.pTel).ToList();
+                            if (_getLoginTelAgentlst.Count > 0) {
+                                List<string> _agentCodeInList = new List<string>();
+                                foreach (var item in _getLoginTelAgentlst) {
+                                    Console.WriteLine(item.AgentCodeIn);
+                                    _agentCodeInList.Add(item.AgentCodeIn);
+                                }
 
-                            string _validAgentCodeInList = string.Empty;
-                            string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
-                            CheckAgentPermissionRp _permissionRp = RollsMary.Share.Utils.CallApi<CheckAgentPermissionRp>(_SFBOEndPoint, "/api/mary/agent/permission/check", _rt, 5000, Share.Utils.CallApiMethod.POST);
-                            Logging("SetRequestId (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                                string _agentCodeIns = JsonConvert.SerializeObject(_agentCodeInList);
 
-                            if (_permissionRp != null && !string.IsNullOrEmpty(_permissionRp.message)) {
-                                _errCode = _permissionRp.code;
-                                _errMsg = _permissionRp.message;
-                            } else if (_permissionRp.agentExternalIds == null && 1 == 2) {
-                                _errCode = (int)FinanceErrorCode.ERR_PERMISSION_DENIED;
-                                _errMsg = FinanceErrorCode.ERR_PERMISSION_DENIED.ToString();
-                            } else {
+                                string _validAgentCodeInList = string.Empty;
 
-                                // checking agent bal & tel
-                                if (pRt.pSFAppsSetTransferCentreData != null && pRt.pSFAppsSetTransferCentreData.Any()) {
+                                // CheckAgentPermission from dotnet core api
+                                Supreme_CheckAgentPermissionRt _rt = new Supreme_CheckAgentPermissionRt()
+                                {
+                                    BaseRequest = new BaseRequestModel()
+                                    {
+                                        MacAddress = "MacAddress",
+                                        IpAddr = "IpAddr",
+                                        Datetime = DateTime.Now,
+                                        UpdBy = 0,
+                                        LastUpdDt = null,
+                                        AppType = pRt.pAppType,
+                                    },
+                                    AgentCodeInJson = _agentCodeIns,
+                                    DialCode = pRt.pDialCode,
+                                    Tel = pRt.pTel,
+                                    Permission = "Transfer"
+                                };
+                                string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+                                Supreme_CheckAgentPermissionResult _permissionRp = RollsMary.Share.Utils.CallApi<Supreme_CheckAgentPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/check_agent_permission", _rt);
+                                Logging("SetRequestId (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
-                                    //RollsMary SP checking
-                                    foreach (var item in pRt.pSFAppsSetTransferCentreData) {
-                                        if (!(new string[] { "HKD", "CNY", "PHP", "KRW", "AUD", "TWD", "USD", "VND" }.Contains(item.wCurrCode))) {
-                                            _errCode = (int)FinanceErrorCode.ERR_INVALID_CURR_CODE;
-                                            _errMsg = FinanceErrorCode.ERR_INVALID_CURR_CODE.ToString();
-                                        } else if (item.wAmount <= 0) {
-                                            _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
-                                            _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
-                                        }
+                                if (_permissionRp != null && _permissionRp.BaseRp != null && _permissionRp.BaseRp.ErrCode != "0") {
+                                    _errCode = Int32.Parse(_permissionRp.BaseRp.ErrCode);
+                                    _errMsg = _permissionRp.BaseRp.ErrMsg;
+                                } else if (_permissionRp.Result[0].agentExternalIds == null) {
+                                    _errCode = (int)FinanceErrorCode.ERR_PERMISSION_DENIED;
+                                    _errMsg = FinanceErrorCode.ERR_PERMISSION_DENIED.ToString();
+                                } else {
 
-                                        if (item.Sub_Data != null && item.Sub_Data.Any()) {
-                                            decimal _toAmt = 0; // check amt
+                                    // checking agent bal & tel
+                                    if (pRt.pSFAppsSetTransferCentreData != null && pRt.pSFAppsSetTransferCentreData.Any()) {
 
-                                            foreach (var subItem in item.Sub_Data) {
+                                        //RollsMary SP checking
+                                        foreach (var item in pRt.pSFAppsSetTransferCentreData) {
+                                            if (!(new string[] { "HKD", "CNY", "PHP", "KRW", "AUD", "TWD", "USD", "VND" }.Contains(item.wCurrCode))) {
+                                                _errCode = (int)FinanceErrorCode.ERR_INVALID_CURR_CODE;
+                                                _errMsg = FinanceErrorCode.ERR_INVALID_CURR_CODE.ToString();
+                                            } else if (item.wAmount <= 0) {
+                                                _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
+                                                _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
+                                            }
 
-                                                _toAmt += (decimal)subItem.wAmount;
+                                            if (item.Sub_Data != null && item.Sub_Data.Any()) {
+                                                decimal _toAmt = 0; // check amt
 
-                                                if (pRt.pAgentCodeIn == subItem.wAgentCodeIn) {
-                                                    _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
-                                                    _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
-                                                }
-                                                if (!(new string[] { "HKD", "CNY", "PHP", "KRW", "AUD", "TWD", "USD", "VND" }.Contains(subItem.wCurrCode))) {
-                                                    _errCode = (int)FinanceErrorCode.ERR_INVALID_CURR_CODE;
-                                                    _errMsg = FinanceErrorCode.ERR_INVALID_CURR_CODE.ToString();
-                                                } else if (string.IsNullOrEmpty(subItem.wAgentCodeIn)) {
-                                                    _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
-                                                    _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-                                                } else if (!string.IsNullOrEmpty(subItem.wLocation)) {
-                                                    List<Finance_GetCompanyListResult> _locationLst = _dc.Finance_GetCompanyList(subItem.wLocation, "").ToList();
-                                                    if ((_locationLst == null || !_locationLst.Any() | _locationLst.Count == 0)) {
-                                                        _errCode = (int)FinanceErrorCode.ERR_LOCATION_IS_MISSING;
-                                                        _errMsg = FinanceErrorCode.ERR_LOCATION_IS_MISSING.ToString();
+                                                foreach (var subItem in item.Sub_Data) {
+
+                                                    _toAmt += (decimal)subItem.wAmount;
+
+                                                    if (pRt.pAgentCodeIn == subItem.wAgentCodeIn) {
+                                                        _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
+                                                        _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
                                                     }
-                                                } else if (subItem.wAmount <= 0) {
-                                                    _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
-                                                    _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
+                                                    if (!(new string[] { "HKD", "CNY", "PHP", "KRW", "AUD", "TWD", "USD", "VND" }.Contains(subItem.wCurrCode))) {
+                                                        _errCode = (int)FinanceErrorCode.ERR_INVALID_CURR_CODE;
+                                                        _errMsg = FinanceErrorCode.ERR_INVALID_CURR_CODE.ToString();
+                                                    } else if (string.IsNullOrEmpty(subItem.wAgentCodeIn)) {
+                                                        _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                                                        _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+                                                    } else if (!string.IsNullOrEmpty(subItem.wLocation)) {
+                                                        List<Finance_GetCompanyListResult> _locationLst = _dc.Finance_GetCompanyList(subItem.wLocation, "").ToList();
+                                                        if ((_locationLst == null || !_locationLst.Any() | _locationLst.Count == 0)) {
+                                                            _errCode = (int)FinanceErrorCode.ERR_LOCATION_IS_MISSING;
+                                                            _errMsg = FinanceErrorCode.ERR_LOCATION_IS_MISSING.ToString();
+                                                        }
+                                                    } else if (subItem.wAmount <= 0) {
+                                                        _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
+                                                        _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
+                                                    }
+
+                                                    List<FinApp_GetAgentStoreCashChipByLocationResult> _balSubLst = _dc.FinApp_GetAgentStoreCashChipByLocation(pRt.pAgentCodeIn, subItem.wLocation, subItem.wCurrCode, pRt.pAppType).ToList();
+                                                    if (_balSubLst == null || _balSubLst.FirstOrDefault() == null || _balSubLst.FirstOrDefault().wAmount == null || _balSubLst.FirstOrDefault().wAmount < subItem.wAmount) {
+                                                        _errCode = 9017;
+                                                        _errMsg = subItem.wLocation + "地區" + item.wCurrCode + "結存不足 (金額:" + subItem.wAmount + "結存:" + _balSubLst.FirstOrDefault().wAmount + ")";
+                                                    }
                                                 }
 
-                                                List<FinApp_GetAgentStoreCashChipByLocationResult> _balSubLst = _dc.FinApp_GetAgentStoreCashChipByLocation(pRt.pAgentCodeIn, subItem.wLocation, subItem.wCurrCode, pRt.pAppType).ToList();
-                                                if (_balSubLst == null || _balSubLst.FirstOrDefault() == null || _balSubLst.FirstOrDefault().wAmount == null || _balSubLst.FirstOrDefault().wAmount < subItem.wAmount) {
-                                                    _errCode = 9017;
-                                                    _errMsg = subItem.wLocation + "地區" + item.wCurrCode + "結存不足 (金額:" + subItem.wAmount + "結存:" + _balSubLst.FirstOrDefault().wAmount + ")";
+                                                if (item.Sub_Data.Where(s => s.wLocation == null || s.wLocation == string.Empty).Count() != 0 && item.Sub_Data.Where(s => s.wLocation != null && s.wLocation != string.Empty).Count() != 0) {
+                                                    _errCode = (int)FinanceErrorCode.ERR_LOCATION_IS_MISSING;
+                                                    _errMsg = FinanceErrorCode.ERR_LOCATION_IS_MISSING.ToString();
+                                                } else if (item.wAmount != _toAmt) {
+                                                    _errCode = 9020;
+                                                    _errMsg = "轉帳金額不符";
                                                 }
-                                            }
-
-                                            if (item.Sub_Data.Where(s => s.wLocation == null || s.wLocation == string.Empty).Count() != 0 && item.Sub_Data.Where(s => s.wLocation != null && s.wLocation != string.Empty).Count() != 0) {
-                                                _errCode = (int)FinanceErrorCode.ERR_LOCATION_IS_MISSING;
-                                                _errMsg = FinanceErrorCode.ERR_LOCATION_IS_MISSING.ToString();
-                                            } else if (item.wAmount != _toAmt) {
-                                                _errCode = 9020;
-                                                _errMsg = "轉帳金額不符";
-                                            }
-                                        }
-                                    }
-                                }
-
-                                // DB checing
-                                if (_errCode == (int)FinanceErrorCode.NoError) {
-                                    List<SetTransferModel> _fromData = new List<SetTransferModel>();
-                                    List<SetTransferModel> _toData = new List<SetTransferModel>();
-
-                                    string _agentCodeInFrom = !string.IsNullOrEmpty(pRt.pAgentCodeIn) ? pRt.pAgentCodeIn : "0";
-                                    string _agnetCNameFrom = string.Empty;
-                                    string _agentCodeInFromAuth = string.Empty;
-                                    string _agnetCNameFromAuth = string.Empty;
-                                    string _agentCodeInTo = string.Empty;
-                                    string _agnetCNameTo = string.Empty;
-
-                                    List<Finance_GetAgentAuthByAgentCodeInResult> _rtnFAgentAuthList = _dc.Finance_GetAgentAuthByAgentCodeIn(_agentCodeInFrom, ref _errCode, ref _errMsg).ToList();
-                                    if (_rtnFAgentAuthList != null && _rtnFAgentAuthList.Any()) {
-
-                                        foreach (var item in _rtnFAgentAuthList) {
-                                            if (item.wType == "AUTH") {
-                                                _agentCodeInFromAuth = item.wAgentCodeIn;
-                                                _agnetCNameFromAuth = item.wAgentCName;
-                                            } else if (item.wType == "AGENT") {
-                                                _agentCodeInFrom = item.wAgentCodeIn;
-                                                _agnetCNameFrom = item.wAgentCName;
                                             }
                                         }
                                     }
 
-                                    foreach (var item in pRt.pSFAppsSetTransferCentreData) {
-                                        _fromData.Add(new SetTransferModel() {
-                                            wAgentCodeIn = _agentCodeInFrom ?? string.Empty,
-                                            wAgentCodeIn_Auth = _agentCodeInFromAuth ?? string.Empty,
-                                            wCName = _agnetCNameFrom ?? string.Empty,
-                                            wCName_Auth = _agnetCNameFromAuth ?? string.Empty,
-                                            wAmount = item.wAmount,
-                                            wCurrCode = item.wCurrCode,
-                                            wUpdBy = 1000000000,
-                                            wAuthBy = 1000000000
-                                        });
+                                    // DB checing
+                                    if (_errCode == (int)FinanceErrorCode.NoError) {
+                                        List<SetTransferModel> _fromData = new List<SetTransferModel>();
+                                        List<SetTransferModel> _toData = new List<SetTransferModel>();
 
-                                        foreach (var Subitem in item.Sub_Data) {
-                                            _agentCodeInTo = Subitem.wAgentCodeIn;
-                                            List<Finance_GetAgentByAgentCodeInResult> _rtnTAgentList = _dc.Finance_GetAgentByAgentCodeIn(_agentCodeInTo, ref _errCode, ref _errMsg).ToList();
-                                            if (_rtnTAgentList != null && _rtnTAgentList.Any()) {
-                                                _agentCodeInTo = _rtnTAgentList.FirstOrDefault()?.AgentCodeIn;
-                                                _agnetCNameTo = _rtnTAgentList.FirstOrDefault()?.CName;
+                                        string _agentCodeInFrom = !string.IsNullOrEmpty(pRt.pAgentCodeIn) ? pRt.pAgentCodeIn : "0";
+                                        string _agnetCNameFrom = string.Empty;
+                                        string _agentCodeInFromAuth = string.Empty;
+                                        string _agnetCNameFromAuth = string.Empty;
+                                        string _agentCodeInTo = string.Empty;
+                                        string _agnetCNameTo = string.Empty;
+
+                                        List<Finance_GetAgentAuthByAgentCodeInResult> _rtnFAgentAuthList = _dc.Finance_GetAgentAuthByAgentCodeIn(_agentCodeInFrom, ref _errCode, ref _errMsg).ToList();
+                                        if (_rtnFAgentAuthList != null && _rtnFAgentAuthList.Any()) {
+
+                                            foreach (var item in _rtnFAgentAuthList) {
+                                                if (item.wType == "AUTH") {
+                                                    _agentCodeInFromAuth = item.wAgentCodeIn;
+                                                    _agnetCNameFromAuth = item.wAgentCName;
+                                                } else if (item.wType == "AGENT") {
+                                                    _agentCodeInFrom = item.wAgentCodeIn;
+                                                    _agnetCNameFrom = item.wAgentCName;
+                                                }
                                             }
+                                        }
 
-                                            _toData.Add(new SetTransferModel() {
-                                                wAgentCodeIn = _agentCodeInTo ?? string.Empty,
-                                                wCName = _agnetCNameTo ?? string.Empty,
-                                                wAmount = Subitem.wAmount,
-                                                wCurrCode = Subitem.wCurrCode,
-                                                wLocation = Subitem.wLocation
+                                        foreach (var item in pRt.pSFAppsSetTransferCentreData) {
+                                            _fromData.Add(new SetTransferModel()
+                                            {
+                                                wAgentCodeIn = _agentCodeInFrom ?? string.Empty,
+                                                wAgentCodeIn_Auth = _agentCodeInFromAuth ?? string.Empty,
+                                                wCName = _agnetCNameFrom ?? string.Empty,
+                                                wCName_Auth = _agnetCNameFromAuth ?? string.Empty,
+                                                wAmount = item.wAmount,
+                                                wCurrCode = item.wCurrCode,
+                                                wUpdBy = 1000000000,
+                                                wAuthBy = 1000000000
                                             });
+
+                                            foreach (var Subitem in item.Sub_Data) {
+                                                _agentCodeInTo = Subitem.wAgentCodeIn;
+                                                List<Finance_GetAgentByAgentCodeInResult> _rtnTAgentList = _dc.Finance_GetAgentByAgentCodeIn(_agentCodeInTo, ref _errCode, ref _errMsg).ToList();
+                                                if (_rtnTAgentList != null && _rtnTAgentList.Any()) {
+                                                    _agentCodeInTo = _rtnTAgentList.FirstOrDefault()?.AgentCodeIn;
+                                                    _agnetCNameTo = _rtnTAgentList.FirstOrDefault()?.CName;
+                                                }
+
+                                                _toData.Add(new SetTransferModel()
+                                                {
+                                                    wAgentCodeIn = _agentCodeInTo ?? string.Empty,
+                                                    wCName = _agnetCNameTo ?? string.Empty,
+                                                    wAmount = Subitem.wAmount,
+                                                    wCurrCode = Subitem.wCurrCode,
+                                                    wLocation = Subitem.wLocation
+                                                });
+                                            }
                                         }
+
+                                        XElement _pXML_fm = null;
+                                        string _XMLStr_fm = Transform.ToXML<SetTransferModel>(_fromData).InnerXml;
+                                        _pXML_fm = XElement.Parse(_XMLStr_fm);
+
+                                        XElement _pXML_to = null;
+                                        string _XMLStr_to = Transform.ToXML<SetTransferModel>(_toData).InnerXml;
+                                        _pXML_to = XElement.Parse(_XMLStr_to);
+
+
+                                        _dc.Finance_GetTransferPreview(pRt.pLicenseKey, _pXML_fm, _pXML_to, pRt.pAppType, ref _errCode, ref _errMsg).ToList();
+
                                     }
 
-                                    XElement _pXML_fm = null;
-                                    string _XMLStr_fm = Transform.ToXML<SetTransferModel>(_fromData).InnerXml;
-                                    _pXML_fm = XElement.Parse(_XMLStr_fm);
-
-                                    XElement _pXML_to = null;
-                                    string _XMLStr_to = Transform.ToXML<SetTransferModel>(_toData).InnerXml;
-                                    _pXML_to = XElement.Parse(_XMLStr_to);
-
-
-                                    _dc.Finance_GetTransferPreview(pRt.pLicenseKey, _pXML_fm, _pXML_to, pRt.pAppType, ref _errCode, ref _errMsg).ToList();
-
                                 }
-
                             }
                         }
                         #endregion
                         break;
+
+
                     case "SET_PIT_REQUEST":
                         #region SET_PIT_REQUEST
                         if (pRt.pSFAppsSetPitRequestData != null && pRt.pSFAppsSetPitRequestData.Any()) {
@@ -2096,7 +2115,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 if (_getTelAgent != null) {
                                                     if (_getTelAgent.AppsStatus != "A") {
                                                         List<FinAppTelLoginModel> _rtnLst = new List<FinAppTelLoginModel>();
-                                                        _rtnLst.Add(new FinAppTelLoginModel() {
+                                                        _rtnLst.Add(new FinAppTelLoginModel()
+                                                        {
                                                             AppsStatus = _getTelAgent.AppsStatus,
                                                             IsPrivatePwdSet = _getTelAgent.IsPrivatePwdSet ?? string.Empty,
                                                             IsAcceptAgreement = _getTelAgent.IsAcceptAgreement ?? string.Empty,
@@ -2115,7 +2135,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                     _errMsg = FinanceErrorCode.ERR_TEL_NOT_EXISTS.ToString();
                                                 }
 
-                                                _setRequestIdModel = new FinAppSetProcessAppsLoginInfoDtlModel() {
+                                                _setRequestIdModel = new FinAppSetProcessAppsLoginInfoDtlModel()
+                                                {
                                                     AppsId = pRt.pAppsId,
                                                     DialCode = pRt.pDialCode,
                                                     Tel = pRt.pTel,
@@ -2154,7 +2175,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                         _isCorrectPassword = true;
                                                     }
 
-                                                    _rtnLst.Add(new FinAppTelLoginModel() {
+                                                    _rtnLst.Add(new FinAppTelLoginModel()
+                                                    {
                                                         AppsStatus = _getTelAgent.AppsStatus,
                                                         IsPrivatePwdSet = _getTelAgent.IsPrivatePwdSet ?? string.Empty,
                                                         IsAcceptAgreement = _getTelAgent.IsAcceptAgreement ?? string.Empty,
@@ -2176,7 +2198,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                     _errMsg = FinanceErrorCode.ERR_TEL_NOT_EXISTS.ToString();
                                                 }
 
-                                                _setRequestIdModel = new FinAppSetProcessAppsLoginInfoDtlModel() {
+                                                _setRequestIdModel = new FinAppSetProcessAppsLoginInfoDtlModel()
+                                                {
                                                     AppsId = pRt.pAppsId,
                                                     DialCode = pRt.pDialCode,
                                                     Tel = pRt.pTel,
@@ -2228,7 +2251,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                         }
                                                     }
 
-                                                    _rtnLst.Add(new FinAppTelLoginModel() {
+                                                    _rtnLst.Add(new FinAppTelLoginModel()
+                                                    {
                                                         AppsStatus = _getTelAgent.AppsStatus,
                                                         IsPrivatePwdSet = _getTelAgent.IsPrivatePwdSet ?? string.Empty,
                                                         IsAcceptAgreement = _getTelAgent.IsAcceptAgreement ?? string.Empty,
@@ -2255,7 +2279,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                     _errMsg = FinanceErrorCode.ERR_TEL_NOT_EXISTS.ToString();
                                                 }
 
-                                                _setRequestIdModel = new FinAppSetProcessAppsLoginInfoDtlModel() {
+                                                _setRequestIdModel = new FinAppSetProcessAppsLoginInfoDtlModel()
+                                                {
                                                     AppsId = pRt.pAppsId,
                                                     DialCode = pRt.pDialCode,
                                                     Tel = pRt.pTel,
@@ -2329,7 +2354,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                             isCreate = true;
                                                         }
 
-                                                        _dataList.Add(new DataLivePitRequestModel() {
+                                                        _dataList.Add(new DataLivePitRequestModel()
+                                                        {
                                                             wRowID = item.RowID >= 0 ? item.RowID : 0,
                                                             //wQRCodeID = string.Empty,
                                                             wRequestType = "APPOINTMENT",
@@ -2389,7 +2415,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                     if (_lst != null && _lst.Any() && _errCode == (int)FinanceErrorCode.NoError && _lst.FirstOrDefault() != null && _lst.FirstOrDefault()?.RowID != null) {
 
                                                         List<SFAppsSetPitRequestBaseModel> _baseData = new List<SFAppsSetPitRequestBaseModel>();
-                                                        _baseData.Add(new SFAppsSetPitRequestBaseModel() {
+                                                        _baseData.Add(new SFAppsSetPitRequestBaseModel()
+                                                        {
                                                             TestMode = 0,
                                                             NonceToken = ""
                                                         });
@@ -2399,7 +2426,8 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                                         foreach (var _pitRequestItem in _lst) {
 
-                                                            _subData.Add(new SetPitRequestApiActionModel() {
+                                                            _subData.Add(new SetPitRequestApiActionModel()
+                                                            {
                                                                 RowID = _pitRequestItem.PitTranApiRid != null && _pitRequestItem.PitTranApiRid >= 0 ? (long)_pitRequestItem.PitTranApiRid : 0,
                                                                 CompNo = _pitRequestItem.CompNo != null && _pitRequestItem.CompNo >= 0 ? (int)_pitRequestItem.CompNo : 0,
                                                                 CageCodeIn = _pitRequestItem.CageCodeIn ?? string.Empty,
@@ -2429,7 +2457,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                                 AgentName = _pitRequestItem.AgentName ?? string.Empty
                                                             });
 
-                                                            _rt.Add(new SetPitRequestApiActionReturnModel() {
+                                                            _rt.Add(new SetPitRequestApiActionReturnModel()
+                                                            {
                                                                 UUID = _pitRequestItem.UUID,
                                                                 RowID = _pitRequestItem.RowID
                                                             });
@@ -2460,7 +2489,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 int _mainCompNoNCheckIn = !string.IsNullOrEmpty(_sysDefaultComp) ? Int32.Parse(_sysDefaultComp) : 97;
 
                                                 List<SFAppsSetPitRequestBaseModel> _baseDataNonCheckIn = new List<SFAppsSetPitRequestBaseModel>();
-                                                _baseDataNonCheckIn.Add(new SFAppsSetPitRequestBaseModel() {
+                                                _baseDataNonCheckIn.Add(new SFAppsSetPitRequestBaseModel()
+                                                {
                                                     TestMode = 0,
                                                     NonceToken = ""
                                                 });
@@ -2507,7 +2537,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                                     }
 
 
-                                                                    _pitRequestDataList.Add(new DataLivePitRequestModel() {
+                                                                    _pitRequestDataList.Add(new DataLivePitRequestModel()
+                                                                    {
                                                                         wRowID = 0,
                                                                         //wQRCodeID = string.Empty,
                                                                         wRequestType = "APPOINTMENT",
@@ -2572,7 +2603,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                             if (_pitRequestRtnLst != null && _pitRequestRtnLst.Any() && _errCode == (int)FinanceErrorCode.NoError && _pitRequestRtnLst.FirstOrDefault() != null && _pitRequestRtnLst.FirstOrDefault()?.RowID != null) {
 
                                                                 List<SFAppsSetPitRequestBaseModel> _baseData = new List<SFAppsSetPitRequestBaseModel>();
-                                                                _baseData.Add(new SFAppsSetPitRequestBaseModel() {
+                                                                _baseData.Add(new SFAppsSetPitRequestBaseModel()
+                                                                {
                                                                     TestMode = 0,
                                                                     NonceToken = ""
                                                                 });
@@ -2580,7 +2612,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                                 List<SetPitRequestApiActionModel> _subData = new List<SetPitRequestApiActionModel>();
                                                                 List<SetPitRequestApiActionReturnModel> _rt = new List<SetPitRequestApiActionReturnModel>();
                                                                 foreach (var _pitRequestItem in _pitRequestRtnLst) {
-                                                                    _subData.Add(new SetPitRequestApiActionModel() {
+                                                                    _subData.Add(new SetPitRequestApiActionModel()
+                                                                    {
                                                                         RowID = 0,
                                                                         CompNo = _pitRequestItem.CompNo != null && _pitRequestItem.CompNo >= 0 ? (int)_pitRequestItem.CompNo : 0,
                                                                         CageCodeIn = _pitRequestItem.CageCodeIn ?? string.Empty,
@@ -2610,7 +2643,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                                         AgentName = _pitRequestItem.AgentName ?? string.Empty
                                                                     });
 
-                                                                    _rt.Add(new SetPitRequestApiActionReturnModel() {
+                                                                    _rt.Add(new SetPitRequestApiActionReturnModel()
+                                                                    {
                                                                         UUID = _pitRequestItem.UUID,
                                                                         RowID = _pitRequestItem.RowID
                                                                     });
@@ -2672,30 +2706,37 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                                     string _agentCodeIns = JsonConvert.SerializeObject(_agentCodeInList);
 
-                                                    CheckAgentPermissionRt _rts = new CheckAgentPermissionRt() {
-                                                        agentExternalIds = _agentCodeIns,
-                                                        permission = "Transfer"
+                                                    string _validAgentCodeInList = string.Empty;
+                                                    // CheckAgentPermission from dotnet core api
+                                                    Supreme_CheckAgentPermissionRt _crt = new Supreme_CheckAgentPermissionRt()
+                                                    {
+                                                        BaseRequest = new BaseRequestModel()
+                                                        {
+                                                            MacAddress = "MacAddress",
+                                                            IpAddr = "IpAddr",
+                                                            Datetime = DateTime.Now,
+                                                            UpdBy = 0,
+                                                            LastUpdDt = null,
+                                                            AppType = pRt.pAppType,
+                                                        },
+                                                        AgentCodeInJson = _agentCodeIns,
+                                                        DialCode = pRt.pDialCode,
+                                                        Tel = pRt.pTel,
+                                                        Permission = "Transfer"
                                                     };
+                                                    string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+                                                    Supreme_CheckAgentPermissionResult _permissionRp = RollsMary.Share.Utils.CallApi<Supreme_CheckAgentPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/check_agent_permission", _crt);
+                                                    Logging("SetVerifyAllPass Transfer (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_crt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
-                                                    string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
-                                                    CheckAgentPermissionRp _permissionRp = RollsMary.Share.Utils.CallApi<CheckAgentPermissionRp>(_SFBOEndPoint, "/api/mary/agent/permission/check", _rts, 5000, Share.Utils.CallApiMethod.POST);
-                                                    Logging("SetVerifyAllPass Transfer(CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rts), JsonConvert.SerializeObject(_permissionRp), _permissionRp.code == 0 ? 200 : 400, 0, "", _permissionRp.code, _permissionRp.message);
-
-                                                    if (_permissionRp != null && !string.IsNullOrEmpty(_permissionRp.message)) {
+                                                    if (_permissionRp != null && _permissionRp.BaseRp != null && _permissionRp.BaseRp.ErrCode != "0") {
+                                                        _errCode = Int32.Parse(_permissionRp.BaseRp.ErrCode);
+                                                        _errMsg = _permissionRp.BaseRp.ErrMsg;
+                                                    } else if (_permissionRp.Result[0].agentExternalIds == null) {
                                                         _errCode = (int)FinanceErrorCode.ERR_PERMISSION_DENIED;
                                                         _errMsg = FinanceErrorCode.ERR_PERMISSION_DENIED.ToString();
-                                                    }
-                                                    if (_permissionRp.agentExternalIds == null || !_permissionRp.agentExternalIds.Contains(_agentCodeInFrom)) {
-                                                        _errCode = (int)FinanceErrorCode.ERR_PERMISSION_DENIED;
-                                                        _errMsg = FinanceErrorCode.ERR_PERMISSION_DENIED.ToString();
-                                                    }
-                                                } else {
-                                                    _errCode = (int)FinanceErrorCode.ERR_AGENT_NOT_FOUND;
-                                                    _errMsg = FinanceErrorCode.ERR_AGENT_NOT_FOUND.ToString();
-                                                }
-                                                if (_errCode == (int)FinanceErrorCode.NoError) {
-                                                    if (_requestQueryData != null && _requestQueryData.pSFAppsSetTransferCentreData != null && _requestQueryData.pSFAppsSetTransferCentreData.Count > 0) {
-
+                                                    } else {
+                                                        _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.Result[0].agentExternalIds);
+                                                    
                                                         // Get Agent & Auth Data By AgentCodeIn
                                                         List<Finance_GetAgentAuthByAgentCodeInResult> _rtnFAgentAuthList = _dc.Finance_GetAgentAuthByAgentCodeIn(_agentCodeInFrom, ref _errCode, ref _errMsg).ToList();
                                                         if (_rtnFAgentAuthList != null && _rtnFAgentAuthList.Any()) {
@@ -5260,24 +5301,38 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                             string _agentCodeIns = JsonConvert.SerializeObject(_agentCodeInList);
 
-                            CheckAgentPermissionRt _rt = new CheckAgentPermissionRt() {
-                                agentExternalIds = _agentCodeIns,
-                                permission = "SMS"
-                            };
-
                             string _validAgentCodeInList = string.Empty;
-                            string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
-                            CheckAgentPermissionRp _permissionRp = RollsMary.Share.Utils.CallApi<CheckAgentPermissionRp>(_SFBOEndPoint, "/api/mary/agent/permission/check", _rt, 5000, Share.Utils.CallApiMethod.POST);
-                            Logging("GetAgentSMSByCompNoWithFilter (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _permissionRp.code == 0 ? 200 : 400, 0, "", _permissionRp.code, _permissionRp.message);
 
-                            if (_permissionRp != null && !string.IsNullOrEmpty(_permissionRp.message)) {
-                                _errCode = _permissionRp.code;
-                                _errMsg = _permissionRp.message;
-                            } else if (_permissionRp.agentExternalIds == null) {
+                            // CheckAgentPermission from dotnet core api
+                            Supreme_CheckAgentPermissionRt _rt = new Supreme_CheckAgentPermissionRt()
+                            {
+                                BaseRequest = new BaseRequestModel()
+                                {
+                                    MacAddress = "MacAddress",
+                                    IpAddr = "IpAddr",
+                                    Datetime = DateTime.Now,
+                                    UpdBy = 0,
+                                    LastUpdDt = null,
+                                    AppType = pRt.pBaseAppType,
+                                },
+                                AgentCodeInJson = _agentCodeIns,
+                                DialCode = pRt.pDialCode,
+                                Tel = pRt.pTel,
+                                Permission = "SMS"
+                            };
+                            string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+                            Supreme_CheckAgentPermissionResult _permissionRp = RollsMary.Share.Utils.CallApi<Supreme_CheckAgentPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/check_agent_permission", _rt);
+                            Logging("GetAgentSMSByCompNoWithFilter (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+                            if (_permissionRp != null && _permissionRp.BaseRp != null && _permissionRp.BaseRp.ErrCode != "0") {
+                                _errCode = Int32.Parse(_permissionRp.BaseRp.ErrCode);
+                                _errMsg = _permissionRp.BaseRp.ErrMsg;
+                            } else if (_permissionRp.Result[0].agentExternalIds == null) {
+
                                 _errCode = (int)FinanceErrorCode.ERR_PERMISSION_DENIED;
                                 _errMsg = FinanceErrorCode.ERR_PERMISSION_DENIED.ToString();
                             } else {
-                                _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.agentExternalIds);
+                                _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.Result[0].agentExternalIds);
 
                                 List<FinApp_GetAgentSMSByCompNoWithFilterResult> _lst = _dc.FinApp_GetAgentSMSByCompNoWithFilter(_validAgentCodeInList, _telNo, pRt.pCompNo, pRt.pFromDate, pRt.pToDate, _pXML_msgKeywordsList, _pXML_dataList, "MACAU", pRt.pPageNum, pRt.pPageSize).ToList();
                                 //List<FinApp_GetAgentSMSByCompNoWithFilterV2Result> _lst = _dc.FinApp_GetAgentSMSByCompNoWithFilterV2(_validAgentCodeInList, pRt.pCompNo, pRt.pFromDate, pRt.pToDate, _pXML_msgKeywordsList, _pXML_dataList, pRt.pPageNum, pRt.pPageSize).ToList();
@@ -5392,23 +5447,39 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                             string _agentCodeIns = JsonConvert.SerializeObject(_agentCodeInList);
 
-                            CheckAgentPermissionRt _rt = new CheckAgentPermissionRt() {
-                                agentExternalIds = _agentCodeIns,
-                                permission = "SMS"
-                            };
-
                             string _validAgentCodeInList = string.Empty;
-                            string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
-                            CheckAgentPermissionRp _permissionRp = RollsMary.Share.Utils.CallApi<CheckAgentPermissionRp>(_SFBOEndPoint, "/api/mary/agent/permission/check", _rt, 5000, Share.Utils.CallApiMethod.POST);
-                            Logging("GetSMSTotUnreadByTel (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _permissionRp.code == 0 ? 200 : 400, 0, "", _permissionRp.code, _permissionRp.message);
+                            // CheckAgentPermission from dotnet core api
+                            Supreme_CheckAgentPermissionRt _rt = new Supreme_CheckAgentPermissionRt()
+                            {
+                                BaseRequest = new BaseRequestModel()
+                                {
+                                    MacAddress = "MacAddress",
+                                    IpAddr = "IpAddr",
+                                    Datetime = DateTime.Now,
+                                    UpdBy = 0,
+                                    LastUpdDt = null,
+                                    AppType = pRt.pBaseAppType,
+                                },
+                                AgentCodeInJson = _agentCodeIns,
+                                DialCode = pRt.pDialCode,
+                                Tel = pRt.pTel,
+                                Permission = "SMS"
+                            };
+                            string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+                            Supreme_CheckAgentPermissionResult _permissionRp = RollsMary.Share.Utils.CallApi<Supreme_CheckAgentPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/check_agent_permission", _rt);
+                            Logging("GetSMSTotUnreadByTel (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
-                            if (_permissionRp != null && !string.IsNullOrEmpty(_permissionRp.message)) {
-                                _errCode = _permissionRp.code;
-                                _errMsg = _permissionRp.message;
-                            } else if (_permissionRp.agentExternalIds == null) {
-                                _rp.wTotUnreadCnt = 0;
+
+
+
+                            if (_permissionRp != null && _permissionRp.BaseRp != null && _permissionRp.BaseRp.ErrCode != "0") {
+                                _errCode = Int32.Parse(_permissionRp.BaseRp.ErrCode);
+                                _errMsg = _permissionRp.BaseRp.ErrMsg;
+                            } else if (_permissionRp.Result[0].agentExternalIds == null) {
+
+                             _rp.wTotUnreadCnt = 0;
                             } else {
-                                _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.agentExternalIds);
+                                _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.Result[0].agentExternalIds);
 
                                 List<FinApp_GetSMSTotUnreadByTelResult> _lst = _dc.FinApp_GetSMSTotUnreadByTel(_validAgentCodeInList, pRt.pDialCode, pRt.pTel).ToList();
 
