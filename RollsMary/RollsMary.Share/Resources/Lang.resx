@@ -14639,7 +14639,7 @@
     <value>詳情</value>
   </data>
 	<data name="typePOPUPLIST_Core" xml:space="preserve">
-    <value>详情</value>
+    <value>詳情</value>
   </data>
 	<data name="typePopupNameCard_Core" xml:space="preserve">
     <value>名片</value>
@@ -16752,6 +16752,12 @@
   </data>
 	<data name="wCaseDate" xml:space="preserve">
     <value>發案時間</value>
+  </data>
+	<data name="txtCashPointAmt" xml:space="preserve">
+    <value>現金點(萬)</value>
+  </data>
+	<data name="txtMarkerPointAmt" xml:space="preserve">
+    <value>簽賬點(萬)</value>
   </data>
 	<data name="wCashAmt" xml:space="preserve">
     <value>現金(萬)</value>
@@ -27763,11 +27769,17 @@
 	<data name="txtSMS_TRIP" xml:space="preserve">
     <value>新玩家TRIP訊息</value>
   </data>
+	<data name="TranType_TB_ASSIGN_POINT" xml:space="preserve">
+    <value>電投分配點數</value>
+  </data>
 	<data name="TranType_ASSIGN_POINT" xml:space="preserve">
     <value>分配點數</value>
   </data>
 	<data name="TranType_CASH_IN" xml:space="preserve">
     <value>點數存入</value>
+  </data>
+	<data name="TranType_CASH_IN_ROLLBACK" xml:space="preserve">
+    <value>還原點數存入</value>
   </data>
 	<data name="TranType_CASH_OUT" xml:space="preserve">
     <value>點數提取</value>
@@ -35234,10 +35246,10 @@
 	<data name="global_txtIRAPP" xml:space="preserve">
     <value>及時碼</value>
   </data>
-  <data name="RollSourceType_TIMELY" xml:space="preserve">
+	<data name="RollSourceType_TIMELY" xml:space="preserve">
     <value>及時M</value>
   </data>
-  <data name="typeMarkerActionType_TIMELY" xml:space="preserve">
+	<data name="typeMarkerActionType_TIMELY" xml:space="preserve">
     <value>及時M</value>
   </data>
 	<data name="typeRCHECKOUTSETTLEINSTANTRPT_Report" xml:space="preserve">
@@ -35257,5 +35269,105 @@
   </data>
 	<data name="txtOnlyIncludeSettleTranInstant" xml:space="preserve">
     <value>只顯示現金客即出轉碼</value>
+  </data>
+	<data name="typeMTBCHIPEXCHANGE_Core" xml:space="preserve">
+    <value>買/賣 娛樂碼</value>
+  </data>
+	<data name="txtMTBChip_BUY" xml:space="preserve">
+    <value>買入娛樂碼</value>
+  </data>
+	<data name="txtMTBChip_SELL" xml:space="preserve">
+    <value>賣出娛樂碼</value>
+  </data>
+	<data name="txtMTBChip_10k" xml:space="preserve">
+    <value>娛樂碼(萬)</value>
+  </data>
+	<data name="txtMTBChip" xml:space="preserve">
+    <value>娛樂碼</value>
+  </data>
+	<data name="txtMarker_10k" xml:space="preserve">
+    <value>簽賬(萬)</value>
+  </data>
+
+	<data name="txtSMSMTBTelbFundInFromEasyBet" xml:space="preserve">
+    <value>好E投錢包至電投賬戶</value>
+  </data>
+	<data name="txtSMSMTBTelbWalletAgentAssignPoint" xml:space="preserve">
+    <value>電投戶口錢包(好E投買點)</value>
+  </data>
+	<data name="txtSMSMTBSunPeopleEasyBetAssignPoint" xml:space="preserve">
+    <value>SunPeople好E投訊息(買點)</value>
+  </data>
+	<data name="txtSMSMTBEasyBetAgentDaily" xml:space="preserve">
+    <value>好E投戶口日結</value>
+  </data>
+	<data name="txtSMSMTBTelbAgentDailySum" xml:space="preserve">
+    <value>每日電投總結</value>
+  </data>
+	<data name="txtSMSMTBTelebetChangeZone" xml:space="preserve">
+    <value>轉場的入場/離場</value>
+  </data>
+	<data name="txtSMSMTBTelbWalletCustFundOut" xml:space="preserve">
+    <value>電投戶口錢包(好E投客人退點)</value>
+  </data>
+	<data name="txtSMSMTBSunPeopleEasyBetFundOut" xml:space="preserve">
+    <value>SunPeople好E投訊息(退點)</value>
+  </data>
+	<data name="txtSMSMTBTelbResetPw" xml:space="preserve">
+    <value>重設密碼</value>
+  </data>
+	<data name="txtSMSMTBTelbResendPw" xml:space="preserve">
+    <value>重發密碼</value>
+  </data>
+	<data name="txtSMSMTBNewCustomer" xml:space="preserve">
+    <value>新增客人</value>
+  </data>
+	<data name="txtSMSMTBTelbStartBet" xml:space="preserve">
+    <value>第一口電投訊息</value>
+  </data>
+	<data name="txtSMSMTBTelbExit" xml:space="preserve">
+    <value>離場</value>
+  </data>
+	<data name="txtSMSMTBTelbAgentWebPw" xml:space="preserve">
+    <value>代理登入密碼</value>
+  </data>
+	<data name="txtSMSMTBTelbWallet" xml:space="preserve">
+    <value>好E投錢包v3</value>
+  </data>
+	<data name="txtSMSMTBTelebetAgentBuyPoint" xml:space="preserve">
+    <value>電投買點</value>
+  </data>
+	<data name="txtSMSMTBBuyChip" xml:space="preserve">
+    <value>買碼</value>
+  </data>
+	<data name="txtSMSMTBEasyBetSunPeopleDaily" xml:space="preserve">
+    <value>好E投戶口日結(SUNPEOPLE)</value>
+  </data>
+	<data name="txtSMSMTBTelbFundOutToEasyBet" xml:space="preserve">
+    <value>電投賬戶至好E投錢包</value>
+  </data>
+	<data name="typeMTBSMSENQUIRY_Core" xml:space="preserve">
+    <value>SMS查詢(MTB)</value>
+  </data>
+	<data name="global_btnMTBSMS" xml:space="preserve">
+    <value>MTB 訊息設定</value>
+  </data>
+	<data name="typeMTBPOINTTOADMISSION_Core" xml:space="preserve">
+    <value>扣點預覽</value>
+  </data>
+	<data name="txtCashPoint" xml:space="preserve">
+    <value>現金點</value>
+  </data>
+	<data name="txtMarkerPoint" xml:space="preserve">
+    <value>簽賬點</value>
+  </data>
+	<data name="txtCashRemainPointAmt" xml:space="preserve">
+    <value>現金餘點(萬)</value>
+  </data>
+	<data name="txtMarkerRemainPointAmt" xml:space="preserve">
+    <value>簽賬餘點(萬)</value>
+  </data>
+	<data name="action_MTB_SMS_type" xml:space="preserve">
+    <value>MTB SMS</value>
   </data>
 </root>

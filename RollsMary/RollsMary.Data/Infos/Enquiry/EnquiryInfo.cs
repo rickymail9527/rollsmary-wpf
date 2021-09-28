@@ -58,6 +58,9 @@ namespace RollsMary.Data.Infos.Enquiry {
                     } else if (pRt.pSMSType == "scmv3") {
                         pRt.pSMSType = "%SMS_SCMV3_%";
                         _isSpecial = "Y";
+                    } else if (pRt.pSMSType == "mtb") {
+                        pRt.pSMSType = "%MTB_%";
+                        _isSpecial = "Y";
                     } else {
                         pRt.pSMSType = "";
                         _isSpecial = "N";

@@ -92,6 +92,7 @@
     <Compile Include="Model\IDataService.cs" />
     <Compile Include="Model\Message\EditChipTranMessage.cs" />
     <Compile Include="Model\Message\EditRemittanceTranMessage.cs" />
+    <Compile Include="Model\MTBPointToAdmissionModel.cs" />
     <Compile Include="Model\SCMv3TelbApprovalModel.cs" />
     <Compile Include="Model\SCMv3TelbApprovalTelebetPropChips_Model.cs" />
     <Compile Include="Model\SCMv3TelebetAdjustRollingConfirmModel.cs" />
@@ -109,6 +110,7 @@
     <Compile Include="ViewModel\CustomerChipTranBDtlViewModel.cs" />
     <Compile Include="ViewModel\CustomerChipTranBLstViewModel.cs" />
     <Compile Include="ViewModel\CustomerTelbDtlViewModel.cs" />
+    <Compile Include="ViewModel\MTBPointToAdmissionViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupEasybetGameHistViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupEasyBetGameRollingHistViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupSCMv3TelbCageBuyChipViewModel.cs" />
@@ -157,6 +159,9 @@
     </Compile>
     <Compile Include="View\CustomerTelbDtlView.xaml.cs">
       <DependentUpon>CustomerTelbDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MTBPointToAdmissionView.xaml.cs">
+      <DependentUpon>MTBPointToAdmissionView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupEasybetGameHistView.xaml.cs">
       <DependentUpon>PopupEasybetGameHistView.xaml</DependentUpon>
@@ -277,6 +282,10 @@
     <Page Include="View\CustomerTelbDtlView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\MTBPointToAdmissionView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\PopupEasybetGameHistView.xaml">
       <SubType>Designer</SubType>

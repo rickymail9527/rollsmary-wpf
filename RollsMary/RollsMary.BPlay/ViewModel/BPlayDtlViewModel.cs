@@ -2,6 +2,7 @@
 using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.Model;
 using RollsMary.Base.View.Popup;
+using RollsMary.Base.ViewModel.Popup;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.BPlay.BPlayService;
 using RollsMary.BPlay.Service;
@@ -10,7 +11,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using RollsMary.Base.ViewModel.Popup;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -77,7 +77,7 @@ namespace RollsMary.BPlay.ViewModel {
                 PageActionType = ActionType.INSERT;
             }
             if (ParamIn != null) {
-                if (!string.IsNullOrEmpty(ParamIn.bRefNo) && (((BPlayModel)ParamIn).bFlowCd == "TelebetB_V2" || ((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay")) {
+                if (!string.IsNullOrEmpty(ParamIn.bRefNo) && (((BPlayModel)ParamIn).bFlowCd == "TelebetB_V2" || (((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay" || ((BPlayModel)ParamIn).bFlowCd == "MTB_BPlay"))) {
                     PageActionType = ActionType.EDIT;
                 }
 
@@ -114,7 +114,7 @@ namespace RollsMary.BPlay.ViewModel {
         public UcAgentViewModel UcAgentVM {
             get {
                 if (__UcAgentVM == null) {
-                    __UcAgentVM = new UcAgentViewModel(this.FunctionCd) { IncludeTerminate = "I"};
+                    __UcAgentVM = new UcAgentViewModel(this.FunctionCd) { IncludeTerminate = "I" };
                     __UcAgentVM.VisAgentCodeText = System.Windows.Visibility.Collapsed;
                     __UcAgentVM.IncludeTerminate = "I";   // OP#42411
                     __UcAgentVM.PropertyChanged += UcAgentVM_PropertyChanged;
@@ -390,7 +390,7 @@ namespace RollsMary.BPlay.ViewModel {
             set {
                 Set(() => IsEnabled, ref __IsEnabled, value);
                 UcAgentVM.wIsEnabled = value == BPlayStatusType.NEW;
-                if (IsFlow && FlowCd == "SCMv3_BPlay" && __IsEnabled == BPlayStatusType.NEW) {//如果是E城出碼的確認的B數，DISABLE 凍結柴金額後面的選擇
+                if (IsFlow && (FlowCd == "SCMv3_BPlay" || FlowCd == "MTB_BPlay") && __IsEnabled == BPlayStatusType.NEW) {//如果是E城出碼的確認的B數，DISABLE 凍結柴金額後面的選擇
                     IsEnabled_MaxIOUHoldAmt = BPlayStatusType.VIEW;
                     IsEnabled_RollSourceListBox = BPlayStatusType.VIEW;
                 } else {
@@ -1052,7 +1052,7 @@ namespace RollsMary.BPlay.ViewModel {
 
                             wTelebetTranDtlRowID = BPlayTranDtlData.wTelebetTranDtlRowID ?? 0;
                             //電投V2 再存入做B數加彩自動跳
-                            if (IsFlow && (((BPlayModel)ParamIn).bFlowCd == "TelebetB_V2" || ((((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay") && (((BPlayModel)ParamIn).wIsAddCapital == "Y")))) {//E城出碼電投部分加彩自動跳
+                            if (IsFlow && (((BPlayModel)ParamIn).bFlowCd == "TelebetB_V2" || (((((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay") || (((BPlayModel)ParamIn).bFlowCd == "MTB_BPlay")) && (((BPlayModel)ParamIn).wIsAddCapital == "Y")))) {//E城出碼電投部分加彩自動跳
                                 BPlayTranDtlData.wStatusBPlay = "5";
                                 wTelebetTranDtlRowID = ((BPlayModel)ParamIn).wTelebetTranDtlRowID;
                                 BPlayTranDtlData.wCapitalTemp = ((BPlayModel)ParamIn).wAmount;
@@ -1181,6 +1181,7 @@ namespace RollsMary.BPlay.ViewModel {
                         break;
                     case "TelebetB_V2":
                     case "SCMv3_BPlay":
+                    case "MTB_BPlay":
                         BPlayTranDtlData.wPlayType = "TEL";
                         BPlayTranDtlData.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
                         BPlayTranDtlData.wCapitalType = "C";
@@ -1233,7 +1234,7 @@ namespace RollsMary.BPlay.ViewModel {
                 }
             }
 
-            if (IsFlow && FlowCd == "SCMv3_BPlay" && RollComboSource.Count > 0 && RollComboSource.Where(q => (q.wCurrCode == BPlayTranDtlData.wCurrCode || string.IsNullOrEmpty(BPlayTranDtlData.wCurrCode)) && q.wChipCode == ((BPlayModel)ParamIn).wChipCode).Count() > 0) {
+            if (IsFlow && (FlowCd == "SCMv3_BPlay" || FlowCd == "MTB_BPlay") && RollComboSource.Count > 0 && RollComboSource.Where(q => (q.wCurrCode == BPlayTranDtlData.wCurrCode || string.IsNullOrEmpty(BPlayTranDtlData.wCurrCode)) && q.wChipCode == ((BPlayModel)ParamIn).wChipCode).Count() > 0) {
                 wRollCombo = RollComboSource.Where(q => (q.wCurrCode == BPlayTranDtlData.wCurrCode || string.IsNullOrEmpty(BPlayTranDtlData.wCurrCode)) && q.wChipCode == ((BPlayModel)ParamIn).wChipCode).FirstOrDefault().wRollCombo;
             }
 
@@ -1498,7 +1499,7 @@ namespace RollsMary.BPlay.ViewModel {
             if (BPlayTranDtlData.wTelebetTranDtlRowID != null || wTelebetTranDtlRowID != 0) {
                 //2019-03-10 R#56561 Fix 電投玩法的B數出現 Warn “好E投B數單不能偷食”
                 //電投玩法的B數去掉這個Warn
-                bool _isSCMV3BPlay = IsFlow && FlowCd == "SCMv3_BPlay";
+                bool _isSCMV3BPlay = IsFlow && (FlowCd == "SCMv3_BPlay" || FlowCd == "MTB_BPlay");
                 if (BPlayTranDtlData.wIsSecretPlay == 'Y' && !_isSCMV3BPlay) {
                     ShowMessage(DialogType.Caution, Lang.msgBPlayEasyBetCannotSecretPlay);
                     return false;
@@ -1560,6 +1561,12 @@ namespace RollsMary.BPlay.ViewModel {
                     bExt = new BPlayModelExtend() {
                         pTelebetTranDtlRowID = ((BPlayModel)ParamIn).wTelebetTranDtlRowID,
                         pFlowCd = "SCMv3_BPlay"
+                    };
+                }
+                if (((BPlayModel)ParamIn).bFlowCd == "MTB_BPlay") { //&& PageActionType == ActionType.INSERT) {   //2019-03-18 後面有判斷，update也要處理
+                    bExt = new BPlayModelExtend() {
+                        pTelebetTranDtlRowID = ((BPlayModel)ParamIn).wTelebetTranDtlRowID,
+                        pFlowCd = "MTB_BPlay"
                     };
                 }
             }

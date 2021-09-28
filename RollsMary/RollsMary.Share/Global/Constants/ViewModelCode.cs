@@ -452,6 +452,7 @@
         public const string FINANCIAL_CENTRE_DICJ = "FINANCIAL_CENTRE_DICJ";
         public const string CHIPTRAN_CONVERT = "CHIPTRAN_CONVERT";
         public const string CHIPTRAN_DISCOUNTCHIP_EXCHANGE = "CHIPTRAN_DISCOUNTCHIP_EXCHANGE";
+        public const string MTBCHIPEXCHANGE = "MTBCHIPEXCHANGE";
         public const string CHIPTRAN_I_LST = "CHIPTRAN_I_LST";
         public const string CHIPTRAN_I_DTL = "CHIPTRAN_I_DTL";
         public const string CAPITALTRAN_M_LST = "CAPITALTRAN_M_LST";
@@ -699,6 +700,9 @@
 
         //SMS查詢(e城)
         public const string SCMV3SMSENQUIRY = "SCMV3SMSENQUIRY";
+
+        //SMS查詢(MTB)
+        public const string MTBSMSENQUIRY = "MTBSMSENQUIRY";
 
         //SMS IOU Reject Preview
         public const string POPUPIOUREJECTSMSPREVIEW = "POPUPIOUREJECTSMSPREVIEW";
@@ -1354,6 +1358,9 @@
         //SCMv3
         public const string SCMV3TELBAPPROVALDTL = "SCMV3TELBAPPROVALDTL";
         public const string SCMV3TELBAPPROVALINFO = "SCMV3TELBAPPROVALINFO";
+
+        //MTB        
+        public const string MTBPOINTTOADMISSION = "MTBPOINTTOADMISSION";
 
         //E城道具碼管理
         public const string SCMV3TELEBETPROPSCHIPTRANLST = "SCMV3TELEBETPROPSCHIPTRANLST";

@@ -103,6 +103,7 @@
     <Compile Include="ViewModel\AgentProfileHoldChipTranLstViewModel.cs" />
     <Compile Include="ViewModel\ChipTranDiscountChipExchangeViewModel.cs" />
     <Compile Include="ViewModel\ChipTranLst_DICJViewModel.cs" />
+    <Compile Include="ViewModel\ChipTranMTBChipExchangeViewModel.cs" />
     <Compile Include="ViewModel\FinancialCentreViewModel_DICJ.cs" />
     <Compile Include="ViewModel\FinancialCentreViewModel_Inactive.cs" />
     <Compile Include="ViewModel\GroupMarkerInfoViewModel.cs" />
@@ -136,6 +137,9 @@
     </Compile>
     <Compile Include="View\ChipTranILst_DICJView.xaml.cs">
       <DependentUpon>ChipTranILst_DICJView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ChipTranMTBChipExchangeView.xaml.cs">
+      <DependentUpon>ChipTranMTBChipExchangeView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\FinancialCentreView_DICJ.xaml.cs">
       <DependentUpon>FinancialCentreView_DICJ.xaml</DependentUpon>
@@ -517,6 +521,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\ChipTranILst_DICJView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ChipTranMTBChipExchangeView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

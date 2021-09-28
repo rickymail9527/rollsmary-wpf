@@ -126,6 +126,8 @@
     <Compile Include="Global\OptionLst\ChipTranOnTypeLst.cs" />
     <Compile Include="Global\OptionLst\CiscoDeviceLst.cs" />
     <Compile Include="Global\OptionLst\AgentCardCreditIdentLst.cs" />
+    <Compile Include="Global\OptionLst\Financial\MTBChipServiceTypeLst.cs" />
+    <Compile Include="Global\OptionLst\Financial\MTBChipSourceTypeLst.cs" />
     <Compile Include="Global\OptionLst\RollingIncludeSettleTranInstantOptLst.cs" />
     <Compile Include="Global\OptionLst\CreditApplicationSubTypeLst.cs" />
     <Compile Include="Global\OptionLst\CreditApplicationMainTypeLst.cs" />
@@ -318,6 +320,7 @@
     <Compile Include="Global\OptionLst\RoveStoreTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\RoveTranTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SCMV3ChipCodeTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\MTBSMSTypeLst.cs" />
     <Compile Include="Global\OptionLst\SCMv3TelbSMSTypeLst.cs" />
     <Compile Include="Global\OptionLst\SeatNumberList.cs" />
     <Compile Include="Global\OptionLst\SpecApproveTypeOptLst.cs" />

@@ -1,16 +1,4 @@
-﻿using GalaSoft.MvvmLight.Command;
-using GalaSoft.MvvmLight.Messaging;
-using RollsMary.Base.BaseService;
-using RollsMary.Base.Model;
-using RollsMary.Base.Service;
-using RollsMary.Base.View;
-using RollsMary.Base.ViewModel.UserControls;
-using RollsMary.Share.Global;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper.Converters;
-using RollsMary.Share.Models;
-using RollsMary.Share.Resources;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -25,6 +13,18 @@ using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
+using GalaSoft.MvvmLight.Command;
+using GalaSoft.MvvmLight.Messaging;
+using RollsMary.Base.BaseService;
+using RollsMary.Base.Model;
+using RollsMary.Base.Service;
+using RollsMary.Base.View;
+using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Converters;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Base.ViewModel.Popup {
 
@@ -699,6 +699,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                         _GridView.Columns.Add(_Col_wEasyBetWalletRatioStr);
                     } else if (pFlowCd == "SCMv3_EasyBet") {
                         _GridView.Columns.Add(_Col_wEasyBetWalletRatioStr);
+                    } else if (pFlowCd == "MTBWalletFundIn") {
+                        _GridView.Columns.Add(_Col_wEasyBetWalletRatioStr);
                     }
                     break;
                 case "COUNTERROLLING":
@@ -755,6 +757,15 @@ namespace RollsMary.Base.ViewModel.Popup {
                     _GridView.Columns.Add(_Col_Amount);
                     //2019-03-19 電投去掉佔成
                     //_GridView.Columns.Add(_Col_TelbBPlayRatio);
+                    ////2019-03-19  Mary問題PART8.docx->3.左上角出碼確認想有埋實際金額(包括電投&好E投確認)
+                    _GridView.Columns.Add(_col_RealAmount);
+                    break;
+                case "MTBPOINTTOADMISSION":
+                    _GridView.Columns.Add(_Col_CustCName);
+                    _GridView.Columns.Add(_Col_CurrCode);
+                    _GridView.Columns.Add(_Col_Amount);
+                    //2019-03-19 電投去掉佔成
+                    //   _GridView.Columns.Add(_Col_TelbBPlayRatio);
                     ////2019-03-19  Mary問題PART8.docx->3.左上角出碼確認想有埋實際金額(包括電投&好E投確認)
                     _GridView.Columns.Add(_col_RealAmount);
                     break;
@@ -826,7 +837,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                         //Set Title
                         //OP#17393  好E投錢包記錄 Dtl界面左邊部分增加一個綜合借貸(未回M)
-                        if ((item.Item2.wFlowCd == "EasyBetWallet" || item.Item2.wFlowCd == "EasyBetWallet_V3" || item.Item2.wFlowCd == "SCMv3_EasyBet") && item.Item2.wFunctionCd == "MARKERDTLV2" && item.Item2.wParamField == "pAgentCodeIn") {
+                        if ((item.Item2.wFlowCd == "EasyBetWallet" || item.Item2.wFlowCd == "EasyBetWallet_V3" || item.Item2.wFlowCd == "MTBWalletFundIn" || item.Item2.wFlowCd == "SCMv3_EasyBet") && item.Item2.wFunctionCd == "MARKERDTLV2" && item.Item2.wParamField == "pAgentCodeIn") {
                             item.Item2.Title = Share.Utils.GetLangByKey("type" + item.Item2.wFunctionCd + "_Core") + Lang.txtUnReturnM;
                         } else if (item.Item2.wFlowCd == "SCMv3_APlay" && item.Item2.wFunctionCd == "FINANCIAL_CENTRE" && item.Item2.wCheckValue == "CHIPB_MARKER") {
                             //2019-05-16 OP#28265, [SCM] 電投出碼可以1次出碼, 兩種本金類型
@@ -865,7 +876,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                             }
 
                             //好E投錢包管理V3，如果已經被聯盟E城好E投出碼確認綁定了，不可以新增
-                            if (item.Item2.wFlowCd == "EasyBetWallet_V3" && __FlowParam.pTelebetTranDtlRowID > 0 && item.Item2.wCanNew == 'Y') {//好E投錢包管理V3，如果已經
+                            if ((item.Item2.wFlowCd == "EasyBetWallet_V3" || item.Item2.wFlowCd == "MTBWalletFundIn") && __FlowParam.pTelebetTranDtlRowID > 0 && item.Item2.wCanNew == 'Y') {//好E投錢包管理V3，如果已經
                                 item.Item2.wCanNew = 'N';
                             }
                         }

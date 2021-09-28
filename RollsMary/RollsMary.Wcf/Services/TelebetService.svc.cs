@@ -1842,6 +1842,32 @@ namespace RollsMary.Wcf.Services {
             try {
                 TelebetInfo _info = new TelebetInfo();
                 _rp.wData = _info.SetTelebetTranDtlExt(pRt, ref _errCode, ref _msg);
+
+                _rp.ErrCode = _errCode;
+                _rp.msg = _msg;
+                //MTB Version Confirm FUND_IN_REQUEST
+                // _info.SetMTBAPlayFundIn(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = -1;
+            }
+
+            return _rp;
+        }
+
+
+        public SetTelebetTranDtlExtRp SetMTBActionWalletFundIn(SetTelebetTranDtlExtRt pRt) {
+            SetTelebetTranDtlExtRp _rp = new SetTelebetTranDtlExtRp();
+            string _msg = String.Empty;
+            int? _errCode = -1;
+
+            try {
+                TelebetInfo _info = new TelebetInfo();
+
+                //MTB Version Confirm FUND_IN_REQUEST
+                _info.SetMTBActionWalletFundIn(pRt, ref _errCode, ref _msg);
+                _rp.ErrCode = _errCode;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
@@ -1851,9 +1877,5 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
     }
-
-
-
-
 
 }

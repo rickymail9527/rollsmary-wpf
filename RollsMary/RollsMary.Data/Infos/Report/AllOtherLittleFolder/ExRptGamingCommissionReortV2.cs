@@ -139,7 +139,7 @@ namespace RollsMary.Data.Infos.Report {
                     //填數據到EXCEL
                     var _isFirstRow = true;
                     foreach (var _i in _spqGetRptCommissionResult) {
-                        if (_preRowData == null || _preRowData.wDnAgentCodeIn != _i.wDnAgentCodeIn || _preRowData.wDataType != _i.wDataType || _preRowData.wBPlayRefNo != _i.wBPlayRefNo) {
+                        if (_preRowData == null || _preRowData.wDnAgentCodeIn != _i.wDnAgentCodeIn || _preRowData.wDataType != _i.wDataType || _preRowData.wCommRate != _i.wCommRate) {
                             //初始化下一行數據的style
                             _formatColNum = _defColNum;
                             if (!_isFirstRow) {

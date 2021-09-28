@@ -268,11 +268,11 @@ namespace RollsMary.Data.Infos.BPlay {
                     _rtnLst = _dc.SetBPlay(pXML_BPlayTranDtl, pXML_BPlayTranAgent, pXML_BPlayTranDtlInOut, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
 
                     if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode) && _rtnLst != null && _rtnLst.Count > 0 && pRt.pBPlayModelExtend != null) {
-                        if (pRt.pBPlayModelExtend.pFlowCd == "SCMv3_BPlay") {
+                        if (pRt.pBPlayModelExtend.pFlowCd == "SCMv3_BPlay" || pRt.pBPlayModelExtend.pFlowCd == "MTB_BPlay") {
                             using (DataContext.SUNERP.BPlaytContext.BPlayDataContext _sunerpDc = new DataContext.SUNERP.BPlaytContext.BPlayDataContext(SUNERPConnectionString)) {
                                 List<DataContext.SUNERP.BPlaytContext.GetTelebetTranPlayTypeInfoByTelebetTranDtlRIDResult> _playTypeInfoList = _sunerpDc.GetTelebetTranPlayTypeInfoByTelebetTranDtlRID(pRt.pBPlayModelExtend.pTelebetTranDtlRowID).ToList();
                                 if (_playTypeInfoList != null && _playTypeInfoList.Count > 0) {
-                                    
+
 
                                     string _BPlayRefNo = _rtnLst.Select(s => s.BPlayRefNo).FirstOrDefault();
 
@@ -310,7 +310,7 @@ namespace RollsMary.Data.Infos.BPlay {
                                             _sunerpDc.SetProcessTelebetTranPlayTypeInfo(pXML, pRt.bMainCompNo, 0, "", 'N', ref pErrCode, ref pMsg);
                                         }
                                     }
-                                    
+
 
                                     if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                                         //2019-03-18 封頂數需要call api:

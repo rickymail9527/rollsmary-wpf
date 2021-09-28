@@ -44,8 +44,6 @@ namespace RollsMary.Base.Model {
 
         public string wExtendSysRemark { get; set; }
 
-
-
         public string MarkerActionType { get; set; }
 
         public RequestModel RequestDtl { get; set; }
@@ -60,7 +58,8 @@ namespace RollsMary.Base.Model {
         public char wRateType { get; set; }
         public string wSettleCurrCode { get; set; }
 
-
+        public string wMTBBatchGuid { get; set; } //只是好E投錢包會用到
+        public decimal wMTBRatio { get; set; } //只是好E投錢包會用到
 
         /// <summary>
         /// FOR ROLLING CENTRE

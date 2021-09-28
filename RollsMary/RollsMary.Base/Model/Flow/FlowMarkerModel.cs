@@ -1,5 +1,4 @@
-﻿using RollsMary.Share.Global;
-using RollsMary.Share.Models;
+﻿using RollsMary.Share.Models;
 
 namespace RollsMary.Base.Model.Flow {
 
@@ -12,6 +11,8 @@ namespace RollsMary.Base.Model.Flow {
         public string wCurrCode { get; set; }
 
         public decimal wRatio { get; set; } //只是好E投錢包會用到
+
+        public string wMTBBatchGuid { get; set; } //只是好E投錢包會用到
 
     }
 }

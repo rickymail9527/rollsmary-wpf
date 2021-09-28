@@ -148,6 +148,23 @@ namespace RollsMary.TeleBet.ViewModel {
             set { Set(() => VisCapitalTypeLst, ref _VisCapitalTypeLst, value); }
         }
 
+
+        private Visibility _IsCashInVis = Visibility.Visible;
+        public Visibility IsCashInVis {
+            get {
+                return _IsCashInVis;
+            }
+            set { Set(() => IsCashInVis, ref _IsCashInVis, value); }
+        }
+
+        private Visibility _IsCashOutVis = Visibility.Visible;
+        public Visibility IsCashOutVis {
+            get {
+                return _IsCashOutVis;
+            }
+            set { Set(() => IsCashOutVis, ref _IsCashOutVis, value); }
+        }
+
         private bool _IsTranTypeEnabled = true;
         public bool IsTranTypeEnabled {
             get {
@@ -163,6 +180,36 @@ namespace RollsMary.TeleBet.ViewModel {
             }
             set { Set(() => IsRatioEnabled, ref _IsRatioEnabled, value); }
         }
+
+
+        private decimal _AmountCash = 0;
+        public decimal AmountCash {
+            get {
+                return _AmountCash;
+            }
+            set {
+                Set(() => AmountCash, ref _AmountCash, value);
+                TelebetWalletTranByRowID.AmountCash = _AmountCash;
+                OnAmountChange();
+            }
+        }
+
+        private decimal _AmountMarker = 0;
+        public decimal AmountMarker {
+            get {
+                return _AmountMarker;
+            }
+            set {
+                Set(() => AmountMarker, ref _AmountMarker, value);
+                TelebetWalletTranByRowID.AmountMarker = _AmountMarker;
+                OnAmountChange();
+            }
+        }
+
+
+
+
+
         #endregion
 
         #region ICommand
@@ -384,7 +431,7 @@ namespace RollsMary.TeleBet.ViewModel {
                         TelebetWalletTranByRowID.CrtTimestamp = DateTime.UtcNow.AddHours(8);
                         TelebetWalletTranByRowID.RecordState = "I";
 
-                        if (IsFlow && FlowCd == "SCMv3_EasyBet"&& ParamIn.bData is GetTelebetTranFundInRequestResult) {
+                        if (IsFlow && FlowCd == "SCMv3_EasyBet" && ParamIn.bData is GetTelebetTranFundInRequestResult) {
                             var _result = ParamIn.bData as GetTelebetTranFundInRequestResult;
                             UcAgentCdVM.wAgentCodeIn = TelebetWalletTranByRowID.AgentCodeIn = _result.AgentCodeIn;
                             TelebetWalletTranByRowID.Amount = _result.Amount;
@@ -392,9 +439,9 @@ namespace RollsMary.TeleBet.ViewModel {
                             if (TelebetWalletTranByRowID.RatioLst.Where(s => s.Key == _result.TelbBPlayRatio.ToString()).Any()) {
                                 TelebetWalletTranByRowID.Ratio = _result.TelbBPlayRatio;//佔成要用電投客人的預設值
                             }
-                            
+
                             IsTranTypeEnabled = false;
-                            if(_result.RecType == "ADDCAPITAL") {//E城出碼加彩時不可以改Ratio
+                            if (_result.RecType == "ADDCAPITAL") {//E城出碼加彩時不可以改Ratio
                                 IsRatioEnabled = false;
                             }
 
@@ -473,7 +520,7 @@ namespace RollsMary.TeleBet.ViewModel {
                     //check is OTI line and refresh ratio option                    
 
                     if (isOITLineRatio == true) {
-                        TelebetWalletTranByRowID.SetOrgValue_ForAgentAC("O","OIT");
+                        TelebetWalletTranByRowID.SetOrgValue_ForAgentAC("O", "OIT");
                     } else {
                         TelebetWalletTranByRowID.SetOrgValue();
                     }
@@ -634,21 +681,31 @@ namespace RollsMary.TeleBet.ViewModel {
         private void OnTranTypeChangedCommand(object o) {
             if (o != null) {
                 SetVisCapitalTypeLst(o.ToString());
+                AmountCash = 0;
+                AmountMarker = 0;
             }
         }
+
 
         private void SetVisCapitalTypeLst(string tranType) {
             switch (tranType) {
                 case "CR": //提款
                     VisCapitalTypeLst = Visibility.Collapsed;
+                    IsCashInVis = Visibility.Collapsed;
+
+                    IsCashOutVis = Visibility.Visible;
+
                     break;
                 case "CS":
                     VisCapitalTypeLst = Visibility.Visible;
+                    IsCashInVis = Visibility.Visible;
+                    IsCashOutVis = Visibility.Collapsed;
                     break;
                 default:
                     break;
             }
         }
+
 
         //OP#17393  好E投錢包記錄增加顯示戶口的貨幣,點數,佔成  20180517
         private async void LoadTelebetWalletBalData() {
@@ -699,15 +756,15 @@ namespace RollsMary.TeleBet.ViewModel {
                         });
 
                         ////check is OTI line and refresh ratio option
-                        TelebetWalletTranByRowID.SetOrgValue_ForAgentAC(__ucAgentCdVM.AgentData.wLineGrp, __ucAgentCdVM.AgentData.wShareGrp);
+                        //TelebetWalletTranByRowID.SetOrgValue_ForAgentAC(__ucAgentCdVM.AgentData.wLineGrp, __ucAgentCdVM.AgentData.wShareGrp);
 
                         TelebetWalletTranByRowID.Ratio = -1;
                         TelebetWalletTranByRowID.RaiseRatioLstChanged();
-                        if (__ucAgentCdVM.AgentData.wLineGrp == "O" && __ucAgentCdVM.AgentData.wShareGrp == "OIT") {
-                            isOITLineRatio = true;
-                        } else {
-                            isOITLineRatio = false;
-                        }
+                        //if (__ucAgentCdVM.AgentData.wLineGrp == "O" && __ucAgentCdVM.AgentData.wShareGrp == "OIT") {
+                        //    isOITLineRatio = true;
+                        //} else {
+                        //    isOITLineRatio = false;
+                        //}
                     }
                     break;
             }
@@ -760,9 +817,11 @@ namespace RollsMary.TeleBet.ViewModel {
                 bFunctionCd = ViewModelCode.TELEBETWALLETTRANDTL,
                 bActionType = ActionType.SEARCH
             }, true, ActionType.SEARCH);
-
         }
 
+        private void OnAmountChange() {
+            TelebetWalletTranByRowID.Amount = TelebetWalletTranByRowID.AmountCash + TelebetWalletTranByRowID.AmountMarker;
+        }
         #endregion
     }
 }

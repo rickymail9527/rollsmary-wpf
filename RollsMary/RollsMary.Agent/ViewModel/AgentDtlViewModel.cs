@@ -156,6 +156,9 @@ namespace RollsMary.Agent.ViewModel {
             base.Preload();
             var param = ((EditAgentMessage)ParamIn);
 
+
+
+
             IsEnabledCageUpdate = LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == "AGENTDTL" && q.wActionType == "CAGEUPDATE").Select(s => s.wStatus).FirstOrDefault() == 'A';
 
             PageActionType = ParamIn.bActionType;
@@ -1127,6 +1130,7 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+
         private UcPhotoViewModel _ucPhotoVM2;
 
         public UcPhotoViewModel UcPhotoVM2 {
@@ -1211,6 +1215,15 @@ namespace RollsMary.Agent.ViewModel {
                 return __UcTelVM;
             }
         }
+
+        private ObservableCollection<dynamic> __MTBTelData;
+        public ObservableCollection<dynamic> MTBTelData {
+            get { return __MTBTelData; }
+            set { Set(() => MTBTelData, ref __MTBTelData, value); }
+        }
+
+
+        public List<Share.Models.CountryCodeModel> CountryData { get { return SysInfo.CountryCode; } }
 
         private UcNationViewModel __UcNationVM;
 
@@ -1574,6 +1587,28 @@ namespace RollsMary.Agent.ViewModel {
                 Set(() => UsrSMSTel_ByUser_Display, ref __UsrSMSTel_ByUser_Display, value);
             }
         }
+
+
+        private DataList<GetUsrSMSTel_ByAgentCodeInResult> __UsrMTBSMSTel_ByAgentCodeIn;
+        public DataList<GetUsrSMSTel_ByAgentCodeInResult> UsrMTBSMSTel_ByAgentCodeIn {
+            get { return __UsrMTBSMSTel_ByAgentCodeIn; }
+            set {
+                Set(() => UsrMTBSMSTel_ByAgentCodeIn, ref __UsrMTBSMSTel_ByAgentCodeIn, value);
+            }
+        }
+
+
+        private List<MTBTelInputModel> __UsrMTBSMSTel_ByAgentCodeIn_Display;
+        public List<MTBTelInputModel> UsrMTBSMSTel_ByAgentCodeIn_Display {
+            get { return __UsrMTBSMSTel_ByAgentCodeIn_Display; }
+            set {
+                Set(() => UsrMTBSMSTel_ByAgentCodeIn_Display, ref __UsrMTBSMSTel_ByAgentCodeIn_Display, value);
+            }
+        }
+
+
+
+
 
         private DataList<GetUsrSMSTel_ByUserResult> __OrgUsrSMSTel_ByUser;
 
@@ -2158,6 +2193,24 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private bool _isShowMTBTel = false;
+        public bool IsShowMTBTel {
+            get { return _isShowMTBTel; }
+            set {
+                Set(() => IsShowMTBTel, ref _isShowMTBTel, value);
+            }
+        }
+
+        private Visibility _visEditMTBSMS = Visibility.Collapsed;
+        public Visibility VisEditMTBSMS {
+            get { return _visEditMTBSMS; }
+            set {
+                Set(() => VisEditMTBSMS, ref _visEditMTBSMS, value);
+            }
+        }
+
+
+
         private Visibility _visIsSpecialCreateQualified = Visibility.Collapsed;
         public Visibility VisIsSpecialCreateQualified {
             get { return _visIsSpecialCreateQualified; }
@@ -2256,6 +2309,11 @@ namespace RollsMary.Agent.ViewModel {
 
 
         #region ICommand
+
+
+
+
+
 
         private RelayCommand _deleteCommand = null;
 
@@ -2510,6 +2568,18 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        public ICommand __showMTBTelCommand;
+
+        public ICommand ShowMTBTelCommand {
+            get {
+                if (__showMTBTelCommand == null) {
+                    __showMTBTelCommand = new RelayCommand(() => this.OnShowMTBTelCommand(), () => true);
+                }
+
+                return __showMTBTelCommand;
+            }
+        }
+
         public RelayCommand _AddSMSTel = null;
 
         public RelayCommand AddSMSTel {
@@ -2520,6 +2590,19 @@ namespace RollsMary.Agent.ViewModel {
                       () => true);
                 }
                 return _AddSMSTel;
+            }
+        }
+
+        public RelayCommand _AddMTBSMSTel = null;
+
+        public RelayCommand AddMTBSMSTel {
+            get {
+                if (_AddMTBSMSTel == null) {
+                    _AddMTBSMSTel = new RelayCommand(
+                       () => this.OnAddMTBSMSTelCommand(),
+                      () => true);
+                }
+                return _AddMTBSMSTel;
             }
         }
 
@@ -2709,6 +2792,18 @@ namespace RollsMary.Agent.ViewModel {
                 return __AddEditAgentSMSMessageSetWithTelCommand;
             }
         }
+
+
+        private RelayCommand<object> _MTBTelDelCommand = null;
+        public RelayCommand<object> MTBTelDelCommand {
+            get {
+                if (_MTBTelDelCommand == null) {
+                    _MTBTelDelCommand = new RelayCommand<object>((param) => this.OnDelMTBTelCommand(param));
+                }
+                return _MTBTelDelCommand;
+            }
+        }
+
         #endregion ICommand
 
         #region Function
@@ -3273,9 +3368,21 @@ namespace RollsMary.Agent.ViewModel {
             SearchStr = "";
         }
 
+        private void OnShowMTBTelCommand() {
+            __PageAgentCodeIn = AgentDtlResult.wAgentCodeIn;
+            SearchStr = "編輯戶口 - MTB SMS";
+            Check_ActionCodeProcess("MTB_SMS", new ModelBase() { });
+            SearchStr = "";
+        }
+
         private void OnAddSMSTelCommand() {
             UcTelVM.AddCommand(new SMSTelModel() { wDialCode = "86", wCountryCode = "CHN", SMS_GRP_AGENTUPD = 'A' });
         }
+
+        private void OnAddMTBSMSTelCommand() {
+            MTBTelData.Add(new MTBTelInputModel() { wDialCode = "86", wCountryCode = "CHN", wSMSGrpDisplay = "SMS_GRP_MTB" });
+        }
+
 
         private void OnChangeIVRPwdCommand() {
             try {
@@ -3606,9 +3713,13 @@ namespace RollsMary.Agent.ViewModel {
                 UsrSMSTel_ByAgentCodeIn = new DataList<GetUsrSMSTel_ByAgentCodeInResult>();
                 UsrSMSTel_ByUser_Display = new List<SMSTelModel>();
                 UsrSMSTel_ByAgentCodeIn_Display = new List<UcTelInputModel>();
+                UsrMTBSMSTel_ByAgentCodeIn = new DataList<GetUsrSMSTel_ByAgentCodeInResult>();
+                UsrMTBSMSTel_ByAgentCodeIn_Display = new List<MTBTelInputModel>();
+
 
                 UcTelVM.TelData = new ObservableCollection<dynamic>(UsrSMSTel_ByUser_Display);
                 UcTelInputVM.InputDataList = new ObservableCollection<dynamic>(UsrSMSTel_ByAgentCodeIn_Display);
+                MTBTelData = new ObservableCollection<dynamic>(UsrMTBSMSTel_ByAgentCodeIn_Display);
 
                 foreach (SMSTelModel model in UcTelVM.TelData)
                     __TelData.Add(new SMSTelModel {
@@ -3639,8 +3750,10 @@ namespace RollsMary.Agent.ViewModel {
                 UsrSMSGroupSet = new DataList<GetUsrSMSGroupSetResult>();
 
                 foreach (var item in Share.Global.OptionLst.SMSGroupTypeLst.Options_Agent) {
-                    UsrSMSGroupSet.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = item.Key, wOutputType = "SMS_UO", wStatus = 'A' });
-                    UsrSMSGroupSet.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = item.Key, wOutputType = "APP_UO", wStatus = 'A' });
+                    if (item.Key != "SMS_GRP_MTB") {
+                        UsrSMSGroupSet.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = item.Key, wOutputType = "SMS_UO", wStatus = 'A' });
+                        UsrSMSGroupSet.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = item.Key, wOutputType = "APP_UO", wStatus = 'A' });
+                    }
                     //UsrSMSGroupSet.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = item.Key, wOutputType = "SMS_SC", wStatus = 'T' });
                 }
 
@@ -3840,6 +3953,7 @@ namespace RollsMary.Agent.ViewModel {
                 }
                 UcTelInputVM.InputDataList = new ObservableCollection<dynamic>(UsrSMSTel_ByAgentCodeIn_Display.OrderBy(x => x.wSeq).ThenByDescending(o => o.TEL_GRP_TEL == 'A').ThenBy(q => q.wDialCode).ThenBy(q => q.wTel));
 
+
                 foreach (UcTelInputModel model in UcTelInputVM.InputDataList)
                     __IVRTelData.Add(new UcTelInputModel {
                         wTel = model.wTel,
@@ -3850,10 +3964,38 @@ namespace RollsMary.Agent.ViewModel {
                         TEL_GRP_TEL = model.TEL_GRP_TEL,
                         wCountryCode = model.wCountryCode
                     });
+
+                UsrMTBSMSTel_ByAgentCodeIn_Display = new List<MTBTelInputModel>();
+
+
+                UsrMTBSMSTel_ByAgentCodeIn = new DataList<GetUsrSMSTel_ByAgentCodeInResult>(_rp.wLst.Where(w => w.wSMSGrp == "SMS_GRP_MTB").OrderByDescending(o => o.wSMSGrp == "SMS_GRP_MTB").ToList());
+
+                tmpSeq = 0;
+                foreach (var MTBItem in UsrMTBSMSTel_ByAgentCodeIn) {
+                    var _DisplayData = UsrMTBSMSTel_ByAgentCodeIn_Display.Where(q => q.wTel == MTBItem.wTel && q.wDialCode == MTBItem.wDialCode);
+                    if (!_DisplayData.Any()) {
+                        //      Console.WriteLine(item.wTel.ToString());
+                        UsrMTBSMSTel_ByAgentCodeIn_Display.Add(new MTBTelInputModel() {
+                            wTel = MTBItem.wTel,
+                            wDialCode = MTBItem.wDialCode,
+                            wCountryCode = MTBItem.wCountryCode,
+                            wSeq = MTBItem.wSeq == 0 ? 1 : MTBItem.wSeq,
+                            wSMSGrpDisplay = MTBItem.wSMSGrp
+
+                        });
+
+                    }
+
+                    //    PropertyInfo _propInfo = typeof(MTBTelInputModel).GetProperty(MTBItem.wSMSGrp);
+                    //   _propInfo.SetValue(_DisplayData.FirstOrDefault(), 'A');
+                }
+                MTBTelData = new ObservableCollection<dynamic>(UsrMTBSMSTel_ByAgentCodeIn_Display);
+
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
             }
         }
+
 
         private async void LoadUsrSMSTel_ByUser(string pAgentCodeIn) {
             GetUsrSMSTel_ByUserRp _rp = await _repository.GetUsrSMSTel_ByUserAsync(new GetUsrSMSRt() {
@@ -3910,6 +4052,7 @@ namespace RollsMary.Agent.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
             }
         }
+
 
         private async void LoadAgentHasTran(string pAgentCodeIn) {
             GetAgentAnyTranRp _rp = await _repository.GetAgentAnyTran(new GetAgentAnyTranRt() {
@@ -4720,6 +4863,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (__isNew) {
                     Cal_UsrSMSTel_ByUser();
                     Cal_UsrSMSTel_ByAgentCodeIn();
+                    Cal_MTBUsrSMSTel_ByAgentCodeIn();
                     Fill_SMSTel();
                 }
 
@@ -4779,6 +4923,8 @@ namespace RollsMary.Agent.ViewModel {
 
                     if (UcTelInputVM != null && UcTelInputVM.InputDataList != null) {
                         _usrSMSTelChangeList.AddRange(UsrSMSTel_ByAgentCodeIn.GetChange().Select(s => s.CastWithPropertyNames<GetUsrSMSTel_ByUserResult>()).ToList());
+
+                        _usrSMSTelChangeList.AddRange(UsrMTBSMSTel_ByAgentCodeIn.GetChange().Select(s => s.CastWithPropertyNames<GetUsrSMSTel_ByUserResult>()).ToList());
 
                         if (_usrSMSTelChangeList.Where(x => x.RecordState.Equals("I") && x.wTel == null).Count() > 0) {
                             ShowMessage(DialogType.Warning, Lang.MsgSaveFailTel);
@@ -5310,10 +5456,10 @@ namespace RollsMary.Agent.ViewModel {
 
                                 foreach (UcTelInputModel model in __IVRTelData) {
                                     if (model.TEL_GRP_TEL == 'A' || model.TEL_GRP_OTHERS == 'A') {
-                                        oldTelNoModel.wIVRTel += (oldTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                                        oldTelNoModel.wIVRTel += (oldTelNoModel.wIVRTel.Length > 0 ? "," : "") + "(" + model.wSeq + ")+" + model.wDialCode + model.wTel;
                                     }
                                     if (model.TEL_GRP_APP == 'A') {
-                                        oldTelNoModel.wAPPTel += (oldTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                                        oldTelNoModel.wAPPTel += (oldTelNoModel.wIVRTel.Length > 0 ? "," : "") + "(" + model.wSeq + ")+" + model.wDialCode + model.wTel;
                                     }
                                 }
 
@@ -5361,11 +5507,11 @@ namespace RollsMary.Agent.ViewModel {
 
                                 foreach (UcTelInputModel model in UsrSMSTel_ByAgentCodeIn_Display) {
                                     if (model.TEL_GRP_TEL == 'A' || model.TEL_GRP_OTHERS == 'A') {
-                                        newTelNoModel.wIVRTel += (newTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                                        newTelNoModel.wIVRTel += (newTelNoModel.wIVRTel.Length > 0 ? "," : "") + "(" + model.wSeq + ")+" + model.wDialCode + model.wTel;
                                     }
 
                                     if (model.TEL_GRP_APP == 'A') {
-                                        newTelNoModel.wAPPTel += (newTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                                        newTelNoModel.wAPPTel += (newTelNoModel.wIVRTel.Length > 0 ? "," : "") + "(" + model.wSeq + ")+" + model.wDialCode + model.wTel;
                                     }
                                 }
 
@@ -6158,10 +6304,10 @@ namespace RollsMary.Agent.ViewModel {
                     }
                 }
                 if (model.TEL_GRP_TEL == 'A' || model.TEL_GRP_OTHERS == 'A') {
-                    oldTelNoModel.wIVRTel += (oldTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + encodedTel;
+                    oldTelNoModel.wIVRTel += (oldTelNoModel.wIVRTel.Length > 0 ? "," : "") + "(" + model.wSeq + ")+" + model.wDialCode + encodedTel;
                 }
                 if (model.TEL_GRP_APP == 'A') {
-                    oldTelNoModel.wAPPTel += (oldTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + encodedTel;
+                    oldTelNoModel.wAPPTel += (oldTelNoModel.wIVRTel.Length > 0 ? "," : "") + "(" + model.wSeq + ")+" + model.wDialCode + encodedTel;
                 }
             }
 
@@ -6223,11 +6369,11 @@ namespace RollsMary.Agent.ViewModel {
                     }
                 }
                 if (model.TEL_GRP_TEL == 'A' || model.TEL_GRP_OTHERS == 'A') {
-                    newTelNoModel.wIVRTel += (newTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + encodedTel;
+                    newTelNoModel.wIVRTel += (newTelNoModel.wIVRTel.Length > 0 ? "," : "") + "(" + model.wSeq + ")+" + model.wDialCode + encodedTel;
                 }
 
                 if (model.TEL_GRP_APP == 'A') {
-                    newTelNoModel.wAPPTel += (newTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + encodedTel;
+                    newTelNoModel.wAPPTel += (newTelNoModel.wIVRTel.Length > 0 ? "," : "") + "(" + model.wSeq + ")+" + model.wDialCode + encodedTel;
                 }
             }
 
@@ -6959,6 +7105,7 @@ namespace RollsMary.Agent.ViewModel {
 
                 Cal_UsrSMSTel_ByUser();
                 Cal_UsrSMSTel_ByAgentCodeIn();
+                Cal_MTBUsrSMSTel_ByAgentCodeIn();
                 Fill_SMSTel();
                 List<GetUsrSMSTel_ByUserResult> _usrSMSTelChangedList = UsrSMSTel_ByUser.GetChange().ToList();
                 List<GetUsrSMSGroupSetResult> _usrSMSGroupChangedList = UsrSMSGroupSet.GetChangeOnIgnore(_ignoreProp).ToList();
@@ -7088,6 +7235,10 @@ namespace RollsMary.Agent.ViewModel {
                 IsShowTel = true;
                 UcTelVM.IsShowTel = true;
                 UcTelInputVM.IsShowTel = true;
+            } else if (pActionType == "MTB_SMS") {
+
+                IsShowMTBTel = true;
+                VisEditMTBSMS = Visibility.Visible;
             }
             //else if (pParam is EditAgentMessage) {
             //    Messenger.Default.Send<FunctionMessage>(new FunctionMessage() {
@@ -7165,6 +7316,74 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private void Cal_MTBUsrSMSTel_ByAgentCodeIn() {
+            var _GroupQuery = from p in MTBTelData
+                              group p by new { p.wDialCode, p.wTel, p.wCountryCode, p.wSeq } into g
+                              select new {
+                                  wDialCode = g.Key.wDialCode,
+                                  wTel = g.Key.wTel,
+                                  wCountryCode = g.Key.wCountryCode,
+                                  wSeq = g.Key.wSeq
+                              };
+
+            foreach (var item in UsrMTBSMSTel_ByAgentCodeIn.ToList()) {
+                if (!_GroupQuery.Where(q => q.wDialCode == item.wDialCode && q.wTel == item.wTel && q.wCountryCode == item.wCountryCode && q.wSeq == item.wSeq).Any()) {
+                    UsrMTBSMSTel_ByAgentCodeIn.Remove(item);
+                }
+            }
+
+
+
+            var _properties = typeof(MTBTelInputModel).GetProperties();
+
+            PropertyInfo _propInfo_wDialCode = typeof(MTBTelInputModel).GetProperty("wDialCode");
+            PropertyInfo _propInfo_wTel = typeof(MTBTelInputModel).GetProperty("wTel");
+            PropertyInfo _propInfo_wCountryCode = typeof(MTBTelInputModel).GetProperty("wCountryCode");
+            PropertyInfo _propInfo_wSeq = typeof(MTBTelInputModel).GetProperty("wSeq");
+            PropertyInfo _propInfo_wSMSGrpDisplay = typeof(MTBTelInputModel).GetProperty("wSMSGrpDisplay");
+            foreach (var item in MTBTelData) {
+                string _wDialCode = _propInfo_wDialCode.GetValue(item);
+                string _wTel = _propInfo_wTel.GetValue(item);
+                string _wCountryCode = _propInfo_wCountryCode.GetValue(item);
+                int _wSeq = _propInfo_wSeq.GetValue(item);
+
+                string SMSGrp = _propInfo_wSMSGrpDisplay.GetValue(item);
+                var _DisplayData = UsrMTBSMSTel_ByAgentCodeIn_Display.Where(q => q.wTel == item.wTel && q.wDialCode == item.wDialCode && q.wSeq == item.wSeq);
+                if (!_DisplayData.Any()) {
+                    UsrMTBSMSTel_ByAgentCodeIn_Display.Add(new MTBTelInputModel() {
+                        wTel = item.wTel,
+                        wDialCode = item.wDialCode,
+                        wCountryCode = item.wCountryCode,
+                        wSeq = item.wSeq,
+                        wSMSGrpDisplay = SMSGrp,
+                    });
+                }
+
+                UsrMTBSMSTel_ByAgentCodeIn.Add(new GetUsrSMSTel_ByAgentCodeInResult() { wAgentCodeIn = AgentDtlResult.wAgentCodeIn, wDialCode = _wDialCode, wTel = _wTel, wSMSGrp = SMSGrp, wType = AgentDtlResult.wType, wCountryCode = _wCountryCode, wSeq = _wSeq, wStatus = 'A' });
+
+
+                /*    foreach (var prop in _properties.Where(q => q.Name.Contains("SMS_GRP_MTB"))) {
+                        var _query = UsrMTBSMSTel_ByAgentCodeIn.Where(q => q.wDialCode == _wDialCode && q.wTel == _wTel && q.wSMSGrp == prop.Name && q.wCountryCode == _wCountryCode && q.wSeq == _wSeq);
+                        char _itemvalue = prop.GetValue(item);
+                        if (_query.Any()) {
+                            if (_itemvalue == 'T') {
+                                UsrMTBSMSTel_ByAgentCodeIn.Remove(_query.FirstOrDefault());
+                            }
+                        } else if (_itemvalue == 'A') {
+                            UsrMTBSMSTel_ByAgentCodeIn.Add(new GetUsrSMSTel_ByAgentCodeInResult() { wAgentCodeIn = AgentDtlResult.wAgentCodeIn, wDialCode = _wDialCode, wTel = _wTel, wSMSGrp = prop.Name, wType = AgentDtlResult.wType, wCountryCode = _wCountryCode, wSeq = _wSeq, wStatus = 'A' });
+                        }
+                    }*/
+
+            }
+            foreach (MTBTelInputModel item in UsrMTBSMSTel_ByAgentCodeIn_Display.ToList()) {
+                var _RemoveDisplayData = MTBTelData.Where(q => q.wTel == item.wTel && q.wDialCode == item.wDialCode && q.wSeq == item.wSeq);
+                if (!_RemoveDisplayData.Any()) {
+                    UsrMTBSMSTel_ByAgentCodeIn_Display.Remove(item);
+                }
+            }
+        }
+
+
         private void Cal_UsrSMSTel_ByAgentCodeIn() {
             var _GroupQuery = from p in UcTelInputVM.InputDataList
                               group p by new { p.wDialCode, p.wTel, p.wCountryCode, p.wSeq } into g
@@ -7180,6 +7399,8 @@ namespace RollsMary.Agent.ViewModel {
                     UsrSMSTel_ByAgentCodeIn.Remove(item);
                 }
             }
+
+
 
             var _properties = typeof(UcTelInputModel).GetProperties();
 
@@ -7992,7 +8213,9 @@ namespace RollsMary.Agent.ViewModel {
         }
 
 
-
+        private void OnDelMTBTelCommand(object item) {
+            MTBTelData.Remove(item);
+        }
         #endregion Function
     }
 }

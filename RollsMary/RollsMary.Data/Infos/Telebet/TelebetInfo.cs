@@ -2581,11 +2581,11 @@ namespace RollsMary.Data.Infos.Telebet {
             bool _apiSuccess = false;
             string _SCMEndPoint = string.Empty;
             decimal _availCredit = 0;
-            
+
             try {
                 using (TelebetDataContext _dc = new TelebetDataContext(connectionString)) {
                     _SCMEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
-                  //  _SCMEndPoint = @"http://scm-member-v3.qwerasdf.gq"; //for demo testing
+                    //  _SCMEndPoint = @"http://scm-member-v3.qwerasdf.gq"; //for demo testing
                     try {
                         CallApiRpMsg _apiRtn = Utils.CallApi<CallApiRpMsg>(_SCMEndPoint, "/api/v3/common/propZoneWallet/fundInComplete", pRt);
                         if (_apiRtn != null && !AcsUtils.IsOutputMessageOK(_apiRtn.message, _apiRtn.code) && _apiRtn.code != 7013) {
@@ -2607,10 +2607,10 @@ namespace RollsMary.Data.Infos.Telebet {
                 using (DataContext.SUNERP.TelebetContext.TelebetDataContext _dcSUNERP = new DataContext.SUNERP.TelebetContext.TelebetDataContext(SUNERPConnectionString)) {
                     _dcSUNERP.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     //改為直接call sp
-                    
+
                     _dcSUNERP.SetTelebetPropsChipApprovalAfterCallApiFundInComplete(
                         pRt.fundInOutId
-                        ,pRt.externalFundInOutId
+                        , pRt.externalFundInOutId
                         , pRt.isApproved ? "Y" : "N"
                         , _apiSuccess ? "Y" : "N"
                         , pRt.pUpdBy
@@ -2620,7 +2620,7 @@ namespace RollsMary.Data.Infos.Telebet {
                         , ref pErrCode
                         , ref pMsg);
                 }
-                
+
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     if (_apiSuccess) {
                         pMsg = "OK";
@@ -2632,7 +2632,7 @@ namespace RollsMary.Data.Infos.Telebet {
                 pMsg += _ex.Message + "\n";
                 AcsUtils.WriteEvtLog("SetTelebetPropsChipApprovalAfterCallApiFundInComplete", _ex);
                 throw new Exception(_ex.Message);
-            }         
+            }
         }
 
         public void CallRetryTelebetPropsChipApprovalCallOutComplete(CallRetryTelebetPropsChipApprovalCallOutCompleteRt pRt, ref int? pErrCode, ref string pMsg) {
@@ -2645,7 +2645,7 @@ namespace RollsMary.Data.Infos.Telebet {
                 //call other Api
                 using (TelebetDataContext _dc = new TelebetDataContext(connectionString)) {
                     _SCMEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
-                  //  _SCMEndPoint = @"http://scm-member-v3.qwerasdf.gq"; //for demo testing
+                    //  _SCMEndPoint = @"http://scm-member-v3.qwerasdf.gq"; //for demo testing
                     try {
 
                         CallApiRpMsg _apiRtn = Utils.CallApi<CallApiRpMsg>(_SCMEndPoint, "/api/v3/common/propZoneWallet/fundInComplete", pRt);
@@ -3231,6 +3231,64 @@ namespace RollsMary.Data.Infos.Telebet {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetTelebetTranDtlExt", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        // MTB APlay / BPlay 出碼CONFIRM
+        public void SetMTBActionWalletFundIn(SetTelebetTranDtlExtRt pRt, ref int? pErrCode, ref string pMsg) {
+            string _SCMEndPoint = string.Empty;
+            DataContext.SUNERP.TelebetContext.GetTelebetApprovalFundInCompleteByRowIDResult _teleBetApprovalFundInCompleteResult;
+            if (pRt == null) {
+                throw new Exception(Share.Resources.Lang.global_msgInvalidInputData);
+            }
+
+            try {
+                using (DataContext.SUNERP.TelebetContext.TelebetDataContext _dcSUNERP = new DataContext.SUNERP.TelebetContext.TelebetDataContext(SUNERPConnectionString)) {
+                    _dcSUNERP.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dcSUNERP.MTB_ActionWalletFundIn(pRt.pTelebetTranDtlRID, pRt.pAmountChipB, pRt.pAmountMarker, pRt.pUpdBy, 0, ref pErrCode, ref pMsg);
+
+                    //Call FUND_IN_COMPLETE
+                    if (pErrCode == 0) {
+                        _teleBetApprovalFundInCompleteResult = _dcSUNERP.GetTelebetApprovalFundInCompleteByRowID(pRt.pTelebetTranDtlRID).FirstOrDefault();
+
+                        if (_teleBetApprovalFundInCompleteResult != null) {
+
+                            using (TelebetDataContext _dc = new TelebetDataContext(connectionString)) {
+                                _SCMEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
+
+                                FundInCompleteRt _rt = new FundInCompleteRt();
+                                _rt.admissionId = _teleBetApprovalFundInCompleteResult.AdmissionID;
+                                _rt.memberLogin = _teleBetApprovalFundInCompleteResult.TelbCustomerID;
+                                _rt.fundInOutId = _teleBetApprovalFundInCompleteResult.RefRID;
+                                _rt.externalFundInOutId = _teleBetApprovalFundInCompleteResult.RowID;
+                                _rt.isApproved = true;
+                                _rt.availableFundInLimit = (_teleBetApprovalFundInCompleteResult.AvailCredit ?? 0);//Retry的時候SysStatus已經為C了
+
+                                CallApiRpMsg _rtn = null;
+                                try {
+                                    _rtn = Utils.CallApi<CallApiRpMsg>(_SCMEndPoint, "/api/v3/common/fundInComplete", _rt);
+                                    if (_rtn != null && !AcsUtils.IsOutputMessageOK(_rtn.message, _rtn.code) && _rtn.code != 7013) {//這個api比較特別,7013：This transaction has been done already;我們就當成功了
+                                        pErrCode = _rtn.code;
+                                        pMsg = "Call Api fundInComplete Failed:" + "code:" + _rtn.code.ToString() + ((_rtn != null && !string.IsNullOrEmpty(_rtn.message)) ? ("Message:" + _rtn.message) : string.Empty);
+                                    }
+                                } catch (Exception _apiEx) {
+                                    pMsg = "Call Api fundInComplete Failed;" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
+                                }
+
+                                _dcSUNERP.SetTeleBetApprovalAfterCallApiFundInComplete(pRt.pTelebetTranDtlRID, "Y", (pErrCode == 0) ? "Y" : "N", "Y", pRt.pUpdBy, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+
+                            }
+                        }
+                    }
+
+                    // Update 
+                }
+
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetMTBAPlayFundIn", _ex);
                 throw new Exception(_ex.Message);
             }
 

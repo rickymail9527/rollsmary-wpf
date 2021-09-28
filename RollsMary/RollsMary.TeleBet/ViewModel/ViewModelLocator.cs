@@ -45,6 +45,7 @@ namespace RollsMary.TeleBet.ViewModel {
             SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetTranCheckOutViewModel>();
             SimpleIoc.Default.Register<SCMv3TelebetPropsChipTranLstViewModel>();
             SimpleIoc.Default.Register<SCMv3TelebetPropsChipTranDtlViewModel>();
+            SimpleIoc.Default.Register<MTBPointToAdmissionViewModel>();
         }
 
         public static CustChipTranDtlViewModel CustChipTranDtl(string pKey) {
@@ -306,6 +307,16 @@ namespace RollsMary.TeleBet.ViewModel {
             return _vm;
         }
 
+
+        public static MTBPointToAdmissionViewModel MTBPointToAdmission(string pKey) {
+            string _key = Func.Get_RealKey<MTBPointToAdmissionViewModel>(pKey);
+            MTBPointToAdmissionViewModel _vm = ServiceLocator.Current.GetInstance<MTBPointToAdmissionViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Popup.PopupTelebetCustLogDtlViewModel>();
             SimpleIoc.Default.Unregister<CustChipTranDtlViewModel>();
@@ -343,6 +354,7 @@ namespace RollsMary.TeleBet.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopupSCMv3TelebetTranCheckOutViewModel>();
             SimpleIoc.Default.Unregister<SCMv3TelebetPropsChipTranLstViewModel>();
             SimpleIoc.Default.Unregister<SCMv3TelebetPropsChipTranDtlViewModel>();
+            SimpleIoc.Default.Unregister<MTBPointToAdmissionViewModel>();
         }
 
     }

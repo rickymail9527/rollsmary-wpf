@@ -1,13 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Collections.Specialized;
-using System.ComponentModel;
-using System.Linq;
-using System.Windows;
-using System.Windows.Data;
-using System.Windows.Input;
-using GalaSoft.MvvmLight.Command;
+﻿using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using Newtonsoft.Json;
 using RollsMary.Base.Model;
@@ -22,6 +13,15 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.Store.Service;
 using RollsMary.Store.StoreService;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Collections.Specialized;
+using System.ComponentModel;
+using System.Linq;
+using System.Windows;
+using System.Windows.Data;
+using System.Windows.Input;
 
 namespace RollsMary.Store.ViewModel {
     public class FinancialCentreViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -418,6 +418,7 @@ namespace RollsMary.Store.ViewModel {
                             }
 
                             break;
+                        case "MTBWalletFundIn": // MTB Version 
                         case "EasyBetWallet_V3": //2018-11-14 R#52752  SCM V3 
                         case "SCMv3_EasyBet":
                         case "EasyBetWallet":
@@ -440,6 +441,12 @@ namespace RollsMary.Store.ViewModel {
                             UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;//跨區要默認跟 轉賬的貨幣
                             UcAmountVM_To.IsEnabledwCurrCode = false;//跨區不能改提取金額
                             UcAmountVM_To.IsReadOnlywAmount = true;//跨區不能改貨幣
+
+                            if (((FinancialCentreModel)ParamIn).bFlowCd == "MTBWalletFundIn") {
+                                wMTBBatchGuid = ((FinancialCentreModel)ParamIn).wMTBBatchGuid;
+                                wMTBRatio = ((FinancialCentreModel)ParamIn).wMTBRatio;
+                                GenTransferGuid("EBC");
+                            }
                             break;
 
                         case "BPlay":
@@ -1188,6 +1195,12 @@ namespace RollsMary.Store.ViewModel {
         private string __wRollingBatchGuid;
         public string wRollingBatchGuid { get { return __wRollingBatchGuid; } set { Set(() => wRollingBatchGuid, ref __wRollingBatchGuid, value); } }
 
+        private string __wMTBBatchGuid;
+        public string wMTBBatchGuid { get { return __wMTBBatchGuid; } set { Set(() => wMTBBatchGuid, ref __wMTBBatchGuid, value); } }
+
+        private decimal __wMTBRatio;
+        public decimal wMTBRatio { get { return __wMTBRatio; } set { Set(() => wMTBRatio, ref __wMTBRatio, value); } }
+
         private string __wRollingCentreRefNo;
         public string wRollingCentreRefNo { get { return __wRollingCentreRefNo; } set { Set(() => wRollingCentreRefNo, ref __wRollingCentreRefNo, value); } }
 
@@ -1243,7 +1256,7 @@ namespace RollsMary.Store.ViewModel {
                     RaisePropertyChanged("Vis_IsInterest");
                     RaisePropertyChanged("Vis_APPRefNo");
                     SetRollingApplicationMainType();
-                    
+
 
                     UcAmountVM.wAmount = 0;
                     UcAmountVM.wAmount_Win = 0;
@@ -1369,9 +1382,9 @@ namespace RollsMary.Store.ViewModel {
                 //if (new string[] { "FREEZE", "REPAYMENT" }.Contains(FinancialActionType) || !string.IsNullOrEmpty(wRollingBatchGuid)) {
                 //    CanUseDiscountChip = true;
                 //} else {
-                    //CanUseDiscountChip = false;
+                //CanUseDiscountChip = false;
                 //}
-                
+
 
             }
         }
@@ -1668,7 +1681,7 @@ namespace RollsMary.Store.ViewModel {
                 _rtn.Add(new Option() { Key = "N", Title = Lang.txtOwn });
                 _rtn.Add(new Option() { Key = "Y", Title = Lang.txtUnderAgent });
                 _rtn.Add(new Option() { Key = "O", Title = Lang.global_txtAuOther });
-               
+
                 return _rtn;
             }
         }
@@ -2600,6 +2613,7 @@ namespace RollsMary.Store.ViewModel {
                             if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2"
                                 || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "BPlay"
                                 || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet_V3" //2018-11-14 R#52752  SCM V3 
+                                || ((FinancialCentreModel)ParamIn).bFlowCd == "MTBWalletFundIn" // MTB Version
                                 || ((FinancialCentreModel)ParamIn).bFlowCd == "SCMv3_EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "IVR_Chip_transfer"
                                 || ((FinancialCentreModel)ParamIn).bFlowCd == "SCMv3_APlay" || ((FinancialCentreModel)ParamIn).bFlowCd == "SCMv3_BPlay"
                                 || ((FinancialCentreModel)ParamIn).bFlowCd == "PITREQUESTLST") {
@@ -2618,14 +2632,15 @@ namespace RollsMary.Store.ViewModel {
                             IsBusy3 = false;
                         }
                     }
-                    if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2" 
-                        || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet" 
+                    if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2"
+                        || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet"
                         || ((FinancialCentreModel)ParamIn).bFlowCd == "IVR_Chip_transfer" || RollingApplication != null) {
                         UcAgentVM_Transfer.Reset();
                     }
                 }
             } else if (((FinancialCentreModel)ParamIn).bFlowCd != "Telebet_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "TelebetB_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBet"
-                && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBetWallet" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBetWallet_V3" && ((FinancialCentreModel)ParamIn).bFlowCd != "SCMv3_EasyBet"
+                && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBetWallet" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBetWallet_V3"
+                && ((FinancialCentreModel)ParamIn).bFlowCd != "SCMv3_EasyBet" && ((FinancialCentreModel)ParamIn).bFlowCd != "MTBWalletFundIn"
                 && ((FinancialCentreModel)ParamIn).bFlowCd != "IVR_Chip_transfer" && (((FinancialCentreModel)ParamIn).bFlowCd != "IVR_ChipB_Roll")
                 && ((FinancialCentreModel)ParamIn).bFlowCd != "SCMv3_APlay" && ((FinancialCentreModel)ParamIn).bFlowCd != "SCMv3_BPlay" && ((FinancialCentreModel)ParamIn).bFlowCd != "PITREQUESTLST"
                 && RollingApplication == null
@@ -3131,7 +3146,8 @@ namespace RollsMary.Store.ViewModel {
             if (ParamIn.bFlowCd == "Telebet" || ParamIn.bFlowCd == "TelebetB"
              || ParamIn.bFlowCd == "Telebet_V2" || ParamIn.bFlowCd == "TelebetB_V2"
              || ParamIn.bFlowCd == "EasyBet" || ParamIn.bFlowCd == "EasyBetWallet"
-             || ParamIn.bFlowCd == "EasyBetWallet_V3" || ParamIn.bFlowCd == "SCMv3_EasyBet") {
+             || ParamIn.bFlowCd == "EasyBetWallet_V3" || ParamIn.bFlowCd == "SCMv3_EasyBet"
+             || ParamIn.bFlowCd == "MTBWalletFundIn") {
                 if (AreaType == "O") {
                     if (UcAmountVM_To.wCurrCode != ((FinancialCentreModel)ParamIn).wCurrCode) {
                         ShowMessage(DialogType.Caution, Lang.global_msgInputCurrCodeError);
@@ -3561,6 +3577,10 @@ namespace RollsMary.Store.ViewModel {
                     pTM.wAppRID = RollingApplication.RowID;
                 }
 
+                //MTB Version
+                pTM.wMTBBatchGuid = wMTBBatchGuid;
+                pTM.wMTBRatio = wMTBRatio;
+
                 TransferModelExtend TCME = new TransferModelExtend();
                 TCME.FinancialTranType = FinancialTranType;
                 TCME.ActionType = FinancialActionType;
@@ -3743,7 +3763,7 @@ namespace RollsMary.Store.ViewModel {
                                                     _tmpDtlCount++;
                                                 }
                                             }
-                                                                                       
+
                                         }
 
 
@@ -5731,7 +5751,7 @@ namespace RollsMary.Store.ViewModel {
                 wSysRemark = string.Concat(wSysRemark, ((FinancialCentreModel)ParamIn).wExtendSysRemark);
             }
             //2018-11-14 R#52752  SCM V3 
-            if (ParamIn is FinancialCentreModel && ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet_V3") {
+            if (ParamIn is FinancialCentreModel && (((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet_V3" || ((FinancialCentreModel)ParamIn).bFlowCd == "MTBWalletFundIn")) {
                 wSysRemark = string.Concat(wSysRemark, ((FinancialCentreModel)ParamIn).wExtendSysRemark);
             }
 
@@ -5897,7 +5917,7 @@ namespace RollsMary.Store.ViewModel {
                             if (_data.wWithdrawAmt > _data.wBAmount_Win) {
                                 _data.wWithdrawAmt = _data.wBAmount_Win;
                             }
-                        }                        
+                        }
                     } else {
                         if (CanUseDiscountChip) {
                             if (_data.wWithdrawAmt > _data.wBAmount + _data.wChip_Discount) {
@@ -5909,7 +5929,7 @@ namespace RollsMary.Store.ViewModel {
                             }
                         }
                     }
-                    
+
                 }
 
                 //如果只係提CASH 先做互動
@@ -6986,8 +7006,8 @@ namespace RollsMary.Store.ViewModel {
 
                 GetRollingApplication_ByAgentCodeInRt _rt = new GetRollingApplication_ByAgentCodeInRt() {
                     pAgentCodeIn = pAgentCodeIn
-                    ,pCurrCode = pCurrCode
-                    ,pMainType = pMainType
+                    , pCurrCode = pCurrCode
+                    , pMainType = pMainType
                 };
 
                 GetRollingApplication_ByAgentCodeInRp _rp = await __repository.GetRollingApplication_ByAgentCodeInAsync(_rt);
@@ -6999,7 +7019,7 @@ namespace RollsMary.Store.ViewModel {
                     }
 
                     if (_rp.wLst != null && _rp.wLst.Any()) {
-                        RollingApplicationLst = new ObservableCollection<GetRollingApplication_ByAgentCodeInResult>(){ new GetRollingApplication_ByAgentCodeInResult() { RowID = 0, RefNo = "" } };
+                        RollingApplicationLst = new ObservableCollection<GetRollingApplication_ByAgentCodeInResult>() { new GetRollingApplication_ByAgentCodeInResult() { RowID = 0, RefNo = "" } };
 
                         foreach (var item in _rp.wLst) {
                             RollingApplicationLst.Add(item);
@@ -7010,7 +7030,7 @@ namespace RollsMary.Store.ViewModel {
                                 RollingApplication = RollingApplicationLst.Where(q => q.RowID == _tmpresult.RowID).First();
                                 RaisePropertyChanged("RollingApplication");
                             }
-                        }                        
+                        }
 
                     } else {
                         RollingApplicationLst = null;
@@ -7057,7 +7077,7 @@ namespace RollsMary.Store.ViewModel {
                                 UcAgentVM_Repayment.Reset();
                             }
                             break;
-                        default:                            
+                        default:
                             break;
                     }
                 } else {
@@ -7705,7 +7725,7 @@ namespace RollsMary.Store.ViewModel {
             return false;
         }
 
-        
+
         public async void OnPopCapital_FreezeSource(object record) {
             CreatePopCapital_FreezeSource(((GetIOUOutstandingByAgentResult)record).wIOURid, ((GetIOUOutstandingByAgentResult)record).wRefNo);
         }
@@ -7737,7 +7757,7 @@ namespace RollsMary.Store.ViewModel {
                     GetRollingApplication_ByAgentCodeIn(UcAgentVM.wAgentCodeIn, UcAmountVM.wCurrCode, value);
                 }
             }
-                
+
         }
         #endregion
 
@@ -7923,8 +7943,12 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
-        public bool Vis_WithStore { get { return new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType) //&& FinancialActionType != "REPAYMENT" 
-                    && AreaType == "O"; } }
+        public bool Vis_WithStore {
+            get {
+                return new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType) //&& FinancialActionType != "REPAYMENT" 
+&& AreaType == "O";
+            }
+        }
 
         //Capital Field------------------------------------------------------------------------------------------------------------------------------------
         public bool Vis_RefNo {
@@ -7977,14 +8001,17 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
-        public bool Vis_APPRefNo { get { return 
-                    UcAgentVM.AgentData != null && UcAgentVM.AgentData.wIsCF_NON_STANDARD == 'Y' 
-                    && FinancialTranType == "CHIPB"
-                    && FinancialServiceType != "DEPOSIT"
-                    && new string[] { "CHIPB" }.Contains(FinancialTranType)
-                    && new string[] { "REPAYMENT", "CASH", "" }.Contains(FinancialActionType);
+        public bool Vis_APPRefNo {
+            get {
+                return
+UcAgentVM.AgentData != null && UcAgentVM.AgentData.wIsCF_NON_STANDARD == 'Y'
+&& FinancialTranType == "CHIPB"
+&& FinancialServiceType != "DEPOSIT"
+&& new string[] { "CHIPB" }.Contains(FinancialTranType)
+&& new string[] { "REPAYMENT", "CASH", "", "MTHINTEREST", "CAPITAL" }.Contains(FinancialActionType);
                 //&& !string.IsNullOrEmpty(wRollingBatchGuid)
-            } }
+            }
+        }
 
         #endregion
 

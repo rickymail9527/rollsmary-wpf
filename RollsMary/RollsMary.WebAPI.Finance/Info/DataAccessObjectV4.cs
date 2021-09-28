@@ -1,18 +1,4 @@
-﻿using AcsFabric.Data.Helper;
-using Newtonsoft.Json;
-using Org.BouncyCastle.Crypto;
-using Org.BouncyCastle.Crypto.Parameters;
-using Org.BouncyCastle.OpenSsl;
-using Org.BouncyCastle.Security;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Resources;
-using RollsMary.Share.WebAPI.Helper;
-using RollsMary.Share.WebAPI.Models;
-using RollsMary.Share.WebAPI.Models.Constants;
-using RollsMary.WebAPI.Finance.DataContext;
-using RollsMary.WebAPI.Finance.Models.V2;
-using StackExchange.Redis;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Configuration;
@@ -28,6 +14,20 @@ using System.Text.RegularExpressions;
 using System.Web;
 using System.Web.UI.WebControls;
 using System.Xml.Linq;
+using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
+using Org.BouncyCastle.Crypto;
+using Org.BouncyCastle.Crypto.Parameters;
+using Org.BouncyCastle.OpenSsl;
+using Org.BouncyCastle.Security;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
+using RollsMary.Share.WebAPI.Helper;
+using RollsMary.Share.WebAPI.Models;
+using RollsMary.Share.WebAPI.Models.Constants;
+using RollsMary.WebAPI.Finance.DataContext;
+using RollsMary.WebAPI.Finance.Models.V2;
+using StackExchange.Redis;
 
 namespace RollsMary.WebAPI.Finance.Info {
     public class DataAccessObjectV4 {
@@ -2633,13 +2633,13 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                         _FinAppsUpdateBy = _rtnList.Select(s => s.wValue).FirstOrDefault();
 
                                                         if (string.IsNullOrEmpty(_FinAppsUpdateBy)) {
-                                                            _FinAppsUpdateBy = "1000000000";
+                                                            _FinAppsUpdateBy = "100000001"; // Fix User 
                                                         }
 
                                                     } catch (Exception _ex) {
                                                         _errCode = (int)FinanceErrorCode.SystemFailed;
                                                         _errMsg = "Update User Not Found" + _ex.Message;
-                                                    } finally { _FinAppsUpdateBy = "1000000000"; }
+                                                    } finally { _FinAppsUpdateBy = "100000001"; } // Fix User 
                                                 }
 
                                                 List<SetTransferModel> _fromData = new List<SetTransferModel>();
@@ -5158,7 +5158,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             } else {
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.agentExternalIds);
 
-                                List<FinApp_GetAgentSMSByTelWithFilterResult> _lst = _dc.FinApp_GetAgentSMSByTelWithFilter(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pFromDate, pRt.pToDate, pRt.pTop, _pKeywords, _pXML_dataList, _pXML_compList).ToList();
+                                List<FinApp_GetAgentSMSByTelWithFilterResult> _lst = _dc.FinApp_GetAgentSMSByTelWithFilter(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pFromDate, pRt.pToDate, pRt.pTop, _pKeywords, _pXML_dataList, _pXML_compList, pRt.pBaseAppType).ToList();
                                 //List<FinApp_GetAgentSMSByTelWithFilterV2Result> _lst = _dc.FinApp_GetAgentSMSByTelWithFilterV2(_validAgentCodeInList, pRt.pFromDate, pRt.pToDate, pRt.pTop, _pKeywords, _pXML_dataList, _pXML_compList).ToList();
 
                                 if (_lst != null && _lst.Any()) {
@@ -5256,7 +5256,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             } else {
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.agentExternalIds);
 
-                                List<FinApp_GetAgentSMSByCompNoWithFilterResult> _lst = _dc.FinApp_GetAgentSMSByCompNoWithFilter(_validAgentCodeInList, _telNo, pRt.pCompNo, pRt.pFromDate, pRt.pToDate, _pXML_msgKeywordsList, _pXML_dataList, pRt.pPageNum, pRt.pPageSize).ToList();
+                                List<FinApp_GetAgentSMSByCompNoWithFilterResult> _lst = _dc.FinApp_GetAgentSMSByCompNoWithFilter(_validAgentCodeInList, _telNo, pRt.pCompNo, pRt.pFromDate, pRt.pToDate, _pXML_msgKeywordsList, _pXML_dataList, pRt.pBaseAppType, pRt.pPageNum, pRt.pPageSize).ToList();
                                 //List<FinApp_GetAgentSMSByCompNoWithFilterV2Result> _lst = _dc.FinApp_GetAgentSMSByCompNoWithFilterV2(_validAgentCodeInList, pRt.pCompNo, pRt.pFromDate, pRt.pToDate, _pXML_msgKeywordsList, _pXML_dataList, pRt.pPageNum, pRt.pPageSize).ToList();
 
 
@@ -5548,7 +5548,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             } else {
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.agentExternalIds);
 
-                                List<FinApp_GetAllSMSByCompNoResult> _lst = _dc.FinApp_GetAllSMSByCompNo(_validAgentCodeInList, _telNo, pRt.pCompNo, pRt.pTop, pRt.pStartDate, pRt.pEndDate, _pStartDateMin, _pEndDateMax).ToList();
+                                List<FinApp_GetAllSMSByCompNoResult> _lst = _dc.FinApp_GetAllSMSByCompNo(_validAgentCodeInList, _telNo, pRt.pCompNo, pRt.pTop, pRt.pStartDate, pRt.pEndDate, _pStartDateMin, _pEndDateMax, pRt.pBaseAppType).ToList();
                                 // List<FinApp_GetAllSMSByCompNoV2Result> _lst = _dc.FinApp_GetAllSMSByCompNoV2(_validAgentCodeInList, pRt.pCompNo, pRt.pTop, pRt.pStartDate, pRt.pEndDate, _pStartDateMin, _pEndDateMax).ToList();
 
 
@@ -5632,7 +5632,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             } else {
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.agentExternalIds);
 
-                                List<FinApp_GetLatestAndUnreadSMSResult> _lst = _dc.FinApp_GetLatestAndUnreadSMS(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pCompNo).ToList();
+                                List<FinApp_GetLatestAndUnreadSMSResult> _lst = _dc.FinApp_GetLatestAndUnreadSMS(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pCompNo, pRt.pBaseAppType).ToList();
                                 //List<FinApp_GetLatestAndUnreadSMSV2Result> _lst = _dc.FinApp_GetLatestAndUnreadSMSV2(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pCompNo).ToList();
 
 
@@ -5690,7 +5690,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     if (_errCode == (int)FinanceErrorCode.NoError) {
                         using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                             _dc.CommandTimeout = 45;
-                            _dc.Finance_SetSMSReadByCompNo(pRt.pDialCode, pRt.pTel, pRt.pCompNo, ref _errCode, ref _errMsg).ToList();
+                            _dc.Finance_SetSMSReadByCompNo(pRt.pDialCode, pRt.pTel, pRt.pCompNo, pRt.pBaseAppType, ref _errCode, ref _errMsg).ToList();
                         }
                     }
 
@@ -5755,7 +5755,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 _errMsg = FinanceErrorCode.ERR_PERMISSION_DENIED.ToString();
                             } else {
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.agentExternalIds);
-                                List<FinApp_GetTenMessageByMessageIdResult> _lst = _dc.FinApp_GetTenMessageByMessageId(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pCompNo, pRt.pMessageId, pRt.pSMSType).ToList();
+                                List<FinApp_GetTenMessageByMessageIdResult> _lst = _dc.FinApp_GetTenMessageByMessageId(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pCompNo, pRt.pMessageId, pRt.pSMSType, pRt.pBaseAppType).ToList();
                                 //List<FinApp_GetTenMessageByMessageIdV2Result> _lst = _dc.FinApp_GetTenMessageByMessageV2Id(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pCompNo, pRt.pMessageId, pRt.pSMSType).ToList();
                                 if (_lst != null && _lst.Any()) {
                                     foreach (var item in _lst) {
@@ -5851,7 +5851,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                 _validAgentCodeInList = JsonConvert.SerializeObject(_permissionRp.agentExternalIds);
 
-                                List<FinApp_GetAgentSMSByTelWithFilterDtlResult> _lst = _dc.FinApp_GetAgentSMSByTelWithFilterDtl(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pFromDate, pRt.pToDate, _pKeywords, _pXML_dataList, pRt.pCompNo, pRt.pPageNum, pRt.pPageSize).ToList();
+                                List<FinApp_GetAgentSMSByTelWithFilterDtlResult> _lst = _dc.FinApp_GetAgentSMSByTelWithFilterDtl(_validAgentCodeInList, pRt.pDialCode, pRt.pTel, pRt.pFromDate, pRt.pToDate, _pKeywords, _pXML_dataList, pRt.pCompNo, pRt.pBaseAppType, pRt.pPageNum, pRt.pPageSize).ToList();
                                 //List<FinApp_GetAgentSMSByTelWithFilterDtlV2Result> _lst = _dc.FinApp_GetAgentSMSByTelWithFilterDtlV2(_validAgentCodeInList, pRt.pFromDate, pRt.pToDate, _pKeywords, _pXML_dataList, pRt.pCompNo, pRt.pPageNum, pRt.pPageSize).ToList();
 
                                 if (_lst != null && _lst.Any()) {

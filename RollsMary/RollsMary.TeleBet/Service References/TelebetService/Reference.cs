@@ -10467,10 +10467,16 @@ namespace RollsMary.TeleBet.TelebetService {
         private decimal AmountCIField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal AmountCashField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal AmountIField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal AmountMIField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal AmountMarkerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal AmountSField;
@@ -10662,6 +10668,19 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal AmountCash {
+            get {
+                return this.AmountCashField;
+            }
+            set {
+                if ((this.AmountCashField.Equals(value) != true)) {
+                    this.AmountCashField = value;
+                    this.RaisePropertyChanged("AmountCash");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal AmountI {
             get {
                 return this.AmountIField;
@@ -10683,6 +10702,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((this.AmountMIField.Equals(value) != true)) {
                     this.AmountMIField = value;
                     this.RaisePropertyChanged("AmountMI");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal AmountMarker {
+            get {
+                return this.AmountMarkerField;
+            }
+            set {
+                if ((this.AmountMarkerField.Equals(value) != true)) {
+                    this.AmountMarkerField = value;
+                    this.RaisePropertyChanged("AmountMarker");
                 }
             }
         }
@@ -29169,6 +29201,12 @@ namespace RollsMary.TeleBet.TelebetService {
         private string AgentCode_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> AmountCashField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> AmountMarkerField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -29188,6 +29226,12 @@ namespace RollsMary.TeleBet.TelebetService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> RemainAmountActualField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> RemainAmountCashField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> RemainAmountMarkerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> WinLossAmountField;
@@ -29250,6 +29294,32 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((object.ReferenceEquals(this.AgentCode_DisplayField, value) != true)) {
                     this.AgentCode_DisplayField = value;
                     this.RaisePropertyChanged("AgentCode_Display");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> AmountCash {
+            get {
+                return this.AmountCashField;
+            }
+            set {
+                if ((this.AmountCashField.Equals(value) != true)) {
+                    this.AmountCashField = value;
+                    this.RaisePropertyChanged("AmountCash");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> AmountMarker {
+            get {
+                return this.AmountMarkerField;
+            }
+            set {
+                if ((this.AmountMarkerField.Equals(value) != true)) {
+                    this.AmountMarkerField = value;
+                    this.RaisePropertyChanged("AmountMarker");
                 }
             }
         }
@@ -29341,6 +29411,32 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((this.RemainAmountActualField.Equals(value) != true)) {
                     this.RemainAmountActualField = value;
                     this.RaisePropertyChanged("RemainAmountActual");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> RemainAmountCash {
+            get {
+                return this.RemainAmountCashField;
+            }
+            set {
+                if ((this.RemainAmountCashField.Equals(value) != true)) {
+                    this.RemainAmountCashField = value;
+                    this.RaisePropertyChanged("RemainAmountCash");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> RemainAmountMarker {
+            get {
+                return this.RemainAmountMarkerField;
+            }
+            set {
+                if ((this.RemainAmountMarkerField.Equals(value) != true)) {
+                    this.RemainAmountMarkerField = value;
+                    this.RaisePropertyChanged("RemainAmountMarker");
                 }
             }
         }
@@ -34928,6 +35024,12 @@ namespace RollsMary.TeleBet.TelebetService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/SetTelebetTranDtlExt", ReplyAction="http://tempuri.org/ITelebetService/SetTelebetTranDtlExtResponse")]
         System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRp> SetTelebetTranDtlExtAsync(RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/SetMTBActionWalletFundIn", ReplyAction="http://tempuri.org/ITelebetService/SetMTBActionWalletFundInResponse")]
+        RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRp SetMTBActionWalletFundIn(RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/SetMTBActionWalletFundIn", ReplyAction="http://tempuri.org/ITelebetService/SetMTBActionWalletFundInResponse")]
+        System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRp> SetMTBActionWalletFundInAsync(RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -35723,6 +35825,14 @@ namespace RollsMary.TeleBet.TelebetService {
         
         public System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRp> SetTelebetTranDtlExtAsync(RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRt pRt) {
             return base.Channel.SetTelebetTranDtlExtAsync(pRt);
+        }
+        
+        public RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRp SetMTBActionWalletFundIn(RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRt pRt) {
+            return base.Channel.SetMTBActionWalletFundIn(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRp> SetMTBActionWalletFundInAsync(RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRt pRt) {
+            return base.Channel.SetMTBActionWalletFundInAsync(pRt);
         }
     }
 }

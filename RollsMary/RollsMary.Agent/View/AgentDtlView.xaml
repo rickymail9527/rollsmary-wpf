@@ -958,6 +958,14 @@
                                     Command="{Binding ShowTelCommand}"
                                     Content="{x:Static lang:Lang.btnDisplayTel}"
                                     Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+
+                                <Button
+                                    MinWidth="24"
+                                    Margin="5,0"
+                                    HorizontalAlignment="Right"
+                                    Command="{Binding ShowMTBTelCommand}"
+                                    Content="{x:Static lang:Lang.action_MTB_SMS_type}"
+                                    Visibility="{Binding DataContext.IsShowMTBTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource InverseBoolToVisibilityConverter}}" RenderTransformOrigin="0.055,0.5" />
                             </StackPanel>
                             <StackPanel
                                 Margin="0,0,0,5"
@@ -1041,6 +1049,82 @@
                                         </Button>
                                     </StackPanel>
                                     <uc:UcTelView DataContext="{Binding UcTelVM}" />
+                                </StackPanel>
+                            </StackPanel>
+
+
+                            <StackPanel Visibility="{Binding VisEditMTBSMS}">
+                                <!--<CheckBox x:Name="chkSmsTelSingleRoom" VerticalAlignment="Center" Content="{x:Static lang:Lang.txtSmsTelSingleRoom}" FontWeight="Bold" Margin="105,0,0,5" Visibility="{Binding SmsTelSingleRoomVisibility}">
+                                    <CheckBox.IsChecked>
+                                        <Binding Mode="TwoWay" Path="AgentDtlResult.wSmsSingleRoom" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource CheckBoxValConverter}" />
+                                    </CheckBox.IsChecked>
+                                </CheckBox>-->
+
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_btnMTBSMS}" />
+                                        <Button
+                                            MinWidth="24"
+                                            Margin="5,0"
+                                            HorizontalAlignment="Right"
+                                            Command="{Binding AddMTBSMSTel}"
+                                            ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}"
+                                            Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <Image
+                                                Width="20"
+                                                Height="20"
+                                                Margin="0"
+                                                Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
+                                        </Button>
+                                    </StackPanel>
+
+
+                                    <!-- MTB SMS list -->
+                                    <ListView  ItemsSource="{Binding MTBTelData}">
+                                        <ListView.View>
+                                            <GridView>
+                                                <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <Button
+                                                Command="{Binding DataContext.MTBTelDelCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <GridViewColumn Width="Auto" Header="{x:Static lang:Lang.wTel}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <ComboBox
+                                                    DisplayMemberPath="wCNameAndDialCode"
+                                                    IsEnabled="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}}"
+                                                    ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                    SelectedValue="{Binding wCountryCodeAndDialCode}"
+                                                    SelectedValuePath="wCountryCodeAndDialCode" />
+                                                                <TextBox
+                                                    Width="auto"
+                                                    MinWidth="250"
+                                                    IsEnabled="False"
+                                                    Style="{StaticResource TextBoxStyle_Text}"
+                                                    Text="{Binding wTel, Converter={StaticResource TelMaskConverter}}"
+                                                    Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                                                <TextBox
+                                                    Width="auto"
+                                                    MinWidth="250"
+                                                    Style="{StaticResource TextBoxStyle_Text}"
+                                                    Text="{Binding wTel}"
+                                                    Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                            </GridView>
+                                        </ListView.View>
+                                    </ListView>
+
                                 </StackPanel>
                             </StackPanel>
                             <StackPanel>
@@ -2005,7 +2089,7 @@
                                     </b:ListBoxEx>
                                 </StackPanel>
 
-                                <!--<StackPanel IsEnabled="{Binding IsEnabledOtherG}">
+                                <StackPanel IsEnabled="{Binding IsEnabledOtherG}">
                                     <StackPanel
                                         Name="spWebPassword"
                                         Margin="0,0,0,5"
@@ -2059,7 +2143,7 @@
                                             </ComboBox.SelectedValue>
                                         </ComboBox>
                                     </StackPanel>
-                                </StackPanel>-->
+                                </StackPanel>
 
                                 <StackPanel
                                     Margin="0,0,0,5"

@@ -402,6 +402,17 @@ namespace RollsMary.Enquiry.ViewModel {
                     _spvm.UcAgentCodeVM.IsShowAgentRemark = false;
                 }
             }
+            //SMS查詢(MTB)
+            else if (base.MenuFunctionCd == ViewModelCode.MTBSMSENQUIRY) {
+                __smsType = "mtb";
+                base.TitleName = Lang.typeMTBSMSENQUIRY_Core;
+                TitleName = Lang.typeMTBSMSENQUIRY_Core;
+                FunctionCd = ViewModelCode.MTBSMSENQUIRY;
+                _spvm.UcList1VM.ItemList = MTBSMSTypeLst.Options;
+                if (_spvm != null) {
+                    _spvm.UcAgentCodeVM.IsShowAgentRemark = false;
+                }
+            }
             //SMS查詢(B數)
             else {
                 __smsType = "bplay";

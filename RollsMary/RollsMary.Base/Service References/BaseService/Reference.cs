@@ -57468,6 +57468,9 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<char> wIsCF_NON_STANDARDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsCF_NON_STANDARD_LabelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wIsDirectCreditAccField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -57876,6 +57879,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wIsCF_NON_STANDARDField.Equals(value) != true)) {
                     this.wIsCF_NON_STANDARDField = value;
                     this.RaisePropertyChanged("wIsCF_NON_STANDARD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsCF_NON_STANDARD_Label {
+            get {
+                return this.wIsCF_NON_STANDARD_LabelField;
+            }
+            set {
+                if ((this.wIsCF_NON_STANDARD_LabelField.Equals(value) != true)) {
+                    this.wIsCF_NON_STANDARD_LabelField = value;
+                    this.RaisePropertyChanged("wIsCF_NON_STANDARD_Label");
                 }
             }
         }

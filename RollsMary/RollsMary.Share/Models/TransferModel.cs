@@ -233,7 +233,7 @@ namespace RollsMary.Share.Models {
         /// <summary>
         /// 核准ID
         /// </summary>
-        public long wAppRID  { get { return _wAppRID; } set { _wAppRID = value; } }
+        public long wAppRID { get { return _wAppRID; } set { _wAppRID = value; } }
 
 
         private char _wBypassInactive = 'N';
@@ -250,6 +250,18 @@ namespace RollsMary.Share.Models {
         /// 買交易碼時不能勾取交易碼
         /// </summary>
         public char wIsBuyDiscountChip { get { return _wIsBuyDiscountChip; } set { _wIsBuyDiscountChip = value; } }
+
+        /// <summary>
+        /// eChipTranMTBFundInSource BatchGuid
+        /// </summary>
+        private string _wMTBBatchGuid = "";
+        public string wMTBBatchGuid { get { return _wMTBBatchGuid; } set { _wMTBBatchGuid = value; } }
+
+        /// <summary>
+        /// eChipTranMTBFundInSource wRatio
+        /// </summary>
+        private decimal _wMTBRatio = 0;
+        public decimal wMTBRatio { get { return _wMTBRatio; } set { _wMTBRatio = value; } }
 
 
         /// <summary>

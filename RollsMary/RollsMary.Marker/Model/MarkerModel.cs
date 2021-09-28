@@ -46,6 +46,11 @@ namespace RollsMary.Marker.Model {
         public string wRollingCentrePlayType { get; set; }
         public string wRollingAgentCodeIn { get; set; }
 
+
+        public string wMTBBatchGuid { get; set; } //只是好E投錢包會用到
+        public decimal wMTBRatio { get; set; } //只是好E投錢包會用到
+        public string wPropsChipAgentCodeIn { get; set; } //只是好E投錢包會用到
+
         public TransferRollingModel RollingDtl { get; set; }
 
     }

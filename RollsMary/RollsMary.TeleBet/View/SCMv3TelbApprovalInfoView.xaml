@@ -91,7 +91,7 @@
                         Grid.ColumnSpan="1"
                         Height="70"
                         Style="{StaticResource BorderStyle_LeftTop}" Grid.RowSpan="2">
-                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
                             <uc:UcAgentView
                                 Margin="-10,0,0,0"
                                 HorizontalAlignment="Left"
@@ -112,7 +112,7 @@
                         Grid.Row="3"
                         Grid.Column="1"
                         Style="{StaticResource BorderStyle_LeftTop}" Grid.RowSpan="2">
-                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
                             <TextBox
                                 MinWidth="150"
                                 HorizontalAlignment="Left"
@@ -196,7 +196,7 @@
                         Visibility="{Binding IsShowAmountChipB_Marker, Converter={StaticResource BoolToVisibilityConverter}}"
                         Style="{StaticResource BorderStyle_LeftTop}">
                         <Border Style="{StaticResource BorderStyle_Label}">
-                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtAmountChipB}" />
+                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtCashPointAmt}" />
                         </Border>
                     </Border>
                     <Border
@@ -204,7 +204,7 @@
                         Grid.Column="1"
                         Visibility="{Binding IsShowAmountChipB_Marker , Converter={StaticResource BoolToVisibilityConverter}}"
                         Style="{StaticResource BorderStyle_LeftTop}">
-                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
                             <TextBox
                                 Width="150"
                                 HorizontalAlignment="Left"
@@ -219,7 +219,7 @@
                         Visibility="{Binding IsShowAmountChipB_Marker , Converter={StaticResource BoolToVisibilityConverter}}"
                         Style="{StaticResource BorderStyle_LeftTop}">
                         <Border Style="{StaticResource BorderStyle_Label}">
-                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtAmountMarker}" />
+                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtMarkerPointAmt}" />
                         </Border>
                     </Border>
                     <Border
@@ -293,7 +293,7 @@
                         Grid.Row="12"
                         Grid.Column="1"
                         Style="{StaticResource BorderStyle_LeftTop}">
-                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
                             <TextBox
                                 Width="150"
                                 HorizontalAlignment="Left"

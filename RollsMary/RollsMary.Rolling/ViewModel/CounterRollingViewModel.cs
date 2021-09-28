@@ -1,18 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Threading;
-using GalaSoft.MvvmLight.Command;
+﻿using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -29,6 +15,20 @@ using RollsMary.Share.Helpers.CardReader;
 using RollsMary.Share.Models;
 using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Threading;
 
 namespace RollsMary.Rolling.ViewModel {
     public class CounterRollingViewModel : ViewModelBase {
@@ -2026,7 +2026,9 @@ namespace RollsMary.Rolling.ViewModel {
 
         private async void GetRollTranDtlListData(string pTranNo) {
             __pTranNo = pTranNo;
-            IsDtlBusy = true;
+            if (!IsFlow) {
+                IsDtlBusy = true;
+            }
 
             try {
                 if (!string.IsNullOrEmpty(pTranNo)) {
@@ -2786,6 +2788,7 @@ namespace RollsMary.Rolling.ViewModel {
                                     , __Guid
                                     , base.UpdateUserRid ?? 0
                                     );
+
                             }
 
                             if (((Model.RollingModel)ParamIn).bFlowCd == "CustExtRoll" && _RollTranDtl.wSetType == "KEY") {

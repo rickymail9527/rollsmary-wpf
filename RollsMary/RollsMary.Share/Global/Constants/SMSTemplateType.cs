@@ -459,5 +459,26 @@
 
         //月息 由存卡分拆
         public const string SMS_MTH_INTER_WORK = "SMS_MTH_INTER_WORK";
+
+        //MTB
+        public const string MTB_TELB_FUND_IN_FROM_EASYBET = "MTB_TELB_FUND_IN_FROM_EASYBET";
+        public const string MTB_TELB_WALLET_AGENT_ASSIGN_POINT = "MTB_TELB_WALLET_AGENT_ASSIGN_POINT";
+        public const string MTB_SUNPEOPLE_EASYBET_ASSIGN_POINT = "MTB_SUNPEOPLE_EASYBET_ASSIGN_POINT";
+        public const string MTB_EASYBET_AGENT_DAILY = "MTB_EASYBET_AGENT_DAILY";
+        public const string MTB_TELB_AGENT_DAILY_SUM = "MTB_TELB_AGENT_DAILY_SUM";
+        public const string MTB_TELEBET_CHANGE_ZONE = "MTB_TELEBET_CHANGE_ZONE";
+        public const string MTB_TELB_WALLET_CUST_FUND_OUT = "MTB_TELB_WALLET_CUST_FUND_OUT";
+        public const string MTB_SUNPEOPLE_EASYBET_FUND_OUT = "MTB_SUNPEOPLE_EASYBET_FUND_OUT";
+        public const string MTB_TELB_RESETPW = "MTB_TELB_RESETPW";
+        public const string MTB_TELB_RESENDPW = "MTB_TELB_RESENDPW";
+        public const string MTB_TELB_NEWCUSTOMER = "MTB_TELB_NEWCUSTOMER";
+        public const string MTB_TELB_STARTBET = "MTB_TELB_STARTBET";
+        public const string MTB_TELB_EXIT = "MTB_TELB_EXIT";
+        public const string MTB_TELB_AGENT_WEBPW = "MTB_TELB_AGENT_WEBPW";
+        public const string MTB_TELB_WALLET = "MTB_TELB_WALLET";
+        public const string MTB_TELB_AGENT_BUYPOINT = "MTB_TELB_AGENT_BUYPOINT";
+        public const string MTB_TELB_BUYCHIP = "MTB_TELB_BUYCHIP";
+        public const string MTB_EASYBET_SUNPEOPLE_DAILY = "MTB_EASYBET_SUNPEOPLE_DAILY";
+        public const string MTB_TELB_FUND_OUT_TO_EASYBET = "MTB_TELB_FUND_OUT_TO_EASYBET";
     }
 }

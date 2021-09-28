@@ -1,4 +1,14 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Threading;
+using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.Model;
 using RollsMary.Share;
@@ -9,16 +19,6 @@ using RollsMary.Share.Resources;
 using RollsMary.TeleBet.Service;
 using RollsMary.TeleBet.TelebetService;
 using RollsMary.TeleBet.View;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Threading;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Threading;
 
 
 namespace RollsMary.TeleBet.ViewModel {
@@ -446,7 +446,7 @@ namespace RollsMary.TeleBet.ViewModel {
                     __fundInCompleteRt.fundInOutId = (long)_requestResult.RefRID;
                     __fundInCompleteRt.isApproved = isApprove;
                     __fundInCompleteRt.pUpdBy = base.UpdateUserRid ?? 0;
-                    
+
 
                     CallPropsChipCompleteRp _fundInCompleteRp = await _repository.CallPropsChipCompleteAsync(__fundInCompleteRt);
                     if (_fundInCompleteRp.msg == "OK") {
@@ -555,7 +555,8 @@ namespace RollsMary.TeleBet.ViewModel {
                                     typeof(View.SCMv3TelbApprovalInfoView).FullName,
                                     ViewModelCode.SCMV3TELBAPPROVALINFO,
                                     new FlowModel() {
-                                        bFlowCd = __TelbOption == TelbOption.APlayBuyChip ? "SCMv3_APlay" : "SCMv3_BPlay",
+                                        //bFlowCd = __TelbOption == TelbOption.APlayBuyChip ? "SCMv3_APlay" : "SCMv3_BPlay",
+                                        bFlowCd = __TelbOption == TelbOption.APlayBuyChip ? "MTB_APlay" : "MTB_BPlay",
                                         pTelebetTranDtlRowID = _fundInRequestResult.RowID,
                                         pAgentCodeIn = "",
                                         bCompNo = LoginInfo.wCompNo,
@@ -571,7 +572,8 @@ namespace RollsMary.TeleBet.ViewModel {
                                     },
                                 new Model.SCMv3TelbApprovalModel() {
                                     wTelebetTranDtlRowID = _fundInRequestResult.RowID,
-                                    bFlowCd = __TelbOption == TelbOption.APlayBuyChip ? "SCMv3_APlay" : "SCMv3_BPlay",
+                                    //bFlowCd = __TelbOption == TelbOption.APlayBuyChip ? "SCMv3_APlay" : "SCMv3_BPlay",
+                                    bFlowCd = __TelbOption == TelbOption.APlayBuyChip ? "MTB_APlay" : "MTB_BPlay",
                                     bData = _TelebetTranFundInRequestByRowIDResult,
                                     RecType = _fundInRequestResult.RecType //2019-03-10 R#56560 修改 ：B數單加彩的話，讓Save Button可以按(按Save的作用是爲了跳過去，這個版面不做任何實質的Save)
 
@@ -692,7 +694,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 //}
             }
         }
-    
+
         private async void CallFundInComplete(GetTelebetTranFundInRequestResult pData, bool pIsUpdateSysStatus, bool pReLoad = false) {
             if (pData != null) {
                 GetTelebetTranFundInRequestResult _requestResult = pData;
@@ -713,7 +715,7 @@ namespace RollsMary.TeleBet.ViewModel {
                     if (_fundInCompleteRp.msg == "OK") {
                         if (pReLoad) {
                             LoadData();
-                        }else {
+                        } else {
                             _requestResult.ResponseStatus = 'S';//call api 成功之後不可以再選擇不批准
                         }
                     } else {

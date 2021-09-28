@@ -44,7 +44,7 @@
                         <RowDefinition Height="70" />
                         <RowDefinition Height="35" />
                         <RowDefinition Height="35" />
-                        <RowDefinition Height="35" />
+                        <RowDefinition/>
                         <RowDefinition Height="35" />
                         <RowDefinition Height="0" />
                         <RowDefinition Height="70" />
@@ -181,7 +181,7 @@
                             </ComboBox>
                         </Border>
                     </Border>
-                    <!--  點數  -->
+                    <!--  點數 
                     <Border
                         Grid.Row="5"
                         Grid.Column="0"
@@ -202,10 +202,10 @@
                                 Style="{StaticResource TextBoxStyle}"
                                 Text="{Binding TelebetWalletTranByRowID.Amount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                         </Border>
-                    </Border>
+                    </Border> -->
                     <!--  比例  -->
                     <Border
-                        Grid.Row="6"
+                        Grid.Row="5"
                         Grid.Column="0"
                         Style="{StaticResource BorderStyle_LeftTop}">
                         <Border Style="{StaticResource BorderStyle_Label}">
@@ -213,7 +213,7 @@
                         </Border>
                     </Border>
                     <Border
-                        Grid.Row="6"
+                        Grid.Row="5"
                         Grid.Column="1"
                         Style="{StaticResource BorderStyle_LeftTop}">
                         <Border Style="{StaticResource BorderStyle_RightBottom}">
@@ -226,6 +226,97 @@
                                 ItemsSource="{Binding TelebetWalletTranByRowID.RatioLst}"
                                 SelectedValue="{Binding TelebetWalletTranByRowID.Ratio, Mode=TwoWay}"
                                 SelectedValuePath="Key" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="6"
+                        Height="auto"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wAmountPoint}" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="1"
+                            Height="auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <StackPanel>
+                                <StackPanel Orientation="Vertical"  Visibility="{Binding IsCashOutVis, Mode=TwoWay}" >
+                                    <StackPanel Margin="-50,0,0,0" Orientation="Horizontal">
+                                        <!--現金-->
+                                        <TextBlock Style="{StaticResource LabelStyle}"  Text="{x:Static lang:Lang.wCashBal}" />
+
+                                        <b:TextBoxEx MinWidth="80" Style="{StaticResource TextBoxStyle}">
+                                            <TextBox.Text>
+                                                <Binding
+                                    Converter="{StaticResource AmountConvertor}"
+                                    ConverterParameter="K0"
+                                    Path="AmountCash"
+                                    StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
+                                    TargetNullValue="" />
+                                            </TextBox.Text>
+                                        </b:TextBoxEx>
+                                        <TextBlock Style="{StaticResource FooterStyle}" Text="{x:Static lang:Lang.global_txtTenk}" />
+                                    </StackPanel>
+                                    <StackPanel   Margin="-50,0,0,0" Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}"  Text="{x:Static lang:Lang.txtSpending}" />
+                                        <!--IOU-->
+                                        <b:TextBoxEx MinWidth="80" Style="{StaticResource TextBoxStyle}">
+                                            <TextBox.Text>
+                                                <Binding
+                                    Converter="{StaticResource AmountConvertor}"
+                                    ConverterParameter="K0"
+                                    Path="AmountMarker"
+                                    StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
+                                    TargetNullValue="" />
+                                            </TextBox.Text>
+                                        </b:TextBoxEx>
+                                        <TextBlock Style="{StaticResource FooterStyle}" Text="{x:Static lang:Lang.global_txtTenk}" />
+                                    </StackPanel>
+
+
+
+
+                                    <StackPanel Margin="15,15,0,0" Orientation="Horizontal">
+                                        <TextBlock
+                                Foreground="Red"
+                                Style="{StaticResource FooterStyle}"
+                                Text="{x:Static lang:Lang.wTotal}" />
+                                        <TextBlock
+                                Margin="5,0,5,0"
+                                Foreground="Red"
+                                Style="{StaticResource FooterStyle}"
+                                Text=":" />
+                                        <TextBlock
+                                Foreground="Red"
+                                Style="{StaticResource FooterStyle}"
+                                Text="{Binding TelebetWalletTranByRowID.Amount, Converter={StaticResource AmountConvertor}, ConverterParameter=K0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        <TextBlock
+                                Margin="5,0,0,0"
+                                Foreground="Red"
+                                Style="{StaticResource FooterStyle}"
+                                Text="{x:Static lang:Lang.global_txtTenk}" />
+
+
+                                    </StackPanel>
+                                    <!--  
+                               -->
+                                </StackPanel>
+
+
+                                <StackPanel Visibility="{Binding IsCashInVis, Mode=TwoWay}"  >
+                                    <TextBox
+                                Width="100"
+                                HorizontalAlignment="Left"
+                                IsEnabled="{Binding IsEditEnabled}"
+                                Style="{StaticResource TextBoxStyle}"
+                                Text="{Binding TelebetWalletTranByRowID.Amount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                </StackPanel>
+                            </StackPanel>
                         </Border>
                     </Border>
                     <!--  實際金額  -->
@@ -250,7 +341,7 @@
                                 Text="{Binding TelebetWalletTranByRowID.AmountActual, Mode=OneWay,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                         </Border>
                     </Border>
-                    
+
 
                     <!--  金額  Lst和Dtl的的金額(萬) 隱藏掉.20180524  -->
                     <Border
@@ -357,6 +448,8 @@
                             <GridViewColumn DisplayMemberBinding="{Binding CurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
                             <GridViewColumn DisplayMemberBinding="{Binding Ratio, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}}" Header="{x:Static lang:Lang.txtProportion}" />
                             <GridViewColumn DisplayMemberBinding="{Binding InAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmountPoint}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding AmountCash, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCashAmt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding AmountMarker, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtMarker_10k}" />
                             <!--<GridViewColumn DisplayMemberBinding="{Binding OutAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wOutAmountPoint}" />-->
                             <GridViewColumn Header="{x:Static lang:Lang.wOutAmountPoint}">
                                 <GridViewColumn.CellTemplate>

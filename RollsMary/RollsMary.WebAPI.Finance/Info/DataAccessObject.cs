@@ -1,18 +1,4 @@
-﻿using AcsFabric.Data.Helper;
-using Newtonsoft.Json;
-using Org.BouncyCastle.Crypto;
-using Org.BouncyCastle.Crypto.Parameters;
-using Org.BouncyCastle.OpenSsl;
-using Org.BouncyCastle.Security;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Resources;
-using RollsMary.Share.WebAPI.Helper;
-using RollsMary.Share.WebAPI.Models;
-using RollsMary.Share.WebAPI.Models.Constants;
-using RollsMary.WebAPI.Finance.DataContext;
-using RollsMary.WebAPI.Finance.Models.V1;
-using StackExchange.Redis;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Configuration;
@@ -27,6 +13,20 @@ using System.Security.Cryptography;
 using System.Web;
 using System.Web.UI.WebControls;
 using System.Xml.Linq;
+using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
+using Org.BouncyCastle.Crypto;
+using Org.BouncyCastle.Crypto.Parameters;
+using Org.BouncyCastle.OpenSsl;
+using Org.BouncyCastle.Security;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
+using RollsMary.Share.WebAPI.Helper;
+using RollsMary.Share.WebAPI.Models;
+using RollsMary.Share.WebAPI.Models.Constants;
+using RollsMary.WebAPI.Finance.DataContext;
+using RollsMary.WebAPI.Finance.Models.V1;
+using StackExchange.Redis;
 
 namespace RollsMary.WebAPI.Finance.Info {
     public class DataAccessObject {
@@ -7179,7 +7179,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     if (_errCode == (int)FinanceErrorCode.NoError) {
                         using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                             _dc.CommandTimeout = 45;
-                            _dc.Finance_SetSMSReadByCompNo(pRt.pDialCode, pRt.pTel, pRt.pCompNo, ref _errCode, ref _errMsg).ToList();
+                            _dc.Finance_SetSMSReadByCompNo(pRt.pDialCode, pRt.pTel, pRt.pCompNo, "MACAU", ref _errCode, ref _errMsg).ToList();
                         }
                     }
 

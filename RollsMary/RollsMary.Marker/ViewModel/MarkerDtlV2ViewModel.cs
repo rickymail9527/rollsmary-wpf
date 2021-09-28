@@ -1,13 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Linq;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Input;
-using GalaSoft.MvvmLight.Command;
+﻿using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
@@ -24,6 +15,15 @@ using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
 
 namespace RollsMary.Marker.ViewModel {
     /*
@@ -186,6 +186,15 @@ namespace RollsMary.Marker.ViewModel {
         #region Binding
         private long __wRequestRID;
         public long wRequestRID { get { return __wRequestRID; } set { Set(() => wRequestRID, ref __wRequestRID, value); } }
+
+        private string __wMTBBatchGuid;
+        public string wMTBBatchGuid { get { return __wMTBBatchGuid; } set { Set(() => wMTBBatchGuid, ref __wMTBBatchGuid, value); } }
+
+        private decimal __wMTBRatio;
+        public decimal wMTBRatio { get { return __wMTBRatio; } set { Set(() => wMTBRatio, ref __wMTBRatio, value); } }
+
+        private string __wPropsChipAgentCodeIn;
+        public string wPropsChipAgentCodeIn { get { return __wPropsChipAgentCodeIn; } set { Set(() => wPropsChipAgentCodeIn, ref __wPropsChipAgentCodeIn, value); } }
 
         private string __wRollingBatchGuid;
         public string wRollingBatchGuid { get { return __wRollingBatchGuid; } set { Set(() => wRollingBatchGuid, ref __wRollingBatchGuid, value); } }
@@ -821,7 +830,7 @@ namespace RollsMary.Marker.ViewModel {
                     break;
                 case "wRefRID":
                     UcPhotoVM.wRefRID = UcCustomerVM.wRefRID;
-                  //  wIDNo = UcCustomerVM.wIDNo;
+                    //  wIDNo = UcCustomerVM.wIDNo;
                     break;
 
                 case "IsFocusText":
@@ -1108,7 +1117,7 @@ namespace RollsMary.Marker.ViewModel {
                 if (InstantRebateApplication != null) {
                     switch (InstantRebateApplication.MainType) {
                         case "QUICK_IOU":
-                                UcAmountVM.wAmount = InstantRebateApplication.AppliedAmt;
+                            UcAmountVM.wAmount = InstantRebateApplication.AppliedAmt;
                             break;
                         default:
                             break;
@@ -1402,7 +1411,7 @@ namespace RollsMary.Marker.ViewModel {
         public bool Vis_APPRefNo {
             get {
                 return MarkerActionType == "TIMELY" && IsPageActionNew;
-                }
+            }
         }
         #endregion Visibility
 
@@ -1828,6 +1837,7 @@ namespace RollsMary.Marker.ViewModel {
                                     }
                                     break;
 
+                                case "MTBWalletFundIn":// MTB Version
                                 case "EasyBetWallet_V3"://2018-11-14 R#52752  SCM V3 
                                 case "SCMv3_EasyBet":
                                 case "EasyBetWallet":
@@ -1846,6 +1856,13 @@ namespace RollsMary.Marker.ViewModel {
                                                 wTTLMaxIOUHoldAmt = ((MarkerModel)ParamIn).wHoldAmt;
                                             }
                                         }
+                                    }
+                                    // MTB Version
+                                    if (((MarkerModel)ParamIn).bFlowCd == "MTBWalletFundIn") {
+                                        wMTBBatchGuid = ((MarkerModel)ParamIn).wMTBBatchGuid;
+                                        wMTBRatio = ((MarkerModel)ParamIn).wMTBRatio;
+                                        wPropsChipAgentCodeIn = ((MarkerModel)ParamIn).wPropsChipAgentCodeIn;
+                                        GenTransferGuid("EBC");
                                     }
                                     break;
                                 case "SCMv3_APlay":
@@ -2149,6 +2166,11 @@ namespace RollsMary.Marker.ViewModel {
             pTM.wRollingAgentCodeIn = wRollingAgentCodeIn;
             pTM.RollingDtl = RollingDtl;
             pTM.wRequestRID = wRequestRID;
+
+            // MTB Version
+            pTM.wMTBBatchGuid = wMTBBatchGuid;
+            pTM.wMTBRatio = wMTBRatio;
+
             //是否中了黑名單
             pTM.wIsBlackListTran = CheckIsBlackListTran(UcAgentVM.wAgentCodeIn, UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName);
 
@@ -2270,6 +2292,62 @@ namespace RollsMary.Marker.ViewModel {
                     _TranID++;
                 }
 
+                // MTB Version
+                if (IsFlow) {
+                    if (((MarkerModel)ParamIn).bFlowCd == "MTBWalletFundIn") {
+
+                        //FM
+                        pTM.TransferDtl.Add(new TransferModelDtl() {
+                            TranID = _TranID,
+                            DtlID = _tmpDtlCount,
+                            wTranSeq = _tmpDtlCount,
+                            wTransferTranType = TransferTranType.FROM,
+                            wTransferType = TransferType.CASH,
+                            RowID = 0,
+                            wAgentCodeIn = wPropsChipAgentCodeIn,
+                            wType = "CASH",
+                            wCompNo = LoginInfo.wCompNo,
+                            wCageCodeIn = LoginInfo.wCageCodeIn,
+                            wCounter = LoginInfo.wCounter,
+                            wAmount = UcAmountVM.wAmount,
+                            wCurrCode = UcAmountVM.wCurrCode,
+                            wFxRate = 1,
+                            wFxRateToHKD = SysInfo.CurrencyList.Where(q => q.wCurrCode == UcAmountVM.wCurrCode & q.wToCurrCode == "HKD").Select(s => s.wFxRate).FirstOrDefault() ?? 1,
+                            wRefNo = "",
+                            wRemark = wRemark,
+                            wSysRemark = wExtendSysRemark,
+                            ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount }
+                        });
+
+                        _tmpDtlCount++;
+
+                        //To
+                        pTM.TransferDtl.Add(new TransferModelDtl() {
+                            TranID = _TranID,
+                            DtlID = _tmpDtlCount,
+                            wTranSeq = _tmpDtlCount,
+                            wTransferTranType = TransferTranType.TO,
+                            wTransferType = TransferType.CHIP,
+                            RowID = 0,
+                            wAgentCodeIn = wPropsChipAgentCodeIn,
+                            wType = "B",
+                            wCompNo = LoginInfo.wCompNo,
+                            wCageCodeIn = LoginInfo.wCageCodeIn,
+                            wCounter = LoginInfo.wCounter,
+                            wAmount = UcAmountVM.wAmount,
+                            wCurrCode = UcAmountVM.wCurrCode,
+                            wFxRate = 1,
+                            wFxRateToHKD = SysInfo.CurrencyList.Where(q => q.wCurrCode == UcAmountVM.wCurrCode & q.wToCurrCode == "HKD").Select(s => s.wFxRate).FirstOrDefault() ?? 1,
+                            wRefNo = "",
+                            wRemark = wRemark,
+                            wSysRemark = wExtendSysRemark,
+                            ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C_N" }
+                        });
+
+                        _tmpDtlCount++;
+                        _TranID++;
+                    }
+                }
                 //-------------------------------------------------------------------
 
                 //Hold 卡

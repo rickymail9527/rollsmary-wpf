@@ -1177,7 +1177,21 @@ namespace RollsMary.TeleBet.Service {
             }
             return _rtn;
         }
-        
+
+        public async Task<SetTelebetTranDtlExtRp> SetMTBActionWalletFundInAsync(SetTelebetTranDtlExtRt pRt) {
+            SetTelebetTranDtlExtRp _rtn = new SetTelebetTranDtlExtRp();
+            using (TelebetServiceClient _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetMTBActionWalletFundInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+
         public async Task<GetTelebetPropsChipTranListRp> GetTelebetPropsChipTranListAsync(GetTelebetPropsChipTranListRt pRt) {
             GetTelebetPropsChipTranListRp _rtn = new GetTelebetPropsChipTranListRp();
             using (var _client = CreateClient()) {
@@ -1189,7 +1203,7 @@ namespace RollsMary.TeleBet.Service {
             }
             return _rtn;
         }
-        
+
         public async Task<CallPropsChipCompleteRp> CallPropsChipCompleteAsync(CallPropsChipCompleteRt pRt) {
             CallPropsChipCompleteRp _rtn = new CallPropsChipCompleteRp();
             using (var _client = CreateClient()) {
@@ -1212,8 +1226,8 @@ namespace RollsMary.TeleBet.Service {
                 }
             }
             return _rtn;
-        }  
-        
+        }
+
         public async Task<GetTelebetPropsChipTranListByRowIDRp> GetTelebetPropsChipTranListByRowIDAsync(GetTelebetPropsChipTranListByRowIDRt pRt) {
             GetTelebetPropsChipTranListByRowIDRp _rtn = new GetTelebetPropsChipTranListByRowIDRp();
             using (var _client = CreateClient()) {
@@ -1224,8 +1238,8 @@ namespace RollsMary.TeleBet.Service {
                 }
             }
             return _rtn;
-        } 
-        
+        }
+
         public async Task<GetTelebetPropsChipTranListRequestRp> GetTelebetPropsChipTranListRequestAsync(GetTelebetPropsChipTranListRequestRt pRt) {
             GetTelebetPropsChipTranListRequestRp _rtn = new GetTelebetPropsChipTranListRequestRp();
             using (var _client = CreateClient()) {
@@ -1236,6 +1250,6 @@ namespace RollsMary.TeleBet.Service {
                 }
             }
             return _rtn;
-        }                     
+        }
     }
 }

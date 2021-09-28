@@ -106,6 +106,7 @@ namespace RollsMary.TeleBet.ViewModel {
 
                     _spvm.UcCompanyVM.PropertyChanged -= UcCompanyVM_PropertyChanged;
                     _spvm.UcCompanyVM.PropertyChanged += UcCompanyVM_PropertyChanged;
+                    _spvm.UcCompanyVM.wCompNo = 0;
 
                     _spvm.UcList2VM.PropertyChanged -= UcList2VM_PropertyChanged;
                     _spvm.UcList2VM.PropertyChanged += UcList2VM_PropertyChanged;
@@ -266,12 +267,12 @@ namespace RollsMary.TeleBet.ViewModel {
                     if (_rp.wLst.Count() > 0) {
                         TelebetWalletTranList = new ObservableCollection<GetTelebetWalletTranListResult>(_rp.wLst);
 
-                        //check show edit button [CR]-withdrawal  [CS]-deposit
+                        ////check show edit button [CR]-withdrawal  [CS]-deposit
                         TelebetWalletTranList.Where(r => (r.TranType == "CS"))
                                                     .ToList()
-                                                    .ForEach(r => r.IsShowEdit = true); 
+                                                    .ForEach(r => r.IsShowEdit = true);
                         //Check show detail button
-                        TelebetWalletTranList.Where(r => (r.ActionType == "CASH_IN" && !string.IsNullOrEmpty(r.UUIDChipB)) || (r.ActionType == "CASH_OUT" && !string.IsNullOrEmpty(r.UUID)))
+                        TelebetWalletTranList.Where(r => (((r.ActionType == "CASH_IN" || r.ActionType == "CASH_IN_ROLLBACK") && !string.IsNullOrEmpty(r.UUIDChipB)) || (r.ActionType == "CASH_OUT" && !string.IsNullOrEmpty(r.UUID))))
                                                     .ToList()
                                                     .ForEach(r => r.IsShowDetail = true);
 
@@ -334,7 +335,8 @@ namespace RollsMary.TeleBet.ViewModel {
               typeof(TelebetWalletTranDtlView).FullName,
               ViewModelCode.TELEBETWALLETTRANDTL,
               new FlowModel() {
-                  bFlowCd = "EasyBetWallet_V3", //2018-11-14 R#52752  SCM V3 
+                  //bFlowCd = "EasyBetWallet_V3", //2018-11-14 R#52752  SCM V3 
+                  bFlowCd = "MTBWalletFundIn", // MTB Version
                   pTelebetWalletRowID = rowID,
                   pAgentCodeIn = pAgentCodeIn,
                   bCompNo = LoginInfo.wCompNo,
@@ -370,9 +372,7 @@ namespace RollsMary.TeleBet.ViewModel {
         private void OnPopDetail(object pRecord) {
             if (pRecord != null && pRecord is GetTelebetWalletTranListResult) {
                 GetTelebetWalletTranListResult _model = (GetTelebetWalletTranListResult)pRecord;
-                string _guid = (_model.ActionType == "CASH_IN" ?
-                                  (_model.CapitalType == "MARKER" ? _model.UUIDMarker : _model.UUIDChipB) :
-                                  _model.UUID);
+                string _guid = (_model.ActionType == "CASH_IN" || _model.ActionType == "CASH_IN_ROLLBACK" ? _model.UUIDChipB : _model.UUID);
                 CreatePopup_TransferAllTran(_guid);
             }
 

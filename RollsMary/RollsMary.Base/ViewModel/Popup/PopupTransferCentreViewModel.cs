@@ -110,41 +110,44 @@ namespace RollsMary.Base.ViewModel.Popup {
         private ObservableCollection<SetTransferCentreResult> _TransferResult;
         public ObservableCollection<SetTransferCentreResult> TransferResult {
             get { return _TransferResult == null ? _TransferResult : new ObservableCollection<SetTransferCentreResult>(_TransferResult.Where(q => q.wTransferTranType != "CHECK").ToList()); }
-            set { Set(() => TransferResult, ref _TransferResult, value);
+            set {
+                Set(() => TransferResult, ref _TransferResult, value);
 
                 TransferResultGroup = new ObservableCollection<SetTransferCentreResult>();
-                if (_TransferResult.Count() >  0) {
+                if (_TransferResult.Count() > 0) {
                     var result = from tg in _TransferResult.Where(w => (w.wIsInternalTran == 'N' || IsShowInternalTran) && w.wAction == 'Y')
-                                 group tg by new { tg.wCageCodeIn, tg.wTranAgentCodeIn, tg.wTranAgentCode, tg.wTranAgentCode_Display, tg.wCompCName, tg.wCageCName ,
-                                     tg.wCurrCode , tg.wTransferName, tg.wTranType, tg.wIsInternalTran} into g
+                                 group tg by new {
+                                     tg.wCageCodeIn, tg.wTranAgentCodeIn, tg.wTranAgentCode, tg.wTranAgentCode_Display, tg.wCompCName, tg.wCageCName,
+                                     tg.wCurrCode, tg.wTransferName, tg.wTranType, tg.wIsInternalTran
+                                 } into g
                                  select new {
-                                   wCageCodeIn = g.Key.wCageCodeIn
-                                   ,wTranAgentCodeIn = g.Key.wTranAgentCodeIn
-                                   ,wTranAgentCode = g.Key.wTranAgentCode
-                                   ,wTranAgentCode_Display = g.Key.wTranAgentCode_Display
-                                   ,wCompCName = g.Key.wCompCName
-                                   ,wCageCName = g.Key.wCageCName
-                                   ,wCurrCode = g.Key.wCurrCode
+                                     wCageCodeIn = g.Key.wCageCodeIn
+                                   , wTranAgentCodeIn = g.Key.wTranAgentCodeIn
+                                   , wTranAgentCode = g.Key.wTranAgentCode
+                                   , wTranAgentCode_Display = g.Key.wTranAgentCode_Display
+                                   , wCompCName = g.Key.wCompCName
+                                   , wCageCName = g.Key.wCageCName
+                                   , wCurrCode = g.Key.wCurrCode
                                    //,wFxRate = g.Key.wFxRate
                                    //,wFxRateToHKD = g.Key.wFxRateToHKD
-                                   ,wTransferName = g.Key.wTransferName
-                                   ,wTranType = g.Key.wTranType
-                                   ,wIsInternalTran = g.Key.wIsInternalTran
-                                   ,wAmount = g.Sum(s => s.wAmount)
-                                   ,wAmountHKD = g.Sum(s => s.wAmountHKD)
-                                   ,wPenalty = g.Sum(s => s.wPenalty)
-                                   ,wPenaltyHKD = g.Sum(s => s.wPenaltyHKD)
-                                   ,TranID = g.Max(s => s.TranID)
-                                   ,DtlID = g.Max(s => s.DtlID)
-                                   ,wTranSeq = g.Max(s => s.wTranSeq)
-                                   ,wTranSubSeq = g.Max(s => s.wTranSubSeq)
+                                   , wTransferName = g.Key.wTransferName
+                                   , wTranType = g.Key.wTranType
+                                   , wIsInternalTran = g.Key.wIsInternalTran
+                                   , wAmount = g.Sum(s => s.wAmount)
+                                   , wAmountHKD = g.Sum(s => s.wAmountHKD)
+                                   , wPenalty = g.Sum(s => s.wPenalty)
+                                   , wPenaltyHKD = g.Sum(s => s.wPenaltyHKD)
+                                   , TranID = g.Max(s => s.TranID)
+                                   , DtlID = g.Max(s => s.DtlID)
+                                   , wTranSeq = g.Max(s => s.wTranSeq)
+                                   , wTranSubSeq = g.Max(s => s.wTranSubSeq)
                                  };
-                    
+
 
                     foreach (var item in result.OrderBy(o => o.TranID).ThenBy(o => o.DtlID).ThenBy(o => o.wTranSeq).ThenBy(o => o.wTranSubSeq)) {
                         TransferResultGroup.Add(new SetTransferCentreResult() {
                             wCageCodeIn = item.wCageCodeIn
-                            ,wTranAgentCodeIn = item.wTranAgentCodeIn
+                            , wTranAgentCodeIn = item.wTranAgentCodeIn
                             , wTranAgentCode = item.wTranAgentCode
                             , wTranAgentCode_Display = item.wTranAgentCode_Display
                             , wCompCName = item.wCompCName
@@ -154,15 +157,15 @@ namespace RollsMary.Base.ViewModel.Popup {
                             //, wFxRateToHKD = item.wFxRateToHKD
                             , wTransferName = item.wTransferName
                             , wTranType = item.wTranType
-                            , wIsInternalTran = item.wCageCodeIn == LoginInfo.wCageCodeIn && item.wIsInternalTran == 'N' ? 'N' : item.wIsInternalTran 
+                            , wIsInternalTran = item.wCageCodeIn == LoginInfo.wCageCodeIn && item.wIsInternalTran == 'N' ? 'N' : item.wIsInternalTran
                             , wAmount = item.wAmount
                             , wAmountHKD = item.wAmountHKD
                             , wPenalty = item.wPenalty
                             , wPenaltyHKD = item.wPenaltyHKD
                         });
                     }
-                } 
-                
+                }
+
             }
         }
 
@@ -776,10 +779,12 @@ namespace RollsMary.Base.ViewModel.Popup {
                     IsFlowTransferCentre = "Y";
                 }
 
-                foreach (var item in ((TransferCentreModel)ParamIn).pTM.TransferDtl) {
-                    if (item.CapitalDtl != null) {
-                        if (item.CapitalDtl.wIsInterest == 'Y') {
-                            WarningMsg = Lang.txtPJ_HOLDWarning;
+                if (((TransferCentreModel)ParamIn).pTM.TransferDtl != null) {
+                    foreach (var item in ((TransferCentreModel)ParamIn).pTM.TransferDtl) {
+                        if (item.CapitalDtl != null) {
+                            if (item.CapitalDtl.wIsInterest == 'Y') {
+                                WarningMsg = Lang.txtPJ_HOLDWarning;
+                            }
                         }
                     }
                 }

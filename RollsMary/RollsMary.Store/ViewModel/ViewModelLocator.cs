@@ -52,6 +52,7 @@ namespace RollsMary.Store.ViewModel {
             SimpleIoc.Default.Register<ChipTranLst_DICJViewModel>();
             SimpleIoc.Default.Register<AgentProfileHoldChipTranLstViewModel>();
             SimpleIoc.Default.Register<PopupMessageConfirmCashOutViewModel>();
+            SimpleIoc.Default.Register<ChipTranMTBChipExchangeViewModel>();
         }
         public static PrintPreviewCapitalTranBReceiptViewModel PrintPreviewCapitalTranBReceipt(string pKey) {
             string _key = Func.Get_RealKey<PrintPreviewCapitalTranBReceiptViewModel>(pKey);
@@ -201,6 +202,13 @@ namespace RollsMary.Store.ViewModel {
             return _vm;
 
         }
+        public static ChipTranMTBChipExchangeViewModel ChipTranMTBChipExchange(string pKey) {
+            string _key = Func.Get_RealKey<ChipTranMTBChipExchangeViewModel>(pKey);
+            ChipTranMTBChipExchangeViewModel _vm = ServiceLocator.Current.GetInstance<ChipTranMTBChipExchangeViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+
+        }
 
 
         /// <summary>
@@ -232,7 +240,7 @@ namespace RollsMary.Store.ViewModel {
             SimpleIoc.Default.Unregister<ChipTranLst_DICJViewModel>();
             SimpleIoc.Default.Unregister<AgentProfileHoldChipTranLstViewModel>();
             SimpleIoc.Default.Unregister<PopupMessageConfirmCashOutViewModel>();
-
+            SimpleIoc.Default.Unregister<ChipTranMTBChipExchangeViewModel>();
         }
     }
 }

@@ -493,5 +493,9 @@ namespace RollsMary.Wcf.Interfaces {
         SetTelebetTranDtlExtRp SetTelebetTranDtlExt(SetTelebetTranDtlExtRt pRt);
 
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetMTBAPlayFundIn")]
+        SetTelebetTranDtlExtRp SetMTBActionWalletFundIn(SetTelebetTranDtlExtRt pRt);
     }
 }

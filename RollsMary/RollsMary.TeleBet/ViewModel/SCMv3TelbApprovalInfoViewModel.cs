@@ -143,12 +143,12 @@ namespace RollsMary.TeleBet.ViewModel {
             if (ParamIn != null) {
                 if (ParamIn is Model.SCMv3TelbApprovalModel) {
                     RowID = ((Model.SCMv3TelbApprovalModel)ParamIn).wTelebetTranDtlRowID;
-                    IsShowCapitalType = ((Model.SCMv3TelbApprovalModel)ParamIn).bFlowCd == "SCMv3_APlay" ? true : false;
+                    IsShowCapitalType = ((Model.SCMv3TelbApprovalModel)ParamIn).bFlowCd == "MTB_APlay" ? true : false;
+                    //IsShowCapitalType = ((Model.SCMv3TelbApprovalModel)ParamIn).bFlowCd == "SCMv3_APlay" ? true : false;
                     if (ParamIn.bData is GetTelebetTranFundInRequestByRowIDResult) {
                         TelebetTranFundInRequestByRowID = (GetTelebetTranFundInRequestByRowIDResult)ParamIn.bData;
-                        TelebetTranFundInRequestByRowID = (GetTelebetTranFundInRequestByRowIDResult)ParamIn.bData;
                         UcAgentCdVM.wAgentCodeIn = TelebetTranFundInRequestByRowID.AgentCodeIn;
-                        CapitalType = TelebetTranFundInRequestByRowID.ActionType;
+                        CapitalType = ((Model.SCMv3TelbApprovalModel)ParamIn).bFlowCd == "MTB_APlay" ? "CHIPB_MARKER" : TelebetTranFundInRequestByRowID.ActionType;
                         IsCapitalTypeEnabled = string.IsNullOrWhiteSpace(CapitalType);
                         AmountChipB = TelebetTranFundInRequestByRowID.AmountChipB;
                         AmountMarker = TelebetTranFundInRequestByRowID.AmountMarker;
@@ -186,13 +186,14 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
-            if (ParamIn.bFlowCd == "SCMv3_APlay" && string.IsNullOrEmpty(CapitalType)) {
-
+            //if (ParamIn.bFlowCd == "SCMv3_APlay" && string.IsNullOrEmpty(CapitalType)) {
+            if (ParamIn.bFlowCd == "MTB_APlay" && string.IsNullOrEmpty(CapitalType)) {
                 ShowMessage(DialogType.Warning, Lang.txtChooseAction);
                 return false;
             }
 
-            if (ParamIn.bFlowCd == "SCMv3_APlay" && CapitalType == "CHIPB_MARKER") {
+            //if (ParamIn.bFlowCd == "SCMv3_APlay" && CapitalType == "CHIPB_MARKER") {
+            if (ParamIn.bFlowCd == "MTB_APlay" && CapitalType == "CHIPB_MARKER") {
                 //Check金額是否一致
                 if (TelebetTranFundInRequestByRowID.Amount != ((AmountChipB ?? 0) + (AmountMarker ?? 0))) {
                     ShowMessage(DialogType.Warning, Lang.msgErrorChipB_MarkerAmtNotMatch);
@@ -264,7 +265,8 @@ namespace RollsMary.TeleBet.ViewModel {
                 //目前只有SCMv3_APlay才會Save 出碼類型, 卡錢金額, 出M金額
                 //1.1  
                 bool _isSaveExtOK = true;
-                if (ParamIn.bFlowCd == "SCMv3_APlay") {
+                //if (ParamIn.bFlowCd == "SCMv3_APlay") {
+                if (ParamIn.bFlowCd == "MTB_APlay") {
                     _isSaveExtOK = false; //Save成功後, 設置爲true,否則不讓過
                     //  2019-05-13   保存卡钱、出M数据
                     if (CapitalType == "CHIPB_MARKER") {
@@ -347,9 +349,9 @@ namespace RollsMary.TeleBet.ViewModel {
                 Step 3(wSeq=6). 綜合理財存錢 wFinancialServiceType = 'DEPOSIT'
                 */
                 int? _nextSeqNo = null;
-                if (CapitalType == "CHIPB_MARKER") {
-                    _nextSeqNo = 4;
-                }
+                //if (CapitalType == "CHIPB_MARKER") {
+                //    _nextSeqNo = 4;
+                //}
                 Set_FlowPage(new FlowModel() {
                     bFunctionCd = FunctionCd,
                     bFlowCd = FlowCd,

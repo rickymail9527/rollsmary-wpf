@@ -30,7 +30,9 @@ AS
 		--     NotReturnMAmt NUMERIC(18,4),
 		--	 WinLossAmount NUMERIC(18,4),
 		--	 RemainAmount NUMERIC(18,4), --2019-05-07，OP#26233,好E投錢包中加入未回M大數
-		--   RemainAmountActual NUMERIC(18,4)   --OP#24801,錢包餘點實際金額
+		--   RemainAmountActual NUMERIC(18,4),   --OP#24801,錢包餘點實際金額
+		--   AmountCash NUMERIC(18,4),	 
+		--	 AmountMarker NUMERIC(18,4)		  
 		--);
 		--SELECT *  FROM @rtnTable;
 		--End Return dbml
@@ -40,15 +42,20 @@ AS
 			Ratio DECIMAL(18,4)
 		);
 
+		----------------------------------------------------------------------------------
+		--pls check [SUNERP].[spq].[SetTelebetWalletTran_CalcRemainAmount_ByRowID] when you update @RatioList 's  value
 		INSERT INTO @RatioList ( CurrCode, Ratio )
 		VALUES ('CNY', 0),
 			   ('CNY', 50.0000),
 			   ('CNY', 85.0000), --2018-08-02 好E投  代理佣金(18年8月1日起) CNY 從88-->85,   HKD 從86-->80,
+			   ('CNY', 87.0000),
 			   ('CNY', 88.0000),
 			   ('HKD', 0),
 			   ('HKD', 50.0000),
 			   ('HKD', 80.0000),
+			   ('HKD', 83.0000),
 			   ('HKD', 86.0000);
+		
 
 		CREATE TABLE #sGameHistWinLoss (
 			AdmissionID		BIGINT,
@@ -152,16 +159,15 @@ AS
         ELSE	
 		BEGIN
 
-			;WITH cteTelebetWalletBal AS(
-				SELECT * FROM dbo.TelebetWalletBal  WHERE AgentCodeIn = @pAgentCodeIn
-			),	
-			cteAmount AS(
+			;WITH cteAmount AS(
 				SELECT ctwb.AgentCodeIn, r.CurrCode,r.Ratio,
 						SUM(IIF(ctwb.ActionType <> 'ASSIGN_POINT',ctwb.Amount,0)) AS InAmount,
-						SUM(IIF(ctwb.ActionType = 'ASSIGN_POINT',ABS(ctwb.Amount),0)) AS OutAmount,						
+						SUM(IIF(ctwb.ActionType = 'ASSIGN_POINT',ABS(ctwb.Amount),0)) AS OutAmount,								
+						SUM(IIF(ctwb.ActionType <> 'ASSIGN_POINT',ctwb.AmountC,0)) AS AmountCash,	   						
+						SUM(IIF(ctwb.ActionType <> 'ASSIGN_POINT',ctwb.AmountI+ctwb.AmountMI+ctwb.AmountCI+ctwb.AmountS,0)) AS AmountMarker,
 						ISNULL(SUM (ctwb.Amount), 0) AS RemainAmount
 				FROM @RatioList AS r 
-				LEFT JOIN cteTelebetWalletBal AS ctwb 
+				LEFT JOIN dbo.TelebetWalletBal AS ctwb 
 					ON r.CurrCode = ctwb.CurrCode 
 					AND r.Ratio = ctwb.Ratio			
 				GROUP BY ctwb.AgentCodeIn, r.CurrCode, r.Ratio
@@ -186,7 +192,7 @@ AS
 				ma.wAgentCodeIn AS AgentCodeIn,
 				ma.wCName AS AgentCName,
 				ma.wAgentCode AS AgentCode,
-				ma.wAgentCode_Display AS AgentCode_Display,
+				ma.wAgentCode_Display AS AgentCode_Display,				
 				amt.CurrCode,
 				amt.Ratio,
 				amt.InAmount,
@@ -194,7 +200,9 @@ AS
 				ISNULL(sghwl.WinLossAmount,0) AS WinLossAmount, 
 			    ISNULL(nrma.NotReturnMAmt,0) AS NotReturnMAmt,
 				ISNULL(amt.RemainAmount,0) AS RemainAmount,
-                ISNULL(amt.RemainAmount,0) * ((100 - ISNULL(amt.Ratio,0))/100)  AS RemainAmountActual
+                ISNULL(amt.RemainAmount,0) * ((100 - ISNULL(amt.Ratio,0))/100)  AS RemainAmountActual, 				
+				ISNULL(amt.AmountCash, 0) AmountCash,
+				ISNULL(amt.AmountMarker, 0) AmountMarker
 			FROM RollsMary.dbo.mAgent AS ma
 			INNER JOIN cteAmount AS amt
 				ON amt.AgentCodeIn = ma.wAgentCodeIn
