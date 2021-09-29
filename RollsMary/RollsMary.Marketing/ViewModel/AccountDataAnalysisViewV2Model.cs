@@ -1950,28 +1950,28 @@ namespace RollsMary.Marketing.ViewModel {
                 case "TotalRollingOperate":
                     _rtn = Lang.txtAgentList_Product + "-" + Lang.txtOperate;
                     break;
-                case "TotalRollingTelebet":
-                case "TotalRollingTel":
-                    _rtn = Lang.txtAgentList_Product + "-" + Lang.txtTelebet;
-                    break;
+                //case "TotalRollingTelebet":
+                //case "TotalRollingTel":
+                //    _rtn = Lang.txtAgentList_Product + "-" + Lang.txtTelebet;
+                //    break;
                 case "TotalRollingCNY_USED":
                     _rtn = Lang.txtAgentList_Product + "-" + Lang.txtCNY + "-" + Lang.txtInUsed;
                     break;
                 case "TotalRollingOperate_USED":
                     _rtn = Lang.txtAgentList_Product + "-" + Lang.txtOperate + "-" + Lang.txtInUsed;
                     break;
-                case "TotalRollingTelebet_USED":
-                    _rtn = Lang.txtAgentList_Product + "-" + Lang.txtTelebet + "-" + Lang.txtInUsed;
-                    break;
+                //case "TotalRollingTelebet_USED":
+                //    _rtn = Lang.txtAgentList_Product + "-" + Lang.txtTelebet + "-" + Lang.txtInUsed;
+                //    break;
                 case "TotalRollingCNY_NOTUSE":
                     _rtn = Lang.txtAgentList_Product + "-" + Lang.txtCNY + "-" + Lang.txtNotUsed;
                     break;
                 case "TotalRollingOperate_NOTUSE":
                     _rtn = Lang.txtAgentList_Product + "-" + Lang.txtOperate + "-" + Lang.txtNotUsed;
                     break;
-                case "TotalRollingTelebet_NOTUSE":
-                    _rtn = Lang.txtAgentList_Product + "-" + Lang.txtTelebet + "-" + Lang.txtNotUsed;
-                    break;
+                //case "TotalRollingTelebet_NOTUSE":
+                //    _rtn = Lang.txtAgentList_Product + "-" + Lang.txtTelebet + "-" + Lang.txtNotUsed;
+                //    break;
                 case "AppointmentValid":
                     _rtn = Lang.txtAgentLst_AppointmentValid;
                     break;
@@ -2011,9 +2011,9 @@ namespace RollsMary.Marketing.ViewModel {
                 case "Product_PRODUCT_ROLLING_CNY":
                     _rtn = Lang.txtProductSpread + "-" + Lang.txtCNY;
                     break;
-                case "Product_PRODUCT_ROLLING_TEL":
-                    _rtn = Lang.txtProductSpread + "-" + Lang.global_txtCustTelB;
-                    break;
+                //case "Product_PRODUCT_ROLLING_TEL":
+                    //_rtn = Lang.txtProductSpread + "-" + Lang.global_txtCustTelB;
+                    //break;
                 case "Product_PRODUCT_ROLLING_B":
                     _rtn = Lang.txtProductSpread + "-" + Lang.txtBRolling;
                     break;
@@ -2029,9 +2029,9 @@ namespace RollsMary.Marketing.ViewModel {
                 case "AreaMacauProduct_AREAMACAUPRODUCT_ROLLING_A":
                     _rtn = Lang.txtMDChartGroupType_AreaMacauProduct + "-" + Lang.txtChipTypeA;
                     break;
-                case "AreaMacauProduct_AREAMACAUPRODUCT_TEL":
-                    _rtn = Lang.txtMDChartGroupType_AreaMacauProduct + "-" + Lang.global_txtCustTelB;
-                    break;
+                //case "AreaMacauProduct_AREAMACAUPRODUCT_TEL":
+                   // _rtn = Lang.txtMDChartGroupType_AreaMacauProduct + "-" + Lang.global_txtCustTelB;
+                    //break;
                 case "AreaMacauProduct_AREAMACAUPRODUCT_ROLLING_CNY":
                     _rtn = Lang.txtMDChartGroupType_AreaMacauProduct + "-" + Lang.txtCNY;
                     break;
@@ -2047,10 +2047,10 @@ namespace RollsMary.Marketing.ViewModel {
                 case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_B":
                     _rtn = Lang.txtMDChartGroupType_AreaManilaProduct + "-" + Lang.txtBRolling;
                     break;
-                case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_TELEBET":
-                case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_TEL":
-                    _rtn = Lang.txtMDChartGroupType_AreaManilaProduct + "-" + Lang.global_txtCustTelB;
-                    break;
+                //case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_TELEBET":
+                //case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_TEL":
+                //    _rtn = Lang.txtMDChartGroupType_AreaManilaProduct + "-" + Lang.global_txtCustTelB;
+                //    break;
                 case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_OPERATE":
                     _rtn = Lang.txtMDChartGroupType_AreaManilaProduct + "-" + Lang.txtOperate;
                     break;
@@ -2072,9 +2072,9 @@ namespace RollsMary.Marketing.ViewModel {
                 case "AreaOverseaProduct_AREAOVERSEAPRODUCT_ROLLING_B":
                     _rtn = Lang.txtMDFilter_AreaOverseaProduct_Rolling_B;
                     break;
-                case "AreaOverseaProduct_AREAOVERSEAPRODUCT_ROLLING_TEL":
-                    _rtn = Lang.txtMDFilter_AreaOverseaProduct_Rolling_Tel;
-                    break;
+                //case "AreaOverseaProduct_AREAOVERSEAPRODUCT_ROLLING_TEL":
+                   // _rtn = Lang.txtMDFilter_AreaOverseaProduct_Rolling_Tel;
+                    //break;
                 case "AreaOverseaProduct_AREAOVERSEAPRODUCT_ROLLING_OPERATE":
                     _rtn = Lang.txtMDFilter_AreaOverseaProduct_Rolling_Op;
                     break;
@@ -2816,9 +2816,9 @@ namespace RollsMary.Marketing.ViewModel {
                 case "PRODUCT":
                 case "TotalRollingOperate":
                 case "TotalRollingCNY":
-                case "TotalRollingTel":
-                    LoadProduct(pParam.ToString());
-                    break;
+                //case "TotalRollingTel":
+                    //LoadProduct(pParam.ToString());
+                   // break;
                 case "CREDIT":
                     LoadCredit();
                     break;
@@ -2895,7 +2895,8 @@ namespace RollsMary.Marketing.ViewModel {
             }
 
             if (pParam.ToString() != "MAINCHART" && pParam.ToString() != "FIRSTPAGE" && pParam.ToString() != "SECONDPAGE" && !pParam.ToString().ToUpper().StartsWith("LOCATION")
-            && pParam.ToString() != "PRODUCT" && pParam.ToString() != "TotalRollingOperate" && pParam.ToString() != "TotalRollingCNY" && pParam.ToString() != "TotalRollingTel") {
+            && pParam.ToString() != "PRODUCT" && pParam.ToString() != "TotalRollingOperate" && pParam.ToString() != "TotalRollingCNY" //&& pParam.ToString() != "TotalRollingTel"
+            ) {
                 if (IsMeetingOrDinner) {
                     LoadAgentList();
                 }
