@@ -76,6 +76,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     wYear = ((PopupAgentSummaryListModel)ParamIn).pYear;
                     wMonth = ((PopupAgentSummaryListModel)ParamIn).pMonth;
                     wLocation = ((PopupAgentSummaryListModel)ParamIn).pLocation;
+                    WithHiddenPlay= ((PopupAgentSummaryListModel)ParamIn).pWithHiddenPlay;//OP#44927,保密玩
                     RecordCount = DataSet.Count;
 
                     _paramCurrCode = wCurrCode;
@@ -761,7 +762,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
                             pCompNo = wCompNo == 0 ? (((PopupAgentSummaryListModel)ParamIn).pCompNo) : wCompNo,
                             pCageCodeIn = wCageCodeIn == "" ? (((PopupAgentSummaryListModel)ParamIn).pCageCodeIn) : wCageCodeIn,
                             bPageNum = __UcPagerVM.PageNum,
-                            bPageSize = __UcPagerVM.PageSize
+                            bPageSize = __UcPagerVM.PageSize,
+                            pWithHiddenPlay = WithHiddenPlay
                         });
                     if (_PopRollChkSumRp.msg == "OK") {
                         if (_PopRollChkSumRp.wRecordCount > 0) {
@@ -1015,6 +1017,11 @@ namespace RollsMary.Agent.ViewModel.Popup {
         public string wChipCode {
             get { return __wChipCode; }
             set { Set(() => wChipCode, ref __wChipCode, value); }
+        }
+        private char __withHiddenPlay='N';
+        public char WithHiddenPlay {
+            get { return __withHiddenPlay; }
+            set { Set(() => WithHiddenPlay, ref __withHiddenPlay, value); }
         }
 
         private Visibility __VisDepositType = Visibility.Collapsed;

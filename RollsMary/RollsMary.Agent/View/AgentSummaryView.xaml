@@ -2986,6 +2986,23 @@
                         <StackPanel Visibility="{Binding IsShowCompAllStatusDtl, Converter={StaticResource BoolToVisibilityConverter}}">
                             <StackPanel Orientation="Horizontal">
                                 <uc:UcCompanyView DataContext="{Binding UcCompAllStatusVM}" />
+                                <Border>
+                                    <StackPanel Margin="0,0,0,0" DockPanel.Dock="Left" Orientation="Horizontal" Visibility="{Binding IsShowHiddenPlay, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="MouseLeftButtonDown">
+                                                <i:InvokeCommandAction Command="{Binding ShowHiddenPlay_CACommand}"   />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                        <TextBlock
+                                        Margin="10,0,0,0"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.wIsHiddenPlay}" />
+                                        <CheckBox
+                                        Margin="5,0,0,0"
+                                        Command="{Binding ShowHiddenPlay_CACommand}" 
+                                        IsChecked="{Binding Path=wIsHiddenPlay_CA, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}"/>
+                                    </StackPanel>
+                                </Border>
                                 <TextBlock
                                     Margin="30,0,0,0"
                                     VerticalAlignment="Center"
@@ -6153,15 +6170,23 @@
                                         <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.global_txtDatePeriod}" />
                                         <uc:UcDateTimePeriodView x:Name="ucperiod" DataContext="{Binding LastWinLoss_UcDateTimePeriodVM}" />
                                     </StackPanel>
-                                    <StackPanel Margin="0,0,0,0" DockPanel.Dock="Left" Orientation="Horizontal" Visibility="{Binding IsShowHiddenPlay, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border>
+                                        <StackPanel Margin="0,0,0,0" DockPanel.Dock="Left" Orientation="Horizontal"  Visibility="{Binding IsShowHiddenPlay, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="MouseLeftButtonDown">
+                                                <i:InvokeCommandAction Command="{Binding ShowHiddenPlay_WLCommand}"/>
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
                                         <TextBlock
                                         Margin="-40,0,0,0"
                                         Style="{StaticResource LabelStyle}"
                                         Text="{x:Static lang:Lang.wIsHiddenPlay}" />
-                                        <CheckBox
+                                            <CheckBox
                                             Margin="5,0,0,0"
+                                            Command="{Binding ShowHiddenPlay_WLCommand}"
                                             IsChecked="{Binding Path=wIsHiddenPlay_WL, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}"/>
-                                    </StackPanel>
+                                        </StackPanel>
+                                    </Border>
 
                                 </StackPanel>
                                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -6871,15 +6896,23 @@
                                         GroupName="ShowSubAgentLevel"
                                         IsChecked="{Binding wRbNameShow, Mode=TwoWay}" />
                                 </StackPanel>
-                                <StackPanel Margin="0,0,0,0" DockPanel.Dock="Left" Orientation="Horizontal" Visibility="{Binding IsShowHiddenPlay, Converter={StaticResource BoolToVisibilityConverter}}">
-                                    <TextBlock
+                                <Border>
+                                    <StackPanel Margin="0,0,0,0" DockPanel.Dock="Left" Orientation="Horizontal" Visibility="{Binding IsShowHiddenPlay, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="MouseLeftButtonDown">
+                                                <i:InvokeCommandAction Command="{Binding ShowHiddenPlay_RbCommand}"   />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                        <TextBlock
                                         Margin="10,0,0,0"
                                         Style="{StaticResource LabelStyle}"
                                         Text="{x:Static lang:Lang.wIsHiddenPlay}" />
-                                    <CheckBox
-                                            Margin="5,0,0,0"
-                                            IsChecked="{Binding Path=wIsHiddenPlay_Rb, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}"/>
-                                </StackPanel>
+                                        <CheckBox
+                                        Margin="5,0,0,0"
+                                        Command="{Binding ShowHiddenPlay_RbCommand}" 
+                                        IsChecked="{Binding Path=wIsHiddenPlay_Rb, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}"/>
+                                    </StackPanel>
+                                </Border>
                                 <Button
                                     x:Name="btnSearch"
                                     MinWidth="24"

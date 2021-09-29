@@ -1702,7 +1702,7 @@ namespace RollsMary.Data.Infos.Agent {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_CreditSummary)) {
                     _dc.CommandTimeout = 300;
 
-                    _rtnList = _dc.GetAgentSummary_AmountByCurrCode(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.pCardCodeIn, pRt.pShowCommDrink, pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn).ToList();
+                    _rtnList = _dc.GetAgentSummary_AmountByCurrCode(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.pCardCodeIn, pRt.pShowCommDrink, pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn, pRt.pWithHiddenPlay).ToList();
                 }
                 pMsg = "OK";
 
@@ -1949,7 +1949,7 @@ namespace RollsMary.Data.Infos.Agent {
             List<GetRollChkSum_ByCurrCodeResult> _rtnList = new List<GetRollChkSum_ByCurrCodeResult>();
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
-                    _rtnList = _dc.GetRollChkSum_ByCurrCode(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.pLocation, pRt.pCurrCode, pRt.pCompNo, pRt.pCageCodeIn, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetRollChkSum_ByCurrCode(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.pLocation, pRt.pCurrCode, pRt.pCompNo, pRt.pCageCodeIn, pRt.pWithHiddenPlay, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -3110,7 +3110,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = 300;
-                    _rtnList = _dc.GetAgentSummary_RollingAmtByComp(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCompNo, pRt.pCageCodeIn, pRt.pLocationGrp, pRt.pCurrCode).ToList();
+                    _rtnList = _dc.GetAgentSummary_RollingAmtByComp(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCompNo, pRt.pCageCodeIn, pRt.pLocationGrp, pRt.pCurrCode, pRt.pWithHiddenPlay).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
