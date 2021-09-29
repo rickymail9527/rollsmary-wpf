@@ -28146,6 +28146,9 @@ namespace RollsMary.Agent.AgentService {
         private string pShowCommDrinkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pWithHiddenPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -28258,6 +28261,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pShowCommDrinkField, value) != true)) {
                     this.pShowCommDrinkField = value;
                     this.RaisePropertyChanged("pShowCommDrink");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pWithHiddenPlay {
+            get {
+                return this.pWithHiddenPlayField;
+            }
+            set {
+                if ((this.pWithHiddenPlayField.Equals(value) != true)) {
+                    this.pWithHiddenPlayField = value;
+                    this.RaisePropertyChanged("pWithHiddenPlay");
                 }
             }
         }

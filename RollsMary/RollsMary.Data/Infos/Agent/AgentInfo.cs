@@ -1702,7 +1702,7 @@ namespace RollsMary.Data.Infos.Agent {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_CreditSummary)) {
                     _dc.CommandTimeout = 300;
 
-                    _rtnList = _dc.GetAgentSummary_AmountByCurrCode(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.pCardCodeIn, pRt.pShowCommDrink, pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn).ToList();
+                    _rtnList = _dc.GetAgentSummary_AmountByCurrCode(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.pCardCodeIn, pRt.pShowCommDrink, pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn, pRt.pWithHiddenPlay).ToList();
                 }
                 pMsg = "OK";
 
