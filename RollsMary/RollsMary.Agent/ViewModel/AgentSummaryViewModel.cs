@@ -318,6 +318,11 @@ namespace RollsMary.Agent.ViewModel {
             Agent_SelectionChangedCommand = new RelayCommand(OnAgent_SelectionChanged);
             ShowECommunicationCommand = new RelayCommand(OnShowECommunicationCommand);
             ShowAgentFollowHistoryCommand = new RelayCommand(OnShowAgentFollowHistoryCommand);
+            //OP#44927
+            ShowHiddenPlay_WLCommand = new RelayCommand(OnShowHiddenPlay_WLCommand);
+            ShowHiddenPlay_RbCommand = new RelayCommand(OnShowHiddenPlay_RbCommand);
+            ShowHiddenPlay_CACommand = new RelayCommand(OnShowHiddenPlay_CACommand);
+
             AddNewVIPPersonCommand = new RelayCommand(OnAddNewVIPPerson);
             AddRollingCentreCommand = new RelayCommand(OnAddRollingCentreCommand);
             EditMDAgentCommand = new RelayCommand(OnEditMDAgent);
@@ -395,6 +400,10 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand ShowECommunicationCommand { get; private set; }
 
         public RelayCommand ShowAgentFollowHistoryCommand { get; private set; }
+        //OP#44927
+        public RelayCommand ShowHiddenPlay_WLCommand { get; private set; }
+        public RelayCommand ShowHiddenPlay_RbCommand { get; private set; }
+        public RelayCommand ShowHiddenPlay_CACommand { get; private set; }
 
         public RelayCommand ExportCustWinLossCommand { get; private set; }
 
@@ -2283,9 +2292,11 @@ namespace RollsMary.Agent.ViewModel {
 
         // 保密玩
         private char __wIsHiddenPlay_WL = 'N';
-        public char wIsHiddenPlay_WL { get { return __wIsHiddenPlay_WL; } set { Set(() => wIsHiddenPlay_WL, ref __wIsHiddenPlay_WL, value); /*Load_CustWinLossTran();*/ _LastWinLoss_UcPagerVM.PageNum = 1; } }
+        public char wIsHiddenPlay_WL { get { return __wIsHiddenPlay_WL; } set { Set(() => wIsHiddenPlay_WL, ref __wIsHiddenPlay_WL, value); /*Load_CustWinLossTran();*/ } }
         private char __wIsHiddenPlay_Rb = 'N';
-        public char wIsHiddenPlay_Rb { get { return __wIsHiddenPlay_Rb; } set { Set(() => wIsHiddenPlay_Rb, ref __wIsHiddenPlay_Rb, value); } }
+        public char wIsHiddenPlay_Rb { get { return __wIsHiddenPlay_Rb; } set { Set(() => wIsHiddenPlay_Rb, ref __wIsHiddenPlay_Rb, value); /*Load_AgentRollingAmt();*/ } }
+        private char __wIsHiddenPlay_CA = 'N';
+        public char wIsHiddenPlay_CA { get { return __wIsHiddenPlay_CA; } set { Set(() => wIsHiddenPlay_CA, ref __wIsHiddenPlay_CA, value); } }
 
 
         private int __creditAmtFirstWidth = 100;
@@ -4386,7 +4397,8 @@ namespace RollsMary.Agent.ViewModel {
                     pLocation = UcCompAllStatusVM.SelectedLocation == null ? "" : UcCompAllStatusVM.SelectedLocation.wLocation,
                     //pCompNo = LoginInfo.wCompNo --2015年7月28日09:28:54
                     pCompNo = UcCompAllStatusVM.SelectedCompany == null ? 0 : UcCompAllStatusVM.SelectedCompany.wCompNo,
-                    pCageCodeIn = UcCompAllStatusVM.SelectedCompany == null ? "" : UcCompAllStatusVM.SelectedCompany.wCageCodeIn
+                    pCageCodeIn = UcCompAllStatusVM.SelectedCompany == null ? "" : UcCompAllStatusVM.SelectedCompany.wCageCodeIn,
+                    pWithHiddenPlay = wIsHiddenPlay_CA
 
 
                 };
@@ -5181,6 +5193,31 @@ namespace RollsMary.Agent.ViewModel {
             SearchStr = "";
         }
 
+        private void OnShowHiddenPlay_WLCommand() {
+            if (wIsHiddenPlay_WL == 'Y') {
+                wIsHiddenPlay_WL = 'N';
+                SearchStr = "查數易 - 最近輸贏數 - 顯示保密玩";
+                Check_ActionCodeProcess("SHOWHIDDENPLAY", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "wIsHiddenPlay_WL" }, ViewModelCode.AGENT_SUMMARY, null);
+                SearchStr = "";
+            }
+        }
+
+        private void OnShowHiddenPlay_RbCommand() {
+            if (wIsHiddenPlay_Rb == 'Y') {
+                wIsHiddenPlay_Rb = 'N';
+                SearchStr = "查數易 - 轉碼概況 - 顯示保密玩";
+                Check_ActionCodeProcess("SHOWHIDDENPLAY", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "wIsHiddenPlay_Rb" }, ViewModelCode.AGENT_SUMMARY, null);
+                SearchStr = "";
+            }
+        }
+        private void OnShowHiddenPlay_CACommand() {
+            if (wIsHiddenPlay_CA == 'Y') {
+                wIsHiddenPlay_CA = 'N';
+                SearchStr = "查數易 - 集團概況 - 顯示保密玩";
+                Check_ActionCodeProcess("SHOWHIDDENPLAY", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "wIsHiddenPlay_CA" }, ViewModelCode.AGENT_SUMMARY, null);
+                SearchStr = "";
+            }
+        }
         private void Set_AgentRelation(Char pOtherAgent) {
             if (CreditControlAgent != null) {
                 if (CreatePopup(typeof(Base.View.Popup.PopupAgentRelateView).Module.Name,
@@ -5324,6 +5361,18 @@ namespace RollsMary.Agent.ViewModel {
 
                     }
 
+                    if (pActionType == "SHOWHIDDENPLAY") {
+                        if (pParam.bType == "wIsHiddenPlay_Rb") {
+                            wIsHiddenPlay_Rb = 'Y';
+                            Load_AgentRollingAmt();
+                        } else if (pParam.bType == "wIsHiddenPlay_WL") {
+                            wIsHiddenPlay_WL = 'Y';
+                            _LastWinLoss_UcPagerVM.PageNum = 1;
+                        } else if (pParam.bType == "wIsHiddenPlay_CA") {
+                            wIsHiddenPlay_CA = 'Y';
+                            Load_AgentSummary_CompAll();
+                        }
+                    }
 
                     if (pActionType == "UPDATE")
                         if ((string)pParam.bData == "CheckIVR") {
