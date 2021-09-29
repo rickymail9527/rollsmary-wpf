@@ -73,10 +73,10 @@
                                 </b:ListBoxEx.ItemsPanel>
                                 <b:ListBoxEx.ItemTemplate>
                                     <DataTemplate>
-                                        <StackPanel Orientation="Horizontal" Margin="3,0" Width="200">
+                                        <StackPanel Orientation="Horizontal" Margin="3,0" MinWidth="210" Width="Auto">
                                             <Button x:Name="btnDelete" ToolTip="{Binding Path=wFullTitle}" Command="{Binding DataContext.ItemRemoveCommand,
                                     RelativeSource={ RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}}}" 
-                                        CommandParameter="{Binding}" Margin="2,0,0,0" BorderThickness="0"  MinWidth="24" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        CommandParameter="{Binding}" Margin="2,0,3,0" BorderThickness="0"  MinWidth="24" VerticalAlignment="Center" HorizontalAlignment="Center">
                                                 <Image Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/grey_bin_17x20.png" Stretch="Fill"/>
                                             </Button>
                                             <TextBlock Text="{Binding wRoleTitle}" VerticalAlignment="Center" />
@@ -102,7 +102,7 @@
                                 </b:ListBoxEx.ItemsPanel>
                                 <b:ListBoxEx.ItemTemplate>
                                     <DataTemplate>
-                                        <StackPanel Orientation="Horizontal" Margin="3,0" Width="200">
+                                        <StackPanel Orientation="Horizontal" Margin="3,0" MinWidth="200" Width="Auto">
                                             <Button x:Name="btnListAdd" Tag="{Binding Path=wTitle}" Command="{Binding DataContext.ItemAddCommand,
                                     RelativeSource={ RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}}}" 
                                         CommandParameter="{Binding}" Margin="2,0,3,0" BorderThickness="0"  MinWidth="24" VerticalAlignment="Center" HorizontalAlignment="Center">
