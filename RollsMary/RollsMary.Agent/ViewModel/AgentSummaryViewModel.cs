@@ -5199,7 +5199,8 @@ namespace RollsMary.Agent.ViewModel {
                 SearchStr = "查數易 - 最近輸贏數 - 顯示保密玩";
                 Check_ActionCodeProcess("SHOWHIDDENPLAY", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "wIsHiddenPlay_WL" }, ViewModelCode.AGENT_SUMMARY, null);
                 SearchStr = "";
-            }
+            }else
+                _LastWinLoss_UcPagerVM.PageNum = 1;
         }
 
         private void OnShowHiddenPlay_RbCommand() {
@@ -5208,7 +5209,8 @@ namespace RollsMary.Agent.ViewModel {
                 SearchStr = "查數易 - 轉碼概況 - 顯示保密玩";
                 Check_ActionCodeProcess("SHOWHIDDENPLAY", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "wIsHiddenPlay_Rb" }, ViewModelCode.AGENT_SUMMARY, null);
                 SearchStr = "";
-            }
+            }else
+                Load_AgentRollingAmt();
         }
         private void OnShowHiddenPlay_CACommand() {
             if (wIsHiddenPlay_CA == 'Y') {
@@ -5217,6 +5219,8 @@ namespace RollsMary.Agent.ViewModel {
                 Check_ActionCodeProcess("SHOWHIDDENPLAY", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "wIsHiddenPlay_CA" }, ViewModelCode.AGENT_SUMMARY, null);
                 SearchStr = "";
             }
+            else
+                Load_AgentSummary_CompAll();
         }
         private void Set_AgentRelation(Char pOtherAgent) {
             if (CreditControlAgent != null) {
@@ -8648,7 +8652,8 @@ namespace RollsMary.Agent.ViewModel {
                             pCompNo = UcCompAllStatusVM.wCompNo,
                             pCageCodeIn = UcCompAllStatusVM.wCageCodeIn,
                             pLocationGrp = UcCompAllStatusVM.SelectedLocation.wLocationGrp,
-                            pCurrCode = ((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode
+                            pCurrCode = ((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode,
+                            pWithHiddenPlay = wIsHiddenPlay_CA
                         });
                     if (((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode != "HKD")
                         _GridView.Columns.Add(_Col_wRollAmtHKD);
@@ -8665,7 +8670,8 @@ namespace RollsMary.Agent.ViewModel {
                                 pCompNo = UcCompAllStatusVM.wCompNo,
                                 pCurrCode = ((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode,
                                 pLocation = UcCompAllStatusVM.wLocation,
-                                pPage = _pPage
+                                pPage = _pPage,
+                                pWithHiddenPlay = wIsHiddenPlay_CA
                             },
                             true, ActionType.INSERT);
                         } else {

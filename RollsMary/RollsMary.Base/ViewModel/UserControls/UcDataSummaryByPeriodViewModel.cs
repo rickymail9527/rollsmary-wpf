@@ -187,7 +187,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 SearchStr = "查數易 - 轉碼概況月份 - 顯示保密玩";
                 Check_ActionCodeProcess("SHOWHIDDENPLAY", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "wIsHiddenPlay_Rb" }, ViewModelCode.AGENT_SUMMARY, null);
                 SearchStr = "";
-            }
+            }else
+                LoadRollingData();
         }
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pFunctionCd == "AGENT_SUMMARY" && pActionType == "SHOWHIDDENPLAY") {
