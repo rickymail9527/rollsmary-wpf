@@ -511,6 +511,8 @@
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
+                                        <GridViewColumn DisplayMemberBinding="{Binding wIsHiddenPlay}" Header="{x:Static lang:Lang.wIsHiddenPlay}" />
+
                                     </GridView>
                                 </sc:ListViewEx.View>
                             </sc:ListViewEx>

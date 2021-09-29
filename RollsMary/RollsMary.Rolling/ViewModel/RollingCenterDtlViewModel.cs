@@ -4005,7 +4005,12 @@ namespace RollsMary.Rolling.ViewModel {
                 string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
                 var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
 
-                BasePrintSlipWithQRCode("", _qrCode, UcAgentVM.wAgentCode + " " + pRecord.wCardCode, LoginInfo.wPrinterRolling);
+                if (wIsHiddenPlay == 'Y') {
+                    BasePrintSlipWithQRCode("", _qrCode, wRefNo, LoginInfo.wPrinterRolling);
+                } else {
+                    BasePrintSlipWithQRCode("", _qrCode, UcAgentVM.wAgentCode + " " + pRecord.wCardCode, LoginInfo.wPrinterRolling);
+                }
+                
             }
 
         }
