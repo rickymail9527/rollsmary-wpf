@@ -1048,19 +1048,40 @@
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
             <StackPanel>
                 <!--  MD Boss  -->
-                <AdornerDecorator>
+                <AdornerDecorator Visibility="{Binding IsShowMDBoss, Converter={StaticResource BoolToVisibilityConverter}}">
                     <StackPanel
                         Margin="0,0,0,10"
                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl_MDBoss}"
                         b:AdornerBehaviour.ShowAdorner="{Binding IsMDBossBusy}"
                         Visibility="{Binding ShowMDBoss, Converter={StaticResource BoolToVisibilityConverter}}">
                         <Border Style="{StaticResource BorderStyle_Header}">
-                            <TextBlock
-                                Margin="10,0,0,0"
-                                Style="{StaticResource TextStyle_Header}"
-                                Text="{x:Static lang:Lang.txt_MDBossInfo}" />
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="MouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding ShowDtl_Command}" CommandParameter="MDBOSS" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                            <DockPanel LastChildFill="False">
+                                <StackPanel
+                                    HorizontalAlignment="Left"
+                                    DockPanel.Dock="Left"
+                                    Orientation="Horizontal">
+                                    <Button
+                                        Command="{Binding ShowDtl_Command}"
+                                        CommandParameter="MDBOSS"
+                                        Style="{StaticResource ButtonStyle_ShowDetail}" />
+                                    <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txt_MDBossInfo}" />
+                                </StackPanel>
+                                <StackPanel
+                                    Height="25"
+                                    Margin="0,0,10,0"
+                                    DockPanel.Dock="Right"
+                                    Orientation="Horizontal">
+                                    <TextBox Style="{StaticResource TextBoxStyle_Search}" Text="{Binding FilterDocRemark, UpdateSourceTrigger=PropertyChanged, NotifyOnSourceUpdated=True, NotifyOnTargetUpdated=True}" />
+                                    <Button Style="{StaticResource ButtonStyle_TextBoxSearch}" />
+                                </StackPanel>
+                            </DockPanel>
                         </Border>
-                        <Grid Margin="0,0,0,3">
+                        <Grid Margin="0,0,0,3" Visibility="{Binding IsShowMDBossDtl, Converter={StaticResource BoolToVisibilityConverter}}">
 
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="140" />

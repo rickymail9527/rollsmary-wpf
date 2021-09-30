@@ -1,4 +1,11 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Windows.Controls;
+using System.Windows.Input;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
@@ -8,12 +15,6 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Windows.Controls;
-using System.Windows.Input;
 
 namespace RollsMary.Enquiry.ViewModel {
     public class IOU_IOEnquiryViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -34,12 +35,19 @@ namespace RollsMary.Enquiry.ViewModel {
 
         #region private properties
         private IEnquiryRepository _repository;
+
+        private AuthorizedModel __Authorized = null;
+
         private LastDataGridSortingModel __lastSorting = new LastDataGridSortingModel();
+        private ListSortDirection? SortDirection { get; set; }
+
         #endregion
 
         #region Constructor
         public IOU_IOEnquiryViewModel(IEnquiryRepository pRepository) {
             _repository = pRepository;
+            ShowCNameColumnCommand = new RelayCommand(OnShowCNameColumnCommand);
+            ShowENameColumnCommand = new RelayCommand(OnShowENameColumnCommand);
         }
         #endregion
 
@@ -91,6 +99,25 @@ namespace RollsMary.Enquiry.ViewModel {
             get { return _IOEnquiryDtlResult; }
             set { Set(() => IOEnquiryDtlResult, ref _IOEnquiryDtlResult, value); }
         }
+
+        public RelayCommand ShowENameColumnCommand { get; private set; }
+        public RelayCommand ShowCNameColumnCommand { get; private set; }
+
+        private bool __VisCNameColumn = false;
+
+        public bool VisCNameColumn {
+            get { return __VisCNameColumn; }
+            set { Set(() => VisCNameColumn, ref __VisCNameColumn, value); }
+        }
+
+
+        private bool __VisENameColumn = false;
+
+        public bool VisENameColumn {
+            get { return __VisENameColumn; }
+            set { Set(() => VisENameColumn, ref __VisENameColumn, value); }
+        }
+
         #endregion
 
         #region ICommand
@@ -114,6 +141,8 @@ namespace RollsMary.Enquiry.ViewModel {
                 return _DataGridSortingCommand;
             }
         }
+
+
         #endregion
 
         #region public function
@@ -156,25 +185,105 @@ namespace RollsMary.Enquiry.ViewModel {
         }
 
 
+
         #endregion
 
         #region private function
+
+        //private void Show_Detail(string DetailTitle) {
+        //    switch (DetailTitle) {
+        //        case ViewModelCode.IOU_IOENQUIRY:
+        //            VisCNameColumn = !VisCNameColumn;
+        //            break;
+        //    }
+        //}
+
+        private void OnShowCNameColumnCommand() {
+
+            if (!VisCNameColumn) {
+                AuthorizedModel _Authorized = __Authorized;
+                __Authorized = null;
+
+                SearchStr = "借貸出入數查詢 - 中文名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.IOU_IOENQUIRY, bType = "ShowCNameColumn" }, ViewModelCode.IOU_IOENQUIRY, _Authorized);
+
+                SearchStr = "";
+
+
+            } else if (VisCNameColumn) {
+
+                if (__lastSorting.SortMemberPath is null || __lastSorting.SortMemberPath == "rEName" || __lastSorting.SortMemberPath == "rEName_DESC")
+                    __lastSorting.SortMemberPath = "rCName";
+
+                else if (__lastSorting.SortMemberPath == "rCName")
+                    __lastSorting.SortMemberPath = "rCName_DESC";
+
+
+                else if (__lastSorting.SortMemberPath == "rCName_DESC") {
+                    __lastSorting.SortMemberPath = "rCName";
+                }
+                LoadData();
+
+            }
+
+        }
+
+        private void OnShowENameColumnCommand() {
+
+            if (!VisENameColumn) {
+                AuthorizedModel _Authorized = __Authorized;
+                __Authorized = null;
+
+                SearchStr = "借貸出入數查詢 - 英文名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.IOU_IOENQUIRY, bType = "ShowENameColumn" }, ViewModelCode.IOU_IOENQUIRY, _Authorized);
+
+                SearchStr = "";
+
+
+            } else if (VisENameColumn) {
+
+                if (__lastSorting.SortMemberPath is null || __lastSorting.SortMemberPath == "rCName" || __lastSorting.SortMemberPath == "rCName_DESC")
+                    __lastSorting.SortMemberPath = "rEName";
+
+                else if (__lastSorting.SortMemberPath == "rEName")
+                    __lastSorting.SortMemberPath = "rEName_DESC";
+
+
+                else if (__lastSorting.SortMemberPath == "rEName_DESC") {
+                    __lastSorting.SortMemberPath = "rEName";
+                }
+                LoadData();
+            }
+
+        }
+
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.IOU_IOENQUIRY) {
+                if (pParam.bType == "ShowCNameColumn") VisCNameColumn = true;
+                else if (pParam.bType == "ShowENameColumn") VisENameColumn = true;
+            }
+
+        }
+
         private async void LoadData() {
             try {
                 IsBusy = true;
 
                 GetIOEnquiryRt _rt = new GetIOEnquiryRt() { };
-                _rt.pCompNo = _spvm.UcCompanyVM.wCompNo;
-                _rt.pCageCodeIn = _spvm.UcCompanyVM.wCageCodeIn;
-                _rt.pLocation = _spvm.UcCompanyVM.wLocation;
-                _rt.pTranType = _spvm.UcList1VM.SelectedItem != null ? _spvm.UcList1VM.SelectedItem.Key : "";
-                _rt.pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn ?? "";
-                _rt.bSort = __lastSorting.SortingParam;
-                _rt.bPageNum = _UcPagerVM.PageNum;
-                _rt.bPageSize = _UcPagerVM.PageSize;
-                _rt.pFDate = _spvm.UcDateTimePeriodVM.wFmDate ?? DateTime.UtcNow.AddHours(8).Date.AddYears(-20);
-                _rt.pTDate = _spvm.UcDateTimePeriodVM.wToDate ?? DateTime.UtcNow.AddHours(8).Date.AddDays(1);
-                _rt.pLineGrp = LoginInfo.wLineGrp;
+                if (_spvm.UcCompanyVM != null) {
+                    _rt.pCompNo = _spvm.UcCompanyVM.wCompNo;
+                    _rt.pCageCodeIn = _spvm.UcCompanyVM.wCageCodeIn;
+                    _rt.pLocation = _spvm.UcCompanyVM.wLocation;
+                    _rt.pTranType = _spvm.UcList1VM.SelectedItem != null ? _spvm.UcList1VM.SelectedItem.Key : "";
+                    _rt.pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn ?? "";
+                    _rt.bSort = __lastSorting.SortingParam;
+                    _rt.bPageNum = _UcPagerVM.PageNum;
+                    _rt.bPageSize = _UcPagerVM.PageSize;
+                    _rt.pFDate = _spvm.UcDateTimePeriodVM.wFmDate ?? DateTime.UtcNow.AddHours(8).Date.AddYears(-20);
+                    _rt.pTDate = _spvm.UcDateTimePeriodVM.wToDate ?? DateTime.UtcNow.AddHours(8).Date.AddDays(1);
+                    _rt.pLineGrp = LoginInfo.wLineGrp;
+                }
 
                 GetIOEnquiryRp _c = await _repository.GetIOEnquiry(_rt);
                 if (_c.msg == "OK") {
@@ -268,10 +377,13 @@ namespace RollsMary.Enquiry.ViewModel {
                         Run_Base_Command(CommandLst.SearchCommand);
                     } else {
                         LoadData();
+
                     }
                 }
+
             }
         }
+
         #endregion
     }
 }

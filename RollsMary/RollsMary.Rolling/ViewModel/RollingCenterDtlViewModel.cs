@@ -132,6 +132,7 @@ namespace RollsMary.Rolling.ViewModel {
 
                     if (UcAgentVM.AgentData != null) {
                         GetRollingCentreSpecialRatioCheck(UcAgentVM.AgentData.wAgentCodeIn);
+                        wIsHiddenPlay = 'N';                        
                         IsEnableHiddenPlay = true; // 20210930,所有戶口適用 // UcAgentVM.AgentData.wIsDirectCreditAcc == 'Y'//OP#44927,保密玩只限有"直接授信" LABEL戶口
                     }
 
@@ -2229,6 +2230,8 @@ namespace RollsMary.Rolling.ViewModel {
                 LoadInfo(curBatchGuid);
                 LoadData(curBatchGuid);
                 OnSwitchEditCommand();
+
+                IsEnableHiddenPlay = false;
             }
 
             if (pFunctionCd == ViewModelCode.AGENTRELATEDOUTSTANDING && pRtn != null) {
@@ -2320,7 +2323,14 @@ namespace RollsMary.Rolling.ViewModel {
                 List<GetRollTranDtlByTranNoResult> RollDtlLst = AllRollingTranDtlData.ToList();
                 string richTextData = "";
                 richTextData += LoginInfo.wLineGrpCompCName + "\r\n";
-                richTextData += Lang.wAgent + ": " + AllRollingTranDtlData.FirstOrDefault().wAgentCode + AllRollingTranDtlData.FirstOrDefault().wCardCode + "\r\n";
+
+                if (wIsHiddenPlay == 'Y') {
+                    richTextData += Lang.wAgent + ": " + wRefNo + "\r\n";
+                } else {
+                    richTextData += Lang.wAgent + ": " + AllRollingTranDtlData.FirstOrDefault().wAgentCode + AllRollingTranDtlData.FirstOrDefault().wCardCode + "\r\n";
+                }
+
+                
                 richTextData += Lang.txtPrintTime + ": " + DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE) + "\r\n";
                 richTextData += AllRollingTranDtlData.FirstOrDefault().wChipCode + "/" + AllRollingTranDtlData.FirstOrDefault().wCurrCode + "\r\n";
                 richTextData += Lang.txtRollingSummaryPrintTableHeader + "\r\n";
@@ -3315,8 +3325,6 @@ namespace RollsMary.Rolling.ViewModel {
                         ProgramCentreAgentLst = programCentreAgentLst;
                         if (ParamIn.bActionType == ActionType.INSERT && totalProgramCentres > 0) {
                             ShowDialogMessage(Lang.txtAgentHaveProgramCentreMsg, DialogType.Warning);
-                            wIsHiddenPlay = 'N';//OP#44927,保密玩reset
-                            IsEnableHiddenPlay = true; // 20210930,所有戶口適用 //UcAgentVM.AgentData != null ? UcAgentVM.AgentData.wIsDirectCreditAcc == 'Y' : false;//OP#44927,保密玩只限有"直接授信" LABEL戶口
                         }
                     } else {
                         totalProgramCentres = 0;
@@ -3428,7 +3436,14 @@ namespace RollsMary.Rolling.ViewModel {
             rtbPrintContent = new RichTextBox();
             string richTextData = LoginInfo.wLineGrpCompCName + "\r\n";
             string _currChipStr = " " + RollTranDtl.wChipCode + "/" + RollTranDtl.wCurrCode;
-            richTextData += Lang.wAgent + ": " + RollTranDtl.wAgentCode + RollTranDtl.wCardCode + "\r\n";
+
+            if (wIsHiddenPlay == 'Y') {
+                richTextData += Lang.wAgent + ": " + wRefNo + "\r\n";
+            } else {
+                richTextData += Lang.wAgent + ": " + RollTranDtl.wAgentCode + RollTranDtl.wCardCode + "\r\n";
+            }
+
+
             richTextData += Lang.wRollDateTime + ": " + ((DateTime)_localDatetimeConverter.Convert(RollTranDtl.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATETIME) + "\r\n";
             if (RollTranDtl.wSetType == "KEY") {
 
@@ -3487,7 +3502,15 @@ namespace RollsMary.Rolling.ViewModel {
             rtbPrintContent = new RichTextBox();
             string richTextData = LoginInfo.wLineGrpCompCName + "\r\n";
             string _currChipStr = " " + wChipCode + "/" + wCurrCode;
-            richTextData += Lang.wAgent + ": " + RollTranDtl.wAgentCode + RollTranDtl.wCardCode + "\r\n";
+
+
+            if (wIsHiddenPlay == 'Y') {
+                richTextData += Lang.wAgent + ": " + wRefNo + "\r\n";
+            } else {
+                richTextData += Lang.wAgent + ": " + RollTranDtl.wAgentCode + RollTranDtl.wCardCode + "\r\n";
+            }
+
+            
             richTextData += Lang.wRollDateTime + ": " + ((DateTime)_localDatetimeConverter.Convert(RollTranDtl.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATETIME) + "\r\n";
             if (RollTranDtl.wSetType == "KEY") {
                 string _printAmt = "";
@@ -3892,7 +3915,8 @@ namespace RollsMary.Rolling.ViewModel {
                         RequestRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().PitTranRequestRID : 0) : 0),
                         wCustomerRID = UcCustomerVM.wCustomerRID ?? 0,
                         wCustName = UcCustomerVM.wCustCName,
-                        wIDNo = wIDNo
+                        wIDNo = wIDNo,
+                        wIsHiddenPlay = wIsHiddenPlay
                     }, true, ActionType.INSERT, false);
 
             } else {
@@ -4003,7 +4027,12 @@ namespace RollsMary.Rolling.ViewModel {
                 string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
                 var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
 
-                BasePrintSlipWithQRCode("", _qrCode, UcAgentVM.wAgentCode + " " + pRecord.wCardCode, LoginInfo.wPrinterRolling);
+                if (wIsHiddenPlay == 'Y') {
+                    BasePrintSlipWithQRCode("", _qrCode, wRefNo, LoginInfo.wPrinterRolling);
+                } else {
+                    BasePrintSlipWithQRCode("", _qrCode, UcAgentVM.wAgentCode + " " + pRecord.wCardCode, LoginInfo.wPrinterRolling);
+                }
+                
             }
 
         }

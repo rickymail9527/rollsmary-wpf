@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Enquiry.EnquiryService;
@@ -27,7 +28,8 @@ namespace RollsMary.Enquiry.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<RollingEnquiryViewModel>(TypeKey);
         }
 
-        private EnquiryRepository _repository = new EnquiryRepository();
+        //private EnquiryRepository _repository = new EnquiryRepository();
+        private IEnquiryRepository _repository;
         private string _showLevel = string.Empty;
                
         public override void Set_ViewModel() {
@@ -48,6 +50,15 @@ namespace RollsMary.Enquiry.ViewModel {
         }
 
        
+
+        private AuthorizedModel __Authorized = null;
+        public RollingEnquiryViewModel(IEnquiryRepository pRepository) {
+            _repository = pRepository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
+        }
+
+
+
         public override void Preload() {
             //LoadData();
             __spvm.wText1 = "0";
@@ -97,9 +108,14 @@ namespace RollsMary.Enquiry.ViewModel {
             set { Set(() => DisplayDtlData, ref _DisplayDtlData, value); }
         }
 
+        public RelayCommand ShowNameColumnCommand { get; private set; }
 
 
-
+        private bool __VisNameColumn = false;
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
 
         //Search Panel Binding
         private SearchPanelViewModel __spvm;
@@ -541,6 +557,15 @@ namespace RollsMary.Enquiry.ViewModel {
             }
         }
 
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.ROLLINGENQUIRY) {
+                if (pParam.bType == "ShowNameColumn") VisNameColumn = true;
+            }
+        }
+
+
+
         private bool __isGrpData = false;
 
         private object _selectedRollEnq;
@@ -666,6 +691,23 @@ namespace RollsMary.Enquiry.ViewModel {
             __spvm.UcDateVM.wYearMth = LoginInfo.wYearMth;
             __spvm.wCheckBox21 = "Y";
 
+        }
+
+
+
+
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+                AuthorizedModel _Authorized = __Authorized;
+                __Authorized = null;
+
+                SearchStr = "轉碼查詢 - 戶口名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.ROLLINGENQUIRY, bType = "ShowNameColumn" }, ViewModelCode.ROLLINGENQUIRY, _Authorized);
+
+                SearchStr = "";
+
+            }
         }
         #endregion
 

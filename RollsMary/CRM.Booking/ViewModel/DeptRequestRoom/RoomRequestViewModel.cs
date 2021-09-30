@@ -380,13 +380,14 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.FilterLst.Add(new FilterModel("HotelRefNo", FilterType.TextBox, 4) { Title = Lang.txtHotelRefNo, IsManual = false, StringFormat = "pHotelRefNo=\"{0}\"" });
             this.FilterLst.Add(new FilterModel("DeptStatus", FilterType.ComboBox, 5) { Title = Lang.txtDeptRoomDeptStatusTitle, IsManual = false, StringFormat = "pDeptStatus=\"{0}\"" });
             this.FilterLst.Add(new FilterModel("RequestSatus", FilterType.ComboBox, 6) { Title = Lang.txtDeptRoomReqStatusTitle, IsManual = false, StringFormat = "pRequestStatus=\"{0}\"" });
+            this.FilterLst.Add(new FilterModel("Region", FilterType.AutoCompleteTextBox, 7) { Title = Lang.txtRegionTitle, IsManual = false, StringFormat = "pRegionCd=\"{0}\"" });
             this.FilterLst.Add(new FilterModel("Hotel", FilterType.AutoCompleteTextBox, 8) { Title = Lang.txtHotelTitle, OptionType = OptionType.keyID, IsManual = false, StringFormat = "pHotelRid=\"{0}\"" });
             this.FilterLst.Add(new FilterModel("FollowStaff", FilterType.StaffAutoCompleteTextBox, 10) { Title = Lang.txtFollowStaffTitle, IsManual = false, IsKeyVisible = false, StringFormat = "pFollowStaffRid=\"{0}\"" });
             this.FilterLst.Add(new FilterModel("RequestStaff", FilterType.StaffAutoCompleteTextBox, 11) { Title = Lang.txtApplyStaffTitle, IsManual = false, IsKeyVisible = false, StringFormat = "pApplyStaffRid=\"{0}\"" });
         }
 
         private void InitialManualFilter() {
-            this.ManualFilterLst.Add(new FilterModel("Region", FilterType.AutoCompleteTextBox, 7) { Title = Lang.txtRegionTitle, IsManual = true, StringFormat = "pRegionCd=\"{0}\"" });
+            
             this.ManualFilterLst.Add(new FilterModel("HotelRoom", FilterType.AutoCompleteTextBox, 9) { Title = Lang.txtRoomTypeTitle, IsManual = true, OptionType = OptionType.keyID, StringFormat = "pHotelRoomRid=\"{0}\"" });
             this.ManualFilterLst.Add(new FilterModel("ImportantLevel", FilterType.ComboBox, 12) { Title = Lang.txtDeptReqRoomAgentImportantLevel, IsManual = true, StringFormat = "pImportantLevel=\"{0}\"" });
         }
@@ -396,6 +397,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 "EventType",
                 "DeptStatus",
                 "RequestSatus",
+                "Region",
                 "Hotel",
                 "FollowStaff",
                 "RequestStaff"
@@ -424,6 +426,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         break;
                     case "RequestSatus":
                         filter.ItemLst = DeptRoomOptions.GetRequestStatusLst(true);
+                        break;
+                    case "Region": // 地區變化，需要Filter酒店事列表
+                        filter.PropertyChanged -= RegionFilter_PropertyChanged;
+                        filter.PropertyChanged += RegionFilter_PropertyChanged;
+                        filter.ItemLst = DeptRoomOptions.GetRegionLst(true);
                         break;
                     case "Hotel": // 酒店變化，需要Filter房間類型列表
                         filter.PropertyChanged -= HotelFilter_PropertyChanged;
