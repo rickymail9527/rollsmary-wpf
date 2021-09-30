@@ -2323,7 +2323,14 @@ namespace RollsMary.Rolling.ViewModel {
                 List<GetRollTranDtlByTranNoResult> RollDtlLst = AllRollingTranDtlData.ToList();
                 string richTextData = "";
                 richTextData += LoginInfo.wLineGrpCompCName + "\r\n";
-                richTextData += Lang.wAgent + ": " + AllRollingTranDtlData.FirstOrDefault().wAgentCode + AllRollingTranDtlData.FirstOrDefault().wCardCode + "\r\n";
+
+                if (wIsHiddenPlay == 'Y') {
+                    richTextData += Lang.wAgent + ": " + wRefNo + "\r\n";
+                } else {
+                    richTextData += Lang.wAgent + ": " + AllRollingTranDtlData.FirstOrDefault().wAgentCode + AllRollingTranDtlData.FirstOrDefault().wCardCode + "\r\n";
+                }
+
+                
                 richTextData += Lang.txtPrintTime + ": " + DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE) + "\r\n";
                 richTextData += AllRollingTranDtlData.FirstOrDefault().wChipCode + "/" + AllRollingTranDtlData.FirstOrDefault().wCurrCode + "\r\n";
                 richTextData += Lang.txtRollingSummaryPrintTableHeader + "\r\n";
@@ -3429,7 +3436,14 @@ namespace RollsMary.Rolling.ViewModel {
             rtbPrintContent = new RichTextBox();
             string richTextData = LoginInfo.wLineGrpCompCName + "\r\n";
             string _currChipStr = " " + RollTranDtl.wChipCode + "/" + RollTranDtl.wCurrCode;
-            richTextData += Lang.wAgent + ": " + RollTranDtl.wAgentCode + RollTranDtl.wCardCode + "\r\n";
+
+            if (wIsHiddenPlay == 'Y') {
+                richTextData += Lang.wAgent + ": " + wRefNo + "\r\n";
+            } else {
+                richTextData += Lang.wAgent + ": " + RollTranDtl.wAgentCode + RollTranDtl.wCardCode + "\r\n";
+            }
+
+
             richTextData += Lang.wRollDateTime + ": " + ((DateTime)_localDatetimeConverter.Convert(RollTranDtl.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATETIME) + "\r\n";
             if (RollTranDtl.wSetType == "KEY") {
 
@@ -3488,7 +3502,15 @@ namespace RollsMary.Rolling.ViewModel {
             rtbPrintContent = new RichTextBox();
             string richTextData = LoginInfo.wLineGrpCompCName + "\r\n";
             string _currChipStr = " " + wChipCode + "/" + wCurrCode;
-            richTextData += Lang.wAgent + ": " + RollTranDtl.wAgentCode + RollTranDtl.wCardCode + "\r\n";
+
+
+            if (wIsHiddenPlay == 'Y') {
+                richTextData += Lang.wAgent + ": " + wRefNo + "\r\n";
+            } else {
+                richTextData += Lang.wAgent + ": " + RollTranDtl.wAgentCode + RollTranDtl.wCardCode + "\r\n";
+            }
+
+            
             richTextData += Lang.wRollDateTime + ": " + ((DateTime)_localDatetimeConverter.Convert(RollTranDtl.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATETIME) + "\r\n";
             if (RollTranDtl.wSetType == "KEY") {
                 string _printAmt = "";
