@@ -132,8 +132,8 @@ namespace RollsMary.Rolling.ViewModel {
 
                     if (UcAgentVM.AgentData != null) {
                         GetRollingCentreSpecialRatioCheck(UcAgentVM.AgentData.wAgentCodeIn);
-                        wIsHiddenPlay = 'N';
-                        IsEnableHiddenPlay = UcAgentVM.AgentData != null ? UcAgentVM.AgentData.wIsDirectCreditAcc == 'Y' : false;//OP#44927,保密玩只限有"直接授信" LABEL戶口
+                        wIsHiddenPlay = 'N';                        
+                        IsEnableHiddenPlay = true; // 20210930,所有戶口適用 // UcAgentVM.AgentData.wIsDirectCreditAcc == 'Y'//OP#44927,保密玩只限有"直接授信" LABEL戶口
                     }
 
                 } else {
@@ -2157,7 +2157,7 @@ namespace RollsMary.Rolling.ViewModel {
                             UcAgentVM.wIsEnabled = false;
                             UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
                             wIsHiddenPlay = 'N';//OP#44927,保密玩reset
-                            IsEnableHiddenPlay = UcAgentVM.AgentData != null ? UcAgentVM.AgentData.wIsDirectCreditAcc == 'Y' : false;//OP#44927,保密玩只限有"直接授信" LABEL戶口
+                            IsEnableHiddenPlay = true; // 20210930,所有戶口適用 //UcAgentVM.AgentData != null ? UcAgentVM.AgentData.wIsDirectCreditAcc == 'Y' : false;//OP#44927,保密玩只限有"直接授信" LABEL戶口
                         } else {
                             UcAgentVM.wIsEnabled = true;
                         }
