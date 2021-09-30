@@ -100,8 +100,7 @@
                             Header="{x:Static lang:Lang.mAgentCode}" 
                         />
                         
-                        
-                        <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.wCName}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.wCName}" />-->
 
                         <GridViewColumn >
                             <GridViewColumn.Header >
