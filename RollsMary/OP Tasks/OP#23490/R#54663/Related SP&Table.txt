@@ -1,0 +1,1130 @@
+﻿1.[RollsMary].[telb].[SCMv3_GetSMSEasyBetAgentDailyCustLst]
+2.[RollsMary].[telb].[SCMv3_GetSMSEasyBetAgentDailyInfo]
+3.[RollsMary].[spa].[SetQueProcs]
+4.[SUNERP].[spa].[SetQueProcsEasyBetAgentDailySMS]
+5.insert data into mUsrSMSGroup
+IF NOT EXISTS(SELECT 1 FROM dbo.mUsrSMSGroup WHERE wSMSType = 'SMS_SCMV3_EASYBET_AGENT_DAILY')
+BEGIN
+ INSERT INTO RollsMary.dbo.mUsrSMSGroup(wCompNo ,wSMSGrp ,wSMSType ,wType ,wDesc ,wSeq)
+ VALUES  (0 ,'SMS_GRP_TELEBET' , 'SMS_SCMV3_EASYBET_AGENT_DAILY' ,'AGENT' ,N'好E投戶口日結SMS(E城)' ,1)
+END
+6.insert data into mSMSLexL1,mSMSLexL2,mSMSLexL3
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_SCMV3_EASYBET_AGENT_DAILY')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL1
+	(
+	    wSMSLex1Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateDesc,
+	    wTemplateValue
+	)
+	VALUES
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'SMS Template - 好E投戶口日結SMS(E城)', -- wTemplateDesc - nvarchar(100)
+	    N'聯盟E城
+好E投日結
+<wDate><wCustDetail>
+全日總投注戶口： <wTotCustBetCnt>
+全日買點人數： <wTotCustFundInCnt>
+本日客人買點數(萬)： 
+<wFundInAmtDate>
+本日客人賣點數(萬)： 
+<wFundOutAmtDate>
+好E投累計點數額 ：
+<wEasyBetTotAmt>
+累計點數細明 ：
+<wEasyBetTotAmtDtl>
+(如有任何查詢，請致電聯絡我們，查詢電話：+63-9176542324)'  -- wTemplateValue - nvarchar(4000)
+	    ),
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'SMS Template - 好E投戶口日結SMS(E城)', -- wTemplateDesc - nvarchar(100)
+	    N'聯盟E城
+好E投日結
+<wDate><wCustDetail>
+全日總投注戶口： <wTotCustBetCnt>
+全日買點人數： <wTotCustFundInCnt>
+本日客人買點數(萬)： 
+<wFundInAmtDate>
+本日客人賣點數(萬)： 
+<wFundOutAmtDate>
+好E投累計點數額 ：
+<wEasyBetTotAmt>
+累計點數細明 ：
+<wEasyBetTotAmtDtl>
+(如有任何查詢，請致電聯絡我們，查詢電話：+63-9176542324)'  -- wTemplateValue - nvarchar(4000)
+	    ),
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'SMS Template - 好E投戶口日結SMS(E城)', -- wTemplateDesc - nvarchar(100)
+	    N'聯盟E城
+好E投日結
+<wDate><wCustDetail>
+全日總投注戶口： <wTotCustBetCnt>
+全日買點人數： <wTotCustFundInCnt>
+本日客人買點數(萬)： 
+<wFundInAmtDate>
+本日客人賣點數(萬)： 
+<wFundOutAmtDate>
+好E投累計點數額 ：
+<wEasyBetTotAmt>
+累計點數細明 ：
+<wEasyBetTotAmtDtl>
+(如有任何查詢，請致電聯絡我們，查詢電話：+63-9176542324)'  -- wTemplateValue - nvarchar(4000)
+	    ),
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'SMS Template - 好E投戶口日結SMS(E城)', -- wTemplateDesc - nvarchar(100)
+	    N'聯盟E城
+好E投日結
+<wDate><wCustDetail>
+全日總投注戶口： <wTotCustBetCnt>
+全日買點人數： <wTotCustFundInCnt>
+本日客人買點數(萬)： 
+<wFundInAmtDate>
+本日客人賣點數(萬)： 
+<wFundOutAmtDate>
+好E投累計點數額 ：
+<wEasyBetTotAmt>
+累計點數細明 ：
+<wEasyBetTotAmtDtl>
+(如有任何查詢，請致電聯絡我們，查詢電話：+63-9176542324)'  -- wTemplateValue - nvarchar(4000)
+	    ),
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'SMS Template - 好E投戶口日結SMS(E城)', -- wTemplateDesc - nvarchar(100)
+	    N'聯盟E城
+好E投日結
+<wDate><wCustDetail>
+全日總投注戶口： <wTotCustBetCnt>
+全日買點人數： <wTotCustFundInCnt>
+本日客人買點數(萬)： 
+<wFundInAmtDate>
+本日客人賣點數(萬)： 
+<wFundOutAmtDate>
+好E投累計點數額 ：
+<wEasyBetTotAmt>
+累計點數細明 ：
+<wEasyBetTotAmtDtl>
+(如有任何查詢，請致電聯絡我們，查詢電話：+63-9176542324)'  -- wTemplateValue - nvarchar(4000)
+	    ),
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'SMS Template - 好E投戶口日結SMS(E城)', -- wTemplateDesc - nvarchar(100)
+	    N'聯盟E城
+好E投日結
+<wDate>
+戶主： <wAgentCode> <wAgentCName><wAgentNickName><wMDBossCName><wMDBossNickName><wCustDetail>
+全日總投注戶口： <wTotCustBetCnt>
+全日買點人數： <wTotCustFundInCnt>
+本日客人買點數(萬)： 
+<wFundInAmtDate>
+本日客人賣點數(萬)： 
+<wFundOutAmtDate>
+好E投累計點數額 ：
+<wEasyBetTotAmt>
+累計點數細明 ：
+<wEasyBetTotAmtDtl>
+(如有任何查詢，請致電聯絡我們，查詢電話：+63-9176542324)'  -- wTemplateValue - nvarchar(4000)
+	    )
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL2 WHERE wTemplateType = 'SMS_SCMV3_EASYBET_AGENT_DAILY')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL2
+	(
+	    wSMSLex2Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateName,
+	    wPreCondition,
+	    wIfCondition,
+	    wIfTrueTemplateValue,
+	    wIfFalseTemplateValue,
+	    wL2FunctionCall,
+	    wL3FormatCode,
+	    wPostPrependText,
+	    wPostAppendText,
+	    wRemarks,
+	    wIfTrueTemplateFunctionCall,
+	    wIfFalseTemplateFunctionCall,
+	    wFinalTemplateFunctionCall
+	)
+	VALUES
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wDate',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wDate.ToString("yyyy-MM-dd")', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wCustDetail',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wCustDetailStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wTotCustBetCnt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotCustBetCnt', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wTotCustFundInCnt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotCustFundInCnt', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wFundInAmtDate',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotFundInAmt_Date_Str', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wFundOutAmtDate',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotFundOutAmt_Date_Str', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wEasyBetTotAmt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wEasyBetTotAmt_Str', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wEasyBetTotAmtDtl',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wEasyBetTotAmtDtl', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wDate',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wDate.ToString("yyyy-MM-dd")', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wCustDetail',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wCustDetailStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wTotCustBetCnt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotCustBetCnt', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wTotCustFundInCnt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotCustFundInCnt', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wFundInAmtDate',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotFundInAmt_Date_Str', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wFundOutAmtDate',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotFundOutAmt_Date_Str', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wEasyBetTotAmt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wEasyBetTotAmt_Str', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wEasyBetTotAmtDtl',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wEasyBetTotAmtDtl', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wDate',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wDate.ToString("yyyy-MM-dd")', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wCustDetail',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wCustDetailStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wTotCustBetCnt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotCustBetCnt', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wTotCustFundInCnt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotCustFundInCnt', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wFundInAmtDate',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotFundInAmt_Date_Str', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wFundOutAmtDate',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotFundOutAmt_Date_Str', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wEasyBetTotAmt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wEasyBetTotAmt_Str', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wEasyBetTotAmtDtl',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wEasyBetTotAmtDtl', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wDate',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wDate.ToString("yyyy-MM-dd")', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wCustDetail',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wCustDetailStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wTotCustBetCnt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotCustBetCnt', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wTotCustFundInCnt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotCustFundInCnt', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wFundInAmtDate',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotFundInAmt_Date_Str', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wFundOutAmtDate',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotFundOutAmt_Date_Str', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wEasyBetTotAmt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wEasyBetTotAmt_Str', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wEasyBetTotAmtDtl',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wEasyBetTotAmtDtl', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wDate',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wDate.ToString("yyyy-MM-dd")', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wCustDetail',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wCustDetailStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wTotCustBetCnt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotCustBetCnt', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wTotCustFundInCnt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotCustFundInCnt', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wFundInAmtDate',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotFundInAmt_Date_Str', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wFundOutAmtDate',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotFundOutAmt_Date_Str', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wEasyBetTotAmt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wEasyBetTotAmt_Str', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wEasyBetTotAmtDtl',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wEasyBetTotAmtDtl', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wDate',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wDate.ToString("yyyy-MM-dd")', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wAgentCode',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wAgentCode_Display', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wAgentCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wAgentNickName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wAgentNickNameStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wMDBossCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wMDBossCNameStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wMDBossNickName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wMDBossNickNameStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wCustDetail',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wCustDetailStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wTotCustBetCnt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotCustBetCnt', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wTotCustFundInCnt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotCustFundInCnt', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wFundInAmtDate',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotFundInAmt_Date_Str', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wFundOutAmtDate',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wTotFundOutAmt_Date_Str', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wEasyBetTotAmt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wEasyBetTotAmt_Str', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_EASYBET_AGENT_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wEasyBetTotAmtDtl',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'easybet.wEasyBetTotAmtDtl', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    )
+END
+

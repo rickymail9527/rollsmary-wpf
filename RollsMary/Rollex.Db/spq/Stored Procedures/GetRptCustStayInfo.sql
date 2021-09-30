@@ -1,0 +1,66 @@
+﻿/*
+	戶口留擡時間報表
+*/
+
+CREATE PROCEDURE [spq].[GetRptCustStayInfo]
+(
+/*
+	版面:  戶口留擡時間報表
+	備註:   Exec [spq].[GetRptCustStayInfo] 10,'v','','2011-10-28 15:51:01','2017-10-28 15:51:01'
+*/
+
+	@pCompNo	INT,
+	@pLineGrp nvarchar(10) = null,
+	@pAgentCodeIn varchar(14) = null,
+	@pFromDate	DATETIME = NULL,
+	@pToDate	DATETIME = NULL	
+)
+AS
+BEGIN
+ 	--- temp getting CageCodeIn
+	DECLARE @sCageCodeIn VARCHAR(14)
+
+	SELECT TOP 1 @sCageCodeIn = mc.wCageCodeIn 
+	FROM dbo.mCage mc
+	WHERE mc.wCompNo = @pCompNo
+	---------------------------------
+	SELECT a.wAgentCode, a.wAgentCode_Display, ISNULL(c.wCName, '') as wCompName, ISNULL(t.wTableCName, '') as wTableCName, tbl1.wNumOfPeople, wlt.*, tbl1.wTotRoll 
+	FROM (	SELECT * FROM eCustWinLossTran 
+			WHERE wRealEndTime IS NOT NULL
+			AND wRealEndTime >= @pFromDate
+			AND @pToDate >= wRealStartTime
+			AND (wCompNo = @pCompNo OR @pCompNo= 0)																																				
+			AND wStatus = 'C') wlt
+	INNER JOIN 
+	(	SELECT rt.wAgentCodeIn, wlt2.wNumOfPeople, rt.wTranNo, SUM(rd.wRolling) AS wTotRoll 
+		FROM eRollTran rt 
+		INNER JOIN eRollTranDtl rd 
+		ON rt.wTranNo = rd.wTranNo 
+		INNER JOIN (	SELECT wlt3.wRollTranNo, COUNT(*) as wNumOfPeople--, t.wTableCName
+						FROM eCustWinLossTran wlt3 						
+						WHERE wlt3.wRealEndTime IS NOT NULL
+							AND wlt3.wRealEndTime >= @pFromDate
+							AND @pToDate >= wlt3.wRealStartTime
+							AND (wlt3.wCompNo = @pCompNo OR @pCompNo= 0)
+							AND wlt3.wStatus = 'C'
+						GROUP BY wlt3.wRollTranNo
+						) wlt2 
+		ON wlt2.wRollTranNo = rt.wTranNo   
+		AND rt.wAgentCodeIn= (CASE WHEN @pAgentCodeIn = '' THEN rt.wAgentCodeIn ELSE @pAgentCodeIn END)
+		WHERE ISNULL(rt.wShowType,'') in ('','BX')
+		GROUP BY rt.wTranNo, rt.wAgentCodeIn, wlt2.wNumOfPeople
+	) tbl1 
+	ON tbl1.wTranNo = wlt.wRollTranNo	
+	LEFT JOIN mTable t
+	ON t.wTableCodeIn = wlt.wTableCodeIn
+	LEFT JOIN mCompany c 
+	ON c.wCompNo = wlt.wCompNo
+	INNER JOIN mAgent a 
+	ON a.wAgentCodeIn = tbl1.wAgentCodeIn
+	WHERE 
+	((@pLineGrp = '' AND tbl1.wAgentCodeIn NOT IN (SELECT rAgentCodeIn FROM dbo.fnCounterExcludeLineGrp(@pCompNo, @sCageCodeIn)))
+		OR a.wLineGrp = @pLineGrp OR a.wViewGrp = @pLineGrp  --20170504  R#30577 加上wLineGrp處理
+	) 
+	ORDER BY wlt.wRealStartTime
+
+END

@@ -1,0 +1,27 @@
+﻿SP:
+1.RollsMary.spq.GetRptSplitIOUPenaltyStatus
+
+
+Table:
+IF NOT  EXISTS(SELECT 1 FROM  mFunction WHERE wFunctionCd='RSPLITIOUPENALTYSTATUS')BEGIN
+INSERT INTO dbo.mFunction VALUES
+( 'RSPLITIOUPENALTYSTATUS', 'IOUPENALTYSTARPT', 'RollsMary.Report.View.ReportSummaryView', 'EXPORT', 'A', 'RollsMary.Report.dll', 2, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', N'' ), 
+( 'RSPLITIOUPENALTYSTATUS', 'IOUPENALTYSTARPT', 'RollsMary.Report.View.ReportSummaryView', 'REPORT', 'A', 'RollsMary.Report.dll', 2, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', N'' )
+END
+
+
+IF NOT  EXISTS(SELECT 1 FROM  mParam WHERE wFunctionCd='RSPLITIOUPENALTYSTATUS')BEGIN
+INSERT INTO dbo.mParam( wFunctionCd,wParamName,wLabelName,wParamType, wDesc, wSourceType,wSource,wInputValidation,
+wIsNull,wInternalRemark,wHasAllOption,wSort)VALUES
+(  'RSPLITIOUPENALTYSTATUS', 'pAgentCodeIn={0}&pAgentID={1}&pAgentCName={2}', 'global_txtAgent', 'UC_AGENT', N'', NULL, NULL, NULL, 'Y', N'戶口', 'N', 1 ), 
+(  'RSPLITIOUPENALTYSTATUS', 'pShowLineGrp={0}', 'txtLineGrp', 'TEXTBOX', N'A-Z', NULL, NULL, NULL, 'Y', N'線組', 'N', 2 ), 
+(  'RSPLITIOUPENALTYSTATUS', 'pShiftDate={0}&pSelectShift={1}&pFDate={2}&pTDate={3}&pYearMth={4}', '', 'UC_DATE_R', N'', NULL, NULL, NULL, 'N', N'單選(日期/週期)', 'N', 3 ),
+(  'RSPLITIOUPENALTYSTATUS', 'pCutOffDate={0}', 'txtCutOffDate_Preview', 'DATEPICKER', N'', NULL, NULL, NULL, 'N', N'截數日期(預視)', 'N', 4 ),
+(  'RSPLITIOUPENALTYSTATUS', 'pShowSubLevel={0}', '', 'LISTBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.ShowSubLevelRadioLst', NULL, 'N', N'單一/下線', 'N', 5 ), 
+(  'RSPLITIOUPENALTYSTATUS', 'pPenaltyType={0}', 'txtDisplay', 'LISTBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.PenaltyTypeLst', NULL, 'N', N'借貸/海外/運營', 'N', 6 ), 
+(  'RSPLITIOUPENALTYSTATUS', 'pShowPenaltyOpt={0}', 'txtDisplay', 'LISTBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.ShowPenaltyOptLst', NULL, 'N', N'累計罰息記錄/前欠罰息記錄/本月罰息記錄', 'N', 7 ), 
+(  'RSPLITIOUPENALTYSTATUS', 'pIncludeInactiveAccount={0}', 'txtIncludeInactiveAccount', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'連不活躍戶口', 'N', 8 ),
+(  'RSPLITIOUPENALTYSTATUS', 'pPreviewSettle={0}', 'txtPreviewSettle', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'預視月結', 'N', 9 ),
+(  'RSPLITIOUPENALTYSTATUS', 'pIsShowRtn={0}', 'txtRtnInfo', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'歸還資料', 'N', 10 )
+END 
+

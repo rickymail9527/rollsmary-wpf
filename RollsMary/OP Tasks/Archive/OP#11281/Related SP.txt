@@ -1,0 +1,25 @@
+1.RollsMary.dbo.mSysTable加入wItemCode = 'IS_ENABLE_OPERATESHARESMS_NEWSEQNO'的數據，要用新的場次Set wValue = 'Y'
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_OPERATESHARESMS_NEWSEQNO')
+BEGIN
+	INSERT INTO dbo.mSysTable
+        ( wItemCode ,
+          wDesc ,
+          wValue ,
+          wType ,
+          wCompNo ,
+          wIsEditByUser ,
+          wLocationGrp
+        )
+	VALUES  ( 'IS_ENABLE_OPERATESHARESMS_NEWSEQNO' , -- wItemCode - varchar(50)
+			  N'營運股東SMS用新的場次,從第一次拥有佔成開始算' , -- wDesc - nvarchar(100)
+			  N'N' , -- wValue - nvarchar(3000)
+			  'SYS' , -- wType - varchar(10)
+			  0 , -- wCompNo - int
+			  0 , -- wIsEditByUser - smallint
+			  ''  -- wLocationGrp - varchar(15)
+			)
+END
+
+
+2.sp: RollMary_Operate.spq.GetSMSOperateShareTelLst

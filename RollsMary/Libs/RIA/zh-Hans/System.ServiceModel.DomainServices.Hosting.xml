@@ -1,0 +1,187 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+	<assembly>
+		<name>System.ServiceModel.DomainServices.Hosting</name>
+	</assembly>
+	<members>
+		<member name="N:System.ServiceModel.DomainServices.Hosting">
+			<summary>提供用来简化客户端与服务器应用程序之间交互的类。</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.DomainServiceEndpointFactory">
+			<summary>作为域服务终结点工厂的基类。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceEndpointFactory.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServiceEndpointFactory"></see> 类的新实例。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceEndpointFactory.CreateEndpoints(System.ServiceModel.DomainServices.Server.DomainServiceDescription,System.ServiceModel.DomainServices.Hosting.DomainServiceHost)">
+			<summary>根据指定的说明创建终结点。</summary>
+			<returns>已创建的终结点。</returns>
+			<param name="description">要为其创建终结点的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>。</param>
+			<param name="serviceHost">要为其创建终结点的服务主机。</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceEndpointFactory.Name">
+			<summary>获取或设置终结点的名称。</summary>
+			<returns>终结点的名称。默认值为空字符串。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceEndpointFactory.Parameters">
+			<summary>获取或设置键/值参数对的集合。</summary>
+			<returns>键/值参数对的集合。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.DomainServiceFault">
+			<summary>提供用来在服务器和客户端之间就异常结果进行通信的类型。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServiceFault"></see> 类的新实例。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.GetValidationErrors">
+			<summary>检索验证错误。</summary>
+			<returns>验证错误的集合。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.ErrorCode">
+			<summary>获取或设置自定义错误代码。</summary>
+			<returns>自定义的错误代码。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.ErrorMessage">
+			<summary>获取或设置用于提供错误详细信息的消息。</summary>
+			<returns>错误消息。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.IsDomainException">
+			<summary>获取或设置一个值，该值指示错误是否是 <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see>。</summary>
+			<returns>如果错误是 <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see>，则为 true；否则为 false。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.OperationErrors">
+			<summary>获取或设置在请求期间发生的操作错误。</summary>
+			<returns>操作错误的集合。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.StackTrace">
+			<summary>获取或设置错误的堆栈跟踪。</summary>
+			<returns>错误的堆栈跟踪。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHost">
+			<summary>提供域服务的主机。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHost.#ctor(System.Type,System.Uri[])">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHost"></see> 类的新实例。</summary>
+			<param name="baseAddresses">包含承载服务的基址的 Uri 类型数组。</param>
+			<param name="domainServiceType">要承载的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 的类型。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHost.AddDefaultBehaviors">
+			<summary>为域服务添加默认服务和协定行为。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHost.ApplyConfiguration">
+			<summary>从配置文件加载服务说明信息，并将其应用于正在构造的运行库。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHost.CreateDescription(System.Collections.Generic.IDictionary{System.String,System.ServiceModel.Description.ContractDescription}@)">
+			<summary>创建承载服务的说明。</summary>
+			<returns>服务说明。</returns>
+			<param name="implementedContracts">包括键/值对的字典，其中包含字符串值和 ContractDescription 值。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHost.GetService(System.Type)">
+			<summary>获取服务。</summary>
+			<returns>服务。</returns>
+			<param name="serviceType">要获取的服务类型。</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHostFactory">
+			<summary>为托管承载环境（系统会在该环境中动态创建主机实例以响应传入消息）中 <see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHost"></see> 的实例提供工厂类。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHostFactory.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHostFactory"></see> 类的新实例。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHostFactory.CreateServiceHost(System.Type,System.Uri[])">
+			<summary>为具有特定基址的指定类型的服务创建 <see cref="T:System.ServiceModel.ServiceHost"></see>。</summary>
+			<returns>使用基址指定的服务类型的服务主机。</returns>
+			<param name="baseAddresses">包含承载服务的基址的 Uri 类型数组。</param>
+			<param name="serviceType">指定要承载的服务的类型。</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHttpModule">
+			<summary>表示负责注册虚拟路径提供程序的模块。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHttpModule.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHttpModule"></see> 类的新实例。</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.DomainServicesSection">
+			<summary>在此应用程序内配置 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 实例。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServicesSection.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServicesSection"></see> 类的新实例。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServicesSection.InitializeDefault">
+			<summary>用于初始化 ConfigurationElement 对象的默认值集。</summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServicesSection.Endpoints">
+			<summary>获取应由此应用程序中各个域服务使用的终结点的集合。</summary>
+			<returns>应由此应用程序中各个域服务使用的终结点的集合。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.EnableClientAccessAttribute">
+			<summary>将 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 标记为可由客户端访问。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.EnableClientAccessAttribute.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Hosting.EnableClientAccessAttribute"></see> 类的新实例。</summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.EnableClientAccessAttribute.RequiresSecureEndpoint">
+			<summary>获取或设置一个值，该值指示 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 是否只能通过安全终结点进行访问。</summary>
+			<returns>指示如果 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 只能通过安全终结点进行访问，则为 true；否则为 false。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.PoxBinaryEndpointFactory">
+			<summary>表示一个带有针对 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 实例的二进制编码终结点工厂的 REST。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.PoxBinaryEndpointFactory.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Hosting.PoxBinaryEndpointFactory"></see> 类的新实例。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.PoxBinaryEndpointFactory.CreateEndpoints(System.ServiceModel.DomainServices.Server.DomainServiceDescription,System.ServiceModel.DomainServices.Hosting.DomainServiceHost)">
+			<summary>根据指定的说明创建终结点。</summary>
+			<returns>已创建的终结点。</returns>
+			<param name="description">要为其创建终结点的域服务的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>。</param>
+			<param name="serviceHost">要为其创建终结点的服务主机。</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.QueryResult">
+			<summary>提供用来在服务器和客户端之间就查询结果进行通信的消息类型。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Hosting.QueryResult"></see> 类的新实例。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult.GetIncludedResults">
+			<summary>获取包含的结果。</summary>
+			<returns>包含的结果。</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult.GetRootResults">
+			<summary>获取根结果。</summary>
+			<returns>根结果。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.QueryResult.TotalCount">
+			<summary>获取或设置原始查询的总行数，没有应用任何分页。</summary>
+			<returns>原始查询的总行数，没有应用任何分页。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.QueryResult`1">
+			<summary>提供用来在服务器和客户端之间就查询结果进行通信的消息类型。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult`1.#ctor">
+			<summary>使用默认值初始化 <see cref="T:System.ServiceModel.DomainServices.Hosting.QueryResult`1"></see> 类的新实例。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult`1.#ctor(System.Collections.Generic.IEnumerable{`0})">
+			<summary>使用指定的结果项集合初始化 <see cref="T:System.ServiceModel.DomainServices.Hosting.QueryResult`1"></see> 类的新实例。</summary>
+			<param name="results">查询结果。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult`1.#ctor(System.Collections.Generic.IEnumerable{`0},System.Int32)">
+			<summary>使用指定的查询结果项集合初始化 <see cref="T:System.ServiceModel.DomainServices.Hosting.QueryResult`1"></see> 类的新实例。</summary>
+			<param name="results">查询结果。</param>
+			<param name="totalCount">基于输入查询得出的总行数，没有应用分页。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult`1.GetIncludedResults">
+			<summary>检索包含的结果。</summary>
+			<returns>包含的结果。</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult`1.GetRootResults">
+			<summary>检索根结果。</summary>
+			<returns>根结果。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.QueryResult`1.IncludedResults">
+			<summary>获取或设置包含的查询结果。</summary>
+			<returns>包含的查询结果。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.QueryResult`1.RootResults">
+			<summary>获取或设置顶级查询结果。</summary>
+			<returns>顶级查询结果。</returns>
+		</member>
+	</members>
+</doc>

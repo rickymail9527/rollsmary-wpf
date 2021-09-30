@@ -1,0 +1,8 @@
+[spa].[eMonthlyInterestProcess]
+[spq].[GetMonthlyInterestWorkPartialPointList]
+[spa].[SetBatchMonthlyInterest]
+[spa].[SetMonthlyInterest]
+[spq].[GetRptMonthlyInterest]
+[spq].[GetMonthlyInterest]
+
+[arch].[vwMonthlyInterest]

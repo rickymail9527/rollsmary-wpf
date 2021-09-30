@@ -1,0 +1,211 @@
+﻿<Window
+    x:Class="RollsMary.Base.View.Popup.PopupFlowWindowView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:intr="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+    Title="{Binding PageTitle}"
+    MaxWidth="2000"
+    MaxHeight="800"
+    HorizontalAlignment="Center"
+    VerticalAlignment="Top"
+    Focusable="True"
+    ResizeMode="NoResize"
+    ShowInTaskbar="False"
+    SizeToContent="WidthAndHeight"
+    WindowStartupLocation="CenterOwner"
+    WindowState="Normal"
+    WindowStyle="ThreeDBorderWindow"
+    mc:Ignorable="d ignore">
+
+    <Window.InputBindings>
+        <KeyBinding Key="Esc" Command="{Binding EscCommand}" />
+        <KeyBinding Key="F1" Command="{Binding CoreResetCommand}" />
+        <KeyBinding Key="F2" Command="{Binding CoreSearchCommand}" />
+        <KeyBinding Key="F3" Command="{Binding CoreAddCommand}" />
+        <KeyBinding Key="F4" Command="{Binding CoreSaveCommand}" />
+        <KeyBinding Key="F5" Command="{Binding CoreSavePrintCommand}" />
+        <KeyBinding Key="F6" Command="{Binding CoreDelCommand}" />
+        <KeyBinding Key="F7" Command="{Binding CorePrintCommand}" />
+        <KeyBinding Key="F8" Command="{Binding CorePreviewCommand}" />
+        <KeyBinding Key="F9" Command="{Binding CoreExportCommand}" />
+        <KeyBinding Key="F10" Command="{Binding CoreApproveCommand}" />
+        <KeyBinding Key="F11" Command="{Binding CoreSMSCommand}" />
+        <KeyBinding Key="F12" Command="{Binding CoreCloseCommand}" />
+    </Window.InputBindings>
+
+    <intr:Interaction.Triggers>
+        <intr:EventTrigger EventName="Loaded">
+            <intr:InvokeCommandAction Command="{Binding WindowLoaded}" />
+        </intr:EventTrigger>
+    </intr:Interaction.Triggers>
+
+    <DockPanel x:Name="LayoutRoot" Focusable="True">
+        <intr:Interaction.Behaviors>
+            <b:KeyFocusBehavior />
+        </intr:Interaction.Behaviors>
+        <StackPanel DockPanel.Dock="Top" Visibility="{Binding PopupButton}">
+            <Border
+                Background="WhiteSmoke"
+                BorderBrush="Black"
+                BorderThickness="1">
+                <StackPanel Background="{StaticResource Brush_Global_Button}" Orientation="Horizontal">
+
+                    <Button
+                        Command="{Binding CoreResetCommand}"
+                        IsEnabled="{Binding IsEnableResetCommand}"
+                        Style="{StaticResource ButtonStyle_Global}"
+                        ToolTip="{x:Static lang:Lang.global_btnReset}"
+                        Visibility="{Binding VisReset}">
+                        <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoReset.png" />
+                    </Button>
+                    <Button
+                        Command="{Binding CoreSearchCommand}"
+                        IsEnabled="{Binding IsEnableSearchCommand}"
+                        Style="{StaticResource ButtonStyle_Global}"
+                        ToolTip="{x:Static lang:Lang.global_btnSearch}"
+                        Visibility="{Binding VisSearch}">
+                        <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoSearch.png" />
+                    </Button>
+                    <Button
+                        Command="{Binding CoreAddCommand}"
+                        IsEnabled="{Binding IsEnableAddCommand}"
+                        Style="{StaticResource ButtonStyle_Global}"
+                        ToolTip="{x:Static lang:Lang.global_btnAdd}"
+                        Visibility="{Binding VisAdd}">
+                        <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoAdd.png" />
+                    </Button>
+                    <Button
+                        Command="{Binding CoreSaveCommand}"
+                        IsEnabled="{Binding IsEnableSaveCommand}"
+                        Style="{StaticResource ButtonStyle_Global}"
+                        ToolTip="{x:Static lang:Lang.global_btnSave}"
+                        Visibility="{Binding VisSave}">
+                        <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoSave.png" />
+                    </Button>
+                    <Button
+                        Command="{Binding CoreSavePrintCommand}"
+                        IsEnabled="{Binding IsEnableSavePrintCommand}"
+                        Style="{StaticResource ButtonStyle_Global}"
+                        ToolTip="{x:Static lang:Lang.global_btnSavePrint}"
+                        Visibility="{Binding VisSavePrint}">
+                        <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoPrintSave.png" />
+                    </Button>
+                    <Button
+                        Command="{Binding CoreDelCommand}"
+                        IsEnabled="{Binding IsEnableDelCommand}"
+                        Style="{StaticResource ButtonStyle_Global}"
+                        ToolTip="{x:Static lang:Lang.global_btnDel}"
+                        Visibility="{Binding VisDel}">
+                        <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoDelete.png" />
+                    </Button>
+                    <Button
+                        Command="{Binding CorePrintCommand}"
+                        IsEnabled="{Binding IsEnablePrintCommand}"
+                        Style="{StaticResource ButtonStyle_Global}"
+                        ToolTip="{x:Static lang:Lang.global_btnPrint}"
+                        Visibility="{Binding VisPrint}">
+                        <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoPrint.png" />
+                    </Button>
+                    <Button
+                        Command="{Binding CorePreviewCommand}"
+                        IsEnabled="{Binding IsEnablePreviewCommand}"
+                        Style="{StaticResource ButtonStyle_Global}"
+                        ToolTip="{x:Static lang:Lang.global_btnPreview}"
+                        Visibility="{Binding VisPreview}">
+                        <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoPreview.png" />
+                    </Button>
+                    <Button
+                        Command="{Binding CoreExportCommand}"
+                        IsEnabled="{Binding IsEnableExportCommand}"
+                        Style="{StaticResource ButtonStyle_Global}"
+                        ToolTip="{x:Static lang:Lang.global_btnExport}"
+                        Visibility="{Binding VisExport}">
+                        <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoExport.png" />
+                    </Button>
+                    <Button
+                        Command="{Binding CoreApproveCommand}"
+                        IsEnabled="{Binding IsEnableApproveCommand}"
+                        Style="{StaticResource ButtonStyle_Global}"
+                        ToolTip="{x:Static lang:Lang.global_btnApprove}"
+                        Visibility="{Binding VisApprove}">
+                        <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoApprove.png" />
+                    </Button>
+                    <Button
+                        Command="{Binding CoreSMSCommand}"
+                        IsEnabled="{Binding IsEnableSMSCommand}"
+                        Style="{StaticResource ButtonStyle_Global}"
+                        ToolTip="{x:Static lang:Lang.global_btnSMS}"
+                        Visibility="{Binding VisSMS}">
+                        <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoSMS.png" />
+                    </Button>
+
+                    <Button
+                        Command="{Binding CoreExt1Command}"
+                        IsEnabled="{Binding IsEnableExt1Command}"
+                        Style="{StaticResource ButtonStyle_Global}"
+                        ToolTip="{Binding CoreLabelExt1}"
+                        Visibility="{Binding VisExt1}">
+                        <Image Width="30" Source="{Binding CoreExt1Source}" />
+                    </Button>
+                    <Button
+                        Command="{Binding CoreExt2Command}"
+                        IsEnabled="{Binding IsEnableExt2Command}"
+                        Style="{StaticResource ButtonStyle_Global}"
+                        ToolTip="{Binding CoreLabelExt2}"
+                        Visibility="{Binding VisExt2}">
+                        <Image Width="30" Source="{Binding CoreExt2Source}" />
+                    </Button>
+                    <Button
+                        Command="{Binding CoreExt3Command}"
+                        IsEnabled="{Binding IsEnableExt3Command}"
+                        Style="{StaticResource ButtonStyle_Global}"
+                        ToolTip="{Binding CoreLabelExt3}"
+                        Visibility="{Binding VisExt3}">
+                        <Image Width="30" Source="{Binding CoreExt3Source}" />
+                    </Button>
+                    <Button
+                        Command="{Binding CoreExt4Command}"
+                        IsEnabled="{Binding IsEnableExt4Command}"
+                        Style="{StaticResource ButtonStyle_Global}"
+                        ToolTip="{Binding CoreLabelExt4}"
+                        Visibility="{Binding VisExt4}">
+                        <Image Width="30" Source="{Binding CoreExt4Source}" />
+                    </Button>
+                    <Button
+                        Command="{Binding CoreExt5Command}"
+                        IsEnabled="{Binding IsEnableExt5Command}"
+                        Style="{StaticResource ButtonStyle_Global}"
+                        ToolTip="{Binding CoreLabelExt5}"
+                        Visibility="{Binding VisExt5}">
+                        <Image Width="30" Source="{Binding CoreExt5Source}" />
+                    </Button>
+
+                    <Button
+                        Command="{Binding CoreCloseCommand}"
+                        IsEnabled="{Binding IsEnableCloseCommand}"
+                        Style="{StaticResource ButtonStyle_Global}"
+                        ToolTip="{x:Static lang:Lang.global_btnClose}"
+                        Visibility="{Binding VisClose}">
+                        <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoBack.png" />
+                    </Button>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <StackPanel
+            MinWidth="300"
+            VerticalAlignment="Top"
+            DockPanel.Dock="Left">
+            <uc:UcFlowView DataContext="{Binding UcFlowVM}" />
+        </StackPanel>
+
+        <ContentControl Content="{Binding CurrentView}" />
+
+    </DockPanel>
+</Window>

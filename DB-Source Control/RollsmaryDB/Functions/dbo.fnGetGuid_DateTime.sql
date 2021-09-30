@@ -1,0 +1,26 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+
+CREATE FUNCTION [dbo].[fnGetGuid_DateTime] (
+	@pGuid VARCHAR(30)
+)
+
+RETURNS DATETIME2(7)
+AS
+BEGIN
+
+	DECLARE @sReturnDateTime DATETIME2(7)
+	SELECT @sReturnDateTime = CONVERT(DATETIME2,CONCAT(LEFT(@pGuid,8), ' ', SUBSTRING(@pGuid,9,2), ':', SUBSTRING(@pGuid,11,2), ':', SUBSTRING(@pGuid,13,2), ':', SUBSTRING(@pGuid,15,3)) ,101)
+	
+	RETURN @sReturnDateTime;
+END
+
+
+
+
+
+
+
+GO
