@@ -91,12 +91,36 @@
                             b:GridViewSort.PropertyName="wCurDateTime"
                             DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
                             Header="{x:Static lang:Lang.wCurDateTime}" />
+                        
                         <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" Header="{x:Static lang:Lang.wCompNo}" />
+                        
                         <GridViewColumn
                             b:GridViewSort.PropertyName="wAgentCode"
                             CellTemplate="{StaticResource Template_AgentCode}"
-                            Header="{x:Static lang:Lang.mAgentCode}" />
+                            Header="{x:Static lang:Lang.mAgentCode}" 
+                        />
+                        
+                        
                         <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.wCName}" />
+
+                        <GridViewColumn >
+                            <GridViewColumn.Header >
+                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wCName}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding ShowNameColumnCommand}" MouseAction="LeftClick" />
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </GridViewColumn.Header>
+
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock 
+                                    Text="{Binding wAgentCName, Mode=TwoWay}"
+                                    Visibility="{Binding DataContext.VisNameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
                         <GridViewColumn DisplayMemberBinding="{Binding wDepositor}" Header="{x:Static lang:Lang.wDepositor}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ChipTranTypeLst.Options}}" Header="{x:Static lang:Lang.wType}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
