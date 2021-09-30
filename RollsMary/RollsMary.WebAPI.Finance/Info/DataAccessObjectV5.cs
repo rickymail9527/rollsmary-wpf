@@ -1258,7 +1258,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             if (_agentPermissionList != null && _agentPermissionList.BaseRp != null && _agentPermissionList.BaseRp.ErrCode != "0") {
                                 _errCode = Int32.Parse(_agentPermissionList.BaseRp.ErrCode);
                                 _errMsg = _agentPermissionList.BaseRp.ErrMsg;
-                            } else if (_agentPermissionList != null && _agentPermissionList.Result != null) { //have result
+                            } else if (_agentPermissionList != null && _agentPermissionList.Result != null && _agentPermissionList.Result.Count > 0) { //have result
                                 foreach (var _item in _getLoginTelAgentLst) {
                                     List<string> _permissions = new List<string>();
                                     _permissions = _agentPermissionList.Result.Where(x => x.AgentCodeIn == _item.AgentCodeIn).Select(y => y.FunctionCode).ToList();
@@ -3255,7 +3255,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                     if (_agentPermissionList != null && _agentPermissionList.BaseRp != null && _agentPermissionList.BaseRp.ErrCode != "0") {
                                                         _errCode = Int32.Parse(_agentPermissionList.BaseRp.ErrCode);
                                                         _errMsg = _agentPermissionList.BaseRp.ErrMsg;
-                                                    } else if (_agentPermissionList != null && _agentPermissionList.Result != null) { //have result
+                                                    } else if (_agentPermissionList != null && _agentPermissionList.Result != null && _agentPermissionList.Result.Count > 0) { //have result
                                                         foreach (var _item in _getLoginTelAgentLst) {
                                                             List<string> _permissions = new List<string>();
                                                             _permissions = _agentPermissionList.Result.Where(x => x.AgentCodeIn == _item.AgentCodeIn).Select(y => y.FunctionCode).ToList();
@@ -4075,7 +4075,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                         };
                                         Supreme_GetAgentSelfPermissionResult _agentPermissionList = RollsMary.Share.Utils.CallApi<Supreme_GetAgentSelfPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/get_agent_self_permission", _rt);
                                         Logging("UserTelLogin (GetAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_rp.agentPermission), Int32.Parse(_agentPermissionList.BaseRp.ErrCode) == 0 ? 200 : 400, 0, "", Int32.Parse(_agentPermissionList.BaseRp.ErrCode), _agentPermissionList.BaseRp.ErrMsg);
-                                        _rp.agentPermission = _agentPermissionList.Result != null ? _agentPermissionList.Result.Select(x => (string)x.FunctionCode).ToList() : null;
+                                        _rp.agentPermission = _agentPermissionList.Result != null && _agentPermissionList.Result.Count > 0 ? _agentPermissionList.Result.Select(x => (string)x.FunctionCode).ToList() : null;
 
                                         if (_rp.agentPermission != null && _agentPermissionList.BaseRp != null && _agentPermissionList.BaseRp.ErrCode != "0") {
                                             _errCode = Int32.Parse(_agentPermissionList.BaseRp.ErrCode);
@@ -5069,7 +5069,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 AgentJson = agentInfoJson
                             };
                             Supreme_GetAgentSelfPermissionResult _agentPermissionList = RollsMary.Share.Utils.CallApi<Supreme_GetAgentSelfPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/get_agent_self_permission", _rt);
-                            _rp.agentPermission = _agentPermissionList.Result != null ? _agentPermissionList.Result.Select(x => (string)x.FunctionCode).ToList() : null;
+                            _rp.agentPermission = _agentPermissionList.Result != null && _agentPermissionList.Result.Count > 0 ? _agentPermissionList.Result.Select(x => (string)x.FunctionCode).ToList() : null;
 
                             Logging("GetAgentPermission (GetAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_rp.agentPermission), Int32.Parse(_agentPermissionList.BaseRp.ErrCode) == 0 ? 200 : 400, 0, "", Int32.Parse(_agentPermissionList.BaseRp.ErrCode), _agentPermissionList.BaseRp.ErrMsg);
 
