@@ -30,6 +30,16 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private RollingRepository _repository = new RollingRepository();
+
+
+        public RollTranMgmLstViewModel(IRollingRepository pRepository) {
+            //_repository = pRepository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
+        }
+
+
+
+
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.ROLLTRANMGMLST;
@@ -435,6 +445,19 @@ namespace RollsMary.Rolling.ViewModel {
                 return __EditRollingCentreCommand;
             }
         }
+
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
+
+
+
         #endregion
 
         #region Function
@@ -625,7 +648,7 @@ namespace RollsMary.Rolling.ViewModel {
             if (pRecord == null || !(pRecord is GetRollTranForUpdateByCageResult)) {
                 return;
             }
-            
+
             if (String.IsNullOrEmpty((pRecord as GetRollTranForUpdateByCageResult).wRelatedRefNo)) {
                 return;
             } else if ((pRecord as GetRollTranForUpdateByCageResult).wPlayType.ToUpper() == "A") {
@@ -859,8 +882,15 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            // Core View
-            CreatePageRollingDtl(pParam);
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.ROLLTRANMGMLST) {
+                if (pParam.bType == "ShowNameColumn") {
+                    VisNameColumn = true;
+                    return;
+            }
+            }else {
+                // Core View
+             CreatePageRollingDtl(pParam);
+            }
         }
 
         //public override void Run_ListViewExportCommand(object pListView) {
@@ -890,6 +920,29 @@ namespace RollsMary.Rolling.ViewModel {
             }
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
+
+
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+
+                SearchStr = "轉碼管理 - 中文名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.ROLLTRANMGMLST, bType = "ShowNameColumn" }, ViewModelCode.ROLLTRANMGMLST);
+
+                SearchStr = "";
+
+            }
+        }
+
+
+
+
+
+
+
+
+
+
         #endregion
     }
 }
