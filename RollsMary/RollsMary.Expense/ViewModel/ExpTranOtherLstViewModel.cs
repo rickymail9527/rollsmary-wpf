@@ -61,6 +61,15 @@ namespace RollsMary.Expense.ViewModel {
             base.Set_ViewModel();
         }
 
+        public ExpTranOtherLstViewModel(IExpenseRepository pRepository) {
+            //_repository = pRepository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
+            ShowRtnNameColumnCommand = new RelayCommand(OnShowRtnNameColumnCommand);
+        }
+
+
+
+
         //Search Panel Binding
         private SearchPanelViewModel _spvm;
         public SearchPanelViewModel SearchPanelVM {
@@ -400,6 +409,24 @@ namespace RollsMary.Expense.ViewModel {
                 }
                 return _LoadBFTranRtnCommand;
             }
+        }
+
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
+        public RelayCommand ShowRtnNameColumnCommand { get; private set; }
+
+        private bool __VisRtnNameColumn = false;
+
+        public bool VisRtnNameColumn {
+            get { return __VisRtnNameColumn; }
+            set { Set(() => VisRtnNameColumn, ref __VisRtnNameColumn, value); }
         }
 
         private bool __isRtnBusy;
@@ -903,6 +930,17 @@ namespace RollsMary.Expense.ViewModel {
             //    pParentTypeKey = TypeKey,
             //    pParam = pParam
             //});
+
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.EXPTRANOTHERLST) {
+                if (pParam.bType == "ShowNameColumn") {
+                    VisNameColumn = true;
+                    return;
+                }
+                if (pParam.bType == "ShowRtnNameColumn") {
+                    VisRtnNameColumn = true;
+                    return;
+                }
+            }
         }
 
         void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -960,6 +998,32 @@ namespace RollsMary.Expense.ViewModel {
             // 類型
             SearchPanelVM.UcList1VM.SelectedItem = SearchPanelVM.UcList1VM.ItemList.Last();
         }
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+
+                SearchStr = "消費 - 欠前消費管理 - 欠前消費 - 中文名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.EXPTRANOTHERLST, bType = "ShowNameColumn" }, ViewModelCode.EXPTRANOTHERLST);
+
+                SearchStr = "";
+
+            }
+        }
+        private void OnShowRtnNameColumnCommand() {
+
+            if (!VisRtnNameColumn) {
+
+                SearchStr = "消費 - 欠前消費管理 - 欠費歸還 - 中文名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.EXPTRANOTHERLST, bType = "ShowRtnNameColumn" }, ViewModelCode.EXPTRANOTHERLST);
+
+                SearchStr = "";
+
+            }
+        }
+
+
+
+
 
         #endregion
 
