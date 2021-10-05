@@ -13235,10 +13235,10 @@ namespace RollsMary.Data.Infos.Report.Tests {
                     try {
                         ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetRptBusinessRollingSum(rt.pAgentCodeIn, rt.pLocationGrp, rt.pCurrCode, rt.pCompanies, rt.pCages, rt.pMthAddition, rt.pYearMth, rt.pVIP, rt.pGolden,
-                                                                                                         rt.pNormal, rt.pHolder, rt.pRollingOperate, rt.pRollingForeign, rt.pMarketLevelType, rt.pRtnCur, rt.pAccountType).ToList();
-
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptBusinessRollingSumResult), __testresultlist);
+                            _rtnList = __info.GetRptBusinessRollingSum(rt.pAgentCodeIn, rt.pLocationGrp, rt.pCurrCode, rt.pCompanies, rt.pCages , rt.pMthAddition,rt.pYearMth, rt.pVIP, rt.pGolden, rt.pNormal, rt.pHolder, rt.pRollingOperate,
+                                                                                                         rt.pRollingForeign, rt.pMarketLevelType, rt.pRtnCur, rt.pAccountType, rt.pWithHiddenPlay).ToList();
+                        
+                            TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptBusinessRollingSumResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";

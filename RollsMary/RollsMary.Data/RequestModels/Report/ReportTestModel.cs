@@ -474,5 +474,6 @@ namespace RollsMary.Data.RequestModels.Report {
         public DateTime? pEndDT { get; set; }
         public decimal? pAmtFm { get; set; }
         public decimal? pAmtTo { get; set; }
+        public string pWithHiddenPlay { get; set; }
     }
 }
