@@ -238,7 +238,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            if (pActionType == "SEARCH_SECRET" && (pFunctionCd == ViewModelCode.PRIVATEPLANEPASSENGERLIST|| pFunctionCd == ViewModelCode.VISAAPPLICATIONPASSENGERLIST)) {
+            if (pActionType == "SEARCH_SECRET" && (pFunctionCd == ViewModelCode.PRIVATEPLANEPASSENGERLIST|| pFunctionCd == ViewModelCode.VISAAPPLICATIONPASSENGERLIST || pFunctionCd == ViewModelCode.BOOKINGHELIPASSENGERINFOLST)) {
                 if (pParam.bType == "ShowClientColumn") {
                     VisClientColumn = true;
                     return;
@@ -524,6 +524,11 @@ namespace CRM.Booking.ViewModel {
                     Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.VISAAPPLICATIONPASSENGERLIST, bType = "ShowClientColumn" }, ViewModelCode.VISAAPPLICATIONPASSENGERLIST);
                 }
 
+                if (ParamIn?.bFunctionCd == ViewModelCode.BOOKINGHELIPASSENGERINFOLST) {
+                    SearchStr = "預訂 - 直昇機票乘客資料 - 客戶";
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.BOOKINGHELIPASSENGERINFOLST, bType = "ShowClientColumn" }, ViewModelCode.BOOKINGHELIPASSENGERINFOLST);
+                }
+
                 SearchStr = "";
                 return;
             }
@@ -541,7 +546,12 @@ namespace CRM.Booking.ViewModel {
 
                 if (ParamIn?.bFunctionCd == ViewModelCode.VISAAPPLICATIONPASSENGERLIST) {
                     SearchStr = "預訂 - 簽證客戶資料 - 證件號碼";
-                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.VISAAPPLICATIONPASSENGERLIST, bType = "ShowClientColumn" }, ViewModelCode.VISAAPPLICATIONPASSENGERLIST);
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.VISAAPPLICATIONPASSENGERLIST, bType = "ShowDocNoColumn" }, ViewModelCode.VISAAPPLICATIONPASSENGERLIST);
+                }
+
+                if (ParamIn?.bFunctionCd == ViewModelCode.BOOKINGHELIPASSENGERINFOLST) {
+                    SearchStr = "預訂 - 直昇機票乘客資料 - 證件號碼";
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.BOOKINGHELIPASSENGERINFOLST, bType = "ShowDocNoColumn" }, ViewModelCode.BOOKINGHELIPASSENGERINFOLST);
                 }
 
                 SearchStr = "";
