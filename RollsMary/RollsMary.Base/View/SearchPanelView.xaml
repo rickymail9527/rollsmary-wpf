@@ -171,6 +171,7 @@
                                                 <RowDefinition />
                                                 <RowDefinition />
                                                 <RowDefinition />
+                                                <RowDefinition />
                                             </Grid.RowDefinitions>
                                             <!--  Radio 1  -->
                                             <!--
@@ -767,7 +768,7 @@
                                             <!--  wCheckBox Group (16~20)  -->
                                             <WrapPanel
                                                 Grid.Row="{Binding SeqwCheckBox16}"
-                                                Margin="0,0,0,13"
+                                                Margin="0,0,0,3"
                                                 Orientation="Horizontal">
                                                 <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox16}">
                                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox16Text}" />
@@ -803,6 +804,47 @@
                                                         VerticalAlignment="Center"
                                                         Content="{Binding wCheckBox20Content}"
                                                         IsChecked="{Binding wCheckBox20, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                            </WrapPanel>
+                                            <!--  wCheckBox Group (21~25)  -->
+                                            <WrapPanel
+                                                Grid.Row="{Binding SeqwCheckBox21}"
+                                                Margin="0,0,0,13"
+                                                Orientation="Horizontal">
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox21}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox21Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox21Content}"
+                                                        IsChecked="{Binding wCheckBox21, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox22}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox22Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox22Content}"
+                                                        IsChecked="{Binding wCheckBox22, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox23}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox23Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox23Content}"
+                                                        IsChecked="{Binding wCheckBox23, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox24}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox24Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox24Content}"
+                                                        IsChecked="{Binding wCheckBox24, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox25}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox25Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox25Content}"
+                                                        IsChecked="{Binding wCheckBox25, Converter={StaticResource CheckBoxValConverter}}" />
                                                 </StackPanel>
                                             </WrapPanel>
                                             <!--  UC DateShift  -->
@@ -1038,6 +1080,7 @@
                                     <StackPanel x:Name="AdvPanel" Visibility="{Binding VisAdv}">
                                         <Grid>
                                             <Grid.RowDefinitions>
+                                                <RowDefinition />
                                                 <RowDefinition />
                                                 <RowDefinition />
                                                 <RowDefinition />
@@ -1711,6 +1754,47 @@
                                                         VerticalAlignment="Center"
                                                         Content="{Binding wCheckBox20Content}"
                                                         IsChecked="{Binding wCheckBox20, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                            </WrapPanel>
+                                            <!--  wCheckBox Group 21~25  -->
+                                            <WrapPanel
+                                                Grid.Row="{Binding SeqwCheckBox21}"
+                                                Margin="0,0,0,13"
+                                                Orientation="Horizontal">
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox21}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox21Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox21Content}"
+                                                        IsChecked="{Binding wCheckBox21, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox22}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox22Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox22Content}"
+                                                        IsChecked="{Binding wCheckBox22, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox23}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox23Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox23Content}"
+                                                        IsChecked="{Binding wCheckBox23, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox24}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox24Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox24Content}"
+                                                        IsChecked="{Binding wCheckBox24, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox25}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox25Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox25Content}"
+                                                        IsChecked="{Binding wCheckBox25, Converter={StaticResource CheckBoxValConverter}}" />
                                                 </StackPanel>
                                             </WrapPanel>
                                             <!--  UC DateShift  -->

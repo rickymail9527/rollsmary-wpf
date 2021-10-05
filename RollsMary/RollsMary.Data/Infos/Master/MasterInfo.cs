@@ -1,4 +1,13 @@
-﻿using AcsFabric.Data.Helper;
+﻿using System;
+using System.Collections.Generic;
+using System.DirectoryServices;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Xml;
+using System.Xml.Linq;
+using System.Xml.Serialization;
+using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
 using RollsMary.Data.DataContext.MasterContext;
 using RollsMary.Data.RequestModels.Master;
@@ -7,18 +16,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Data.Linq;
-using System.DirectoryServices;
-using System.DirectoryServices.ActiveDirectory;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Xml;
-using System.Xml.Linq;
-using System.Xml.Serialization;
 
 namespace RollsMary.Data.Infos.Master {
 
@@ -143,7 +140,7 @@ namespace RollsMary.Data.Infos.Master {
                 using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetUsrList(pRt.wLineGrp, pRt.wUserGrp, pRt.wSearchUsrId, pRt.wCName, pRt.wRoleCd, pRt.wDept, pRt.bSort,
-                        pRt.bPageNum, pRt.bPageSize, pRt.RowID, ref pMsg).ToList();
+                        pRt.bPageNum, pRt.bPageSize, pRt.RowID, pRt.wStatus, ref pMsg).ToList();
                 }
                 pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                 return _rtnList;

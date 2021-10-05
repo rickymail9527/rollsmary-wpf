@@ -141,14 +141,14 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 if (string.IsNullOrWhiteSpace(pRt.pBookingType)) {
                     using (var _dc = this.ReportDataContext) {
                         _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                        list.Add(_dc.GetRptCheckBookingExpense(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pBookingType, pRt.pFDate, pRt.pTDate, pRt.pLangCd).ToArray());
+                        list.Add(_dc.GetRptCheckBookingExpense(pRt.pAgentCodeIn, pRt.pReqAgentCodeIn, pRt.pDebitCounter, pRt.pBookingType, pRt.pFDate, pRt.pTDate, pRt.pLangCd).ToArray());
                     }
                 } else {
                     // 多線程分開匯出指定預訂
                     Parallel.Invoke(pRt.pBookingType.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(bookingType => new Action(() => {
                         using (var _dc = this.ReportDataContext) {
                             _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                            list.Add(_dc.GetRptCheckBookingExpense(pRt.pAgentCodeIn, pRt.pDebitCounter, bookingType, pRt.pFDate, pRt.pTDate, pRt.pLangCd).ToArray());
+                            list.Add(_dc.GetRptCheckBookingExpense(pRt.pAgentCodeIn, pRt.pReqAgentCodeIn, pRt.pDebitCounter, bookingType, pRt.pFDate, pRt.pTDate, pRt.pLangCd).ToArray());
                         }
                     })).ToArray());
                 }

@@ -451,8 +451,8 @@
                                         </GridViewColumn>
                                         <GridViewColumn CellTemplate="{StaticResource Template_AgentCardCodeDisplay}" Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.global_txtCName}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wTelebetCustID}" Header="{x:Static lang:Lang.wTelbLoginID}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wIsSCGunner, Converter={StaticResource YesNoToStringConverter}}" Header="{x:Static lang:Lang.txtSCMGunner}" />
+                                        <!--<GridViewColumn DisplayMemberBinding="{Binding wTelebetCustID}" Header="{x:Static lang:Lang.wTelbLoginID}" />-->
+                                        <!--<GridViewColumn DisplayMemberBinding="{Binding wIsSCGunner, Converter={StaticResource YesNoToStringConverter}}" Header="{x:Static lang:Lang.txtSCMGunner}" />-->
                                         <GridViewColumn DisplayMemberBinding="{Binding wInDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wInDateTime}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wSettleCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.txtSettleCurrCode}" />
@@ -493,7 +493,7 @@
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
                                         <GridViewColumn DisplayMemberBinding="{Binding wShowType}" Header="{x:Static lang:Lang.txtChipType}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding TelbTranVer, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbTranVerOptLst.OptionsAll}}" Header="{x:Static lang:Lang.txtTelbTranVer}" />
+                                        <!--<GridViewColumn DisplayMemberBinding="{Binding TelbTranVer, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbTranVerOptLst.OptionsAll}}" Header="{x:Static lang:Lang.txtTelbTranVer}" />-->
                                         <GridViewColumn Header="{x:Static lang:Lang.txtATARefNo}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
@@ -511,6 +511,8 @@
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
+                                        <GridViewColumn DisplayMemberBinding="{Binding wIsHiddenPlay}" Header="{x:Static lang:Lang.wIsHiddenPlay}" />
+
                                     </GridView>
                                 </sc:ListViewEx.View>
                             </sc:ListViewEx>

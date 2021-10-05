@@ -3578,10 +3578,18 @@ namespace RollsMary.Rolling.ViewModel {
         private void SetSlip(GetRollTranDtlByTranNoResult RollTranDtl) {
             DateTimeToLocalConverter _localDatetimeConverter = new DateTimeToLocalConverter();
 
+            GetCounterRollingRollTranResult _rr = RollingTranData.Where(q => q.wTranNo == RollTranDtl.wTranNo).FirstOrDefault();
+
             rtbPrintContent = new RichTextBox();
             string richTextData = LoginInfo.wLineGrpCompCName + "\r\n";
             string _currChipStr = " " + RollTranDtl.wChipCode + "/" + RollTranDtl.wCurrCode;
-            richTextData += Lang.wAgent + ": " + RollTranDtl.wAgentCode + RollTranDtl.wCardCode + "\r\n";
+          
+            if (_rr != null && _rr.wIsHiddenPlay == 'Y') {
+                richTextData += Lang.wAgent + ": " + _rr.wATARefNo + "\r\n";
+            } else {
+                richTextData += Lang.wAgent + ": " + RollTranDtl.wAgentCode + RollTranDtl.wCardCode + "\r\n";
+            }
+
             richTextData += Lang.wRollDateTime + ": " + ((DateTime)_localDatetimeConverter.Convert(RollTranDtl.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATETIME) + "\r\n";
             if (RollTranDtl.wSetType == "KEY") {
 
@@ -3639,9 +3647,17 @@ namespace RollsMary.Rolling.ViewModel {
                 int _tmpSeqNo = AllRollingTranDtlData.Count();
                 DateTimeToLocalConverter _localDatetimeConverter = new DateTimeToLocalConverter();
                 List<GetRollTranDtlByTranNoResult> RollDtlLst = AllRollingTranDtlData.ToList();
+
+                GetCounterRollingRollTranResult _rt = RollingTranData.Where(q => q.wTranNo == AllRollingTranDtlData.FirstOrDefault().wTranNo).FirstOrDefault();
+
                 string richTextData = "";
                 richTextData += LoginInfo.wLineGrpCompCName + "\r\n";
-                richTextData += Lang.wAgent + ": " + AllRollingTranDtlData.FirstOrDefault().wAgentCode + AllRollingTranDtlData.FirstOrDefault().wCardCode + "\r\n";
+                if (_rt != null && _rt.wIsHiddenPlay == 'Y') {
+                    richTextData += Lang.wAgent + ": " + _rt.wATARefNo + "\r\n";
+                } else {
+                    richTextData += Lang.wAgent + ": " + AllRollingTranDtlData.FirstOrDefault().wAgentCode + AllRollingTranDtlData.FirstOrDefault().wCardCode + "\r\n";
+                }
+                
                 richTextData += Lang.txtPrintTime + ": " + DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE) + "\r\n";
                 richTextData += AllRollingTranDtlData.FirstOrDefault().wChipCode + "/" + AllRollingTranDtlData.FirstOrDefault().wCurrCode + "\r\n";
                 richTextData += Lang.txtRollingSummaryPrintTableHeader + "\r\n";
@@ -3898,7 +3914,11 @@ namespace RollsMary.Rolling.ViewModel {
                 string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
                 var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
 
-                BasePrintSlipWithQRCode("", _qrCode, UcAgentVM.wAgentCode + " " + UcAgentVM.wCardCode, LoginInfo.wPrinterRolling);
+                if (selectedRollTran != null && selectedRollTran.wIsHiddenPlay == 'Y') {
+                    BasePrintSlipWithQRCode("", _qrCode, selectedRollTran.wATARefNo, LoginInfo.wPrinterRolling);
+                } else {
+                    BasePrintSlipWithQRCode("", _qrCode, UcAgentVM.wAgentCode + " " + UcAgentVM.wCardCode, LoginInfo.wPrinterRolling);
+                }
             }
         }
 

@@ -60,6 +60,7 @@ namespace RollsMary.Share.Models {
         public long wCustomerRid { get; set; }
         public string wDepositor { get; set; }
         public string wIDNo { get; set; }
+        public char wIsHiddenPlay { get; set; }
     }
 
     public class RollingDetailModel {

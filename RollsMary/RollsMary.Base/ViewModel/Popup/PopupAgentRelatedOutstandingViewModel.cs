@@ -182,11 +182,14 @@ namespace RollsMary.Base.ViewModel.Popup {
                 GetAgentRelatedOutstandingRp _u = await __repository.GetAgentRelatedOutstandingAsync(_paramInRt);
                 LogData.GetAgentRelatedOutstandingData = _u;
 
+                RelatedName = "";
+                RelatedRule = "";
+
                 CurrDateTime = DateTime.Now;
 
                 if (_u.wRecordCount > 0) {
                     AgentRelatedOutstandingData = new DataList<GetAgentRelatedOutstandingResult>(_u.wLst.Where(x => x.wRecCategory == "RELATED_AGENT"));
-                    AgentCustRelatedOutstandingData = new DataList<GetAgentRelatedOutstandingResult>(_u.wLst.Where(x => x.wRecCategory == "RELATED_AGENT_CUST"));
+                    AgentCustRelatedOutstandingData = new DataList<GetAgentRelatedOutstandingResult>(_u.wLst.Where(x => new string[] { "CUST_RELATED_AGENT", "RELATED_AGENT_CUST" }.Contains( x.wRecCategory)));
 
                     if (AgentRelatedOutstandingData.Count > 0) {
                         await SetTopBarData(AgentRelatedOutstandingData);
@@ -228,10 +231,11 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                 Model.AgentRelatedOutstandingItemModel _osItemModel = new Model.AgentRelatedOutstandingItemModel();
 
+       
                 foreach (var item in _RelatedQuery) {
                     RelatedName += (RelatedName == "" ? "" : ",") + item.wSourceCName;
                     string _rule = "";
-                    _rule = GetRelatedRule(item.wIsManual, item.wIsSameIDNo, item.wIsSameDOB);
+                    _rule = GetRelatedRule(item.wIsManual, item.wIsSameIDNo, item.wIsSameDOB, item.wSourceIdentity);
                     RelatedRule += (RelatedRule == "" ? "" : " | ") + (AgentRelatedOutstandingIdentityOptLst.Options.Where(q => q.Key == item.wSourceIdentity).Select(q => q.Title).FirstOrDefault() ?? string.Empty) + "(" + _rule + ")";
                     RelatedAgent = item.wSourceAgentCode_Display + " " + item.wSourceAgentCName;
                 }
@@ -273,7 +277,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                             _osItemModel.wFreezeAmtHKD = _result.FreezeAmtHKD ?? 0;
                             _osItemModel.wOutstandingDisplay = GetAgentOutstandingString(_result.RealOutstanding_Sum, _result.DayPassed, _result.FreezeAmtHKD);
 
-                            _rule = GetRelatedRule(item.wIsManual, item.wIsSameIDNo, item.wIsSameDOB);
+                            _rule = GetRelatedRule(item.wIsManual, item.wIsSameIDNo, item.wIsSameDOB, item.wSourceIdentity);
                             _label = GetAgentLabel(item.wAgentCodeIn);
 
                             _osItemModel.wAgentCode_Display = item.wAgentCode_Display;
@@ -301,29 +305,79 @@ namespace RollsMary.Base.ViewModel.Popup {
                 Model.AgentRelatedOutstandingItemModel _osItemModel = new Model.AgentRelatedOutstandingItemModel();
                 OutstandingAgentCustItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>();
 
+                List<Tuple<string, Task<GetSMSAgentOutstandingRp>>> _tasklist = new List<Tuple<string, Task<GetSMSAgentOutstandingRp>>>();
+                foreach (var _agent in pList.Where(q => q.wOutstandingHKD <= 0)) {
+                    _tasklist.Add(new Tuple<string, Task<GetSMSAgentOutstandingRp>>(
+                        _agent.wAgentCodeIn,
+                        __repository.GetSMSAgentOutstandingAsync(new GetSMSAgentOutstandingRt() { pAgentCodeIn = _agent.wAgentCodeIn })
+                        ));
+                }
+
+                await Task.WhenAll(_tasklist.Select(s => s.Item2));
+
+                if (LogData.GetSMSAgentOutstandingData is null) {
+                    LogData.GetSMSAgentOutstandingData = new List<Tuple<string, GetSMSAgentOutstandingRp>>();
+                }
+                foreach (var item in _tasklist) {
+                    LogData.GetSMSAgentOutstandingData.Add(new Tuple<string, GetSMSAgentOutstandingRp>(item.Item1, await item.Item2));
+                }
+
                 foreach (var item in pList) {
                     string _rule = "";
                     _osItemModel = new Model.AgentRelatedOutstandingItemModel();
+                    GetSMSAgentOutstandingRp _u = new GetSMSAgentOutstandingRp();
 
-                    _osItemModel.wOutstandingHKD = item.wOutstandingHKD ?? 0;
-                    _osItemModel.wDayPassed = item.wDayPassed ?? 0;
-                    _osItemModel.wFreezeAmtHKD = 0;
-                    _osItemModel.wOutstandingDisplay = GetAgentCustOutstandingString(item.wOutstandingHKD, item.wDayPassed);
+                    if (_tasklist.Count() > 0) {
+                        if (_tasklist.Where(s => s.Item1 == item.wAgentCodeIn).Select(s => s.Item2).Count() > 0 ) {
+                            _u = await _tasklist.Where(s => s.Item1 == item.wAgentCodeIn).Select(s => s.Item2).FirstOrDefault();
+                        }
+                    }
+                    
+                    if (_tasklist.Count() > 0 && _u.wRecordCount > 0 && (item.wOutstandingHKD ?? 0) <= 0) {
+                        GetSMSAgentOutstandingResult _result = _u.wLst.FirstOrDefault();
 
-                    _rule = GetRelatedRule(item.wIsManual, item.wIsSameIDNo, item.wIsSameDOB);
+                        if ((_result.RealOutstanding_Sum ?? 0) > 0) {
+                            _osItemModel.wOutstandingHKD = _result.RealOutstanding_Sum ?? 0;
+                            _osItemModel.wDayPassed = _result.DayPassed ?? 0;
+                            _osItemModel.wFreezeAmtHKD = _result.FreezeAmtHKD ?? 0;
+                            _osItemModel.wOutstandingDisplay = GetAgentOutstandingString(_result.RealOutstanding_Sum, _result.DayPassed, _result.FreezeAmtHKD);
 
-                    _osItemModel.wCustIdentityDisplay = (AgentRelatedOutstandingIdentityOptLst.Options.Where(q => q.Key == item.wSourceIdentity).Select(q => q.Title + ": ").FirstOrDefault() ?? string.Empty);
-                    _osItemModel.wAgentCode_Display = item.wAgentCode_Display;
-                    _osItemModel.wAgentCodeIn = item.wAgentCodeIn;
-                    _osItemModel.wRelatedCName = item.wRelatedCName;
-                    _osItemModel.wRecIdentityDisplay = "(" + (AgentRelatedOutstandingIdentityOptLst.Options.Where(q => q.Key == item.wRecIdentity).Select(q => q.Title).FirstOrDefault() ?? string.Empty) + ")" + (item.wAgentType == "GAMBLERS" ? "(" + Lang.txtPlayer + ")" : "");
-                    _osItemModel.wRecRuleDisplay = _rule != "" ? "[" + _rule + "]" : "";
-                    _osItemModel.wAgentType = item.wAgentType;
-                    _osItemModel.wIsSameIDNo = item.wIsSameIDNo;
-                    _osItemModel.wIsSameDOB = item.wIsSameDOB;
-                    _osItemModel.wIsManual = item.wIsManual;
+                            _rule = GetRelatedRule(item.wIsManual, item.wIsSameIDNo, item.wIsSameDOB, item.wSourceIdentity);
 
-                    OutstandingAgentCustItemList.Add(_osItemModel);
+                            _osItemModel.wAgentCode_Display = item.wAgentCode_Display;
+                            _osItemModel.wAgentCodeIn = item.wAgentCodeIn;
+                            _osItemModel.wRelatedCName = item.wRelatedCName;
+                            _osItemModel.wRecIdentityDisplay = "(" + (AgentRelatedOutstandingIdentityOptLst.Options.Where(q => q.Key == item.wRecIdentity).Select(q => q.Title).FirstOrDefault() ?? string.Empty) + ")" + (item.wAgentType == "GAMBLERS" ? "(" + Lang.txtPlayer + ")" : "");
+                            _osItemModel.wRecRuleDisplay = _rule != "" ? "[" + _rule + "]" : "";
+                            _osItemModel.wAgentType = item.wAgentType;
+                            _osItemModel.wIsSameIDNo = item.wIsSameIDNo;
+                            _osItemModel.wIsSameDOB = item.wIsSameDOB;
+                            _osItemModel.wIsManual = item.wIsManual;
+
+                            OutstandingAgentCustItemList.Add(_osItemModel);
+                        }
+                    } else {
+                        _osItemModel.wOutstandingHKD = item.wOutstandingHKD ?? 0;
+                        _osItemModel.wDayPassed = item.wDayPassed ?? 0;
+                        _osItemModel.wFreezeAmtHKD = 0;
+                        _osItemModel.wOutstandingDisplay = GetAgentCustOutstandingString(item.wOutstandingHKD, item.wDayPassed);
+
+                        _rule = GetRelatedRule(item.wIsManual, item.wIsSameIDNo, item.wIsSameDOB, item.wSourceIdentity);
+
+                        _osItemModel.wCustIdentityDisplay = (AgentRelatedOutstandingIdentityOptLst.Options.Where(q => q.Key == item.wSourceIdentity).Select(q => q.Title + ": ").FirstOrDefault() ?? string.Empty);
+                        _osItemModel.wAgentCode_Display = item.wAgentCode_Display;
+                        _osItemModel.wAgentCodeIn = item.wAgentCodeIn;
+                        _osItemModel.wRelatedCName = item.wRelatedCName;
+                        _osItemModel.wRecIdentityDisplay = "(" + (AgentRelatedOutstandingIdentityOptLst.Options.Where(q => q.Key == item.wRecIdentity).Select(q => q.Title).FirstOrDefault() ?? string.Empty) + ")" + (item.wAgentType == "GAMBLERS" ? "(" + Lang.txtPlayer + ")" : "");
+                        _osItemModel.wRecRuleDisplay = _rule != "" ? "[" + _rule + "]" : "";
+                        _osItemModel.wAgentType = item.wAgentType;
+                        _osItemModel.wIsSameIDNo = item.wIsSameIDNo;
+                        _osItemModel.wIsSameDOB = item.wIsSameDOB;
+                        _osItemModel.wIsManual = item.wIsManual;
+
+                        OutstandingAgentCustItemList.Add(_osItemModel);
+                    }
+
                 }
 
                 RelatedAgentCustVM.OutstandingItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>(OutstandingAgentCustItemList);
@@ -370,7 +424,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
-        public string GetRelatedRule(string pIsManual, string pIsSameIDNo, string pIsSameDOB) {
+        public string GetRelatedRule(string pIsManual, string pIsSameIDNo, string pIsSameDOB, string wSourceIdentity) {
             string _ruleString = "";
 
             if (pIsSameIDNo == "Y")
@@ -382,6 +436,9 @@ namespace RollsMary.Base.ViewModel.Popup {
             if (pIsManual == "Y")
                 _ruleString += (_ruleString == "" ? "" : ",") + "手動";
 
+            if (wSourceIdentity == "CUST_RELATED") {
+                _ruleString += (_ruleString == "" ? "" : ",") + "關聯客人";
+            }
             return _ruleString;
         }
 
@@ -467,7 +524,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             if (GetAgentRelatedOutstandingData.wLst.Count() > 0) {
                 AgentRelatedOutstandingData = new DataList<GetAgentRelatedOutstandingResult>(GetAgentRelatedOutstandingData.wLst.Where(x => x.wRecCategory == "RELATED_AGENT"));
-                AgentCustRelatedOutstandingData = new DataList<GetAgentRelatedOutstandingResult>(GetAgentRelatedOutstandingData.wLst.Where(x => x.wRecCategory == "RELATED_AGENT_CUST"));
+                AgentCustRelatedOutstandingData = new DataList<GetAgentRelatedOutstandingResult>(GetAgentRelatedOutstandingData.wLst.Where(x => new string[] { "CUST_RELATED_AGENT", "RELATED_AGENT_CUST" }.Contains(x.wRecCategory)));
 
                 if (AgentRelatedOutstandingData.Count > 0) {
                     await SetTopBarData(AgentRelatedOutstandingData);
@@ -501,7 +558,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                             _osItemModel.wFreezeAmtHKD = _result.FreezeAmtHKD ?? 0;
                             _osItemModel.wOutstandingDisplay = GetAgentOutstandingString(_result.RealOutstanding_Sum, _result.DayPassed, _result.FreezeAmtHKD);
 
-                            _rule = GetRelatedRule(item.wIsManual, item.wIsSameIDNo, item.wIsSameDOB);
+                            _rule = GetRelatedRule(item.wIsManual, item.wIsSameIDNo, item.wIsSameDOB, item.wSourceIdentity);
                             _label = LoadFromLogData_GetAgentLabel(GetSMSAgentCreditLabelData, item.wAgentCodeIn);
 
                             _osItemModel.wAgentCode_Display = item.wAgentCode_Display;

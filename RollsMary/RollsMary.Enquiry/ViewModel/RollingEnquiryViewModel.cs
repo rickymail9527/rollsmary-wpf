@@ -3,12 +3,14 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Enquiry.EnquiryService;
 using RollsMary.Enquiry.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 
 namespace RollsMary.Enquiry.ViewModel {
@@ -26,9 +28,10 @@ namespace RollsMary.Enquiry.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<RollingEnquiryViewModel>(TypeKey);
         }
 
-        private EnquiryRepository _repository = new EnquiryRepository();
+        //private EnquiryRepository _repository = new EnquiryRepository();
+        private IEnquiryRepository _repository;
         private string _showLevel = string.Empty;
-
+               
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.ROLLINGENQUIRY;
@@ -37,6 +40,24 @@ namespace RollsMary.Enquiry.ViewModel {
             base.TitleName = Lang.typeCOUNTERROLLING_Core;
             base.Set_ViewModel();
         }
+
+
+        private bool _IsHiddenMask = false;
+
+        public bool IsHiddenMask {
+            get { return _IsHiddenMask; }
+            set { Set(() => IsHiddenMask, ref _IsHiddenMask, value); }
+        }
+
+       
+
+        private AuthorizedModel __Authorized = null;
+        public RollingEnquiryViewModel(IEnquiryRepository pRepository) {
+            _repository = pRepository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
+        }
+
+
 
         public override void Preload() {
             //LoadData();
@@ -87,6 +108,15 @@ namespace RollsMary.Enquiry.ViewModel {
             set { Set(() => DisplayDtlData, ref _DisplayDtlData, value); }
         }
 
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+
+        private bool __VisNameColumn = false;
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
         //Search Panel Binding
         private SearchPanelViewModel __spvm;
         public SearchPanelViewModel SearchPanelVM {
@@ -94,6 +124,9 @@ namespace RollsMary.Enquiry.ViewModel {
                 if (__spvm == null) {
                     __spvm = new SearchPanelViewModel(this.FunctionCd);
                     __spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
+                    IsHiddenMask = Check_RoleFunction("SHOWHIDDENPLAY", FunctionCd);
+                    base.Set_ViewModel();
+
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pSeq = 1,
                         pVisibility = true,
@@ -198,22 +231,43 @@ namespace RollsMary.Enquiry.ViewModel {
                         pCheckBox_Text = Lang.txtGLAcc
 
                     });
+
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pControl = SearchControl.UcList4,
+                        pControl = SearchControl.CheckBox21,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
                         pSeq = 13,
-                        pVisibility = true,
-                        pParentPanel = ParentPanel.NormalPanel,
-                        pUcList_ItemList = Share.Global.OptionLst.RollingIncludeProgramOptLst.Options,
-                        pUcList_ItemListName = Lang.txtProgramRolling
+                        pCheckBox_Text = Lang.txtNormalRolling,
+
                     });
+
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pControl = SearchControl.UcList5,
-                        pSeq = 14,
+                        pControl = SearchControl.CheckBox22,
                         pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel,
-                        pUcList_ItemList = Share.Global.OptionLst.RollingIncludeCheckoutSettleOptLst.Options,
-                        pUcList_ItemListName = Lang.txtSettleTranInstant
+                        pSeq = 14,
+                        pCheckBox_Text = Lang.txtWithProgramRolling
+
                     });
+
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.CheckBox23,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pSeq = 15,
+                        pCheckBox_Text = Lang.txtWithSettleTranInstant
+
+                    });
+
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.CheckBox24,
+                        pVisibility = IsHiddenMask,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pSeq = 16,
+                        pCheckBox_Text = Lang.txtWithHiddenPlay
+
+                    });
+
                     __spvm.UcAgentCodeVM.IsShowAgentRemark = false;
                     __spvm.UcAgentCodeVM.VisCompRelate = Visibility.Visible;
                     SetInitSearchPanel();
@@ -337,7 +391,8 @@ namespace RollsMary.Enquiry.ViewModel {
 
         #region Function
 
-        private void LoadData() {
+
+    private void LoadData() {
             GetRollEnqRt _rt = new GetRollEnqRt();
             decimal _rollingAmt = decimal.Zero;
             decimal.TryParse(__spvm.wText1, out _rollingAmt);
@@ -366,8 +421,11 @@ namespace RollsMary.Enquiry.ViewModel {
                 pIncludeLineGrpType = __spvm.wCheckBox6,
                 pExcludePropsChipAcct = __spvm.wCheckBox11,
                 pIncludeDownAgent = __spvm.wCheckBox16,
-                pIncludeProgramRolling = __spvm.UcList4VM.SelectedItem.Key,
-                pIncludeIsCheckOutSettle = __spvm.UcList5VM.SelectedItem.Key,
+                pIsNormalEnq = __spvm.wCheckBox21,
+                pIncludeProgramRolling = __spvm.wCheckBox22,
+                pIncludeIsCheckOutSettle = __spvm.wCheckBox23,
+                pWithHiddenPlay = __spvm.wCheckBox24
+
             };
             TotRollingTxt = Lang.global_txtTotalAmount + " : " + Lang.wRolling_10K;
             TotRollingSettleTxt = Lang.txtSettleCurrCode + " : ";
@@ -383,6 +441,7 @@ namespace RollsMary.Enquiry.ViewModel {
             else
                 LoadRollEnqData(_rt);
         }
+
 
         private async void LoadRollEnqData(GetRollEnqRt _rt) {
             IsBusy = true;
@@ -497,6 +556,15 @@ namespace RollsMary.Enquiry.ViewModel {
                 IsBusy = false;
             }
         }
+
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.ROLLINGENQUIRY) {
+                if (pParam.bType == "ShowNameColumn") VisNameColumn = true;
+            }
+        }
+
+
 
         private bool __isGrpData = false;
 
@@ -621,6 +689,25 @@ namespace RollsMary.Enquiry.ViewModel {
             __spvm.UcCompanyVM.wCompNo = LoginInfo.wCompNo;
             __spvm.UcCompanyVM.wCageCodeIn = LoginInfo.wCageCodeIn;
             __spvm.UcDateVM.wYearMth = LoginInfo.wYearMth;
+            __spvm.wCheckBox21 = "Y";
+
+        }
+
+
+
+
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+                AuthorizedModel _Authorized = __Authorized;
+                __Authorized = null;
+
+                SearchStr = "轉碼查詢 - 戶口名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.ROLLINGENQUIRY, bType = "ShowNameColumn" }, ViewModelCode.ROLLINGENQUIRY, _Authorized);
+
+                SearchStr = "";
+
+            }
         }
         #endregion
 

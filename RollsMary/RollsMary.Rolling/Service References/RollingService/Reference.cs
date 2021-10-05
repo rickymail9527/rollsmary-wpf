@@ -20296,6 +20296,9 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<System.DateTime> wInDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsHiddenPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wIsLocalCapitalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -20670,6 +20673,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.wInDateTimeField.Equals(value) != true)) {
                     this.wInDateTimeField = value;
                     this.RaisePropertyChanged("wInDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsHiddenPlay {
+            get {
+                return this.wIsHiddenPlayField;
+            }
+            set {
+                if ((this.wIsHiddenPlayField.Equals(value) != true)) {
+                    this.wIsHiddenPlayField = value;
+                    this.RaisePropertyChanged("wIsHiddenPlay");
                 }
             }
         }
@@ -38675,6 +38691,9 @@ namespace RollsMary.Rolling.RollingService {
         private string wInTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsHiddenPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wIsOneToOneProgramField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -38830,6 +38849,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.wInTimeField, value) != true)) {
                     this.wInTimeField = value;
                     this.RaisePropertyChanged("wInTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsHiddenPlay {
+            get {
+                return this.wIsHiddenPlayField;
+            }
+            set {
+                if ((this.wIsHiddenPlayField.Equals(value) != true)) {
+                    this.wIsHiddenPlayField = value;
+                    this.RaisePropertyChanged("wIsHiddenPlay");
                 }
             }
         }
@@ -40918,6 +40950,9 @@ namespace RollsMary.Rolling.RollingService {
         private string wIDNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsHiddenPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsOneToOneProgramField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -41103,6 +41138,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.wIDNoField, value) != true)) {
                     this.wIDNoField = value;
                     this.RaisePropertyChanged("wIDNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsHiddenPlay {
+            get {
+                return this.wIsHiddenPlayField;
+            }
+            set {
+                if ((this.wIsHiddenPlayField.Equals(value) != true)) {
+                    this.wIsHiddenPlayField = value;
+                    this.RaisePropertyChanged("wIsHiddenPlay");
                 }
             }
         }

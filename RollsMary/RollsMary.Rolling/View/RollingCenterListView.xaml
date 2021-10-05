@@ -48,7 +48,7 @@
 
 
         <AdornerDecorator>
-            <ScrollViewer>
+            <ScrollViewer ScrollViewer.HorizontalScrollBarVisibility="Auto">
                 <Grid Margin="0" b:IgnoreMouseWheelGridBehavior.IgnoreMouseWheel="True">
                     <DataGrid
                         x:Name="DataGrid"
@@ -336,6 +336,11 @@
                                 MinWidth="100"
                                 Binding="{Binding wIsOneToOneProgram}"
                                 Header="{x:Static lang:Lang.wIsOneToOneProgram}" />
+                            <DataGridTextColumn
+                                Width="Auto"
+                                MinWidth="100"
+                                Binding="{Binding wIsHiddenPlay}"
+                                Header="{x:Static lang:Lang.wIsHiddenPlay}" />
 
                         </DataGrid.Columns>
 

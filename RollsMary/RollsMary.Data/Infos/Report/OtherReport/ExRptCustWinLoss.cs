@@ -31,6 +31,7 @@ namespace RollsMary.Data.Infos.Report {
             string pAgentData_AgentCode = "";
             string pIsSummary = "";
             string pChipType = "";
+            string pWithHiddenPlay = "N";
 
             if (__valCollect["pCompanies"] is string) int.TryParse(__valCollect["pCompanies"].ToString(), out pCompNo);
             if (__valCollect["pCageCodeIn"] is string) pCageCodeIn = __valCollect["pCageCodeIn"].ToString();
@@ -49,6 +50,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pCageCodeIn"] is string) pCageCodeIn = __valCollect["pCageCodeIn"].ToString();
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
+            if (__valCollect["pWithHiddenPlay"] is string) pWithHiddenPlay = __valCollect["pWithHiddenPlay"].ToString();
 
             string _templatePath = "";
             if (pIsSummary == "Y")
@@ -90,6 +92,8 @@ namespace RollsMary.Data.Infos.Report {
                 AddLangDict("txtAmt", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAmt", Lang.wAmount, _langType));                                  //金額
                 AddLangDict("txtTo", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtTo", Lang.txtTo));
                 AddLangDict("txtChipType", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtChipType", Lang.txtChipType));                                     //數類
+                if (!string.IsNullOrEmpty(pWithHiddenPlay) && pWithHiddenPlay == "Y")
+                    AddLangDict("txtWithHiddenPlay", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWithHiddenPlay", Lang.txtWithHiddenPlay, "WithHiddenPlay")); //包含保密玩
 
                 //string _companiesStr = _info.GetRptFnCompaniesStr(pLocation, pLocationGrp, pCompNo);
                 string _companiesStr = _info.GetRptFnCagesStr(pLocation, pLocationGrp, pCageCodeIn);
@@ -118,7 +122,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 string _mainCompanyStr = _info.GetRptFnCompaniesStrByCompNoByLang(String.Empty, String.Empty, __compMainNo, pLangCode);
 
-                List<GetRptCustWinLossResult> _lstMain = _info.GetWinLoss(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentData_AgentCode, pFDate, pTDate, pAmt, pLineGrp, pIncludeOthLineGrp, pIncludeInactiveAccount);
+                List<GetRptCustWinLossResult> _lstMain = _info.GetWinLoss(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentData_AgentCode, pFDate, pTDate, pAmt, pLineGrp, pIncludeOthLineGrp, pIncludeInactiveAccount, pWithHiddenPlay);
                 if (!__isMacauTime && _lstMain.Count() > 0) {
                     foreach (GetRptCustWinLossResult _rec in _lstMain) {
                         if (_rec.rStartTime != null) {

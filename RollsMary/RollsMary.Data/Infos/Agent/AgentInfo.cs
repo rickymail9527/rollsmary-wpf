@@ -1,14 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Net;
-using System.Text;
-using System.Transactions;
-using System.Web;
-using System.Xml.Linq;
-using System.Xml.Serialization;
-using AcsFabric.Data.Helper;
+﻿using AcsFabric.Data.Helper;
 using Microsoft.International.Converters.TraditionalChineseToSimplifiedConverter;
 using Newtonsoft.Json;
 using RollsMary.Data.DataContext.AgentContext;
@@ -19,6 +9,16 @@ using RollsMary.Share.Helper.GoogleTranslate;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using StackExchange.Redis;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Text;
+using System.Transactions;
+using System.Web;
+using System.Xml.Linq;
+using System.Xml.Serialization;
 
 namespace RollsMary.Data.Infos.Agent {
 
@@ -270,13 +270,13 @@ namespace RollsMary.Data.Infos.Agent {
             return _rtnList;
         }
 
-        public List<DataContext.SUNERP.AgentContext.GetCustWinLossTranListResult> GetCustWinLossTranList(string pAgentCodeIn, string pLineGrp, DateTime? pStartDate, DateTime? pEndDate, string pPlayType, string pChipType, string pLocation, int pCompNo, string pCurrCode, DateTime? pStartDT, DateTime? pEndDT, string pSort, int pPageSize, int pPageNum, ref string pMsg) {
+        public List<DataContext.SUNERP.AgentContext.GetCustWinLossTranListResult> GetCustWinLossTranList(string pAgentCodeIn, string pLineGrp, DateTime? pStartDate, DateTime? pEndDate, string pPlayType, string pChipType, string pLocation, int pCompNo, string pCurrCode, DateTime? pStartDT, DateTime? pEndDT, string pSort, int pPageSize, int pPageNum, ref string pMsg, char? pWithHiddenPlay = 'N') {
             List<DataContext.SUNERP.AgentContext.GetCustWinLossTranListResult> _rtnList = new List<DataContext.SUNERP.AgentContext.GetCustWinLossTranListResult>();
 
             try {
 
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
-                    _rtnList = _dc.GetCustWinLossTranList(pAgentCodeIn, pLineGrp, pStartDate, pEndDate, pPlayType, pChipType, "", pLocation, pCompNo, pCurrCode, pStartDT, pEndDT, pSort, pPageSize, pPageNum, ref pMsg).ToList();
+                    _rtnList = _dc.GetCustWinLossTranList(pAgentCodeIn, pLineGrp, pStartDate, pEndDate, pPlayType, pChipType, "", pLocation, pCompNo, pCurrCode, pStartDT, pEndDT, pSort, pPageSize, pPageNum, ref pMsg, pWithHiddenPlay).ToList();
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
@@ -1702,7 +1702,7 @@ namespace RollsMary.Data.Infos.Agent {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_CreditSummary)) {
                     _dc.CommandTimeout = 300;
 
-                    _rtnList = _dc.GetAgentSummary_AmountByCurrCode(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.pCardCodeIn, pRt.pShowCommDrink, pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn).ToList();
+                    _rtnList = _dc.GetAgentSummary_AmountByCurrCode(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.pCardCodeIn, pRt.pShowCommDrink, pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn, pRt.pWithHiddenPlay).ToList();
                 }
                 pMsg = "OK";
 
@@ -1949,7 +1949,7 @@ namespace RollsMary.Data.Infos.Agent {
             List<GetRollChkSum_ByCurrCodeResult> _rtnList = new List<GetRollChkSum_ByCurrCodeResult>();
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
-                    _rtnList = _dc.GetRollChkSum_ByCurrCode(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.pLocation, pRt.pCurrCode, pRt.pCompNo, pRt.pCageCodeIn, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetRollChkSum_ByCurrCode(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.pLocation, pRt.pCurrCode, pRt.pCompNo, pRt.pCageCodeIn, pRt.pWithHiddenPlay, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -2087,7 +2087,7 @@ namespace RollsMary.Data.Infos.Agent {
 
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetAgentSummary_RollingAmt(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCompNo, pRt.pLocationGrp, pRt.pPlayMethod, pRt.pShowSubLevel, pRt.pIncludeProgramRolling).ToList();
+                    _rtnList = _dc.GetAgentSummary_RollingAmt(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCompNo, pRt.pLocationGrp, pRt.pPlayMethod, pRt.pShowSubLevel, pRt.pIncludeProgramRolling, pRt.pWithHiddenPlay).ToList();
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
@@ -3110,7 +3110,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = 300;
-                    _rtnList = _dc.GetAgentSummary_RollingAmtByComp(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCompNo, pRt.pCageCodeIn, pRt.pLocationGrp, pRt.pCurrCode).ToList();
+                    _rtnList = _dc.GetAgentSummary_RollingAmtByComp(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCompNo, pRt.pCageCodeIn, pRt.pLocationGrp, pRt.pCurrCode, pRt.pWithHiddenPlay).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {

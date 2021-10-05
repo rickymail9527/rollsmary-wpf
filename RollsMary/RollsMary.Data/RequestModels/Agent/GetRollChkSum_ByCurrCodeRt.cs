@@ -31,5 +31,8 @@ namespace RollsMary.Data.RequestModels.Agent {
 
         [DataMember]
         public string pCageCodeIn { get; set; }
+
+        [DataMember]
+        public char pWithHiddenPlay { get; set; }
     }
 }

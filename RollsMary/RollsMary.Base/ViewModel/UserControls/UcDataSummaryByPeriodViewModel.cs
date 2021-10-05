@@ -1,4 +1,4 @@
-﻿using GalaSoft.MvvmLight.CommandWpf;
+using GalaSoft.MvvmLight.CommandWpf;
 using RollsMary.Base.BaseService;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -33,6 +33,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
         #endregion constructor
 
         #region getter and setter
+        private char __wIsHiddenPlay_Rb = 'N';
+        public char wIsHiddenPlay_Rb { get { return __wIsHiddenPlay_Rb; } set { Set(() => wIsHiddenPlay_Rb, ref __wIsHiddenPlay_Rb, value); } }
+        public bool IsShowHiddenPlay { get { return Check_RoleFunction("SHOWHIDDENPLAY", "AGENT_SUMMARY"); } set { } }
         private Visibility _VisTotalTitle_Rolling = Visibility.Collapsed;
         public Visibility VisTotalTitle_Rolling {
             get { return _VisTotalTitle_Rolling; }
@@ -168,6 +171,33 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         #region ICommand
         public RelayCommand SearchCommand { get; set; }
+
+        private RelayCommand _ShowHiddenPlay_RbCommand;
+        public RelayCommand ShowHiddenPlay_RbCommand {
+            get {
+                if (_ShowHiddenPlay_RbCommand == null) {
+                    _ShowHiddenPlay_RbCommand = new RelayCommand(OnShowHiddenPlay_RbCommand);
+                }
+                return _ShowHiddenPlay_RbCommand;
+            }
+        }
+        private void OnShowHiddenPlay_RbCommand() {
+            if (wIsHiddenPlay_Rb == 'Y') {
+                wIsHiddenPlay_Rb = 'N';
+                SearchStr = "查數易 - 轉碼概況月份 - 顯示保密玩";
+                Check_ActionCodeProcess("SHOWHIDDENPLAY", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "wIsHiddenPlay_Rb" }, ViewModelCode.AGENT_SUMMARY, null);
+                SearchStr = "";
+            }else
+                LoadRollingData();
+        }
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pFunctionCd == "AGENT_SUMMARY" && pActionType == "SHOWHIDDENPLAY") {
+                if (pParam.bType == "wIsHiddenPlay_Rb") {
+                    wIsHiddenPlay_Rb = 'Y';
+                    LoadRollingData();
+                }
+            }
+        }
         #endregion ICommand
 
         #region function
@@ -257,7 +287,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     pCompNo = 0,//CompNo, R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
                     pCageCodeIn = __UcCompanyVM.wCageCodeIn,//wCageCodeIn, R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
                     pLocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp,//LocationGrp R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
-                    pShowSubLevel = wRbNameShow ? "Y" : "N"
+                    pShowSubLevel = wRbNameShow ? "Y" : "N",
+                    pWithHiddenPlay = wIsHiddenPlay_Rb //OP#44927,保密玩
                 });
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {

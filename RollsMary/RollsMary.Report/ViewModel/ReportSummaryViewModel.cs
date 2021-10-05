@@ -1128,6 +1128,12 @@ namespace RollsMary.Report.ViewModel {
                             SetDICJ(pFunctionCd, __paramList);
                             SetTelB(pFunctionCd, __paramList);
                             IsSelected = true;
+                            if (__paramList.Count(x => x.wLabelName.Equals("txtWithHiddenPlay")) > 0) {//OP#44929,保密玩
+                                if (!Check_RoleFunction("SHOWHIDDENPLAY", "REPORT") && !Check_RoleFunction("SHOWHIDDENPLAY", pFunctionCd)) {
+                                    __paramList = __paramList.Where(x => x.wLabelName != "txtWithHiddenPlay").ToList();//remove checkbox when no auth
+                                }
+                            }
+
                             foreach (var _item in __paramList) {
                                 ParamType _tmpType = Utils.ParseEnum<ParamType>(_item.wParamType);
                                 switch (_tmpType) {
@@ -1302,7 +1308,7 @@ namespace RollsMary.Report.ViewModel {
                                                     IsShowChipCode = _showUcCompanyAdvFilter,
                                                     IsShowChipType = LoginInfo.wIsDICJ ? false : _showUcCompanyAdvFilter,
                                                     IsShowPlayType = LoginInfo.wIsDICJ ? false : _showUcCompanyAdvFilter,
-                                                    IsShowDoubleIdentity = LoginInfo.wIsDICJ ? false : _showUcCompanyAdvFilter                                                    
+                                                    IsShowDoubleIdentity = LoginInfo.wIsDICJ ? false : _showUcCompanyAdvFilter
                                                 };
                                                 if (_isLocationSelectedAll) {
                                                     UcCompanyVM.wLocation = "";
@@ -1323,7 +1329,7 @@ namespace RollsMary.Report.ViewModel {
                                     case ParamType.UC_AGENT:
                                         if (UcAgentCdVM == null) UcAgentCdVM = new UcAgentViewModel() { wAgentCodeText = Utils.GetLangByKey(_item.wLabelName) };
                                         ///2021-02-26, OP#42671, 戶口卡消費及部門功能解除不活躍限制 -- Add"RAGENTLEVELLSTRPT"
-                                        if (pFunctionCd == "RMDWINLOSSRPTV2" || pFunctionCd == "RMDWINLOSSRPTV3" || pFunctionCd == "RMDWINLOSSRPTV4" || pFunctionCd == "RMDWINLOSSRPTV5" || pFunctionCd == "AGENTSTATUSRPT" || pFunctionCd ==  "RAGENTLEVELLSTRPT") {
+                                        if (pFunctionCd == "RMDWINLOSSRPTV2" || pFunctionCd == "RMDWINLOSSRPTV3" || pFunctionCd == "RMDWINLOSSRPTV4" || pFunctionCd == "RMDWINLOSSRPTV5" || pFunctionCd == "AGENTSTATUSRPT" || pFunctionCd == "RAGENTLEVELLSTRPT") {
                                             UcAgentCdVM.IncludeTerminate = "Y";
                                         }
                                         IsShowUC_AGENT = true;

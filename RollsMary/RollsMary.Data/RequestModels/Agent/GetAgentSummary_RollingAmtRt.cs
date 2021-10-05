@@ -26,6 +26,9 @@ namespace RollsMary.Data.RequestModels.Agent {
 
         [DataMember]
         public string pIncludeProgramRolling { get; set; }
+        [DataMember]
+        public char? pWithHiddenPlay { get; set; }
+
 
     }
 }

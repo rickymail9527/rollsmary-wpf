@@ -161,7 +161,7 @@ namespace RollsMary.Wcf.Services {
 
             try {
                 AgentInfo _info = new AgentInfo();
-                _rp.wLst = _info.GetCustWinLossTranList(pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pStartDate, pRt.pEndDate, pRt.pPlayType, pRt.pChipType, pRt.pLocation, pRt.pCompNo, pRt.pCurrCode, pRt.pStartDT, pRt.pEndDT, pRt.bSort, pRt.bPageSize, pRt.bPageNum, ref _msg).ToList();
+                _rp.wLst = _info.GetCustWinLossTranList(pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pStartDate, pRt.pEndDate, pRt.pPlayType, pRt.pChipType, pRt.pLocation, pRt.pCompNo, pRt.pCurrCode, pRt.pStartDT, pRt.pEndDT, pRt.bSort, pRt.bPageSize, pRt.bPageNum, ref _msg, pRt.pWithHiddenPlay).ToList();
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");

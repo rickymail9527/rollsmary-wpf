@@ -36,6 +36,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             bool _ShowSettleCurrCode = false;
             string pIsExcludePropsChipAcctRolling = "";
             string pIncludeProgramRolling = "";
+            string pWithHiddenPlay = "N";//OP#44929,保密玩
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pShowSubLevel"] is string) pShowSubLevel = __valCollect["pShowSubLevel"].ToString();
@@ -52,6 +53,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             if (__valCollect["pLocationName"] is string) pLocationName = __valCollect["pLocationName"].ToString();
             if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
             if (__valCollect["pShowTour"] is string) pShowTour = __valCollect["pShowTour"].ToString();
+            if (__valCollect["pWithHiddenPlay"] is string) pWithHiddenPlay = __valCollect["pWithHiddenPlay"].ToString();
             //For display
             if (__valCollect["pAgentID"] is string) pAgentID = __valCollect["pAgentID"].ToString();
             if (__valCollect["pAgentCName"] is string) pAgentCName = __valCollect["pAgentCName"].ToString();
@@ -126,13 +128,15 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             AddLangDict("txtProgramRefNo", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtProgramRefNo", ""));
             AddLangDict("txtRemark", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtRemark", Lang.global_txtRemark));                               // 備註
             AddLangDict("txtSettleCurrCode", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtSettleCurrCode", Lang.txtSettleCurrCode));              // 結算貨幣
+            if (!string.IsNullOrEmpty(pWithHiddenPlay) && pWithHiddenPlay == "Y")
+                AddLangDict("txtWithHiddenPlay", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWithHiddenPlay", Lang.txtWithHiddenPlay, "WithHiddenPlay")); //包含保密玩
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptRollingListDtl.xlsx"; //  Server.MapPath("~/ExcelTemplate/RptRollingListDtl.xlsx");
 
             try {
                 List<GetRptRollingLstDtlResult> _allLst = _info.GetRollingListDtl(pAgentCodeIn, pShowSubLevel, pCompanies, pCages, pShiftDate, pShift, pFDate, pTDate, pIncludeOthLineGrp, pYearMth,
                     pLineGrp, _groupByCardCode, pShowTour, pRtnCur, pLocationGrp, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pAgentCodeIn_CompRelate, pLangCode, pIncludeInactiveAccount,
-                    pIsExcludePropsChipAcctRolling, pIncludeProgramRolling).ToList<GetRptRollingLstDtlResult>();
+                    pIsExcludePropsChipAcctRolling, pIncludeProgramRolling, pWithHiddenPlay).ToList<GetRptRollingLstDtlResult>();
                 /*@pChipCode            AS varchar(10) = '',
                   @pCurrCode            AS varchar(3) = '',
                   @pPlayType      AS    VARCHAR(10) = '',

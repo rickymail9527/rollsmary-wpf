@@ -8,6 +8,8 @@ namespace CRM.Data.RequestModels.Report {
         [DataMember]
         public string pAgentCodeIn { get; set; }
         [DataMember]
+        public string pReqAgentCodeIn { get; set; }
+        [DataMember]
         public string pDebitCounter { get; set; }
         [DataMember]
         public string pBookingType { get; set; }
