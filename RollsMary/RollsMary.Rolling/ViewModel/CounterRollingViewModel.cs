@@ -81,6 +81,14 @@ namespace RollsMary.Rolling.ViewModel {
         private long? _CageUpdateBy = 0;
         private long? _PlaceUpdateBy = 0;
 
+
+        public CounterRollingViewModel(IRollingRepository pRepository) {
+            //_repository = pRepository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
+        }
+
+
+
         public override void Set_ViewModel() {
 
             //Set ViewModel Setting
@@ -1454,6 +1462,18 @@ namespace RollsMary.Rolling.ViewModel {
         public RelayCommand ReadCardCommand { get; set; }
         //public RelayCommand WriteTempCardCommand { get; set; }
         public RelayCommand AmountEnterSaveCommand { get; set; }
+
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
+
+
         public void OnReadCardCommand() {
             Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal,
                 (ThreadStart)delegate () {
@@ -1532,6 +1552,9 @@ namespace RollsMary.Rolling.ViewModel {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pActionType == "PLACE_UPDATE") {
                 _PlaceUpdateBy = UpdateUserRid;
+            }
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.COUNTERROLLING) {
+                if (pParam.bType == "ShowNameColumn") { VisNameColumn = true; return; }
             }
         }
 
@@ -4126,7 +4149,18 @@ namespace RollsMary.Rolling.ViewModel {
             SetSlipMulti(RollDtlLstBySection, true);
         }
 
+        private void OnShowNameColumnCommand() {
 
+            if (!VisNameColumn) {
+
+
+                SearchStr = "轉碼 - 帳房轉碼 - 中文名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.COUNTERROLLING, bType = "ShowNameColumn" }, ViewModelCode.COUNTERROLLING);
+
+                SearchStr = "";
+
+            }
+        }
 
         #endregion
     }
