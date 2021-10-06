@@ -141,7 +141,26 @@
                         <GridViewColumn Header="{x:Static lang:Lang.mAgent}"  DisplayMemberBinding="{Binding wAgentCName}" />
                         <GridViewColumn Header="{x:Static lang:Lang.wIntroducer}" CellTemplate="{StaticResource Template_IntroducerAgentCode}"/>
                         <GridViewColumn Header=""  DisplayMemberBinding="{Binding wIntroducerAgentCName}"/>
-                        <GridViewColumn Header="{x:Static lang:Lang.wCustName}"  DisplayMemberBinding="{Binding wCustCName}"/>
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.wCustName}"  DisplayMemberBinding="{Binding wCustCName}"/>-->
+                        
+                        <GridViewColumn >
+                            <GridViewColumn.Header >
+                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wCustName}" >
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding ShowCustCNameColumnCommand}" MouseAction="LeftClick" />
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </GridViewColumn.Header>
+
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock 
+                                    Text="{Binding wCustCName, Mode=TwoWay}"
+                                    Visibility="{Binding DataContext.VisCustCNameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        
                         <GridViewColumn Header="{x:Static lang:Lang.wNickName}"  DisplayMemberBinding="{Binding wCustNickName}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wTranNo}">
                             <GridViewColumn.CellTemplate>

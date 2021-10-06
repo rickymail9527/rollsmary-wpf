@@ -32,6 +32,7 @@ namespace RollsMary.Operate.ViewModel {
         #region Constructor
         public OperateTranLstViewModel() {
             __repositoryDb = new OperateDbRepository();
+            ShowCustCNameColumnCommand = new RelayCommand(OnShowCustCNameColumnCommand);
         }
         #endregion
 
@@ -296,9 +297,30 @@ namespace RollsMary.Operate.ViewModel {
             }
         }
 
+        public RelayCommand ShowCustCNameColumnCommand { get; private set; }
+
+        private bool __VisCustCNameColumn = false;
+
+        public bool VisCustCNameColumn {
+            get { return __VisCustCNameColumn; }
+            set { Set(() => VisCustCNameColumn, ref __VisCustCNameColumn, value); }
+        }
+
+
         #endregion
 
         #region public function
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.OPERATETRANLST) {
+                if (pParam.bType == "ShowCustCNameColumn") {
+                    VisCustCNameColumn = true;
+                    return;
+                }
+            }
+        }
+
+
         #endregion
 
         #region private function
@@ -483,6 +505,24 @@ namespace RollsMary.Operate.ViewModel {
         private void OpenSmsDemo() {
             CreatePage(typeof(View.Popup.PopupOpSmsDemoView).Module.Name, typeof(View.Popup.PopupOpSmsDemoView).FullName, ViewModelCode.POPUPOPSMSDEMO, new ModelBase(), ActionType.EDIT);
         }
+
+        private void OnShowCustCNameColumnCommand() {
+
+            if (!VisCustCNameColumn) {
+
+                SearchStr = "場面 - 場面管理 - 轉碼卡中文姓名";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.OPERATETRANLST, bType = "ShowCustCNameColumn" }, ViewModelCode.OPERATETRANLST);
+
+                SearchStr = "";
+
+            }
+        }
+
+
+
+
+
+
         #endregion
     }
 }
