@@ -243,7 +243,7 @@
                                 Width="Auto"
                                 MinWidth="130"
                                 Header="{x:Static lang:Lang.wCName}"
-                                HeaderStyle="{Binding Path=DataContext.DataGridColumnHeader_VisColumn}"
+                                HeaderStyle="{StaticResource DataGridColumnHeader_VisColumn}"
                                 SortMemberPath="OnShowName">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>

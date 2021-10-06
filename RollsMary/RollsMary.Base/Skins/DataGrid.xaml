@@ -93,6 +93,41 @@
 
     </Style>
 
+    <Style x:Key="DataGridColumnHeader_VisColumn" TargetType="{x:Type DataGridColumnHeader}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+                    <Border
+                        Background="#EFF9FF"
+                        BorderBrush="#EFF9FF"
+                        BorderThickness="0,0,0,0">
+                        <TextBlock
+                            x:Name="ContentHeader"
+                            Width="{TemplateBinding Width}"
+                            Padding="5,5,5,0"
+                            VerticalAlignment="Bottom"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource FontAwesome}"
+                            Text="{TemplateBinding Content}"
+                            TextAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Foreground" Value="#0C6ED3" />
+        <Setter Property="FontSize" Value="14" />
+        <!--<Setter Property="Height" Value="50" />-->
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Cursor" Value="Hand" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
     <!--<Style x:Key="DataGridColumnHeader_MD_Filter" TargetType="{x:Type DataGridColumnHeader}">
         <Setter Property="Template">
             <Setter.Value>
