@@ -108,6 +108,13 @@ namespace RollsMary.Marker.ViewModel {
             set { Set(() => IsBrdEditFormVisibility, ref _IsBrdEditFormVisibility, value); }
         }
 
+        private Visibility __VisNameColumn = Visibility.Collapsed;
+
+        public Visibility VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
         private bool _IsCIOUROllingEnabled;
         public bool IsCIOUROllingEnabled {
             get { return _IsCIOUROllingEnabled; }
@@ -385,8 +392,18 @@ namespace RollsMary.Marker.ViewModel {
 
         private void OnDataGridSortingCommand(DataGridSortingEventArgs e) {
             e.Handled = true;
+            List<string> _checkColumn = new List<string> { "wRollAgentCName" };
 
             if (e != null) {
+
+                if (_checkColumn.Contains(e.Column.SortMemberPath)) {
+                    if (VisNameColumn == Visibility.Collapsed) {
+                        Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.IOUBONUSLST, bType = "VisNameColumn" }, ViewModelCode.IOUBONUSLST);
+                        return;
+                    }
+                }
+
+               
                 if (Func.OnDataGridSorting(e, __lastSorting, FunctionCd, "GetIOUBonusWorkList")) {
                     if (SearchStr_Org != _spvm.GetSearchStr()) {
                         Run_Base_Command(CommandLst.SearchCommand);
@@ -473,6 +490,16 @@ namespace RollsMary.Marker.ViewModel {
                 }
             }
             return decTemp;
+        }
+
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.IOUBONUSLST) {
+                if (pParam.bType == "VisNameColumn") {
+                    VisNameColumn = Visibility.Visible;
+                    return;
+                }
+            }
         }
 
 

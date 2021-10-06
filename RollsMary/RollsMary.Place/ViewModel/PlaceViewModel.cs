@@ -59,6 +59,10 @@ namespace RollsMary.Place.ViewModel {
             __notifyTimer.Tick += TelbTimer_Tick;
             __notifyTimer.Interval = new TimeSpan(0, 0, 0, 0, 550);
             __notifyTimer.Start();
+
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
+            ShoweRollNameColumnCommand = new RelayCommand(OnShoweRollNameColumnCommand);
+
         }
 
         #region commands
@@ -265,6 +269,24 @@ namespace RollsMary.Place.ViewModel {
                     __notifyCommand = new RelayCommand(OnNotifyCommand);
                 return __notifyCommand;
             }
+        }
+
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
+        public RelayCommand ShoweRollNameColumnCommand { get; private set; }
+
+        private bool __ViseRollNameColumn = false;
+
+        public bool ViseRollNameColumn {
+            get { return __ViseRollNameColumn; }
+            set { Set(() => ViseRollNameColumn, ref __ViseRollNameColumn, value); }
         }
 
         #endregion commands
@@ -708,6 +730,18 @@ namespace RollsMary.Place.ViewModel {
 
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.PLACE) {
+                if (pParam.bType == "ShowNameColumn") {
+                    VisNameColumn = true;
+                    return;
+                }
+
+                if (pParam.bType == "ShoweRollNameColumn") {
+                    ViseRollNameColumn = true;
+                    return;
+                }
+            } else
+
             if (pParam != null) {
                 PlaceActionType _pat = (PlaceActionType)pParam.bPageActionType;
 
@@ -1598,6 +1632,39 @@ namespace RollsMary.Place.ViewModel {
 
             return wPhoto;
         }
+
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+
+                SearchStr = "場面 - 場面管理 - 中文姓名";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.PLACE, bType = "ShowNameColumn" }, ViewModelCode.PLACE);
+
+                SearchStr = "";
+
+            }
+        }
+
+        private void OnShoweRollNameColumnCommand() {
+
+            if (!ViseRollNameColumn) {
+
+                SearchStr = "場面 - 場面管理 - 轉碼卡中文姓名";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.PLACE, bType = "ShoweRollNameColumn" }, ViewModelCode.PLACE);
+
+                SearchStr = "";
+
+            }
+        }
+
+
+
+
+
+
+
+
+
         #endregion private functions
     }
 }

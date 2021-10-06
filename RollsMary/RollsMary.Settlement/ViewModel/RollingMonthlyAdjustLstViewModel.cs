@@ -9,6 +9,7 @@ using RollsMary.Settlement.SettlementService;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -43,6 +44,7 @@ namespace RollsMary.Settlement.ViewModel {
         public RollingMonthlyAdjustLstViewModel(ISettlementRepository repository) {
 
             _repository = repository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
         }
         #endregion
 
@@ -137,6 +139,17 @@ namespace RollsMary.Settlement.ViewModel {
                 return _editGrid;
             }
         }
+
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
+
 
         #endregion
 
@@ -364,6 +377,28 @@ namespace RollsMary.Settlement.ViewModel {
                 }
             }
             return true;
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.ROLLINGMONTHLYADJUSTLST) {
+                if (pParam.bType == "ShowNameColumn") {
+                    VisNameColumn = true;
+                    return;
+                }
+            }
+        }
+
+
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+
+                SearchStr = "月結 - 轉碼月轉換 - 戶主";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.ROLLINGMONTHLYADJUSTLST, bType = "ShowNameColumn" }, ViewModelCode.ROLLINGMONTHLYADJUSTLST);
+
+                SearchStr = "";
+
+            }
         }
 
 

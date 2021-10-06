@@ -31,7 +31,9 @@ namespace RollsMary.Foreign.ViewModel {
 
         public ForeignTourLstViewModel() {
             __repository = new ForeignRepository();
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
         }
+
 
         #region getter and setter
 
@@ -118,6 +120,15 @@ namespace RollsMary.Foreign.ViewModel {
                 }
                 return _GridEdit;
             }
+        }
+
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
         }
 
         #endregion
@@ -267,6 +278,27 @@ namespace RollsMary.Foreign.ViewModel {
                     true,
                     ActionType.EDIT
                     );
+            }
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.FOREIGNTOURLST) {
+                if (pParam.bType == "ShowNameColumn") {
+                    VisNameColumn = true;
+                    return;
+                }
+            }
+        }
+
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+
+                SearchStr = "海外 - 海外開團管理 - 戶口";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.FOREIGNTOURLST, bType = "ShowNameColumn" }, ViewModelCode.FOREIGNTOURLST);
+
+                SearchStr = "";
+
             }
         }
 

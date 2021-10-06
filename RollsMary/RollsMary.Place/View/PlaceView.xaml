@@ -431,7 +431,26 @@
                                         <!--<GridViewColumn DisplayMemberBinding="{Binding wAgentCardCode}"
                                                     Header="{x:Static lang:Lang.wAgentCode}" />-->
                                         <GridViewColumn CellTemplate="{StaticResource Template_AgentCardCode}" Header="{x:Static lang:Lang.wAgentCode}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wCName}" />
+                                        <!--<GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wCName}" />-->
+
+                                        <GridViewColumn >
+                                            <GridViewColumn.Header >
+                                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wCName}" >
+                                                    <TextBlock.InputBindings>
+                                                        <MouseBinding Command="{Binding ShoweRollNameColumnCommand}" MouseAction="LeftClick" />
+                                                    </TextBlock.InputBindings>
+                                                </TextBlock>
+                                            </GridViewColumn.Header>
+
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock 
+                                                        Text="{Binding wCName, Mode=TwoWay}"
+                                                        Visibility="{Binding DataContext.ViseRollNameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"/>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+
                                         <GridViewColumn DisplayMemberBinding="{Binding wNickName}" Header="{x:Static lang:Lang.txtNickName}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wInDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wInDateTime}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
@@ -593,7 +612,26 @@
 
                                 <GridViewColumn DisplayMemberBinding="{Binding wCompCName}" Header="{x:Static lang:Lang.global_txtCage}" />
                                 <GridViewColumn CellTemplate="{StaticResource Template_AgentCardCode}" Header="{x:Static lang:Lang.wAgentCode}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.global_txtCName}" />
+                                <!--<GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.global_txtCName}" />-->
+
+                                <GridViewColumn >
+                                    <GridViewColumn.Header >
+                                        <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.global_txtCName}" >
+                                            <TextBlock.InputBindings>
+                                                <MouseBinding Command="{Binding ShowNameColumnCommand}" MouseAction="LeftClick" />
+                                            </TextBlock.InputBindings>
+                                        </TextBlock>
+                                    </GridViewColumn.Header>
+
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock 
+                                                Text="{Binding wAgentCName, Mode=TwoWay}"
+                                                Visibility="{Binding DataContext.VisNameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+
                                 <GridViewColumn DisplayMemberBinding="{Binding wAgentNickName}" Header="{x:Static lang:Lang.txtNickName}" />
                                 <GridViewColumn Header="">
                                     <GridViewColumn.CellTemplate>
