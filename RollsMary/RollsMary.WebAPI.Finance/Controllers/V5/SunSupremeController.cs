@@ -2276,7 +2276,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V5 {
         #endregion
 
         #region 25.5 Get Agent Commission Summary 戶口回贈顯示修改 - 概況
-        // 25.4 Get Agent Commission Summary
+        // 25.5 Get Agent Commission Summary
         [ActionName("getAgentCommissionSummary")]
         [HttpPost]
         [SystemMaintenanceFilter]
@@ -2290,8 +2290,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V5 {
         #endregion
 
 
-        #region 25.5 Get Agent Commission Detail 戶口回贈顯示修改 - 詳細
-        // 25.4 Get Agent Commission Detail
+        #region 25.6 Get Agent Commission Detail 戶口回贈顯示修改 - 詳細
+        // 25.6 Get Agent Commission Detail
         [ActionName("getAgentCommissionDetail")]
         [HttpPost]
         [SystemMaintenanceFilter]
