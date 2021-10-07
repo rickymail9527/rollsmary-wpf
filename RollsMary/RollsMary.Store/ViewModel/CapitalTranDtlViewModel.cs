@@ -59,7 +59,7 @@ namespace RollsMary.Store.ViewModel {
         }
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.CAPITALTRAN_M_DTL;
+            FunctionCd = "ALLPASS_INCODE";
             ModuleTitle = Lang.txtCapitalTranM;
 
             base.Set_ViewModel();
@@ -207,6 +207,8 @@ namespace RollsMary.Store.ViewModel {
                     base.FunctionCd = ViewModelCode.CAPITALTRAN_G_DTL;
                     ModuleTitle = Lang.txtCapitalTranGDtl;
                     this.capitalType = 'G';
+                } else {
+                    base.FunctionCd = ViewModelCode.CAPITALTRAN_M_DTL;
                 }
 
             }
