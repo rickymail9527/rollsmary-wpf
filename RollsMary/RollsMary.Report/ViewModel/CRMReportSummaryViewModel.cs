@@ -484,6 +484,9 @@ namespace RollsMary.Report.ViewModel {
                             break;
                         case ParamType.UC_AGENT_I:
                             if (UcAgentCd_I_VM == null) UcAgentCd_I_VM = new UcAgentViewModel() { wAgentCodeText = Utils.GetLangByKey(param.wLabelName) };
+                            if (pFunctionCd == "CHECKBOOKINGEXPENSERPT") {
+                                UcAgentCd_I_VM.IncludeTerminate = "Y";
+                            }
                             this.IsUC_AGENT_IVisible = true;
                             break;
                         case ParamType.UC_LVLSET:
