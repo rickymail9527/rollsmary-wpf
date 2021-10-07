@@ -562,7 +562,7 @@
 									</DataGridTemplateColumn.CellTemplate>
 								</DataGridTemplateColumn>
 
-								<DataGridTemplateColumn Header="{x:Static lang:Lang.wAgentName}">
+								<!--<DataGridTemplateColumn Header="{x:Static lang:Lang.wAgentName}">
 									<DataGridTemplateColumn.HeaderStyle>
 										<Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
 											<Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
@@ -588,13 +588,13 @@
 											</TextBlock>
 										</DataTemplate>
 									</DataGridTemplateColumn.CellTemplate>
-								</DataGridTemplateColumn>
+								</DataGridTemplateColumn>-->
 
 
 
                                 <DataGridTemplateColumn Header="{x:Static lang:Lang.wAgentName}">
                                     <DataGridTemplateColumn.HeaderStyle>
-                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_VisColumn}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
                                             <Setter Property="CommandParameter" Value="wCName" />
                                         </Style>
