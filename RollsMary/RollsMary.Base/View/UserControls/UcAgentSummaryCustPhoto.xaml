@@ -8,59 +8,79 @@
     Width="290"
     Height="215">
     <local:BaseCore.Resources>
-        <converter:PhotoExpiryVisibilityConverter x:Key="PhotoExpiryVisibilityConverter" />
+        <ResourceDictionary>
+            <converter:PhotoExpiryVisibilityConverter x:Key="PhotoExpiryVisibilityConverter" />
+            <converter:InverseBoolConverter x:Key="InverseBoolConverter" />
+            <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
+        </ResourceDictionary>
     </local:BaseCore.Resources>
-    <Border
-        Padding="0"
-        BorderBrush="LightGray"
-        BorderThickness="{Binding borderThickness}"
-        CornerRadius="5">
-        <Canvas Width="290" Height="215">
-            <Button
-                x:Name="btnUploadID"
-                Canvas.Top="0"
-                Canvas.Right="3"
-                HorizontalAlignment="Right"
-                Panel.ZIndex="2"
-                Command="{Binding UploadCommand}"
-                Content="{x:Static lang:Lang.action_UPLOAD_type}"
-                Opacity="0.7"
-                Style="{StaticResource ButtonStyle_Photo_Save}"
-                ToolTip="{x:Static lang:Lang.action_UPLOAD_type}"
-                Visibility="{Binding isVisReadOnly}" />
+    <StackPanel Orientation="Vertical">
+        <Button
+            Width="150"
+            Margin="0,86,0,0"
+            Panel.ZIndex="3"
+            Command="{Binding ShowPhotoCommand}"
+            Content="{x:Static lang:Lang.btnShowAgentPhoto}"
+            Visibility="{Binding VisPhoto, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+        <Border
+            Padding="0"
+            BorderBrush="LightGray"
+            BorderThickness="{Binding borderThickness}"
+            CornerRadius="5">
+            <StackPanel Height="215">
+                <StackPanel Visibility="{Binding VisPhoto, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Canvas Width="290" Height="215">
+                        <Button
+                            x:Name="btnUploadID"
+                            Canvas.Top="0"
+                            Canvas.Right="3"
+                            HorizontalAlignment="Right"
+                            Panel.ZIndex="2"
+                            Command="{Binding UploadCommand}"
+                            Content="{x:Static lang:Lang.action_UPLOAD_type}"
+                            Opacity="0.7"
+                            Style="{StaticResource ButtonStyle_Photo_Save}"
+                            ToolTip="{x:Static lang:Lang.action_UPLOAD_type}"
+                            Visibility="{Binding isVisReadOnly}" />
 
-            <Image
-                MaxWidth="290"
-                MaxHeight="215"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Panel.ZIndex="0"
-                Source="{Binding wPhoto}"
-                ToolTip="{Binding wTagDesc}">
-                <Image.InputBindings>
-                    <MouseBinding Command="{Binding PhotoClickCommand}" Gesture="LeftClick" />
-                </Image.InputBindings>
-            </Image>
+                        <Image
+                            MaxWidth="290"
+                            MaxHeight="215"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Panel.ZIndex="0"
+                            Source="{Binding wPhoto}"
+                            ToolTip="{Binding wTagDesc}">
+                            <Image.InputBindings>
+                                <MouseBinding Command="{Binding PhotoClickCommand}" Gesture="LeftClick" />
+                            </Image.InputBindings>
+                        </Image>
 
-            <TextBlock
-                Canvas.Left="0"
-                Canvas.Top="0"
-                MinWidth="268"
-                HorizontalAlignment="Center"
-                Panel.ZIndex="2"
-                FontSize="14"
-                Foreground="Red"
-                Opacity="0.8"
-                Style="{StaticResource AnnotationStyle}"
-                Text="{x:Static lang:Lang.txtPhotoExpiry}"
-                TextAlignment="Left"
-                Visibility="{Binding wUpdDt, Converter={StaticResource PhotoExpiryVisibilityConverter}}" />
+                        <TextBlock
+                            Canvas.Left="0"
+                            Canvas.Top="0"
+                            MinWidth="268"
+                            HorizontalAlignment="Center"
+                            Panel.ZIndex="2"
+                            FontSize="14"
+                            Foreground="Red"
+                            Opacity="0.8"
+                            Style="{StaticResource AnnotationStyle}"
+                            Text="{x:Static lang:Lang.txtPhotoExpiry}"
+                            TextAlignment="Left"
+                            Visibility="{Binding wUpdDt, Converter={StaticResource PhotoExpiryVisibilityConverter}}" />
 
-            <TextBlock
-                Canvas.Left="60"
-                Canvas.Top="100"
-                FontSize="20"
-                Text="{Binding DocImageErrorMsg}" />
-        </Canvas>
-    </Border>
+                        <TextBlock
+                            Canvas.Left="60"
+                            Canvas.Top="100"
+                            FontSize="20"
+                            Text="{Binding DocImageErrorMsg}" />
+                    </Canvas>
+                </StackPanel>
+
+
+            </StackPanel>
+        </Border>
+
+    </StackPanel>
 </local:BaseCore>

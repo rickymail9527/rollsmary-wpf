@@ -311,8 +311,7 @@ namespace RollsMary.Agent.ViewModel {
             ShowMDBossTelNoCommand = new RelayCommand(OnShowMDBossTelNoCommand);
             ShowMDBossIDNoCommand = new RelayCommand(OnShowMDBossIDNoCommand);
             ShowIDNoCommand = new RelayCommand(OnIDNoCommand);
-            ShowTelNoCommand = new RelayCommand(OnShowTelNoCommand);
-            ShowAgentPhotoCommand = new RelayCommand(OnShowAgentPhotoCommand);
+            ShowTelNoCommand = new RelayCommand(OnShowTelNoCommand);            
             ShowTelNoColumnCommand = new RelayCommand(OnShowTelNoColumnCommand);
             ShowAddressCommand = new RelayCommand(OnShowAddressCommand);
             Agent_SelectionChangedCommand = new RelayCommand(OnAgent_SelectionChanged);
@@ -966,7 +965,7 @@ namespace RollsMary.Agent.ViewModel {
         public UcPhotoViewModel UcAgentPhotoVM {
             get {
                 if (__ucAgentPhotoVM == null) {
-                    __ucAgentPhotoVM = new UcPhotoViewModel(Lang.txtUploadPhoto, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PHOTO.ToString(), false);
+                    __ucAgentPhotoVM = new UcPhotoViewModel(Lang.txtUploadPhoto, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PHOTO.ToString(), false, true, true, "查數易 - 相片", ViewModelCode.AGENT_SUMMARY);
                     __ucAgentPhotoVM.borderThickness = 0;
                     __ucAgentPhotoVM.IsUseWaterMark = true;
                     __ucAgentPhotoVM.IsShowDefaultPhoto = true;
@@ -990,7 +989,7 @@ namespace RollsMary.Agent.ViewModel {
         public UcPhotoViewModel UcAgentIDVM {
             get {
                 if (__ucAgentIDVM == null) {
-                    __ucAgentIDVM = new UcPhotoViewModel(Lang.txtUploadID, FileCategory.AGENT.ToString(), "mAgent", null, FileType.ID.ToString(), false);
+                    __ucAgentIDVM = new UcPhotoViewModel(Lang.txtUploadID, FileCategory.AGENT.ToString(), "mAgent", null, FileType.ID.ToString(), false, true, true, "查數易 - 身份證", ViewModelCode.AGENT_SUMMARY);
                     __ucAgentIDVM.borderThickness = 0;
                     __ucAgentIDVM.IsShowDefaultPhoto = true;
                     __ucAgentIDVM.IsUseWaterMark = true;
@@ -1014,7 +1013,7 @@ namespace RollsMary.Agent.ViewModel {
         public UcPhotoViewModel UcAgentPassportVM {
             get {
                 if (__ucAgentPassportVM == null) {
-                    __ucAgentPassportVM = new UcPhotoViewModel(Lang.txtUploadPassport, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PASSPORT.ToString(), false);
+                    __ucAgentPassportVM = new UcPhotoViewModel(Lang.txtUploadPassport, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PASSPORT.ToString(), false, true, true, "查數易 - 護照", ViewModelCode.AGENT_SUMMARY);
                     __ucAgentPassportVM.borderThickness = 0;
                     __ucAgentPassportVM.IsUseWaterMark = true;
                     __ucAgentPassportVM.IsShowDefaultPhoto = true;
@@ -1038,7 +1037,7 @@ namespace RollsMary.Agent.ViewModel {
         public UcPhotoViewModel UcAgentApplicationVM {
             get {
                 if (__ucAgentApplicationVM == null) {
-                    __ucAgentApplicationVM = new UcPhotoViewModel(Lang.txtUploadAppForm, FileCategory.AGENT.ToString(), "mAgent", null, FileType.APPLICATION.ToString(), false);
+                    __ucAgentApplicationVM = new UcPhotoViewModel(Lang.txtUploadAppForm, FileCategory.AGENT.ToString(), "mAgent", null, FileType.APPLICATION.ToString(), false, true, true, "查數易 - 申請表", ViewModelCode.AGENT_SUMMARY);
                     __ucAgentApplicationVM.borderThickness = 0;
                     __ucAgentApplicationVM.IsShowDefaultPhoto = true;
                     __ucAgentApplicationVM.IsUseWaterMark = true;
@@ -1062,7 +1061,7 @@ namespace RollsMary.Agent.ViewModel {
         public UcPhotoViewModel UcAgentSignatureVM {
             get {
                 if (__ucAgentSignatureVM == null) {
-                    __ucAgentSignatureVM = new UcPhotoViewModel(Lang.txtUploadSignature, FileCategory.AGENT.ToString(), "mAgent", null, FileType.SIGNATURE.ToString(), false);
+                    __ucAgentSignatureVM = new UcPhotoViewModel(Lang.txtUploadSignature, FileCategory.AGENT.ToString(), "mAgent", null, FileType.SIGNATURE.ToString(), false, true, true, "查數易 - 簽名", ViewModelCode.AGENT_SUMMARY);
                     __ucAgentSignatureVM.borderThickness = 0;
                     __ucAgentSignatureVM.IsShowDefaultPhoto = true;
                     __ucAgentSignatureVM.IsUseWaterMark = true;
@@ -1116,7 +1115,7 @@ namespace RollsMary.Agent.ViewModel {
         public UcPhotoViewModel UcPhotoVM_MDBoss {
             get {
                 if (__ucPhotoVM_MDBoss == null) {
-                    __ucPhotoVM_MDBoss = new UcPhotoViewModel(Lang.txtUploadID, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PHOTO.ToString(), true);
+                    __ucPhotoVM_MDBoss = new UcPhotoViewModel(Lang.txtUploadID, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PHOTO.ToString(), true, true, true, "查數易 - 幕老", ViewModelCode.AGENT_SUMMARY);
                     __ucPhotoVM_MDBoss.borderThickness = 0;
                     __ucPhotoVM_MDBoss.IsShowDefaultPhoto = true;
                 }
@@ -1620,12 +1619,6 @@ namespace RollsMary.Agent.ViewModel {
         public bool VisTelNo {
             get { return __VisTelNo; }
             set { Set(() => VisTelNo, ref __VisTelNo, value); }
-        }
-
-        public bool __VisAgentPhoto = false;
-        public bool VisAgentPhoto {
-            get { return __VisAgentPhoto; }
-            set { Set(() => VisAgentPhoto, ref __VisAgentPhoto, value); }
         }
 
         private bool __VisTelNoColumn = false;
@@ -5137,19 +5130,6 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
-        private void OnShowAgentPhotoCommand() {
-
-            if (!VisAgentPhoto) {
-                AuthorizedModel _Authorized = __Authorized;
-                __Authorized = null;
-
-                SearchStr = "查數易 - 相片文件";
-                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowAgentPhoto" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
-                SearchStr = "";
-            }
-
-        }
-
         private void OnShowTelNoColumnCommand() {
 
             if (!VisTelNoColumn) {
@@ -5371,7 +5351,6 @@ namespace RollsMary.Agent.ViewModel {
                         else if (pParam.bType == "ShowMDBossTelNo") VisMDBossTelNo = true;
                         else if (pParam.bType == "ShowMDBossIDNo") VisMDBossIDNo = true;
                         else if (pParam.bType == "ShowIDNo") VisIDNo = true;
-                        else if (pParam.bType == "ShowAgentPhoto") VisAgentPhoto = true;
                         //else if (pParam.bType == "ShowMDBossDtl") ShowMDBossDtl = true;
                     }
 
