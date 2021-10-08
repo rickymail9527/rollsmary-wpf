@@ -1253,7 +1253,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             };
                             string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                             Supreme_GetAgentsPermissionListResult _agentPermissionList = RollsMary.Share.Utils.CallApi<Supreme_GetAgentsPermissionListResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/get_agent_permission_list", _rt);
-                            Logging("GetLoginTelAgentList (GetAgentsPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_agentPermissionList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                            Logging("GetLoginTelAgentList (Supreme_GetAgentsPermission_core)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_agentPermissionList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                             if (_agentPermissionList != null && _agentPermissionList.BaseRp != null && _agentPermissionList.BaseRp.ErrCode != "0") {
                                 _errCode = Int32.Parse(_agentPermissionList.BaseRp.ErrCode);
@@ -1529,7 +1529,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 };
                                 string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                                 Supreme_CheckAgentPermissionResult _permissionRp = RollsMary.Share.Utils.CallApi<Supreme_CheckAgentPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/check_agent_permission", _rt);
-                                Logging("SetRequestId (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                                Logging("SetRequestId (Supreme_CheckAgentPermission_core)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                                 if (_permissionRp != null && _permissionRp.BaseRp != null && _permissionRp.BaseRp.ErrCode != "0") {
                                     _errCode = Int32.Parse(_permissionRp.BaseRp.ErrCode);
@@ -2726,7 +2726,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                     };
                                                     string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                                                     Supreme_CheckAgentPermissionResult _permissionRp = RollsMary.Share.Utils.CallApi<Supreme_CheckAgentPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/check_agent_permission", _crt);
-                                                    Logging("SetVerifyAllPass Transfer (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_crt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                                                    Logging("SetVerifyAllPass Transfer (Supreme_CheckAgentPermission_core)", _now, JsonConvert.SerializeObject(_crt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                                                     if (_permissionRp != null && _permissionRp.BaseRp != null && _permissionRp.BaseRp.ErrCode != "0") {
                                                         _errCode = Int32.Parse(_permissionRp.BaseRp.ErrCode);
@@ -3250,7 +3250,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                     };
                                                     string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                                                     Supreme_GetAgentsPermissionListResult _agentPermissionList = RollsMary.Share.Utils.CallApi<Supreme_GetAgentsPermissionListResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/get_agent_permission_list", _rt);
-                                                    Logging("GetLoginTelAgentList (GetAgentsPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_agentPermissionList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                                                    Logging("GetLoginTelAgentList (Supreme_GetAgentsPermission_core)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_agentPermissionList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                                                     if (_agentPermissionList != null && _agentPermissionList.BaseRp != null && _agentPermissionList.BaseRp.ErrCode != "0") {
                                                         _errCode = Int32.Parse(_agentPermissionList.BaseRp.ErrCode);
@@ -4074,7 +4074,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                             AgentJson = agentInfoJson
                                         };
                                         Supreme_GetAgentSelfPermissionResult _agentPermissionList = RollsMary.Share.Utils.CallApi<Supreme_GetAgentSelfPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/get_agent_self_permission", _rt);
-                                        Logging("UserTelLogin (GetAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_rp.agentPermission), Int32.Parse(_agentPermissionList.BaseRp.ErrCode) == 0 ? 200 : 400, 0, "", Int32.Parse(_agentPermissionList.BaseRp.ErrCode), _agentPermissionList.BaseRp.ErrMsg);
+                                        Logging("UserTelLogin (Supreme_GetAgentPermission_core)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_rp.agentPermission), Int32.Parse(_agentPermissionList.BaseRp.ErrCode) == 0 ? 200 : 400, 0, "", Int32.Parse(_agentPermissionList.BaseRp.ErrCode), _agentPermissionList.BaseRp.ErrMsg);
                                         _rp.agentPermission = _agentPermissionList.Result != null && _agentPermissionList.Result.Count > 0 ? _agentPermissionList.Result.Select(x => (string)x.FunctionCode).ToList() : null;
 
                                         if (_rp.agentPermission != null && _agentPermissionList.BaseRp != null && _agentPermissionList.BaseRp.ErrCode != "0") {
@@ -5071,7 +5071,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             Supreme_GetAgentSelfPermissionResult _agentPermissionList = RollsMary.Share.Utils.CallApi<Supreme_GetAgentSelfPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/get_agent_self_permission", _rt);
                             _rp.agentPermission = _agentPermissionList.Result != null && _agentPermissionList.Result.Count > 0 ? _agentPermissionList.Result.Select(x => (string)x.FunctionCode).ToList() : null;
 
-                            Logging("GetAgentPermission (GetAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_rp.agentPermission), Int32.Parse(_agentPermissionList.BaseRp.ErrCode) == 0 ? 200 : 400, 0, "", Int32.Parse(_agentPermissionList.BaseRp.ErrCode), _agentPermissionList.BaseRp.ErrMsg);
+                            Logging("GetAgentPermission (Supreme_GetAgentPermission_core)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_rp.agentPermission), Int32.Parse(_agentPermissionList.BaseRp.ErrCode) == 0 ? 200 : 400, 0, "", Int32.Parse(_agentPermissionList.BaseRp.ErrCode), _agentPermissionList.BaseRp.ErrMsg);
 
                             if (_agentPermissionList.BaseRp != null && !string.IsNullOrEmpty(_agentPermissionList.BaseRp.ErrMsg)) {
                                 _errCode = Int32.Parse(_agentPermissionList.BaseRp.ErrCode);
@@ -5224,7 +5224,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             };
                             string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                             Supreme_CheckAgentPermissionResult _permissionRp = RollsMary.Share.Utils.CallApi<Supreme_CheckAgentPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/check_agent_permission", _rt);
-                            Logging("GetAgentSMSByTelWithFilter (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                            Logging("GetAgentSMSByTelWithFilter (Supreme_CheckAgentPermission_core)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
 
                             if (_permissionRp != null && _permissionRp.BaseRp != null && _permissionRp.BaseRp.ErrCode != "0") {
@@ -5336,7 +5336,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             };
                             string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                             Supreme_CheckAgentPermissionResult _permissionRp = RollsMary.Share.Utils.CallApi<Supreme_CheckAgentPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/check_agent_permission", _rt);
-                            Logging("GetAgentSMSByCompNoWithFilter (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                            Logging("GetAgentSMSByCompNoWithFilter (Supreme_CheckAgentPermission_core)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                             if (_permissionRp != null && _permissionRp.BaseRp != null && _permissionRp.BaseRp.ErrCode != "0") {
                                 _errCode = Int32.Parse(_permissionRp.BaseRp.ErrCode);
@@ -5481,7 +5481,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             };
                             string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                             Supreme_CheckAgentPermissionResult _permissionRp = RollsMary.Share.Utils.CallApi<Supreme_CheckAgentPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/check_agent_permission", _rt);
-                            Logging("GetSMSTotUnreadByTel (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                            Logging("GetSMSTotUnreadByTel (Supreme_CheckAgentPermission_core)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
 
 
@@ -5574,7 +5574,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             };
                             string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                             Supreme_CheckAgentPermissionResult _permissionRp = RollsMary.Share.Utils.CallApi<Supreme_CheckAgentPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/check_agent_permission", _rt);
-                            Logging("GetAgentSMSByMessageId (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                            Logging("GetAgentSMSByMessageId (Supreme_CheckAgentPermission_core)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
 
 
@@ -5668,7 +5668,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             };
                             string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                             Supreme_CheckAgentPermissionResult _permissionRp = RollsMary.Share.Utils.CallApi<Supreme_CheckAgentPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/check_agent_permission", _rt);
-                            Logging("GetAllSMSByCompNo (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                            Logging("GetAllSMSByCompNo (Supreme_CheckAgentPermission_core)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                             if (_permissionRp != null && _permissionRp.BaseRp != null && _permissionRp.BaseRp.ErrCode != "0") {
                                 _errCode = Int32.Parse(_permissionRp.BaseRp.ErrCode);
@@ -5761,7 +5761,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             };
                             string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                             Supreme_CheckAgentPermissionResult _permissionRp = RollsMary.Share.Utils.CallApi<Supreme_CheckAgentPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/check_agent_permission", _rt);
-                            Logging("GetLatestAndUnreadSMS (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                            Logging("GetLatestAndUnreadSMS (Supreme_CheckAgentPermission_core)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                             if (_permissionRp != null && _permissionRp.BaseRp != null && _permissionRp.BaseRp.ErrCode != "0") {
                                 _errCode = Int32.Parse(_permissionRp.BaseRp.ErrCode);
@@ -5897,7 +5897,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             };
                             string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                             Supreme_CheckAgentPermissionResult _permissionRp = RollsMary.Share.Utils.CallApi<Supreme_CheckAgentPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/check_agent_permission", _rt);
-                            Logging("GetTenMessageByMessageId (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                            Logging("GetTenMessageByMessageId (Supreme_CheckAgentPermission_core)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                             if (_permissionRp != null && _permissionRp.BaseRp != null && _permissionRp.BaseRp.ErrCode != "0") {
                                 _errCode = Int32.Parse(_permissionRp.BaseRp.ErrCode);
@@ -5998,7 +5998,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             };
                             string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                             Supreme_CheckAgentPermissionResult _permissionRp = RollsMary.Share.Utils.CallApi<Supreme_CheckAgentPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/check_agent_permission", _rt);
-                            Logging("GetAgentSMSByTelWithFilterDtl (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                            Logging("GetAgentSMSByTelWithFilterDtl (Supreme_CheckAgentPermission_core)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                             if (_permissionRp != null && _permissionRp.BaseRp != null && _permissionRp.BaseRp.ErrCode != "0") {
                                 _errCode = Int32.Parse(_permissionRp.BaseRp.ErrCode);
@@ -12377,8 +12377,8 @@ namespace RollsMary.WebAPI.Finance.Info {
 
 
                     string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
-                    GetAgentGiftListResult _agentsGiftList = RollsMary.Share.Utils.CallApi<GetAgentGiftListResult>(_supremeEndPoint, "/sunsupreme/v1/Booking/get_agent_gift_list", _apiRt);
-                    Logging("GetAgentGiftList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_agentsGiftList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                    GetAgentGiftListResult _agentsGiftList = RollsMary.Share.Utils.CallApi<GetAgentGiftListResult>(_supremeEndPoint, "/sunsupreme/v1/Booking/get_agent_gift_list", _apiRt, 10000);
+                    Logging("Supreme_GetAgentGiftList_core", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_agentsGiftList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                     if (_agentsGiftList != null) {
                         _rp.Lst = _agentsGiftList.Result;
@@ -12394,7 +12394,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("GetAgentGiftList", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("Supreme_GetAgentGiftList_core", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -12432,7 +12432,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                     string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                     GetAgentGiftByRowIDResult _agentGiftByRowID = RollsMary.Share.Utils.CallApi<GetAgentGiftByRowIDResult>(_supremeEndPoint, "/sunsupreme/v1/Booking/get_agent_gift_by_rowid", _apiRt);
-                    Logging("GetAgentGiftByRowID", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_agentGiftByRowID), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                    Logging("Supreme_GetAgentGiftByRowID_core", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_agentGiftByRowID), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                     if (_agentGiftByRowID != null) {
                         _rp.Lst = _agentGiftByRowID.Result;
@@ -12446,7 +12446,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("GetAgentGiftByRowID", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("Supreme_GetAgentGiftByRowID_core", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -12488,8 +12488,8 @@ namespace RollsMary.WebAPI.Finance.Info {
 
 
                     string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
-                    GetAgentBookingListResult _agentsGiftList = RollsMary.Share.Utils.CallApi<GetAgentBookingListResult>(_supremeEndPoint, "/sunsupreme/v1/Booking/get_agent_booking_list", _apiRt);
-                    Logging("GetAgentBookingList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_agentsGiftList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                    GetAgentBookingListResult _agentsGiftList = RollsMary.Share.Utils.CallApi<GetAgentBookingListResult>(_supremeEndPoint, "/sunsupreme/v1/Booking/get_agent_booking_list", _apiRt, 10000);
+                    Logging("Supreme_GetAgentBookingList_core", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_agentsGiftList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                     if (_agentsGiftList != null) {
                         _rp.Lst = _agentsGiftList.Result;
@@ -12505,7 +12505,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("GetAgentBookingList", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("Supreme_GetAgentBookingList_core", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -12543,8 +12543,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                         AgentCodeIn = pRt.AgentCodeIn,
                     };
 
-                    GetAgentTotalCommissionResult _totalCommissionList = RollsMary.Share.Utils.CallApi<GetAgentTotalCommissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/get_agent_total_commission", _apiRt);
-                    Logging("GetAgentTotalCommission", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_totalCommissionList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                    GetAgentTotalCommissionResult _totalCommissionList = RollsMary.Share.Utils.CallApi<GetAgentTotalCommissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/get_agent_total_commission", _apiRt, 10000);
+                    Logging("Supreme_GetAgentTotalCommission_core", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_totalCommissionList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                     if (_totalCommissionList != null) {
                         _rp.Lst = _totalCommissionList.Result;
@@ -12558,7 +12558,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("GetAgentTotalCommission", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("Supreme_GetAgentTotalCommission_core", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -12596,8 +12596,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                         AgentCodeIn = pRt.AgentCodeIn,
                     };
 
-                    GetAgentCommissionSummaryResult _commissionSummaryList = RollsMary.Share.Utils.CallApi<GetAgentCommissionSummaryResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/get_agent_commission_summary", _apiRt);
-                    Logging("GetAgentCommissionSummary", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_commissionSummaryList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                    GetAgentCommissionSummaryResult _commissionSummaryList = RollsMary.Share.Utils.CallApi<GetAgentCommissionSummaryResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/get_agent_commission_summary", _apiRt, 10000);
+                    Logging("Supreme_GetAgentCommissionSummary_core)", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_commissionSummaryList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                     if (_commissionSummaryList != null) {
                         _rp.Lst = _commissionSummaryList.Result;
@@ -12611,7 +12611,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("GetAgentCommissionSummary", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("Supreme_GetAgentCommissionSummary_core", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -12654,8 +12654,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                         CurrCode = pRt.CurrCode,
                     };
 
-                    GetAgentCommissionDetailResult _commissionDetailList = RollsMary.Share.Utils.CallApi<GetAgentCommissionDetailResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/get_agent_commission_detail", _apiRt);
-                    Logging("GetAgentCommissionDetail", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_commissionDetailList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                    GetAgentCommissionDetailResult _commissionDetailList = RollsMary.Share.Utils.CallApi<GetAgentCommissionDetailResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/get_agent_commission_detail", _apiRt, 10000);
+                    Logging("Supreme_GetAgentCommissionDetail_core", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_commissionDetailList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                     if (_commissionDetailList != null) {
                         _rp.Lst = _commissionDetailList.Result;
@@ -12669,7 +12669,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("GetAgentCommissionDetail", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("Supreme_GetAgentCommissionDetail_core", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
