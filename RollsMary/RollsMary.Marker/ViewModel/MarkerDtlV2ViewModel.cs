@@ -1044,7 +1044,7 @@ namespace RollsMary.Marker.ViewModel {
         private List<Option> __wHoldYearMthopt;
         public List<Option> wHoldYearMthopt { get { return __wHoldYearMthopt; } set { Set(() => wHoldYearMthopt, ref __wHoldYearMthopt, value); } }
         
-        private char __wIsHiddenPlay;
+        private char __wIsHiddenPlay='N' ;
         public char wIsHiddenPlay { get { return __wIsHiddenPlay; } set { Set(() => wIsHiddenPlay, ref __wIsHiddenPlay, value); } }
 
         private ObservableCollection<TabItem> __MarkerCreditTabItem;
