@@ -2833,6 +2833,20 @@ namespace RollsMary.Data.Infos {
 
 
 
+        public List<GetRptRoleFunctionList_ByRoleCdResult> GetRptRoleFunctionList_ByRoleCd(string pRoleCd, string pTitle) {
+            try {
+                List<GetRptRoleFunctionList_ByRoleCdResult> _return = null;
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
+                    _return = _spDbCtx.GetRptRoleFunctionList_ByRoleCd(pRoleCd, pTitle).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
 
     }
 }

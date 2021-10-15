@@ -125,6 +125,9 @@ namespace RollsMary.Master.Service {
 
         Task<String> SetCompWinLossComp(List<GetCompWinLossComp_ByRowIDResult> pData, ActionType pActionType);
 
+        Task<GenAccessTokenRp> GenAccessToken(string pRt);
+        Task<GetExcelExportRp> GetExcelExport(string pToken);
+
         #region 部門組別管理
         GetDepartmentRp GetDepartment();
         Task<GetTeamListRp> GetTeamListAsync(GetTeamListRt GetTeamListRt);

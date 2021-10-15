@@ -15987,4 +15987,20 @@
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptRoleFunctionList_ByRoleCd" Method="GetRptRoleFunctionList_ByRoleCd">
+    <Parameter Name="pRoleCd" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pTitle" Type="System.String" DbType="VarChar(100)" />
+    <ElementType Name="GetRptRoleFunctionList_ByRoleCdResult">
+      <Column Name="wParentCd" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
+      <Column Name="wFunctionCd" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
+      <Column Name="[VIEW]" Member="VIEW" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="MENU" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="SEARCH" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="[INSERT]" Member="INSERT" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="[UPDATE]" Member="UPDATE" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="[DELETE]" Member="DELETE" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="[PRINT]" Member="PRINT" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="EXPORT" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

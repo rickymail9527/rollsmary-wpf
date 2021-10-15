@@ -1,5 +1,6 @@
-﻿<local:BaseCore x:Class="RollsMary.Master.View.RoleDtlView"
-     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<local:BaseCore 
+        x:Class="RollsMary.Master.View.RoleDtlView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -152,18 +153,18 @@
                                     </Border>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
-                            <ItemsControl.ContextMenu>
+                            <!--<ItemsControl.ContextMenu>
                                 <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
-                                    <MenuItem
+                                    --><!--<MenuItem
                                     Header="{x:Static lang:Lang.global_btnExport}">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="Click">
                                                 <i:InvokeCommandAction Command="{Binding ExportCustWinLossCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
                                             </i:EventTrigger>
                                         </i:Interaction.Triggers>
-                                    </MenuItem>
+                                    </MenuItem>--><!--
                                 </ContextMenu>
-                            </ItemsControl.ContextMenu>
+                            </ItemsControl.ContextMenu>-->
                         </ItemsControl>
                         <!--Data-->
                         <ScrollViewer Height="{Binding Height, ElementName=spVerticalScroll,Converter={converter:CalculationConverter OperatorType=Minus},ConverterParameter=50}" ScrollViewer.CanContentScroll="True">
@@ -310,26 +311,26 @@
                                                     </ItemsControl>
                                                 </Border>
                                             </StackPanel>
-                                            <StackPanel.ContextMenu>
+                                            <!--<StackPanel.ContextMenu>
                                                 <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
-                                                    <MenuItem
+                                                    --><!--<MenuItem
                                     Header="{x:Static lang:Lang.global_btnExport}">
                                                         <i:Interaction.Triggers>
                                                             <i:EventTrigger EventName="Click">
                                                                 <i:InvokeCommandAction Command="{Binding ExportCustWinLossCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
                                                             </i:EventTrigger>
                                                         </i:Interaction.Triggers>
-                                                    </MenuItem>
-                                                    <MenuItem 
+                                                    </MenuItem>-->
+                                                    <!--<MenuItem 
                                     Header="{x:Static lang:Lang.wRoleCd}">
                                                         <i:Interaction.Triggers>
                                                             <i:EventTrigger EventName="Click">
                                                                 <i:InvokeCommandAction Command="{Binding ExportCustWinLossCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
                                                             </i:EventTrigger>
                                                         </i:Interaction.Triggers>
-                                                    </MenuItem>
+                                                    </MenuItem>--><!--
                                                 </ContextMenu>
-                                            </StackPanel.ContextMenu>
+                                            </StackPanel.ContextMenu>-->
                                         </StackPanel>
                                         <DataTemplate.Triggers>
                                             <Trigger Property="ItemsControl.IsMouseOver" Value="True">
@@ -355,14 +356,14 @@
                                 </ItemsControl.ItemTemplate>
                                 <ItemsControl.ContextMenu>
                                     <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
-                                        <MenuItem
+                                        <!--<MenuItem
                                     Header="{x:Static lang:Lang.global_btnExport}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="Click">
                                                     <i:InvokeCommandAction Command="{Binding ExportCustWinLossCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
                                                 </i:EventTrigger>
                                             </i:Interaction.Triggers>
-                                        </MenuItem>
+                                        </MenuItem>-->
                                     </ContextMenu>
                                 </ItemsControl.ContextMenu>
                             </ItemsControl>

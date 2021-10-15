@@ -3975,6 +3975,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCompNo, pCageCodeIn, pFromDate, pToDate, pYearMth, pRollingAmt, pShowLevel, pLineGrp, pRtnCur, pLocationGrp, pChipCode, pCurrCode, pPlayType, pCustType, pChipType, pAgentCodeIn_CompRelate, pIncludeRollingInstant, pIncludeLineGrpType, pSettleCurrCode, pExcludePropsChipAcct, pIncludeDownAgent, pIncludeProgramRolling, pIncludeIsCheckOutSettle);
 			return ((ISingleResult<GetRollEnq_GrpResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptRoleFunctionList_ByRoleCd")]
+		public ISingleResult<GetRptRoleFunctionList_ByRoleCdResult> GetRptRoleFunctionList_ByRoleCd([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pRoleCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pTitle)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRoleCd, pTitle);
+			return ((ISingleResult<GetRptRoleFunctionList_ByRoleCdResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetRptAgentRoveTranResult
@@ -216184,6 +216191,194 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wAgentCode_Display != value))
 				{
 					this._wAgentCode_Display = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptRoleFunctionList_ByRoleCdResult
+	{
+		
+		private string _wParentCd;
+		
+		private string _wFunctionCd;
+		
+		private string _VIEW;
+		
+		private string _MENU;
+		
+		private string _SEARCH;
+		
+		private string _INSERT;
+		
+		private string _UPDATE;
+		
+		private string _DELETE;
+		
+		private string _PRINT;
+		
+		private string _EXPORT;
+		
+		public GetRptRoleFunctionList_ByRoleCdResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wParentCd", DbType="VarChar(40)")]
+		public string wParentCd
+		{
+			get
+			{
+				return this._wParentCd;
+			}
+			set
+			{
+				if ((this._wParentCd != value))
+				{
+					this._wParentCd = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFunctionCd", DbType="VarChar(40)")]
+		public string wFunctionCd
+		{
+			get
+			{
+				return this._wFunctionCd;
+			}
+			set
+			{
+				if ((this._wFunctionCd != value))
+				{
+					this._wFunctionCd = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Name="[VIEW]", Storage="_VIEW", DbType="VarChar(1)")]
+		public string VIEW
+		{
+			get
+			{
+				return this._VIEW;
+			}
+			set
+			{
+				if ((this._VIEW != value))
+				{
+					this._VIEW = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MENU", DbType="VarChar(1)")]
+		public string MENU
+		{
+			get
+			{
+				return this._MENU;
+			}
+			set
+			{
+				if ((this._MENU != value))
+				{
+					this._MENU = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SEARCH", DbType="VarChar(1)")]
+		public string SEARCH
+		{
+			get
+			{
+				return this._SEARCH;
+			}
+			set
+			{
+				if ((this._SEARCH != value))
+				{
+					this._SEARCH = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Name="[INSERT]", Storage="_INSERT", DbType="VarChar(1)")]
+		public string INSERT
+		{
+			get
+			{
+				return this._INSERT;
+			}
+			set
+			{
+				if ((this._INSERT != value))
+				{
+					this._INSERT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Name="[UPDATE]", Storage="_UPDATE", DbType="VarChar(1)")]
+		public string UPDATE
+		{
+			get
+			{
+				return this._UPDATE;
+			}
+			set
+			{
+				if ((this._UPDATE != value))
+				{
+					this._UPDATE = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Name="[DELETE]", Storage="_DELETE", DbType="VarChar(1)")]
+		public string DELETE
+		{
+			get
+			{
+				return this._DELETE;
+			}
+			set
+			{
+				if ((this._DELETE != value))
+				{
+					this._DELETE = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Name="[PRINT]", Storage="_PRINT", DbType="VarChar(1)")]
+		public string PRINT
+		{
+			get
+			{
+				return this._PRINT;
+			}
+			set
+			{
+				if ((this._PRINT != value))
+				{
+					this._PRINT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EXPORT", DbType="VarChar(1)")]
+		public string EXPORT
+		{
+			get
+			{
+				return this._EXPORT;
+			}
+			set
+			{
+				if ((this._EXPORT != value))
+				{
+					this._EXPORT = value;
 				}
 			}
 		}

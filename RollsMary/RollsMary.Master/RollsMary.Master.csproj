@@ -641,6 +641,9 @@
     <None Include="Service References\MasterService\MasterService12.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MasterService\MasterService13.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MasterService\MasterService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -664,6 +667,9 @@
     </None>
     <None Include="Service References\MasterService\MasterService9.xsd">
       <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GenAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetAgentCategoryLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -732,6 +738,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetEditableLookUpItemTypesRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetExcelExportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetExcludeUserRp.datasource">
