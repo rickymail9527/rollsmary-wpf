@@ -3829,6 +3829,9 @@ namespace RollsMary.Agent.AgentService {
         private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAppTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pDialCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3849,6 +3852,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
                     this.pAgentCodeInField = value;
                     this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAppType {
+            get {
+                return this.pAppTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAppTypeField, value) != true)) {
+                    this.pAppTypeField = value;
+                    this.RaisePropertyChanged("pAppType");
                 }
             }
         }
@@ -65882,6 +65898,9 @@ namespace RollsMary.Agent.AgentService {
         private string AgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AppTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string DialCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -65897,6 +65916,9 @@ namespace RollsMary.Agent.AgentService {
         private string TelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TelStrField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -65907,6 +65929,9 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCode_SrcField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthIdentityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCNameField;
@@ -65939,6 +65964,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.AgentCodeInField, value) != true)) {
                     this.AgentCodeInField = value;
                     this.RaisePropertyChanged("AgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AppType {
+            get {
+                return this.AppTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AppTypeField, value) != true)) {
+                    this.AppTypeField = value;
+                    this.RaisePropertyChanged("AppType");
                 }
             }
         }
@@ -66009,6 +66047,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TelStr {
+            get {
+                return this.TelStrField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TelStrField, value) != true)) {
+                    this.TelStrField = value;
+                    this.RaisePropertyChanged("TelStr");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wAgentCode {
             get {
                 return this.wAgentCodeField;
@@ -66056,6 +66107,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wAgentCode_SrcField, value) != true)) {
                     this.wAgentCode_SrcField = value;
                     this.RaisePropertyChanged("wAgentCode_Src");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthIdentity {
+            get {
+                return this.wAuthIdentityField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthIdentityField, value) != true)) {
+                    this.wAuthIdentityField = value;
+                    this.RaisePropertyChanged("wAuthIdentity");
                 }
             }
         }

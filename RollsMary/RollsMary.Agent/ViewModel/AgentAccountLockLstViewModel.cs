@@ -1,17 +1,17 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Service;
-using RollsMary.Agent.View;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows.Input;
-using RollsMary.Share.Global;
-using System.Threading.Tasks;
+
+
 
 namespace RollsMary.Agent.ViewModel {
     public sealed class AgentAccountLockLstViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -27,7 +27,9 @@ namespace RollsMary.Agent.ViewModel {
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<AgentAccountLockLstViewModel>(TypeKey);
         }
+        public List<Share.Models.CountryCodeModel> CountryData { get { return SysInfo.CountryCode; } }
 
+        private string unlockType;
         private IAgentRepository __repository;
 
         private AgentRepository _repository = new AgentRepository();
@@ -96,10 +98,23 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnUnlockCommand(object item) {
-            Check_ActionCodeProcess(ActionType.UPDATE.ToString(), new ModelBase() {
-                bActionType = ActionType.UPDATE,
-                bData = item,
-            }, ViewModelCode.AGENT_SUMMARY);
+            switch (unlockType) {
+                case "UNLOCK_ACCOUNT":
+                case "UNLOCK_IVR":
+                    //OP#41838,App登入解鎖及IVR解鎖
+                    Check_ActionCodeProcess(ActionType.UPDATE.ToString(), new ModelBase() {
+                        bActionType = ActionType.UPDATE,
+                        bData = item,
+                    }, unlockType);
+                    break;
+
+                default:
+                    Check_ActionCodeProcess(ActionType.UPDATE.ToString(), new ModelBase() {
+                        bActionType = ActionType.UPDATE,
+                        bData = item,
+                    }, ViewModelCode.AGENT_SUMMARY);
+                    break;
+            }
         }
 
         private async void LoadData() {
@@ -108,16 +123,18 @@ namespace RollsMary.Agent.ViewModel {
 
                 if (ParamIn?.bType == "ACCOUNT_LOCK") {
                     TitleName = Lang.btnAppLoginUnlock;
+                    unlockType = "UNLOCK_ACCOUNT";
                 } else if (ParamIn?.bType == "IVR_LOCK") {
                     TitleName = Lang.btnIVRUnlock;
-                } else { 
+                    unlockType = "UNLOCK_IVR";
+                } else {
                     TitleName = Lang.action_REQUESTUNLOCK_type;
                 }
 
                 GetFinanceAppsAgentTelLockRt _rt = new GetFinanceAppsAgentTelLockRt();
                 _rt.pAgentCodeIn = ParamIn != null ? ParamIn.bAgentCodeIn : "0";
                 _rt.pType = ParamIn != null ? ParamIn.bType : "";
-                _rt.pPageSize = _UcPagerVM?.PageSize != null? _UcPagerVM.PageSize : 20;
+                _rt.pPageSize = _UcPagerVM?.PageSize != null ? _UcPagerVM.PageSize : 20;
                 _rt.pPageNum = _UcPagerVM?.PageNum != null ? _UcPagerVM.PageNum : 1;
 
                 GetFinanceAppsAgentTelLockRp _rp = _repository.GetFinanceAppsAgentTelLock(_rt);
@@ -125,7 +142,7 @@ namespace RollsMary.Agent.ViewModel {
 
                     //var _rpLst = _rp?.wLst?.Where(s => s.ProcessID == ParamIn?.bType).ToList();
 
-                    if (_rp != null && _rp.wLst!= null && _rp.wLst.Count() > 0) {
+                    if (_rp != null && _rp.wLst != null && _rp.wLst.Count() > 0) {
                         GetFinanceAppsAgentTelLockList = new ObservableCollection<GetFinanceAppsAgentTelLockResult>(_rp.wLst);
                         UcPagerVM.RecordCount = _rp.wLst.Select(p => p.wRecordCount).FirstOrDefault() ?? 0;
                         //UcPagerVM.RecordCount = _rp.wLst.Count();
@@ -178,6 +195,7 @@ namespace RollsMary.Agent.ViewModel {
                             _pRt.pDialCode = item.DialCode;
                             _pRt.pLockType = item.ProcessID;
                             _pRt.pTel = item.Tel;
+                            _pRt.pAppType = item.AppType;
                             _pRt.pUpdBy = base.UpdateUserRid ?? 1000000000;
 
                             SetUnlockFinanceAppAgentTelRp _rp = _repository.SetUnlockFinanceAppAgentTel(_pRt);

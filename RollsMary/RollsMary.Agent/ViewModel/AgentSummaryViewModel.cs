@@ -55,6 +55,10 @@ namespace RollsMary.Agent.ViewModel {
         const string GetAgentCredit_AgentSummary_type_CREDITAMTFOREIGN = "CREDITAMTFOREIGN";
         const string GetAgentCredit_AgentSummary_type_CREDITAMTYELLOW = "CREDITAMTYELLOW";
 
+        //OP#41838,APP登入解鎖及IVR解鎖
+        const string UNLOCK_ACCOUNT = "UNLOCK_ACCOUNT";
+        const string UNLOCK_IVR = "UNLOCK_IVR";
+
         public override void Cleanup() {
 
 
@@ -2919,8 +2923,8 @@ namespace RollsMary.Agent.ViewModel {
 
                             VisAuthentication = Visibility.Visible;
 
-                            VisUnlockAgentAccLockButton = Visibility.Visible;
-                            VisUnlockAgentIVRLockButton = Visibility.Visible;
+                            VisUnlockAgentAccLockButton = Check_RoleFunction("SEARCH", UNLOCK_ACCOUNT) ? Visibility.Visible : Visibility.Collapsed;//OP#41838
+                            VisUnlockAgentIVRLockButton = Check_RoleFunction("SEARCH", UNLOCK_IVR) ? Visibility.Visible : Visibility.Collapsed;//OP#41838
 
                             //wDisplay = "N";
 
@@ -5017,21 +5021,23 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnUnlockAgentIVRLockCommand() {
-            CreatePopup(typeof(AgentAccountLockLstView), "", new ModelBase() {
+            Check_ActionCodeProcess(ActionType.UPDATE.ToString(), new ModelBase() {
                 bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
                 bData = AgentSummaryData,
                 bType = "IVR_LOCK",
                 bFunctionCd = ViewModelCode.AGENTACCOUNTLOCK,
-            }, true, ActionType.SEARCH);
+            }, UNLOCK_IVR);
+
+
         }
 
         private void OnUnlockAgentAccLockCommand() {
-            CreatePopup(typeof(AgentAccountLockLstView), "", new ModelBase() {
+            Check_ActionCodeProcess(ActionType.UPDATE.ToString(), new ModelBase() {
                 bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
                 bData = AgentSummaryData,
                 bType = "ACCOUNT_LOCK",
                 bFunctionCd = ViewModelCode.AGENTACCOUNTLOCK,
-            }, true, ActionType.SEARCH);
+            }, UNLOCK_ACCOUNT);
         }
 
 
@@ -5480,6 +5486,22 @@ namespace RollsMary.Agent.ViewModel {
                         bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
                         bFunctionCd = ViewModelCode.POPUPAGENTACCOUNTTYPEDTL,
                     }, true, ActionType.EDIT);
+                    break;
+                case UNLOCK_IVR:
+                    CreatePopup(typeof(AgentAccountLockLstView), "", new ModelBase() {
+                        bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                        bData = AgentSummaryData,
+                        bType = "IVR_LOCK",
+                        bFunctionCd = ViewModelCode.AGENTACCOUNTLOCK,
+                    }, true, ActionType.SEARCH);
+                    break;
+                case UNLOCK_ACCOUNT:
+                    CreatePopup(typeof(AgentAccountLockLstView), "", new ModelBase() {
+                        bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                        bData = AgentSummaryData,
+                        bType = "ACCOUNT_LOCK",
+                        bFunctionCd = ViewModelCode.AGENTACCOUNTLOCK,
+                    }, true, ActionType.SEARCH);
                     break;
             }
         }

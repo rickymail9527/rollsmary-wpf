@@ -22840,6 +22840,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to App版本.
+        /// </summary>
+        public static string txtAppType {
+            get {
+                return ResourceManager.GetString("txtAppType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 四月.
         /// </summary>
         public static string txtApril {
@@ -39786,6 +39795,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 國際版.
+        /// </summary>
+        public static string txtInternationalApp {
+            get {
+                return ResourceManager.GetString("txtInternationalApp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 網絡詐騙(博彩業).
         /// </summary>
         public static string txtInternetFraud {
@@ -42726,6 +42744,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMacau {
             get {
                 return ResourceManager.GetString("txtMacau", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 澳門版.
+        /// </summary>
+        public static string txtMacauApp {
+            get {
+                return ResourceManager.GetString("txtMacauApp", resourceCulture);
             }
         }
         
@@ -87079,6 +87106,24 @@ namespace RollsMary.Share.Resources {
         public static string typeUCVOUCHERLST_Core {
             get {
                 return ResourceManager.GetString("typeUCVOUCHERLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to APP登入解鎖.
+        /// </summary>
+        public static string typeUNLOCK_ACCOUNT_Core {
+            get {
+                return ResourceManager.GetString("typeUNLOCK_ACCOUNT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to IVR解鎖.
+        /// </summary>
+        public static string typeUNLOCK_IVR_Core {
+            get {
+                return ResourceManager.GetString("typeUNLOCK_IVR_Core", resourceCulture);
             }
         }
         

@@ -20,5 +20,8 @@ namespace RollsMary.Data.RequestModels.Agent {
         [DataMember]
         public long pUpdBy { get; set; }
 
+        [DataMember]
+        public string pAppType { get; set; }
+
     }
 }

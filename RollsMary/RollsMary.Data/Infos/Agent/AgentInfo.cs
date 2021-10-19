@@ -5626,7 +5626,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.SetUnlockFinanceAppAgentTel(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, pRt.pLockType, pRt.pUpdBy, ref pErrCode, ref pMsg).ToList();
+                    _rtn = _dc.SetUnlockFinanceAppAgentTel(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, pRt.pLockType, pRt.pUpdBy, pRt.pAppType, ref pErrCode, ref pMsg).ToList();
                 }
                 pMsg = "OK";
                 return _rtn;
