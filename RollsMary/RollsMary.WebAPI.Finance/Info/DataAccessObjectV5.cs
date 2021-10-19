@@ -4069,6 +4069,14 @@ namespace RollsMary.WebAPI.Finance.Info {
                                         var agentInfoJson = JsonConvert.SerializeObject(_agents);
 
                                         _rt = new Supreme_AgentPermissionListRt() {
+                                            BaseRequest = new BaseRequestModel() {
+                                                MacAddress = "MacAddress",
+                                                IpAddr = "IpAddr",
+                                                Datetime = DateTime.Now,
+                                                UpdBy = 0,
+                                                LastUpdDt = null,
+                                                AppType = pRt.pAppType,
+                                            },
                                             DialCode = pRt.pDialCode,
                                             Tel = pRt.pTel,
                                             AgentJson = agentInfoJson
@@ -5064,6 +5072,14 @@ namespace RollsMary.WebAPI.Finance.Info {
                             var agentInfoJson = JsonConvert.SerializeObject(_agents);
 
                             _rt = new Supreme_AgentPermissionListRt() {
+                                BaseRequest = new BaseRequestModel() {
+                                    MacAddress = "MacAddress",
+                                    IpAddr = "IpAddr",
+                                    Datetime = DateTime.Now,
+                                    UpdBy = 0,
+                                    LastUpdDt = null,
+                                    AppType = pRt.pAppType,
+                                },
                                 DialCode = pRt.pDialCode,
                                 Tel = pRt.pTel,
                                 AgentJson = agentInfoJson
