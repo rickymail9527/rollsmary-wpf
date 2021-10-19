@@ -17,6 +17,8 @@
     <local:BaseCore.Resources>
         <ResourceDictionary>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <converter:TelMaskConverter x:Key="TelMaskConverter" />
+            <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
 
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
@@ -29,16 +31,26 @@
             DockPanel.Dock="Top"
             Style="{StaticResource TextStyle_ModuleHeader}"
             Text="{x:Static lang:Lang.action_REQUESTUNLOCK_type}" />-->
+        <Grid DockPanel.Dock="Top" Margin="0">
+            <TextBlock HorizontalAlignment="Left" Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}" />
 
-        <TextBlock  DockPanel.Dock="Top" Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}" />
-        
+            <Button
+            MinWidth="24"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Margin="0,5,15,0"
+            Command="{Binding ShowTelCommand}"
+            Content="{x:Static lang:Lang.btnDisplayTel}"
+            Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource InverseBoolToVisibilityConverter}}" HorizontalContentAlignment="Center" FlowDirection="RightToLeft" UseLayoutRounding="False" />
+        </Grid>
+           
         <StackPanel DockPanel.Dock="Bottom">
             <uc:UcPagerView
                 x:Name="pvMDAgentIdentify"
                 HorizontalAlignment="Right"
                 DataContext="{Binding UcPagerVM}" />
         </StackPanel>
-        <AdornerDecorator>
+        <AdornerDecorator Margin="0">
             <b:ListViewEx
                 x:Name="lvMDAgentFollow"
                 VerticalAlignment="Stretch"
@@ -47,11 +59,12 @@
                 b:GridViewSort.DataSort="True"
                 b:GridViewSort.PagerObj="{Binding ElementName=pvMDAgentIdentify}"
                 ItemsSource="{Binding GetFinanceAppsAgentTelLockList}"
+                Margin="0" Padding="0"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                 ScrollViewer.VerticalScrollBarVisibility="Visible"
                 SelectionMode="Single">
 
-                <b:ListViewEx.View>
+                <b:ListViewEx.View >
                     <GridView>
                         <GridViewColumn DisplayMemberBinding="{Binding wAuthIdentity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AuthIdentityLst.Options}}" Header="{x:Static lang:Lang.global_txtAuthIdentity}" />
                         <GridViewColumn Width="120"  DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.global_txtCName}" />
@@ -67,7 +80,14 @@
                                         <TextBox
                                             IsEnabled="False"
                                             Style="{StaticResource TextBoxStyle_Text}"
-                                            Text="{Binding Tel}"/>
+                                            Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"
+                                        Text="{Binding Tel}"/>
+                                        <!--mask tel number-->
+                                        <TextBox
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxStyle_Text}"
+                                            Text="{Binding Tel, Converter={StaticResource TelMaskConverter}}"
+                                            Visibility="{Binding DataContext.IsShowTel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>

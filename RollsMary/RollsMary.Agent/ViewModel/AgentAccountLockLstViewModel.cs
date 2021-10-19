@@ -10,8 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-
-
+using System.Windows.Input;
 
 namespace RollsMary.Agent.ViewModel {
     public sealed class AgentAccountLockLstViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -27,7 +26,6 @@ namespace RollsMary.Agent.ViewModel {
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<AgentAccountLockLstViewModel>(TypeKey);
         }
-        public List<Share.Models.CountryCodeModel> CountryData { get { return SysInfo.CountryCode; } }
 
         private string unlockType;
         private IAgentRepository __repository;
@@ -65,6 +63,24 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        public List<Share.Models.CountryCodeModel> CountryData { get { return SysInfo.CountryCode; } }
+        private bool _isShowTel = true;//OP#41838, true: not using tel mask now
+        public bool IsShowTel {
+            get { return _isShowTel; }
+            set {
+                Set(() => IsShowTel, ref _isShowTel, value);
+            }
+        }
+        public ICommand __showTelCommand;
+        public ICommand ShowTelCommand {
+            get {
+                if (__showTelCommand == null) {
+                    __showTelCommand = new RelayCommand(() => this.OnShowTelCommand(), () => true);
+                }
+
+                return __showTelCommand;
+            }
+        }
         #endregion
 
 
@@ -115,6 +131,14 @@ namespace RollsMary.Agent.ViewModel {
                     }, ViewModelCode.AGENT_SUMMARY);
                     break;
             }
+        }
+
+        private void OnShowTelCommand() {
+            SearchStr = TitleName + " - 電話號碼";
+            PopupAuthorized(null);//clear the pervious action code
+            Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase() {
+            }, unlockType);
+            SearchStr = "";
         }
 
         private async void LoadData() {
@@ -205,6 +229,9 @@ namespace RollsMary.Agent.ViewModel {
                         }
                     }
                     LoadData();
+                }
+                if (pActionType == "SEARCH_SECRET") {
+                    IsShowTel = true;
                 }
             }
         }
