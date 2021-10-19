@@ -195,8 +195,26 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>-->
-                    <DataGridTextColumn Binding="{Binding wRollAgentCName}" SortMemberPath="wRollAgentCName"
-                                                    Header="{x:Static lang:Lang.wCName}" />
+                    
+                    <!--<DataGridTextColumn Binding="{Binding wRollAgentCName}" SortMemberPath="wRollAgentCName"
+                                                    Header="{x:Static lang:Lang.wCName}" />-->
+                    <DataGridTemplateColumn 
+                                Width="Auto"
+                                MinWidth="130"
+                                Header="{x:Static lang:Lang.wCName}"
+                                HeaderStyle="{StaticResource DataGridColumnHeader_VisColumn}"
+                                SortMemberPath="wRollAgentCName">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                Text="{Binding wRollAgentCName}"
+                                 Visibility="{Binding Path=DataContext.VisNameColumn, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+
+
                     <DataGridTextColumn Binding="{Binding  wCardCode}" SortMemberPath="wCardCode"
                                                     Header="{x:Static lang:Lang.wCardCode}" />
                     <DataGridTextColumn Binding="{Binding wOutDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 

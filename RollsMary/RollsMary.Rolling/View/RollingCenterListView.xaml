@@ -48,7 +48,7 @@
 
 
         <AdornerDecorator>
-            <ScrollViewer>
+            <ScrollViewer ScrollViewer.HorizontalScrollBarVisibility="Auto">
                 <Grid Margin="0" b:IgnoreMouseWheelGridBehavior.IgnoreMouseWheel="True">
                     <DataGrid
                         x:Name="DataGrid"
@@ -233,11 +233,27 @@
                                 MinWidth="180"
                                 CellTemplate="{StaticResource Template_DataGrid_AgentCode}"
                                 Header="{x:Static lang:Lang.wAccountId}" />
-                            <DataGridTextColumn
+                            <!--<DataGridTextColumn
                                 Width="Auto"
                                 MinWidth="130"
                                 Binding="{Binding wCName}"
-                                Header="{x:Static lang:Lang.wCName}" />
+                                Header="{x:Static lang:Lang.wCName}" />-->
+
+                            <DataGridTemplateColumn 
+                                Width="Auto"
+                                MinWidth="130"
+                                Header="{x:Static lang:Lang.wCName}"
+                                HeaderStyle="{StaticResource DataGridColumnHeader_VisColumn}"
+                                SortMemberPath="OnShowName">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Text="{Binding wCName}"
+                                            Visibility="{Binding Path=DataContext.VisNameColumn, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
                             <DataGridTemplateColumn Header="{x:Static lang:Lang.txtQueryOrderNo}">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -336,6 +352,11 @@
                                 MinWidth="100"
                                 Binding="{Binding wIsOneToOneProgram}"
                                 Header="{x:Static lang:Lang.wIsOneToOneProgram}" />
+                            <DataGridTextColumn
+                                Width="Auto"
+                                MinWidth="100"
+                                Binding="{Binding wIsHiddenPlay}"
+                                Header="{x:Static lang:Lang.wIsHiddenPlay}" />
 
                         </DataGrid.Columns>
 

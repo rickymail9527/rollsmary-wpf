@@ -631,6 +631,7 @@ namespace RollsMary.Store.ViewModel {
         }
 
         private void Save() {
+            __PageAgentCodeIn = UcAgentVM.wAgentCodeIn;
 
             string AgentCodeIn_DiscountChip = SysInfo.mSysTable.Where(q => q.wItemCode == "DISCOUNT_CHIP_AGENTCODEIN").Select(s => s.wValue).FirstOrDefault();
 

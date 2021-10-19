@@ -84,6 +84,7 @@ namespace RollsMary.Rolling.ViewModel {
             ShiftChipIOutAmtCommand = new RelayCommand<object>(OnShiftChipIOutAmtCommand);
             GroupByCardCodeChangeCommand = new RelayCommand(OnGroupByCardCodeChangeCommand);
             PopPageCommand = new RelayCommand<object>(OnPopPageCommand);
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
 
             if (CounterBalV3Result == null) {
                 CounterBalV3Result = new SetCounterBalV3Result();
@@ -629,6 +630,16 @@ namespace RollsMary.Rolling.ViewModel {
 
         //本月、本日、本更
         public RelayCommand<object> PopPageCommand { get; set; }
+
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
         #endregion Commands
 
         #region public functions
@@ -703,6 +714,11 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.COUNTERBAL) {
+                if (pParam.bType == "ShowNameColumn") VisNameColumn = true; return;
+            }
+
             switch (Type) {
                 case CounterBalActionType.BuyChipCurrMthRpt:
                     // CreatePage(typeof(BuyChipCurrMthView).Module.Name, typeof(BuyChipCurrMthView).FullName, ViewModelCode.BUYCHIPCURRMTH, pParam, pParam.bActionType);
@@ -1686,6 +1702,19 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+
+                SearchStr = "櫃數表 - 中文名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.COUNTERBAL, bType = "ShowNameColumn" }, ViewModelCode.COUNTERBAL);
+
+                SearchStr = "";
+
+            }
+        }
+
+        
         #endregion "private functions"
     }
 }

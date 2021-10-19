@@ -31,8 +31,8 @@ namespace RollsMary.Report.ViewModel {
                 __ucCompanyVM.Cleanup();
             if (ucAgentCdVM != null)
                 ucAgentCdVM.Cleanup();
-            if (__ucAgentCd_I_VM != null)
-                __ucAgentCd_I_VM.Cleanup();
+            if (ucAgentCd_I_VM != null)
+                ucAgentCd_I_VM.Cleanup();
             if (__ucLevelSetVM != null)
                 __ucLevelSetVM.Cleanup();
             if (ucDateTimePeriodVM != null)
@@ -71,7 +71,6 @@ namespace RollsMary.Report.ViewModel {
         private bool __isShowCheckBox;
         private bool __isShowUC_COMP;
 
-        private bool __isShowUC_AGENT_I;
         private bool __isShowUC_LEVELSET;
 
         private bool __isShowUC_DATE_DR;
@@ -260,7 +259,7 @@ namespace RollsMary.Report.ViewModel {
 
             IsShowUC_COMP = false;
             IsUC_AGENTVisible = false;
-            IsShowUC_AGENT_I = false;
+            IsUC_AGENT_IVisible = false;
             IsShowUC_LEVELSET = false;
             IsUC_DATE_PVisible = false;
             IsShowUC_DATE_DR = false;
@@ -485,7 +484,10 @@ namespace RollsMary.Report.ViewModel {
                             break;
                         case ParamType.UC_AGENT_I:
                             if (UcAgentCd_I_VM == null) UcAgentCd_I_VM = new UcAgentViewModel() { wAgentCodeText = Utils.GetLangByKey(param.wLabelName) };
-                            this.IsShowUC_AGENT_I = true;
+                            if (pFunctionCd == "CHECKBOOKINGEXPENSERPT") {
+                                UcAgentCd_I_VM.IncludeTerminate = "Y";
+                            }
+                            this.IsUC_AGENT_IVisible = true;
                             break;
                         case ParamType.UC_LVLSET:
                             if (UcLevelSetVM == null) UcLevelSetVM = new UcLevelSetViewModel();
@@ -733,6 +735,12 @@ namespace RollsMary.Report.ViewModel {
             set { this.SetValue(ref isUC_AGENTVisible, value); }
         }
 
+        private bool isUC_AGENT_IVisible;
+        public bool IsUC_AGENT_IVisible {
+            get { return isUC_AGENT_IVisible; }
+            set { this.SetValue(ref isUC_AGENT_IVisible, value); }
+        }
+
         //日期範圍
         private bool isUC_DATE_PVisible;
         public bool IsUC_DATE_PVisible {
@@ -784,6 +792,12 @@ namespace RollsMary.Report.ViewModel {
             set { this.SetValue(ref ucAgentCdVM, value); }
         }
 
+        private UcAgentViewModel ucAgentCd_I_VM;
+        public UcAgentViewModel UcAgentCd_I_VM {
+            get { return ucAgentCd_I_VM; }
+            set { this.SetValue(ref ucAgentCd_I_VM, value); }
+        }
+
         //日期範圍
         private UcDateTimePeriodViewModel ucDateTimePeriodVM;
         public UcDateTimePeriodViewModel UcDateTimePeriodVM {
@@ -819,14 +833,6 @@ namespace RollsMary.Report.ViewModel {
         public UcCompanyViewModel UcCompanyVM {
             get { return __ucCompanyVM; }
             set { Set(() => UcCompanyVM, ref __ucCompanyVM, value); }
-        }
-
-
-
-        private UcAgentViewModel __ucAgentCd_I_VM;
-        public UcAgentViewModel UcAgentCd_I_VM {
-            get { return __ucAgentCd_I_VM; }
-            set { Set(() => UcAgentCd_I_VM, ref __ucAgentCd_I_VM, value); }
         }
 
         private UcLevelSetViewModel __ucLevelSetVM;
@@ -956,15 +962,6 @@ namespace RollsMary.Report.ViewModel {
             get { return __isShowUC_COMP; }
             set {
                 Set(() => IsShowUC_COMP, ref __isShowUC_COMP, value);
-            }
-        }
-
-
-
-        public bool IsShowUC_AGENT_I {
-            get { return __isShowUC_AGENT_I; }
-            set {
-                Set(() => IsShowUC_AGENT_I, ref __isShowUC_AGENT_I, value);
             }
         }
 

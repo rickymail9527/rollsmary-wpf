@@ -923,7 +923,7 @@ namespace RollsMary.Data.Infos {
         //GetRptBusinessRollingSum
         public List<GetRptBusinessRollingSumResult> GetRptBusinessRollingSum(string pAgentCodeIn, string pLocationGrp, string pCurrCode, string pCompanies, string pCages,
                                                                              int pMthAddition, string pYearMth, int pVIP, int pGolden, int pNormal, int pHolder,
-                                                                             int pRollingOperate, int pRollingForeign, string pMarketLevelType, string pRtnCur, string pAccountType) {
+                                                                             int pRollingOperate, int pRollingForeign, string pMarketLevelType, string pRtnCur, string pAccountType, string pWithHiddenPlay) {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompanies.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCages.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
@@ -934,7 +934,7 @@ namespace RollsMary.Data.Infos {
 
                     _db.CommandTimeout = 20 * 60;
                     _return = _db.GetRptBusinessRollingSum(pAgentCodeIn, pLocationGrp, pCurrCode, _XMLCompNo, _XMLCageCodeIn, pMthAddition, pYearMth, pVIP, pGolden,
-                                                            pNormal, pHolder, pRollingOperate, pRollingForeign, pMarketLevelType, pRtnCur, pAccountType).ToList();
+                                                            pNormal, pHolder, pRollingOperate, pRollingForeign, pMarketLevelType, pRtnCur, pAccountType, pWithHiddenPlay).ToList();
                     _db.CommandTimeout = _timeout;
                 }
                 return _return;
@@ -944,11 +944,11 @@ namespace RollsMary.Data.Infos {
         }
 
         //GetRptTopVIPRollTree
-        public List<GetRptTopVIPRollTreeResult> GetTopVIPRollTree(int pCompNo, string pCageCodeIn, string pLineGrp, string pAgentCode, int pVIP, int pVVIP, int pHolder, int pGolden, int pNormal) {
+        public List<GetRptTopVIPRollTreeResult> GetTopVIPRollTree(int pCompNo, string pCageCodeIn, string pLineGrp, string pAgentCode, int pVIP, int pVVIP, int pHolder, int pGolden, int pNormal, string pWithHiddenPlay = "N") {
             try {
                 List<GetRptTopVIPRollTreeResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptTopVIPRollTree(pCompNo, pCageCodeIn, pLineGrp, pAgentCode, pVIP, pVVIP, pHolder, pGolden, pNormal).ToList();
+                    _return = _db.GetRptTopVIPRollTree(pCompNo, pCageCodeIn, pLineGrp, pAgentCode, pVIP, pVVIP, pHolder, pGolden, pNormal, pWithHiddenPlay).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -1616,11 +1616,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptRollingShareResult> GetRptRollingShare(DateTime? pDate, string pLineGrp, string pIncludeInactiveAccount = "Y", string pIncludeProgramRolling = "N") {
+        public List<GetRptRollingShareResult> GetRptRollingShare(DateTime? pDate, string pLineGrp, string pIncludeInactiveAccount = "Y", string pIncludeProgramRolling = "N", string pWithHiddenPlay = "N") {
             List<GetRptRollingShareResult> _rtnList = null;
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetRptRollingShare(pDate, pLineGrp, pIncludeInactiveAccount, pIncludeProgramRolling).ToList();
+                    _rtnList = _dc.GetRptRollingShare(pDate, pLineGrp, pIncludeInactiveAccount, pIncludeProgramRolling, pWithHiddenPlay).ToList();
                 }
                 //pMsg = "OK";
                 return _rtnList;

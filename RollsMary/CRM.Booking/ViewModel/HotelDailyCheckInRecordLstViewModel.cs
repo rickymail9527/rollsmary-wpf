@@ -179,11 +179,33 @@ namespace CRM.Booking.ViewModel {
         public ICommand ShowCheckInDetailCommand {
             get { return __showCheckInDetailCommand ?? (__showCheckInDetailCommand = new RelayCommand<GetHotelDailyCheckInRecordResult>(ShowCheckInDetail)); }
         }
+
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
+        public RelayCommand ShowReqNameColumnCommand { get; private set; }
+
+        private bool __VisReqNameColumn = false;
+
+        public bool VisReqNameColumn {
+            get { return __VisReqNameColumn; }
+            set { Set(() => VisReqNameColumn, ref __VisReqNameColumn, value); }
+        }
+
+        
         #endregion
 
         #region CONSTRUCTOR
         public HotelDailyCheckInRecordLstViewModel(IBookingRepository pRepository) {
             __repository = pRepository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
+            ShowReqNameColumnCommand = new RelayCommand(OnShowReqNameColumnCommand);
         }
         #endregion
 
@@ -811,6 +833,48 @@ namespace CRM.Booking.ViewModel {
             _item.SelectedItem.PropertyChanged -= OnSPVMSelectedItemPropertyChanged;
             _item.SelectedItem.PropertyChanged += OnSPVMSelectedItemPropertyChanged;
         }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.HOTELDAILYCHECKINRECORDLST) {
+                if (pParam.bType == "ShowNameColumn") {
+                    VisNameColumn = true;
+                    return;
+                }
+                if (pParam.bType == "ShowReqNameColumn") {
+                    VisReqNameColumn = true;
+                    return;
+                }
+            }
+        }
+
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+
+                SearchStr = "預訂 - 酒店房間 - 每日入住管理 - 扣數戶口名稱";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.HOTELDAILYCHECKINRECORDLST, bType = "ShowNameColumn" }, ViewModelCode.HOTELDAILYCHECKINRECORDLST);
+
+                SearchStr = "";
+
+            }
+        }
+
+        private void OnShowReqNameColumnCommand() {
+
+            if (!VisReqNameColumn) {
+
+                SearchStr = "預訂 - 酒店房間 - 每日入住管理 - 使用戶口名稱";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.HOTELDAILYCHECKINRECORDLST, bType = "ShowReqNameColumn" }, ViewModelCode.HOTELDAILYCHECKINRECORDLST);
+
+                SearchStr = "";
+
+            }
+        }
+
+
+
+
+
         #endregion
     }
 }

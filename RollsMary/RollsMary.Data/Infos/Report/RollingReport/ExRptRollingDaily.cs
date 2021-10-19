@@ -38,6 +38,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             string pIsIncludeSecLine = "";
             string pIsExcludePropsChipAcctRolling = "";
             string pIncludeProgramRolling = "N";
+            string pWithHiddenPlay = "N";//OP#44929,保密玩
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pAgentID"] is string) pAgentCode = __valCollect["pAgentID"].ToString();
@@ -64,6 +65,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pIsCompAcc"] is string) pIsCompAcc = __valCollect["pIsCompAcc"].ToString();
             if (__valCollect["pIsIncludeSecLine"] is string) pIsIncludeSecLine = __valCollect["pIsIncludeSecLine"].ToString();
+            if (__valCollect["pWithHiddenPlay"] is string) pWithHiddenPlay = __valCollect["pWithHiddenPlay"].ToString();
 
             string _groupByCardCode = "N";
             if (__valCollect["pGroupByCardCode"] is string) _groupByCardCode = __valCollect["pGroupByCardCode"].ToString();
@@ -104,6 +106,8 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             AddLangDict("txtGrandTotal", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtGrandTotal", Lang.txtTotal));                                           // 總計
             AddLangDict("txtNoRecord", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtNoRecord", Lang.txtMsgNoRecord));                                            // 沒有記錄
             AddLangDict("txtIncludePartner", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtIncludePartner", Lang.txtIncludePartner));                          // 包括外柜數
+            if (!string.IsNullOrEmpty(pWithHiddenPlay) && pWithHiddenPlay == "Y")
+                AddLangDict("txtWithHiddenPlay", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWithHiddenPlay", Lang.txtWithHiddenPlay, "WithHiddenPlay")); //包含保密玩
 
             try {
                 //CellRange _cr;
@@ -137,7 +141,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 List<GetRptRollingSumDailyResult> _allLst = _info.GetRollingSumDaily(pAgentLevel, pAgentCodeIn, pCages, pShowLineGrp, pShowSubLevel, pSelectedCompany, pDate,
                                                                                  pIncludeOthLineGrp, pLineGrp, _groupByCardCode, pShowTour, pRtnCur, pLocationGrp, pChipType,
                                                                                  pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pAgentCodeIn_CompRelate, pLangCode,
-                                                                                 pIsIncludeSecLine, pIncludeInactiveAccount, pIsExcludePropsChipAcctRolling, pIncludeProgramRolling).ToList();
+                                                                                 pIsIncludeSecLine, pIncludeInactiveAccount, pIsExcludePropsChipAcctRolling, pIncludeProgramRolling, pWithHiddenPlay).ToList();
                 Dictionary<string, List<GetRptRollingSumDailyResult>> _dict = new Dictionary<string, List<GetRptRollingSumDailyResult>>();
 
                 if (pSelectedCompany != "0") {

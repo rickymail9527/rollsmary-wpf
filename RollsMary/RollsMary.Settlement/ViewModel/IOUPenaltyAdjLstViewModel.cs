@@ -40,6 +40,9 @@ namespace RollsMary.Settlement.ViewModel {
 
         public IOUPenaltyAdjLstViewModel(ISettlementRepository pRepository) {
             __repository = pRepository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
+            ShowRtnNameColumnCommand = new RelayCommand(OnShowRtnNameColumnCommand);
+
         }
 
         //Search Panel Binding
@@ -183,6 +186,25 @@ namespace RollsMary.Settlement.ViewModel {
                 return _LoadPenaltyRtnDtlCommand;
             }
         }
+
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
+        public RelayCommand ShowRtnNameColumnCommand { get; private set; }
+
+        private bool __VisRtnNameColumn = false;
+
+        public bool VisRtnNameColumn {
+            get { return __VisRtnNameColumn; }
+            set { Set(() => VisRtnNameColumn, ref __VisRtnNameColumn, value); }
+        }
+
         #endregion
 
         #region public functions
@@ -230,6 +252,19 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+
+            if (pActionType == "SEARCH_SECRET" && (pFunctionCd == ViewModelCode.IOUPENALTYADJLST_IOU|| pFunctionCd == ViewModelCode.IOUPENALTYADJLST_F|| pFunctionCd == ViewModelCode.IOUPENALTYADJLST_Y)) {
+                if (pParam.bType == "ShowNameColumn") {
+                    VisNameColumn = true;
+                    return;
+                }
+
+                if (pParam.bType == "ShowRtnNameColumn") {
+                    VisRtnNameColumn = true;
+                    return;
+                }
+
+            } else
 
             CreatePage(typeof(IOUPenaltyAdjDtlView).Module.Name, typeof(IOUPenaltyAdjDtlView).FullName, FunctionCd.Replace("LST", "DTL"), pParam, pParam.bActionType);
 
@@ -458,6 +493,46 @@ namespace RollsMary.Settlement.ViewModel {
                 }
             } finally {
                 IsRtnBusy = false;
+            }
+        }
+
+        private void OnShowNameColumnCommand() {
+            if (!VisNameColumn) {
+                if (base.MenuFunctionCd == ViewModelCode.IOUPENALTYADJLST_IOU) {
+                    SearchStr = "月結 - 罰息調整管理 - 中文名字";
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.IOUPENALTYADJLST_IOU, bType = "ShowNameColumn" }, ViewModelCode.IOUPENALTYADJLST_IOU);
+                }
+            
+                if (base.MenuFunctionCd == ViewModelCode.IOUPENALTYADJLST_Y) {
+                    SearchStr = "月結 - 罰息調整管理 (營運) - 中文名字";
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.IOUPENALTYADJLST_Y, bType = "ShowNameColumn" }, ViewModelCode.IOUPENALTYADJLST_Y);
+                }
+
+                if (base.MenuFunctionCd == ViewModelCode.IOUPENALTYADJLST_F) {
+                    SearchStr = "月結 - 罰息調整管理 (海外) - 中文名字";
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.IOUPENALTYADJLST_F, bType = "ShowNameColumn" }, ViewModelCode.IOUPENALTYADJLST_F);
+                }
+                SearchStr = "";
+                return;
+            }
+        }
+
+        private void OnShowRtnNameColumnCommand() {
+            if (!VisRtnNameColumn) {
+                if (base.MenuFunctionCd == ViewModelCode.IOUPENALTYADJLST_IOU) {
+                    SearchStr = "月結 - 罰息調整管理 - 罰息歸還 - 中文名字";
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.IOUPENALTYADJLST_IOU, bType = "ShowRtnNameColumn" }, ViewModelCode.IOUPENALTYADJLST_IOU);
+                }
+                if (base.MenuFunctionCd == ViewModelCode.IOUPENALTYADJLST_Y) {
+                    SearchStr = "月結 - 罰息調整管理 (營運) - 罰息歸還 - 中文名字";
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.IOUPENALTYADJLST_Y, bType = "ShowRtnNameColumn" }, ViewModelCode.IOUPENALTYADJLST_Y);
+                }
+                if (base.MenuFunctionCd == ViewModelCode.IOUPENALTYADJLST_F) {
+                    SearchStr = "月結 - 罰息調整管理 (海外) - 罰息歸還 - 中文名字";
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.IOUPENALTYADJLST_F, bType = "ShowRtnNameColumn" }, ViewModelCode.IOUPENALTYADJLST_F);
+                }
+            SearchStr = "";
+            return;
             }
         }
 

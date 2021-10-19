@@ -1022,6 +1022,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                                     wStatusColor = GetStatusColor(sRecStatus),
                                     wIsInProgress = isInProgress ? System.Windows.Visibility.Visible : System.Windows.Visibility.Hidden,
                                     wFreeExpandFlag = item.FreeExpandFlag == 1 ? true : false,
+                                    wIsHiddenPlay = item.IsHiddenPlay
 
                                 });
                             }

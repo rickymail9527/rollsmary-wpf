@@ -28,6 +28,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             string pChipType = "";
             string pAgentCodeIn_CompRelate = "";
             string pIncludeProgramRolling = "";
+            string pWithHiddenPlay = "N";//OP#44927,保密玩
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIns = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pCompanies"] is string) pSelectedCompany = __valCollect["pCompanies"].ToString();
@@ -44,6 +45,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             if (__valCollect["pGroupByCardCode"] is string) _groupByCardCode = __valCollect["pGroupByCardCode"].ToString();
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
             if (__valCollect["pIncludeProgramRolling"] is string) pIncludeProgramRolling = __valCollect["pIncludeProgramRolling"].ToString();
+            if (__valCollect["pWithHiddenPlay"] is string) pWithHiddenPlay = __valCollect["pWithHiddenPlay"].ToString();
 
             //
             /// <summary>
@@ -65,9 +67,9 @@ namespace RollsMary.Data.Infos.Report.Rolling {
 
             List<GetRptRollRatioEnqResult> _dataLst = new List<GetRptRollRatioEnqResult>();
             if (pFDate <= new DateTime(1900, 1, 1) && pTDate <= new DateTime(1900, 1, 1)) {
-                _dataLst = _info.GetRptRollRatioEnq(pAgentCodeIns, pSelectedCompany, pCageCodeIn, null, null, pYearMth, pIncludeOthLineGrp, pLineGrp, _groupByCardCode, pShowTour, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pAmt, pAgentCodeIn_CompRelate, pIncludeInactiveAccount, pIncludeProgramRolling).ToList();
+                _dataLst = _info.GetRptRollRatioEnq(pAgentCodeIns, pSelectedCompany, pCageCodeIn, null, null, pYearMth, pIncludeOthLineGrp, pLineGrp, _groupByCardCode, pShowTour, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pAmt, pAgentCodeIn_CompRelate, pIncludeInactiveAccount, pIncludeProgramRolling, pWithHiddenPlay).ToList();
             } else {
-                _dataLst = _info.GetRptRollRatioEnq(pAgentCodeIns, pSelectedCompany, pCageCodeIn, pFDate, pTDate, pYearMth, pIncludeOthLineGrp, pLineGrp, _groupByCardCode, pShowTour, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pAmt, pAgentCodeIn_CompRelate, pIncludeInactiveAccount, pIncludeProgramRolling).ToList();
+                _dataLst = _info.GetRptRollRatioEnq(pAgentCodeIns, pSelectedCompany, pCageCodeIn, pFDate, pTDate, pYearMth, pIncludeOthLineGrp, pLineGrp, _groupByCardCode, pShowTour, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pAmt, pAgentCodeIn_CompRelate, pIncludeInactiveAccount, pIncludeProgramRolling, pWithHiddenPlay).ToList();
             }
             string _Path = __currDirectory + "ExcelTemplate\\AtRptRolling2Temp.xlsx"; // Server.MapPath("~/ExcelTemplate/AtRptRolling2Temp.xlsx");
             try {

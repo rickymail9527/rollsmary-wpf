@@ -37,7 +37,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public Service.BaseRepository __repository = new Service.BaseRepository();
         private GetDocumentByCategoryTypeResult __docResult = new GetDocumentByCategoryTypeResult();
         private List<GetDocumentByCategoryTypeResult> __docResultLst = new List<GetDocumentByCategoryTypeResult>();
-        public UcPhotoViewModel(string title, string wCategory, string wRefTable, long? wRefID, string wFileType, bool isReadOnly = false, bool CanPopup = true) {
+        public UcPhotoViewModel(string title, string wCategory, string wRefTable, long? wRefID, string wFileType, bool isReadOnly = false, bool CanPopup = true, bool pCheckAuth = false, string pCheckAuthStr = "", string pCheckAuthFunc = ViewModelCode.AGENT_SUMMARY) {
             if (!string.IsNullOrEmpty(title))
                 this.title = title;
             else {
@@ -53,6 +53,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
             borderThickness = 1;
             if (isReadOnly)
                 isVisReadOnly = Visibility.Collapsed;
+            VisPhoto = !pCheckAuth;
+            CheckAuthStr = pCheckAuthStr;
+            CheckAuthFunc = pCheckAuthFunc;
             //GetPhoto();
         }
 
@@ -300,10 +303,27 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        private bool __VisPhoto = false;
+        public bool VisPhoto {
+            get { return __VisPhoto; }
+            set { Set(() => VisPhoto, ref __VisPhoto, value); }
+        }
 
+        private string __CheckAuthStr = "";
+        public string CheckAuthStr {
+            get { return __CheckAuthStr; }
+            set { Set(() => CheckAuthStr, ref __CheckAuthStr, value); }
+        }
+
+        private string __CheckAuthFunc = ViewModelCode.AGENT_SUMMARY;
+        public string CheckAuthFunc {
+            get { return __CheckAuthFunc; }
+            set { Set(() => CheckAuthFunc, ref __CheckAuthFunc, value); }
+        }
 
         private ICommand _uploadCommand;
         private ICommand _photoClickCommand;
+        private ICommand _ShowPhotoCommand;
 
         public ICommand UploadCommand {
             get {
@@ -323,6 +343,15 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        public ICommand ShowPhotoCommand {
+            get {
+                if (_ShowPhotoCommand == null) {
+                    _ShowPhotoCommand = new RelayCommand(OnShowPhotoCommand);
+                }
+                return _ShowPhotoCommand;
+            }
+        }
+
         private void OnUploadCommand() {
             if (IsAutoSave)
                 Check_ActionCodeProcess("INSERT", new ModelBase() { bActionType = ActionType.INSERT }, ViewModelCode.UCPHOTOENLARGE, null, false);
@@ -337,8 +366,15 @@ namespace RollsMary.Base.ViewModel.UserControls {
                         if (pActionType == "INSERT") {
                             ShowUploadDialog();
                         }
+                        
                         break;
+
                 }
+                
+                if (pFunctionCd == CheckAuthFunc && pActionType == "SEARCH_SECRET") {
+                    VisPhoto = true;
+                }
+
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, _ex.Message);
             }
@@ -607,6 +643,16 @@ namespace RollsMary.Base.ViewModel.UserControls {
                         "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
             };
             wDefaultPhoto = image.Source as BitmapImage;
+
+        }
+
+        private void OnShowPhotoCommand() {
+
+            if (!VisPhoto) {        
+                SearchStr = CheckAuthStr;
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = CheckAuthFunc, bType = "ShowAgentPhoto" }, ViewModelCode.AGENT_SUMMARY);
+                SearchStr = "";
+            }
 
         }
 

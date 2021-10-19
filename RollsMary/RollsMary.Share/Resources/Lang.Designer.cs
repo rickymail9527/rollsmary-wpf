@@ -1276,7 +1276,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 顯示賬房處理按鍵.
+        ///   Looks up a localized string similar to 顯示部門處理按鍵.
         /// </summary>
         public static string action_SHOWDEPTBTN_type {
             get {
@@ -1299,6 +1299,15 @@ namespace RollsMary.Share.Resources {
         public static string action_SHOWEEKCALENDAR_type {
             get {
                 return ResourceManager.GetString("action_SHOWEEKCALENDAR_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示保密玩.
+        /// </summary>
+        public static string action_SHOWHIDDENPLAY_type {
+            get {
+                return ResourceManager.GetString("action_SHOWHIDDENPLAY_type", resourceCulture);
             }
         }
         
@@ -22867,6 +22876,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to App版本.
+        /// </summary>
+        public static string txtAppType {
+            get {
+                return ResourceManager.GetString("txtAppType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 四月.
         /// </summary>
         public static string txtApril {
@@ -39840,6 +39858,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 國際版.
+        /// </summary>
+        public static string txtInternationalApp {
+            get {
+                return ResourceManager.GetString("txtInternationalApp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 網絡詐騙(博彩業).
         /// </summary>
         public static string txtInternetFraud {
@@ -40727,6 +40754,15 @@ namespace RollsMary.Share.Resources {
         public static string txtIsForeignGrp {
             get {
                 return ResourceManager.GetString("txtIsForeignGrp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 密.
+        /// </summary>
+        public static string txtIsHiddenPlay {
+            get {
+                return ResourceManager.GetString("txtIsHiddenPlay", resourceCulture);
             }
         }
         
@@ -42771,6 +42807,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMacau {
             get {
                 return ResourceManager.GetString("txtMacau", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 澳門版.
+        /// </summary>
+        public static string txtMacauApp {
+            get {
+                return ResourceManager.GetString("txtMacauApp", resourceCulture);
             }
         }
         
@@ -48443,6 +48488,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNormalCageRequest {
             get {
                 return ResourceManager.GetString("txtNormalCageRequest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 普通轉碼.
+        /// </summary>
+        public static string txtNormalRolling {
+            get {
+                return ResourceManager.GetString("txtNormalRolling", resourceCulture);
             }
         }
         
@@ -71000,6 +71054,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 包含保密玩.
+        /// </summary>
+        public static string txtWithHiddenPlay {
+            get {
+                return ResourceManager.GetString("txtWithHiddenPlay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 內.
         /// </summary>
         public static string txtWithin {
@@ -71023,6 +71086,24 @@ namespace RollsMary.Share.Resources {
         public static string txtWithOutAccountingRole {
             get {
                 return ResourceManager.GetString("txtWithOutAccountingRole", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 包含Program轉碼.
+        /// </summary>
+        public static string txtWithProgramRolling {
+            get {
+                return ResourceManager.GetString("txtWithProgramRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 包含現金客即出轉碼.
+        /// </summary>
+        public static string txtWithSettleTranInstant {
+            get {
+                return ResourceManager.GetString("txtWithSettleTranInstant", resourceCulture);
             }
         }
         
@@ -77845,6 +77926,15 @@ namespace RollsMary.Share.Resources {
         public static string typeHELIRPT_CRMReport {
             get {
                 return ResourceManager.GetString("typeHELIRPT_CRMReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 保密玩.
+        /// </summary>
+        public static string typeHIDDEN_PLAY_Core {
+            get {
+                return ResourceManager.GetString("typeHIDDEN_PLAY_Core", resourceCulture);
             }
         }
         
@@ -85751,7 +85841,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 顯示賬房處理按鍵.
+        ///   Looks up a localized string similar to 顯示部門處理按鍵.
         /// </summary>
         public static string typeSUNERP_APPROVAL_SHOWDEPTBTN_Core {
             get {
@@ -87349,6 +87439,24 @@ namespace RollsMary.Share.Resources {
         public static string typeUCVOUCHERLST_Core {
             get {
                 return ResourceManager.GetString("typeUCVOUCHERLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to APP登入解鎖.
+        /// </summary>
+        public static string typeUNLOCK_ACCOUNT_Core {
+            get {
+                return ResourceManager.GetString("typeUNLOCK_ACCOUNT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to IVR解鎖.
+        /// </summary>
+        public static string typeUNLOCK_IVR_Core {
+            get {
+                return ResourceManager.GetString("typeUNLOCK_IVR_Core", resourceCulture);
             }
         }
         
@@ -96396,6 +96504,15 @@ namespace RollsMary.Share.Resources {
         public static string wIsGroupBlackList {
             get {
                 return ResourceManager.GetString("wIsGroupBlackList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 保密玩.
+        /// </summary>
+        public static string wIsHiddenPlay {
+            get {
+                return ResourceManager.GetString("wIsHiddenPlay", resourceCulture);
             }
         }
         

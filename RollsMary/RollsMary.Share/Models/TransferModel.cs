@@ -263,7 +263,12 @@ namespace RollsMary.Share.Models {
         private decimal _wMTBRatio = 0;
         public decimal wMTBRatio { get { return _wMTBRatio; } set { _wMTBRatio = value; } }
 
-
+        private char _wIsHiddenPlay = 'N';
+        /// <summary>
+        /// 一條龍入場保密玩
+        /// </summary>
+        public char wIsHiddenPlay { get { return _wIsHiddenPlay; } set { _wIsHiddenPlay = value; } }
+        
         /// <summary>
         /// Transfer Detail
         /// </summary>

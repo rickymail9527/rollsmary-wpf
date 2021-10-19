@@ -48,6 +48,8 @@ namespace RollsMary.Settlement.ViewModel {
 
         public SettleTranInstantLstViewModel(ISettlementRepository repository) {
             __repository = repository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
+            ShowRecNameColumnCommand = new RelayCommand(OnShowRecNameColumnCommand);
         }
         #region getter and setter
 
@@ -242,6 +244,24 @@ namespace RollsMary.Settlement.ViewModel {
             }
         }
 
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
+        public RelayCommand ShowRecNameColumnCommand { get; private set; }
+
+        private bool __VisRecNameColumn = false;
+
+        public bool VisRecNameColumn {
+            get { return __VisRecNameColumn; }
+            set { Set(() => VisRecNameColumn, ref __VisRecNameColumn, value); }
+        }
+
         //private ICommand _RecByCNameCommand;
         //public ICommand RecByCNameCommand {
         //    get {
@@ -251,7 +271,6 @@ namespace RollsMary.Settlement.ViewModel {
         //        return _RecByCNameCommand;
         //    }
         //}
-
 
         #endregion
 
@@ -295,7 +314,18 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            switch (__pageActionType) {
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.SETTLETRANINSTANTLST) {
+                if (pParam.bType == "ShowNameColumn") {
+                    VisNameColumn = true;
+                    return;
+                }
+
+                if (pParam.bType == "ShowRecNameColumn") {
+                    VisRecNameColumn = true;
+                    return;
+                }
+            } else
+                switch (__pageActionType) {
                 //不採取任何操作
                 case PageActionType.Print:
                     if (pParam.bData != null) {
@@ -316,7 +346,7 @@ namespace RollsMary.Settlement.ViewModel {
                         SaveData(_data);
                     }
                     break;
-            }
+                }
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
@@ -883,6 +913,30 @@ namespace RollsMary.Settlement.ViewModel {
                                        , bRefNo = rst.wATARefNo
                    }, ActionType.EDIT);
 
+        }
+
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+
+                SearchStr = "月結 - 即出佣金紀錄 - 中文名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.SETTLETRANINSTANTLST, bType = "ShowNameColumn" }, ViewModelCode.SETTLETRANINSTANTLST);
+
+                SearchStr = "";
+
+            }
+        }
+
+        private void OnShowRecNameColumnCommand() {
+
+            if (!VisRecNameColumn) {
+
+                SearchStr = "月結 - 即出佣金紀錄 - 出佣人";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.SETTLETRANINSTANTLST, bType = "ShowRecNameColumn" }, ViewModelCode.SETTLETRANINSTANTLST);
+
+                SearchStr = "";
+
+            }
         }
         #endregion private functions
     }
