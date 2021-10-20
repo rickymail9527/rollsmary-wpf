@@ -5243,6 +5243,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             Logging("GetAgentSMSByTelWithFilter (Supreme_CheckAgentPermission_core)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_permissionRp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
 
+
                             if (_permissionRp != null && _permissionRp.BaseRp != null && _permissionRp.BaseRp.ErrCode != "0") {
                                 _errCode = Int32.Parse(_permissionRp.BaseRp.ErrCode);
                                 _errMsg = _permissionRp.BaseRp.ErrMsg;
@@ -6019,7 +6020,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             if (_permissionRp != null && _permissionRp.BaseRp != null && _permissionRp.BaseRp.ErrCode != "0") {
                                 _errCode = Int32.Parse(_permissionRp.BaseRp.ErrCode);
                                 _errMsg = _permissionRp.BaseRp.ErrMsg;
-                            } else if (_permissionRp.Result[0].agentExternalIds == null && 1 == 3) {
+                            } else if (_permissionRp.Result[0].agentExternalIds == null) {
                                 _errCode = (int)FinanceErrorCode.ERR_PERMISSION_DENIED;
                                 _errMsg = FinanceErrorCode.ERR_PERMISSION_DENIED.ToString();
                             } else {

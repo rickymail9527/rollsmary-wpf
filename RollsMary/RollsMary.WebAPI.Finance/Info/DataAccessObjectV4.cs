@@ -5841,7 +5841,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             if (_permissionRp != null && !string.IsNullOrEmpty(_permissionRp.message)) {
                                 _errCode = _permissionRp.code;
                                 _errMsg = _permissionRp.message;
-                            } else if (_permissionRp.agentExternalIds == null && 1 == 3) {
+                            } else if (_permissionRp.agentExternalIds == null) {
                                 _errCode = (int)FinanceErrorCode.ERR_PERMISSION_DENIED;
                                 _errMsg = FinanceErrorCode.ERR_PERMISSION_DENIED.ToString();
                             } else {
