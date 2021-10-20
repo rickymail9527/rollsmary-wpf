@@ -35,6 +35,11 @@ namespace RollsMary.Agent.ViewModel.Popup {
         #endregion constructor
 
         #region getter and setter
+        public bool IsShowHiddenPlay {
+            get {
+                return RollingTranDtl.Count(x => x.wIsHiddenPlay == "Y") > 0;
+            }
+        }
 
         private Visibility _visRollingDtl = Visibility.Collapsed;
         public Visibility VisRollingDtl { get { return _visRollingDtl; } set { Set(() => VisRollingDtl, ref _visRollingDtl, value); } }

@@ -1,16 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using DevExpress.Xpf.Grid;
+﻿using DevExpress.Xpf.Grid;
 using GalaSoft.MvvmLight.CommandWpf;
 using GalaSoft.MvvmLight.Messaging;
 using Microsoft.Win32;
@@ -31,6 +19,18 @@ using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Helper.GoogleTranslate;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 //using RollsMary.Base.View.Popup;
 
@@ -5207,7 +5207,7 @@ namespace RollsMary.Agent.ViewModel {
                 SearchStr = "查數易 - 最近輸贏數 - 顯示保密玩";
                 Check_ActionCodeProcess("SHOWHIDDENPLAY", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "wIsHiddenPlay_WL" }, ViewModelCode.AGENT_SUMMARY, null);
                 SearchStr = "";
-            }else
+            } else
                 _LastWinLoss_UcPagerVM.PageNum = 1;
         }
 
@@ -5217,7 +5217,7 @@ namespace RollsMary.Agent.ViewModel {
                 SearchStr = "查數易 - 轉碼概況 - 顯示保密玩";
                 Check_ActionCodeProcess("SHOWHIDDENPLAY", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "wIsHiddenPlay_Rb" }, ViewModelCode.AGENT_SUMMARY, null);
                 SearchStr = "";
-            }else
+            } else
                 Load_AgentRollingAmt();
         }
         private void OnShowHiddenPlay_CACommand() {
@@ -5226,8 +5226,7 @@ namespace RollsMary.Agent.ViewModel {
                 SearchStr = "查數易 - 集團概況 - 顯示保密玩";
                 Check_ActionCodeProcess("SHOWHIDDENPLAY", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "wIsHiddenPlay_CA" }, ViewModelCode.AGENT_SUMMARY, null);
                 SearchStr = "";
-            }
-            else
+            } else
                 Load_AgentSummary_CompAll();
         }
         private void Set_AgentRelation(Char pOtherAgent) {
@@ -8140,7 +8139,9 @@ namespace RollsMary.Agent.ViewModel {
                         pCurrCode = ((GetAgentSummary_RollingAmtResult)_pRecord).wCurrCode,
                         pShowType = ((GetAgentSummary_RollingAmtResult)_pRecord).wCounterType,
                         pShowSubLevel = wRbStanda ? "N" : "Y",
-                        pIncludeProgramRolling = ProgramRolling
+                        pIncludeProgramRolling = ProgramRolling,
+                        pWithHiddenPlay = wIsHiddenPlay_Rb.ToString()
+
                     };
                     GetRollingByYearMthRp _u = __repository.GetRollingByYearMth(_rt);
                     if (_u.wLst != null) {
