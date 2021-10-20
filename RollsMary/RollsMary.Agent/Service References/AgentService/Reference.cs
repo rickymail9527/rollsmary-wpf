@@ -7814,6 +7814,9 @@ namespace RollsMary.Agent.AgentService {
         private string pShowTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pWithHiddenPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -7916,6 +7919,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pShowTypeField, value) != true)) {
                     this.pShowTypeField = value;
                     this.RaisePropertyChanged("pShowType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pWithHiddenPlay {
+            get {
+                return this.pWithHiddenPlayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pWithHiddenPlayField, value) != true)) {
+                    this.pWithHiddenPlayField = value;
+                    this.RaisePropertyChanged("pWithHiddenPlay");
                 }
             }
         }
@@ -101765,6 +101781,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<decimal> wIOURollField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsHiddenPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wMIOURollField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -101974,6 +101993,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wIOURollField.Equals(value) != true)) {
                     this.wIOURollField = value;
                     this.RaisePropertyChanged("wIOURoll");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsHiddenPlay {
+            get {
+                return this.wIsHiddenPlayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsHiddenPlayField, value) != true)) {
+                    this.wIsHiddenPlayField = value;
+                    this.RaisePropertyChanged("wIsHiddenPlay");
                 }
             }
         }

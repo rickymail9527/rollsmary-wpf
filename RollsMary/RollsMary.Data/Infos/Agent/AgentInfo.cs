@@ -2506,7 +2506,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetRollingByYearMth(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pLocationGrp, pRt.pYearMth, pRt.pChipCode, pRt.pCurrCode, pRt.pShowType, pRt.pShowSubLevel, pRt.pIncludeProgramRolling).ToList();
+                    _rtn = _dc.GetRollingByYearMth(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pLocationGrp, pRt.pYearMth, pRt.pChipCode, pRt.pCurrCode, pRt.pShowType, pRt.pShowSubLevel, pRt.pIncludeProgramRolling, pRt.pWithHiddenPlay).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
