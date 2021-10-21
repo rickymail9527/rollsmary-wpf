@@ -1964,7 +1964,7 @@ namespace RollsMary.Data.Infos.Agent {
             List<GetRollChkSum_ByCurrCode_InstantResult> _rtnList = new List<GetRollChkSum_ByCurrCode_InstantResult>();
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
-                    _rtnList = _dc.GetRollChkSum_ByCurrCode_Instant(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.pLocation, pRt.pCurrCode, pRt.pCompNo, pRt.pCageCodeIn, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetRollChkSum_ByCurrCode_Instant(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.pLocation, pRt.pCurrCode, pRt.pCompNo, pRt.pCageCodeIn, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
