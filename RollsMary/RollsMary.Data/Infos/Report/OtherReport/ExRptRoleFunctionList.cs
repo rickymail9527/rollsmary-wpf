@@ -57,9 +57,9 @@ namespace RollsMary.Data.Infos.Report.Store {
                     string _rowNumStr = _rowNum.ToString();
 
                     foreach (var item in _lst) {
-                        _ws.Cells["A" + _rowNumStr].Value = (item.wParentCd =="" ) ? (item.wParentCd) : Func.GetFunctionCodeLang(item.wParentCd);
-                        _ws.Cells["B" + _rowNumStr].Value = item.wFunctionCd;
-                        _ws.Cells["C" + _rowNumStr].Value = (item.wFunctionCd == "") ? (item.wFunctionCd): Func.GetFunctionCodeLang(item.wFunctionCd);
+                        _ws.Cells["A" + _rowNumStr].Value = (item.wParentCd =="ROOT" ) ? (Lang.txtRoleRoot) : Func.GetFunctionCodeLang(item.wParentCd);
+                        _ws.Cells["B" + _rowNumStr].Value =  Func.GetFunctionCodeLang(item.wFunctionCd);
+                        _ws.Cells["C" + _rowNumStr].Value = item.wFunctionCd;
                         _ws.Cells["D" + _rowNumStr].Value = item.VIEW;
                         _ws.Cells["E" + _rowNumStr].Value = item.MENU;
                         _ws.Cells["F" + _rowNumStr].Value = item.SEARCH;
