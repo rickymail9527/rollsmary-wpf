@@ -38,9 +38,9 @@ Thumbs.db
 *.lib
 *.sbr
 *.sln
-requestLogs/
 obj/
 packages/
+requestLogs/
 [Rr]elease*/
 _ReSharper*/
 [Tt]est[Rr]esult*
@@ -97,6 +97,4 @@ DBConfigForAll.config
 DBConfigForAllUAT.config
 DBConfigForAllLive.config
 
-RollsMary/RollsMary.Wcf/requestLogs
-RollsMary/RollsMary.WebAPI.SUN/requestLogs
-
+**/requestLogs

@@ -70,41 +70,142 @@
                             b:GridViewSort.PropertyName="wAgentCode_DisplayInPerson"
                             CellTemplate="{StaticResource Template_AgentCodeIn_Person}"
                             Header="{x:Static lang:Lang.txtQueryAgentCode_DisplayInPerson}" />
-                        <!--  中文名字  -->
+                        <!--  中文名字  --><!--
                         <GridViewColumn
                             b:GridViewSort.PropertyName="wCName"
                             DisplayMemberBinding="{Binding wCName}"
                             Header="{x:Static lang:Lang.txtQueryCName}" />
-                        <!--  英文名字  -->
+                        --><!--  英文名字  --><!--
                         <GridViewColumn
                             b:GridViewSort.PropertyName="wEName"
                             DisplayMemberBinding="{Binding wEName}"
-                            Header="{x:Static lang:Lang.txtQueryEName}" />
+                            Header="{x:Static lang:Lang.txtQueryEName}" />-->
+
+
+                        <!--  中文名字  -->
+                        <GridViewColumn >
+                            <GridViewColumn.Header >
+                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.txtQueryCName}" >
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding ShowNameColumnCommand}" MouseAction="LeftClick" />
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </GridViewColumn.Header>
+
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock 
+                                    Text="{Binding wCName, Mode=TwoWay}"
+                                    Visibility="{Binding DataContext.VisNameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--  英文名字  -->
+                        <GridViewColumn >
+                            <GridViewColumn.Header >
+                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.txtQueryEName}" >
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding ShowNameColumnCommand}" MouseAction="LeftClick" />
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </GridViewColumn.Header>
+
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock 
+                                    Text="{Binding wEName, Mode=TwoWay}"
+                                    Visibility="{Binding DataContext.VisNameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+
                         <!--  性別  -->
                         <GridViewColumn
                             b:GridViewSort.PropertyName="wGender"
                             DisplayMemberBinding="{Binding wGender}"
                             Header="{x:Static lang:Lang.txtQueryGender}" />
                         <!--  出生日期  -->
-                        <GridViewColumn
+                        <!--<GridViewColumn
                             b:GridViewSort.PropertyName="wBirthdate"
                             DisplayMemberBinding="{Binding wBirthdate, StringFormat={x:Static const:ConstantString.STR_DATE}}"
-                            Header="{x:Static lang:Lang.txtQueryBirthdate}" />
+                            Header="{x:Static lang:Lang.txtQueryBirthdate}" />-->
+                        <!--  出生日期  -->
+                        <GridViewColumn >
+                            <GridViewColumn.Header >
+                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.txtQueryBirthdate}" >
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding ShowBirthdateColumnCommand}" MouseAction="LeftClick" />
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </GridViewColumn.Header>
+
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock 
+                                    Text="{Binding wBirthdate, StringFormat={x:Static const:ConstantString.STR_DATE}, Mode=TwoWay}"
+                                    Visibility="{Binding DataContext.VisBirthdateColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+
+
                         <!--  英文名稱(拼音)  -->
-                        <GridViewColumn
+                        <!--<GridViewColumn
                             b:GridViewSort.PropertyName="wEnglishPinyinInDoc"
                             DisplayMemberBinding="{Binding wEnglishPinyinInDoc}"
-                            Header="{x:Static lang:Lang.txtQueryEnglishPinyinInDoc}" />
+                            Header="{x:Static lang:Lang.txtQueryEnglishPinyinInDoc}" />-->
+
+                        <GridViewColumn >
+                            <GridViewColumn.Header >
+                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.txtQueryEnglishPinyinInDoc}" >
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding ShowNameColumnCommand}" MouseAction="LeftClick" />
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </GridViewColumn.Header>
+
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock 
+                                    Text="{Binding wEnglishPinyinInDoc, Mode=TwoWay}"
+                                    Visibility="{Binding DataContext.VisNameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
                         <!--  證件類型  -->
                         <GridViewColumn
                             b:GridViewSort.PropertyName="wIDTypeInDoc"
                             DisplayMemberBinding="{Binding wIDTypeInDoc, Converter={StaticResource CRMMultiLookupConverter}, ConverterParameter='ID_TYPE'}"
                             Header="{x:Static lang:Lang.txtQueryIDTypeInDoc}" />
                         <!--  證件號碼  -->
-                        <GridViewColumn
+                        <!--<GridViewColumn
                             b:GridViewSort.PropertyName="wIDNoInDoc"
                             DisplayMemberBinding="{Binding wIDNoInDoc}"
-                            Header="{x:Static lang:Lang.txtQueryIDNoInDoc}" />
+                            Header="{x:Static lang:Lang.txtQueryIDNoInDoc}" />-->
+                        
+                        <!--  證件號碼  -->
+                        <GridViewColumn >
+                            <GridViewColumn.Header >
+                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.txtQueryIDNoInDoc}" >
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding ShowIDNoColumnCommand}" MouseAction="LeftClick" />
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </GridViewColumn.Header>
+
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock 
+                                    Text="{Binding wIDNoInDoc, Mode=TwoWay}"
+                                    Visibility="{Binding DataContext.VisIDNoColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+
                         <!--  簽發地  -->
                         <GridViewColumn
                             b:GridViewSort.PropertyName="wIssueAtInDoc"

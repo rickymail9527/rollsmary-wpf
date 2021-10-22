@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
@@ -192,6 +192,7 @@ namespace RollsMary.Store.ViewModel {
                 wRequestRID = ((FinancialCentreModel)ParamIn).RequestRID;
                 RollingDtl = ((FinancialCentreModel)ParamIn).RollingDtl;
                 RequestDtl = ((FinancialCentreModel)ParamIn).RequestDtl;
+                wIsHiddenPlay = ((FinancialCentreModel)ParamIn).wIsHiddenPlay;
 
                 __DisplayType = ((FinancialCentreModel)ParamIn).pDisplayType;
                 __DisplayModel = FinancialDisplayLst.Options.Where(q => q.DisplayType == __DisplayType).FirstOrDefault();
@@ -1199,6 +1200,10 @@ namespace RollsMary.Store.ViewModel {
 
         private long __wRequestRID;
         public long wRequestRID { get { return __wRequestRID; } set { Set(() => wRequestRID, ref __wRequestRID, value); } }
+
+
+        private char __wIsHiddenPlay = 'N';
+        public char wIsHiddenPlay { get { return __wIsHiddenPlay; } set { Set(() => wIsHiddenPlay, ref __wIsHiddenPlay, value); } }
 
         private TransferRollingModel __RollingDtl;
         public TransferRollingModel RollingDtl { get { return __RollingDtl; } set { Set(() => RollingDtl, ref __RollingDtl, value); } }
@@ -3539,6 +3544,7 @@ namespace RollsMary.Store.ViewModel {
                 pTM.wRollingAgentCodeIn = wRollingAgentCodeIn;
                 pTM.wProgramCentreRID = wProgramCentreRID;
                 pTM.wRequestRID = wRequestRID;
+                pTM.wIsHiddenPlay = wIsHiddenPlay;
                 pTM.wRequestSkipIVR = RequestDtl != null ? RequestDtl.HaveIVR : 'N';
                 pTM.wCRMSkipAuth = _wCRMSkipAuth ? 'Y' : 'N'; // CRM 凍結SKIP 二次 OP#36973
                 pTM.wCRMSkipIVR = _wCRMSkipIVR ? 'Y' : 'N'; // CRM 凍結SKIP IVR OP#36973

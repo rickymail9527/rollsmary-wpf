@@ -1,3 +1,0 @@
-CREATE SCHEMA [mdRpt]
-AUTHORIZATION [dbo]
-GO

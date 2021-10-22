@@ -1,3 +1,0 @@
-CREATE SCHEMA [sch]
-AUTHORIZATION [dbo]
-GO

@@ -1,3 +1,0 @@
-CREATE SCHEMA [cel]
-AUTHORIZATION [dbo]
-GO

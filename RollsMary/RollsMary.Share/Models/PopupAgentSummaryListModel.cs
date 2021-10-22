@@ -34,5 +34,6 @@ namespace RollsMary.Share.Models {
         public string pExpGroup { get; set; }
         public string pExpType { get; set; }
         public string pYearMth { get; set; }
+        public char pWithHiddenPlay { get; set; }
     }
 }

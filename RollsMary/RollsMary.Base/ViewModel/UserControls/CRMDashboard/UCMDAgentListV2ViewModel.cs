@@ -67,6 +67,13 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private Visibility __IsShowDtlColumns = Visibility.Collapsed;
         public Visibility IsShowDtlColumns { get { return __IsShowDtlColumns; } set { Set(() => IsShowDtlColumns, ref __IsShowDtlColumns, value); } }
 
+        private Visibility __VisNameColumn = Visibility.Collapsed;
+
+        public Visibility VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
         private GetMDAgentList_MDD_V2Result _SelectedDataSetAgent;
 
         public GetMDAgentList_MDD_V2Result SelectedDataSetAgent {
@@ -551,7 +558,14 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
         private void OnSetSortingCommand(object pData) {
 
-            if (pData.ToString() == this.Sort.Replace("_Desc", "")) {
+            if (pData.ToString() == "wCName") {
+                if (VisNameColumn == Visibility.Collapsed) {
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.MD_ACCOUNTDATAANALYSISV2, bType = "VisNameColumn" }, ViewModelCode.MD_ACCOUNTDATAANALYSISV2);
+                    return;
+                }
+            }
+            
+                if (pData.ToString() == this.Sort.Replace("_Desc", "")) {
                 if (this.Sort.Contains("_Desc"))
                     this.Sort = pData.ToString();
                 else
@@ -610,10 +624,17 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+
             switch (pFunctionCd) {
                 case ViewModelCode.MDAGENTINFODTL:
                     CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bAgentCodeIn = pParam.bAgentCodeIn });
                     break;
+
+                case ViewModelCode.MD_ACCOUNTDATAANALYSISV2:
+                    if (pActionType == "SEARCH_SECRET" && pParam.bType == "VisNameColumn")
+                    VisNameColumn = Visibility.Visible;
+                    break;
+
             }
         }
         private void AddAppointDinnerCommandAction() {

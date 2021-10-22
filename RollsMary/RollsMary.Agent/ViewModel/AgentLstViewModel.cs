@@ -40,7 +40,18 @@ namespace RollsMary.Agent.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<AgentLstViewModel>(TypeKey);
         }
 
-        private AgentRepository _repository = new AgentRepository();
+        //private AgentRepository _repository = new AgentRepository();
+
+        private IAgentRepository _repository;
+        //private AuthorizedModel __Authorized = null;
+
+        public AgentLstViewModel(IAgentRepository pRepository) {
+            _repository = pRepository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
+            ShowNickNameColumnCommand = new RelayCommand(OnShowNickNameColumnCommand);
+            ShowUNameColumnCommand = new RelayCommand(OnShowUNameColumnCommand);
+        }
+
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.AGENTLST;
@@ -293,6 +304,38 @@ namespace RollsMary.Agent.ViewModel {
                 return _ShowTelCommand;
             }
         }
+
+
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
+     
+
+        public RelayCommand ShowNickNameColumnCommand { get; private set; }
+
+        private bool __VisNickNameColumn = false;
+
+        public bool VisNickNameColumn {
+            get { return __VisNickNameColumn; }
+            set { Set(() => VisNickNameColumn, ref __VisNickNameColumn, value); }
+        }
+
+        public RelayCommand ShowUNameColumnCommand { get; private set; }
+
+        private bool __VisUNameColumn = false;
+
+        public bool VisUNameColumn {
+            get { return __VisUNameColumn; }
+            set { Set(() => VisUNameColumn, ref __VisUNameColumn, value); }
+        }
+
+
 
 
         #endregion
@@ -557,7 +600,15 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            // Core View
+ 
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.AGENTLST) {
+                if (pParam.bType == "ShowNameColumn") { VisNameColumn = true; return; }
+                if (pParam.bType == "ShowNickNameColumn") {VisNickNameColumn = true; return;}
+                if (pParam.bType == "ShowUNameColumn") {VisUNameColumn = true;  return;}
+            }
+
+            
+           // Core View
             if (pActionType == "MDEDIT") {
                 CreatePageAgentDtl_MD(pParam);
             } else if (pActionType == "SHOWTEL") {
@@ -567,6 +618,8 @@ namespace RollsMary.Agent.ViewModel {
             } else {
                 CreatePageAgentDtl(pParam);
             }
+
+
         }
 
         private void CreatePageAgentDtl(ModelBase pParam) {
@@ -588,6 +641,49 @@ namespace RollsMary.Agent.ViewModel {
         }
         #endregion
 
+
+
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+                //AuthorizedModel _Authorized = __Authorized;
+                //__Authorized = null;
+
+                SearchStr = "戶口列表 - 中文名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.AGENTLST, bType = "ShowNameColumn" }, ViewModelCode.AGENTLST);
+
+                SearchStr = "";
+
+            }
+        }
+
+        private void OnShowNickNameColumnCommand() {
+
+            if (!VisNickNameColumn) {
+                //AuthorizedModel _Authorized = __Authorized;
+                //__Authorized = null;
+
+                SearchStr = "戶口列表 - 別名";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.AGENTLST, bType = "ShowNickNameColumn" }, ViewModelCode.AGENTLST);
+
+                SearchStr = "";
+
+            }
+        }
+
+        private void OnShowUNameColumnCommand() {
+
+            if (!VisUNameColumn) {
+                //AuthorizedModel _Authorized = __Authorized;
+                //__Authorized = null;
+
+                SearchStr = "戶口列表 - 下線中文名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.AGENTLST, bType = "ShowUNameColumn" }, ViewModelCode.AGENTLST);
+
+                SearchStr = "";
+
+            }
+        }
 
 
     }

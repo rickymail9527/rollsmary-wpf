@@ -105,6 +105,9 @@ namespace RollsMary.Place.ViewModel {
             if (pMsg.Type == SignalRCode.CounterRolling) {
                 ExecuteReactFunction("app2maryBridge.refresh()");
             }
+            if (pMsg.Type == SignalRCode.RollingCentre ) {
+                ExecuteReactFunction("app2maryBridge.getRollingCenterLst()");
+            }
         }
 
 

@@ -45,6 +45,9 @@ namespace RollsMary.Settlement.ViewModel {
         #region Constructor
         public DrinkBFLstViewModel(ISettlementRepository repository) {
             _repository = repository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
+            ShowRtnNameColumnCommand = new RelayCommand(OnShowRtnNameColumnCommand);
+
         }
         #endregion
 
@@ -110,6 +113,25 @@ namespace RollsMary.Settlement.ViewModel {
                 return _editReturn;
             }
         }
+
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
+        public RelayCommand ShowRtnNameColumnCommand { get; private set; }
+
+        private bool __VisRtnNameColumn = false;
+
+        public bool VisRtnNameColumn {
+            get { return __VisRtnNameColumn; }
+            set { Set(() => VisRtnNameColumn, ref __VisRtnNameColumn, value); }
+        }
+        
         #endregion
 
         #region getters and setters
@@ -854,6 +876,22 @@ namespace RollsMary.Settlement.ViewModel {
 
         //}
 
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.DRINKBFLST) {
+                if (pParam.bType == "ShowNameColumn") {
+                    VisNameColumn = true;
+                    return;
+                }
+
+                if (pParam.bType == "ShowRtnNameColumn") {
+                    VisRtnNameColumn = true;
+                    return;
+                }
+
+            }
+        }
+
         private void PreSet() {
             if (IsNew) {
                 BFTranDtlResult.wCompNo = _spvm.UcCompanyVM.wCompNo;
@@ -1020,6 +1058,33 @@ namespace RollsMary.Settlement.ViewModel {
             // Result list
             SearchPanelVM.UcList1VM.SelectedItem = SearchPanelVM.UcList1VM.ItemList.Last();
         }
+
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+
+                SearchStr = "月結 - 積分累數管理 - 中文姓名";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.DRINKBFLST, bType = "ShowNameColumn" }, ViewModelCode.DRINKBFLST);
+
+                SearchStr = "";
+
+            }
+        }
+
+        private void OnShowRtnNameColumnCommand() {
+
+            if (!VisRtnNameColumn) {
+
+                SearchStr = "月結 - 積分累數管理 - 積分累數扣減 - 中文姓名";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.DRINKBFLST, bType = "ShowRtnNameColumn" }, ViewModelCode.DRINKBFLST);
+
+                SearchStr = "";
+
+            }
+        }
+
+        
+
         #endregion
 
     }

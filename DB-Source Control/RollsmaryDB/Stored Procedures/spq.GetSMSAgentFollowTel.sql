@@ -21,7 +21,8 @@ BEGIN
 		wIDType VARCHAR(30),
 		wSunPeopleID VARCHAR(50),
 		wIsMainInCharge CHAR(1),
-		wTeamRID bigint
+		wTeamRID BIGINT,
+        wTeamName NVARCHAR(40)
 	)	
         
 	IF ISNULL(@pAgentCodeIn,'') <> '' BEGIN
@@ -33,12 +34,13 @@ BEGIN
 			    wIDType,
 			    wSunPeopleID,
 			    wIsMainInCharge,
-			    wTeamRID
+			    wTeamRID,
+				wTeamName
 			)
 			SELECT
 			 --   mafd.wUsrRid, mu.wUsrId, mu.wCName, mu.wDept AS wDeptCode, md.wCName AS wDeptCName, mt.wName AS wTeamName, mu.wADAccount, mu.wPrivateTelCountryCode, mu.wPrivateTel, 
 				--mafd.wIsMainInCharge, mt.wSunPeopleID AS wTeamSunPeopleID
-				'AD', mu.wADAccount, mafd.wIsMainInCharge, maf.wTeamRid
+				'AD', mu.wADAccount, mafd.wIsMainInCharge, maf.wTeamRid, mt.wName
 			FROM
 			   	dbo.mAgentFollow maf
 			INNER JOIN dbo.mAgentFollowDtl mafd ON mafd.wAgentFollowRid = maf.RowID AND mafd.wYearMth = maf.wYearMth
@@ -57,7 +59,7 @@ BEGIN
 			AND 
 				(@pIsMainInCharge = mafd.wIsMainInCharge OR ISNULL(@pIsMainInCharge,'N') = 'N')
 			AND maf.wYearMth = '' 
-			GROUP BY mu.wADAccount, mafd.wIsMainInCharge, maf.wTeamRid
+			GROUP BY mu.wADAccount, mafd.wIsMainInCharge, maf.wTeamRid, mt.wName
 		END
 		ELSE BEGIN
 			;WITH cteAllTeamMembers AS (
@@ -115,12 +117,13 @@ BEGIN
 			    wIDType,
 			    wSunPeopleID,
 			    wIsMainInCharge,
-			    wTeamRID
+			    wTeamRID,
+				wTeamName
 			)
 			SELECT
 			 --   mafd.wUsrRid, mu.wUsrId, mu.wCName, mu.wDept AS wDeptCode, md.wCName AS wDeptCName, mt.wName AS wTeamName, mu.wADAccount, mu.wPrivateTelCountryCode, mu.wPrivateTel, 
 				--mafd.wIsMainInCharge, mt.wSunPeopleID AS wTeamSunPeopleID
-				'AD', mu.wADAccount, mafd.wIsMainInCharge, maf.wTeamRid
+				'AD', mu.wADAccount, mafd.wIsMainInCharge, maf.wTeamRid, mt.wName
 			FROM
 			   	cteAllAgentFollow maf
 			INNER JOIN cteAllAgentFollowDtl mafd ON mafd.wAgentFollowRid = maf.RowID AND mafd.wYearMth = maf.wYearMth
@@ -139,7 +142,7 @@ BEGIN
 			AND 
 				(@pIsMainInCharge = mafd.wIsMainInCharge OR ISNULL(@pIsMainInCharge,'N') = 'N')
 			AND maf.wYearMth = '' 
-			GROUP BY mu.wADAccount, mafd.wIsMainInCharge, maf.wTeamRid
+			GROUP BY mu.wADAccount, mafd.wIsMainInCharge, maf.wTeamRid, mt.wName
 		END
 	END
 	
@@ -148,15 +151,16 @@ BEGIN
 	    wIDType,
 	    wSunPeopleID,
 	    wIsMainInCharge,
-	    wTeamRID
+	    wTeamRID,
+		wTeamName
 	)
-	SELECT 'GROUP', ust.Tel, MAX(sr.wIsMainInCharge), sr.wTeamRID
+	SELECT 'GROUP', ust.Tel, MAX(sr.wIsMainInCharge), sr.wTeamRID, sr.wTeamName
 	FROM @sResult AS sr
 	INNER JOIN SUNERP.dbo.UsrSMSTel AS ust ON sr.wTeamRID = ust.RefRID AND ust.RefTable = 'mTeam' AND ust.SMSGrp = ''
 	WHERE wIDType = 'AD'
-	GROUP BY sr.wTeamRID, ust.Tel
+	GROUP BY sr.wTeamRID, ust.Tel, sr.wTeamName
 
-	SELECT wIDType, wSunPeopleID, wIsMainInCharge, wTeamRID FROM @sResult
+	SELECT wIDType, wSunPeopleID, wIsMainInCharge, wTeamRID, wTeamName FROM @sResult
 END
  
 

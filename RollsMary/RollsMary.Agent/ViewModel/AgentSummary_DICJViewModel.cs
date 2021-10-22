@@ -802,7 +802,7 @@ namespace RollsMary.Agent.ViewModel {
         public UcPhotoViewModel UcAgentPhotoVM {
             get {
                 if (__ucAgentPhotoVM == null) {
-                    __ucAgentPhotoVM = new UcPhotoViewModel(Lang.txtUploadPhoto, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PHOTO.ToString(), false);
+                    __ucAgentPhotoVM = new UcPhotoViewModel(Lang.txtUploadPhoto, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PHOTO.ToString(), false, true, true, "查數易 - 相片", ViewModelCode.AGENT_SUMMARY);
                     __ucAgentPhotoVM.borderThickness = 0;
                     __ucAgentPhotoVM.IsUseWaterMark = true;
                     __ucAgentPhotoVM.IsShowDefaultPhoto = true;
@@ -826,7 +826,7 @@ namespace RollsMary.Agent.ViewModel {
         public UcPhotoViewModel UcAgentIDVM {
             get {
                 if (__ucAgentIDVM == null) {
-                    __ucAgentIDVM = new UcPhotoViewModel(Lang.txtUploadID, FileCategory.AGENT.ToString(), "mAgent", null, FileType.ID.ToString(), false);
+                    __ucAgentIDVM = new UcPhotoViewModel(Lang.txtUploadID, FileCategory.AGENT.ToString(), "mAgent", null, FileType.ID.ToString(), false, true, true, "查數易 - 身份證", ViewModelCode.AGENT_SUMMARY);
                     __ucAgentIDVM.borderThickness = 0;
                     __ucAgentIDVM.IsShowDefaultPhoto = true;
                     __ucAgentIDVM.IsUseWaterMark = true;
@@ -850,7 +850,7 @@ namespace RollsMary.Agent.ViewModel {
         public UcPhotoViewModel UcAgentPassportVM {
             get {
                 if (__ucAgentPassportVM == null) {
-                    __ucAgentPassportVM = new UcPhotoViewModel(Lang.txtUploadPassport, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PASSPORT.ToString(), false);
+                    __ucAgentPassportVM = new UcPhotoViewModel(Lang.txtUploadPassport, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PASSPORT.ToString(), false, true, true, "查數易 - 護照", ViewModelCode.AGENT_SUMMARY);
                     __ucAgentPassportVM.borderThickness = 0;
                     __ucAgentPassportVM.IsUseWaterMark = true;
                     __ucAgentPassportVM.IsShowDefaultPhoto = true;
@@ -874,7 +874,7 @@ namespace RollsMary.Agent.ViewModel {
         public UcPhotoViewModel UcAgentApplicationVM {
             get {
                 if (__ucAgentApplicationVM == null) {
-                    __ucAgentApplicationVM = new UcPhotoViewModel(Lang.txtUploadAppForm, FileCategory.AGENT.ToString(), "mAgent", null, FileType.APPLICATION.ToString(), false);
+                    __ucAgentApplicationVM = new UcPhotoViewModel(Lang.txtUploadAppForm, FileCategory.AGENT.ToString(), "mAgent", null, FileType.APPLICATION.ToString(), false, true, true, "查數易 - 申請表", ViewModelCode.AGENT_SUMMARY);
                     __ucAgentApplicationVM.borderThickness = 0;
                     __ucAgentApplicationVM.IsShowDefaultPhoto = true;
                     __ucAgentApplicationVM.IsUseWaterMark = true;
@@ -898,7 +898,7 @@ namespace RollsMary.Agent.ViewModel {
         public UcPhotoViewModel UcAgentSignatureVM {
             get {
                 if (__ucAgentSignatureVM == null) {
-                    __ucAgentSignatureVM = new UcPhotoViewModel(Lang.txtUploadSignature, FileCategory.AGENT.ToString(), "mAgent", null, FileType.SIGNATURE.ToString(), false);
+                    __ucAgentSignatureVM = new UcPhotoViewModel(Lang.txtUploadSignature, FileCategory.AGENT.ToString(), "mAgent", null, FileType.SIGNATURE.ToString(), false, true, true, "查數易 - 簽名", ViewModelCode.AGENT_SUMMARY);
                     __ucAgentSignatureVM.borderThickness = 0;
                     __ucAgentSignatureVM.IsShowDefaultPhoto = true;
                     __ucAgentSignatureVM.IsUseWaterMark = true;
@@ -6909,7 +6909,9 @@ namespace RollsMary.Agent.ViewModel {
                         pChipCode = ((GetAgentSummary_RollingAmtResult)_pRecord).wChipCode,
                         pCurrCode = ((GetAgentSummary_RollingAmtResult)_pRecord).wCurrCode,
                         pShowType = ((GetAgentSummary_RollingAmtResult)_pRecord).wCounterType,
-                        pShowSubLevel = wRbStanda ? "N" : "Y"
+                        pShowSubLevel = wRbStanda ? "N" : "Y",
+                        pWithHiddenPlay = "Y"//OP#44927保密玩
+
                     };
                     GetRollingByYearMthRp _u = __repository.GetRollingByYearMth(_rt);
                     if (_u.wLst != null) {

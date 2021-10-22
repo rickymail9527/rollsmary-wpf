@@ -1,3 +1,0 @@
-CREATE SCHEMA [testvipRpt]
-AUTHORIZATION [dbo]
-GO

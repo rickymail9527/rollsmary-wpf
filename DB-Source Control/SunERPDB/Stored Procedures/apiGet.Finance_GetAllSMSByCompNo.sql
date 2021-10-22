@@ -57,8 +57,10 @@ BEGIN
 		wIsReaded		NVARCHAR(1)
 	)
 
-	--SELECT * FROM @result r
-	--RETURN 
+	IF 1 = 0 BEGIN
+		SELECT * FROM @result r
+		RETURN 
+	END
 	-------------------------------------------------------
 	DECLARE @sTable VARCHAR(50),
 			@sDateTime VARCHAR(20),
@@ -111,9 +113,9 @@ BEGIN
 			sd.wSendDateTime AS wSendDateTime,
 			sh.wType AS wSMSType,
 			us.wSMSGrp AS wSMSGrp,
-			(CASE WHEN sh.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN 9990 ELSE (CASE WHEN ISNULL(sh.wCompNo,0) = 0 THEN 95 ELSE sh.wCompNo END) END) AS wCompNo,
+			(CASE WHEN ISNULL(sh.wCompNo,0) = 0 THEN 95 ELSE sh.wCompNo END)  AS wCompNo,
 			sh.RowID AS wMessageId,
-			(CASE WHEN sh.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN N'戶口理財' ELSE c.wCName END) AS wCompCName,
+			c.wCName AS wCompCName,
 			esm.RowID,
             esm.wRefRowID,
             esm.wDB	
@@ -125,7 +127,7 @@ BEGIN
 			LEFT JOIN RollsMary.dbo.mUsrSMSGroup us WITH (NOLOCK) ON us.wSMSType = sh.wType AND us.wType = 'AGENT'
 		WHERE 
 			sd.wTel = @pTel	
-			AND (@pCompNo = 0 OR @pCompNo = sh.wCompNo)
+			--AND (@pCompNo = 0 OR @pCompNo = sh.wCompNo)
 			AND (isnull(sd.wSMSProvider,'') !='INT')
 			AND (sd.wSendSMS='Y')	  
 			AND (isnull(sh.wSendType,'') !='MANAGE')
@@ -176,6 +178,7 @@ BEGIN
 
 	WHERE (casm.wSendDateTime < @pStartDate OR @pStartDate ='1900-01-01 00:00:00.0000000')
 		AND (casm.wSendDateTime > @pEndDate OR @pEndDate ='9999-12-31 23:59:59.9999999')	
+		AND (@pCompNo = 0 OR @pCompNo = casm.wCompNo)
 	ORDER BY
 		CASE WHEN @pStartDate ='1900-01-01 00:00:00.0000000' AND @pEndDate ='9999-12-31 23:59:59.9999999'  THEN casm.wSendDateTime END DESC,
 		CASE WHEN @pStartDate ='1900-01-01 00:00:00.0000000' AND @pEndDate <> '9999-12-31 23:59:59.9999999' THEN casm.wSendDateTime END ASC,

@@ -54,27 +54,39 @@ BEGIN
 	--SELECT * FROM @sResultSet; RETURN
 	---------end result set--------
 
-    DECLARE @sBeginTranCount	INT = 0 ,          
-			@sNow				DATETIME2 = dbo.fnUTC8Now(),
+    DECLARE @sBeginTranCount	    INT = 0 ,          
+			@sNow				    DATETIME2 = dbo.fnUTC8Now(),
 
-			@sTestMode			INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
-			@sNonceToken		VARCHAR(64) = '',			 
-			@sLastUpdDT			DATETIME2(7) = dbo.fnUTC8Now(),  -- For Checking Update is valid
+			@sTestMode			    INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
+			@sNonceToken		    VARCHAR(64) = '',			 
+			@sLastUpdDT			    DATETIME2(7) = dbo.fnUTC8Now(),  -- For Checking Update is valid
 
-			@sLicenseKey        VARCHAR(100), 
-			@sRecType           VARCHAR(10), 
-			@sProcessType       VARCHAR(50), 
-			@sAppsId            VARCHAR(80), 
-			@sDialCode          VARCHAR(5), 
-			@sTel               VARCHAR(20), 
-			@sAgentCodeIn       VARCHAR(14),
-			@sAgentCodeIn_Auth  VARCHAR(14),
-			@sReferGuid         VARCHAR(50),
-			@sQueryStr          NVARCHAR(MAX),
-			@sPasswordType      VARCHAR(10),
+			@sLicenseKey            VARCHAR(100), 
+			@sRecType               VARCHAR(10), 
+			@sProcessType           VARCHAR(50), 
+			@sAppsId                VARCHAR(80), 
+			@sDialCode              VARCHAR(5), 
+			@sTel                   VARCHAR(20), 
+			@sAgentCodeIn           VARCHAR(14),
+			@sAgentCodeIn_Auth      VARCHAR(14),
+			@sReferGuid             VARCHAR(50),
+			@sQueryStr              NVARCHAR(MAX),
+			@sPasswordType          VARCHAR(10),
 
-			@sRecTypeLicenseKey VARCHAR(100),
-			@sFailLockTime      INT --一次性密碼在設定的時間(分鐘)範圍內由於多次輸錯密碼，會暫時停止交易/密碼核實
+			@sRecTypeLicenseKey     VARCHAR(100),
+			@sOTPFailLockTime       INT, --一次性密碼在設定的時間(分鐘)範圍內由於多次輸錯密碼，會暫時停止交易/密碼核實
+			@sOTPResetLockTime      INT,
+			@sIVRFailFirstLockTime  INT,
+			@sIVRFailSecondLockTime INT,
+			@sIVRFailOtherLockTime  INT,
+			@sCheckIVR              VARCHAR(1) = 'N' 
+
+				
+	DECLARE @sIVRProcessType TABLE (
+		ProcessType varchar(50)
+	)
+	INSERT @sIVRProcessType (ProcessType) 
+	SELECT                   [value] FROM string_split('SET_TELEBETTRAN_FUND_CONFIRM,IVR_PARTIAL,IVR_VERIFY,IVR_CHANGE,SET_TRANSFER_CENTRE,SET_AGENT_AUTH,SET_PIT_REQUEST,SET_PIT_REQUEST_NON_CHECKIN,RESET_PRIVATE_PASSWORD,SET_AGENT_PRIVATE_PERM,SET_PRIVATE_PASSWORD,UPDATE_AGENT_AUTH', ',')
 
     SET @sBeginTranCount = @@trancount;
     SET @pErrCode = 0;
@@ -180,7 +192,6 @@ BEGIN
 				SET @pErrMsg = 'ERR_AUTH_NOT_FOUND';
 				RAISERROR(@pErrMsg, 16, 1);		
 			END
-
 			
 			IF NOT EXISTS(SELECT 1
 				FROM Rollsmary.dbo.mAgent ag
@@ -275,39 +286,73 @@ BEGIN
 				END
 			END
 
-			--連續輸入密碼超過指定次數，會暫時停止交易/密碼核實
-			SELECT @sFailLockTime = st.ItemValue
-			FROM dbo.SysTable st
-			WHERE st.ItemCode = 'ONE_TIME_PWD_CONTINUE_FAIL_LOCK_TIME'
+			-- Check if OTP_LOCK/OTP_RESET_LOCK
+			SELECT @sOTPFailLockTime = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = 'ONE_TIME_PWD_CONTINUE_FAIL_LOCK_TIME'
+			SELECT @sOTPResetLockTime = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = 'ONE_TIME_PWD_CONTINUE_RESET_LOCK_TIME'
+			SELECT @sIVRFailFirstLockTime = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = 'IVR_PWD_CONTINUE_FAIL_FIRST_LOCK_TIME'
+			SELECT @sIVRFailSecondLockTime = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = 'IVR_PWD_CONTINUE_FAIL_SECOND_LOCK_TIME'
+			SELECT @sIVRFailOtherLockTime = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = 'IVR_PWD_CONTINUE_FAIL_OTHER_LOCK_TIME'
 
-			DECLARE @sFreeLockTime DATETIME2(7)
-			SELECT TOP (1) @sFreeLockTime = aatd.StartDateTime
-			FROM dbo.FinanceAppsApiAuthTran aat
-			INNER JOIN dbo.FinanceAppsApiAuthTranDtl aatd ON aat.RowID = aatd.RefRowID 
-			WHERE aat.AgentCodeIn = ISNULL(@sAgentCodeIn,'') AND
-			      aat.DialCode = ISNULL(@sDialCode,'') AND
-			      aat.Tel = ISNULL(@sTel,'') AND 
-			      aat.AgentCodeIn_Auth = ISNULL(@sAgentCodeIn_Auth,'') AND
-				  aatd.ProcessID = 'FREE_OTP_LOCK'
+			DECLARE @sProcessID VARCHAR(50) = '',
+			        @sLastOTPLockTime DATETIME2(7),
+					@sLastIVRLockTime DATETIME2(7),
+					@sIVRLockTime INT
+
+			SELECT TOP (1) 
+				@sProcessID = aatd.ProcessID,
+				@sLastOTPLockTime = aatd.StartDateTime
+			FROM [dbo].[FinanceAppsApiAuthTran] aat
+			INNER JOIN [dbo].[FinanceAppsApiAuthTranDtl] aatd ON aatd.RefRowID = aat.RowID AND aat.RecStatus <> 'C'
+			LEFT JOIN [dbo].[FinanceAppsApiAuthTranDtl] unlockinfo ON unlockinfo.RefRowID = aat.RowID AND unlockinfo.StartDateTime >= aatd.StartDateTime AND 'FREE_'+aatd.ProcessID LIKE unlockinfo.ProcessID+'%'
+			WHERE aat.DialCode = ISNULL(@sDialCode, '') AND
+				  aat.Tel = ISNULL(@sTel, '') AND
+				  aatd.ProcessID LIKE 'OTP_%LOCK' AND 
+				  unlockinfo.StartDateTime IS NULL AND (
+					(aatd.StartDateTime >= DATEADD(MINUTE, @sOTPFailLockTime * -1, @sNow) AND aatd.ProcessID = 'OTP_LOCK') OR
+					(aatd.StartDateTime >= DATEADD(MINUTE, @sOTPResetLockTime * -1, @sNow) AND aatd.ProcessID = 'OTP_RESET_LOCK')
+				  )
 			ORDER BY aatd.StartDateTime DESC
-
-			SET @sFreeLockTime = ISNULL(@sFreeLockTime, '')
-
-			IF EXISTS (SELECT 1
-					   FROM dbo.FinanceAppsApiAuthTran aat 
-					   INNER JOIN dbo.FinanceAppsApiAuthTranDtl aatd ON aatd.RefRowID = aat.RowID AND aat.RecStatus <> 'C'
-					   WHERE aatd.StartDateTime >= DATEADD(MINUTE, @sFailLockTime * (-1), @sNow) AND
-							 aatd.StartDateTime >= @sFreeLockTime AND
-						     aatd.ProcessID = 'OTP_LOCK' AND
-							 aat.AgentCodeIn = ISNULL(@sAgentCodeIn,'') AND
-							 aat.DialCode = ISNULL(@sDialCode,'') AND
-							 aat.Tel = ISNULL(@sTel,'') AND 
-							 aat.AgentCodeIn_Auth = ISNULL(@sAgentCodeIn_Auth,''))
-			BEGIN
-				SET @pErrCode = 9009;
-				SET @pErrMsg = N'一次性動態密碼失敗並超出重試限制 (5次), 請於10分鐘後重試'; --因為這個比較有可能要顯示到界面的，跟[apiSet].[Finance_SetVerifyAllPass],用中文先
+			IF @sProcessID = 'OTP_LOCK' BEGIN
+				SET @pErrCode = 9043;
+				SET @pErrMsg = CONVERT(VARCHAR(5), DATEDIFF(SECOND, @sNow, DATEADD(SECOND, @sOTPFailLockTime, @sLastOTPLockTime))); --lock time remain, max 10 mins
 				RAISERROR(@pErrMsg, 16, 1);
 			END
+			IF @sProcessID = 'OTP_RESET_LOCK' BEGIN
+				SET @pErrCode = 9043;
+				SET @pErrMsg = CONVERT(VARCHAR(5), DATEDIFF(SECOND, @sNow, DATEADD(SECOND, @sOTPResetLockTime, @sLastOTPLockTime))); --lock time remain, max 10 mins
+				RAISERROR(@pErrMsg, 16, 1);
+			END
+
+			SELECT @sCheckIVR = IIF(@sRecType = 'SFAPPS' AND @sProcessType IN (SELECT ProcessType FROM @sIVRProcessType), 'Y', 'N')
+			IF @sCheckIVR = 'Y' BEGIN
+				SELECT
+					@sProcessID = aatd.ProcessID,
+					@sLastIVRLockTime = aatd.StartDateTime
+				FROM [dbo].[FinanceAppsApiAuthTran] aat
+				INNER JOIN [dbo].[FinanceAppsApiAuthTranDtl] aatd ON aatd.RefRowID = aat.RowID --AND aat.RecStatus <> 'C'
+				LEFT JOIN [dbo].[FinanceAppsApiAuthTranDtl] unlockinfo ON unlockinfo.RefRowID = aat.RowID AND unlockinfo.StartDateTime >= aatd.StartDateTime AND 'FREE_'+aatd.ProcessID LIKE unlockinfo.ProcessID+'%'
+				WHERE (
+							-- 戶口，授權人，中其中一個記錄算一次， 電話特別處理(AgentCodeIn為空的時候才需要判斷)(注意：@sAgentCodeIn_Auth 如果為空的話事會用AgentCodeIn的，前面已經處理)
+				      		(aat.AgentCodeIn = @sAgentCodeIn_Auth AND aat.AgentCodeIn_Auth = '' AND ISNULL(@sAgentCodeIn_Auth,'') <> '') OR 
+				      		(aat.AgentCodeIn_Auth = @sAgentCodeIn_Auth AND ISNULL(@sAgentCodeIn_Auth,'') <> '') OR
+				      		(aat.DialCode = @sDialCode AND aat.Tel = @sTel AND ISNULL(@sDialCode,'') <> '' AND ISNULL(@sTel,'') <> '' AND ISNULL(@sAgentCodeIn_Auth,'') = '')
+						) AND 
+						aatd.ProcessID LIKE 'IVR_LOCK%' AND 
+						unlockinfo.StartDateTime IS NULL AND (
+							(aatd.StartDateTime >= DATEADD(MINUTE, @sIVRFailFirstLockTime * -1, @sNow) AND aatd.ProcessID = 'IVR_LOCK_3') OR
+							(aatd.StartDateTime >= DATEADD(MINUTE, @sIVRFailSecondLockTime * -1, @sNow) AND aatd.ProcessID = 'IVR_LOCK_6') OR
+							(aatd.StartDateTime >= DATEADD(MINUTE, @sIVRFailOtherLockTime * -1, @sNow) AND aatd.ProcessID LIKE 'IVR_LOCK_%' AND aatd.ProcessID NOT IN ('IVR_LOCK_3', 'IVR_LOCK_6'))
+						)
+				ORDER BY aatd.StartDateTime DESC
+				IF @sProcessID <> '' BEGIN
+					SET @sIVRLockTime = CASE WHEN @sProcessID = 'IVR_LOCK_3' THEN @sIVRFailFirstLockTime
+											 WHEN @sProcessID = 'IVR_LOCK_6' THEN @sIVRFailSecondLockTime
+											 ELSE @sIVRFailOtherLockTime END
+					SET @pErrCode = 9044;
+					SET @pErrMsg = CONVERT(VARCHAR(5), DATEDIFF(SECOND, @sNow, DATEADD(MINUTE, @sIVRLockTime, @sLastIVRLockTime)));
+					RAISERROR(@pErrMsg, 16, 1);
+				END
+			END 
 
 		END
 
@@ -522,7 +567,6 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sApiAuthTranDtl_ReturnRowID') IS NOT NULL
 		DROP TABLE #sApiAuthTranDtl_ReturnRowID;
 		
-
 END;
 
 

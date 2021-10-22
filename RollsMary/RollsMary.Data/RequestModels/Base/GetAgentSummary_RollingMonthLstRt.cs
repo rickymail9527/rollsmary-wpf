@@ -20,5 +20,7 @@ namespace RollsMary.Data.RequestModels.Base {
         public string pLocationGrp { get; set; }
         [DataMember]
         public string pShowSubLevel { get; set; }
+        [DataMember]
+        public char? pWithHiddenPlay { get; internal set; }
     }
 }

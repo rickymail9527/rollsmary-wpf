@@ -1,6 +1,6 @@
-SET QUOTED_IDENTIFIER ON
-GO
 SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [spa].[SetGiftTran]
@@ -101,6 +101,12 @@ AS
             WHERE gs.RecStatus = 'A'
             AND tmp.RecordState = 'I'
            
+           -- TEMP, TO BE REMOVED LATER
+            UPDATE tmp
+            SET tmp.RecordState = 'D'
+            FROM #sDataSet_SetGiftTran tmp
+            WHERE tmp.RecordState IN ('U') AND tmp.GiftStatus = 'CANCEL_REDEEMED'
+
 
             IF EXISTS (SELECT TOP 1 1 FROM #sDataSet_SetGiftTran tmp 
                 CROSS APPLY(
@@ -204,7 +210,7 @@ AS
                 INTO #sDataSet_SetSummaryQty
                 FROM (
 
-                    -- Update Inventoru When Gift Tran Insert OR Update
+                    -- Update Inventoru When Gift Tran Insert
                     SELECT  tmp.GiftSummaryRID, 
                         IssuedCnt = SUM (
                             CASE WHEN tmp.GiftStatus = 'ISSUED' THEN 1 ELSE 0 END
@@ -220,7 +226,7 @@ AS
 
                     UNION
 
-                    -- Update Inventoru When Gift Tran Insert OR Update
+                    -- Update Inventoru When Gift Tran Update
                     SELECT  tmp.GiftSummaryRID, 
                         IssuedCnt = SUM (
                             CASE WHEN tmp.GiftStatus = 'ISSUED' THEN 1 ELSE 0 END
@@ -287,7 +293,7 @@ AS
                 )
             END
 
-             -- Duplicate Record when GiftStatus = 'ISSUED' AND DELETION
+             -- Duplicate Record when GiftStatus = ('ISSUED' OR 'REDEEMED') AND DELETION
             INSERT INTO #sDataSet_SetGiftTran (RowID, GiftStatus, OldGiftStatus, GiftSummaryRID, Remark, UpdBy, LogDT, RecordState)
             SELECT 
                 RowID = tmp.RowID, 
@@ -301,6 +307,20 @@ AS
             FROM #sDataSet_SetGiftTran tmp
             WHERE tmp.RecordState = 'D'
             AND tmp.OldGiftStatus = 'ISSUED'
+            
+            INSERT INTO #sDataSet_SetGiftTran (RowID, GiftStatus, OldGiftStatus, GiftSummaryRID, Remark, UpdBy, LogDT, RecordState)
+            SELECT 
+                RowID = tmp.RowID, 
+                GiftStatus = 'CANCEL_REDEEMED',
+                OldGiftStatus = tmp.OldGiftStatus,
+                GiftSummaryRID = tmp.GiftSummaryRID,
+                Remark = tmp.Remark,
+                UpdBy = tmp.UpdBy,
+                LogDT = tmp.LogDT,
+                RecordState = 'U'
+            FROM #sDataSet_SetGiftTran tmp
+            WHERE tmp.RecordState = 'D'
+            AND tmp.OldGiftStatus = 'REDEEMED'
 
 
             IF EXISTS ( SELECT  1

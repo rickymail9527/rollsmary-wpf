@@ -74,7 +74,7 @@ BEGIN
 
         -- Gift Ticket, 禮遇劵
         GiftTicketRID = gs.GiftTicketRID,
-        GiftTicketName = ISNULL(translation.Name, ''),
+        GiftTicketName =  ISNULL(CONCAT(translation.Name,CASE WHEN ISNULL( acctType2.Title,'')='' THEN '' ELSE CONCAT('-', acctType2.Title) END) , ''),
         CategoryCode = gs.CategoryCode,
         CategoryCodeDesc = categoryDesc.Title,
         GiftTicketCode = gt.Code,
@@ -127,6 +127,7 @@ BEGIN
     INNER JOIN dbo.GiftTicket gt ON gt.RowID = gtran.GiftTicketRID
     LEFT JOIN dbo.LookUpItem categoryDesc ON categoryDesc.RecType = 'GIFT_TICKET_CATEGORY_CODE' AND categoryDesc.RecCode = gs.CategoryCode AND categoryDesc.RecStatus = 'A'
     LEFT JOIN dbo.LookUpItem acctType ON acctType.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType.RecCode = gs.IssuedAccountType AND acctType.RecStatus = 'A'
+    LEFT JOIN dbo.LookUpItem acctType2 ON acctType2.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType2.RecCode = gs.GiftTicketAcctType AND acctType2.RecStatus = 'A'	      	
     LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode = gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
     LEFT JOIN RollsMary.dbo.mUsr completedUsr ON completedUsr.RowID = gtran.UpdBy  
     LEFT JOIN RollsMary.dbo.mUsr followedUsr ON followedUsr.RowID = gtran.FollowedBy  

@@ -166,6 +166,9 @@
                     <GridView>
                         <GridViewColumn DisplayMemberBinding="{Binding wCompCName}" Header="{x:Static lang:Lang.global_txtComp}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wRollDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wRollDateTime}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wIsHiddenPlay,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:YesNoOptLst.Options_AllNoEmptyList}}">
+                            <GridViewColumnHeader Content="{x:Static lang:Lang.wIsHiddenPlay}" Visibility="{Binding IsShowHiddenPlay, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                        </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wChipCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ChipCodeOptLst.Options}}" Header="{x:Static lang:Lang.global_txtChip}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCashRollC, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCashRollC_10k}" />

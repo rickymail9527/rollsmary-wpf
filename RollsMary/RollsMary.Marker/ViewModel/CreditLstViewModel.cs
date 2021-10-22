@@ -40,6 +40,7 @@ namespace RollsMary.Marker.ViewModel {
         //Constructor
         public CreditLstViewModel(IMarkerRepository pRepository) {
             __repository = pRepository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
         }
 
         public override void Set_ViewModel() {
@@ -172,6 +173,17 @@ namespace RollsMary.Marker.ViewModel {
                 return __EditGrid;
             }
         }
+
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
+
 
         #endregion
 
@@ -337,12 +349,36 @@ namespace RollsMary.Marker.ViewModel {
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
 
-            CreatePage(typeof(CreditDtlView).Module.Name, typeof(CreditDtlView).FullName, ViewModelCode.CREDITDTL, pParam, pParam.bActionType);
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.CREDITLST) {
+                if (pParam.bType == "ShowNameColumn") {
+                    VisNameColumn = true;
+                    return;
+                }
+            }
 
+            if (pFunctionCd == ViewModelCode.CREDITDTL) {
+                CreatePage(typeof(CreditDtlView).Module.Name, typeof(CreditDtlView).FullName, ViewModelCode.CREDITDTL, pParam, pParam.bActionType);
+            }
         }
+        
+
         private void SetInitSearchPanel() {
             _spvm.UcCompanyVM.wCompNo = 0;
         }
+
+
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+
+                SearchStr = "代理信貸額管理 - 中文名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.CREDITLST, bType = "ShowNameColumn" }, ViewModelCode.CREDITLST);
+
+                SearchStr = "";
+
+            }
+        }
+
 
         #endregion
     }

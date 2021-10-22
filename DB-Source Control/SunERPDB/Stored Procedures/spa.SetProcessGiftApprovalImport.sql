@@ -50,7 +50,8 @@ BEGIN
 	@vSetDocumentXML XML,
 	@vSetAgentIdentityXML XML,
 	@vSetGiftApprovalImportTranJson NVARCHAR(MAX),
-	@sCancelType NVARCHAR(20) = N'取消特批';
+	@sCancelType NVARCHAR(20) = N'取消特批',
+	@sDeptRID BIGINT = 0;
 
 	/* 標籤
 	* 特批解凍禮遇 - DE_FREEZE_GIFT		(able to upload)
@@ -215,6 +216,10 @@ BEGIN
 	
 	-- Query: Agent Label
 	--SELECT * FROM #tmp_AgentFreezeLabel
+
+
+	--Get Gift Member Department
+	Select @sDeptRID = RowID FROM RollsMary.dbo.mDepartment WHERE wCode = 'MEMBER'
 
 	-- Checking 
 	INSERT INTO #sDataSet_ErrorRow
@@ -561,15 +566,15 @@ BEGIN
 			FROM #ds_GiftApproval tga
 			INNER JOIN RollsMary.dbo.mAgentIdentity mai
 			ON mai.wAgentCodeIn = tga.AgentCodeIn
-			AND mai.wDeptRid = 38
 			AND mai.wValue = 'Y'
+			AND mai.wDeptRid = @sDeptRID
 			WHERE tga.AgentIdentityType = @sCancelType
 
 			-- Form Apply AgentIdentity Records
 			SELECT
 				  RowID = ISNULL(mai.RowID, 0)
 				, wAgentCodeIn = tga.AgentCodeIn
-				, wDeptRid = 38
+				, wDeptRid = @sDeptRID
 				, wType = ISNULL(mai.wType, tgas.StatusCode)
 				, wValue = 'Y'
 				, wCurDateTime = ISNULL(mai.wCurDateTime, @sLastUpdDT)
@@ -583,8 +588,8 @@ BEGIN
 			ON tga.AgentIdentityType = tgas.StatusCodeDesc
 			LEFT JOIN RollsMary.dbo.mAgentIdentity mai
 			ON mai.wAgentCodeIn = tga.AgentCodeIn
-			AND mai.wDeptRid = 38
 			AND mai.wValue = 'Y'
+			AND mai.wDeptRid = @sDeptRID
 			WHERE tga.AgentIdentityType <> @sCancelType
 	
 			IF @sBeginTranCount = 0

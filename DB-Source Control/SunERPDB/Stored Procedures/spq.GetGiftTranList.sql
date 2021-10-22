@@ -35,7 +35,10 @@ BEGIN
             @pTotalCnt BIGINT,
             @pCrtTimestampASC BIT,
             @pRedeemedDTASC BIT,
-            @pCancelledDTASC BIT;
+            @pCancelledDTASC BIT,
+            @pSFAppUser VARCHAR(100);
+
+    SET @pSFAppUser = (SELECT TOP 1 [wValue] FROM RollsMary.dbo.mSysTable sT WHERE wItemCode = 'GIFT_SFAPP_USERID')
 
     -- DECLARE @pCurTime  DATETIME2(7)
 	-- EXEC @pCurTime = [dbo].[fnUTC8Now]
@@ -139,20 +142,21 @@ BEGIN
     SELECT 
         -- Agent 
         gs.AgentCodeIn,
-        AgentSex = ISNULL(a.Sex, ''), 
-        AgentCName = ISNULL(a.CName, ''),
-        AgentEName = ISNULL(a.EName, ''),
-        AgentNickName = ISNULL(a.NickName, ''),
-        AgentCodeDisplay = ISNULL(a.AgentCodeDisplay, ''),
-        AgentCodeOld = ISNULL(a.AgentCodeOld, ''), 
-        AgentAcctType = ISNULL(a.AccountType, ''), 
-        AgentAcctTypeDesc = ISNULL(a.AccountTypeDesc, ''), 
+        AgentSex = ISNULL(a.wSex, ''), 
+        AgentCName = ISNULL(a.wCName, ''),
+        AgentEName = ISNULL(a.wEName, ''),
+        AgentNickName = ISNULL(a.wNickName, ''),
+        AgentCodeDisplay = ISNULL(a.wAgentCode_Display, ''),
+        AgentCodeOld = ISNULL(a.wAgentCode_Old, ''), 
+        AgentAcctType = ISNULL(a.wAccountType, ''), 
+        AgentAcctTypeDesc = ISNULL(lk.Title, ''), 
         AgentMthAcctType = CAST('' AS VARCHAR(30)),
         AgentMthAcctTypeDesc = CAST('' AS NVARCHAR(30)),
-
+		AgentStatus = ISNULL(a.wStatus,''),
         -- Ticket
         gs.GiftTicketRID,
-        GiftTicketName = ISNULL(translation.Name, ''),
+        --GiftTicketName = ISNULL(translation.Name, ''),
+		GiftTicketName = ISNULL(CONCAT(translation.Name, '-', acctType2.Title), ''),
         gs.CategoryCode,
         CategoryCodeDesc = categoryDesc.Title,
         GiftTicketCode = gt.Code,
@@ -182,7 +186,7 @@ BEGIN
         CancelledRemark = cancelledHis.Remark,
         DeletedRemark = deletedHis.Remark,
 
-        IsSfAppUser = IIF((SELECT TOP 1 1 FROM RollsMary.dbo.mSysTable WHERE wItemCode = 'GIFT_SFAPP_USERID' AND [wValue] = CONVERT(varchar(20), gtran.CrtBy)) IS NOT NULL, CONVERT(BIT, 'true'), CONVERT(BIT, 'false')),
+        IsSfAppUser = CONVERT(BIT, IIF((@pSFAppUser = CONVERT(varchar(30), gtran.CrtBy)), 1, 0)),
 
         TotalCnt = @pTotalCnt
     INTO #tmp_Dataset
@@ -191,9 +195,12 @@ BEGIN
     INNER JOIN dbo.GiftTicket gt ON gt.RowID = gtran.GiftTicketRID
     LEFT JOIN dbo.LookUpItem categoryDesc ON categoryDesc.RecType = 'GIFT_TICKET_CATEGORY_CODE' AND categoryDesc.RecCode = gs.CategoryCode AND categoryDesc.RecStatus = 'A'
     LEFT JOIN dbo.LookUpItem acctType ON acctType.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType.RecCode = gs.IssuedAccountType AND acctType.RecStatus = 'A'
+	LEFT JOIN dbo.LookUpItem acctType2 ON acctType2.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType2.RecCode = gs.GiftTicketAcctType AND acctType2.RecStatus = 'A'
     LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode = gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
     LEFT JOIN RollsMary.dbo.mUsr completedUsr ON completedUsr.RowID = gtran.UpdBy  
     LEFT JOIN RollsMary.dbo.mUsr followedUsr ON followedUsr.RowID = gtran.FollowedBy  
+	LEFT JOIN RollsMary.dbo.mAgent AS a ON a.wAgentCodeIn = gs.AgentCodeIn
+	LEFT JOIN dbo.LookUpItem lk ON lk.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND lk.RecCode = a.wAccountType AND lk.RecStatus = 'A'
     LEFT JOIN (
         SELECT *, ROW_NUMBER() OVER (PARTITION BY his.RefRID ORDER BY his.RowID DESC) AS RowNum
         FROM dbo.GiftTranHistory his
@@ -224,36 +231,36 @@ BEGIN
         WHERE gtt.GiftTicketRID = gs.GiftTicketRID
         AND gtt.LanguageCode = 'zh-TW'
     ) translation
-    OUTER APPLY(
-        SELECT TOP 1 
-            a.RowID,
-            a.wCompNo AS CompNo,
-            a.wCageCodeIn AS CageCodeIn,
-            a.wAgentCode AS AgentCode,
-            a.wAgentCodeIn AS AgentCodeIn,
-            a.wAgentCode_Src AS AgentCodeSrc,
-            a.wAgentCode_Old AS AgentCodeOld,
-            a.wAgentCode_Display AS AgentCodeDisplay,
-            a.wCName AS CName,
-            a.wEName AS EName,
-            a.wNickName AS NickName,
-            a.wSex AS Sex,
-            a.wAccountType AS AccountType,
-            lookup.Title AS AccountTypeDesc
-        FROM [RollsMary].dbo.mAgent a
-        LEFT JOIN dbo.LookUpItem lookup ON lookup.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND lookup.RecCode = a.wAccountType AND lookup.RecStatus = 'A'
-        LEFT JOIN cteLineGrp c
-            ON c.wLineGrp = a.wLineGrp
-        LEFT JOIN cteLineGrp cc
-            ON cc.wLineGrp = a.wShareGrp
-        WHERE a.wType = 'AGENT'
-        AND a.wStatus IN ('A', 'I')
-        AND c.wLineGrp IS NULL
-        AND cc.wLineGrp IS NULL
-        AND a.wAgentLevel >= 3
+    --OUTER APPLY(
+    --    SELECT TOP 1 
+    --        a.RowID,
+    --        a.wCompNo AS CompNo,
+    --        a.wCageCodeIn AS CageCodeIn,
+    --        a.wAgentCode AS AgentCode,
+    --        a.wAgentCodeIn AS AgentCodeIn,
+    --        a.wAgentCode_Src AS AgentCodeSrc,
+    --        a.wAgentCode_Old AS AgentCodeOld,
+    --        a.wAgentCode_Display AS AgentCodeDisplay,
+    --        a.wCName AS CName,
+    --        a.wEName AS EName,
+    --        a.wNickName AS NickName,
+    --        a.wSex AS Sex,
+    --        a.wAccountType AS AccountType,
+    --        lookup.Title AS AccountTypeDesc
+    --    FROM [RollsMary].dbo.mAgent a
+    --    LEFT JOIN dbo.LookUpItem lookup ON lookup.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND lookup.RecCode = a.wAccountType AND lookup.RecStatus = 'A'
+    --    LEFT JOIN cteLineGrp c
+    --        ON c.wLineGrp = a.wLineGrp
+    --    LEFT JOIN cteLineGrp cc
+    --        ON cc.wLineGrp = a.wShareGrp
+    --    WHERE a.wType = 'AGENT'
+    --    AND a.wStatus IN ('A', 'I')
+    --    AND c.wLineGrp IS NULL
+    --    AND cc.wLineGrp IS NULL
+    --    AND a.wAgentLevel >= 3
         
-        AND a.wAgentCodeIn = gs.AgentCodeIn
-    ) a
+    --    AND a.wAgentCodeIn = gs.AgentCodeIn
+    --) a
     OUTER APPLY (
         SELECT TOP 1 HasRights = CONVERT(BIT, 1)
         FROM dbo.GiftTicketUserRole gtur

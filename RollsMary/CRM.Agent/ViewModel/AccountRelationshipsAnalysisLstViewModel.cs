@@ -41,6 +41,8 @@ namespace CRM.Agent.ViewModel {
 
         public AccountRelationshipsAnalysisLstViewModel(IAgentRepository pRepository) {
             __repository = pRepository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
+
         }
         public override void Preload() {
             Run_Base_Command(CommandLst.SearchCommand);
@@ -102,6 +104,16 @@ namespace CRM.Agent.ViewModel {
                 return __editRelationship;
             }
         }
+
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
         private void EditRelationship(object pRecord) {
             GetAccountRelationshipAnalysisLstResult result = pRecord as GetAccountRelationshipAnalysisLstResult;
             ModelBase _param = new ModelBase() { bAgentCodeIn = result.wAgentCodeIn, bData = new object(), bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGSHOWTICKETLST };
@@ -282,6 +294,29 @@ namespace CRM.Agent.ViewModel {
                 IsBusy = false;
             }
         }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.ACCOUNTRELATIONSHIPSANALYSIS) {
+                if (pParam.bType == "ShowNameColumn") {
+                    VisNameColumn = true;
+                    return;
+                }
+            }
+        }
+
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+
+                SearchStr = "戶口/客人/推廣 - 戶口關係分析列表 - 中文名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.ACCOUNTRELATIONSHIPSANALYSIS, bType = "ShowNameColumn" }, ViewModelCode.ACCOUNTRELATIONSHIPSANALYSIS);
+
+                SearchStr = "";
+
+            }
+        }
+
+
         #endregion
     }
 }

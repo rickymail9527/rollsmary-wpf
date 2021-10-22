@@ -1,4 +1,9 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows.Input;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
@@ -11,11 +16,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Windows.Input;
 
 namespace RollsMary.Marketing.ViewModel {
     public class MDAgentInfoViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -34,9 +34,13 @@ namespace RollsMary.Marketing.ViewModel {
 
         private IMarketingRepository _repository;
 
+        private AuthorizedModel __Authorized = null;
+
         public MDAgentInfoViewModel(IMarketingRepository pRepository) {
             _repository = pRepository;
-
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
+            ShowIDNoColumnCommand = new RelayCommand(OnShowIDNoColumnCommand);
+            ShowBirthDayColumnCommand = new RelayCommand(OnShowBirthDayColumnCommand);
         }
 
         #region "getters and setters"
@@ -181,6 +185,33 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
+        public RelayCommand ShowIDNoColumnCommand { get; private set; }
+
+        private bool __VisIDNoColumn = false;
+
+        public bool VisIDNoColumn {
+            get { return __VisIDNoColumn; }
+            set { Set(() => VisIDNoColumn, ref __VisIDNoColumn, value); }
+        }
+
+        public RelayCommand ShowBirthDayColumnCommand { get; private set; }
+
+        private bool __VisBirthDayColumn = false;
+
+        public bool VisBirthDayColumn {
+            get { return __VisBirthDayColumn; }
+            set { Set(() => VisBirthDayColumn, ref __VisBirthDayColumn, value); }
+        }
+
         #endregion "getters and setters"
 
         #region "Command"
@@ -278,7 +309,6 @@ namespace RollsMary.Marketing.ViewModel {
                         long _rowID = 0;
                         long.TryParse(_spvm.UcList2VM.SelectedItem.Key, out _rowID);
                         _spvm.UcList3VM.ItemList = LoadTeamMemberOptionList(_rowID);
-
 
                     }
                     break;
@@ -431,17 +461,26 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            GetEAgentMDLstResult _model = (GetEAgentMDLstResult)pParam.bData;
-            SearchStr = "";
-            MDAgentInfoModel _mdAgentInfoModel = new MDAgentInfoModel {
-                AgentCodeIn = _model.wAgentCodeIn,
-                AgentCode_Display = _model.wAgentCode_Display,
-                AgentCName = _model.wCName
-            };
 
-            CreatePopup(typeof(Marketing.View.PopUp.PopUpMDAgentInfoDtlCefView), "PopUpMDAgentInfoDtlCefView", new ModelBase() { bData = _mdAgentInfoModel }, true, ActionType.NONE, true, false);
-            //CreatePage(typeof(MDAgentInfoDtlView).Module.Name, typeof(MDAgentInfoDtlView).FullName, ViewModelCode.MDAGENTINFODTL, new ModelBase() { bRowID = _model.RowID, bData = _model, bActionType = ActionType.UPDATE }, ActionType.EDIT);
+            if ((GetEAgentMDLstResult)pParam.bData != null) {
+                GetEAgentMDLstResult _model = (GetEAgentMDLstResult)pParam.bData;
+                SearchStr = "";
+                MDAgentInfoModel _mdAgentInfoModel = new MDAgentInfoModel {
+                    AgentCodeIn = _model.wAgentCodeIn,
+                    AgentCode_Display = _model.wAgentCode_Display,
+                    AgentCName = _model.wCName
+                };
+
+                CreatePopup(typeof(Marketing.View.PopUp.PopUpMDAgentInfoDtlCefView), "PopUpMDAgentInfoDtlCefView", new ModelBase() { bData = _mdAgentInfoModel }, true, ActionType.NONE, true, false);
+                //CreatePage(typeof(MDAgentInfoDtlView).Module.Name, typeof(MDAgentInfoDtlView).FullName, ViewModelCode.MDAGENTINFODTL, new ModelBase() { bRowID = _model.RowID, bData = _model, bActionType = ActionType.UPDATE }, ActionType.EDIT);
+            }
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.MDAGENTINFO) {
+                if (pParam.bType == "ShowNameColumn") VisNameColumn = true;
+                if (pParam.bType == "ShowIDNoColumn") VisIDNoColumn = true;
+                if (pParam.bType == "ShowBirthDayColumn") VisBirthDayColumn = true;
+            }
         }
+
 
         private async void LogUserEnquiry() {
             await SetUserEnquiryLog(UserEnquiryType.AGENT, "EDIT");
@@ -595,6 +634,52 @@ namespace RollsMary.Marketing.ViewModel {
                 IsBusy = false;
             }
         }
+
+
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+                AuthorizedModel _Authorized = __Authorized;
+                __Authorized = null;
+
+                SearchStr = "客戶背景資料報告管理 - 戶口名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.MDAGENTINFO, bType = "ShowNameColumn" }, ViewModelCode.MDAGENTINFO, _Authorized);
+
+                SearchStr = "";
+
+            }
+        }
+
+        private void OnShowIDNoColumnCommand() {
+
+            if (!VisIDNoColumn) {
+                AuthorizedModel _Authorized = __Authorized;
+                __Authorized = null;
+
+                SearchStr = "客戶背景資料報告管理 - 證件號碼";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.MDAGENTINFO, bType = "ShowIDNoColumn" }, ViewModelCode.MDAGENTINFO, _Authorized);
+
+                SearchStr = "";
+
+            }
+        }
+
+        private void OnShowBirthDayColumnCommand() {
+
+            if (!VisBirthDayColumn) {
+                AuthorizedModel _Authorized = __Authorized;
+                __Authorized = null;
+
+                SearchStr = "客戶背景資料報告管理 - 出生日期";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.MDAGENTINFO, bType = "ShowBirthDayColumn" }, ViewModelCode.MDAGENTINFO, _Authorized);
+
+                SearchStr = "";
+
+            }
+
+
+        }
+
 
         #endregion "private function"
 

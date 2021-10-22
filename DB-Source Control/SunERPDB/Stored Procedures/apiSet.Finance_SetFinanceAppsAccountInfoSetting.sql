@@ -52,7 +52,7 @@ BEGIN
 
 		SET @sUpdBy = @pUpdBy
 
-		IF NOT EXISTS (SELECT 1 FROM Rollsmary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @pAgentCodeIn) BEGIN
+		IF NOT EXISTS (SELECT 1 FROM Rollsmary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @pAgentCodeIn AND ma.wAgentLevel >= 3) BEGIN
 			SET @pErrCode = 4004;
 			SET @pErrMsg = 'ERR_AGENT_NOT_FOUND';
 			RAISERROR(@pErrMsg, 16, 1);

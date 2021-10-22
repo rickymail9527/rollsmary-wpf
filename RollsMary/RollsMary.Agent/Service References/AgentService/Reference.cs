@@ -4078,6 +4078,9 @@ namespace RollsMary.Agent.AgentService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> pStartDateField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> pWithHiddenPlayField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
             get {
@@ -4217,6 +4220,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.pStartDateField.Equals(value) != true)) {
                     this.pStartDateField = value;
                     this.RaisePropertyChanged("pStartDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> pWithHiddenPlay {
+            get {
+                return this.pWithHiddenPlayField;
+            }
+            set {
+                if ((this.pWithHiddenPlayField.Equals(value) != true)) {
+                    this.pWithHiddenPlayField = value;
+                    this.RaisePropertyChanged("pWithHiddenPlay");
                 }
             }
         }
@@ -7499,6 +7515,9 @@ namespace RollsMary.Agent.AgentService {
         private string pMonthField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pWithHiddenPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -7575,6 +7594,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pMonthField, value) != true)) {
                     this.pMonthField = value;
                     this.RaisePropertyChanged("pMonth");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pWithHiddenPlay {
+            get {
+                return this.pWithHiddenPlayField;
+            }
+            set {
+                if ((this.pWithHiddenPlayField.Equals(value) != true)) {
+                    this.pWithHiddenPlayField = value;
+                    this.RaisePropertyChanged("pWithHiddenPlay");
                 }
             }
         }
@@ -7782,6 +7814,9 @@ namespace RollsMary.Agent.AgentService {
         private string pShowTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pWithHiddenPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -7884,6 +7919,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pShowTypeField, value) != true)) {
                     this.pShowTypeField = value;
                     this.RaisePropertyChanged("pShowType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pWithHiddenPlay {
+            get {
+                return this.pWithHiddenPlayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pWithHiddenPlayField, value) != true)) {
+                    this.pWithHiddenPlayField = value;
+                    this.RaisePropertyChanged("pWithHiddenPlay");
                 }
             }
         }
@@ -21226,6 +21274,9 @@ namespace RollsMary.Agent.AgentService {
         private string pShowSubLevelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> pWithHiddenPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -21312,6 +21363,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pShowSubLevelField, value) != true)) {
                     this.pShowSubLevelField = value;
                     this.RaisePropertyChanged("pShowSubLevel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> pWithHiddenPlay {
+            get {
+                return this.pWithHiddenPlayField;
+            }
+            set {
+                if ((this.pWithHiddenPlayField.Equals(value) != true)) {
+                    this.pWithHiddenPlayField = value;
+                    this.RaisePropertyChanged("pWithHiddenPlay");
                 }
             }
         }
@@ -28114,6 +28178,9 @@ namespace RollsMary.Agent.AgentService {
         private string pShowCommDrinkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pWithHiddenPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -28226,6 +28293,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pShowCommDrinkField, value) != true)) {
                     this.pShowCommDrinkField = value;
                     this.RaisePropertyChanged("pShowCommDrink");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pWithHiddenPlay {
+            get {
+                return this.pWithHiddenPlayField;
+            }
+            set {
+                if ((this.pWithHiddenPlayField.Equals(value) != true)) {
+                    this.pWithHiddenPlayField = value;
+                    this.RaisePropertyChanged("pWithHiddenPlay");
                 }
             }
         }
@@ -31816,6 +31896,9 @@ namespace RollsMary.Agent.AgentService {
         private string pLocationGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pWithHiddenPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -31889,6 +31972,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pLocationGrpField, value) != true)) {
                     this.pLocationGrpField = value;
                     this.RaisePropertyChanged("pLocationGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pWithHiddenPlay {
+            get {
+                return this.pWithHiddenPlayField;
+            }
+            set {
+                if ((this.pWithHiddenPlayField.Equals(value) != true)) {
+                    this.pWithHiddenPlayField = value;
+                    this.RaisePropertyChanged("pWithHiddenPlay");
                 }
             }
         }
@@ -72815,6 +72911,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<char> wHaveEditLogField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsHiddenPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wIsOneToOneProgramField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -73346,6 +73445,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wHaveEditLogField.Equals(value) != true)) {
                     this.wHaveEditLogField = value;
                     this.RaisePropertyChanged("wHaveEditLog");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsHiddenPlay {
+            get {
+                return this.wIsHiddenPlayField;
+            }
+            set {
+                if ((this.wIsHiddenPlayField.Equals(value) != true)) {
+                    this.wIsHiddenPlayField = value;
+                    this.RaisePropertyChanged("wIsHiddenPlay");
                 }
             }
         }
@@ -78445,6 +78557,9 @@ namespace RollsMary.Agent.AgentService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsHiddenPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wRollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -78540,6 +78655,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
                     this.wCurrCodeField = value;
                     this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsHiddenPlay {
+            get {
+                return this.wIsHiddenPlayField;
+            }
+            set {
+                if ((this.wIsHiddenPlayField.Equals(value) != true)) {
+                    this.wIsHiddenPlayField = value;
+                    this.RaisePropertyChanged("wIsHiddenPlay");
                 }
             }
         }
@@ -97942,16 +98070,16 @@ namespace RollsMary.Agent.AgentService {
         private string wCompNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wCompNoField;
+        private System.Nullable<int> wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wCurDateTimeField;
+        private System.Nullable<System.DateTime> wCurDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wDailyBalField;
+        private System.Nullable<decimal> wDailyBalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wIOURollField;
@@ -97960,13 +98088,13 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<decimal> wMIOURollField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wMthBalField;
+        private System.Nullable<decimal> wMthBalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wTotRollAmtField;
+        private System.Nullable<decimal> wTotRollAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUpdByCNameField;
@@ -98138,7 +98266,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wCompNo {
+        public System.Nullable<int> wCompNo {
             get {
                 return this.wCompNoField;
             }
@@ -98151,7 +98279,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wCurDateTime {
+        public System.Nullable<System.DateTime> wCurDateTime {
             get {
                 return this.wCurDateTimeField;
             }
@@ -98177,7 +98305,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wDailyBal {
+        public System.Nullable<decimal> wDailyBal {
             get {
                 return this.wDailyBalField;
             }
@@ -98216,7 +98344,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wMthBal {
+        public System.Nullable<decimal> wMthBal {
             get {
                 return this.wMthBalField;
             }
@@ -98242,7 +98370,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wTotRollAmt {
+        public System.Nullable<decimal> wTotRollAmt {
             get {
                 return this.wTotRollAmtField;
             }
@@ -101653,6 +101781,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<decimal> wIOURollField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsHiddenPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wMIOURollField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -101862,6 +101993,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wIOURollField.Equals(value) != true)) {
                     this.wIOURollField = value;
                     this.RaisePropertyChanged("wIOURoll");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsHiddenPlay {
+            get {
+                return this.wIsHiddenPlayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsHiddenPlayField, value) != true)) {
+                    this.wIsHiddenPlayField = value;
+                    this.RaisePropertyChanged("wIsHiddenPlay");
                 }
             }
         }

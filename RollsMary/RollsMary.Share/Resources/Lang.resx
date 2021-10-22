@@ -34355,10 +34355,10 @@
     <value>相關月份</value>
   </data>
 	<data name="typeSUNERP_APPROVAL_SHOWDEPTBTN_Core" xml:space="preserve">
-    <value>顯示賬房處理按鍵</value>
+    <value>顯示部門處理按鍵</value>
   </data>
 	<data name="action_SHOWDEPTBTN_type" xml:space="preserve">
-    <value>顯示賬房處理按鍵</value>
+    <value>顯示部門處理按鍵</value>
   </data>
 	<data name="global_txtCash_CH_Penalty" xml:space="preserve">
     <value>個人借貸利息到期日</value>
@@ -35257,5 +35257,29 @@
   </data>
 	<data name="txtOnlyIncludeSettleTranInstant" xml:space="preserve">
     <value>只顯示現金客即出轉碼</value>
+  </data>
+  <data name="wIsHiddenPlay" xml:space="preserve">
+    <value>保密玩</value>
+  </data>
+  <data name="typeHIDDEN_PLAY_Core" xml:space="preserve">
+    <value>保密玩</value>
+  </data>
+  <data name="txtWithHiddenPlay" xml:space="preserve">
+    <value>包含保密玩</value>
+  </data>
+  <data name="action_SHOWHIDDENPLAY_type" xml:space="preserve">
+    <value>顯示保密玩</value>
+  </data>
+  <data name="txtIsHiddenPlay" xml:space="preserve">
+    <value>密</value>
+  </data>
+  <data name="txtNormalRolling" xml:space="preserve">
+    <value>普通轉碼</value>
+  </data>
+ <data name="txtWithProgramRolling" xml:space="preserve">
+    <value>包含Program轉碼</value>
+  </data>
+ <data name="txtWithSettleTranInstant" xml:space="preserve">
+    <value>包含現金客即出轉碼</value>
   </data>
 </root>

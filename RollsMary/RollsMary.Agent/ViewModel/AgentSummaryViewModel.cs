@@ -1,16 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using DevExpress.Xpf.Grid;
+﻿using DevExpress.Xpf.Grid;
 using GalaSoft.MvvmLight.CommandWpf;
 using GalaSoft.MvvmLight.Messaging;
 using Microsoft.Win32;
@@ -31,6 +19,18 @@ using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Helper.GoogleTranslate;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 //using RollsMary.Base.View.Popup;
 
@@ -311,13 +311,17 @@ namespace RollsMary.Agent.ViewModel {
             ShowMDBossTelNoCommand = new RelayCommand(OnShowMDBossTelNoCommand);
             ShowMDBossIDNoCommand = new RelayCommand(OnShowMDBossIDNoCommand);
             ShowIDNoCommand = new RelayCommand(OnIDNoCommand);
-            ShowTelNoCommand = new RelayCommand(OnShowTelNoCommand);
-            ShowAgentPhotoCommand = new RelayCommand(OnShowAgentPhotoCommand);
+            ShowTelNoCommand = new RelayCommand(OnShowTelNoCommand);            
             ShowTelNoColumnCommand = new RelayCommand(OnShowTelNoColumnCommand);
             ShowAddressCommand = new RelayCommand(OnShowAddressCommand);
             Agent_SelectionChangedCommand = new RelayCommand(OnAgent_SelectionChanged);
             ShowECommunicationCommand = new RelayCommand(OnShowECommunicationCommand);
             ShowAgentFollowHistoryCommand = new RelayCommand(OnShowAgentFollowHistoryCommand);
+            //OP#44927
+            ShowHiddenPlay_WLCommand = new RelayCommand(OnShowHiddenPlay_WLCommand);
+            ShowHiddenPlay_RbCommand = new RelayCommand(OnShowHiddenPlay_RbCommand);
+            ShowHiddenPlay_CACommand = new RelayCommand(OnShowHiddenPlay_CACommand);
+
             AddNewVIPPersonCommand = new RelayCommand(OnAddNewVIPPerson);
             AddRollingCentreCommand = new RelayCommand(OnAddRollingCentreCommand);
             EditMDAgentCommand = new RelayCommand(OnEditMDAgent);
@@ -396,6 +400,10 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand ShowECommunicationCommand { get; private set; }
 
         public RelayCommand ShowAgentFollowHistoryCommand { get; private set; }
+        //OP#44927
+        public RelayCommand ShowHiddenPlay_WLCommand { get; private set; }
+        public RelayCommand ShowHiddenPlay_RbCommand { get; private set; }
+        public RelayCommand ShowHiddenPlay_CACommand { get; private set; }
 
         public RelayCommand ExportCustWinLossCommand { get; private set; }
         //public RelayCommand ShowMDBossDtlCommand { get; private set; }
@@ -957,7 +965,7 @@ namespace RollsMary.Agent.ViewModel {
         public UcPhotoViewModel UcAgentPhotoVM {
             get {
                 if (__ucAgentPhotoVM == null) {
-                    __ucAgentPhotoVM = new UcPhotoViewModel(Lang.txtUploadPhoto, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PHOTO.ToString(), false);
+                    __ucAgentPhotoVM = new UcPhotoViewModel(Lang.txtUploadPhoto, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PHOTO.ToString(), false, true, true, "查數易 - 相片", ViewModelCode.AGENT_SUMMARY);
                     __ucAgentPhotoVM.borderThickness = 0;
                     __ucAgentPhotoVM.IsUseWaterMark = true;
                     __ucAgentPhotoVM.IsShowDefaultPhoto = true;
@@ -981,7 +989,7 @@ namespace RollsMary.Agent.ViewModel {
         public UcPhotoViewModel UcAgentIDVM {
             get {
                 if (__ucAgentIDVM == null) {
-                    __ucAgentIDVM = new UcPhotoViewModel(Lang.txtUploadID, FileCategory.AGENT.ToString(), "mAgent", null, FileType.ID.ToString(), false);
+                    __ucAgentIDVM = new UcPhotoViewModel(Lang.txtUploadID, FileCategory.AGENT.ToString(), "mAgent", null, FileType.ID.ToString(), false, true, true, "查數易 - 身份證", ViewModelCode.AGENT_SUMMARY);
                     __ucAgentIDVM.borderThickness = 0;
                     __ucAgentIDVM.IsShowDefaultPhoto = true;
                     __ucAgentIDVM.IsUseWaterMark = true;
@@ -1005,7 +1013,7 @@ namespace RollsMary.Agent.ViewModel {
         public UcPhotoViewModel UcAgentPassportVM {
             get {
                 if (__ucAgentPassportVM == null) {
-                    __ucAgentPassportVM = new UcPhotoViewModel(Lang.txtUploadPassport, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PASSPORT.ToString(), false);
+                    __ucAgentPassportVM = new UcPhotoViewModel(Lang.txtUploadPassport, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PASSPORT.ToString(), false, true, true, "查數易 - 護照", ViewModelCode.AGENT_SUMMARY);
                     __ucAgentPassportVM.borderThickness = 0;
                     __ucAgentPassportVM.IsUseWaterMark = true;
                     __ucAgentPassportVM.IsShowDefaultPhoto = true;
@@ -1029,7 +1037,7 @@ namespace RollsMary.Agent.ViewModel {
         public UcPhotoViewModel UcAgentApplicationVM {
             get {
                 if (__ucAgentApplicationVM == null) {
-                    __ucAgentApplicationVM = new UcPhotoViewModel(Lang.txtUploadAppForm, FileCategory.AGENT.ToString(), "mAgent", null, FileType.APPLICATION.ToString(), false);
+                    __ucAgentApplicationVM = new UcPhotoViewModel(Lang.txtUploadAppForm, FileCategory.AGENT.ToString(), "mAgent", null, FileType.APPLICATION.ToString(), false, true, true, "查數易 - 申請表", ViewModelCode.AGENT_SUMMARY);
                     __ucAgentApplicationVM.borderThickness = 0;
                     __ucAgentApplicationVM.IsShowDefaultPhoto = true;
                     __ucAgentApplicationVM.IsUseWaterMark = true;
@@ -1053,7 +1061,7 @@ namespace RollsMary.Agent.ViewModel {
         public UcPhotoViewModel UcAgentSignatureVM {
             get {
                 if (__ucAgentSignatureVM == null) {
-                    __ucAgentSignatureVM = new UcPhotoViewModel(Lang.txtUploadSignature, FileCategory.AGENT.ToString(), "mAgent", null, FileType.SIGNATURE.ToString(), false);
+                    __ucAgentSignatureVM = new UcPhotoViewModel(Lang.txtUploadSignature, FileCategory.AGENT.ToString(), "mAgent", null, FileType.SIGNATURE.ToString(), false, true, true, "查數易 - 簽名", ViewModelCode.AGENT_SUMMARY);
                     __ucAgentSignatureVM.borderThickness = 0;
                     __ucAgentSignatureVM.IsShowDefaultPhoto = true;
                     __ucAgentSignatureVM.IsUseWaterMark = true;
@@ -1107,7 +1115,7 @@ namespace RollsMary.Agent.ViewModel {
         public UcPhotoViewModel UcPhotoVM_MDBoss {
             get {
                 if (__ucPhotoVM_MDBoss == null) {
-                    __ucPhotoVM_MDBoss = new UcPhotoViewModel(Lang.txtUploadID, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PHOTO.ToString(), true);
+                    __ucPhotoVM_MDBoss = new UcPhotoViewModel(Lang.txtUploadID, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PHOTO.ToString(), true, true, true, "查數易 - 幕老", ViewModelCode.AGENT_SUMMARY);
                     __ucPhotoVM_MDBoss.borderThickness = 0;
                     __ucPhotoVM_MDBoss.IsShowDefaultPhoto = true;
                 }
@@ -1611,12 +1619,6 @@ namespace RollsMary.Agent.ViewModel {
         public bool VisTelNo {
             get { return __VisTelNo; }
             set { Set(() => VisTelNo, ref __VisTelNo, value); }
-        }
-
-        public bool __VisAgentPhoto = false;
-        public bool VisAgentPhoto {
-            get { return __VisAgentPhoto; }
-            set { Set(() => VisAgentPhoto, ref __VisAgentPhoto, value); }
         }
 
         private bool __VisTelNoColumn = false;
@@ -2290,8 +2292,13 @@ namespace RollsMary.Agent.ViewModel {
         private string __wPokerTotalWinLoss;
         public string wPokerTotalWinLoss { get { return __wPokerTotalWinLoss; } set { Set(() => wPokerTotalWinLoss, ref __wPokerTotalWinLoss, value); } }
 
-
-
+        // 保密玩
+        private char __wIsHiddenPlay_WL = 'N';
+        public char wIsHiddenPlay_WL { get { return __wIsHiddenPlay_WL; } set { Set(() => wIsHiddenPlay_WL, ref __wIsHiddenPlay_WL, value); /*Load_CustWinLossTran();*/ } }
+        private char __wIsHiddenPlay_Rb = 'N';
+        public char wIsHiddenPlay_Rb { get { return __wIsHiddenPlay_Rb; } set { Set(() => wIsHiddenPlay_Rb, ref __wIsHiddenPlay_Rb, value); /*Load_AgentRollingAmt();*/ } }
+        private char __wIsHiddenPlay_CA = 'N';
+        public char wIsHiddenPlay_CA { get { return __wIsHiddenPlay_CA; } set { Set(() => wIsHiddenPlay_CA, ref __wIsHiddenPlay_CA, value); } }
 
 
         private int __creditAmtFirstWidth = 100;
@@ -3304,6 +3311,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (AgentSummaryData == null)
                     return;
 
+
                 DateTime? _startDate = DateTime.Today;
                 DateTime? _endDate = null;
                 DateTime? _startDT = null;
@@ -3340,7 +3348,8 @@ namespace RollsMary.Agent.ViewModel {
                     pEndDT = _endDT,
                     bSort = _LastWinLoss_UcPagerVM.SortParam,
                     bPageNum = _LastWinLoss_UcPagerVM.PageNum,
-                    bPageSize = _LastWinLoss_UcPagerVM.PageSize
+                    bPageSize = _LastWinLoss_UcPagerVM.PageSize,
+                    pWithHiddenPlay = wIsHiddenPlay_WL
                 }); ;
 
                 if (_custWinLossTranRp != null && _custWinLossTranRp.wLst != null && _custWinLossTranRp.wLst.Count() > 0) {
@@ -3530,7 +3539,8 @@ namespace RollsMary.Agent.ViewModel {
                     pYearMth = __UcDateVM.wYearMth,
                     pPlayMethod = PlayMethod,
                     pShowSubLevel = wRbStanda ? "N" : "Y",
-                    pIncludeProgramRolling = ProgramRolling
+                    pIncludeProgramRolling = ProgramRolling,
+                    pWithHiddenPlay = wIsHiddenPlay_Rb
 
                 });
 
@@ -4389,7 +4399,8 @@ namespace RollsMary.Agent.ViewModel {
                     pLocation = UcCompAllStatusVM.SelectedLocation == null ? "" : UcCompAllStatusVM.SelectedLocation.wLocation,
                     //pCompNo = LoginInfo.wCompNo --2015年7月28日09:28:54
                     pCompNo = UcCompAllStatusVM.SelectedCompany == null ? 0 : UcCompAllStatusVM.SelectedCompany.wCompNo,
-                    pCageCodeIn = UcCompAllStatusVM.SelectedCompany == null ? "" : UcCompAllStatusVM.SelectedCompany.wCageCodeIn
+                    pCageCodeIn = UcCompAllStatusVM.SelectedCompany == null ? "" : UcCompAllStatusVM.SelectedCompany.wCageCodeIn,
+                    pWithHiddenPlay = wIsHiddenPlay_CA
 
 
                 };
@@ -5119,19 +5130,6 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
-        private void OnShowAgentPhotoCommand() {
-
-            if (!VisAgentPhoto) {
-                AuthorizedModel _Authorized = __Authorized;
-                __Authorized = null;
-
-                SearchStr = "查數易 - 相片文件";
-                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowAgentPhoto" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
-                SearchStr = "";
-            }
-
-        }
-
         private void OnShowTelNoColumnCommand() {
 
             if (!VisTelNoColumn) {
@@ -5183,6 +5181,34 @@ namespace RollsMary.Agent.ViewModel {
             SearchStr = "";
         }
 
+        private void OnShowHiddenPlay_WLCommand() {
+            if (wIsHiddenPlay_WL == 'Y') {
+                wIsHiddenPlay_WL = 'N';
+                SearchStr = "查數易 - 最近輸贏數 - 顯示保密玩";
+                Check_ActionCodeProcess("SHOWHIDDENPLAY", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "wIsHiddenPlay_WL" }, ViewModelCode.AGENT_SUMMARY, null);
+                SearchStr = "";
+            } else
+                _LastWinLoss_UcPagerVM.PageNum = 1;
+        }
+
+        private void OnShowHiddenPlay_RbCommand() {
+            if (wIsHiddenPlay_Rb == 'Y') {
+                wIsHiddenPlay_Rb = 'N';
+                SearchStr = "查數易 - 轉碼概況 - 顯示保密玩";
+                Check_ActionCodeProcess("SHOWHIDDENPLAY", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "wIsHiddenPlay_Rb" }, ViewModelCode.AGENT_SUMMARY, null);
+                SearchStr = "";
+            } else
+                Load_AgentRollingAmt();
+        }
+        private void OnShowHiddenPlay_CACommand() {
+            if (wIsHiddenPlay_CA == 'Y') {
+                wIsHiddenPlay_CA = 'N';
+                SearchStr = "查數易 - 集團概況 - 顯示保密玩";
+                Check_ActionCodeProcess("SHOWHIDDENPLAY", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "wIsHiddenPlay_CA" }, ViewModelCode.AGENT_SUMMARY, null);
+                SearchStr = "";
+            } else
+                Load_AgentSummary_CompAll();
+        }
         private void Set_AgentRelation(Char pOtherAgent) {
             if (CreditControlAgent != null) {
                 if (CreatePopup(typeof(Base.View.Popup.PopupAgentRelateView).Module.Name,
@@ -5324,10 +5350,21 @@ namespace RollsMary.Agent.ViewModel {
                         else if (pParam.bType == "ShowMDBossTelNo") VisMDBossTelNo = true;
                         else if (pParam.bType == "ShowMDBossIDNo") VisMDBossIDNo = true;
                         else if (pParam.bType == "ShowIDNo") VisIDNo = true;
-                        else if (pParam.bType == "ShowAgentPhoto") VisAgentPhoto = true;
                         //else if (pParam.bType == "ShowMDBossDtl") ShowMDBossDtl = true;
                     }
 
+                    if (pActionType == "SHOWHIDDENPLAY") {
+                        if (pParam.bType == "wIsHiddenPlay_Rb") {
+                            wIsHiddenPlay_Rb = 'Y';
+                            Load_AgentRollingAmt();
+                        } else if (pParam.bType == "wIsHiddenPlay_WL") {
+                            wIsHiddenPlay_WL = 'Y';
+                            _LastWinLoss_UcPagerVM.PageNum = 1;
+                        } else if (pParam.bType == "wIsHiddenPlay_CA") {
+                            wIsHiddenPlay_CA = 'Y';
+                            Load_AgentSummary_CompAll();
+                        }
+                    }
 
                     if (pActionType == "UPDATE")
                         if ((string)pParam.bData == "CheckIVR") {
@@ -5709,6 +5746,7 @@ namespace RollsMary.Agent.ViewModel {
         public bool IsShowLastestWinLossDtl { get { return __IsShowLastestWinLossDtl; } set { Set(() => IsShowLastestWinLossDtl, ref __IsShowLastestWinLossDtl, value); } }
 
 
+        public bool IsShowHiddenPlay { get { return Check_RoleFunction("SHOWHIDDENPLAY", "AGENT_SUMMARY"); } set { } }
         private bool __IsShowPokerLastestWinLoss = false;
         private bool __IsShowPokerLastestWinLossDtl = false;
         public bool IsShowPokerLastestWinLoss { get { return __IsShowPokerLastestWinLoss; } set { Set(() => IsShowPokerLastestWinLoss, ref __IsShowPokerLastestWinLoss, value); } }
@@ -8080,7 +8118,9 @@ namespace RollsMary.Agent.ViewModel {
                         pCurrCode = ((GetAgentSummary_RollingAmtResult)_pRecord).wCurrCode,
                         pShowType = ((GetAgentSummary_RollingAmtResult)_pRecord).wCounterType,
                         pShowSubLevel = wRbStanda ? "N" : "Y",
-                        pIncludeProgramRolling = ProgramRolling
+                        pIncludeProgramRolling = ProgramRolling,
+                        pWithHiddenPlay = wIsHiddenPlay_Rb.ToString()
+
                     };
                     GetRollingByYearMthRp _u = __repository.GetRollingByYearMth(_rt);
                     if (_u.wLst != null) {
@@ -8618,7 +8658,8 @@ namespace RollsMary.Agent.ViewModel {
                             pCompNo = UcCompAllStatusVM.wCompNo,
                             pCageCodeIn = UcCompAllStatusVM.wCageCodeIn,
                             pLocationGrp = UcCompAllStatusVM.SelectedLocation.wLocationGrp,
-                            pCurrCode = ((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode
+                            pCurrCode = ((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode,
+                            pWithHiddenPlay = wIsHiddenPlay_CA
                         });
                     if (((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode != "HKD")
                         _GridView.Columns.Add(_Col_wRollAmtHKD);
@@ -8635,7 +8676,8 @@ namespace RollsMary.Agent.ViewModel {
                                 pCompNo = UcCompAllStatusVM.wCompNo,
                                 pCurrCode = ((GetAgentSummary_AmountByCurrCodeResult)_pRecord).wCurrCode,
                                 pLocation = UcCompAllStatusVM.wLocation,
-                                pPage = _pPage
+                                pPage = _pPage,
+                                pWithHiddenPlay = wIsHiddenPlay_CA
                             },
                             true, ActionType.INSERT);
                         } else {

@@ -1,3 +1,0 @@
-CREATE SCHEMA [testmdRpt]
-AUTHORIZATION [RollsMaryUser]
-GO

@@ -7,6 +7,7 @@ using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -34,6 +35,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         public AgentMDLstViewModel(IMarketingRepository pRepository) {
             __repository = pRepository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
         }
 
         #region getter and setter
@@ -106,6 +108,15 @@ namespace RollsMary.Marketing.ViewModel {
                            new RelayCommand<object>((param) => MoveNext(param))
                        );
             }
+        }
+
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
         }
 
         public void OnGetAgentCommand(string pInputAgentCode) {
@@ -349,6 +360,34 @@ namespace RollsMary.Marketing.ViewModel {
         private void Del_Data(GetAgentMDResult pItem) {
             AgentMDLst.Remove(pItem);
         }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.AGENTMDLST) {
+                if (pParam.bType == "ShowNameColumn") {
+                    VisNameColumn = true;
+                    return;
+                }
+            }
+        }
+
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+
+                SearchStr = "MD公司卡 - 中文名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.AGENTMDLST, bType = "ShowNameColumn" }, ViewModelCode.AGENTMDLST);
+
+                SearchStr = "";
+
+            }
+        }
+
+
+
+
+
+
+
 
         #endregion
     }

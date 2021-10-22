@@ -85,6 +85,8 @@ namespace RollsMary.Base.Model {
         public string wCustName { get; set; }
 
         public string wIDNo { get; set; }
+        private char _wIsHiddenPlay = 'N';
+        public char wIsHiddenPlay { get { return _wIsHiddenPlay; } set { _wIsHiddenPlay = value; } }
 
     }
 }

@@ -19,6 +19,8 @@ namespace RollsMary.Base.Model {
         public string wStatusColor { get; set; }
         public Visibility wIsInProgress { get; set; }
         public bool wFreeExpandFlag { get; set; }
+        public char wIsHiddenPlay { get; set; }
+
         private bool wIsShowDetail = true;
         public bool IsShowDetail {
             get { return wIsShowDetail; }

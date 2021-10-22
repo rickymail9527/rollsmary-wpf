@@ -1,3 +1,0 @@
-CREATE SCHEMA [telb]
-AUTHORIZATION [db_owner]
-GO

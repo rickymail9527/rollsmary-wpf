@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -1043,7 +1043,9 @@ namespace RollsMary.Marker.ViewModel {
 
         private List<Option> __wHoldYearMthopt;
         public List<Option> wHoldYearMthopt { get { return __wHoldYearMthopt; } set { Set(() => wHoldYearMthopt, ref __wHoldYearMthopt, value); } }
-
+        
+        private char __wIsHiddenPlay = 'N';
+        public char wIsHiddenPlay { get { return __wIsHiddenPlay; } set { Set(() => wIsHiddenPlay, ref __wIsHiddenPlay, value); } }
 
         private ObservableCollection<TabItem> __MarkerCreditTabItem;
 
@@ -1489,6 +1491,7 @@ namespace RollsMary.Marker.ViewModel {
             } else if (ParamIn is IVRActionVerifyRequestModel || ParamIn is FinancialCentreModel) {
                 PageMarkerType = MarkerType.IOU;
                 wRequestRID = ((FinancialCentreModel)ParamIn).RequestRID;
+                wIsHiddenPlay = ((FinancialCentreModel)ParamIn).wIsHiddenPlay;
             } else {
                 switch (ParamIn.bFunctionCd) {
                     case "MARKERDTLV2":
@@ -2149,6 +2152,7 @@ namespace RollsMary.Marker.ViewModel {
             pTM.wRollingAgentCodeIn = wRollingAgentCodeIn;
             pTM.RollingDtl = RollingDtl;
             pTM.wRequestRID = wRequestRID;
+            pTM.wIsHiddenPlay = wIsHiddenPlay;
             //是否中了黑名單
             pTM.wIsBlackListTran = CheckIsBlackListTran(UcAgentVM.wAgentCodeIn, UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName);
 

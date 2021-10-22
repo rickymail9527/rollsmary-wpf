@@ -32,9 +32,10 @@ namespace RollsMary.Others.ViewModel {
         private string __IOUType = "";
         private List<GetSMSResult> _SMSLst;
 
+
         #endregion private properties
         public IOUWarnLstViewModel() {
-
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
         }
 
         #region getters and setters
@@ -164,6 +165,15 @@ namespace RollsMary.Others.ViewModel {
             }
         }
 
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
         #endregion ICommands
 
         #region public functions
@@ -251,17 +261,26 @@ namespace RollsMary.Others.ViewModel {
 
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            ActionType _ActionType = (ActionType)Utils.ParseEnum<ActionType>(pActionType);
-            switch (_ActionType) {
-                case ActionType.INSERT:
-                    GenSMSWarnData();
-                    break;
-                case ActionType.SMS:
-                    //SaveIOUWarn();
-                    AddSMSRecord();
-                    break;
+            if (pActionType == "SEARCH_SECRET" && 
+                (pFunctionCd == ViewModelCode.IOUWARNLST || pFunctionCd == ViewModelCode.IOUWARNLST_Y || pFunctionCd == ViewModelCode.IOUWARNLST_CH || pFunctionCd == ViewModelCode.IOUWARNLST_F)) {
+                if (pParam.bType == "ShowNameColumn") {
+                    VisNameColumn = true;
+                    return;
+                }
+            } else {
+
+                ActionType _ActionType = (ActionType)Utils.ParseEnum<ActionType>(pActionType);
+                switch (_ActionType) {
+                    case ActionType.INSERT:
+                        GenSMSWarnData();
+                        break;
+                    case ActionType.SMS:
+                        //SaveIOUWarn();
+                        AddSMSRecord();
+                        break;
+                }
+                base.px_ProcessAction(pFunctionCd, pActionType, pParam);
             }
-            base.px_ProcessAction(pFunctionCd, pActionType, pParam);
         }
 
         //public override void Run_ListViewExportCommand(object pListView) {
@@ -795,7 +814,34 @@ namespace RollsMary.Others.ViewModel {
                 IsBusy = false;
             }
         }
+        private void OnShowNameColumnCommand() {
 
+            if (!VisNameColumn) {
+                if (ParamIn?.bFunctionCd == ViewModelCode.IOUWARNLST) {
+                    SearchStr = "信貸 - 借貸提示 - 戶主";
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.IOUWARNLST, bType = "ShowNameColumn" }, ViewModelCode.IOUWARNLST);
+                }
+
+                if (ParamIn?.bFunctionCd == ViewModelCode.IOUWARNLST_Y) {
+                    SearchStr = "信貸 - 借貸提示(營運) - 戶主";
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.IOUWARNLST_Y, bType = "ShowNameColumn" }, ViewModelCode.IOUWARNLST_Y);
+                }
+
+                if (ParamIn?.bFunctionCd == ViewModelCode.IOUWARNLST_F) {
+                    SearchStr = "信貸 - 借貸提示(海外) - 戶主";
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.IOUWARNLST_F, bType = "ShowNameColumn" }, ViewModelCode.IOUWARNLST_F);
+                }
+
+                if (ParamIn?.bFunctionCd == ViewModelCode.IOUWARNLST_CH) {
+                    SearchStr = "信貸 - 借貸提示(個人) - 戶主";
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.IOUWARNLST_CH, bType = "ShowNameColumn" }, ViewModelCode.IOUWARNLST_CH);
+                }
+
+                SearchStr = "";
+                return;
+            }
+
+        }
 
 
         #endregion private functions

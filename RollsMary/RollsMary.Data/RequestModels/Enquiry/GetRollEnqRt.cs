@@ -77,5 +77,11 @@ namespace RollsMary.Data.RequestModels.Enquiry {
 
         [DataMember]
         public string pIncludeIsCheckOutSettle { get; set; }
+
+        [DataMember]
+        public string pWithHiddenPlay { get; set; }
+
+        [DataMember]
+        public string pIsNormalEnq { get; set; }
     }
 }

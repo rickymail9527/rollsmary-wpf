@@ -7,8 +7,13 @@ CREATE PROCEDURE [apiSet].[Finance_UnlockAgentTel]
 (
 /*
 	版面: 15.14 Unlock Agent Tel [BO] 電話操作 - 解鎖
+	
+	DECLARE @pErrCode int
+	DECLARE @pErrMsg nvarchar(500)
 
-	EXEC [apiSet].[Finance_UnlockAgentTel] @pAgentCodeIn = '1000010053', @pDialCode = '86', @pTel = '99999999', @pLockType = 'OTP_LOCK', @pUpdBy = 0, @pErrCode = 0, @pErrMsg = ''
+	EXEC [apiSet].[Finance_UnlockAgentTel] '', '853', '66660000', 'ACCOUNT_LOCK', 10000000010060, @pErrCode OUTPUT, @pErrMsg OUTPUT
+	SELECT @pErrCode, @pErrMsg
+
 */
 	@pAgentCodeIn		VARCHAR(14),
 	@pDialCode			VARCHAR(5),
@@ -55,7 +60,7 @@ BEGIN
 
 		BEGIN
 
-			IF ISNULL(@pAgentCodeIn,'') = '' OR ISNULL(@pDialCode,'') = '' OR ISNULL(@pTel,'') = '' BEGIN
+			IF ISNULL(@pDialCode,'') = '' OR ISNULL(@pTel,'') = '' BEGIN
 				SET @pErrCode = 1000;
 				SET @pErrMsg = N'ERR_REQUIRED_ATTR_MISSING';
 				RAISERROR (@pErrMsg, 16, 1); 
@@ -155,7 +160,7 @@ BEGIN
 				FROM [dbo].[FinanceAppsApiAuthTran] aat
 				INNER JOIN [dbo].[FinanceAppsApiAuthTranDtl] aatd ON aatd.RefRowID = aat.RowID AND aat.RecStatus <> 'C'
 				LEFT JOIN [dbo].[FinanceAppsApiAuthTranDtl] unlockinfo ON unlockinfo.RefRowID = aat.RowID AND unlockinfo.StartDateTime >= aatd.StartDateTime AND 'FREE_'+aatd.ProcessID LIKE unlockinfo.ProcessID+'%'
-				WHERE aat.AgentCodeIn = ISNULL(@pAgentCodeIn, '') AND
+				WHERE (aat.AgentCodeIn = ISNULL(@pAgentCodeIn, '') OR aat.AgentCodeIn = '') AND
 					  aat.DialCode = ISNULL(@pDialCode, '') AND
 					  aat.Tel = ISNULL(@pTel, '') AND
 					  aatd.ProcessID LIKE @pLockType+'%' AND 

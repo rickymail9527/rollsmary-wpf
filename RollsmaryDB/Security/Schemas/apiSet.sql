@@ -1,3 +1,0 @@
-CREATE SCHEMA [apiSet]
-AUTHORIZATION [dbo]
-GO

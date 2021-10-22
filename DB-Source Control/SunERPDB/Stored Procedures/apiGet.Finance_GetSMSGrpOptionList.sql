@@ -30,7 +30,7 @@ BEGIN
 
 	;With cteUsrSMSGroup AS 
 	(
-		SELECT distinct wSMSType, wSMSGrp, wDesc
+		SELECT wSMSType, wSMSGrp, wDesc
 		FROM RollsMary.dbo.mUsrSMSGroup
 		WHERE wDesc NOT LIKE '%?%'
 		GROUP BY wSMSType,
@@ -60,5 +60,6 @@ BEGIN
 	
 	SELECT * FROM @sRtnLst srl 
 END
+
 
 GO

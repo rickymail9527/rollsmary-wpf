@@ -995,6 +995,11 @@ BEGIN
                                                                @pRefNo = '',
                                                                @pPlayType = 'P',
                                                                @pFxRate = NULL,
+															   @pRemark = NULL,
+															   @pCustomerRid=0,
+															   @pDepositor='',
+															   @pIDNo='',
+															   @pIsOneToOneProgram='N',
                                                                @pErrCode = @pErrCode OUTPUT,
                                                                @pErrMsg = @pErrMsg OUTPUT;
 

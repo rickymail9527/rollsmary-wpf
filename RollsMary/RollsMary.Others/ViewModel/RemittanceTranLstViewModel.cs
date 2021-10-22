@@ -29,6 +29,15 @@ namespace RollsMary.Others.ViewModel {
         private IOthersRepository _repository = new OthersRepository();
         #endregion private properties
 
+
+        public RemittanceTranLstViewModel(IOthersRepository pRepository) {
+            //_repository = pRepository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
+        }
+
+
+
+
         public override void Set_ViewModel() {
             FunctionCd = "ALLPASS_INCODE";// ViewModelCode.REMITTANCETRANLST;
             ModuleTitle = Lang.typeREMITTANCETRANLST_Core;
@@ -171,6 +180,17 @@ namespace RollsMary.Others.ViewModel {
             }
         }
 
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
+        
+
         #endregion
 
         #region function
@@ -249,6 +269,11 @@ namespace RollsMary.Others.ViewModel {
                             pParam.bFunctionCd = "REMITTANCETRAN_EXLST";
                             CreatePageRemittanceTranDtl(pParam);
                             break;
+
+                        case "SEARCH_SECRET": 
+                            VisNameColumn = true;  
+                            break;
+
                     }
                     break;
             }
@@ -383,6 +408,19 @@ namespace RollsMary.Others.ViewModel {
             }
         }
 
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+                //AuthorizedModel _Authorized = __Authorized;
+                //__Authorized = null;
+
+                SearchStr = "匯款交易 - 姓名";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.REMITTANCETRAN_EXLST, bType = "ShowNameColumn" }, ViewModelCode.REMITTANCETRAN_EXLST);
+
+                SearchStr = "";
+
+            }
+        }
         #endregion
     }
 }

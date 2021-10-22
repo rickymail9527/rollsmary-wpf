@@ -3891,6 +3891,10 @@ BEGIN
 					@pPlayType	= '',-- varchar(15)
 					@pFxRate = NULL,
 					@pRemark = NULL,
+					@pCustomerRid=0,
+					@pDepositor='',
+					@pIDNo='',
+					@pIsOneToOneProgram='N',
 					@pErrCode = @pErrCode OUTPUT,
 					@pErrMsg = @pErrMsg OUTPUT
 

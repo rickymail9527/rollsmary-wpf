@@ -66,27 +66,18 @@ BEGIN
 		INNER JOIN dbo.GiftTicketAcctTypeRule gtatr ON gtatr.GiftTicketRID = gt.RowID AND gtatr.IssueType <> ''
 		LEFT JOIN dbo.GiftSummary gs ON gtatr.GiftTicketRID = gs.GiftTicketRID AND gtatr.AccountType = gs.GiftTicketAcctType AND gs.SummaryStatus = 'ACTIVE'
 		WHERE (gtatr.RecStatus = 'A' AND gt.RecStatus = 'A')
-			OR (gs.RowID IS NOT NULL)
+			AND (gs.RowID IS NOT NULL)
 		GROUP BY gt.RowID, IIF(gtatr.IssueType = 'ONE_OFF', 'ONE_OFF', gtatr.IssueRule)
 	)
 	SELECT @pGiftTicketLstJSON = (
-		SELECT * FROM (
-			SELECT *
-			FROM cteGiftTicketLst cte
-			WHERE cte.IssueRule = 'ONE_OFF'
-
-			UNION
-
-			SELECT * 
-			FROM cteGiftTicketLst cte
-			WHERE cte.IssueRule = 'MONTHLY'
-
-			UNION
-		
-			SELECT * 
-			FROM cteGiftTicketLst cte
-			WHERE cte.IssueRule = 'YEARLY'
-		) tmp
+		SELECT *
+		FROM cteGiftTicketLst cte
+		ORDER BY CASE cte.IssueRule
+			WHEN 'ONE_OFF' THEN 1
+			WHEN 'MONTHLY' THEN 2
+			WHEN 'YEARLY' THEN 3
+			ELSE 99
+		END ASC
 		FOR JSON PATH
 	)
 
@@ -126,7 +117,7 @@ BEGIN
 		WHERE mclg.wLineGrp <> ''
 		AND mclg.wExpireYearMth = ''
 	), cteAgent AS (
-		SELECT ma.wAgentCodeIn, ma.wAgentCode, ma.wAccountType FROM RollsMary.dbo.mAgent ma
+		SELECT ma.wAgentCodeIn, ma.wAgentCode, ma.wAccountType, ma.wAgentCode_Display FROM RollsMary.dbo.mAgent ma
 		LEFT JOIN cteLineGrp c
 			ON c.wLineGrp = ma.wLineGrp
 		LEFT JOIN cteLineGrp cc
@@ -136,23 +127,23 @@ BEGIN
 			AND c.wLineGrp IS NULL
 			AND cc.wLineGrp IS NULL
 	)
-	SELECT ma.wAgentCodeIn AgentCodeIn, 
-		ma.wAgentCode AgentCode, 
-		freezeGift.Title GiftStatus, 
-		freezeSev.Title ServiceStatus, 
-		ma.wAccountType CurrentAccountType, 
-		aatt1.wUpdDt CurrentAccountTypeUpdDt, 
-		ISNULL(aatt2.wAccountTypeTo, '') LastAccountType, 
-		aatt2.wUpdDt LastAccountTypeUpdDt,
-		ISNULL(tgaf.AgentFollowLst, '') AgentFollowLst,
-		ISNULL(tmp.GiftTicketRID, 0) GiftTicketRID,
-		ISNULL(tmp.GiftTicketName, '') GiftTicketName,
-		ISNULL(tmp.IssueType, '') IssueType,
-		ISNULL(tmp.CategoryCode, '') CategoryCode,
-		ISNULL(tmp.IssueRule, '') IssueRule,
-		IIF(tmp.Qty = -1 , N'無限制',CAST (ISNULL(tmp.Qty, 0) AS NVARCHAR(100))) Qty,
-		ISNULL(tmp.UsedQty, 0) UsedQty,
-		IIF(tmp.RemainingQty = -1 , N'無限制',CAST (ISNULL(tmp.RemainingQty, 0) AS NVARCHAR(100))) RemainingQty
+	SELECT ma.wAgentCodeIn AS AgentCodeIn, 
+		ma.wAgentCode_Display AS AgentCode, 
+		freezeGift.Title AS GiftStatus, 
+		freezeSev.Title AS ServiceStatus, 
+		ma.wAccountType AS CurrentAccountType, 
+		aatt1.wUpdDt AS CurrentAccountTypeUpdDt, 
+		ISNULL(aatt2.wAccountTypeTo, '') AS LastAccountType, 
+		aatt2.wUpdDt AS LastAccountTypeUpdDt,
+		ISNULL(tgaf.AgentFollowLst, '') AS AgentFollowLst,
+		ISNULL(tmp.GiftTicketRID, 0) AS GiftTicketRID,
+		ISNULL(tmp.GiftTicketName, '') AS GiftTicketName,
+		ISNULL(tmp.IssueType, '') AS IssueType,
+		ISNULL(tmp.CategoryCode, '') AS CategoryCode,
+		ISNULL(tmp.IssueRule, '') AS IssueRule,
+		IIF(tmp.Qty = -1 , N'無限制',CAST (ISNULL(tmp.Qty, 0) AS NVARCHAR(100))) AS Qty,
+		ISNULL(tmp.UsedQty, 0) AS UsedQty,
+		IIF(tmp.RemainingQty = -1 , N'無限制',CAST (ISNULL(tmp.RemainingQty, 0) AS NVARCHAR(100))) AS RemainingQty
 	FROM cteAgent ma
 	LEFT JOIN #tmpGiftAgentFollow tgaf ON tgaf.AgentCodeIn = ma.wAgentCodeIn
 	LEFT JOIN RollsMary.DBO.eAgentAccountTypeTranV2 aatt1 
@@ -191,4 +182,5 @@ BEGIN
 		#tmpGiftAgentFollow,
 		#tmpGiftSummaryExist;
 END
+
 GO

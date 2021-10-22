@@ -1258,7 +1258,7 @@ namespace RollsMary.Data.Infos.Base {
 
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
-                    _rtnList = _dc.GetAgentSummary_RollingMonthLst(pRt.pAgentCodeIn, pRt.pYear, pRt.pCompNo, pRt.pCageCodeIn, pRt.pLocationGrp, pRt.pShowSubLevel).ToList();
+                    _rtnList = _dc.GetAgentSummary_RollingMonthLst(pRt.pAgentCodeIn, pRt.pYear, pRt.pCompNo, pRt.pCageCodeIn, pRt.pLocationGrp, pRt.pShowSubLevel, pRt.pWithHiddenPlay).ToList();
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;

@@ -38,6 +38,7 @@ namespace RollsMary.Data.Infos.Report {
             string pRtnCur = "";
             string pAgentID = "";
             string pAccountType = "";
+            string pWithHiddenPlay = "N";//OP#44929,保密玩
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
@@ -64,6 +65,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pAgentID"] is string) pAgentID = __valCollect["pAgentID"].ToString();
 
             if (__valCollect["pAccountType"] is string) pAccountType = __valCollect["pAccountType"].ToString();
+            if (__valCollect["pWithHiddenPlay"] is string) pWithHiddenPlay = __valCollect["pWithHiddenPlay"].ToString();
 
             var _accountTypeLst = pAccountType.Split(',').ToList();
 
@@ -77,7 +79,7 @@ namespace RollsMary.Data.Infos.Report {
             //if (_headerList.Count != 0) {
             _sumList = _info.GetRptBusinessRollingSum(pAgentCodeIn, pLocationGrp, pCurrCode, pCompanies, pCages,
                                                                                                 pMthAddition, pYearMth, pVIP, pGolden, pNormal, pHolder,
-                                                                                                pRollingOperate, pRollingForeign, pMarketLevelType, pRtnCur, pAccountType).ToList();
+                                                                                                pRollingOperate, pRollingForeign, pMarketLevelType, pRtnCur, pAccountType, pWithHiddenPlay).ToList();
             //}
 
             Dictionary<string, List<GetRptBusinessRollingSumResult>> _dict = new Dictionary<string, List<GetRptBusinessRollingSumResult>>();

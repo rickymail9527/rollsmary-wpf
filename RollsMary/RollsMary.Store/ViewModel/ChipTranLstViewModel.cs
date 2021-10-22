@@ -37,6 +37,11 @@ namespace RollsMary.Store.ViewModel {
         private BottomSearchMessage _searchMessage;
         private bool _isSearch = false;
 
+        public ChipTranLstViewModel(IStoreRepository pRepository) {
+            //_repository = pRepository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
+        }
+
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = "ALLPASS_INCODE"; //ViewModelCode.CHIPTRAN_I_LST;
@@ -258,6 +263,17 @@ namespace RollsMary.Store.ViewModel {
                 return __EditRollingCentreCommand;
             }
         }
+
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
+
         #region Function
 
         private async void LoadData() {
@@ -342,6 +358,16 @@ namespace RollsMary.Store.ViewModel {
                 bAgentCodeIn = ((GetChipTranResult)pRecord).wAgentCodeIn
             }, true, ActionType.EDIT, false);
         }
+
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.CHIPTRAN_B_LST) {
+                if (pParam.bType == "ShowNameColumn") { VisNameColumn = true; return; }
+            }
+        }
+
+        
 
         private void OnPopDetail(object pRecord) {
             CreatePopup_TransferAllTran(((GetChipTranResult)pRecord).wGuid);
@@ -490,6 +516,20 @@ namespace RollsMary.Store.ViewModel {
                 throw ex;
             } finally {
                 IsBusy = false;
+            }
+        }
+
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+                //AuthorizedModel _Authorized = __Authorized;
+                //__Authorized = null;
+
+                SearchStr = "存卡管理 - 中文名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.CHIPTRAN_B_LST, bType = "ShowNameColumn" }, ViewModelCode.CHIPTRAN_B_LST);
+
+                SearchStr = "";
+
             }
         }
 

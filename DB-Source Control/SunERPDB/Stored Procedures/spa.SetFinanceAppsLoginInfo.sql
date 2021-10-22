@@ -188,7 +188,7 @@ BEGIN
 				 ali.InactiveLogout = ISNULL(ds.InactiveLogout, ali.InactiveLogout),
 				 ali.NeedAuth = ISNULL(ds.NeedAuth, ali.NeedAuth)
             FROM dbo.FinanceAppsLoginInfo ali
-			INNER JOIN #sDataSet_SetFinanceAppsLoginInfo ds ON ds.DialCode = ali.DialCode AND ds.Tel = ali.Tel
+			INNER JOIN #sDataSet_SetFinanceAppsLoginInfo ds ON ds.DialCode = ali.DialCode AND ds.Tel = ali.Tel AND (ds.AgentCodeIn = ali.AgentCodeIn OR ds.AgentCodeIn IS NULL)
 			WHERE ds.RecordState = 'U'
 			AND   ali.IsActive = 'Y'
 		END
