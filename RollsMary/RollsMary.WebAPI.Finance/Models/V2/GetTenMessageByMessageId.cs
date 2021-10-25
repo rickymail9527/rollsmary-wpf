@@ -60,7 +60,7 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         public string wDesc { get; set; }
 
         [JsonProperty(PropertyName = "isReaded")]
-        public string IsReaded { get; set; }
+        public char IsReaded { get; set; }
 
     }
 
