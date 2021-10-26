@@ -11,6 +11,7 @@ CREATE PROCEDURE  [spq].[GetRptChipCapitalTranByType]
 	    --2020-05-12 OP#38288 [Cage] 存碼報表增加篩選選項
 		--2020-05-13_11:13:02 加上UAT &  Live差異，未Sync回Local的部分(Original UAT Updated by ACS\carey.chan 2020-04-06 16:08)
 		--2020-05-20 17:07 OP#38288 Fix 搜尋類型選擇凍結存款單（@pType='H'）時增加篩選選項，類型類型也過濾問題
+		--2020-12-07 OP#41854  存碼報表中加入授權人
 	*/
 	@pAgentCodeIn AS VARCHAR(14) = NULL,
 	@pTranType AS VARCHAR(2),
@@ -109,7 +110,8 @@ SELECT TOP 1
 	CAST('wTelbCustomerID' AS VARCHAR(30)) AS wTelbCustomerID,
 	CAST('wStoreType' AS VARCHAR(10)) AS wStoreType,
 	CAST('wIsSysTran' AS VARCHAR(1)) AS wIsSysTran,
-	CAST('' AS NVARCHAR(50)) AS wDeptCName
+	CAST('' AS NVARCHAR(50)) AS wDeptCName,
+	CAST('wAuthByCName' AS NVARCHAR(30)) AS wAuthByCName
 	FROM eChipTran c
 	RETURN
 --*/
@@ -182,12 +184,12 @@ SELECT TOP 1
 			(
 				SELECT RowID, wDate, wCurDateTime, wOrgDate, wAgentCodeIn, wCompNo, wCageCodeIn, wRefNo, wCashChip, wNNChip,
 				wRemark, wStatus, wLastSettleDate, wTotSetAmt_Cash, wGrpTotAmt_Cash, wTranType, wType, wTotSetAmt_NN, wCurrCode,
-				wUpdBy, wAuthBy, wCustomerRid, wIsInternal, ecct.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', ecct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ecct.wGuid) > 0) THEN 'N' ELSE 'Y' END
+				wUpdBy, wAuthBy, wCustomerRid, wIsInternal, wIsInterest, ecct.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', ecct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ecct.wGuid) > 0) THEN 'N' ELSE 'Y' END
 				FROM dbo.eCustomerChipTran AS ecct
 				UNION ALL
 				SELECT RowID, wDate, wCurDateTime, wOrgDate, wAgentCodeIn, wCompNo, wCageCodeIn, wRefNo, wCashChip, wNNChip,
 				wRemark, wStatus, wLastSettleDate, wTotSetAmt_Cash, wGrpTotAmt_Cash, wTranType, wType, wTotSetAmt_NN, wCurrCode,
-				wUpdBy, wAuthBy, wCustomerRid, wIsInternal, vcct.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', vcct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vcct.wGuid) > 0) THEN 'N' ELSE 'Y' END
+				wUpdBy, wAuthBy, wCustomerRid, wIsInternal, wIsInterest, vcct.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', vcct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vcct.wGuid) > 0) THEN 'N' ELSE 'Y' END
 				FROM arch.vwCustomerChipTran AS vcct WHERE @sUseArchCustomerChipTran = 'Y'
 			)
 			SELECT
@@ -210,7 +212,8 @@ SELECT TOP 1
 				ct.wCurrCode, mc.wTelbCustomerID,
 				ct.wStoreType,
 				ct.wIsSysTran,
-				ISNULL(md.wCName, '') AS wDeptCName
+				ISNULL(md.wCName, '') AS wDeptCName,
+				ISNULL(uu.wCName, N'') AS wAuthByCName
 			FROM
 				cteAllCustomerChipTran ct WITH (NOLOCK)
 			LEFT JOIN
@@ -259,6 +262,7 @@ SELECT TOP 1
 					(@pLocationGrp= '' or m.wLocationGrp = @pLocationGrp)
 				And 
 					(@pIsInternal = 'Y' or (ct.wIsInternal = @pIsInternal /*AND a.wType = 'AGENT'*/))
+            --    AND wIsInterest = 'N'
 			    And 
 					(@pDepositor = ''  or mc.wCustCName Like '%'+@pDepositor+'%')
 				AND 
@@ -275,12 +279,12 @@ SELECT TOP 1
 			;WITH cteAllChipTran AS (
 				SELECT RowID, wDate, wCurDateTime, wCashChip, wNNChip, wAgentCodeIn, wOrgDate, wCompNo, wCageCodeIn, wRefNo, wRemark,
 				wSysRemark, wStatus, wLastSettleDate, wTotSetAmt_Cash, wGrpTotAmt_Cash, wType, wTranType, wTotSetAmt_NN, wCurrCode,
-				wUpdBy, wAuthBy, wCustomerRid, wIsInternal, ect.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', ect.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ect.wGuid) > 0) THEN 'N' ELSE 'Y' END
+				wUpdBy, wAuthBy, wCustomerRid, wIsInternal, wIsInterest, ect.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', ect.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ect.wGuid) > 0) THEN 'N' ELSE 'Y' END
 				FROM dbo.eChipTran AS ect WITH (nolock)
 				UNION ALL
 				SELECT RowID, wDate, wCurDateTime, wCashChip, wNNChip, wAgentCodeIn, wOrgDate, wCompNo, wCageCodeIn, wRefNo, wRemark,
 				wSysRemark, wStatus, wLastSettleDate, wTotSetAmt_Cash, wGrpTotAmt_Cash, wType, wTranType, wTotSetAmt_NN, wCurrCode,
-				wUpdBy, wAuthBy, wCustomerRid, wIsInternal , vct.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', vct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vct.wGuid) > 0) THEN 'N' ELSE 'Y' END
+				wUpdBy, wAuthBy, wCustomerRid, wIsInternal , wIsInterest, vct.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', vct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vct.wGuid) > 0) THEN 'N' ELSE 'Y' END
 				FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArchChipTran = 'Y'
 			)
 			SELECT
@@ -303,7 +307,8 @@ SELECT TOP 1
 				ct.wCurrCode, '' AS wTelbCustomerID,
 				ct.wStoreType,
 				ct.wIsSysTran,
-				ISNULL(md.wCName, '') AS wDeptCName
+				ISNULL(md.wCName, '') AS wDeptCName,
+				ISNULL(uu.wCName, N'') AS wAuthByCName
 			FROM
 				cteAllChipTran ct WITH (NOLOCK)
 			LEFT JOIN
@@ -363,6 +368,7 @@ SELECT TOP 1
 					(@pLocationGrp= '' OR m.wLocationGrp = @pLocationGrp)
 				AND 
 					(@pIsInternal = 'Y' OR (ct.wIsInternal = @pIsInternal /*AND a.wType = 'AGENT'*/))
+             --   AND wIsInterest = 'N'
 				AND 
 					(@pDepositor = ''  OR mc.wCustCName LIKE '%'+@pDepositor+'%')
 				AND 
@@ -405,7 +411,8 @@ SELECT TOP 1
 					ct.wTranType, ct.wRate, ct.wDayIssueInterest,ct.wCurrCode, '' AS wTelbCustomerID,
 					'' AS wStoreType,
 					ct.wIsSysTran,
-					ISNULL(md.wCName, '') AS wDeptCName
+					ISNULL(md.wCName, '') AS wDeptCName,
+					ISNULL(uu.wCName, N'') AS wAuthByCName
 					--------------------------------
 				FROM
 					cteAllCapitalTran ct WITH (NOLOCK)
