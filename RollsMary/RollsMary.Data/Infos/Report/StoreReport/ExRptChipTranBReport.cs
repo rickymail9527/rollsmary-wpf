@@ -1,13 +1,13 @@
-﻿using GemBox.Spreadsheet;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Resources;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Drawing;
 using System.Linq;
+using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Data.Infos.Report.Store {
 
@@ -124,10 +124,10 @@ namespace RollsMary.Data.Infos.Report.Store {
                         pCompaniesStr = _companiesStr;
                     }
                 }
-                List<GetRptChipCapitalTranByTypeResult> _lstMain = _info.GetChipCapitalTranByType(pAgentCodeIn, pTranType, pType, pLineGrp, pFDate, pTDate, pCompNo, pCageCodeIn, pAgentCName, pCustName, "", "CA", 0, pLocation, pLocationGrp, pIsInternal, pDepositor, pIsInternalUse, pIsSysTran, pIncludeInactiveAccount).Where(q => q.wCurrCode == pCurrCode || pCurrCode == "").ToList();
+                List<GetRptChipCapitalTranByTypeNoInterestResult> _lstMain = _info.GetRptChipCapitalTranByTypeNoInterest(pAgentCodeIn, pTranType, pType, pLineGrp, pFDate, pTDate, pCompNo, pCageCodeIn, pAgentCName, pCustName, "", "CA", 0, pLocation, pLocationGrp, pIsInternal, pDepositor, pIsInternalUse, pIsSysTran, pIncludeInactiveAccount).Where(q => q.wCurrCode == pCurrCode || pCurrCode == "").ToList();
 
                 if (!__isMacauTime && _lstMain.Count() > 0) {
-                    foreach (GetRptChipCapitalTranByTypeResult _rec in _lstMain) {
+                    foreach (GetRptChipCapitalTranByTypeNoInterestResult _rec in _lstMain) {
                         if (_rec.wCurDateTime != null) {
                             _rec.wCurDateTime = ((DateTime)_rec.wCurDateTime).AddHours(-8).AddHours(__timeZoneDiff);
                             ((DateTime)_rec.wCurDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wCurDateTime)) ? 1 : 0);
@@ -208,7 +208,7 @@ namespace RollsMary.Data.Infos.Report.Store {
 
                     _ws = __excel.Worksheets[_CurWorksheets];
 
-                    List<GetRptChipCapitalTranByTypeResult> _lst = _lstMain.Where(q => q.wCurrCode == _Curr.Key.wCurrCode).ToList();
+                    List<GetRptChipCapitalTranByTypeNoInterestResult> _lst = _lstMain.Where(q => q.wCurrCode == _Curr.Key.wCurrCode).ToList();
 
                     if (_lst.Count() > 0) {
                         int _rowNum = _startRow;
