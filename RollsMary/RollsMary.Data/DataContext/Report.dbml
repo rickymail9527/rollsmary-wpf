@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.ReportContext" ContextNamespace="RollsMary.Data.DataContext.ReportContext" Class="ReportDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString1" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetRptAgentRoveTran" Method="GetRptAgentRoveTran">
     <Parameter Name="pRowId" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
@@ -16062,6 +16062,22 @@
       <Column Name="wIsSysTran" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wDeptCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAuthByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptRoleFunctionList_ByRoleCd" Method="GetRptRoleFunctionList_ByRoleCd">
+    <Parameter Name="pRoleCd" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pTitle" Type="System.String" DbType="VarChar(100)" />
+    <ElementType Name="GetRptRoleFunctionList_ByRoleCdResult">
+      <Column Name="wParentCd" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
+      <Column Name="wFunctionCd" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
+      <Column Name="[VIEW]" Member="VIEW" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="MENU" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="SEARCH" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="[INSERT]" Member="INSERT" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="[UPDATE]" Member="UPDATE" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="[DELETE]" Member="DELETE" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="[PRINT]" Member="PRINT" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="EXPORT" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

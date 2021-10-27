@@ -12607,6 +12607,96 @@ namespace RollsMary.Master.MasterService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GenAccessTokenRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
+    [System.SerializableAttribute()]
+    public partial class GenAccessTokenRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pParamField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pParam {
+            get {
+                return this.pParamField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pParamField, value) != true)) {
+                    this.pParamField = value;
+                    this.RaisePropertyChanged("pParam");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetExcelExportRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
+    [System.SerializableAttribute()]
+    public partial class GetExcelExportRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wReportTokenField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wReportToken {
+            get {
+                return this.wReportTokenField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wReportTokenField, value) != true)) {
+                    this.wReportTokenField = value;
+                    this.RaisePropertyChanged("wReportToken");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="OnlyBaseRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Master.MasterService.SetAuthorSourceRt))]
@@ -14810,6 +14900,46 @@ namespace RollsMary.Master.MasterService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GenAccessTokenRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
+    [System.SerializableAttribute()]
+    public partial class GenAccessTokenRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string bTokenField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string bToken {
+            get {
+                return this.bTokenField;
+            }
+            set {
+                this.bTokenField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetExcelExportRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Report")]
+    [System.SerializableAttribute()]
+    public partial class GetExcelExportRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private byte[] pDataField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public byte[] pData {
+            get {
+                return this.pDataField;
+            }
+            set {
+                this.pDataField = value;
             }
         }
     }
@@ -25861,6 +25991,18 @@ namespace RollsMary.Master.MasterService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/SetAgentCategory", ReplyAction="http://tempuri.org/IMasterService/SetAgentCategoryResponse")]
         System.Threading.Tasks.Task<RollsMary.Master.MasterService.SetBaseRp> SetAgentCategoryAsync(RollsMary.Master.MasterService.SetAgentCategoryRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/GenAccessToken", ReplyAction="http://tempuri.org/IMasterService/GenAccessTokenResponse")]
+        RollsMary.Master.MasterService.GenAccessTokenRp GenAccessToken(RollsMary.Master.MasterService.GenAccessTokenRt rt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/GenAccessToken", ReplyAction="http://tempuri.org/IMasterService/GenAccessTokenResponse")]
+        System.Threading.Tasks.Task<RollsMary.Master.MasterService.GenAccessTokenRp> GenAccessTokenAsync(RollsMary.Master.MasterService.GenAccessTokenRt rt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/ExcelExport", ReplyAction="http://tempuri.org/IMasterService/ExcelExportResponse")]
+        RollsMary.Master.MasterService.GetExcelExportRp ExcelExport(RollsMary.Master.MasterService.GetExcelExportRt rt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/ExcelExport", ReplyAction="http://tempuri.org/IMasterService/ExcelExportResponse")]
+        System.Threading.Tasks.Task<RollsMary.Master.MasterService.GetExcelExportRp> ExcelExportAsync(RollsMary.Master.MasterService.GetExcelExportRt rt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/GetDeviceList", ReplyAction="http://tempuri.org/IMasterService/GetDeviceListResponse")]
         RollsMary.Master.MasterService.GetDeviceListRp GetDeviceList(RollsMary.Master.MasterService.GetDeviceListRt pRt);
         
@@ -26569,6 +26711,22 @@ namespace RollsMary.Master.MasterService {
         
         public System.Threading.Tasks.Task<RollsMary.Master.MasterService.SetBaseRp> SetAgentCategoryAsync(RollsMary.Master.MasterService.SetAgentCategoryRt pRt) {
             return base.Channel.SetAgentCategoryAsync(pRt);
+        }
+        
+        public RollsMary.Master.MasterService.GenAccessTokenRp GenAccessToken(RollsMary.Master.MasterService.GenAccessTokenRt rt) {
+            return base.Channel.GenAccessToken(rt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Master.MasterService.GenAccessTokenRp> GenAccessTokenAsync(RollsMary.Master.MasterService.GenAccessTokenRt rt) {
+            return base.Channel.GenAccessTokenAsync(rt);
+        }
+        
+        public RollsMary.Master.MasterService.GetExcelExportRp ExcelExport(RollsMary.Master.MasterService.GetExcelExportRt rt) {
+            return base.Channel.ExcelExport(rt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Master.MasterService.GetExcelExportRp> ExcelExportAsync(RollsMary.Master.MasterService.GetExcelExportRt rt) {
+            return base.Channel.ExcelExportAsync(rt);
         }
         
         public RollsMary.Master.MasterService.GetDeviceListRp GetDeviceList(RollsMary.Master.MasterService.GetDeviceListRt pRt) {

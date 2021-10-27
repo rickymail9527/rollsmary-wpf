@@ -1830,6 +1830,16 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptChipTranONReport(__valCollect);
                     break;
                 #endregion
+
+
+
+                #region 權根管理
+                // 權根管理
+                case "rRoleFunctionListReport":
+                    _rpt = new ExRptRoleFunctionList(__valCollect);
+                    break;
+                #endregion
+
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);
