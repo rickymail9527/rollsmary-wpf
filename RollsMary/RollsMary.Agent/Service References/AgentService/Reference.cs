@@ -98447,12 +98447,6 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<decimal> wCIOURollField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCageCNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCageCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wCashRollCField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -98468,10 +98462,10 @@ namespace RollsMary.Agent.AgentService {
         private string wCompNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wCompNoField;
+        private System.Nullable<int> wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wCurDateTimeField;
+        private System.Nullable<System.DateTime> wCurDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCodeField;
@@ -98551,32 +98545,6 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCageCName {
-            get {
-                return this.wCageCNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCageCNameField, value) != true)) {
-                    this.wCageCNameField = value;
-                    this.RaisePropertyChanged("wCageCName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCageCodeIn {
-            get {
-                return this.wCageCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCageCodeInField, value) != true)) {
-                    this.wCageCodeInField = value;
-                    this.RaisePropertyChanged("wCageCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wCashRollC {
             get {
                 return this.wCashRollCField;
@@ -98642,7 +98610,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wCompNo {
+        public System.Nullable<int> wCompNo {
             get {
                 return this.wCompNoField;
             }
@@ -98655,7 +98623,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wCurDateTime {
+        public System.Nullable<System.DateTime> wCurDateTime {
             get {
                 return this.wCurDateTimeField;
             }
