@@ -48,7 +48,7 @@
 
 
         <AdornerDecorator>
-            <ScrollViewer ScrollViewer.HorizontalScrollBarVisibility="Auto">
+            <ScrollViewer>
                 <Grid Margin="0" b:IgnoreMouseWheelGridBehavior.IgnoreMouseWheel="True">
                     <DataGrid
                         x:Name="DataGrid"
@@ -69,7 +69,7 @@
                         IsSynchronizedWithCurrentItem="True"
                         ItemsSource="{Binding GetRollingCenterLstRst, IsAsync=True}"
                         RowDetailsVisibilityMode="Visible"
-                        ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
                         ScrollViewer.VerticalScrollBarVisibility="Disabled"
                         SelectionMode="Single"
                         SelectionUnit="FullRow">
@@ -239,7 +239,7 @@
                                 Binding="{Binding wCName}"
                                 Header="{x:Static lang:Lang.wCName}" />-->
 
-                            <DataGridTemplateColumn 
+                            <DataGridTemplateColumn
                                 Width="Auto"
                                 MinWidth="130"
                                 Header="{x:Static lang:Lang.wCName}"
@@ -247,9 +247,7 @@
                                 SortMemberPath="OnShowName">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock
-                                            Text="{Binding wCName}"
-                                            Visibility="{Binding Path=DataContext.VisNameColumn, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
+                                        <TextBlock Text="{Binding wCName}" Visibility="{Binding Path=DataContext.VisNameColumn, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
