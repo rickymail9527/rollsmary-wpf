@@ -124,10 +124,12 @@ namespace RollsMary.Data.Infos.Report.Store {
                         pCompaniesStr = _companiesStr;
                     }
                 }
-                List<GetRptChipCapitalTranByTypeNoInterestResult> _lstMain = _info.GetRptChipCapitalTranByTypeNoInterest(pAgentCodeIn, pTranType, pType, pLineGrp, pFDate, pTDate, pCompNo, pCageCodeIn, pAgentCName, pCustName, "", "CA", 0, pLocation, pLocationGrp, pIsInternal, pDepositor, pIsInternalUse, pIsSysTran, pIncludeInactiveAccount).Where(q => q.wCurrCode == pCurrCode || pCurrCode == "").ToList();
+
+
+                List<GetRptChipCapitalTranByTypeResult> _lstMain = _info.GetChipCapitalTranByType(pAgentCodeIn, pTranType, pType, pLineGrp, pFDate, pTDate, pCompNo, pCageCodeIn, pAgentCName, pCustName, "", "CA", 0, pLocation, pLocationGrp, pIsInternal, pDepositor, pIsInternalUse, pIsSysTran, pIncludeInactiveAccount).Where(q => q.wCurrCode == pCurrCode || pCurrCode == "").ToList();
 
                 if (!__isMacauTime && _lstMain.Count() > 0) {
-                    foreach (GetRptChipCapitalTranByTypeNoInterestResult _rec in _lstMain) {
+                    foreach (GetRptChipCapitalTranByTypeResult _rec in _lstMain) {
                         if (_rec.wCurDateTime != null) {
                             _rec.wCurDateTime = ((DateTime)_rec.wCurDateTime).AddHours(-8).AddHours(__timeZoneDiff);
                             ((DateTime)_rec.wCurDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wCurDateTime)) ? 1 : 0);
@@ -208,7 +210,7 @@ namespace RollsMary.Data.Infos.Report.Store {
 
                     _ws = __excel.Worksheets[_CurWorksheets];
 
-                    List<GetRptChipCapitalTranByTypeNoInterestResult> _lst = _lstMain.Where(q => q.wCurrCode == _Curr.Key.wCurrCode).ToList();
+                    List<GetRptChipCapitalTranByTypeResult> _lst = _lstMain.Where(q => q.wCurrCode == _Curr.Key.wCurrCode).ToList();
 
                     if (_lst.Count() > 0) {
                         int _rowNum = _startRow;

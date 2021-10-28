@@ -1064,7 +1064,7 @@ namespace RollsMary.Data.Infos {
 
                 // 存卡報表
                 case "rChipTranBReport":
-                    _rpt = new ExRptChipTranBReport(__valCollect);
+                    _rpt = new ExRptChipTranBReportNoInterest(__valCollect);
                     // _rtnArr = ExportChipTranBReport(pIsReturnStream);
                     break;
 
