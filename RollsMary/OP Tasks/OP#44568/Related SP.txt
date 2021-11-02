@@ -1,0 +1,53 @@
+Use RollsMary	
+--[Report] 加入交易碼明細報表
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mParam WHERE wFunctionCd ='RECHIPTRANDISCOUNTCHIPRPT')
+	INSERT INTO dbo.mParam
+	(
+		wFunctionCd,
+		wParamName,
+		wLabelName,
+		wParamType,
+		wDesc,
+		wSourceType,
+		wSource,
+		wInputValidation,
+		wIsNull,
+		wInternalRemark,
+		wHasAllOption,
+		wSort
+	)
+	VALUES
+	(  'RECHIPTRANDISCOUNTCHIPRPT', 'pAgentCodeIn={0}&pAgentID={1}&pAgentCName={2}&pAgentCode={3}','global_txtAgent','UC_AGENT','','','','','',N'戶口','N',1),
+	(  'RECHIPTRANDISCOUNTCHIPRPT', 'pAgentCNameSearch={0}','global_txtName','TEXTBOX','','','','','',N'姓名','N',2),
+	(  'RECHIPTRANDISCOUNTCHIPRPT', 'pCustCName={0}','txtCustCName','TEXTBOX','','','','','',N'存/提款人','N',3),
+	(  'RECHIPTRANDISCOUNTCHIPRPT', 'pLocation={0}&pLocationName={1}&pLocationGrp={2}&pCompanies={3}&pCageCodeIn={9}','global_txtComp','UC_COMP_D','','','','','',N'地區和公司','N',4),
+	(  'RECHIPTRANDISCOUNTCHIPRPT', 'pFDate={0}&pTDate={1}','','UC_DATE_P','','','','','',N'時間段','N',5),
+	(  'RECHIPTRANDISCOUNTCHIPRPT', 'pShowUsrId={0}','txtDisplay','LISTBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.ShowUsrIdLst','','',N'員工編號,員工名稱','N',6),
+	(  'RECHIPTRANDISCOUNTCHIPRPT', 'pIncludeInactiveAccount={0}','txtIncludeInactiveAccount','CHECKBOX','','','','','',N'連不活躍戶口','N',7)
+
+SELECT * FROM	dbo.mParam mp WHERE mp.wFunctionCd = 'RECHIPTRANDISCOUNTCHIPRPT'
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction mf WHERE wFunctionCd ='RECHIPTRANDISCOUNTCHIPRPT')
+	INSERT INTO dbo.mFunction
+	(
+	    wFunctionCd,
+	    wParentCd,
+	    wNamespace,
+	    wActionType,
+	    wStatus,
+	    wDllName,
+	    wSort,
+	    wChkStaffCard,
+	    wChkActionCode,
+	    wChkAuthStaffCard,
+	    wChkAuthActionCode,
+	    wChkIVR,
+	    wIsKeepLog,
+	    wReqAgentLock,
+	    wDesc
+	)
+	VALUES
+	(   'RECHIPTRANDISCOUNTCHIPRPT','DEPOSITCONDRPT','RollsMary.Report.View.ReportSummaryView','EXPORT','A','RollsMary.Report.dll','7','Y','N','N','N','N','Y','N',''),
+	(   'RECHIPTRANDISCOUNTCHIPRPT','DEPOSITCONDRPT','RollsMary.Report.View.ReportSummaryView','REPORT','A','RollsMary.Report.dll','7','N','N','N','N','N','Y','N','')
+SELECT * FROM dbo.mFunction mf WHERE mf.wFunctionCd ='RECHIPTRANDISCOUNTCHIPRPT'

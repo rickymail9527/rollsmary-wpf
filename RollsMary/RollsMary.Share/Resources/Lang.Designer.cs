@@ -25291,6 +25291,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 買入.
+        /// </summary>
+        public static string txtBUY {
+            get {
+                return ResourceManager.GetString("txtBUY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 買碼.
         /// </summary>
         public static string txtBuyChip {
@@ -60745,6 +60754,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 賣出.
+        /// </summary>
+        public static string txtSELL {
+            get {
+                return ResourceManager.GetString("txtSELL", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 傳送.
         /// </summary>
         public static string txtSend {
@@ -81967,6 +81985,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRDISPLAYOV1MRPT_Report {
             get {
                 return ResourceManager.GetString("typeRDISPLAYOV1MRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 交易碼明細報表.
+        /// </summary>
+        public static string typeRECHIPTRANDISCOUNTCHIPRPT_Report {
+            get {
+                return ResourceManager.GetString("typeRECHIPTRANDISCOUNTCHIPRPT_Report", resourceCulture);
             }
         }
         

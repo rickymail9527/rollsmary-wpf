@@ -35282,4 +35282,13 @@
  <data name="txtWithSettleTranInstant" xml:space="preserve">
     <value>包含現金客即出轉碼</value>
   </data>
+  <data name="typeRECHIPTRANDISCOUNTCHIPRPT_Report" xml:space="preserve">
+    <value>交易碼明細報表</value>
+  </data>
+  <data name="txtBUY" xml:space="preserve">
+    <value>買入</value>
+  </data>
+  <data name="txtSELL" xml:space="preserve">
+    <value>賣出</value>
+  </data>
 </root>

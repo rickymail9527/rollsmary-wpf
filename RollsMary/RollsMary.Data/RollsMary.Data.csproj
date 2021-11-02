@@ -913,6 +913,7 @@
     <Compile Include="Infos\Report\StoreReport\ExRptChipStore2_DICJ.cs" />
     <Compile Include="Infos\Report\StoreReport\ExRptChipTranBReportNoInterest.cs" />
     <Compile Include="Infos\Report\StoreReport\ExRptChipTranBReport_DICJ.cs" />
+    <Compile Include="Infos\Report\StoreReport\ExRptChipTranDiscountChip.cs" />
     <Compile Include="Infos\Report\StoreReport\ExRptChipTranONReport.cs" />
     <Compile Include="Infos\Report\StoreReport\ExRptChipTranReport_DICJ.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptAccTypeWillUpDn.cs" />

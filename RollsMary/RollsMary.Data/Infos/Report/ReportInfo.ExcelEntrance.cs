@@ -411,6 +411,13 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptStoreTypeTranLstReport(__valCollect);
                     break;
 
+
+                // 交易碼明細報表
+                case "RECHIPTRANDISCOUNTCHIPRPT":
+                    _rpt = new ExRptChipTranDiscountChip(__valCollect);
+                    break;
+
+
                 #endregion
 
                 #region 消費(沒有轉碼)戶口報表(RAGEXWITHOUTROLLSTRPT)

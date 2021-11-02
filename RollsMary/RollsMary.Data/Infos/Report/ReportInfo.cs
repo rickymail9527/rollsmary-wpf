@@ -3116,6 +3116,19 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        //GetChipTrandDiscountChipResult
+        public List<GetRpteChipTranDiscountChipResult> GetRpteChipTranDiscountChip(string pAgentCodeIn, string pAgentCName, string pDepositor, int pCompNo, string pCageCodeIn, DateTime? pFDateTime, DateTime? pTDateTime,  string pIncludeInactiveAccount = "Y") {
+            try {
+                List<GetRpteChipTranDiscountChipResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRpteChipTranDiscountChip(pAgentCodeIn, pAgentCName, pDepositor, pCompNo, pCageCodeIn, pFDateTime, pTDateTime, pIncludeInactiveAccount).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
     }
 
