@@ -2,28 +2,28 @@
 
     public class TestCaseModel {
         public long RowID { get; set; }
-        public string wVersion { get; set; }
-        public string wFunctionName { get; set; }
-        public string wInputJson { get; set; }
-        public string wResultJson { get; set; }
-        public string wResultCode { get; set; }
-        public int wMaxSec { get; set; }
-        public string wIsCoreCase { get; set; }
-        public string wType { get; set; }
-        public int wSeq { get; set; }
-        public string wDesc { get; set; }
-        public string wRemark { get; set; }
-        public string wExpectTestResult { get; set; }
-        public int? wRtnErrCode { get; set; }
-        public string wRtnMsg { get; set; }
-        public string wActionType { get; set; }
-        public string wKeyName { get; set; }
-        public string wKeyValueType { get; set; }
-        public string wKeyValue { get; set; }
-        public string wDBName { get; set; }
-        public string wTableName { get; set; }
-        public string wSqlBody { get; set; }
-        public string wMappingID { get; set; }
-        public string wStatus { get; set; }
+        public string Version { get; set; }
+        public string FunctionName { get; set; }
+        public string InputJson { get; set; }
+        public string ResultJson { get; set; }
+        public string ResultCode { get; set; }
+        public int MaxSec { get; set; }
+        public string IsCoreCase { get; set; }
+        public string Type { get; set; }
+        public int Seq { get; set; }
+        public string Desc { get; set; }
+        public string Remark { get; set; }
+        public string ExpectTestResult { get; set; }
+        public int? RtnErrCode { get; set; }
+        public string RtnMsg { get; set; }
+        public string ActionType { get; set; }
+        public string KeyName { get; set; }
+        public string KeyValueType { get; set; }
+        public string KeyValue { get; set; }
+        public string DBName { get; set; }
+        public string TableName { get; set; }
+        public string SqlBody { get; set; }
+        public string MappingID { get; set; }
+        public string Status { get; set; }
     }
 }

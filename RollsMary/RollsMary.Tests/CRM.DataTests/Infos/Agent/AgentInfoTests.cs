@@ -52,8 +52,8 @@ namespace CRM.Data.Infos.Agent.Tests {
 
         [Test()]
         public void GetDownlineSettingsTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetDownlineSettings")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetDownlineSettings").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetDownlineSettings")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetDownlineSettings").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -63,8 +63,8 @@ namespace CRM.Data.Infos.Agent.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetDownlineSettingsResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetDownlineSettings(JsonConvert.DeserializeObject<GetDownlineSettingsRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))
+                            _rtnList = __info.GetDownlineSettings(JsonConvert.DeserializeObject<GetDownlineSettingsRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetDownlineSettingsResult), __testresultlist);
 
@@ -96,8 +96,8 @@ namespace CRM.Data.Infos.Agent.Tests {
 
         [Test()]
         public void GetAccountAnalysisTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAccountAnalysis")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountAnalysis").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAccountAnalysis")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAccountAnalysis").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -107,8 +107,8 @@ namespace CRM.Data.Infos.Agent.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAccountAnalysisResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetAccountAnalysis(JsonConvert.DeserializeObject<GetAccountAnalysisRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))
+                            _rtnList = __info.GetAccountAnalysis(JsonConvert.DeserializeObject<GetAccountAnalysisRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAccountAnalysisResult), __testresultlist);
 
@@ -141,8 +141,8 @@ namespace CRM.Data.Infos.Agent.Tests {
 
         [Test()]
         public void GetAccountAnalysisAgentInfoTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAccountAnalysisAgentInfo")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountAnalysisAgentInfo").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAccountAnalysisAgentInfo")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAccountAnalysisAgentInfo").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -152,8 +152,8 @@ namespace CRM.Data.Infos.Agent.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAccountAnalysisAgentInfoResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetAccountAnalysisAgentInfo(JsonConvert.DeserializeObject<GetAccountAnalysisAgentInfoRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))
+                            _rtnList = __info.GetAccountAnalysisAgentInfo(JsonConvert.DeserializeObject<GetAccountAnalysisAgentInfoRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAccountAnalysisAgentInfoResult), __testresultlist);
 
@@ -185,8 +185,8 @@ namespace CRM.Data.Infos.Agent.Tests {
 
         [Test()]
         public void GetAccountAnalysisAgentRollingTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAccountAnalysisAgentRolling")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountAnalysisAgentRolling").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAccountAnalysisAgentRolling")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAccountAnalysisAgentRolling").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -196,8 +196,8 @@ namespace CRM.Data.Infos.Agent.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAccountAnalysisAgentRollingResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetAccountAnalysisAgentRolling(JsonConvert.DeserializeObject<GetAccountAnalysisAgentRollingRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))
+                            _rtnList = __info.GetAccountAnalysisAgentRolling(JsonConvert.DeserializeObject<GetAccountAnalysisAgentRollingRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAccountAnalysisAgentRollingResult), __testresultlist);
 
@@ -229,8 +229,8 @@ namespace CRM.Data.Infos.Agent.Tests {
 
         [Test()]
         public void GetAccountRelationshipAnalysisLstTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAccountRelationshipAnalysisLst")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountRelationshipAnalysisLst").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAccountRelationshipAnalysisLst")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAccountRelationshipAnalysisLst").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -240,8 +240,8 @@ namespace CRM.Data.Infos.Agent.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAccountRelationshipAnalysisLstResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetAccountRelationshipAnalysisLst(JsonConvert.DeserializeObject<GetAccountRelationshipAnalysisLstRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))
+                            _rtnList = __info.GetAccountRelationshipAnalysisLst(JsonConvert.DeserializeObject<GetAccountRelationshipAnalysisLstRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAccountRelationshipAnalysisLstResult), __testresultlist);
 
@@ -282,8 +282,8 @@ namespace CRM.Data.Infos.Agent.Tests {
 
         [Test()]
         public void GetAlterationOfShareTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAlterationOfShare")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAlterationOfShare").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAlterationOfShare")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAlterationOfShare").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -293,8 +293,8 @@ namespace CRM.Data.Infos.Agent.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAlterationOfShareResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetAlterationOfShare(JsonConvert.DeserializeObject<GetAlterationOfShareRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))
+                            _rtnList = __info.GetAlterationOfShare(JsonConvert.DeserializeObject<GetAlterationOfShareRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAlterationOfShareResult), __testresultlist);
 
@@ -326,8 +326,8 @@ namespace CRM.Data.Infos.Agent.Tests {
 
         [Test()]
         public void GetAgentAuthList_ByAgentCodeInForPassenger_AgentTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentAuthList_ByAgentCodeInForPassenger_Agent")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentAuthList_ByAgentCodeInForPassenger_Agent").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentAuthList_ByAgentCodeInForPassenger_Agent")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentAuthList_ByAgentCodeInForPassenger_Agent").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -337,8 +337,8 @@ namespace CRM.Data.Infos.Agent.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAgentAuthList_ByAgentCodeInForPassenger_AgentResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetAgentAuthList_ByAgentCodeInForPassenger_Agent(JsonConvert.DeserializeObject<GetAgentAuthList_ByAgentCodeInForPassengerRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))
+                            _rtnList = __info.GetAgentAuthList_ByAgentCodeInForPassenger_Agent(JsonConvert.DeserializeObject<GetAgentAuthList_ByAgentCodeInForPassengerRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentAuthList_ByAgentCodeInForPassenger_AgentResult), __testresultlist);
 
@@ -370,8 +370,8 @@ namespace CRM.Data.Infos.Agent.Tests {
 
         [Test()]
         public void GetUsers_ByDept_AgentTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetUsers_ByDept_Agent")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetUsers_ByDept_Agent").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetUsers_ByDept_Agent")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetUsers_ByDept_Agent").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -381,8 +381,8 @@ namespace CRM.Data.Infos.Agent.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetUsers_ByDept_AgentResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetUsers_ByDept_Agent(JsonConvert.DeserializeObject<GetUsers_ByDeptRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))
+                            _rtnList = __info.GetUsers_ByDept_Agent(JsonConvert.DeserializeObject<GetUsers_ByDeptRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetUsers_ByDept_AgentResult), __testresultlist);
 
@@ -414,8 +414,8 @@ namespace CRM.Data.Infos.Agent.Tests {
 
         [Test()]
         public void SetAlterationOfShareTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetAlterationOfShare")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetAlterationOfShare").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetAlterationOfShare")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetAlterationOfShare").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -428,7 +428,7 @@ namespace CRM.Data.Infos.Agent.Tests {
                     int? _errCode = -1;
 
                     ActionType actiontype;
-                    switch (JsonConvert.DeserializeObject<SetAlterationOfShareRt>(_t.wInputJson).bActionType) {
+                    switch (JsonConvert.DeserializeObject<SetAlterationOfShareRt>(_t.InputJson).bActionType) {
                         case 'I':
                             actiontype = ActionType.INSERT;
                             break;
@@ -443,11 +443,11 @@ namespace CRM.Data.Infos.Agent.Tests {
                             break;
                     }
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetAlterationOfShare(JsonConvert.DeserializeObject<SetAlterationOfShareRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetAlterationOfShare(JsonConvert.DeserializeObject<SetAlterationOfShareRt>(_t.InputJson), actiontype, ref _errCode, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);

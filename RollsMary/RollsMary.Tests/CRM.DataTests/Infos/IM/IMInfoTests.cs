@@ -45,8 +45,8 @@ namespace CRM.Data.Infos.IM.Tests {
 
         [Test()]
         public void GetUserLstForIMTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetUserLstForIM")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetUserLstForIM").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetUserLstForIM")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetUserLstForIM").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -56,8 +56,8 @@ namespace CRM.Data.Infos.IM.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetUserLstForIMResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetUserLstForIM(JsonConvert.DeserializeObject<GetUserLstForIM_Rt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetUserLstForIM(JsonConvert.DeserializeObject<GetUserLstForIM_Rt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetUserLstForIMResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -88,8 +88,8 @@ namespace CRM.Data.Infos.IM.Tests {
 
         [Test()]
         public void GetChatFilesTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetChatFiles")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetChatFiles").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetChatFiles")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetChatFiles").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -99,8 +99,8 @@ namespace CRM.Data.Infos.IM.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<eFile> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetChatFiles(JsonConvert.DeserializeObject<GetChatFilesRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetChatFiles(JsonConvert.DeserializeObject<GetChatFilesRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(eFile), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -131,8 +131,8 @@ namespace CRM.Data.Infos.IM.Tests {
 
         [Test()]
         public void GetLastMessageInChatRoomTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetLastMessageInChatRoom")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetLastMessageInChatRoom").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetLastMessageInChatRoom")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetLastMessageInChatRoom").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -143,8 +143,8 @@ namespace CRM.Data.Infos.IM.Tests {
                     ofMessageArchive _result = null;
                     List<ofMessageArchive> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetLastMessageInChatRoom(JsonConvert.DeserializeObject<GetLastMessageInChatRoomRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type)) {  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetLastMessageInChatRoom(JsonConvert.DeserializeObject<GetLastMessageInChatRoomRt>(_t.InputJson), ref _rtnMsg);
                             if (_result != null) {
                                 _rtnList = new List<ofMessageArchive>();
                                 _rtnList.Add(_result);
@@ -188,8 +188,8 @@ namespace CRM.Data.Infos.IM.Tests {
 
         [Test()]
         public void GetMessageHistoryInChatRoomTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetMessageHistoryInChatRoom")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMessageHistoryInChatRoom").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetMessageHistoryInChatRoom")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetMessageHistoryInChatRoom").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -199,8 +199,8 @@ namespace CRM.Data.Infos.IM.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<ofMessageArchive> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetMessageHistoryInChatRoom(JsonConvert.DeserializeObject<GetMessageHistoryInChatRoomRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetMessageHistoryInChatRoom(JsonConvert.DeserializeObject<GetMessageHistoryInChatRoomRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(ofMessageArchive), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -231,8 +231,8 @@ namespace CRM.Data.Infos.IM.Tests {
 
         [Test()]
         public void GetUnreadMessageCountTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetUnreadMessageCount")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetUnreadMessageCount").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetUnreadMessageCount")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetUnreadMessageCount").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -242,8 +242,8 @@ namespace CRM.Data.Infos.IM.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     int _rtnList = 0;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetUnreadMessageCount(JsonConvert.DeserializeObject<GetUnreadMessageCountRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetUnreadMessageCount(JsonConvert.DeserializeObject<GetUnreadMessageCountRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -274,8 +274,8 @@ namespace CRM.Data.Infos.IM.Tests {
 
         [Test()]
         public void GetUserReadMessageTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetUserReadMessage")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetUserReadMessage").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetUserReadMessage")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetUserReadMessage").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -285,8 +285,8 @@ namespace CRM.Data.Infos.IM.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<ofUserReadMessage> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetUserReadMessage(JsonConvert.DeserializeObject<GetUserReadMessageRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetUserReadMessage(JsonConvert.DeserializeObject<GetUserReadMessageRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(ofUserReadMessage), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -317,8 +317,8 @@ namespace CRM.Data.Infos.IM.Tests {
 
         [Test()]
         public void GetUserRoomTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetUserRoom")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetUserRoom").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetUserRoom")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetUserRoom").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -328,8 +328,8 @@ namespace CRM.Data.Infos.IM.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<string> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetUserRoom(JsonConvert.DeserializeObject<GetUserRoomRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetUserRoom(JsonConvert.DeserializeObject<GetUserRoomRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

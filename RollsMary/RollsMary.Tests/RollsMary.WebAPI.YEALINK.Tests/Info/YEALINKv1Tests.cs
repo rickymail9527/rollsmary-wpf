@@ -46,8 +46,8 @@ namespace RollsMary.WebAPI.YEALINK.Info.Tests {
 
         [Test()]
         public void GetCallerInfoTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetCallerInfo")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCallerInfo").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetCallerInfo")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCallerInfo").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -58,19 +58,19 @@ namespace RollsMary.WebAPI.YEALINK.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetCallerInfoResultModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetCallerInfo(JsonConvert.DeserializeObject<GetCallerInfoModel>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCallerInfo(JsonConvert.DeserializeObject<GetCallerInfoModel>(_t.InputJson));
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.wCode == "0") {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else if (_rtnList.Content.wMsg != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMsg;
+                                _t.RtnMsg = _rtnList.Content.wMsg;
                                 _rtnMsg = _rtnList.Content.wMsg;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong Parameter";
+                                _t.RtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";
                                 _rtnList = null;
                             }
@@ -112,8 +112,8 @@ namespace RollsMary.WebAPI.YEALINK.Info.Tests {
 
         [Test()]
         public void GetCallerStaffInfoTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetCallerStaffInfo")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCallerStaffInfo").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetCallerStaffInfo")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCallerStaffInfo").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -124,8 +124,8 @@ namespace RollsMary.WebAPI.YEALINK.Info.Tests {
                     List<GetCallerInfo_StaffResultModel> _rtnList = null;
                     int? pErrCode = 0;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetCallerStaffInfo(JsonConvert.DeserializeObject<GetCallerInfo_StaffModel>(_t.wInputJson), ref pErrCode, ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCallerStaffInfo(JsonConvert.DeserializeObject<GetCallerInfo_StaffModel>(_t.InputJson), ref pErrCode, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCallerInfo_StaffResultModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -156,8 +156,8 @@ namespace RollsMary.WebAPI.YEALINK.Info.Tests {
 
         [Test()]
         public void SetAppSIPTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetAppSIP")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetAppSIP").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetAppSIP")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetAppSIP").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -167,19 +167,19 @@ namespace RollsMary.WebAPI.YEALINK.Info.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     Share.Helper.APIMsg _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetAppSIP(JsonConvert.DeserializeObject<SetAppSIPModel>(_t.wInputJson));
+                                _rtnList = __info.SetAppSIP(JsonConvert.DeserializeObject<SetAppSIPModel>(_t.InputJson));
                                 if (_rtnList != null) {
                                     if (_rtnList.code == "0") {
-                                        _t.wRtnMsg = "OK";
+                                        _t.RtnMsg = "OK";
                                         _rtnMsg = "OK";
                                     } else if (_rtnList.msg != null) {
-                                        _t.wRtnMsg = _rtnList.msg;
+                                        _t.RtnMsg = _rtnList.msg;
                                         _rtnMsg = _rtnList.msg;
                                         _rtnList = null;
                                     } else {
-                                        _t.wRtnMsg = "Wrong Parameter";
+                                        _t.RtnMsg = "Wrong Parameter";
                                         _rtnMsg = "Wrong Parameter";
                                         _rtnList = null;
                                     }
@@ -219,12 +219,12 @@ namespace RollsMary.WebAPI.YEALINK.Info.Tests {
         [Test()]
         public void GetCallerInfoTest()
         {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCallerInfo").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCallerInfo").ToList();
             foreach (TestCaseModel _t in _tcl)
             {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                GetCallerInfoModel _rp = JsonConvert.DeserializeObject<GetCallerInfoModel>(_t.wInputJson);
+                GetCallerInfoModel _rp = JsonConvert.DeserializeObject<GetCallerInfoModel>(_t.InputJson);
                 JsonResult<GetCallerInfoResultModel> _rtnList = __info.GetCallerInfo(_rp);
                 WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
             }
@@ -234,13 +234,13 @@ namespace RollsMary.WebAPI.YEALINK.Info.Tests {
         [Test()]
         public void GetCallerStaffInfoTest()
         {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCallerStaffInfo").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCallerStaffInfo").ToList();
             foreach (TestCaseModel _t in _tcl)
             {
                 string _rtnMsg = "";
                 int? _pErrCode = 0;
                 Stopwatch _sw = Stopwatch.StartNew();
-                GetCallerInfo_StaffModel _rp = JsonConvert.DeserializeObject<GetCallerInfo_StaffModel>(_t.wInputJson);
+                GetCallerInfo_StaffModel _rp = JsonConvert.DeserializeObject<GetCallerInfo_StaffModel>(_t.InputJson);
                 List<GetCallerInfo_StaffResultModel> _rtnList = __info.GetCallerStaffInfo(_rp, ref _pErrCode, ref _rtnMsg);
                 WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
             }

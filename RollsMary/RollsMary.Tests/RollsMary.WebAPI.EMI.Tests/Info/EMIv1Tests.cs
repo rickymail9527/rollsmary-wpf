@@ -45,8 +45,8 @@ namespace RollsMary.WebAPI.EMI.Info.Tests {
 
         [Test()]
         public void GetAvailableBalByCardNoTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAvailableBalByCardNo")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAvailableBalByCardNo").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAvailableBalByCardNo")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAvailableBalByCardNo").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -57,21 +57,21 @@ namespace RollsMary.WebAPI.EMI.Info.Tests {
                     EMI_GetAvailabelBal _result = null;
                     List<EMI_GetAvailabelBal> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetAvailableBalByCardNo(JsonConvert.DeserializeObject<EMI_GetAvailableBalRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetAvailableBalByCardNo(JsonConvert.DeserializeObject<EMI_GetAvailableBalRt>(_t.InputJson));
                         _rtnList = new List<EMI_GetAvailabelBal>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
                                 _result = new EMI_GetAvailabelBal();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.wMsg != null) {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -106,8 +106,8 @@ namespace RollsMary.WebAPI.EMI.Info.Tests {
 
         [Test()]
         public void PerformExpenseTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "PerformExpense")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "PerformExpense").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "PerformExpense")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "PerformExpense").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -120,15 +120,15 @@ namespace RollsMary.WebAPI.EMI.Info.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     EMI_SetUsrChipTranWithdraw _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.PerformExpense(JsonConvert.DeserializeObject<EMI_SetUsrChipTranWithdrawRt>(_t.wInputJson));
+                                _rtnList = __info.PerformExpense(JsonConvert.DeserializeObject<EMI_SetUsrChipTranWithdrawRt>(_t.InputJson));
                                 if (_rtnList != null) {
                                     if (_rtnList.wMsg != "") {
-                                        _t.wRtnMsg = _rtnList.wMsg;
+                                        _t.RtnMsg = _rtnList.wMsg;
                                         _rtnMsg = _rtnList.wMsg;
                                     } else {
-                                        _t.wRtnMsg = "OK";
+                                        _t.RtnMsg = "OK";
                                         _rtnMsg = "OK";
                                     }
                                 }
@@ -161,8 +161,8 @@ namespace RollsMary.WebAPI.EMI.Info.Tests {
 
         [Test()]
         public void ReverseExpenseTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "ReverseExpense")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "ReverseExpense").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "ReverseExpense")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "ReverseExpense").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -175,16 +175,16 @@ namespace RollsMary.WebAPI.EMI.Info.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     EMI_SetUsrChipRollBack _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.ReverseExpense(JsonConvert.DeserializeObject<EMI_SetUsrChipRollBackRt>(_t.wInputJson));
+                                _rtnList = __info.ReverseExpense(JsonConvert.DeserializeObject<EMI_SetUsrChipRollBackRt>(_t.InputJson));
 
                                 if (_rtnList != null) {
                                     if (_rtnList.wMsg != "") {
-                                        _t.wRtnMsg = _rtnList.wMsg;
+                                        _t.RtnMsg = _rtnList.wMsg;
                                         _rtnMsg = _rtnList.wMsg;
                                     } else {
-                                        _t.wRtnMsg = "OK";
+                                        _t.RtnMsg = "OK";
                                         _rtnMsg = "OK";
                                     }
                                 }

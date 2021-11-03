@@ -24,11 +24,11 @@ namespace RollsMary.DataTests.Infos.Report {
 
         //[Test()]
         //public void GetRptMDWinLossInfoV2Test() {
-        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptMDWinLossInfoV2").ToList();
+        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptMDWinLossInfoV2").ToList();
 
         //    foreach (TestCaseModel _t in _tcl) {
         //        Stopwatch _sw = Stopwatch.StartNew();
-        //        GetRptMDWinLossInfoV2Rt _rt = JsonConvert.DeserializeObject<GetRptMDWinLossInfoV2Rt>(_t.wInputJson);
+        //        GetRptMDWinLossInfoV2Rt _rt = JsonConvert.DeserializeObject<GetRptMDWinLossInfoV2Rt>(_t.InputJson);
         //        List<GetRptMDWinLossInfoV2Result> _rtnList = __info.GetRptMDWinLossInfoV2(_rt.pAgentCodeIn, _rt.pShowSubLevel);
 
         //        if (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)
@@ -40,11 +40,11 @@ namespace RollsMary.DataTests.Infos.Report {
 
         //[Test()]
         //public void GetAgentRelationTest() {
-        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentRelation").ToList();
+        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentRelation").ToList();
 
         //    foreach (TestCaseModel _t in _tcl) {
         //        Stopwatch _sw = Stopwatch.StartNew();
-        //        GetAgentRelationRt _rt = JsonConvert.DeserializeObject<GetAgentRelationRt>(_t.wInputJson);
+        //        GetAgentRelationRt _rt = JsonConvert.DeserializeObject<GetAgentRelationRt>(_t.InputJson);
         //        List<GetAgentRelationResult> _rtnList = __info.GetAgentRelation(_rt.pAgentCodeIn, _rt.pOtherAgent);
 
         //        if (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)
@@ -56,11 +56,11 @@ namespace RollsMary.DataTests.Infos.Report {
 
         //[Test()]
         //public void GetAgentCreditV2Test() {
-        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentCreditV2").ToList();
+        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentCreditV2").ToList();
 
         //    foreach (TestCaseModel _t in _tcl) {
         //        Stopwatch _sw = Stopwatch.StartNew();
-        //        GetAgentCreditV2Rt _rt = JsonConvert.DeserializeObject<GetAgentCreditV2Rt>(_t.wInputJson);
+        //        GetAgentCreditV2Rt _rt = JsonConvert.DeserializeObject<GetAgentCreditV2Rt>(_t.InputJson);
         //        List<GetAgentCredit_AgentCodeIn_V2Result> _rtnList = __info.GetAgentCreditV2(_rt.pAgentCodeIn);
 
         //        if (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)
@@ -72,11 +72,11 @@ namespace RollsMary.DataTests.Infos.Report {
 
         //[Test()]
         //public void GetRptMDWinLossMthDtlTest() {
-        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptMDWinLossMthDtl").ToList();
+        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptMDWinLossMthDtl").ToList();
 
         //    foreach (TestCaseModel _t in _tcl) {
         //        Stopwatch _sw = Stopwatch.StartNew();
-        //        GetRptMDWinLossMthDtlRt _rt = JsonConvert.DeserializeObject<GetRptMDWinLossMthDtlRt>(_t.wInputJson);
+        //        GetRptMDWinLossMthDtlRt _rt = JsonConvert.DeserializeObject<GetRptMDWinLossMthDtlRt>(_t.InputJson);
         //        List<GetRptMDWinLossMthDtlResult> _rtnList = __info.GetRptMDWinLossMthDtl(_rt.pAgentCodeIn, _rt.pShowSubLevel, _rt.pLocation);
 
         //        if (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)
@@ -88,11 +88,11 @@ namespace RollsMary.DataTests.Infos.Report {
 
         //[Test()]
         //public void GetAgentCreditPreset_AgentCodeInTest() {
-        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentCreditPreset_AgentCodeIn").ToList();
+        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentCreditPreset_AgentCodeIn").ToList();
 
         //    foreach (TestCaseModel _t in _tcl) {
         //        Stopwatch _sw = Stopwatch.StartNew();
-        //        GetAgentCreditPreset_AgentCodeInRt _rt = JsonConvert.DeserializeObject<GetAgentCreditPreset_AgentCodeInRt>(_t.wInputJson);
+        //        GetAgentCreditPreset_AgentCodeInRt _rt = JsonConvert.DeserializeObject<GetAgentCreditPreset_AgentCodeInRt>(_t.InputJson);
         //        List<GetAgentCreditPreset_AgentCodeInResult> _rtnList = __info.GetAgentCreditPreset_AgentCodeIn(_rt.pAgentCodeIn);
 
         //        if (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)
@@ -104,11 +104,11 @@ namespace RollsMary.DataTests.Infos.Report {
 
         //[Test()]
         //public void GetRptMDLabelTest() {
-        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptMDLabel").ToList();
+        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptMDLabel").ToList();
 
         //    foreach (TestCaseModel _t in _tcl) {
         //        Stopwatch _sw = Stopwatch.StartNew();
-        //        GetRptMDLabelRt _rt = JsonConvert.DeserializeObject<GetRptMDLabelRt>(_t.wInputJson);
+        //        GetRptMDLabelRt _rt = JsonConvert.DeserializeObject<GetRptMDLabelRt>(_t.InputJson);
         //        List<GetRptMDLabelResult> _rtnList = __info.GetRptMDLabel(_rt.pAgentCodeIn);
 
         //        if (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)
@@ -120,11 +120,11 @@ namespace RollsMary.DataTests.Infos.Report {
 
         //[Test()]
         //public void GetAgentContactCountTest() {
-        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentContactCount").ToList();
+        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentContactCount").ToList();
 
         //    foreach (TestCaseModel _t in _tcl) {
         //        Stopwatch _sw = Stopwatch.StartNew();
-        //        GetAgentContactCountRt _rt = JsonConvert.DeserializeObject<GetAgentContactCountRt>(_t.wInputJson);
+        //        GetAgentContactCountRt _rt = JsonConvert.DeserializeObject<GetAgentContactCountRt>(_t.InputJson);
         //        List<GetAgentContactCountResult> _rtnList = __info.GetAgentContactCount(_rt.pAgentCodeIn, _rt.pLang);
 
         //        if (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)
@@ -136,11 +136,11 @@ namespace RollsMary.DataTests.Infos.Report {
 
         //[Test()]
         //public void GetAgentContactDtlTest() {
-        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentContactDtl").ToList();
+        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentContactDtl").ToList();
 
         //    foreach (TestCaseModel _t in _tcl) {
         //        Stopwatch _sw = Stopwatch.StartNew();
-        //        GetAgentContactDtlRt _rt = JsonConvert.DeserializeObject<GetAgentContactDtlRt>(_t.wInputJson);
+        //        GetAgentContactDtlRt _rt = JsonConvert.DeserializeObject<GetAgentContactDtlRt>(_t.InputJson);
         //        List<GetAgentContactDtlResult> _rtnList = __info.GetAgentContactDtl(_rt.pAgentCodeIn, _rt.pRecordCnt, _rt.pLang);
 
         //        if (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)
@@ -152,11 +152,11 @@ namespace RollsMary.DataTests.Infos.Report {
 
         //[Test()]
         //public void GetDocumentByCategoryTypeTest() {
-        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetDocumentByCategoryType").ToList();
+        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetDocumentByCategoryType").ToList();
 
         //    foreach (TestCaseModel _t in _tcl) {
         //        Stopwatch _sw = Stopwatch.StartNew();
-        //        GetDocumentByCategoryTypeRt _rt = JsonConvert.DeserializeObject<GetDocumentByCategoryTypeRt>(_t.wInputJson);
+        //        GetDocumentByCategoryTypeRt _rt = JsonConvert.DeserializeObject<GetDocumentByCategoryTypeRt>(_t.InputJson);
         //        List<GetDocumentByCategoryTypeResult> _rtnList = __info.GetDocumentByCategoryType(_rt.pRefID, _rt.pCatgory, _rt.pType, _rt.pPageSize, _rt.pPageNum);
 
         //        if (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)

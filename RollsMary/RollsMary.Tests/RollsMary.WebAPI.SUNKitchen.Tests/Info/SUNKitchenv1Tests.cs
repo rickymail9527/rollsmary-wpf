@@ -52,8 +52,8 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
 
         [Test()]
         public void GetAgentPreferenceTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentPreference")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentPreference").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentPreference")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentPreference").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -64,19 +64,19 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetAgentPreferenceRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetAgentPreference(JsonConvert.DeserializeObject<GetAgentPreferenceRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentPreference(JsonConvert.DeserializeObject<GetAgentPreferenceRt>(_t.InputJson));
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.wCode == 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else if (_rtnList.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _t.RtnMsg = _rtnList.Content.wMessage;
                                 _rtnMsg = _rtnList.Content.wMessage;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong Parameter";
+                                _t.RtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";
                                 _rtnList = null;
                             }
@@ -112,8 +112,8 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
 
         [Test()]
         public void GetAuthByAgentTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAuthByAgent")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAuthByAgent").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAuthByAgent")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAuthByAgent").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -124,19 +124,19 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetAuthByAgentRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetAuthByAgent(JsonConvert.DeserializeObject<GetAuthByAgentRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAuthByAgent(JsonConvert.DeserializeObject<GetAuthByAgentRt>(_t.InputJson));
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.wCode == 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else if (_rtnList.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _t.RtnMsg = _rtnList.Content.wMessage;
                                 _rtnMsg = _rtnList.Content.wMessage;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong Parameter";
+                                _t.RtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";
                                 _rtnList = null;
                             }
@@ -172,8 +172,8 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
 
         [Test()]
         public void GetAuthImageTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAuthImage")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAuthImage").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAuthImage")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAuthImage").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -184,19 +184,19 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetAuthImageRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetAuthImage(JsonConvert.DeserializeObject<GetAuthImageRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAuthImage(JsonConvert.DeserializeObject<GetAuthImageRt>(_t.InputJson));
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.wCode == 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else if (_rtnList.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _t.RtnMsg = _rtnList.Content.wMessage;
                                 _rtnMsg = _rtnList.Content.wMessage;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong Parameter";
+                                _t.RtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";
                                 _rtnList = null;
                             }
@@ -232,8 +232,8 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
 
         [Test()]
         public void GetPreferenceOptionListTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetPreferenceOptionList")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPreferenceOptionList").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetPreferenceOptionList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetPreferenceOptionList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -244,19 +244,19 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetPreferenceOptionListRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetPreferenceOptionList();
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.wCode == 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else if (_rtnList.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _t.RtnMsg = _rtnList.Content.wMessage;
                                 _rtnMsg = _rtnList.Content.wMessage;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong Parameter";
+                                _t.RtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";
                                 _rtnList = null;
                             }
@@ -292,8 +292,8 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
 
         [Test()]
         public void SetAgentPreferenceTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetAgentPreference")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetAgentPreference").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetAgentPreference")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetAgentPreference").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -304,19 +304,19 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<SetAgentPreferenceRp> _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetAgentPreference(JsonConvert.DeserializeObject<SetAgentPreferenceRt>(_t.wInputJson));
+                                _rtnList = __info.SetAgentPreference(JsonConvert.DeserializeObject<SetAgentPreferenceRt>(_t.InputJson));
                                 if (_rtnList != null) {
                                     if (_rtnList.Content.wCode == 0) {
-                                        _t.wRtnMsg = "OK";
+                                        _t.RtnMsg = "OK";
                                         _rtnMsg = "OK";
                                     } else if (_rtnList.Content.wMessage != null) {
-                                        _t.wRtnMsg = _rtnList.Content.wMessage;
+                                        _t.RtnMsg = _rtnList.Content.wMessage;
                                         _rtnMsg = _rtnList.Content.wMessage;
                                         _rtnList = null;
                                     } else {
-                                        _t.wRtnMsg = "Wrong Parameter";
+                                        _t.RtnMsg = "Wrong Parameter";
                                         _rtnMsg = "Wrong Parameter";
                                         _rtnList = null;
                                     }

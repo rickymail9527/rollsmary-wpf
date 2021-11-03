@@ -88,7 +88,7 @@ namespace RollsMary.UnitTest.Data {
         }
 
         public static List<TestCaseModel> GetUnitTestQueryList(string version, string module, string pDBName = "ROLLSMARY", string projectName = "UNITTEST") {
-            string _spName = "qaSpq.GetUnitTest";
+            string _spName = "qaSpq.GetIntegrationTest";
             List<TestCaseModel> _rsltList = new List<TestCaseModel>();
 
             using (SqlConnection _sqlConn = new SqlConnection(__connectionStrDict[projectName])) {

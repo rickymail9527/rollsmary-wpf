@@ -49,8 +49,8 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
 
         [Test(), Timeout(8000000)]
         public void GetCiscoActionHistoryTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetCiscoActionHistory")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCiscoActionHistory").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetCiscoActionHistory")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCiscoActionHistory").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -61,17 +61,17 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetCiscoActionHistoryResultModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetCiscoActionHistory(JsonConvert.DeserializeObject<GetCiscoActionHistoryModel>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCiscoActionHistory(JsonConvert.DeserializeObject<GetCiscoActionHistoryModel>(_t.InputJson));
 
                         if (_rtnList != null) {
-                            _t.wRtnErrCode = System.Convert.ToInt32(_rtnList.Content.code);
+                            _t.RtnErrCode = System.Convert.ToInt32(_rtnList.Content.code);
                             if (_rtnList.Content.code != "0") {
-                                _t.wRtnMsg = _rtnList.Content.msg;
+                                _t.RtnMsg = _rtnList.Content.msg;
                                 _rtnMsg = _rtnList.Content.msg;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -106,8 +106,8 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
 
         [Test()]
         public void GetCallerInfoTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetCallerInfo")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCallerInfo").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetCallerInfo")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCallerInfo").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -118,17 +118,17 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetCallerInfoResultModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetCallerInfo(JsonConvert.DeserializeObject<GetCallerInfoModel>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCallerInfo(JsonConvert.DeserializeObject<GetCallerInfoModel>(_t.InputJson));
 
                         if (_rtnList != null) {
-                            _t.wRtnErrCode = System.Convert.ToInt32(_rtnList.Content.wCode);
+                            _t.RtnErrCode = System.Convert.ToInt32(_rtnList.Content.wCode);
                             if (_rtnList.Content.wCode != "0") {
-                                _t.wRtnMsg = _rtnList.Content.wMsg;
+                                _t.RtnMsg = _rtnList.Content.wMsg;
                                 _rtnMsg = _rtnList.Content.wMsg;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -163,8 +163,8 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
 
         [Test()]
         public void GetCallerStaffInfoTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetCallerStaffInfo")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCallerStaffInfo").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetCallerStaffInfo")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCallerStaffInfo").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -175,8 +175,8 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCallerInfo_StaffResultModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetCallerStaffInfo(JsonConvert.DeserializeObject<GetCallerInfo_StaffModel>(_t.wInputJson), ref pErrCode, ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCallerStaffInfo(JsonConvert.DeserializeObject<GetCallerInfo_StaffModel>(_t.InputJson), ref pErrCode, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCallerInfo_StaffResultModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -207,8 +207,8 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
 
         [Test()]
         public void GetTranslatePwdTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetTranslatePwd")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTranslatePwd").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetTranslatePwd")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetTranslatePwd").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -219,16 +219,16 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetTranslatePwdResultModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetTranslatePwd(JsonConvert.DeserializeObject<GetTranslatePwdModel>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetTranslatePwd(JsonConvert.DeserializeObject<GetTranslatePwdModel>(_t.InputJson));
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.code != "0") {
-                                _t.wRtnMsg = _rtnList.Content.msg;
+                                _t.RtnMsg = _rtnList.Content.msg;
                                 _rtnMsg = _rtnList.Content.msg;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -263,8 +263,8 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
 
         [Test()]
         public void GetAgentByTelTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentByTel")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentByTel").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentByTel")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentByTel").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -275,16 +275,16 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetAgentByTelNoRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) 
-                            _rtnList = __info.GetAgentByTel(JsonConvert.DeserializeObject<GetAgentByTelNoRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type)) 
+                            _rtnList = __info.GetAgentByTel(JsonConvert.DeserializeObject<GetAgentByTelNoRt>(_t.InputJson));
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.Code != "0") {
-                                _t.wRtnMsg = _rtnList.Content.Msg;
+                                _t.RtnMsg = _rtnList.Content.Msg;
                                 _rtnMsg = _rtnList.Content.Msg;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -320,8 +320,8 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
         [Test()]
         public void GetAgentOtpTest() {
             // This is Set Check
-            //if (__testCaseList.Any(x => x.wFunctionName == "GetAgentOtp")) {
-            //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentOtp").ToList();
+            //if (__testCaseList.Any(x => x.FunctionName == "GetAgentOtp")) {
+            //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentOtp").ToList();
             //    DateTime dtStart = DateTime.Now;
             //    int iTestCaseSeqNo = 1;
             //    string TestResult = "";
@@ -332,18 +332,18 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
             //        object _rtnListfin = null;
             //        JsonResult<GetAgentOtpRp> _rtnList = null;
             //        try {
-            //            if (Func.IsSetUnitTestCase(_t.wType))  
+            //            if (Func.IsSetUnitTestCase(_t.Type))  
             //                using (TransactionScope scope = new TransactionScope()) {
-            //                    _rtnList = __info.GetAgentOtp(JsonConvert.DeserializeObject<GetAgentOtpRt>(_t.wInputJson));
+            //                    _rtnList = __info.GetAgentOtp(JsonConvert.DeserializeObject<GetAgentOtpRt>(_t.InputJson));
 
             //                    if (_rtnList != null) {
-            //                        _t.wRtnErrCode = System.Convert.ToInt32(_rtnList.Content.Code);
+            //                        _t.RtnErrCode = System.Convert.ToInt32(_rtnList.Content.Code);
             //                        if (_rtnList.Content.Code != "0") {
-            //                            _t.wRtnMsg = _rtnList.Content.Msg;
+            //                            _t.RtnMsg = _rtnList.Content.Msg;
             //                            _rtnMsg = _rtnList.Content.Msg;
             //                            _rtnList = null;
             //                        } else {
-            //                            _t.wRtnMsg = "OK";
+            //                            _t.RtnMsg = "OK";
             //                            _rtnMsg = "OK";
             //                        }
             //                    }
@@ -379,8 +379,8 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
 
         [Test()]
         public void ActionPushDeviceNoticeTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "ActionPushDeviceNotice")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "ActionPushDeviceNotice").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "ActionPushDeviceNotice")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "ActionPushDeviceNotice").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -391,18 +391,18 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<PushDataResultModel> _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsSetUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.ActionPushDeviceNotice(JsonConvert.DeserializeObject<PushDataModel>(_t.wInputJson));
+                                _rtnList = __info.ActionPushDeviceNotice(JsonConvert.DeserializeObject<PushDataModel>(_t.InputJson));
 
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = System.Convert.ToInt32(_rtnList.Content.code);
+                                    _t.RtnErrCode = System.Convert.ToInt32(_rtnList.Content.code);
                                     if (_rtnList.Content.code != "0") {
-                                        _t.wRtnMsg = _rtnList.Content.msg;
+                                        _t.RtnMsg = _rtnList.Content.msg;
                                         _rtnMsg = _rtnList.Content.msg;
                                         _rtnList = null;
                                     } else {
-                                        _t.wRtnMsg = "OK";
+                                        _t.RtnMsg = "OK";
                                         _rtnMsg = "OK";
                                     }
                                 }
@@ -438,8 +438,8 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
 
         [Test()]
         public void ActionUpdateStatusTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "ActionUpdateStatus")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "ActionUpdateStatus").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "ActionUpdateStatus")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "ActionUpdateStatus").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -450,18 +450,18 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<UpdateStatusResultModel> _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsSetUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.ActionUpdateStatus(JsonConvert.DeserializeObject<UpdateStatusModel>(_t.wInputJson));
+                                _rtnList = __info.ActionUpdateStatus(JsonConvert.DeserializeObject<UpdateStatusModel>(_t.InputJson));
 
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = System.Convert.ToInt32(_rtnList.Content.code);
+                                    _t.RtnErrCode = System.Convert.ToInt32(_rtnList.Content.code);
                                     if (_rtnList.Content.code != "0") {
-                                        _t.wRtnMsg = _rtnList.Content.msg;
+                                        _t.RtnMsg = _rtnList.Content.msg;
                                         _rtnMsg = _rtnList.Content.msg;
                                         _rtnList = null;
                                     } else {
-                                        _t.wRtnMsg = "OK";
+                                        _t.RtnMsg = "OK";
                                         _rtnMsg = "OK";
                                     }
                                 }

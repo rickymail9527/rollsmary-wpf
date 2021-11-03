@@ -46,8 +46,8 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
 
         [Test()]
         public void GetInvoiceInfoTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetInvoiceInfo")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetInvoiceInfo").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetInvoiceInfo")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetInvoiceInfo").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -58,17 +58,17 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                     OPAPI_GetInvoiceInfo _result = null;
                     List<OPAPI_GetInvoiceInfo> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetInvoiceInfo(JsonConvert.DeserializeObject<OPAPI_GetInvoiceInfoRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetInvoiceInfo(JsonConvert.DeserializeObject<OPAPI_GetInvoiceInfoRt>(_t.InputJson));
                         _rtnList = new List<OPAPI_GetInvoiceInfo>();
                         if (_result != null) {
                             if (_result.wMsg == "Not Record" || _result.wMsg == "OK") {
                                 _result = new OPAPI_GetInvoiceInfo();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                                 _rtnList = null;
                             }
@@ -103,8 +103,8 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
 
         [Test()]
         public void GetOpsCustBlackListInfoTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetOpsCustBlackListInfo")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOpsCustBlackListInfo").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetOpsCustBlackListInfo")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetOpsCustBlackListInfo").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -116,16 +116,16 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                     OPAPI_GetOpsCustBlackListInfo _result = null;
                     List<OPAPI_GetOpsCustBlackListInfo> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetOpsCustBlackListInfo(JsonConvert.DeserializeObject<OPAPI_GetOpsCustBlackListInfoRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetOpsCustBlackListInfo(JsonConvert.DeserializeObject<OPAPI_GetOpsCustBlackListInfoRt>(_t.InputJson));
 
                         _rtnList = new List<OPAPI_GetOpsCustBlackListInfo>();
                         if (_result != null) {
                             if (_result.wMsg == "") {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             }
                         }
@@ -160,8 +160,8 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
 
         [Test()]
         public void OPAPI_GetOperateTableHisListTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "OPAPI_GetOperateTableHisList")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "OPAPI_GetOperateTableHisList").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "OPAPI_GetOperateTableHisList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "OPAPI_GetOperateTableHisList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -172,15 +172,15 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                     OperateTableHisList _result = null;
                     List<OperateTableHisList> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.OPAPI_GetOperateTableHisList(JsonConvert.DeserializeObject<OPAPI_GetOperateTableHisListRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.OPAPI_GetOperateTableHisList(JsonConvert.DeserializeObject<OPAPI_GetOperateTableHisListRt>(_t.InputJson));
                         _rtnList = new List<OperateTableHisList>();
                         if (_result != null) {
                             if (_result.wMsg == "") {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             }
                         }
@@ -221,8 +221,8 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
 
         [Test()]
         public void OPAPI_SetOperateTableHisTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "OPAPI_SetOperateTableHis")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "OPAPI_SetOperateTableHis").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "OPAPI_SetOperateTableHis")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "OPAPI_SetOperateTableHis").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -235,17 +235,17 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     Share.Helper.WsMsg _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.OPAPI_SetOperateTableHis(JsonConvert.DeserializeObject<OPAPI_SetOperateTableHisRt>(_t.wInputJson));
+                                _rtnList = __info.OPAPI_SetOperateTableHis(JsonConvert.DeserializeObject<OPAPI_SetOperateTableHisRt>(_t.InputJson));
 
                                 if (_rtnList != null) {
                                     if (_rtnList.wMsg != "") {
-                                        _t.wRtnMsg = _rtnList.wMsg;
+                                        _t.RtnMsg = _rtnList.wMsg;
                                         _rtnMsg = _rtnList.wMsg;
                                     } else {
                                         _rtnList = new Share.Helper.WsMsg();
-                                        _t.wRtnMsg = "OK";
+                                        _t.RtnMsg = "OK";
                                         _rtnMsg = "OK";
                                     }
                                 }
@@ -279,8 +279,8 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
         [Test()]
         public void SetCustImageTest() {
             /* Call Detect Face Url, need not test
-            if (__testCaseList.Any(x => x.wFunctionName == "SetCustImage")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetCustImage").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetCustImage")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetCustImage").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -293,17 +293,17 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     Share.Helper.WsMsg _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetCustImage(JsonConvert.DeserializeObject<OPAPI_SetCustImageRt>(_t.wInputJson));
+                                _rtnList = __info.SetCustImage(JsonConvert.DeserializeObject<OPAPI_SetCustImageRt>(_t.InputJson));
 
                                 if (_rtnList != null) {
                                     if (_rtnList.wMsg != "") {
-                                        _t.wRtnMsg = _rtnList.wMsg;
+                                        _t.RtnMsg = _rtnList.wMsg;
                                         _rtnMsg = _rtnList.wMsg;
                                     } else {
                                         _rtnList = new Share.Helper.WsMsg();
-                                        _t.wRtnMsg = "OK";
+                                        _t.RtnMsg = "OK";
                                         _rtnMsg = "OK";
                                     }
                                 }
@@ -337,8 +337,8 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
 
         [Test()]
         public void GetListTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetList")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetList").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -349,8 +349,8 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                     string _rtn = null;
                     List<string> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtn = __info.GetList(JsonConvert.DeserializeObject<ListRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtn = __info.GetList(JsonConvert.DeserializeObject<ListRt>(_t.InputJson));
                             _rtnList = new List<string>();
                             _rtnList.Add(_rtn);
 

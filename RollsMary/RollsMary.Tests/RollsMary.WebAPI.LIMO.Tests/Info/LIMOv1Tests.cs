@@ -52,8 +52,8 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
 
         [Test()]
         public void AgentSummaryTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "AgentSummary")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "AgentSummary").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "AgentSummary")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "AgentSummary").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -64,17 +64,17 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                     LIMO_AgentInfo _result = null;
                     string _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.AgentSummary(JsonConvert.DeserializeObject<LIMO_GetAgentRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.AgentSummary(JsonConvert.DeserializeObject<LIMO_GetAgentRt>(_t.InputJson));
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = _result.agent_rid;
                                 _result = new LIMO_AgentInfo();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -108,8 +108,8 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
 
         [Test()]
         public void GetCustomerDailyRollingTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetCustomerDailyRolling")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustomerDailyRolling").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetCustomerDailyRolling")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCustomerDailyRolling").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -120,19 +120,19 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                     LIMO_CustomerDailyRollingList _result = null;
                     List<LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            LIMO_GetCustomerDailyRollingRt _rt = JsonConvert.DeserializeObject<LIMO_GetCustomerDailyRollingRt>(_t.wInputJson);                         
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            LIMO_GetCustomerDailyRollingRt _rt = JsonConvert.DeserializeObject<LIMO_GetCustomerDailyRollingRt>(_t.InputJson);                         
                             _rt.StartDatetime = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day);
                             _result = __info.GetCustomerDailyRolling(_rt);
                         }
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = _result.Data;
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -166,8 +166,8 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
 
         [Test()]
         public void GetCustomerIdentityTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetCustomerIdentity")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustomerIdentity").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetCustomerIdentity")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCustomerIdentity").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -178,16 +178,16 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                     LIMO_GetCustomerIdentityList _result = null;
                     List<LIMO_GetCustomerIdentityList.LIMO_GetCustomerIdentity> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetCustomerIdentity(JsonConvert.DeserializeObject<LIMO_GetCustomerIdentityRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetCustomerIdentity(JsonConvert.DeserializeObject<LIMO_GetCustomerIdentityRt>(_t.InputJson));
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = _result.Data;
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -221,8 +221,8 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
 
         [Test()]
         public void GetCustomerProfileTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetCustomerProfile")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustomerProfile").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetCustomerProfile")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCustomerProfile").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -233,18 +233,18 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                     LIMO_CustomerProfileList _result = null;
                     List<LIMO_CustomerProfileList.LIMO_CustomerProfile> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {             
-                            _result = __info.GetCustomerProfile(JsonConvert.DeserializeObject<LIMO_GetCustomerProfileRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type)) {             
+                            _result = __info.GetCustomerProfile(JsonConvert.DeserializeObject<LIMO_GetCustomerProfileRt>(_t.InputJson));
 
                         }
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = _result.Data;
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -278,8 +278,8 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
 
         [Test()]
         public void GetCustomerProfileByAgentCodeInTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetCustomerProfileByAgentCodeIn")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustomerProfileByAgentCodeIn").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetCustomerProfileByAgentCodeIn")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCustomerProfileByAgentCodeIn").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -290,16 +290,16 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                     LIMO_CustomerProfileByAgentCodeInList _result = null;
                     List<LIMO_CustomerProfileByAgentCodeInList.LIMO_CustomerByAgentCodeInProfile> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetCustomerProfileByAgentCodeIn(JsonConvert.DeserializeObject<LIMO_GetCustomerProfileByAgentCodeInRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetCustomerProfileByAgentCodeIn(JsonConvert.DeserializeObject<LIMO_GetCustomerProfileByAgentCodeInRt>(_t.InputJson));
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = _result.Data;
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -333,8 +333,8 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
 
         [Test()]
         public void GetLimoOrderMaxUpdDtTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetLimoOrderMaxUpdDt")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetLimoOrderMaxUpdDt").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetLimoOrderMaxUpdDt")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetLimoOrderMaxUpdDt").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -345,16 +345,16 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                     LIMO_GetLimoOrderMaxUpdDt _result = null;
                     string _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetLimoOrderMaxUpdDt();
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = _result.maxUpdDt;
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -388,8 +388,8 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
 
         [Test(), Timeout(800000)]
         public void GetPointCommInfoTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetPointCommInfo")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPointCommInfo").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetPointCommInfo")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetPointCommInfo").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -400,16 +400,16 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                     LIMO_GetPointCommInfoList _result = null;
                     List<LIMO_GetPointCommInfoList.LIMO_PointCommInfo> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetPointCommInfo(JsonConvert.DeserializeObject<LIMO_GetPointCommInfoRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetPointCommInfo(JsonConvert.DeserializeObject<LIMO_GetPointCommInfoRt>(_t.InputJson));
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = _result.Data;
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -443,8 +443,8 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
 
         [Test()]
         public void GetServiceCounterTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetServiceCounter")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetServiceCounter").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetServiceCounter")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetServiceCounter").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -455,16 +455,16 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                     LIMO_GetServiceCounterList _result = null;
                     List<LIMO_GetServiceCounterList.LIMO_GetServiceCounter> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetServiceCounter(JsonConvert.DeserializeObject<LIMO_GetServiceCounterRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetServiceCounter(JsonConvert.DeserializeObject<LIMO_GetServiceCounterRt>(_t.InputJson));
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = _result.Data;
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -498,8 +498,8 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
 
         [Test()]
         public void GetProgramCentreAgentTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetProgramCentreAgent")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetProgramCentreAgent").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetProgramCentreAgent")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetProgramCentreAgent").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -510,16 +510,16 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                     LIMO_GetProgramCentreAgentList _result = null;
                     List<LIMO_GetProgramCentreAgentList.LIMO_GetProgramCentreAgent> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetProgramCentreAgent(JsonConvert.DeserializeObject<LIMO_GetProgramCentreAgentRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetProgramCentreAgent(JsonConvert.DeserializeObject<LIMO_GetProgramCentreAgentRt>(_t.InputJson));
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = _result.Data;
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -553,8 +553,8 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
 
         [Test()]
         public void SetExpTran_UpdateTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetExpTran_Update")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetExpTran_Update").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetExpTran_Update")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetExpTran_Update").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -567,16 +567,16 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     LIMO_ExpTranUpdate _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetExpTran_Update(JsonConvert.DeserializeObject<LIMO_SetExpTranUpdateRt>(_t.wInputJson));
+                                _rtnList = __info.SetExpTran_Update(JsonConvert.DeserializeObject<LIMO_SetExpTranUpdateRt>(_t.InputJson));
 
                                 if (_rtnList != null) {
                                     if (_rtnList.wMsg != "") {
-                                        _t.wRtnMsg = _rtnList.wMsg;
+                                        _t.RtnMsg = _rtnList.wMsg;
                                         _rtnMsg = _rtnList.wMsg;
                                     } else {
-                                        _t.wRtnMsg = "OK";
+                                        _t.RtnMsg = "OK";
                                         _rtnMsg = "OK";
                                     }
                                 }
@@ -609,8 +609,8 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
 
         [Test()]
         public void SetProcessLimoOrderTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetProcessLimoOrder")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetProcessLimoOrder").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetProcessLimoOrder")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetProcessLimoOrder").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -623,15 +623,15 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     WsMsg _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetProcessLimoOrder(JsonConvert.DeserializeObject<LIMO_SetProcessLimoOrderRt>(_t.wInputJson));
+                                _rtnList = __info.SetProcessLimoOrder(JsonConvert.DeserializeObject<LIMO_SetProcessLimoOrderRt>(_t.InputJson));
                                 if (_rtnList != null) {
                                     if (_rtnList.wMsg != "") {
-                                        _t.wRtnMsg = _rtnList.wMsg;
+                                        _t.RtnMsg = _rtnList.wMsg;
                                         _rtnMsg = _rtnList.wMsg;
                                     } else {
-                                        _t.wRtnMsg = "OK";
+                                        _t.RtnMsg = "OK";
                                         _rtnMsg = "OK";
                                     }
                                 }
@@ -664,8 +664,8 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
 
         [Test()]
         public void SyncExpenseTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SyncExpense")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SyncExpense").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SyncExpense")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SyncExpense").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -678,16 +678,16 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     LIMO_ExpenSync _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SyncExpense(JsonConvert.DeserializeObject<LIMO_SetExpRt>(_t.wInputJson));
+                                _rtnList = __info.SyncExpense(JsonConvert.DeserializeObject<LIMO_SetExpRt>(_t.InputJson));
 
                                 if (_rtnList != null) {
                                     if (_rtnList.wMsg != "") {
-                                        _t.wRtnMsg = _rtnList.wMsg;
+                                        _t.RtnMsg = _rtnList.wMsg;
                                         _rtnMsg = _rtnList.wMsg;
                                     } else {
-                                        _t.wRtnMsg = "OK";
+                                        _t.RtnMsg = "OK";
                                         _rtnMsg = "OK";
                                     }
                                 }
@@ -720,8 +720,8 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
 
         //[Test()]
         //public void GetCiscoActionHistoryTest() {
-        //    if (__testCaseList.Any(x => x.wFunctionName == "GetCiscoActionHistory")) {
-        //        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCiscoActionHistory").ToList();
+        //    if (__testCaseList.Any(x => x.FunctionName == "GetCiscoActionHistory")) {
+        //        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCiscoActionHistory").ToList();
         //        DateTime dtStart = DateTime.Now;
         //        int iTestCaseSeqNo = 1;
         //        string TestResult = "";
@@ -731,8 +731,8 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
         //            Stopwatch _sw = Stopwatch.StartNew();
         //            List<GetCiscoActionHistoryResult> _rtnList = null;
         //            try {
-        //                if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-        //                    _rtnList = __info.GetCiscoActionHistory(JsonConvert.DeserializeObject<GetCiscoActionHistoryModel>(_t.wInputJson)).Content.data_list;
+        //                if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+        //                    _rtnList = __info.GetCiscoActionHistory(JsonConvert.DeserializeObject<GetCiscoActionHistoryModel>(_t.InputJson)).Content.data_list;
 
         //                TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCallerInfoResultModel), __testresultlist);
         //                //__testresultlist.Add(_testResultDtlModel);
@@ -765,12 +765,12 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
         [Test()]
         public void AgentSummaryTest()
         {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "AgentSummary").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "AgentSummary").ToList();
             foreach (TestCaseModel _t in _tcl)
             {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                LIMO_AgentInfo _rtnList = __info.AgentSummary(JsonConvert.DeserializeObject<LIMO_GetAgentRt>(_t.wInputJson));
+                LIMO_AgentInfo _rtnList = __info.AgentSummary(JsonConvert.DeserializeObject<LIMO_GetAgentRt>(_t.InputJson));
                 WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
             }
             WebAPI_Helper.TestPass(_tcl.Count.ToString());
@@ -779,12 +779,12 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
         [Test()]
         public void GetCustomerProfileTest()
         {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustomerProfile").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCustomerProfile").ToList();
             foreach (TestCaseModel _t in _tcl)
             {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                LIMO_CustomerProfileList _rtnList = __info.GetCustomerProfile(JsonConvert.DeserializeObject<LIMO_GetCustomerProfileRt>(_t.wInputJson));
+                LIMO_CustomerProfileList _rtnList = __info.GetCustomerProfile(JsonConvert.DeserializeObject<LIMO_GetCustomerProfileRt>(_t.InputJson));
                 WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
             }
             WebAPI_Helper.TestPass(_tcl.Count.ToString());
@@ -793,12 +793,12 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
         [Test()]
         public void GetCustomerProfileByAgentCodeInTest()
         {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustomerProfileByAgentCodeIn").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCustomerProfileByAgentCodeIn").ToList();
             foreach (TestCaseModel _t in _tcl)
             {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                LIMO_CustomerProfileByAgentCodeInList _rtnList = __info.GetCustomerProfileByAgentCodeIn(JsonConvert.DeserializeObject<LIMO_GetCustomerProfileByAgentCodeInRt>(_t.wInputJson));
+                LIMO_CustomerProfileByAgentCodeInList _rtnList = __info.GetCustomerProfileByAgentCodeIn(JsonConvert.DeserializeObject<LIMO_GetCustomerProfileByAgentCodeInRt>(_t.InputJson));
                 WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
             }
             WebAPI_Helper.TestPass(_tcl.Count.ToString());
@@ -807,12 +807,12 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
         [Test()]
         public void GetCustomerDailyRollingTest()
         {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustomerDailyRolling").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCustomerDailyRolling").ToList();
             foreach (TestCaseModel _t in _tcl)
             {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                LIMO_CustomerDailyRollingList _rtnList = __info.GetCustomerDailyRolling(JsonConvert.DeserializeObject<LIMO_GetCustomerDailyRollingRt>(_t.wInputJson));
+                LIMO_CustomerDailyRollingList _rtnList = __info.GetCustomerDailyRolling(JsonConvert.DeserializeObject<LIMO_GetCustomerDailyRollingRt>(_t.InputJson));
                 WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
             }
             WebAPI_Helper.TestPass(_tcl.Count.ToString());
@@ -821,12 +821,12 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
         [Test()]
         public void GetPointCommInfoTest()
         {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPointCommInfo").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetPointCommInfo").ToList();
             foreach (TestCaseModel _t in _tcl)
             {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                LIMO_GetPointCommInfoList _rtnList = __info.GetPointCommInfo(JsonConvert.DeserializeObject<LIMO_GetPointCommInfoRt>(_t.wInputJson));
+                LIMO_GetPointCommInfoList _rtnList = __info.GetPointCommInfo(JsonConvert.DeserializeObject<LIMO_GetPointCommInfoRt>(_t.InputJson));
                 WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
             }
             WebAPI_Helper.TestPass(_tcl.Count.ToString());
@@ -835,7 +835,7 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
         [Test()]
         public void GetLimoOrderMaxUpdDtTest()
         {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetLimoOrderMaxUpdDt").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetLimoOrderMaxUpdDt").ToList();
             foreach (TestCaseModel _t in _tcl)
             {
                 string _rtnMsg = "";

@@ -46,8 +46,8 @@ namespace RollsMary.WebAPI.BNU.Info.Tests {
         [Test()]
         public void NewCardResultTest() {
             // Set Check
-            /*if (__testCaseList.Any(x => x.wFunctionName == "NewCardResult")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "NewCardResult").ToList();
+            /*if (__testCaseList.Any(x => x.FunctionName == "NewCardResult")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "NewCardResult").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -58,13 +58,13 @@ namespace RollsMary.WebAPI.BNU.Info.Tests {
                     PushDataResultModel _result = null;
                     List<PushDataResultModel> _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _result = __info.NewCardResult(JsonConvert.DeserializeObject<NewCardRt>(_t.wInputJson));
+                                _result = __info.NewCardResult(JsonConvert.DeserializeObject<NewCardRt>(_t.InputJson));
 
                                 if (_result != null) {
-                                    _t.wRtnErrCode = System.Convert.ToInt32(_result.errCode);
-                                    _t.wRtnMsg = _result.errReason;
+                                    _t.RtnErrCode = System.Convert.ToInt32(_result.errCode);
+                                    _t.RtnMsg = _result.errReason;
                                     _rtnMsg = _result.errReason;
                                 }
                             }
@@ -110,8 +110,8 @@ namespace RollsMary.WebAPI.BNU.Info.Tests {
         public void ChangeCreditResultTest() {
             // this is Set_Check
             /*
-            if (__testCaseList.Any(x => x.wFunctionName == "ChangeCreditResult")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "ChangeCreditResult").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "ChangeCreditResult")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "ChangeCreditResult").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -122,13 +122,13 @@ namespace RollsMary.WebAPI.BNU.Info.Tests {
                     PushDataResultModel _result = null;
                     List<PushDataResultModel> _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
+                        if (Func.IsSetUnitTestCase(_t.Type)) { // when wType = [STRUCTURE] skip this 
                             using (TransactionScope scope = new TransactionScope()) {
-                                _result = __info.ChangeCreditResult(JsonConvert.DeserializeObject<CreditChangeRt>(_t.wInputJson));
+                                _result = __info.ChangeCreditResult(JsonConvert.DeserializeObject<CreditChangeRt>(_t.InputJson));
 
                                 if (_result != null) {
-                                    _t.wRtnErrCode = System.Convert.ToInt32(_result.errCode);
-                                    _t.wRtnMsg = _result.errReason;
+                                    _t.RtnErrCode = System.Convert.ToInt32(_result.errCode);
+                                    _t.RtnMsg = _result.errReason;
                                     _rtnMsg = _result.errReason;
                                 }
                             }
@@ -171,8 +171,8 @@ namespace RollsMary.WebAPI.BNU.Info.Tests {
 
         [Test()]
         public void UpdateCardProfileTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "UpdateCardProfile")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "UpdateCardProfile").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "UpdateCardProfile")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "UpdateCardProfile").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -183,13 +183,13 @@ namespace RollsMary.WebAPI.BNU.Info.Tests {
                     PushDataResultModel _result = null;
                     List<PushDataResultModel> _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _result = __info.UpdateCardProfile(JsonConvert.DeserializeObject<CardProfileRt>(_t.wInputJson));
+                                _result = __info.UpdateCardProfile(JsonConvert.DeserializeObject<CardProfileRt>(_t.InputJson));
 
                                 if (_result != null) {
-                                    _t.wRtnErrCode = System.Convert.ToInt32(_result.errCode);
-                                    _t.wRtnMsg = _result.errReason;
+                                    _t.RtnErrCode = System.Convert.ToInt32(_result.errCode);
+                                    _t.RtnMsg = _result.errReason;
                                     _rtnMsg = _result.errReason;
                                 }
                             }

@@ -53,8 +53,8 @@ namespace RollsMary.Data.Infos.SMSOperateDb.Tests {
 
         [Test()]
         public void GetOpValue_SMSOperateCustStatus_ByKeyListTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetOpValue_SMSOperateCustStatus_ByKeyList")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOpValue_SMSOperateCustStatus_ByKeyList").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetOpValue_SMSOperateCustStatus_ByKeyList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetOpValue_SMSOperateCustStatus_ByKeyList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 0;
                 string TestResult = "";
@@ -64,8 +64,8 @@ namespace RollsMary.Data.Infos.SMSOperateDb.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<WS_OP.OP_GetValue_SMSOperateCustStatusResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetOpValue_SMSOperateCustStatus_ByKeyList(JsonConvert.DeserializeObject<GetOp_ByTableCodeKeyListRt>(_t.wInputJson), ref _rtnMsg); ;
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetOpValue_SMSOperateCustStatus_ByKeyList(JsonConvert.DeserializeObject<GetOp_ByTableCodeKeyListRt>(_t.InputJson), ref _rtnMsg); ;
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(WS_OP.OP_GetValue_SMSOperateCustStatusResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -96,8 +96,8 @@ namespace RollsMary.Data.Infos.SMSOperateDb.Tests {
 
         [Test()]
         public void GetSMSLvlTemplateTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetSMSLvlTemplate")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetSMSLvlTemplate").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetSMSLvlTemplate")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetSMSLvlTemplate").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 0;
                 string TestResult = "";
@@ -112,8 +112,8 @@ namespace RollsMary.Data.Infos.SMSOperateDb.Tests {
                     };
 
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {  // when wType = [STRUCTURE] skip this
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                             List<SMSStage1Model> _lv1List = null;
                             List<SMSStage2Model> _lv2List = null;
                             List<SMSStage3Model> _lv3List = null;
@@ -152,8 +152,8 @@ namespace RollsMary.Data.Infos.SMSOperateDb.Tests {
 
         [Test()]
         public void GetSMSOperateShareTelLstTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetSMSOperateShareTelLst")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetSMSOperateShareTelLst").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetSMSOperateShareTelLst")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetSMSOperateShareTelLst").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 0;
                 string TestResult = "";
@@ -164,8 +164,8 @@ namespace RollsMary.Data.Infos.SMSOperateDb.Tests {
                     List<GetSMSOperateShareTelLstResult> _rtnList = null;
                     try {
 
-                        TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetSMSOperateShareTelLst(_rt.pSMSTemplateType, _rt.pRowID, _rt.pSectionNo, _rt.pIsUpdateRatio, _rt.pDelCompRIDLst, ref _rtnMsg, _rt.pIsSMSResend);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetSMSOperateShareTelLstResult), __testresultlist);
@@ -197,8 +197,8 @@ namespace RollsMary.Data.Infos.SMSOperateDb.Tests {
 
         [Test()]
         public void SetBeforeProcessSMS_OperateTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetBeforeProcessSMS_Operate")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetBeforeProcessSMS_Operate").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetBeforeProcessSMS_Operate")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetBeforeProcessSMS_Operate").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -217,11 +217,11 @@ namespace RollsMary.Data.Infos.SMSOperateDb.Tests {
                     bool pPreviewMode = false;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                __info.SetBeforeProcessSMS_Operate(agentResult, smsMsg, lstMsg, JsonConvert.DeserializeObject<SetTransferSMSRt>(_t.wInputJson), smsTelDtl, smsType, pSendType, pPreviewMode, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                __info.SetBeforeProcessSMS_Operate(agentResult, smsMsg, lstMsg, JsonConvert.DeserializeObject<SetTransferSMSRt>(_t.InputJson), smsTelDtl, smsType, pSendType, pPreviewMode, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -253,14 +253,14 @@ namespace RollsMary.Data.Infos.SMSOperateDb.Tests {
 
         [Test()]
         public void SetDataModelLangTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetDataModelLang")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetDataModelLang").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetDataModelLang")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetDataModelLang").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string rtnMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     int? _rtnErrCode = null;
                     Stopwatch _sw = Stopwatch.StartNew();
@@ -269,11 +269,11 @@ namespace RollsMary.Data.Infos.SMSOperateDb.Tests {
                     string smsType = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetDataModelLang(dataModel, smsType, rt.pLang);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -305,8 +305,8 @@ namespace RollsMary.Data.Infos.SMSOperateDb.Tests {
 
         [Test()]
         public void SetProcessSMS_OperateTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetProcessSMS_Operate")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetProcessSMS_Operate").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetProcessSMS_Operate")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetProcessSMS_Operate").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -318,11 +318,11 @@ namespace RollsMary.Data.Infos.SMSOperateDb.Tests {
                     string _rtnList = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetProcessSMS_Operate(JsonConvert.DeserializeObject<SetProcessSMSModel>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetProcessSMS_Operate(JsonConvert.DeserializeObject<SetProcessSMSModel>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -354,8 +354,8 @@ namespace RollsMary.Data.Infos.SMSOperateDb.Tests {
 
         [Test()]
         public void SetTransferSMS_OperateTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetTransferSMS_Operate")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetTransferSMS_Operate").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetTransferSMS_Operate")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetTransferSMS_Operate").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -367,11 +367,11 @@ namespace RollsMary.Data.Infos.SMSOperateDb.Tests {
                     List<SMSResultModel> _rtnList = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetTransferSMS_Operate(JsonConvert.DeserializeObject<SetTransferSMSRt>(_t.wInputJson), ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetTransferSMS_Operate(JsonConvert.DeserializeObject<SetTransferSMSRt>(_t.InputJson), ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);

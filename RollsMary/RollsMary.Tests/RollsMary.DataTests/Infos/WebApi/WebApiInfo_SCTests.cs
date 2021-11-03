@@ -19,8 +19,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
 
         [Test()]
         public void SC_GetAgentIVRTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SC_GetAgentIVR")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SC_GetAgentIVR").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SC_GetAgentIVR")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SC_GetAgentIVR").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -31,8 +31,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     SC_GetAgentIVRResult _result = null;
                     List<SC_GetAgentIVRResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this
-                            _result = __info.SC_GetAgentIVR(JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson).pAgentCodeIn);
+                        if (Func.IsUnitTestCase(_t.Type)) { // when wType = [STRUCTURE] skip this
+                            _result = __info.SC_GetAgentIVR(JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson).pAgentCodeIn);
                             if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
                                 _rtnList = new List<SC_GetAgentIVRResult>();
                                 _rtnList.Add(_result);
@@ -69,8 +69,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
 
         [Test()]
         public void SC_GetCallerInfoTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SC_GetCallerInfo")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SC_GetCallerInfo").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SC_GetCallerInfo")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SC_GetCallerInfo").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -81,8 +81,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SC_GetCallerInfoResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.SC_GetCallerInfo(JsonConvert.DeserializeObject<SC_GetCallerInfoRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.SC_GetCallerInfo(JsonConvert.DeserializeObject<SC_GetCallerInfoRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetCallerInfoResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -113,8 +113,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
 
         [Test()]
         public void SC_GetAdviceAndReqTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SC_GetAdviceAndReq")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SC_GetAdviceAndReq").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SC_GetAdviceAndReq")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SC_GetAdviceAndReq").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -125,8 +125,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SC_GetAdviceAndReqResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.SC_GetAdviceAndReq(JsonConvert.DeserializeObject<SC_GetAdviceAndReqRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.SC_GetAdviceAndReq(JsonConvert.DeserializeObject<SC_GetAdviceAndReqRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetAdviceAndReqResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -157,8 +157,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
 
         [Test()]
         public void SC_GetCompanyListTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SC_GetCompanyList")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SC_GetCompanyList").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SC_GetCompanyList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SC_GetCompanyList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -169,8 +169,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SC_GetCompanyListResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.SC_GetCompanyList(JsonConvert.DeserializeObject<SC_GetCompanyListRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.SC_GetCompanyList(JsonConvert.DeserializeObject<SC_GetCompanyListRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetCompanyListResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -201,8 +201,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
 
         [Test()]
         public void SC_GetComplaintTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SC_GetComplaint")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SC_GetComplaint").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SC_GetComplaint")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SC_GetComplaint").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -213,8 +213,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SC_GetComplaintResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.SC_GetComplaint(JsonConvert.DeserializeObject<SC_GetComplaintRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.SC_GetComplaint(JsonConvert.DeserializeObject<SC_GetComplaintRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetComplaintResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -245,8 +245,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
 
         [Test()]
         public void SC_GetComplaintFollowByComplaintRidTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SC_GetComplaintFollowByComplaintRid")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SC_GetComplaintFollowByComplaintRid").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SC_GetComplaintFollowByComplaintRid")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SC_GetComplaintFollowByComplaintRid").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -257,8 +257,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SC_GetComplaintFollowByComplaintRidResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.SC_GetComplaintFollowByComplaintRid(JsonConvert.DeserializeObject<SC_GetComplaintFollowByComplaintRidRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.SC_GetComplaintFollowByComplaintRid(JsonConvert.DeserializeObject<SC_GetComplaintFollowByComplaintRidRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetComplaintFollowByComplaintRidResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -289,8 +289,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
 
         [Test()]
         public void SC_GetCreditLimitInfoTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SC_GetCreditLimitInfo")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SC_GetCreditLimitInfo").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SC_GetCreditLimitInfo")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SC_GetCreditLimitInfo").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -301,8 +301,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SC_GetCreditLimitInfoResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.SC_GetCreditLimitInfo(JsonConvert.DeserializeObject<SC_GetCreditLimitRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.SC_GetCreditLimitInfo(JsonConvert.DeserializeObject<SC_GetCreditLimitRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetCreditLimitInfoResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -333,8 +333,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
 
         [Test()]
         public void SC_GetDepartmentTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SC_GetDepartment")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SC_GetDepartment").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SC_GetDepartment")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SC_GetDepartment").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -345,8 +345,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SC_GetDepartmentResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.SC_GetDepartment(JsonConvert.DeserializeObject<SC_GetDepartmentRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.SC_GetDepartment(JsonConvert.DeserializeObject<SC_GetDepartmentRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetDepartmentResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -377,8 +377,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
 
         [Test()]
         public void SC_GetLookUpByTypeListTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SC_GetLookUpByTypeList")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SC_GetLookUpByTypeList").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SC_GetLookUpByTypeList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SC_GetLookUpByTypeList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -389,8 +389,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SC_GetLookUpByTypeListResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.SC_GetLookUpByTypeList(JsonConvert.DeserializeObject<SC_GetLookUpByTypeListRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.SC_GetLookUpByTypeList(JsonConvert.DeserializeObject<SC_GetLookUpByTypeListRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetLookUpByTypeListResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -423,8 +423,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
         public void SC_GetRequestIDRemainTimeTest() {
             //  Teminated: Always Return 'Expired' (shortly time expired, need to create once when test)
 
-            //if (__testCaseList.Any(x => x.wFunctionName == "SC_GetRequestIDRemainTime")) {
-            //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SC_GetRequestIDRemainTime").ToList();
+            //if (__testCaseList.Any(x => x.FunctionName == "SC_GetRequestIDRemainTime")) {
+            //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SC_GetRequestIDRemainTime").ToList();
             //    DateTime dtStart = DateTime.Now;
             //    int iTestCaseSeqNo = 1;
             //    string TestResult = "";
@@ -436,8 +436,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
             //        SC_GetRequestIDRemainTimeResult _result = null;
             //        List<SC_GetRequestIDRemainTimeResult> _rtnList = null;
             //        try {
-            //            if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
-            //                _result = __info.SC_GetRequestIDRemainTime(JsonConvert.DeserializeObject<SC_GetRequestIDRemainTimeRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
+            //            if (Func.IsUnitTestCase(_t.Type)) { // when wType = [STRUCTURE] skip this 
+            //                _result = __info.SC_GetRequestIDRemainTime(JsonConvert.DeserializeObject<SC_GetRequestIDRemainTimeRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
             //                if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
             //                    _rtnList = new List<SC_GetRequestIDRemainTimeResult>();
             //                    _rtnList.Add(_result);
@@ -473,20 +473,20 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
 
         [Test()]
         public void SC_GetRequestTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SC_GetRequest")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SC_GetRequest").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SC_GetRequest")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SC_GetRequest").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     SC_GetRequestResult _result = null;
                     List<SC_GetRequestResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.SC_GetRequest(rt.pRequestID);
                             if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
                                 _rtnList = new List<SC_GetRequestResult>();
@@ -523,8 +523,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
 
         [Test()]
         public void SC_GetServiceCounterTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SC_GetServiceCounter")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SC_GetServiceCounter").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SC_GetServiceCounter")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SC_GetServiceCounter").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -535,8 +535,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SC_GetServiceCounterResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.SC_GetServiceCounter(JsonConvert.DeserializeObject<SC_GetServiceCounterRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.SC_GetServiceCounter(JsonConvert.DeserializeObject<SC_GetServiceCounterRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetServiceCounterResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -567,8 +567,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
 
         [Test()]
         public void SC_GetTaskSheetByRelatedRidTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SC_GetTaskSheetByRelatedRid")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SC_GetTaskSheetByRelatedRid").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SC_GetTaskSheetByRelatedRid")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SC_GetTaskSheetByRelatedRid").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -579,8 +579,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SC_GetTaskSheetByRelatedRidResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.SC_GetTaskSheetByRelatedRid(JsonConvert.DeserializeObject<SC_GetTaskSheetByRelatedRidRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.SC_GetTaskSheetByRelatedRid(JsonConvert.DeserializeObject<SC_GetTaskSheetByRelatedRidRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetTaskSheetByRelatedRidResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -611,8 +611,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
 
         [Test()]
         public void SC_GetTaskSheetTypeListTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SC_GetTaskSheetTypeList")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SC_GetTaskSheetTypeList").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SC_GetTaskSheetTypeList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SC_GetTaskSheetTypeList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -623,8 +623,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SC_GetTaskSheetTypeListResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.SC_GetTaskSheetTypeList(JsonConvert.DeserializeObject<SC_GetTaskSheetTypeRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.SC_GetTaskSheetTypeList(JsonConvert.DeserializeObject<SC_GetTaskSheetTypeRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetTaskSheetTypeListResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -655,21 +655,21 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
 
         [Test()]
         public void SC_GetTelRequestTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SC_GetTelRequest")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SC_GetTelRequest").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SC_GetTelRequest")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SC_GetTelRequest").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     int? _rtnErrCode = null;
                     Stopwatch _sw = Stopwatch.StartNew();
                     SC_GetTelRequestResult _result = null;
                     List<SC_GetTelRequestResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.SC_GetTelRequest(rt.pGuid, ref _rtnErrCode, ref _rtnMsg);
                             if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
                                 _rtnList = new List<SC_GetTelRequestResult>();
@@ -706,8 +706,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
 
         [Test()]
         public void SC_GetUserListTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SC_GetUserList")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SC_GetUserList").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SC_GetUserList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SC_GetUserList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -718,8 +718,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SC_GetUserListResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.SC_GetUserList(JsonConvert.DeserializeObject<SC_GetUserListRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.SC_GetUserList(JsonConvert.DeserializeObject<SC_GetUserListRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_GetUserListResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

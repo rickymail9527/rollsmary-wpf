@@ -57,8 +57,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetHotelRoomPriceLstTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetHotelRoomPriceLst")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetHotelRoomPriceLst").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetHotelRoomPriceLst")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetHotelRoomPriceLst").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -69,20 +69,20 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetHotelRoomPriceLstRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetHotelRoomPriceLst(JsonConvert.DeserializeObject<GetHotelRoomPriceLstRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type)) { // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetHotelRoomPriceLst(JsonConvert.DeserializeObject<GetHotelRoomPriceLstRt>(_t.InputJson));
                         }
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.wCode == 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else if (_rtnList.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _t.RtnMsg = _rtnList.Content.wMessage;
                                 _rtnMsg = _rtnList.Content.wMessage;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong Parameter";
+                                _t.RtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";
                                 _rtnList = null;
                             }
@@ -116,8 +116,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void SearchAvailableHotelRoomTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SearchAvailableHotelRoom")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SearchAvailableHotelRoom").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SearchAvailableHotelRoom")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SearchAvailableHotelRoom").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -128,20 +128,20 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<SearchAvailableHotelRoomRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.SearchAvailableHotelRoom(JsonConvert.DeserializeObject<SearchAvailableHotelRoomRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type)) { // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.SearchAvailableHotelRoom(JsonConvert.DeserializeObject<SearchAvailableHotelRoomRt>(_t.InputJson));
                         }
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.wCode == 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else if (_rtnList.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _t.RtnMsg = _rtnList.Content.wMessage;
                                 _rtnMsg = _rtnList.Content.wMessage;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong Parameter";
+                                _t.RtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";
                                 _rtnList = null;
                             }
@@ -175,8 +175,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void SetBookingHotelTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetBookingHotel")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetBookingHotel").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetBookingHotel")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetBookingHotel").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -188,20 +188,20 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     JsonResult<SetBookingHotelRp> _rtnList = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetBookingHotel(JsonConvert.DeserializeObject<SetBookingHotelRt>(_t.wInputJson));
+                                _rtnList = __info.SetBookingHotel(JsonConvert.DeserializeObject<SetBookingHotelRt>(_t.InputJson));
 
                                 if (_rtnList != null) {
                                     if (_rtnList.Content.wCode == 0) {
-                                        _t.wRtnMsg = "OK";
+                                        _t.RtnMsg = "OK";
                                         _rtnMsg = "OK";
                                     } else if (_rtnList.Content.wMessage != null) {
-                                        _t.wRtnMsg = _rtnList.Content.wMessage;
+                                        _t.RtnMsg = _rtnList.Content.wMessage;
                                         _rtnMsg = _rtnList.Content.wMessage;
                                         _rtnList = null;
                                     } else {
-                                        _t.wRtnMsg = "Wrong Parameter";
+                                        _t.RtnMsg = "Wrong Parameter";
                                         _rtnMsg = "Wrong Parameter";
                                         _rtnList = null;
                                     }
@@ -237,8 +237,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void SetHotelRequestTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetHotelRequest")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetHotelRequest").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetHotelRequest")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetHotelRequest").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -250,20 +250,20 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     JsonResult<SetHotelRequestRp> _rtnList = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetHotelRequest(JsonConvert.DeserializeObject<SetHotelRequestRt>(_t.wInputJson));
+                                _rtnList = __info.SetHotelRequest(JsonConvert.DeserializeObject<SetHotelRequestRt>(_t.InputJson));
 
                                 if (_rtnList != null) {
                                     if (_rtnList.Content.wCode == 0) {
-                                        _t.wRtnMsg = "OK";
+                                        _t.RtnMsg = "OK";
                                         _rtnMsg = "OK";
                                     } else if (_rtnList.Content.wMessage != null) {
-                                        _t.wRtnMsg = _rtnList.Content.wMessage;
+                                        _t.RtnMsg = _rtnList.Content.wMessage;
                                         _rtnMsg = _rtnList.Content.wMessage;
                                         _rtnList = null;
                                     } else {
-                                        _t.wRtnMsg = "Wrong Parameter";
+                                        _t.RtnMsg = "Wrong Parameter";
                                         _rtnMsg = "Wrong Parameter";
                                         _rtnList = null;
                                     }

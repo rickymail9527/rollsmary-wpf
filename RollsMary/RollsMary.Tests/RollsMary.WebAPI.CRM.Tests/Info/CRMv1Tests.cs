@@ -46,8 +46,8 @@ namespace RollsMary.WebAPI.CRM.Info.Tests {
 
         [Test()]
         public void AccountOverview2015Test() {
-            if (__testCaseList.Any(x => x.wFunctionName == "AccountOverview2015")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "AccountOverview2015").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "AccountOverview2015")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "AccountOverview2015").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -58,21 +58,21 @@ namespace RollsMary.WebAPI.CRM.Info.Tests {
                     CRM_AgentSummaryLst _result = null;
                     List<CRM_AgentSummaryLst> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.AccountOverview2015(JsonConvert.DeserializeObject<CRM_AgentRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.AccountOverview2015(JsonConvert.DeserializeObject<CRM_AgentRt>(_t.InputJson));
                         _rtnList = new List<CRM_AgentSummaryLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
                                 //_result = new CRM_AgentSummaryLst();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.wMsg != null) {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -107,8 +107,8 @@ namespace RollsMary.WebAPI.CRM.Info.Tests {
 
         [Test()]
         public void AccountPointBal2015Test() {
-            if (__testCaseList.Any(x => x.wFunctionName == "AccountPointBal2015")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "AccountPointBal2015").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "AccountPointBal2015")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "AccountPointBal2015").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -119,21 +119,21 @@ namespace RollsMary.WebAPI.CRM.Info.Tests {
                     CRM_AgentExpDrinkLst _result = null;
                     List<CRM_AgentExpDrinkLst> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.AccountPointBal2015(JsonConvert.DeserializeObject<CRM_GetExpDrinkRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.AccountPointBal2015(JsonConvert.DeserializeObject<CRM_GetExpDrinkRt>(_t.InputJson));
                         _rtnList = new List<CRM_AgentExpDrinkLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
                                 //_result = new CRM_AgentExpDrinkLst();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.wMsg != null) {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -168,8 +168,8 @@ namespace RollsMary.WebAPI.CRM.Info.Tests {
 
         [Test()]
         public void AgentBalRollingMthTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "AgentBalRollingMth")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "AgentBalRollingMth").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "AgentBalRollingMth")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "AgentBalRollingMth").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -180,21 +180,21 @@ namespace RollsMary.WebAPI.CRM.Info.Tests {
                     CRM_AgentBalRollingMthLst _result = null;
                     List<CRM_AgentBalRollingMthLst> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.AgentBalRollingMth(JsonConvert.DeserializeObject<CRM_GetAgentBalRollingMthRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.AgentBalRollingMth(JsonConvert.DeserializeObject<CRM_GetAgentBalRollingMthRt>(_t.InputJson));
                         _rtnList = new List<CRM_AgentBalRollingMthLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
                                 //_result = new CRM_AgentBalRollingMthLst();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.wMsg != null) {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -229,8 +229,8 @@ namespace RollsMary.WebAPI.CRM.Info.Tests {
 
         [Test()]
         public void SyncExpense2015Test() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SyncExpense2015")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SyncExpense2015").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SyncExpense2015")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SyncExpense2015").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -243,16 +243,16 @@ namespace RollsMary.WebAPI.CRM.Info.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     CRM_ExpenSync _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SyncExpense2015(JsonConvert.DeserializeObject<CRM_SetExpRt>(_t.wInputJson));
+                                _rtnList = __info.SyncExpense2015(JsonConvert.DeserializeObject<CRM_SetExpRt>(_t.InputJson));
 
                                 if (_rtnList != null) {
                                     if (_rtnList.wMsg != "") {
-                                        _t.wRtnMsg = _rtnList.wMsg;
+                                        _t.RtnMsg = _rtnList.wMsg;
                                         _rtnMsg = _rtnList.wMsg;
                                     } else {
-                                        _t.wRtnMsg = "OK";
+                                        _t.RtnMsg = "OK";
                                         _rtnMsg = "OK";
                                     }
                                 }

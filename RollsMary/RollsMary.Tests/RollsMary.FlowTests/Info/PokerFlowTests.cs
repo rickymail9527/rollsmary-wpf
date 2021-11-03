@@ -212,8 +212,8 @@ namespace RollsMary.Data.FlowTests {
                         } else {
                             p_rtnMsg = "Missing RowID";
                             p_rtnList = p_rtnMsg;
-                            p_t.wRtnErrCode = 999;
-                            p_t.wRtnMsg = p_rtnMsg;
+                            p_t.RtnErrCode = 999;
+                            p_t.RtnMsg = p_rtnMsg;
                         }
                         _setKey.RollingRID = 0;
                     }

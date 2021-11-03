@@ -41,8 +41,8 @@ namespace CRM.Data.Infos.Report.ExcelReport.Tests {
 
         //[Test()]
         //public void AdditionalExpensesReportTest() {
-        //    if (__testCaseList.Any(x => x.wFunctionName == "AdditionalExpensesReport")) {
-        //        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "AdditionalExpensesReport").ToList();
+        //    if (__testCaseList.Any(x => x.FunctionName == "AdditionalExpensesReport")) {
+        //        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "AdditionalExpensesReport").ToList();
         //        DateTime dtStart = DateTime.Now;
         //        int iTestCaseSeqNo = 1;
         //        string TestResult = "";
@@ -53,8 +53,8 @@ namespace CRM.Data.Infos.Report.ExcelReport.Tests {
         //            List<GetRptAdditionalExpensesResult> _rtnList = null;
 
         //            try {
-        //                if (Func.IsUnitTestCase(_t.wType))
-        //                    _rtnList = GetRptAdditionalExpenses(JsonConvert.DeserializeObject<GetRptAdditionalExpensesRt>(_t.wInputJson), ref _rtnMsg).ToList();
+        //                if (Func.IsUnitTestCase(_t.Type))
+        //                    _rtnList = GetRptAdditionalExpenses(JsonConvert.DeserializeObject<GetRptAdditionalExpensesRt>(_t.InputJson), ref _rtnMsg).ToList();
 
         //                TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptAdditionalExpensesResult), __testresultlist);
 

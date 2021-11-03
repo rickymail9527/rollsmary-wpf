@@ -55,8 +55,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentApplicationListTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentApplicationList")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentApplicationList").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentApplicationList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentApplicationList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -67,13 +67,13 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     object _rtnList = null;
                     IHttpActionResult _rtn = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtn = __info.GetAgentApplicationList(JsonConvert.DeserializeObject<GetAgentApplicationListByStatusRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtn = __info.GetAgentApplicationList(JsonConvert.DeserializeObject<GetAgentApplicationListByStatusRt>(_t.InputJson));
                         }
 
                         if (_rtn != null) {
                             _rtnList = ((JsonResult<Models.ApiSUNCRM.SUNCRMApiResponseBase>)_rtn).Content;
-                            _t.wRtnMsg = "OK";
+                            _t.RtnMsg = "OK";
                             _rtnMsg = "OK";
                         }
 
@@ -105,8 +105,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetTotalAgentApplicationsTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetTotalAgentApplications")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTotalAgentApplications").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetTotalAgentApplications")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetTotalAgentApplications").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -117,13 +117,13 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     object _rtnList = null;
                     IHttpActionResult _rtn = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtn = __info.GetTotalAgentApplications(JsonConvert.DeserializeObject<GetAgentApplicationTotalByStatusRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtn = __info.GetTotalAgentApplications(JsonConvert.DeserializeObject<GetAgentApplicationTotalByStatusRt>(_t.InputJson));
                         }
 
                         if (_rtn != null) {
                             _rtnList = ((JsonResult<Models.ApiSUNCRM.SUNCRMApiResponseBase>)_rtn).Content;
-                            _t.wRtnMsg = "OK";
+                            _t.RtnMsg = "OK";
                             _rtnMsg = "OK";
                         }
 

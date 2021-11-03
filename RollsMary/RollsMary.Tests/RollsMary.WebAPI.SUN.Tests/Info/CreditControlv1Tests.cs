@@ -61,8 +61,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentCreditHistoryTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentCreditHistory")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentCreditHistory").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentCreditHistory")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentCreditHistory").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -73,13 +73,13 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     object _rtnList = null;
                     IHttpActionResult _rtn = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtn = __info.GetAgentCreditHistory(JsonConvert.DeserializeObject<GetAgentCreditHistoryRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtn = __info.GetAgentCreditHistory(JsonConvert.DeserializeObject<GetAgentCreditHistoryRt>(_t.InputJson));
                         }
 
                         if (_rtn != null) {
                             _rtnList = ((JsonResult<Models.ApiSUNCRM.SUNCRMApiResponseBase>)_rtn).Content;
-                            _t.wRtnMsg = "OK";
+                            _t.RtnMsg = "OK";
                             _rtnMsg = "OK";
                         }
 
@@ -110,8 +110,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetCreditControlTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetCreditControl")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCreditControl").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetCreditControl")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCreditControl").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -122,13 +122,13 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     object _rtnList = null;
                     IHttpActionResult _rtn = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtn = __info.GetCreditControl(JsonConvert.DeserializeObject<GetCreditControlRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtn = __info.GetCreditControl(JsonConvert.DeserializeObject<GetCreditControlRt>(_t.InputJson));
                         }
 
                         if (_rtn != null) {
                             _rtnList = ((JsonResult<Models.ApiSUNCRM.SUNCRMApiResponseBase>)_rtn).Content;
-                            _t.wRtnMsg = "OK";
+                            _t.RtnMsg = "OK";
                             _rtnMsg = "OK";
                         }
 
@@ -159,8 +159,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetCreditControlAgentDocumentTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetCreditControlAgentDocument")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCreditControlAgentDocument").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetCreditControlAgentDocument")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCreditControlAgentDocument").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -171,13 +171,13 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     object _rtnList = null;
                     IHttpActionResult _rtn = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtn = __info.GetCreditControlAgentDocument(JsonConvert.DeserializeObject<GetCreditControlAgentDocumentRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtn = __info.GetCreditControlAgentDocument(JsonConvert.DeserializeObject<GetCreditControlAgentDocumentRt>(_t.InputJson));
                         }
 
                         if (_rtn != null) {
                             _rtnList = ((JsonResult<Models.ApiSUNCRM.SUNCRMApiResponseBase>)_rtn).Content;
-                            _t.wRtnMsg = "OK";
+                            _t.RtnMsg = "OK";
                             _rtnMsg = "OK";
                         }
 
@@ -208,8 +208,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetCreditControlAssetByAgentCodeInTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetCreditControlAssetByAgentCodeIn")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCreditControlAssetByAgentCodeIn").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetCreditControlAssetByAgentCodeIn")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCreditControlAssetByAgentCodeIn").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -220,13 +220,13 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     object _rtnList = null;
                     IHttpActionResult _rtn = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtn = __info.GetCreditControlAssetByAgentCodeIn(JsonConvert.DeserializeObject<GetCreditControlAssetByAgentCodeInRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtn = __info.GetCreditControlAssetByAgentCodeIn(JsonConvert.DeserializeObject<GetCreditControlAssetByAgentCodeInRt>(_t.InputJson));
                         }
 
                         if (_rtn != null) {
                             _rtnList = ((JsonResult<Models.ApiSUNCRM.SUNCRMApiResponseBase>)_rtn).Content;
-                            _t.wRtnMsg = "OK";
+                            _t.RtnMsg = "OK";
                             _rtnMsg = "OK";
                         }
 
@@ -257,8 +257,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetCreditControlContactPastResponseTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetCreditControlContactPastResponse")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCreditControlContactPastResponse").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetCreditControlContactPastResponse")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCreditControlContactPastResponse").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -269,13 +269,13 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     object _rtnList = null;
                     IHttpActionResult _rtn = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtn = __info.GetCreditControlContactPastResponse(JsonConvert.DeserializeObject<GetCreditControlContactPastResponseRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtn = __info.GetCreditControlContactPastResponse(JsonConvert.DeserializeObject<GetCreditControlContactPastResponseRt>(_t.InputJson));
                         }
 
                         if (_rtn != null) {
                             _rtnList = ((JsonResult<Models.ApiSUNCRM.SUNCRMApiResponseBase>)_rtn).Content;
-                            _t.wRtnMsg = "OK";
+                            _t.RtnMsg = "OK";
                             _rtnMsg = "OK";
                         }
 
@@ -306,8 +306,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetCreditControlContactPastSolutionTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetCreditControlContactPastSolution")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCreditControlContactPastSolution").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetCreditControlContactPastSolution")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCreditControlContactPastSolution").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -318,13 +318,13 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     object _rtnList = null;
                     IHttpActionResult _rtn = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtn = __info.GetCreditControlContactPastSolution(JsonConvert.DeserializeObject<GetCreditControlContactPastSolutionRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtn = __info.GetCreditControlContactPastSolution(JsonConvert.DeserializeObject<GetCreditControlContactPastSolutionRt>(_t.InputJson));
                         }
 
                         if (_rtn != null) {
                             _rtnList = ((JsonResult<Models.ApiSUNCRM.SUNCRMApiResponseBase>)_rtn).Content;
-                            _t.wRtnMsg = "OK";
+                            _t.RtnMsg = "OK";
                             _rtnMsg = "OK";
                         }
 

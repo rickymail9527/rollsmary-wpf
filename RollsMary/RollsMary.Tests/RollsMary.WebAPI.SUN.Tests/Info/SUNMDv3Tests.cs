@@ -47,8 +47,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetComplaintRequestListTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetComplaintRequestList")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetComplaintRequestList").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetComplaintRequestList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetComplaintRequestList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -59,19 +59,19 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetComplaintRequestListRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetComplaintRequestList(JsonConvert.DeserializeObject<GetComplaintRequestListRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetComplaintRequestList(JsonConvert.DeserializeObject<GetComplaintRequestListRt>(_t.InputJson));
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.wCode == 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else if (_rtnList.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _t.RtnMsg = _rtnList.Content.wMessage;
                                 _rtnMsg = _rtnList.Content.wMessage;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong Parameter";
+                                _t.RtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";
                                 _rtnList = null;
                             }

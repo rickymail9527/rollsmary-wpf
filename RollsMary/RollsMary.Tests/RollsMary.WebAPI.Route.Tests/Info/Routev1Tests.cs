@@ -60,8 +60,8 @@ namespace RollsMary.WebAPI.Route.Info.Tests {
 
         [Test()]
         public void GetUserInfoByActionCodeTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetUserInfoByActionCode")) {          
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetUserInfoByActionCode").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetUserInfoByActionCode")) {          
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetUserInfoByActionCode").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -73,22 +73,22 @@ namespace RollsMary.WebAPI.Route.Info.Tests {
                     object _rtnList = null;
                     JsonResult<GetUserInfoByActionCodeRp> _rtnLst = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnLst = __info.GetUserInfoByActionCode(JsonConvert.DeserializeObject<GetUserInfoByActionCodeRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtnLst = __info.GetUserInfoByActionCode(JsonConvert.DeserializeObject<GetUserInfoByActionCodeRt>(_t.InputJson));
 
                             if (_rtnLst != null) {
                                 if (_rtnLst.Content != null) {
-                                    _t.wRtnMsg = "OK";
+                                    _t.RtnMsg = "OK";
                                     _rtnMsg = "OK";
                                     List<GetUserInfoByActionCodeRp>  _rtn = new List<GetUserInfoByActionCodeRp>();
                                     _rtn.Add(_rtnLst.Content);
                                     _rtnList = _rtn;
                                 } else if (_rtnLst.Content.wMessage != null) {
-                                    _t.wRtnMsg = _rtnLst.Content.wMessage;
+                                    _t.RtnMsg = _rtnLst.Content.wMessage;
                                     _rtnMsg = _rtnLst.Content.wMessage;
                                     _rtnLst = null;
                                 } else {
-                                    _t.wRtnMsg = "Wrong Parameter";
+                                    _t.RtnMsg = "Wrong Parameter";
                                     _rtnMsg = "Wrong Parameter";
                                     _rtnLst = null;
                                 }
@@ -124,8 +124,8 @@ namespace RollsMary.WebAPI.Route.Info.Tests {
 
         [Test()]
         public void SetTurnoverTranBetHistTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetTurnoverTranBetHist")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetTurnoverTranBetHist").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetTurnoverTranBetHist")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetTurnoverTranBetHist").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -136,19 +136,19 @@ namespace RollsMary.WebAPI.Route.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<SetTurnoverTranBetHistRp> _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetTurnoverTranBetHist(JsonConvert.DeserializeObject<SetTurnoverTranBetHistRt[]>(_t.wInputJson));
+                                _rtnList = __info.SetTurnoverTranBetHist(JsonConvert.DeserializeObject<SetTurnoverTranBetHistRt[]>(_t.InputJson));
                                 if (_rtnList != null) {
                                     if (_rtnList.Content.wCode == 0) {
-                                        _t.wRtnMsg = "OK";
+                                        _t.RtnMsg = "OK";
                                         _rtnMsg = "OK";
                                     } else if (_rtnList.Content.wMessage != null) {
-                                        _t.wRtnMsg = _rtnList.Content.wMessage;
+                                        _t.RtnMsg = _rtnList.Content.wMessage;
                                         _rtnMsg = _rtnList.Content.wMessage;
                                         _rtnList = null;
                                     } else {
-                                        _t.wRtnMsg = "Wrong Parameter";
+                                        _t.RtnMsg = "Wrong Parameter";
                                         _rtnMsg = "Wrong Parameter";
                                         _rtnList = null;
                                     }

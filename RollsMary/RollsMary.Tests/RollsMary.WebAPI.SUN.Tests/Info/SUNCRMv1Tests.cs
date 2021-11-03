@@ -51,27 +51,27 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void Get_credit_datasetTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "Get_credit_dataset")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "Get_credit_dataset").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "Get_credit_dataset")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "Get_credit_dataset").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<credit_dataset> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.Get_credit_dataset(rt.pAgentCodeIn);
 
                         if (_rtnList != null) {
                             if (_rtnList.Count != 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {
-                                _t.wRtnMsg = "Return null";
+                                _t.RtnMsg = "Return null";
                                 _rtnMsg = "Return null";
                                 _rtnList = null;
                             }
@@ -106,27 +106,27 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void Get_credit_preset_datasetTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "Get_credit_preset_dataset")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "Get_credit_preset_dataset").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "Get_credit_preset_dataset")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "Get_credit_preset_dataset").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<credit_preset_dataset> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.Get_credit_preset_dataset(rt.pAgentCodeIn);
 
                         if (_rtnList != null) {
                             if (_rtnList.Count != 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {
-                                _t.wRtnMsg = "Return null";
+                                _t.RtnMsg = "Return null";
                                 _rtnMsg = "Return null";
                                 _rtnList = null;
                             }
@@ -161,35 +161,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentActivityDateTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentActivityDate")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentActivityDate").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentActivityDate")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentActivityDate").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentActivityDateModel _result = null;
                     List<AgentActivityDateModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentActivityDate(token, rt.pUsrId, rt.pAgentCodeIn, rt.pDate.GetValueOrDefault());
                         _rtnList = new List<AgentActivityDateModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentActivityDateModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -224,35 +224,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentCheckinTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentCheckin")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentCheckin").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentCheckin")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentCheckin").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentCheckinModel _result = null;
                     List<AgentCheckinModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentCheckin(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentCheckinModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentCheckinModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -287,35 +287,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentCheckinActivitiesTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentCheckinActivities")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentCheckinActivities").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentCheckinActivities")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentCheckinActivities").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentCheckinActivitiesModel _result = null;
                     List<AgentCheckinActivitiesModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentCheckinActivities(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentCheckinActivitiesModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentCheckinActivitiesModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -349,35 +349,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentcodeinTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentcodein")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentcodein").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentcodein")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentcodein").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentcodeInLstModel _result = null;
                     List<AgentcodeInLstModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentcodein(token, rt.pUsrId, rt.pIsAllowWildcardSearch);
                         _rtnList = new List<AgentcodeInLstModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 // _result = new AgentcodeInLstModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -412,35 +412,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentCommentTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentComment")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentComment").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentComment")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentComment").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentCommentModel _result = null;
                     List<AgentCommentModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentComment(token, rt.pUsrId, rt.pAgentCodeIn, rt.pType);
                         _rtnList = new List<AgentCommentModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentCommentModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -475,35 +475,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentComplexSMSTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentComplexSMS")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentComplexSMS").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentComplexSMS")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentComplexSMS").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentComplexSMSModel _result = null;
                     List<AgentComplexSMSModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentComplexSMS(token, rt.pUsrId, rt.pAgentCodeIn, rt.pDateOption);
                         _rtnList = new List<AgentComplexSMSModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 //_result = new AgentComplexSMSModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -538,35 +538,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentCreditTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentCredit")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentCredit").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentCredit")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentCredit").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentCreditModel _result = null;
                     List<AgentCreditModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentCredit(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentCreditModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentCreditModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -601,35 +601,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentCreditHistoryTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentCreditHistory")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentCreditHistory").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentCreditHistory")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentCreditHistory").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetAgentCreditHistoryModel _result = null;
                     List<GetAgentCreditHistoryModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentCreditHistory(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<GetAgentCreditHistoryModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new GetAgentCreditHistoryModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -664,35 +664,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentCreditV2Test() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentCreditV2")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentCreditV2").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentCreditV2")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentCreditV2").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentCreditV2Model _result = null;
                     List<AgentCreditV2Model> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentCreditV2(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentCreditV2Model>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentCreditV2Model();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -727,35 +727,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentExpensesTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentExpenses")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentExpenses").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentExpenses")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentExpenses").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentExpensesModel _result = null;
                     List<AgentExpensesModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentExpenses(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentExpensesModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentExpensesModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -790,35 +790,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentFavoriteVIPHotelTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentFavoriteVIPHotel")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentFavoriteVIPHotel").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentFavoriteVIPHotel")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentFavoriteVIPHotel").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentFavoriteVIPHotelModel _result = null;
                     List<AgentFavoriteVIPHotelModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentFavoriteVIPHotel(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentFavoriteVIPHotelModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentFavoriteVIPHotelModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -853,35 +853,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentFundFlowSummaryTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentFundFlowSummary")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentFundFlowSummary").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentFundFlowSummary")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentFundFlowSummary").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentFundFlowSummaryModel _result = null;
                     List<AgentFundFlowSummaryModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentFundFlowSummary(token, rt.pUsrId, rt.pAgentCodeIn, rt.pMonth);
                         _rtnList = new List<AgentFundFlowSummaryModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentFundFlowSummaryModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -916,35 +916,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentGamingProductsTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentGamingProducts")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentGamingProducts").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentGamingProducts")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentGamingProducts").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetAgentGamingProductsModel _result = null;
                     List<GetAgentGamingProductsModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentGamingProducts(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<GetAgentGamingProductsModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new GetAgentGamingProductsModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -979,35 +979,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentGamingProductsV2Test() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentGamingProductsV2")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentGamingProductsV2").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentGamingProductsV2")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentGamingProductsV2").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetAgentGamingProductsV2Model _result = null;
                     List<GetAgentGamingProductsV2Model> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentGamingProductsV2(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<GetAgentGamingProductsV2Model>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new GetAgentGamingProductsV2Model();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -1042,35 +1042,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentImageTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentImage")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentImage").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentImage")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentImage").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentImageModel _result = null;
                     List<AgentImageModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentImage(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentImageModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentImageModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -1105,35 +1105,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentLastActivityTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentLastActivity")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentLastActivity").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentLastActivity")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentLastActivity").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentLastActivityModel _result = null;
                     List<AgentLastActivityModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentLastActivity(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentLastActivityModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentLastActivityModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -1168,35 +1168,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentListForSMSTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentListForSMS")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentListForSMS").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentListForSMS")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentListForSMS").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentListForSMSModel _result = null;
                     List<AgentListForSMSModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentListForSMS(token, rt.pUsrId, rt.pSearchKeyword);
                         _rtnList = new List<AgentListForSMSModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 //_result = new AgentListForSMSModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -1231,35 +1231,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentMeetUpTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentMeetUp")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentMeetUp").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentMeetUp")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentMeetUp").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentMeetUpModel _result = null;
                     List<AgentMeetUpModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentMeetUp(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentMeetUpModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentMeetUpModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -1294,35 +1294,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentPerformanceTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentPerformance")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentPerformance").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentPerformance")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentPerformance").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentPerformanceModel _result = null;
                     List<AgentPerformanceModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentPerformance(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentPerformanceModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentPerformanceModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -1357,35 +1357,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentPerformanceV2Test() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentPerformanceV2")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentPerformanceV2").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentPerformanceV2")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentPerformanceV2").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentPerformanceV2Model _result = null;
                     List<AgentPerformanceV2Model> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentPerformanceV2(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentPerformanceV2Model>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentPerformanceV2Model();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -1420,35 +1420,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentPreferenceAndInterestTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentPreferenceAndInterest")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentPreferenceAndInterest").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentPreferenceAndInterest")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentPreferenceAndInterest").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentPreferenceAndInterestModel _result = null;
                     List<AgentPreferenceAndInterestModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentPreferenceAndInterest(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentPreferenceAndInterestModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentPreferenceAndInterestModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -1483,35 +1483,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentPreferenceAndInterestV2Test() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentPreferenceAndInterestV2")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentPreferenceAndInterestV2").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentPreferenceAndInterestV2")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentPreferenceAndInterestV2").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentPreferenceAndInterestV2Model _result = null;
                     List<AgentPreferenceAndInterestV2Model> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentPreferenceAndInterestV2(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentPreferenceAndInterestV2Model>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentPreferenceAndInterestV2Model();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -1546,35 +1546,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentProfileTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentProfile")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentProfile").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentProfile")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentProfile").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetAgentProfileModel _result = null;
                     List<GetAgentProfileModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentProfile(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<GetAgentProfileModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new GetAgentProfileModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -1609,35 +1609,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentSavingHistoryTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentSavingHistory")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentSavingHistory").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentSavingHistory")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentSavingHistory").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentSavingHistoryModel _result = null;
                     List<AgentSavingHistoryModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentSavingHistory(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentSavingHistoryModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentSavingHistoryModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -1672,14 +1672,14 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentSavingHistoryV2Test() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentSavingHistoryV2")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentSavingHistoryV2").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentSavingHistoryV2")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentSavingHistoryV2").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     int pTotalPageNum = 0;
@@ -1687,21 +1687,21 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     AgentSavingHistoryV2Model _result = null;
                     List<AgentSavingHistoryV2Model> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentSavingHistoryV2(token, rt.pUsrId, rt.pAgentCodeIn, rt.pCutOffDate, pTotalPageNum);
                         _rtnList = new List<AgentSavingHistoryV2Model>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentSavingHistoryV2Model();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -1736,35 +1736,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentScheduleTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentSchedule")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentSchedule").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentSchedule")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentSchedule").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentScheduleModel _result = null;
                     List<AgentScheduleModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentSchedule(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentScheduleModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentScheduleModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -1799,35 +1799,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentScheduleByDateTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentScheduleByDate")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentScheduleByDate").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentScheduleByDate")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentScheduleByDate").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentScheduleByDateModel _result = null;
                     List<AgentScheduleByDateModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentScheduleByDate(token, rt.pUsrId, rt.pAgentCodeIn, rt.pFromDate, rt.pToDate);
                         _rtnList = new List<AgentScheduleByDateModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentScheduleByDateModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -1862,35 +1862,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentShoppingRecordTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentShoppingRecord")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentShoppingRecord").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentShoppingRecord")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentShoppingRecord").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentShoppingRecordModel _result = null;
                     List<AgentShoppingRecordModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentShoppingRecord(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentShoppingRecordModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentShoppingRecordModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -1925,35 +1925,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetAgentTreeViewTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentTreeView")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentTreeView").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentTreeView")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentTreeView").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentTreeViewModel _result = null;
                     List<AgentTreeViewModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentTreeView(token, rt.pUsrId, rt.pAgentCodeIn);
                         _rtnList = new List<AgentTreeViewModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new AgentTreeViewModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -1988,27 +1988,27 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void Getcheckin_status_tagsTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "Getcheckin_status_tags")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "Getcheckin_status_tags").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "Getcheckin_status_tags")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "Getcheckin_status_tags").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<checkin_status_tags> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.Getcheckin_status_tags(rt.pAgentCodeIn);
 
                         if (_rtnList != null) {
                             if (_rtnList.Count != 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {
-                                _t.wRtnMsg = "Return null";
+                                _t.RtnMsg = "Return null";
                                 _rtnMsg = "Return null";
                                 _rtnList = null;
                             }
@@ -2043,8 +2043,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetEventTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetEvent")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetEvent").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetEvent")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetEvent").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -2055,19 +2055,19 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetEventRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetEvent(JsonConvert.DeserializeObject<GetEventRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetEvent(JsonConvert.DeserializeObject<GetEventRt>(_t.InputJson));
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.wSuccess == true) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else if (_rtnList.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _t.RtnMsg = _rtnList.Content.wMessage;
                                 _rtnMsg = _rtnList.Content.wMessage;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong Parameter";
+                                _t.RtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";
                                 _rtnList = null;
                             }
@@ -2103,8 +2103,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetGiftTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetGift")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetGift").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetGift")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetGift").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -2115,19 +2115,19 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetGiftRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetGift(JsonConvert.DeserializeObject<GetGiftRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetGift(JsonConvert.DeserializeObject<GetGiftRt>(_t.InputJson));
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.wSuccess == true) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else if (_rtnList.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _t.RtnMsg = _rtnList.Content.wMessage;
                                 _rtnMsg = _rtnList.Content.wMessage;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong Parameter";
+                                _t.RtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";
                                 _rtnList = null;
                             }
@@ -2163,8 +2163,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetGiftOptionListTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetGiftOptionList")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetGiftOptionList").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetGiftOptionList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetGiftOptionList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -2175,19 +2175,19 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetGiftOptionListRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetGiftOptionList();
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.wSuccess == true) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else if (_rtnList.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _t.RtnMsg = _rtnList.Content.wMessage;
                                 _rtnMsg = _rtnList.Content.wMessage;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong Parameter";
+                                _t.RtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";
                                 _rtnList = null;
                             }
@@ -2223,35 +2223,35 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetIsAgentFollowTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetIsAgentFollow")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetIsAgentFollow").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetIsAgentFollow")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetIsAgentFollow").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     string token = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     IsAgentFollowModel _result = null;
                     List<IsAgentFollowModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetIsAgentFollow(token, rt.pUsrId, rt.pADAccount, rt.pAgentCodeIn);
                         _rtnList = new List<IsAgentFollowModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 //_result = new IsAgentFollowModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -2286,27 +2286,27 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void Getmonthly_rolling_listTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "Getmonthly_rolling_list")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "Getmonthly_rolling_list").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "Getmonthly_rolling_list")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "Getmonthly_rolling_list").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<monthly_rolling_list> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.Getmonthly_rolling_list(rt.pAgentCodeIn, rt.pAgentTypeAP);
 
                         if (_rtnList != null) {
                             if (_rtnList.Count != 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {
-                                _t.wRtnMsg = "Return null";
+                                _t.RtnMsg = "Return null";
                                 _rtnMsg = "Return null";
                                 _rtnList = null;
                             }
@@ -2341,27 +2341,27 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void Getproduct_detail_datasetTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "Getproduct_detail_dataset")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "Getproduct_detail_dataset").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "Getproduct_detail_dataset")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "Getproduct_detail_dataset").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<product_detail_dataset> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.Getproduct_detail_dataset(rt.pAgentCodeIn);
 
                         if (_rtnList != null) {
                             if (_rtnList.Count != 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {
-                                _t.wRtnMsg = "Return null";
+                                _t.RtnMsg = "Return null";
                                 _rtnMsg = "Return null";
                                 _rtnList = null;
                             }
@@ -2396,34 +2396,34 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetUsrTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetUsr")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetUsr").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetUsr")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetUsr").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetUsrModel _result = null;
                     List<GetUsrModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetUsr(rt.pActionCode, rt.pADAccount, rt.pAgentCodeIn);
                         _rtnList = new List<GetUsrModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
                                 _result = new GetUsrModel();
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.Message != null) {
-                                _t.wRtnMsg = _result.Message;
+                                _t.RtnMsg = _result.Message;
                                 _rtnMsg = _result.Message;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -2458,27 +2458,27 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void SUNCRM_GetAgentCheckinActivitiesTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SUNCRM_GetAgentCheckinActivities")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SUNCRM_GetAgentCheckinActivities").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SUNCRM_GetAgentCheckinActivities")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SUNCRM_GetAgentCheckinActivities").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SUNCRM_GetAgentCheckinActivitiesResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.SUNCRM_GetAgentCheckinActivities(rt.pAgentCodeIn);
 
                         if (_rtnList != null) {
                             if (_rtnList.Count != 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {
-                                _t.wRtnMsg = "Return null";
+                                _t.RtnMsg = "Return null";
                                 _rtnMsg = "Return null";
                                 _rtnList = null;
                             }
@@ -2513,27 +2513,27 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void SUNCRM_GetAgentCheckinActivitiesDtlTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SUNCRM_GetAgentCheckinActivitiesDtl")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SUNCRM_GetAgentCheckinActivitiesDtl").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SUNCRM_GetAgentCheckinActivitiesDtl")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SUNCRM_GetAgentCheckinActivitiesDtl").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SUNCRM_GetAgentCheckinActivitiesDtlResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.SUNCRM_GetAgentCheckinActivitiesDtl(rt.pAgentCodeIn);
 
                         if (_rtnList != null) {
                             if (_rtnList.Count != 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {
-                                _t.wRtnMsg = "Return null";
+                                _t.RtnMsg = "Return null";
                                 _rtnMsg = "Return null";
                                 _rtnList = null;
                             }
@@ -2568,27 +2568,27 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void SUNCRM_GetAgentCreditTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SUNCRM_GetAgentCredit")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SUNCRM_GetAgentCredit").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SUNCRM_GetAgentCredit")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SUNCRM_GetAgentCredit").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SUNCRM_GetAgentCreditResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.SUNCRM_GetAgentCredit(rt.pAgentCodeIn);
 
                         if (_rtnList != null) {
                             if (_rtnList.Count != 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {
-                                _t.wRtnMsg = "Return null";
+                                _t.RtnMsg = "Return null";
                                 _rtnMsg = "Return null";
                                 _rtnList = null;
                             }
@@ -2623,27 +2623,27 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void SUNCRM_GetAgentCredit_tagsTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SUNCRM_GetAgentCredit_tags")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SUNCRM_GetAgentCredit_tags").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SUNCRM_GetAgentCredit_tags")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SUNCRM_GetAgentCredit_tags").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SUNCRM_GetAgentCredit_tagsResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.SUNCRM_GetAgentCredit_tags(rt.pAgentCodeIn);
 
                         if (_rtnList != null) {
                             if (_rtnList.Count != 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {
-                                _t.wRtnMsg = "Return null";
+                                _t.RtnMsg = "Return null";
                                 _rtnMsg = "Return null";
                                 _rtnList = null;
                             }
@@ -2678,27 +2678,27 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void SUNCRM_GetAgentMeetUpV2Test() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SUNCRM_GetAgentMeetUpV2")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SUNCRM_GetAgentMeetUpV2").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SUNCRM_GetAgentMeetUpV2")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SUNCRM_GetAgentMeetUpV2").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SUNCRM_GetAgentMeetUpV2Result> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.SUNCRM_GetAgentMeetUpV2(rt.pAgentCodeIn);
 
                         if (_rtnList != null) {
                             if (_rtnList.Count != 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {
-                                _t.wRtnMsg = "Return null";
+                                _t.RtnMsg = "Return null";
                                 _rtnMsg = "Return null";
                                 _rtnList = null;
                             }
@@ -2733,27 +2733,27 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void SUNCRM_GetAgentPreferenceAndInterestV2_DetailsTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SUNCRM_GetAgentPreferenceAndInterestV2_Details")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SUNCRM_GetAgentPreferenceAndInterestV2_Details").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SUNCRM_GetAgentPreferenceAndInterestV2_Details")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SUNCRM_GetAgentPreferenceAndInterestV2_Details").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.SUNCRM_GetAgentPreferenceAndInterestV2_Details(rt.pAgentCodeIn);
 
                         if (_rtnList != null) {
                             if (_rtnList.Count != 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {
-                                _t.wRtnMsg = "Return null";
+                                _t.RtnMsg = "Return null";
                                 _rtnMsg = "Return null";
                                 _rtnList = null;
                             }
@@ -2788,8 +2788,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void SUNCRM_GetAgentPreferenceAndInterestV2_MasterTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SUNCRM_GetAgentPreferenceAndInterestV2_Master")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SUNCRM_GetAgentPreferenceAndInterestV2_Master").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SUNCRM_GetAgentPreferenceAndInterestV2_Master")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SUNCRM_GetAgentPreferenceAndInterestV2_Master").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -2799,15 +2799,15 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.SUNCRM_GetAgentPreferenceAndInterestV2_Master();
 
                         if (_rtnList != null) {
                             if (_rtnList.Count != 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {
-                                _t.wRtnMsg = "Return null";
+                                _t.RtnMsg = "Return null";
                                 _rtnMsg = "Return null";
                                 _rtnList = null;
                             }
@@ -2842,27 +2842,27 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void SUNCRM_GetCRMContactTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SUNCRM_GetCRMContact")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SUNCRM_GetCRMContact").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SUNCRM_GetCRMContact")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SUNCRM_GetCRMContact").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<SUNCRM_GetCRMContactResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.SUNCRM_GetCRMContact(rt.pAgentCodeIn);
 
                         if (_rtnList != null) {
                             if (_rtnList.Count != 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {
-                                _t.wRtnMsg = "Return null";
+                                _t.RtnMsg = "Return null";
                                 _rtnMsg = "Return null";
                                 _rtnList = null;
                             }
@@ -2978,28 +2978,28 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
         /*
         [Test()]
         public void GetEAgentMDCompInfoTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetEAgentMDCompInfo")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetEAgentMDCompInfo").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetEAgentMDCompInfo")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetEAgentMDCompInfo").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetEAgentMDCompInfoResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type)) { // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetEAgentMDCompInfo(rt.pRefRID);
                         }
 
                         if (_rtnList != null) {
                             if (_rtnList.Count != 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {
-                                _t.wRtnMsg = "Return null";
+                                _t.RtnMsg = "Return null";
                                 _rtnMsg = "Return null";
                                 _rtnList = null;
                             }
@@ -3034,28 +3034,28 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
         /*
         [Test()]
         public void GetEAgentMDLstTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetEAgentMDLst")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetEAgentMDLst").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetEAgentMDLst")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetEAgentMDLst").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetEAgentMDLstResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type)) { // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetEAgentMDLst(rt.pAgentCodeIn);
                         }
 
                         if (_rtnList != null) {
                             if (_rtnList.Count != 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {
-                                _t.wRtnMsg = "Return null";
+                                _t.RtnMsg = "Return null";
                                 _rtnMsg = "Return null";
                                 _rtnList = null;
                             }
@@ -3089,24 +3089,24 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void SetUserEnquiryLogTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetUserEnquiryLog")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetUserEnquiryLog").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetUserEnquiryLog")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetUserEnquiryLog").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string rtnMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     int _rtnList = 0;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
                                 __info.SetUserEnquiryLog(UserEnquiryType.USER, rt.pPageName, rt.pActionType, rt.pActionDesc);
                                 // no return, no message, don't know how to check
-                                _t.wRtnErrCode = 0;
-                                _t.wRtnMsg = "OK";
+                                _t.RtnErrCode = 0;
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -3142,28 +3142,28 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
         /*
         [Test()]
         public void GetEAgentMDOtherInfoTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetEAgentMDOtherInfo")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetEAgentMDOtherInfo").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetEAgentMDOtherInfo")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetEAgentMDOtherInfo").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
-                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
+                    WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.InputJson);
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetEAgentMDOtherInfoResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.Type)) { // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetEAgentMDOtherInfo(rt.pRefRID);
                         }
 
                         if (_rtnList != null) {
                             if (_rtnList.Count != 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {
-                                _t.wRtnMsg = "Return null";
+                                _t.RtnMsg = "Return null";
                                 _rtnMsg = "Return null";
                                 _rtnList = null;
                             }

@@ -53,8 +53,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
 
         [Test()]
         public void GetIVRActionVerifyRequestDtlTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetIVRActionVerifyRequestDtl")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetIVRActionVerifyRequestDtl").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetIVRActionVerifyRequestDtl")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetIVRActionVerifyRequestDtl").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -64,8 +64,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetIVRActionVerifyRequestDtlResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetIVRActionVerifyRequestDtl(JsonConvert.DeserializeObject<GetIVRActionVerifyRequestDtlRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetIVRActionVerifyRequestDtl(JsonConvert.DeserializeObject<GetIVRActionVerifyRequestDtlRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetIVRActionVerifyRequestDtlResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -98,8 +98,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
         [Test()]
         public void GetApiLookUpTest() {
             // No In use IVR that would be replaced by New One
-            /*if (__testCaseList.Any(x => x.wFunctionName == "GetApiLookUp")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetApiLookUp").ToList();
+            /*if (__testCaseList.Any(x => x.FunctionName == "GetApiLookUp")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetApiLookUp").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -110,8 +110,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetApiLookUpRpModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetApiLookUp(JsonConvert.DeserializeObject<GetApiLookUpRt>(_t.wInputJson), ref pErrCode, ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetApiLookUp(JsonConvert.DeserializeObject<GetApiLookUpRt>(_t.InputJson), ref pErrCode, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetApiLookUpRpModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -144,8 +144,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
         [Test()]
         public void GetPasswordByTokenTest() {
             // No In use IVR that would be replaced by New One
-            /*if (__testCaseList.Any(x => x.wFunctionName == "GetPasswordByToken")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPasswordByToken").ToList();
+            /*if (__testCaseList.Any(x => x.FunctionName == "GetPasswordByToken")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetPasswordByToken").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -155,8 +155,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetPasswordByTokenResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetPasswordByToken(JsonConvert.DeserializeObject<GetPasswordByTokenRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetPasswordByToken(JsonConvert.DeserializeObject<GetPasswordByTokenRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPasswordByTokenResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -189,8 +189,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
         [Test()]
         public void GetPasswordByToken_QueueTest() {
             // No In use IVR that would be replaced by New One
-           /* if (__testCaseList.Any(x => x.wFunctionName == "GetPasswordByToken_Queue")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPasswordByToken_Queue").ToList();
+           /* if (__testCaseList.Any(x => x.FunctionName == "GetPasswordByToken_Queue")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetPasswordByToken_Queue").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -200,8 +200,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetPasswordByToken_QueueResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetPasswordByToken_Queue(JsonConvert.DeserializeObject<GetPasswordByToken_QueueRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetPasswordByToken_Queue(JsonConvert.DeserializeObject<GetPasswordByToken_QueueRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPasswordByToken_QueueResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -234,8 +234,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
         [Test()]
         public void GetQueueMessageByTokenTest() {
             // No In use IVR that would be replaced by New One
-            /*if (__testCaseList.Any(x => x.wFunctionName == "GetQueueMessageByToken")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetQueueMessageByToken").ToList();
+            /*if (__testCaseList.Any(x => x.FunctionName == "GetQueueMessageByToken")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetQueueMessageByToken").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -245,8 +245,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetQueueMessageByTokenResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetQueueMessageByToken(JsonConvert.DeserializeObject<GetQueueMessageByTokenRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetQueueMessageByToken(JsonConvert.DeserializeObject<GetQueueMessageByTokenRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetQueueMessageByTokenResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -283,8 +283,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
 
         [Test()]
         public void GetAppsLatestStatusTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAppsLatestStatus")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAppsLatestStatus").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAppsLatestStatus")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAppsLatestStatus").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -296,10 +296,10 @@ namespace RollsMary.Data.Infos.IVR.Tests {
                     string pGuid = "";
                     List<SC_SetRequestIDResult> pSetRequestIDResult = new List<SC_SetRequestIDResult>();
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            GetAppsLatestStatusRt _rt = JsonConvert.DeserializeObject<GetAppsLatestStatusRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            GetAppsLatestStatusRt _rt = JsonConvert.DeserializeObject<GetAppsLatestStatusRt>(_t.InputJson);
                             _rt.pGuid = Guid.NewGuid().ToString();
-                            _t.wInputJson = new JavaScriptSerializer().Serialize(_rt);                          
+                            _t.InputJson = new JavaScriptSerializer().Serialize(_rt);                          
 
                             _rtnList = __info.GetAppsLatestStatus(_rt, ref pSetRequestIDResult, ref _rtnMsg, ref pGuid);
                         }
@@ -334,8 +334,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
 
         [Test()]
         public void GetIVRActionVerifyRequestByRowIDTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetIVRActionVerifyRequestByRowID")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetIVRActionVerifyRequestByRowID").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetIVRActionVerifyRequestByRowID")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetIVRActionVerifyRequestByRowID").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -345,8 +345,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetIVRActionVerifyRequestByRowIDResult _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetIVRActionVerifyRequestByRowID(JsonConvert.DeserializeObject<GetByRowIdRt_IVR>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetIVRActionVerifyRequestByRowID(JsonConvert.DeserializeObject<GetByRowIdRt_IVR>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetIVRActionVerifyRequestByRowIDResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -378,8 +378,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
 
         [Test()]
         public void GetUsrSMSTel_ByTelTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetUsrSMSTel_ByTel")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetUsrSMSTel_ByTel").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetUsrSMSTel_ByTel")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetUsrSMSTel_ByTel").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -389,8 +389,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     object _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                             bool _rtn;
                             _rtn = __info.GetUsrSMSTel_ByTel(_rt.pAgentCodeIn, _rt.pTelNumber);
                             if (_rtn == true) {
@@ -427,8 +427,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
 
         [Test()]
         public void SetApiAuthDoneTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetApiAuthDone")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetApiAuthDone").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetApiAuthDone")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetApiAuthDone").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -440,11 +440,11 @@ namespace RollsMary.Data.Infos.IVR.Tests {
                     List<SetApiAuthDoneResult> _rtnList = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetApiAuthDone(JsonConvert.DeserializeObject<SetApiAuthDoneRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetApiAuthDone(JsonConvert.DeserializeObject<SetApiAuthDoneRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -476,8 +476,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
 
         [Test()]
         public void SetAPIClickToDialTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetAPIClickToDial")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetAPIClickToDial").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetAPIClickToDial")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetAPIClickToDial").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -490,11 +490,11 @@ namespace RollsMary.Data.Infos.IVR.Tests {
                     string _rtnList = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetAPIClickToDial(JsonConvert.DeserializeObject<SetAPIClickToDialRt>(_t.wInputJson), ref _guid, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetAPIClickToDial(JsonConvert.DeserializeObject<SetAPIClickToDialRt>(_t.InputJson), ref _guid, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -526,8 +526,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
 
         [Test()]
         public void SetAPIPinResetTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetAPIPinReset")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetAPIPinReset").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetAPIPinReset")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetAPIPinReset").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -540,11 +540,11 @@ namespace RollsMary.Data.Infos.IVR.Tests {
                     string _rtnList = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetAPIPinReset(JsonConvert.DeserializeObject<SetAPIPinResetRt>(_t.wInputJson), ref _guid, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetAPIPinReset(JsonConvert.DeserializeObject<SetAPIPinResetRt>(_t.InputJson), ref _guid, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -576,8 +576,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
 
         [Test()]
         public void SetAPIPinVerifyTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetAPIPinVerify")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetAPIPinVerify").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetAPIPinVerify")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetAPIPinVerify").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -590,11 +590,11 @@ namespace RollsMary.Data.Infos.IVR.Tests {
                     string _rtnList = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetAPIPinVerify(JsonConvert.DeserializeObject<SetAPIPinVerifyRt>(_t.wInputJson), ref _guid, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetAPIPinVerify(JsonConvert.DeserializeObject<SetAPIPinVerifyRt>(_t.InputJson), ref _guid, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -626,8 +626,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
 
         [Test()]
         public void SetAPIRedialTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetAPIRedial")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetAPIRedial").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetAPIRedial")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetAPIRedial").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -640,11 +640,11 @@ namespace RollsMary.Data.Infos.IVR.Tests {
                     string _rtnList = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetAPIRedial(JsonConvert.DeserializeObject<SetAPIRedialRt>(_t.wInputJson), ref _guid, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetAPIRedial(JsonConvert.DeserializeObject<SetAPIRedialRt>(_t.InputJson), ref _guid, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -676,8 +676,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
 
         [Test()]
         public void Setdb_ivr_queueTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "Setdb_ivr_queue")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "Setdb_ivr_queue").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "Setdb_ivr_queue")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "Setdb_ivr_queue").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -690,11 +690,11 @@ namespace RollsMary.Data.Infos.IVR.Tests {
                     List<Setdb_ivr_queueResult> _rtnList = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.Setdb_ivr_queue(JsonConvert.DeserializeObject<Setdb_ivr_queueRt>(_t.wInputJson), ref _ptoken, ref _rtnErrCode, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.Setdb_ivr_queue(JsonConvert.DeserializeObject<Setdb_ivr_queueRt>(_t.InputJson), ref _ptoken, ref _rtnErrCode, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -726,8 +726,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
 
         [Test()]
         public void Setdb_ivr1_bufferTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "Setdb_ivr1_buffer")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "Setdb_ivr1_buffer").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "Setdb_ivr1_buffer")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "Setdb_ivr1_buffer").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -740,11 +740,11 @@ namespace RollsMary.Data.Infos.IVR.Tests {
                     List<Setdb_ivr1_bufferResult> _rtnList = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.Setdb_ivr1_buffer(JsonConvert.DeserializeObject<Setdb_ivr1_bufferRt>(_t.wInputJson), ref _ptoken, ref _rtnErrCode, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.Setdb_ivr1_buffer(JsonConvert.DeserializeObject<Setdb_ivr1_bufferRt>(_t.InputJson), ref _ptoken, ref _rtnErrCode, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -776,8 +776,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
 
         [Test()]
         public void SetIVRActionTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetIVRAction")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetIVRAction").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetIVRAction")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetIVRAction").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -789,11 +789,11 @@ namespace RollsMary.Data.Infos.IVR.Tests {
                     string _rtnList = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                __info.SetIVRAction(JsonConvert.DeserializeObject<SetIVRAction>(_t.wInputJson));
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                __info.SetIVRAction(JsonConvert.DeserializeObject<SetIVRAction>(_t.InputJson));
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -825,8 +825,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
 
         [Test()]
         public void SetIVRActionVerifyRequestTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetIVRActionVerifyRequest")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetIVRActionVerifyRequest").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetIVRActionVerifyRequest")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetIVRActionVerifyRequest").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -838,11 +838,11 @@ namespace RollsMary.Data.Infos.IVR.Tests {
                     List<SetIVRActionVerifyRequestResult> _rtnList = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetIVRActionVerifyRequest(JsonConvert.DeserializeObject<SetIVRActionVerifyRequestRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetIVRActionVerifyRequest(JsonConvert.DeserializeObject<SetIVRActionVerifyRequestRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -874,8 +874,8 @@ namespace RollsMary.Data.Infos.IVR.Tests {
 
         [Test()]
         public void SetProcessIVRActionVerifyRequestTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetProcessIVRActionVerifyRequest")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetProcessIVRActionVerifyRequest").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetProcessIVRActionVerifyRequest")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetProcessIVRActionVerifyRequest").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -888,11 +888,11 @@ namespace RollsMary.Data.Infos.IVR.Tests {
                     List<GetIVRActionVerifyRequestDtlResult> pDtlList = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetProcessIVRActionVerifyRequest(JsonConvert.DeserializeObject<SetProcessIVRActionVerifyRequestRt>(_t.wInputJson), ref pDtlList, ref _rtnErrCode, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetProcessIVRActionVerifyRequest(JsonConvert.DeserializeObject<SetProcessIVRActionVerifyRequestRt>(_t.InputJson), ref pDtlList, ref _rtnErrCode, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);

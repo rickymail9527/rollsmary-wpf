@@ -46,8 +46,8 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
 
         [Test()]
         public void GetAgentBalTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentBal")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentBal").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentBal")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentBal").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -58,19 +58,19 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetAgentBalRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetAgentBal(JsonConvert.DeserializeObject<GetAgentBalRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentBal(JsonConvert.DeserializeObject<GetAgentBalRt>(_t.InputJson));
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.wCode == 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else if (_rtnList.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _t.RtnMsg = _rtnList.Content.wMessage;
                                 _rtnMsg = _rtnList.Content.wMessage;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong Parameter";
+                                _t.RtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";
                                 _rtnList = null;
                             }
@@ -106,8 +106,8 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
 
         [Test()]
         public void GetAgentCommissionTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentCommission")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentCommission").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentCommission")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentCommission").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -118,19 +118,19 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetAgentCommissionRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetAgentCommission(JsonConvert.DeserializeObject<GetAgentCommissionRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentCommission(JsonConvert.DeserializeObject<GetAgentCommissionRt>(_t.InputJson));
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.wCode == 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else if (_rtnList.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _t.RtnMsg = _rtnList.Content.wMessage;
                                 _rtnMsg = _rtnList.Content.wMessage;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong Parameter";
+                                _t.RtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";
                                 _rtnList = null;
                             }
@@ -166,8 +166,8 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
 
         [Test()]
         public void GetAgentLabelTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentLabel")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentLabel").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentLabel")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentLabel").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -178,19 +178,19 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetAgentLabelV2Rp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetAgentLabel(JsonConvert.DeserializeObject<GetAgentLabelV2Rt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentLabel(JsonConvert.DeserializeObject<GetAgentLabelV2Rt>(_t.InputJson));
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.wCode == 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else if (_rtnList.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _t.RtnMsg = _rtnList.Content.wMessage;
                                 _rtnMsg = _rtnList.Content.wMessage;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong Parameter";
+                                _t.RtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";
                                 _rtnList = null;
                             }
@@ -226,8 +226,8 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
 
         [Test()]
         public void GetAuthAccessTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAuthAccess")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAuthAccess").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAuthAccess")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAuthAccess").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -238,19 +238,19 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetAuthAccessRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetAuthAccess(JsonConvert.DeserializeObject<GetAuthAccessRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAuthAccess(JsonConvert.DeserializeObject<GetAuthAccessRt>(_t.InputJson));
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.wCode == 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else if (_rtnList.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _t.RtnMsg = _rtnList.Content.wMessage;
                                 _rtnMsg = _rtnList.Content.wMessage;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong Parameter";
+                                _t.RtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";
                                 _rtnList = null;
                             }
@@ -286,8 +286,8 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
 
         [Test()]
         public void GetAuthPermissionTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAuthPermission")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAuthPermission").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAuthPermission")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAuthPermission").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -298,19 +298,19 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetAuthPermissionRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetAuthPermission(JsonConvert.DeserializeObject<GetAuthPermissionRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAuthPermission(JsonConvert.DeserializeObject<GetAuthPermissionRt>(_t.InputJson));
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.wCode == 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else if (_rtnList.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _t.RtnMsg = _rtnList.Content.wMessage;
                                 _rtnMsg = _rtnList.Content.wMessage;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong Parameter";
+                                _t.RtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";
                                 _rtnList = null;
                             }
@@ -346,8 +346,8 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
 
         [Test()]
         public void GetPointBalanceTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetPointBalance")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPointBalance").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetPointBalance")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetPointBalance").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -358,19 +358,19 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetPointBalanceRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetPointBalance(JsonConvert.DeserializeObject<GetPointBalanceRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetPointBalance(JsonConvert.DeserializeObject<GetPointBalanceRt>(_t.InputJson));
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.wCode == 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else if (_rtnList.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _t.RtnMsg = _rtnList.Content.wMessage;
                                 _rtnMsg = _rtnList.Content.wMessage;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong Parameter";
+                                _t.RtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";
                                 _rtnList = null;
                             }
@@ -406,8 +406,8 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
 
         [Test()]
         public void GetAgentCardCreditAmtTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentCardCreditAmt")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentCardCreditAmt").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentCardCreditAmt")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentCardCreditAmt").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -418,19 +418,19 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetAgentCardCreditAmtRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetAgentCardCreditAmt(JsonConvert.DeserializeObject<GetAgentCardCreditAmtRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentCardCreditAmt(JsonConvert.DeserializeObject<GetAgentCardCreditAmtRt>(_t.InputJson));
 
                         if (_rtnList != null) {
                             if (_rtnList.Content.wCode == 0) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else if (_rtnList.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _t.RtnMsg = _rtnList.Content.wMessage;
                                 _rtnMsg = _rtnList.Content.wMessage;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong Parameter";
+                                _t.RtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";
                                 _rtnList = null;
                             }
@@ -467,8 +467,8 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
 
         [Test()]
         public void SetAgentAuthTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetAgentAuth")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetAgentAuth").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetAgentAuth")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetAgentAuth").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -479,19 +479,19 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<SetAgentAuthRp> _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetAgentAuth(JsonConvert.DeserializeObject<SetAgentAuthRt>(_t.wInputJson));
+                                _rtnList = __info.SetAgentAuth(JsonConvert.DeserializeObject<SetAgentAuthRt>(_t.InputJson));
                                 if (_rtnList != null) {
                                     if (_rtnList.Content.wCode == 0) {
-                                        _t.wRtnMsg = "OK";
+                                        _t.RtnMsg = "OK";
                                         _rtnMsg = "OK";
                                     } else if (_rtnList.Content.wMessage != null) {
-                                        _t.wRtnMsg = _rtnList.Content.wMessage;
+                                        _t.RtnMsg = _rtnList.Content.wMessage;
                                         _rtnMsg = _rtnList.Content.wMessage;
                                         _rtnList = null;
                                     } else {
-                                        _t.wRtnMsg = "Wrong Parameter";
+                                        _t.RtnMsg = "Wrong Parameter";
                                         _rtnMsg = "Wrong Parameter";
                                         _rtnList = null;
                                     }
@@ -529,8 +529,8 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
 
         [Test()]
         public void SetAuthAccessTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetAuthAccess")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetAuthAccess").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetAuthAccess")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetAuthAccess").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -541,19 +541,19 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<SetAuthAccessRp> _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetAuthAccess(JsonConvert.DeserializeObject<SetAuthAccessRt>(_t.wInputJson));
+                                _rtnList = __info.SetAuthAccess(JsonConvert.DeserializeObject<SetAuthAccessRt>(_t.InputJson));
                                 if (_rtnList != null) {
                                     if (_rtnList.Content.wCode == 0) {
-                                        _t.wRtnMsg = "OK";
+                                        _t.RtnMsg = "OK";
                                         _rtnMsg = "OK";
                                     } else if (_rtnList.Content.wMessage != null) {
-                                        _t.wRtnMsg = _rtnList.Content.wMessage;
+                                        _t.RtnMsg = _rtnList.Content.wMessage;
                                         _rtnMsg = _rtnList.Content.wMessage;
                                         _rtnList = null;
                                     } else {
-                                        _t.wRtnMsg = "Wrong Parameter";
+                                        _t.RtnMsg = "Wrong Parameter";
                                         _rtnMsg = "Wrong Parameter";
                                         _rtnList = null;
                                     }

@@ -48,8 +48,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void GetBPlaySetTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetBPlaySet")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBPlaySet").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetBPlaySet")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetBPlaySet").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -59,8 +59,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetBPlaySetResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetBPlaySet(JsonConvert.DeserializeObject<GetBPlaySetRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetBPlaySet(JsonConvert.DeserializeObject<GetBPlaySetRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBPlaySetResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -91,8 +91,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void GetBPlayTranDtlTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetBPlayTranDtl")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBPlayTranDtl").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetBPlayTranDtl")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetBPlayTranDtl").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -102,8 +102,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetBPlayTranDtlResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetBPlayTranDtl(JsonConvert.DeserializeObject<GetBPlayTranDtlRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetBPlayTranDtl(JsonConvert.DeserializeObject<GetBPlayTranDtlRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBPlayTranDtlResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -136,8 +136,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void GetBPlayTranAgentTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetBPlayTranAgent")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBPlayTranAgent").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetBPlayTranAgent")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetBPlayTranAgent").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -147,8 +147,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetBPlayTranAgentResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetBPlayTranAgent(JsonConvert.DeserializeObject<GetBPlayRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetBPlayTranAgent(JsonConvert.DeserializeObject<GetBPlayRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBPlayTranAgentResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -180,8 +180,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void GetCapitalTran_BPlayTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetCapitalTran_BPlay")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCapitalTran_BPlay").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetCapitalTran_BPlay")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCapitalTran_BPlay").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -191,8 +191,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCapitalTran_BPlayResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetCapitalTran_BPlay(JsonConvert.DeserializeObject<GetBPlayRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetCapitalTran_BPlay(JsonConvert.DeserializeObject<GetBPlayRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCapitalTran_BPlayResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -224,8 +224,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void GetIOUTran_BPlayTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetIOUTran_BPlay")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetIOUTran_BPlay").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetIOUTran_BPlay")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetIOUTran_BPlay").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -235,8 +235,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetIOUTran_BPlayResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetIOUTran_BPlay(JsonConvert.DeserializeObject<GetBPlayRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetIOUTran_BPlay(JsonConvert.DeserializeObject<GetBPlayRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetIOUTran_BPlayResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -268,8 +268,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void GetBPlayTranSettleTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetBPlayTranSettle")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBPlayTranSettle").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetBPlayTranSettle")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetBPlayTranSettle").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -279,8 +279,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetBPlayTranSettleResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetBPlayTranSettle(JsonConvert.DeserializeObject<GetBPlayRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetBPlayTranSettle(JsonConvert.DeserializeObject<GetBPlayRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBPlayTranSettleResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -312,8 +312,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void GetBPlayTranDtlInOutTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetBPlayTranDtlInOut")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBPlayTranDtlInOut").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetBPlayTranDtlInOut")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetBPlayTranDtlInOut").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -323,8 +323,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetBPlayTranDtlInOutResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetBPlayTranDtlInOut(JsonConvert.DeserializeObject<GetBPlayRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetBPlayTranDtlInOut(JsonConvert.DeserializeObject<GetBPlayRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBPlayTranDtlInOutResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -356,8 +356,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void GetBPlayCommTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetBPlayComm")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBPlayComm").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetBPlayComm")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetBPlayComm").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -367,8 +367,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetBPlayCommResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetBPlayComm(JsonConvert.DeserializeObject<GetBPlayCommRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetBPlayComm(JsonConvert.DeserializeObject<GetBPlayCommRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBPlayCommResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -400,8 +400,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void GetAgentBalTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentBal")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentBal").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentBal")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentBal").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -411,8 +411,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAgentBalResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetAgentBal(JsonConvert.DeserializeObject<GetAgentBal_BPlay>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentBal(JsonConvert.DeserializeObject<GetAgentBal_BPlay>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentBalResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -445,8 +445,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void GetRptBPlayConfirmSheetTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptBPlayConfirmSheet")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptBPlayConfirmSheet").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptBPlayConfirmSheet")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptBPlayConfirmSheet").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -456,8 +456,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptBPlayConfirmSheetResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetRptBPlayConfirmSheet(JsonConvert.DeserializeObject<GetRptBPlayConfirmSheetRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetRptBPlayConfirmSheet(JsonConvert.DeserializeObject<GetRptBPlayConfirmSheetRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptBPlayConfirmSheetResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -489,8 +489,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void GetRollTran_BPlayTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRollTran_BPlay")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRollTran_BPlay").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRollTran_BPlay")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRollTran_BPlay").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -500,8 +500,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRollTran_BPlayResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetRollTran_BPlay(JsonConvert.DeserializeObject<GetBPlayRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetRollTran_BPlay(JsonConvert.DeserializeObject<GetBPlayRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRollTran_BPlayResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -533,8 +533,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void GetBPlayIOURowIDTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetBPlayIOURowID")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBPlayIOURowID").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetBPlayIOURowID")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetBPlayIOURowID").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -544,8 +544,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetBPlayIOURowIDResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetBPlayIOURowID(JsonConvert.DeserializeObject<GetBPlayIOURowIDRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetBPlayIOURowID(JsonConvert.DeserializeObject<GetBPlayIOURowIDRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBPlayIOURowIDResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -577,8 +577,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void GetTransferAllTran_BPlayTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetTransferAllTran_BPlay")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTransferAllTran_BPlay").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetTransferAllTran_BPlay")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetTransferAllTran_BPlay").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -588,8 +588,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetTransferAllTran_BPlayResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetTransferAllTran_BPlay(JsonConvert.DeserializeObject<GetTransferAllTran_BPlayRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetTransferAllTran_BPlay(JsonConvert.DeserializeObject<GetTransferAllTran_BPlayRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetTransferAllTran_BPlayResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -623,8 +623,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void GetTelebetTranDtlTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetTelebetTranDtl")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTelebetTranDtl").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetTelebetTranDtl")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetTelebetTranDtl").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -634,8 +634,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetTelebetTranDtlResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetTelebetTranDtl(JsonConvert.DeserializeObject<GetTelebetTranDtlRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetTelebetTranDtl(JsonConvert.DeserializeObject<GetTelebetTranDtlRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetTelebetTranDtlResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -668,8 +668,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void GetBPlaySettleItemSetTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetBPlaySettleItemSet")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBPlaySettleItemSet").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetBPlaySettleItemSet")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetBPlaySettleItemSet").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -679,8 +679,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetBPlaySettleItemSetResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetBPlaySettleItemSet(JsonConvert.DeserializeObject<GetBPlaySettleItemSetRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetBPlaySettleItemSet(JsonConvert.DeserializeObject<GetBPlaySettleItemSetRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBPlaySettleItemSetResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -715,8 +715,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void GetChipTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetChip")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetChip").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetChip")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetChip").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -726,8 +726,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetChipResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetChip(JsonConvert.DeserializeObject<GetChipRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetChip(JsonConvert.DeserializeObject<GetChipRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetChipResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -760,8 +760,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void GetAgentByCodeTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentByCode")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentByCode").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentByCode")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentByCode").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -771,8 +771,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAgentByCodeResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetAgentByCode(JsonConvert.DeserializeObject<GetAgentByCodeRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentByCode(JsonConvert.DeserializeObject<GetAgentByCodeRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentByCodeResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -804,8 +804,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
         }
         [Test()]
         public void GetBPlayTranCommRateHistoryTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetBPlayTranCommRateHistory")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBPlayTranCommRateHistory").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetBPlayTranCommRateHistory")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetBPlayTranCommRateHistory").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -815,8 +815,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetBPlayTranCommRateHistoryResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetBPlayTranCommRateHistory(JsonConvert.DeserializeObject<GetBPlayTranCommRateHistoryRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetBPlayTranCommRateHistory(JsonConvert.DeserializeObject<GetBPlayTranCommRateHistoryRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBPlayTranCommRateHistoryResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -849,8 +849,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void GetBPlayTranCommRateHistoryLstTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetBPlayTranCommRateHistoryLst")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBPlayTranCommRateHistoryLst").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetBPlayTranCommRateHistoryLst")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetBPlayTranCommRateHistoryLst").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -860,8 +860,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetBPlayTranCommRateHistoryLstResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetBPlayTranCommRateHistoryLst(JsonConvert.DeserializeObject<GetBPlayTranCommRateHistoryLstRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetBPlayTranCommRateHistoryLst(JsonConvert.DeserializeObject<GetBPlayTranCommRateHistoryLstRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBPlayTranCommRateHistoryLstResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -895,8 +895,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void GetBlackListInfoByMatchKeyV2Test() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetBlackListInfoByMatchKeyV2")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBlackListInfoByMatchKeyV2").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetBlackListInfoByMatchKeyV2")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetBlackListInfoByMatchKeyV2").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -906,8 +906,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<DataContext.SUNERP.BPlaytContext.GetBlackListInfoByMatchKeyV2Result> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  
-                            _rtnList = __info.GetBlackListInfoByMatchKeyV2(JsonConvert.DeserializeObject<GetBlackListInfoByMatchKeyV2Rt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  
+                            _rtnList = __info.GetBlackListInfoByMatchKeyV2(JsonConvert.DeserializeObject<GetBlackListInfoByMatchKeyV2Rt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(DataContext.SUNERP.BPlaytContext.GetBlackListInfoByMatchKeyV2Result), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -940,8 +940,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void CheckCanBPlayMaxRatioTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "CheckCanBPlayMaxRatio")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "CheckCanBPlayMaxRatio").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "CheckCanBPlayMaxRatio")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "CheckCanBPlayMaxRatio").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -951,8 +951,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<DataContext.SUNERP.BPlaytContext.CheckCanBPlayMaxRatioResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.CheckCanBPlayMaxRatio(JsonConvert.DeserializeObject<CheckCanBPlayMaxRatioRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.CheckCanBPlayMaxRatio(JsonConvert.DeserializeObject<CheckCanBPlayMaxRatioRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(DataContext.SUNERP.BPlaytContext.CheckCanBPlayMaxRatioResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -985,8 +985,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void SetBPlayTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetBPlay")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetBPlay").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetBPlay")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetBPlay").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -998,11 +998,11 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     List<SetBPlayResult> _rtnList = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetBPlay(JsonConvert.DeserializeObject<SetBPlayRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetBPlay(JsonConvert.DeserializeObject<SetBPlayRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -1034,8 +1034,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void SetBPlayExchangeTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetBPlayExchange")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetBPlayExchange").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetBPlayExchange")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetBPlayExchange").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1049,11 +1049,11 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     char? IsRtnTable = null;
                     XElement RtnTable = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetBPlayExchange(JsonConvert.DeserializeObject<SetBPlayExchangeRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg, ref Guid, ref IsRtnTable, ref RtnTable);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetBPlayExchange(JsonConvert.DeserializeObject<SetBPlayExchangeRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg, ref Guid, ref IsRtnTable, ref RtnTable);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -1085,8 +1085,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void SetBPlaySetTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetBPlaySet")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetBPlaySet").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetBPlaySet")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetBPlaySet").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1098,11 +1098,11 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     List<SetBPlaySetResult> _rtnList = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetBPlaySet(JsonConvert.DeserializeObject<SetBPlaySetRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetBPlaySet(JsonConvert.DeserializeObject<SetBPlaySetRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -1134,8 +1134,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void SetBPlaySettleTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetBPlaySettle")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetBPlaySettle").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetBPlaySettle")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetBPlaySettle").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1147,11 +1147,11 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     List<SetBPlaySettleResult> _rtnList = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetBPlaySettle(JsonConvert.DeserializeObject<SetBPlaySettleRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetBPlaySettle(JsonConvert.DeserializeObject<SetBPlaySettleRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -1183,8 +1183,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void SetBPlaySettleItemSetTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetBPlaySettleItemSet")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetBPlaySettleItemSet").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetBPlaySettleItemSet")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetBPlaySettleItemSet").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1196,11 +1196,11 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     string _rtnList = null;
                     long? pRtnRecRID = 0;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetBPlaySettleItemSet(JsonConvert.DeserializeObject<SetBPlaySettleItemSetRt>(_t.wInputJson), ref pRtnRecRID, ref _rtnErrCode, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetBPlaySettleItemSet(JsonConvert.DeserializeObject<SetBPlaySettleItemSetRt>(_t.InputJson), ref pRtnRecRID, ref _rtnErrCode, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -1232,8 +1232,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void SetBPlayTranCommRateHistoryTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetBPlayTranCommRateHistory")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetBPlayTranCommRateHistory").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetBPlayTranCommRateHistory")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetBPlayTranCommRateHistory").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1245,11 +1245,11 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     List<SetBPlayTranCommRateHistoryResult> _rtnList = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetBPlayTranCommRateHistory(JsonConvert.DeserializeObject<SetBPlayTranCommRateHistoryRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetBPlayTranCommRateHistory(JsonConvert.DeserializeObject<SetBPlayTranCommRateHistoryRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -1281,8 +1281,8 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
 
         [Test()]
         public void SetTelebetTranDtlTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetTelebetTranDtl")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetTelebetTranDtl").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetTelebetTranDtl")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetTelebetTranDtl").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1294,11 +1294,11 @@ namespace RollsMary.Data.Infos.BPlay.Tests {
                     long _rtnList = 0;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetTelebetTranDtl(JsonConvert.DeserializeObject<SetTelebetTranDtlRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetTelebetTranDtl(JsonConvert.DeserializeObject<SetTelebetTranDtlRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);

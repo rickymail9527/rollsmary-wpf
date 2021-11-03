@@ -50,8 +50,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         /// 
         //////[Test()]
         //////public void GetAgentDetailsTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "GetAgentDetails")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentDetails").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "GetAgentDetails")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentDetails").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -62,8 +62,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            GetAgentDetailsRp _result = null;
         //////            List<GetAgentDetailsRp> _rtnList = null;
         //////            try {
-        //////                if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
-        //////                    _result = __info.GetAgentDetails(JsonConvert.DeserializeObject<GetAgentDetailsRt>(_t.wInputJson));
+        //////                if (Func.IsUnitTestCase(_t.Type)) {  // when wType = [STRUCTURE] skip this 
+        //////                    _result = __info.GetAgentDetails(JsonConvert.DeserializeObject<GetAgentDetailsRt>(_t.InputJson));
         //////                    if (_result != null) {
         //////                        _rtnList = new List<GetAgentDetailsRp>();
         //////                        _rtnList.Add(_result);
@@ -103,8 +103,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void GetCageDetailsTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "GetCageDetails")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCageDetails").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "GetCageDetails")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCageDetails").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -115,8 +115,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            GetCageDetailsRp _result = null;
         //////            List<GetCageDetailsRp> _rtnList = null;
         //////            try {
-        //////                if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
-        //////                    _result = __info.GetCageDetails(JsonConvert.DeserializeObject<GetCageDetailsRt>(_t.wInputJson));
+        //////                if (Func.IsUnitTestCase(_t.Type)) { // when wType = [STRUCTURE] skip this 
+        //////                    _result = __info.GetCageDetails(JsonConvert.DeserializeObject<GetCageDetailsRt>(_t.InputJson));
         //////                    if (_result != null) {
         //////                        _rtnList = new List<GetCageDetailsRp>();
         //////                        _rtnList.Add(_result);
@@ -156,8 +156,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void GetCustSummaryByAgentTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "GetCustSummaryByAgent")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustSummaryByAgent").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "GetCustSummaryByAgent")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCustSummaryByAgent").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -168,8 +168,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            GetCustSummaryByAgentRp _result = null;
         //////            List<GetCustSummaryByAgentRp> _rtnList = null;
         //////            try {
-        //////                if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
-        //////                    _result = __info.GetCustSummaryByAgent(JsonConvert.DeserializeObject<GetCustSummaryByAgentRt>(_t.wInputJson));
+        //////                if (Func.IsUnitTestCase(_t.Type)) { // when wType = [STRUCTURE] skip this 
+        //////                    _result = __info.GetCustSummaryByAgent(JsonConvert.DeserializeObject<GetCustSummaryByAgentRt>(_t.InputJson));
         //////                    if (_result != null) {
         //////                        _rtnList = new List<GetCustSummaryByAgentRp>();
         //////                        _rtnList.Add(_result);
@@ -209,8 +209,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void GetCustSummaryByCageTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "GetCustSummaryByCage")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustSummaryByCage").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "GetCustSummaryByCage")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCustSummaryByCage").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -221,8 +221,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            GetCustSummaryByCageRp _result = null;
         //////            List<GetCustSummaryByCageRp> _rtnList = null;
         //////            try {
-        //////                if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
-        //////                    _result = __info.GetCustSummaryByCage(JsonConvert.DeserializeObject<GetCustSummaryByCageRt>(_t.wInputJson));
+        //////                if (Func.IsUnitTestCase(_t.Type)) {  // when wType = [STRUCTURE] skip this 
+        //////                    _result = __info.GetCustSummaryByCage(JsonConvert.DeserializeObject<GetCustSummaryByCageRt>(_t.InputJson));
         //////                    if (_result != null) {
         //////                        _rtnList = new List<GetCustSummaryByCageRp>();
         //////                        _rtnList.Add(_result);
@@ -262,8 +262,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void GetCustSummaryByUpLvlCustTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "GetCustSummaryByUpLvlCust")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustSummaryByUpLvlCust").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "GetCustSummaryByUpLvlCust")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCustSummaryByUpLvlCust").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -274,8 +274,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            GetCustSummaryByUpLvlCustRp _result = null;
         //////            List<GetCustSummaryByUpLvlCustRp> _rtnList = null;
         //////            try {
-        //////                if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
-        //////                    _result = __info.GetCustSummaryByUpLvlCust(JsonConvert.DeserializeObject<GetCustSummaryByUpLvlCustRt>(_t.wInputJson));
+        //////                if (Func.IsUnitTestCase(_t.Type)) { // when wType = [STRUCTURE] skip this 
+        //////                    _result = __info.GetCustSummaryByUpLvlCust(JsonConvert.DeserializeObject<GetCustSummaryByUpLvlCustRt>(_t.InputJson));
         //////                    if (_result != null) {
         //////                        _rtnList = new List<GetCustSummaryByUpLvlCustRp>();
         //////                        _rtnList.Add(_result);
@@ -315,8 +315,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void GetTelebetCreditTranTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "GetTelebetCreditTran")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTelebetCreditTran").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "GetTelebetCreditTran")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetTelebetCreditTran").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -327,8 +327,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            GetTelebetCreditTranRp _result = null;
         //////            List<GetTelebetCreditTranRp> _rtnList = null;
         //////            try {
-        //////                if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-        //////                    _result = __info.GetTelebetCreditTran(JsonConvert.DeserializeObject<GetTelebetCreditTranRt>(_t.wInputJson));
+        //////                if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+        //////                    _result = __info.GetTelebetCreditTran(JsonConvert.DeserializeObject<GetTelebetCreditTranRt>(_t.InputJson));
         //////                if (_result != null) {
         //////                    _rtnList = new List<GetTelebetCreditTranRp>();
         //////                    _rtnList.Add(_result);
@@ -367,8 +367,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void GetTelebetWalletBalTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "GetTelebetWalletBal")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTelebetWalletBal").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "GetTelebetWalletBal")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetTelebetWalletBal").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -379,8 +379,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            GetTelebetWalletBalRp _result = null;
         //////            List<GetTelebetWalletBalRp> _rtnList = null;
         //////            try {
-        //////                if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
-        //////                    _result = __info.GetTelebetWalletBal(JsonConvert.DeserializeObject<GetTelebetWalletBalRt>(_t.wInputJson));
+        //////                if (Func.IsUnitTestCase(_t.Type)) {  // when wType = [STRUCTURE] skip this 
+        //////                    _result = __info.GetTelebetWalletBal(JsonConvert.DeserializeObject<GetTelebetWalletBalRt>(_t.InputJson));
         //////                    if (_result != null) {
         //////                        _rtnList = new List<GetTelebetWalletBalRp>();
         //////                        _rtnList.Add(_result);
@@ -420,8 +420,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void GetTelebetWalletTranTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "GetTelebetWalletTran")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTelebetWalletTran").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "GetTelebetWalletTran")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetTelebetWalletTran").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -432,8 +432,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            GetTelebetWalletTranRp _result = null;
         //////            List<GetTelebetWalletTranRp> _rtnList = null;
         //////            try {
-        //////                if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
-        //////                    _result = __info.GetTelebetWalletTran(JsonConvert.DeserializeObject<GetTelebetWalletTranRt>(_t.wInputJson));
+        //////                if (Func.IsUnitTestCase(_t.Type)) {  // when wType = [STRUCTURE] skip this 
+        //////                    _result = __info.GetTelebetWalletTran(JsonConvert.DeserializeObject<GetTelebetWalletTranRt>(_t.InputJson));
         //////                    if (_result != null) {
         //////                        _rtnList = new List<GetTelebetWalletTranRp>();
         //////                        _rtnList.Add(_result);
@@ -473,8 +473,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void GetUserInfoByActionCodeTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "GetUserInfoByActionCode")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetUserInfoByActionCode").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "GetUserInfoByActionCode")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetUserInfoByActionCode").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -485,8 +485,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            GetUserInfoByActionCodeRp _result = null;
         //////            List<GetUserInfoByActionCodeRp> _rtnList = null;
         //////            try {
-        //////                if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
-        //////                    _result = __info.GetUserInfoByActionCode(JsonConvert.DeserializeObject<GetUserInfoByActionCodeRt>(_t.wInputJson));
+        //////                if (Func.IsUnitTestCase(_t.Type)) {  // when wType = [STRUCTURE] skip this 
+        //////                    _result = __info.GetUserInfoByActionCode(JsonConvert.DeserializeObject<GetUserInfoByActionCodeRt>(_t.InputJson));
         //////                    if (_result != null) {
         //////                        _rtnList = new List<GetUserInfoByActionCodeRp>();
         //////                        _rtnList.Add(_result);
@@ -526,8 +526,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void AgentLoginTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "AgentLogin")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "AgentLogin").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "AgentLogin")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "AgentLogin").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -538,8 +538,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            AgentLoginRp _result = null;
         //////            List<AgentLoginRp> _rtnList = null;
         //////            try {
-        //////                if (Func.IsUnitTestCase(_t.wType)) {
-        //////                    _result = __info.AgentLogin(JsonConvert.DeserializeObject<AgentLoginRt>(_t.wInputJson));
+        //////                if (Func.IsUnitTestCase(_t.Type)) {
+        //////                    _result = __info.AgentLogin(JsonConvert.DeserializeObject<AgentLoginRt>(_t.InputJson));
         //////                    if (_result != null) {
         //////                        _rtnList = new List<AgentLoginRp>();
         //////                        _rtnList.Add(_result);
@@ -578,8 +578,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void CageLoginTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "CageLogin")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "CageLogin").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "CageLogin")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "CageLogin").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -590,8 +590,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            CageLoginRp _result = null;
         //////            List<CageLoginRp> _rtnList = null;
         //////            try {
-        //////                if (Func.IsUnitTestCase(_t.wType)) {
-        //////                    _result = __info.CageLogin(JsonConvert.DeserializeObject<CageLoginRt>(_t.wInputJson));
+        //////                if (Func.IsUnitTestCase(_t.Type)) {
+        //////                    _result = __info.CageLogin(JsonConvert.DeserializeObject<CageLoginRt>(_t.InputJson));
         //////                    if (_result != null) {
         //////                        _rtnList = new List<CageLoginRp>();
         //////                        _rtnList.Add(_result);
@@ -630,8 +630,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void UpLvlCustLoginTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "UpLvlCustLogin")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "UpLvlCustLogin").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "UpLvlCustLogin")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "UpLvlCustLogin").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -642,8 +642,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            UpLvlCustLoginRp _result = null;
         //////            List<UpLvlCustLoginRp> _rtnList = null;
         //////            try {
-        //////                if (Func.IsUnitTestCase(_t.wType)) {
-        //////                    _result = __info.UpLvlCustLogin(JsonConvert.DeserializeObject<UpLvlCustLoginRt>(_t.wInputJson));
+        //////                if (Func.IsUnitTestCase(_t.Type)) {
+        //////                    _result = __info.UpLvlCustLogin(JsonConvert.DeserializeObject<UpLvlCustLoginRt>(_t.InputJson));
         //////                    if (_result != null) {
         //////                        _rtnList = new List<UpLvlCustLoginRp>();
         //////                        _rtnList.Add(_result);
@@ -682,8 +682,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void EditCustPointTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "EditCustPoint")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "EditCustPoint").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "EditCustPoint")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "EditCustPoint").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -696,13 +696,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            EditCustPointRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.EditCustPoint(JsonConvert.DeserializeObject<EditCustPointRt>(_t.wInputJson));
+        //////                        _rtnList = __info.EditCustPoint(JsonConvert.DeserializeObject<EditCustPointRt>(_t.InputJson));
 
         //////                        if (_rtnList != null && _rtnList.EditCustMemebetDataList.Count > 0) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -734,8 +734,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void EditCustWinLossTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "EditCustWinLoss")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "EditCustWinLoss").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "EditCustWinLoss")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "EditCustWinLoss").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -748,13 +748,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            EditCustWinLossRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.EditCustWinLoss(JsonConvert.DeserializeObject<EditCustWinLossRt>(_t.wInputJson));
+        //////                        _rtnList = __info.EditCustWinLoss(JsonConvert.DeserializeObject<EditCustWinLossRt>(_t.InputJson));
 
         //////                        if (_rtnList != null && _rtnList.RowID > 0) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -787,8 +787,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void TelebetAssignPointTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "TelebetAssignPoint")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "TelebetAssignPoint").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "TelebetAssignPoint")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "TelebetAssignPoint").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -801,13 +801,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            TelebetAssignPointRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.TelebetAssignPoint(JsonConvert.DeserializeObject<TelebetAssignPointRt>(_t.wInputJson));
+        //////                        _rtnList = __info.TelebetAssignPoint(JsonConvert.DeserializeObject<TelebetAssignPointRt>(_t.InputJson));
 
         //////                        if (_rtnList != null && _rtnList.TelebetTranDtlRowID > 0) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -839,8 +839,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void TelebetPremiumAssignPointTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "TelebetPremiumAssignPoint")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "TelebetPremiumAssignPoint").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "TelebetPremiumAssignPoint")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "TelebetPremiumAssignPoint").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -853,13 +853,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            TelebetPremiumAssignPointRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.TelebetPremiumAssignPoint(JsonConvert.DeserializeObject<TelebetPremiumAssignPointRt>(_t.wInputJson));
+        //////                        _rtnList = __info.TelebetPremiumAssignPoint(JsonConvert.DeserializeObject<TelebetPremiumAssignPointRt>(_t.InputJson));
 
         //////                        if (_rtnList != null && _rtnList.TelebetTranDtlRowID > 0) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -891,8 +891,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void CheckAgentSiteLoginTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "CheckAgentSiteLogin")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "CheckAgentSiteLogin").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "CheckAgentSiteLogin")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "CheckAgentSiteLogin").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -903,8 +903,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            CheckAgentSiteLoginRp _result = null;
         //////            List<CheckAgentSiteLoginRp> _rtnList = null;
         //////            try {
-        //////                if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
-        //////                    _result = __info.CheckAgentSiteLogin(JsonConvert.DeserializeObject<CheckAgentSiteLoginRt>(_t.wInputJson));
+        //////                if (Func.IsUnitTestCase(_t.Type)) {  // when wType = [STRUCTURE] skip this 
+        //////                    _result = __info.CheckAgentSiteLogin(JsonConvert.DeserializeObject<CheckAgentSiteLoginRt>(_t.InputJson));
         //////                    if (_result != null) {
         //////                        _rtnList = new List<CheckAgentSiteLoginRp>();
         //////                        _rtnList.Add(_result);
@@ -944,8 +944,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void IntCheckTelebetCustomerTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "IntCheckTelebetCustomer")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "IntCheckTelebetCustomer").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "IntCheckTelebetCustomer")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "IntCheckTelebetCustomer").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -956,8 +956,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            IntCheckTelebetCustomerRp _result = null;
         //////            List<IntCheckTelebetCustomerRp> _rtnList = null;
         //////            try {
-        //////                if (Func.IsUnitTestCase(_t.wType)) {  
-        //////                    _result = __info.IntCheckTelebetCustomer(JsonConvert.DeserializeObject<IntCheckTelebetCustomerRt>(_t.wInputJson));
+        //////                if (Func.IsUnitTestCase(_t.Type)) {  
+        //////                    _result = __info.IntCheckTelebetCustomer(JsonConvert.DeserializeObject<IntCheckTelebetCustomerRt>(_t.InputJson));
         //////                    if (_result != null) {
         //////                        _rtnList = new List<IntCheckTelebetCustomerRp>();
         //////                        _rtnList.Add(_result);
@@ -998,8 +998,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void SetAgentLoginPwTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "SetAgentLoginPw")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetAgentLoginPw").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "SetAgentLoginPw")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetAgentLoginPw").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -1012,13 +1012,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            SetAgentLoginPwRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.SetAgentLoginPw(JsonConvert.DeserializeObject<SetAgentLoginPwRt>(_t.wInputJson));
+        //////                        _rtnList = __info.SetAgentLoginPw(JsonConvert.DeserializeObject<SetAgentLoginPwRt>(_t.InputJson));
 
         //////                        if (_rtnList != null) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -1055,8 +1055,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////[Test()]
         //////public void NewTelebetCustomerTest() {
         //////    /*
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "NewTelebetCustomer")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "NewTelebetCustomer").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "NewTelebetCustomer")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "NewTelebetCustomer").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -1069,13 +1069,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            NewTelebetCustomerRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.NewTelebetCustomer(JsonConvert.DeserializeObject<NewTelebetCustomerRt>(_t.wInputJson));
+        //////                        _rtnList = __info.NewTelebetCustomer(JsonConvert.DeserializeObject<NewTelebetCustomerRt>(_t.InputJson));
 
         //////                        if (_rtnList != null && _rtnList.RowID > 0) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -1110,8 +1110,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void UpdateTelebetCustomerTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "UpdateTelebetCustomer")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "UpdateTelebetCustomer").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "UpdateTelebetCustomer")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "UpdateTelebetCustomer").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -1124,13 +1124,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            UpdateTelebetCustomerRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.UpdateTelebetCustomer(JsonConvert.DeserializeObject<UpdateTelebetCustomerRt>(_t.wInputJson));
+        //////                        _rtnList = __info.UpdateTelebetCustomer(JsonConvert.DeserializeObject<UpdateTelebetCustomerRt>(_t.InputJson));
 
         //////                        if (_rtnList != null && _rtnList.RowID > 0) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -1162,8 +1162,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void ResendPasswordTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "ResendPassword")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "ResendPassword").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "ResendPassword")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "ResendPassword").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -1176,13 +1176,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            ResendPasswordRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.ResendPassword(JsonConvert.DeserializeObject<ResendPasswordRt>(_t.wInputJson));
+        //////                        _rtnList = __info.ResendPassword(JsonConvert.DeserializeObject<ResendPasswordRt>(_t.InputJson));
 
         //////                        if (_rtnList != null) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -1214,8 +1214,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void ResetPasswordTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "ResetPassword")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "ResetPassword").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "ResetPassword")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "ResetPassword").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -1228,13 +1228,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            ResetPasswordRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.ResetPassword(JsonConvert.DeserializeObject<ResetPasswordRt>(_t.wInputJson));
+        //////                        _rtnList = __info.ResetPassword(JsonConvert.DeserializeObject<ResetPasswordRt>(_t.InputJson));
 
         //////                        if (_rtnList != null) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -1266,8 +1266,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void ChangeZoneTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "ChangeZone")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "ChangeZone").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "ChangeZone")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "ChangeZone").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -1280,13 +1280,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            ChangeZoneRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.ChangeZone(JsonConvert.DeserializeObject<ChangeZoneRt>(_t.wInputJson));
+        //////                        _rtnList = __info.ChangeZone(JsonConvert.DeserializeObject<ChangeZoneRt>(_t.InputJson));
 
         //////                        if (_rtnList != null) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -1318,8 +1318,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void EasybetFundInRequestTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "EasybetFundInRequest")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "EasybetFundInRequest").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "EasybetFundInRequest")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "EasybetFundInRequest").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -1332,13 +1332,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            EasybetFundInRequestRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.EasybetFundInRequest(JsonConvert.DeserializeObject<EasybetFundInRequestRt>(_t.wInputJson));
+        //////                        _rtnList = __info.EasybetFundInRequest(JsonConvert.DeserializeObject<EasybetFundInRequestRt>(_t.InputJson));
 
         //////                        if (_rtnList != null) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -1370,8 +1370,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void GameOperatorFundInOutTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "GameOperatorFundInOut")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GameOperatorFundInOut").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "GameOperatorFundInOut")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GameOperatorFundInOut").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -1384,13 +1384,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            GameOperatorFundInOutRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.GameOperatorFundInOut(JsonConvert.DeserializeObject<GameOperatorFundInOutRt>(_t.wInputJson));
+        //////                        _rtnList = __info.GameOperatorFundInOut(JsonConvert.DeserializeObject<GameOperatorFundInOutRt>(_t.InputJson));
 
         //////                        if (_rtnList != null) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -1422,8 +1422,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void GameOperatorLoginTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "GameOperatorLogin")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GameOperatorLogin").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "GameOperatorLogin")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GameOperatorLogin").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -1436,13 +1436,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            GameOperatorLoginRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.GameOperatorLogin(JsonConvert.DeserializeObject<GameOperatorLoginRt>(_t.wInputJson));
+        //////                        _rtnList = __info.GameOperatorLogin(JsonConvert.DeserializeObject<GameOperatorLoginRt>(_t.InputJson));
 
         //////                        if (_rtnList != null) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -1474,8 +1474,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void SetCustomerLoginPwTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "SetCustomerLoginPw")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetCustomerLoginPw").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "SetCustomerLoginPw")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetCustomerLoginPw").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -1488,13 +1488,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            SetCustomerLoginPwRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.SetCustomerLoginPw(JsonConvert.DeserializeObject<SetCustomerLoginPwRt>(_t.wInputJson));
+        //////                        _rtnList = __info.SetCustomerLoginPw(JsonConvert.DeserializeObject<SetCustomerLoginPwRt>(_t.InputJson));
 
         //////                        if (_rtnList != null) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -1526,8 +1526,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void OpTelebetMonitoringSMSTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "OpTelebetMonitoringSMS")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "OpTelebetMonitoringSMS").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "OpTelebetMonitoringSMS")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "OpTelebetMonitoringSMS").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -1540,13 +1540,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            OpTelebetMonitoringSMSRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.OpTelebetMonitoringSMS(JsonConvert.DeserializeObject<OpTelebetMonitoringSMSRt>(_t.wInputJson));
+        //////                        _rtnList = __info.OpTelebetMonitoringSMS(JsonConvert.DeserializeObject<OpTelebetMonitoringSMSRt>(_t.InputJson));
 
         //////                        if (_rtnList != null) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -1578,8 +1578,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void SetGunnerTypeTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "SetGunnerType")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetGunnerType").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "SetGunnerType")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetGunnerType").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -1592,13 +1592,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            SetGunnerTypeRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.SetGunnerType(JsonConvert.DeserializeObject<SetGunnerTypeRt>(_t.wInputJson));
+        //////                        _rtnList = __info.SetGunnerType(JsonConvert.DeserializeObject<SetGunnerTypeRt>(_t.InputJson));
 
         //////                        if (_rtnList != null) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -1630,8 +1630,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void SetPitGamingInfoTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "SetPitGamingInfo")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetPitGamingInfo").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "SetPitGamingInfo")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetPitGamingInfo").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -1644,13 +1644,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            SetPitGamingInfoRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.SetPitGamingInfo(JsonConvert.DeserializeObject<SetPitGamingInfoRt>(_t.wInputJson));
+        //////                        _rtnList = __info.SetPitGamingInfo(JsonConvert.DeserializeObject<SetPitGamingInfoRt>(_t.InputJson));
 
         //////                        if (_rtnList != null) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -1682,8 +1682,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void StartTeleBettingSMSTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "StartTeleBettingSMS")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "StartTeleBettingSMS").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "StartTeleBettingSMS")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "StartTeleBettingSMS").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -1696,13 +1696,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            StartTeleBettingSMSRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.StartTeleBettingSMS(JsonConvert.DeserializeObject<StartTeleBettingSMSRt>(_t.wInputJson));
+        //////                        _rtnList = __info.StartTeleBettingSMS(JsonConvert.DeserializeObject<StartTeleBettingSMSRt>(_t.InputJson));
 
         //////                        if (_rtnList != null) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -1734,8 +1734,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void SyncGameHistoryTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "SyncGameHistory")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SyncGameHistory").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "SyncGameHistory")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SyncGameHistory").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -1748,13 +1748,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            SyncGameHistRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.SyncGameHistory(JsonConvert.DeserializeObject<SyncGameHistRt>(_t.wInputJson));
+        //////                        _rtnList = __info.SyncGameHistory(JsonConvert.DeserializeObject<SyncGameHistRt>(_t.InputJson));
 
         //////                        if (_rtnList != null) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -1786,8 +1786,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void TelebetCustLoginTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "TelebetCustLogin")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "TelebetCustLogin").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "TelebetCustLogin")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "TelebetCustLogin").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -1798,8 +1798,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            TelebetCustLoginRp _result = null;
         //////            List<TelebetCustLoginRp> _rtnList = null;
         //////            try {
-        //////                if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
-        //////                    _result = __info.TelebetCustLogin(JsonConvert.DeserializeObject<TelebetCustLoginRt>(_t.wInputJson));
+        //////                if (Func.IsUnitTestCase(_t.Type)) {  // when wType = [STRUCTURE] skip this 
+        //////                    _result = __info.TelebetCustLogin(JsonConvert.DeserializeObject<TelebetCustLoginRt>(_t.InputJson));
         //////                    _rtnList = new List<TelebetCustLoginRp>();
         //////                    if (_result != null) {
         //////                        _rtnList = new List<TelebetCustLoginRp>();
@@ -1840,8 +1840,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void TelebetExitTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "TelebetExit")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "TelebetExit").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "TelebetExit")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "TelebetExit").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -1854,13 +1854,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            TelebetExitRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.TelebetExit(JsonConvert.DeserializeObject<TelebetExitRt>(_t.wInputJson));
+        //////                        _rtnList = __info.TelebetExit(JsonConvert.DeserializeObject<TelebetExitRt>(_t.InputJson));
 
         //////                        if (_rtnList != null) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -1892,8 +1892,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void TelebetFundInFromEasyBetTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "TelebetFundInFromEasyBet")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "TelebetFundInFromEasyBet").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "TelebetFundInFromEasyBet")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "TelebetFundInFromEasyBet").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -1906,13 +1906,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            TelebetFundInFromEasyBetRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.TelebetFundInFromEasyBet(JsonConvert.DeserializeObject<TelebetFundInFromEasyBetRt>(_t.wInputJson));
+        //////                        _rtnList = __info.TelebetFundInFromEasyBet(JsonConvert.DeserializeObject<TelebetFundInFromEasyBetRt>(_t.InputJson));
 
         //////                        if (_rtnList != null) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -1944,8 +1944,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void TelebetFundInRequestTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "TelebetFundInRequest")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "TelebetFundInRequest").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "TelebetFundInRequest")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "TelebetFundInRequest").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -1958,13 +1958,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            TelebetFundInRequestRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.TelebetFundInRequest(JsonConvert.DeserializeObject<TelebetFundInRequestRt>(_t.wInputJson));
+        //////                        _rtnList = __info.TelebetFundInRequest(JsonConvert.DeserializeObject<TelebetFundInRequestRt>(_t.InputJson));
 
         //////                        if (_rtnList != null) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -1996,8 +1996,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void TelebetFundOutTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "TelebetFundOut")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "TelebetFundOut").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "TelebetFundOut")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "TelebetFundOut").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -2010,13 +2010,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            TelebetFundOutRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.TelebetFundOut(JsonConvert.DeserializeObject<TelebetFundOutRt>(_t.wInputJson));
+        //////                        _rtnList = __info.TelebetFundOut(JsonConvert.DeserializeObject<TelebetFundOutRt>(_t.InputJson));
 
         //////                        if (_rtnList != null) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -2048,8 +2048,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void TelebetMonitoringSMSTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "TelebetMonitoringSMS")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "TelebetMonitoringSMS").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "TelebetMonitoringSMS")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "TelebetMonitoringSMS").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -2062,13 +2062,13 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            Stopwatch _sw = Stopwatch.StartNew();
         //////            TelebetMonitoringSMSRp _rtnList = null;
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _rtnList = __info.TelebetMonitoringSMS(JsonConvert.DeserializeObject<TelebetMonitoringSMSRt>(_t.wInputJson));
+        //////                        _rtnList = __info.TelebetMonitoringSMS(JsonConvert.DeserializeObject<TelebetMonitoringSMSRt>(_t.InputJson));
 
         //////                        if (_rtnList != null) {
-        //////                            _t.wRtnErrCode = 0;
-        //////                            _t.wRtnMsg = "OK";
+        //////                            _t.RtnErrCode = 0;
+        //////                            _t.RtnMsg = "OK";
         //////                            _rtnMsg = "OK";
         //////                        }
         //////                    }
@@ -2100,8 +2100,8 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
 
         //////[Test()]
         //////public void SetTelebetPropsChipTranTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "SetTelebetPropsChipTran")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetTelebetPropsChipTran").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "SetTelebetPropsChipTran")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetTelebetPropsChipTran").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -2114,9 +2114,9 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
         //////            List<SetTelebetPropsChipTranRp> _rtnList = null;
 
         //////            try {
-        //////                if (Func.IsSetUnitTestCase(_t.wType)) {
+        //////                if (Func.IsSetUnitTestCase(_t.Type)) {
         //////                    using (TransactionScope scope = new TransactionScope()) {
-        //////                        _result = __info.SetTelebetPropsChipTran(JsonConvert.DeserializeObject<SetTelebetPropsChipTranRt>(_t.wInputJson));
+        //////                        _result = __info.SetTelebetPropsChipTran(JsonConvert.DeserializeObject<SetTelebetPropsChipTranRt>(_t.InputJson));
         //////                        if (_result != null) {
         //////                            _rtnList = new List<SetTelebetPropsChipTranRp>();
         //////                            _rtnList.Add(_result);

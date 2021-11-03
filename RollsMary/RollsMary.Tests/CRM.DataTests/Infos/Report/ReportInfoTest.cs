@@ -59,8 +59,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test()]
         public void GetRptAdviceTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptAdvice")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptAdvice").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptAdvice")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptAdvice").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -71,8 +71,8 @@ namespace CRM.DataTests.Infos.Report {
                     List<GetRptAdviceResult> _rtnList = null;
 
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                             _rtnList = __excelInfo.GetRptAdvice(_rt.pXMLFilterStr, _rt.pLang, ref _rtnMsg).ToList();
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptAdviceResult), __testresultlist);
@@ -105,8 +105,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test()]
         public void GetRptAdditionalExpensesTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptAdditionalExpenses")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptAdditionalExpenses").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptAdditionalExpenses")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptAdditionalExpenses").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -116,8 +116,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptAdditionalExpensesResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __excelInfo.GetRptAdditionalExpenses(JsonConvert.DeserializeObject<GetRptAdditionalExpensesRt>(_t.wInputJson), ref _rtnMsg).ToList();
+                        if (Func.IsUnitTestCase(_t.Type))
+                            _rtnList = __excelInfo.GetRptAdditionalExpenses(JsonConvert.DeserializeObject<GetRptAdditionalExpensesRt>(_t.InputJson), ref _rtnMsg).ToList();
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptAdditionalExpensesResult), __testresultlist);
 
@@ -149,8 +149,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test()]
         public void GetRptBookingAirTicketTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptBookingAirTicket")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptBookingAirTicket").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptBookingAirTicket")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptBookingAirTicket").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -160,8 +160,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptBookingAirTicketResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __excelInfo.GetRptBookingAirTicket(JsonConvert.DeserializeObject<GetRptBookingAirTicketRt>(_t.wInputJson), ref _rtnMsg).ToList();
+                        if (Func.IsUnitTestCase(_t.Type))
+                            _rtnList = __excelInfo.GetRptBookingAirTicket(JsonConvert.DeserializeObject<GetRptBookingAirTicketRt>(_t.InputJson), ref _rtnMsg).ToList();
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptBookingAirTicketResult), __testresultlist);
 
@@ -193,8 +193,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test()]
         public void GetRptBookingFerryTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptBookingFerry")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptBookingFerry").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptBookingFerry")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptBookingFerry").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -204,8 +204,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptBookingFerryResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __excelInfo.GetRptBookingFerry(JsonConvert.DeserializeObject<GetRptBookingFerryRt>(_t.wInputJson), ref _rtnMsg).ToList();
+                        if (Func.IsUnitTestCase(_t.Type))
+                            _rtnList = __excelInfo.GetRptBookingFerry(JsonConvert.DeserializeObject<GetRptBookingFerryRt>(_t.InputJson), ref _rtnMsg).ToList();
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptBookingFerryResult), __testresultlist);
 
@@ -237,8 +237,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test()]
         public void GetRptBookingHeliTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptBookingHeli")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptBookingHeli").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptBookingHeli")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptBookingHeli").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -248,8 +248,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptBookingHeliResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __excelInfo.GetRptBookingHeli(JsonConvert.DeserializeObject<GetRptBookingHeliRt>(_t.wInputJson), ref _rtnMsg).ToList();
+                        if (Func.IsUnitTestCase(_t.Type))
+                            _rtnList = __excelInfo.GetRptBookingHeli(JsonConvert.DeserializeObject<GetRptBookingHeliRt>(_t.InputJson), ref _rtnMsg).ToList();
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptBookingHeliResult), __testresultlist);
 
@@ -281,8 +281,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test()]
         public void GetRptBookingPickupTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptBookingPickup")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptBookingPickup").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptBookingPickup")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptBookingPickup").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -292,8 +292,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptBookingPickupResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __excelInfo.GetRptBookingPickup(JsonConvert.DeserializeObject<GetRptBookingPickupRt>(_t.wInputJson), ref _rtnMsg).ToList();
+                        if (Func.IsUnitTestCase(_t.Type))
+                            _rtnList = __excelInfo.GetRptBookingPickup(JsonConvert.DeserializeObject<GetRptBookingPickupRt>(_t.InputJson), ref _rtnMsg).ToList();
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptBookingPickupResult), __testresultlist);
 
@@ -325,8 +325,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test()]
         public void GetRptBookingPrivatePlaneTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptBookingPrivatePlane")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptBookingPrivatePlane").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptBookingPrivatePlane")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptBookingPrivatePlane").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -336,8 +336,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptBookingPrivatePlaneResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __excelInfo.GetRptBookingPrivatePlane(JsonConvert.DeserializeObject<GetRptBookingPrivatePlaneRt>(_t.wInputJson), ref _rtnMsg).ToList();
+                        if (Func.IsUnitTestCase(_t.Type))
+                            _rtnList = __excelInfo.GetRptBookingPrivatePlane(JsonConvert.DeserializeObject<GetRptBookingPrivatePlaneRt>(_t.InputJson), ref _rtnMsg).ToList();
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptBookingPrivatePlaneResult), __testresultlist);
 
@@ -369,8 +369,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test()]
         public void GetRptBookingShowTicketTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptBookingShowTicket")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptBookingShowTicket").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptBookingShowTicket")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptBookingShowTicket").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -380,8 +380,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptBookingShowTicketResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __excelInfo.GetRptBookingShowTicket(JsonConvert.DeserializeObject<GetRptBookingShowTicketRt>(_t.wInputJson), ref _rtnMsg).ToList();
+                        if (Func.IsUnitTestCase(_t.Type))
+                            _rtnList = __excelInfo.GetRptBookingShowTicket(JsonConvert.DeserializeObject<GetRptBookingShowTicketRt>(_t.InputJson), ref _rtnMsg).ToList();
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptBookingShowTicketResult), __testresultlist);
 
@@ -413,8 +413,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test()]
         public void GetRptComplaintTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptComplaint")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptComplaint").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptComplaint")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptComplaint").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -424,8 +424,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptComplaintResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                             _rtnList = __excelInfo.GetRptComplaint(_rt.pXMLFilterStr, _rt.pLang, ref _rtnMsg).ToList();
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptComplaintResult), __testresultlist);
@@ -458,8 +458,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test()]
         public void GetCRMReportLstTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetCRMReportLst")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCRMReportLst").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetCRMReportLst")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCRMReportLst").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -469,8 +469,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCRMReportLstResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetCRMReportLst(JsonConvert.DeserializeObject<GetCRMReportLstRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))
+                            _rtnList = __info.GetCRMReportLst(JsonConvert.DeserializeObject<GetCRMReportLstRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCRMReportLstResult), __testresultlist);
 
@@ -502,8 +502,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetEventLstTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetEventLst")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetEventLst").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetEventLst")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetEventLst").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -513,8 +513,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetEventLst_ReportResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __info.GetEventLst(JsonConvert.DeserializeObject<GetEventLstRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtnList = __info.GetEventLst(JsonConvert.DeserializeObject<GetEventLstRt>(_t.InputJson), ref _rtnMsg);
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
                                 _rtnList = new List<GetEventLst_ReportResult>();
@@ -546,8 +546,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetExpenseTypeTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetExpenseType")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetExpenseType").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetExpenseType")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetExpenseType").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -557,8 +557,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetExpenseType_ReportResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __info.GetExpenseType(JsonConvert.DeserializeObject<GetExpenseType_ReportRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtnList = __info.GetExpenseType(JsonConvert.DeserializeObject<GetExpenseType_ReportRt>(_t.InputJson), ref _rtnMsg);
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
                                 _rtnList = new List<GetExpenseType_ReportResult>();
@@ -589,8 +589,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetFilterParamListTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetFilterParamList")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetFilterParamList").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetFilterParamList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetFilterParamList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -600,8 +600,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetParamListResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __info.GetFilterParamList(JsonConvert.DeserializeObject<GetFilterParamLstRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtnList = __info.GetFilterParamList(JsonConvert.DeserializeObject<GetFilterParamLstRt>(_t.InputJson), ref _rtnMsg);
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
                                 _rtnList = new List<GetParamListResult>();
@@ -632,8 +632,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetHotelTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetHotel")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetHotel").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetHotel")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetHotel").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -643,8 +643,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetHotel_ReportResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __info.GetHotel(JsonConvert.DeserializeObject<GetHotel_ReportRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtnList = __info.GetHotel(JsonConvert.DeserializeObject<GetHotel_ReportRt>(_t.InputJson), ref _rtnMsg);
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
                                 _rtnList = new List<GetHotel_ReportResult>();
@@ -675,8 +675,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRouteTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRoute")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRoute").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRoute")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRoute").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -686,8 +686,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRoute_ReportResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __info.GetRoute(JsonConvert.DeserializeObject<GetRoute_ReportRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtnList = __info.GetRoute(JsonConvert.DeserializeObject<GetRoute_ReportRt>(_t.InputJson), ref _rtnMsg);
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
                                 _rtnList = new List<GetRoute_ReportResult>();
@@ -718,8 +718,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptBookingCheckInServiceTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptBookingCheckInService")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptBookingCheckInService").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptBookingCheckInService")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptBookingCheckInService").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -729,8 +729,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptBookingCheckInServiceResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __excelInfo.GetRptBookingCheckInService(JsonConvert.DeserializeObject<GetRptBookingCheckInServiceRt>(_t.wInputJson), ref _rtnMsg).ToList();
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtnList = __excelInfo.GetRptBookingCheckInService(JsonConvert.DeserializeObject<GetRptBookingCheckInServiceRt>(_t.InputJson), ref _rtnMsg).ToList();
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
                                 _rtnList = new List<GetRptBookingCheckInServiceResult>();
@@ -761,8 +761,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptChecFlightkBookingExpenseTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptChecFlightkBookingExpense")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptChecFlightkBookingExpense").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptChecFlightkBookingExpense")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptChecFlightkBookingExpense").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -772,8 +772,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptCheckFlightBookingExpenseResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __excelInfo.GetRptChecFlightkBookingExpense(JsonConvert.DeserializeObject<GetRptCheckFlightBookingExpenseRt>(_t.wInputJson), ref _rtnMsg).ToList();
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtnList = __excelInfo.GetRptChecFlightkBookingExpense(JsonConvert.DeserializeObject<GetRptCheckFlightBookingExpenseRt>(_t.InputJson), ref _rtnMsg).ToList();
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
                                 _rtnList = new List<GetRptCheckFlightBookingExpenseResult>();
@@ -804,8 +804,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptCheckBookingExpenseTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptCheckBookingExpense")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptCheckBookingExpense").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptCheckBookingExpense")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptCheckBookingExpense").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -815,8 +815,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptCheckBookingExpenseResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __excelInfo.GetRptCheckBookingExpense(JsonConvert.DeserializeObject<GetRptCheckBookingExpenseRt>(_t.wInputJson), ref _rtnMsg).ToList();
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtnList = __excelInfo.GetRptCheckBookingExpense(JsonConvert.DeserializeObject<GetRptCheckBookingExpenseRt>(_t.InputJson), ref _rtnMsg).ToList();
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
                                 _rtnList = new List<GetRptCheckBookingExpenseResult>();
@@ -848,8 +848,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptDeptRequestRoomTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptDeptRequestRoom")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptDeptRequestRoom").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptDeptRequestRoom")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptDeptRequestRoom").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -859,8 +859,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptDeptRequestRoomResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                             _rtnList = __excelInfo.GetRptDeptRequestRoom(_rt.pXMLFilterStr, _rt.pLang, ref _rtnMsg).ToList();
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
@@ -892,8 +892,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptDeptRequestRoomSummaryTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptDeptRequestRoomSummary")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptDeptRequestRoomSummary").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptDeptRequestRoomSummary")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptDeptRequestRoomSummary").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -903,8 +903,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptDeptRequestRoomSummaryResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                             _rtnList = __excelInfo.GetRptDeptRequestRoomSummary(_rt.pEventRid, _rt.pLangCd, ref _rtnMsg).ToList();
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
@@ -936,8 +936,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptDeptResponseRoomTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptDeptResponseRoom")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptDeptResponseRoom").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptDeptResponseRoom")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptDeptResponseRoom").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -947,8 +947,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptDeptResponseRoomResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                             _rtnList = __excelInfo.GetRptDeptResponseRoom(_rt.pXMLDeptReqRoom, _rt.pLangCd, ref _rtnMsg).ToList();
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
@@ -980,8 +980,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRpteCounterLogTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRpteCounterLog")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRpteCounterLog").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRpteCounterLog")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRpteCounterLog").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -991,8 +991,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptCounterLogResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __excelInfo.GetRpteCounterLog(JsonConvert.DeserializeObject<GetRptCounterLogRt>(_t.wInputJson), ref _rtnMsg).ToList();
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtnList = __excelInfo.GetRpteCounterLog(JsonConvert.DeserializeObject<GetRptCounterLogRt>(_t.InputJson), ref _rtnMsg).ToList();
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
                                 _rtnList = new List<GetRptCounterLogResult>();
@@ -1023,8 +1023,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptFerryAllotmentTicketTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptFerryAllotmentTicket")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptFerryAllotmentTicket").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptFerryAllotmentTicket")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptFerryAllotmentTicket").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1034,8 +1034,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptFerryAllotmentTicketResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __excelInfo.GetRptFerryAllotmentTicket(JsonConvert.DeserializeObject<GetRptFerryAllotmentTicketRt>(_t.wInputJson), ref _rtnMsg).ToList();
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtnList = __excelInfo.GetRptFerryAllotmentTicket(JsonConvert.DeserializeObject<GetRptFerryAllotmentTicketRt>(_t.InputJson), ref _rtnMsg).ToList();
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
                                 _rtnList = new List<GetRptFerryAllotmentTicketResult>();
@@ -1066,8 +1066,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptGiftTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptGift")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptGift").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptGift")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptGift").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1077,8 +1077,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptGiftResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                             _rtnList = __excelInfo.GetRptGift(_rt.pXMLFilterStr, _rt.pLangCd, ref _rtnMsg).ToList();
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
@@ -1110,8 +1110,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptHotelCheckInTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptHotelCheckIn")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptHotelCheckIn").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptHotelCheckIn")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptHotelCheckIn").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1121,8 +1121,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptHotelCheckInResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __excelInfo.GetRptHotelCheckIn(JsonConvert.DeserializeObject<GetRptHotelCheckInRt>(_t.wInputJson), ref _rtnMsg).ToList();
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtnList = __excelInfo.GetRptHotelCheckIn(JsonConvert.DeserializeObject<GetRptHotelCheckInRt>(_t.InputJson), ref _rtnMsg).ToList();
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
                                 _rtnList = new List<GetRptHotelCheckInResult>();
@@ -1153,8 +1153,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptPointsTradingTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptPointsTrading")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptPointsTrading").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptPointsTrading")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptPointsTrading").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1164,8 +1164,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptPointsTradingResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                             _rtnList = __excelInfo.GetRptPointsTrading(_rt.pXMLFilterStr, _rt.pLangCd, ref _rtnMsg).ToList();
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
@@ -1197,8 +1197,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptPointsTradingHistoryTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptPointsTradingHistory")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptPointsTradingHistory").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptPointsTradingHistory")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptPointsTradingHistory").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1208,8 +1208,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptPointsTradingHistoryResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                             _rtnList = __excelInfo.GetRptPointsTradingHistory(_rt.pXMLFilterStr, _rt.pLangCd, ref _rtnMsg).ToList();
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
@@ -1241,8 +1241,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptPurchaseTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptPurchase")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptPurchase").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptPurchase")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptPurchase").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1252,8 +1252,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptPurchaseResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                             _rtnList = __excelInfo.GetRptPurchase(_rt.pXMLFilterStr, _rt.pLangCd, ref _rtnMsg).ToList();
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
@@ -1286,8 +1286,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptStockAdjustmentTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptStockAdjustment")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptStockAdjustment").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptStockAdjustment")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptStockAdjustment").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1297,8 +1297,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptStockAdjustmentResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                             _rtnList = __excelInfo.GetRptStockAdjustment(_rt.pXMLFilterStr, _rt.pLangCd, ref _rtnMsg).ToList();
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
@@ -1330,8 +1330,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptStockMovementTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptStockMovement")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptStockMovement").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptStockMovement")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptStockMovement").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1341,8 +1341,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptStockMovementResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                             _rtnList = __excelInfo.GetRptStockMovement(_rt.pXMLFilterStr, _rt.pLangCd, ref _rtnMsg).ToList();
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
@@ -1374,8 +1374,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptStockSalesTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptStockSales")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptStockSales").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptStockSales")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptStockSales").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1385,8 +1385,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptStockSalesResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                             _rtnList = __excelInfo.GetRptStockSales(_rt.pXMLFilterStr, _rt.pLangCd, ref _rtnMsg).ToList();
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
@@ -1418,8 +1418,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptVoucherTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptVoucher")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptVoucher").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptVoucher")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptVoucher").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1429,8 +1429,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptVoucherResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __excelInfo.GetRptVoucher(JsonConvert.DeserializeObject<GetRptVoucherRt>(_t.wInputJson), ref _rtnMsg).ToList();
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtnList = __excelInfo.GetRptVoucher(JsonConvert.DeserializeObject<GetRptVoucherRt>(_t.InputJson), ref _rtnMsg).ToList();
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
                                 _rtnList = new List<GetRptVoucherResult>();
@@ -1461,8 +1461,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetServiceCounterTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetServiceCounter")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetServiceCounter").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetServiceCounter")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetServiceCounter").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1472,8 +1472,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetServiceCounterResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __info.GetServiceCounter(JsonConvert.DeserializeObject<GetServiceCounterRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtnList = __info.GetServiceCounter(JsonConvert.DeserializeObject<GetServiceCounterRt>(_t.InputJson), ref _rtnMsg);
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
                                 _rtnList = new List<GetServiceCounterResult>();
@@ -1504,8 +1504,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetTravelAgencyListTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetTravelAgencyList")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTravelAgencyList").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetTravelAgencyList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetTravelAgencyList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1515,8 +1515,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetTravelAgencyList_ReportResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __info.GetTravelAgencyList(JsonConvert.DeserializeObject<GetTravelAgencyList_ReportRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtnList = __info.GetTravelAgencyList(JsonConvert.DeserializeObject<GetTravelAgencyList_ReportRt>(_t.InputJson), ref _rtnMsg);
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
                                 _rtnList = new List<GetTravelAgencyList_ReportResult>();
@@ -1547,8 +1547,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptTaskSheetTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptTaskSheet")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptTaskSheet").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptTaskSheet")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptTaskSheet").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1558,8 +1558,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptTaskSheetResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                             _rtnList = __excelInfo.GetRptTaskSheet(_rt.pXMLFilterStr, _rt.pLangCd, ref _rtnMsg).ToList();
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
@@ -1591,8 +1591,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptCorpEventTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptCorpEvent")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptCorpEvent").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptCorpEvent")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptCorpEvent").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1602,8 +1602,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptCorpEventResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                             _rtnList = __excelInfo.GetRptCorpEvent(_rt.pXMLFilterStr, _rt.pLangCd, ref _rtnMsg).ToList();
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
@@ -1635,8 +1635,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetCompanyLstTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetCompanyLst")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCompanyLst").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetCompanyLst")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCompanyLst").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1646,8 +1646,8 @@ namespace CRM.DataTests.Infos.Report {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetCompanyLstForReportResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetCompanyLst(JsonConvert.DeserializeObject<GetCompanyLstRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))
+                            _rtnList = __info.GetCompanyLst(JsonConvert.DeserializeObject<GetCompanyLstRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCompanyLstForReportResult), __testresultlist);
 
@@ -1679,8 +1679,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptDeptRequestRoomRollingTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptDeptRequestRoomRolling")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptDeptRequestRoomRolling").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptDeptRequestRoomRolling")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptDeptRequestRoomRolling").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1691,8 +1691,8 @@ namespace CRM.DataTests.Infos.Report {
                     GetRptDeptRequestRoomRollingResult[] _result = null;
                     List<GetRptDeptRequestRoomRollingResult[]> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                             _result = __excelInfo.GetRptDeptRequestRoomRolling(_rt.pFilterXML, _rt.pLangCd, ref _rtnMsg);
                             if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
                                 _rtnList = new List<GetRptDeptRequestRoomRollingResult[]>();
@@ -1730,8 +1730,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void GetRptHotelRoomPriceTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptHotelRoomPrice")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptHotelRoomPrice").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptHotelRoomPrice")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptHotelRoomPrice").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1742,8 +1742,8 @@ namespace CRM.DataTests.Infos.Report {
                     GetRptHotelRoomPriceResult[] _result = null;
                     List<GetRptHotelRoomPriceResult[]> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                             _result = __excelInfo.GetRptHotelRoomPrice(_rt.pFilterXML, _rt.pLangCd, ref _rtnMsg);
                             if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
                                 _rtnList = new List<GetRptHotelRoomPriceResult[]>();
@@ -1783,8 +1783,8 @@ namespace CRM.DataTests.Infos.Report {
         public void GetRptDeptRequestRoomProgressTest() {
             /*
              // SP Not Found
-             *if (__testCaseList.Any(x => x.wFunctionName == "GetRptDeptRequestRoomProgress")) {
-                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptDeptRequestRoomProgress").ToList();
+             *if (__testCaseList.Any(x => x.FunctionName == "GetRptDeptRequestRoomProgress")) {
+                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptDeptRequestRoomProgress").ToList();
                  DateTime dtStart = DateTime.Now;
                  int iTestCaseSeqNo = 1;
                  string TestResult = "";
@@ -1795,8 +1795,8 @@ namespace CRM.DataTests.Infos.Report {
                      GetRptDeptRequestRoomProgressResult[] _result = null;
                      List<GetRptDeptRequestRoomProgressResult[]> _rtnList = null;
                      try {
-                         if (Func.IsUnitTestCase(_t.wType)) {
-                             TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                         if (Func.IsUnitTestCase(_t.Type)) {
+                             TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                              _result = __excelInfo.GetRptDeptRequestRoomProgress(_rt.pFilterXML, _rt.pLangCd, ref _rtnMsg);
                              if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
                                  _rtnList = new List<GetRptDeptRequestRoomProgressResult[]>();
@@ -1836,8 +1836,8 @@ namespace CRM.DataTests.Infos.Report {
 
         [Test]
         public void SUNCRM_GetRptDeptRoomSummaryTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SUNCRM_GetRptDeptRoomSummary")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SUNCRM_GetRptDeptRoomSummary").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SUNCRM_GetRptDeptRoomSummary")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SUNCRM_GetRptDeptRoomSummary").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -1848,8 +1848,8 @@ namespace CRM.DataTests.Infos.Report {
                     SUNCRM_GetRptDeptRoomSummaryResult[] _result = null;
                     List<SUNCRM_GetRptDeptRoomSummaryResult[]> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.InputJson);
                             _result = __excelInfo.SUNCRM_GetRptDeptRoomSummary(_rt.pFilterXML, _rt.pLangCd, ref _rtnMsg);
                             if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
                                 _rtnList = new List<SUNCRM_GetRptDeptRoomSummaryResult[]>();

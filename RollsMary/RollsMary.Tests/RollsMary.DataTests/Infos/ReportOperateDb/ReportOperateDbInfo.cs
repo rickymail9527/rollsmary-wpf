@@ -48,8 +48,8 @@ namespace RollsMary.Data.Infos.ReportOperateDb.Tests {
 
         [Test()]
         public void GetRptOperateWinLossCustTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptOperateWinLossCust")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptOperateWinLossCust").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptOperateWinLossCust")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptOperateWinLossCust").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -59,8 +59,8 @@ namespace RollsMary.Data.Infos.ReportOperateDb.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptOperateWinLossCustResult> _rtnList = null;
                     try {
-                        ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.InputJson);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetRptOperateWinLossCust(rt.pAgentCodeIn, rt.pFDate, rt.pTDate, rt.pShowCompWinLoss, rt.pShowType, rt.pCurrCodeType, rt.pIntroduceMode, rt.pOperateCompRID);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptOperateWinLossCustResult), __testresultlist);
@@ -92,8 +92,8 @@ namespace RollsMary.Data.Infos.ReportOperateDb.Tests {
 
         [Test()]
         public void GetRptOperateWinLossCompTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptOperateWinLossComp")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptOperateWinLossComp").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptOperateWinLossComp")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptOperateWinLossComp").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -103,8 +103,8 @@ namespace RollsMary.Data.Infos.ReportOperateDb.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptOperateWinLossCompResult> _rtnList = null;
                     try {
-                        ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.InputJson);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetRptOperateWinLossComp(rt.pType, rt.pOperateCompRID, rt.pAgentCodeIn, rt.pFDate, rt.pTDate, rt.pShowType, rt.pCurrCodeType);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptOperateWinLossCompResult), __testresultlist);
@@ -136,8 +136,8 @@ namespace RollsMary.Data.Infos.ReportOperateDb.Tests {
 
         [Test()]
         public void GetRptOperateCapitalByMonthlyTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptOperateCapitalByMonthly")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptOperateCapitalByMonthly").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRptOperateCapitalByMonthly")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRptOperateCapitalByMonthly").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -147,8 +147,8 @@ namespace RollsMary.Data.Infos.ReportOperateDb.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptOperateCapitalByMonthlyResult> _rtnList = null;
                     try {
-                        ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.InputJson);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetRptOperateCapitalByMonthly(rt.pAgentCodeIn, rt.pYearMth, rt.pFromDate, rt.pToDate, rt.pIsSummary, rt.pIntroduceMode, rt.pOperateCompRID);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptOperateCapitalByMonthlyResult), __testresultlist);
@@ -180,8 +180,8 @@ namespace RollsMary.Data.Infos.ReportOperateDb.Tests {
 
         [Test()]
         public void GetMOperateCompListTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetMOperateCompList")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMOperateCompList").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetMOperateCompList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetMOperateCompList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -191,8 +191,8 @@ namespace RollsMary.Data.Infos.ReportOperateDb.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptMOperateCompResult> _rtnList = null;
                     try {
-                        ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.InputJson);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetMOperateCompList(rt.pRowId, rt.pCompGroup, rt.pStatus_char, rt.pIsoutside);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptMOperateCompResult), __testresultlist);

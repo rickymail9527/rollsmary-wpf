@@ -60,13 +60,13 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
             //Stopwatch _sw = Stopwatch.StartNew();
             //string[] _rtnList = new string[1];
             //_rtnList[0] = _rtnMsg;
-            //_t.wInputJson = "";
+            //_t.InputJson = "";
             //TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, true, null, __testresultlist);
             ////__testresultlist.Add(_testResultDtlModel);
             //rtnMsg = _testResultDtlModel.wTestResultMessage;
 
-            //if (__testCaseList.Any(x => x.wFunctionName == "GetOperateTranDtlByRefNoOutsideBySeqNo")) {
-            //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOperateTranDtlByRefNoOutsideBySeqNo").ToList();
+            //if (__testCaseList.Any(x => x.FunctionName == "GetOperateTranDtlByRefNoOutsideBySeqNo")) {
+            //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetOperateTranDtlByRefNoOutsideBySeqNo").ToList();
             //    DateTime dtStart = DateTime.Now;
             //    int iTestCaseSeqNo = 1;
             //    string TestResult = "";
@@ -76,8 +76,8 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
             //        Stopwatch _sw = Stopwatch.StartNew();
             //        List<GetOperateTranDtlByRefNoOutsideBySeqNoResult> _rtnList = null;
             //        try {
-            //            if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-            //_rtnList = __info.GetOperateTranDtlByRefNoOutsideBySeqNo(JsonConvert.DeserializeObject<GetOperateTranDtlByRefNoOutsideBySeqNoRt>(_t.wInputJson), ref _rtnMsg);
+            //            if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+            //_rtnList = __info.GetOperateTranDtlByRefNoOutsideBySeqNo(JsonConvert.DeserializeObject<GetOperateTranDtlByRefNoOutsideBySeqNoRt>(_t.InputJson), ref _rtnMsg);
 
             //            TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(xxxxxxx));
             //            //__testresultlist.Add(_testResultDtlModel);
@@ -117,13 +117,13 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
             //Stopwatch _sw = Stopwatch.StartNew();
             //string[] _rtnList = new string[1];
             //_rtnList[0] = _rtnMsg;
-            //_t.wInputJson = "";
+            //_t.InputJson = "";
             //TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, true, null, __testresultlist);
             ////__testresultlist.Add(_testResultDtlModel);
             //rtnMsg = _testResultDtlModel.wTestResultMessage;
 
-            //if (__testCaseList.Any(x => x.wFunctionName == "GetSysTableByItemCode")) {
-            //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetSysTableByItemCode").ToList();
+            //if (__testCaseList.Any(x => x.FunctionName == "GetSysTableByItemCode")) {
+            //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetSysTableByItemCode").ToList();
             //    DateTime dtStart = DateTime.Now;
             //    int iTestCaseSeqNo = 1;
             //    string TestResult = "";
@@ -133,8 +133,8 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
             //        Stopwatch _sw = Stopwatch.StartNew();
             //        List<GetSysTableByItemCodeResult> _rtnList = null;
             //        try {
-            //            if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-            ////   _rtnList = __info.GetSysTableByItemCode(JsonConvert.DeserializeObject<GetSysTableByItemCodeRt>(_t.wInputJson), ref _rtnMsg);
+            //            if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+            ////   _rtnList = __info.GetSysTableByItemCode(JsonConvert.DeserializeObject<GetSysTableByItemCodeRt>(_t.InputJson), ref _rtnMsg);
 
             //            TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(xxxxxxx));
             //            //__testresultlist.Add(_testResultDtlModel);
@@ -168,8 +168,8 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
         public void GetOpTranCompListTest() {
             // No Call this function in Info
             //
-            //if (__testCaseList.Any(x => x.wFunctionName == "GetOpTranCompList")) {
-            //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOpTranCompList").ToList();
+            //if (__testCaseList.Any(x => x.FunctionName == "GetOpTranCompList")) {
+            //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetOpTranCompList").ToList();
             //    DateTime dtStart = DateTime.Now;
             //    int iTestCaseSeqNo = 1;
             //    string TestResult = "";
@@ -179,8 +179,8 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
             //        Stopwatch _sw = Stopwatch.StartNew();
             //        List<GetSysTableByItemCodeResult> _rtnList = null;
             //        try {
-            //            if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-            //                _rtnList = __info.GetSysTableByItemCode(JsonConvert.DeserializeObject<GetSysTableByItemCodeRt>(_t.wInputJson), ref _rtnMsg);
+            //            if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+            //                _rtnList = __info.GetSysTableByItemCode(JsonConvert.DeserializeObject<GetSysTableByItemCodeRt>(_t.InputJson), ref _rtnMsg);
 
             //            TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetSysTableByItemCodeResult), __testresultlist);
             //            //__testresultlist.Add(_testResultDtlModel);
@@ -213,8 +213,8 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
          [Test()]
          public void GetOperateTranCustHisTest() {
              // No Use
-             //if (__testCaseList.Any(x => x.wFunctionName == "GetOperateTranCustHis")) {
-             //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOperateTranCustHis").ToList();
+             //if (__testCaseList.Any(x => x.FunctionName == "GetOperateTranCustHis")) {
+             //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetOperateTranCustHis").ToList();
              //    DateTime dtStart = DateTime.Now;
              //    int iTestCaseSeqNo = 1;
              //    string TestResult = "";
@@ -224,8 +224,8 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
              //        Stopwatch _sw = Stopwatch.StartNew();
              //        List<GetOperateTranCustHisResult> _rtnList = null;
              //        try {
-             //            if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-             //               _rtnList = __info.GetOperateTranCustHis(JsonConvert.DeserializeObject<GetOperateTranCustHisRt>(_t.wInputJson), ref _rtnMsg);
+             //            if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+             //               _rtnList = __info.GetOperateTranCustHis(JsonConvert.DeserializeObject<GetOperateTranCustHisRt>(_t.InputJson), ref _rtnMsg);
 
              //            TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(xxxxxxx));
              //            //__testresultlist.Add(_testResultDtlModel);
@@ -257,8 +257,8 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
         /*
         [Test()]
         public void OperateTranInsertUpdateTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "OperateTranInsertUpdate")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "OperateTranInsertUpdate").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "OperateTranInsertUpdate")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "OperateTranInsertUpdate").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -268,8 +268,8 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     long _rtnList = 0;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.OperateTranInsertUpdate(JsonConvert.DeserializeObject<OperateTranInsertUpdateRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.OperateTranInsertUpdate(JsonConvert.DeserializeObject<OperateTranInsertUpdateRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -309,13 +309,13 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
             Stopwatch _sw = Stopwatch.StartNew();
             string[] _rtnList = new string[1];
             _rtnList[0] = _rtnMsg;
-            _t.wInputJson = "";
+            _t.InputJson = "";
             TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, true, null, __testresultlist);
             //__testresultlist.Add(_testResultDtlModel);
             rtnMsg = _testResultDtlModel.wTestResultMessage;
 
-            //if (__testCaseList.Any(x => x.wFunctionName == "OperateUpdateAllowTranForBid")) {
-            //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "OperateUpdateAllowTranForBid").ToList();
+            //if (__testCaseList.Any(x => x.FunctionName == "OperateUpdateAllowTranForBid")) {
+            //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "OperateUpdateAllowTranForBid").ToList();
             //    DateTime dtStart = DateTime.Now;
             //    int iTestCaseSeqNo = 1;
             //    string TestResult = "";
@@ -325,7 +325,7 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
             //        Stopwatch _sw = Stopwatch.StartNew();
             //        object _rtnList = null;
             //        try {
-            //            __info.OperateUpdateAllowTranForBid(JsonConvert.DeserializeObject<OperateUpdateAllowTranForBidRt>(_t.wInputJson), ref _rtnMsg);
+            //            __info.OperateUpdateAllowTranForBid(JsonConvert.DeserializeObject<OperateUpdateAllowTranForBidRt>(_t.InputJson), ref _rtnMsg);
 
             //            TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(xxxxxxx));
             //            //__testresultlist.Add(_testResultDtlModel);
@@ -357,8 +357,8 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
 
         [Test()]
         public void GetAppsRegistrationInfoByAppsIDTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAppsRegistrationInfoByAppsID")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAppsRegistrationInfoByAppsID").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAppsRegistrationInfoByAppsID")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAppsRegistrationInfoByAppsID").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -368,8 +368,8 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAppsRegistrationInfoByAppsIDResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetAppsRegistrationInfoByAppsID(JsonConvert.DeserializeObject<GetAppsRegistrationInfoByAppsIDRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAppsRegistrationInfoByAppsID(JsonConvert.DeserializeObject<GetAppsRegistrationInfoByAppsIDRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAppsRegistrationInfoByAppsIDResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -401,8 +401,8 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
         /*
         [Test()]
         public void GetOperateTranCustHisTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetOperateTranCustHis")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOperateTranCustHis").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetOperateTranCustHis")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetOperateTranCustHis").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -412,8 +412,8 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetOperateTranCustHisResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetOperateTranCustHis(JsonConvert.DeserializeObject<GetOperateTranCustHisRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetOperateTranCustHis(JsonConvert.DeserializeObject<GetOperateTranCustHisRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetOperateTranCustHisResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

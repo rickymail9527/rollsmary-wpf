@@ -51,9 +51,9 @@ namespace RollsMary.WebAPI.Lyncson.Info.Tests {
 
         [Test()]
         public void UploadReportTest() { //Request pass null value 
-            //    if (__testCaseList.Any(x => x.wFunctionName == "UploadReport"))
+            //    if (__testCaseList.Any(x => x.FunctionName == "UploadReport"))
             //    {
-            //        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "UploadReport").ToList();
+            //        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "UploadReport").ToList();
             //        DateTime dtStart = DateTime.Now;
             //        int iTestCaseSeqNo = 1;
             //        string TestResult = "";
@@ -66,8 +66,8 @@ namespace RollsMary.WebAPI.Lyncson.Info.Tests {
             //            List<HttpResponseMessage> _rtnList = null;
             //            try
             //            {
-            //                if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-            //                    _result = __info.UploadReport(JsonConvert.DeserializeObject<LyncsonReportUploadRt>(_t.wInputJson));
+            //                if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+            //                    _result = __info.UploadReport(JsonConvert.DeserializeObject<LyncsonReportUploadRt>(_t.InputJson));
             //                _rtnList = new List<HttpResponseMessage>();
             //                if (_result == null)
             //                {

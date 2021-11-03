@@ -56,8 +56,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetNonStandardLossNoticeTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetNonStandardLossNotice")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetNonStandardLossNotice").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetNonStandardLossNotice")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetNonStandardLossNotice").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -68,13 +68,13 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     object _rtnList = null;
                     IHttpActionResult _rtn = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtn = __info.GetNonStandardLossNotice(JsonConvert.DeserializeObject<GetNonStandardLossNoticeRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtn = __info.GetNonStandardLossNotice(JsonConvert.DeserializeObject<GetNonStandardLossNoticeRt>(_t.InputJson));
                         }
 
                         if (_rtn != null) {
                             _rtnList = ((JsonResult<Models.ApiSUNCRM.SUNCRMApiResponseBase>)_rtn).Content;
-                            _t.wRtnMsg = "OK";
+                            _t.RtnMsg = "OK";
                             _rtnMsg = "OK";
                         }
 
@@ -105,8 +105,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetNonStandardLossNoticeListTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetNonStandardLossNoticeList")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetNonStandardLossNoticeList").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetNonStandardLossNoticeList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetNonStandardLossNoticeList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -117,13 +117,13 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     object _rtnList = null;
                     IHttpActionResult _rtn = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtn = __info.GetNonStandardLossNoticeList(JsonConvert.DeserializeObject<GetNonStandardLossNoticeListByStatusRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtn = __info.GetNonStandardLossNoticeList(JsonConvert.DeserializeObject<GetNonStandardLossNoticeListByStatusRt>(_t.InputJson));
                         }
 
                         if (_rtn != null) {
                             _rtnList = ((JsonResult<Models.ApiSUNCRM.SUNCRMApiResponseBase>)_rtn).Content;
-                            _t.wRtnMsg = "OK";
+                            _t.RtnMsg = "OK";
                             _rtnMsg = "OK";
                         }
 
@@ -155,8 +155,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
         [Test()]
         public void GetTotalNonStandardLossNoticesTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetTotalNonStandardLossNotices")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTotalNonStandardLossNotices").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetTotalNonStandardLossNotices")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetTotalNonStandardLossNotices").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -167,13 +167,13 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     object _rtnList = null;
                     IHttpActionResult _rtn = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtn = __info.GetTotalNonStandardLossNotices(JsonConvert.DeserializeObject<GetNonStandardLossNoticeTotalByStatusRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtn = __info.GetTotalNonStandardLossNotices(JsonConvert.DeserializeObject<GetNonStandardLossNoticeTotalByStatusRt>(_t.InputJson));
                         }
 
                         if (_rtn != null) {
                             _rtnList = ((JsonResult<Models.ApiSUNCRM.SUNCRMApiResponseBase>)_rtn).Content;
-                            _t.wRtnMsg = "OK";
+                            _t.RtnMsg = "OK";
                             _rtnMsg = "OK";
                         }
 

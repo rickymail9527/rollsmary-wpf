@@ -47,8 +47,8 @@ namespace RollsMary.Data.Infos.UpdateClient.Tests {
 
         [Test()]
         public void GetSysTable_ByItem_UpdateClientTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetSysTable_ByItem_UpdateClient")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetSysTable_ByItem_UpdateClient").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetSysTable_ByItem_UpdateClient")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetSysTable_ByItem_UpdateClient").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 0;
                 string TestResult = "";
@@ -58,8 +58,8 @@ namespace RollsMary.Data.Infos.UpdateClient.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetSysTable_ByItemCode_UpdateClientResult _rtnList = null;
                     try {
-                        ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.InputJson);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetSysTable_ByItem_UpdateClient(rt.pItemCode, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetSysTable_ByItemCode_UpdateClientResult), __testresultlist);
@@ -91,8 +91,8 @@ namespace RollsMary.Data.Infos.UpdateClient.Tests {
 
         [Test()]
         public void GetEndPointByCageCodeInTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetEndPointByCageCodeIn")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetEndPointByCageCodeIn").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetEndPointByCageCodeIn")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetEndPointByCageCodeIn").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 0;
                 string TestResult = "";
@@ -102,8 +102,8 @@ namespace RollsMary.Data.Infos.UpdateClient.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetEndPointByCageCodeInResult _rtnList =  new GetEndPointByCageCodeInResult();
                     try {
-                        ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.InputJson);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetEndPointByCageCodeIn(rt.pCageCodeIn, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetEndPointByCageCodeInResult), __testresultlist);

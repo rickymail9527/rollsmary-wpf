@@ -42,9 +42,9 @@ namespace RollsMary.WebAPI.CER.Info.Tests {
         public void CustBuyChipTest() {
             //set
 
-            //if (__testCaseList.Any(x => x.wFunctionName == "CustBuyChip"))
+            //if (__testCaseList.Any(x => x.FunctionName == "CustBuyChip"))
             //{
-            //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "CustBuyChip").ToList();
+            //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "CustBuyChip").ToList();
             //    DateTime dtStart = DateTime.Now;
             //    int iTestCaseSeqNo = 1;
             //    string TestResult = "";
@@ -56,8 +56,8 @@ namespace RollsMary.WebAPI.CER.Info.Tests {
             //        JsonResult<CustBuyChipRp> _rtnList = null;
             //        try
             //        {
-            //            if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-            //                _rtnList = __info.CustBuyChip(JsonConvert.DeserializeObject<CustBuyChipRt>(_t.wInputJson));
+            //            if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+            //                _rtnList = __info.CustBuyChip(JsonConvert.DeserializeObject<CustBuyChipRt>(_t.InputJson));
 
             //            TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(CustBuyChipRp), __testresultlist);
             //            //__testresultlist.Add(_testResultDtlModel);

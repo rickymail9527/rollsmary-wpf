@@ -44,8 +44,8 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
 
         [Test()]
         public void GetAgentCheckInByCageTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentCheckInByCage")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentCheckInByCage").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentCheckInByCage")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentCheckInByCage").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -56,16 +56,16 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     CRMDB_GetAgentCheckInByCageLst _result = null;
                     List<CRMDB_GetAgentCheckInByCage> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetAgentCheckInByCage(JsonConvert.DeserializeObject<CRMDB_GetAgentCheckInByCageRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetAgentCheckInByCage(JsonConvert.DeserializeObject<CRMDB_GetAgentCheckInByCageRt>(_t.InputJson));
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = _result.data;
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -99,8 +99,8 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
 
         [Test()]
         public void GetAgentFollowTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentFollow")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentFollow").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentFollow")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentFollow").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -111,16 +111,16 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     CRMDB_GetAgentFollowLst _result = null;
                     List<CRMDB_GetFollowTeam> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetAgentFollow(JsonConvert.DeserializeObject<CRMDB_GetAgentFollowRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetAgentFollow(JsonConvert.DeserializeObject<CRMDB_GetAgentFollowRt>(_t.InputJson));
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = _result.DataSet_Team;
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -154,8 +154,8 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
 
         [Test()]
         public void GetAgentHSCheckInTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentHSCheckIn")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentHSCheckIn").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentHSCheckIn")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentHSCheckIn").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -166,16 +166,16 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     CRMDB_GetAgentHSCheckInLst _result = null;
                     List<CRMDB_GetAgentHSCheckIn> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetAgentHSCheckIn(JsonConvert.DeserializeObject<CRMDB_GetAgentHSCheckInRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetAgentHSCheckIn(JsonConvert.DeserializeObject<CRMDB_GetAgentHSCheckInRt>(_t.InputJson));
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = _result.data;
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -209,8 +209,8 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
 
         [Test()]
         public void GetAgentHSCreditTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentHSCredit")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentHSCredit").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentHSCredit")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentHSCredit").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -222,16 +222,16 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     List<CRMDB_GetAgentHSCredit> _rtnList = null;
 
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetAgentHSCredit(JsonConvert.DeserializeObject<CRMDB_GetAgentHSCreditRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetAgentHSCredit(JsonConvert.DeserializeObject<CRMDB_GetAgentHSCreditRt>(_t.InputJson));
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = _result.data;
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -265,8 +265,8 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
 
         [Test()]
         public void GetAgentHSExpenseTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentHSExpense")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentHSExpense").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentHSExpense")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentHSExpense").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -277,16 +277,16 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     CRMDB_GetAgentHSExpenseLst _result = null;
                     List<CRMDB_GetAgentHSExpense> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetAgentHSExpense(JsonConvert.DeserializeObject<CRMDB_GetAgentHSExpenseRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetAgentHSExpense(JsonConvert.DeserializeObject<CRMDB_GetAgentHSExpenseRt>(_t.InputJson));
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = _result.data;
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -320,8 +320,8 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
 
         [Test()]
         public void GetAgentHSRollingTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentHSRolling")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentHSRolling").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentHSRolling")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentHSRolling").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -332,16 +332,16 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     CRMDB_GetAgentHSRollingLst _result = null;
                     List<CRMDB_GetAgentHSRolling> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetAgentHSRolling(JsonConvert.DeserializeObject<CRMDB_GetAgentHSRollingRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetAgentHSRolling(JsonConvert.DeserializeObject<CRMDB_GetAgentHSRollingRt>(_t.InputJson));
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = _result.data;
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -375,8 +375,8 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
 
         [Test()]
         public void GetAgentHSWinLossTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentHSWinLoss")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentHSWinLoss").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentHSWinLoss")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentHSWinLoss").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -387,16 +387,16 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     CRMDB_GetAgentHSWinLoss _result = null;
                     decimal? _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetAgentHSWinLoss(JsonConvert.DeserializeObject<CRMDB_GetAgentHSWinLossRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetAgentHSWinLoss(JsonConvert.DeserializeObject<CRMDB_GetAgentHSWinLossRt>(_t.InputJson));
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = _result.AccoumulateWinLossRatio;
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -430,8 +430,8 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
 
         [Test()]
         public void GetAgentInfoTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentInfo")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentInfo").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentInfo")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentInfo").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -442,16 +442,16 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     CRMDB_GetAgentInfo _result = null;
                     string _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetAgentInfo(JsonConvert.DeserializeObject<CRMDB_GetAgentInfoRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetAgentInfo(JsonConvert.DeserializeObject<CRMDB_GetAgentInfoRt>(_t.InputJson));
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = _result.AgentCode;
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -486,8 +486,8 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
         [Test()]
         public void GetAgentInHouseSummaryTest() {
             // Teminated: Get Current date RollTran
-            //if (__testCaseList.Any(x => x.wFunctionName == "GetAgentInHouseSummary")) {
-            //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentInHouseSummary").ToList();
+            //if (__testCaseList.Any(x => x.FunctionName == "GetAgentInHouseSummary")) {
+            //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentInHouseSummary").ToList();
             //    DateTime dtStart = DateTime.Now;
             //    int iTestCaseSeqNo = 1;
             //    string TestResult = "";
@@ -498,17 +498,17 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
             //        AgentSummaryPlaceLst _result = null;
             //        List<AgentSummaryPlace> _rtnList = null;
             //        try {
-            //            if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-            //                _result = __info.GetAgentInHouseSummary(JsonConvert.DeserializeObject<CRMDB_GetAgentInHouseSummaryRt>(_t.wInputJson));
+            //            if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+            //                _result = __info.GetAgentInHouseSummary(JsonConvert.DeserializeObject<CRMDB_GetAgentInHouseSummaryRt>(_t.InputJson));
 
             //            if (_result != null) {
             //                if (_result.wMsg != "") {
-            //                    _t.wRtnMsg = _result.wMsg;
+            //                    _t.RtnMsg = _result.wMsg;
             //                    _rtnMsg = _result.wMsg;
             //                } else {
             //                    _rtnList = _result.data;
             //                    _result = new AgentSummaryPlaceLst();
-            //                    _t.wRtnMsg = "OK";
+            //                    _t.RtnMsg = "OK";
             //                    _rtnMsg = "OK";
             //                }
             //            }
@@ -542,8 +542,8 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
 
         [Test()]
         public void GetAgentLastTranTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentLastTran")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentLastTran").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentLastTran")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentLastTran").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -554,17 +554,17 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     CRMDB_GetAgentLastTran _result = null;
                     List<CRMDB_GetAgentLastTran> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetAgentLastTran(JsonConvert.DeserializeObject<CRMDB_GetAgentLastTranRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetAgentLastTran(JsonConvert.DeserializeObject<CRMDB_GetAgentLastTranRt>(_t.InputJson));
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = new List<CRMDB_GetAgentLastTran>();
                                 _rtnList.Add(_result);
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -598,8 +598,8 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
 
         [Test()]
         public void GetAgentRelatedAccountTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentRelatedAccount")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentRelatedAccount").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentRelatedAccount")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentRelatedAccount").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -610,16 +610,16 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     CRMDB_GetAgentRelatedAccountLst _result = null;
                     List<CRMDB_GetAgentRelatedAccount> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetAgentRelatedAccount(JsonConvert.DeserializeObject<CRMDB_GetAgentRelatedAccountRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetAgentRelatedAccount(JsonConvert.DeserializeObject<CRMDB_GetAgentRelatedAccountRt>(_t.InputJson));
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = _result.data;
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }
@@ -653,8 +653,8 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
 
         [Test()]
         public void GetAgentTreeViewTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentTreeView")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentTreeView").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentTreeView")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentTreeView").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -665,16 +665,16 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     CRMDB_GetAgentTreeViewLst _result = null;
                     List<CRMDB_GetAgentTreeView> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetAgentTreeView(JsonConvert.DeserializeObject<CRMDB_GetAgentTreeViewRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetAgentTreeView(JsonConvert.DeserializeObject<CRMDB_GetAgentTreeViewRt>(_t.InputJson));
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
                                 _rtnList = _result.data;
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
                         }

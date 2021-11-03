@@ -44,7 +44,7 @@ namespace CRM.Data.Infos.Report.ExcelReport.Tests {
 
         //[Test()]
         //public void BookingFerryReportTest() {
-        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "BookingFerryReport").ToList();
+        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "BookingFerryReport").ToList();
         //    int iTestCaseSeqNo = 0;
         //    foreach (TestCaseModel _t in _tcl) {
         //        iTestCaseSeqNo++;
@@ -52,12 +52,12 @@ namespace CRM.Data.Infos.Report.ExcelReport.Tests {
         //        DateTime dtStart = DateTime.Now;
         //        string _rtnMsg = "";
         //        Stopwatch _sw = Stopwatch.StartNew();
-        //        GetRptBookingFerryResult[] _rtnList = GetRptBookingFerry(JsonConvert.DeserializeObject<GetRptBookingFerryRt>(_t.wInputJson), ref _rtnMsg);
+        //        GetRptBookingFerryResult[] _rtnList = GetRptBookingFerry(JsonConvert.DeserializeObject<GetRptBookingFerryRt>(_t.InputJson), ref _rtnMsg);
         //        if (_rtnMsg.ToUpper() != "" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
         //            // Create a test result object to list  
         //            sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
         //            __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-        //                 TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+        //                 TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.InputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
 
         //            Assert.Fail(sMessage);
         //        }
@@ -66,7 +66,7 @@ namespace CRM.Data.Infos.Report.ExcelReport.Tests {
         //            sMessage = "There is no result output from Stored Procedure [spq].[GetRptBookingFerry] by testing input.";
 
         //            __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-        //               TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+        //               TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.InputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
         //            Assert.Fail(sMessage);
         //        }
 
@@ -75,7 +75,7 @@ namespace CRM.Data.Infos.Report.ExcelReport.Tests {
         //        //    Assert.Fail("There are some key field(s) in the output result from Stored Procedure [spq].[GetRptBookingFerry] is null.");
         //        sMessage = "Test case is passed";
         //        __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-        //                   TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
+        //                   TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.InputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
 
         //    }
 

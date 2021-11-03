@@ -54,8 +54,8 @@ namespace RollsMary.WebAPI.UE.Info.Tests {
         /// 
         //////[Test()]
         //////public void GetAgentTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "GetAgent")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgent").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "GetAgent")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgent").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -66,20 +66,20 @@ namespace RollsMary.WebAPI.UE.Info.Tests {
         //////            AgentInfoLst _result = null;
         //////            List<AgentInfoLst> _rtnList = null;
         //////            try {
-        //////                if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-        //////                    _result = __info.GetAgent(_t.wInputJson);
+        //////                if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+        //////                    _result = __info.GetAgent(_t.InputJson);
         //////                _rtnList = new List<AgentInfoLst>();
         //////                if (_result != null) {
         //////                    if (_result.wSuccess == true) {
-        //////                        _t.wRtnMsg = "OK";
+        //////                        _t.RtnMsg = "OK";
         //////                        _rtnMsg = "OK";
         //////                        _rtnList.Add(_result);
         //////                    } else if (_result.wMsg != null) {
-        //////                        _t.wRtnMsg = _result.wMsg;
+        //////                        _t.RtnMsg = _result.wMsg;
         //////                        _rtnMsg = _result.wMsg;
         //////                        _rtnList = null;
         //////                    } else {
-        //////                        _t.wRtnMsg = "Wrong parameter.";
+        //////                        _t.RtnMsg = "Wrong parameter.";
         //////                        _rtnMsg = "Wrong parameter.";
         //////                        _rtnList = null;
         //////                    }
@@ -112,8 +112,8 @@ namespace RollsMary.WebAPI.UE.Info.Tests {
 
         //////[Test()]
         //////public void GetCodeDictTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "GetCodeDict")) {
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCodeDict").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "GetCodeDict")) {
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCodeDict").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -124,20 +124,20 @@ namespace RollsMary.WebAPI.UE.Info.Tests {
         //////            LookUpLangLst _result = null;
         //////            List<LookUpLangLst> _rtnList = null;
         //////            try {
-        //////                if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-        //////                    _result = __info.GetCodeDict(_t.wInputJson);
+        //////                if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+        //////                    _result = __info.GetCodeDict(_t.InputJson);
         //////                _rtnList = new List<LookUpLangLst>();
         //////                if (_result != null) {
         //////                    if (_result.wSuccess == true) {
-        //////                        _t.wRtnMsg = "OK";
+        //////                        _t.RtnMsg = "OK";
         //////                        _rtnMsg = "OK";
         //////                        _rtnList.Add(_result);
         //////                    } else if (_result.wMsg != null) {
-        //////                        _t.wRtnMsg = _result.wMsg;
+        //////                        _t.RtnMsg = _result.wMsg;
         //////                        _rtnMsg = _result.wMsg;
         //////                        _rtnList = null;
         //////                    } else {
-        //////                        _t.wRtnMsg = "Wrong parameter.";
+        //////                        _t.RtnMsg = "Wrong parameter.";
         //////                        _rtnMsg = "Wrong parameter.";
         //////                        _rtnList = null;
         //////                    }
@@ -170,8 +170,8 @@ namespace RollsMary.WebAPI.UE.Info.Tests {
 
         //////[Test()]
         //////public void GetAgentSMSByPhoneNoBySequenceTest() {
-        //////    if (__testCaseList.Any(x => x.wFunctionName == "GetAgentSMSByPhoneNoBySequence")) {/*AgentSMSByPhoneNoBySequenceLst*/
-        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentSMSByPhoneNoBySequence").ToList();
+        //////    if (__testCaseList.Any(x => x.FunctionName == "GetAgentSMSByPhoneNoBySequence")) {/*AgentSMSByPhoneNoBySequenceLst*/
+        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentSMSByPhoneNoBySequence").ToList();
         //////        DateTime dtStart = DateTime.Now;
         //////        int iTestCaseSeqNo = 1;
         //////        string TestResult = "";
@@ -182,20 +182,20 @@ namespace RollsMary.WebAPI.UE.Info.Tests {
         //////            AgentSMSByPhoneNoBySequenceLst _result = null;
         //////            List<AgentSMSByPhoneNoBySequenceLst> _rtnList = null;
         //////            try {
-        //////                if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-        //////                    _result = __info.GetAgentSMSByPhoneNoBySequence(_t.wInputJson);
+        //////                if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+        //////                    _result = __info.GetAgentSMSByPhoneNoBySequence(_t.InputJson);
         //////                _rtnList = new List<AgentSMSByPhoneNoBySequenceLst>();
         //////                if (_result != null) {
         //////                    if (_result.wSuccess == true) {
-        //////                        _t.wRtnMsg = "OK";
+        //////                        _t.RtnMsg = "OK";
         //////                        _rtnMsg = "OK";
         //////                        _rtnList.Add(_result);
         //////                    } else if (_result.wMsg != null) {
-        //////                        _t.wRtnMsg = _result.wMsg;
+        //////                        _t.RtnMsg = _result.wMsg;
         //////                        _rtnMsg = _result.wMsg;
         //////                        _rtnList = null;
         //////                    } else {
-        //////                        _t.wRtnMsg = "Wrong parameter.";
+        //////                        _t.RtnMsg = "Wrong parameter.";
         //////                        _rtnMsg = "Wrong parameter.";
         //////                        _rtnList = null;
         //////                    }

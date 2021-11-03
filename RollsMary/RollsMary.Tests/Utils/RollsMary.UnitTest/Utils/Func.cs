@@ -216,7 +216,7 @@ namespace RollsMary.UnitTest {
 
 
                 SqlConnection _sqlConn = new SqlConnection(sConnectionString);
-                SqlCommand _sqlCmd = new SqlCommand("qaSpa.UnitTest_AddTestResult", _sqlConn);
+                SqlCommand _sqlCmd = new SqlCommand("qaSpa.IntegrationTest_AddTestResult", _sqlConn);
                 _sqlCmd.CommandType = CommandType.StoredProcedure;
                 _sqlCmd.Parameters.Clear();
                 _sqlCmd.Parameters.Add("@pJson", SqlDbType.NVarChar, -1).Value = _pXMLStr;
@@ -795,7 +795,7 @@ namespace RollsMary.UnitTest {
                     1. Check structure (sp return column < C# result class column eg. sp have 3 column, result class have 5 column)
                        Error show when sp assign result to result class
                         ** 即係用來 check , 當code update 左, 但 sp 未 update, 某D情況 check 不到, 要用 Func.CompareTypeToStoredProcedureResultSet method check
-                            _rtnList = __info.GetAgentSummary_Exist(JsonConvert.DeserializeObject<GetAgentSummaryRt>(_t.wInputJson), ref _rtnMsg);
+                            _rtnList = __info.GetAgentSummary_Exist(JsonConvert.DeserializeObject<GetAgentSummaryRt>(_t.InputJson), ref _rtnMsg);
                     2. timeout of sp reponse
                     3. sp result compare with util.mUnitTest Table's wResultJson base on Test Case   (when wType = 'UNITCP')                      
                     4. Keyfield have value
@@ -827,7 +827,7 @@ namespace RollsMary.UnitTest {
             TestResultDtlModel _testResultDtlModel;
             TestStoreProcInfo _testSPInfo = new TestStoreProcInfo();
 
-            _inputJson = (pTestCase == null) ? "No test case" : pTestCase.wInputJson;  // 有Test case record, 但 input json 可能係 empty
+            _inputJson = (pTestCase == null) ? "No test case" : pTestCase.InputJson;  // 有Test case record, 但 input json 可能係 empty
             _testRID = (pTestCase == null) ? 0 : (long?)pTestCase.RowID;
             //_dtStart = DateTime.Now.AddMilliseconds(_elapsedMilliseconds * -1).ToString(_datetimeformat); // include sp get result time
             DateTime dtStart = DateTime.Now.AddMilliseconds(_elapsedMilliseconds * -1); // include sp get result time
@@ -842,7 +842,7 @@ namespace RollsMary.UnitTest {
 
             try {
                 if (pIsError) {
-                    if (pTestCase != null && CheckExpectResult(pTestCase.wType, pTestCase.wExpectTestResult, pTestCase.wResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage)) {
+                    if (pTestCase != null && CheckExpectResult(pTestCase.Type, pTestCase.ExpectTestResult, pTestCase.ResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage)) {
                         _checkExpect = true;
                     } else {
                         // 如果已經知係 error, 就直接加入 Test Result
@@ -851,15 +851,15 @@ namespace RollsMary.UnitTest {
                     }
 
                 } else {
-                    if (IsStructureTestCase(pTestCase.wType)) {
+                    if (IsStructureTestCase(pTestCase.Type)) {
                         // structure Check Case
                         // check result set match with current db structure (Compare sp return column with C# result class)
                         // eg. sp have 5 column and result class have 3 column or sp have 3 column and result class have 5 column
-                        if (pTestCase.wInputJson == "") {
+                        if (pTestCase.InputJson == "") {
                             _testResult = "Fail";
                             _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Input Json is Missing";
                         } else {
-                            _testSPInfo = JsonConvert.DeserializeObject<TestStoreProcInfo>(pTestCase.wInputJson);
+                            _testSPInfo = JsonConvert.DeserializeObject<TestStoreProcInfo>(pTestCase.InputJson);
 
                             if (_testSPInfo.wIsSkipCheck == "Y") {
                                 _testResult = "Skip";
@@ -882,7 +882,7 @@ namespace RollsMary.UnitTest {
                                         }
                                     }
 
-                                    //if (resultSetDataTable.Count == 1 && resultSetDataTable[0].wColumnName == null && resultSetDataTable[0].wTypeStr == null) {
+                                    //if (resultSetDataTable.Count == 1 && resultSetDataTable[0].wColumnName == null && resultSetDataTable[0].TypeStr == null) {
                                     if (_getColumn == false) {
                                         _testResult = "Fail";
                                         _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Can't get SP's result column/ SP without result column: " + _testSPInfo.wProjectName + "." + _testSPInfo.wSchema + "." + _testSPInfo.wStoredProceName;
@@ -906,7 +906,7 @@ namespace RollsMary.UnitTest {
                             _testResult = "Pass";
                         }
 
-                    } else if (IsBasicUnitTestCase(pTestCase.wType)) {
+                    } else if (IsBasicUnitTestCase(pTestCase.Type)) {
                         // Basic Get Case
                         // method return OK or return list 有 record
                         if (pRtnMsg.ToUpper() == "OK" || pRtnList != null) {
@@ -956,7 +956,7 @@ namespace RollsMary.UnitTest {
 
                             // check Expect case
                             if (_testResult != "Fail") {
-                                _checkExpect = CheckExpectResult(pTestCase.wType, pTestCase.wExpectTestResult, pTestCase.wResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage);
+                                _checkExpect = CheckExpectResult(pTestCase.Type, pTestCase.ExpectTestResult, pTestCase.ResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage);
                             }
 
                             // test case success
@@ -987,11 +987,11 @@ namespace RollsMary.UnitTest {
                             _testResult = "Fail";
                             _sMessage = pRtnMsg;
 
-                            if (CheckExpectResult(pTestCase.wType, pTestCase.wExpectTestResult, pTestCase.wResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage)) {
+                            if (CheckExpectResult(pTestCase.Type, pTestCase.ExpectTestResult, pTestCase.ResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage)) {
                                 _checkExpect = true;
                             }
                         }
-                    } else if (IsCompareUnitTestCase(pTestCase.wType)) {
+                    } else if (IsCompareUnitTestCase(pTestCase.Type)) {
                         // Result Compare Check Case
                         // method return OK or return list 有 record 
                         if (pRtnMsg.ToUpper() == "OK" || pRtnList != null) {
@@ -1016,7 +1016,7 @@ namespace RollsMary.UnitTest {
 
                             // check Expect case
                             if (_testResult != "Fail") {
-                                _checkExpect = CheckExpectResult(pTestCase.wType, pTestCase.wExpectTestResult, pTestCase.wResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage);
+                                _checkExpect = CheckExpectResult(pTestCase.Type, pTestCase.ExpectTestResult, pTestCase.ResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage);
                             }
 
                             // test case success
@@ -1044,19 +1044,19 @@ namespace RollsMary.UnitTest {
                             _testResult = "Fail";
                             _sMessage = pRtnMsg;
 
-                            if (CheckExpectResult(pTestCase.wType, pTestCase.wExpectTestResult, pTestCase.wResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage)) {
+                            if (CheckExpectResult(pTestCase.Type, pTestCase.ExpectTestResult, pTestCase.ResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage)) {
                                 _checkExpect = true;
                             }
                         }
 
-                    } else if (IsSetUnitTestCase(pTestCase.wType)) {
+                    } else if (IsSetUnitTestCase(pTestCase.Type)) {
                         // Set Check Case
                         if (pRtnList != null) {
                             _returnData = ""; // set to empty (no data compare, no need to store return data)
 
                             // check Expect case
                             if (_testResult != "Fail") {
-                                _checkExpect = CheckExpectResult(pTestCase.wType, pTestCase.wExpectTestResult, pTestCase.wResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage);
+                                _checkExpect = CheckExpectResult(pTestCase.Type, pTestCase.ExpectTestResult, pTestCase.ResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage);
                             }
 
                             // test case success
@@ -1083,13 +1083,13 @@ namespace RollsMary.UnitTest {
                             _testResult = "Fail";
                             _sMessage = pRtnMsg;
 
-                            if (CheckExpectResult(pTestCase.wType, pTestCase.wExpectTestResult, pTestCase.wResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage)) {
+                            if (CheckExpectResult(pTestCase.Type, pTestCase.ExpectTestResult, pTestCase.ResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage)) {
                                 _checkExpect = true;
                             }
                         }
                     } else {
                         _testResult = "Fail";
-                        _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Invalid wType :" + pTestCase.wType;
+                        _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Invalid wType :" + pTestCase.Type;
 
                     }
                 }
@@ -1388,9 +1388,9 @@ namespace RollsMary.UnitTest {
                     _sqlCmd.CommandType = CommandType.Text;
 
                     if (_className.Contains("RollsMary.Data") || _className.Contains("CRM.Data")) {
-                        _sqlCmd.CommandText = @"SELECT ISNULL(COUNT(*), 0) as wCount FROM Rollsmary.UnitTest_Rm r" +
-                            @" WHERE r.wModule= '" + _srcModule + "'" +
-                            @" AND r.wFunctionName = SUBSTRING('" + _methodName + "', 0, LEN('" + _methodName + "')-3) AND wStatus = 'T';";
+                        _sqlCmd.CommandText = @"SELECT ISNULL(COUNT(*), 0) as wCount FROM Rollsmary.IntegrationTest_Rm r" +
+                            @" WHERE r.Module= '" + _srcModule + "'" +
+                            @" AND r.FunctionName = SUBSTRING('" + _methodName + "', 0, LEN('" + _methodName + "')-3) AND Status = 'T';";
                     }
 
                     _sqlCmd.Notification = null;

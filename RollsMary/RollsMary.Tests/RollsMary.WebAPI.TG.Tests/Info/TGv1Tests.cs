@@ -44,8 +44,8 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
 
         [Test()]
         public void GetAgentBalTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentBal")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentBal").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentBal")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentBal").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -56,20 +56,20 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
                     TG_GetAgentBalLst _result = null;
                     List<TG_GetAgentBalLst> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetAgentBal(JsonConvert.DeserializeObject<TG_GetAgentBalRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetAgentBal(JsonConvert.DeserializeObject<TG_GetAgentBalRt>(_t.InputJson));
                         _rtnList = new List<TG_GetAgentBalLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.wMsg != null) {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -110,8 +110,8 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
 
         [Test()]
         public void GetRequestIDRemainTimeTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRequestIDRemainTime")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRequestIDRemainTime").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetRequestIDRemainTime")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRequestIDRemainTime").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -122,20 +122,20 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
                     TG_GetRequestIDRemainTime _result = null;
                     List<TG_GetRequestIDRemainTime> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetRequestIDRemainTime(JsonConvert.DeserializeObject<TG_GetRequestIDRemainTimeRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetRequestIDRemainTime(JsonConvert.DeserializeObject<TG_GetRequestIDRemainTimeRt>(_t.InputJson));
                         _rtnList = new List<TG_GetRequestIDRemainTime>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
                             } else if (_result.wMsg != null) {
-                                _t.wRtnMsg = _result.wMsg;
+                                _t.RtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "Wrong parameter.";
+                                _t.RtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
@@ -170,8 +170,8 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
 
         //[Test()]
         //public void GetCiscoActionHistoryTest() {
-        //    if (__testCaseList.Any(x => x.wFunctionName == "GetCiscoActionHistory")) {
-        //        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCiscoActionHistory").ToList();
+        //    if (__testCaseList.Any(x => x.FunctionName == "GetCiscoActionHistory")) {
+        //        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetCiscoActionHistory").ToList();
         //        DateTime dtStart = DateTime.Now;
         //        int iTestCaseSeqNo = 1;
         //        string TestResult = "";
@@ -181,8 +181,8 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
         //            Stopwatch _sw = Stopwatch.StartNew();
         //            List<GetCiscoActionHistoryResult> _rtnList = null;
         //            try {
-        //                if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-        //                    _rtnList = __info.GetCiscoActionHistory(JsonConvert.DeserializeObject<GetCiscoActionHistoryModel>(_t.wInputJson)).Content.data_list;
+        //                if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+        //                    _rtnList = __info.GetCiscoActionHistory(JsonConvert.DeserializeObject<GetCiscoActionHistoryModel>(_t.InputJson)).Content.data_list;
 
         //                TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCallerInfoResultModel), __testresultlist);
         //                //__testresultlist.Add(_testResultDtlModel);
@@ -215,12 +215,12 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
         [Test()]
         public void GetAgentBalTest()
         {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentBal").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentBal").ToList();
             foreach (TestCaseModel _t in _tcl)
             {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                TG_GetAgentBalLst _rtnList = __info.GetAgentBal(JsonConvert.DeserializeObject<TG_GetAgentBalRt>(_t.wInputJson));
+                TG_GetAgentBalLst _rtnList = __info.GetAgentBal(JsonConvert.DeserializeObject<TG_GetAgentBalRt>(_t.InputJson));
                 WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
             }
             WebAPI_Helper.TestPass(_tcl.Count.ToString());
@@ -229,12 +229,12 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
         [Test()]
         public void GetRequestIDRemainTimeTest()
         {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRequestIDRemainTime").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetRequestIDRemainTime").ToList();
             foreach (TestCaseModel _t in _tcl)
             {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                TG_GetRequestIDRemainTime _rtnList = __info.GetRequestIDRemainTime(JsonConvert.DeserializeObject<TG_GetRequestIDRemainTimeRt>(_t.wInputJson));
+                TG_GetRequestIDRemainTime _rtnList = __info.GetRequestIDRemainTime(JsonConvert.DeserializeObject<TG_GetRequestIDRemainTimeRt>(_t.InputJson));
                 WebAPI_Helper.TestFail(_rtnMsg, _t, _sw);
             }
             WebAPI_Helper.TestPass(_tcl.Count.ToString());

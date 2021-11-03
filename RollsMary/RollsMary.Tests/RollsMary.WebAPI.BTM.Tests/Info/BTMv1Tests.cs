@@ -45,8 +45,8 @@ namespace RollsMary.WebAPI.BTM.Info.Tests {
 
         [Test()]
         public void CheckExpenseTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "CheckExpense")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "CheckExpense").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "CheckExpense")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "CheckExpense").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -58,17 +58,17 @@ namespace RollsMary.WebAPI.BTM.Info.Tests {
                     List<CheckExpenseRp> _rtnList = null;
                     JsonResult<CheckExpenseRp> _rtnLst = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnLst = __info.CheckExpense(JsonConvert.DeserializeObject<CheckExpenseRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnLst = __info.CheckExpense(JsonConvert.DeserializeObject<CheckExpenseRt>(_t.InputJson));
 
                         if (_rtnLst != null) {
-                            _t.wRtnErrCode = System.Convert.ToInt32(_rtnLst.Content.wCode);
+                            _t.RtnErrCode = System.Convert.ToInt32(_rtnLst.Content.wCode);
                             if (_rtnLst.Content.wCode != 1 && _rtnLst.Content.wCode != 1000) {
-                                _t.wRtnMsg = _rtnLst.Content.wMessage;
+                                _t.RtnMsg = _rtnLst.Content.wMessage;
                                 _rtnMsg = _rtnLst.Content.wMessage;
                                 _rtnList = null;
                             } else {
-                                _t.wRtnMsg = "OK";
+                                _t.RtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList = new List<CheckExpenseRp>();
                                 _rtnList.Add(_rtnLst.Content);
@@ -106,8 +106,8 @@ namespace RollsMary.WebAPI.BTM.Info.Tests {
 
         [Test()]
         public void GetAgentInfoByQRTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentInfoByQR")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentInfoByQR").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetAgentInfoByQR")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetAgentInfoByQR").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -118,8 +118,8 @@ namespace RollsMary.WebAPI.BTM.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<GetAgentInfoByQRRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetAgentInfoByQR(JsonConvert.DeserializeObject<GetAgentInfoByQRRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetAgentInfoByQR(JsonConvert.DeserializeObject<GetAgentInfoByQRRt>(_t.InputJson));
 
                         try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentInfoByQRRp), __testresultlist);
@@ -156,8 +156,8 @@ namespace RollsMary.WebAPI.BTM.Info.Tests {
 
         [Test()]
         public void CheckAgentPointTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "CheckAgentPoint")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "CheckAgentPoint").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "CheckAgentPoint")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "CheckAgentPoint").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -168,11 +168,11 @@ namespace RollsMary.WebAPI.BTM.Info.Tests {
                     object _rtnListfin = null;
                     JsonResult<CheckAgentPointRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __info.CheckAgentPoint(JsonConvert.DeserializeObject<CheckAgentPointRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.Type)) {
+                            _rtnList = __info.CheckAgentPoint(JsonConvert.DeserializeObject<CheckAgentPointRt>(_t.InputJson));
                             if (_rtnList != null && _rtnList.Content.wCode == 0) {
                                 _rtnMsg = "OK";
-                                _t.wRtnMsg = _rtnMsg;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
 

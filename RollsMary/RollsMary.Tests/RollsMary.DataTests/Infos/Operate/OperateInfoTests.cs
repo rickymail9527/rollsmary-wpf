@@ -50,8 +50,8 @@ namespace RollsMary.Data.Infos.Operate.Tests {
 
         [Test()]
         public void GetOperateCompLstTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetOperateCompLst")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOperateCompLst").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetOperateCompLst")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetOperateCompLst").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -61,8 +61,8 @@ namespace RollsMary.Data.Infos.Operate.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetOperateCompLstResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetOperateCompLst(JsonConvert.DeserializeObject<GetOperateCompLstRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetOperateCompLst(JsonConvert.DeserializeObject<GetOperateCompLstRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetOperateCompLstResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -94,8 +94,8 @@ namespace RollsMary.Data.Infos.Operate.Tests {
 
         [Test()]
         public void GetOperateCompDtlTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetOperateCompDtl")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOperateCompDtl").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetOperateCompDtl")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetOperateCompDtl").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -105,8 +105,8 @@ namespace RollsMary.Data.Infos.Operate.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetOperateCompDtlResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetOperateCompDtl(JsonConvert.DeserializeObject<GetOperateCompDtlRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetOperateCompDtl(JsonConvert.DeserializeObject<GetOperateCompDtlRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetOperateCompDtlResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -138,8 +138,8 @@ namespace RollsMary.Data.Infos.Operate.Tests {
 
         [Test()]
         public void GetOperateCompDtlByAgentCodeInTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetOperateCompDtlByAgentCodeIn")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOperateCompDtlByAgentCodeIn").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetOperateCompDtlByAgentCodeIn")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetOperateCompDtlByAgentCodeIn").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -149,8 +149,8 @@ namespace RollsMary.Data.Infos.Operate.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetOperateCompDtlResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetOperateCompDtlByAgentCodeIn(JsonConvert.DeserializeObject<GetOperateCompDtlRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetOperateCompDtlByAgentCodeIn(JsonConvert.DeserializeObject<GetOperateCompDtlRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetOperateCompDtlResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -185,8 +185,8 @@ namespace RollsMary.Data.Infos.Operate.Tests {
 
         [Test()]
         public void GetOperateCompCreditTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetOperateCompCredit")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOperateCompCredit").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "GetOperateCompCredit")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "GetOperateCompCredit").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -196,8 +196,8 @@ namespace RollsMary.Data.Infos.Operate.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetOperateCompCreditResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetOperateCompCredit(JsonConvert.DeserializeObject<GetOperateCompCreditRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.Type))  // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.GetOperateCompCredit(JsonConvert.DeserializeObject<GetOperateCompCreditRt>(_t.InputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetOperateCompCreditResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -228,8 +228,8 @@ namespace RollsMary.Data.Infos.Operate.Tests {
 
         [Test()]
         public void SetOperateCompTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetOperateComp")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetOperateComp").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetOperateComp")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetOperateComp").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -241,11 +241,11 @@ namespace RollsMary.Data.Infos.Operate.Tests {
                     int _rtnList = 0;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetOperateComp(JsonConvert.DeserializeObject<SetOperateCompRt>(_t.wInputJson), ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetOperateComp(JsonConvert.DeserializeObject<SetOperateCompRt>(_t.InputJson), ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -277,8 +277,8 @@ namespace RollsMary.Data.Infos.Operate.Tests {
 
         [Test()]
         public void SetOperateCompCreditTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetOperateCompCredit")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetOperateCompCredit").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetOperateCompCredit")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetOperateCompCredit").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -290,11 +290,11 @@ namespace RollsMary.Data.Infos.Operate.Tests {
                     int _rtnList = 0;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetOperateCompCredit(JsonConvert.DeserializeObject<SetOperateCompCreditRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetOperateCompCredit(JsonConvert.DeserializeObject<SetOperateCompCreditRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -326,8 +326,8 @@ namespace RollsMary.Data.Infos.Operate.Tests {
 
         [Test()]
         public void SetOperateCompDtlTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetOperateCompDtl")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetOperateCompDtl").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetOperateCompDtl")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetOperateCompDtl").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -338,10 +338,10 @@ namespace RollsMary.Data.Infos.Operate.Tests {
                     int _rtnList = 0;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetOperateCompDtl(JsonConvert.DeserializeObject<SetOperateCompDtlRt>(_t.wInputJson), ref _rtnMsg);
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetOperateCompDtl(JsonConvert.DeserializeObject<SetOperateCompDtlRt>(_t.InputJson), ref _rtnMsg);
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -373,8 +373,8 @@ namespace RollsMary.Data.Infos.Operate.Tests {
 
         [Test()]
         public void SetOperateTranSMSTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetOperateTranSMS")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetOperateTranSMS").ToList();
+            if (__testCaseList.Any(x => x.FunctionName == "SetOperateTranSMS")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.FunctionName == "SetOperateTranSMS").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -386,11 +386,11 @@ namespace RollsMary.Data.Infos.Operate.Tests {
                     string _rtnList = null;
 
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                        if (Func.IsSetUnitTestCase(_t.Type)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetOperateTranSMS(JsonConvert.DeserializeObject<SetOperateTranSMSRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                                _rtnList = __info.SetOperateTranSMS(JsonConvert.DeserializeObject<SetOperateTranSMSRt>(_t.InputJson), ref _rtnErrCode, ref _rtnMsg);
+                                _t.RtnErrCode = _rtnErrCode;
+                                _t.RtnMsg = _rtnMsg;
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
