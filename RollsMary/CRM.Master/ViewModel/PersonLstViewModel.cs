@@ -46,6 +46,8 @@ namespace CRM.Master.ViewModel {
         private string __englishPinyinKey = string.Empty;
         private string __idNoKey = string.Empty;
         private string __roleKey = string.Empty;
+
+
         #endregion
 
         #region PROPERTY
@@ -142,11 +144,43 @@ namespace CRM.Master.ViewModel {
         public ICommand RemovePersonCommand {
             get { return _removePersonCommand ?? (_removePersonCommand = new RelayCommand<object>((param) => RemovePerson(param))); }
         }
+
+
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
+        public RelayCommand ShowBirthdateColumnCommand { get; private set; }
+
+        private bool __VisBirthdateColumn = false;
+
+        public bool VisBirthdateColumn {
+            get { return __VisBirthdateColumn; }
+            set { Set(() => VisBirthdateColumn, ref __VisBirthdateColumn, value); }
+        }
+
+        public RelayCommand ShowIDNoColumnCommand { get; private set; }
+
+        private bool __VisIDNoColumn = false;
+
+        public bool VisIDNoColumn {
+            get { return __VisIDNoColumn; }
+            set { Set(() => VisIDNoColumn, ref __VisIDNoColumn, value); }
+        }
+        
         #endregion
 
         #region CONSTRUCTOR
         public PersonLstViewModel(IMasterRepository pRepository) {
             _repository = pRepository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
+            ShowBirthdateColumnCommand = new RelayCommand(OnShowBirthdateColumnCommand);
+            ShowIDNoColumnCommand = new RelayCommand(OnShowIDNoColumnCommand);
         }
         #endregion
 
@@ -218,7 +252,24 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            OnDeleteData(pParam.bData as GetPersonAuth_MasterResult);
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.PERSONLST) {
+                if (pParam.bType == "ShowNameColumn") {
+                    VisNameColumn = true;
+                    return;
+                }
+                if (pParam.bType == "ShowBirthdateColumn") {
+                    VisBirthdateColumn = true;
+                    return;
+                }
+                if (pParam.bType == "ShowIDNoColumn") {
+                    VisIDNoColumn = true;
+                    return;
+                }
+
+            } else if (pParam.bData is GetPersonAuth_MasterResult) {
+                OnDeleteData(pParam.bData as GetPersonAuth_MasterResult);
+            }   
+
         }
         #endregion
 
@@ -617,6 +668,47 @@ namespace CRM.Master.ViewModel {
             }
         }
         #endregion
+
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+
+                SearchStr = "戶口/客人/推廣 - 客戶管理 - 名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.PERSONLST, bType = "ShowNameColumn" }, ViewModelCode.PERSONLST);
+
+                SearchStr = "";
+
+            }
+        }
+
+        private void OnShowBirthdateColumnCommand() {
+
+            if (!VisBirthdateColumn) {
+
+                SearchStr = "戶口/客人/推廣 - 客戶管理 - 出生日期";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.PERSONLST, bType = "ShowBirthdateColumn" }, ViewModelCode.PERSONLST);
+
+                SearchStr = "";
+
+            }
+        }
+
+        private void OnShowIDNoColumnCommand() {
+
+            if (!VisIDNoColumn) {
+
+                SearchStr = "戶口/客人/推廣 - 客戶管理 - 證件號碼";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.PERSONLST, bType = "ShowIDNoColumn" }, ViewModelCode.PERSONLST);
+
+                SearchStr = "";
+
+            }
+        }
+
+
+
+
+
         #endregion
     }
 

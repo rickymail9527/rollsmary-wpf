@@ -39,6 +39,7 @@ namespace RollsMary.Marker.ViewModel {
 
         public MarkerLstViewModel(IMarkerRepository pRepository) {
             _repository = pRepository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
         }
         public override void Set_ViewModel() {
             //Set ViewModel Setting
@@ -274,6 +275,15 @@ namespace RollsMary.Marker.ViewModel {
 
         }
 
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
 
         private string _TxtMarkReturnTitle;
         public string TxtMarkReturnTitle {
@@ -468,23 +478,28 @@ namespace RollsMary.Marker.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.MARKERLST) {
+                if (pParam.bType == "ShowNameColumn") VisNameColumn = true; return;
+            }
+
             switch (Type) {
                 case MarkerActionType.Marker:
                     CreatePageMarkerDtl(pParam);
                     break;
                 case MarkerActionType.Return:
                     /* Messenger.Default.Send<FunctionMessage>(new FunctionMessage() {
-                           pLibraryName = typeof(MarkerReturnDtlView).Module.Name,
-                           pNamespace = typeof(MarkerReturnDtlView).FullName,
-                           pMenuFunctionCd = ViewModelCode.MARKERDRETURNDTL,
-                           pParentTypeKey = TypeKey,
-                           pParam = pParam,
-                           pViewModelInitObject = pParam.Data,
-                           pActionType = pParam.ActionType,
-                           //pPassBackObject = SearchPanelVM
-                           pPassBackObject = pParam,
+                            pLibraryName = typeof(MarkerReturnDtlView).Module.Name,
+                            pNamespace = typeof(MarkerReturnDtlView).FullName,
+                            pMenuFunctionCd = ViewModelCode.MARKERDRETURNDTL,
+                            pParentTypeKey = TypeKey,
+                            pParam = pParam,
+                            pViewModelInitObject = pParam.Data,
+                            pActionType = pParam.ActionType,
+                            //pPassBackObject = SearchPanelVM
+                            pPassBackObject = pParam,
 
-                       });*/
+                        });*/
                     CreatePopup(typeof(MarkerReturnDtlView), typeof(MarkerReturnDtlView).Name, new ModelBase() {
                         bRowID = ((GetIOUTran_ByCageResult)pParam.bData).RowID,
                         bData = pParam.bData,
@@ -502,7 +517,10 @@ namespace RollsMary.Marker.ViewModel {
 
                     //    }
                     //    break;
+
             }
+
+
         }
 
 
@@ -674,6 +692,19 @@ namespace RollsMary.Marker.ViewModel {
             //_spvm.UcDateTimePeriodVM.wToTime = ds.wEndDateTime < DateTime.Today.AddYears(-1000) ? DateTime.Now.AddHours(1) : ds.wEndDateTime;
             //_spvm.UcDateTimePeriodVM.wFmTime = ds.wStartDateTime;
         }
+
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+
+                SearchStr = "貸款管理 - 戶口";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.MARKERLST, bType = "ShowNameColumn" }, ViewModelCode.MARKERLST);
+
+                SearchStr = "";
+
+            }
+        }
+
         #endregion
 
 

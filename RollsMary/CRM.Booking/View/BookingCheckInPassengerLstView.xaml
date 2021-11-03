@@ -49,9 +49,47 @@
                         </GridViewColumn>
                         <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAccount}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wBookingRefNo}" Header="{x:Static lang:Lang.wPassengerRefNo}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wClients}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wClients}" />-->
+                        
+                        <GridViewColumn >
+                            <GridViewColumn.Header >
+                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wClient}" >
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding ShowClientColumnCommand}" MouseAction="LeftClick" />
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </GridViewColumn.Header>
+
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock 
+                                    Text="{Binding wCName, Mode=TwoWay}"
+                                    Visibility="{Binding DataContext.VisClientColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        
                         <GridViewColumn DisplayMemberBinding="{Binding wDepartFlightNo}" Header="{x:Static lang:Lang.wDepartureFlightNo}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocNo}" Header="{x:Static lang:Lang.wTravelDocType}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocNo}" Header="{x:Static lang:Lang.wTravelDocType}" />-->
+                        <GridViewColumn >
+                            <GridViewColumn.Header >
+                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wTravelDocType}" >
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding ShowDocNoColumnCommand}" MouseAction="LeftClick" />
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </GridViewColumn.Header>
+
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock 
+                                    Text="{Binding wPersonTravelDocNo, Mode=TwoWay}"
+                                    Visibility="{Binding DataContext.VisDocNoColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        
+                        
                         <GridViewColumn DisplayMemberBinding="{Binding wGender}" Header="{x:Static lang:Lang.wSexMF}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wDestination}" Header="{x:Static lang:Lang.wDestination}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wPassengerBookingStatus, Converter={StaticResource BookingStatusConverter}}" Header="{x:Static lang:Lang.wStatus}" />

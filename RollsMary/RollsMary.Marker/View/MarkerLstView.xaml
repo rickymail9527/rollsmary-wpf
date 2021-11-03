@@ -203,7 +203,27 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" Header="{x:Static lang:Lang.wComp}" />
                             <GridViewColumn CellTemplate="{StaticResource Template_IOURefNo}" Header="{x:Static lang:Lang.global_txtRefNo}" />
                             <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.global_txtAgent}" />
+                            
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.global_txtAgent}" />-->
+
+                            <GridViewColumn >
+                                <GridViewColumn.Header >
+                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.global_txtAgent}" >
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding Command="{Binding DataContext.ShowNameColumnCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick"/>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                </GridViewColumn.Header>
+
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock 
+                                    Text="{Binding wAgentCName, Mode=TwoWay}"
+                                    Visibility="{Binding DataContext.VisNameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
                             <GridViewColumn DisplayMemberBinding="{Binding wBorrower}" Header="{x:Static lang:Lang.wBorrower}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount10k}" />

@@ -1,0 +1,25 @@
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='ROLEDTL' AND wActionType = 'EXPORT')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'ROLEDTL', 'ROLELST', 'RollsMary.Master.View.RoleDtlView','EXPORT','A', 'RollsMary.Master.dll','1','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'ROLEDTL' AND wActionType = 'EXPORT'

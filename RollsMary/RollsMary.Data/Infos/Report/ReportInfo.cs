@@ -1,17 +1,17 @@
-﻿using AcsFabric.Data.Helper;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Data.Helpers;
-using RollsMary.Data.RequestModels.Report;
-using RollsMary.Share;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Data;
 using System.Linq;
 using System.Xml.Linq;
+using AcsFabric.Data.Helper;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Data.Helpers;
+using RollsMary.Data.RequestModels.Report;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 
 namespace RollsMary.Data.Infos {
 
@@ -996,6 +996,25 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        //GetRptChipCapitalTranByTypeNoInterest
+        public List<GetRptChipCapitalTranByTypeNoInterestResult> GetRptChipCapitalTranByTypeNoInterest(String pAgentCodeIn, String pTranType, String pType, String pLineGrp, DateTime? pFromDate,
+            DateTime? pToDate, Int32 pCompNo, string pCageCodeIn, String pAgentCName, String pCustCName, String pStatus, String pReportType, int pCustomerRid, String pLocation, String pLocationGrp, string pIsInternal, string pDepositor, string pIsInternalUse, string pIsSysTran, string pIncludeInactiveAccount = "Y", string pDept = "", string pShowPJHold = "N", string pShowStoreHoldM = "N") {
+            try {
+                List<GetRptChipCapitalTranByTypeNoInterestResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptChipCapitalTranByTypeNoInterest(pAgentCodeIn, pTranType, pType, pLineGrp, pFromDate, pToDate, pCompNo, pCageCodeIn, pAgentCName, pCustCName,
+                        pStatus, pReportType, pCustomerRid, pLocation, pLocationGrp, pIsInternal, pDepositor, pIsInternalUse, pIsSysTran, pIncludeInactiveAccount, pDept, pShowPJHold, pShowStoreHoldM).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+
 
         //GetExpTranByAgentCageResult
         public List<GetExpTranByAgentCageResult> GetVwExpTranByAgentCage(string pAgentCodeIn, string bCageCodeIn, string pCardCodeIn, string pExpGroup, string pExpType,

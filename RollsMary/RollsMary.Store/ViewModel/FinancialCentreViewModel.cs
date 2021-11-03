@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
@@ -1202,7 +1202,7 @@ namespace RollsMary.Store.ViewModel {
         public long wRequestRID { get { return __wRequestRID; } set { Set(() => wRequestRID, ref __wRequestRID, value); } }
 
 
-        private char __wIsHiddenPlay;
+        private char __wIsHiddenPlay = 'N';
         public char wIsHiddenPlay { get { return __wIsHiddenPlay; } set { Set(() => wIsHiddenPlay, ref __wIsHiddenPlay, value); } }
 
         private TransferRollingModel __RollingDtl;

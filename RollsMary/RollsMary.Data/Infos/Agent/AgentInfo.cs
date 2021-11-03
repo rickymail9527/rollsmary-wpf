@@ -1964,7 +1964,7 @@ namespace RollsMary.Data.Infos.Agent {
             List<GetRollChkSum_ByCurrCode_InstantResult> _rtnList = new List<GetRollChkSum_ByCurrCode_InstantResult>();
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
-                    _rtnList = _dc.GetRollChkSum_ByCurrCode_Instant(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.pLocation, pRt.pCurrCode, pRt.pCompNo, pRt.pCageCodeIn, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetRollChkSum_ByCurrCode_Instant(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.pLocation, pRt.pCurrCode, pRt.pCompNo, pRt.pCageCodeIn, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -2506,7 +2506,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetRollingByYearMth(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pLocationGrp, pRt.pYearMth, pRt.pChipCode, pRt.pCurrCode, pRt.pShowType, pRt.pShowSubLevel, pRt.pIncludeProgramRolling).ToList();
+                    _rtn = _dc.GetRollingByYearMth(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pLocationGrp, pRt.pYearMth, pRt.pChipCode, pRt.pCurrCode, pRt.pShowType, pRt.pShowSubLevel, pRt.pIncludeProgramRolling, pRt.pWithHiddenPlay).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {

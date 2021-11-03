@@ -51,8 +51,10 @@ namespace RollsMary.Store.ViewModel {
         private StoreRepository __repository = new StoreRepository();
         private bool __batchProcess;
 
-        public MthInterWorkLstViewModel() {
 
+        public MthInterWorkLstViewModel() {
+            //_repository = pRepository;
+            ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
         }
 
         #region public functions
@@ -137,6 +139,13 @@ namespace RollsMary.Store.ViewModel {
 
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.MTHINTERWORKLST) {
+                if (pParam.bType == "ShowNameColumn") {
+                    VisNameColumn = true;
+                    return;
+                }
+            }
+
             if ((__isMonthlySendInterest && _oMonthlyInterestWorkList == null) || (!__isMonthlySendInterest && _oMonthlyInterestWorkPartialPointList == null)) {
                 ShowMessage(DialogType.Caution, Lang.global_msgInfoNorecord);
             } else {
@@ -309,6 +318,16 @@ namespace RollsMary.Store.ViewModel {
         }
         #endregion ICommands
 
+        public RelayCommand ShowNameColumnCommand { get; private set; }
+
+        private bool __VisNameColumn = false;
+
+        public bool VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
+
+        
         #region private functions
         private void InitSearchPanel(bool flag) {
             SearchPanelViewModel __spvmObj = new SearchPanelViewModel(this.FunctionCd);
@@ -1293,6 +1312,23 @@ namespace RollsMary.Store.ViewModel {
         private async void SendMissingSMS() {
             SendMissingMthInterestSMS(SearchPanelVM.wText1, base.UpdateUserRid ?? 0);
         }
+
+
+        private void OnShowNameColumnCommand() {
+
+            if (!VisNameColumn) {
+
+                SearchStr = "存取 - 月息派發管理 - 中文名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.MTHINTERWORKLST, bType = "ShowNameColumn" }, ViewModelCode.MTHINTERWORKLST);
+
+                SearchStr = "";
+
+            }
+        }
+
+
+
+
         #endregion
     }
 }

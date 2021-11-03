@@ -3363,11 +3363,11 @@ namespace CRM.Booking.ViewModel {
         private void SetExpAmt() {
             switch (PaymentMethod) {
                 case "DA": //Debit in account
-                case "ST-CASH": //Sun Travel-Cash
-                case "ST-AP": //Sun Travel-Alipay
-                case "ST-BT": //Sun Travel-Bank Transfer
-                case "ST-CC": //Sun Travel-Credit Card
-                case "ST-WC": // Sun Travel-WeChat
+                //case "ST-CASH": //Sun Travel-Cash
+                //case "ST-AP": //Sun Travel-Alipay
+                //case "ST-BT": //Sun Travel-Bank Transfer
+                //case "ST-CC": //Sun Travel-Credit Card
+                //case "ST-WC": // Sun Travel-WeChat
                 case "PR": //Program
                     BookingAirTicketResult.wExpAmt = TotalAmount;
                     break;

@@ -1064,7 +1064,7 @@ namespace RollsMary.Data.Infos {
 
                 // 存卡報表
                 case "rChipTranBReport":
-                    _rpt = new ExRptChipTranBReport(__valCollect);
+                    _rpt = new ExRptChipTranBReportNoInterest(__valCollect);
                     // _rtnArr = ExportChipTranBReport(pIsReturnStream);
                     break;
 
@@ -1830,6 +1830,16 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptChipTranONReport(__valCollect);
                     break;
                 #endregion
+
+
+
+                #region 權根管理
+                // 權根管理
+                case "rRoleFunctionListReport":
+                    _rpt = new ExRptRoleFunctionList(__valCollect);
+                    break;
+                #endregion
+
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

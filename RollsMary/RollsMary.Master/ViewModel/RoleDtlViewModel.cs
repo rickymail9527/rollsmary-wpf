@@ -21,6 +21,9 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 
+
+
+
 namespace RollsMary.Master.ViewModel {
     public class RoleDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
         public override void Cleanup() {
@@ -290,6 +293,16 @@ namespace RollsMary.Master.ViewModel {
             base.Run_SearchCommand();
         }
 
+        public override void Run_ExportCommand() {
+            OnExportExcel();
+            base.Run_ExportCommand();
+        }
+
+        public override bool Before_ExportCommand() {
+
+            return base.Before_ExportCommand();
+        }
+
         public override bool Before_SaveCommand() {
             if (RoleResult.wRoleCd == null || RoleResult.wTitle == null) {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
@@ -511,6 +524,42 @@ namespace RollsMary.Master.ViewModel {
             }
 
         }
+
+
+        private void OnExportExcel() {
+            String strExtend = string.Format("pReport={0}&pRoleCd={1}&pTitle={2}"
+                                           , "rRoleFunctionListReport", RoleResult.wRoleCd, RoleResult.wTitle);
+            Call_ExcelExport(strExtend, "rRoleFunctionListReport");
+        }
+
+        private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
+            IsBusy = true;
+            try {
+                GenAccessTokenRp _rp = await _repository.GenAccessToken(pParam);
+                if (_rp == null) return;
+                if (_rp.msg == ConstantString.STR_OK) {
+                    GetExcelExportRp _grp = await _repository.GetExcelExport(_rp.bToken);
+                    if (_grp.msg == "OK") {
+                        if (_grp.pData == null || _grp.pData.Length == 0)
+                            throw new Share.Helper.CustomException(Lang.global_msgNoRecord);
+                        Open_Files(_grp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                    }
+                } else {
+                    //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
+                }
+            } catch (Share.Helper.CustomException _ce) {
+                ShowMessage(_ce.dialogType, _ce.Message);
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+
+
         private void OnOpenCloseCommand(FunctionRowItemModel pObj) {
             ChangeExpandedTree(pObj);
 

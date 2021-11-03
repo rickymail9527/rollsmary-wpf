@@ -562,7 +562,7 @@
 									</DataGridTemplateColumn.CellTemplate>
 								</DataGridTemplateColumn>
 
-								<DataGridTemplateColumn Header="{x:Static lang:Lang.wAgentName}">
+								<!--<DataGridTemplateColumn Header="{x:Static lang:Lang.wAgentName}">
 									<DataGridTemplateColumn.HeaderStyle>
 										<Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
 											<Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
@@ -588,7 +588,40 @@
 											</TextBlock>
 										</DataTemplate>
 									</DataGridTemplateColumn.CellTemplate>
-								</DataGridTemplateColumn>
+								</DataGridTemplateColumn>-->
+
+
+
+                                <DataGridTemplateColumn Header="{x:Static lang:Lang.wAgentName}">
+                                    <DataGridTemplateColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_VisColumn}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                            <Setter Property="CommandParameter" Value="wCName" />
+                                        </Style>
+
+                                    </DataGridTemplateColumn.HeaderStyle>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+
+                                            <TextBlock Text="{Binding wCName}" 
+                                                       Visibility="{Binding Path=DataContext.VisNameColumn, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                <TextBlock.Style>
+                                                    <Style BasedOn="{StaticResource TextStyle_CRMAgent_Data}" TargetType="TextBlock">
+                                                        <Setter Property="HorizontalAlignment" Value="Center" />
+                                                        <Setter Property="Margin" Value="0" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding wHasMDBoss}" Value="Y">
+                                                                <Setter Property="Foreground" Value="#682626" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                
+                                
 
 								<DataGridTemplateColumn Header="{x:Static lang:Lang.wNickName}">
 									<DataGridTemplateColumn.HeaderStyle>

@@ -23,6 +23,7 @@ namespace RollsMary.Data.Infos.Report {
         public byte[] ExportExcelReport() {
             string pDatePeroid = "";
             string pOnlyGreaterThanMaxComm = "N";
+            
 
             if (__valCollect["pYearMth"] is string) pDatePeroid = __valCollect["pYearMth"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
@@ -61,6 +62,7 @@ namespace RollsMary.Data.Infos.Report {
                 ExcelWorksheet _ws = __excel.Worksheets[0];
                 int _headRowSource = 1;
                 int _headRowTaget = 10;
+                string _numberFormat = "#,##0.00;-#,##0.00";
 
                 //int _headNum = 5;
                 //int _HeadRowNum = 4;
@@ -139,7 +141,10 @@ namespace RollsMary.Data.Infos.Report {
                     //填數據到EXCEL
                     var _isFirstRow = true;
                     foreach (var _i in _spqGetRptCommissionResult) {
-                        if (_preRowData == null || _preRowData.wDnAgentCodeIn != _i.wDnAgentCodeIn || _preRowData.wDataType != _i.wDataType || _preRowData.wCommRate != _i.wCommRate) {
+                        if (_preRowData == null || _preRowData.wDnAgentCodeIn != _i.wDnAgentCodeIn || _preRowData.wDataType != _i.wDataType || 
+                            ((_preRowData.wCommRate != _i.wCommRate && _i.wDataType != "B") || (_preRowData.wBPlayRefNo != _i.wBPlayRefNo && _i.wDataType == "B"))
+                            )
+                        {
                             //初始化下一行數據的style
                             _formatColNum = _defColNum;
                             if (!_isFirstRow) {
@@ -179,8 +184,10 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_RowNum, _ColNum].Value = _i.wCName;
                         _ColNum++;
                         _ws.Cells[_RowNum, _ColNum].Value = _i.wTotalRoll;
+                        _ws.Cells[_RowNum, _ColNum].Style.NumberFormat = _numberFormat;
                         _ColNum++;
                         _ws.Cells[_RowNum, _ColNum].Value = _i.wDataType == "A" ? null : _i.wWinLoss;
+                        _ws.Cells[_RowNum, _ColNum].Style.NumberFormat = _numberFormat;
                         _ColNum++;
 
                         //_ws.Cells[_RowNum, _ColNum].Formula = String.Format("=(" + GetExcelColumnName(_ColNum + 4) + "{0}/" + GetExcelColumnName(_ColNum) + "{1})", _RowNum + 1, _RowNum + 1);
@@ -211,10 +218,13 @@ namespace RollsMary.Data.Infos.Report {
                         }
 
                         _ws.Cells[_RowNum, _ColNum].Value = _i.wTotalComm;
+                        _ws.Cells[_RowNum, _ColNum].Style.NumberFormat = _numberFormat;
                         _ColNum++;
                         _ws.Cells[_RowNum, _ColNum].Value = _i.wTotalDrink;
+                        _ws.Cells[_RowNum, _ColNum].Style.NumberFormat = _numberFormat;
                         _ColNum++;
                         _ws.Cells[_RowNum, _ColNum].Formula = String.Format("=(" + GetExcelColumnName(_ColNum) + "{0} + " + GetExcelColumnName(_ColNum - 1) + "{1})", _RowNum + 1, _RowNum + 1);
+                        _ws.Cells[_RowNum, _ColNum].Style.NumberFormat = _numberFormat;
                         _ColNum++;
 
                         _preRowData = _i;
@@ -305,13 +315,20 @@ namespace RollsMary.Data.Infos.Report {
                     for (int i = 1; i <= Convert.ToInt32(countRecord.Counts); i++) {
                         if (i == 1) {
                             _ws.Cells[_RowNum, (_formatColNum * 8) + 3].Formula = String.Format("=SUM(" + GetExcelColumnName((_formatColNum * 8) + 4) + "{0} : " + GetExcelColumnName((_formatColNum * 8) + 4) + "{1})", _defRowNum + 1, _RowNum - 1);
+                            _ws.Cells[_RowNum, (_formatColNum * 8) + 3].Style.NumberFormat = _numberFormat;
                         } else {
                             _ws.Cells[_RowNum, (_formatColNum * 8) + 5].Formula = String.Format("=SUM(" + GetExcelColumnName((_formatColNum * 8) + 6) + "{0} : " + GetExcelColumnName((_formatColNum * 8) + 4) + "{1})", _defRowNum + 1, _RowNum - 1);
+                            _ws.Cells[_RowNum, (_formatColNum * 8) + 5].Style.NumberFormat = _numberFormat;
                         }
                         _ws.Cells[_RowNum, (_formatColNum * 8) + 4].Formula = String.Format("=SUM(" + GetExcelColumnName((_formatColNum * 8) + 5) + "{0} : " + GetExcelColumnName((_formatColNum * 8) + 5) + "{1})", _defRowNum + 1, _RowNum - 1);
                         _ws.Cells[_RowNum, (_formatColNum * 8) + 7].Formula = String.Format("=SUM(" + GetExcelColumnName((_formatColNum * 8) + 8) + "{0} : " + GetExcelColumnName((_formatColNum * 8) + 8) + "{1})", _defRowNum + 1, _RowNum - 1);
                         _ws.Cells[_RowNum, (_formatColNum * 8) + 8].Formula = String.Format("=SUM(" + GetExcelColumnName((_formatColNum * 8) + 9) + "{0} : " + GetExcelColumnName((_formatColNum * 8) + 9) + "{1})", _defRowNum + 1, _RowNum - 1);
                         _ws.Cells[_RowNum, (_formatColNum * 8) + 9].Formula = String.Format("=SUM(" + GetExcelColumnName((_formatColNum * 8) + 10) + "{0} : " + GetExcelColumnName((_formatColNum * 8) + 10) + "{1})", _defRowNum + 1, _RowNum - 1);
+
+                        _ws.Cells[_RowNum, (_formatColNum * 8) + 4].Style.NumberFormat = _numberFormat;
+                        _ws.Cells[_RowNum, (_formatColNum * 8) + 7].Style.NumberFormat = _numberFormat;
+                        _ws.Cells[_RowNum, (_formatColNum * 8) + 8].Style.NumberFormat = _numberFormat;
+                        _ws.Cells[_RowNum, (_formatColNum * 8) + 9].Style.NumberFormat = _numberFormat;
 
                         _formatColNum++;
                     }

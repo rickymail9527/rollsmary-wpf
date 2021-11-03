@@ -44,6 +44,10 @@ namespace RollsMary.Operate.ViewModel {
 
         public OperateCustomerLstViewModel() {
             __repositoryDb = new OperateDbRepository();
+            ShowCNameColumnCommand = new RelayCommand(OnShowCNameColumnCommand);
+            ShowENameColumnCommand = new RelayCommand(OnShowENameColumnCommand);
+            ShowIDNoColumnCommand = new RelayCommand(OnShowIDNoColumnCommand);
+
         }
 
         public override void Set_ViewModel() {
@@ -199,6 +203,32 @@ namespace RollsMary.Operate.ViewModel {
             set { Set(() => IsVisible, ref _IsVisible, value); }
         }
 
+        public RelayCommand ShowCNameColumnCommand { get; private set; }
+
+        private bool __VisCNameColumn = false;
+
+        public bool VisCNameColumn {
+            get { return __VisCNameColumn; }
+            set { Set(() => VisCNameColumn, ref __VisCNameColumn, value); }
+        }
+        public RelayCommand ShowENameColumnCommand { get; private set; }
+
+        private bool __VisENameColumn = false;
+
+        public bool VisENameColumn {
+            get { return __VisENameColumn; }
+            set { Set(() => VisENameColumn, ref __VisENameColumn, value); }
+        }
+
+        public RelayCommand ShowIDNoColumnCommand { get; private set; }
+
+        private bool __VisIDNoColumn = false;
+
+        public bool VisIDNoColumn {
+            get { return __VisIDNoColumn; }
+            set { Set(() => VisIDNoColumn, ref __VisIDNoColumn, value); }
+        }
+
 
         #region Function
         private void SetSearchPanel() {
@@ -263,6 +293,21 @@ namespace RollsMary.Operate.ViewModel {
 
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.OPERATECUSTOMERLST) {
+                if (pParam.bType == "ShowCNameColumn") {
+                    VisCNameColumn = true;
+                    return;
+                }
+                if (pParam.bType == "ShowENameColumn") {
+                    VisENameColumn = true;
+                    return;
+                }
+                if (pParam.bType == "ShowIDNoColumn") {
+                    VisIDNoColumn = true;
+                    return;
+                }
+            }
+
             // Core View
             if (!_IsMerger) {
 
@@ -286,6 +331,40 @@ namespace RollsMary.Operate.ViewModel {
                         LoadData();
                     }
                     break;
+            }
+        }
+        private void OnShowCNameColumnCommand() {
+
+            if (!VisCNameColumn) {
+
+                SearchStr = "營運 - 營運客人管理 - 中文名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.OPERATECUSTOMERLST, bType = "ShowCNameColumn" }, ViewModelCode.OPERATECUSTOMERLST);
+
+                SearchStr = "";
+
+            }
+        }
+        private void OnShowENameColumnCommand() {
+
+            if (!VisENameColumn) {
+
+                SearchStr = "營運 - 營運客人管理 - 英文名字";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.OPERATECUSTOMERLST, bType = "ShowENameColumn" }, ViewModelCode.OPERATECUSTOMERLST);
+
+                SearchStr = "";
+
+            }
+        }
+
+        private void OnShowIDNoColumnCommand() {
+
+            if (!VisIDNoColumn) {
+
+                SearchStr = "戶口/客人/推廣 - 客戶管理 - 證件號碼";
+                Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.OPERATECUSTOMERLST, bType = "ShowIDNoColumn" }, ViewModelCode.OPERATECUSTOMERLST);
+
+                SearchStr = "";
+
             }
         }
 

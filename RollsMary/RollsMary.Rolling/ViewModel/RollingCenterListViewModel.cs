@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using GalaSoft.MvvmLight.Command;
@@ -30,6 +31,7 @@ namespace RollsMary.Rolling.ViewModel {
         private RollingRepository _repository = new RollingRepository();
         private Base.Service.IBaseRepository _baserepository = new Base.Service.BaseRepository();
 
+
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.ROLLCENTERLST;
@@ -44,8 +46,6 @@ namespace RollsMary.Rolling.ViewModel {
             //});
         }
 
-
-
         private SearchPanelViewModel _spvm;
         public SearchPanelViewModel SearchPanelVM {
             get {
@@ -54,7 +54,8 @@ namespace RollsMary.Rolling.ViewModel {
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
 
                     //戶口
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel()
+                    {
                         pControl = SearchControl.AgentCode,
                         pSeq = 1,
                         pVisibility = true,
@@ -63,7 +64,8 @@ namespace RollsMary.Rolling.ViewModel {
                     _spvm.UcAgentCodeVM.PropertyChanged += UcAgentCodeVM_PropertyChanged;
 
                     //日期
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel()
+                    {
                         pControl = SearchControl.DateTimePeriod,
                         pDatePeriod_txtDatePeriod = Lang.wDateTime,
                         pVisibility = true,
@@ -71,7 +73,8 @@ namespace RollsMary.Rolling.ViewModel {
                         pParentPanel = ParentPanel.NormalPanel
                     });
 
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel
+                    {
                         pControl = SearchControl.Company,
                         pSeq = 3,
                         pVisibility = true,
@@ -93,7 +96,8 @@ namespace RollsMary.Rolling.ViewModel {
 
 
                     //狀態
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel()
+                    {
                         pControl = SearchControl.UcList1,
                         pVisibility = true,
                         pSeq = 7,
@@ -147,6 +151,12 @@ namespace RollsMary.Rolling.ViewModel {
         private GetRollingCenterDetailsLstResult _GetRollingCenterDetailsRst;
 
 
+        private Visibility __VisNameColumn = Visibility.Collapsed;
+
+        public Visibility VisNameColumn {
+            get { return __VisNameColumn; }
+            set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
+        }
 
         #region ICommand
         //private ICommand __ChangeSetTypeCommand;
@@ -209,15 +219,25 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+
         private void OnDataGridSortingCommand(DataGridSortingEventArgs e) {
             e.Handled = true;
+            List<string> _checkColumn = new List<string> { "OnShowName" };
 
             if (e != null) {
-                if (Func.OnDataGridSorting(e, __lastSorting, FunctionCd, "GetRollingCenterLst")) {
+                if (_checkColumn.Contains(e.Column.SortMemberPath)) {
+                    if (VisNameColumn == Visibility.Collapsed) {
+
+                        Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.ROLLCENTERLST, bType = "VisNameColumn" }, ViewModelCode.ROLLCENTERLST);
+                    }
+                    //VisNameColumn = Visibility.Visible;
+                } else if (Func.OnDataGridSorting(e, __lastSorting, FunctionCd, "GetRollingCenterLst")) {
                     LoadData();
                 }
             }
         }
+
+
         #endregion
 
 
@@ -240,7 +260,8 @@ namespace RollsMary.Rolling.ViewModel {
             GetRollingCenterLstResult rst = (GetRollingCenterLstResult)pObject;
 
             CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL,
-            new ModelBase() {
+            new ModelBase()
+            {
                 bActionType = ActionType.EDIT,
                 bAgentCodeIn = rst.wAgentCodeIn,
                 bGuid = rst.wBatchGuid,
@@ -265,7 +286,7 @@ namespace RollsMary.Rolling.ViewModel {
             if (pFunctionCd == "ROLLCENTERDTL" && pRtnType == PopupResultType.Success) {
                 GetRollingCenterLstRst = null;
                 Run_Base_Command(CommandLst.SearchCommand);
-            }            
+            }
         }
 
         public override void Run_ResetCommand() {
@@ -275,10 +296,17 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            base.px_ProcessAction(pFunctionCd, pActionType, pParam);
+            if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.ROLLCENTERLST) {
+                if (pParam.bType == "VisNameColumn") {
+                    VisNameColumn = Visibility.Visible;
+                    return;
+                }
+            } else {
+                base.px_ProcessAction(pFunctionCd, pActionType, pParam);
 
-            if (pFunctionCd == ViewModelCode.AGENTRELATEDOUTSTANDING) {
-                CreatePopup(typeof(Base.View.Popup.PopupAgentRelatedOutstandingView), ViewModelCode.AGENTRELATEDOUTSTANDING, new ModelBase() { bRefNo = pParam.bRefNo }, true);
+                if (pFunctionCd == ViewModelCode.AGENTRELATEDOUTSTANDING) {
+                    CreatePopup(typeof(Base.View.Popup.PopupAgentRelatedOutstandingView), ViewModelCode.AGENTRELATEDOUTSTANDING, new ModelBase() { bRefNo = pParam.bRefNo }, true);
+                }
             }
         }
         #endregion
@@ -312,7 +340,8 @@ namespace RollsMary.Rolling.ViewModel {
             IsBusy = true;
             try {
 
-                GetRollingCenterLstRt _rt = new GetRollingCenterLstRt() {
+                GetRollingCenterLstRt _rt = new GetRollingCenterLstRt()
+                {
                     pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn,
                     pLocation = _spvm.UcCompanyVM.wLocation,
                     pCompNo = _spvm.UcCompanyVM.wCompNo,
@@ -354,7 +383,8 @@ namespace RollsMary.Rolling.ViewModel {
                 IsBusy2 = true;
                 List<GetRollingCenterPitLstRp> pitList = new List<GetRollingCenterPitLstRp>();
                 List<GetRollingCenterPitLstResult> pitListRst = new List<GetRollingCenterPitLstResult>();
-                GetRollingCenterPitLstRt _rt = new GetRollingCenterPitLstRt() {
+                GetRollingCenterPitLstRt _rt = new GetRollingCenterPitLstRt()
+                {
                     pJson = jsonString,
 
                 };
@@ -380,12 +410,14 @@ namespace RollsMary.Rolling.ViewModel {
                 IsBusy2 = true;
                 List<RollingCentreGuidModel> _pGuidBatch = new List<RollingCentreGuidModel>();
                 foreach (var guidBatch in pGuidBatchString) {
-                    _pGuidBatch.Add(new RollingCentreGuidModel() {
+                    _pGuidBatch.Add(new RollingCentreGuidModel()
+                    {
                         wGuid = guidBatch
                     });
                 }
 
-                GetRollingCenterDetailsLstRt _rt = new GetRollingCenterDetailsLstRt() {
+                GetRollingCenterDetailsLstRt _rt = new GetRollingCenterDetailsLstRt()
+                {
                     pGuidBatch = _pGuidBatch.ToArray()
                 };
 
@@ -480,7 +512,8 @@ namespace RollsMary.Rolling.ViewModel {
             Check_ActionCodeProcess(ActionType.SEARCH.ToString(),
                 new ModelBase() { bFunctionCd = ViewModelCode.AGENTRELATEDOUTSTANDING, bRefNo = pRecord.wRefNo, bEnquiryAgentCodeIn = pRecord.wAgentCodeIn },
                 ViewModelCode.AGENTRELATEDOUTSTANDING);
-        }
+        } 
+
         #endregion
 
 

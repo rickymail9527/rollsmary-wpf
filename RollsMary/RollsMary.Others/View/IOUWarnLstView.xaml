@@ -79,9 +79,28 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
-                        <GridViewColumn Header="{x:Static lang:Lang.global_AuthIdentityOWNER}"
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.global_AuthIdentityOWNER}"
                                                 DisplayMemberBinding="{Binding wAgentCName}"
-                                                />
+                                                />-->
+
+                        <GridViewColumn >
+                            <GridViewColumn.Header >
+                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.global_AuthIdentityOWNER}" >
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding ShowNameColumnCommand}" MouseAction="LeftClick" />
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </GridViewColumn.Header>
+
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock 
+                                    Text="{Binding wAgentCName, Mode=TwoWay}"
+                                    Visibility="{Binding DataContext.VisNameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
                         <!-- OP#35914 [Mary] 介面欄位調整 -->
                         <!--<GridViewColumn Header="{x:Static lang:Lang.wTelSMS}">
                             <GridViewColumn.CellTemplate>

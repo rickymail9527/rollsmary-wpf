@@ -193,7 +193,7 @@ namespace RollsMary.Queue {
                             ProcessQueProcs(pData.RowID, ref pRtnBatchNo);
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "CHIPINTGRP":
@@ -262,7 +262,7 @@ namespace RollsMary.Queue {
                             pSMSDate = Convert.ToDateTime(pSMSDateStr);
                             ProcessEasyBetAgentDailySMS(pAgentCodeIn, pSMSDate);
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
@@ -281,7 +281,7 @@ namespace RollsMary.Queue {
                             pAgentTranLogRowID = Convert.ToInt64(pAgentTranLogRowIDStr);
                             ProcessAgentTranLogSMS(pAgentTranLogRowID);
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
                         break;
@@ -298,7 +298,7 @@ namespace RollsMary.Queue {
                             }
                             ProcessThumbnailPhoto(pGuid);
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
                         break;
@@ -321,7 +321,7 @@ namespace RollsMary.Queue {
 
                             ProcessExpDaily(pDate, pSettleYearMth, pAgentCodeIn);
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "DAILYEXPSMS_V3":
@@ -343,7 +343,7 @@ namespace RollsMary.Queue {
 
                             ProcessExpDailyV3(pDate, pSettleYearMth, pAgentCodeIn);
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
 
@@ -701,7 +701,7 @@ namespace RollsMary.Queue {
                             }
                             ProcessInactiveAgentMDFollowSMS(pAgentCodeIn);
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
@@ -719,7 +719,7 @@ namespace RollsMary.Queue {
                             }
                             ProcessMDAgentFollowMovementSMS(pRowID);
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
@@ -737,7 +737,7 @@ namespace RollsMary.Queue {
                             }
                             MDAGENTIDENTITYBATCHUPDATESMS(pRowID);
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
@@ -755,7 +755,7 @@ namespace RollsMary.Queue {
                             }
                             ProcessIOUWarnOneDayToOverdueSMS(pRefNo);
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
@@ -772,7 +772,7 @@ namespace RollsMary.Queue {
                             }
                             ProcessAccountTypeUpV2SMS(pAgentAccountTypeTranV2Rid, "ACCOUNTTYPE_UPV2SMS");
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
@@ -789,7 +789,7 @@ namespace RollsMary.Queue {
                             }
                             ProcessAccountTypeNearlyDownV2SMS(pAgentAccountTypeTranV2Rid, "ACCOUNTTYPE_NEARLYDOWNV2SMS");
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
@@ -809,7 +809,7 @@ namespace RollsMary.Queue {
                             }
                             ProcessIntroduceFollowStaffSMS(pAgentCodeIn, pTemplateType);
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
@@ -837,7 +837,7 @@ namespace RollsMary.Queue {
                             ProcessBirthDayRemindSMS(pAgentCodeIn, _sendDateTime, _procsType);
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
                         break;
@@ -883,7 +883,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "OPSTOTALWINLOSSROLLINGBYDATESMS":
@@ -918,7 +918,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
                         break;
@@ -938,7 +938,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "TELEBET_WALLET_CUST_FUND_OUT_SMS": //2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  客人退點
@@ -957,7 +957,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SUNPEOPLEDAILYEASYBETSMS":
@@ -975,7 +975,7 @@ namespace RollsMary.Queue {
                             pSMSDate = Convert.ToDateTime(pSMSDateStr);
                             ProcessEasyBetDailySMS(pSMSDate);
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
@@ -999,7 +999,7 @@ namespace RollsMary.Queue {
                             ProcessAgentSpecialCreateSMS(pAgentCodeIn);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "AGENTSPECIALCREATEREMINDSMS":
@@ -1020,7 +1020,7 @@ namespace RollsMary.Queue {
                             ProcessAgentSpecialCreateRemindSMS(pAgentCodeIn, pRemindAgentType, pRemindType);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
 
@@ -1040,7 +1040,7 @@ namespace RollsMary.Queue {
                             ProcessMDMonitorLstSMS(pSMSDate);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "VIP_BIRTHDAY_BOSSSMS":
@@ -1070,7 +1070,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "OP_TELEBET_MONITORING_SMS":
@@ -1100,7 +1100,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SCMV3_OP_TELEBET_MONITORING_SMS":
@@ -1130,7 +1130,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "BDREMINDERFOLLOWSMS":
@@ -1155,7 +1155,7 @@ namespace RollsMary.Queue {
 
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "PURCHASEREMINDERSMSCRM":
@@ -1175,7 +1175,7 @@ namespace RollsMary.Queue {
                             ProcessPurchaseReminderSMSCRM(pRowID, pGuid, pLangCd);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "HOLDSMS":
@@ -1214,7 +1214,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SCMV3_TELB_NEWCUSTOMER_SMS":
@@ -1232,7 +1232,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SCMV3_TELB_RESENDPW_SMS":
@@ -1250,7 +1250,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SCMV3_TELB_RESETPW_SMS":
@@ -1268,7 +1268,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SCMV3_TELB_AGENT_WEBPW_SMS":
@@ -1286,7 +1286,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SCMV3_TELB_AGENT_RESET_WEBPW_SMS":
@@ -1304,7 +1304,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SCMV3_TELB_EXIT_SMS":
@@ -1322,7 +1322,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS"://R#54742, OP#23490, [API+SP] 電投戶口錢包(好E投買點) 
@@ -1340,7 +1340,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SCMV3_TELB_WALLET_CUST_FUND_OUT_SMS"://R#54743, OP#23490, [API+SP] 電投戶口至代理錢包
@@ -1358,7 +1358,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SCMV3_TELB_FUND_IN_FROM_EASYBET_SMS"://R#54744, OP#23490, [API+SP] 好E投錢包至電投賬戶（E城）
@@ -1376,7 +1376,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SCMV3_TELB_AGENT_DAILY_SUM_SMS"://R#52773, OP#23490, 每日電投總結(代理戶口)（E城）
@@ -1395,7 +1395,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SCMV3_TELEBET_EXCHANGE": // R#55392, OP#19874  ExchangeData加上Queue處理發SMS    
@@ -1405,7 +1405,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SCMV3_EASYBET_AGENT_DAILY_SMS"://R#54663,OP#23490, 好E投戶口日結(代理戶口)（E城）
@@ -1424,7 +1424,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SCMV3_TELB_DATA_MONITORING_SMS":
@@ -1447,7 +1447,7 @@ namespace RollsMary.Queue {
                             if (pMsg == "OK")
                                 __info.UpdateQueProcs(pData.RowID, "Success", "C");
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "DEPTRESPROOM_CL2SMS":
@@ -1474,7 +1474,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SCMV3_EASYBET_SUNPEOPLE_DAILY_SMS"://R#55694,OP#23490,[SP] 好E投戶口日結 SMS (SUNPEOPLE)（E城）
@@ -1491,7 +1491,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "AGENT_ACCOUNT_UPDATE"://
@@ -1509,7 +1509,7 @@ namespace RollsMary.Queue {
                                 __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT_SMS"://R#54742, OP#23490, [API+SP] 電投戶口錢包(好E投買點) 
@@ -1527,7 +1527,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SCMV3_SUNPEOPLE_EASYBET_FUND_OUT_SMS"://R#54742, OP#23490, [API+SP] 電投戶口錢包(好E投退點) 
@@ -1545,7 +1545,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SCMV3_TELEBET_CHANGE_ZONE_SMS"://R#55695, OP#23490, 轉場的入場/離場SMS
@@ -1569,7 +1569,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SCMV3_MORE_THAN_EIGHT_MILLION_DAILY_SMS"://R#57609,OP#27408,聯盟E城客上大於800萬日結SMS
@@ -1588,7 +1588,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "POKER_ACTIONSHIFTCUT_PROCESS"://Poker Shiftcut
@@ -1617,7 +1617,7 @@ namespace RollsMary.Queue {
                             //    __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "AGENTPROFILECREDITSET_SMS"://R#57609,OP#27408,聯盟E城客上大於800萬日結SMS
@@ -1637,7 +1637,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "AGENTPROFILECONDITIONSET_MARKERRETURNDAY_SMS"://R#57609,OP#27408,聯盟E城客上大於800萬日結SMS
@@ -1663,7 +1663,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "SMSIOUFOROVEROUTSTANDINGHALF":
@@ -1689,7 +1689,7 @@ namespace RollsMary.Queue {
                             }
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "AGENTACCOUNTTYPE_G_SMS"://R#63450,OP#31167,[新會籍] 尊悅客戶升級/降級時需發SMS
@@ -1709,7 +1709,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "CHECK_IF_NEED_CHECKIN_REMIND_COMP":
@@ -1733,7 +1733,7 @@ namespace RollsMary.Queue {
                             }
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
 
@@ -1767,7 +1767,7 @@ namespace RollsMary.Queue {
                             }
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "OPERATE_CUST_WIN_DOUBLE_SMS":
@@ -1790,7 +1790,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "PREFERENCE_AGENTPREFERENCEDTL_PROCESS"://PREFERENCE AGENTPREFERENCEDTL
@@ -1818,7 +1818,7 @@ namespace RollsMary.Queue {
                                 __info.UpdateQueProcs(pData.RowID, "Success", "C"); ;
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                     case "CF_AGENT_UPDATE":

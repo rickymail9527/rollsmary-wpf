@@ -810,7 +810,8 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         pChipCode = ((GetAgentSummary_RollingAmtResult)UcPopUpControlObject.pRecord).wChipCode,
                         pCurrCode = ((GetAgentSummary_RollingAmtResult)UcPopUpControlObject.pRecord).wCurrCode,
                         pShowType = ((GetAgentSummary_RollingAmtResult)UcPopUpControlObject.pRecord).wCounterType,
-                        pShowSubLevel = "N"
+                        pShowSubLevel = "N",
+                        pWithHiddenPlay = "Y"//OP#44927保密玩
                     };
                     GetRollingByYearMthRp _u = __repository.GetRollingByYearMth(_rt);
                     if (_u.wLst != null) {

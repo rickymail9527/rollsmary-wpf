@@ -862,6 +862,7 @@
     <Compile Include="Infos\Report\IOUReport\ExRptMarkerReport_DICJ.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptMarkerTran_DICJ.cs" />
     <Compile Include="Infos\Report\MemberShipReport\ExRptGiftApprovalRecord.cs" />
+    <Compile Include="Infos\Report\OtherReport\ExRptRoleFunctionList.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptLatestWinLoss.cs" />
     <Compile Include="Infos\Report\ReportInfo.Part3.cs" />
     <Compile Include="Infos\Report\CutPenaltyReport\ExRptComMarkerCutPenaltyLstReport.cs" />
@@ -910,6 +911,7 @@
     <Compile Include="Infos\Report\SCMV3Report\ExRTelebWalletTranRemainAmountSCMv3.cs" />
     <Compile Include="Infos\Report\StoreReport\AtRptChipStore1Report_NoLineGrp.cs" />
     <Compile Include="Infos\Report\StoreReport\ExRptChipStore2_DICJ.cs" />
+    <Compile Include="Infos\Report\StoreReport\ExRptChipTranBReportNoInterest.cs" />
     <Compile Include="Infos\Report\StoreReport\ExRptChipTranBReport_DICJ.cs" />
     <Compile Include="Infos\Report\StoreReport\ExRptChipTranONReport.cs" />
     <Compile Include="Infos\Report\StoreReport\ExRptChipTranReport_DICJ.cs" />

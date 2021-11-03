@@ -141,7 +141,7 @@ namespace RollsMary.Data.Infos.Enquiry {
                     _rtnList = _dc.GetRollEnq_Grp(pRt.pAgentCodeIn, pRt.pCompNoLst, pRt.pCageLst, pRt.pFromDate, pRt.pToDate, pRt.pYearMth,
                         pRt.pRollingAmt, pRt.pShowLevel, pRt.pLineGrp, pRt.pRtnCur, pRt.pLocationGrp, pRt.pChipCode, pRt.pCurrCode,
                         pRt.pPlayType, pRt.pCustType, pRt.pChipType, pRt.pAgentCodeIn_CompRelate, pRt.pIncludeRollingInstant, pRt.pIncludeLineGrpType, pRt.pSettleCurrCode,
-                        pRt.pExcludePropsChipAcct, pRt.pIncludeDownAgent, pRt.pIncludeProgramRolling, pRt.pIncludeIsCheckOutSettle, pRt.pIsNormalEnq, pRt.pWithHiddenPlay).ToList();
+                        pRt.pExcludePropsChipAcct, pRt.pIncludeDownAgent, pRt.pIncludeProgramRolling, pRt.pIncludeIsCheckOutSettle, pRt.pWithHiddenPlay, pRt.pIsNormalEnq).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

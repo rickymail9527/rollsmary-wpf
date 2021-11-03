@@ -74,8 +74,26 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.txtAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding  wAgentCName}" 
-                                                    Header="{x:Static lang:Lang.txtAuthIndentityAgent}" />
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding  wAgentCName}" 
+                                                    Header="{x:Static lang:Lang.txtAuthIndentityAgent}" />-->
+
+                            <GridViewColumn >
+                                <GridViewColumn.Header >
+                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.txtAuthIndentityAgent}" >
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding Command="{Binding ShowNameColumnCommand}" MouseAction="LeftClick" />
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                </GridViewColumn.Header>
+
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock 
+                                    Text="{Binding wAgentCName, Mode=TwoWay}"
+                                    Visibility="{Binding DataContext.VisNameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
 
                             <GridViewColumn DisplayMemberBinding="{Binding wChipCode}" 
                                                     Header="{x:Static lang:Lang.wChipCode}"/>

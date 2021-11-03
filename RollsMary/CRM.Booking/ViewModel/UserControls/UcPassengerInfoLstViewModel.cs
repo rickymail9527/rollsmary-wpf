@@ -112,11 +112,31 @@ namespace CRM.Booking.ViewModel {
         public ICommand DeletePassengerInfoCmd {
             get { return __deletePassengerInfocmd ?? (__deletePassengerInfocmd = new RelayCommand<object>((param) => DeletePassengerDetails(param))); }
         }
+        public RelayCommand ShowClientColumnCommand { get; private set; }
+
+        private bool __VisClientColumn = false;
+
+        public bool VisClientColumn {
+            get { return __VisClientColumn; }
+            set { Set(() => VisClientColumn, ref __VisClientColumn, value); }
+        }
+
+        public RelayCommand ShowDocNoColumnCommand { get; private set; }
+
+        private bool __VisDocNoColumn = false;
+
+        public bool VisDocNoColumn {
+            get { return __VisDocNoColumn; }
+            set { Set(() => VisDocNoColumn, ref __VisDocNoColumn, value); }
+        }
+
         #endregion
 
         #region CONSTRUCTOR
         public UcPassengerInfoLstViewModel(IBookingRepository pRepository) {
             __repository = pRepository;
+            ShowClientColumnCommand = new RelayCommand(OnShowClientColumnCommand);
+            ShowDocNoColumnCommand = new RelayCommand(OnShowDocNoColumnCommand);
         }
         #endregion
 
@@ -218,7 +238,20 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            OnDeleteData(pParam.bData as GetPassengerDetailListByType_BookingResult);
+            if (pActionType == "SEARCH_SECRET" && (pFunctionCd == ViewModelCode.PRIVATEPLANEPASSENGERLIST|| pFunctionCd == ViewModelCode.VISAAPPLICATIONPASSENGERLIST || pFunctionCd == ViewModelCode.BOOKINGHELIPASSENGERINFOLST)) {
+                if (pParam.bType == "ShowClientColumn") {
+                    VisClientColumn = true;
+                    return;
+                }
+
+                if (pParam.bType == "ShowDocNoColumn") {
+                    VisDocNoColumn = true;
+                    return;
+                }
+
+            } else if (pParam.bData is GetPassengerDetailListByType_BookingResult) {
+                OnDeleteData(pParam.bData as GetPassengerDetailListByType_BookingResult);
+            }
         }
         #endregion
 
@@ -476,6 +509,55 @@ namespace CRM.Booking.ViewModel {
              });
 
             return _spvm;
+        }
+
+        private void OnShowClientColumnCommand() {
+
+            if (!VisClientColumn) {
+                if (ParamIn?.bFunctionCd == ViewModelCode.PRIVATEPLANEPASSENGERLIST) {
+                    SearchStr = "預訂 - 私人飛機乘客資料 - 客戶";
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.PRIVATEPLANEPASSENGERLIST, bType = "ShowClientColumn" }, ViewModelCode.PRIVATEPLANEPASSENGERLIST);
+                }
+
+                if (ParamIn?.bFunctionCd == ViewModelCode.VISAAPPLICATIONPASSENGERLIST) {
+                    SearchStr = "預訂 - 簽證客戶資料 - 客戶";
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.VISAAPPLICATIONPASSENGERLIST, bType = "ShowClientColumn" }, ViewModelCode.VISAAPPLICATIONPASSENGERLIST);
+                }
+
+                if (ParamIn?.bFunctionCd == ViewModelCode.BOOKINGHELIPASSENGERINFOLST) {
+                    SearchStr = "預訂 - 直昇機票乘客資料 - 客戶";
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.BOOKINGHELIPASSENGERINFOLST, bType = "ShowClientColumn" }, ViewModelCode.BOOKINGHELIPASSENGERINFOLST);
+                }
+
+                SearchStr = "";
+                return;
+            }
+            
+        }
+
+        private void OnShowDocNoColumnCommand() {
+
+
+            if (!VisDocNoColumn) {
+                if (ParamIn?.bFunctionCd == ViewModelCode.PRIVATEPLANEPASSENGERLIST) {
+                    SearchStr = "預訂 - 私人飛機乘客資料 - 證件號碼";
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.PRIVATEPLANEPASSENGERLIST, bType = "ShowDocNoColumn" }, ViewModelCode.PRIVATEPLANEPASSENGERLIST);
+                }
+
+                if (ParamIn?.bFunctionCd == ViewModelCode.VISAAPPLICATIONPASSENGERLIST) {
+                    SearchStr = "預訂 - 簽證客戶資料 - 證件號碼";
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.VISAAPPLICATIONPASSENGERLIST, bType = "ShowDocNoColumn" }, ViewModelCode.VISAAPPLICATIONPASSENGERLIST);
+                }
+
+                if (ParamIn?.bFunctionCd == ViewModelCode.BOOKINGHELIPASSENGERINFOLST) {
+                    SearchStr = "預訂 - 直昇機票乘客資料 - 證件號碼";
+                    Check_ActionCodeProcess("SEARCH_SECRET", new ModelBase { bFunctionCd = ViewModelCode.BOOKINGHELIPASSENGERINFOLST, bType = "ShowDocNoColumn" }, ViewModelCode.BOOKINGHELIPASSENGERINFOLST);
+                }
+
+                SearchStr = "";
+                return;
+            }
+
         }
         #endregion
     }
