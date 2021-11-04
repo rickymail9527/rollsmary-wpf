@@ -228,5 +228,6 @@ namespace RollsMary.Share.Models.SMS {
         }
 
         public string wWrittenLang { get; set; }
+        public string wCFLabel { get; set; }//OP#45202[SMS]合資label
     }
 }

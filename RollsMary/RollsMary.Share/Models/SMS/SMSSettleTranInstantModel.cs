@@ -351,5 +351,6 @@ namespace RollsMary.Share.Models.SMS {
 
             set { wSMSAgentFollowStr = value; }
         }
+        public string wCFLabel { get; set; }//OP#45202[SMS]合資label
     }
 }

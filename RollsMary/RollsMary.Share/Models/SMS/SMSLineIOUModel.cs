@@ -123,6 +123,7 @@ namespace RollsMary.Share.Models.SMS {
         public bool wIsDirectlyInvolved { get; set; }
 
         private string __wUpBodyOrg = "";
+        public string wCFLabelOrg { get; set; }//OP#45202[SMS]合資label of trigger person
 
         public string wUpBodyOrg {
             get {
@@ -131,22 +132,23 @@ namespace RollsMary.Share.Models.SMS {
                 if (wIsShareGrp != 'Y' && ((wExculeAgent.Contains(wLineGrp) == false) || (wExculeAgent.Contains(wLineGrp) == true && wAgentLevel != 1 && wAgentLevel != 2)) && wIsDirectlyInvolved == false && wIOUList.Count != 0) {
                     if (wIsIOUV2 == "N") {
                         string _group = "<wtxtGroup>";
+                        bool isCFOk_Org = (string.IsNullOrEmpty(wCFLabelOrg) || (wCFLabelOrg != "CF_INACTIVE" && wCFLabelOrg != "CF_NON_STANDARD"));//OP#45202[SMS]合資label結餘顯示
                         if (wAgentLevel != 1)
                             _group = "";
 
                         _rtn += Environment.NewLine + wAgentCode + _group + "(<wtxtHKD>)" + Environment.NewLine + "<wtxtTtlOutStanding>：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(((wIOUMacauOutstandingHKD + wIOUGlobalOutstandingCashHKD + wSIOUGlobalOutstandingYellowHKD +
                                   wSIOUGlobalOutstandingForeignHKD + wIOUForeignOutstandingHKD))), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
-                        if (wIOUMacauOutstandingHKD != 0)
+                        if (wIOUMacauOutstandingHKD != 0 && isCFOk_Org)//OP#45202[SMS]合資label結餘顯示, 移除"澳門廳簽碼大數"
                             _rtn += "<wtxtUpMarkerTotalAmount_Macau>：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wIOUMacauOutstandingHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
-                        if (wIOUForeignOutstandingHKD != 0)
+                        if (wIOUForeignOutstandingHKD != 0 && isCFOk_Org)//OP#45202[SMS]合資label結餘顯示, 移除"海外廳簽碼大數"
                             _rtn += "<wtxtUpMarkerTotalAmount_ForeignGrp>：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wIOUForeignOutstandingHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
                         if (wSIOUGlobalOutstandingYellowHKD != 0)
                             _rtn += "<wtxtUpMarkerTotalAmount_Yellow>：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wSIOUGlobalOutstandingYellowHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
-                        if (wSIOUGlobalOutstandingForeignHKD != 0)
+                        if (wSIOUGlobalOutstandingForeignHKD != 0 && isCFOk_Org)//OP#45202[SMS]合資label結餘顯示, 移除"海外點簽碼大數" 
                             _rtn += "<wtxtUpMarkerTotalAmount_Foreign>：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wSIOUGlobalOutstandingForeignHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
                         if (wIOUGlobalOutstandingCashHKD != 0)

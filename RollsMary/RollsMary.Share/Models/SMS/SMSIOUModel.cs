@@ -373,6 +373,7 @@ namespace RollsMary.Share.Models.SMS {
         }
 
         public string wFlowCd { get; set; }
+        public string wCFLabel { get; set; }//OP#45202[SMS]合資label
 
         #region V2
         public string wIsIOUV2 { get; set; }
