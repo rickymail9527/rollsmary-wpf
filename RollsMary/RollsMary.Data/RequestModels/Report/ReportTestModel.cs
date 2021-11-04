@@ -475,5 +475,10 @@ namespace RollsMary.Data.RequestModels.Report {
         public decimal? pAmtFm { get; set; }
         public decimal? pAmtTo { get; set; }
         public string pWithHiddenPlay { get; set; }
+        public string pShowPJHold { get; set; }
+        public string pShowStoreHoldM { get; set; }
+        public string pRoleCd { get; set; }
+        public string pTitle { get; set; }
+
     }
 }
