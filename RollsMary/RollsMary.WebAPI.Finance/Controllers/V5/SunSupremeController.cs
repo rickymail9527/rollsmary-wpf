@@ -2304,5 +2304,32 @@ namespace RollsMary.WebAPI.Finance.Controllers.V5 {
 
         #endregion
 
+
+        #region 26.1 Get Agent App Auth Permission 查詢戶口授權權限
+        // 26.1 Get Agent Auth Permission 查詢戶口授權權限
+        [ActionName("getAgentAppAuthPermission")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult GetAgentAppAuthPermission([FromBody] Supreme_GetAppAuthPermissionRt pRt) {
+            DataAccessObjectV5 _dao = new DataAccessObjectV5();
+            var _rp = _dao.GetAgentAppAuthPermission(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 26.2 Set Agent App Auth Permission 更新戶口授權權限
+        // 26.2 Set Agent App Auth Permission 更新戶口授權權限
+        [ActionName("setAgentAppAuthPermission")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult SetAgentAppAuthPermission([FromBody] Supreme_SetProcessAgentAuthWithPermission_Rt pRt) {
+            DataAccessObjectV5 _dao = new DataAccessObjectV5();
+            var _rp = _dao.SetAgentAppAuthPermission(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
     }
 }
