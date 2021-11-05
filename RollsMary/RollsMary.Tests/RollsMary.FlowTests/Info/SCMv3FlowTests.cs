@@ -135,13 +135,13 @@ namespace RollsMary.Data.FlowTests {
                         SetProcessTelebetWalletTran(p_t, "", "", 0, ref _agentCodeIn, ref _walletTranRID, ref p_rtnList, ref p_rtnMsg);
                         _setKey.wAgentCodeIn = _agentCodeIn;
                         if (p_rtnMsg != "OK") {
-                            p_t.RtnMsg = p_rtnMsg;
+                            p_t.wRtnMsg = p_rtnMsg;
                         }
                     }
                     if (_isContinue && _refKey != "" && _processGrp == "SetCustomerFundInEasyBet") {
                         SetProcessTelebetWalletTran(p_t, "", "", _easyBetFundInRID_Member, ref tmpStr, ref _walletRID, ref p_rtnList, ref p_rtnMsg);
                         if (p_rtnMsg != "OK") {
-                            p_t.RtnMsg = p_rtnMsg;
+                            p_t.wRtnMsg = p_rtnMsg;
                         }
                     }
                 } else if (p_key == "Set:TelebetFundInRequest".ToLower()) {
@@ -204,7 +204,7 @@ namespace RollsMary.Data.FlowTests {
                     if (_isContinue && _guid != "" && _walletTranRID > 0) {
                         SetProcessTelebetWalletTranUpdate(p_t, _guid, ref _walletTranRID, ref p_rtnList, ref p_rtnMsg);
                         if (p_rtnMsg != "OK") {
-                            p_t.RtnMsg = p_rtnMsg;
+                            p_t.wRtnMsg = p_rtnMsg;
                         }
                     }
                 } else if (p_key == "Set:telebetAssignPoint".ToLower()) {

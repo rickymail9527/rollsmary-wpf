@@ -71,8 +71,8 @@ namespace CRM.Data.FlowTests {
                 ActionType _actionType = ActionType.NONE;
 
                 TestCaseModel _rtExt = JsonConvert.DeserializeObject<TestCaseModel>(pTestCase.wParamExt);
-                if (_rtExt.wActionType != null) {
-                    _actionType = Func.GetActionType(_rtExt.wActionType);
+                if (_rtExt.ActionType != null) {
+                    _actionType = Func.GetActionType(_rtExt.ActionType);
                     SetCorpEventRt _rt = JsonConvert.DeserializeObject<SetCorpEventRt>(pTestCase.wParams);
                     // Testing use params from senario
                     if (_rt.pLst != null && _rt.pLst.Count > 0) {

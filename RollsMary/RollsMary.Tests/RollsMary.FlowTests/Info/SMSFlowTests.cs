@@ -84,15 +84,15 @@ namespace RollsMary.Data.FlowTests {
                             if (p_rtnMsg == "OK") {
                                 _setKey.RefRID = _refRID;
                             } else {
-                                p_t.RtnErrCode = 999;
-                                p_t.RtnMsg = p_rtnMsg;
+                                p_t.wRtnErrCode = 999;
+                                p_t.wRtnMsg = p_rtnMsg;
                                 _isContinue = false;
                             }
                         } else {
                             p_rtnMsg = "Missing RowID";
                             p_rtnList = p_rtnMsg;
-                            p_t.RtnErrCode = 999;
-                            p_t.RtnMsg = p_rtnMsg;
+                            p_t.wRtnErrCode = 999;
+                            p_t.wRtnMsg = p_rtnMsg;
                             _isContinue = false;
                         }
                     }

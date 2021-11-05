@@ -149,27 +149,27 @@ using WebApi_SMSInfoTests = RollsMary.WebAPI.SMS.Info.Tests;
 
 /* script to count ut test case
     SELECT * 
-    FROM rollsmary.UnitTest_Rm ut
-    INNER JOIN rollsmary.UnitTest_Rm_Data utd ON utd.TestRID =  ut.RowID
-    WHERE ut.wStatus='A' AND utd.Environment IN ('common','uat')
-	    AND ut.wModule NOT LIKE N'%webapi[\_]%' 
-	    AND ut.wModule IN ('accounting','agent','base','bplay','Core','CreditControl','EMI', 'Enquiry','expense', 'foreign','IVR','marker','Marketing','master','OpCentral','Operate','OperateDb','OpWsDb','Others','Place','Poker','Report','ReportOperateDb','Rolling','Settlement','SMS','SMSOperateDb','Store'
+    FROM rollsmary.IntegrationTest_Rm ut
+    INNER JOIN rollsmary.IntegrationTest_Rm_Data utd ON utd.TestRID =  ut.RowID
+    WHERE ut.RecStatus='A' AND utd.Environment IN ('common','uat')
+	    AND ut.Module NOT LIKE N'%webapi[\_]%' 
+	    AND ut.Module IN ('accounting','agent','base','bplay','Core','CreditControl','EMI', 'Enquiry','expense', 'foreign','IVR','marker','Marketing','master','OpCentral','Operate','OperateDb','OpWsDb','Others','Place','Poker','Report','ReportOperateDb','Rolling','Settlement','SMS','SMSOperateDb','Store'
 						    ,'UpdateClient','VIP','WebApi','WebApiOperateDb')
 
     SELECT * 
-    FROM rollsmary.UnitTest_Rm ut
-    INNER JOIN rollsmary.UnitTest_Rm_Data utd ON utd.TestRID =  ut.RowID
-    WHERE ut.wStatus='A' AND utd.Environment IN ('common','uat')
-	    AND ut.wModule LIKE N'%webapi[\_]%' 
-	    AND ut.wModule IN ('WebAPI_BNU','WebAPI_BTM','WebAPI_CER','WebAPI_CISCO','WebAPI_CRM','WebAPI_CRMDB','WebAPI_EMI','WebAPI_LIMO','WebAPI_Lyncson','WebAPI_OPAPI','WebAPI_POKER','WebAPI_Route','WebAPI_SC','WebAPI_SUN_AccountApp','WebAPI_SUN_AgentApp'
+    FROM rollsmary.IntegrationTest_Rm ut
+    INNER JOIN rollsmary.IntegrationTest_Rm_Data utd ON utd.TestRID =  ut.RowID
+    WHERE ut.RecStatus='A' AND utd.Environment IN ('common','uat')
+	    AND ut.Module LIKE N'%webapi[\_]%' 
+	    AND ut.Module IN ('WebAPI_BNU','WebAPI_BTM','WebAPI_CER','WebAPI_CISCO','WebAPI_CRM','WebAPI_CRMDB','WebAPI_EMI','WebAPI_LIMO','WebAPI_Lyncson','WebAPI_OPAPI','WebAPI_POKER','WebAPI_Route','WebAPI_SC','WebAPI_SUN_AccountApp','WebAPI_SUN_AgentApp'
 						    ,'WebAPI_SUN_AGENT','WebAPI_SUN_AGENTMD','WebAPI_SUN_CREDITAPP','WebAPI_SUN_CreditControl','WebAPI_SUN_NonStdLossNotice','WebAPI_SUN_PenaltyApp','WebAPI_SUN_PointApp','WebAPI_SUN_ReturnCommApp','WebAPI_SUN_ShareApp','WebAPI_SUN_SpecificCommApp','WebAPI_SUN'
 						    ,'WebAPI_SUN_CRM','WebAPI_SUN_HR','WebAPI_SUN_MD','WebAPI_SUN_MDKPI','WebAPI_SUN_TRIP','WebAPI_SUN_VIP','WebAPI_SUN_MD_V2','WebAPI_SUN_V2','WebAPI_SUN_MD_V3','WebAPI_SUNKitchen','WebAPI_TG_SunTrip','WebAPI_TG','WebAPI_UO','WebAPI_YEALINK')	
 
     SELECT * 
-    FROM crm.UnitTest_Crm ut
-    INNER JOIN crm.UnitTest_Crm_Data utd ON utd.TestRID =  ut.RowID
-    WHERE ut.wStatus='A' AND utd.Environment IN ('common','uat')
-	    AND ut.wModule IN ('agent','Booking','im','Inventory','Marketing','Master','Other','Report','Share')
+    FROM crm.IntegrationTest_Crm ut
+    INNER JOIN crm.IntegrationTest_Crm_Data utd ON utd.TestRID =  ut.RowID
+    WHERE ut.RecStatus='A' AND utd.Environment IN ('common','uat')
+	    AND ut.Module IN ('agent','Booking','im','Inventory','Marketing','Master','Other','Report','Share')
 */
 
 
@@ -1063,7 +1063,7 @@ namespace MissingUnitTestCases {
                     tag = "Other";
                 }
                 DT.Rows.Add(testClassName, tag, srcMethodsName.Replace("Test", ""),
-                    "EXEC [qaSpa].[UnitTest_AddCheckStructure] 'Rollsmary', '', '" + srcMethodsName.Replace("Test", "") + "', '', '" + testClassName.Replace("Info", "") + "', 'RPT', 'N', 'Y'"
+                    "EXEC [qaSpa].[IntegrationTest_AddCheckStructure] 'Rollsmary', '', '" + srcMethodsName.Replace("Test", "") + "', '', '" + testClassName.Replace("Info", "") + "', 'RPT', 'N', 'Y'"
 
                 );
             }

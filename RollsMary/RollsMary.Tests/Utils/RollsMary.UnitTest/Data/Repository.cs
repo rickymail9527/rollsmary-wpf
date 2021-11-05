@@ -27,9 +27,6 @@ namespace RollsMary.UnitTest.Data {
             //}
 
             __testEnvironment = ConfigurationManager.AppSettings["TEST_ENVIRONMENT"];
-            //__tableNameStr = ConfigurationManager.AppSettings["ROLLSMARY_UNIT_TEST_TABLE_NAME"];
-            //__testFlowtableNameStr = ConfigurationManager.AppSettings["ROLLSMARY_TEST_FLOW_TABLE_NAME"];
-            //__testFlowtableNameStr_CRM = ConfigurationManager.AppSettings["CRM_TEST_FLOW_TABLE_NAME"];
 
             UnitTest.Data.Repository.InitRepository("UNITTEST");
             SetClassModuleDict();
@@ -207,43 +204,8 @@ FROM    sys.dm_exec_describe_first_result_set_for_object(OBJECT_ID('" + schema +
             return _rsltList;
         }
 
-        public static List<FlowchartModel> GetFlowchartList(string type, string actionType, string version, string projectName = "ROLLSMARY") {
-            List<FlowchartModel> _rsltList = new List<FlowchartModel>();
-
-            using (SqlConnection _sqlConn = new SqlConnection(__connectionStrDict[projectName])) {
-                using (SqlCommand _sqlCmd = new SqlCommand()) {
-                    _sqlCmd.Connection = _sqlConn;
-
-                    if (_sqlCmd.Connection.State != ConnectionState.Open)
-                        _sqlCmd.Connection.Open();
-
-                    _sqlCmd.CommandType = CommandType.Text;
-                    _sqlCmd.CommandText =
-            @"SELECT * FROM dbo.mFlowchart
-WHERE (wType = '" + type + "'" +
-            (type == "" ? " OR 1 = 1" : "") + @")
-AND (wActionType = '" + actionType + "'" +
-            (actionType == "" ? " OR 1 = 1" : "") + @")
-AND (wVersion = '" + version + "'" +
-            (version == "" ? " OR 1 = 1" : "") + @")
-AND wStatus = 'A'";
-                    _sqlCmd.Notification = null;
-
-                    DataTable _tbl = new DataTable();
-
-                    using (SqlDataReader _reader = _sqlCmd.ExecuteReader()) {
-                        _tbl.Load(_reader);
-                        _rsltList = _tbl.DataTableToList<FlowchartModel>();
-                    }
-                }
-            }
-
-            return _rsltList;
-        }
-
         public static List<TestFlowCaseModel> GetFlowTestQueryList(string pDBName = "ROLLSMARY", string projectName = "UNITTEST") {
-            //string _spName = (pDBName == "ROLLSMARY") ? "RollsmarySpq.GetFlowTest_Rm" : "CrmSpq.GetFlowTest_Crm";
-            string _spName = "qaSpq.GetFlowTest";
+            string _spName = "qaSpq.GetScenarioTest";
             List<TestFlowCaseModel> _rsltList = new List<TestFlowCaseModel>();
 
             using (SqlConnection _sqlConn = new SqlConnection(__connectionStrDict[projectName])) {

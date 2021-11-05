@@ -282,7 +282,7 @@ namespace RollsMary.UnitTest {
 
 
                 SqlConnection _sqlConn = new SqlConnection(sConnectionString);
-                SqlCommand _sqlCmd = new SqlCommand("qaSpa.FlowTest_AddTestResult", _sqlConn);
+                SqlCommand _sqlCmd = new SqlCommand("qaSpa.ScenarioTest_AddTestResult", _sqlConn);
                 _sqlCmd.CommandType = CommandType.StoredProcedure;
                 _sqlCmd.Parameters.Clear();
                 _sqlCmd.Parameters.Add("@pXML", SqlDbType.Xml).Value = pXML.ToString();
@@ -328,7 +328,7 @@ namespace RollsMary.UnitTest {
                 TestFlowResultDtlModel _rec = listTestResult.FirstOrDefault();
                 //
                 SqlConnection _sqlConn = new SqlConnection(_sConnectionString);
-                SqlCommand _sqlCmd = new SqlCommand("qaSpa.FlowTest_AddTestResultDtlCall", _sqlConn);
+                SqlCommand _sqlCmd = new SqlCommand("qaSpa.ScenarioTest_AddTestResultDtlCall", _sqlConn);
                 _sqlCmd.CommandType = CommandType.StoredProcedure;
                 _sqlCmd.Parameters.Clear();
 
@@ -421,7 +421,7 @@ namespace RollsMary.UnitTest {
 
 
                 SqlConnection _sqlConn = new SqlConnection(sConnectionString);
-                SqlCommand _sqlCmd = new SqlCommand("spa.UnitTest_SetTestFlowTran", _sqlConn);
+                SqlCommand _sqlCmd = new SqlCommand("qaSpa.ScenarioTest_SetTestFlowTran", _sqlConn);
                 _sqlCmd.CommandType = CommandType.StoredProcedure;
                 _sqlCmd.Parameters.Clear();
                 _sqlCmd.Parameters.Add("@pXML", SqlDbType.Xml).Value = pXML.ToString();
@@ -472,7 +472,7 @@ namespace RollsMary.UnitTest {
 
 
                 SqlConnection _sqlConn = new SqlConnection(sConnectionString);
-                SqlCommand _sqlCmd = new SqlCommand("spq.UnitTest_CompareTran", _sqlConn);
+                SqlCommand _sqlCmd = new SqlCommand("qaSpa.ScenarioTest_SetKeyCompare", _sqlConn);
                 _sqlCmd.CommandType = CommandType.StoredProcedure;
                 _sqlCmd.Parameters.Clear();
                 _sqlCmd.Parameters.Add("@pXML", SqlDbType.Xml).Value = pXML.ToString();
@@ -516,7 +516,7 @@ namespace RollsMary.UnitTest {
                 string _sErrMsg;
 
                 SqlConnection _sqlConn = new SqlConnection(sConnectionString);
-                SqlCommand _sqlCmd = new SqlCommand("qaSpa.FlowTest_SetKeyCompare", _sqlConn);
+                SqlCommand _sqlCmd = new SqlCommand("qaSpa.ScenarioTest_SetKeyCompare", _sqlConn);
                 _sqlCmd.CommandTimeout = _sqlCmd.CommandTimeout + pDelayTime;
                 _sqlCmd.CommandType = CommandType.StoredProcedure;
                 _sqlCmd.Parameters.Clear();
@@ -578,7 +578,7 @@ namespace RollsMary.UnitTest {
                 //pXML = XElement.Parse(_pXMLStr);
 
                 SqlConnection _sqlConn = new SqlConnection(sConnectionString);
-                SqlCommand _sqlCmd = new SqlCommand("qaSpa.FlowTest_SetKeyFlowTran", _sqlConn);
+                SqlCommand _sqlCmd = new SqlCommand("qaSpa.ScenarioTest_SetKeyFlowTran", _sqlConn);
                 _sqlCmd.CommandType = CommandType.StoredProcedure;
                 _sqlCmd.Parameters.Clear();
                 //_sqlCmd.Parameters.Add("@pXML", SqlDbType.Xml).Value = pXML.ToString();
@@ -622,7 +622,7 @@ namespace RollsMary.UnitTest {
                 string _sErrMsg;
 
                 SqlConnection _sqlConn = new SqlConnection(sConnectionString);
-                SqlCommand _sqlCmd = new SqlCommand("qaSpa.FlowTest_SetTestTranDel", _sqlConn);
+                SqlCommand _sqlCmd = new SqlCommand("qaSpa.ScenarioTest_SetTestTranDel", _sqlConn);
                 _sqlCmd.CommandType = CommandType.StoredProcedure;
                 _sqlCmd.Parameters.Clear();
                 _sqlCmd.Parameters.Add("@pBatchID", SqlDbType.VarChar).Value = pBatchID;
