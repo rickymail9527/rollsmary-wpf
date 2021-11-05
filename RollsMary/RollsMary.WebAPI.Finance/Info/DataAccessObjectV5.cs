@@ -427,6 +427,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             string _hash_Step1 = Utils.GetMD5Hash(pPassword);
             string _hash_Step2 = Utils.GetMD5Hash(_hash_Step1 + _hashSalt);
             _isSuccess = BCryptography.Verify(_hash_Step2, pHash);
+            var abc=BCryptography.HashPassword("123456");
             return _isSuccess;
         }
 
@@ -1249,7 +1250,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     LastUpdDt = null,
                                     AppType = pRt.pBaseAppType,
                                 },
-                                AgentJson = agentInfoJson,
+                                AgentJson = _agents,
                                 DialCode = pRt.pDialCode,
                                 Tel = pRt.pTel
                             };
@@ -3225,7 +3226,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                             LastUpdDt = null,
                                                             AppType = pRt.pAppType,
                                                         },
-                                                        AgentJson = agentInfoJson,
+                                                        AgentJson = _agents,
                                                         DialCode = pRt.pDialCode,
                                                         Tel = pRt.pTel
                                                     };
@@ -4060,7 +4061,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                             },
                                             DialCode = pRt.pDialCode,
                                             Tel = pRt.pTel,
-                                            AgentJson = agentInfoJson
+                                            AgentJson = _agents
                                         };
                                         Supreme_GetAgentSelfPermissionResult _agentPermissionList = RollsMary.Share.Utils.CallApi<Supreme_GetAgentSelfPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/get_agent_self_permission", _rt);
                                         Logging("UserTelLogin (Supreme_GetAgentSelfPermission_core)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_rp.agentPermission), Int32.Parse(_agentPermissionList.BaseRp.ErrCode) == 0 ? 200 : 400, 0, "", Int32.Parse(_agentPermissionList.BaseRp.ErrCode), _agentPermissionList.BaseRp.ErrMsg);
@@ -5063,7 +5064,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 },
                                 DialCode = pRt.pDialCode,
                                 Tel = pRt.pTel,
-                                AgentJson = agentInfoJson
+                                AgentJson = _agents
                             };
                             Supreme_GetAgentSelfPermissionResult _agentPermissionList = RollsMary.Share.Utils.CallApi<Supreme_GetAgentSelfPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/get_agent_self_permission", _rt);
                             _rp.agentPermission = _agentPermissionList.Result != null && _agentPermissionList.Result.Count > 0 ? _agentPermissionList.Result.Select(x => (string)x.FunctionCode).ToList() : null;

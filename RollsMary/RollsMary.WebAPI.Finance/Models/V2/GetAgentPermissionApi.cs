@@ -12,7 +12,7 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
     }
     public class Supreme_AgentPermissionListRt : BaseReq {
         [JsonProperty(PropertyName = "agentJson")]
-        public string AgentJson { get; set; }
+        public List<Supreme_AgentInfo> AgentJson { get; set; }
         [JsonProperty(PropertyName = "dialCode")]
         public string DialCode { get; set; }
         [JsonProperty(PropertyName = "tel")]
