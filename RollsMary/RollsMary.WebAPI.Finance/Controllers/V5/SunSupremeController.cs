@@ -2331,5 +2331,17 @@ namespace RollsMary.WebAPI.Finance.Controllers.V5 {
         }
         #endregion
 
+        #region 26.3 Get Agent App Auth List 查詢戶口授權列表
+        // 26.3 Get Agent App Auth List 查詢戶口授權列表
+        [ActionName("GetAgentAppAuthList")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult GetAgentAppAuthList([FromBody] GetAgentAppAuthList_Rt pRt) {
+            DataAccessObjectV5 _dao = new DataAccessObjectV5();
+            var _rp = _dao.GetAgentAppAuthList(pRt);
+            return Ok(_rp);
+        }
+        #endregion
     }
 }

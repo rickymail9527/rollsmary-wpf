@@ -12,6 +12,15 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "tel")]
         public string Tel { get; set; }
 
+        [JsonProperty(PropertyName = "authAgentCodeIn")]
+        public string AuthAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "authDialCode")]
+        public string AuthDialCode { get; set; }
+
+        [JsonProperty(PropertyName = "authTel")]
+        public string AuthTel { get; set; }
+
 
     }
     public class Supreme_GetAppAuthPermission_APIRt : BaseReq {
@@ -24,7 +33,14 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "tel")]
         public string Tel { get; set; }
 
+        [JsonProperty(PropertyName = "authAgentCodeIn")]
+        public string AuthAgentCodeIn { get; set; }
 
+        [JsonProperty(PropertyName = "authDialCode")]
+        public string AuthDialCode { get; set; }
+
+        [JsonProperty(PropertyName = "authTel")]
+        public string AuthTel { get; set; }
     }
 
     public class Supreme_GetAppAuthPermissionResult : CoreBaseResult {

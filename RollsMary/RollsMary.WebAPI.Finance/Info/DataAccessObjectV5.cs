@@ -12704,6 +12704,9 @@ namespace RollsMary.WebAPI.Finance.Info {
                             AgentCodeIn = pRt.AgentCodeIn,
                             DialCode = pRt.DialCode,
                             Tel = pRt.Tel,
+                            AuthAgentCodeIn = pRt.AuthAgentCodeIn,
+                            AuthDialCode = pRt.AuthDialCode,
+                            AuthTel = pRt.AuthTel,
                         };
                         string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                         Supreme_GetAppAuthPermissionResult _agentAuthPermission = RollsMary.Share.Utils.CallApi<Supreme_GetAppAuthPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/get_agent_app_auth_permission", _rt);
@@ -12775,7 +12778,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                             UpdBy = pRt.UpdBy
                         };
                         string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
-                        _supremeEndPoint = "http://localhost:20003/";
                         Supreme_SetProcessAgentAuthWithPermissionResult _agentAuthPermission = RollsMary.Share.Utils.CallApi<Supreme_SetProcessAgentAuthWithPermissionResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/set_agent_auth_with_permission", _rt);
                         Logging("SetAgentAppAuthPermission (Supreme_SetProcessAgentAuthWithPermissionResult_Core)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_agentAuthPermission), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
@@ -12795,6 +12797,67 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
 
             Logging("SetAgentAppAuthPermission (Supreme_SetProcessAgentAuthWithPermissionResult_Core)", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 26.3 Get Agent App Auth List 查詢戶口授權列表
+        /// <summary>
+        /// 26.3 Get Agent App Auth List  查詢戶口授權列表
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentAppAuthListRp GetAgentAppAuthList(GetAgentAppAuthList_Rt pRt) {
+            GetAgentAppAuthListRp _rp = new GetAgentAppAuthListRp();
+
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.AgentCodeIn) || string.IsNullOrEmpty(pRt.DialCode) || string.IsNullOrEmpty(pRt.Tel)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+
+                        _dc.CommandTimeout = 45;
+
+                        //get permission from dotnet core api
+                        var _rt = new Supreme_GetAppAuthSettingList_ByTe_APIRt() {
+                            BaseRequest = new BaseRequestModel() {
+                                MacAddress = "MacAddress",
+                                IpAddr = "IpAddr",
+                                Datetime = DateTime.Now,
+                                UpdBy = 0,
+                                LastUpdDt = null,
+                                AppType = pRt.pBaseAppType,
+                            },
+                            AgentCodeIn = pRt.AgentCodeIn,
+                            DialCode = pRt.DialCode,
+                            Tel = pRt.Tel,
+                        };
+                        string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+                        Supreme_GetAppAuthSettingList_ByTelResult _agentAuth = RollsMary.Share.Utils.CallApi<Supreme_GetAppAuthSettingList_ByTelResult>(_supremeEndPoint, "/sunsupreme/v1/AgentInfo/get_agent_app_auth_list", _rt);
+                        Logging("GetAgentAppAuthList (Supreme_GetAppAuthSettingList_ByTel_Core)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_agentAuth), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+                        if (_agentAuth != null && _agentAuth.BaseRp != null && _agentAuth.BaseRp.ErrCode != "0") {
+                            _errCode = Int32.Parse(_agentAuth.BaseRp.ErrCode);
+                            _errMsg = _agentAuth.BaseRp.ErrMsg;
+                        } else if (_agentAuth != null && _agentAuth.Result != null && _agentAuth.Result.Count > 0) { //have result
+                            _rp.Lst = _agentAuth.Result;
+
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+
+            }
+
+            Logging("GetAgentAppAuthList (Supreme_GetAppAuthSettingList_ByTel_Core)", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }

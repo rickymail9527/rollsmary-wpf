@@ -196,6 +196,7 @@
     <Compile Include="Models\V2\GetAgentCommissionDetail.cs" />
     <Compile Include="Models\V2\GetAgentCommissionSummary.cs" />
     <Compile Include="Models\V2\GetAgentGiftByRowID.cs" />
+    <Compile Include="Models\V2\GetAppAuthListAPI.cs" />
     <Compile Include="Models\V2\SetAppAuthPermissionAPI.cs" />
     <Compile Include="Models\V2\GetAppAuthPermissionAPI.cs" />
     <Compile Include="Models\V2\GetAgentTotalCommission.cs" />
