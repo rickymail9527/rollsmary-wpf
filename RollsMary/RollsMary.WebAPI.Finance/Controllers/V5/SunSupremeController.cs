@@ -2343,5 +2343,94 @@ namespace RollsMary.WebAPI.Finance.Controllers.V5 {
             return Ok(_rp);
         }
         #endregion
+
+        #region 27.1 Set Share Article 分享廣告
+        // 27.1 Set Share Article 分享廣告
+        [ActionName("setShareArticle")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult SetShareArticle([FromBody] SetShareArticleRt pRt) {
+            DataAccessObjectV5 _dao = new DataAccessObjectV5();
+            var _rp = _dao.SetShareArticle(pRt);
+            return Ok(_rp);
+        }
+
+        #endregion  
+
+
+
+        #region 27.2 Set toggle like Article 讚好/不讚好廣告
+        // 27.2 Set toggle like Article 讚好/不讚好廣告
+        [ActionName("setToggleLikeArticle")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult SetToggleLikeArticle([FromBody] SetToggleLikeArticleRt pRt) {
+            DataAccessObjectV5 _dao = new DataAccessObjectV5();
+            var _rp = _dao.SetToggleLikeArticle(pRt);
+            return Ok(_rp);
+        }
+
+        #endregion  
+
+
+        #region 27.3 Get article list APP 廣告 LIST
+        // 27.3 Get article list APP 廣告 LIST
+        [ActionName("getArticleList")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult GetArticleList([FromBody] GetArticleListRt pRt) {
+            DataAccessObjectV5 _dao = new DataAccessObjectV5();
+            var _rp = _dao.GetArticleList(pRt);
+            return Ok(_rp);
+        }
+
+        #endregion  
+
+        #region 27.4 Get article by rowID APP 廣告 detail
+        // 27.4 Get article by rowID APP 廣告 detail
+        [ActionName("getArticleByRowID")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult GetArticleByRowID([FromBody] GetArticleByRowIDRt pRt) {
+            DataAccessObjectV5 _dao = new DataAccessObjectV5();
+            var _rp = _dao.GetArticleByRowID(pRt);
+            return Ok(_rp);
+        }
+
+        #endregion  
+
+        #region 27.5 Get article display by rowID APP 廣告 detail (no preview photo)
+        // 27.5 Get article display by rowID APP 廣告 detail (no preview photo)
+        [ActionName("getArticleDisplayByRowID")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult GetArticleDisplayByRowID([FromBody] GetArticleByRowIDRt pRt) {
+            DataAccessObjectV5 _dao = new DataAccessObjectV5();
+            var _rp = _dao.GetArticleDisplayByRowID(pRt);
+            return Ok(_rp);
+        }
+
+        #endregion  
+
+
+        #region 27.6 Get article doc file APP 廣告 媒體 
+        // 27.6 Get article doc file APP 廣告 媒體 
+        [ActionName("getArticleDocFile")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult GetArticleDocFile([FromBody] GetArticleDocFileRt pRt) {
+            DataAccessObjectV5 _dao = new DataAccessObjectV5();
+            var _rp = _dao.GetArticleDocFile(pRt);
+            return Ok(_rp);
+        }
+
+        #endregion  
+
     }
 }

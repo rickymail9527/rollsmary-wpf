@@ -12863,5 +12863,356 @@ namespace RollsMary.WebAPI.Finance.Info {
             return _rp;
         }
         #endregion
+
+
+
+
+        #region 27.1 Set Share Article 分享廣告
+        /// <summary>
+        /// 27.1 Set Share Article 分享廣告
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        /// 
+        public SetShareArticleRp SetShareArticle(SetShareArticleRt pRt) {
+            SetShareArticleRp _rp = new SetShareArticleRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+
+                    SetShareArticleApiRt _apiRt = new SetShareArticleApiRt() {
+                        BaseRequest = new BaseRequestModel() {
+                            MacAddress = "MacAddress",
+                            IpAddr = "IpAddr",
+                            Datetime = DateTime.Now,
+                            UpdBy = 0,
+                            LastUpdDt = null,
+                            AppType = pRt.pBaseAppType,
+                        },
+                        ArticleRID = pRt.ArticleRID,
+                    };
+
+                    SetShareArticleResult _setShareArticleList = RollsMary.Share.Utils.CallApi<SetShareArticleResult>(_supremeEndPoint, "/sunsupreme/v1/Article/set_share_article", _apiRt, 10000);
+                    Logging("SetShareArticle (Supreme_SetShareArticle_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_setShareArticleList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+                    if (_setShareArticleList != null) {
+                        _rp.Lst = _setShareArticleList.Result;
+                    } else {
+                        _errCode = (int)FinanceErrorCode.ERR_RECORD_NOT_EXIST;
+                        _errMsg = FinanceErrorCode.ERR_RECORD_NOT_EXIST.ToString();
+                    }
+                }
+            } catch (Exception _ex) {
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _ex.Message;
+            }
+
+            Logging("SetShareArticle", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        #endregion
+
+
+
+        #region 27.2 Set toggle like Article 分享廣告
+        /// <summary>
+        /// 27.2 Set toggle like Article 分享廣告
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        /// 
+        public SetToggleLikeArticleRp SetToggleLikeArticle(SetToggleLikeArticleRt pRt) {
+            SetToggleLikeArticleRp _rp = new SetToggleLikeArticleRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+
+                    SetToggleLikeArticleApiRt _apiRt = new SetToggleLikeArticleApiRt() {
+                        BaseRequest = new BaseRequestModel() {
+                            MacAddress = "MacAddress",
+                            IpAddr = "IpAddr",
+                            Datetime = DateTime.Now,
+                            UpdBy = 0,
+                            LastUpdDt = null,
+                            AppType = pRt.pBaseAppType,
+                        },
+                        ArticleRID = pRt.ArticleRID,
+                        DialCode = pRt.DialCode,
+                        Tel = pRt.Tel,
+                    };
+
+                    SetToggleLikeArticleResult _SetToggleLikeArticleList = RollsMary.Share.Utils.CallApi<SetToggleLikeArticleResult>(_supremeEndPoint, "/sunsupreme/v1/Article/set_toggle_like_article", _apiRt, 10000);
+                    Logging("SetToggleLikeArticle (Supreme_SetToggleLikeArticle_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_SetToggleLikeArticleList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+                    if (_SetToggleLikeArticleList != null) {
+                        _rp.Lst = _SetToggleLikeArticleList.Result;
+                    } else {
+                        _errCode = (int)FinanceErrorCode.ERR_RECORD_NOT_EXIST;
+                        _errMsg = FinanceErrorCode.ERR_RECORD_NOT_EXIST.ToString();
+                    }
+                }
+            } catch (Exception _ex) {
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _ex.Message;
+            }
+
+            Logging("SetToggleLikeArticle", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        #endregion
+
+
+
+
+        #region 27.3 Get article list APP 廣告 LIST
+        /// <summary>
+        /// 27.3 Get article list APP 廣告 LIST
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        /// 
+        public GetArticleListRp GetArticleList(GetArticleListRt pRt) {
+            GetArticleListRp _rp = new GetArticleListRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+
+                    GetArticleListApiRt _apiRt = new GetArticleListApiRt() {
+                        BaseRequest = new BaseRequestModel() {
+                            MacAddress = "MacAddress",
+                            IpAddr = "IpAddr",
+                            Datetime = DateTime.Now,
+                            UpdBy = 0,
+                            LastUpdDt = null,
+                            AppType = pRt.pBaseAppType,
+                        },
+                        DialCode = pRt.DialCode,
+                        Tel = pRt.Tel,
+                        LangCode = pRt.LangCode,
+                        Filters = pRt.Filters,
+                        SortBy = pRt.SortBy,
+                        PageNum = pRt.PageNum,
+                        PageSize = pRt.PageSize,
+                    };
+
+                    GetArticleListResult _GetArticleListList = RollsMary.Share.Utils.CallApi<GetArticleListResult>(_supremeEndPoint, "/sunsupreme/v1/Article/get_article_list", _apiRt, 10000);
+                    Logging("GetArticleList (Supreme_GetArticleList_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_GetArticleListList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+                    if (_GetArticleListList != null) {
+                        _rp.Lst = _GetArticleListList.Result;
+                    } else {
+                        _errCode = (int)FinanceErrorCode.ERR_RECORD_NOT_EXIST;
+                        _errMsg = FinanceErrorCode.ERR_RECORD_NOT_EXIST.ToString();
+                    }
+                }
+            } catch (Exception _ex) {
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _ex.Message;
+            }
+
+            Logging("GetArticleList", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        #endregion
+
+
+        #region 27.4 Get article by rowID APP 廣告 detail
+        /// <summary>
+        /// 27.4 Get article by rowID APP 廣告 detail
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        /// 
+        public GetArticleByRowIDRp GetArticleByRowID(GetArticleByRowIDRt pRt) {
+            GetArticleByRowIDRp _rp = new GetArticleByRowIDRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+
+                    GetArticleByRowIDApiRt _apiRt = new GetArticleByRowIDApiRt() {
+                        BaseRequest = new BaseRequestModel() {
+                            MacAddress = "MacAddress",
+                            IpAddr = "IpAddr",
+                            Datetime = DateTime.Now,
+                            UpdBy = 0,
+                            LastUpdDt = null,
+                            AppType = pRt.pBaseAppType,
+                        },
+                        DialCode = pRt.DialCode,
+                        Tel = pRt.Tel,
+                        LangCode = pRt.LangCode,
+                        RowID = pRt.RowID,
+                    };
+
+                    GetArticleByRowIDResult _GetArticleByRowIDList = RollsMary.Share.Utils.CallApi<GetArticleByRowIDResult>(_supremeEndPoint, "/sunsupreme/v1/Article/get_article_by_rowID", _apiRt, 10000);
+                    Logging("GetArticleByRowID (Supreme_GetArticleByRowID_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_GetArticleByRowIDList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+                    if (_GetArticleByRowIDList != null) {
+                        _rp.Lst = _GetArticleByRowIDList.Result;
+                    } else {
+                        _errCode = (int)FinanceErrorCode.ERR_RECORD_NOT_EXIST;
+                        _errMsg = FinanceErrorCode.ERR_RECORD_NOT_EXIST.ToString();
+                    }
+                }
+            } catch (Exception _ex) {
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _ex.Message;
+            }
+
+            Logging("GetArticleByRowID", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        #endregion
+
+
+
+        #region 27.5 Get article display by rowID APP 廣告 detail (no preview photo)
+        /// <summary>
+        /// 27.5 Get article display by rowID APP 廣告 detail (no preview photo)
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        /// 
+        public GetArticleByRowIDRp GetArticleDisplayByRowID(GetArticleByRowIDRt pRt) {
+            GetArticleByRowIDRp _rp = new GetArticleByRowIDRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+
+                    GetArticleByRowIDApiRt _apiRt = new GetArticleByRowIDApiRt() {
+                        BaseRequest = new BaseRequestModel() {
+                            MacAddress = "MacAddress",
+                            IpAddr = "IpAddr",
+                            Datetime = DateTime.Now,
+                            UpdBy = 0,
+                            LastUpdDt = null,
+                            AppType = pRt.pBaseAppType,
+                        },
+                        DialCode = pRt.DialCode,
+                        Tel = pRt.Tel,
+                        LangCode = pRt.LangCode,
+                        RowID = pRt.RowID,
+                    };
+
+                    GetArticleByRowIDResult _GetArticleDisplayByRowIDList = RollsMary.Share.Utils.CallApi<GetArticleByRowIDResult>(_supremeEndPoint, "/sunsupreme/v1/Article/get_article_display_by_rowID", _apiRt, 10000);
+                    Logging("GetArticleDisplayByRowID (Supreme_GetArticleDisplayByRowID_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_GetArticleDisplayByRowIDList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+                    if (_GetArticleDisplayByRowIDList != null) {
+                        _rp.Lst = _GetArticleDisplayByRowIDList.Result;
+                    } else {
+                        _errCode = (int)FinanceErrorCode.ERR_RECORD_NOT_EXIST;
+                        _errMsg = FinanceErrorCode.ERR_RECORD_NOT_EXIST.ToString();
+                    }
+                }
+            } catch (Exception _ex) {
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _ex.Message;
+            }
+
+            Logging("GetArticleDisplayByRowID", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        #endregion
+
+
+        #region 27.6 Get article doc file APP 廣告 媒體 
+        /// <summary>
+        /// 27.6 Get article doc file APP 廣告 媒體 
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        /// 
+        public GetArticleDocFileRp GetArticleDocFile(GetArticleDocFileRt pRt) {
+            GetArticleDocFileRp _rp = new GetArticleDocFileRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+
+                    GetArticleDocFileApiRt _apiRt = new GetArticleDocFileApiRt() {
+                        BaseRequest = new BaseRequestModel() {
+                            MacAddress = "MacAddress",
+                            IpAddr = "IpAddr",
+                            Datetime = DateTime.Now,
+                            UpdBy = 0,
+                            LastUpdDt = null,
+                            AppType = pRt.pBaseAppType,
+                        },
+                        FullName = pRt.FullName,
+                       
+                    };
+
+                    GetArticleDocFileResult _GetArticleDocFileList = RollsMary.Share.Utils.CallApi<GetArticleDocFileResult>(_supremeEndPoint, "/sunsupreme/v1/Article/get_article_doc_file", _apiRt, 10000);
+                    Logging("GetArticleDocFile (Supreme_GetArticleDocFile_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_GetArticleDocFileList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+                    if (_GetArticleDocFileList != null) {
+                        _rp.Lst = _GetArticleDocFileList.Result;
+                    } else {
+                        _errCode = (int)FinanceErrorCode.ERR_RECORD_NOT_EXIST;
+                        _errMsg = FinanceErrorCode.ERR_RECORD_NOT_EXIST.ToString();
+                    }
+                }
+            } catch (Exception _ex) {
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _ex.Message;
+            }
+
+            Logging("GetArticleDocFile", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        #endregion
     }
 }

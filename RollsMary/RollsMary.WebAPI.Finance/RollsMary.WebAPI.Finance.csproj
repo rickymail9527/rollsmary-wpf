@@ -179,6 +179,8 @@
     <Compile Include="Models\V2\CageLogin.cs" />
     <Compile Include="Models\V2\AgentRocketChatMessage.cs" />
     <Compile Include="Models\V2\CancelLivePitRequest.cs" />
+    <Compile Include="Models\V2\CoreFilterReq.cs" />
+    <Compile Include="Models\V2\CoreFilterRt.cs" />
     <Compile Include="Models\V2\FinAppCheckIVRPwd.cs" />
     <Compile Include="Models\V2\FinAppGetIVRStatus.cs" />
     <Compile Include="Models\V2\FinAppGetLoginTelAgentList.cs" />
@@ -197,6 +199,9 @@
     <Compile Include="Models\V2\GetAgentCommissionSummary.cs" />
     <Compile Include="Models\V2\GetAgentGiftByRowID.cs" />
     <Compile Include="Models\V2\GetAppAuthListAPI.cs" />
+    <Compile Include="Models\V2\GetArticleByRowID.cs" />
+    <Compile Include="Models\V2\GetArticleDocFile.cs" />
+    <Compile Include="Models\V2\GetArticleList.cs" />
     <Compile Include="Models\V2\SetAppAuthPermissionAPI.cs" />
     <Compile Include="Models\V2\GetAppAuthPermissionAPI.cs" />
     <Compile Include="Models\V2\GetAgentTotalCommission.cs" />
@@ -339,9 +344,11 @@
     <Compile Include="Models\V2\SetLoginAppSettings.cs" />
     <Compile Include="Models\V2\SetLoginNeedSpecialOTP.cs" />
     <Compile Include="Models\V2\SetRequestId.cs" />
+    <Compile Include="Models\V2\SetShareArticle.cs" />
     <Compile Include="Models\V2\SetSMSReadByCompNo.cs" />
     <Compile Include="Models\V2\SetSMSReadByMessageId.cs" />
     <Compile Include="Models\V2\SetSystemMaintenance.cs" />
+    <Compile Include="Models\V2\SetToggleLikeArticle.cs" />
     <Compile Include="Models\V2\SetTransferModel.cs" />
     <Compile Include="Models\V2\SetVerifyAllPass.cs" />
     <Compile Include="Models\V2\SharePost.cs" />
@@ -506,7 +513,9 @@
     <None Include="DataContext\Finance_SUNERP.dbml.layout">
       <DependentUpon>Finance_SUNERP.dbml</DependentUpon>
     </None>
-    <Content Include="DBConfigForApiFinance.config" />
+    <Content Include="DBConfigForApiFinance.config">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="Key\privateKey.pem" />
     <Content Include="Key\publicKey.pem" />
     <None Include="packages.config" />
