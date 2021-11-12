@@ -72,17 +72,18 @@ namespace RollsMary.Data.Infos.Report.Store {
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
+                ExcelWorksheet _wsnew;
 
                 //新增新舊存款報表
-                _ws.Cells["B2"].Value = pLocationName;
-                _ws.Cells["B3"].Value = pLocationName;
-                _ws.Cells["B4"].Value = (pFDate == null && pTDate == null) ? Lang.global_txtAll : pFDate.Value.ToString(ConstantString.STR_DATEMINUTE) + " " + Lang.global_txtTo + " " + (pTDate == null ? string.Empty : pTDate.Value.ToString(ConstantString.STR_DATEMINUTE));
-                //_tempWS.Cells["F2"].Value = __wcf.GetCurrCode(pLocation);
-                _ws.Cells["I2"].Value = pDepositor;
-                _ws.Cells["M2"].Value = pCompaniesStr;
-                //_ws.Cells["M2"].Value = __compMainName;
-                _ws.Cells["M3"].Value = langDict["global_txt10k"];
-                _ws.Cells["M4"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+                //_ws.Cells["B2"].Value = pLocationName;
+                //_ws.Cells["B3"].Value = pLocationName;
+                //_ws.Cells["B4"].Value = (pFDate == null && pTDate == null) ? Lang.global_txtAll : pFDate.Value.ToString(ConstantString.STR_DATEMINUTE) + " " + Lang.global_txtTo + " " + (pTDate == null ? string.Empty : pTDate.Value.ToString(ConstantString.STR_DATEMINUTE));
+                ////_tempWS.Cells["F2"].Value = __wcf.GetCurrCode(pLocation);
+                //_ws.Cells["I2"].Value = pDepositor;
+                //_ws.Cells["M2"].Value = pCompaniesStr;
+                ////_ws.Cells["M2"].Value = __compMainName;
+                //_ws.Cells["M3"].Value = langDict["global_txt10k"];
+                //_ws.Cells["M4"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
 
 
                 //_ws.Cells["A3"].Value = langDict["txtTime"];
@@ -96,49 +97,115 @@ namespace RollsMary.Data.Infos.Report.Store {
                 //_ws.Cells["I3"].Value = langDict["txtAuthBy"];
                 //_ws.Cells["J3"].Value = langDict["txtRemark"];
 
-                if (_lstMain.Count == 0) {
-                    _ws.Cells["A6"].Value = langDict["txtNoRecord"];
-                }
+                //if (_lstMain.Count == 0) {
+                //    _ws.Cells["A6"].Value = langDict["txtNoRecord"];
+                //}
 
-
-
-                int _CurWorksheets = 0;
+                //int _CurWorksheets = 0;
                 int _startRow = 6;
 
-                _ws = __excel.Worksheets[_CurWorksheets];
-
+                //_ws = __excel.Worksheets[_CurWorksheets];
 
 
                 if (_lstMain.Count() > 0) {
-                    int _rowNum = _startRow;
-                    string _rowNumStr = _rowNum.ToString();
-                    char[] _ALChars = "I".ToCharArray();
 
-                    foreach (var item in _lstMain) {
-                        _ws.Cells["A" + _rowNumStr].Value = Convert.ToDateTime(item.wCurDateTime).ToString(ConstantString.STR_DATEMINUTE);
-                        _ws.Cells["B" + _rowNumStr].Value = item.wCompCName;
-                        _ws.Cells["C" + _rowNumStr].Value = item.wAgentCode_Display;
-                        _ws.Cells["D" + _rowNumStr].Value = item.wAgentCName;
-                        _ws.Cells["E" + _rowNumStr].Value = item.wLabel;
-                        _ws.Cells["F" + _rowNumStr].Value = item.wDepositor;
-                        _ws.Cells["G" + _rowNumStr].Value = item.wTranType == "CS" ? Lang.typeChipTran_CS : Lang.typeChipTran_CR;
-                        _ws.Cells["H" + _rowNumStr].Value = item.wStoreType == "OLD" ? Lang.typeOldStoreType : (item.wStoreType == "NEW" ? Lang.typeNewStoreType : "");
-                        _ws.Cells["I" + _rowNumStr].Value = item.wAmt / 10000;
-                        _ws.Cells["J" + _rowNumStr].Value = item.wTotSetAmt_Cash / 10000;
-                        _ws.Cells["K" + _rowNumStr].Value = item.wGrpTotAmt_Cash / 10000;
-                        _ws.Cells["L" + _rowNumStr].Value = item.wIsSysTran == "Y" ? Lang.global_txtYes : Lang.global_txtNo;
-                        _ws.Cells["M" + _rowNumStr].Value = item.wRemark;
-                        _ws.Cells["N" + _rowNumStr].Value = item.wSysRemark;
-                        _ws.Cells["O" + _rowNumStr].Value = item.wDate.ToString(ConstantString.STR_DATE);
-                        _ws.Cells["P" + _rowNumStr].Value = item.wUpdByCName;
-                        _ws.Cells["Q" + _rowNumStr].Value = item.wDeptCName;
+                    //2021-05-28 kim
+                    int i = 0;
+                    foreach (var Curr in _lstMain.Select(x => x.wCurrCode).Distinct()) {
+
+                        if (i == 0) {
+                            _wsnew = _ws;
+                            _wsnew.Name = Curr;
+                            i++;
+                        } else {
+                            __excel.Worksheets.AddCopy(Curr, _ws);
+                            _wsnew = __excel.Worksheets[Curr];
+                        }
+
+                        _wsnew.Cells["B2"].Value = pLocationName;
+                        _wsnew.Cells["B3"].Value = pLocationName;
+                        _wsnew.Cells["B4"].Value = (pFDate == null && pTDate == null) ? Lang.global_txtAll : pFDate.Value.ToString(ConstantString.STR_DATEMINUTE) + " " + Lang.global_txtTo + " " + (pTDate == null ? string.Empty : pTDate.Value.ToString(ConstantString.STR_DATEMINUTE));
+
+                        _wsnew.Cells["I2"].Value = pDepositor;
+                        _wsnew.Cells["M2"].Value = pCompaniesStr;
+
+                        _wsnew.Cells["M3"].Value = langDict["global_txt10k"];
+                        _wsnew.Cells["M4"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+
+                        int _rowNum = _startRow;
+                        string _rowNumStr = _rowNum.ToString();
+
+                        foreach (var item in _lstMain) {
+
+                            int j = 0;
+                            if (item.wCurrCode == Curr) {
+
+                                if (j == 0) {
+                                    //2021-06-08 kim
+                                    string _lang = "zh-TW";
+                                    string _Type = "rChipTranON";
+                                    List<GetRptLangResult> _langLstChip = _info.GetRptLang(pLangCode, _Type);
+                                    _wsnew.Cells["E2"].Value = _info.GetRptTranslatedCode(_langLstChip, _lang, item.wCurrCode, item.wCurrCode, "rChipTranON");
+
+                                    j++;
+                                }
+                                _wsnew.Cells["A" + _rowNumStr].Value = Convert.ToDateTime(item.wCurDateTime).ToString(ConstantString.STR_DATEMINUTE);
+                                _wsnew.Cells["B" + _rowNumStr].Value = item.wCompCName;
+                                _wsnew.Cells["C" + _rowNumStr].Value = item.wAgentCode_Display;
+                                _wsnew.Cells["D" + _rowNumStr].Value = item.wAgentCName;
+                                _wsnew.Cells["E" + _rowNumStr].Value = item.wLabel;
+                                _wsnew.Cells["F" + _rowNumStr].Value = item.wDepositor;
+                                _wsnew.Cells["G" + _rowNumStr].Value = item.wTranType == "CS" ? Lang.typeChipTran_CS : Lang.typeChipTran_CR;
+                                _wsnew.Cells["H" + _rowNumStr].Value = item.wStoreType == "OLD" ? Lang.typeOldStoreType : (item.wStoreType == "NEW" ? Lang.typeNewStoreType : "");
+                                _wsnew.Cells["I" + _rowNumStr].Value = item.wAmt / 10000;
+                                _wsnew.Cells["J" + _rowNumStr].Value = item.wTotSetAmt_Cash / 10000;
+                                _wsnew.Cells["K" + _rowNumStr].Value = item.wGrpTotAmt_Cash / 10000;
+                                _wsnew.Cells["L" + _rowNumStr].Value = item.wIsSysTran == "Y" ? Lang.global_txtYes : Lang.global_txtNo;
+                                _wsnew.Cells["M" + _rowNumStr].Value = item.wRemark;
+                                _wsnew.Cells["N" + _rowNumStr].Value = item.wSysRemark;
+                                _wsnew.Cells["N" + _rowNumStr].Style.WrapText = false;
+                                _wsnew.Cells["O" + _rowNumStr].Value = ((DateTime)item.wDate).ToString(ConstantString.STR_DATE);
+                                _wsnew.Cells["P" + _rowNumStr].Value = item.wUpdByCName;
+                                _wsnew.Cells["Q" + _rowNumStr].Value = item.wDeptCName;
+                                _rowNum++;
+                                _rowNumStr = _rowNum.ToString();
+                            }
+                        }
 
 
-                        _rowNum++;
-                        _rowNumStr = _rowNum.ToString();
                     }
 
+                    //int _rowNum = _startRow;
+                    //string _rowNumStr = _rowNum.ToString();
+                    //char[] _ALChars = "I".ToCharArray();
 
+                    //foreach (var item in _lstMain) {
+                    //    _ws.Cells["A" + _rowNumStr].Value = Convert.ToDateTime(item.wCurDateTime).ToString(ConstantString.STR_DATEMINUTE);
+                    //    _ws.Cells["B" + _rowNumStr].Value = item.wCompCName;
+                    //    _ws.Cells["C" + _rowNumStr].Value = item.wAgentCode_Display;
+                    //    _ws.Cells["D" + _rowNumStr].Value = item.wAgentCName;
+                    //    _ws.Cells["E" + _rowNumStr].Value = item.wLabel;
+                    //    _ws.Cells["F" + _rowNumStr].Value = item.wDepositor;
+                    //    _ws.Cells["G" + _rowNumStr].Value = item.wTranType == "CS" ? Lang.typeChipTran_CS : Lang.typeChipTran_CR;
+                    //    _ws.Cells["H" + _rowNumStr].Value = item.wStoreType == "OLD" ? Lang.typeOldStoreType : (item.wStoreType == "NEW" ? Lang.typeNewStoreType : "");
+                    //    _ws.Cells["I" + _rowNumStr].Value = item.wAmt / 10000;
+                    //    _ws.Cells["J" + _rowNumStr].Value = item.wTotSetAmt_Cash / 10000;
+                    //    _ws.Cells["K" + _rowNumStr].Value = item.wGrpTotAmt_Cash / 10000;
+                    //    _ws.Cells["L" + _rowNumStr].Value = item.wIsSysTran == "Y" ? Lang.global_txtYes : Lang.global_txtNo;
+                    //    _ws.Cells["M" + _rowNumStr].Value = item.wRemark;
+                    //    _ws.Cells["N" + _rowNumStr].Value = item.wSysRemark;
+                    //    _ws.Cells["O" + _rowNumStr].Value = item.wDate.ToString(ConstantString.STR_DATE);
+                    //    _ws.Cells["P" + _rowNumStr].Value = item.wUpdByCName;
+                    //    _ws.Cells["Q" + _rowNumStr].Value = item.wDeptCName;
+
+
+                    //    _rowNum++;
+                    //    _rowNumStr = _rowNum.ToString();
+                    //}
+
+
+                } else {
+                    _ws.Cells["A6"].Value = langDict["txtNoRecord"];
                 }
 
                 return ExportExcelStream(__excel);
