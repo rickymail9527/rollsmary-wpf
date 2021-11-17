@@ -69371,6 +69371,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 上下線.
+        /// </summary>
+        public static string txtUpperAndUnderAgent {
+            get {
+                return ResourceManager.GetString("txtUpperAndUnderAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 緊急聯絡人電話.
         /// </summary>
         public static string txtUrgentContactNo {
@@ -71419,6 +71428,15 @@ namespace RollsMary.Share.Resources {
         public static string type_CounterChipCode_TWDB {
             get {
                 return ResourceManager.GetString("type_CounterChipCode_TWDB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 美金.
+        /// </summary>
+        public static string type_CounterChipCode_USD {
+            get {
+                return ResourceManager.GetString("type_CounterChipCode_USD", resourceCulture);
             }
         }
         

@@ -2218,7 +2218,7 @@ namespace RollsMary.Store.ViewModel {
                 }
 
                 RaisePropertyChanged("Vis_Transfer_Agent");
-                RaisePropertyChanged("Vis_Repayment_Ageent");
+                RaisePropertyChanged("Vis_Repayment_Agent");
             }
         }
 
@@ -7902,7 +7902,7 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
-        public bool Vis_Repayment_Ageent {
+        public bool Vis_Repayment_Agent {
             get {
                 return RollingApplication == null || RollingApplication.RowID == 0;
             }

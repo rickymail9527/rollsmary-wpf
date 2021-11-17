@@ -12097,6 +12097,9 @@
 	<data name="txtUnderAgent" xml:space="preserve">
     <value>下線</value>
   </data>
+  <data name="txtUpperAndUnderAgent" xml:space="preserve">
+  <value>上下線</value>
+</data>
 	<data name="txtUnHandle" xml:space="preserve">
     <value>未處理</value>
   </data>
@@ -26422,6 +26425,9 @@
 	<data name="type_CounterChipCode_USDB" xml:space="preserve">
     <value>美金B</value>
   </data>
+  <data name="type_CounterChipCode_USD" xml:space="preserve">
+  <value>美金</value>
+</data>
 	<data name="type_CounterChipCode_HKDCNYT" xml:space="preserve">
     <value>電港/人</value>
   </data>

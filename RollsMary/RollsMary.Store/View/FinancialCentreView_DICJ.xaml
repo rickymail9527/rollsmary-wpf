@@ -2368,7 +2368,7 @@
                     <DockPanel DockPanel.Dock="Top" LastChildFill="False">
                         <StackPanel Orientation="Vertical">
                             <StackPanel Orientation="Horizontal">
-                                <StackPanel Orientation="Horizontal" Visibility="{Binding Vis_Repayment_Ageent, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <StackPanel Orientation="Horizontal" Visibility="{Binding Vis_Repayment_Agent, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <b:ListBoxEx
                                         DisplayMemberPath="Title"
                                         DockPanel.Dock="Left"

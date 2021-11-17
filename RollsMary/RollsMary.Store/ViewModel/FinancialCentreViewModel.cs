@@ -1671,7 +1671,7 @@ namespace RollsMary.Store.ViewModel {
             get {
                 List<Option> _rtn = new List<Option>();
                 _rtn.Add(new Option() { Key = "N", Title = Lang.txtOwn });
-                _rtn.Add(new Option() { Key = "Y", Title = Lang.txtUnderAgent });
+                _rtn.Add(new Option() { Key = "Y", Title = Lang.txtUpperAndUnderAgent });
                 _rtn.Add(new Option() { Key = "O", Title = Lang.global_txtAuOther });
                
                 return _rtn;
@@ -2244,7 +2244,7 @@ namespace RollsMary.Store.ViewModel {
                 }
 
                 RaisePropertyChanged("Vis_Transfer_Agent");
-                RaisePropertyChanged("Vis_Repayment_Ageent");
+                RaisePropertyChanged("Vis_Repayment_Agent");
 
                 Gen_Remark();
             }
@@ -7977,7 +7977,7 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
-        public bool Vis_Repayment_Ageent {
+        public bool Vis_Repayment_Agent {
             get {
                 return RollingApplication == null || RollingApplication.RowID == 0;
             }

@@ -167,6 +167,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN.ToString(), Title = Lang.SMS_CRM_INV_CUSTWINLOSS_OPEN });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_CRM_DEPTRESPROOM.ToString(), Title = Lang.SMS_CRM_DEPTRESPROOM });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER.ToString(), Title = Lang.SMS_STORE_CRM_CASHTRANSFER });
+            _lstType.Add(new Option() { Key = SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER_REFUND.ToString(), Title = Lang.SMS_STORE_CRM_CASHTRANSFER_REFUND });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_CRM_DEPTRESPROOM_CL2.ToString(), Title = Lang.SMS_CRM_DEPTRESPROOM_CL2 });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_CRM_DEPTRESPROOM_CL3.ToString(), Title = Lang.SMS_CRM_DEPTRESPROOM_CL3 });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_CRM_DEPTRESPROOM_CSAHC.ToString(), Title = Lang.SMS_CRM_DEPTRESPROOM_CSAHC });
