@@ -275,6 +275,7 @@
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wIsHiddenPlay}" />
                                         <CheckBox
                                             Margin="5,0,0,0"
+                                            Command="{Binding IsHiddenPlay_Command}"
                                             IsChecked="{Binding Path=wIsHiddenPlay, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}"
                                             IsEnabled="{Binding Path=IsEnableHiddenPlay}" />
                                         <TextBlock

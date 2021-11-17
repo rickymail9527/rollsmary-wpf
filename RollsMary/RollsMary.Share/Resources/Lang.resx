@@ -35288,4 +35288,7 @@
  <data name="txtWithSettleTranInstant" xml:space="preserve">
     <value>包含現金客即出轉碼</value>
   </data>
+<data name="action_ISHIDDENPLAY_type" xml:space="preserve">
+    <value>保密玩</value>
+  </data>
 </root>

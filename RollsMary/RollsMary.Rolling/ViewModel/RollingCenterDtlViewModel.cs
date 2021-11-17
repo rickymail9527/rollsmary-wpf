@@ -2062,6 +2062,16 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private ICommand _IsHiddenPlay_Command;
+        public ICommand IsHiddenPlay_Command {
+            get {
+                if (_IsHiddenPlay_Command == null) {
+                    _IsHiddenPlay_Command = new RelayCommand(() => OnIsHiddenPlay_Command());
+                }
+                return _IsHiddenPlay_Command;
+            }
+        }
+
         #endregion
 
         #region Public Function
@@ -2305,6 +2315,13 @@ namespace RollsMary.Rolling.ViewModel {
                     default:
                         break;
                 }
+            }
+
+            if (pFunctionCd == ViewModelCode.ROLLCENTERDTL) {
+                if (pActionType == "ISHIDDENPLAY") {
+                    wIsHiddenPlay = 'Y';
+                }
+
             }
 
 
@@ -4512,7 +4529,14 @@ namespace RollsMary.Rolling.ViewModel {
             View_RelatedOutstanding(null, "LOG");
         }
 
-
+        private void OnIsHiddenPlay_Command() {
+            if (wIsHiddenPlay == 'Y') {
+                wIsHiddenPlay = 'N';
+                SearchStr = "一條龍 - 保密玩";
+                Check_ActionCodeProcess("ISHIDDENPLAY", new ModelBase { bFunctionCd = ViewModelCode.ROLLCENTERDTL, bType = "wIsHiddenPlay" }, ViewModelCode.ROLLCENTERDTL, null);
+                SearchStr = "";
+            } 
+        }
         #endregion
 
         private async void SendSMSRollingAsync() {

@@ -709,6 +709,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 保密玩.
+        /// </summary>
+        public static string action_ISHIDDENPLAY_type {
+            get {
+                return ResourceManager.GetString("action_ISHIDDENPLAY_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 最近輸贏數.
         /// </summary>
         public static string action_LASTESTWINLOSS_type {
