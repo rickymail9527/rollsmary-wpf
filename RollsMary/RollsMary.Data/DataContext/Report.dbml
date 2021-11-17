@@ -14944,44 +14944,6 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptChipTranON" Method="GetRptChipTranON">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pDepositor" Type="System.String" DbType="NVarChar(30)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pFDateTime" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pTDateTime" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(20)" />
-    <ElementType Name="GetRptChipTranONResult">
-      <Column Name="wGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wDepositor" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wTranType" Type="System.String" DbType="VarChar(2) NOT NULL" CanBeNull="false" />
-      <Column Name="wStoreType" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
-      <Column Name="wAmt" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wTotSetAmt_Cash" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wGrpTotAmt_Cash" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIsSysTran" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1500) NOT NULL" CanBeNull="false" />
-      <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(1500) NOT NULL" CanBeNull="false" />
-      <Column Name="wDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wIsTransfer" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsAPlay" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsBPlay" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsCRM" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsProgram" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsMarker" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wLabel" Type="System.String" DbType="NVarChar(5) NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wDeptCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptStoreTypeTranLst" Method="GetRptStoreTypeTranLst">
     <Parameter Name="pFDate" Type="System.DateTime" DbType="DateTime2" />
     <Parameter Name="pTDate" Type="System.DateTime" DbType="DateTime2" />
@@ -16078,6 +16040,45 @@
       <Column Name="[DELETE]" Member="DELETE" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="[PRINT]" Member="PRINT" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="EXPORT" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptChipTranON" Method="GetRptChipTranON">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDepositor" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pFDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pTDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="GetRptChipTranONResult">
+      <Column Name="wGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wDepositor" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wStoreType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wAmt" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wTotSetAmt_Cash" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wGrpTotAmt_Cash" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIsSysTran" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+      <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wIsTransfer" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsAPlay" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsBPlay" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsCRM" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsProgram" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsMarker" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wLabel" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDeptCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
