@@ -1,12 +1,12 @@
-﻿using GemBox.Spreadsheet;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Linq;
+using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Linq;
 
 namespace RollsMary.Data.Infos.Report.Store {
     class ExRptChipTranONReport : BaseExcelReport, IExcelReport {
@@ -113,14 +113,11 @@ namespace RollsMary.Data.Infos.Report.Store {
                     int i = 0;
                     foreach (var Curr in _lstMain.Select(x => x.wCurrCode).Distinct()) {
 
-                        if (i == 0) {
-                            _wsnew = _ws;
-                            _wsnew.Name = Curr;
-                            i++;
-                        } else {
-                            __excel.Worksheets.AddCopy(Curr, _ws);
-                            _wsnew = __excel.Worksheets[Curr];
-                        }
+
+                        __excel.Worksheets.AddCopy(Curr, _ws);
+                        _wsnew = __excel.Worksheets[Curr];
+                        // _wsnew.Name = Curr;
+
 
                         _wsnew.Cells["B2"].Value = pLocationName;
                         _wsnew.Cells["B3"].Value = pLocationName;
@@ -174,6 +171,7 @@ namespace RollsMary.Data.Infos.Report.Store {
 
 
                     }
+                    __excel.Worksheets.Remove("Sheet1");
 
                     //int _rowNum = _startRow;
                     //string _rowNumStr = _rowNum.ToString();
