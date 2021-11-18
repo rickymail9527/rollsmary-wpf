@@ -2430,7 +2430,21 @@ namespace RollsMary.WebAPI.Finance.Controllers.V5 {
             return Ok(_rp);
         }
 
-        #endregion  
+        #endregion
+
+        #region Get Supreme Contact Us List 聯絡我們
+        // Get Supreme Contact Us List 聯絡我們
+        [ActionName("getSupremeContactUsList")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult GetSupremeContactUsList([FromBody] GetSupremeContactUsListRt pRt) {
+            DataAccessObjectV5 _dao = new DataAccessObjectV5();
+            var _rp = _dao.GetSupremeContactUsList(pRt);
+            return Ok(_rp);
+        }
+
+        #endregion
 
     }
 }

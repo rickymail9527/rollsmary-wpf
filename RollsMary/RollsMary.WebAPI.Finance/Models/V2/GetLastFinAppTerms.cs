@@ -9,7 +9,14 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         public string pTermType { get; set; }
 
     }
-    public class GetLastFinAppTermsRp {
+
+    public class GetLastFinAppTermsApiRt : BaseReq {
+        [JsonProperty(PropertyName = "termType")]
+        public string TermType { get; set; }
+
+    }
+   
+    public class GetLastFinAppTermsRp : BaseReponseModel {
         private List<GetLastFinAppTermsModel> _Lst = new List<GetLastFinAppTermsModel>();
 
         [JsonProperty(PropertyName = "dataList")]
@@ -57,4 +64,13 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         public DateTime UpdDT { get; set; }
     }
 
+
+    public class GetLastFinAppTermsResult : CoreBaseResult {
+        [JsonProperty(PropertyName = "result")]
+        public List<GetLastFinAppTermsModel> Result { get; set; }
+    }
+
 }
+
+
+

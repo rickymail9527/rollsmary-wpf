@@ -11902,8 +11902,8 @@ namespace RollsMary.WebAPI.Finance.Info {
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        public GetSystemMaintenanceRp GetSystemMaintenance(GetSystemMaintenanceRt pRt) {
-            GetSystemMaintenanceRp _rp = new GetSystemMaintenanceRp();
+        public GetSystemMaintenance_Rp GetSystemMaintenance(GetSystemMaintenanceRt pRt) {
+            GetSystemMaintenance_Rp _rp = new GetSystemMaintenance_Rp();
             DateTime _now = DateTime.UtcNow;
             int _curDateTimeSecond = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
             int? _errCode = 0;
@@ -11912,13 +11912,36 @@ namespace RollsMary.WebAPI.Finance.Info {
             try {
                 using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                     _dc.CommandTimeout = 45;
-                    FinApp_GetSysMaintResult _sysMaint = _dc.FinApp_GetSysMaint(pRt.pLangCd).ToList().FirstOrDefault();
 
-                    if (_sysMaint != null) {
-                        _rp.isMaintenance = _sysMaint.IsMaintenance;
-                        _rp.messageText = _sysMaint.MessageText;
+                    GetSystemMaintenanceApiRt _apiRt = new GetSystemMaintenanceApiRt()
+                    {
+                        BaseRequest = new BaseRequestModel()
+                        {
+                            MacAddress = "MacAddress",
+                            IpAddr = "IpAddr",
+                            Datetime = DateTime.Now,
+                            UpdBy = 0,
+                            LastUpdDt = null,
+                            AppType = pRt.pBaseAppType,
+                        },
+                        LangCode = pRt.pLangCd,
+                    };
+
+                    string _supremeEndPoint =
+                        //"http://localhost:20003";
+                        _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+                    GetSystemMaintenancResult _systemMaintenanc = RollsMary.Share.Utils.CallApi<GetSystemMaintenancResult>(_supremeEndPoint, "/sunsupreme/v1/master/get_system_maintenance", _apiRt);
+                    Logging("GetSystemMaintenanc (Supreme_GetSystemMaintenanc_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_systemMaintenanc), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+                    if (_systemMaintenanc != null) {
+                        _rp.Lst = _systemMaintenanc.Result;
+                        _rp.message = "Success";
+                    } else {
+                        _errCode = (int)FinanceErrorCode.ERR_RECORD_NOT_EXIST;
+                        _errMsg = FinanceErrorCode.ERR_RECORD_NOT_EXIST.ToString(); 
+                        }
                     }
-                }
+
             } catch (Exception _ex) {
                 _errCode = (int)FinanceErrorCode.SystemFailed;
                 _errMsg = _ex.Message;
@@ -12081,28 +12104,37 @@ namespace RollsMary.WebAPI.Finance.Info {
                 using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                     _dc.CommandTimeout = 45;
 
-                    List<FinApp_GetLastFinAppTermsResult> _lst = _dc.FinApp_GetLastFinAppTerms(pRt.pTermType).ToList();
+                    string _supremeEndPoint =
+                        //"http://localhost:20003";
+                        _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
 
-                    if (_lst.Any()) {
-                        _lst.ForEach(s => {
-                            _rp.Lst.Add(new GetLastFinAppTermsModel() {
-                                RowID = s.RowID,
-                                DtlRid = s.DtlRid,
-                                TermsVer = s.TermsVer,
-                                TermType = s.TermType,
-                                TermTypeDesc = s.TermTypeDesc,
-                                CrtTimestamp = s.CrtTimestamp,
-                                RecStatus = s.RecStatus,
-                                LangCode = s.LangCode,
-                                TermsValue = s.TermsValue,
-                                IsConfirm = s.IsConfirm,
-                                UpdBy = s.UpdBy,
-                                UpdByName = s.UpdByName,
-                                UpdDT = s.UpdDT,
-                            });
-                        });
+
+                    GetLastFinAppTermsApiRt _apiRt = new GetLastFinAppTermsApiRt()
+                    {
+                        BaseRequest = new BaseRequestModel()
+                        {
+                            MacAddress = "MacAddress",
+                            IpAddr = "IpAddr",
+                            Datetime = DateTime.Now,
+                            UpdBy = 0,
+                            LastUpdDt = null,
+                            AppType = pRt.pBaseAppType,
+                        },
+                        TermType = pRt.pTermType,
+
+                    };
+
+                    GetLastFinAppTermsResult _GetLastFinAppTerms = RollsMary.Share.Utils.CallApi<GetLastFinAppTermsResult>(_supremeEndPoint, "/sunsupreme/v1/AppTerms/get_last_fin_app_terms", _apiRt, 10000);
+                    Logging("GetLastFinAppTerms (Supreme_GetLastFinAppTerms_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_GetLastFinAppTerms), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+                    if (_GetLastFinAppTerms != null) {
+                        _rp.Lst = _GetLastFinAppTerms.Result;
+                    } else {
+                        _errCode = (int)FinanceErrorCode.ERR_RECORD_NOT_EXIST;
+                        _errMsg = FinanceErrorCode.ERR_RECORD_NOT_EXIST.ToString();
                     }
                 }
+
             } catch (Exception _ex) {
                 _errCode = (int)FinanceErrorCode.SystemFailed;
                 _errMsg = _ex.Message;
@@ -12197,8 +12229,8 @@ namespace RollsMary.WebAPI.Finance.Info {
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        public SetFinAppTermsLogRp SetFinAppTermsLog(SetFinAppTermsLogRt pRt) {
-            SetFinAppTermsLogRp _rp = new SetFinAppTermsLogRp();
+        public SetFinAppTermsLog_Rp SetFinAppTermsLog(SetFinAppTermsLogRt pRt) {
+            SetFinAppTermsLog_Rp _rp = new SetFinAppTermsLog_Rp();
             string _pBaseJson = string.Empty;
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
@@ -12211,39 +12243,43 @@ namespace RollsMary.WebAPI.Finance.Info {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
-                        BaseJsonModel _baseJsonModel = new BaseJsonModel() {
-                            TestMode = 0,
-                            NonceToken = ""
+
+
+                        string _supremeEndPoint =
+                            //"http://localhost:20003";
+                            _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+                        SetFinAppTermsLogApiRt _apiRt = new SetFinAppTermsLogApiRt()
+                        {
+                            BaseRequest = new BaseRequestModel()
+                            {
+                                MacAddress = "MacAddress",
+                                IpAddr = "IpAddr",
+                                Datetime = DateTime.Now,
+                                UpdBy = 0,
+                                LastUpdDt = null,
+                                AppType = pRt.pBaseAppType,
+                            },
+                            Json = pRt.pDataList,
+                            ActionType = "I",
+                            MainCompNo = 95,
+                            IsReturnRID = "Y",
                         };
 
-                        List<SetFinAppTermsLogModel> _modelLst = new List<SetFinAppTermsLogModel>();
+                        SetFinAppTermsLog_Result _setFinAppTermsLog = RollsMary.Share.Utils.CallApi<SetFinAppTermsLog_Result>(_supremeEndPoint, "/sunsupreme/v1/AppTerms/set_fin_app_terms_log", _apiRt, 10000);
+                        Logging("SetFinAppTermsLog (Supreme_SetFinAppTermsLog_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_setFinAppTermsLog), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
-                        pRt.pDataList.ForEach(s => {
-                            _modelLst.Add(new SetFinAppTermsLogModel() {
-                                TermsVer = s.TermsVer,
-                                LangCode = s.LangCode,
-                                MacAddress = s.MacAddress,
-                                IPAddress = s.IPAddress,
-                                MachineName = s.MachineName,
-                                NickName = s.NickName,
-                                DialCode = s.DialCode,
-                                Tel = s.Tel,
-                                AppID = s.AppID,
-                                TermType = s.TermType,
-                            });
-                        });
 
-                        _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
-                        string _listJson = JsonConvert.SerializeObject(_modelLst);
-
-                        _dc.SetFinAppTermsLog(_pBaseJson, _listJson, 'I', 95, 'N', ref _errCode, ref _errMsg).FirstOrDefault();
-                        if (_errCode == (int)FinanceErrorCode.NoError) {
+                        if (_setFinAppTermsLog != null) {
+                            _rp.Lst = _setFinAppTermsLog.Result;
                             _rp.Message = "Success";
                         } else {
                             _errCode = (int)FinanceErrorCode.ERR_USER_CANNOT_CREATE_APPLICATION;
                             _errMsg = FinanceErrorCode.ERR_USER_CANNOT_CREATE_APPLICATION.ToString();
                         }
                     }
+
+
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
                     _errMsg = _ex.Message;
@@ -12253,8 +12289,12 @@ namespace RollsMary.WebAPI.Finance.Info {
             Logging("SetFinAppTermsLog", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
+
+
         }
         #endregion
+
+
 
         #region 24.1 Setting
         /// <summary>
@@ -13214,5 +13254,68 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
 
         #endregion
+
+        #region Get Supreme Contact Us List 聯絡我們
+        /// <summary>
+        /// Get Supreme Contact Us List 聯絡我們
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        /// 
+        public GetSupremeContactUsListRp GetSupremeContactUsList(GetSupremeContactUsListRt pRt) {
+            GetSupremeContactUsListRp _rp = new GetSupremeContactUsListRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    string _supremeEndPoint = //"http://localhost:20003";
+                     _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+
+                    GetSupremeContactUsListApiRt _apiRt = new GetSupremeContactUsListApiRt()
+                    {
+                        BaseRequest = new BaseRequestModel()
+                        {
+                            MacAddress = "MacAddress",
+                            IpAddr = "IpAddr",
+                            Datetime = DateTime.Now,
+                            UpdBy = 0,
+                            LastUpdDt = null,
+                            AppType = pRt.pBaseAppType,
+                        },
+                        LangCode = pRt.LangCode,
+
+                    };
+
+                    GetSupremeContactUsListResult _GetSupremeContactUsList = RollsMary.Share.Utils.CallApi<GetSupremeContactUsListResult>(_supremeEndPoint, "/sunsupreme/v1/Master/get_supreme_contact_us_list", _apiRt, 10000);
+                    Logging("GetSupremeContactUsList (Supreme_GetSupremeContactUsList_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_GetSupremeContactUsList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+                    if (_GetSupremeContactUsList != null) {
+                        _rp.Lst = _GetSupremeContactUsList.Result;
+                        _rp.message = "Success";
+                    } else {
+                        _errCode = (int)FinanceErrorCode.ERR_RECORD_NOT_EXIST;
+                        _errMsg = FinanceErrorCode.ERR_RECORD_NOT_EXIST.ToString();
+                    }
+                }
+            } catch (Exception _ex) {
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _ex.Message;
+            }
+
+            Logging("GetSupremeContactUsList", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        #endregion
+
+
+
+
     }
 }

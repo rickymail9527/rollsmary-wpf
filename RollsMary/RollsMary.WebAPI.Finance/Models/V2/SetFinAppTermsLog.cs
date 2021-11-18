@@ -2,10 +2,25 @@
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.Finance.Models.V2 {
-    public class SetFinAppTermsLogRt {
-        [JsonProperty(PropertyName = "dataList")]
+    public class SetFinAppTermsLogRt : BaseRt {
+
+        [JsonProperty(PropertyName = "json")]
         public List<SetFinAppTermsLogData> pDataList { get; set; }
     }
+
+
+    public class SetFinAppTermsLogApiRt : BaseReq {
+        [JsonProperty(PropertyName = "json")]
+        public List<SetFinAppTermsLogData> Json { get; set; }
+        [JsonProperty(PropertyName = "actionType")]
+        public string ActionType { get; set; }
+        [JsonProperty(PropertyName = "mainCompNo")]
+        public int MainCompNo { get; set; }
+        [JsonProperty(PropertyName = "isReturnRID")]
+        public string IsReturnRID { get; set; }
+
+    }
+
 
     public class SetFinAppTermsLogData {
         [JsonProperty(PropertyName = "termsVer")]
@@ -39,7 +54,21 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         public string TermType { get; set; }
     }
 
+
     public class SetFinAppTermsLogRp {
+        [JsonProperty(PropertyName = "message")]
+        public string Message { get; set; }
+
+    }
+
+
+
+
+    public class SetFinAppTermsLog_Rp : BaseReponseModel {
+        private List<SetFinAppTermsLog_Model> _Lst = new List<SetFinAppTermsLog_Model>();
+
+        [JsonProperty(PropertyName = "dataList")]
+        public List<SetFinAppTermsLog_Model> Lst { get { return _Lst; } set { _Lst = value; } }
         [JsonProperty(PropertyName = "message")]
         public string Message { get; set; }
     }
@@ -56,4 +85,15 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         public string AppID { get; set; }
         public string TermType { get; set; }
     }
+
+    public class SetFinAppTermsLog_Model {
+        [JsonProperty(PropertyName = "rowID")]
+        public long RowID { get; set; }
+    }
+    public class SetFinAppTermsLog_Result : CoreBaseResult {
+        [JsonProperty(PropertyName = "result")]
+        public List<SetFinAppTermsLog_Model> Result { get; set; }
+
+    }
+
 }
