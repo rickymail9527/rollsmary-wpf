@@ -202,6 +202,7 @@
     <Compile Include="Models\V2\GetArticleByRowID.cs" />
     <Compile Include="Models\V2\GetArticleDocFile.cs" />
     <Compile Include="Models\V2\GetArticleList.cs" />
+    <Compile Include="Models\V2\GetLimoRecentCheckPointList.cs" />
     <Compile Include="Models\V2\GetSupremeContactUsList.cs" />
     <Compile Include="Models\V2\SetAppAuthPermissionAPI.cs" />
     <Compile Include="Models\V2\GetAppAuthPermissionAPI.cs" />

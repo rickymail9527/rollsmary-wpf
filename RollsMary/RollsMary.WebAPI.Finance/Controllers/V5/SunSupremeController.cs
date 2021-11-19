@@ -2432,8 +2432,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V5 {
 
         #endregion
 
-        #region Get Supreme Contact Us List 聯絡我們
-        // Get Supreme Contact Us List 聯絡我們
+        #region 28.1 Get Supreme Contact Us List 聯絡我們
+        // 28.1 Get Supreme Contact Us List 聯絡我們
         [ActionName("getSupremeContactUsList")]
         [HttpPost]
         [SystemMaintenanceFilter]
@@ -2443,6 +2443,21 @@ namespace RollsMary.WebAPI.Finance.Controllers.V5 {
             var _rp = _dao.GetSupremeContactUsList(pRt);
             return Ok(_rp);
         }
+
+        #endregion
+
+        #region 29.1 Get Limo Recent Check Point List  訂車 出發地/目的地 - 搜尋
+        // 29.1 Get Limo Recent Check Point List  訂車 出發地/目的地 - 搜尋
+        [ActionName("getLimoRecentCheckPointList")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult GetLimoRecentCheckPointList([FromBody] GetLimoRecentCheckPointListRt pRt) {
+            DataAccessObjectV5 _dao = new DataAccessObjectV5();
+            var _rp = _dao.GetLimoRecentCheckPointList(pRt);
+            return Ok(_rp);
+        }
+
 
         #endregion
 
