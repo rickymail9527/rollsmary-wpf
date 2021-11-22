@@ -2506,8 +2506,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V5 {
         // 29.5 Clear Limo Redis  訂車 清redis
         [ActionName("clearLimoPointRedis")]
         [HttpPost]
-        //[SystemMaintenanceFilter]
-        //[DeviceHashActionFilter]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
         public IHttpActionResult ClearLimoPointRedis([FromBody] ClearLimoPointRedisRt pRt) {
             DataAccessObjectV5 _dao = new DataAccessObjectV5();
             var _rp = _dao.ClearLimoPointRedis(pRt);
