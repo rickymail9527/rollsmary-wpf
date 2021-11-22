@@ -13349,11 +13349,11 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                     };
 
-                    GetLimoRecentCheckPointListResult _GetLimoRecentCheckPointListList = RollsMary.Share.Utils.CallApi<GetLimoRecentCheckPointListResult>(_supremeEndPoint, "/sunsupreme/v1/Limo/get_limo_recent_check_point_list", _apiRt, 10000);
-                    Logging("GetLimoRecentCheckPointList (Supreme_GetLimoRecentCheckPointList_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_GetLimoRecentCheckPointListList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+                    GetLimoRecentCheckPointListResult _GetLimoRecentCheckPointList = RollsMary.Share.Utils.CallApi<GetLimoRecentCheckPointListResult>(_supremeEndPoint, "/sunsupreme/v1/Limo/get_limo_recent_check_point_list", _apiRt, 10000);
+                    Logging("GetLimoRecentCheckPointList (Supreme_GetLimoRecentCheckPointList_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_GetLimoRecentCheckPointList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
-                    if (_GetLimoRecentCheckPointListList != null) {
-                        _rp.Lst = _GetLimoRecentCheckPointListList.Result;
+                    if (_GetLimoRecentCheckPointList != null) {
+                        _rp.Lst = _GetLimoRecentCheckPointList.Result;
                     } else {
                         _errCode = (int)FinanceErrorCode.ERR_RECORD_NOT_EXIST;
                         _errMsg = FinanceErrorCode.ERR_RECORD_NOT_EXIST.ToString();
@@ -13481,6 +13481,61 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
 
             Logging("SetUpdateLimoStatus", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        #endregion
+
+
+        #region 29.4 Get Limo Check Point List  訂車 出發地/目的地 list
+        /// <summary>
+        /// 29.4 Get Limo Check Point List  訂車 出發地/目的地 list
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        /// 
+        public GetLimoCheckPointListRp GetLimoCheckPointList(GetLimoCheckPointListRt pRt) {
+            GetLimoCheckPointListRp _rp = new GetLimoCheckPointListRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+
+                    GetLimoCheckPointListApiRt _apiRt = new GetLimoCheckPointListApiRt() {
+                        BaseRequest = new BaseRequestModel() {
+                            MacAddress = "MacAddress",
+                            IpAddr = "IpAddr",
+                            Datetime = DateTime.Now,
+                            UpdBy = 0,
+                            LastUpdDt = null,
+                            AppType = pRt.pBaseAppType,
+                        },
+
+                    };
+
+                    GetLimoCheckPointListResult _GetLimoCheckPointList = RollsMary.Share.Utils.CallApi<GetLimoCheckPointListResult>(_supremeEndPoint, "/sunsupreme/v1/Limo/get_limo_check_point_list", _apiRt, 10000);
+                    Logging("GetLimoCheckPointList (Supreme_GetLimoCheckPointList_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_GetLimoCheckPointList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+                    if (_GetLimoCheckPointList != null) {
+                        _rp.Lst = _GetLimoCheckPointList.Result;
+                    } else {
+                        _errCode = (int)FinanceErrorCode.ERR_RECORD_NOT_EXIST;
+                        _errMsg = FinanceErrorCode.ERR_RECORD_NOT_EXIST.ToString();
+                    }
+                }
+            } catch (Exception _ex) {
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _ex.Message;
+            }
+
+            Logging("GetLimoCheckPointList", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
