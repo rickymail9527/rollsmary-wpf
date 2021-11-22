@@ -175,6 +175,7 @@
     <Compile Include="Models\V2\AutoExtendToken.cs" />
     <Compile Include="Models\V2\AutoExpireToken.cs" />
     <Compile Include="Models\V2\BaseReq.cs" />
+    <Compile Include="Models\V2\ClearLimoPointRedis.cs" />
     <Compile Include="Models\V2\CoreBaseRp.cs" />
     <Compile Include="Models\V2\CageLogin.cs" />
     <Compile Include="Models\V2\AgentRocketChatMessage.cs" />

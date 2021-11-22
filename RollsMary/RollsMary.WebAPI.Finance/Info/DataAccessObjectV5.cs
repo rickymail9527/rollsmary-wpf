@@ -13543,5 +13543,61 @@ namespace RollsMary.WebAPI.Finance.Info {
         #endregion
 
 
+
+        #region 29.5 Clear Limo Redis  訂車 清redis
+        /// <summary>
+        /// 29.5 Clear Limo Redis  訂車 清redis
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        /// 
+        public ClearLimoPointRedisRp ClearLimoPointRedis(ClearLimoPointRedisRt pRt) {
+            ClearLimoPointRedisRp _rp = new ClearLimoPointRedisRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+
+                    ClearLimoPointRedisApiRt _apiRt = new ClearLimoPointRedisApiRt() {
+                        BaseRequest = new BaseRequestModel() {
+                            MacAddress = "MacAddress",
+                            IpAddr = "IpAddr",
+                            Datetime = DateTime.Now,
+                            UpdBy = 0,
+                            LastUpdDt = null,
+                            AppType = pRt.pBaseAppType,
+                        },
+
+                    };
+
+                    ClearLimoPointRedisResult _ClearLimoPointRedis = RollsMary.Share.Utils.CallApi<ClearLimoPointRedisResult>(_supremeEndPoint, "/sunsupreme/v1/Limo/clear_limo_point_redis", _apiRt, 10000);
+                    Logging("ClearLimoPointRedis (Supreme_ClearLimoPointRedis_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_ClearLimoPointRedis), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+                    if (_ClearLimoPointRedis != null) {
+                        _rp.Lst = _ClearLimoPointRedis.Result;
+                    } else {
+                        _errCode = (int)FinanceErrorCode.ERR_RECORD_NOT_EXIST;
+                        _errMsg = FinanceErrorCode.ERR_RECORD_NOT_EXIST.ToString();
+                    }
+                }
+            } catch (Exception _ex) {
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _ex.Message;
+            }
+
+            Logging("ClearLimoPointRedis", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        #endregion
+
+
     }
 }
