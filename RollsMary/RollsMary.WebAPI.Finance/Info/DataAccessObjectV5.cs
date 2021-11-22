@@ -13372,5 +13372,63 @@ namespace RollsMary.WebAPI.Finance.Info {
         #endregion
 
 
+
+        #region 29.2 Set Supreme Search History  訂車 出發地/目的地 - 搜尋記錄
+        /// <summary>
+        /// 29.2 Set Supreme Search History  訂車 出發地/目的地 - 搜尋記錄
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        /// 
+        public SetSupremeSearchHistoryRp SetSupremeSearchHistory(SetSupremeSearchHistoryRt pRt) {
+            SetSupremeSearchHistoryRp _rp = new SetSupremeSearchHistoryRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    string _supremeEndPoint = _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+
+                    SetSupremeSearchHistoryApiRt _apiRt = new SetSupremeSearchHistoryApiRt() {
+                        BaseRequest = new BaseRequestModel() {
+                            MacAddress = "MacAddress",
+                            IpAddr = "IpAddr",
+                            Datetime = DateTime.Now,
+                            UpdBy = 0,
+                            LastUpdDt = null,
+                            AppType = pRt.pBaseAppType,
+                        },
+                        Json = pRt.Json,
+                        
+
+                    };
+
+                    SetSupremeSearchHistoryResult _SetSupremeSearchHistoryList = RollsMary.Share.Utils.CallApi<SetSupremeSearchHistoryResult>(_supremeEndPoint, "/sunsupreme/v1/Master/set_search_history", _apiRt, 10000);
+                    Logging("SetSupremeSearchHistory (Supreme_SetSupremeSearchHistory_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_SetSupremeSearchHistoryList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+                    if (_SetSupremeSearchHistoryList != null) {
+                        _rp.Lst = _SetSupremeSearchHistoryList.Result;
+                    } else {
+                        _errCode = (int)FinanceErrorCode.ERR_RECORD_NOT_EXIST;
+                        _errMsg = FinanceErrorCode.ERR_RECORD_NOT_EXIST.ToString();
+                    }
+                }
+            } catch (Exception _ex) {
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _ex.Message;
+            }
+
+            Logging("SetSupremeSearchHistory", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        #endregion
+
+
     }
 }

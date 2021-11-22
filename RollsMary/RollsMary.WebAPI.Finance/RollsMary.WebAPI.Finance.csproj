@@ -349,6 +349,7 @@
     <Compile Include="Models\V2\SetShareArticle.cs" />
     <Compile Include="Models\V2\SetSMSReadByCompNo.cs" />
     <Compile Include="Models\V2\SetSMSReadByMessageId.cs" />
+    <Compile Include="Models\V2\SetSupremeSearchHistory.cs" />
     <Compile Include="Models\V2\SetSystemMaintenance.cs" />
     <Compile Include="Models\V2\SetToggleLikeArticle.cs" />
     <Compile Include="Models\V2\SetTransferModel.cs" />

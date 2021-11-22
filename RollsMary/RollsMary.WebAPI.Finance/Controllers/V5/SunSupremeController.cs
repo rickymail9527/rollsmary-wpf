@@ -2458,6 +2458,19 @@ namespace RollsMary.WebAPI.Finance.Controllers.V5 {
             return Ok(_rp);
         }
 
+        #endregion
+
+        #region 29.2 Set Supreme Search History  訂車 出發地/目的地 - 搜尋記錄
+        // 29.2 Set Supreme Search History  訂車 出發地/目的地 - 搜尋記錄
+        [ActionName("setSupremeSearchHistory")]
+        [HttpPost]
+        //[SystemMaintenanceFilter]
+        //[DeviceHashActionFilter]
+        public IHttpActionResult SetSupremeSearchHistory([FromBody] SetSupremeSearchHistoryRt pRt) {
+            DataAccessObjectV5 _dao = new DataAccessObjectV5();
+            var _rp = _dao.SetSupremeSearchHistory(pRt);
+            return Ok(_rp);
+        }
 
         #endregion
 

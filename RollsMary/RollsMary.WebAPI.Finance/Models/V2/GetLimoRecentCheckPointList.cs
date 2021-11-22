@@ -41,7 +41,6 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "latitude")]
         public decimal Latitude { get; set; }
 
-      
 
 
     }
