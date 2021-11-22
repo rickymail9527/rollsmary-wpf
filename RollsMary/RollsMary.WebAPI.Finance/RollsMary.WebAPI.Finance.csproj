@@ -353,6 +353,7 @@
     <Compile Include="Models\V2\SetSystemMaintenance.cs" />
     <Compile Include="Models\V2\SetToggleLikeArticle.cs" />
     <Compile Include="Models\V2\SetTransferModel.cs" />
+    <Compile Include="Models\V2\SetUpdateLimoStatus.cs" />
     <Compile Include="Models\V2\SetVerifyAllPass.cs" />
     <Compile Include="Models\V2\SharePost.cs" />
     <Compile Include="Models\V1\TempOneTimePassword.cs" />

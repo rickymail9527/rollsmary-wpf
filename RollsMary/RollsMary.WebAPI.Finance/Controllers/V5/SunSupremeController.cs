@@ -2464,8 +2464,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V5 {
         // 29.2 Set Supreme Search History  訂車 出發地/目的地 - 搜尋記錄
         [ActionName("setSupremeSearchHistory")]
         [HttpPost]
-        //[SystemMaintenanceFilter]
-        //[DeviceHashActionFilter]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
         public IHttpActionResult SetSupremeSearchHistory([FromBody] SetSupremeSearchHistoryRt pRt) {
             DataAccessObjectV5 _dao = new DataAccessObjectV5();
             var _rp = _dao.SetSupremeSearchHistory(pRt);
@@ -2473,6 +2473,21 @@ namespace RollsMary.WebAPI.Finance.Controllers.V5 {
         }
 
         #endregion
+
+        #region 29.3 Set Supreme Update Limo Status  訂車 更改limo order status
+        // 29.3 Set Supreme Update Limo Status  訂車 更改limo order status
+        [ActionName("setUpdateLimoStatus")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult SetUpdateLimoStatus([FromBody] SetUpdateLimoStatusRt pRt) {
+            DataAccessObjectV5 _dao = new DataAccessObjectV5();
+            var _rp = _dao.Supreme_SetUpdateLimoStatus(pRt);
+            return Ok(_rp);
+        }
+
+        #endregion
+
 
     }
 }

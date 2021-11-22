@@ -13429,6 +13429,64 @@ namespace RollsMary.WebAPI.Finance.Info {
 
         #endregion
 
+        #region 29.3 Set Supreme Update Limo Status  訂車 更改limo order status
+        /// <summary>
+        /// 29.3 Set Supreme Update Limo Status  訂車 更改limo order status
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        /// 
+        public SetUpdateLimoStatusRp Supreme_SetUpdateLimoStatus(SetUpdateLimoStatusRt pRt) {
+            SetUpdateLimoStatusRp _rp = new SetUpdateLimoStatusRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    string _supremeEndPoint = //"http://localhost:20003";
+                           _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+
+                    SetUpdateLimoStatusApiRt _apiRt = new SetUpdateLimoStatusApiRt()
+                    {
+                        BaseRequest = new BaseRequestModel()
+                        {
+                            MacAddress = "MacAddress",
+                            IpAddr = "IpAddr",
+                            Datetime = DateTime.Now,
+                            UpdBy = 0,
+                            LastUpdDt = null,
+                            AppType = pRt.pBaseAppType,
+                        },
+                        OrderRID = pRt.OrderRID,
+                        LimoStatus = pRt.LimoStatus,
+                    };
+
+                    SetUpdateLimoStatusResult _SetUpdateLimoStatusList = RollsMary.Share.Utils.CallApi<SetUpdateLimoStatusResult>(_supremeEndPoint, "/sunsupreme/v1/Limo/set_update_limo_status", _apiRt, 10000);
+                    Logging("SetUpdateLimoStatus (Supreme_SetUpdateLimoStatus_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_SetUpdateLimoStatusList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+                    if (_SetUpdateLimoStatusList != null) {
+                        _rp.Lst = _SetUpdateLimoStatusList.Result;
+                    } else {
+                        _errCode = (int)FinanceErrorCode.ERR_RECORD_NOT_EXIST;
+                        _errMsg = FinanceErrorCode.ERR_RECORD_NOT_EXIST.ToString();
+                    }
+                }
+            } catch (Exception _ex) {
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _ex.Message;
+            }
+
+            Logging("SetUpdateLimoStatus", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        #endregion
+
 
     }
 }
