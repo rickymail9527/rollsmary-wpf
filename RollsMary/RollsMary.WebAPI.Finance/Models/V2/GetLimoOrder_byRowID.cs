@@ -57,6 +57,10 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "recStatus")]
         public string RecStatus { get; set; }
 
+
+        [JsonProperty(PropertyName = "orderRid")]
+        public long OrderRid { get; set; }
+
         [JsonProperty(PropertyName = "limoDetails")]
         public List<LimoDetail> LimoDetails { get; set; }
     }
