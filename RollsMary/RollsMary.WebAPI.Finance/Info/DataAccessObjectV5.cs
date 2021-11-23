@@ -13652,5 +13652,64 @@ namespace RollsMary.WebAPI.Finance.Info {
 
         #endregion
 
+        #region 29.7 Set Cancel Limo Order 取消訂車
+        /// <summary>
+        /// 29.7 Set Cancel Limo Order 取消訂車
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        /// 
+        public SetCancelLimoOrderRp SetCancelLimoOrder(SetCancelLimoOrderRt pRt) {
+            SetCancelLimoOrderRp _rp = new SetCancelLimoOrderRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    string _supremeEndPoint = //"http://localhost:20003";
+                           _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+
+                    SetCancelLimoOrderApiRt _apiRt = new SetCancelLimoOrderApiRt()
+                    {
+                        BaseRequest = new BaseRequestModel()
+                        {
+                            MacAddress = "MacAddress",
+                            IpAddr = "IpAddr",
+                            Datetime = DateTime.Now,
+                            UpdBy = 0,
+                            LastUpdDt = null,
+                            AppType = pRt.pBaseAppType,
+                        },
+                        OrderRid = pRt.OrderRid,
+                        RowID = pRt.RowID,
+                    };
+
+                    SetCancelLimoOrderResult _SetCancelLimoOrder = RollsMary.Share.Utils.CallApi<SetCancelLimoOrderResult>(_supremeEndPoint, "/sunsupreme/v1/Limo/setCancelLimoOrder", _apiRt, 10000);
+                    Logging("SetCancelLimoOrder (Supreme_SetCancelLimoOrder_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_SetCancelLimoOrder), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+                    if (_SetCancelLimoOrder != null) {
+                        _rp.Lst = _SetCancelLimoOrder.Result;
+                    } else {
+                        _errCode = (int)FinanceErrorCode.ERR_RECORD_NOT_EXIST;
+                        _errMsg = FinanceErrorCode.ERR_RECORD_NOT_EXIST.ToString();
+                    }
+                }
+            } catch (Exception _ex) {
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _ex.Message;
+            }
+
+            Logging("SetCancelLimoOrder", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        #endregion
+
+
     }
 }

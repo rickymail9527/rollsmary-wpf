@@ -2529,5 +2529,21 @@ namespace RollsMary.WebAPI.Finance.Controllers.V5 {
         }
 
         #endregion
+
+
+        #region 29.7 Set Cancel Limo Order 取消訂車
+        // 29.7 Set Cancel Limo Order 取消訂車
+        [ActionName("setCancelLimoOrder")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult SetCancelLimoOrder([FromBody] SetCancelLimoOrderRt pRt) {
+            DataAccessObjectV5 _dao = new DataAccessObjectV5();
+            var _rp = _dao.SetCancelLimoOrder(pRt);
+            return Ok(_rp);
+        }
+
+        #endregion  
+
     }
 }
