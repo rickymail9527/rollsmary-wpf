@@ -13371,8 +13371,6 @@ namespace RollsMary.WebAPI.Finance.Info {
 
         #endregion
 
-
-
         #region 29.2 Set Supreme Search History  訂車 出發地/目的地 - 搜尋記錄
         /// <summary>
         /// 29.2 Set Supreme Search History  訂車 出發地/目的地 - 搜尋記錄
@@ -13487,7 +13485,6 @@ namespace RollsMary.WebAPI.Finance.Info {
 
         #endregion
 
-
         #region 29.4 Get Limo Check Point List  訂車 出發地/目的地 list
         /// <summary>
         /// 29.4 Get Limo Check Point List  訂車 出發地/目的地 list
@@ -13541,8 +13538,6 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
 
         #endregion
-
-
 
         #region 29.5 Clear Limo Redis  訂車 清redis
         /// <summary>
@@ -13598,6 +13593,64 @@ namespace RollsMary.WebAPI.Finance.Info {
 
         #endregion
 
+
+        #region 29.6 Get Limo Order By RowID   訂車 訂車記錄 By RowID
+        /// <summary>
+        /// 29.6 Get Limo Order By RowID   訂車 訂車記錄 By RowID
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        /// 
+        public GetLimoOrder_ByRowIDRp GetLimoOrder_ByRowID(GetLimoOrder_ByRowIDRt pRt) {
+            GetLimoOrder_ByRowIDRp _rp = new GetLimoOrder_ByRowIDRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    string _supremeEndPoint =// "http://localhost:20003";
+                      _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+
+                    GetLimoOrder_ByRowIDApiRt _apiRt = new GetLimoOrder_ByRowIDApiRt()
+                    {
+                        BaseRequest = new BaseRequestModel()
+                        {
+                            MacAddress = "MacAddress",
+                            IpAddr = "IpAddr",
+                            Datetime = DateTime.Now,
+                            UpdBy = 0,
+                            LastUpdDt = null,
+                            AppType = pRt.pBaseAppType,
+                        },
+                        RowID = pRt.RowID,
+
+                    };
+
+                    GetLimoOrder_ByRowIDResult _GetLimoOrder_ByRowID = RollsMary.Share.Utils.CallApi<GetLimoOrder_ByRowIDResult>(_supremeEndPoint, "/sunsupreme/v1/Limo/get_limo_order_by_rowid", _apiRt, 10000);
+                    Logging("GetLimoOrder_ByRowID (Supreme_GetLimoOrder_ByRowID_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_GetLimoOrder_ByRowID), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+                    if (_GetLimoOrder_ByRowID != null) {
+                        _rp.Lst = _GetLimoOrder_ByRowID.Result;
+                    } else {
+                        _errCode = (int)FinanceErrorCode.ERR_RECORD_NOT_EXIST;
+                        _errMsg = FinanceErrorCode.ERR_RECORD_NOT_EXIST.ToString();
+                    }
+                }
+            } catch (Exception _ex) {
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _ex.Message;
+            }
+
+            Logging("GetLimoOrder_ByRowID", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        #endregion
 
     }
 }

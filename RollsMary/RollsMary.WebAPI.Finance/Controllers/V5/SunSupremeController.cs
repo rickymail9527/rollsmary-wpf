@@ -2515,5 +2515,19 @@ namespace RollsMary.WebAPI.Finance.Controllers.V5 {
         }
 
         #endregion
+
+        #region 29.6 Get Limo Order By RowID   訂車 訂車記錄 By RowID
+        // 29.6 Get Limo Order By RowID   訂車 訂車記錄 By RowID
+        [ActionName("getLimoOrder_ByRowID")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult GetLimoOrder_ByRowID([FromBody] GetLimoOrder_ByRowIDRt pRt) {
+            DataAccessObjectV5 _dao = new DataAccessObjectV5();
+            var _rp = _dao.GetLimoOrder_ByRowID(pRt);
+            return Ok(_rp);
+        }
+
+        #endregion
     }
 }
