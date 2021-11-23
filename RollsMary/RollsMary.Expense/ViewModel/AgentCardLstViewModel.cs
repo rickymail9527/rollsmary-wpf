@@ -324,7 +324,7 @@ namespace RollsMary.Expense.ViewModel {
                 case ViewModelCode.AGENTCARDLST:
                     if (pActionType == "SHOWCARDCODE") {
                         var selectedRecord = (GetAgentCardResult)pParam.bData;
-                        selectedRecord.wShowCardCode = selectedRecord.wCardCodeIn;
+                        selectedRecord.wShowCardCode = selectedRecord.wCardNo;
                         selectedRecord.IsCardCodeEnabled = false;
                     } else if (pActionType == "SHOWHOLDERCNAME") {
                         var selectedRecord = (GetAgentCardResult)pParam.bData;
