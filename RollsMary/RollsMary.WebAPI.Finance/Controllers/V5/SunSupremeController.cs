@@ -2304,6 +2304,18 @@ namespace RollsMary.WebAPI.Finance.Controllers.V5 {
 
         #endregion
 
+        #region 25.7 需求申請
+        //25.7 需求申請
+        [ActionName("getRequestOrderList")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult GetRequestOrderList([FromBody] GetRequestOrderListRt pRt) {
+            DataAccessObjectV5 _dao = new DataAccessObjectV5();
+            var _rp = _dao.GetRequestOrderList(pRt);
+            return Ok(_rp);
+        }
+        #endregion
 
         #region 26.1 Get Agent App Auth Permission 查詢戶口授權權限
         // 26.1 Get Agent Auth Permission 查詢戶口授權權限

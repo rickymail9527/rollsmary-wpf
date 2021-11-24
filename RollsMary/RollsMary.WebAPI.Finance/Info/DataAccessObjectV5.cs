@@ -12294,8 +12294,6 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
         #endregion
 
-
-
         #region 24.1 Setting
         /// <summary>
         /// 24.1 Setting
@@ -12486,7 +12484,6 @@ namespace RollsMary.WebAPI.Finance.Info {
 
         #endregion  
 
-
         #region 25.3 Agent Booking List 會員資訊 - 訂務記錄功能
         /// <summary>
         /// 25.3 Agent Booking List
@@ -12543,7 +12540,6 @@ namespace RollsMary.WebAPI.Finance.Info {
             return _rp;
         }
         #endregion
-
 
         #region  25.4 Get Agent Total Commission 戶口回贈顯示修改 - 總回增
         /// <summary>
@@ -12651,8 +12647,6 @@ namespace RollsMary.WebAPI.Finance.Info {
 
         #endregion
 
-
-
         #region 25.6 Get Agent Commission Detail 戶口回贈顯示修改 - 詳細
         /// <summary>
         /// 25.5 Get Agent Commission Detail
@@ -12708,6 +12702,68 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
 
 
+        #endregion
+
+        #region 25.7 需求申請
+        /// <summary>
+        /// 25.7 需求申請
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetRequestOrderListRp GetRequestOrderList (GetRequestOrderListRt pRt) {
+            GetRequestOrderListRp _rp = new GetRequestOrderListRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    string _supremeEndPoint =
+                        //"http://localhost:20003";
+                        _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+
+                    GetRequestOrderListApiRt _apiRt = new GetRequestOrderListApiRt()
+                    {
+                        BaseRequest = new BaseRequestModel()
+                        {
+                            MacAddress = "MacAddress",
+                            IpAddr = "IpAddr",
+                            Datetime = DateTime.Now,
+                            UpdBy = 0,
+                            LastUpdDt = null,
+                            AppType = pRt.pBaseAppType,
+                        },
+                        AgentCodeIn = pRt.AgentCodeIn,
+                        DialCode = pRt.DialCode,
+                        Tel = pRt.Tel,
+                        ReqAgentCodeIn = pRt.ReqAgentCodeIn,
+                        Type = pRt.Type
+
+                    };
+
+                    GetRequestOrderListResult _GetRequestOrderList = RollsMary.Share.Utils.CallApi<GetRequestOrderListResult>(_supremeEndPoint, "/sunsupreme/v1/AppTerms/get_request_order_list", _apiRt, 10000);
+                    Logging("GetRequestOrderList (Supreme_GetRequestOrderList_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_GetRequestOrderList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+                    if (_GetRequestOrderList != null) {
+                        _rp.Lst = _GetRequestOrderList.Result;
+                    } else {
+                        _errCode = (int)FinanceErrorCode.ERR_RECORD_NOT_EXIST;
+                        _errMsg = FinanceErrorCode.ERR_RECORD_NOT_EXIST.ToString();
+                    }
+                }
+
+            } catch (Exception _ex) {
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _ex.Message;
+            }
+
+            Logging("GetRequestOrderList", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
         #endregion
 
         #region 26.1 Get Agent App Auth Permission 查詢戶口授權權限
@@ -12904,9 +12960,6 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
         #endregion
 
-
-
-
         #region 27.1 Set Share Article 分享廣告
         /// <summary>
         /// 27.1 Set Share Article 分享廣告
@@ -12960,8 +13013,6 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
 
         #endregion
-
-
 
         #region 27.2 Set toggle like Article 分享廣告
         /// <summary>
@@ -13018,9 +13069,6 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
 
         #endregion
-
-
-
 
         #region 27.3 Get article list APP 廣告 LIST
         /// <summary>
@@ -13082,7 +13130,6 @@ namespace RollsMary.WebAPI.Finance.Info {
 
         #endregion
 
-
         #region 27.4 Get article by rowID APP 廣告 detail
         /// <summary>
         /// 27.4 Get article by rowID APP 廣告 detail
@@ -13140,8 +13187,6 @@ namespace RollsMary.WebAPI.Finance.Info {
 
         #endregion
 
-
-
         #region 27.5 Get article display by rowID APP 廣告 detail (no preview photo)
         /// <summary>
         /// 27.5 Get article display by rowID APP 廣告 detail (no preview photo)
@@ -13198,7 +13243,6 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
 
         #endregion
-
 
         #region 27.6 Get article doc file APP 廣告 媒體 
         /// <summary>
@@ -13313,7 +13357,6 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
 
         #endregion
-
 
         #region 29.1 Get Limo Recent Check Point List  訂車 出發地/目的地 - 搜尋
         /// <summary>
@@ -13592,7 +13635,6 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
 
         #endregion
-
 
         #region 29.6 Get Limo Order By RowID   訂車 訂車記錄 By RowID
         /// <summary>
