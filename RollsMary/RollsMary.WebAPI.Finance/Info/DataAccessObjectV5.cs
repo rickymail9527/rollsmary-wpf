@@ -12744,7 +12744,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                     };
 
-                    GetRequestOrderListResult _GetRequestOrderList = RollsMary.Share.Utils.CallApi<GetRequestOrderListResult>(_supremeEndPoint, "/sunsupreme/v1/AppTerms/get_request_order_list", _apiRt, 10000);
+                    GetRequestOrderListResult _GetRequestOrderList = RollsMary.Share.Utils.CallApi<GetRequestOrderListResult>(_supremeEndPoint, "/sunsupreme/v1/booking/get_request_order_list", _apiRt, 10000);
                     Logging("GetRequestOrderList (Supreme_GetRequestOrderList_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_GetRequestOrderList), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                     if (_GetRequestOrderList != null) {

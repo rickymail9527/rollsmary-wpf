@@ -125,6 +125,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Global.asax" />
+    <Compile Include="Models\V2\GetRequestOrderList.cs" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>

@@ -11,7 +11,7 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         public string DialCode { get; set; }
         [JsonProperty(PropertyName = "tel")]
         public string Tel { get; set; }
-        [JsonProperty(PropertyName = "teqAgentCodeIn")]
+        [JsonProperty(PropertyName = "reqAgentCodeIn")]
         public string ReqAgentCodeIn { get; set; }
         [JsonProperty(PropertyName = "type")]
         public string Type { get; set; }
@@ -25,7 +25,7 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         public string DialCode { get; set; }
         [JsonProperty(PropertyName = "tel")]
         public string Tel { get; set; }
-        [JsonProperty(PropertyName = "teqAgentCodeIn")]
+        [JsonProperty(PropertyName = "reqAgentCodeIn")]
         public string ReqAgentCodeIn { get; set; }
         [JsonProperty(PropertyName = "type")]
         public string Type { get; set; }
