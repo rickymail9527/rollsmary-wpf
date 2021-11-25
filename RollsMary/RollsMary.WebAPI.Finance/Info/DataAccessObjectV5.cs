@@ -13752,6 +13752,64 @@ namespace RollsMary.WebAPI.Finance.Info {
 
         #endregion
 
+        #region 29.8 Set Process Limo Order 訂車
+        /// <summary>
+        /// 29.8 Set Process Limo Order 訂車
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        /// 
+        public SetProcessLimoRp SetProcessLimo(SetProcessLimoRt pRt) {
+            SetProcessLimoRp _rp = new SetProcessLimoRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
 
+            try {
+                using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+
+                    string _supremeEndPoint = //"http://localhost:20003";
+                           _dc.GetSysTableValue_ByItemCode("SUPREME_CORE_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+
+                    SetProcessLimoApiRt _apiRt = new SetProcessLimoApiRt()
+                    {
+                        BaseRequest = new BaseRequestModel()
+                        {
+                            MacAddress = "MacAddress",
+                            IpAddr = "IpAddr",
+                            Datetime = DateTime.Now,
+                            UpdBy = 0,
+                            LastUpdDt = null,
+                            AppType = pRt.pBaseAppType,
+                        },
+                        ContactName = pRt.ContactName,
+                        Gender = pRt.Gender,
+                        Data = pRt.Data,
+                        DtlData = pRt.DtlData
+                    };
+
+                    SetProcessLimoResult _SetProcessLimo = RollsMary.Share.Utils.CallApi<SetProcessLimoResult>(_supremeEndPoint, "/sunsupreme/v1/Limo/SetProcessLimo", _apiRt, 10000);
+                    Logging("SetProcessLimo (Supreme_SetProcessLimo_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_SetProcessLimo), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+
+                    if (_SetProcessLimo != null) {
+                        _rp.Lst = _SetProcessLimo.Result;
+                    } else {
+                        _errCode = (int)FinanceErrorCode.ERR_RECORD_NOT_EXIST;
+                        _errMsg = FinanceErrorCode.ERR_RECORD_NOT_EXIST.ToString();
+                    }
+                }
+            } catch (Exception _ex) {
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _ex.Message;
+            }
+
+            Logging("SetProcessLimo", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        #endregion
     }
 }

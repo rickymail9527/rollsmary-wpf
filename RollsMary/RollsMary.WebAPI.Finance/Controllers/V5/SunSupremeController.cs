@@ -2554,7 +2554,22 @@ namespace RollsMary.WebAPI.Finance.Controllers.V5 {
             return Ok(_rp);
         }
 
+        #endregion
+
+        #region 29.8 Set Process Limo Order 訂車
+        // 29.7 Set Process Limo Order 訂車
+        [ActionName("setProcessLimo")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        public IHttpActionResult SetProcessLimo([FromBody] SetProcessLimoRt pRt) {
+            DataAccessObjectV5 _dao = new DataAccessObjectV5();
+            var _rp = _dao.SetProcessLimo(pRt);
+            return Ok(_rp);
+        }
+
         #endregion  
+
 
     }
 }
