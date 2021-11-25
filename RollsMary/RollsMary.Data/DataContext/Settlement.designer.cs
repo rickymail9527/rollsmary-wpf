@@ -70930,6 +70930,8 @@ namespace RollsMary.Data.DataContext.SettlementContext
 		
 		private string _wPaidByCName;
 		
+		private string _wAuthCName;
+		
 		private string _wPaidCompCName;
 		
 		private string _wAgentCode;
@@ -71224,6 +71226,22 @@ namespace RollsMary.Data.DataContext.SettlementContext
 				if ((this._wPaidByCName != value))
 				{
 					this._wPaidByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuthCName", DbType="NVarChar(30)")]
+		public string wAuthCName
+		{
+			get
+			{
+				return this._wAuthCName;
+			}
+			set
+			{
+				if ((this._wAuthCName != value))
+				{
+					this._wAuthCName = value;
 				}
 			}
 		}

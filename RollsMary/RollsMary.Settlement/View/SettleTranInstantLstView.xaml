@@ -143,6 +143,8 @@
 
                             <GridViewColumn Header="{x:Static lang:Lang.wPaidByCName}"
                                                 DisplayMemberBinding="{Binding wPaidByCName}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.wAuthCName}"
+                                                DisplayMemberBinding="{Binding wAuthCName}"/>
 
                             <GridViewColumn Header="{x:Static lang:Lang.wPaidCompCName}" 
                                                 DisplayMemberBinding="{Binding wPaidCompCName}"/>
