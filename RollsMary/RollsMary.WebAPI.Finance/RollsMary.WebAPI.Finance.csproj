@@ -350,6 +350,7 @@
     <Compile Include="Models\V2\SetLivePitRequest.cs" />
     <Compile Include="Models\V2\SetLoginAppSettings.cs" />
     <Compile Include="Models\V2\SetLoginNeedSpecialOTP.cs" />
+    <Compile Include="Models\V2\SetProcessLimo.cs" />
     <Compile Include="Models\V2\SetRequestId.cs" />
     <Compile Include="Models\V2\SetShareArticle.cs" />
     <Compile Include="Models\V2\SetSMSReadByCompNo.cs" />

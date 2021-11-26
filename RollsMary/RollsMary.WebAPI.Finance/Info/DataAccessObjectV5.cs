@@ -13730,7 +13730,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         RowID = pRt.RowID,
                     };
 
-                    SetCancelLimoOrderResult _SetCancelLimoOrder = RollsMary.Share.Utils.CallApi<SetCancelLimoOrderResult>(_supremeEndPoint, "/sunsupreme/v1/Limo/setCancelLimoOrder", _apiRt, 10000);
+                    SetCancelLimoOrderResult _SetCancelLimoOrder = RollsMary.Share.Utils.CallApi<SetCancelLimoOrderResult>(_supremeEndPoint, "/sunsupreme/v1/Limo/set_cancel_limo_Order", _apiRt, 10000);
                     Logging("SetCancelLimoOrder (Supreme_SetCancelLimoOrder_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_SetCancelLimoOrder), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                     if (_SetCancelLimoOrder != null) {
@@ -13784,13 +13784,11 @@ namespace RollsMary.WebAPI.Finance.Info {
                             LastUpdDt = null,
                             AppType = pRt.pBaseAppType,
                         },
-                        ContactName = pRt.ContactName,
-                        Gender = pRt.Gender,
                         Data = pRt.Data,
                         DtlData = pRt.DtlData
                     };
 
-                    SetProcessLimoResult _SetProcessLimo = RollsMary.Share.Utils.CallApi<SetProcessLimoResult>(_supremeEndPoint, "/sunsupreme/v1/Limo/SetProcessLimo", _apiRt, 10000);
+                    SetProcessLimoResult _SetProcessLimo = RollsMary.Share.Utils.CallApi_JsonStr<SetProcessLimoResult>(_supremeEndPoint, "/sunsupreme/v1/Limo/set_process_limo", JsonConvert.SerializeObject(_apiRt), 10000);
                     Logging("SetProcessLimo (Supreme_SetProcessLimo_core)", _now, JsonConvert.SerializeObject(_apiRt), JsonConvert.SerializeObject(_SetProcessLimo), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
 
                     if (_SetProcessLimo != null) {
