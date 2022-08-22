@@ -1,0 +1,20 @@
+﻿1.[RollsMary].[dbo].[eCustWinLossTran]
+2.[RollsMary].[arch].[vwCustWinLossTran]
+3.[RollsMary].[spq].[GetCustWinLossTranForCreateLiveGameAdmission]
+4.[RollsMary].[spa].[SetCustWinLossTranAdmissionID]
+5.[RollsMary].[spq].[GetCustWinLossTranByComp]
+6.[RollsMary].[spq].[GetCustWinLossTranByCompV2] 
+7.[RollsMary].[spq].[GetCustWinLoss_PLACE]
+8.insert data into RollsMary.dbo.mSysTable
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSysTable WHERE wItemCode = 'CREATE_LIVE_GAME_ADMISSION_URL')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('CREATE_LIVE_GAME_ADMISSION_URL', -- wItemCode - varchar(50)
+	         N'場面客人入場穫取入場編號url', -- wDesc - nvarchar(100)
+	         N'http://10.160.200.60', -- wValue - nvarchar(3000)
+	         'SYS', -- wType - varchar(10)
+	         0, -- wCompNo - int
+	         0, -- wIsEditByUser - smallint
+	         ''  -- wLocationGrp - varchar(15)
+	         )
+END

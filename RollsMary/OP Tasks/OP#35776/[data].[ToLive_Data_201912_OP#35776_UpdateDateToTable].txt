@@ -1,0 +1,84 @@
+USE [SUNERP_Log]
+GO
+/****** Object:  StoredProcedure [data].[ToLive_Data_201912_OP#35776_UpdateDateToTable]    Script Date: 12/19/2019 5:02:08 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ALTER  PROCEDURE [data].[ToLive_Data_201912_OP#35776_UpdateDateToTable]
+/*
+--OP#35776,停用13份報表，menu和菜單都不要看到
+exec [data].[ToLive_Data_201912_OP#35776_UpdateDateToTable] 1 --try
+exec [data].[ToLive_Data_201912_OP#35776_UpdateDateToTable] 0 --run
+*/
+	@pIsTryRun INT  --1 try  0 RUN
+AS
+BEGIN
+
+	SELECT IIF(@pIsTryRun = 0, 'Begin Run', 'Try run');
+	
+	BEGIN TRAN
+	--RMDWINLOSSRPT 殺數報表
+	IF  EXISTS(SELECT 1 FROM  RollsMary.dbo.mFunction WHERE wFunctionCd ='RMDWINLOSSRPT' AND  wStatus = 'A') BEGIN
+	 UPDATE RollsMary.dbo.mFunction SET  wStatus = 'T'  WHERE wFunctionCd ='RMDWINLOSSRPT'
+	END 
+	--RMDWINLOSSRPTV2 殺數報表V2
+	IF  EXISTS(SELECT 1 FROM  RollsMary.dbo.mFunction WHERE wFunctionCd ='RMDWINLOSSRPTV2' AND  wStatus = 'A') BEGIN
+	 UPDATE RollsMary.dbo.mFunction SET  wStatus = 'T'  WHERE wFunctionCd ='RMDWINLOSSRPTV2'
+	END 
+	--RMDWINLOSSRPTV3 殺數報表V3
+	IF  EXISTS(SELECT 1 FROM  RollsMary.dbo.mFunction WHERE wFunctionCd ='RMDWINLOSSRPTV3' AND  wStatus = 'A') BEGIN
+	 UPDATE RollsMary.dbo.mFunction SET  wStatus = 'T'  WHERE wFunctionCd ='RMDWINLOSSRPTV3'
+	END 
+	--RFOLZZSACCRPT ZZS/OT/OF/OK分析
+	IF  EXISTS(SELECT 1 FROM  RollsMary.dbo.mFunction WHERE wFunctionCd ='RFOLZZSACCRPT' AND  wStatus = 'A') BEGIN
+	 UPDATE RollsMary.dbo.mFunction SET  wStatus = 'T'  WHERE wFunctionCd ='RFOLZZSACCRPT'
+	END 
+	--RCREDANDROLLSTRPT 已信貸額玩家戶口及轉碼
+	IF  EXISTS(SELECT 1 FROM  RollsMary.dbo.mFunction WHERE wFunctionCd ='RCREDANDROLLSTRPT' AND  wStatus = 'A') BEGIN
+	 UPDATE RollsMary.dbo.mFunction SET  wStatus = 'T'  WHERE wFunctionCd ='RCREDANDROLLSTRPT'
+	END 
+	--RDISPLAYOV1MRPT 個月無用名單
+	IF  EXISTS(SELECT 1 FROM  RollsMary.dbo.mFunction WHERE wFunctionCd ='RDISPLAYOV1MRPT' AND  wStatus = 'A') BEGIN
+	 UPDATE RollsMary.dbo.mFunction SET  wStatus = 'T'  WHERE wFunctionCd ='RDISPLAYOV1MRPT'
+	END 
+	--RAGECREDAMOURPT 批碼金額及戶口
+	IF  EXISTS(SELECT 1 FROM  RollsMary.dbo.mFunction WHERE wFunctionCd ='RAGECREDAMOURPT' AND  wStatus = 'A') BEGIN
+	 UPDATE RollsMary.dbo.mFunction SET  wStatus = 'T'  WHERE wFunctionCd ='RAGECREDAMOURPT'
+	END
+	--RAGECHIBOMTHMARRPT 每月存款大於過期Marker
+	IF  EXISTS(SELECT 1 FROM  RollsMary.dbo.mFunction WHERE wFunctionCd ='RAGECHIBOMTHMARRPT' AND  wStatus = 'A') BEGIN
+	 UPDATE RollsMary.dbo.mFunction SET  wStatus = 'T'  WHERE wFunctionCd ='RAGECHIBOMTHMARRPT'
+	END
+	--RAGCREOV1KROLUNRPT 信貸額1千不達標
+	IF  EXISTS(SELECT 1 FROM  RollsMary.dbo.mFunction WHERE wFunctionCd ='RAGCREOV1KROLUNRPT' AND  wStatus = 'A') BEGIN
+	 UPDATE RollsMary.dbo.mFunction SET  wStatus = 'T'  WHERE wFunctionCd ='RAGCREOV1KROLUNRPT'
+	END
+	--RNOMARKERLSTRPT 停M名單
+	IF  EXISTS(SELECT 1 FROM  RollsMary.dbo.mFunction WHERE wFunctionCd ='RNOMARKERLSTRPT' AND  wStatus = 'A') BEGIN
+	 UPDATE RollsMary.dbo.mFunction SET  wStatus = 'T'  WHERE wFunctionCd ='RNOMARKERLSTRPT'
+	END
+	--RNEWAGECREDROLRPT 新批玩家戶口及轉碼
+	IF  EXISTS(SELECT 1 FROM  RollsMary.dbo.mFunction WHERE wFunctionCd ='RNEWAGECREDROLRPT' AND  wStatus = 'A') BEGIN
+	 UPDATE RollsMary.dbo.mFunction SET  wStatus = 'T'  WHERE wFunctionCd ='RNEWAGECREDROLRPT'
+	END
+	--RAGBOOKINGPRORPT 業務進步約見名單
+	IF  EXISTS(SELECT 1 FROM  RollsMary.dbo.mFunction WHERE wFunctionCd ='RAGBOOKINGPRORPT' AND  wStatus = 'A') BEGIN
+	 UPDATE RollsMary.dbo.mFunction SET  wStatus = 'T'  WHERE wFunctionCd ='RAGBOOKINGPRORPT'
+	END
+	--RRANKTWINLOSSRPT 輸贏排名
+	IF  EXISTS(SELECT 1 FROM  RollsMary.dbo.mFunction WHERE wFunctionCd ='RRANKTWINLOSSRPT' AND  wStatus = 'A') BEGIN
+	 UPDATE RollsMary.dbo.mFunction SET  wStatus = 'T'  WHERE wFunctionCd ='RRANKTWINLOSSRPT'
+	END
+
+	SELECT 'Update to mFunction' ,* FROM  RollsMary.dbo.mFunction WHERE wFunctionCd IN ('RMDWINLOSSRPT','RMDWINLOSSRPTV2','RMDWINLOSSRPTV3','RFOLZZSACCRPT','RCREDANDROLLSTRPT',
+	             'RDISPLAYOV1MRPT','RAGECREDAMOURPT','RAGECHIBOMTHMARRPT','RAGCREOV1KROLUNRPT','RNOMARKERLSTRPT','RNEWAGECREDROLRPT','RAGBOOKINGPRORPT','RRANKTWINLOSSRPT')
+
+	IF @pIsTryRun = 0 
+	  COMMIT;
+	  ELSE 
+	  ROLLBACK;
+
+	SELECT IIF(@pIsTryRun = 0, 'Done', 'End Try run');
+ 
+END

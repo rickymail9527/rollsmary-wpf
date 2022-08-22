@@ -1,0 +1,300 @@
+﻿1.[SUNERP].[apiSet].[SCM_TelbAgentResetWebPasswordSMS]
+2.[RollsMary].[spa].[SetQueProcs]
+3.insert data into mQueProcsGroup
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mQueProcsGroup WHERE wProcsType = 'SCMV3_TELB_AGENT_RESET_WEBPW_SMS')
+BEGIN
+	INSERT INTO RollsMary.dbo.mQueProcsGroup
+	(
+		wGroupCode,
+		wProcsType,
+		wStatus,
+		wProcsTypeDesc,
+		wUpdDt
+	)
+	VALUES
+	(   'SCMV3_SMS',           -- wGroupCode - varchar(20)
+		'SCMV3_TELB_AGENT_RESET_WEBPW_SMS',           -- wProcsType - varchar(50)
+		'A',           -- wStatus - varchar(3)
+		N'重設代理登入密碼',          -- wProcsTypeDesc - nvarchar(500)
+		'2019-07-31 15:12:41.5105282' -- wUpdDt - datetime2(7)
+		)
+END
+
+4.insert data into mUsrSMSGroup
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mUsrSMSGroup WHERE wSMSType = 'SMS_SCMV3_TELB_AGENT_RESET_WEBPW')
+BEGIN
+ INSERT INTO RollsMary.dbo.mUsrSMSGroup(wCompNo ,wSMSGrp ,wSMSType ,wType ,wDesc ,wSeq)
+ VALUES  (0 ,'SMS_GRP_TELEBET' , 'SMS_SCMV3_TELB_AGENT_RESET_WEBPW' ,'AGENT' ,N'重設代理登入密碼(E城)' ,1)
+END
+
+5.insert data into mSMSLexL1,mSMSLexL2
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_SCMV3_TELB_AGENT_RESET_WEBPW')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL1
+	(
+	    wSMSLex1Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateDesc,
+	    wTemplateValue
+	)
+	VALUES
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_SCMV3_TELB_AGENT_RESET_WEBPW',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'SMS Template -SCMv3 Reset Agent website login password', -- wTemplateDesc - nvarchar(100)
+	    N'UE代理登陸資訊
+登入名稱: <wAgentLoginID>
+登入密碼: <wAgentLoginPW>'  -- wTemplateValue - nvarchar(4000)
+	    ),
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_SCMV3_TELB_AGENT_RESET_WEBPW',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'SMS Template -SCMv3 Reset Agent website login password', -- wTemplateDesc - nvarchar(100)
+	    N'UE Agent Login Message
+Username: <wAgentLoginID>
+Login Password: <wAgentLoginPW>'  -- wTemplateValue - nvarchar(4000)
+	    ),
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_SCMV3_TELB_AGENT_RESET_WEBPW',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'SMS Template -SCMv3 Reset Agent website login password', -- wTemplateDesc - nvarchar(100)
+	    N'UE Agent Login Message
+Username: <wAgentLoginID>
+Login Password: <wAgentLoginPW>'  -- wTemplateValue - nvarchar(4000)
+	    ),
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_SCMV3_TELB_AGENT_RESET_WEBPW',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'SMS Template -SCMv3 Reset Agent website login password', -- wTemplateDesc - nvarchar(100)
+	    N'UE Agent Login Message
+Username: <wAgentLoginID>
+Login Password: <wAgentLoginPW>'  -- wTemplateValue - nvarchar(4000)
+	    ),
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_SCMV3_TELB_AGENT_RESET_WEBPW',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'SMS Template -SCMv3 Reset Agent website login password', -- wTemplateDesc - nvarchar(100)
+	    N'UE Agent Login Message
+Username: <wAgentLoginID>
+Login Password: <wAgentLoginPW>'  -- wTemplateValue - nvarchar(4000)
+	    )
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL2 WHERE wTemplateType = 'SMS_SCMV3_TELB_AGENT_RESET_WEBPW')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL2
+	(
+	    wSMSLex2Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateName,
+	    wPreCondition,
+	    wIfCondition,
+	    wIfTrueTemplateValue,
+	    wIfFalseTemplateValue,
+	    wL2FunctionCall,
+	    wL3FormatCode,
+	    wPostPrependText,
+	    wPostAppendText,
+	    wRemarks,
+	    wIfTrueTemplateFunctionCall,
+	    wIfFalseTemplateFunctionCall,
+	    wFinalTemplateFunctionCall
+	)
+	VALUES
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_AGENT_RESET_WEBPW',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wAgentLoginID',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwAgent.wAgentLoginID', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_AGENT_RESET_WEBPW',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wAgentLoginPW',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwAgent.wAgentLoginPW', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_AGENT_RESET_WEBPW',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wAgentLoginID',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwAgent.wAgentLoginID', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_AGENT_RESET_WEBPW',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wAgentLoginPW',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwAgent.wAgentLoginPW', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_AGENT_RESET_WEBPW',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wAgentLoginID',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwAgent.wAgentLoginID', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_AGENT_RESET_WEBPW',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wAgentLoginPW',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwAgent.wAgentLoginPW', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_AGENT_RESET_WEBPW',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wAgentLoginID',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwAgent.wAgentLoginID', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_AGENT_RESET_WEBPW',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wAgentLoginPW',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwAgent.wAgentLoginPW', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_AGENT_RESET_WEBPW',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wAgentLoginID',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwAgent.wAgentLoginID', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_AGENT_RESET_WEBPW',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wAgentLoginPW',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwAgent.wAgentLoginPW', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    )
+END

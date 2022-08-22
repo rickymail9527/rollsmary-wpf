@@ -1,0 +1,86 @@
+﻿CREATE PROCEDURE [uoa].[spqGetUoCompCommDrinkDtlByAgent]
+(	
+    --account_A20
+	/*
+		exec uoa.spqGetUoCompCommDrinkDtlByAgent 0, '201302', '1000010180', 'S'
+		exec uoa.spqGetUoCompCommDrinkDtlByAgent 10, '201302', '1000010180', 'A'
+	*/
+	@pCompNo		int,
+    @pYearMth varchar(6),
+	@pAgentCodeIn varchar(14),
+    @pSelectType	VARCHAR(1) = 'A',  --A / P / S
+	@pCurrCode varchar(3), 
+	@pLocationGrp varchar(15)
+)
+AS
+BEGIN
+	SET NOCOUNT ON;	
+/*  -- Silverlight EDMX
+    SELECT
+    	RowID = CAST(0 AS BIGINT),
+    	wAgentCodeIn = CAST('' AS varchar(18)),
+        wAgentCName = CAST('' AS NVARCHAR(30)),
+        wAgentCode = CAST('' AS NVARCHAR(20)),
+        wCompNo = CAST(0 AS INT),
+        wCompCName = CAST('' AS NVARCHAR(20)),
+        wRolling = CAST(0 AS NUMERIC(18,4)),
+    	wComm = CAST(0 AS NUMERIC(18,4)),
+        wDrinkShare = CAST(0 AS NUMERIC(18,4)),
+        wDrinkNonShare = CAST(0 AS NUMERIC(18,4))
+*/
+	DECLARE @sAgentCode nvarchar(20) ,
+			@sType VARCHAR(10)
+	SELECT @sAgentCode =  ma.wAgentCode,@sType = ma.wType FROM dbo.mAgent ma WHERE ma.wAgentCodeIn = @pAgentCodeIn
+	 IF (@sType != 'AGENT') BEGIN
+		SELECT @pAgentCodeIn = wAgentCodeIn FROM dbo.mAgent ma WHERE ma.wAgentCode = @sAgentCode AND ma.wType = 'AGENT' AND ma.wStatus = 'A'
+	 END
+
+    CREATE TABLE #sLocalCommRtnList
+    (	
+		wSeqNo int,
+		wCompNo int,
+		wCompCName nvarchar(30),
+		wAgentCode nvarchar(20),
+    	wAgentCodeIn varchar(14),
+		wAgentCName nvarchar(30),
+		wLvlAgentCode nvarchar(20),
+		wLvlAgentCodeIn varchar(14),
+		wLvlAgentCName nvarchar(30),
+		wRolling NUMERIC(22,4) default 0,
+		wComm NUMERIC(18,4) default 0,
+		wDrinkShare NUMERIC(18,4) default 0,
+		wDrinkNonShare NUMERIC(18,4) default 0,
+		wType varchar(1)
+    );	
+    
+	INSERT INTO #sLocalCommRtnList EXEC dbo.spqGetAgentCommDrinkDtl 0, @pYearMth, @pAgentCodeIn, '', '', '', @pLocationGrp, @pCurrCode
+    
+    SELECT
+    	RowID = ROW_NUMBER() OVER (ORDER BY SUM(wRolling) DESC),
+    	wAgentCodeIn,
+        wAgentCName,
+        wAgentCode,
+        wCompNo,
+        wCompCName, 
+        wRolling = CAST(SUM(wRolling) AS NUMERIC(18, 4)),
+    	wComm = CAST(SUM(wComm) AS NUMERIC(18, 4)),
+        wDrinkShare = CAST(SUM(wDrinkShare) AS NUMERIC(18, 4)),
+        wDrinkNonShare = CAST(SUM(wDrinkNonShare) AS NUMERIC(18, 4))
+    FROM
+    	#sLocalCommRtnList
+    WHERE
+    	@pCompNo = 0 OR wCompNo = @pCompNo
+    AND (
+		    @pSelectType = 'A'
+    	OR
+	    	(@pSelectType = 'P' AND wAgentCodeIn = @pAgentCodeIn)
+    	OR
+    		(@pSelectType = 'S' AND wAgentCodeIn != @pAgentCodeIn)
+        )
+    GROUP BY
+    	wAgentCodeIn, wAgentCName, wAgentCode, wCompNo, wCompCName
+    ORDER BY
+    	SUM(wRolling) DESC
+        
+    DROP TABLE #sLocalCommRtnList;
+END

@@ -1,0 +1,5 @@
+spq.GetAgentLabel
+spq.GetCreditControlAgentList
+spq.GetCreditControlAgentListByFilterSet
+spq.GetCreditControlAgentListV2
+spq.GetRptCreditControlV2

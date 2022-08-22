@@ -1,0 +1,84 @@
+
+  .header {
+    height: 60px;
+    width: 100%;
+    display: table;
+  }
+  .navbar{
+    margin-bottom:8px !important;
+  }
+  .navbar-brand {
+    position:relative;
+    padding-left: 50;
+  }
+  .brand {
+    position:absolute;
+    top:0px;
+    left:5px;
+    display:inline-block;
+    background: url('/static/img/img_main_logo.png') no-repeat center center;
+    width: 167px;
+    height: 32px;
+    background-size: 90%;
+    margin: 5px;
+  }
+  
+  .nav .header_fa {
+    font-size: 1em;
+    margin-right: 0.5em;
+  }
+
+  /*.navbar-default .navbar-nav>li>a:focus {
+    outline: none;
+  }*/
+  
+  /*.right {
+    float: right;
+    width: 300px;    
+  }*/
+
+.nav{
+  background: rgba(60 125 199);
+  position: fixed;
+  z-index: 999999;
+  width: 100%;
+}
+
+.nav > li {
+    background: none;
+    border: none;
+    border-top: 4px transparent;
+    padding-top: 4px;
+}
+
+.nav > li > a {
+  color: #FFFFFF;
+}
+
+.nav > li > a:hover ,.nav > li > a:focus {
+  color: none;
+  background: none;
+}
+
+.adTitle {
+  margin-top: 20px;
+  font-size: 48pt;
+  color: #FFFFFF;
+}
+
+.adSubTitle {
+  font-size: 20pt;
+  color: #FFFFFF;
+}
+.titleScale{
+  font-size: 18pt;
+  color: #FFFFFF;
+}
+.backBtn{
+  font-size: 14pt;
+  float: left;
+}
+.backBtn a{
+  width: 25%;
+}
+

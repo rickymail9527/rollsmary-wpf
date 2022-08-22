@@ -1,0 +1,32 @@
+﻿insert data:
+
+IF NOT EXISTS(SELECT 1 FROM mParam WHERE wFunctionCd = 'ROLLING1RPT' AND wLabelName = 'txtShowInterCompanyInfo')
+BEGIN
+	INSERT INTO mParam(wFunctionCd,wParamName,wLabelName,wParamType,wDesc,wSourceType,wSource,wInputValidation,wIsNull,wInternalRemark,wHasAllOption,wSort)
+	SELECT 'ROLLING1RPT','pIsShowInterCompanyInfo={0}','txtShowInterCompanyInfo','CHECKBOX',N'',NULL,NULL,NULL,'N',N'顯示中介人牌照公司名稱及編號','N',14  UNION ALL
+	SELECT 'ROLLING2RPT','pIsShowInterCompanyInfo={0}','txtShowInterCompanyInfo','CHECKBOX',N'',NULL,NULL,NULL,'N',N'顯示中介人牌照公司名稱及編號','N',3  
+END
+
+-- delete from mLookUp WHERE wType = 'INTER_COMPANY'
+IF NOT EXISTS(SELECT 1 FROM mLookUp WHERE wType = 'INTER_COMPANY')
+BEGIN
+	INSERT INTO mLookUp(wType,wCode,wSeqNo,wTitle,wDescr,wActive,wUpdBy,wUpdDt,wUserLineGrp,wParentCode,wCanEdit,wCanSelect)
+	SELECT 'INTER_COMPANY','10',1,N'太陽城博彩中介一人有限公司 (博彩中介人准照編號：E281)',N'','Y',1000000000,'2019-08-22 15:00:00',N'',NULL,'N','Y' UNION ALL
+	SELECT 'INTER_COMPANY','21',1,N'太陽城博彩中介一人有限公司 (博彩中介人准照編號：E281)',N'','Y',1000000000,'2019-08-22 15:00:00',N'',NULL,'N','Y' UNION ALL
+	SELECT 'INTER_COMPANY','29',1,N'太陽城博彩中介一人有限公司 (博彩中介人准照編號：E281)',N'','Y',1000000000,'2019-08-22 15:00:00',N'',NULL,'N','Y' UNION ALL
+	SELECT 'INTER_COMPANY','26',1,N'太陽城博彩中介一人有限公司 (博彩中介人准照編號：E281)',N'','Y',1000000000,'2019-08-22 15:00:00',N'',NULL,'N','Y' UNION ALL
+	SELECT 'INTER_COMPANY','61',1,N'太陽城博彩中介一人有限公司 (博彩中介人准照編號：E281)',N'','Y',1000000000,'2019-08-22 15:00:00',N'',NULL,'N','Y' UNION ALL
+	SELECT 'INTER_COMPANY','70',1,N'太陽城博彩中介一人有限公司 (博彩中介人准照編號：E281)',N'','Y',1000000000,'2019-08-22 15:00:00',N'',NULL,'N','Y' UNION ALL
+	SELECT 'INTER_COMPANY','16',1,N'太陽城博彩中介一人有限公司 (博彩中介人准照編號：E281)',N'','Y',1000000000,'2019-08-22 15:00:00',N'',NULL,'N','Y' UNION ALL
+	SELECT 'INTER_COMPANY','86',1,N'太陽城博彩中介一人有限公司 (博彩中介人准照編號：E281)',N'','Y',1000000000,'2019-08-22 15:00:00',N'',NULL,'N','Y' UNION ALL
+	SELECT 'INTER_COMPANY','90',1,N'太陽城博彩中介一人有限公司 (博彩中介人准照編號：E281)',N'','Y',1000000000,'2019-08-22 15:00:00',N'',NULL,'N','Y' UNION ALL
+	SELECT 'INTER_COMPANY','85',1,N'太陽城博彩中介一人有限公司 (博彩中介人准照編號：E281)',N'','Y',1000000000,'2019-08-22 15:00:00',N'',NULL,'N','Y' UNION ALL
+	SELECT 'INTER_COMPANY','27',1,N'太陽城博彩中介一人有限公司 (博彩中介人准照編號：E281)',N'','Y',1000000000,'2019-08-22 15:00:00',N'',NULL,'N','Y' UNION ALL
+	SELECT 'INTER_COMPANY','50',1,N'太陽城博彩中介一人有限公司 (博彩中介人准照編號：E281)',N'','Y',1000000000,'2019-08-22 15:00:00',N'',NULL,'N','Y' UNION ALL
+	SELECT 'INTER_COMPANY','23',1,N'太陽城博彩中介一人有限公司 (博彩中介人准照編號：E281)',N'','Y',1000000000,'2019-08-22 15:00:00',N'',NULL,'N','Y' UNION ALL
+	SELECT 'INTER_COMPANY','80',1,N'太陽城博彩中介一人有限公司 (博彩中介人准照編號：E281)',N'','Y',1000000000,'2019-08-22 15:00:00',N'',NULL,'N','Y' UNION ALL
+	SELECT 'INTER_COMPANY','28',1,N'太陽城博彩中介一人有限公司 (博彩中介人准照編號：E281)',N'','Y',1000000000,'2019-08-22 15:00:00',N'',NULL,'N','Y' UNION ALL
+	SELECT 'INTER_COMPANY','25',1,N'太陽城博彩中介一人有限公司 (博彩中介人准照編號：E281)',N'','Y',1000000000,'2019-08-22 15:00:00',N'',NULL,'N','Y' UNION ALL
+	SELECT 'INTER_COMPANY','18',1,N'吉利娛樂一人有限公司 (博彩中介人准照編號：E152)',N'','Y',1000000000,'2019-08-22 15:00:00',N'',NULL,'N','Y' UNION ALL 
+	SELECT 'INTER_COMPANY','40',1,N'百家一人有限公司 (博彩中介人准照編號：E126)',N'','Y',1000000000,'2019-08-22 15:00:00',N'',NULL,'N','Y' 
+END

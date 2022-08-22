@@ -1,0 +1,5 @@
+﻿1.[RollsMary].[spq].[GetAgentProfileCheckInSMSSet]
+2.[SUNERP].[spq].[GetAgentOverdueMarkerSummaryByAgentCodeIn]
+3.[SUNERP].[spq].[GetAgentProfileConditionSetByAgentCodeIn]
+4.[SUNERP].[spq].[GetAgentSummaryProfileNotifyByAgentCodeIn]
+5.[SUNERP].[spq].[CheckCanBPlayMaxRatio]

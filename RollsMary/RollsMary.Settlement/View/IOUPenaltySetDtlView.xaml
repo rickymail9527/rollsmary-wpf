@@ -1,0 +1,115 @@
+﻿<local:BaseCore x:Class="RollsMary.Settlement.View.IOUPenaltySetDtlView"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+            xmlns:ignore="http://www.ignore.com"
+            xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+            xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+            xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+            xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+            xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+            xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+            xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+            xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+            xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+            xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+            xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+            mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        <Style x:Key="ListBoxItemStyle" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="IsSelected" Value="{Binding Mode=TwoWay, Path=IsSelected}"/>
+        </Style>
+    </local:BaseCore.Resources>
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding TitleName}"  Style="{StaticResource TextStyle_ModuleHeader}"  />
+        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Auto">
+            <StackPanel x:Name="spIOUPenaltySet" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Stretch">
+                <StackPanel Orientation="Vertical" Margin="0,0,10,0">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="*"  Foreground="Red" TextAlignment="Left" />
+                        <uc:UcCompanyView DataContext="{Binding UcCompanyVM}"/>
+                        <StackPanel x:Name="spCurDateTime" Orientation="Horizontal" Visibility="{Binding VisSpCurDateTime}">
+                            <TextBlock Text="{x:Static lang:Lang.wDate}" Style="{StaticResource LabelStyle}"/>
+                            <TextBox x:Name="tbCurDateTime" Text="{Binding IOUPenalty.wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True},
+                                ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Width="185" IsEnabled="False"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel x:Name="spShareGroup" Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="*"  Foreground="Red" TextAlignment="Left"/>
+                        <uc:UcAgentView x:Name="ucShareGrp" DataContext="{Binding UcShareGrpVM}"/>
+                    </StackPanel>
+                    <StackPanel x:Name="spSelect" Orientation="Vertical" Margin="0,5,0,10">
+                        <CheckBox x:Name="chkIndividualAgentSetting" VerticalAlignment="Center" 
+                                  Content="{x:Static lang:Lang.txtIndividualAgentSetting}" Style="{StaticResource CheckBoxTextStyle}" 
+                                  Margin="80,0,0,0" IsEnabled="{Binding IsChkEnable}"
+                                  IsChecked="{Binding wIsChecked, Mode=TwoWay}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <i:InvokeCommandAction Command="{Binding ChkAgentSettingCommand}" CommandParameter="{Binding IsChecked, ElementName=chkIndividualAgentSetting}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </CheckBox>
+                    </StackPanel>
+                    <StackPanel x:Name="spShare" Orientation="Vertical" Visibility="{Binding VisSpShare}" Margin="0,0,0,5">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="*"  Foreground="Red" TextAlignment="Left"/>
+                            <uc:UcAgentView x:Name="ucShare" DataContext="{Binding UcShareVM}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                            <TextBlock Text="*"  Foreground="Red" TextAlignment="Left"/>
+                            <TextBlock Text="{x:Static lang:Lang.txtShareCreditDay}" Style="{StaticResource LabelStyle}"/>
+                            <b:TextBoxEx x:Name="nuShareCreditDay"
+                                     Width="50"
+                                     Text="{Binding IOUPenalty.wCreditDay_Share,Mode=TwoWay,TargetNullValue=''}">
+                            </b:TextBoxEx>
+                            <TextBlock Text="*"  Foreground="Red" TextAlignment="Left"/>
+                            <TextBlock Text="{x:Static lang:Lang.txtSharePenaltyRate}" Style="{StaticResource LabelStyle}"/>
+                            <b:TextBoxEx x:Name="nuSharePenaltyRate" MinTextValue="0" MaxTextLength="100"
+                                     Width="50" Margin="0,0,10,0" Text="{Binding IOUPenalty.wPenaltyRate_Share,Mode=TwoWay,StringFormat='#0.#', TargetNullValue=''}">
+                            </b:TextBoxEx>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel x:Name="spIndividualAgent" Orientation="Horizontal" Visibility="{Binding VisAgentVM}" Margin="0,0,0,5">
+                        <TextBlock Text="*"  Foreground="Red" TextAlignment="Left"/>
+                        <uc:UcAgentView x:Name="ucAgent" DataContext="{Binding UcAgentVM}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="*"  Foreground="Red" TextAlignment="Left"/>
+                        <StackPanel Orientation="Vertical" >
+                            <TextBlock Text="{x:Static lang:Lang.txtMeetUpSevice}"   Style="{StaticResource LabelStyle}" />
+                            <TextBlock Text="{Binding Source={x:Static lang:Lang.txtMultiChoice},StringFormat={}({0})}" Style="{StaticResource TextStyle_CRMBarGrayText}" MinWidth="60"  HorizontalAlignment="Right"/>
+                        </StackPanel>
+                        <b:ListBoxEx  ItemsSource="{Binding RollSourceLst, Mode=TwoWay}" ItemContainerStyle="{StaticResource ListBoxItemStyle}"
+                                            DisplayMemberPath="Title" SelectedValuePath="Key" HorizontalAlignment="Left" SelectionMode="Multiple" IsEnabled="{Binding IsNew}"/>
+                    </StackPanel>
+                    <StackPanel x:Name="spDownline" Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="*"  Foreground="Red" TextAlignment="Left"/>
+                        <TextBlock x:Name="tbDownIndvCreditDay"  Text="{Binding wCreditDayTitle}" Style="{StaticResource LabelStyle}"/>
+                        <b:TextBoxEx x:Name="nuDownIndvCreditDay" Width="50"
+                                 Text="{Binding IOUPenalty.wCreditDay,Mode=TwoWay,TargetNullValue=''}">
+                        </b:TextBoxEx>
+                        <TextBlock Text="*"  Foreground="Red" TextAlignment="Left"/>
+                        <TextBlock x:Name="tbDownIndvPenaltyRate" Text="{Binding wPenaltyRateTitle}" Style="{StaticResource LabelStyle}"/>
+                        <b:TextBoxEx x:Name="nuDownIndvPenaltyRate" MinTextValue="0" MaxTextLength="100"
+                                 Width="50" Margin="0,0,10,0" 
+                                 Text="{Binding IOUPenalty.wPenaltyRate,Mode=TwoWay,StringFormat='#0.#', TargetNullValue=''}">
+                        </b:TextBoxEx>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Style="{StaticResource TextContentStyle}" MinWidth="460" AcceptsReturn="True" MinHeight="100" MaxLength="200" 
+                                 MaxWidth="200" Text="{Binding IOUPenalty.wRemark, Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="{x:Static lang:Lang.txtNeedValue}" Style="{StaticResource LabelStyle}" Foreground="Red" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</local:BaseCore>

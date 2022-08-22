@@ -1,0 +1,4 @@
+﻿1.[RollsMary].[util].[MaskingUATData]
+2.[RollsMary_Operate].[util].[MaskingUATData]
+
+注意：最好backup一下uat RollsMary.dbo.mAgent的數據，出問題后還可以恢復

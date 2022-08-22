@@ -1,0 +1,4 @@
+﻿1.Update data :
+
+
+UPDATE mAgentlabel SET wBackGroundColorA = '#222222',wBackGroundColorB = '#222222',wForeGroundColor = '#FABB28' WHERE wLabelCode = 'HIGHLY_VALUED'

@@ -1,0 +1,87 @@
+﻿1.insert data into dbo.mFunction
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd = 'SCMV3SMSENQUIRY')
+BEGIN
+	INSERT INTO dbo.mFunction
+	(
+	    wFunctionCd,
+	    wParentCd,
+	    wNamespace,
+	    wActionType,
+	    wStatus,
+	    wDllName,
+	    wSort,
+	    wChkStaffCard,
+	    wChkActionCode,
+	    wChkAuthStaffCard,
+	    wChkAuthActionCode,
+	    wChkIVR,
+	    wIsKeepLog,
+	    wReqAgentLock,
+	    wDesc
+	)
+	VALUES
+	(   'SCMV3SMSENQUIRY', -- wFunctionCd - varchar(40)
+	    'ENQUIRY', -- wParentCd - varchar(40)
+	    'RollsMary.Enquiry.View.SMSEnquiryView', -- wNamespace - varchar(100)
+	    'MENU', -- wActionType - varchar(15)
+	    'A', -- wStatus - char(1)
+	    'RollsMary.Enquiry.dll', -- wDllName - varchar(30)
+	    5,  -- wSort - int
+	    'N', -- wChkStaffCard - char(1)
+	    'N', -- wChkActionCode - char(1)
+	    'N', -- wChkAuthStaffCard - char(1)
+	    'N', -- wChkAuthActionCode - char(1)
+	    'N', -- wChkIVR - char(1)
+	    'N', -- wIsKeepLog - char(1)
+	    'N', -- wReqAgentLock - char(1)
+	    N'' -- wDesc - nvarchar(50)
+	    ),
+	(   'SCMV3SMSENQUIRY', -- wFunctionCd - varchar(40)
+	    'ENQUIRY', -- wParentCd - varchar(40)
+	    'RollsMary.Enquiry.View.SMSEnquiryView', -- wNamespace - varchar(100)
+	    'RESET', -- wActionType - varchar(15)
+	    'A', -- wStatus - char(1)
+	    'RollsMary.Enquiry.dll', -- wDllName - varchar(30)
+	    5,  -- wSort - int
+	    'N', -- wChkStaffCard - char(1)
+	    'N', -- wChkActionCode - char(1)
+	    'N', -- wChkAuthStaffCard - char(1)
+	    'N', -- wChkAuthActionCode - char(1)
+	    'N', -- wChkIVR - char(1)
+	    'N', -- wIsKeepLog - char(1)
+	    'N', -- wReqAgentLock - char(1)
+	    N'' -- wDesc - nvarchar(50)
+	    ),
+	(   'SCMV3SMSENQUIRY', -- wFunctionCd - varchar(40)
+	    'ENQUIRY', -- wParentCd - varchar(40)
+	    'RollsMary.Enquiry.View.SMSEnquiryView', -- wNamespace - varchar(100)
+	    'SEARCH', -- wActionType - varchar(15)
+	    'A', -- wStatus - char(1)
+	    'RollsMary.Enquiry.dll', -- wDllName - varchar(30)
+	    5,  -- wSort - int
+	    'Y', -- wChkStaffCard - char(1)
+	    'N', -- wChkActionCode - char(1)
+	    'N', -- wChkAuthStaffCard - char(1)
+	    'N', -- wChkAuthActionCode - char(1)
+	    'N', -- wChkIVR - char(1)
+	    'Y', -- wIsKeepLog - char(1)
+	    'N', -- wReqAgentLock - char(1)
+	    N'' -- wDesc - nvarchar(50)
+	    ),
+	(   'SCMV3SMSENQUIRY', -- wFunctionCd - varchar(40)
+	    'ENQUIRY', -- wParentCd - varchar(40)
+	    'RollsMary.Enquiry.View.SMSEnquiryView', -- wNamespace - varchar(100)
+	    'SMS_MANUAL', -- wActionType - varchar(15)
+	    'A', -- wStatus - char(1)
+	    'RollsMary.Enquiry.dll', -- wDllName - varchar(30)
+	    1,  -- wSort - int
+	    'Y', -- wChkStaffCard - char(1)
+	    'N', -- wChkActionCode - char(1)
+	    'N', -- wChkAuthStaffCard - char(1)
+	    'N', -- wChkAuthActionCode - char(1)
+	    'N', -- wChkIVR - char(1)
+	    'N', -- wIsKeepLog - char(1)
+	    'N', -- wReqAgentLock - char(1)
+	    N'' -- wDesc - nvarchar(50)
+	    )
+END

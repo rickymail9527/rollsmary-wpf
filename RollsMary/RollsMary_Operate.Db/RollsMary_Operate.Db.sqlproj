@@ -1,0 +1,255 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>RollsMary_Operate.Db</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{615d08b7-e614-4194-9e8a-382d2acd3223}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql110DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>RollsMary_Operate.Db</RootNamespace>
+    <AssemblyName>RollsMary_Operate.Db</AssemblyName>
+    <ModelCollation>1028,CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+    <DefaultCollation>Chinese_Taiwan_Stroke_CI_AS</DefaultCollation>
+    <DefaultFilegroup>PRIMARY</DefaultFilegroup>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <!-- Default to the v10.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">10.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="dbo\" />
+    <Folder Include="dbo\Tables\" />
+    <Folder Include="dbo\Stored Procedures\" />
+    <Folder Include="dbo\Functions" />
+    <Folder Include="spq\" />
+    <Folder Include="spq\Stored Procedures\" />
+    <Folder Include="Security\" />
+    <Folder Include="spa" />
+    <Folder Include="spa\Stored Procedures" />
+    <Folder Include="fns\" />
+    <Folder Include="fns\Functions\" />
+    <Folder Include="Database Triggers\" />
+    <Folder Include="apiGet" />
+    <Folder Include="apiGet\Stored Procedures" />
+    <Folder Include="test\" />
+    <Folder Include="test\Stored Procedures\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="dbo\Tables\mOperateCompDtl.sql" />
+    <Build Include="dbo\Tables\mOperateComp.sql" />
+    <Build Include="dbo\Tables\eOperateTranSMS.sql" />
+    <Build Include="dbo\Tables\eOperateTranSettle.sql" />
+    <Build Include="dbo\Tables\eOperateTranIOU.sql" />
+    <Build Include="dbo\Tables\eOperateTranDtlPhoto.sql" />
+    <Build Include="dbo\Tables\eOperateTranDtl.sql" />
+    <Build Include="dbo\Tables\eOperateTranCustHis.sql" />
+    <Build Include="dbo\Tables\eOperateTranComp.sql" />
+    <Build Include="dbo\Tables\eOperateTran.sql" />
+    <Build Include="dbo\Tables\eOperateCompCredit.sql" />
+    <Build Include="dbo\Functions\fnUTC8Now.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateCompLst.sql" />
+    <Build Include="Security\spq.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateCompCredit.sql" />
+    <Build Include="spq\Stored Procedures\GetRptOperateWinLossCust.sql" />
+    <Build Include="dbo\Functions\fnCalcFxRate.sql" />
+    <Build Include="dbo\Functions\fnZeroThanOneElseValue.sql" />
+    <Build Include="spq\Stored Procedures\GetRptOperateCapitalByMonthly.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranCount.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranDtl.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranCompLst.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranIOULst.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranDtlPhotoLst.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranCustHisLst.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranByRefNo.sql" />
+    <Build Include="spq\Stored Procedures\CheckOperateStatusBeforeSettle.sql" />
+    <Build Include="spq\Stored Procedures\GetSMSOperateShareTelLst.sql" />
+    <Build Include="dbo\Tables\mLookUp.sql" />
+    <Build Include="spq\Stored Procedures\GetOutsideCompLst.sql" />
+    <Build Include="spq\Stored Procedures\GetAppsRegistrationInfoByAppsID.sql" />
+    <Build Include="dbo\Tables\eAppsRegistrationInfo.sql" />
+    <Build Include="dbo\Tables\eTranLog.sql" />
+    <Build Include="dbo\Functions\fnGetLogDesc.sql" />
+    <Build Include="spq\Stored Procedures\GetRptOperateWinLossComp.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateCompDtl.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranLastDtl.sql" />
+    <Build Include="spq\Stored Procedures\GetLookUpByTypeLst.sql" />
+    <Build Include="dbo\Functions\fnSplit.sql" />
+    <Build Include="spq\Stored Procedures\GetAutoGenRefNo.sql" />
+    <Build Include="dbo\Tables\mSeqNoSMSDtl.sql" />
+    <Build Include="dbo\Tables\mSeqNoOperateDtl.sql" />
+    <Build Include="dbo\Tables\eSMSMessage.sql" />
+    <Build Include="dbo\Tables\eSMSDtl.sql" />
+    <Build Include="dbo\Tables\eSMS.sql" />
+    <Build Include="dbo\Tables\eAppsPushNotificationDtl.sql" />
+    <Build Include="dbo\Functions\FormatNumber.sql" />
+    <Build Include="dbo\Functions\fnTrim.sql" />
+    <Build Include="fns\Functions\ToString.sql" />
+    <Build Include="spq\Stored Procedures\GetUpdByforGenOperateDailySMS.sql" />
+    <Build Include="spq\Stored Procedures\GetSMSOperateCustStatus.sql" />
+    <Build Include="spq\Stored Procedures\GetSMSMessageLang.sql" />
+    <Build Include="spq\Stored Procedures\GetSMSDtlById.sql" />
+    <Build Include="spq\Stored Procedures\GetSMSDtl.sql" />
+    <Build Include="spq\Stored Procedures\GetSMS.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateSMS.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateCompNo.sql" />
+    <Build Include="spa\Stored Procedures\GetRowID.sql" />
+    <Build Include="spa\Stored Procedures\ProcessTranLog.sql" />
+    <Build Include="spa\Stored Procedures\OperateTranRefNoOutsideUpdate.sql" />
+    <Build Include="spa\Stored Procedures\WriteApiLog.sql" />
+    <Build Include="spa\Stored Procedures\SetSMSDtl.sql" />
+    <Build Include="spa\Stored Procedures\SetProcessSMS.sql" />
+    <Build Include="spa\Stored Procedures\SetProcessOperateTranSMS.sql" />
+    <Build Include="spa\Stored Procedures\GenOperateDailySMS.sql" />
+    <Build Include="spa\Stored Procedures\SetOperateTranSMS.sql" />
+    <Build Include="spa\Stored Procedures\GetSmsSeqNo.sql" />
+    <Build Include="spa\Stored Procedures\eOperateSettleProcess.sql" />
+    <Build Include="spa\Stored Procedures\eOperateTranInsertUpdate.sql" />
+    <Build Include="spa\Stored Procedures\WriteTableLog.sql" />
+    <Build Include="spa\Stored Procedures\GetOperateDtlSeqNo.sql" />
+    <Build Include="spa\Stored Procedures\SetOperateCompDtl.sql" />
+    <Build Include="spa\Stored Procedures\SetOperateComp.sql" />
+    <Build Include="spa\Stored Procedures\WriteErrorLog.sql" />
+    <Build Include="spa\Stored Procedures\SetOperateCompCredit.sql" />
+    <Build Include="Database Triggers\CaptureCodeChanges.sql" />
+    <Build Include="Security\spa.sql" />
+    <Build Include="Security\fns.sql" />
+    <Build Include="spq\Stored Procedures\GetSMSDtl_Queue.sql" />
+    <Build Include="spa\Stored Procedures\SetSMSDtl_Queue.sql" />
+    <Build Include="spq\Stored Procedures\GetOperatingStatusFlow.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranDtl_PLACE.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateGameSiteLst.sql" />
+    <Build Include="spa\Stored Procedures\SetProcessOperatingApproval.sql" />
+    <Build Include="spq\Stored Procedures\GetRptMOperateComp.sql" />
+    <Build Include="spq\Stored Procedures\GetEnquiryTranLogLstByIsSetLineGrp.sql" />
+    <Build Include="spq\Stored Procedures\GetEnquiryTranLog.sql" />
+    <Build Include="spa\Stored Procedures\SetOperateTranDtlPhoto.sql" />
+    <Build Include="apiGet\Stored Procedures\OPDB_GetValue_UpdateRollTranDtlOperate.sql" />
+    <Build Include="apiGet\Stored Procedures\OPDB_GetValue_GetOperateRollingForCounter.sql" />
+    <Build Include="apiGet\Stored Procedures\OPDB_GetCntValidOpRefNo_SetTransferCentre.sql" />
+    <Build Include="apiGet\Stored Procedures\OPDB_GetCRMOperateOrForeignPeriod_ByAgentCodeIn.sql" />
+    <Build Include="apiGet\Stored Procedures\OPDB_GetValue_GetRollingLatest3Months.sql" />
+    <Build Include="apiGet\Stored Procedures\OPDB_GetValue_GetOperateTranDtl_PLACE.sql" />
+    <Build Include="apiGet\Stored Procedures\OPDB_GetValue_SetPlaceQuitRollTran.sql" />
+    <Build Include="apiGet\Stored Procedures\OPDB_GetReportOperateCompOptLst_REPORT.sql" />
+    <Build Include="apiGet\Stored Procedures\OPDB_GetValue_eRollTranRecordInsertXML.sql" />
+    <Build Include="apiGet\Stored Procedures\OPDB_GetValue_GetAgentAnyTran.sql" />
+    <Build Include="apiGet\Stored Procedures\OPDB_GetValue_CheckBindingOperateRefNo.sql" />
+    <Build Include="apiGet\Stored Procedures\OPDB_GetShiftRollingAmt_GetOperationCounterBalAudit.sql" />
+    <Build Include="apiGet\Stored Procedures\OPDB_GetOperateTranStatus_ByRefNo.sql" />
+    <Build Include="apiGet\Stored Procedures\OPDB_GetOperateTranDtlRowID_GetCardCode.sql" />
+    <Build Include="apiGet\Stored Procedures\OPDB_GetOperateRollingForCounter.sql" />
+    <Build Include="Security\apiGet.sql" />
+    <Build Include="apiGet\Stored Procedures\OPDB_GetValue_GetRptFollower.sql" />
+    <Build Include="apiGet\Stored Procedures\OPDB_GetValue_GetRptSpecialMarker.sql" />
+    <Build Include="spa\Stored Procedures\eOperateTempSettleProcess.sql" />
+    <Build Include="Security\debug2.sql" />
+    <Build Include="Security\RoleMemberships.sql" />
+    <Build Include="dbo\Tables\eSysRetryProcessDone.sql" />
+    <Build Include="dbo\Tables\eSysRetryProcess.sql" />
+    <Build Include="spq\Stored Procedures\GetSysRetryProcess.sql" />
+    <Build Include="spa\Stored Procedures\WriteSysRetryProcess.sql" />
+    <Build Include="spa\Stored Procedures\UpdateSysRetryProcess.sql" />
+    <Build Include="dbo\Tables\eOperateTranStaff.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranStaffStatus_ByKeyList.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranStaffFollow_ShiftUser.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranStaff_ForGetFollowBy.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranStaff.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranInfo_IdentifyFace.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranInfo_ByDtlRowID.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranDtl_ByCustomerRID.sql" />
+    <Build Include="spa\Stored Procedures\SetOperateTranStaff.sql" />
+    <Build Include="spa\Stored Procedures\SetOperateTranFaceGroupGuid.sql" />
+    <Build Include="dbo\Tables\eOperateTranSettleDtl.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranSettleDtlByOperateTranRID.sql" />
+    <Build Include="spa\Stored Procedures\SetOperateTranSettleDtl.sql" />
+    <Build Include="spa\Stored Procedures\SetOperateTranSettle.sql" />
+    <Build Include="spa\Stored Procedures\SetOperateTranSection.sql" />
+    <Build Include="spa\Stored Procedures\SetOperateTranDtl.sql" />
+    <Build Include="spa\Stored Procedures\SetOperateTranComp.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranSeqSectionSite.sql" />
+    <Build Include="dbo\Tables\mOperateLocationMapping.sql" />
+    <Build Include="dbo\Tables\eOperateTranDtlSection.sql" />
+    <Build Include="Security\debug_r.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranDtl_ByCustomerList.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateLocationMapping.sql" />
+    <Build Include="spa\Stored Procedures\SetOperateTranDtlSection.sql" />
+    <Build Include="spa\Stored Procedures\SetOperateLocationMapping.sql" />
+    <Build Include="test\Stored Procedures\Sync_RollsMary_To_RollsMary_Operate.sql" />
+    <Build Include="test\Stored Procedures\Sync_OperateTempSettleProcess.sql" />
+    <Build Include="test\Stored Procedures\Sync_All_Data_RollsMary_To_Operate.sql" />
+    <Build Include="Security\test.sql" />
+    <Build Include="dbo\Tables\tmpSyncSettle.sql" />
+    <Build Include="dbo\Tables\eOperateTranSectionTemp.sql" />
+    <Build Include="dbo\Tables\eOperateTranDtlCapital.sql" />
+    <Build Include="Security\debug3.sql" />
+    <Build Include="Security\csharp.sql" />
+    <Build Include="Security\comp30.sql" />
+    <Build Include="dbo\Functions\fnGetCapitalToCompFxRate.sql" />
+    <Build Include="dbo\Functions\fnGetCapitalFxRate.sql" />
+    <Build Include="dbo\Functions\fnGetAmountFromString.sql" />
+    <Build Include="dbo\Functions\fnGetOpSMSManageAmount.sql" />
+    <Build Include="dbo\Functions\fnGetOperateSMSIntroduceAmount.sql" />
+    <Build Include="test\Stored Procedures\Sync_SetOperateTranDtlCapital.sql" />
+    <Build Include="test\Stored Procedures\Sync_RollsMary_To_RollsMary_Operate_Settle_New.sql" />
+    <Build Include="test\Stored Procedures\Sync_RollsMary_To_RollsMary_Operate_New.sql" />
+    <Build Include="test\Stored Procedures\Sync_OperateSettle_ForApiQueue.sql" />
+    <Build Include="spq\Stored Procedures\TempGetSMSOperateShareTelLst.sql" />
+    <Build Include="spq\Stored Procedures\GetShiftUser_SameOperate_Test.sql" />
+    <Build Include="spq\Stored Procedures\GetShiftUser_SameOperate.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranSectionTempForCheck.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranSectionTemp.sql" />
+    <Build Include="spq\Stored Procedures\GetOperateTranLst.sql" />
+    <Build Include="spq\Stored Procedures\CheckOperateGameSite.sql" />
+    <Build Include="spa\Stored Procedures\SetProcessOperatingApproval_test.sql" />
+    <Build Include="spa\Stored Procedures\SetOperateTranSectionTemp.sql" />
+    <Build Include="spa\Stored Procedures\SetOperateTranDtlCapital.sql" />
+    <Build Include="dbo\Functions\fnGetOpSMSOpenAmountStr.sql" />
+    <Build Include="test\Stored Procedures\GetRptOperateWinLossCust.sql" />
+    <Build Include="test\Stored Procedures\GetRptOperateWinLossComp.sql" />
+    <Build Include="spq\Stored Procedures\GetRptOperateWinLossCustAllAgents.sql" />
+    <Build Include="spq\Stored Procedures\GetRptOperateWinLossCompAllAgents.sql" />
+    <Build Include="spq\Stored Procedures\GetRptOperateCapitalByMonthlyAllAgent.sql" />
+    <Build Include="Security\comp30_1.sql" />
+  </ItemGroup>
+</Project>

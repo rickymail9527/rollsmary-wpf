@@ -1,0 +1,29 @@
+﻿<local:BaseCore x:Class="RollsMary.Agent.View.UserControls.UcTelCountryCode"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <StackPanel x:Name="LayoutRoot" Orientation="Horizontal" Height="30">
+        <Button x:Name="btnChina" Content="{x:Static lang:Lang.wTelSMS_CHN}" 
+                Click="btnChina_Click" 
+                IsEnabled="{Binding Path=IsEnabled, RelativeSource={RelativeSource AncestorType=local:BaseCore}}" Margin="0 0 5 0"/>
+        <Button x:Name="btnHongKong" Content="{x:Static lang:Lang.wTelSMS_HK}" Click="btnHongKong_Click" 
+                IsEnabled="{Binding Path=IsEnabled, RelativeSource={RelativeSource AncestorType=local:BaseCore}}" Margin="0 0 5 0"/>
+        <Button x:Name="btnMacau" Content="{x:Static lang:Lang.wTelSMS_MAC}" Click="btnMacau_Click" 
+                IsEnabled="{Binding Path=IsEnabled, RelativeSource={RelativeSource AncestorType=local:BaseCore}}" Margin="0 0 5 0"/>
+        <ComboBox x:Name="cbOtherCountry" DisplayMemberPath="wCNameAndDialCode" SelectedValuePath="wDialCode" 
+                  IsEnabled="{Binding Path=IsEnabled, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
+                  ItemsSource="{Binding Source}" SelectedIndex="0" 
+                  MinWidth="100" SelectionChanged="cbOtherCountry_SelectionChanged">
+            <!--<i:Interaction.Triggers>
+                <i:EventTrigger EventName="SelectionChanged">
+                    <i:InvokeCommandAction Command="{Binding OtherCountry_SelectionChangedCommand}"></i:InvokeCommandAction>
+                </i:EventTrigger>
+            </i:Interaction.Triggers>-->
+        </ComboBox>
+    </StackPanel>
+</local:BaseCore>

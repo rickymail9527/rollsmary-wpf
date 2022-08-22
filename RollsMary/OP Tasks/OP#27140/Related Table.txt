@@ -1,0 +1,59 @@
+﻿UPDATE dbo.mSMSLanguage
+SET wMessage = N'老闆您好:<wDate>,閣下戶口<wAgentCode>連下線
+澳門及海外廳全日累積轉碼數: <wGroupDailyRolling><wGroupDailyRollingUnit>
+澳門及海外廳全月累積轉碼數: <wGroupMonthlyRolling><wGroupMonthlyRollingUnit>
+股本數:<wGroupShare>股
+當月之轉碼倍數<wGroupMultiple>倍
+(以上數據均以港幣結算)
+
+*如有存碼回赠之1比1轉碼以上數據並沒扣除
+如有任何查詢,請致電會計部 +853-8891-1828'
+WHERE wItemCode = 'SMS_SHAREROLLING_COMPANYGROUP' AND wLangCode = 'ENG' 
+
+UPDATE dbo.mSMSLanguage
+SET wMessage = N'老闆您好:<wDate>,閣下戶口<wAgentCode>連下線
+澳門及海外廳全日累積轉碼數: <wGroupDailyRolling><wGroupDailyRollingUnit>
+澳門及海外廳全月累積轉碼數: <wGroupMonthlyRolling><wGroupMonthlyRollingUnit>
+股本數:<wGroupShare>股
+當月之轉碼倍數<wGroupMultiple>倍
+(以上數據均以港幣結算)
+
+*如有存碼回赠之1比1轉碼以上數據並沒扣除
+如有任何查詢,請致電會計部 +853-8891-1828'
+WHERE wItemCode = 'SMS_SHAREROLLING_COMPANYGROUP' AND wLangCode = 'HKG' 
+
+UPDATE dbo.mSMSLanguage
+SET wMessage = N'老闆您好:<wDate>,閣下戶口<wAgentCode>連下線
+澳門及海外廳全日累積轉碼數: <wGroupDailyRolling><wGroupDailyRollingUnit>
+澳門及海外廳全月累積轉碼數: <wGroupMonthlyRolling><wGroupMonthlyRollingUnit>
+股本數:<wGroupShare>股
+當月之轉碼倍數<wGroupMultiple>倍
+(以上數據均以港幣結算)
+
+*如有存碼回赠之1比1轉碼以上數據並沒扣除
+如有任何查詢,請致電會計部 +853-8891-1828'
+WHERE wItemCode = 'SMS_SHAREROLLING_COMPANYGROUP' AND wLangCode = 'JPN' 
+
+UPDATE dbo.mSMSLanguage
+SET wMessage = N'老闆您好:<wDate>,閣下戶口<wAgentCode>連下線
+澳門及海外廳全日累積轉碼數: <wGroupDailyRolling><wGroupDailyRollingUnit>
+澳門及海外廳全月累積轉碼數: <wGroupMonthlyRolling><wGroupMonthlyRollingUnit>
+股本數:<wGroupShare>股
+當月之轉碼倍數<wGroupMultiple>倍
+(以上數據均以港幣結算)
+
+*如有存碼回赠之1比1轉碼以上數據並沒扣除
+如有任何查詢,請致電會計部 +853-8891-1828'
+WHERE wItemCode = 'SMS_SHAREROLLING_COMPANYGROUP' AND wLangCode = 'KOR' 
+
+UPDATE dbo.mSMSLanguage
+SET wMessage = N'老闆您好:<wDate>,閣下戶口<wAgentCode>連下線
+澳門及海外廳全日累積轉碼數: <wGroupDailyRolling><wGroupDailyRollingUnit>
+澳門及海外廳全月累積轉碼數: <wGroupMonthlyRolling><wGroupMonthlyRollingUnit>
+股本數:<wGroupShare>股
+當月之轉碼倍數<wGroupMultiple>倍
+(以上數據均以港幣結算)
+
+*如有存碼回赠之1比1轉碼以上數據並沒扣除
+如有任何查詢,請致電會計部 +853-8891-1828'
+WHERE wItemCode = 'SMS_SHAREROLLING_COMPANYGROUP' AND wLangCode = 'TH' 

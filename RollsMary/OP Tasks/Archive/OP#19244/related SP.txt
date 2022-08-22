@@ -1,0 +1,13 @@
+[spa].[SetSpecifyDinner]
+[spq].[GetSpecifyDinner]
+
+
+
+INSERT INTO dbo.mFunction values
+( 'UCAGENTAPPOINTDINNER', 'MD_ACCOUNTDATAANALYSISV2', 'RollsMary.Marketing.View.AgentAppointDinnerView', 'UPDATE', 'A', 'RollsMary.Marketing.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', NULL )
+INSERT INTO dbo.mFunction values
+( 'UCAGENTAPPOINTDINNER', 'MD_ACCOUNTDATAANALYSISV2', 'RollsMary.Marketing.View.AgentAppointDinnerView', 'EDIT', 'A', 'RollsMary.Marketing.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', NULL )
+INSERT INTO dbo.mFunction values
+( 'UCAGENTAPPOINTDINNER', 'MD_ACCOUNTDATAANALYSISV2', 'RollsMary.Marketing.View.AgentAppointDinnerView', 'DELETE', 'A', 'RollsMary.Marketing.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', NULL )
+
+

@@ -1,0 +1,2990 @@
+﻿1.[RollsMary].[dbo].[mAgentExt]
+2.[RollsMary].[dbo].[trmAgentExtLog]       --TRIGGER
+3.[RollsMary].[spq].[GetAgentExtByAgentCodeIn]
+4.[RollsMary].[spa].[SetAgentExt]
+5.[RollsMary].[spq].[GetSMSAgentSpecialCreate]
+6.[RollsMary].[spa].[GenAgentSpecialCreateSMS]
+7.[RollsMary].[spa].[SetQueProcs]
+8.[RollsMary].[spq].[GetAgentLabel]
+9.[RollsMary].[spa].[CheckAgentIsCreateQualified]
+10.[RollsMary].[spa].[CheckAgentIsCreateQualifiedEveryDay]
+11.[RollsMary].[spq].[GetAgentIsCreateQualified]
+12.[RollsMary].[spq].[GetSMSAgentSpecialCreateRemind]
+13.[RollsMary].[spq].[CheckAgentIsCanCancelCredit]
+14.[RollsMary].[spq].[GetRptAgentSpecialCreate]
+
+15.insert data into mLookUp
+IF NOT EXISTS(SELECT 1 FROM dbo.mLookUp WHERE wType = 'SPECCRT_CONTENT')
+BEGIN
+	INSERT INTO dbo.mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
+	VALUES  ('SPECCRT_CONTENT', -- wType - varchar(15)
+	         'FREECONTION', -- wCode - varchar(30)
+	         1, -- wSeqNo - smallint
+	         N'免開戶條款', -- wTitle - nvarchar(50)
+	         N'特批開戶內容 - 免開戶條款', -- wDescr - nvarchar(500)
+	         'Y', -- wActive - char(1)
+	         1, -- wUpdBy - bigint
+	         SYSDATETIME(), -- wUpdDt - datetime2
+	         N'', -- wUserLineGrp - nvarchar(10)
+	         NULL, -- wParentCode - varchar(15)
+	         'N', -- wCanEdit - char(1)
+	         'Y'  -- wCanSelect - char(1)
+	         ),
+			 ('SPECCRT_CONTENT', -- wType - varchar(15)
+	         'NOTINPLACE', -- wCode - varchar(30)
+	         2, -- wSeqNo - smallint
+	         N'不在場開戶', -- wTitle - nvarchar(50)
+	         N'特批開戶內容 - 不在場開戶', -- wDescr - nvarchar(500)
+	         'Y', -- wActive - char(1)
+	         1, -- wUpdBy - bigint
+	         SYSDATETIME(), -- wUpdDt - datetime2
+	         N'', -- wUserLineGrp - nvarchar(10)
+	         NULL, -- wParentCode - varchar(15)
+	         'N', -- wCanEdit - char(1)
+	         'Y'  -- wCanSelect - char(1)
+	         )
+			
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mLookUp WHERE wType = 'ISCRT_QUALIFIED')
+BEGIN
+	INSERT INTO dbo.mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
+	VALUES  ('ISCRT_QUALIFIED', -- wType - varchar(15)
+	         'I', -- wCode - varchar(30)
+	         1, -- wSeqNo - smallint
+	         N'開戶條件判斷中', -- wTitle - nvarchar(50)
+	         N'開戶條件判斷中', -- wDescr - nvarchar(500)
+	         'Y', -- wActive - char(1)
+	         1, -- wUpdBy - bigint
+	         SYSDATETIME(), -- wUpdDt - datetime2
+	         N'', -- wUserLineGrp - nvarchar(10)
+	         NULL, -- wParentCode - varchar(15)
+	         'N', -- wCanEdit - char(1)
+	         'Y'  -- wCanSelect - char(1)
+	         ),
+			 ('ISCRT_QUALIFIED', -- wType - varchar(15)
+	         'S', -- wCode - varchar(30)
+	         2, -- wSeqNo - smallint
+	         N'已達開戶條件', -- wTitle - nvarchar(50)
+	         N'已達開戶條件', -- wDescr - nvarchar(500)
+	         'Y', -- wActive - char(1)
+	         1, -- wUpdBy - bigint
+	         SYSDATETIME(), -- wUpdDt - datetime2
+	         N'', -- wUserLineGrp - nvarchar(10)
+	         NULL, -- wParentCode - varchar(15)
+	         'N', -- wCanEdit - char(1)
+	         'Y'  -- wCanSelect - char(1)
+	         ),
+			 ('ISCRT_QUALIFIED', -- wType - varchar(15)
+	         'F', -- wCode - varchar(30)
+	         3, -- wSeqNo - smallint
+	         N'開戶條件不達標停用', -- wTitle - nvarchar(50)
+	         N'開戶條件不達標停用', -- wDescr - nvarchar(500)
+	         'Y', -- wActive - char(1)
+	         1, -- wUpdBy - bigint
+	         SYSDATETIME(), -- wUpdDt - datetime2
+	         N'', -- wUserLineGrp - nvarchar(10)
+	         NULL, -- wParentCode - varchar(15)
+	         'N', -- wCanEdit - char(1)
+	         'Y'  -- wCanSelect - char(1)
+	         )
+END
+
+16.insert data into mSysTable
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_SPECIALCREATEACCT')
+BEGIN
+  INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+ VALUES  ('IS_ENABLE_SPECIALCREATEACCT', -- wItemCode - varchar(50)
+			N'特批開戶 on/off', -- wDesc - nvarchar(100)
+			N'N', -- wValue - nvarchar(3000)
+			'SYS', -- wType - varchar(10)
+			0, -- wCompNo - int
+			0, -- wIsEditByUser - smallint
+			''  -- wLocationGrp - varchar(15)
+		  )
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'AGENTCREATECHECK_DATE')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('AGENTCREATECHECK_DATE', -- wItemCode - varchar(50)
+	         N'新開戶需要check開戶條件的時間', -- wDesc - nvarchar(100)
+	         N'2018-09-01 00:00:00', -- wValue - nvarchar(3000)
+	         'SYS', -- wType - varchar(10)
+	         0, -- wCompNo - int
+	         0, -- wIsEditByUser - smallint
+	         ''  -- wLocationGrp - varchar(15)
+	         )
+END
+
+17.insert data into mFunction
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd = 'RAGENTSPECIALCREATERPT')
+BEGIN
+	INSERT INTO dbo.mFunction (wFunctionCd, wParentCd, wNamespace, wActionType, wStatus, wDllName, wSort, wChkStaffCard, wChkActionCode, wChkAuthStaffCard,
+	                        wChkAuthActionCode, wChkIVR, wIsKeepLog, wReqAgentLock, wDesc)
+	VALUES  ('RAGENTSPECIALCREATERPT', -- wFunctionCd - varchar(40)
+	         'AGENTINFORPT', -- wParentCd - varchar(40)
+	         'RollsMary.Report.View.ReportSummaryView', -- wNamespace - varchar(100)
+	         'EXPORT', -- wActionType - varchar(15)
+	         'A', -- wStatus - char(1)
+	         'RollsMary.Report.dll', -- wDllName - varchar(30)
+	         8, -- wSort - int
+	         'Y', -- wChkStaffCard - char(1)
+	         'N', -- wChkActionCode - char(1)
+	         'N', -- wChkAuthStaffCard - char(1)
+	         'N', -- wChkAuthActionCode - char(1)
+	         'N', -- wChkIVR - char(1)
+	         'Y', -- wIsKeepLog - char(1)
+	         'N', -- wReqAgentLock - char(1)
+	         NULL  -- wDesc - nvarchar(50)
+	         ),
+			 ('RAGENTSPECIALCREATERPT', -- wFunctionCd - varchar(40)
+	         'AGENTINFORPT', -- wParentCd - varchar(40)
+	         'RollsMary.Report.View.ReportSummaryView', -- wNamespace - varchar(100)
+	         'REPORT', -- wActionType - varchar(15)
+	         'A', -- wStatus - char(1)
+	         'RollsMary.Report.dll', -- wDllName - varchar(30)
+	         8, -- wSort - int
+	         'Y', -- wChkStaffCard - char(1)
+	         'N', -- wChkActionCode - char(1)
+	         'N', -- wChkAuthStaffCard - char(1)
+	         'N', -- wChkAuthActionCode - char(1)
+	         'N', -- wChkIVR - char(1)
+	         'Y', -- wIsKeepLog - char(1)
+	         'N', -- wReqAgentLock - char(1)
+	         NULL  -- wDesc - nvarchar(50)
+	         )
+END
+
+18.insert data into mParam
+IF NOT EXISTS(SELECT 1 FROM dbo.mParam WHERE wFunctionCd = 'RAGENTSPECIALCREATERPT')
+BEGIN
+	INSERT INTO dbo.mParam (wFunctionCd, wParamName, wLabelName, wParamType, wDesc, wSourceType, wSource, wInputValidation, wIsNull, wInternalRemark, wHasAllOption,
+	                     wSort)
+	VALUES  ('RAGENTSPECIALCREATERPT', -- wFunctionCd - varchar(40)
+	         'pAgentCodeIn={0}', -- wParamName - varchar(200)
+	         'global_txtAgent', -- wLabelName - varchar(50)
+	         'UC_AGENT', -- wParamType - varchar(10)
+	         N'', -- wDesc - nvarchar(50)
+	         NULL, -- wSourceType - varchar(10)
+	         NULL, -- wSource - varchar(100)
+	         NULL, -- wInputValidation - varchar(300)
+	         'Y', -- wIsNull - char(1)
+	         N'戶口', -- wInternalRemark - nvarchar(30)
+	         'N', -- wHasAllOption - char(1)
+	         1  -- wSort - int
+	         ),
+			 ('RAGENTSPECIALCREATERPT', -- wFunctionCd - varchar(40)
+	         'pFDate={0}&pTDate={1}', -- wParamName - varchar(200)
+	         'wAgentCreateDate', -- wLabelName - varchar(50)
+	         'UC_DATE_PT', -- wParamType - varchar(10)
+	         N'', -- wDesc - nvarchar(50)
+	         NULL, -- wSourceType - varchar(10)
+	         NULL, -- wSource - varchar(100)
+	         NULL, -- wInputValidation - varchar(300)
+	         'N', -- wIsNull - char(1)
+	         N'開戶日期/至', -- wInternalRemark - nvarchar(30)
+	         'N', -- wHasAllOption - char(1)
+	         2  -- wSort - int
+	         )
+END
+
+19.insert data into mAgentLabel
+IF NOT EXISTS(SELECT 1 FROM dbo.mAgentLabel WHERE wLabelCode = 'SPECIALCREATE_UNQUALIFIED')
+BEGIN
+INSERT INTO dbo.mAgentLabel (wLang, wDepartmentCD, wLineGrp, wLabelCode, wSeqNo, wLabelTitle, wBackGroundColorA, wBackGroundColorB, wForeGroundColor)
+VALUES  ('zh-TW', -- wLang - varchar(10)
+         'SYSTEM', -- wDepartmentCD - varchar(30)
+         N'', -- wLineGrp - nvarchar(10)
+         'SPECIALCREATE_UNQUALIFIED', -- wLabelCode - varchar(30)
+         460, -- wSeqNo - int
+         N'開戶條件不達標停用', -- wLabelTitle - nvarchar(50)
+         '#E51400', -- wBackGroundColorA - varchar(20)
+         '#D61300', -- wBackGroundColorB - varchar(20)
+         '#FFFFFF'  -- wForeGroundColor - varchar(20)
+         )
+END
+
+
+20.insert data into mUsrSMSGroup,eUsrSMSGroupSet,eUsrSMSTel
+DECLARE @sThisTableName VARCHAR(50),
+  @sRowID BIGINT
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mUsrSMSGroup WHERE wSMSGrp = 'SMS_GRP_AGENT_SPECIALCREATE')
+BEGIN
+ INSERT INTO dbo.mUsrSMSGroup(wCompNo ,wSMSGrp ,wSMSType ,wType ,wDesc ,wSeq)
+ VALUES  (0 ,'SMS_GRP_AGENT_SPECIALCREATE' , 'SMS_AGENT_SPECIALCREATE' ,'MANAGE' ,N'特批開戶訊息' ,1)
+END
+
+
+
+IF NOT EXISTS(SELECT 1 FROM dbo.eUsrSMSGroupSet WHERE wSMSGrp = 'SMS_GRP_AGENT_SPECIALCREATE')
+BEGIN
+ SET @sThisTableName = 'eUsrSMSGroupSet'
+ EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO dbo.eUsrSMSGroupSet(RowID,wSMSGrp,wAgentCodeIn,wCustomerRid,wOutputType,wStatus)
+ VALUES  ( @sRowID, 'SMS_GRP_AGENT_SPECIALCREATE',NULL,NULL,'SUNPEOPLE','A')
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.eUsrSMSTel WHERE wSMSGrp = 'SMS_GRP_AGENT_SPECIALCREATE')
+BEGIN
+ SET @sThisTableName = 'eUsrSMSTel'
+ EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw53w','SMS_GRP_AGENT_SPECIALCREATE',NULL,0,NULL)
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mUsrSMSGroup WHERE wSMSType = 'SMS_AGENT_SPECIALCREATE_REMIND')
+BEGIN
+ INSERT INTO dbo.mUsrSMSGroup(wCompNo ,wSMSGrp ,wSMSType ,wType ,wDesc ,wSeq)
+ VALUES  (0 ,'SMS_GRP_ACCOUNT' , 'SMS_AGENT_SPECIALCREATE_REMIND' ,'AGENT' ,N'特批開戶不達標提醒' ,1)
+END
+
+21.insert data into mUniTest
+IF NOT EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'CheckAgentIsCanCancelCredit')
+BEGIN
+	INSERT INTO util.mUnitTest (wNamespace, wModule, wVersion, wFunctionName, wInputJson, wResultJson, wMaxSec, wIsCoreCase, wResultCode, wStatus, wType, wSeq, wDesc)
+	VALUES  ('', -- wNamespace - varchar(50)
+	         'Marker', -- wModule - varchar(200)
+	         '', -- wVersion - varchar(50)
+	         N'CheckAgentIsCanCancelCredit', -- wFunctionName - nvarchar(100)
+	         N'{"pAgentCodeIn":"1000010181"}', -- wInputJson - nvarchar(max)
+	         N'', -- wResultJson - nvarchar(max)
+	         2, -- wMaxSec - int
+	         'N', -- wIsCoreCase - char(1)
+	         '0', -- wResultCode - varchar(10)
+	         'A', -- wStatus - char(1)
+	         '', -- wType - varchar(50)
+	         0, -- wSeq - int
+	         N''  -- wDesc - nvarchar(200)
+	         )
+END
+
+IF NOT EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'GetRptAgentSpecialCreate')
+BEGIN
+	INSERT INTO util.mUnitTest (wNamespace, wModule, wVersion, wFunctionName, wInputJson, wResultJson, wMaxSec, wIsCoreCase, wResultCode, wStatus, wType, wSeq, wDesc)
+	VALUES  ('', -- wNamespace - varchar(50)
+	         'Report', -- wModule - varchar(200)
+	         '', -- wVersion - varchar(50)
+	         N'GetRptAgentSpecialCreate', -- wFunctionName - nvarchar(100)
+	         N'{"pAgentCodeIn":"","pFromDate":"2018-08-01 00:00:00","pToDate":"2018-08-25 23:59:59"}', -- wInputJson - nvarchar(max)
+	         N'', -- wResultJson - nvarchar(max)
+	         4, -- wMaxSec - int
+	         'N', -- wIsCoreCase - char(1)
+	         '0', -- wResultCode - varchar(10)
+	         'A', -- wStatus - char(1)
+	         '', -- wType - varchar(50)
+	         0, -- wSeq - int
+	         N''  -- wDesc - nvarchar(200)
+	         )
+END
+
+IF NOT EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'GetAgentIsCreateQualified')
+BEGIN
+	INSERT INTO util.mUnitTest (wNamespace, wModule, wVersion, wFunctionName, wInputJson, wResultJson, wMaxSec, wIsCoreCase, wResultCode, wStatus, wType, wSeq, wDesc)
+	VALUES  ('', -- wNamespace - varchar(50)
+	         'Rolling', -- wModule - varchar(200)
+	         '', -- wVersion - varchar(50)
+	         N'GetAgentIsCreateQualified', -- wFunctionName - nvarchar(100)
+	         N'{"pAgentCodeIn":"1000010181","pCheckType":"ROLLING"}', -- wInputJson - nvarchar(max)
+	         N'', -- wResultJson - nvarchar(max)
+	         2, -- wMaxSec - int
+	         'N', -- wIsCoreCase - char(1)
+	         '0', -- wResultCode - varchar(10)
+	         'A', -- wStatus - char(1)
+	         '', -- wType - varchar(50)
+	         0, -- wSeq - int
+	         N''  -- wDesc - nvarchar(200)
+	         ),
+			('', -- wNamespace - varchar(50)
+	         'Store', -- wModule - varchar(200)
+	         '', -- wVersion - varchar(50)
+	         N'GetAgentIsCreateQualified', -- wFunctionName - nvarchar(100)
+	         N'{"pAgentCodeIn":"1000010181","pCheckType":"ROLLING"}', -- wInputJson - nvarchar(max)
+	         N'', -- wResultJson - nvarchar(max)
+	         2, -- wMaxSec - int
+	         'N', -- wIsCoreCase - char(1)
+	         '0', -- wResultCode - varchar(10)
+	         'A', -- wStatus - char(1)
+	         '', -- wType - varchar(50)
+	         0, -- wSeq - int
+	         N''  -- wDesc - nvarchar(200)
+	         )
+END
+
+22.insert data into mSMSLexL1,mSMSLexL2,mSMSLexL3
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_AGENT_SPECIALCREATE')
+BEGIN
+INSERT INTO dbo.mSMSLexL1 (wSMSLex1Id, wTemplateType, wLang, wRecipientType, wTemplateDesc, wTemplateValue)
+VALUES  (NULL, -- wSMSLex1Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         N'SMS Template - Agent Special Create', -- wTemplateDesc - nvarchar(100)
+         N'<wSpecialCreateDeptCName><wtxtSpecialApprove><wSpecialCreateContentTitle>
+<wtxtUpLvlAgent>:<wUpLvlAgentCode> <wUpLvlAgentCName><w2UpLvlNickName><w2UpLvlMDBoss>
+<wtxtNewAgent>:<wAgentCode> <wAgentCName><w2NickName>
+<wtxtAgentFollow>:[<wCrtByCName>](user://<wCrtByUsrId>)'  -- wTemplateValue - nvarchar(4000)
+         )
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL2 WHERE wTemplateType = 'SMS_AGENT_SPECIALCREATE')
+BEGIN
+INSERT INTO dbo.mSMSLexL2 (wSMSLex2Id, wTemplateType, wLang, wRecipientType, wTemplateName, wPreCondition, wIfCondition, wIfTrueTemplateValue,
+                        wIfFalseTemplateValue, wL2FunctionCall, wL3FormatCode, wPostPrependText, wPostAppendText, wRemarks, wIfTrueTemplateFunctionCall,
+                        wIfFalseTemplateFunctionCall, wFinalTemplateFunctionCall)
+VALUES  (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wSpecialCreateDeptCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wSpecialCreateDeptCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wSpecialCreateContentTitle', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wSpecialCreateContentTitle', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wUpLvlAgentCode', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wUpLvlAgentCode', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wUpLvlAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wUpLvlAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'w2UpLvlNickName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'!string.IsNullOrEmpty(SpecialCreate.wUpLvlNickName) ', -- wIfCondition - nvarchar(1000)
+         N'(<wUpLvlNickName>)', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wUpLvlNickName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wUpLvlNickName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'w2UpLvlMDBoss', -- wTemplateName - varchar(50)
+         N'!string.IsNullOrEmpty(SpecialCreate.wUpLvlMDBOSS_CName) ', -- wPreCondition - nvarchar(1000)
+         N'!string.IsNullOrEmpty(SpecialCreate.wUpLvlMDBOSS_NickName) ', -- wIfCondition - nvarchar(1000)
+         N'\r\n<wtxtUpLvlMDBoss>:<wUpLvlMDBOSS_CName>(<wUpLvlMDBOSS_NickName>)', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'\r\n<wtxtUpLvlMDBoss>:<wUpLvlMDBOSS_CName>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wUpLvlMDBOSS_CName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wUpLvlMDBOSS_CName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wUpLvlMDBOSS_NickName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wUpLvlMDBOSS_NickName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wAgentCode', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wAgentCode', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'w2NickName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'!string.IsNullOrEmpty(SpecialCreate.wNickName) ', -- wIfCondition - nvarchar(1000)
+         N'(<wNickName>)', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wNickName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wNickName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wCrtByCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wCrtByCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wCrtByUsrId', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wCrtByUsrId', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         )
+END
+
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL3 WHERE wTemplateType = 'SMS_AGENT_SPECIALCREATE')
+BEGIN
+INSERT INTO dbo.mSMSLexL3 (wSMSLex3Id, wTemplateType, wLang, wRecipientType, wTemplateName, wTemplateDesc, wValue)
+VALUES  (NULL, -- wSMSLex3Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         N'txtSpecialApprove', -- wTemplateName - nvarchar(40)
+         N'', -- wTemplateDesc - nvarchar(100)
+         N'特批'  -- wValue - nvarchar(3000)
+         ),
+		(NULL, -- wSMSLex3Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         N'txtUpLvlAgent', -- wTemplateName - nvarchar(40)
+         N'', -- wTemplateDesc - nvarchar(100)
+         N'上線'  -- wValue - nvarchar(3000)
+         ),
+		(NULL, -- wSMSLex3Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         N'txtUpLvlMDBoss', -- wTemplateName - nvarchar(40)
+         N'', -- wTemplateDesc - nvarchar(100)
+         N'上線幕後老闆'  -- wValue - nvarchar(3000)
+         ),
+		(NULL, -- wSMSLex3Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         N'txtNewAgent', -- wTemplateName - nvarchar(40)
+         N'', -- wTemplateDesc - nvarchar(100)
+         N'新開戶'  -- wValue - nvarchar(3000)
+         ),
+		(NULL, -- wSMSLex3Id - int
+         'SMS_AGENT_SPECIALCREATE', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         N'txtAgentFollow', -- wTemplateName - nvarchar(40)
+         N'', -- wTemplateDesc - nvarchar(100)
+         N'跟進同事'  -- wValue - nvarchar(3000)
+         )
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_AGENT_SPECIALCREATE_REMIND')
+BEGIN
+INSERT INTO dbo.mSMSLexL1 (wSMSLex1Id, wTemplateType, wLang, wRecipientType, wTemplateDesc, wTemplateValue)
+VALUES  (NULL, -- wSMSLex1Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'SMS Template - Agent Special Create Remind', -- wTemplateDesc - nvarchar(100)
+         N'<w2Agent><w2UpLvlAgent>'  -- wTemplateValue - nvarchar(4000)
+         ),
+		 (NULL, -- wSMSLex1Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'SMS Template - Agent Special Create Remind', -- wTemplateDesc - nvarchar(100)
+         N'<w2Agent><w2UpLvlAgent>'  -- wTemplateValue - nvarchar(4000)
+         ),
+		 (NULL, -- wSMSLex1Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'SMS Template - Agent Special Create Remind', -- wTemplateDesc - nvarchar(100)
+         N'<w2Agent><w2UpLvlAgent>'  -- wTemplateValue - nvarchar(4000)
+         ),
+		 (NULL, -- wSMSLex1Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'SMS Template - Agent Special Create Remind', -- wTemplateDesc - nvarchar(100)
+         N'<w2Agent><w2UpLvlAgent>'  -- wTemplateValue - nvarchar(4000)
+         ),
+		 (NULL, -- wSMSLex1Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'SMS Template - Agent Special Create Remind', -- wTemplateDesc - nvarchar(100)
+         N'<w2Agent><w2UpLvlAgent>'  -- wTemplateValue - nvarchar(4000)
+         ),
+		 (NULL, -- wSMSLex1Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'SMS Template - Agent Special Create Remind', -- wTemplateDesc - nvarchar(100)
+         N'<w2Agent><w2UpLvlAgent>'  -- wTemplateValue - nvarchar(4000)
+         )
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL2 WHERE wTemplateType = 'SMS_AGENT_SPECIALCREATE_REMIND')
+BEGIN
+INSERT INTO dbo.mSMSLexL2 (wSMSLex2Id, wTemplateType, wLang, wRecipientType, wTemplateName, wPreCondition, wIfCondition, wIfTrueTemplateValue,
+                        wIfFalseTemplateValue, wL2FunctionCall, wL3FormatCode, wPostPrependText, wPostAppendText, wRemarks, wIfTrueTemplateFunctionCall,
+                        wIfFalseTemplateFunctionCall, wFinalTemplateFunctionCall)
+VALUES  (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent', -- wTemplateName - varchar(50)
+         N'SpecialCreate.wRemindAgentType == "AGENT"', -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wRemindType == "30Day"', -- wIfCondition - nvarchar(1000)
+         N'<w2Agent30Day_MDFollowStaff><w2Agent30Day_VIPFollowStaff><w2Agent30Day_VIPAndMDFollowStaff>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<w2Agent45Day_MDFollowStaff><w2Agent45Day_VIPFollowStaff><w2Agent45Day_VIPAndMDFollowStaff>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent', -- wTemplateName - varchar(50)
+         N'SpecialCreate.wRemindAgentType == "UPLVLAGENT"', -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wRemindType == "30Day"', -- wIfCondition - nvarchar(1000)
+         N'<w2UpLvlAgent30Day_MDFollowStaff><w2UpLvlAgent30Day_VIPFollowStaff><w2UpLvlAgent30Day_VIPAndMDFollowStaff>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<w2UpLvlAgent45Day_MDFollowStaff><w2UpLvlAgent45Day_VIPFollowStaff><w2UpLvlAgent45Day_VIPAndMDFollowStaff>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent30Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''N'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wAgentCName><w2Sex>(<wAgentCode>)，閣下之會籍須於15天內達到相關條件，逾期將被停用，敬希垂注。如有任何查詢，歡迎聯絡您的專屬助理或致電市場拓展部熱線+853 63009911。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent30Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wAgentCName><w2Sex>(<wAgentCode>)，閣下之會籍須於15天內達到相關條件，逾期將被停用，敬希垂注。如有任何查詢，歡迎聯絡您的專屬助理或致電貴賓服務及客戶關係發展部熱線+853 63000322。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent30Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wAgentCName><w2Sex>(<wAgentCode>)，閣下之會籍須於15天內達到相關條件，逾期將被停用，敬希垂注。如有任何查詢，歡迎聯絡您的專屬助理/致電市場拓展部熱線+853 63009911/貴賓服務及客戶關係發展部熱線+853 63000322。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent45Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''N'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wAgentCName><w2Sex>(<wAgentCode>)，因閣下之會籍仍未達到相關條件，故已被停用，不便之處，敬請見諒。如有任何查詢，請聯絡您的專屬助理或致電市場拓展部熱線+853 63009911。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent45Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wAgentCName><w2Sex>(<wAgentCode>)，因閣下之會籍仍未達到相關條件，故已被停用，不便之處，敬請見諒。如有任何查詢，請聯絡您的專屬助理或致電貴賓服務及客戶關係發展部熱線+853 63000322。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent45Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wAgentCName><w2Sex>(<wAgentCode>)，因閣下之會籍仍未達到相關條件，故已被停用，不便之處，敬請見諒。如有任何查詢，請聯絡您的專屬助理/致電市場拓展部熱線+853 63009911/貴賓服務及客戶關係發展部熱線+853 63000322。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent30Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''N'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wUpLvlAgentCName><w2UpLvlSex>(<wUpLvlAgentCode>)，您的下線<wAgentCName><w2Sex>(<wAgentCode>) 之會籍須於15天內達到相關條件，逾期將被停用，敬希垂注。如有任何查詢，歡迎聯絡您的專屬助理或致電市場拓展部熱線+853 63009911。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent30Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wUpLvlAgentCName><w2UpLvlSex>(<wUpLvlAgentCode>)，您的下線<wAgentCName><w2Sex>(<wAgentCode>) 之會籍須於15天內達到相關條件，逾期將被停用，敬希垂注。如有任何查詢，歡迎聯絡您的專屬助理或致電貴賓服務及客戶關係發展部熱線+853 63000322。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent30Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wUpLvlAgentCName><w2UpLvlSex>(<wUpLvlAgentCode>)，您的下線<wAgentCName><w2Sex>(<wAgentCode>) 之會籍須於15天內達到相關條件，逾期將被停用，敬希垂注。如有任何查詢，歡迎聯絡您的專屬助理/致電市場拓展部熱線+853 63009911/貴賓服務及客戶關係發展部熱線+853 63000322。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent45Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''N'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wUpLvlAgentCName><w2UpLvlSex>(<wUpLvlAgentCode>)，您的下線<wAgentCName><w2Sex>(<wAgentCode>) 之會籍仍未達到相關條件，故已被停用，敬希垂注。如有任何查詢，請聯絡您的專屬助理或致電市場拓展部熱線+853 63009911。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent45Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wUpLvlAgentCName><w2UpLvlSex>(<wUpLvlAgentCode>)，您的下線<wAgentCName><w2Sex>(<wAgentCode>) 之會籍仍未達到相關條件，故已被停用，敬希垂注。如有任何查詢，請聯絡您的專屬助理或致電貴賓服務及客戶關係發展部熱線+853 63000322。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent45Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wUpLvlAgentCName><w2UpLvlSex>(<wUpLvlAgentCode>)，您的下線<wAgentCName><w2Sex>(<wAgentCode>) 之會籍仍未達到相關條件，故已被停用，敬希垂注。如有任何查詢，請聯絡您的專屬助理/致電市場拓展部熱線+853 63009911/貴賓服務及客戶關係發展部熱線+853 63000322。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCode', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wAgentCode', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Sex', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wSex == ''F''', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<wtxtMister>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wUpLvlAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wUpLvlAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wUpLvlAgentCode', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wUpLvlAgentCode', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlSex', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wUpLvlSex == ''F''', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<wtxtMister>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent', -- wTemplateName - varchar(50)
+         N'SpecialCreate.wRemindAgentType == "AGENT"', -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wRemindType == "30Day"', -- wIfCondition - nvarchar(1000)
+         N'<w2Agent30Day_MDFollowStaff><w2Agent30Day_VIPFollowStaff><w2Agent30Day_VIPAndMDFollowStaff>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<w2Agent45Day_MDFollowStaff><w2Agent45Day_VIPFollowStaff><w2Agent45Day_VIPAndMDFollowStaff>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent', -- wTemplateName - varchar(50)
+         N'SpecialCreate.wRemindAgentType == "UPLVLAGENT"', -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wRemindType == "30Day"', -- wIfCondition - nvarchar(1000)
+         N'<w2UpLvlAgent30Day_MDFollowStaff><w2UpLvlAgent30Day_VIPFollowStaff><w2UpLvlAgent30Day_VIPAndMDFollowStaff>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<w2UpLvlAgent45Day_MDFollowStaff><w2UpLvlAgent45Day_VIPFollowStaff><w2UpLvlAgent45Day_VIPAndMDFollowStaff>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent30Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''N'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'Dear <w2Sex> <wAgentCName> (<wAgentCode>), please be noted that your Suncity membership is required to meet the relevant requirements within 15 days, otherwise your membership will be suspended. Should you have any inquiries, please contact your dedicated VIP Executive Assistant or our Market Development Department hotline at +853 63009911.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent30Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'Dear <w2Sex> <wAgentCName> (<wAgentCode>), please be noted that your Suncity membership is required to meet the relevant requirements within 15 days, otherwise your membership will be suspended. Should you have any inquiries, please contact your dedicated VIP Executive Assistant or our VIP Services & Guest Relations Development Department hotline at +853 63000322.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent30Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'Dear <w2Sex> <wAgentCName> (<wAgentCode>), please be noted that your Suncity membership is required to meet the relevant requirements within 15 days, otherwise your membership will be suspended. Should you have any inquiries, please contact your dedicated VIP Executive Assistant, our Market Development Department hotline at +853 63009911 or our VIP Services & Guest Relations Development Department hotline at +853 63000322.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent45Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''N'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'Dear <w2Sex> <wAgentCName> (<wAgentCode>), please be noted that your Suncity membership has been suspended as the relevant requirements are still not met. Sorry for any inconvenience caused. Should you have any inquiries, please contact your dedicated VIP Executive Assistant or our Market Development Department hotline at +853 63009911.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent45Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'Dear <w2Sex> <wAgentCName> (<wAgentCode>), please be noted that your Suncity membership has been suspended as the relevant requirements are still not met. Sorry for any inconvenience caused. Should you have any inquiries, please contact your dedicated VIP Executive Assistant or our VIP Services & Guest Relations Development Department hotline at +853 63000322.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent45Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'Dear <w2Sex> <wAgentCName> (<wAgentCode>), please be noted that your Suncity membership has been suspended as the relevant requirements are still not met. Sorry for any inconvenience caused. Should you have any inquiries, please contact your dedicated VIP Executive Assistant, our Market Development Department hotline at +853 63009911 or our VIP Services & Guest Relations Development Department hotline at +853 63000322.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent30Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''N'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'Dear <w2UpLvlSex> <wUpLvlAgentCName> (<wUpLvlAgentCode>), please be noted that the Suncity membership of your sub-agent <w2Sex> <wAgentCName> (<wAgentCode>) is required to meet the relevant requirements within 15 days, otherwise your membership will be suspended. Should you have any inquiries, please contact your dedicated VIP Executive Assistant or our Market Development Department hotline at +853 63009911.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent30Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'Dear <w2UpLvlSex> <wUpLvlAgentCName> (<wUpLvlAgentCode>), please be noted that the Suncity membership of your sub-agent <w2Sex> <wAgentCName> (<wAgentCode>) is required to meet the relevant requirements within 15 days, otherwise your membership will be suspended. Should you have any inquiries, please contact your dedicated VIP Executive Assistant or our VIP Services & Guest Relations Development Department hotline at +853 63000322.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent30Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'Dear <w2UpLvlSex> <wUpLvlAgentCName> (<wUpLvlAgentCode>), please be noted that the Suncity membership of your sub-agent <w2Sex> <wAgentCName> (<wAgentCode>) is required to meet the relevant requirements within 15 days, otherwise your membership will be suspended. Should you have any inquiries, please contact your dedicated VIP Executive Assistant, our Market Development Department hotline at +853 63009911 or our VIP Services & Guest Relations Development Department hotline at +853 63000322.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent45Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''N'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'Dear <w2UpLvlSex> <wUpLvlAgentCName> (<wUpLvlAgentCode>), please be noted that the Suncity membership of your sub-agent <w2Sex> <wAgentCName> (<wAgentCode>) has been suspended as the relevant requirements are still not met. Should you have any inquiries, please contact your dedicated VIP Executive Assistant or our Market Development Department hotline at +853 63009911.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent45Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'Dear <w2UpLvlSex> <wUpLvlAgentCName> (<wUpLvlAgentCode>), please be noted that the Suncity membership of your sub-agent <w2Sex> <wAgentCName> (<wAgentCode>) has been suspended as the relevant requirements are still not met. Should you have any inquiries, please contact your dedicated VIP Executive Assistant or our VIP Services & Guest Relations Development Department hotline at +853 63000322.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent45Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'Dear <w2UpLvlSex> <wUpLvlAgentCName> (<wUpLvlAgentCode>), please be noted that the Suncity membership of your sub-agent <w2Sex> <wAgentCName> (<wAgentCode>) has been suspended as the relevant requirements are still not met. Should you have any inquiries, please contact your dedicated VIP Executive Assistant, our Market Development Department hotline at +853 63009911 or our VIP Services & Guest Relations Development Department hotline at +853 63000322.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCode', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wAgentCode', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Sex', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wSex == ''F''', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<wtxtMister>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wUpLvlAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wUpLvlAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wUpLvlAgentCode', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wUpLvlAgentCode', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlSex', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wUpLvlSex == ''F''', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<wtxtMister>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent', -- wTemplateName - varchar(50)
+         N'SpecialCreate.wRemindAgentType == "AGENT"', -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wRemindType == "30Day"', -- wIfCondition - nvarchar(1000)
+         N'<w2Agent30Day_MDFollowStaff><w2Agent30Day_VIPFollowStaff><w2Agent30Day_VIPAndMDFollowStaff>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<w2Agent45Day_MDFollowStaff><w2Agent45Day_VIPFollowStaff><w2Agent45Day_VIPAndMDFollowStaff>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent', -- wTemplateName - varchar(50)
+         N'SpecialCreate.wRemindAgentType == "UPLVLAGENT"', -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wRemindType == "30Day"', -- wIfCondition - nvarchar(1000)
+         N'<w2UpLvlAgent30Day_MDFollowStaff><w2UpLvlAgent30Day_VIPFollowStaff><w2UpLvlAgent30Day_VIPAndMDFollowStaff>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<w2UpLvlAgent45Day_MDFollowStaff><w2UpLvlAgent45Day_VIPFollowStaff><w2UpLvlAgent45Day_VIPAndMDFollowStaff>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent30Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''N'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N' <wAgentCName><w2Sex>（<wAgentCode>）、お客様のメンバーシップは、15日以内に関連条件を満たす必要があります。この期間を超えた場合は使用停止となりますので ご注意ください。ご質問がございましたら、専属アシスタントにお問い合わいただくか、マーケティング開発部ホットライン（+ 853 63009911）までお電話ください。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent30Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N' <wAgentCName><w2Sex>（<wAgentCode>）、お客様のメンバーシップは、15日以内に関連条件を満たす必要があります。この期間を超えた場合は使用停止となりますのでご注意ください。 ご質問がございましたら、専属アシスタントにお問い合わせいただくか、VIPサービス及びゲストリレーション開発部ホットライン（+ 853 63000322）までお電話ください。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent30Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N' <wAgentCName><w2Sex>（<wAgentCode>）、お客様のメンバーシップは15日以内に、関連の会員資格をすべて満たさなければなりません。期限を過ぎた場合、すべて無効とさせて頂きますのでご注意ください。 ご不明点等ございましたら、専任アシスタント/マーケティング開拓部ホットライン+853 63009911/VIPサービス及びカスタマーサポート部ホットライン+853 63000322までご連絡くださいますようお願い申し上げます。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent45Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''N'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N' <wAgentCName><w2Sex>（<wAgentCode>）、 お客様のメンバーシップは関連条件に達していないため、使用停止となりました。ご不便をおかけいたしますが、何卒ご了承ください。ご質問がございましたら、専属アシスタントにお問い合わせいただくか、マーケティング開発部ホットライン（+ 853 63009911）までお電話ください。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent45Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N' <wAgentCName><w2Sex>（<wAgentCode>）、 お客様のメンバーシップは関連条件に達していないため、使用停止となりました。ご不便をおかけいたしますが、何卒ご了承ください。ご質問がございましたら、専属アシスタントにお問い合わせいただくか、VIPサービス及びゲストリレーション開発部ホットライン（+ 853  63000322）までお電話ください。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent45Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'<wAgentCName><w2Sex>（<wAgentCode>）、 お客様のメンバーシップは関連条件に達していないため、使用停止となりました。ご不便をおかけいたしますが、何卒ご了承ください。ご不明点等ございましたら、専任アシスタント/マーケティング開拓部ホットライン+853 63009911/VIPサービス及びカスタマーサポート部ホットライン+853 63000322までご連絡くださいますようお願い申し上げます。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent30Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''N'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N' <wUpLvlAgentCName><w2UpLvlSex>（<wUpLvlAgentCode>）、お客様の下位の <wAgentCName><w2Sex>（<wAgentCode>）のメンバーシップは、15日以内に関連条件を満たす必要があります。この期間を超えた場合は使用停止となりますのでご注意ください。ご質問がございましたら、専属アシスタントにお問い合わせいただくか、マーケティング開発部ホットライン（+ 853 63009911）までお電話ください。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent30Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N' <wUpLvlAgentCName><w2UpLvlSex>（<wUpLvlAgentCode>）、お客様の下位の <wAgentCName><w2Sex>（<wAgentCode>）のメンバーシップは、15日以内に関連条件を満たす必要があります。この期間を超えた場合は使用停止となりますのでご注意ください。ご質問がございましたら、専属アシスタントにお問い合わせいただくか、VIPサービス及びゲストリレーション開発部ホットライン（+ 85363000322）までお電話ください。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent30Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N' <wUpLvlAgentCName><w2UpLvlSex>（<wUpLvlAgentCode>）、お客様の下位の <wAgentCName><w2Sex>（<wAgentCode>）のメンバーシップは、15日以内に関連条件を満たす必要があります。この期間を超えた場合は使用停止となりますのでご注意ください。ご不明点等ございましたら、専任アシスタント/マーケティング開拓部ホットライン+853 63009911/VIPサービス及びカスタマーサポート部ホットライン+853 63000322までご連絡くださいますようお願い申し上げます。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent45Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''N'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N' <wUpLvlAgentCName><w2UpLvlSex>（<wUpLvlAgentCode>）、お客様の下位の <wAgentCName><w2Sex>（<wAgentCode>）のメンバーシップは関連条件に達していないため、使用停止となりました。ご不便をおかけいたしますが、何卒ご了承ください。ご質問がございましたら、専属アシスタントにお問い合わせいただくか、マーケティング開発部ホットライン（+ 853  63009911）までお電話ください。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent45Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N' <wUpLvlAgentCName><w2UpLvlSex>（<wUpLvlAgentCode>）、お客様の下位の <wAgentCName><w2Sex>（<wAgentCode>）のメンバーシップは関連条件に達していないため、使用停止となりました。ご不便をおかけいたしますが、何卒ご了承ください。ご質問がございましたら、専属アシスタントにお問い合わせいただくか、VIPサービス及びゲストリレーション開発部ホットライン（+ 853  63000322）までお電話ください。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent45Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N' <wUpLvlAgentCName><w2UpLvlSex>（<wUpLvlAgentCode>）、お客様の下位の <wAgentCName><w2Sex>（<wAgentCode>）のメンバーシップは関連条件に達していないため、使用停止となりました。ご不便をおかけいたしますが、何卒ご了承ください。ご不明点等ございましたら、専任アシスタント/マーケティング開拓部ホットライン+853 63009911/VIPサービス及びカスタマーサポート部ホットライン+853 63000322までご連絡くださいますようお願い申し上げます。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCode', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wAgentCode', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Sex', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wSex == ''F''', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<wtxtMister>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wUpLvlAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wUpLvlAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wUpLvlAgentCode', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wUpLvlAgentCode', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlSex', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wUpLvlSex == ''F''', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<wtxtMister>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent', -- wTemplateName - varchar(50)
+         N'SpecialCreate.wRemindAgentType == "AGENT"', -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wRemindType == "30Day"', -- wIfCondition - nvarchar(1000)
+         N'<w2Agent30Day_MDFollowStaff><w2Agent30Day_VIPFollowStaff><w2Agent30Day_VIPAndMDFollowStaff>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<w2Agent45Day_MDFollowStaff><w2Agent45Day_VIPFollowStaff><w2Agent45Day_VIPAndMDFollowStaff>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent', -- wTemplateName - varchar(50)
+         N'SpecialCreate.wRemindAgentType == "UPLVLAGENT"', -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wRemindType == "30Day"', -- wIfCondition - nvarchar(1000)
+         N'<w2UpLvlAgent30Day_MDFollowStaff><w2UpLvlAgent30Day_VIPFollowStaff><w2UpLvlAgent30Day_VIPAndMDFollowStaff>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<w2UpLvlAgent45Day_MDFollowStaff><w2UpLvlAgent45Day_VIPFollowStaff><w2UpLvlAgent45Day_VIPAndMDFollowStaff>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent30Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''N'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wAgentCName><w2Sex>(<wAgentCode>)，阁下之会籍须于15天内达到相关条件，逾期将被停用，敬希垂注。如有任何查询，欢迎联络您的专属助理或致电市场拓展部热线+853 63009911。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent30Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wAgentCName><w2Sex>(<wAgentCode>)，阁下之会籍须于15天内达到相关条件，逾期将被停用，敬希垂注。如有任何查询，欢迎联络您的专属助理或致电贵宾服务及客户关系发展部热线+853 63000322。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent30Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wAgentCName><w2Sex>(<wAgentCode>)，阁下之会籍须于15天内达到相关条件，逾期将被停用，敬希垂注。如有任何查询，欢迎联络您的专属助理/致电市场拓展部热线+853 63009911/贵宾服务及客户关系发展部热线+853 63000322。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent45Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''N'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wAgentCName><w2Sex>(<wAgentCode>)，因阁下之会籍仍未达到相关条件，故已被停用，不便之处，敬请见谅。如有任何查询，请联络您的专属助理或致电市场拓展部热线+853 63009911。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent45Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wAgentCName><w2Sex>(<wAgentCode>)，因阁下之会籍仍未达到相关条件，故已被停用，不便之处，敬请见谅。如有任何查询，请联络您的专属助理或致电贵宾服务及客户关系发展部热线+853 63000322。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent45Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wAgentCName><w2Sex>(<wAgentCode>)，因阁下之会籍仍未达到相关条件，故已被停用，不便之处，敬请见谅。如有任何查询，请联络您的专属助理/致电市场拓展部热线+853 63009911/贵宾服务及客户关系发展部热线+853 63000322。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent30Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''N'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wUpLvlAgentCName><w2UpLvlSex>(<wUpLvlAgentCode>)，您的下线<wAgentCName><w2Sex>(<wAgentCode>) 之会籍须于15天内达到相关条件，逾期将被停用，敬希垂注。如有任何查询，欢迎联络您的专属助理或致电市场拓展部热线+853 63009911。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent30Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wUpLvlAgentCName><w2UpLvlSex>(<wUpLvlAgentCode>)，您的下线<wAgentCName><w2Sex>(<wAgentCode>) 之会籍须于15天内达到相关条件，逾期将被停用，敬希垂注。如有任何查询，欢迎联络您的专属助理或致电贵宾服务及客户关系发展部热线+853 63000322。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent30Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wUpLvlAgentCName><w2UpLvlSex>(<wUpLvlAgentCode>)，您的下线<wAgentCName><w2Sex>(<wAgentCode>) 之会籍须于15天内达到相关条件，逾期将被停用，敬希垂注。如有任何查询，欢迎联络您的专属助理/致电市场拓展部热线+853 63009911/贵宾服务及客户关系发展部热线+853 63000322。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent45Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''N'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wUpLvlAgentCName><w2UpLvlSex>(<wUpLvlAgentCode>)，您的下线<wAgentCName><w2Sex>(<wAgentCode>) 之会籍仍未达到相关条件，故已被停用，敬希垂注。如有任何查询，请联络您的专属助理或致电市场拓展部热线+853 63009911。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent45Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wUpLvlAgentCName><w2UpLvlSex>(<wUpLvlAgentCode>)，您的下线<wAgentCName><w2Sex>(<wAgentCode>) 之会籍仍未达到相关条件，故已被停用，敬希垂注。如有任何查询，请联络您的专属助理或致电贵宾服务及客户关系发展部热线+853 63000322。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent45Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'尊敬的<wUpLvlAgentCName><w2UpLvlSex>(<wUpLvlAgentCode>)，您的下线<wAgentCName><w2Sex>(<wAgentCode>) 之会籍仍未达到相关条件，故已被停用，敬希垂注。如有任何查询，请联络您的专属助理/致电市场拓展部热线+853 63009911/贵宾服务及客户关系发展部热线+853 63000322。', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCode', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wAgentCode', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Sex', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wSex == ''F''', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<wtxtMister>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wUpLvlAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wUpLvlAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wUpLvlAgentCode', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wUpLvlAgentCode', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlSex', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wUpLvlSex == ''F''', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<wtxtMister>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent', -- wTemplateName - varchar(50)
+         N'SpecialCreate.wRemindAgentType == "AGENT"', -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wRemindType == "30Day"', -- wIfCondition - nvarchar(1000)
+         N'<w2Agent30Day_MDFollowStaff><w2Agent30Day_VIPFollowStaff><w2Agent30Day_VIPAndMDFollowStaff>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<w2Agent45Day_MDFollowStaff><w2Agent45Day_VIPFollowStaff><w2Agent45Day_VIPAndMDFollowStaff>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent', -- wTemplateName - varchar(50)
+         N'SpecialCreate.wRemindAgentType == "UPLVLAGENT"', -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wRemindType == "30Day"', -- wIfCondition - nvarchar(1000)
+         N'<w2UpLvlAgent30Day_MDFollowStaff><w2UpLvlAgent30Day_VIPFollowStaff><w2UpLvlAgent30Day_VIPAndMDFollowStaff>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<w2UpLvlAgent45Day_MDFollowStaff><w2UpLvlAgent45Day_VIPFollowStaff><w2UpLvlAgent45Day_VIPAndMDFollowStaff>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent30Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''N'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'<wAgentCName><w2Sex> (<wAgentCode>), 고객님의 멤버쉽은 15일내에 관련된 조건에 맟춰야 하고 기간이 초과하면 멤버쉽이 종료됨에 유의하시길 바랍니다. 문의 사항은 선시티 멤버쉽부 +853 63009911로 연락 주십시오.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent30Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'<wAgentCName><w2Sex> (<wAgentCode>), 고객님의 멤버쉽은 15일내에 관련된 조건에 맟춰야 하고 기간이 초과하면 멤버쉽이 종료됨에 유의하시길 바랍니다. 문의 사항은 고객님 담당  직원이나 시장부 핫라인+853 63000322로 연락주시기 바랍니다.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent30Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'<wAgentCName><w2Sex> (<wAgentCode>), 귀하의 회원 자격은 15 일 이내에 관련 조건을 만족시켜야하므로. 기한이 넘으면 사용 중지할수있으니 주의를 기울여주시기바랍니다. 문의 사항이 있으시면 언제든지 전담 보좌관,시장 개척부 혹은 귀빈서비스 및 고객 관계 개발부 에 문의하기바랍니다        
+시장개척부핫라인: +853 63009911  
+귀빈서비스 및 고객 관계 개발부핫라인:+853 63000322', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent45Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''N'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'<wAgentCName><w2Sex> (<wAgentCode>), 고객님은 관련된 조건에 부합하지 않아   멤버쉽이 이미 종료되었습니다. 불편을 드린 점 양해 부탁드립니다.  문의 사항은 고객님 담당 직원이나  시장부  핫라인+853 63009911로 연락주시길  바랍니다.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent45Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'<wAgentCName><w2Sex> (<wAgentCode>), 고객님은 관련된 조건에 부합하지 않아   멤버쉽이 이미 종료되었습니다. 불편을 드린 점 양해 부탁드립니다.  문의 사항은 고객님 담당 직원이나  VIP 서비스 및 고객관리부  핫라인+853 63000322로 연락주시길 바랍니다.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent45Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'<wAgentCName><w2Sex> (<wAgentCode>), 고객님의 멤버쉽은 관련된 조건에 부합하지 않아 멤버쉽이 이미 종료되었습니다.  불편을 드린 점 양해 부탁드립니다. 문의 사항이 있으시면 언제든지 전담 보좌관,시장 개척부 혹은 귀빈서비스 및 고객 관계 개발부 에 문의하기바랍니다        
+시장개척부핫라인: +853 63009911  
+귀빈서비스 및 고객 관계 개발부핫라인:+853 63000322', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent30Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''N'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'<wUpLvlAgentCName><w2UpLvlSex> (<wUpLvlAgentCode>), 고객님의 하부 라인 <wAgentCName><w2Sex> (<wAgentCode>) 의 멤버쉽은 15일내에 관련된 조건에 맟춰야 하고 기간이 초과하면  멤버쉽이 종료됨에 유의하시길 바랍니다. 문의 사항은 고객님 담당 직원이나  VIP 서비스 및 고객관리부  핫라인+853 63009911로 연락 주시기 바랍니다.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent30Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'<wUpLvlAgentCName><w2UpLvlSex> (<wUpLvlAgentCode>), 고객님의 하부 라인 <wAgentCName><w2Sex> (<wAgentCode>) 의 멤버쉽은 15일내에 관련된 조건에 맟춰야 하고 기간이 초과하면  멤버쉽이 종료됨에 유의하시길 바랍니다. 문의 사항은 고객님 담당 직원이나  VIP 서비스 및 고객관리부  핫라인+853 63000322로 연락주시길 바랍니다.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent30Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'<wUpLvlAgentCName><w2UpLvlSex> (<wUpLvlAgentCode>), 고객님의 하부 라인 <wAgentCName><w2Sex> (<wAgentCode>) 의 멤버쉽은 15일내에 관련된 조건에 맟춰야 하고 기간이 초과하면  멤버쉽이 종료됨에 유의하시길 바랍니다. 
+문의 사항이 있으시면 언제든지 전담 보좌관,시장 개척부 혹은 귀빈서비스 및 고객 관계 개발부 에 문의하기바랍니다        
+시장개척부핫라인: +853 63009911  
+귀빈서비스 및 고객 관계 개발부핫라인:+853 63000322', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent45Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''N'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'<wUpLvlAgentCName><w2UpLvlSex> (<wUpLvlAgentCode>), 고객님의 하부 라인 <wAgentCName><w2Sex> (<wAgentCode>) 의  멤버쉽은 관련된 조건에 부합하지 않아 멤버쉽이 이미 종료되었습니다.  불편을 드린 점 양해 부탁드립니다. 문의 사항은 고객님 담당 직원이나  시장부  핫라인 +853 63009911로 연락주시길 바랍니다.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent45Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'<wUpLvlAgentCName><w2UpLvlSex> (<wUpLvlAgentCode>), 고객님의 하부 라인 <wAgentCName><w2Sex> (<wAgentCode>) 의  멤버쉽은 관련된 조건에 부합하지 않아 멤버쉽이 이미 종료되었습니다.  불편을 드린 점 양해 부탁드립니다. 문의 사항은 고객님 담당 직원이나   VIP 서비스 및 고객관리부  핫라인+853 63000322로 연락주시길 바랍니다.', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent45Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'<wUpLvlAgentCName><w2UpLvlSex> (<wUpLvlAgentCode>), 고객님의 하부 라인 <wAgentCName><w2Sex> (<wAgentCode>) 의  멤버쉽은 관련된 조건에 부합하지 않아 멤버쉽이 이미 종료되었습니다.  불편을 드린 점 양해 부탁드립니다.문의 사항이 있으시면 언제든지 전담 보좌관,시장 개척부 혹은 귀빈서비스 및 고객 관계 개발부 에 문의하기바랍니다        
+시장개척부핫라인: +853 63009911  
+귀빈서비스 및 고객 관계 개발부핫라인:+853 63000322', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCode', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wAgentCode', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Sex', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wSex == ''F''', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<wtxtMister>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wUpLvlAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wUpLvlAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wUpLvlAgentCode', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wUpLvlAgentCode', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlSex', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wUpLvlSex == ''F''', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<wtxtMister>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent', -- wTemplateName - varchar(50)
+         N'SpecialCreate.wRemindAgentType == "AGENT"', -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wRemindType == "30Day"', -- wIfCondition - nvarchar(1000)
+         N'<w2Agent30Day_MDFollowStaff><w2Agent30Day_VIPFollowStaff><w2Agent30Day_VIPAndMDFollowStaff>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<w2Agent45Day_MDFollowStaff><w2Agent45Day_VIPFollowStaff><w2Agent45Day_VIPAndMDFollowStaff>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent', -- wTemplateName - varchar(50)
+         N'SpecialCreate.wRemindAgentType == "UPLVLAGENT"', -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wRemindType == "30Day"', -- wIfCondition - nvarchar(1000)
+         N'<w2UpLvlAgent30Day_MDFollowStaff><w2UpLvlAgent30Day_VIPFollowStaff><w2UpLvlAgent30Day_VIPAndMDFollowStaff>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<w2UpLvlAgent45Day_MDFollowStaff><w2UpLvlAgent45Day_VIPFollowStaff><w2UpLvlAgent45Day_VIPAndMDFollowStaff>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent30Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''N'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'<w2Sex><wAgentCName> (<wAgentCode>) สมาชิกภาพของท่านจะต้องบรรลุเงื่อนไขที่เกี่ยวข้องภายใน 15 วัน โปรดรับทราบหากเลยกำหนดจะถูกระงับสิทธิ์ด้วย ถ้าหากมีข้อสงสัยประการใด  ท่านสามารถโทรไปสอบถามได้ที่ผู้ช่วยพิเศษหรือฝ่ายขยายการตลาดโดยเฉพาะที่สายด่วน +853 63009911', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent30Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'<w2Sex><wAgentCName> (<wAgentCode>) สมาชิกภาพของท่านจะต้องบรรลุเงื่อนไขที่เกี่ยวข้องภายใน 15 วัน โปรดทราบหากเลยกำหนดจะถูกระงับสิทธิ์ ถ้าหากมีข้อสอบสงสัยประการใด ท่านสามารถโทรไปสอบถามได้ที่ฝ่ายบริการวีไอพีและพัฒนาความสัมพันธ์ลูกค้าโดยเฉพาะที่ที่สายด่วน +853 63000322', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent30Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'<w2Sex><wAgentCName> (<wAgentCode>) สมาชิกภาพของคุณต้องปฏิบัติตามเงื่อนไขที่กำหนดภายใน 15 วัน มิฉะนั้นจะสิ้นสภาพ  ขอขอบคุณต่อความใส่ใจของคุณในเรื่องนี้ สำหรับการสอบถามใด ๆ กรุณาติดต่อสายด่วนผู้ช่วยเฉพาะ/แผนกการตลาด +853 63009911 / สายด่วนบริการลูกค้าและการพัฒนาความสัมพันธ์กับลูกค้า +853 63000322', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent45Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''N'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'<w2Sex><wAgentCName> (<wAgentCode>) เนื่องจากสมาชิกภาพของท่านไม่สามารถบรรลุเงื่อนไขที่เกี่ยวข้องเหมือนเดิม ก็จะถูกระงับสิทธิ์ ทั้งนี้ต้องขออภัยในความไม่สะดวกมา ณ ที่นี้ด้วย  ถ้าหากมีข้อสงสัยประการใด ท่านสามารถโทรไปสอบถามได้ที่ผู้ช่วยพิเศษหรือฝ่ายขยายการตลาดโดยเฉพาะที่สายด่วน +853 63009911', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent45Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'<w2Sex><wAgentCName> (<wAgentCode>) เนื่องจากสมาชิกภาพของท่านไม่สามารถบรรลุเงื่อนไขที่เกี่ยวข้องเหมือนเดิม ก็จะถูกระงับสิทธิ์ ทั้งนี้ต้องขออภัยในความไม่สะดวกมา ณ ที่นี้ด้วย ถ้าหากมีข้อสงสัยประการใด ท่านสามารถโทรไปสอบถามได้ที่ฝ่ายบริการวีไอพีหรือผู้ช่วยพิเศษหรือฝ่ายขยายการตลาดโดยเฉพาะที่สายด่วน +853 63000322', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Agent45Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wIsExistVIPFollow == ''Y'' && SpecialCreate.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'<w2Sex><wAgentCName> (<wAgentCode>) เนื่องจากสมาชิกภาพของท่านไม่สามารถบรรลุเงื่อนไขที่เกี่ยวข้องเหมือนเดิม ก็จะถูกระงับสิทธิ์ ทั้งนี้ต้องขออภัยในความไม่สะดวกมา ณ ที่นี้ด้วย ถ้าหากมีข้อสงสัยประการใด สำหรับการสอบถามใด ๆ กรุณาติดต่อสายด่วนผู้ช่วยเฉพาะ/แผนกการตลาด +853 63009911 / สายด่วนบริการลูกค้าและการพัฒนาความสัมพันธ์กับลูกค้า +853 63000322', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent30Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''N'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'<w2UpLvlSex><wUpLvlAgentCName> (<wUpLvlAgentCode>) สมาชิกภาพของสายล่างขอ<w2Sex><wAgentCName> (<wAgentCode>)  จะต้องบรรลุเงื่อนไขที่เกี่ยวข้องภายใน 15 วัน โปรดทราบหากเลยกำหนดจะถูกระงับสิทธิ์ ถ้าหากมีข้อสงสัยประการใด ท่านสามารถโทรไปสอบถามได้ที่ผู้ช่วยพิเศษหรือฝ่ายขยายการตลาดโดยเฉพาะสายด่วน+853 63009911', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent30Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'<w2UpLvlSex><wUpLvlAgentCName> (<wUpLvlAgentCode>) สมาชิกภาพของสายล่างขอ<w2Sex><wAgentCName> (<wAgentCode>)  จะต้องบรรลุเงื่อนไขที่เกี่ยวข้องภายใน 15 วัน โปรดทราบหากเลยกำหนดจะถูกระงับสิทธิ์ ถ้าหากมีข้อสอบถามใดๆ ท่านสามารถโทรไปสอบถามได้ที่ฝ่ายบริการวีไอพีหรือผู้ช่วยพิเศษหรือฝ่ายขยายการตลาดโดยเฉพาะที่สายด่วน +853 63000322', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent30Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'<w2UpLvlSex><wUpLvlAgentCName> (<wUpLvlAgentCode>) สมาชิกภาพของสายล่างขอ<w2Sex><wAgentCName> (<wAgentCode>)  จะต้องบรรลุเงื่อนไขที่เกี่ยวข้องภายใน 15 วัน โปรดทราบหากเลยกำหนดจะถูกระงับสิทธิ์ สำหรับการสอบถามใด ๆ กรุณาติดต่อสายด่วนผู้ช่วยเฉพาะ/แผนกการตลาด +853 63009911 / สายด่วนบริการลูกค้าและการพัฒนาความสัมพันธ์กับลูกค้า +853 63000322', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent45Day_MDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''N'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'<w2UpLvlSex><wUpLvlAgentCName> (<wUpLvlAgentCode>) สมาชิกภาพของสายล่างขอ<w2Sex><wAgentCName> (<wAgentCode>) ไม่สามารถบรรลุเงื่อนไขที่เกี่ยวข้องเหมือนเดิม ก็จะถูกระงับสิทธิ์ โปรดรับทราบด้วย ถ้าหากมีสงสัยประการใด ท่านสามารถโทรไปสอบถามได้ที่ผู้ช่วยพิเศษหรือฝ่ายขยายการตลาดโดยเฉพาะสายด่วน+853 63009911', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent45Day_VIPFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
+         N'<w2UpLvlSex><wUpLvlAgentCName> (<wUpLvlAgentCode>) สมาชิกภาพของสายล่างขอ<w2Sex><wAgentCName> (<wAgentCode>) ไม่สามารถบรรลุเงื่อนไขที่เกี่ยวข้องเหมือนเดิม ก็จะถูกระงับสิทธิ์ โปรดรับทราบด้วย ถ้าหากมีสังสัยประการใด ท่านสามารถโทรไปสอบถามได้ที่ฝ่ายบริการวีไอพีหรือผู้ช่วยพิเศษหรือฝ่ายขยายการตลาดโดยเฉพาะที่สายด่วน +853 63000322', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlAgent45Day_VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'(SpecialCreate.wUpLvlIsExistVIPFollow == ''Y'' && SpecialCreate.wUpLvlIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
+         N'<w2UpLvlSex><wUpLvlAgentCName> (<wUpLvlAgentCode>) สมาชิกภาพของสายล่างขอ<w2Sex><wAgentCName> (<wAgentCode>) ไม่สามารถบรรลุเงื่อนไขที่เกี่ยวข้องเหมือนเดิม ก็จะถูกระงับสิทธิ์ โปรดรับทราบด้วย สำหรับการสอบถามใด ๆ กรุณาติดต่อสายด่วนผู้ช่วยเฉพาะ/แผนกการตลาด +853 63009911 / สายด่วนบริการลูกค้าและการพัฒนาความสัมพันธ์กับลูกค้า +853 63000322', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCode', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wAgentCode', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Sex', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wSex == ''F''', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<wtxtMister>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wUpLvlAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wUpLvlAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wUpLvlAgentCode', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'SpecialCreate.wUpLvlAgentCode', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2UpLvlSex', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'SpecialCreate.wUpLvlSex == ''F''', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<wtxtMister>', -- wIfFalseTemplateValue - nvarchar(1000)
+         NULL, -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         )
+
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL3 WHERE wTemplateType = 'SMS_AGENT_SPECIALCREATE_REMIND')
+BEGIN
+INSERT INTO dbo.mSMSLexL3 (wSMSLex3Id, wTemplateType, wLang, wRecipientType, wTemplateName, wTemplateDesc, wValue)
+VALUES  (NULL, -- wSMSLex3Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'txtMiss', -- wTemplateName - nvarchar(40)
+         N'小姐 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'小姐'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'txtMister', -- wTemplateName - nvarchar(40)
+         N'先生 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'先生'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'txtMiss', -- wTemplateName - nvarchar(40)
+         N'小姐 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'Ms.'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'txtMister', -- wTemplateName - nvarchar(40)
+         N'先生 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'Mr.'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'txtMiss', -- wTemplateName - nvarchar(40)
+         N'小姐 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'様'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'txtMister', -- wTemplateName - nvarchar(40)
+         N'先生 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'様'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'txtMiss', -- wTemplateName - nvarchar(40)
+         N'小姐 - 簡體中文', -- wTemplateDesc - nvarchar(100)
+         N'小姐'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'txtMister', -- wTemplateName - nvarchar(40)
+         N'先生 - 簡體中文', -- wTemplateDesc - nvarchar(100)
+         N'先生'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'txtMiss', -- wTemplateName - nvarchar(40)
+         N'小姐 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'님'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'txtMister', -- wTemplateName - nvarchar(40)
+         N'先生 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'님'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'txtMiss', -- wTemplateName - nvarchar(40)
+         N'小姐 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'เรียนนาย'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENT_SPECIALCREATE_REMIND', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'txtMister', -- wTemplateName - nvarchar(40)
+         N'先生 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'นางสาว'  -- wValue - nvarchar(3000)
+         )
+END
+

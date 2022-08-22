@@ -1,0 +1,42 @@
+CREATE TABLE [test].[eME_BFTran]
+(
+[RowID] [bigint] NOT NULL IDENTITY(1, 1),
+[wKey] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wCompNo] [int] NOT NULL CONSTRAINT [DF__eBFTran_M__wComp__1B30296E] DEFAULT ((0)),
+[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBFTran_M__wCage__1C244DA7] DEFAULT (''),
+[wPeriodCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wDate] [date] NULL,
+[wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eBFTran_M__wCurD__1D1871E0] DEFAULT ([dbo].[fnUTC8Now]()),
+[wTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBFTran_M__wTran__1E0C9619] DEFAULT (''),
+[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBFTran_M__wAgen__1F00BA52] DEFAULT (''),
+[wFrAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBFTran_M__wFrAg__1FF4DE8B] DEFAULT (''),
+[wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eSettleBF_ME__wCurrCode] DEFAULT (''),
+[wInAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__eBFTran_M__wInAm__21DD26FD] DEFAULT ((0)),
+[wOutAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__eBFTran_M__wOutA__22D14B36] DEFAULT ((0)),
+[wExpirePeriod] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eSettleBF_ME__wExpi__725BF7F6] DEFAULT (''),
+[wActionType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBFTran_M__wActi__24B993A8] DEFAULT (''),
+[wItemGrp] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBFTran_M__wItem__25ADB7E1] DEFAULT (''),
+[wRemark] [nvarchar] (150) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wTotSetAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__eBFTran_M__wTotS__26A1DC1A] DEFAULT ((0)),
+[wLastSettleDate] [date] NULL,
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBFTran_M__wStat__27960053] DEFAULT ('O'),
+[wUpdBy] [bigint] NULL,
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eBFTran_M__wUpdD__288A248C] DEFAULT ([dbo].[fnUTC8Now]()),
+[wSettleTranNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wPeriodCodeIn_Process] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wBFRID] [bigint] NULL,
+[wSettleInstantTranNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wFxRate] [numeric] (12, 6) NULL,
+[wInAmtHKD] [numeric] (18, 4) NULL,
+[wOutAmtHKD] [numeric] (18, 4) NULL,
+[wTotSetAmtHKD] [numeric] (18, 4) NULL,
+[wExpGroup] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wPointType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wMonthlyInterestRID] [bigint] NULL,
+[wIsTransfer] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eBFTran_ME_wIsTransfer] DEFAULT ('N')
+) ON [OLTP_DFG]
+GO
+ALTER TABLE [test].[eME_BFTran] ADD CONSTRAINT [PK__eSettleBFTran_ME__67DE6983] PRIMARY KEY CLUSTERED  ([RowID], [wKey]) ON [OLTP_DFG]
+GO
