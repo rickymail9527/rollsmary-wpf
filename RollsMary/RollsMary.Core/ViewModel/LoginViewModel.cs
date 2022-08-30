@@ -956,12 +956,12 @@ namespace RollsMary.Core.ViewModel {
                 GetPaymentMethodLst();
                 GetInTouchIdentityLst();
                 LoginInfo.wIsCounter = wIsCounter;
-                if (LoginInfo.wIsCounter && string.IsNullOrEmpty(LoginInfo.wDevice) && SysInfo.GetLoginInfoSysParam("ON_TELB", "") != "Y") {//新SCM系統不需要顯示Monitor
-                    Process.Start(AppDomain.CurrentDomain.BaseDirectory + "/RollsMary.Monitor.exe");
-                    //sendMessage
-                    Func.SendMoniterMessage(new DualMonDataModel() { wMsgType = "LoremCommon", wMsgInfo = LoginInfo.wGroupMessage });
-                    Func.SendMoniterMessage(new DualMonDataModel() { wMsgType = "LoremCage", wMsgInfo = LoginInfo.wCompMessage });
-                }
+                //if (LoginInfo.wIsCounter && string.IsNullOrEmpty(LoginInfo.wDevice) && SysInfo.GetLoginInfoSysParam("ON_TELB", "") != "Y") {//新SCM系統不需要顯示Monitor
+                //    Process.Start(AppDomain.CurrentDomain.BaseDirectory + "/RollsMary.Monitor.exe");
+                //    //sendMessage
+                //    Func.SendMoniterMessage(new DualMonDataModel() { wMsgType = "LoremCommon", wMsgInfo = LoginInfo.wGroupMessage });
+                //    Func.SendMoniterMessage(new DualMonDataModel() { wMsgType = "LoremCage", wMsgInfo = LoginInfo.wCompMessage });
+                //}
                 IsBusy = false;
                 MainWindow main = new MainWindow();
                 Window win = Application.Current.MainWindow;
