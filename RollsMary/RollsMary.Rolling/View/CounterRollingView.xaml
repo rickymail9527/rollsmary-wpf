@@ -451,10 +451,10 @@
                                         </GridViewColumn>
                                         <GridViewColumn CellTemplate="{StaticResource Template_AgentCardCodeDisplay}" Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}" />
                                         <!--<GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.global_txtCName}" />-->
-                                        
-                                        <GridViewColumn >
-                                            <GridViewColumn.Header >
-                                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.global_txtCName}" >
+
+                                        <GridViewColumn>
+                                            <GridViewColumn.Header>
+                                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.global_txtCName}">
                                                     <TextBlock.InputBindings>
                                                         <MouseBinding Command="{Binding ShowNameColumnCommand}" MouseAction="LeftClick" />
                                                     </TextBlock.InputBindings>
@@ -463,9 +463,7 @@
 
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock 
-                                    Text="{Binding wCName, Mode=TwoWay}"
-                                    Visibility="{Binding DataContext.VisNameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"/>
+                                                    <TextBlock Text="{Binding wCName, Mode=TwoWay}" Visibility="{Binding DataContext.VisNameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}" />
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>

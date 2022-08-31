@@ -1,10 +1,10 @@
-﻿using System.Collections.Generic;
-using GalaSoft.MvvmLight.Command;
+﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System.Collections.Generic;
 namespace RollsMary.TeleBet.ViewModel.Popup {
 
     /// <summary>
@@ -110,6 +110,9 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
                             break;
                         case "KRW":
                             RatioLst = Share.Global.OptionLst.TelebetRatioOptLst.KRWRatioOptionsPHL;
+                            break;
+                        case "UST":
+                            RatioLst = Share.Global.OptionLst.TelebetRatioOptLst.USDRatioOptionsVNM;
                             break;
                     }
                 } else {

@@ -2,9 +2,9 @@
     x:Class="RollsMary.Base.View.UserControls.UcDataSummaryByPeriodView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
@@ -127,10 +127,14 @@
                             GroupName="ShowAgentLevel"
                             IsChecked="{Binding wRbNameShow, Mode=TwoWay}" />
                         <Border>
-                            <StackPanel Margin="0,0,0,0" DockPanel.Dock="Left" Orientation="Horizontal" Visibility="{Binding IsShowHiddenPlay, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <StackPanel
+                                Margin="0,0,0,0"
+                                DockPanel.Dock="Left"
+                                Orientation="Horizontal"
+                                Visibility="{Binding IsShowHiddenPlay, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <i:Interaction.Triggers>
                                     <i:EventTrigger EventName="MouseLeftButtonDown">
-                                        <i:InvokeCommandAction Command="{Binding ShowHiddenPlay_RbCommand}"   />
+                                        <i:InvokeCommandAction Command="{Binding ShowHiddenPlay_RbCommand}" />
                                     </i:EventTrigger>
                                 </i:Interaction.Triggers>
                                 <TextBlock
@@ -139,8 +143,8 @@
                                     Text="{x:Static lang:Lang.wIsHiddenPlay}" />
                                 <CheckBox
                                     Margin="5,0,0,0"
-                                    Command="{Binding ShowHiddenPlay_RbCommand}" 
-                                    IsChecked="{Binding Path=wIsHiddenPlay_Rb, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}"/>
+                                    Command="{Binding ShowHiddenPlay_RbCommand}"
+                                    IsChecked="{Binding Path=wIsHiddenPlay_Rb, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" />
                             </StackPanel>
                         </Border>
                     </StackPanel>

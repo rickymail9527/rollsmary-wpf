@@ -1,13 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Windows;
-using GalaSoft.MvvmLight.CommandWpf;
+﻿using GalaSoft.MvvmLight.CommandWpf;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows;
 
 namespace RollsMary.Base.ViewModel.UserControls {
     public class UcCreditDescViewModel : ViewModelBase {
@@ -1024,7 +1024,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     pAgentCodeIn = AgentCodeIn,
                     pYearMth = UcDateVM.wYearMth
                 });
-                AgentPointAndCommByYearMthResult = _pointCommRp.wLst.ToList();
+                if (_pointCommRp.wLst != null) {
+                    AgentPointAndCommByYearMthResult = _pointCommRp.wLst.ToList();
+                }
 
                 //GetSettleTranCommSummaryRp _stcRp = new GetSettleTranCommSummaryRp();
                 //_stcRp = await __repository.GetSettleTranCommSummaryAsync(new GetSettleTranCommSummaryRt() {

@@ -556,40 +556,36 @@
                                         <!--<GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.wCName}" />-->
 
 
-                                        <GridViewColumn >
-                                            <GridViewColumn.Header >
-                                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wCName}" >
+                                        <GridViewColumn>
+                                            <GridViewColumn.Header>
+                                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wCName}">
                                                     <TextBlock.InputBindings>
-                                                        <MouseBinding Command="{Binding DataContext.ShowNameColumnCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick"/>
+                                                        <MouseBinding Command="{Binding DataContext.ShowNameColumnCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick" />
                                                     </TextBlock.InputBindings>
                                                 </TextBlock>
                                             </GridViewColumn.Header>
 
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock 
-                                                        Text="{Binding wAgentCName, Mode=TwoWay}"
-                                                        Visibility="{Binding DataContext.VisNameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"/>
+                                                    <TextBlock Text="{Binding wAgentCName, Mode=TwoWay}" Visibility="{Binding DataContext.VisNameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}" />
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
 
                                         <!--<GridViewColumn DisplayMemberBinding="{Binding wCustName}" Header="{x:Static lang:Lang.wCustName}" />-->
 
-                                        <GridViewColumn >
-                                            <GridViewColumn.Header >
-                                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wCustName}" >
+                                        <GridViewColumn>
+                                            <GridViewColumn.Header>
+                                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wCustName}">
                                                     <TextBlock.InputBindings>
-                                                        <MouseBinding Command="{Binding DataContext.ShowCustNameColumnCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick"/>
+                                                        <MouseBinding Command="{Binding DataContext.ShowCustNameColumnCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick" />
                                                     </TextBlock.InputBindings>
                                                 </TextBlock>
                                             </GridViewColumn.Header>
 
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock 
-                                                        Text="{Binding wCustName, Mode=TwoWay}"
-                                                        Visibility="{Binding DataContext.VisCustNameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"/>
+                                                    <TextBlock Text="{Binding wCustName, Mode=TwoWay}" Visibility="{Binding DataContext.VisCustNameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}" />
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
@@ -617,7 +613,7 @@
                                         <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wRoomCfmCode}" Header="{x:Static lang:Lang.wRoomCfmCode}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wVoucherDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wVoucherDt}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wExpGroup}" Header="{x:Static lang:Lang.wExpGroup}"/>
+                                        <GridViewColumn DisplayMemberBinding="{Binding wExpGroup}" Header="{x:Static lang:Lang.wExpGroup}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wExtUpdBy}" Header="{x:Static lang:Lang.txtOwner}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wUpdCName}" Header="{x:Static lang:Lang.wUpdByCName}" />
                                     </GridView>

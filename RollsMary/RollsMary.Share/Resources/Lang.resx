@@ -2986,7 +2986,7 @@
     <value>儲存</value>
   </data>
 	<data name="global_txtSCMTelB" xml:space="preserve">
-    <value>SCM電投</value>
+    <value>HBet電投</value>
   </data>
 	<data name="global_txtSearchAgent" xml:space="preserve">
     <value>搜尋戶口</value>
@@ -10619,10 +10619,10 @@
     <value>今日參與的行程</value>
   </data>
 	<data name="txtSCMCustStatus" xml:space="preserve">
-    <value>SCM客人概況</value>
+    <value>HBet客人概況</value>
   </data>
 	<data name="txtSCMGunner" xml:space="preserve">
-    <value>SCM電投員</value>
+    <value>HBet電投員</value>
   </data>
 	<data name="txtSearchByBarcode" xml:space="preserve">
     <value>條碼</value>
@@ -11699,13 +11699,13 @@
     <value>Rollsmary 買碼要求已確認</value>
   </data>
 	<data name="txtTelbSysStageOptLst_v1_3" xml:space="preserve">
-    <value>Call SCM 快速存入</value>
+    <value>Call HBet 快速存入</value>
   </data>
 	<data name="txtTelbSysStageOptLst_v1_4" xml:space="preserve">
     <value>Rollsmary 買碼成功</value>
   </data>
 	<data name="txtTelbSysStageOptLst_v1_5" xml:space="preserve">
-    <value>Call SCM 買碼成功</value>
+    <value>Call HBet 買碼成功</value>
   </data>
 	<data name="txtTelbSysStageOptLst_v1_8" xml:space="preserve">
     <value>客人離場</value>
@@ -22069,6 +22069,9 @@
 	<data name="global_txtLanguage_Label" xml:space="preserve">
     <value>語言 :</value>
   </data>
+  <data name="global_txtSystemLanguage_Label" xml:space="preserve">
+    <value>系統語言</value>
+  </data>
 	<data name="global_txtStateCountry_Label" xml:space="preserve">
     <value>國籍 (省/市/縣) :</value>
   </data>
@@ -27797,10 +27800,10 @@
     <value>離場結算</value>
   </data>
 	<data name="typeTELEBWALLETTRAN_SCMRPT_Core" xml:space="preserve">
-    <value>錢包出入數(SCM)報表</value>
+    <value>錢包出入數(HBet)報表</value>
   </data>
 	<data name="typeTELEBWALLETTRAN_SCMRPT_Report" xml:space="preserve">
-    <value>錢包出入數(SCM)報表</value>
+    <value>錢包出入數(HBet)報表</value>
   </data>
 	<data name="msgRepeatCardCode" xml:space="preserve">
     <value>不能使用重複的卡號碼</value>
@@ -32115,7 +32118,7 @@
     <value>未有</value>
   </data>
 	<data name="txt_CallOut_status" xml:space="preserve">
-    <value>SCM狀態</value>
+    <value>HBet狀態</value>
   </data>
 	<data name="txt_CallOut_success" xml:space="preserve">
     <value>成功</value>

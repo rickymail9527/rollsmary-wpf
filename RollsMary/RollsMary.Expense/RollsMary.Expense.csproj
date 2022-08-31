@@ -91,6 +91,7 @@
     <Compile Include="ViewModel\BTMVisaCardApplyLstViewModel.cs" />
     <Compile Include="ViewModel\BTMVisaCardLstViewModel.cs" />
     <Compile Include="ViewModel\BTMVisaCardCreditViewModel.cs" />
+    <Compile Include="ViewModel\ExpTranDtlViewModel.cs" />
     <Compile Include="ViewModel\ExpTranSunPosDtlViewModel.cs" />
     <Compile Include="ViewModel\ExpTranSunPosLstViewModel.cs" />
     <Compile Include="ViewModel\SetCreditViewModel.cs" />
@@ -118,6 +119,9 @@
     </Compile>
     <Compile Include="View\BTMVisaCardCreditView.xaml.cs">
       <DependentUpon>BTMVisaCardCreditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ExpTranDtlView.xaml.cs">
+      <DependentUpon>ExpTranDtlView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\ExpTranSunPosDtlView.xaml.cs">
       <DependentUpon>ExpTranSunPosDtlView.xaml</DependentUpon>
@@ -180,6 +184,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\BTMVisaCardCreditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ExpTranDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

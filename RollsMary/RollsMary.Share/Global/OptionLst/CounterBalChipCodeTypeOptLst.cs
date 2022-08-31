@@ -27,16 +27,20 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_org.Add(new Tuple<string, string, string, string>("mac01", "CNYA", "A", "80,23"));
             __lst_org.Add(new Tuple<string, string, string, string>("mac01", "CNYB", "B", "80,23"));
 
-            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "CNYA", "A", "30"));
-            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "CNYB", "B", "30"));
+            //__lst_org.Add(new Tuple<string, string, string, string>("philip02", "CNYA", "A", "30"));
+            //__lst_org.Add(new Tuple<string, string, string, string>("philip02", "CNYB", "B", "30"));
             //__lst_org.Add(new Tuple<string, string, string, string>("philip02", "EB", "B", "30,34"));--2018-08-13 B數去掉EB的, 因為拆了好E投櫃數表
 
-            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "HKDCNYA", "A", "33,34,36,37,38,39,41,43,96,97"));
-            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "HKDCNYB", "B", "33,34,36,37,38,39,41,43,96,97"));
-            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "PHPA", "A", "33,34,36,37,38,39,41,43,96,97"));
-            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "PHPB", "B", "33,34,36,37,38,39,41,43,96,97"));
-            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "TWDA", "A", "43"));
-            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "TWDB", "B", "43"));
+            //__lst_org.Add(new Tuple<string, string, string, string>("philip02", "HKDCNYA", "A", "33,34,36,37,38,39,41,43,96,97"));
+            //__lst_org.Add(new Tuple<string, string, string, string>("philip02", "HKDCNYB", "B", "33,34,36,37,38,39,41,43,96,97"));
+            //__lst_org.Add(new Tuple<string, string, string, string>("philip02", "PHPA", "A", "33,34,36,37,38,39,41,43,96,97"));
+            //__lst_org.Add(new Tuple<string, string, string, string>("philip02", "PHPB", "B", "33,34,36,37,38,39,41,43,96,97"));
+            //__lst_org.Add(new Tuple<string, string, string, string>("philip02", "TWDA", "A", "43"));
+            //__lst_org.Add(new Tuple<string, string, string, string>("philip02", "TWDB", "B", "43"));
+            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "HKD", "A", "33"));
+            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "HKD", "B", "33"));
+            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "PHP", "A", "33"));
+            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "PHP", "B", "33"));
 
             __lst_org.Add(new Tuple<string, string, string, string>("viet01", "HKDCNYA", "A", ""));
             __lst_org.Add(new Tuple<string, string, string, string>("viet01", "HKDCNYB", "B", ""));
@@ -53,24 +57,26 @@ namespace RollsMary.Share.Global.OptionLst {
 
 
             //2018-08-13 OP#20985 好E投櫃數表
-            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "EB", "EAB", "30,34,43"));
+            //__lst_org.Add(new Tuple<string, string, string, string>("philip02", "EB", "EAB", "30,34,43"));
 
             //Poker櫃數表
-            __lst_org.Add(new Tuple<string, string, string, string>("mac01", "POKER", "POKER", "10,21,90"));
+            //__lst_org.Add(new Tuple<string, string, string, string>("mac01", "POKER", "POKER", "10,21,90"));
 
             if (Share.Global.SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
                 //2019-01-13 SCM V3 電投碼
-                __lst_org.Add(new Tuple<string, string, string, string>("philip02", "TB", "EAB", "30,36,43"));
                 __lst_org.Add(new Tuple<string, string, string, string>("philip02", "EC", "EAB", "33"));
-                __lst_org.Add(new Tuple<string, string, string, string>("viet01", "TB", "EAB", "51"));
-                __lst_org.Add(new Tuple<string, string, string, string>("camb01", "TB", "EAB", "52"));
+
+                //__lst_org.Add(new Tuple<string, string, string, string>("philip02", "TB", "EAB", "30,36,43"));
+                //__lst_org.Add(new Tuple<string, string, string, string>("philip02", "EC", "EAB", "33"));
+                //__lst_org.Add(new Tuple<string, string, string, string>("viet01", "TB", "EAB", "51"));
+                //__lst_org.Add(new Tuple<string, string, string, string>("camb01", "TB", "EAB", "52"));
                 //2019-03-17 新好E投碼只有30,34,43,, 2019-05-03 電投, 好E投加多一個場館:柬埔寨西港(CompNo = 54)
                 //   __lst_org.Add(new Tuple<string, string, string, string>("camb01", "TB", "EAB", "54"));
                 //2019-02-21   E城碼，新好E投碼
                 //camb01
-                __lst_org.Add(new Tuple<string, string, string, string>("philip02", "EC", "EAB", "34"));
-                __lst_org.Add(new Tuple<string, string, string, string>("philip02", "NEB", "EAB", "30,43"));
-                __lst_org.Add(new Tuple<string, string, string, string>("camb01", "EC", "EAB", "54"));
+                //__lst_org.Add(new Tuple<string, string, string, string>("philip02", "EC", "EAB", "34"));
+                //__lst_org.Add(new Tuple<string, string, string, string>("philip02", "NEB", "EAB", "30,43"));
+                //__lst_org.Add(new Tuple<string, string, string, string>("camb01", "EC", "EAB", "54"));
 
             }
 

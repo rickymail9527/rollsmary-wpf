@@ -189,13 +189,13 @@
                             Margin="0,0,10,0"
                             Command="{Binding LoginCommand}"
                             Content="{x:Static lang:Lang.global_btnLogin}"
-                            IsEnabled="{Binding AllowLogin}" 
-                            Style="{StaticResource ButtonStyle_Basic}"/>
+                            IsEnabled="{Binding AllowLogin}"
+                            Style="{StaticResource ButtonStyle_Basic}" />
                         <Button
                             Width="95"
                             Command="{Binding ResetCommand}"
-                            Content="{x:Static lang:Lang.global_btnReset}" 
-                            Style="{StaticResource ButtonStyle_Basic}"/>
+                            Content="{x:Static lang:Lang.global_btnReset}"
+                            Style="{StaticResource ButtonStyle_Basic}" />
                     </StackPanel>
                 </StackPanel>
 
@@ -204,7 +204,7 @@
                     HorizontalAlignment="Center"
                     Visibility="{Binding VisRegistry}">
                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtLanguage_Label}" />
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtSystemLanguage_Label}" />
                         <ComboBox
                             MinWidth="100"
                             DisplayMemberPath="wLangName"

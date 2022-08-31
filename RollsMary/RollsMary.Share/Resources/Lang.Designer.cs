@@ -11383,7 +11383,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SCM電投.
+        ///   Looks up a localized string similar to HBet電投.
         /// </summary>
         public static string global_txtSCMTelB {
             get {
@@ -11883,6 +11883,15 @@ namespace RollsMary.Share.Resources {
         public static string global_txtSuccess {
             get {
                 return ResourceManager.GetString("global_txtSuccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 系統語言.
+        /// </summary>
+        public static string global_txtSystemLanguage_Label {
+            get {
+                return ResourceManager.GetString("global_txtSystemLanguage_Label", resourceCulture);
             }
         }
         
@@ -18736,7 +18745,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SCM狀態.
+        ///   Looks up a localized string similar to HBet狀態.
         /// </summary>
         public static string txt_CallOut_status {
             get {
@@ -60547,7 +60556,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SCM客人概況.
+        ///   Looks up a localized string similar to HBet客人概況.
         /// </summary>
         public static string txtSCMCustStatus {
             get {
@@ -60556,7 +60565,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SCM電投員.
+        ///   Looks up a localized string similar to HBet電投員.
         /// </summary>
         public static string txtSCMGunner {
             get {
@@ -66281,7 +66290,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Call SCM 快速存入.
+        ///   Looks up a localized string similar to Call HBet 快速存入.
         /// </summary>
         public static string txtTelbSysStageOptLst_v1_3 {
             get {
@@ -66299,7 +66308,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Call SCM 買碼成功.
+        ///   Looks up a localized string similar to Call HBet 買碼成功.
         /// </summary>
         public static string txtTelbSysStageOptLst_v1_5 {
             get {
@@ -87155,7 +87164,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 錢包出入數(SCM)報表.
+        ///   Looks up a localized string similar to 錢包出入數(HBet)報表.
         /// </summary>
         public static string typeTELEBWALLETTRAN_SCMRPT_Core {
             get {
@@ -87164,7 +87173,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 錢包出入數(SCM)報表.
+        ///   Looks up a localized string similar to 錢包出入數(HBet)報表.
         /// </summary>
         public static string typeTELEBWALLETTRAN_SCMRPT_Report {
             get {

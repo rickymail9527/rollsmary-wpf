@@ -13,6 +13,7 @@ namespace RollsMary.Expense.ViewModel {
             SimpleIoc.Default.Register<ExpTranCardDtlViewModel>();
             SimpleIoc.Default.Register<ExpTranCardLstViewModel>();
             SimpleIoc.Default.Register<ExpTranLstViewModel>();
+            SimpleIoc.Default.Register<ExpTranDtlViewModel>();
             SimpleIoc.Default.Register<ExpTranOtherLstViewModel>();
             SimpleIoc.Default.Register<ExpTranOtherDtlViewModel>();
             SimpleIoc.Default.Register<AgentCardLstViewModel>();
@@ -51,6 +52,12 @@ namespace RollsMary.Expense.ViewModel {
         public static ExpTranLstViewModel ExpTranLst(string pKey) {
             string _key = Func.Get_RealKey<ExpTranLstViewModel>(pKey);
             ExpTranLstViewModel _vm = ServiceLocator.Current.GetInstance<ExpTranLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static ExpTranDtlViewModel ExpTranDtl(string pKey) {
+            string _key = Func.Get_RealKey<ExpTranDtlViewModel>(pKey);
+            ExpTranDtlViewModel _vm = ServiceLocator.Current.GetInstance<ExpTranDtlViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -152,6 +159,7 @@ namespace RollsMary.Expense.ViewModel {
             SimpleIoc.Default.Unregister<ExpTranCardDtlViewModel>();
             SimpleIoc.Default.Unregister<ExpTranCardLstViewModel>();
             SimpleIoc.Default.Unregister<ExpTranLstViewModel>();
+            SimpleIoc.Default.Unregister<ExpTranDtlViewModel>();
             SimpleIoc.Default.Unregister<ExpTranOtherLstViewModel>();
             SimpleIoc.Default.Unregister<ExpTranOtherDtlViewModel>();
             SimpleIoc.Default.Unregister<AgentCardLstViewModel>();

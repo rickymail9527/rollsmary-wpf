@@ -249,6 +249,9 @@ namespace RollsMary.TeleBet.ViewModel {
                                 case "KRW":
                                     RatioLst = Share.Global.OptionLst.TelebetRatioOptLst.KRWRatioOptionsPHL;
                                     break;
+                                case "UST":
+                                    RatioLst = Share.Global.OptionLst.TelebetRatioOptLst.USDRatioOptionsVNM;
+                                    break;
                             }
                         } else {
                             switch (TelebetTranFundInRequestByRowID.CurrCode) {

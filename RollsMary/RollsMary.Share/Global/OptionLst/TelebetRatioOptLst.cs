@@ -30,7 +30,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
             __CurrCodeLstForPHL.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "HKD").Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
             __CurrCodeLstForPHL.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "PHP").Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
-            __CurrCodeLstForPHL.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "KRW").Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
+            //__CurrCodeLstForPHL.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "KRW").Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
 
 
             //Philippine
@@ -56,9 +56,8 @@ namespace RollsMary.Share.Global.OptionLst {
 
 
             __CurrCodeLstForVNM.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "HKD").Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
-            __CurrCodeLstForVNM.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "USD").Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
-
-
+            //__CurrCodeLstForVNM.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "USD").Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
+            __CurrCodeLstForVNM.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "UST").Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
 
             //Vietnam
             __HKDLstVNM.Add(new Option() { Key = "0", Title = Lang.txtTelbBPlayRatio_0 });

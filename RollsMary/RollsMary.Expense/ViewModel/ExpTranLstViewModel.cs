@@ -402,7 +402,7 @@ namespace RollsMary.Expense.ViewModel {
             get { return __VisCustNameColumn; }
             set { Set(() => VisCustNameColumn, ref __VisCustNameColumn, value); }
         }
-    
+
 
         ////private Visibility _Level1_Visable;
         ////public Visibility Level1_Visable { get { return _Level1_Visable; } set { Set(() => Level1_Visable, ref _Level1_Visable, value); } }
@@ -419,6 +419,8 @@ namespace RollsMary.Expense.ViewModel {
 
         public override void Run_AddCommand() {
             LoadNewData();
+            //ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT };
+            //CreatePage(typeof(ExpTranDtlView).Module.Name, typeof(ExpTranDtlView).FullName, "EXPTRANDTL", _param, _param.bActionType);
             base.Run_AddCommand();
         }
 
@@ -1081,7 +1083,6 @@ namespace RollsMary.Expense.ViewModel {
             }
         }
 
-       
         #endregion Function
     }
 }
