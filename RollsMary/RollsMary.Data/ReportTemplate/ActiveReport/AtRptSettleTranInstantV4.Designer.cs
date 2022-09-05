@@ -164,12 +164,12 @@
             this.line18 = new DataDynamics.ActiveReports.Line();
             this.line33 = new DataDynamics.ActiveReports.Line();
             this.line35 = new DataDynamics.ActiveReports.Line();
+            this.line36 = new DataDynamics.ActiveReports.Line();
             this.groupFooter3 = new DataDynamics.ActiveReports.GroupFooter();
             this.subReport2 = new DataDynamics.ActiveReports.SubReport();
             this.groupFooter4 = new DataDynamics.ActiveReports.GroupFooter();
             this.reportHeader1 = new DataDynamics.ActiveReports.ReportHeader();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
-            this.line36 = new DataDynamics.ActiveReports.Line();
             ((System.ComponentModel.ISupportInitialize)(this.lblCI_Comm)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblTotalRoll)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblTotalComm)).BeginInit();
@@ -448,7 +448,6 @@
             // pAgentCode
             // 
             this.pAgentCode.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.pAgentCode.DataField = "=param:pAgentCode";
             this.pAgentCode.Height = 0.298F;
             this.pAgentCode.Left = 1.937F;
             this.pAgentCode.Name = "pAgentCode";
@@ -460,7 +459,6 @@
             // pAgentCName
             // 
             this.pAgentCName.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.pAgentCName.DataField = "=param:pAgentCName";
             this.pAgentCName.Height = 0.313F;
             this.pAgentCName.Left = 1.937F;
             this.pAgentCName.Name = "pAgentCName";
@@ -504,7 +502,6 @@
             // 
             // textBox46
             // 
-            this.textBox46.DataField = "=param:pCompCName";
             this.textBox46.Height = 0.2F;
             this.textBox46.Left = 12.712F;
             this.textBox46.Name = "textBox46";
@@ -514,7 +511,6 @@
             // 
             // textBox47
             // 
-            this.textBox47.DataField = "=param:pUpdByCName";
             this.textBox47.Height = 0.2F;
             this.textBox47.Left = 12.712F;
             this.textBox47.Name = "textBox47";
@@ -535,7 +531,6 @@
             // 
             // textBox9
             // 
-            this.textBox9.DataField = "=param:pCurDateTime";
             this.textBox9.Height = 0.2F;
             this.textBox9.Left = 12.712F;
             this.textBox9.Name = "textBox9";
@@ -545,7 +540,6 @@
             // 
             // txtPrintedSite
             // 
-            this.txtPrintedSite.DataField = "=param:pPrtSiteCName";
             this.txtPrintedSite.Height = 0.2F;
             this.txtPrintedSite.Left = 12.712F;
             this.txtPrintedSite.Name = "txtPrintedSite";
@@ -555,7 +549,6 @@
             // 
             // txtPrtDateTime
             // 
-            this.txtPrtDateTime.DataField = "=param:pPrtDateTime";
             this.txtPrtDateTime.Height = 0.2F;
             this.txtPrtDateTime.Left = 12.712F;
             this.txtPrtDateTime.Name = "txtPrtDateTime";
@@ -2053,6 +2046,19 @@
             this.line35.Y1 = 0F;
             this.line35.Y2 = 0.242F;
             // 
+            // line36
+            // 
+            this.line36.Height = 0F;
+            this.line36.Left = 0.293F;
+            this.line36.LineWeight = 1F;
+            this.line36.Name = "line36";
+            this.line36.Top = 1.922F;
+            this.line36.Width = 7.95F;
+            this.line36.X1 = 0.293F;
+            this.line36.X2 = 8.243F;
+            this.line36.Y1 = 1.922F;
+            this.line36.Y2 = 1.922F;
+            // 
             // groupFooter3
             // 
             this.groupFooter3.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
@@ -2103,19 +2109,6 @@
             this.reportFooter1.KeepTogether = true;
             this.reportFooter1.Name = "reportFooter1";
             this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
-            // 
-            // line36
-            // 
-            this.line36.Height = 0F;
-            this.line36.Left = 0.293F;
-            this.line36.LineWeight = 1F;
-            this.line36.Name = "line36";
-            this.line36.Top = 1.922F;
-            this.line36.Width = 7.95F;
-            this.line36.X1 = 0.293F;
-            this.line36.X2 = 8.243F;
-            this.line36.Y1 = 1.922F;
-            this.line36.Y2 = 1.922F;
             // 
             // AtRptSettleTranInstantV4
             // 

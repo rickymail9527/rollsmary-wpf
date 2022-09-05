@@ -107,14 +107,13 @@ namespace RollsMary.Data.Infos.Report {
                     foreach (SetSettleInstantV3_ByTranNoResult _item in _instantDtlLst_ByTranNo) {
                         _instantDtlLst.Add(Share.Utils.CastWithPropertyNames<SetSettleInstantV3Result>(_item));
                     }
-                }
-                else {
+                } else {
                     _instantLst = _info.GetSettleInstantRptHeaderV3(sCompNo, pCageCodeIn, pDate, pShift, pYearMth, pAgentCodeIns, pLineGrp, pMode, pSettleTranNo, pUpdBy, pDeductExpOpt, pInstantCardCodeIn,
                                                                                                pLocationGrp, pGlobalPointFxRate, 0, pAuthBy, pCounter, string.Empty, pSettleType, pHavePoint, pCurrLst, pCommLst, pGuid).Where(q => q.wCompNo != 30 && q.wCompNo != 35).ToList();
                     _instantDtlLst = _info.GetSettleInstantRptDetailV3(sCompNo, pCageCodeIn, pDate, pShift, pYearMth, pAgentCodeIns, pLineGrp, pMode, pSettleTranNo, pUpdBy, pDeductExpOpt, pInstantCardCodeIn,
                                                                                                    pLocationGrp, pGlobalPointFxRate, 0, pAuthBy, pCounter, string.Empty, pSettleType, pHavePoint, pCurrLst, pCommLst, pGuid).ToList();
                 }
-                
+
                 if (_instantLst.Count() > 0 || _instantDtlLst.Count() > 0) {
                     if (!__isMacauTime) {
                         foreach (SetSettleInstantV3Result _rec in _instantLst) {
@@ -142,36 +141,44 @@ namespace RollsMary.Data.Infos.Report {
                         rptSettleTranInstant.Run(false);
                         return ExportPDF(rptSettleTranInstant.Document);
                     }
-                    rptSettleTranInstant = new AtRptSettleTranInstantV3();
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = pYearMth.Substring(0, 4), PromptUser = false });
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = pYearMth.Substring(4, 2), PromptUser = false });
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pSeqNo", Value = pSeqNo, PromptUser = false });
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = _instantDtlLst.FirstOrDefault().wAgentCode, PromptUser = false });
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = _instantDtlLst.FirstOrDefault().wAgentCName, PromptUser = false });
+                    rptSettleTranInstant = new AtRptSettleTranInstantV4();
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = pYearMth.Substring(0, 4), PromptUser = false });
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = pYearMth.Substring(4, 2), PromptUser = false });
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pSeqNo", Value = pSeqNo, PromptUser = false });
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = _instantDtlLst.FirstOrDefault().wAgentCode, PromptUser = false });
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = _instantDtlLst.FirstOrDefault().wAgentCName, PromptUser = false });
 
 
                     if (pMode == "P") {
                         _tmpStr = (__lookuplangList.Where(q => q.wType == "TT_COMPANY" && q.wCode == (_instantLst.FirstOrDefault().wCompNo.ToString())).FirstOrDefault().wTitle) ?? "";
-                        rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCompCName", Value = _tmpStr, PromptUser = false });
+                        //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCompCName", Value = _tmpStr, PromptUser = false });
                         //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCompCName", Value = _instantLst.FirstOrDefault().wCompCName, PromptUser = false });
                     } else {
                         _tmpStr = _comp != null ? _comp.wCompNo.ToString() : "";
                         _tmpStr = (__lookuplangList.Where(q => q.wType == "TT_COMPANY" && q.wCode == _tmpStr).FirstOrDefault().wTitle) ?? "";
-                        rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCompCName", Value = _tmpStr, PromptUser = false });
+                        //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCompCName", Value = _tmpStr, PromptUser = false });
                         //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCompCName", Value = (_comp != null ? _comp.wCName : ""), PromptUser = false });
                     }
 
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pUpdByCName", Value = (_usr != null ? _usr.wCName : ""), PromptUser = false });
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCompGroupName", Value = __compGroupName, PromptUser = false });
-                    var dateStr = Utils.DateTimeToString(_instantDtlLst.FirstOrDefault().wCurDateTime);
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCurDateTime", Value = dateStr.Length >= 16 ? dateStr.Substring(0, 16) : "", PromptUser = false });
-                    _tmpStr = (__lookuplangList.Where(q => q.wType == "TT_COMPANY" && q.wCode == _instantLst.FirstOrDefault().wCompNoMain.ToString()).FirstOrDefault().wTitle) ?? "";
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pUpdByCName", Value = (_usr != null ? _usr.wCName : ""), PromptUser = false });
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCompGroupName", Value = __compGroupName, PromptUser = false });
+                    //var dateStr = Utils.DateTimeToString(_instantDtlLst.FirstOrDefault().wCurDateTime);
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCurDateTime", Value = dateStr.Length >= 16 ? dateStr.Substring(0, 16) : "", PromptUser = false });
+                    //_tmpStr = (__lookuplangList.Where(q => q.wType == "TT_COMPANY" && q.wCode == _instantLst.FirstOrDefault().wCompNoMain.ToString()).FirstOrDefault().wTitle) ?? "";
 
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtSiteCName", Value = _tmpStr, PromptUser = false });
-                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtSiteCName", Value = __compMainShortName, PromptUser = false });
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtDateTime", Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE), PromptUser = false });
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCurrCodeName", Value = pCurrCodeName, PromptUser = false });
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtSiteCName", Value = _tmpStr, PromptUser = false });
+                    ////rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtSiteCName", Value = __compMainShortName, PromptUser = false });
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtDateTime", Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE), PromptUser = false });
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCurrCodeName", Value = pCurrCodeName, PromptUser = false });
 
+                    ((AtRptSettleTranInstantV4)rptSettleTranInstant).SetMasterDataParam(_instantDtlLst.FirstOrDefault().wAgentCode,
+                                                                                        _instantDtlLst.FirstOrDefault().wAgentCName,
+                                                                                        _tmpStr,
+                                                                                        (_usr != null ? _usr.wCName : ""),
+                                                                                        Utils.DateTimeToString(_instantDtlLst.FirstOrDefault().wCurDateTime).Length >= 16 ? Utils.DateTimeToString(_instantDtlLst.FirstOrDefault().wCurDateTime).Substring(0, 16) : "",
+                                                                                        __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE),
+                                                                                        (__lookuplangList.Where(q => q.wType == "TT_COMPANY" && q.wCode == _instantLst.FirstOrDefault().wCompNoMain.ToString()).FirstOrDefault().wTitle) ?? ""
+                                                                                        );
                     if (_instantDtlLst.Count() > 0) {
                         foreach (var item in _instantDtlLst) {
                             item.w_TotalRoll = item.w_TotalRoll == 0 ? null : item.w_TotalRoll / 10000;
@@ -193,7 +200,7 @@ namespace RollsMary.Data.Infos.Report {
                         }
                     }
 
-                    ((AtRptSettleTranInstantV3)rptSettleTranInstant).SetParam(_instantLst, _instantDtlLst, __langList, __langCode, __lookuplangList, _compGrpName, pYearMth);
+                    ((AtRptSettleTranInstantV4)rptSettleTranInstant).SetParam(_instantLst, _instantDtlLst, __langList, __langCode, __lookuplangList, _compGrpName, pYearMth);
                     rptSettleTranInstant.DataSource = _instantDtlLst.Where(q => q.wTranType == "RPD").ToList();
 
                     Bitmap _watermark = new Bitmap(1000, 800);
@@ -242,29 +249,38 @@ namespace RollsMary.Data.Infos.Report {
                         rptSettleTranInstant.Run(false);
                         return ExportPDF(rptSettleTranInstant.Document);
                     }
-                    rptSettleTranInstant = new AtRptSettleTranInstantV3();
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = pYearMth.Substring(0, 4), PromptUser = false });
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = pYearMth.Substring(4, 2), PromptUser = false });
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pSeqNo", Value = pSeqNo, PromptUser = false });
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = _instantDtlLst.FirstOrDefault().wAgentCode, PromptUser = false });
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = _instantDtlLst.FirstOrDefault().wAgentCName, PromptUser = false });
+                    rptSettleTranInstant = new AtRptSettleTranInstantV4();
 
-                    _tmpStr = (__lookuplangList.Where(q => q.wType == "TT_COMPANY" && q.wCode == (_instantLst.FirstOrDefault().wCompNo.ToString())).FirstOrDefault().wTitle) ?? "";
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = pYearMth.Substring(0, 4), PromptUser = false });
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = pYearMth.Substring(4, 2), PromptUser = false });
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pSeqNo", Value = pSeqNo, PromptUser = false });
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = _instantDtlLst.FirstOrDefault().wAgentCode, PromptUser = false });
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = _instantDtlLst.FirstOrDefault().wAgentCName, PromptUser = false });
 
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCompCName", Value = _tmpStr, PromptUser = false });
+                    //_tmpStr = (__lookuplangList.Where(q => q.wType == "TT_COMPANY" && q.wCode == (_instantLst.FirstOrDefault().wCompNo.ToString())).FirstOrDefault().wTitle) ?? "";
+
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCompCName", Value = _tmpStr, PromptUser = false });
                     //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCompCName", Value = _instantLst.FirstOrDefault().wCompCName, PromptUser = false });
 
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pUpdByCName", Value = (_usr != null ? _usr.wCName : ""), PromptUser = false });
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCompGroupName", Value = __compGroupName, PromptUser = false });
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pUpdByCName", Value = (_usr != null ? _usr.wCName : ""), PromptUser = false });
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCompGroupName", Value = __compGroupName, PromptUser = false });
                     var dateStr = Utils.DateTimeToString(_instantDtlLst.FirstOrDefault().wCurDateTime);
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCurDateTime", Value = dateStr.Length >= 16 ? dateStr.Substring(0, 16) : "", PromptUser = false });
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCurDateTime", Value = dateStr.Length >= 16 ? dateStr.Substring(0, 16) : "", PromptUser = false });
 
                     _tmpStr = (__lookuplangList.Where(q => q.wType == "TT_COMPANY" && q.wCode == _instantLst.FirstOrDefault().wCompNo.ToString()).FirstOrDefault().wTitle) ?? "";
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtSiteCName", Value = _tmpStr, PromptUser = false });
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtSiteCName", Value = _tmpStr, PromptUser = false });
                     //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtSiteCName", Value = __compMainShortName, PromptUser = false });
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtDateTime", Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE), PromptUser = false });
-                    rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCurrCodeName", Value = pCurrCodeName, PromptUser = false });
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtDateTime", Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE), PromptUser = false });
+                    //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCurrCodeName", Value = pCurrCodeName, PromptUser = false });
 
+                    ((AtRptSettleTranInstantV4)rptSettleTranInstant).SetMasterDataParam(_instantDtlLst.FirstOrDefault().wAgentCode,
+                                                                                        _instantDtlLst.FirstOrDefault().wAgentCName,
+                                                                                        (__lookuplangList.Where(q => q.wType == "TT_COMPANY" && q.wCode == (_instantLst.FirstOrDefault().wCompNo.ToString())).FirstOrDefault().wTitle) ?? "",
+                                                                                        (_usr != null ? _usr.wCName : ""),
+                                                                                        dateStr.Length >= 16 ? dateStr.Substring(0, 16) : "",
+                                                                                        __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE),
+                                                                                        _tmpStr
+                                                                                        );
                     if (_instantDtlLst.Count() > 0) {
                         foreach (var item in _instantDtlLst) {
                             item.w_TotalRoll = item.w_TotalRoll == 0 ? null : item.w_TotalRoll / 10000;
@@ -294,7 +310,7 @@ namespace RollsMary.Data.Infos.Report {
                     //    }
                     //}
 
-                    ((AtRptSettleTranInstantV3)rptSettleTranInstant).SetRptParam(_instantLst, _instantDtlLst, __langList, __langCode, __lookuplangList, _compGrpName, pYearMth);
+                    ((AtRptSettleTranInstantV4)rptSettleTranInstant).SetRptParam(_instantLst, _instantDtlLst, __langList, __langCode, __lookuplangList, _compGrpName, pYearMth);
                     // rptSettleTranInstant.DataSource = _instantLst;
                     rptSettleTranInstant.DataSource = _instantDtlLst.Where(q => q.wTranType == "RPD").ToList();
 

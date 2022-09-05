@@ -52,6 +52,17 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             __SubDataList = _SubDatalst;
             __sType = "PREVIEW";
         }
+
+        public void SetMasterDataParam(string pAgentCode, string pAgentCName, string pCompCName, string pUpdByCName, string pCurDateTime, string pPrtDateTime, string pPrtSiteCName) {
+            this.pAgentCode.Text = pAgentCode;
+            this.pAgentCName.Text = pAgentCName;
+            this.textBox46.Text = pCompCName;
+            this.textBox47.Text = pUpdByCName;
+            this.textBox9.Text = pCurDateTime;
+            this.txtPrtDateTime.Text = pPrtDateTime;
+            this.txtPrintedSite.Text = pPrtSiteCName;
+        }
+
         public void SetParam(List<SetSettleInstantV3Result> _SubDatalstV2, List<SetSettleInstantV3Result> _SubDataDtllstV2, List<GetRptLangResult> _LangList, string pLangCode, List<GetLookUpLangResult> _LookUpLangList, string pCompGrpName, string pYearMth) {
             __SubDataListV3 = _SubDatalstV2;
             __SubDataDtlListV3 = _SubDataDtllstV2;
@@ -129,7 +140,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             txtCustomerSign.Text = __LangList.Where(w => w.wFieldName == "txtCustomerSignature").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtCommissionCutOff.Text = __LangList.Where(w => w.wFieldName == "txtCommissionCutOff").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtCurrRateList.Text = __LangList.Where(w => w.wFieldName == "txtCurrRateList").Select(s => s.wValue).FirstOrDefault() ?? "";
+
         }
+
         private void detail_Format(object sender, EventArgs e) {
             wCompCName.Text = __LookUpLangList.Where(w => w.wType == "TT_CAGE" && w.wCode == wCageCodeIn.Text).Select(s => s.wTitle).FirstOrDefault();
             CheckField(wC_Roll);
