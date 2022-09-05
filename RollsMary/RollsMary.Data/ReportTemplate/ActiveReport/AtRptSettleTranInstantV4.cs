@@ -677,11 +677,12 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
             _subReport_Comm.SetParam(__LangCode, __LangList);
 
+            string[] _rpt_ItemCode = { "ExpRemainDedByComm", "BFExpDeductByComm" };
             if (__sType == "PREVIEWV3") {
-                if (__SubDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode != "ExpRemainDedByComm").Any()) {
+                if (__SubDataDtlListV3.Where(l => l.wTranType == "PT" && !_rpt_ItemCode.Contains(l.wRpt_ItemCode)).Any()) {
                     List<SetSettleInstantV3Result> _ptList = new List<SetSettleInstantV3Result>();
 
-                    foreach (SetSettleInstantV3Result s in __SubDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode != "ExpRemainDedByComm").ToList()) {
+                    foreach (SetSettleInstantV3Result s in __SubDataDtlListV3.Where(l => l.wTranType == "PT" && !_rpt_ItemCode.Contains(l.wRpt_ItemCode)).ToList()) {
                         _ptList.Add(new SetSettleInstantV3Result {
                             wPt_CurrCode = s.wPt_CurrCode,
                             wPt_FxRateDaily = s.wPt_FxRateDaily,
@@ -713,10 +714,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     this.subReport2.Report.DataSource = __SubDataDtlListV3.Where(l => l.wTranType == "RPP" && l.wRpt_ItemCode == "PointTransfer").ToList();
                 }
             } else {
-                if (__SubRptDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode != "ExpRemainDedByComm").Any()) {
+                if (__SubRptDataDtlListV3.Where(l => l.wTranType == "PT" && !_rpt_ItemCode.Contains(l.wRpt_ItemCode)).Any()) {
                     List<GetSettleInstantPrintOutV3Result> _ptList = new List<GetSettleInstantPrintOutV3Result>();
 
-                    foreach (GetSettleInstantPrintOutV3Result s in __SubRptDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode != "ExpRemainDedByComm").ToList()) {
+                    foreach (GetSettleInstantPrintOutV3Result s in __SubRptDataDtlListV3.Where(l => l.wTranType == "PT" && !_rpt_ItemCode.Contains(l.wRpt_ItemCode)).ToList()) {
                         _ptList.Add(new GetSettleInstantPrintOutV3Result {
                             wPt_CurrCode = s.wPt_CurrCode,
                             wPt_FxRateDaily = s.wPt_FxRateDaily,
@@ -811,11 +812,12 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
             _subReport_Comm.SetParam(__LangCode, __LangList);
 
+            string[] _rpt_ItemCode = { "ExpRemainDedByComm", "BFExpDeductByComm" };
             if (__sType == "PREVIEWV3") {
-                if (__SubDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "ExpRemainDedByComm").Any()) {
+                if (__SubDataDtlListV3.Where(l => l.wTranType == "PT" && _rpt_ItemCode.Contains(l.wRpt_ItemCode)).Any()) {
                     List<SetSettleInstantV3Result> _ptList = new List<SetSettleInstantV3Result>();
 
-                    foreach (SetSettleInstantV3Result s in __SubDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "ExpRemainDedByComm").ToList()) {
+                    foreach (SetSettleInstantV3Result s in __SubDataDtlListV3.Where(l => l.wTranType == "PT" && _rpt_ItemCode.Contains(l.wRpt_ItemCode)).ToList()) {
                         _ptList.Add(new SetSettleInstantV3Result {
                             wPt_CurrCode = s.wPt_CurrCode,
                             wPt_FxRateDaily = s.wPt_FxRateDaily,
@@ -844,13 +846,13 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
                     this.subReport3.Report.DataSource = _ptList;
                 } else {
-                    this.subReport3.Report.DataSource = __SubDataDtlListV3.Where(l => l.wTranType == "RPP" && l.wRpt_ItemCode == "ExpRemainDedByComm").ToList();
+                    this.subReport3.Report.DataSource = __SubDataDtlListV3.Where(l => l.wTranType == "RPP" && _rpt_ItemCode.Contains(l.wRpt_ItemCode)).ToList();
                 }
             } else {
-                if (__SubRptDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "ExpRemainDedByComm").Any()) {
+                if (__SubRptDataDtlListV3.Where(l => l.wTranType == "PT" && _rpt_ItemCode.Contains(l.wRpt_ItemCode)).Any()) {
                     List<GetSettleInstantPrintOutV3Result> _ptList = new List<GetSettleInstantPrintOutV3Result>();
 
-                    foreach (GetSettleInstantPrintOutV3Result s in __SubRptDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "ExpRemainDedByComm").ToList()) {
+                    foreach (GetSettleInstantPrintOutV3Result s in __SubRptDataDtlListV3.Where(l => l.wTranType == "PT" && _rpt_ItemCode.Contains(l.wRpt_ItemCode)).ToList()) {
                         _ptList.Add(new GetSettleInstantPrintOutV3Result {
                             wPt_CurrCode = s.wPt_CurrCode,
                             wPt_FxRateDaily = s.wPt_FxRateDaily,
@@ -879,7 +881,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
                     this.subReport3.Report.DataSource = _ptList;
                 } else {
-                    this.subReport3.Report.DataSource = __SubRptDataDtlListV3.Where(l => l.wTranType == "RPT" && l.wRpt_ItemCode == "ExpRemainDedByComm").ToList();
+                    this.subReport3.Report.DataSource = __SubRptDataDtlListV3.Where(l => l.wTranType == "RPT" && _rpt_ItemCode.Contains(l.wRpt_ItemCode)).ToList();
                 }
             }
             //Sub report 03 - 調配佣金
