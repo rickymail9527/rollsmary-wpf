@@ -111,7 +111,7 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
                         case "KRW":
                             RatioLst = Share.Global.OptionLst.TelebetRatioOptLst.KRWRatioOptionsPHL;
                             break;
-                        case "UST":
+                        case "UDC":
                             RatioLst = Share.Global.OptionLst.TelebetRatioOptLst.USDRatioOptionsVNM;
                             break;
                     }

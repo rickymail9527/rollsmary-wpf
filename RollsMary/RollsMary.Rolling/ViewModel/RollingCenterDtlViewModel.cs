@@ -2225,7 +2225,7 @@ namespace RollsMary.Rolling.ViewModel {
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pFunctionCd != ViewModelCode.TRANSFERCENTRE.ToString()
                 && pFunctionCd != "Pop_Dialog_Message"
-                && pFunctionCd != ViewModelCode.AGENTRELATEDOUTSTANDING.ToString()
+                //&& pFunctionCd != ViewModelCode.AGENTRELATEDOUTSTANDING.ToString()
                 && pRtnType == PopupResultType.Success) {
                 LoadInfo(curBatchGuid);
                 LoadData(curBatchGuid);
@@ -2234,17 +2234,17 @@ namespace RollsMary.Rolling.ViewModel {
                 IsEnableHiddenPlay = false;
             }
 
-            if (pFunctionCd == ViewModelCode.AGENTRELATEDOUTSTANDING && pRtn != null) {
+            //if (pFunctionCd == ViewModelCode.AGENTRELATEDOUTSTANDING && pRtn != null) {
 
-                AgentRelatedOutstandingLogData = (AgentRelatedOutstandingLogModel)pRtn.bData;
-                AgentRelatedOutstandingLogData.wAuthBy = UpdateAuthRid ?? 0;
-                AgentRelatedOutstandingLogData.wUpdBy = UpdateUserRid ?? 0;
+            //    AgentRelatedOutstandingLogData = (AgentRelatedOutstandingLogModel)pRtn.bData;
+            //    AgentRelatedOutstandingLogData.wAuthBy = UpdateAuthRid ?? 0;
+            //    AgentRelatedOutstandingLogData.wUpdBy = UpdateUserRid ?? 0;
 
-                //轉碼後SAVE LOG
-                if (pRtn.bPageActionType != null && pRtn.bPageActionType.ToString() != "SAVE") {
-                    SaveAgentRelateLog();
-                }
-            }
+            //    //轉碼後SAVE LOG
+            //    if (pRtn.bPageActionType != null && pRtn.bPageActionType.ToString() != "SAVE") {
+            //        SaveAgentRelateLog();
+            //    }
+            //}
 
 
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
@@ -4670,16 +4670,16 @@ namespace RollsMary.Rolling.ViewModel {
             _isSkip = _baserepository.GetIsSkipAgentRelatedOutstandingAuthRight(LoginInfo.wUserRid ?? 0, this.FunctionCd);
             Set_FunctionEvent("SKIP_AUTH", _isSkip ?? "N", typeof(string));
 
-            Check_ActionCodeProcess(ActionType.SEARCH.ToString(),
-                new ModelBase() {
-                    bFunctionCd = ViewModelCode.AGENTRELATEDOUTSTANDING
-                , bRefNo = wRefNo
-                , bAgentCodeIn = UcAgentVM.wAgentCodeIn
-                , bEnquiryAgentCodeIn = UcAgentVM.wAgentCodeIn
-                , bData = pObject
-                , bPageActionType = pPageActionType
-                },
-                ViewModelCode.AGENTRELATEDOUTSTANDING, Authorized);
+            //Check_ActionCodeProcess(ActionType.SEARCH.ToString(),
+            //    new ModelBase() {
+            //        bFunctionCd = ViewModelCode.AGENTRELATEDOUTSTANDING
+            //    , bRefNo = wRefNo
+            //    , bAgentCodeIn = UcAgentVM.wAgentCodeIn
+            //    , bEnquiryAgentCodeIn = UcAgentVM.wAgentCodeIn
+            //    , bData = pObject
+            //    , bPageActionType = pPageActionType
+            //    },
+            //    ViewModelCode.AGENTRELATEDOUTSTANDING, Authorized);
         }
 
 

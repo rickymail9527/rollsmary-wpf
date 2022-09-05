@@ -421,6 +421,7 @@
         KRW = 5,
         AUD = 6,
         DONG = 7,
+        UDC = 8,
         TWD = 99
     }
 }

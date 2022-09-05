@@ -9,7 +9,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lst = new List<Option>();
         private static List<Option> __lstAll = new List<Option>();
 
-        private static List<string> CurrencyConvert = new List<string> { "HKD", "CNY", "PHP", "KRW", "AUD", "TWD", "USD", "UST" };
+        private static List<string> CurrencyConvert = new List<string> { "HKD", "CNY", "PHP", "KRW", "AUD", "TWD", "USD", "UDC" };
         private static List<Option> __lstCurrencyConvert = new List<Option>();
 
         private static List<Option> __lstForComp_30 = new List<Option>();

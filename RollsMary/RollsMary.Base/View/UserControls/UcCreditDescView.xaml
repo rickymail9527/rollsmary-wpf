@@ -4511,7 +4511,7 @@
                             <ColumnDefinition MinWidth="130" />
                             <ColumnDefinition MinWidth="130" />
                             <!--  Philip TWD Temp hidden  -->
-                            <ColumnDefinition MinWidth="130" />
+                            <!--<ColumnDefinition MinWidth="130" />-->
                         </Grid.ColumnDefinitions>
                         <Border
                             Grid.Row="0"
@@ -4544,9 +4544,9 @@
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 Foreground="White"
-                                Text="CNY" />
+                                Text="UDC" />
                         </Border>
-                        <Border
+                        <!--<Border
                             Grid.Row="0"
                             Grid.Column="3"
                             Grid.ColumnSpan="1"
@@ -4556,12 +4556,12 @@
                                 VerticalAlignment="Center"
                                 Foreground="White"
                                 Text="TWD" />
-                        </Border>
+                        </Border>-->
                         <Border
                             Grid.Row="1"
                             Grid.RowSpan="2"
                             Grid.Column="0"
-                            Grid.ColumnSpan="4"
+                            Grid.ColumnSpan="3"
                             Style="{StaticResource Boder_Header}">
                             <TextBlock
                                 HorizontalAlignment="Center"
@@ -4598,7 +4598,7 @@
                                 <TextBlock Text="{Binding FDBS_Bonus.wPHP, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
-                        <Border
+                        <!--<Border
                             Grid.Row="3"
                             Grid.Column="3"
                             BorderThickness="1,0,1,1"
@@ -4606,7 +4606,7 @@
                             <DockPanel LastChildFill="False">
                                 <TextBlock Text="{Binding FDBS_Bonus.wPHP, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
-                        </Border>
+                        </Border>-->
 
                         <Border
                             Grid.Row="4"
@@ -4666,7 +4666,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_BF_TELB_POINT_wPhilips_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_BF_TELB_POINT_wPhilips_UDC.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -4682,7 +4682,7 @@
                                 </TextBlock>
                             </DockPanel>
                         </Border>
-                        <Border
+                        <!--<Border
                             Grid.Row="4"
                             Grid.Column="3"
                             BorderThickness="1,0,1,1"
@@ -4706,7 +4706,7 @@
                                 </TextBlock>
 
                             </DockPanel>
-                        </Border>
+                        </Border>-->
 
                         <Border
                             Grid.Row="5"
@@ -4767,7 +4767,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_BF_POINT_wPhilips_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_BF_POINT_wPhilips_UDC.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -4783,7 +4783,7 @@
                                 </TextBlock>
                             </DockPanel>
                         </Border>
-                        <Border
+                        <!--<Border
                             Grid.Row="5"
                             Grid.Column="3"
                             BorderThickness="1,0,1,1"
@@ -4807,7 +4807,7 @@
                                     </TextBlock.InputBindings>
                                 </TextBlock>
                             </DockPanel>
-                        </Border>
+                        </Border>-->
 
 
                         <Border
@@ -4869,7 +4869,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_BF_MTB_POINT_wPhilips_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_BF_MTB_POINT_wPhilips_UDC.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -4885,7 +4885,7 @@
                                 </TextBlock>
                             </DockPanel>
                         </Border>
-                        <Border
+                        <!--<Border
                             Grid.Row="6"
                             Grid.Column="3"
                             BorderThickness="1,0,1,1"
@@ -4909,7 +4909,7 @@
                                     </TextBlock.InputBindings>
                                 </TextBlock>
                             </DockPanel>
-                        </Border>
+                        </Border>-->
 
 
 
@@ -4990,7 +4990,7 @@
                                 </TextBlock>
                             </DockPanel>
                         </Border>
-                        <Border
+                        <!--<Border
                             Grid.Row="7"
                             Grid.Column="3"
                             BorderThickness="1,0,1,1"
@@ -5014,7 +5014,7 @@
                                     </TextBlock.InputBindings>
                                 </TextBlock>
                             </DockPanel>
-                        </Border>
+                        </Border>-->
 
 
                         <Border
@@ -5078,7 +5078,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_MTHINT_POINT_wPhilips_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_MTHINT_POINT_wPhilips_UDC.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -5094,7 +5094,7 @@
                                 </TextBlock>
                             </DockPanel>
                         </Border>
-                        <Border
+                        <!--<Border
                             Grid.Row="7"
                             Grid.Column="3"
                             BorderThickness="1,0,1,1"
@@ -5118,7 +5118,8 @@
                                     </TextBlock.InputBindings>
                                 </TextBlock>
                             </DockPanel>
-                        </Border>
+                        </Border>-->
+
                         <Border
                             Grid.Row="8"
                             Grid.Column="0"
@@ -5178,7 +5179,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_CUR_TELB_POINT_wPhilips_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_CUR_TELB_POINT_wPhilips_UDC.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -5194,7 +5195,7 @@
                                 </TextBlock>
                             </DockPanel>
                         </Border>
-                        <Border
+                        <!--<Border
                             Grid.Row="8"
                             Grid.Column="3"
                             BorderThickness="1,0,1,1"
@@ -5219,7 +5220,7 @@
                                 </TextBlock>
 
                             </DockPanel>
-                        </Border>
+                        </Border>-->
 
 
                         <Border
@@ -5281,7 +5282,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_CUR_MTB_POINT_wPhilips_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_CUR_MTB_POINT_wPhilips_UDC.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -5297,7 +5298,7 @@
                                 </TextBlock>
                             </DockPanel>
                         </Border>
-                        <Border
+                        <!--<Border
                             Grid.Row="9"
                             Grid.Column="3"
                             BorderThickness="1,0,1,1"
@@ -5322,7 +5323,7 @@
                                 </TextBlock>
 
                             </DockPanel>
-                        </Border>
+                        </Border>-->
 
                         <Border
                             Grid.Row="10"
@@ -5383,7 +5384,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_CURRENT_POINT_wPhilips_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_CURRENT_POINT_wPhilips_UDC.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -5399,7 +5400,7 @@
                                 </TextBlock>
                             </DockPanel>
                         </Border>
-                        <Border
+                        <!--<Border
                             Grid.Row="10"
                             Grid.Column="3"
                             BorderThickness="1,0,1,1"
@@ -5423,7 +5424,7 @@
                                     </TextBlock.InputBindings>
                                 </TextBlock>
                             </DockPanel>
-                        </Border>
+                        </Border>-->
 
                         <Border
                             Grid.Row="11"
@@ -5485,7 +5486,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_BF_EXP_wPhilips_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_BF_EXP_wPhilips_UDC.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -5501,7 +5502,7 @@
                                 </TextBlock>
                             </DockPanel>
                         </Border>
-                        <Border
+                        <!--<Border
                             Grid.Row="11"
                             Grid.Column="3"
                             BorderThickness="1,0,1,1"
@@ -5525,7 +5526,7 @@
                                     </TextBlock.InputBindings>
                                 </TextBlock>
                             </DockPanel>
-                        </Border>
+                        </Border>-->
 
                         <Border
                             Grid.Row="12"
@@ -5586,7 +5587,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_BF_EXP_CARD_wPhilips_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_BF_EXP_CARD_wPhilips_UDC.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -5602,7 +5603,7 @@
                                 </TextBlock>
                             </DockPanel>
                         </Border>
-                        <Border
+                        <!--<Border
                             Grid.Row="12"
                             Grid.Column="3"
                             BorderThickness="1,0,1,1"
@@ -5625,7 +5626,7 @@
                                     </TextBlock.InputBindings>
                                 </TextBlock>
                             </DockPanel>
-                        </Border>
+                        </Border>-->
 
                         <Border
                             Grid.Row="13"
@@ -5686,7 +5687,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_CUR_EXP_wPhilips_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_CUR_EXP_wPhilips_UDC.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -5702,7 +5703,7 @@
                                 </TextBlock>
                             </DockPanel>
                         </Border>
-                        <Border
+                        <!--<Border
                             Grid.Row="13"
                             Grid.Column="3"
                             BorderThickness="1,0,1,1"
@@ -5725,7 +5726,7 @@
                                     </TextBlock.InputBindings>
                                 </TextBlock>
                             </DockPanel>
-                        </Border>
+                        </Border>-->
 
                         <Border
                             Grid.Row="14"
@@ -5754,10 +5755,10 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_UDC.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
-                        <Border
+                        <!--<Border
                             Grid.Row="14"
                             Grid.Column="3"
                             BorderThickness="1,0,1,1"
@@ -5765,7 +5766,7 @@
                             <DockPanel LastChildFill="False">
                                 <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_TWD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
-                        </Border>
+                        </Border>-->
 
                         <Border
                             Grid.Row="15"
@@ -5826,7 +5827,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_CUR_EXP_CARD_wPhilips_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_CUR_EXP_CARD_wPhilips_UDC.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -5842,7 +5843,7 @@
                                 </TextBlock>
                             </DockPanel>
                         </Border>
-                        <Border
+                        <!--<Border
                             Grid.Row="15"
                             Grid.Column="3"
                             BorderThickness="1,0,1,1"
@@ -5865,7 +5866,7 @@
                                     </TextBlock.InputBindings>
                                 </TextBlock>
                             </DockPanel>
-                        </Border>
+                        </Border>-->
 
                         <Border
                             Grid.Row="16"
@@ -5894,10 +5895,10 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_EXP_REMAIN_wPhilips_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                                <TextBlock Text="{Binding FDBS_V2_EXP_REMAIN_wPhilips_UDC.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
-                        <Border
+                        <!--<Border
                             Grid.Row="16"
                             Grid.Column="3"
                             BorderThickness="1,0,1,1"
@@ -5906,7 +5907,7 @@
 
                                 <TextBlock Text="{Binding FDBS_V2_EXP_REMAIN_wPhilips_TWD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
-                        </Border>
+                        </Border>-->
 
                         <Border
                             Grid.Row="17"
@@ -5935,10 +5936,10 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_POINT_REMAIN_wPhilips_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                                <TextBlock Text="{Binding FDBS_V2_POINT_REMAIN_wPhilips_UDC.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
-                        <Border
+                        <!--<Border
                             Grid.Row="17"
                             Grid.Column="3"
                             BorderThickness="1,0,1,1"
@@ -5947,7 +5948,7 @@
 
                                 <TextBlock Text="{Binding FDBS_V2_POINT_REMAIN_wPhilips_TWD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
-                        </Border>
+                        </Border>-->
 
 
                     </Grid>
@@ -9875,7 +9876,7 @@
                     </b:ListViewEx>
                 </StackPanel>
 
-                <StackPanel Orientation="Horizontal">
+                <StackPanel Orientation="Horizontal" Visibility="Collapsed">
                     <!--  積分餘額/超額一  -->
                     <StackPanel Visibility="{Binding IsNewLayOut, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                         <StackPanel
@@ -12191,7 +12192,8 @@
                 </StackPanel>
 
                 <!--  積分餘額/超額2  -->
-                <StackPanel Visibility="{Binding IsNewLayOut, Converter={converter:ValueToVisibilityConverter IsInverse=False}}">
+                <!--<StackPanel Visibility="{Binding IsNewLayOut, Converter={converter:ValueToVisibilityConverter IsInverse=False}}">-->
+                <StackPanel Visibility="Collapsed">
                     <StackPanel Margin="0,10,0,0">
                         <Border Style="{StaticResource BorderStyle_Header_Summary}">
                             <i:Interaction.Triggers>
@@ -13735,7 +13737,7 @@
                     </StackPanel>
                 </StackPanel>
 
-                <StackPanel Orientation="Horizontal">
+                <StackPanel Orientation="Horizontal" Visibility="Collapsed">
                     <!--  消費計算機  -->
                     <StackPanel Orientation="Vertical">
                         <Grid Margin="0,10,0,0">

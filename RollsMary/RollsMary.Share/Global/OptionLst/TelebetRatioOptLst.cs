@@ -57,7 +57,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
             __CurrCodeLstForVNM.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "HKD").Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
             //__CurrCodeLstForVNM.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "USD").Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
-            __CurrCodeLstForVNM.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "UST").Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
+            __CurrCodeLstForVNM.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "UDC").Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
 
             //Vietnam
             __HKDLstVNM.Add(new Option() { Key = "0", Title = Lang.txtTelbBPlayRatio_0 });
