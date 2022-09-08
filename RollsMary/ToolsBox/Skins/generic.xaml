@@ -6,9 +6,9 @@
     <LinearGradientBrush x:Key="TitleBarBackgroundBrush" StartPoint="0,0" EndPoint="0,1">
         <GradientBrush.GradientStops>
             <GradientStopCollection>
-                <GradientStop Color="#DDAAAAAA" Offset="0.0" />
-                <GradientStop Color="#DDDDDDDD" Offset="0.5" />
-                <GradientStop Color="#77FFFFFF" Offset="1.0" />
+                <GradientStop Offset="0.0" Color="#DDAAAAAA" />
+                <GradientStop Offset="0.5" Color="#DDDDDDDD" />
+                <GradientStop Offset="1.0" Color="#77FFFFFF" />
             </GradientStopCollection>
         </GradientBrush.GradientStops>
     </LinearGradientBrush>
@@ -20,25 +20,26 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:ImageButton}">
-                    <Border Background="{TemplateBinding Background}"
-                  BorderBrush="{TemplateBinding BorderBrush}"
-                  BorderThickness="{TemplateBinding BorderThickness}">
+                    <Border
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}">
                         <Image Name="PART_img" Source="{Binding Path=ImageNormal, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
                     </Border>
 
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Source" Value="{Binding Path=ImageOver, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" TargetName="PART_img" />
+                            <Setter TargetName="PART_img" Property="Source" Value="{Binding Path=ImageOver, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter Property="Source" Value="{Binding Path=ImageDown, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" TargetName="PART_img" />
+                            <Setter TargetName="PART_img" Property="Source" Value="{Binding Path=ImageDown, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
-    
+
     <Style x:Key="NoteBorderStyle" TargetType="{x:Type Border}">
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="CornerRadius" Value="6" />
@@ -50,11 +51,13 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:TitleBar}">
-                    <Border Name="TitleBar" DockPanel.Dock="Top"
-               Background="{StaticResource TitleBarBackgroundBrush}"
-               BorderThickness="0,0,0,0"
-               BorderBrush="{StaticResource BorderBrush}"
-               CornerRadius="5,5,0,0">
+                    <Border
+                        Name="TitleBar"
+                        Background="{StaticResource TitleBarBackgroundBrush}"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="0,0,0,0"
+                        CornerRadius="5,5,0,0"
+                        DockPanel.Dock="Top">
                         <Grid Height="28">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="22" />
@@ -63,28 +66,54 @@
                                 <ColumnDefinition Width="25" />
                                 <ColumnDefinition Width="25" />
                             </Grid.ColumnDefinitions>
-                            <Image Grid.Column="0" Name="Icon" Source="{Binding Path=Icon, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
-                     HorizontalAlignment="Right" Margin="5,0,0,0" Width="16" Height="16" />
-                            <TextBlock Grid.Column="1" Name="Caption" Foreground="#FF000000"  HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0"
-                         FontFamily="Corbel" FontSize="14" Text="{Binding Path=Title, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                            <Image
+                                Name="Icon"
+                                Grid.Column="0"
+                                Width="16"
+                                Height="16"
+                                Margin="5,0,0,0"
+                                HorizontalAlignment="Right"
+                                Source="{Binding Path=Icon, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                            <TextBlock
+                                Name="Caption"
+                                Grid.Column="1"
+                                Margin="5,0,0,0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                FontFamily="Corbel"
+                                FontSize="14"
+                                Foreground="#FF000000"
+                                Text="{Binding Path=Title, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
 
-                            <local:ImageButton Grid.Column="2" x:Name="MinButton"
-                  ImageNormal="/images/min.png"
-                  ImageOver="/images/minhot.png"
-                  ImageDown="/images/minpressed.png" Width="25" Height="25" />
-                            <!--Click="MinButton_MouseLeftButtonDown" />-->
+                            <local:ImageButton
+                                x:Name="MinButton"
+                                Grid.Column="2"
+                                Width="25"
+                                Height="25"
+                                ImageDown="/images/minpressed.png"
+                                ImageNormal="/images/min.png"
+                                ImageOver="/images/minhot.png" />
+                            <!--  Click="MinButton_MouseLeftButtonDown" />  -->
 
-                            <local:ImageButton Grid.Column="3" x:Name="MaxButton"
-                   ImageNormal="/images/max_n.png"
-                   ImageOver="/images/maxhot_n.png"
-                   ImageDown="/images/maxpressed_n.png" Width="25" Height="25" />
-                            <!--Click="MaxButton_MouseLeftButtonDown" />-->
+                            <local:ImageButton
+                                x:Name="MaxButton"
+                                Grid.Column="3"
+                                Width="25"
+                                Height="25"
+                                ImageDown="/images/maxpressed_n.png"
+                                ImageNormal="/images/max_n.png"
+                                ImageOver="/images/maxhot_n.png" />
+                            <!--  Click="MaxButton_MouseLeftButtonDown" />  -->
 
-                            <local:ImageButton Grid.Column="4" x:Name="CloseButton"
-                    ImageNormal="/images/close_n.png"
-                    ImageOver="/images/closehot_n.png"
-                    ImageDown="/images/closepressed_n.png" Width="25" Height="25" />
-                            <!--Click="CloseButton_MouseLeftButtonDown" />-->
+                            <local:ImageButton
+                                x:Name="CloseButton"
+                                Grid.Column="4"
+                                Width="25"
+                                Height="25"
+                                ImageDown="/images/closepressed_n.png"
+                                ImageNormal="/images/close_n.png"
+                                ImageOver="/images/closehot_n.png" />
+                            <!--  Click="CloseButton_MouseLeftButtonDown" />  -->
                         </Grid>
                     </Border>
                 </ControlTemplate>

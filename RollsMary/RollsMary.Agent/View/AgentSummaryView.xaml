@@ -2232,20 +2232,20 @@
                                                     <StackPanel Width="65" Orientation="Horizontal">
                                                         <Button
                                                             HorizontalAlignment="Center"
-                                                            Content="{x:Static lang:Lang.txtDial}"
                                                             Command="{Binding Path=DataContext.DialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                             CommandParameter="{Binding}"
+                                                            Content="{x:Static lang:Lang.txtDial}"
                                                             IsEnabled="{Binding wAllowDial}"
-                                                            Visibility="{Binding wVisDial}"
-                                                            Style="{StaticResource ButtonStyle_Basic}" />
+                                                            Style="{StaticResource ButtonStyle_Basic}"
+                                                            Visibility="{Binding wVisDial}" />
                                                         <Button
                                                             HorizontalAlignment="Center"
-                                                            Content="{x:Static lang:Lang.txtRedial}"
                                                             Command="{Binding Path=DataContext.RedialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                             CommandParameter="{Binding}"
+                                                            Content="{x:Static lang:Lang.txtRedial}"
                                                             IsEnabled="{Binding wAllowRedial}"
-                                                            Visibility="{Binding wVisRedial}"
-                                                            Style="{StaticResource ButtonStyle_Basic}" />
+                                                            Style="{StaticResource ButtonStyle_Basic}"
+                                                            Visibility="{Binding wVisRedial}" />
                                                     </StackPanel>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
@@ -2581,8 +2581,9 @@
                             <StackPanel
                                 Width="1000"
                                 HorizontalAlignment="Left"
-                                DockPanel.Dock="Top"
-                                Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                DockPanel.Dock="Top">
+                                <!--  Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}"  -->
+
                                 <b:ListBoxEx
                                     b:IgnoreMouseWheelBehavior.IgnoreMouseWheel="True"
                                     DisplayMemberPath="Title"

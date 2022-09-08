@@ -5,8 +5,6 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows;
-using System.Windows.Media;
 
 namespace RollsMary.Base.ViewModel.UserControls {
 
@@ -24,10 +22,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
         }
 
         #region Binding
-        
 
-        private decimal wFxRate_Default 
-        {
+
+        private decimal wFxRate_Default {
             get {
                 if (!SysInfo.CurrencyList.Where(q => q.wCurrCode == wCurrCode & q.wToCurrCode == "HKD").Any()) {
                     return 0;
@@ -74,7 +71,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         private string _wTxtFxRate = Lang.txtHKDFxRate;
         public string wTxtFxRate { get { return _wTxtFxRate; } set { Set(() => wTxtFxRate, ref _wTxtFxRate, value); } }
-        
+
         //前後數
         private bool _IsShowDepositType_Old = false;
         public bool IsShowDepositType_Old {
@@ -83,14 +80,14 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 Set(() => IsShowDepositType_Old, ref _IsShowDepositType_Old, value);
             }
         }
-        
 
-        public bool VisFxRate { get { return wCurrCode != "HKD" ; } }
+
+        public bool VisFxRate { get { return wCurrCode != "HKD"; } }
 
         public bool VisAmountHKD { get { return wCurrCode != "HKD"; } }
 
         public bool VisDICJ { get { return !LoginInfo.wIsDICJ; } }
-        
+
 
         public List<CurrencyModel> CurrCodeResult {
             get {
@@ -138,7 +135,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public decimal wAmountHKD { get { return (wAmount + wAmount_Old) * wFxRate; } set { } }
 
 
-        private string _wTxtAmount = Lang.txtCash;
+        private string _wTxtAmount = Lang.txtCash_New;
         public string wTxtAmount { get { return _wTxtAmount; } set { Set(() => wTxtAmount, ref _wTxtAmount, value); } }
 
         #endregion
@@ -167,7 +164,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public decimal wAmountHKD_Win { get { return (wAmount_Win + wAmount_Win_Old) * wFxRate; } set { } }
 
-        private string _wTxtAmount_Win = Lang.typeChip_Win + Lang.global_txtAmount;
+        private string _wTxtAmount_Win = Lang.typeChip_Win_New + Lang.global_txtAmount;
         public string wTxtAmount_Win { get { return _wTxtAmount_Win; } set { Set(() => wTxtAmount_Win, ref _wTxtAmount_Win, value); } }
 
 
@@ -197,7 +194,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public decimal wAmountHKD_CashChip { get { return (wAmount_CashChip + wAmount_CashChip_Old) * wFxRate; } set { } }
 
-        private string _wTxtAmount_CashChip = Lang.txtCashTypeCC + Lang.global_txtAmount;
+        private string _wTxtAmount_CashChip = Lang.txtCashTypeCC_New + Lang.global_txtAmount;
         public string wTxtAmount_CashChip { get { return _wTxtAmount_CashChip; } set { Set(() => wTxtAmount_CashChip, ref _wTxtAmount_CashChip, value); } }
 
         #endregion
@@ -226,7 +223,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public decimal wAmountHKD_Cheque { get { return (wAmount_Cheque + wAmount_Cheque_Old) * wFxRate; } set { } }
 
-        private string _wTxtAmount_Cheque = Lang.txtCashierCheck + Lang.global_txtAmount;
+        private string _wTxtAmount_Cheque = Lang.txtCashierCheck_New + Lang.global_txtAmount;
         public string wTxtAmount_Cheque { get { return _wTxtAmount_Cheque; } set { Set(() => wTxtAmount_Cheque, ref _wTxtAmount_Cheque, value); } }
 
         #endregion
@@ -255,7 +252,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public decimal wAmountHKD_RemittanceTran { get { return (wAmount_RemittanceTran + wAmount_RemittanceTran_Old) * wFxRate; } set { } }
 
-        private string _wTxtAmount_RemittanceTran = Lang.txtRemittanceTran + Lang.global_txtAmount;
+        private string _wTxtAmount_RemittanceTran = Lang.txtRemittanceTran_New + Lang.global_txtAmount;
         public string wTxtAmount_RemittanceTran { get { return _wTxtAmount_RemittanceTran; } set { Set(() => wTxtAmount_RemittanceTran, ref _wTxtAmount_RemittanceTran, value); } }
 
         #endregion
@@ -284,15 +281,17 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public decimal wAmountHKD_Commission { get { return (wAmount_Commission + wAmount_Commission_Old) * wFxRate; } set { } }
 
-        private string _wTxtAmount_Commission = Lang.txtCommission + Lang.global_txtAmount;
+        private string _wTxtAmount_Commission = Lang.txtCommission_New + Lang.global_txtAmount;
         public string wTxtAmount_Commission { get { return _wTxtAmount_Commission; } set { Set(() => wTxtAmount_Commission, ref _wTxtAmount_Commission, value); } }
 
         #endregion
 
 
         public decimal wAmount_Ttl {
-            get { return wAmount + wAmount_Win + wAmount_CashChip + wAmount_Cheque + wAmount_Commission + wAmount_RemittanceTran +
-                    wAmount_Old + wAmount_Win_Old + wAmount_CashChip_Old + wAmount_Cheque_Old + wAmount_Commission_Old + wAmount_RemittanceTran_Old; }
+            get {
+                return wAmount + wAmount_Win + wAmount_CashChip + wAmount_Cheque + wAmount_Commission + wAmount_RemittanceTran +
+                  wAmount_Old + wAmount_Win_Old + wAmount_CashChip_Old + wAmount_Cheque_Old + wAmount_Commission_Old + wAmount_RemittanceTran_Old;
+            }
         }
 
         public decimal wAmountHKD_Ttl { get { return wAmount_Ttl * wFxRate; } set { } }

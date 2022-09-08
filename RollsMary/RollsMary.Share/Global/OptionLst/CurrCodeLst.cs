@@ -46,11 +46,11 @@ namespace RollsMary.Share.Global.OptionLst {
 
             //__lstForComp_30.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "CNY").Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
 
-            __lstForPhi.AddRange(__lstForComp_30);
+            //__lstForPhi.AddRange(__lstForComp_30);
             __lstForPhi.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "HKD").Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
 
-            __lstForComp_30_ALL.Add(new Option() { Key = "", Title = Lang.txtAll });
-            __lstForComp_30_ALL.AddRange(__lstForComp_30);
+            //__lstForComp_30_ALL.Add(new Option() { Key = "", Title = Lang.txtAll });
+            //__lstForComp_30_ALL.AddRange(__lstForComp_30);
 
             __lstForPhi_ALL.Add(new Option() { Key = "", Title = Lang.txtAll });
             __lstForPhi_ALL.AddRange(__lstForPhi);
@@ -61,6 +61,7 @@ namespace RollsMary.Share.Global.OptionLst {
             //__lstForMTB.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "USD" && w.wCurrCodeAvailable == 'Y').Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
             __lstForMTB.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "PHP" && w.wCurrCodeAvailable == 'Y').Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
             //__lstForMTB.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "KRW" && w.wCurrCodeAvailable == 'Y').Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
+            __lstForMTB.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "UDC" && w.wCurrCodeAvailable == 'Y').Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
 
         }
 

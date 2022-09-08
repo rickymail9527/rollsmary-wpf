@@ -898,7 +898,7 @@ namespace RollsMary.Store.ViewModel {
         public UcAmount_DepositTypeViewModel UcAmount_DepositTypeVM {
             get {
                 if (__UcAmount_DepositTypeVM == null) {
-                    __UcAmount_DepositTypeVM = new UcAmount_DepositTypeViewModel() { IsShowDepositType_Old = true };
+                    __UcAmount_DepositTypeVM = new UcAmount_DepositTypeViewModel() { IsShowDepositType_Old = false };
                     __UcAmount_DepositTypeVM.PropertyChanged += __UcAmount_DepositTypeVM_PropertyChanged;
                 }
                 return __UcAmount_DepositTypeVM;
@@ -1473,7 +1473,7 @@ namespace RollsMary.Store.ViewModel {
                     IsShowUCAmtDepositType = true;
 
                     //有權限先可以存舊錢
-                    UcAmount_DepositTypeVM.IsShowDepositType_Old = Check_RoleFunction("STOREOLD", "FINANCIAL_CENTRE");
+                    UcAmount_DepositTypeVM.IsShowDepositType_Old = false; //Check_RoleFunction("STOREOLD", "FINANCIAL_CENTRE");
 
                 } else if ((FinancialTranType == "CHIPB" && AreaType == "O") || (FinancialTranType == "IOUSTORE")) {
                     UcAmountVM.IsShowStore = false;

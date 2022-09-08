@@ -5707,7 +5707,7 @@
     <value>扣卡金額(萬)</value>
   </data>
 	<data name="txtCash" xml:space="preserve">
-    <value>現金</value>
+    <value>舊現金</value>
   </data>
 	<data name="txtCashAccount" xml:space="preserve">
     <value>現金戶口</value>
@@ -5743,7 +5743,7 @@
     <value>電投出碼類型</value>
   </data>
 	<data name="txtCashTypeCC" xml:space="preserve">
-    <value>現金碼</value>
+    <value>舊現金碼</value>
   </data>
 	<data name="txtCashType_Credit" xml:space="preserve">
     <value>批額</value>
@@ -5917,7 +5917,7 @@
     <value>佣金收入(萬)</value>
   </data>
 	<data name="txtCommission" xml:space="preserve">
-    <value>佣金</value>
+    <value>舊佣金</value>
   </data>
 	<data name="txtCommNotEnoughPaidExpense" xml:space="preserve">
     <value>佣金不足以支付消費</value>
@@ -13232,7 +13232,7 @@
     <value>存M</value>
   </data>
 	<data name="typeChip_Win" xml:space="preserve">
-    <value>贏錢</value>
+    <value>舊贏錢</value>
   </data>
 	<data name="typeCISCOACTIONHISENQUIRY_Core" xml:space="preserve">
     <value>電話紀錄查詢</value>
@@ -15987,6 +15987,9 @@
   </data>
 	<data name="type_CounterChipCode_PHPB" xml:space="preserve">
     <value>披索B</value>
+  </data>
+  <data name="type_CounterChipCode_PHP" xml:space="preserve">
+    <value>披索</value>
   </data>
 	<data name="type_CounterChipCode_TWDA" xml:space="preserve">
     <value>新台幣A</value>
@@ -27605,10 +27608,10 @@
     <value>總尚餘卡欠費(港幣)(萬)</value>
   </data>
 	<data name="txtRemittanceTran" xml:space="preserve">
-    <value>匯款</value>
+    <value>舊匯款</value>
   </data>
 	<data name="txtCashierCheck" xml:space="preserve">
-    <value>本票</value>
+    <value>舊本票</value>
   </data>
 	<data name="txtWithDrawAmt_10K_CashCC" xml:space="preserve">
     <value>現金碼</value>
@@ -28335,6 +28338,9 @@
   </data>
 	<data name="txtUSD" xml:space="preserve">
     <value>美金</value>
+  </data>
+  <data name="txtUDC" xml:space="preserve">
+    <value>泰達幣</value>
   </data>
 	<data name="txtLastTravelInfo" xml:space="preserve">
     <value>前行程資訊</value>
@@ -35063,22 +35069,22 @@
     <value>歸還人</value>
   </data>
 	<data name="txtCash_New" xml:space="preserve">
-    <value>新現金</value>
+    <value>現金</value>
   </data>
 	<data name="txtCashTypeCC_New" xml:space="preserve">
-    <value>新現金碼</value>
+    <value>現金碼</value>
   </data>
 	<data name="txtCashierCheck_New" xml:space="preserve">
-    <value>新本票</value>
+    <value>本票</value>
   </data>
 	<data name="typeChip_Win_New" xml:space="preserve">
-    <value>新贏錢</value>
+    <value>贏錢</value>
   </data>
 	<data name="txtRemittanceTran_New" xml:space="preserve">
-    <value>新匯款</value>
+    <value>匯款</value>
   </data>
 	<data name="txtCommission_New" xml:space="preserve">
-    <value>新佣金</value>
+    <value>佣金</value>
   </data>
 	<data name="txtDiscountChip" xml:space="preserve">
     <value>交易碼</value>

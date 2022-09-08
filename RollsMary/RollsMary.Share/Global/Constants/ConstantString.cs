@@ -3,7 +3,7 @@
 namespace RollsMary.Share.Global.Constants {
 
     public static partial class ConstantString {
-        public const string APP_TITLE = "Rollex V3";
+        public const string APP_TITLE = "Rolling System";
 
         //Regedit Info
         //public const string REGROOT = "HKEY_LOCAL_MACHINE";

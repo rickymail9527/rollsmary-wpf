@@ -90,11 +90,11 @@ namespace RollsMary.Agent.ViewModel {
         public bool IsVisableAutoOp {
             get {
                 if (ParamIn != null) {
-                    if (base.BaseIsTelB) {
-                        _IsVisableAutoOp = false;
-                    } else {
-                        _IsVisableAutoOp = ((Base.Model.EditAgentRemarkHisMessage)ParamIn).pActionType == 'I' ? true : false;
-                    }
+                    //if (base.BaseIsTelB) {
+                    //    _IsVisableAutoOp = false;
+                    //} else {
+                    _IsVisableAutoOp = ((Base.Model.EditAgentRemarkHisMessage)ParamIn).pActionType == 'I' ? true : false;
+                    //}
                 }
                 return _IsVisableAutoOp;
             }
@@ -308,9 +308,9 @@ namespace RollsMary.Agent.ViewModel {
 
         private async void LoadData() {
             var param = ((Base.Model.EditAgentRemarkHisMessage)ParamIn);
-            if (base.BaseIsTelB) {
-                OnSelectAllCommand("P");
-            }
+            //if (base.BaseIsTelB) {
+            //    OnSelectAllCommand("P");
+            //}
             if (param.pActionType == 'U' || param.bActionType == ActionType.EDIT) {
                 UcAgentCdVM.wIsEnabled = false;
                 GetAgentRemark_ByRowIDRp _c = await _repository.GetAgentRemark_ByRowId((param == null) ? -1 : param.RowId);

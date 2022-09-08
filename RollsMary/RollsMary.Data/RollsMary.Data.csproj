@@ -1881,6 +1881,12 @@
     <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV2.Designer.cs">
       <DependentUpon>AtRptSettleTranInstantV2.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV4.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV4.Designer.cs">
+      <DependentUpon>AtRptSettleTranInstantV4.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV4_CommSub.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -1898,12 +1904,6 @@
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV4_DrinkSub.designer.cs">
       <DependentUpon>AtRptSettleTranInstantV4_DrinkSub.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV4.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV4.Designer.cs">
-      <DependentUpon>AtRptSettleTranInstantV4.cs</DependentUpon>
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3.cs">
       <SubType>Component</SubType>
@@ -5550,6 +5550,9 @@
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV2.resx">
       <DependentUpon>AtRptSettleTranInstantV2.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV4.resx">
+      <DependentUpon>AtRptSettleTranInstantV4.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV4_CommSub.resx">
       <DependentUpon>AtRptSettleTranInstantV4_CommSub.cs</DependentUpon>
     </EmbeddedResource>
@@ -5558,9 +5561,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV4_DrinkSub.resx">
       <DependentUpon>AtRptSettleTranInstantV4_DrinkSub.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV4.resx">
-      <DependentUpon>AtRptSettleTranInstantV4.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3.resx">
       <DependentUpon>AtRptSettleTranInstantV3.cs</DependentUpon>

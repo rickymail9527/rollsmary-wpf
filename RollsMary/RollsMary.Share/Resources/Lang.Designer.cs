@@ -26506,7 +26506,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 現金.
+        ///   Looks up a localized string similar to 舊現金.
         /// </summary>
         public static string txtCash {
             get {
@@ -26551,7 +26551,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 新現金.
+        ///   Looks up a localized string similar to 現金.
         /// </summary>
         public static string txtCash_New {
             get {
@@ -26623,7 +26623,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 本票.
+        ///   Looks up a localized string similar to 舊本票.
         /// </summary>
         public static string txtCashierCheck {
             get {
@@ -26632,7 +26632,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 新本票.
+        ///   Looks up a localized string similar to 本票.
         /// </summary>
         public static string txtCashierCheck_New {
             get {
@@ -26885,7 +26885,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 現金碼.
+        ///   Looks up a localized string similar to 舊現金碼.
         /// </summary>
         public static string txtCashTypeCC {
             get {
@@ -26894,7 +26894,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 新現金碼.
+        ///   Looks up a localized string similar to 現金碼.
         /// </summary>
         public static string txtCashTypeCC_New {
             get {
@@ -27948,7 +27948,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 佣金.
+        ///   Looks up a localized string similar to 舊佣金.
         /// </summary>
         public static string txtCommission {
             get {
@@ -27957,7 +27957,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 新佣金.
+        ///   Looks up a localized string similar to 佣金.
         /// </summary>
         public static string txtCommission_New {
             get {
@@ -57676,7 +57676,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 匯款.
+        ///   Looks up a localized string similar to 舊匯款.
         /// </summary>
         public static string txtRemittanceTran {
             get {
@@ -57685,7 +57685,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 新匯款.
+        ///   Looks up a localized string similar to 匯款.
         /// </summary>
         public static string txtRemittanceTran_New {
             get {
@@ -69054,6 +69054,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 泰達幣.
+        /// </summary>
+        public static string txtUDC {
+            get {
+                return ResourceManager.GetString("txtUDC", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 下線.
         /// </summary>
         public static string txtULAcc {
@@ -71761,6 +71770,15 @@ namespace RollsMary.Share.Resources {
         public static string type_CounterChipCode_NEB {
             get {
                 return ResourceManager.GetString("type_CounterChipCode_NEB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 披索.
+        /// </summary>
+        public static string type_CounterChipCode_PHP {
+            get {
+                return ResourceManager.GetString("type_CounterChipCode_PHP", resourceCulture);
             }
         }
         
@@ -74600,7 +74618,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 贏錢.
+        ///   Looks up a localized string similar to 舊贏錢.
         /// </summary>
         public static string typeChip_Win {
             get {
@@ -74609,7 +74627,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 新贏錢.
+        ///   Looks up a localized string similar to 贏錢.
         /// </summary>
         public static string typeChip_Win_New {
             get {

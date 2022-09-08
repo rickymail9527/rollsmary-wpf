@@ -20,8 +20,8 @@
             Margin="0,86,0,0"
             Panel.ZIndex="3"
             Command="{Binding ShowPhotoCommand}"
-            Style="{StaticResource ButtonStyle_Basic}"
             Content="{x:Static lang:Lang.btnShowAgentPhoto}"
+            Style="{StaticResource ButtonStyle_Basic}"
             Visibility="{Binding VisPhoto, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
         <Border
             Padding="0"

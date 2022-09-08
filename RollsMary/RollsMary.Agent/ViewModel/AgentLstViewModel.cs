@@ -315,7 +315,7 @@ namespace RollsMary.Agent.ViewModel {
             set { Set(() => VisNameColumn, ref __VisNameColumn, value); }
         }
 
-     
+
 
         public RelayCommand ShowNickNameColumnCommand { get; private set; }
 
@@ -600,15 +600,15 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
- 
+
             if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.AGENTLST) {
                 if (pParam.bType == "ShowNameColumn") { VisNameColumn = true; return; }
-                if (pParam.bType == "ShowNickNameColumn") {VisNickNameColumn = true; return;}
-                if (pParam.bType == "ShowUNameColumn") {VisUNameColumn = true;  return;}
+                if (pParam.bType == "ShowNickNameColumn") { VisNickNameColumn = true; return; }
+                if (pParam.bType == "ShowUNameColumn") { VisUNameColumn = true; return; }
             }
 
-            
-           // Core View
+
+            // Core View
             if (pActionType == "MDEDIT") {
                 CreatePageAgentDtl_MD(pParam);
             } else if (pActionType == "SHOWTEL") {
@@ -624,11 +624,11 @@ namespace RollsMary.Agent.ViewModel {
 
         private void CreatePageAgentDtl(ModelBase pParam) {
 
-            if (base.BaseIsTelB) {
-                CreatePage(typeof(AgentDtlV2View).Module.Name, typeof(AgentDtlV2View).FullName, "AGENTDTL", pParam, pParam.bActionType);
-            } else {
-                CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
-            }
+            //if (base.BaseIsTelB) {
+            //    CreatePage(typeof(AgentDtlV2View).Module.Name, typeof(AgentDtlV2View).FullName, "AGENTDTL", pParam, pParam.bActionType);
+            //} else {
+            CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+            //}
 
         }
 
