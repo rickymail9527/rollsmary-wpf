@@ -37,10 +37,10 @@ namespace RollsMary.Share.Global.OptionLst {
             //__lst_org.Add(new Tuple<string, string, string, string>("philip02", "PHPB", "B", "33,34,36,37,38,39,41,43,96,97"));
             //__lst_org.Add(new Tuple<string, string, string, string>("philip02", "TWDA", "A", "43"));
             //__lst_org.Add(new Tuple<string, string, string, string>("philip02", "TWDB", "B", "43"));
-            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "HKD", "A", "33"));
-            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "HKD", "B", "33"));
-            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "PHP", "A", "33"));
-            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "PHP", "B", "33"));
+            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "HKDA", "A", "33"));
+            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "HKDB", "B", "33"));
+            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "PHPA", "A", "33"));
+            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "PHPB", "B", "33"));
 
             __lst_org.Add(new Tuple<string, string, string, string>("viet01", "HKDCNYA", "A", ""));
             __lst_org.Add(new Tuple<string, string, string, string>("viet01", "HKDCNYB", "B", ""));
