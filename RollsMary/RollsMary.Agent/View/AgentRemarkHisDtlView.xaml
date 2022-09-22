@@ -46,10 +46,8 @@
                         ItemsSource="{Binding AutoOpLst}"
                         SelectedItem="{Binding AutoOp}" />
                 </StackPanel>
-                <StackPanel
-                    Margin="0,0,0,5"
-                    Orientation="Horizontal"
-                    Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <!--  Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}"  -->
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtDept}" />
                     <b:ListBoxEx
                         Width="320"
@@ -79,7 +77,8 @@
                             </DataTemplate>
                         </b:ListBoxEx.ItemTemplate>
                     </b:ListBoxEx>
-                    <StackPanel Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                    <StackPanel>
+                        <!--  Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}"  -->
                         <Button
                             Margin="0,5"
                             Command="{Binding SelectAllCommand}"

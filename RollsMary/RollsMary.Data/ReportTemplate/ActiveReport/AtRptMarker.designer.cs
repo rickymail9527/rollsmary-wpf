@@ -23,7 +23,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent() {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AtRptMarker));
             this.pageHeader = new DataDynamics.ActiveReports.PageHeader();
             this.txtCutOffDate = new DataDynamics.ActiveReports.Label();
             this.txtAgentCodeIns = new DataDynamics.ActiveReports.Label();
@@ -59,14 +58,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtPrtDateTime = new DataDynamics.ActiveReports.TextBox();
             this.lblPrintedSite = new DataDynamics.ActiveReports.Label();
             this.lblCurrency = new DataDynamics.ActiveReports.Label();
-            this.picture1 = new DataDynamics.ActiveReports.Picture();
-            this.txtMacau = new DataDynamics.ActiveReports.Label();
             this.txtPhilippines = new DataDynamics.ActiveReports.Label();
-            this.txtAustralia = new DataDynamics.ActiveReports.Label();
-            this.txtKorea = new DataDynamics.ActiveReports.Label();
-            this.label8 = new DataDynamics.ActiveReports.Label();
-            this.label7 = new DataDynamics.ActiveReports.Label();
-            this.label11 = new DataDynamics.ActiveReports.Label();
             this.textBox18 = new DataDynamics.ActiveReports.TextBox();
             this.textBox19 = new DataDynamics.ActiveReports.TextBox();
             this.textBox20 = new DataDynamics.ActiveReports.TextBox();
@@ -76,20 +68,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.textBox23 = new DataDynamics.ActiveReports.TextBox();
             this.tbTick1 = new DataDynamics.ActiveReports.TextBox();
             this.label1 = new DataDynamics.ActiveReports.TextBox();
-            this.txtUnitedStates = new DataDynamics.ActiveReports.Label();
-            this.txtItaly = new DataDynamics.ActiveReports.Label();
-            this.txtCambodia = new DataDynamics.ActiveReports.Label();
-            this.txtMalaysia = new DataDynamics.ActiveReports.Label();
-            this.txtVietnam = new DataDynamics.ActiveReports.Label();
-            this.txtSingapore = new DataDynamics.ActiveReports.Label();
-            this.txtCzechRepublic = new DataDynamics.ActiveReports.Label();
-            this.label2 = new DataDynamics.ActiveReports.Label();
-            this.label3 = new DataDynamics.ActiveReports.Label();
-            this.label4 = new DataDynamics.ActiveReports.Label();
-            this.label5 = new DataDynamics.ActiveReports.Label();
-            this.label6 = new DataDynamics.ActiveReports.Label();
-            this.label10 = new DataDynamics.ActiveReports.Label();
-            this.label12 = new DataDynamics.ActiveReports.Label();
             this.detail = new DataDynamics.ActiveReports.Detail();
             this.wCurDateTime = new DataDynamics.ActiveReports.TextBox();
             this.wCName = new DataDynamics.ActiveReports.TextBox();
@@ -169,14 +147,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ((System.ComponentModel.ISupportInitialize)(this.txtPrtDateTime)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblPrintedSite)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblCurrency)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMacau)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtPhilippines)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtAustralia)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtKorea)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label8)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label7)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label11)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox18)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox19)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox20)).BeginInit();
@@ -186,20 +157,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ((System.ComponentModel.ISupportInitialize)(this.textBox23)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbTick1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtUnitedStates)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtItaly)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCambodia)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMalaysia)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtVietnam)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtSingapore)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCzechRepublic)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label3)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label4)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label5)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label6)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label10)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label12)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCurDateTime)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wRefNo)).BeginInit();
@@ -262,14 +219,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtPrtDateTime,
             this.lblPrintedSite,
             this.lblCurrency,
-            this.picture1,
-            this.txtMacau,
             this.txtPhilippines,
-            this.txtAustralia,
-            this.txtKorea,
-            this.label8,
-            this.label7,
-            this.label11,
             this.textBox18,
             this.textBox19,
             this.textBox20,
@@ -278,21 +228,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.textBox22,
             this.textBox23,
             this.tbTick1,
-            this.label1,
-            this.txtUnitedStates,
-            this.txtItaly,
-            this.txtCambodia,
-            this.txtMalaysia,
-            this.txtVietnam,
-            this.txtSingapore,
-            this.txtCzechRepublic,
-            this.label2,
-            this.label3,
-            this.label4,
-            this.label5,
-            this.label6,
-            this.label10,
-            this.label12});
+            this.label1});
             this.pageHeader.Height = 3.159001F;
             this.pageHeader.Name = "pageHeader";
             this.pageHeader.Format += new System.EventHandler(this.pageHeader_Format);
@@ -716,100 +652,17 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.lblCurrency.Top = 2.728001F;
             this.lblCurrency.Width = 0.6030002F;
             // 
-            // picture1
-            // 
-            this.picture1.Height = 0.6000001F;
-            this.picture1.HyperLink = null;
-            this.picture1.ImageData = ((System.IO.Stream)(resources.GetObject("picture1.ImageData")));
-            this.picture1.Left = 7.140004F;
-            this.picture1.Name = "picture1";
-            this.picture1.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.picture1.Top = 0.24F;
-            this.picture1.Width = 1.5F;
-            // 
-            // txtMacau
-            // 
-            this.txtMacau.Height = 0.479F;
-            this.txtMacau.HyperLink = null;
-            this.txtMacau.Left = 0F;
-            this.txtMacau.Name = "txtMacau";
-            this.txtMacau.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 8pt; font" +
-    "-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 136";
-            this.txtMacau.Text = "澳門";
-            this.txtMacau.Top = 0.89F;
-            this.txtMacau.Width = 0.7F;
-            // 
             // txtPhilippines
             // 
             this.txtPhilippines.Height = 0.479F;
             this.txtPhilippines.HyperLink = null;
-            this.txtPhilippines.Left = 0.8F;
+            this.txtPhilippines.Left = 0.014F;
             this.txtPhilippines.Name = "txtPhilippines";
-            this.txtPhilippines.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 8pt; font" +
-    "-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 136";
+            this.txtPhilippines.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 16pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 136";
             this.txtPhilippines.Text = "菲律賓";
             this.txtPhilippines.Top = 0.89F;
-            this.txtPhilippines.Width = 0.7F;
-            // 
-            // txtAustralia
-            // 
-            this.txtAustralia.Height = 0.479F;
-            this.txtAustralia.HyperLink = null;
-            this.txtAustralia.Left = 1.65F;
-            this.txtAustralia.Name = "txtAustralia";
-            this.txtAustralia.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 8pt; font" +
-    "-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 136";
-            this.txtAustralia.Text = "澳洲";
-            this.txtAustralia.Top = 0.89F;
-            this.txtAustralia.Width = 0.7149999F;
-            // 
-            // txtKorea
-            // 
-            this.txtKorea.Height = 0.479F;
-            this.txtKorea.HyperLink = null;
-            this.txtKorea.Left = 2.5F;
-            this.txtKorea.Name = "txtKorea";
-            this.txtKorea.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 8pt; font" +
-    "-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 136";
-            this.txtKorea.Text = "韓國";
-            this.txtKorea.Top = 0.89F;
-            this.txtKorea.Width = 0.7F;
-            // 
-            // label8
-            // 
-            this.label8.Height = 0.479F;
-            this.label8.HyperLink = null;
-            this.label8.Left = 0.7F;
-            this.label8.Name = "label8";
-            this.label8.Style = "background-color: #C4BD97; color: White; font-family: PMingLiU; font-size: 10pt; " +
-    "font-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 0";
-            this.label8.Text = "。";
-            this.label8.Top = 0.89F;
-            this.label8.Width = 0.1F;
-            // 
-            // label7
-            // 
-            this.label7.Height = 0.479F;
-            this.label7.HyperLink = null;
-            this.label7.Left = 1.5F;
-            this.label7.Name = "label7";
-            this.label7.Style = "background-color: #C4BD97; color: White; font-family: PMingLiU; font-size: 10pt; " +
-    "font-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 0";
-            this.label7.Text = "。";
-            this.label7.Top = 0.89F;
-            this.label7.Width = 0.1499999F;
-            // 
-            // label11
-            // 
-            this.label11.Height = 0.479F;
-            this.label11.HyperLink = null;
-            this.label11.Left = 2.365F;
-            this.label11.Name = "label11";
-            this.label11.Style = "background-color: #C4BD97; color: White; font-family: PMingLiU; font-size: 10pt; " +
-    "font-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 0";
-            this.label11.Text = "。";
-            this.label11.Top = 0.89F;
-            this.label11.Width = 0.135F;
+            this.txtPhilippines.Width = 9.009001F;
             // 
             // textBox18
             // 
@@ -934,178 +787,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.label1.Left = 2.5F;
             this.label1.Name = "label1";
             this.label1.Style = "color: #494529; font-family: PMingLiU; font-size: 16pt; font-weight: bold; text-a" +
-    "lign: left; vertical-align: middle";
+    "lign: center; vertical-align: middle; ddo-font-vertical: none";
             this.label1.Text = "[@pCompGroupName]";
             this.label1.Top = 0.24F;
             this.label1.Width = 3.632F;
-            // 
-            // txtUnitedStates
-            // 
-            this.txtUnitedStates.Height = 0.479F;
-            this.txtUnitedStates.HyperLink = null;
-            this.txtUnitedStates.Left = 3.342F;
-            this.txtUnitedStates.Name = "txtUnitedStates";
-            this.txtUnitedStates.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 8pt; font" +
-    "-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 136";
-            this.txtUnitedStates.Text = "美國";
-            this.txtUnitedStates.Top = 0.89F;
-            this.txtUnitedStates.Width = 0.7F;
-            // 
-            // txtItaly
-            // 
-            this.txtItaly.Height = 0.479F;
-            this.txtItaly.HyperLink = null;
-            this.txtItaly.Left = 4.156F;
-            this.txtItaly.Name = "txtItaly";
-            this.txtItaly.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 8pt; font" +
-    "-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 136";
-            this.txtItaly.Text = "意大利";
-            this.txtItaly.Top = 0.89F;
-            this.txtItaly.Width = 0.7F;
-            // 
-            // txtCambodia
-            // 
-            this.txtCambodia.Height = 0.479F;
-            this.txtCambodia.HyperLink = null;
-            this.txtCambodia.Left = 4.991F;
-            this.txtCambodia.Name = "txtCambodia";
-            this.txtCambodia.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 8pt; font" +
-    "-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 136";
-            this.txtCambodia.Text = "柬埔寨";
-            this.txtCambodia.Top = 0.89F;
-            this.txtCambodia.Width = 0.7F;
-            // 
-            // txtMalaysia
-            // 
-            this.txtMalaysia.Height = 0.479F;
-            this.txtMalaysia.HyperLink = null;
-            this.txtMalaysia.Left = 5.826F;
-            this.txtMalaysia.Name = "txtMalaysia";
-            this.txtMalaysia.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 8pt; font" +
-    "-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 136";
-            this.txtMalaysia.Text = "馬來西亞";
-            this.txtMalaysia.Top = 0.89F;
-            this.txtMalaysia.Width = 0.7F;
-            // 
-            // txtVietnam
-            // 
-            this.txtVietnam.Height = 0.479F;
-            this.txtVietnam.HyperLink = null;
-            this.txtVietnam.Left = 6.661F;
-            this.txtVietnam.Name = "txtVietnam";
-            this.txtVietnam.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 8pt; font" +
-    "-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 136";
-            this.txtVietnam.Text = "越南";
-            this.txtVietnam.Top = 0.89F;
-            this.txtVietnam.Width = 0.7F;
-            // 
-            // txtSingapore
-            // 
-            this.txtSingapore.Height = 0.479F;
-            this.txtSingapore.HyperLink = null;
-            this.txtSingapore.Left = 7.488F;
-            this.txtSingapore.Name = "txtSingapore";
-            this.txtSingapore.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 8pt; font" +
-    "-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 136";
-            this.txtSingapore.Text = "新加坡";
-            this.txtSingapore.Top = 0.89F;
-            this.txtSingapore.Width = 0.7F;
-            // 
-            // txtCzechRepublic
-            // 
-            this.txtCzechRepublic.Height = 0.479F;
-            this.txtCzechRepublic.HyperLink = null;
-            this.txtCzechRepublic.Left = 8.323F;
-            this.txtCzechRepublic.Name = "txtCzechRepublic";
-            this.txtCzechRepublic.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 8pt; font" +
-    "-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 136";
-            this.txtCzechRepublic.Text = "捷克";
-            this.txtCzechRepublic.Top = 0.89F;
-            this.txtCzechRepublic.Width = 0.7F;
-            // 
-            // label2
-            // 
-            this.label2.Height = 0.479F;
-            this.label2.HyperLink = null;
-            this.label2.Left = 4.856F;
-            this.label2.Name = "label2";
-            this.label2.Style = "background-color: #C4BD97; color: White; font-family: PMingLiU; font-size: 10pt; " +
-    "font-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 0";
-            this.label2.Text = "。";
-            this.label2.Top = 0.89F;
-            this.label2.Width = 0.135F;
-            // 
-            // label3
-            // 
-            this.label3.Height = 0.479F;
-            this.label3.HyperLink = null;
-            this.label3.Left = 4.023F;
-            this.label3.Name = "label3";
-            this.label3.Style = "background-color: #C4BD97; color: White; font-family: PMingLiU; font-size: 10pt; " +
-    "font-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 0";
-            this.label3.Text = "。";
-            this.label3.Top = 0.89F;
-            this.label3.Width = 0.1499999F;
-            // 
-            // label4
-            // 
-            this.label4.Height = 0.479F;
-            this.label4.HyperLink = null;
-            this.label4.Left = 3.2F;
-            this.label4.Name = "label4";
-            this.label4.Style = "background-color: #C4BD97; color: White; font-family: PMingLiU; font-size: 10pt; " +
-    "font-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 0";
-            this.label4.Text = "。";
-            this.label4.Top = 0.89F;
-            this.label4.Width = 0.1419999F;
-            // 
-            // label5
-            // 
-            this.label5.Height = 0.479F;
-            this.label5.HyperLink = null;
-            this.label5.Left = 7.358F;
-            this.label5.Name = "label5";
-            this.label5.Style = "background-color: #C4BD97; color: White; font-family: PMingLiU; font-size: 10pt; " +
-    "font-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 0";
-            this.label5.Text = "。";
-            this.label5.Top = 0.89F;
-            this.label5.Width = 0.135F;
-            // 
-            // label6
-            // 
-            this.label6.Height = 0.479F;
-            this.label6.HyperLink = null;
-            this.label6.Left = 8.188001F;
-            this.label6.Name = "label6";
-            this.label6.Style = "background-color: #C4BD97; color: White; font-family: PMingLiU; font-size: 10pt; " +
-    "font-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 0";
-            this.label6.Text = "。";
-            this.label6.Top = 0.89F;
-            this.label6.Width = 0.135F;
-            // 
-            // label10
-            // 
-            this.label10.Height = 0.479F;
-            this.label10.HyperLink = null;
-            this.label10.Left = 5.691F;
-            this.label10.Name = "label10";
-            this.label10.Style = "background-color: #C4BD97; color: White; font-family: PMingLiU; font-size: 10pt; " +
-    "font-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 0";
-            this.label10.Text = "。";
-            this.label10.Top = 0.89F;
-            this.label10.Width = 0.135F;
-            // 
-            // label12
-            // 
-            this.label12.Height = 0.479F;
-            this.label12.HyperLink = null;
-            this.label12.Left = 6.526F;
-            this.label12.Name = "label12";
-            this.label12.Style = "background-color: #C4BD97; color: White; font-family: PMingLiU; font-size: 10pt; " +
-    "font-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 0";
-            this.label12.Text = "。";
-            this.label12.Top = 0.89F;
-            this.label12.Width = 0.135F;
             // 
             // detail
             // 
@@ -1772,14 +1457,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ((System.ComponentModel.ISupportInitialize)(this.txtPrtDateTime)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblPrintedSite)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblCurrency)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMacau)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtPhilippines)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtAustralia)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtKorea)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label8)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label7)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label11)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox18)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox19)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox20)).EndInit();
@@ -1789,20 +1467,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ((System.ComponentModel.ISupportInitialize)(this.textBox23)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbTick1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtUnitedStates)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtItaly)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCambodia)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMalaysia)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtVietnam)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtSingapore)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCzechRepublic)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label3)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label4)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label5)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label6)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label10)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label12)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCurDateTime)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wRefNo)).EndInit();
@@ -1908,13 +1572,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         private DataDynamics.ActiveReports.TextBox txtPrintedSite;
         private DataDynamics.ActiveReports.TextBox txtPrtDateTime;
         private DataDynamics.ActiveReports.Label lblPrintedSite;
-        private DataDynamics.ActiveReports.Picture picture1;
-        private DataDynamics.ActiveReports.Label txtPhilippines;
-        private DataDynamics.ActiveReports.Label txtAustralia;
-        private DataDynamics.ActiveReports.Label txtKorea;
-        private DataDynamics.ActiveReports.Label label8;
-        private DataDynamics.ActiveReports.Label label7;
-        private DataDynamics.ActiveReports.Label label11;
         private DataDynamics.ActiveReports.TextBox textBox18;
         private DataDynamics.ActiveReports.TextBox textBox19;
         private DataDynamics.ActiveReports.TextBox textBox20;
@@ -1924,20 +1581,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         private DataDynamics.ActiveReports.TextBox textBox23;
         private DataDynamics.ActiveReports.TextBox tbTick1;
         private DataDynamics.ActiveReports.TextBox label1;
-        private DataDynamics.ActiveReports.Label txtMacau;
-        private DataDynamics.ActiveReports.Label txtUnitedStates;
-        private DataDynamics.ActiveReports.Label txtItaly;
-        private DataDynamics.ActiveReports.Label txtCambodia;
-        private DataDynamics.ActiveReports.Label txtMalaysia;
-        private DataDynamics.ActiveReports.Label txtVietnam;
-        private DataDynamics.ActiveReports.Label txtSingapore;
-        private DataDynamics.ActiveReports.Label txtCzechRepublic;
-        private DataDynamics.ActiveReports.Label label2;
-        private DataDynamics.ActiveReports.Label label3;
-        private DataDynamics.ActiveReports.Label label4;
-        private DataDynamics.ActiveReports.Label label5;
-        private DataDynamics.ActiveReports.Label label6;
-        private DataDynamics.ActiveReports.Label label10;
-        private DataDynamics.ActiveReports.Label label12;
+        private DataDynamics.ActiveReports.Label txtPhilippines;
     }
 }

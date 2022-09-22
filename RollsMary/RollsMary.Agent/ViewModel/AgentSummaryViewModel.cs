@@ -779,7 +779,7 @@ namespace RollsMary.Agent.ViewModel {
                     ShowUpLvlNew = System.DateTime.UtcNow.AddHours(8).Subtract((value.wUpLvCreateDate ?? DateTime.Now)).Days < 15;
                     ShowUpLvlHighDeposit = !string.IsNullOrWhiteSpace(value.wHighDepositLvlUpLv); //(value.wUpLvStoreCashChip + value.wMthInterestAmt) >= 10000000;
                     ShowAccountType = !string.IsNullOrEmpty(value.wAccountType);
-                    ShowAccountType = BaseIsTelB ? false : ShowAccountType;
+                    //ShowAccountType = BaseIsTelB ? false : ShowAccountType;
                     ShowShare = (value.wCapitalAmt > 0);
                     ShowShareInt = (value.wMthInterestAmt > 0);
                     ShowNew = (System.DateTime.UtcNow.AddHours(8).Subtract(value.wCreateDate).Days < 15);
@@ -2806,7 +2806,7 @@ namespace RollsMary.Agent.ViewModel {
                         GetAgentSummaryRt.pAgentCodeIn = _rtn.wAgentCodeIn;
                         GetAgentSummaryRt.pAgentCode = _rtn.wAgentCode;
                         AgentSummaryData = _rtn;
-                        AgentSummaryData.wAccountType = BaseIsTelB ? "Normal" : AgentSummaryData.wAccountType;
+                        //AgentSummaryData.wAccountType = BaseIsTelB ? "Normal" : AgentSummaryData.wAccountType;
 
                         UcAgentPhotoVM.wRefRID = _rtn.RowID;
                         UcAgentIDVM.wRefRID = _rtn.RowID;
@@ -2988,7 +2988,7 @@ namespace RollsMary.Agent.ViewModel {
                             ShowAgentSummaryAuthButton_ADV = true;
                         }
 
-                        VisRollingCentre = BaseIsTelB ? Visibility.Collapsed : VisRollingCentre;
+                        //VisRollingCentre = BaseIsTelB ? Visibility.Collapsed : VisRollingCentre;
                         VisCreateLIMO = BaseIsTelB ? Visibility.Collapsed : VisCreateLIMO;
                         VisEditMDAgentCommand = BaseIsTelB ? Visibility.Collapsed : VisEditMDAgentCommand;
 

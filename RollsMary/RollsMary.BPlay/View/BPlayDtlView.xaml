@@ -1448,8 +1448,7 @@
                                         Grid.Column="2"
                                         Style="{StaticResource BorderStyle_LeftTop}">
                                         <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock  
-                                                Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wStoreLocalAmt10K}" />
+                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wStoreLocalAmt10K}" />
                                         </Border>
                                     </Border>
                                     <Border
@@ -1457,8 +1456,7 @@
                                         Grid.Column="3"
                                         Style="{StaticResource BorderStyle_LeftTop}">
                                         <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                            <b:TextBoxEx                                              
-                                                Text="{Binding BPlayTranDtlData.wStoreLocal, Converter={StaticResource Amount10kConvertor}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
+                                            <b:TextBoxEx Text="{Binding BPlayTranDtlData.wStoreLocal, Converter={StaticResource Amount10kConvertor}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                                 <b:TextBoxEx.Style>
                                                     <Style BasedOn="{StaticResource TextBoxStyle_Text}" TargetType="b:TextBoxEx">
                                                         <Style.Triggers>

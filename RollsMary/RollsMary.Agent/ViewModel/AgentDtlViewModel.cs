@@ -3359,7 +3359,7 @@ namespace RollsMary.Agent.ViewModel {
 
         private void OnAddTelCommand() {
             //UcTelInputVM.AddData(new GetUsrSMSTel_ByAgentCodeInResult() { wDialCode = "86", wCountryCode = "CHN", wType = AgentDtlResult.wType, wAgentCodeIn = AgentDtlResult.wAgentCodeIn,SMSGrp = "TEL_GRP_TEL", wSunBinding = 'N', wIsIVR = 'N' });    //wSMSGrp = "TEL_GRP_TEL", wSunBinding = 'N', wIsIVR = 'N'
-            UcTelInputVM.AddData(new UcTelInputModel() { wDialCode = "86", wCountryCode = "CHN", wSMSGrpDisplay = "TEL_GRP_TEL" });
+            UcTelInputVM.AddData(new UcTelInputModel() { wDialCode = "63", wCountryCode = "PHL", wSMSGrpDisplay = "TEL_GRP_TEL" });
         }
         private void OnShowTelCommand() {
             __PageAgentCodeIn = AgentDtlResult.wAgentCodeIn;
@@ -3376,11 +3376,11 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnAddSMSTelCommand() {
-            UcTelVM.AddCommand(new SMSTelModel() { wDialCode = "86", wCountryCode = "CHN", SMS_GRP_AGENTUPD = 'A' });
+            UcTelVM.AddCommand(new SMSTelModel() { wDialCode = "63", wCountryCode = "PHL", SMS_GRP_AGENTUPD = 'A' });
         }
 
         private void OnAddMTBSMSTelCommand() {
-            MTBTelData.Add(new MTBTelInputModel() { wDialCode = "86", wCountryCode = "CHN", wSMSGrpDisplay = "SMS_GRP_MTB" });
+            MTBTelData.Add(new MTBTelInputModel() { wDialCode = "63", wCountryCode = "PHL", wSMSGrpDisplay = "SMS_GRP_MTB" });
         }
 
 
