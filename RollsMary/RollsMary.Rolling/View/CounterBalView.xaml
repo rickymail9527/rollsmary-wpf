@@ -45,18 +45,18 @@
         <converter:InverseVisibilityConverter x:Key="InverseVisibilityConverter" />
     </local:BaseCore.Resources>
     <DockPanel VerticalAlignment="Stretch">
-        <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
-            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{Binding TitleName}"/>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{Binding TitleName}" />
             <b:ListBoxEx
-            Margin="20,5"
-            ItemsSource="{Binding CounterBalList}"
-            SelectedIndex="{Binding SelectCounterBalIndex}"
-            SelectedItem="{Binding SelectCounterBal}"
-            Visibility="{Binding CounterBalListVis, Converter={StaticResource BoolToVisibilityConverter}}" 
-            Style="{StaticResource SingleOptionListStyle_StackPanel}">
+                Margin="20,5"
+                ItemsSource="{Binding CounterBalList}"
+                SelectedIndex="{Binding SelectCounterBalIndex}"
+                SelectedItem="{Binding SelectCounterBal}"
+                Style="{StaticResource SingleOptionListStyle_StackPanel}"
+                Visibility="{Binding CounterBalListVis, Converter={StaticResource BoolToVisibilityConverter}}">
                 <b:ListBoxEx.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <WrapPanel/>
+                        <WrapPanel />
                     </ItemsPanelTemplate>
                 </b:ListBoxEx.ItemsPanel>
                 <b:ListBoxEx.ItemTemplate>
@@ -68,7 +68,7 @@
                 </b:ListBoxEx.ItemTemplate>
             </b:ListBoxEx>
         </StackPanel>
-        
+
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
             <local:SearchPanelView
                 Margin="7,0,0,0"
@@ -1041,20 +1041,18 @@
 
                                                 <GridViewColumn DisplayMemberBinding="{Binding rCName}" Header="{x:Static lang:Lang.wCName}" />
 
-                                                <GridViewColumn >
-                                                    <GridViewColumn.Header >
-                                                        <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wCName}" >
+                                                <GridViewColumn>
+                                                    <GridViewColumn.Header>
+                                                        <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wCName}">
                                                             <TextBlock.InputBindings>
-                                                                <MouseBinding Command="{Binding ShowNameColumnCommand}" MouseAction="LeftClick"/>
+                                                                <MouseBinding Command="{Binding ShowNameColumnCommand}" MouseAction="LeftClick" />
                                                             </TextBlock.InputBindings>
                                                         </TextBlock>
                                                     </GridViewColumn.Header>
 
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <TextBlock 
-                                                                Text="{Binding rCName, Mode=TwoWay}"
-                                                                Visibility="{Binding DataContext.VisNameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"/>
+                                                            <TextBlock Text="{Binding rCName, Mode=TwoWay}" Visibility="{Binding DataContext.VisNameColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>

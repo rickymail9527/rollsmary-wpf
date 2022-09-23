@@ -667,7 +667,7 @@
                 </TabItem>
 
                 <!--  未處理來源  -->
-                <TabItem Name="tabItem2" Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                <TabItem Name="tabItem2">
                     <TabItem.Header>
                         <StackPanel Background="Transparent" Orientation="Horizontal">
                             <StackPanel.Resources>

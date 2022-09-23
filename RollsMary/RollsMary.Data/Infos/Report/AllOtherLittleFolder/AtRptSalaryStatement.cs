@@ -809,47 +809,47 @@ namespace RollsMary.Data.Infos.Report {
             if (pIsIncludeMthEndExpense == "Y") {
                 #region Details - Expense
                 /*
-                // BFExpenseDetails start
-                List<GetRptExpenseBF_SumResult> _ExpenseBF_SumLst = new List<GetRptExpenseBF_SumResult>();
-                _ExpenseBF_SumLst = __info.GetExpenseBF_Sum(pAgentCodeIns, __year, __month, pLineGrp, pLocationGrp);
-                if (_ExpenseBF_SumLst.Count > 0) {
-                    AtRptSalaryStatement_BFExpDtl rptBFExpDtl = new AtRptSalaryStatement_BFExpDtl();
-                    rptBFExpDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCodeIn", Value = pAgentCodeIns, PromptUser = false });
-                    rptBFExpDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = pYearMth.Substring(0, 4), PromptUser = false });
-                    rptBFExpDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = pYearMth.Substring(4, 2), PromptUser = false });
-                    rptBFExpDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pLineGrp", Value = pLineGrp, PromptUser = false });
-                    rptBFExpDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pUpAgentCode_Display", Value = "_AgentCode_Display", PromptUser = false });
-                    rptBFExpDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pUpCName", Value = "_wCName", PromptUser = false });
-                    rptBFExpDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtSiteCName", Value = __compMainShortName, PromptUser = false });
-                    rptBFExpDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtDateTime", Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE), PromptUser = false });
+				// BFExpenseDetails start
+				List<GetRptExpenseBF_SumResult> _ExpenseBF_SumLst = new List<GetRptExpenseBF_SumResult>();
+				_ExpenseBF_SumLst = __info.GetExpenseBF_Sum(pAgentCodeIns, __year, __month, pLineGrp, pLocationGrp);
+				if (_ExpenseBF_SumLst.Count > 0) {
+					AtRptSalaryStatement_BFExpDtl rptBFExpDtl = new AtRptSalaryStatement_BFExpDtl();
+					rptBFExpDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCodeIn", Value = pAgentCodeIns, PromptUser = false });
+					rptBFExpDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = pYearMth.Substring(0, 4), PromptUser = false });
+					rptBFExpDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = pYearMth.Substring(4, 2), PromptUser = false });
+					rptBFExpDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pLineGrp", Value = pLineGrp, PromptUser = false });
+					rptBFExpDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pUpAgentCode_Display", Value = "_AgentCode_Display", PromptUser = false });
+					rptBFExpDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pUpCName", Value = "_wCName", PromptUser = false });
+					rptBFExpDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtSiteCName", Value = __compMainShortName, PromptUser = false });
+					rptBFExpDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtDateTime", Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE), PromptUser = false });
 
-                    List<GetRptLangResult> _langLst = __info.GetRptLang(_langCode, "rExpenseBFDownLineSum");
-                    langDict = new Dictionary<string, string>();
-                    AddLangDict("txtTitle", __info.GetRptTranslatedCode(_langLst, pLangCode, "txtTitle", Lang.typeREXPENSEBFSUMRPT_Report, "rExpenseBFDownLineSum"));    //下線欠前消費報表
-                    AddLangDict("txtWarning", Lang.txtWarningExpense);                                                                                             // **下線消費欠款必需由上線承擔
-                    AddLangDict("txtYearMth", __info.GetRptTranslatedCode(_langLst, pLangCode, "txtYearMth", Lang.wMontly, "rExpenseBFDownLineSum"));                    //月份:
-                    AddLangDict("txtPrtDate", __info.GetRptTranslatedCode(_langLst, pLangCode, "txtPrtDate", Lang.txtPrintDate, "rExpenseBFDownLineSum"));                 // 列印日期:
-                    AddLangDict("txtPrintedSite", __info.GetRptTranslatedCode(_langLst, pLangCode, "txlblPrintedSite", Lang.txtPrintLocation, "rExpenseBFDownLineSum"));         // 列印地點
-                    AddLangDict("txtPage", __info.GetRptTranslatedCode(_langLst, pLangCode, "lblPage", Lang.wPrtPage, "rExpenseBFDownLineSum"));                         //頁數:
-                    AddLangDict("txtAgentCode", __info.GetRptTranslatedCode(_langLst, pLangCode, "lblAgentCode", Lang.txtAgentCode, "rExpenseBFDownLineSum"));           // 戶口
-                    AddLangDict("txtAgentName", __info.GetRptTranslatedCode(_langLst, pLangCode, "lblAgentName", Lang.txtAgentName, "rExpenseBFDownLineSum"));           //名稱
-                    AddLangDict("txtCurrCode", __info.GetRptTranslatedCode(_langLst, pLangCode, "lblCurrCode", Lang.wCurrCode, "rExpenseBFDownLineSum"));                // 貨幣
-                    AddLangDict("txtInAmt", __info.GetRptTranslatedCode(_langLst, pLangCode, "lblInAmt", Lang.txtBFExpenseWithDnAgent, "rExpenseBFDownLineSum"));        // 欠前消費(包下線)
-                    AddLangDict("txtTotSetAmt", __info.GetRptTranslatedCode(_langLst, pLangCode, "lblTotSetAmt", Lang.txtShowSettle, "rExpenseBFDownLineSum"));              //已歸還
-                    AddLangDict("txtCurBalAmt", __info.GetRptTranslatedCode(_langLst, pLangCode, "lblCurBalAmt", Lang.wCurExpRemain, "rExpenseBFDownLineSum"));          // 當月新增欠費
-                    AddLangDict("txtBalAmt", __info.GetRptTranslatedCode(_langLst, pLangCode, "lblBalAmt", Lang.wTotExpRemain, "rExpenseBFDownLineSum"));                // 欠費總數
-                    AddLangDict("txtExpYearMth", __info.GetRptTranslatedCode(_langLst, pLangCode, "lblExpYearMth", Lang.wBFExpByMth, "rExpenseBFDownLineSum"));          // 欠費月份
-                    AddLangDict("tbTotBalAmt", __info.GetRptTranslatedCode(_langLst, pLangCode, "txtTotBalAmt", Lang.txtSum, "rExpenseBFDownLineSum"));                  //總和
+					List<GetRptLangResult> _langLst = __info.GetRptLang(_langCode, "rExpenseBFDownLineSum");
+					langDict = new Dictionary<string, string>();
+					AddLangDict("txtTitle", __info.GetRptTranslatedCode(_langLst, pLangCode, "txtTitle", Lang.typeREXPENSEBFSUMRPT_Report, "rExpenseBFDownLineSum"));    //下線欠前消費報表
+					AddLangDict("txtWarning", Lang.txtWarningExpense);                                                                                             // **下線消費欠款必需由上線承擔
+					AddLangDict("txtYearMth", __info.GetRptTranslatedCode(_langLst, pLangCode, "txtYearMth", Lang.wMontly, "rExpenseBFDownLineSum"));                    //月份:
+					AddLangDict("txtPrtDate", __info.GetRptTranslatedCode(_langLst, pLangCode, "txtPrtDate", Lang.txtPrintDate, "rExpenseBFDownLineSum"));                 // 列印日期:
+					AddLangDict("txtPrintedSite", __info.GetRptTranslatedCode(_langLst, pLangCode, "txlblPrintedSite", Lang.txtPrintLocation, "rExpenseBFDownLineSum"));         // 列印地點
+					AddLangDict("txtPage", __info.GetRptTranslatedCode(_langLst, pLangCode, "lblPage", Lang.wPrtPage, "rExpenseBFDownLineSum"));                         //頁數:
+					AddLangDict("txtAgentCode", __info.GetRptTranslatedCode(_langLst, pLangCode, "lblAgentCode", Lang.txtAgentCode, "rExpenseBFDownLineSum"));           // 戶口
+					AddLangDict("txtAgentName", __info.GetRptTranslatedCode(_langLst, pLangCode, "lblAgentName", Lang.txtAgentName, "rExpenseBFDownLineSum"));           //名稱
+					AddLangDict("txtCurrCode", __info.GetRptTranslatedCode(_langLst, pLangCode, "lblCurrCode", Lang.wCurrCode, "rExpenseBFDownLineSum"));                // 貨幣
+					AddLangDict("txtInAmt", __info.GetRptTranslatedCode(_langLst, pLangCode, "lblInAmt", Lang.txtBFExpenseWithDnAgent, "rExpenseBFDownLineSum"));        // 欠前消費(包下線)
+					AddLangDict("txtTotSetAmt", __info.GetRptTranslatedCode(_langLst, pLangCode, "lblTotSetAmt", Lang.txtShowSettle, "rExpenseBFDownLineSum"));              //已歸還
+					AddLangDict("txtCurBalAmt", __info.GetRptTranslatedCode(_langLst, pLangCode, "lblCurBalAmt", Lang.wCurExpRemain, "rExpenseBFDownLineSum"));          // 當月新增欠費
+					AddLangDict("txtBalAmt", __info.GetRptTranslatedCode(_langLst, pLangCode, "lblBalAmt", Lang.wTotExpRemain, "rExpenseBFDownLineSum"));                // 欠費總數
+					AddLangDict("txtExpYearMth", __info.GetRptTranslatedCode(_langLst, pLangCode, "lblExpYearMth", Lang.wBFExpByMth, "rExpenseBFDownLineSum"));          // 欠費月份
+					AddLangDict("tbTotBalAmt", __info.GetRptTranslatedCode(_langLst, pLangCode, "txtTotBalAmt", Lang.txtSum, "rExpenseBFDownLineSum"));                  //總和
 
-                    rptBFExpDtl.DataSource = _ExpenseBF_SumLst;
+					rptBFExpDtl.DataSource = _ExpenseBF_SumLst;
 
-                    rptBFExpDtl.SetParam(langDict, _langCode);
+					rptBFExpDtl.SetParam(langDict, _langCode);
 
-                    rptBFExpDtl.Run(false);
-                    rptSalaryStatementSummary.Document.Pages.AddRange(rptBFExpDtl.Document.Pages);
-                }
-                // ExpenseBF_Sum end
-                */
+					rptBFExpDtl.Run(false);
+					rptSalaryStatementSummary.Document.Pages.AddRange(rptBFExpDtl.Document.Pages);
+				}
+				// ExpenseBF_Sum end
+				*/
 
                 //** Mth End Expense start **********************************************************
                 List<GetMthEndExpenseDtl_ReportResult> _rptMthEndExpenseDtlLocGrpLst = new List<GetMthEndExpenseDtl_ReportResult>();
@@ -877,22 +877,22 @@ namespace RollsMary.Data.Infos.Report {
 
                     //戶口消費總結
                     /*
-                    string _txtTitle = GetRptTranslatedCode(__langCode, "txtTitle", Lang.typerMthEndExpenseTran_Core, "rMthEndExpenseTran");
-                    string _txtPrintDate = GetRptTranslatedCode(__langCode, "txtPrintDate", Lang.txtPrintDate);
-                    string _txtLocation = GetRptTranslatedCode(__langCode, "txtLocation", Lang.txtArea);
-                    string _txtCurrCode = GetRptTranslatedCode(__langCode, "txtCurrCode", Lang.txtCurrency);
-                    string _txtDateFrom = GetRptTranslatedCode(__langCode, "txtDateFrom", Lang.wDate + Lang.txtFr, "rMthEndExpenseTran");
-                    string _txtDateTo = GetRptTranslatedCode(__langCode, "txtDateTo", Lang.txtTo, "rMthEndExpenseTran");
-                    string _txtAgentCode = GetRptTranslatedCode(__langCode, "txtAgentCode", Lang.wAgentCName, "rMthEndExpenseTran");
-                    string _txtAgentCName = GetRptTranslatedCode(__langCode, "txtAgentCName", Lang.txtAccName, "rMthEndExpenseTran");
+					string _txtTitle = GetRptTranslatedCode(__langCode, "txtTitle", Lang.typerMthEndExpenseTran_Core, "rMthEndExpenseTran");
+					string _txtPrintDate = GetRptTranslatedCode(__langCode, "txtPrintDate", Lang.txtPrintDate);
+					string _txtLocation = GetRptTranslatedCode(__langCode, "txtLocation", Lang.txtArea);
+					string _txtCurrCode = GetRptTranslatedCode(__langCode, "txtCurrCode", Lang.txtCurrency);
+					string _txtDateFrom = GetRptTranslatedCode(__langCode, "txtDateFrom", Lang.wDate + Lang.txtFr, "rMthEndExpenseTran");
+					string _txtDateTo = GetRptTranslatedCode(__langCode, "txtDateTo", Lang.txtTo, "rMthEndExpenseTran");
+					string _txtAgentCode = GetRptTranslatedCode(__langCode, "txtAgentCode", Lang.wAgentCName, "rMthEndExpenseTran");
+					string _txtAgentCName = GetRptTranslatedCode(__langCode, "txtAgentCName", Lang.txtAccName, "rMthEndExpenseTran");
 
-                    string _txtTotAmount = GetRptTranslatedCode(__langCode, "txtTotAmount", Lang.wAmount, "rMthEndExpenseTran");
-                    string _txtTotExpense = GetRptTranslatedCode(__langCode, "txtTotExpense", Lang.txtTtl + Lang.mExpense, "rMthEndExpenseTran");
-                    string _txtOverSpentRemark = GetRptTranslatedCode(__langCode, "txtOverSpentRemark", Lang.txtMsgOverSpentExpRem, "rMthEndExpenseTran");
+					string _txtTotAmount = GetRptTranslatedCode(__langCode, "txtTotAmount", Lang.wAmount, "rMthEndExpenseTran");
+					string _txtTotExpense = GetRptTranslatedCode(__langCode, "txtTotExpense", Lang.txtTtl + Lang.mExpense, "rMthEndExpenseTran");
+					string _txtOverSpentRemark = GetRptTranslatedCode(__langCode, "txtOverSpentRemark", Lang.txtMsgOverSpentExpRem, "rMthEndExpenseTran");
 
-                    string _txtUpdBy = GetRptTranslatedCode(__langCode, "txtUpdBy", Lang.wUpdBy);
-                    string _txtPageNo = GetRptTranslatedCode(__langCode, "txtPage", Lang.wPrtPage);
-                    */
+					string _txtUpdBy = GetRptTranslatedCode(__langCode, "txtUpdBy", Lang.wUpdBy);
+					string _txtPageNo = GetRptTranslatedCode(__langCode, "txtPage", Lang.wPrtPage);
+					*/
                     #endregion
 
                     // Start 月結綜合版 looping
@@ -1072,11 +1072,11 @@ namespace RollsMary.Data.Infos.Report {
                         rptSalaryStatementSummary.Document.Pages.AddRange(rptSalaryStatement_TripPointDtl.Document.Pages);
                     }
 
-                  
+
                 }
                 #endregion
             }
-    
+
 
             if (pIsExtraComm == "Y") {
                 return ExportPDF(rptSalaryStatementSummary_ExtraComm.Document);
@@ -1159,7 +1159,7 @@ namespace RollsMary.Data.Infos.Report {
             }
 
 
-     
+
 
             // New Salary statement active report template
             AtRptSalaryStatement_UE_Summary rptSalaryStatementSummary = new AtRptSalaryStatement_UE_Summary();
