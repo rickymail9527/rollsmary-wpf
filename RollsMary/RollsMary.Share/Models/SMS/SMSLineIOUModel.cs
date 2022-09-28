@@ -139,11 +139,11 @@ namespace RollsMary.Share.Models.SMS {
                         _rtn += Environment.NewLine + wAgentCode + _group + "(<wtxtHKD>)" + Environment.NewLine + "<wtxtTtlOutStanding>：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(((wIOUMacauOutstandingHKD + wIOUGlobalOutstandingCashHKD + wSIOUGlobalOutstandingYellowHKD +
                                   wSIOUGlobalOutstandingForeignHKD + wIOUForeignOutstandingHKD))), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
-                        if (wIOUMacauOutstandingHKD != 0 && isCFOk_Org)//OP#45202[SMS]合資label結餘顯示, 移除"澳門廳簽碼大數"
-                            _rtn += "<wtxtUpMarkerTotalAmount_Macau>：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wIOUMacauOutstandingHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
+                        //if (wIOUMacauOutstandingHKD != 0 && isCFOk_Org)//OP#45202[SMS]合資label結餘顯示, 移除"澳門廳簽碼大數"
+                        //    _rtn += "<wtxtUpMarkerTotalAmount_Macau>：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wIOUMacauOutstandingHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
-                        if (wIOUForeignOutstandingHKD != 0 && isCFOk_Org)//OP#45202[SMS]合資label結餘顯示, 移除"海外廳簽碼大數"
-                            _rtn += "<wtxtUpMarkerTotalAmount_ForeignGrp>：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wIOUForeignOutstandingHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
+                        //if (wIOUForeignOutstandingHKD != 0 && isCFOk_Org)//OP#45202[SMS]合資label結餘顯示, 移除"海外廳簽碼大數"
+                        //    _rtn += "<wtxtUpMarkerTotalAmount_ForeignGrp>：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wIOUForeignOutstandingHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
                         if (wSIOUGlobalOutstandingYellowHKD != 0)
                             _rtn += "<wtxtUpMarkerTotalAmount_Yellow>：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wSIOUGlobalOutstandingYellowHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
