@@ -365,6 +365,7 @@ namespace RollsMary.Rolling.ViewModel {
             set {
                 //wRollCombo = value.wChipCode + "|" + value.wCurrCode;
                 //if (selectedRollTran == value) return;
+
                 curBatchGuid = "";
                 if (value != null && value != _selectedRollTran) {
                     GetRollTranDtlListData(value.wTranNo);
@@ -2049,30 +2050,30 @@ namespace RollsMary.Rolling.ViewModel {
 
         private async void GetRollTranDtlListData(string pTranNo) {
             __pTranNo = pTranNo;
-            if (!IsFlow) {
-                IsDtlBusy = true;
-            }
+            //if (!IsFlow) {
+            //    IsDtlBusy = true;
+            //}
 
-            try {
-                if (!string.IsNullOrEmpty(pTranNo)) {
-                    GetRollingTranDtlByTranNoRt _rt = new GetRollingTranDtlByTranNoRt() {
-                        pTranNo = pTranNo
-                    };
-                    GetRollingTranDtlByTranNoRp _u = await __repository.GetRollingTranDtlByTranNo(_rt);
+            //try {
+            if (!string.IsNullOrEmpty(pTranNo)) {
+                GetRollingTranDtlByTranNoRt _rt = new GetRollingTranDtlByTranNoRt() {
+                    pTranNo = pTranNo
+                };
+                GetRollingTranDtlByTranNoRp _u = await __repository.GetRollingTranDtlByTranNo(_rt);
 
-                    if (_u.wRecordCount > 0 && _u.msg == "OK") {
-                        Set_RollTranListData(new ObservableCollection<GetRollTranDtlByTranNoResult>(_u.wLst));
-                    } else {
-                        //_UcPagerVM.RecordCount = 0;
-                        if (RollingTranDtlData != null) {
-                            RollingTranDtlData = new ObservableCollection<GetRollTranDtlByTranNoResult>();
-                            __pTranNo = string.Empty;
-                        }
+                if (_u.wRecordCount > 0 && _u.msg == "OK") {
+                    Set_RollTranListData(new ObservableCollection<GetRollTranDtlByTranNoResult>(_u.wLst));
+                } else {
+                    //_UcPagerVM.RecordCount = 0;
+                    if (RollingTranDtlData != null) {
+                        RollingTranDtlData = new ObservableCollection<GetRollTranDtlByTranNoResult>();
+                        __pTranNo = string.Empty;
                     }
                 }
-            } finally {
-                IsDtlBusy = false;
             }
+            //} finally {
+            //    IsDtlBusy = false;
+            //}
         }
 
 
@@ -3609,7 +3610,7 @@ namespace RollsMary.Rolling.ViewModel {
             rtbPrintContent = new RichTextBox();
             string richTextData = LoginInfo.wLineGrpCompCName + "\r\n";
             string _currChipStr = " " + RollTranDtl.wChipCode + "/" + RollTranDtl.wCurrCode;
-          
+
             if (_rr != null && _rr.wIsHiddenPlay == 'Y') {
                 richTextData += Lang.wAgent + ": " + _rr.wATARefNo + "\r\n";
             } else {
@@ -3683,7 +3684,7 @@ namespace RollsMary.Rolling.ViewModel {
                 } else {
                     richTextData += Lang.wAgent + ": " + AllRollingTranDtlData.FirstOrDefault().wAgentCode + AllRollingTranDtlData.FirstOrDefault().wCardCode + "\r\n";
                 }
-                
+
                 richTextData += Lang.txtPrintTime + ": " + DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE) + "\r\n";
                 richTextData += AllRollingTranDtlData.FirstOrDefault().wChipCode + "/" + AllRollingTranDtlData.FirstOrDefault().wCurrCode + "\r\n";
                 richTextData += Lang.txtRollingSummaryPrintTableHeader + "\r\n";
@@ -3730,8 +3731,8 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private string ShowNumberInString(decimal num) {
-            return (num % 10000 == 0) ? Convert.ToInt32(Func.GetValueByBase((decimal)num)).ToString().PadLeft(8) + Lang.global_txtTenk :
-                    (Func.GetValueByBase((decimal)num) != 0) ? string.Format("{0:F4}", (Convert.ToDouble(num) / 10000.0)).ToString().TrimEnd('0').PadLeft(8) + Lang.global_txtTenk : string.Empty;
+            return (num % 10000 == 0) ? Convert.ToInt32(Func.GetValueByBase((decimal)num)).ToString().PadLeft(6) + Lang.global_txtTenk :
+                    (Func.GetValueByBase((decimal)num) != 0) ? string.Format("{0:F4}", (Convert.ToDouble(num) / 10000.0)).ToString().TrimEnd('0').PadLeft(6) + Lang.global_txtTenk : string.Empty;
 
         }
 

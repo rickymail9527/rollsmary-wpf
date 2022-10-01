@@ -966,6 +966,7 @@ namespace RollsMary.Share.Global {
         }
 
         public static void SendMoniterMessage(DualMonDataModel data) {
+            return;
             try {
                 if (!LoginInfo.wIsCounter) {
                     return;
@@ -1204,7 +1205,7 @@ namespace RollsMary.Share.Global {
             string _pwd = _symCrpt.Aes_Decrypt(pIVR_Pwd);
             List<int> _verifyDigitsLst = new List<int>();
 
-            
+
             if (!string.IsNullOrEmpty(_pwd) && (pIVRType == IVRType.CHECKING_PWD || pIVRType == IVRType.RESET_PWD)) {
 
                 Random rnd = new Random(Environment.TickCount + System.Diagnostics.Process.GetCurrentProcess().Id);

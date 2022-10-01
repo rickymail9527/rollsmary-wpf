@@ -3236,12 +3236,12 @@ namespace RollsMary.Store.ViewModel {
             }
 
 
-            if (string.IsNullOrEmpty(wCustIDNo)) {
+            //if (string.IsNullOrEmpty(wCustIDNo)) {
 
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.IDNo));
-                return false;
+            //    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.IDNo));
+            //    return false;
 
-            }
+            //}
 
 
 

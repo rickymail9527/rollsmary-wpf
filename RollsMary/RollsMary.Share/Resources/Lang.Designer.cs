@@ -62914,7 +62914,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 每日電投總結.
+        ///   Looks up a localized string similar to 每日遊戲總結.
         /// </summary>
         public static string txtSMSMTBTelbAgentDailySum {
             get {
@@ -62941,7 +62941,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HBet錢包至電投賬戶.
+        ///   Looks up a localized string similar to 遊戲錢包轉點至電投遊戲.
         /// </summary>
         public static string txtSMSMTBTelbFundInFromEasyBet {
             get {
@@ -62950,7 +62950,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 電投賬戶至HBet錢包.
+        ///   Looks up a localized string similar to 電投遊戲退點至HBet錢包.
         /// </summary>
         public static string txtSMSMTBTelbFundOutToEasyBet {
             get {
@@ -62986,7 +62986,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HBet錢包v3.
+        ///   Looks up a localized string similar to 代理HBet錢包.
         /// </summary>
         public static string txtSMSMTBTelbWallet {
             get {
@@ -62995,7 +62995,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 電投戶口錢包(HBet買點).
+        ///   Looks up a localized string similar to 遊戲錢包買點.
         /// </summary>
         public static string txtSMSMTBTelbWalletAgentAssignPoint {
             get {
@@ -63004,7 +63004,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 電投戶口錢包(HBet客人退點).
+        ///   Looks up a localized string similar to 遊戲錢包退點.
         /// </summary>
         public static string txtSMSMTBTelbWalletCustFundOut {
             get {

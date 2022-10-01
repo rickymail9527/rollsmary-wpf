@@ -1046,7 +1046,6 @@ namespace RollsMary.Base.ViewModel {
 
         #region IPAD3BO
         public async void PostIPad3Bo(IPAD3BOType pType, Ipad3BoModel pRt) {
-
             if (!string.IsNullOrEmpty(pRt.pdevice) && (SysInfo.mSysTable.Where(x => x.wItemCode == "IS_IPAD3BO_APP_AUTH" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y") {
 
                 if (((SysInfo.mSysTable.Where(x => x.wItemCode == "IPAD3BO_URL_SC_ON_OFF" && x.wCompNo == 0 && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y") ||
@@ -1119,8 +1118,8 @@ namespace RollsMary.Base.ViewModel {
 
         public async Task<GetBPlayTranDtl_BaseRp> GetBPlayTranDtl_Base(string pRefNo) {
             GetBPlayTranDtl_BaseRp _rtn = new GetBPlayTranDtl_BaseRp();
-            _rtn = await _repository.GetBPlayTranDtl_BaseAsync(new GetBPlayTranDtl_BaseRt() { pBPlayTranRefNo = pRefNo});
-      
+            _rtn = await _repository.GetBPlayTranDtl_BaseAsync(new GetBPlayTranDtl_BaseRt() { pBPlayTranRefNo = pRefNo });
+
             return _rtn;
         }
 

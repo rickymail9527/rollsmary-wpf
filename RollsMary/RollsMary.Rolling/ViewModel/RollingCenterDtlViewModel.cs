@@ -2426,10 +2426,10 @@ namespace RollsMary.Rolling.ViewModel {
                 return false;
             }
 
-            if (wIDNo == "") {
-                ShowMessage(DialogType.Error, Lang.msgInfoInputMissing + " (" + Lang.IDNo + ")");
-                return false;
-            }
+            //if (wIDNo == "") {
+            //    ShowMessage(DialogType.Error, Lang.msgInfoInputMissing + " (" + Lang.IDNo + ")");
+            //    return false;
+            //}
 
             decimal totalCardRolling = CardListData.Sum(x => x.wRolling);
             //如果有資金來源..轉碼數必須相同...如沒有為普通轉碼而非加彩

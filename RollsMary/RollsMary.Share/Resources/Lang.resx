@@ -35328,10 +35328,10 @@
     <value>簽賬(萬)</value>
   </data>
 	<data name="txtSMSMTBTelbFundInFromEasyBet" xml:space="preserve">
-    <value>HBet錢包至電投賬戶</value>
+    <value>遊戲錢包轉點至電投遊戲</value>
   </data>
 	<data name="txtSMSMTBTelbWalletAgentAssignPoint" xml:space="preserve">
-    <value>電投戶口錢包(HBet買點)</value>
+    <value>遊戲錢包買點</value>
   </data>
 	<data name="txtSMSMTBSunPeopleEasyBetAssignPoint" xml:space="preserve">
     <value>SunPeopleHBet訊息(買點)</value>
@@ -35340,13 +35340,13 @@
     <value>HBet戶口日結</value>
   </data>
 	<data name="txtSMSMTBTelbAgentDailySum" xml:space="preserve">
-    <value>每日電投總結</value>
+    <value>每日遊戲總結</value>
   </data>
 	<data name="txtSMSMTBTelebetChangeZone" xml:space="preserve">
     <value>轉場的入場/離場</value>
   </data>
 	<data name="txtSMSMTBTelbWalletCustFundOut" xml:space="preserve">
-    <value>電投戶口錢包(HBet客人退點)</value>
+    <value>遊戲錢包退點</value>
   </data>
 	<data name="txtSMSMTBSunPeopleEasyBetFundOut" xml:space="preserve">
     <value>SunPeopleHBet訊息(退點)</value>
@@ -35370,7 +35370,7 @@
     <value>代理登入密碼</value>
   </data>
 	<data name="txtSMSMTBTelbWallet" xml:space="preserve">
-    <value>HBet錢包v3</value>
+    <value>代理HBet錢包</value>
   </data>
 	<data name="txtSMSMTBTelebetAgentBuyPoint" xml:space="preserve">
     <value>電投買點</value>
@@ -35382,7 +35382,7 @@
     <value>HBet戶口日結(SUNPEOPLE)</value>
   </data>
 	<data name="txtSMSMTBTelbFundOutToEasyBet" xml:space="preserve">
-    <value>電投賬戶至HBet錢包</value>
+    <value>電投遊戲退點至HBet錢包</value>
   </data>
 	<data name="typeMTBSMSENQUIRY_Core" xml:space="preserve">
     <value>HBetSMS查詢</value>
