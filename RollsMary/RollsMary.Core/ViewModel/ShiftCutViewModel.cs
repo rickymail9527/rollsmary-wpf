@@ -202,7 +202,7 @@ namespace RollsMary.Core.ViewModel {
 
             if (_rp.msg == Share.Global.Constants.ConstantString.STR_OK) {
 
-                if (_rp.wData != null) { 
+                if (_rp.wData != null) {
                     if (LoginInfo.wInputShift.First() != _rp.wData.wInputShift) {
                         Messenger.Default.Send(new ShiftCutMessage {
                             IsLocalChange = true,
@@ -219,6 +219,8 @@ namespace RollsMary.Core.ViewModel {
 
                 //OnLoadShiftCutCommand();
                 __ucPagerVM.PageNum = 1;
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
             }
 
             AllowShiftCut = true;
