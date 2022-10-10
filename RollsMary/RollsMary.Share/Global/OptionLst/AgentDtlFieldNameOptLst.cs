@@ -2,15 +2,12 @@
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
 
-namespace RollsMary.Share.Global.OptionLst
-{
+namespace RollsMary.Share.Global.OptionLst {
 
-    public class AgentDtlFieldNameOptLst
-    {
+    public class AgentDtlFieldNameOptLst {
         private static List<Option> __lst = new List<Option>();
 
-        static AgentDtlFieldNameOptLst()
-        {
+        static AgentDtlFieldNameOptLst() {
             //基本資料
             __lst.Add(new Option() { Key = "wSmallAmount", Title = Lang.wSmallAmount, wDescr = Lang.txtBasicInfo, KeyID = 0 });
             __lst.Add(new Option() { Key = "wIOUContractNo", Title = Lang.txtIOUContractNo, wDescr = Lang.txtBasicInfo, KeyID = 1 });
@@ -184,6 +181,10 @@ namespace RollsMary.Share.Global.OptionLst
             __lst.Add(new Option() { Key = "wFreeHandlingFee", Title = Lang.txtFreeHandlingFee, wDescr = Lang.txtFreeHandlingFee, KeyID = 134 });
 
             __lst.Add(new Option() { Key = "wExcludeSMSNotice", Title = Lang.txtExcludeSMSNotice, wDescr = Lang.txtAgentSpecialLabel, KeyID = 137 });
+
+
+            __lst.Add(new Option() { Key = "SMS_GRP_MTB", Title = Lang.type_SMS_GRP_MTB, wDescr = Lang.type_SMS_GRP_MTB, KeyID = 138 });
+
 
         }
 

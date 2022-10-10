@@ -72125,6 +72125,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to HBet訊息.
+        /// </summary>
+        public static string type_SMS_GRP_MTB {
+            get {
+                return ResourceManager.GetString("type_SMS_GRP_MTB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 利息.
         /// </summary>
         public static string type_SMS_GRP_MTHINT {

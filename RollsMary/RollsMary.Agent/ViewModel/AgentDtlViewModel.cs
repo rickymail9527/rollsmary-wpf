@@ -7118,6 +7118,10 @@ namespace RollsMary.Agent.ViewModel {
                     //_usrSMSTelChangedList.AddRange(UsrSMSTel_ByAgentCodeIn.GetChange().Where(w => w.RecordState != "N").Select(s => s.CastWithPropertyNames<GetUsrSMSTel_ByUserResult>()).ToList());
                     _usrSMSTelChangedList.AddRange(UsrSMSTel_ByAgentCodeIn.GetChange().Select(s => s.CastWithPropertyNames<GetUsrSMSTel_ByUserResult>()).ToList());
                 }
+                if (MTBTelData != null) {
+                    _usrSMSTelChangedList.AddRange(UsrMTBSMSTel_ByAgentCodeIn.GetChange().Select(s => s.CastWithPropertyNames<GetUsrSMSTel_ByUserResult>()).ToList());
+                }
+
                 if (_usrSMSTelChangedList.Count() > 0) {
                     foreach (GetUsrSMSTel_ByUserResult item in _usrSMSTelChangedList) {
                         var _optionList = Share.Global.OptionLst.AgentDtlFieldNameOptLst.Options.Where(q => q.Key == item.wSMSGrp).FirstOrDefault();
@@ -7363,20 +7367,11 @@ namespace RollsMary.Agent.ViewModel {
                     });
                 }
 
-                UsrMTBSMSTel_ByAgentCodeIn.Add(new GetUsrSMSTel_ByAgentCodeInResult() { wAgentCodeIn = AgentDtlResult.wAgentCodeIn, wDialCode = _wDialCode, wTel = _wTel, wSMSGrp = SMSGrp, wType = AgentDtlResult.wType, wCountryCode = _wCountryCode, wSeq = _wSeq, wStatus = 'A' });
+                var _query = UsrMTBSMSTel_ByAgentCodeIn.Where(q => q.wDialCode == _wDialCode && q.wTel == _wTel && q.wSMSGrp == SMSGrp && q.wCountryCode == _wCountryCode);
 
-
-                /*    foreach (var prop in _properties.Where(q => q.Name.Contains("SMS_GRP_MTB"))) {
-                        var _query = UsrMTBSMSTel_ByAgentCodeIn.Where(q => q.wDialCode == _wDialCode && q.wTel == _wTel && q.wSMSGrp == prop.Name && q.wCountryCode == _wCountryCode && q.wSeq == _wSeq);
-                        char _itemvalue = prop.GetValue(item);
-                        if (_query.Any()) {
-                            if (_itemvalue == 'T') {
-                                UsrMTBSMSTel_ByAgentCodeIn.Remove(_query.FirstOrDefault());
-                            }
-                        } else if (_itemvalue == 'A') {
-                            UsrMTBSMSTel_ByAgentCodeIn.Add(new GetUsrSMSTel_ByAgentCodeInResult() { wAgentCodeIn = AgentDtlResult.wAgentCodeIn, wDialCode = _wDialCode, wTel = _wTel, wSMSGrp = prop.Name, wType = AgentDtlResult.wType, wCountryCode = _wCountryCode, wSeq = _wSeq, wStatus = 'A' });
-                        }
-                    }*/
+                if (!_query.Any()) {
+                    UsrMTBSMSTel_ByAgentCodeIn.Add(new GetUsrSMSTel_ByAgentCodeInResult() { wAgentCodeIn = AgentDtlResult.wAgentCodeIn, wDialCode = _wDialCode, wTel = _wTel, wSMSGrp = SMSGrp, wType = AgentDtlResult.wType, wCountryCode = _wCountryCode, wSeq = _wSeq, wStatus = 'A' });
+                }
 
             }
             foreach (MTBTelInputModel item in UsrMTBSMSTel_ByAgentCodeIn_Display.ToList()) {
