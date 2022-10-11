@@ -2094,6 +2094,13 @@ namespace RollsMary.Marker.ViewModel {
                 }
             }
 
+            if (ParamIn.bFlowCd == "MTBWalletCashIn") {
+                if (UcAmountVM.wCurrCode != ((MarkerModel)ParamIn).wCurrCode || UcAmountVM.wAmount != ((MarkerModel)ParamIn).wAmount) {
+                    ShowMessage(DialogType.Warning, Lang.msgInputCurrCodeAmtError);
+                    return false;
+                }
+            }
+
             if (!Validation()) return false;
 
             if (_CheckedCustomer != UcCustomerVM.wCustCName && ParamIn.bActionType == ActionType.INSERT) {

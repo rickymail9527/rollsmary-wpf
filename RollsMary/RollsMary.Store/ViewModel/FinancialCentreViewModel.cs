@@ -3155,11 +3155,19 @@ namespace RollsMary.Store.ViewModel {
              || ParamIn.bFlowCd == "EasyBetWallet_V3" || ParamIn.bFlowCd == "SCMv3_EasyBet"
              || ParamIn.bFlowCd == "MTBWalletCashIn" || ParamIn.bFlowCd == "MTBEasyBetRequest") {
                 if (AreaType == "O") {
+                    if (UcAmountVM_To.wAmount != ((FinancialCentreModel)ParamIn).wAmount) {
+                        ShowMessage(DialogType.Caution, Lang.global_msgInputAmountError);
+                        return false;
+                    }
                     if (UcAmountVM_To.wCurrCode != ((FinancialCentreModel)ParamIn).wCurrCode) {
                         ShowMessage(DialogType.Caution, Lang.global_msgInputCurrCodeError);
                         return false;
                     }
                 } else {
+                    if (UcAmountVM.wAmount != ((FinancialCentreModel)ParamIn).wAmount) {
+                        ShowMessage(DialogType.Caution, Lang.global_msgInputAmountError);
+                        return false;
+                    }
                     if (UcAmountVM.wCurrCode != ((FinancialCentreModel)ParamIn).wCurrCode) {
                         ShowMessage(DialogType.Caution, Lang.global_msgInputCurrCodeError);
                         return false;
