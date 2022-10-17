@@ -1,9 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Linq;
-using System.Windows.Input;
-using GalaSoft.MvvmLight.Command;
+﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
@@ -14,6 +9,11 @@ using RollsMary.Share.Resources;
 using RollsMary.TeleBet.Service;
 using RollsMary.TeleBet.TelebetService;
 using RollsMary.TeleBet.View;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Windows.Input;
 
 namespace RollsMary.TeleBet.ViewModel {
     /// <summary>
@@ -78,7 +78,7 @@ namespace RollsMary.TeleBet.ViewModel {
                     if (_wCompNo == 30) {
                         _lstAll = Share.Global.OptionLst.CurrCodeLst.OptionsAllForComp30;
                     } else if (LoginInfo.wLocation == "philippines") {
-                        _lstAll = Share.Global.OptionLst.CurrCodeLst.OptionsAllForPHI;
+                        _lstAll = Share.Global.OptionLst.CurrCodeLst.OptionsAllForMTB;
                     } else {
                         _lstAll.Add(new Option() { Key = "", Title = Lang.txtAll });
                         SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList().ForEach(r => _lstAll.Add(new Option() { Title = r.wCName, Key = r.wCurrCode }));
