@@ -1,6 +1,4 @@
-﻿using System;
-using System.Web;
-using GemBox.Spreadsheet;
+﻿using GemBox.Spreadsheet;
 using RollsMary.Data.Infos.Report;
 using RollsMary.Data.Infos.Report.CounterReport;
 using RollsMary.Data.Infos.Report.MarketingReport;
@@ -9,6 +7,8 @@ using RollsMary.Data.Infos.Report.Rolling;
 using RollsMary.Data.Infos.Report.Store;
 using RollsMary.Data.Infos.Report.VIPReport;
 using RollsMary.Share.Global.Constants;
+using System;
+using System.Web;
 
 namespace RollsMary.Data.Infos {
 
@@ -1017,7 +1017,7 @@ namespace RollsMary.Data.Infos {
                 case "RETELEBTDAILYRPTSCMV3":
                     _rpt = new ExRptTelebetDailySCMv3(__valCollect);
                     break;
-                //太陽城錢包出入數 (e城) 報表
+                //錢包出入數 (e城) 報表
                 case "TELEBWALLETTRAN_SCMV3_RPT":
                     _rpt = new ExRptTelebWalletTran_SCMv3(__valCollect);
                     break;
@@ -1041,6 +1041,10 @@ namespace RollsMary.Data.Infos {
                 //水錢(e城) 報表
                 case "RTELEBETTIPSSCMV3RPT":
                     _rpt = new ExRptTelebetTipsSCMv3(__valCollect);
+                    break;
+                //轉碼佣金 報表
+                case "RMTBROLLINGCOMMRPT":
+                    _rpt = new ExRptMTBRollingComm(__valCollect);
                     break;
 
                 #endregion

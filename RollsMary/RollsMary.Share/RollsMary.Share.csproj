@@ -327,6 +327,7 @@
     <Compile Include="Global\OptionLst\SeatNumberList.cs" />
     <Compile Include="Global\OptionLst\SpecApproveTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SUNERPLookUpItem\LookUpItemRecStatusLst.cs" />
+    <Compile Include="Global\OptionLst\TelbRollingSettleStatusLst.cs" />
     <Compile Include="Global\OptionLst\TelbTranVerOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetAccountStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetBuyChipOptLst.cs" />

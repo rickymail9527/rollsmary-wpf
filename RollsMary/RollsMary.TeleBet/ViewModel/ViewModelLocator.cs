@@ -27,6 +27,8 @@ namespace RollsMary.TeleBet.ViewModel {
             SimpleIoc.Default.Register<TelbAgentWalletTranDtlViewModel>();
             SimpleIoc.Default.Register<TelbAgentWalletTranLstViewModel>();
             SimpleIoc.Default.Register<Popup.PopupTelbWalletTranAmountInfoViewModel>();
+            SimpleIoc.Default.Register<TelebetRollingSettleTranLstViewModel>();
+            SimpleIoc.Default.Register<TelebetRollingSettleProcessViewModel>();
             SimpleIoc.Default.Register<TelebetWalletTranLstViewModel>();
             SimpleIoc.Default.Register<TelebetWalletTranDtlViewModel>();
             SimpleIoc.Default.Register<TelebetRequestAccountLstViewModel>();
@@ -192,6 +194,20 @@ namespace RollsMary.TeleBet.ViewModel {
             return _vm;
         }
 
+        public static TelebetRollingSettleTranLstViewModel TelebetRollingSettleTranLst(string pKey) {
+            string _key = Func.Get_RealKey<TelebetRollingSettleTranLstViewModel>(pKey);
+            TelebetRollingSettleTranLstViewModel _vm = ServiceLocator.Current.GetInstance<TelebetRollingSettleTranLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static TelebetRollingSettleProcessViewModel TelebetRollingSettleProcess(string pKey) {
+            string _key = Func.Get_RealKey<TelebetRollingSettleProcessViewModel>(pKey);
+            TelebetRollingSettleProcessViewModel _vm = ServiceLocator.Current.GetInstance<TelebetRollingSettleProcessViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static TelebetWalletTranDtlViewModel TelebetWalletTranDtl(string pKey) {
             string _key = Func.Get_RealKey<TelebetWalletTranDtlViewModel>(pKey);
             TelebetWalletTranDtlViewModel _vm = ServiceLocator.Current.GetInstance<TelebetWalletTranDtlViewModel>(_key);
@@ -353,6 +369,8 @@ namespace RollsMary.TeleBet.ViewModel {
             SimpleIoc.Default.Unregister<TelbAgentWalletTranDtlViewModel>();
             SimpleIoc.Default.Unregister<TelbAgentWalletTranLstViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupTelbWalletTranAmountInfoViewModel>();
+            SimpleIoc.Default.Unregister<TelebetRollingSettleTranLstViewModel>();
+            SimpleIoc.Default.Unregister<TelebetRollingSettleProcessViewModel>();
             SimpleIoc.Default.Unregister<TelebetWalletTranLstViewModel>();
             SimpleIoc.Default.Unregister<TelebetWalletTranDtlViewModel>();
             SimpleIoc.Default.Unregister<TelebetRequestAccountLstViewModel>();

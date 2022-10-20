@@ -389,6 +389,13 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentCode, pFDate, pTDate, pAmt, pLineGrp, pIncludeOthLineGrp, pIncludeInactiveAccount, pWithHiddenPlay);
 			return ((ISingleResult<GetRptCustWinLossResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMTBRollingComm")]
+		public ISingleResult<GetRptMTBRollingCommResult> GetRptMTBRollingComm([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMth);
+			return ((ISingleResult<GetRptMTBRollingCommResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetRptTelebeWalletTranResult
@@ -12506,6 +12513,302 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 				if ((this._ProgramName != value))
 				{
 					this._ProgramName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptMTBRollingCommResult
+	{
+		
+		private long _AdmissionID;
+		
+		private string _CurrCode;
+		
+		private decimal _Ratio;
+		
+		private string _AgentCodeIn;
+		
+		private string _wAgentCode;
+		
+		private string _wTelbCustomerID;
+		
+		private string _wCustCName;
+		
+		private System.DateTime _PitDate;
+		
+		private decimal _Rolling;
+		
+		private decimal _RollingC;
+		
+		private decimal _RollingS;
+		
+		private decimal _RollingI;
+		
+		private decimal _RollingCI;
+		
+		private decimal _RollingMI;
+		
+		private decimal _CommRate;
+		
+		private System.Nullable<decimal> _Commission;
+		
+		public GetRptMTBRollingCommResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AdmissionID", DbType="BigInt NOT NULL")]
+		public long AdmissionID
+		{
+			get
+			{
+				return this._AdmissionID;
+			}
+			set
+			{
+				if ((this._AdmissionID != value))
+				{
+					this._AdmissionID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string CurrCode
+		{
+			get
+			{
+				return this._CurrCode;
+			}
+			set
+			{
+				if ((this._CurrCode != value))
+				{
+					this._CurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Ratio", DbType="Decimal(18,4) NOT NULL")]
+		public decimal Ratio
+		{
+			get
+			{
+				return this._Ratio;
+			}
+			set
+			{
+				if ((this._Ratio != value))
+				{
+					this._Ratio = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbCustomerID", DbType="VarChar(30)")]
+		public string wTelbCustomerID
+		{
+			get
+			{
+				return this._wTelbCustomerID;
+			}
+			set
+			{
+				if ((this._wTelbCustomerID != value))
+				{
+					this._wTelbCustomerID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustCName", DbType="NVarChar(30)")]
+		public string wCustCName
+		{
+			get
+			{
+				return this._wCustCName;
+			}
+			set
+			{
+				if ((this._wCustCName != value))
+				{
+					this._wCustCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PitDate", DbType="Date NOT NULL")]
+		public System.DateTime PitDate
+		{
+			get
+			{
+				return this._PitDate;
+			}
+			set
+			{
+				if ((this._PitDate != value))
+				{
+					this._PitDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Rolling", DbType="Decimal(18,4) NOT NULL")]
+		public decimal Rolling
+		{
+			get
+			{
+				return this._Rolling;
+			}
+			set
+			{
+				if ((this._Rolling != value))
+				{
+					this._Rolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingC", DbType="Decimal(18,4) NOT NULL")]
+		public decimal RollingC
+		{
+			get
+			{
+				return this._RollingC;
+			}
+			set
+			{
+				if ((this._RollingC != value))
+				{
+					this._RollingC = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingS", DbType="Decimal(18,4) NOT NULL")]
+		public decimal RollingS
+		{
+			get
+			{
+				return this._RollingS;
+			}
+			set
+			{
+				if ((this._RollingS != value))
+				{
+					this._RollingS = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingI", DbType="Decimal(18,4) NOT NULL")]
+		public decimal RollingI
+		{
+			get
+			{
+				return this._RollingI;
+			}
+			set
+			{
+				if ((this._RollingI != value))
+				{
+					this._RollingI = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingCI", DbType="Decimal(18,4) NOT NULL")]
+		public decimal RollingCI
+		{
+			get
+			{
+				return this._RollingCI;
+			}
+			set
+			{
+				if ((this._RollingCI != value))
+				{
+					this._RollingCI = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingMI", DbType="Decimal(18,4) NOT NULL")]
+		public decimal RollingMI
+		{
+			get
+			{
+				return this._RollingMI;
+			}
+			set
+			{
+				if ((this._RollingMI != value))
+				{
+					this._RollingMI = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CommRate", DbType="Decimal(12,6) NOT NULL")]
+		public decimal CommRate
+		{
+			get
+			{
+				return this._CommRate;
+			}
+			set
+			{
+				if ((this._CommRate != value))
+				{
+					this._CommRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Commission", DbType="Decimal(35,14)")]
+		public System.Nullable<decimal> Commission
+		{
+			get
+			{
+				return this._Commission;
+			}
+			set
+			{
+				if ((this._Commission != value))
+				{
+					this._Commission = value;
 				}
 			}
 		}

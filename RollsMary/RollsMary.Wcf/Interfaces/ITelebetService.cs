@@ -1,9 +1,9 @@
-﻿using System.ServiceModel;
-using System.ServiceModel.Web;
-using RollsMary.Data.RequestModels.Telebet;
+﻿using RollsMary.Data.RequestModels.Telebet;
 using RollsMary.Share.Models;
 using RollsMary.Wcf.Behaviors;
 using RollsMary.Wcf.ResponseModels.Telebet;
+using System.ServiceModel;
+using System.ServiceModel.Web;
 
 namespace RollsMary.Wcf.Interfaces {
 
@@ -333,6 +333,12 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetWalletTranList")]
         GetTelebetWalletTranListRp GetTelebetWalletTranList(GetTelebetWalletTranListRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetRollingSettleTran")]
+        GetTelebetRollingSettleTranRp GetTelebetRollingSettleTran(GetTelebetRollingSettleTranRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

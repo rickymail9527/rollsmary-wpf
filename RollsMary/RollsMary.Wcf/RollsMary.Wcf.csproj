@@ -15,7 +15,7 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort>
     </IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>
@@ -479,6 +479,7 @@
     <Content Include="ExcelTemplate\RptChipTranTemp_DICJ.xlsx" />
     <Content Include="ExcelTemplate\RptChipTranBTemp_DICJ.xlsx" />
     <Content Include="ExcelTemplate\RptCheckOutSettleInstant.xlsx" />
+    <Content Include="ExcelTemplate\RptMTBRollingComm.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -1897,6 +1898,7 @@
     <Compile Include="ResponseModels\Telebet\GetTelebetWalletBalByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetWalletTranAmountInfoRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetWalletTranByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetRollingSettleTranRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetWalletTranListRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetUsrSMSGroupSet_TelbRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetUsrSMSTel_ByUser_TelbRp.cs" />

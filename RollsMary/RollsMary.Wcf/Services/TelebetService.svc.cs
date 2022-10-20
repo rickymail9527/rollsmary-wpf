@@ -1,7 +1,4 @@
-﻿using System;
-using System.Linq;
-using System.ServiceModel;
-using RollsMary.Data;
+﻿using RollsMary.Data;
 using RollsMary.Data.DataContext.TelebetContext;
 using RollsMary.Data.Infos.Telebet;
 using RollsMary.Data.RequestModels.Telebet;
@@ -11,6 +8,9 @@ using RollsMary.Share.Models;
 using RollsMary.Wcf.Helpers;
 using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels.Telebet;
+using System;
+using System.Linq;
+using System.ServiceModel;
 
 namespace RollsMary.Wcf.Services {
 
@@ -1270,6 +1270,23 @@ namespace RollsMary.Wcf.Services {
             try {
                 TelebetInfo _info = new TelebetInfo();
                 _rp.wLst = _info.GetTelebetWalletTranList(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetTelebetRollingSettleTranRp GetTelebetRollingSettleTran(GetTelebetRollingSettleTranRt pRt) {
+            GetTelebetRollingSettleTranRp _rp = new GetTelebetRollingSettleTranRp();
+
+            string _msg = String.Empty;
+
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _rp.wLst = _info.GetTelebetRollingSettleTran(pRt, ref _msg).ToList();
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");

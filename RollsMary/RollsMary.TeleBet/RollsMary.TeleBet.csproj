@@ -144,7 +144,9 @@
     <Compile Include="ViewModel\TelebetCommSettingViewModel.cs" />
     <Compile Include="ViewModel\TelebetRequestAccountLstViewModel.cs" />
     <Compile Include="ViewModel\TelebetRollingRequestLstViewModel.cs" />
+    <Compile Include="ViewModel\TelebetRollingSettleProcessViewModel.cs" />
     <Compile Include="ViewModel\TelebetWalletTranDtlViewModel.cs" />
+    <Compile Include="ViewModel\TelebetRollingSettleTranLstViewModel.cs" />
     <Compile Include="ViewModel\TelebetWalletTranLstViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="View\CapitalDepositView.xaml.cs">
@@ -261,8 +263,14 @@
     <Compile Include="View\TelebetRollingRequestLstView.xaml.cs">
       <DependentUpon>TelebetRollingRequestLstView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\TelebetRollingSettleProcessView.xaml.cs">
+      <DependentUpon>TelebetRollingSettleProcessView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\TelebetWalletTranDtlView.xaml.cs">
       <DependentUpon>TelebetWalletTranDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TelebetRollingSettleTranLstView.xaml.cs">
+      <DependentUpon>TelebetRollingSettleTranLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\TelebetWalletTranLstView.xaml.cs">
       <DependentUpon>TelebetWalletTranLstView.xaml</DependentUpon>
@@ -423,9 +431,17 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\TelebetRollingSettleProcessView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\TelebetWalletTranDtlView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\TelebetRollingSettleTranLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\TelebetWalletTranLstView.xaml">
       <SubType>Designer</SubType>
@@ -594,6 +610,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetRollingRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetRollingSettleTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetTranCheckOutByAdmissionIDRp.datasource">
@@ -784,6 +803,12 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\TelebetService\TelebetService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\TelebetService\TelebetService93.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\TelebetService\TelebetService94.xsd">
       <SubType>Designer</SubType>
     </None>
   </ItemGroup>

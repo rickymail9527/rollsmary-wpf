@@ -864,6 +864,7 @@
     <Compile Include="Infos\Report\IOUReport\ExRptMarkerReport_DICJ.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptMarkerTran_DICJ.cs" />
     <Compile Include="Infos\Report\MemberShipReport\ExRptGiftApprovalRecord.cs" />
+    <Compile Include="Infos\Report\MTBReport\ExRptMTBRollingComm.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptRoleFunctionList.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptLatestWinLoss.cs" />
     <Compile Include="Infos\Report\ReportInfo.Part3.cs" />
@@ -2360,6 +2361,7 @@
     <Compile Include="RequestModels\Telebet\GetTelebetWalletBalByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelebetWalletTranAmountInfoRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelebetWalletTranByRowIDRt.cs" />
+    <Compile Include="RequestModels\Telebet\GetTelebetRollingSettleTranRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelebetWalletTranListRt.cs" />
     <Compile Include="RequestModels\Telebet\MTB_ActionTelebetExchangeRt.cs" />
     <Compile Include="RequestModels\Telebet\RetryTeleBetApprovalFundInCompleteRt.cs" />

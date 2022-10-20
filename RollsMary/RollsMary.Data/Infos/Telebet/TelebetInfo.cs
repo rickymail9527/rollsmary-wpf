@@ -2342,6 +2342,22 @@ namespace RollsMary.Data.Infos.Telebet {
             }
         }
 
+        public List<DataContext.SUNERP.TelebetContext.GetTelebetRollingSettleTranResult> GetTelebetRollingSettleTran(GetTelebetRollingSettleTranRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.TelebetContext.GetTelebetRollingSettleTranResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.TelebetContext.TelebetDataContext _dc = new DataContext.SUNERP.TelebetContext.TelebetDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetTelebetRollingSettleTran(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pSysStatus, pRt.pBeginDt, pRt.pEndDt, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<DataContext.SUNERP.TelebetContext.GetTelebetWalletTranByRowIDResult> GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt, ref string pMsg) {
             List<DataContext.SUNERP.TelebetContext.GetTelebetWalletTranByRowIDResult> _rtnList = null;
             try {

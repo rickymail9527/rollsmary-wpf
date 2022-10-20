@@ -16006,6 +16006,9 @@
 	<data name="type_CounterChipCode_EC" xml:space="preserve">
     <value>HBet碼</value>
   </data>
+  <data name="type_CounterChipCode_UDCA" xml:space="preserve">
+    <value>泰達幣A碼</value>
+  </data>
 	<data name="type_CounterChipCode_NEB" xml:space="preserve">
     <value>新HBet碼</value>
   </data>
@@ -30059,6 +30062,9 @@
 	<data name="typeTELEBETWALLETTRANLST_Core" xml:space="preserve">
     <value>HBet錢包管理</value>
   </data>
+  <data name="typeTELEBETROLLINGSETTLETRANLST_Core" xml:space="preserve">
+    <value>HBet轉碼佣金管理</value>
+  </data>
 	<data name="Msg_txtAskDeleteCashTransferDtl" xml:space="preserve">
     <value>是否確定刪除交易？</value>
   </data>
@@ -31561,6 +31567,9 @@
   </data>
 	<data name="typeRTELEBETTIPSSCMV3RPT_REPORT" xml:space="preserve">
     <value>水錢(HBet)報表</value>
+  </data>
+  <data name="typeRMTBROLLINGCOMMRPT_REPORT" xml:space="preserve">
+    <value>HBet轉碼佣金報表</value>
   </data>
 	<data name="txtAddNewMDAGENTINFODTL" xml:space="preserve">
     <value>新增客戶背景資料報告</value>
@@ -35443,5 +35452,17 @@
   </data>
   <data name="en-GB" xml:space="preserve">
     <value>英文</value>
+  </data>
+  <data name="wRollingSettleStatus_O" xml:space="preserve">
+    <value>未派發</value>
+  </data>
+  <data name="wRollingSettleStatus_C" xml:space="preserve">
+    <value>已派發</value>
+  </data>
+  <data name="txtSettleHBetCommission" xml:space="preserve">
+    <value>結算佣金</value>
+  </data>
+  <data name="global_PopUpTelebetRollingSettleProcess" xml:space="preserve">
+    <value>Hbet佣金結算</value>
   </data>
 </root>

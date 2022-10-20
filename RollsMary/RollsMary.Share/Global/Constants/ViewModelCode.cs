@@ -1350,6 +1350,11 @@
         // SMS Recovery
         public const string SMSRECOVERYLST = "SMSRECOVERYLST";
 
+
+        public const string TELEBETROLLINGSETTLETRANLST = "TELEBETROLLINGSETTLETRANLST";
+
+        public const string TELEBETROLLINGSETTLEPROCESS = "TELEBETROLLINGSETTLEPROCESS";
+
         //好E投錢包管理V3
         public const string TELEBETWALLETTRANLST = "TELEBETWALLETTRANLST";
         public const string TELEBETWALLETTRANDTL = "TELEBETWALLETTRANDTL";

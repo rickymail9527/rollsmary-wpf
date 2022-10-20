@@ -1,17 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.ComponentModel;
-using System.Data;
-using System.Linq;
-using System.Xml.Linq;
-using AcsFabric.Data.Helper;
+﻿using AcsFabric.Data.Helper;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Data.Helpers;
 using RollsMary.Data.RequestModels.Report;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.ComponentModel;
+using System.Data;
+using System.Linq;
+using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos {
 
@@ -2490,6 +2490,19 @@ namespace RollsMary.Data.Infos {
                 return _lst;
             } catch (Exception e) {
                 AcsUtils.WriteEvtLog("GetRptTelebetRolling", e);
+                throw new Exception(e.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.ReportContext.GetRptMTBRollingCommResult> GetRptMTBRollingComm(string pAgentCodeIn, string pYearMth) {
+            List<DataContext.SUNERP.ReportContext.GetRptMTBRollingCommResult> _lst = null;
+            try {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _lst = _dc.GetRptMTBRollingComm(pAgentCodeIn, pYearMth).ToList();
+                }
+                return _lst;
+            } catch (Exception e) {
+                AcsUtils.WriteEvtLog("GetRptMTBRollingComm", e);
                 throw new Exception(e.Message);
             }
         }

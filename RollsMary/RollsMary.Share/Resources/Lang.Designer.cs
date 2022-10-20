@@ -7549,6 +7549,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Hbet佣金結算.
+        /// </summary>
+        public static string global_PopUpTelebetRollingSettleProcess {
+            get {
+                return ResourceManager.GetString("global_PopUpTelebetRollingSettleProcess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 重設卡行動碼.
         /// </summary>
         public static string global_RegenCardActCode {
@@ -61384,6 +61393,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 結算佣金.
+        /// </summary>
+        public static string txtSettleHBetCommission {
+            get {
+                return ResourceManager.GetString("txtSettleHBetCommission", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0}-{1}-{2}.
         /// </summary>
         public static string txtSettleItemSetLstTeamMemberDisplayFormat {
@@ -71833,6 +71851,15 @@ namespace RollsMary.Share.Resources {
         public static string type_CounterChipCode_TWDB {
             get {
                 return ResourceManager.GetString("type_CounterChipCode_TWDB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 泰達幣A碼.
+        /// </summary>
+        public static string type_CounterChipCode_UDCA {
+            get {
+                return ResourceManager.GetString("type_CounterChipCode_UDCA", resourceCulture);
             }
         }
         
@@ -83276,6 +83303,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to HBet轉碼佣金報表.
+        /// </summary>
+        public static string typeRMTBROLLINGCOMMRPT_REPORT {
+            get {
+                return ResourceManager.GetString("typeRMTBROLLINGCOMMRPT_REPORT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 會計部用.
         /// </summary>
         public static string typeRMTEADJREPFORACRPT_Report {
@@ -87151,6 +87187,15 @@ namespace RollsMary.Share.Resources {
         public static string typeTELEBETROLLINGREQUESTLST_Core {
             get {
                 return ResourceManager.GetString("typeTELEBETROLLINGREQUESTLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to HBet轉碼佣金管理.
+        /// </summary>
+        public static string typeTELEBETROLLINGSETTLETRANLST_Core {
+            get {
+                return ResourceManager.GetString("typeTELEBETROLLINGSETTLETRANLST_Core", resourceCulture);
             }
         }
         
@@ -101166,6 +101211,24 @@ namespace RollsMary.Share.Resources {
         public static string wRollingRank {
             get {
                 return ResourceManager.GetString("wRollingRank", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已派發.
+        /// </summary>
+        public static string wRollingSettleStatus_C {
+            get {
+                return ResourceManager.GetString("wRollingSettleStatus_C", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未派發.
+        /// </summary>
+        public static string wRollingSettleStatus_O {
+            get {
+                return ResourceManager.GetString("wRollingSettleStatus_O", resourceCulture);
             }
         }
         
