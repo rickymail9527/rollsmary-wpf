@@ -33,33 +33,39 @@
 
 
 
-                    <Button  Background="Transparent"
-                        BorderThickness="0" 
+                    <Button
+                        MinWidth="24"
                         Padding="2"
-                        MinWidth="24" VerticalAlignment="Top"
-                        Cursor="Hand" 
-                        HorizontalAlignment="Left"                         
-                        Command="{Binding PopupTelebetPointCalculatorCommand}">
-                        <Image Source="/RollsMary.Share;Component/Resources/images/calculator3.jpg" Width="30" Height="30" Margin="0,0,0,0" ></Image>
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Command="{Binding PopupTelebetPointCalculatorCommand}"
+                        Cursor="Hand">
+                        <Image
+                            Width="30"
+                            Height="30"
+                            Margin="0,0,0,0"
+                            Source="/RollsMary.Share;Component/Resources/images/calculator3.jpg" />
                     </Button>
 
                     <b:ListViewEx
-                    VerticalAlignment="Stretch"
-                    ItemsSource="{Binding TelebetWalletBalByAgentCodeIn}"
-                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                    ScrollViewer.VerticalScrollBarVisibility="Auto"
-                    MaxHeight="250"                    
-                     SelectedItem="{Binding TelebetWalletBalByAgentCodeInItem}"
-                    Tag="GetTelebetWalletBalByAgentCodeInResult">
+                        MaxHeight="250"
+                        VerticalAlignment="Stretch"
+                        ItemsSource="{Binding TelebetWalletBalByAgentCodeIn}"
+                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                        ScrollViewer.VerticalScrollBarVisibility="Auto"
+                        SelectedItem="{Binding TelebetWalletBalByAgentCodeInItem}"
+                        Tag="GetTelebetWalletBalByAgentCodeInResult">
                         <i:Interaction.Behaviors>
                             <base:ScrollIntoViewForListBox />
                         </i:Interaction.Behaviors>
                         <b:ListViewEx.View>
                             <GridView>
                                 <GridViewColumn
-                                Width="{Binding AgentCodeWidth}"
-                                CellTemplate="{StaticResource Template_SUNERP_AgentCode}"
-                                Header="{x:Static lang:Lang.wAgentCode}" />
+                                    Width="{Binding AgentCodeWidth}"
+                                    CellTemplate="{StaticResource Template_SUNERP_AgentCode}"
+                                    Header="{x:Static lang:Lang.wAgentCode}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding CurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
                                 <!-- <GridViewColumn DisplayMemberBinding="{Binding Ratio, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}}" Header="{x:Static lang:Lang.txtProportion}" />-->
                                 <GridViewColumn DisplayMemberBinding="{Binding RemainAmountWin, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtWinRemainPointAmt}" />
@@ -71,12 +77,12 @@
                         </b:ListViewEx.View>
                     </b:ListViewEx>
                     <b:ListViewEx
-                    VerticalAlignment="Stretch"
-                    ItemsSource="{Binding DisGetTelebetAgentRatioAmountLst}"
-                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                    ScrollViewer.VerticalScrollBarVisibility="Auto"
-                    MaxHeight="250"                    
-                    Tag="TelebetAgentRatioAmountLstResult">
+                        MaxHeight="250"
+                        VerticalAlignment="Stretch"
+                        ItemsSource="{Binding DisGetTelebetAgentRatioAmountLst}"
+                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                        ScrollViewer.VerticalScrollBarVisibility="Auto"
+                        Tag="TelebetAgentRatioAmountLstResult">
                         <i:Interaction.Behaviors>
                             <base:ScrollIntoViewForListBox />
                         </i:Interaction.Behaviors>
@@ -122,7 +128,7 @@
                                         CommandParameter="{Binding}"
                                         Style="{StaticResource ButtonStyle_ListView_Edit}"
                                         ToolTip="{x:Static lang:Lang.global_btnEdit}"
-                                        Visibility="{Binding IsShowEdit, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                        Visibility="{Binding IsShowEdit, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -144,9 +150,7 @@
                             b:GridViewSort.PropertyName="CrtTimestamp"
                             DisplayMemberBinding="{Binding CrtTimestamp, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
                             Header="{x:Static lang:Lang.wCurDateTime}" />
-                        <GridViewColumn
-                            DisplayMemberBinding="{Binding PitDate, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
-                            Header="{x:Static lang:Lang.txtPlaceDate}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding PitDate, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtPlaceDate}" />
                         <GridViewColumn CellTemplate="{StaticResource Template_SUNERP_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
                         <GridViewColumn DisplayMemberBinding="{Binding TranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbAgentWalletTranTypeLst.Options}}" Header="{x:Static lang:Lang.txtServiceType}" />
                         <GridViewColumn DisplayMemberBinding="{Binding ActionType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbAgentWalletActionTypeLst.Options}}" Header="{x:Static lang:Lang.wAction}" />
@@ -154,7 +158,7 @@
                         <GridViewColumn DisplayMemberBinding="{Binding CurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
                         <GridViewColumn DisplayMemberBinding="{Binding Amount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmountPoint}" />
 
-                        <!--OP#26233 20190507 好E投钱包中加入显示钱包餘點 20190521 隱藏掉-->
+                        <!--  OP#26233 20190507 好E投钱包中加入显示钱包餘點 20190521 隱藏掉  -->
 
                         <!--  Lst和Dtl的的金額(萬) 隱藏掉. 20180524  -->
                         <!--<GridViewColumn DisplayMemberBinding="{Binding RemainAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRemainAmountPoint}" />-->

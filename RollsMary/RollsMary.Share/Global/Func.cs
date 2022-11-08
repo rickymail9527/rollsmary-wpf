@@ -382,9 +382,9 @@ namespace RollsMary.Share.Global {
                 _rtn = Convert10kToMil(amt, writtenLang).ToString(numFormat) + _amtUnit;
             } else
                 if (needAmtUnit == 'Y') {
-                _rtn = "($" + Convert10kToMil(amt, writtenLang).ToString(numFormat) + ")" + _amtUnit + " <wtxtHKD>";
+                _rtn = "($" + Convert10kToMil(amt, writtenLang).ToString(numFormat) + ")" + _amtUnit;
             } else {
-                _rtn = "$" + Convert10kToMil(amt, writtenLang).ToString(numFormat) + _amtUnit + " <wtxtHKD>";
+                _rtn = "$" + Convert10kToMil(amt, writtenLang).ToString(numFormat) + _amtUnit;
             }
 
             return _rtn;

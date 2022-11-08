@@ -1840,6 +1840,30 @@ namespace RollsMary.Data.Infos.Telebet {
 
         }
 
+        public void SetProcessTelebetRollingSettle(SetProcessTelebetRollingSettleRt pRt, ref int? pErrCode, ref string pMsg) {
+
+            if (pRt == null || pRt.pDate == null) {
+                throw new Exception(Share.Resources.Lang.global_msgInvalidInputData);
+            }
+
+            try {
+                using (DataContext.SUNERP.TelebetContext.TelebetDataContext _dc = new DataContext.SUNERP.TelebetContext.TelebetDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _dc.SetProcessTelebetRollingSettle(pRt.pDate, pRt.pUpdateUserRid, 0, "", ref pErrCode, ref pMsg);
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
         public long SetPropsChipTran(SetPropsChipTranRt pRt, ref int? pErrCode, ref string pMsg) {
             long? _rtnRowId = null;
 

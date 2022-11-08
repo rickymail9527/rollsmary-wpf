@@ -2373,6 +2373,7 @@
     <Compile Include="RequestModels\Telebet\SetMTBActionWalletFundInRt.cs" />
     <Compile Include="RequestModels\Telebet\SetProcessTelebetAdjustRollingRt.cs" />
     <Compile Include="RequestModels\Telebet\SetProcessTelebetTranPlayTypeInfoRt.cs" />
+    <Compile Include="RequestModels\Telebet\SetProcessTelebetRollingSettleRt.cs" />
     <Compile Include="RequestModels\Telebet\SetProcessTelebetWalletTranRt.cs" />
     <Compile Include="RequestModels\Telebet\SetTelebetCommSetRt.cs" />
     <Compile Include="RequestModels\Telebet\SetTelebetPropsChipTran.cs" />

@@ -2,6 +2,9 @@
 
 namespace RollsMary.WebAPI.SCM.Models.RequestModels.V4 {
     public class GetCustSummaryByCageRt {
+        [JsonProperty(PropertyName = "agentLogin")]
+        public string pAgentCode { get; set; }
+
         [JsonProperty(PropertyName = "searchStr")]
         public string pSearchStr { get; set; }
 

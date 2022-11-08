@@ -1,8 +1,8 @@
 ﻿using Newtonsoft.Json;
 using NUnit.Framework;
-using RollsMary.Data.DataContext.SUNERP.ReportContext;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Data.DataContext.StaticSysContext;
+using RollsMary.Data.DataContext.SUNERP.ReportContext;
 using RollsMary.Data.RequestModels.Report;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
@@ -14,7 +14,6 @@ using System.Data;
 using System.Diagnostics;
 using System.Linq;
 using System.Transactions;
-using System.Web.Script.Serialization;
 using WebAPITestModel = RollsMary.Data.RequestModels.WebApi.WebAPITestModel;
 
 namespace RollsMary.Data.Infos.Report.Tests {
@@ -6508,7 +6507,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
                     try {
                         ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetRptFnLocationName(rt.pCompanies);
+                            _rtnList = "";//__info.GetRptFnLocationName(rt.pCompanies);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -20698,7 +20697,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetRptGiftTicketLstResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {                            
+                        if (Func.IsUnitTestCase(_t.wType)) {
                             _rtnList = __info.GetRptGiftTicketLst(JsonConvert.DeserializeObject<RequestModels.OnlyBaseRt>(_t.wInputJson));
                         }
 
@@ -20837,7 +20836,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
                     List<GetRptChipTranONResult> _rtnList = null;
 
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {                            
+                        if (Func.IsUnitTestCase(_t.wType)) {
                             _rtnList = __info.GetRptChipTranON(rt.pAgentCodeIn, rt.pDepositor, rt.pCompNo, rt.pCageCodeIn, rt.pFromDateTime, rt.pToDateTime, rt.pType);
                         }
 
@@ -20979,7 +20978,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
                     List<SetSettleInstantV3_ByTranNoResult> _rtnList = null;
 
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {                        
+                        if (Func.IsUnitTestCase(_t.wType)) {
                             _rtnList = __info.GetSettleInstantRptV3_ByTranNo(rt.pCompNo, rt.pCageCodeIn, rt.pDate, rt.pShift, rt.pYearMth, rt.pAgentCodeIn, rt.pLineGrp,
                                                     rt.pShowType, rt.pMode, rt.pSettleTranNo, rt.pUpdBy, rt.pDeductExpOpt, rt.pInstantCardCodeIn, rt.pLocationGrp, rt.pGlobalPointFxRate,
                                                     rt.pCustomerRid, rt.pAuthBy, rt.pCounter, rt.pRemark, rt.pSettleType, rt.pHavePoint, rt.pCurrLst, rt.pCommLst, rt.pGuid);

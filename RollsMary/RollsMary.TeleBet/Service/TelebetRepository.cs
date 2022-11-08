@@ -221,6 +221,18 @@ namespace RollsMary.TeleBet.Service {
             return _rtn;
         }
 
+        public async Task<SetProcessTelebetRollingSettleRp> SetProcessTelebetRollingSettle(SetProcessTelebetRollingSettleRt pRt) {
+            SetProcessTelebetRollingSettleRp _rtn = new SetProcessTelebetRollingSettleRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetProcessTelebetRollingSettleAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetPropsChipTranRp> GetPropsChipTran(GetPropsChipTranRt pRt) {
             GetPropsChipTranRp _rtn = new GetPropsChipTranRp();
             using (var _client = CreateClient()) {

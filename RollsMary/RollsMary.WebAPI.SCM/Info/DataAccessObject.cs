@@ -662,7 +662,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                     _dc.CommandTimeout = 45;
 
                     List<SCM_GetCustSummaryByCageResult> _lst = new List<SCM_GetCustSummaryByCageResult>();
-                    _lst = _dc.SCM_GetCustSummaryByCage(pRt.pSearchStr, pRt.pStatus, pRt.pPlatform, pRt.pPageNumber, pRt.pPageSize).ToList();
+                    _lst = _dc.SCM_GetCustSummaryByCage("", pRt.pSearchStr, pRt.pStatus, pRt.pPlatform, pRt.pPageNumber, pRt.pPageSize).ToList();
 
                     if (_lst.Any()) {
                         _rp.Lst = _lst.Select(s => s.CastWithPropertyNames<CustSummaryByCageData>()).ToList();

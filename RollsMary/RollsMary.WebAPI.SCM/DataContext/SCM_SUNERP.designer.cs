@@ -539,13 +539,6 @@ namespace RollsMary.WebAPI.SCM.DataContext
 			return ((ISingleResult<SCM_GetCustSummaryByAgentResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_GetCustSummaryByCage")]
-		public ISingleResult<SCM_GetCustSummaryByCageResult> SCM_GetCustSummaryByCage([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(100)")] string pSearchStr, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pPlatform, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNumber, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSearchStr, pStatus, pPlatform, pPageNumber, pPageSize);
-			return ((ISingleResult<SCM_GetCustSummaryByCageResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_GetCustSummaryByUpLvlCust")]
 		public ISingleResult<SCM_GetCustSummaryByUpLvlCustResult> SCM_GetCustSummaryByUpLvlCust([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpLvlCustomerRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(100)")] string pSearchStr, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pPlatform, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNumber, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
 		{
@@ -558,6 +551,13 @@ namespace RollsMary.WebAPI.SCM.DataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pType, pYearMth, pDate);
 			return ((ISingleResult<GetCurrFxRateListResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_GetCustSummaryByCage")]
+		public ISingleResult<SCM_GetCustSummaryByCageResult> SCM_GetCustSummaryByCage([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pAgentCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(100)")] string pSearchStr, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pPlatform, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNumber, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCode, pSearchStr, pStatus, pPlatform, pPageNumber, pPageSize);
+			return ((ISingleResult<SCM_GetCustSummaryByCageResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -4019,500 +4019,6 @@ namespace RollsMary.WebAPI.SCM.DataContext
 		}
 	}
 	
-	public partial class SCM_GetCustSummaryByCageResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		private System.Nullable<int> _TotRec;
-		
-		private string _AgentCodeIn;
-		
-		private string _AgentCode_Old;
-		
-		private string _TelbCustomerID;
-		
-		private string _TelbCustomerNumID;
-		
-		private string _TelbCurrCode;
-		
-		private string _TelbSMS;
-		
-		private string _CustCName;
-		
-		private System.Nullable<char> _SysStatus;
-		
-		private System.Nullable<decimal> _AmountPoint;
-		
-		private System.Nullable<decimal> _AmountWinLoss;
-		
-		private System.Nullable<decimal> _AmountGameOp;
-		
-		private System.Nullable<decimal> _TotAmount;
-		
-		private System.Nullable<decimal> _TelbCustWallet;
-		
-		private System.Nullable<System.DateTime> _CreateDateTime;
-		
-		private System.Nullable<System.DateTime> _UpdDT;
-		
-		private string _TelbWrittenLang;
-		
-		private string _TelbNotifyAgent;
-		
-		private string _TelbCreditType;
-		
-		private System.Nullable<decimal> _TelbBPlayRatio;
-		
-		private string _GameOpUserId;
-		
-		private string _Remark;
-		
-		private System.Nullable<char> _IsTelbPremiumAcc;
-		
-		private System.Nullable<long> _UpLvlCustomerRid;
-		
-		private string _UpLvlCustomerID;
-		
-		private System.Nullable<decimal> _CurrentActiveRatio;
-		
-		public SCM_GetCustSummaryByCageResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotRec", DbType="Int")]
-		public System.Nullable<int> TotRec
-		{
-			get
-			{
-				return this._TotRec;
-			}
-			set
-			{
-				if ((this._TotRec != value))
-				{
-					this._TotRec = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
-		public string AgentCodeIn
-		{
-			get
-			{
-				return this._AgentCodeIn;
-			}
-			set
-			{
-				if ((this._AgentCodeIn != value))
-				{
-					this._AgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Old", DbType="VarChar(40)")]
-		public string AgentCode_Old
-		{
-			get
-			{
-				return this._AgentCode_Old;
-			}
-			set
-			{
-				if ((this._AgentCode_Old != value))
-				{
-					this._AgentCode_Old = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustomerID", DbType="VarChar(30)")]
-		public string TelbCustomerID
-		{
-			get
-			{
-				return this._TelbCustomerID;
-			}
-			set
-			{
-				if ((this._TelbCustomerID != value))
-				{
-					this._TelbCustomerID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustomerNumID", DbType="VarChar(30)")]
-		public string TelbCustomerNumID
-		{
-			get
-			{
-				return this._TelbCustomerNumID;
-			}
-			set
-			{
-				if ((this._TelbCustomerNumID != value))
-				{
-					this._TelbCustomerNumID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCurrCode", DbType="VarChar(3)")]
-		public string TelbCurrCode
-		{
-			get
-			{
-				return this._TelbCurrCode;
-			}
-			set
-			{
-				if ((this._TelbCurrCode != value))
-				{
-					this._TelbCurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbSMS", DbType="VarChar(200)")]
-		public string TelbSMS
-		{
-			get
-			{
-				return this._TelbSMS;
-			}
-			set
-			{
-				if ((this._TelbSMS != value))
-				{
-					this._TelbSMS = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustCName", DbType="VarChar(30)")]
-		public string CustCName
-		{
-			get
-			{
-				return this._CustCName;
-			}
-			set
-			{
-				if ((this._CustCName != value))
-				{
-					this._CustCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SysStatus", DbType="Char(1)")]
-		public System.Nullable<char> SysStatus
-		{
-			get
-			{
-				return this._SysStatus;
-			}
-			set
-			{
-				if ((this._SysStatus != value))
-				{
-					this._SysStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AmountPoint", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> AmountPoint
-		{
-			get
-			{
-				return this._AmountPoint;
-			}
-			set
-			{
-				if ((this._AmountPoint != value))
-				{
-					this._AmountPoint = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AmountWinLoss", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> AmountWinLoss
-		{
-			get
-			{
-				return this._AmountWinLoss;
-			}
-			set
-			{
-				if ((this._AmountWinLoss != value))
-				{
-					this._AmountWinLoss = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AmountGameOp", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> AmountGameOp
-		{
-			get
-			{
-				return this._AmountGameOp;
-			}
-			set
-			{
-				if ((this._AmountGameOp != value))
-				{
-					this._AmountGameOp = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotAmount", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> TotAmount
-		{
-			get
-			{
-				return this._TotAmount;
-			}
-			set
-			{
-				if ((this._TotAmount != value))
-				{
-					this._TotAmount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustWallet", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> TelbCustWallet
-		{
-			get
-			{
-				return this._TelbCustWallet;
-			}
-			set
-			{
-				if ((this._TelbCustWallet != value))
-				{
-					this._TelbCustWallet = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreateDateTime", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> CreateDateTime
-		{
-			get
-			{
-				return this._CreateDateTime;
-			}
-			set
-			{
-				if ((this._CreateDateTime != value))
-				{
-					this._CreateDateTime = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> UpdDT
-		{
-			get
-			{
-				return this._UpdDT;
-			}
-			set
-			{
-				if ((this._UpdDT != value))
-				{
-					this._UpdDT = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbWrittenLang", DbType="VarChar(10)")]
-		public string TelbWrittenLang
-		{
-			get
-			{
-				return this._TelbWrittenLang;
-			}
-			set
-			{
-				if ((this._TelbWrittenLang != value))
-				{
-					this._TelbWrittenLang = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbNotifyAgent", DbType="VarChar(10)")]
-		public string TelbNotifyAgent
-		{
-			get
-			{
-				return this._TelbNotifyAgent;
-			}
-			set
-			{
-				if ((this._TelbNotifyAgent != value))
-				{
-					this._TelbNotifyAgent = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCreditType", DbType="VarChar(10)")]
-		public string TelbCreditType
-		{
-			get
-			{
-				return this._TelbCreditType;
-			}
-			set
-			{
-				if ((this._TelbCreditType != value))
-				{
-					this._TelbCreditType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbBPlayRatio", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> TelbBPlayRatio
-		{
-			get
-			{
-				return this._TelbBPlayRatio;
-			}
-			set
-			{
-				if ((this._TelbBPlayRatio != value))
-				{
-					this._TelbBPlayRatio = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GameOpUserId", DbType="VarChar(30)")]
-		public string GameOpUserId
-		{
-			get
-			{
-				return this._GameOpUserId;
-			}
-			set
-			{
-				if ((this._GameOpUserId != value))
-				{
-					this._GameOpUserId = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(200)")]
-		public string Remark
-		{
-			get
-			{
-				return this._Remark;
-			}
-			set
-			{
-				if ((this._Remark != value))
-				{
-					this._Remark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsTelbPremiumAcc", DbType="Char(1)")]
-		public System.Nullable<char> IsTelbPremiumAcc
-		{
-			get
-			{
-				return this._IsTelbPremiumAcc;
-			}
-			set
-			{
-				if ((this._IsTelbPremiumAcc != value))
-				{
-					this._IsTelbPremiumAcc = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpLvlCustomerRid", DbType="BigInt")]
-		public System.Nullable<long> UpLvlCustomerRid
-		{
-			get
-			{
-				return this._UpLvlCustomerRid;
-			}
-			set
-			{
-				if ((this._UpLvlCustomerRid != value))
-				{
-					this._UpLvlCustomerRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpLvlCustomerID", DbType="VarChar(30)")]
-		public string UpLvlCustomerID
-		{
-			get
-			{
-				return this._UpLvlCustomerID;
-			}
-			set
-			{
-				if ((this._UpLvlCustomerID != value))
-				{
-					this._UpLvlCustomerID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrentActiveRatio", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> CurrentActiveRatio
-		{
-			get
-			{
-				return this._CurrentActiveRatio;
-			}
-			set
-			{
-				if ((this._CurrentActiveRatio != value))
-				{
-					this._CurrentActiveRatio = value;
-				}
-			}
-		}
-	}
-	
 	public partial class SCM_GetCustSummaryByUpLvlCustResult
 	{
 		
@@ -5064,6 +4570,500 @@ namespace RollsMary.WebAPI.SCM.DataContext
 				if ((this._FxRateDivide != value))
 				{
 					this._FxRateDivide = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SCM_GetCustSummaryByCageResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private System.Nullable<int> _TotRec;
+		
+		private string _AgentCodeIn;
+		
+		private string _AgentCode_Old;
+		
+		private string _TelbCustomerID;
+		
+		private string _TelbCustomerNumID;
+		
+		private string _TelbCurrCode;
+		
+		private string _TelbSMS;
+		
+		private string _CustCName;
+		
+		private System.Nullable<char> _SysStatus;
+		
+		private System.Nullable<decimal> _AmountPoint;
+		
+		private System.Nullable<decimal> _AmountWinLoss;
+		
+		private System.Nullable<decimal> _AmountGameOp;
+		
+		private System.Nullable<decimal> _TotAmount;
+		
+		private System.Nullable<decimal> _TelbCustWallet;
+		
+		private System.Nullable<System.DateTime> _CreateDateTime;
+		
+		private System.Nullable<System.DateTime> _UpdDT;
+		
+		private string _TelbWrittenLang;
+		
+		private string _TelbNotifyAgent;
+		
+		private string _TelbCreditType;
+		
+		private System.Nullable<decimal> _TelbBPlayRatio;
+		
+		private string _GameOpUserId;
+		
+		private string _Remark;
+		
+		private System.Nullable<char> _IsTelbPremiumAcc;
+		
+		private System.Nullable<long> _UpLvlCustomerRid;
+		
+		private string _UpLvlCustomerID;
+		
+		private System.Nullable<decimal> _CurrentActiveRatio;
+		
+		public SCM_GetCustSummaryByCageResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotRec", DbType="Int")]
+		public System.Nullable<int> TotRec
+		{
+			get
+			{
+				return this._TotRec;
+			}
+			set
+			{
+				if ((this._TotRec != value))
+				{
+					this._TotRec = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Old", DbType="VarChar(40)")]
+		public string AgentCode_Old
+		{
+			get
+			{
+				return this._AgentCode_Old;
+			}
+			set
+			{
+				if ((this._AgentCode_Old != value))
+				{
+					this._AgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustomerID", DbType="VarChar(30)")]
+		public string TelbCustomerID
+		{
+			get
+			{
+				return this._TelbCustomerID;
+			}
+			set
+			{
+				if ((this._TelbCustomerID != value))
+				{
+					this._TelbCustomerID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustomerNumID", DbType="VarChar(30)")]
+		public string TelbCustomerNumID
+		{
+			get
+			{
+				return this._TelbCustomerNumID;
+			}
+			set
+			{
+				if ((this._TelbCustomerNumID != value))
+				{
+					this._TelbCustomerNumID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCurrCode", DbType="VarChar(3)")]
+		public string TelbCurrCode
+		{
+			get
+			{
+				return this._TelbCurrCode;
+			}
+			set
+			{
+				if ((this._TelbCurrCode != value))
+				{
+					this._TelbCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbSMS", DbType="VarChar(200)")]
+		public string TelbSMS
+		{
+			get
+			{
+				return this._TelbSMS;
+			}
+			set
+			{
+				if ((this._TelbSMS != value))
+				{
+					this._TelbSMS = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustCName", DbType="VarChar(30)")]
+		public string CustCName
+		{
+			get
+			{
+				return this._CustCName;
+			}
+			set
+			{
+				if ((this._CustCName != value))
+				{
+					this._CustCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SysStatus", DbType="Char(1)")]
+		public System.Nullable<char> SysStatus
+		{
+			get
+			{
+				return this._SysStatus;
+			}
+			set
+			{
+				if ((this._SysStatus != value))
+				{
+					this._SysStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AmountPoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> AmountPoint
+		{
+			get
+			{
+				return this._AmountPoint;
+			}
+			set
+			{
+				if ((this._AmountPoint != value))
+				{
+					this._AmountPoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AmountWinLoss", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> AmountWinLoss
+		{
+			get
+			{
+				return this._AmountWinLoss;
+			}
+			set
+			{
+				if ((this._AmountWinLoss != value))
+				{
+					this._AmountWinLoss = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AmountGameOp", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> AmountGameOp
+		{
+			get
+			{
+				return this._AmountGameOp;
+			}
+			set
+			{
+				if ((this._AmountGameOp != value))
+				{
+					this._AmountGameOp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotAmount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> TotAmount
+		{
+			get
+			{
+				return this._TotAmount;
+			}
+			set
+			{
+				if ((this._TotAmount != value))
+				{
+					this._TotAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustWallet", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> TelbCustWallet
+		{
+			get
+			{
+				return this._TelbCustWallet;
+			}
+			set
+			{
+				if ((this._TelbCustWallet != value))
+				{
+					this._TelbCustWallet = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreateDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> CreateDateTime
+		{
+			get
+			{
+				return this._CreateDateTime;
+			}
+			set
+			{
+				if ((this._CreateDateTime != value))
+				{
+					this._CreateDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> UpdDT
+		{
+			get
+			{
+				return this._UpdDT;
+			}
+			set
+			{
+				if ((this._UpdDT != value))
+				{
+					this._UpdDT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbWrittenLang", DbType="VarChar(10)")]
+		public string TelbWrittenLang
+		{
+			get
+			{
+				return this._TelbWrittenLang;
+			}
+			set
+			{
+				if ((this._TelbWrittenLang != value))
+				{
+					this._TelbWrittenLang = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbNotifyAgent", DbType="VarChar(10)")]
+		public string TelbNotifyAgent
+		{
+			get
+			{
+				return this._TelbNotifyAgent;
+			}
+			set
+			{
+				if ((this._TelbNotifyAgent != value))
+				{
+					this._TelbNotifyAgent = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCreditType", DbType="VarChar(10)")]
+		public string TelbCreditType
+		{
+			get
+			{
+				return this._TelbCreditType;
+			}
+			set
+			{
+				if ((this._TelbCreditType != value))
+				{
+					this._TelbCreditType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbBPlayRatio", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> TelbBPlayRatio
+		{
+			get
+			{
+				return this._TelbBPlayRatio;
+			}
+			set
+			{
+				if ((this._TelbBPlayRatio != value))
+				{
+					this._TelbBPlayRatio = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GameOpUserId", DbType="VarChar(30)")]
+		public string GameOpUserId
+		{
+			get
+			{
+				return this._GameOpUserId;
+			}
+			set
+			{
+				if ((this._GameOpUserId != value))
+				{
+					this._GameOpUserId = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(200)")]
+		public string Remark
+		{
+			get
+			{
+				return this._Remark;
+			}
+			set
+			{
+				if ((this._Remark != value))
+				{
+					this._Remark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsTelbPremiumAcc", DbType="Char(1)")]
+		public System.Nullable<char> IsTelbPremiumAcc
+		{
+			get
+			{
+				return this._IsTelbPremiumAcc;
+			}
+			set
+			{
+				if ((this._IsTelbPremiumAcc != value))
+				{
+					this._IsTelbPremiumAcc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpLvlCustomerRid", DbType="BigInt")]
+		public System.Nullable<long> UpLvlCustomerRid
+		{
+			get
+			{
+				return this._UpLvlCustomerRid;
+			}
+			set
+			{
+				if ((this._UpLvlCustomerRid != value))
+				{
+					this._UpLvlCustomerRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpLvlCustomerID", DbType="VarChar(30)")]
+		public string UpLvlCustomerID
+		{
+			get
+			{
+				return this._UpLvlCustomerID;
+			}
+			set
+			{
+				if ((this._UpLvlCustomerID != value))
+				{
+					this._UpLvlCustomerID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrentActiveRatio", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> CurrentActiveRatio
+		{
+			get
+			{
+				return this._CurrentActiveRatio;
+			}
+			set
+			{
+				if ((this._CurrentActiveRatio != value))
+				{
+					this._CurrentActiveRatio = value;
 				}
 			}
 		}

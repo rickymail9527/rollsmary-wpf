@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Windows;
-using System.Windows.Input;
-using GalaSoft.MvvmLight.Command;
+﻿using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.UserControls;
@@ -14,6 +8,12 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.TeleBet.Service;
 using RollsMary.TeleBet.TelebetService;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows;
+using System.Windows.Input;
 
 namespace RollsMary.TeleBet.ViewModel {
     /// <summary>
@@ -346,16 +346,16 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
-            decimal floorString = Math.Floor(TelebetWalletTranByRowID.Amount / 100);
-            decimal NonFloorString = TelebetWalletTranByRowID.Amount / 100;
+            //decimal floorString = Math.Floor(TelebetWalletTranByRowID.Amount / 100);
+            //decimal NonFloorString = TelebetWalletTranByRowID.Amount / 100;
 
-            bool IsAmountHaveTensDigit = floorString != NonFloorString;
+            //bool IsAmountHaveTensDigit = floorString != NonFloorString;
 
-            if (IsAmountHaveTensDigit && TelebetWalletTranByRowID.TranType == "CR") {
-                ShowMessage(DialogType.Warning, Lang.txtMTBAmountHaveTensDigit);
-                return false;
+            //if (IsAmountHaveTensDigit && TelebetWalletTranByRowID.TranType == "CR") {
+            //    ShowMessage(DialogType.Warning, Lang.txtMTBAmountHaveTensDigit);
+            //    return false;
 
-            }
+            //}
 
             if (string.IsNullOrEmpty(TelebetWalletTranByRowID.CurrCode)) {
                 ShowMessage(DialogType.Warning, Lang.global_msgInputCurrCode);

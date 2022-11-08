@@ -720,6 +720,9 @@
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.SetProcessTelebetAgentWalletTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.SetProcessTelebetRollingSettleRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.SetProcessTelebetTranPlayTypeInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

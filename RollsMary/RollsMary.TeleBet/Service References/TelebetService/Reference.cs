@@ -5899,6 +5899,67 @@ namespace RollsMary.TeleBet.TelebetService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessTelebetRollingSettleRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessTelebetRollingSettleRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime pDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pUpdateUserRidField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime pDate {
+            get {
+                return this.pDateField;
+            }
+            set {
+                if ((this.pDateField.Equals(value) != true)) {
+                    this.pDateField = value;
+                    this.RaisePropertyChanged("pDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pUpdateUserRid {
+            get {
+                return this.pUpdateUserRidField;
+            }
+            set {
+                if ((this.pUpdateUserRidField.Equals(value) != true)) {
+                    this.pUpdateUserRidField = value;
+                    this.RaisePropertyChanged("pUpdateUserRid");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetPropsChipTranRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Telebet")]
     [System.SerializableAttribute()]
     public partial class SetPropsChipTranRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -16371,6 +16432,13 @@ namespace RollsMary.TeleBet.TelebetService {
                 this.wDataField = value;
             }
         }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessTelebetRollingSettleRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessTelebetRollingSettleRp : RollsMary.Base.BaseService.BaseRp {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -37186,6 +37254,12 @@ namespace RollsMary.TeleBet.TelebetService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/SetProcessTelebetTran", ReplyAction="http://tempuri.org/ITelebetService/SetProcessTelebetTranResponse")]
         System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.SetProcessTelebetTranRp> SetProcessTelebetTranAsync(RollsMary.TeleBet.TelebetService.SetProcessTelebetTranRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/SetProcessTelebetRollingSettle", ReplyAction="http://tempuri.org/ITelebetService/SetProcessTelebetRollingSettleResponse")]
+        RollsMary.TeleBet.TelebetService.SetProcessTelebetRollingSettleRp SetProcessTelebetRollingSettle(RollsMary.TeleBet.TelebetService.SetProcessTelebetRollingSettleRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/SetProcessTelebetRollingSettle", ReplyAction="http://tempuri.org/ITelebetService/SetProcessTelebetRollingSettleResponse")]
+        System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.SetProcessTelebetRollingSettleRp> SetProcessTelebetRollingSettleAsync(RollsMary.TeleBet.TelebetService.SetProcessTelebetRollingSettleRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/SetPropsChipTran", ReplyAction="http://tempuri.org/ITelebetService/SetPropsChipTranResponse")]
         RollsMary.TeleBet.TelebetService.SetPropsChipTranRp SetPropsChipTran(RollsMary.TeleBet.TelebetService.SetPropsChipTranRt pRt);
         
@@ -37876,6 +37950,14 @@ namespace RollsMary.TeleBet.TelebetService {
         
         public System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.SetProcessTelebetTranRp> SetProcessTelebetTranAsync(RollsMary.TeleBet.TelebetService.SetProcessTelebetTranRt pRt) {
             return base.Channel.SetProcessTelebetTranAsync(pRt);
+        }
+        
+        public RollsMary.TeleBet.TelebetService.SetProcessTelebetRollingSettleRp SetProcessTelebetRollingSettle(RollsMary.TeleBet.TelebetService.SetProcessTelebetRollingSettleRt pRt) {
+            return base.Channel.SetProcessTelebetRollingSettle(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.SetProcessTelebetRollingSettleRp> SetProcessTelebetRollingSettleAsync(RollsMary.TeleBet.TelebetService.SetProcessTelebetRollingSettleRt pRt) {
+            return base.Channel.SetProcessTelebetRollingSettleAsync(pRt);
         }
         
         public RollsMary.TeleBet.TelebetService.SetPropsChipTranRp SetPropsChipTran(RollsMary.TeleBet.TelebetService.SetPropsChipTranRt pRt) {

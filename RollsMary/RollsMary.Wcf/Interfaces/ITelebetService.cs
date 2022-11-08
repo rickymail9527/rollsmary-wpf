@@ -79,6 +79,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessTelebetRollingSettle")]
+        SetProcessTelebetRollingSettleRp SetProcessTelebetRollingSettle(SetProcessTelebetRollingSettleRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetPropsChipTran")]
         SetPropsChipTranRp SetPropsChipTran(SetPropsChipTranRt pRt);
 

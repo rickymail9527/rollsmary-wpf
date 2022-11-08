@@ -131,7 +131,8 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 } else {
                     pCompaniesStr = _info.GetRptFnCagesStr(pLocation, String.Empty, pCages);
                     companyList = _info.GetArrayCage(pLocation, String.Empty, pCages);
-                    pLocationName = _info.GetRptFnLocationName(pCages);
+                    pLocationName = Lang.All;
+                    //pLocationName = _info.GetRptFnLocationName(pCages);
                 }
 
 

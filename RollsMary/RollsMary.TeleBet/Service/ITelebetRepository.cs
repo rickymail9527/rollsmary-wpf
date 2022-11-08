@@ -29,6 +29,7 @@ namespace RollsMary.TeleBet.Service {
         Task<SetTelebetTranDtlRp> SetTelebetTranDtl(GetTelebetTranDtlResult pData, char pActionType);
 
         Task<SetTelebetTranDtlRp> SetProcessTelebetTranDtl(SetProcessTelebetTranDtlRt pData, char pActionType);
+        Task<SetProcessTelebetRollingSettleRp> SetProcessTelebetRollingSettle(SetProcessTelebetRollingSettleRt pData);
 
         Task<GetPropsChipTranRp> GetPropsChipTran(GetPropsChipTranRt pRt);
         Task<GetTelebetRollingRequestRp> GetTelebetRollingRequest(GetTelebetRollingRequestRt pRt);

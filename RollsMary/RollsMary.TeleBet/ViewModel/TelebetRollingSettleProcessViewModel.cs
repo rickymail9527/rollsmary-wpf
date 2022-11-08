@@ -2,6 +2,7 @@
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using RollsMary.TeleBet.Service;
+using RollsMary.TeleBet.TelebetService;
 using System;
 
 namespace RollsMary.TeleBet.ViewModel {
@@ -52,18 +53,29 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
+            if (UcDateVM.wDate == null) {
+                ShowMessage(DialogType.Warning, Lang.msgInfoPlsInput + Lang.wDate);
+                return false;
+            }
+
             return base.Before_SaveCommand();
         }
 
         public async override void Run_SaveCommand() {
+            SetProcessTelebetRollingSettleRt _rt = new SetProcessTelebetRollingSettleRt() {
+                pDate = UcDateVM.wDate ?? DateTime.Now,
+                pUpdateUserRid = UpdateUserRid ?? 0
+            };
+
+            var _rtn = await _repository.SetProcessTelebetRollingSettle(_rt);
+
+            if (_rtn.msg == "OK") {
+                ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                Run_CloseCommand(PopupResultType.Success);
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + Environment.NewLine + Lang.ResourceManager.GetString(_rtn.msg, System.Threading.Thread.CurrentThread.CurrentUICulture));
+            }
             base.Run_SaveCommand();
-            //var _rtn = await _repository.UpdateMSYSValueByRowID(SelectedItem.wLocationGrp, SelectedItem.wRowID, UcDateVM.wYearMth);
-            //if (_rtn == "OK") {
-            //    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-            //    Run_CloseCommand(PopupResultType.Success);
-            //} else {
-            //    ShowMessage(DialogType.Error, Lang.global_msgFail + Environment.NewLine + Lang.ResourceManager.GetString(_rtn, System.Threading.Thread.CurrentThread.CurrentUICulture));
-            //}
         }
         #endregion
 

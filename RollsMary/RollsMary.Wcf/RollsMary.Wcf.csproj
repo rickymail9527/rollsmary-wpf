@@ -1918,6 +1918,7 @@
     <Compile Include="ResponseModels\Telebet\SetProcessTelebetAdjustRollingRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetProcessTelebetAgentWalletTranRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetProcessTelebetTranPlayTypeInfoRp.cs" />
+    <Compile Include="ResponseModels\Telebet\SetProcessTelebetRollingSettleRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetProcessTelebetTranRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetProcessTelebetWalletTranRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetTelebetAgentWalletCashoutRp.cs" />

@@ -35463,6 +35463,12 @@
     <value>結算佣金</value>
   </data>
   <data name="global_PopUpTelebetRollingSettleProcess" xml:space="preserve">
-    <value>Hbet佣金結算</value>
+    <value>Hbet轉碼佣金結算</value>
+  </data>
+  <data name="typeTELEBETROLLINGSETTLEPROCESS_Core" xml:space="preserve">
+    <value>Hbet轉碼佣金結算</value>
+  </data>
+  <data name="ERR_SETTLE_IS_EXIST" xml:space="preserve">
+    <value>已有當日結算記錄</value>
   </data>
 </root>

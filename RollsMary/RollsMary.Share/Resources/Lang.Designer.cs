@@ -3211,6 +3211,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 已有當日結算記錄.
+        /// </summary>
+        public static string ERR_SETTLE_IS_EXIST {
+            get {
+                return ResourceManager.GetString("ERR_SETTLE_IS_EXIST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 已出.
         /// </summary>
         public static string eSettleTranStatusOpt_C {
@@ -7549,7 +7558,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Hbet佣金結算.
+        ///   Looks up a localized string similar to Hbet轉碼佣金結算.
         /// </summary>
         public static string global_PopUpTelebetRollingSettleProcess {
             get {
@@ -87187,6 +87196,15 @@ namespace RollsMary.Share.Resources {
         public static string typeTELEBETROLLINGREQUESTLST_Core {
             get {
                 return ResourceManager.GetString("typeTELEBETROLLINGREQUESTLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hbet轉碼佣金結算.
+        /// </summary>
+        public static string typeTELEBETROLLINGSETTLEPROCESS_Core {
+            get {
+                return ResourceManager.GetString("typeTELEBETROLLINGSETTLEPROCESS_Core", resourceCulture);
             }
         }
         

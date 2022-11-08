@@ -248,17 +248,17 @@ namespace RollsMary.Share.Models.SMS {
                     if (_multiStoreAmountLst.Count > 0) {
                         //_t.wMessage = _t.wMessage.Replace("<tagGrpCommTtlDtl>",getMessageByItemCode("tagGrpCommTtlDtl", _t.wWrittenLang));
                         string _msgStoretttl = "";
-                        string _location = "";
-                        string _locationStr = "";
+                        //string _location = "";
+                        //string _locationStr = "";
                         foreach (var _multiStoretotalAmt in _multiStoreAmountLst) {
-                            if (_location != _multiStoretotalAmt.wLocationCName) {
-                                _location = _multiStoretotalAmt.wLocationCName;
-                                _locationStr = Environment.NewLine + "<wtxtLocationGrp>" + ((wWrittenLang == "HKG" || wWrittenLang == "CHN") ? _multiStoretotalAmt.wLocationCName : _multiStoretotalAmt.wLocationEName);
-                            } else {
-                                _locationStr = "";
-                            }
+                            //if (_location != _multiStoretotalAmt.wLocationCName) {
+                            //    _location = _multiStoretotalAmt.wLocationCName;
+                            //    _locationStr = Environment.NewLine + "<wtxtLocationGrp>" + ((wWrittenLang == "HKG" || wWrittenLang == "CHN") ? _multiStoretotalAmt.wLocationCName : _multiStoretotalAmt.wLocationEName);
+                            //} else {
+                            //    _locationStr = "";
+                            //}
 
-                            _msgStoretttl += _locationStr + Environment.NewLine;
+                            //_msgStoretttl += _locationStr + Environment.NewLine;
                             _msgStoretttl += Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
                             _msgStoretttl += " " + _multiStoretotalAmt.wCurrCodeDisplay;
                         }
