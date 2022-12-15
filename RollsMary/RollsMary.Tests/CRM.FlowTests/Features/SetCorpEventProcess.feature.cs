@@ -10,80 +10,91 @@
 // ------------------------------------------------------------------------------
 #region Designer generated code
 #pragma warning disable
-namespace CRM.FlowTests.Features {
+namespace CRM.FlowTests.Features
+{
     using TechTalk.SpecFlow;
-
-
+    
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("TechTalk.SpecFlow", "3.0.0.0")]
     [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     [NUnit.Framework.TestFixtureAttribute()]
     [NUnit.Framework.DescriptionAttribute("SetCorpEventProcess")]
     [NUnit.Framework.CategoryAttribute("SetCorpEventProcess")]
-    public partial class SetCorpEventProcessFeature {
-
+    public partial class SetCorpEventProcessFeature
+    {
+        
         private TechTalk.SpecFlow.ITestRunner testRunner;
-
+        
 #line 1 "SetCorpEventProcess.feature"
 #line hidden
-
+        
         [NUnit.Framework.OneTimeSetUpAttribute()]
-        public virtual void FeatureSetup() {
+        public virtual void FeatureSetup()
+        {
             testRunner = TechTalk.SpecFlow.TestRunnerManager.GetTestRunner();
             TechTalk.SpecFlow.FeatureInfo featureInfo = new TechTalk.SpecFlow.FeatureInfo(new System.Globalization.CultureInfo("en-US"), "SetCorpEventProcess", null, ProgrammingLanguage.CSharp, new string[] {
                         "SetCorpEventProcess"});
             testRunner.OnFeatureStart(featureInfo);
         }
-
+        
         [NUnit.Framework.OneTimeTearDownAttribute()]
-        public virtual void FeatureTearDown() {
+        public virtual void FeatureTearDown()
+        {
             testRunner.OnFeatureEnd();
             testRunner = null;
         }
-
+        
         [NUnit.Framework.SetUpAttribute()]
-        public virtual void TestInitialize() {
+        public virtual void TestInitialize()
+        {
         }
-
+        
         [NUnit.Framework.TearDownAttribute()]
-        public virtual void ScenarioTearDown() {
+        public virtual void ScenarioTearDown()
+        {
             testRunner.OnScenarioEnd();
         }
-
-        public virtual void ScenarioInitialize(TechTalk.SpecFlow.ScenarioInfo scenarioInfo) {
+        
+        public virtual void ScenarioInitialize(TechTalk.SpecFlow.ScenarioInfo scenarioInfo)
+        {
             testRunner.OnScenarioInitialize(scenarioInfo);
             testRunner.ScenarioContext.ScenarioContainer.RegisterInstanceAs<NUnit.Framework.TestContext>(NUnit.Framework.TestContext.CurrentContext);
         }
-
-        public virtual void ScenarioStart() {
+        
+        public virtual void ScenarioStart()
+        {
             testRunner.OnScenarioStart();
         }
-
-        public virtual void ScenarioCleanup() {
+        
+        public virtual void ScenarioCleanup()
+        {
             testRunner.CollectScenarioErrors();
         }
-
-        public virtual void FeatureBackground() {
+        
+        public virtual void FeatureBackground()
+        {
 #line 4
 #line 6
-            testRunner.Given("get steps from feature marketing of processGrp \'SetCorpEventProcess\'", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
+ testRunner.Given("get steps from feature marketing of processGrp \'SetCorpEventProcess\'", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
 #line hidden
         }
-
+        
         [NUnit.Framework.TestAttribute()]
         [NUnit.Framework.DescriptionAttribute("Test SetCorpEventProcess")]
-        public virtual void TestSetCorpEventProcess() {
+        public virtual void TestSetCorpEventProcess()
+        {
             TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Test SetCorpEventProcess", null, ((string[])(null)));
 #line 8
-            this.ScenarioInitialize(scenarioInfo);
+this.ScenarioInitialize(scenarioInfo);
             this.ScenarioStart();
 #line 4
-            this.FeatureBackground();
+this.FeatureBackground();
 #line 10
-            testRunner.Given("do SetCorpEvent with remark \'Testing other else\'", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
+ testRunner.Given("do SetCorpEvent with remark \'Testing other else\'", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
 #line 12
-            testRunner.Given("do DataCompare", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
+ testRunner.Given("do DataCompare", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
 #line 14
-            testRunner.Given("do SetFlowTestTranDel", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
+ testRunner.Given("do SetFlowTestTranDel", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
 #line hidden
             this.ScenarioCleanup();
         }

@@ -819,7 +819,7 @@ namespace RollsMary.Settlement.ViewModel {
             //Only Print report
             if (_data.wStatus == 'C') {
                 string strExtend = "";
-
+                
                 if (string.Compare(_data.wYearMth, "201604") >= 0 && UseNewSalaryStatement == "Y") {
                     __reportName = "rSalaryStatement";
 
@@ -1087,6 +1087,7 @@ namespace RollsMary.Settlement.ViewModel {
 
         private async void LoadCheckLastMthEndPeriod(GetSettleTranComplexLstResult _data) {
             var _rtn = await _repository.GetMthEndPeriod(LoginInfo.wLineGrp);
+
             if (_rtn != null) {
                 if (Convert.ToInt32(_data.wYearMth) > _rtn && _rtn.Value != 0) {
                     ShowMessage(DialogType.Error, Lang.global_msgMthEndPrepare);
@@ -1168,18 +1169,22 @@ namespace RollsMary.Settlement.ViewModel {
                 if (LoginInfo.wLineGrp == "") {
                     DateTime _dt = Convert.ToDateTime(String.IsNullOrEmpty(SearchPanelVM.wText1) ? "1900-01-01" : SearchPanelVM.wText1.Insert(4, "-") + "-01");
 
-                    if (SearchPanelVM.wCheckBox1 == "Y" && (_dt <= Convert.ToDateTime(_rtn.ToString().Insert(4, "-") + "-01"))) {
+                    if (SearchPanelVM.wCheckBox1 == "Y" && (_dt <= Convert.ToDateTime(_rtn.ToString().Insert(4, "-") + "-01")))
+                    {
                         ShowMessage(DialogType.Caution, String.Format(Lang.global_msgInfoPreviewPeriodOnly,
                             Convert.ToDateTime(_rtn.Value.ToString().Insert(4, "-") + "-01").AddMonths(1).ToString(ConstantString.STR_DATE_YEARMTH)));
                         _passCheck = false;
                     }
+
                     //if no agent, need 2次授權
-                    else if (SearchPanelVM.UcAgentCodeVM.AgentData == null) {
+                    else if (SearchPanelVM.UcAgentCodeVM.AgentData == null)
+                    {
                         _passCheck = true;
                         _needAuth = true;
                     }
                     //period less than LastMthEndPeriod must input agent
-                    else if (!(SearchPanelVM.wCheckBox1 == "Y") && _dt <= Convert.ToDateTime(_rtn.Value.ToString().Insert(4, "-") + "-01") && SearchPanelVM.UcAgentCodeVM.AgentData == null) {
+                    else if (!(SearchPanelVM.wCheckBox1 == "Y") && _dt <= Convert.ToDateTime(_rtn.Value.ToString().Insert(4, "-") + "-01") && SearchPanelVM.UcAgentCodeVM.AgentData == null)
+                    {
                         ShowMessage(DialogType.Caution, Lang.global_msgInfoAgentRequired);
 
                         //AcsUtils.Busy();
@@ -1270,6 +1275,7 @@ namespace RollsMary.Settlement.ViewModel {
                         //    _data.wCancelVisibility = Visibility.Collapsed;
                         //    _data.wCentralCageAuthVisibility = Visibility.Collapsed;
                         //}
+
                         // if Central Cage Login and the Central Auth and IVR Auth is null
                         if (__isCentralLogin && (_data.wCentralUpdBy == null || _data.wIVRAuthBy == null)) {
                             _data.wPrintEnabled = false;
@@ -1283,27 +1289,36 @@ namespace RollsMary.Settlement.ViewModel {
                         }
                         //------------------------------------------------------------------------
                         __LastMthEndPeriod = getLastMthEndPeriod("ALL", _data.wSettleLineGrp);
-                        if (__isCentralLogin && (__LastMthEndPeriod <= Convert.ToDateTime(_data.wYearMth.Insert(4, "-") + "-01").AddMonths(2))) {
+
+                       
+                        if (__isCentralLogin && (__LastMthEndPeriod <= Convert.ToDateTime(_data.wYearMth.Insert(4, "-") + "-01").AddMonths(2)))
+                        {
                             // if Central Cage Login and Settle (1-3個月)
                             _data.wPrintEnabled = true;
                             _data.wCentralCageAuthVisibility = Visibility.Collapsed;
-                        } else if (__isCentralLogin && (__LastMthEndPeriod > Convert.ToDateTime(_data.wYearMth.Insert(4, "-") + "-01").AddMonths(5))
-                                        && Convert.ToDateTime(_data.wYearMth.Insert(4, "-") + "-01") < Convert.ToDateTime("2014-01-01")) {
+                        }
+                        else if (__isCentralLogin && (__LastMthEndPeriod > Convert.ToDateTime(_data.wYearMth.Insert(4, "-") + "-01").AddMonths(5))
+                                      && Convert.ToDateTime(_data.wYearMth.Insert(4, "-") + "-01") < Convert.ToDateTime("2014-01-01"))
+                        {
                             // if Central Cage Login and Settle < 6個月 and eailer than 2014-01
                             _data.wPrintVisibility = Visibility.Collapsed;
                             _data.wCancelVisibility = Visibility.Collapsed;
                             _data.wCentralCageAuthVisibility = Visibility.Collapsed;
-                        } else if (!__isCentralLogin && (__LastMthEndPeriod > Convert.ToDateTime(_data.wYearMth.Insert(4, "-") + "-01").AddMonths(2))) {
-                            // or not Central Cage Login and Settle < 3個月
-                            _data.wPrintVisibility = Visibility.Collapsed;
-                            _data.wCancelVisibility = Visibility.Collapsed;
                         }
+                        //else if (!__isCentralLogin && (__LastMthEndPeriod > Convert.ToDateTime(_data.wYearMth.Insert(4, "-") + "-01").AddMonths(2)))  // vip-49 移除超過3個月/半年沒出佣, 不能出佣限制
+                        //{
+                        //    // or not Central Cage Login and Settle < 3個月 
+                        //    _data.wPrintVisibility = Visibility.Collapsed;
+                        //    _data.wCancelVisibility = Visibility.Collapsed;
+                        //}
+
+
                         //------------------------------------------------------------------------
                         // Commission <=0 and not 外線
-                        if ((_data.wRealCommissionCutoffHKD ?? 0) <= 0 && (_data.wRewardsHKD ?? 0) <= 0 && LoginInfo.wLineGrp == "") {
-                            _data.wPrintVisibility = Visibility.Collapsed;
-                            _data.wCancelVisibility = Visibility.Collapsed;
-                        }
+                        //if ((_data.wRealCommissionCutoffHKD ?? 0) <= 0 && (_data.wRewardsHKD ?? 0) <= 0 && LoginInfo.wLineGrp == "") {
+                        //    _data.wPrintVisibility = Visibility.Collapsed;
+                        //    _data.wCancelVisibility = Visibility.Collapsed;
+                        //}
                     }
                 } else {
                     if (SettleTranLst != null) SettleTranLst.Clear();
