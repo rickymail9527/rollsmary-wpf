@@ -1143,6 +1143,7 @@
     <Compile Include="Models\SMS\APISMSModel.cs" />
     <Compile Include="Models\SMS\CustWinLossRemarkModel.cs" />
     <Compile Include="Models\SMS\GetOperateTranDtl_PLACEModel.cs" />
+    <Compile Include="Models\SMS\MultiCurrAmt.cs" />
     <Compile Include="Models\SMS\SetSMSCentreModel.cs" />
     <Compile Include="Models\SMS\SetSunERPSMSModel.cs" />
     <Compile Include="Models\SMS\SetSMSPreviewModel.cs" />
