@@ -1287,25 +1287,24 @@ namespace RollsMary.Settlement.ViewModel {
                             _data.wPrintEnabled = true;
                             _data.wCancelEnabled = true;
                         }
-                        //------------------------------------------------------------------------
-                        __LastMthEndPeriod = getLastMthEndPeriod("ALL", _data.wSettleLineGrp);
+                        //------------------------------------------------------------------------ vip-49 移除超過3個月/半年沒出佣, 不能出佣限制
+                        //__LastMthEndPeriod = getLastMthEndPeriod("ALL", _data.wSettleLineGrp);
 
-                       
-                        if (__isCentralLogin && (__LastMthEndPeriod <= Convert.ToDateTime(_data.wYearMth.Insert(4, "-") + "-01").AddMonths(2)))
-                        {
-                            // if Central Cage Login and Settle (1-3個月)
-                            _data.wPrintEnabled = true;
-                            _data.wCentralCageAuthVisibility = Visibility.Collapsed;
-                        }
-                        else if (__isCentralLogin && (__LastMthEndPeriod > Convert.ToDateTime(_data.wYearMth.Insert(4, "-") + "-01").AddMonths(5))
-                                      && Convert.ToDateTime(_data.wYearMth.Insert(4, "-") + "-01") < Convert.ToDateTime("2014-01-01"))
-                        {
-                            // if Central Cage Login and Settle < 6個月 and eailer than 2014-01
-                            _data.wPrintVisibility = Visibility.Collapsed;
-                            _data.wCancelVisibility = Visibility.Collapsed;
-                            _data.wCentralCageAuthVisibility = Visibility.Collapsed;
-                        }
-                        //else if (!__isCentralLogin && (__LastMthEndPeriod > Convert.ToDateTime(_data.wYearMth.Insert(4, "-") + "-01").AddMonths(2)))  // vip-49 移除超過3個月/半年沒出佣, 不能出佣限制
+                        //if (__isCentralLogin && (__LastMthEndPeriod <= Convert.ToDateTime(_data.wYearMth.Insert(4, "-") + "-01").AddMonths(2)))
+                        //{
+                        //    // if Central Cage Login and Settle (1-3個月)
+                        //    _data.wPrintEnabled = true;
+                        //    _data.wCentralCageAuthVisibility = Visibility.Collapsed;
+                        //}
+                        //else if (__isCentralLogin && (__LastMthEndPeriod > Convert.ToDateTime(_data.wYearMth.Insert(4, "-") + "-01").AddMonths(5))
+                        //              && Convert.ToDateTime(_data.wYearMth.Insert(4, "-") + "-01") < Convert.ToDateTime("2014-01-01"))
+                        //{
+                        //    // if Central Cage Login and Settle < 6個月 and eailer than 2014-01
+                        //    _data.wPrintVisibility = Visibility.Collapsed;
+                        //    _data.wCancelVisibility = Visibility.Collapsed;
+                        //    _data.wCentralCageAuthVisibility = Visibility.Collapsed;
+                        //}
+                        //else if (!__isCentralLogin && (__LastMthEndPeriod > Convert.ToDateTime(_data.wYearMth.Insert(4, "-") + "-01").AddMonths(2))) 
                         //{
                         //    // or not Central Cage Login and Settle < 3個月 
                         //    _data.wPrintVisibility = Visibility.Collapsed;
@@ -1315,10 +1314,10 @@ namespace RollsMary.Settlement.ViewModel {
 
                         //------------------------------------------------------------------------
                         // Commission <=0 and not 外線
-                        //if ((_data.wRealCommissionCutoffHKD ?? 0) <= 0 && (_data.wRewardsHKD ?? 0) <= 0 && LoginInfo.wLineGrp == "") {
-                        //    _data.wPrintVisibility = Visibility.Collapsed;
-                        //    _data.wCancelVisibility = Visibility.Collapsed;
-                        //}
+                        if ((_data.wRealCommissionCutoffHKD ?? 0) <= 0 && (_data.wRewardsHKD ?? 0) <= 0 && LoginInfo.wLineGrp == "") {
+                            _data.wPrintVisibility = Visibility.Collapsed;
+                            _data.wCancelVisibility = Visibility.Collapsed;
+                        }
                     }
                 } else {
                     if (SettleTranLst != null) SettleTranLst.Clear();
