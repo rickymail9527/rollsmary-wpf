@@ -4365,9 +4365,9 @@ namespace RollsMary.Agent.ViewModel {
                                     case "AU_YACHT":
                                         AgentAuthAccessResult.wAu_Yacht = true;
                                         break;
-                                    case "AU_SUN_TRIP":
-                                        AgentAuthAccessResult.wAu_Sun_Trip = true;
-                                        break;
+                                    //case "AU_SUN_TRIP":
+                                    //    AgentAuthAccessResult.wAu_Sun_Trip = true;
+                                    //    break;
 
                                     case "AU_WALLET":
                                         AgentAuthAccessResult.wAu_Wallet = true;
@@ -5321,13 +5321,13 @@ namespace RollsMary.Agent.ViewModel {
                                         wUpdDt = _updDt
                                     });
 
-                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
-                                        wAgentCodeIn = _agentCodeIn,
-                                        wAuTypeCode = "AU_SUN_TRIP",
-                                        wValue = AgentAuthAccessResult.wAu_Sun_Trip ? 'Y' : 'N',
-                                        wUpdBy = _updBy,
-                                        wUpdDt = _updDt
-                                    });
+                                    //_tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                    //    wAgentCodeIn = _agentCodeIn,
+                                    //    wAuTypeCode = "AU_SUN_TRIP",
+                                    //    wValue = AgentAuthAccessResult.wAu_Sun_Trip ? 'Y' : 'N',
+                                    //    wUpdBy = _updBy,
+                                    //    wUpdDt = _updDt
+                                    //});
 
                                     _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                                         wAgentCodeIn = _agentCodeIn,
@@ -5722,7 +5722,7 @@ namespace RollsMary.Agent.ViewModel {
                                 _oldExpAuthAction += __orgAgentAuthAccess.wAu_Visa ? "<wtxtAu_Visa>、" : "";
                                 _oldExpAuthAction += __orgAgentAuthAccess.wAu_Shopping ? "<wtxtAu_Shopping>、" : "";
                                 _oldExpAuthAction += __orgAgentAuthAccess.wAu_Yacht ? "<wtxtAu_Yacht>、" : "";
-                                _oldExpAuthAction += __orgAgentAuthAccess.wAu_Sun_Trip ? "<wtxtAu_Sun_Trip>、" : "";
+                                //_oldExpAuthAction += __orgAgentAuthAccess.wAu_Sun_Trip ? "<wtxtAu_Sun_Trip>、" : "";
                                 _oldExpAuthAction += __orgAgentAuthAccess.wAu_Wallet ? "<wtxtAu_Wallet>、" : "";
                                 _oldExpAuthAction += __orgAgentAuthAccess.wAu_Check_Point ? "<txtAu_Check_Point>、" : "";
                                 _oldExpAuthAction += __orgAgentExt.wAuRemark == 'Y' ? ("<wtxtAu_Remark>-" + __orgAgentExt.wAuRemarkValue + "、") : "";
@@ -5741,7 +5741,7 @@ namespace RollsMary.Agent.ViewModel {
                                 _newExpAuthAction += AgentAuthAccessResult.wAu_Visa ? "<wtxtAu_Visa>、" : "";
                                 _newExpAuthAction += AgentAuthAccessResult.wAu_Shopping ? "<wtxtAu_Shopping>、" : "";
                                 _newExpAuthAction += AgentAuthAccessResult.wAu_Yacht ? "<wtxtAu_Yacht>、" : "";
-                                _newExpAuthAction += AgentAuthAccessResult.wAu_Sun_Trip ? "<wtxtAu_Sun_Trip>、" : "";
+                                //_newExpAuthAction += AgentAuthAccessResult.wAu_Sun_Trip ? "<wtxtAu_Sun_Trip>、" : "";
                                 _newExpAuthAction += AgentAuthAccessResult.wAu_Wallet ? "<wtxtAu_Wallet>、" : "";
                                 _newExpAuthAction += AgentAuthAccessResult.wAu_Check_Point ? "<txtAu_Check_Point>、" : "";
                                 _newExpAuthAction += AgentExtResult.wAuRemark == 'Y' ? ("<wtxtAu_Remark>-" + AgentExtResult.wAuRemarkValue + "、") : "";
@@ -6204,13 +6204,13 @@ namespace RollsMary.Agent.ViewModel {
                 wUpdDt = _updDt
             });
 
-            _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
-                wAgentCodeIn = _agentCodeIn,
-                wAuTypeCode = "AU_SUN_TRIP",
-                wValue = AgentAuthAccessResult.wAu_Sun_Trip ? 'Y' : 'N',
-                wUpdBy = _updBy,
-                wUpdDt = _updDt
-            });
+            //_tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+            //    wAgentCodeIn = _agentCodeIn,
+            //    wAuTypeCode = "AU_SUN_TRIP",
+            //    wValue = AgentAuthAccessResult.wAu_Sun_Trip ? 'Y' : 'N',
+            //    wUpdBy = _updBy,
+            //    wUpdDt = _updDt
+            //});
 
             _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                 wAgentCodeIn = _agentCodeIn,
@@ -7992,8 +7992,8 @@ namespace RollsMary.Agent.ViewModel {
                                                               "wStoreLock","wStoreNoInt","wNoIVR","wStoreNegative","wInternalUse","wIsActivatePoker","wIsInsurePoker","wIsPokerMNotic","wExcludePokerComm","wIsSupremacy",
                                                               "wStoreOutPeriodLimit","wStoreOutOneTimeLimit","wAu_Comm","wAu_Store","wAu_Store","wAu_IOU","wAuOther","wAu_ALL_Exp_Auth","wAu_Room","wAu_Free_Car",
                                                               "wAu_Charged_Car","wAu_Place_Expense_Cate_F","wAu_Signthe_Bill","wAu_Boat","wAu_Show_Ticket","wAu_Ticket","wAu_Flight","Au_Private_Plane_Booking",
-                                                              "wAu_Checkin_Booking","wAu_Visa","wAu_Shopping","wAu_Yacht","wAu_Sun_Trip","wAu_Wallet","wAu_Check_Point","wAuRemark","wFreeHandlingFee","wIsSunAppTransfer","wIsCFTransfer",
-                                                              "wExcludeSMSNotice"
+                                                              "wAu_Checkin_Booking","wAu_Visa","wAu_Shopping","wAu_Yacht","wAu_Wallet","wAu_Check_Point","wAuRemark","wFreeHandlingFee","wIsSunAppTransfer","wIsCFTransfer",
+                                                              "wExcludeSMSNotice"//,"wAu_Sun_Trip"
             };
             List<string> _dateTypeList = new List<string>() { "wCreateDate", "wShareJoinDate", "wBirthDate", "wTerminateDate", "wPassptExpiry", "wExpireDatetime" };
             bool _isCheckBoxType = false;

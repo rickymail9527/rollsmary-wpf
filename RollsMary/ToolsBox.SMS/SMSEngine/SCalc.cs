@@ -168,7 +168,7 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
             return _msgStoretttl;
         }
 
-        public static string TypeAmtToListStrLocal(string pCash,  string pLangCode) {
+        public static string TypeAmtToListStrLocal(string pCash, string pLangCode) {
 
             List<MultiAmt> _multiStoreAmountLst = new List<MultiAmt>();
             string _msgStoretttl = "";
@@ -191,7 +191,7 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
                     }
 
                 }
-  
+
             }
             return _msgStoretttl;
         }
@@ -283,6 +283,7 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
             }
             return _msgStoretttl;
         }
+
         public static string formatAmtWithString(decimal pAmount) {
             if (pAmount >= 1000000000) {
                 return (pAmount / 1000000000).ToString("#,##0.#########") + "<wtxtBillion>";

@@ -136,6 +136,10 @@ namespace RollsMary.Share.Models.SMS {
                         if (wAgentLevel != 1)
                             _group = "";
 
+                        _rtn += Environment.NewLine + wAgentCode + _group + Environment.NewLine + Func.IOUUpLevelCurrencyAmtToListStrNew(wIOULocalOutstandingStr, 0, wWrittenLang);
+
+                        /* OP#69
+
                         _rtn += Environment.NewLine + wAgentCode + _group + "(<wtxtHKD>)" + Environment.NewLine + "<wtxtTtlOutStanding>：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(((wIOUMacauOutstandingHKD + wIOUGlobalOutstandingCashHKD + wSIOUGlobalOutstandingYellowHKD +
                                   wSIOUGlobalOutstandingForeignHKD + wIOUForeignOutstandingHKD))), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
@@ -159,6 +163,7 @@ namespace RollsMary.Share.Models.SMS {
 
                         if (wIOUPenalty != 0)
                             _rtn += "<wtxtPenaltyTtl>：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wIOUPenalty), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
+                        */
 
                         /* old IOU
                         if (wType == "") {

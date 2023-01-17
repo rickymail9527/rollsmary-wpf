@@ -50,7 +50,7 @@ namespace RollsMary.Agent.Model {
                     wAu_Visa = true;
                     wAu_Shopping = true;
                     wAu_Yacht = true;
-                    wAu_Sun_Trip = true;
+                    //wAu_Sun_Trip = true;
                 } else {
                     wAu_Free_Car = false;
                     wAu_Charged_Car = false;
@@ -66,7 +66,7 @@ namespace RollsMary.Agent.Model {
                     wAu_Visa = false;
                     wAu_Shopping = false;
                     wAu_Yacht = false;
-                    wAu_Sun_Trip = false;
+                    //wAu_Sun_Trip = false;
                 }
                 OnPropertyChanged("wAu_ALL_Exp_Auth");
             }

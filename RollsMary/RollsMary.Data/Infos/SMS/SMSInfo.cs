@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.SqlClient;
-using System.Linq;
-using System.Xml.Linq;
-using AcsFabric.Data.Helper;
+﻿using AcsFabric.Data.Helper;
 using Microsoft.International.Converters.TraditionalChineseToSimplifiedConverter;
 using Newtonsoft.Json;
 using RollsMary.Data.DataContext;
@@ -21,6 +15,12 @@ using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
 using SMSEngine;
 using SMSEngine.Models;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos.SMS {
     public class SMSInfo {
@@ -2517,7 +2517,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _SMSSettleTranInstant.wAgentCode_Display = _agent.wAgentCode_Display;
                                 _SMSSettleTranInstant.wAgentCName = _agent.wCName;
                                 _SMSSettleTranInstant.wAgentNickName = _agent.wNickName;
-                                
+
 
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 _smsEbolaKey = "SettleInstant";
@@ -2541,7 +2541,7 @@ namespace RollsMary.Data.Infos.SMS {
                                     _agentFollowLst = _SMSAgentFollow.Select(s => s.CastWithPropertyNames<SMSAgentFollowModel>()).ToList();
                                     _SMSSettleTranInstant.wSMSAgentFollowList = _agentFollowLst;
                                 }
-                                
+
                                 break;
                             #endregion
                             case SMSTemplateType.SMS_FOREIGN_OPEN:
@@ -3135,7 +3135,7 @@ namespace RollsMary.Data.Infos.SMS {
                             pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET &&
                             pRt.pSMSType != SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT &&
                             pRt.pSMSType != SMSTemplateType.SMS_EXPENSE &&
-                            pRt.pSMSType != SMSTemplateType.SMS_SETTLE_TRAN_INSTANT 
+                            pRt.pSMSType != SMSTemplateType.SMS_SETTLE_TRAN_INSTANT
                             )
                             ManageSMSTypeList.Add(_smsType);
 
@@ -4411,7 +4411,7 @@ namespace RollsMary.Data.Infos.SMS {
 
                                             if (!smsCentreModel.wStoreAmtDictByType.ContainsKey(transferResult.wCurrCode)) {
                                                 smsCentreModel.wStoreAmtDictByType.Add(transferResult.wCurrCode, new Dictionary<string, decimal>());
-                                                
+
                                             }
                                             if (!smsCentreModel.wStoreAmtDictByType[transferResult.wCurrCode].ContainsKey(transferResult.wSubTypeGrp)) {
                                                 smsCentreModel.wStoreAmtDictByType[transferResult.wCurrCode].Add(transferResult.wSubTypeGrp, decimal.Zero);
@@ -4431,6 +4431,9 @@ namespace RollsMary.Data.Infos.SMS {
                                     }
                                     #endregion Chip Transation Data
                                 } else if (transferResult.wTransferType == TransferType.CAPITAL.ToString()) {
+                                    //Handle Level - w2ChipBBalanceLocal
+                                    if (!smsDataObjDict.ContainsKey("ChipB"))
+                                        smsDataObjDict.Add("ChipB", new ChipTranStoreModel());
                                     #region Capital Transation Data
                                     if (string.IsNullOrEmpty(smsCentreModel.wAgentCode)) {
                                         _SMSCapitalTran = _dc.GetSMSCapital(transferResult.RowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSCapitalTranModel>()).FirstOrDefault();

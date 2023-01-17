@@ -1,6 +1,7 @@
 ﻿using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
+using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -1309,6 +1310,54 @@ namespace RollsMary.Share.Global {
             var _encryptedQRstring = Share.Global.Func.StringToCaseSensitive(qrCode, false, '-').Replace("``a", "").Replace("``z", "").Replace(';', '=');
             string _decryptedQRString = _symCrpt.Decrypt(_encryptedQRstring);
             return _decryptedQRString.Split(new string[] { "||" }, StringSplitOptions.None);
+        }
+
+        public static string IOUUpLevelCurrencyAmtToListStrNew(string pCash, decimal pCashChipHKD, string pLangCode) {
+
+            List<MultiCurrAmt> _multiStoreAmountLst = new List<MultiCurrAmt>();
+            string _msgStoretttl = "";
+            string[] _multiCurrAmt = pCash.Split("||".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
+            for (int i = 0; i < _multiCurrAmt.Length; i++) {
+                string[] _multiCurrAmtLst = _multiCurrAmt[i].Split(",".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
+                if (_multiCurrAmtLst[0].Equals("TWD"))
+                    continue;
+                MultiCurrAmt _multiStoretotalAmount = new MultiCurrAmt();
+                _multiStoretotalAmount.wCurrCode = _multiCurrAmtLst[0];
+                _multiStoretotalAmount.wAmount = Convert.ToDecimal(_multiCurrAmtLst[1]);
+                //if (_multiStoretotalAmount.wAmount != 0) {
+                _multiStoreAmountLst.Add(_multiStoretotalAmount);
+                //}
+            }
+            if (_multiStoreAmountLst.Any()) {
+                foreach (var _multiStoretotalAmt in _multiStoreAmountLst.OrderBy(o => o.wSeq)) {
+                    //if (_multiStoretotalAmt.wCurrCode != "USD") {
+                    _msgStoretttl += _multiStoretotalAmt.wCurrCode.ToSMSLvl3Tag() + "：";
+                    if (pLangCode == "zh-TW") {
+                        _msgStoretttl += formatHKGAmtWithString(_multiStoretotalAmt.wAmount);
+                    } else {
+                        _msgStoretttl += formatAmtWithString(_multiStoretotalAmt.wAmount);
+                    }
+                    _msgStoretttl += Environment.NewLine;
+                    //}
+                }
+            }
+            return _msgStoretttl;
+        }
+
+        public static string formatHKGAmtWithString(decimal pAmount) {
+            if (pAmount >= 100000000) {
+                return (pAmount / 100000000).ToString("#,##0.########") + "<wtxtOneHundM>";
+            } else {
+                return (pAmount / 10000).ToString("#,##0.####") + "<wtxtTenK>";
+            }
+        }
+
+        public static string formatAmtWithString(decimal pAmount) {
+            if (pAmount >= 1000000000) {
+                return (pAmount / 1000000000).ToString("#,##0.#########") + "<wtxtBillion>";
+            } else {
+                return (pAmount / 1000000).ToString("#,##0.######") + "<wtxtMil>";
+            }
         }
     }
 }
