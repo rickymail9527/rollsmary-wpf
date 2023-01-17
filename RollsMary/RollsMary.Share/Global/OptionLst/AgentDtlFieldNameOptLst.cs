@@ -122,7 +122,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "wAu_Visa", Title = Lang.wIDType_VISA, wDescr = Lang.AuthIdentityAUTH, KeyID = 90 });
             __lst.Add(new Option() { Key = "wAu_Shopping", Title = Lang.wAuShopping, wDescr = Lang.AuthIdentityAUTH, KeyID = 91 });
             __lst.Add(new Option() { Key = "wAu_Yacht", Title = Lang.txtAu_Yacht, wDescr = Lang.AuthIdentityAUTH, KeyID = 92 });
-            __lst.Add(new Option() { Key = "wAu_Sun_Trip", Title = Lang.txtAu_Sun_Trip, wDescr = Lang.AuthIdentityAUTH, KeyID = 93 });
+            //__lst.Add(new Option() { Key = "wAu_Sun_Trip", Title = Lang.txtAu_Sun_Trip, wDescr = Lang.AuthIdentityAUTH, KeyID = 93 });
             __lst.Add(new Option() { Key = "wAu_Wallet", Title = Lang.txtAu_Wallet, wDescr = Lang.AuthIdentityAUTH, KeyID = 94 });
             __lst.Add(new Option() { Key = "wAu_Check_Point", Title = Lang.txtAu_Check_Point, wDescr = Lang.AuthIdentityAUTH, KeyID = 95 });
 
