@@ -1,0 +1,132 @@
+﻿<local:BaseCore
+    x:Class="CRM.Inventory.View.StockInventoryLstView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <convert:CRMCommonStatusConverter x:Key="CommonStatusConverter" />
+        <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+    </local:BaseCore.Resources>
+
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+            <!--  Page Title Name  -->
+            <TextBlock
+                DockPanel.Dock="Top"
+                Text="{x:Static lang:Lang.typeSTOCKINVENTORYLST_Core}"
+                Style="{StaticResource TextStyle_ModuleHeader}" />
+            <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" />
+            <ScrollViewer>
+                <StackPanel>
+                    <!--  Inventory Status  -->
+                    <Border
+                        Margin="5"
+                        Padding="2"
+                        BorderBrush="LightGray"
+                        BorderThickness="0,0,0,1"
+                        VerticalAlignment="Top"
+                        HorizontalAlignment="Left">
+                        <StackPanel>
+                            <TextBlock
+                                TextAlignment="Left"
+                                FontWeight="Bold"
+                                Style="{StaticResource LabelStyle}"
+                                Text="{x:Static lang:Lang.txtInventoryStatus}" />
+                            <b:ListViewEx
+                                ItemsSource="{Binding StockInventoryTotalLst}"
+                                SelectionMode="Single"
+                                Tag="TagLstData"
+                                SelectedItem="{Binding StockInventoryTotalLstResult, Mode=TwoWay}"
+                                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                ContextMenu="{StaticResource Template_ContextMenu_All}"
+                                b:GridViewSort.DataSort="True"
+                                b:GridViewSort.PagerObj="{Binding ElementName=lvInventoryLst}"
+                                HorizontalAlignment="Left">
+                                <b:ListViewEx.View>
+                                    <GridView>
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtWarehouse}" DisplayMemberBinding="{Binding wWarehouseName}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.wItemName}" DisplayMemberBinding="{Binding wItemName}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtItemCategory}" DisplayMemberBinding="{Binding wCategoryName}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtCurrentQty}" DisplayMemberBinding="{Binding wQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.wOriQty}" DisplayMemberBinding="{Binding wOriQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.wHoldQty}" DisplayMemberBinding="{Binding wOnHoldQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                    </GridView>
+                                </b:ListViewEx.View>
+                            </b:ListViewEx>
+                            <uc:UcPagerView
+                                Margin="0,10"
+                                HorizontalAlignment="Right"
+                                DataContext="{Binding UcPagerVMTotalLst}" />
+                        </StackPanel>
+                    </Border>
+                    <!--  Inventory wLotNo  -->
+                    <Border
+                        Margin="5"
+                        Padding="2"
+                        BorderBrush="LightGray"
+                        BorderThickness="0,0,0,1"
+                        VerticalAlignment="Top"
+                        HorizontalAlignment="Left">
+                        <StackPanel>
+                            <TextBlock
+                                TextAlignment="Left"
+                                FontWeight="Bold"
+                                Style="{StaticResource LabelStyle}"
+                                Text="{x:Static lang:Lang.wLotNo}" />
+                            <b:ListViewEx
+                                ItemsSource="{Binding StockInventorySummaryLst}"
+                                SelectionMode="Single"
+                                Tag="TagLstData"
+                                SelectedItem="{Binding StockInventorySummaryLstResult, Mode=TwoWay}"
+                                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                ContextMenu="{StaticResource Template_ContextMenu_All}"
+                                b:GridViewSort.DataSort="True"
+                                b:GridViewSort.PagerObj="{Binding ElementName=lvInventoryLst}"
+                                HorizontalAlignment="Left">
+                                <b:ListViewEx.View>
+                                    <GridView>
+                                        <GridViewColumn Header="">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button
+                                                        Command="{Binding Path=DataContext.EditCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}"
+                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtWarehouse}" DisplayMemberBinding="{Binding wWarehouseName}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.wItemName}" DisplayMemberBinding="{Binding wItemName}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtItemCategory}" DisplayMemberBinding="{Binding wCategoryName}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.wLotNo}" DisplayMemberBinding="{Binding wLotNo}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtCurrentQty}" DisplayMemberBinding="{Binding wQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.wOriQty}" DisplayMemberBinding="{Binding wOriQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.wHoldQty}" DisplayMemberBinding="{Binding wOnHoldQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                    </GridView>
+                                </b:ListViewEx.View>
+                            </b:ListViewEx>
+                            <uc:UcPagerView
+                                Margin="0,10"
+                                HorizontalAlignment="Right"
+                                DataContext="{Binding UcPagerVM}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+    </AdornerDecorator>
+</local:BaseCore>

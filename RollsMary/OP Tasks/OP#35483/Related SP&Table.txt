@@ -1,0 +1,79 @@
+﻿1.[RollsMary_Operate].[spq].[GetLookUpByTypeLst]
+2.update RollsMary_Operate.dbo.mLookUp data
+IF NOT EXISTS(SELECT 1 FROM RollsMary_Operate.dbo.mLookUp WHERE wType = 'COMMTYPERATE' AND wCode = '7')
+BEGIN
+	INSERT INTO RollsMary_Operate.dbo.mLookUp
+	(
+		wType,
+		wCode,
+		wSeqNo,
+		wTitle,
+		wDescr,
+		wActive,
+		wUpdBy,
+		wUpdDt,
+		wUserLineGrp,
+		wParentCode,
+		wCanEdit,
+		wCanSelect
+	)
+	VALUES
+	(   'COMMTYPERATE',            -- wType - varchar(15)
+		'7',            -- wCode - varchar(30)
+		6,             -- wSeqNo - smallint
+		N'2.875',           -- wTitle - nvarchar(50)
+		NULL,           -- wDescr - nvarchar(500)
+		'Y',            -- wActive - char(1)
+		1000000251,             -- wUpdBy - bigint
+		'2019-11-28 00:00:00.0000000', -- wUpdDt - datetime2(7)
+		N'',           -- wUserLineGrp - nvarchar(10)
+		NULL,            -- wParentCode - varchar(15)
+		'N',            -- wCanEdit - char(1)
+		'Y'             -- wCanSelect - char(1)
+		)
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary_Operate.dbo.mLookUp WHERE wType = 'COMMTYPE' AND wCode = '7')
+BEGIN
+	INSERT INTO RollsMary_Operate.dbo.mLookUp
+	(
+		wType,
+		wCode,
+		wSeqNo,
+		wTitle,
+		wDescr,
+		wActive,
+		wUpdBy,
+		wUpdDt,
+		wUserLineGrp,
+		wParentCode,
+		wCanEdit,
+		wCanSelect
+	)
+	VALUES
+	(   'COMMTYPE',            -- wType - varchar(15)
+		'7',            -- wCode - varchar(30)
+		6,             -- wSeqNo - smallint
+		N'B數',           -- wTitle - nvarchar(50)
+		NULL,           -- wDescr - nvarchar(500)
+		'Y',            -- wActive - char(1)
+		1000000251,             -- wUpdBy - bigint
+		'2019-11-28 00:00:00.0000000', -- wUpdDt - datetime2(7)
+		N'',           -- wUserLineGrp - nvarchar(10)
+		NULL,            -- wParentCode - varchar(15)
+		'N',            -- wCanEdit - char(1)
+		'Y'             -- wCanSelect - char(1)
+		)
+END
+
+UPDATE RollsMary_Operate.dbo.mLookUp
+SET wSeqNo = '99'
+WHERE wType = 'COMMTYPERATE' AND wCode = '6'
+
+UPDATE RollsMary_Operate.dbo.mLookUp
+SET wSeqNo = '99'
+WHERE wType = 'COMMTYPE' AND wCode = '6'
+
+UPDATE RollsMary_Operate.dbo.mLookUp
+SET wSeqNo = '6',wTitle = '2.875'
+WHERE wType = 'COMMTYPERATENEW' AND wCode = '7'

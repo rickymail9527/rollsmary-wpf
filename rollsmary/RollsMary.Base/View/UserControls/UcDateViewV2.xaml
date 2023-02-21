@@ -1,0 +1,28 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcDateViewV2"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:RollsMary.Base.View"
+             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+             xmlns:inputTookkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit">
+    <Grid>
+        <StackPanel Orientation="Horizontal">
+            <StackPanel Orientation="Horizontal" Visibility="{Binding VisYear}">
+                <TextBlock Text="{Binding wYearText}" Style="{StaticResource LabelStyle}" Visibility="{Binding VisYearText}"/>
+                <ComboBox MinWidth="80" SelectedValue="{Binding wYear}" ItemsSource="{x:Static opt:YearLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key"
+                          IsEnabled="{Binding wIsEnabled}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Visibility="{Binding VisYearMth}">
+                <TextBlock Text="{Binding wYearMthText}" Style="{StaticResource LabelStyle}" Visibility="{Binding VisYearMthText}"/>
+                <ComboBox MinWidth="80" SelectedValue="{Binding wYear}" ItemsSource="{Binding YearLstResult}" DisplayMemberPath="Title" SelectedValuePath="Key"
+                          IsEnabled="{Binding wIsEnabled}" />
+                <ComboBox MinWidth="40" SelectedValue="{Binding wMonth}" ItemsSource="{Binding MonthLstResult}" DisplayMemberPath="Title" SelectedValuePath="Key" 
+                          IsEnabled="{Binding wIsEnabled}" Margin="10,0,0,0" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Visibility="{Binding VisDate}">
+                <TextBlock Text="{Binding wDateText}" Style="{StaticResource LabelStyle}" Visibility="{Binding VisDateText}"/>
+                <DatePicker SelectedDate="{Binding wDate}" Style="{StaticResource CRM_DatePickerStyle}" IsEnabled="{Binding wIsEnabled}" DisplayDateStart="{Binding DatePickerDisplayDateStart}" />
+                <inputTookkit:TimePicker TimeInterval="00:30:00.000" Name="timePicker1" Value="{Binding wTime}" Visibility="{Binding VisShowTime}" IsEnabled="{Binding wIsEnabled}" Style="{StaticResource CRM_TimePickerStyle}" ShowButtonSpinner="False"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</local:BaseCore>

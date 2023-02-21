@@ -1,0 +1,6 @@
+OP#19950 API : /ApiSUNMD/v1/GetCurActiveRollTranV2 input/output¤º®e­×¥¿ 6/16
+
+SUNMD_GetCurActiveRollTranV2
+SUNMD_GetCurActiveRollTranV2_Label
+SUNMD_GetCurActiveRollTranV2_Location
+SUNMD_GetCurActiveRollTranV2_RollingKeyDtl

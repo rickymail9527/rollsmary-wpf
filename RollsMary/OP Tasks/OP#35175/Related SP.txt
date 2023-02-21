@@ -1,0 +1,4 @@
+﻿OP#35175  Limo [API] 同步可訂車授權人資料
+
+1.[RollsMary].[apiGet].[LIMO_GetCustomerProfile]
+2.[RollsMary].[apiGet].[LIMO_GetCustomerProfileByAgentCodeIn]

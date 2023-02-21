@@ -1,0 +1,5 @@
+﻿
+Update data:
+
+UPDATE  mFunction SET wChkAuthStaffCard = 'Y' WHERE  wfunctioncd = 'ROLEDTL' AND wActionType = 'UPDATE'
+UPDATE  mFunction SET wChkAuthStaffCard = 'Y' WHERE  wfunctioncd = 'USRDTL' AND wActionType = 'UPDATE'

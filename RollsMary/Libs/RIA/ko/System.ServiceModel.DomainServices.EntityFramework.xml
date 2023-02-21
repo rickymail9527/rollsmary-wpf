@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+	<assembly>
+		<name>System.ServiceModel.DomainServices.EntityFramework</name>
+	</assembly>
+	<members>
+		<member name="N:System.ServiceModel.DomainServices.EntityFramework">
+			<summary>LINQ to Entities 모델의 데이터와 상호 작용할 때 사용할 클래스를 제공합니다.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1">
+			<summary>LINQ to Entities 데이터 모델에서 작업을 수행하는 도메인 서비스에 대한 기본 클래스를 제공합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1.Count``1(System.Linq.IQueryable{``0})">
+			<summary>지정된 IQueryable 개체의 행 수를 반환합니다.</summary>
+			<returns>지정된 IQueryable 개체의 총 행 수입니다.</returns>
+			<param name="query">개수를 반환할 쿼리입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1.CreateObjectContext">
+			<summary>이 공급자가 사용할 ObjectContext 인스턴스를 만들어 반환합니다.</summary>
+			<returns>새 ObjectContext 인스턴스입니다.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1.Dispose(System.Boolean)">
+			<summary><see cref="T:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1"></see>에서 사용하는 모든 리소스를 해제합니다.</summary>
+			<param name="disposing">인스턴스가 현재 삭제되고 있는지 여부를 나타내는 값입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1.Initialize(System.ServiceModel.DomainServices.Server.DomainServiceContext)">
+			<summary>도메인 서비스를 초기화합니다.</summary>
+			<param name="context">이 도메인 서비스 인스턴스에 대한 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see>입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1.PersistChangeSet">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>의 모든 작업이 호출된 후 변경을 종료합니다.</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>가 성공적으로 지속되었으면 true이고, 그렇지 않으면 false입니다.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1.ResolveConflicts(System.Collections.Generic.IEnumerable{System.Data.Objects.ObjectStateEntry})">
+			<summary>낙관적 동시성 충돌로 인해 전송하지 못한 경우 충돌을 해결합니다.</summary>
+			<returns>충돌이 성공적으로 해결되었으면 true이고, 그렇지 않으면 false입니다.</returns>
+			<param name="conflicts">해결할 충돌의 컬렉션입니다.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1.ObjectContext">
+			<summary>이 <see cref="T:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1"></see>에 대한 ObjectContext를 가져옵니다.</summary>
+			<returns>이 <see cref="T:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1"></see>에 대한 ObjectContext입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainServiceDescriptionProviderAttribute">
+			<summary>LINQ to Entities 매핑된 형식을 노출하는 도메인 서비스를 지정합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainServiceDescriptionProviderAttribute.#ctor">
+			<summary>특성이 적용된 도메인 서비스에서 유추된 ObjectContext 형식을 사용하여 <see cref="T:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainServiceDescriptionProviderAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainServiceDescriptionProviderAttribute.#ctor(System.Type)">
+			<summary>지정된 ObjectContext 형식을 사용하여 <see cref="T:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainServiceDescriptionProviderAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="objectContextType">LINQ to Entities ObjectContext의 형식입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainServiceDescriptionProviderAttribute.CreateProvider(System.Type,System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider)">
+			<summary>LINQ to Entities 설명 공급자의 인스턴스를 만듭니다.</summary>
+			<returns>설명 공급자입니다.</returns>
+			<param name="domainServiceType">설명 공급자를 만들 도메인 서비스 형식입니다.</param>
+			<param name="parent">기존 부모 설명 공급자입니다.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainServiceDescriptionProviderAttribute.ObjectContextType">
+			<summary>LINQ to Entities ObjectContext 형식을 가져옵니다.</summary>
+			<returns>LINQ to Entities ObjectContext 형식입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.EntityFramework.ObjectContextExtensions">
+			<summary><see cref="T:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1"></see> 작성자에 유용한 ObjectContext 확장 메서드를 제공합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.ObjectContextExtensions.AttachAsModified``1(System.Data.Objects.ObjectSet{``0},``0)">
+			<summary>지정된 엔터티를 수정된 엔터티로 연결합니다.</summary>
+			<param name="objectSet">연결할 대상 ObjectSet입니다.</param>
+			<param name="entity">현재 엔터티 상태입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.ObjectContextExtensions.AttachAsModified``1(System.Data.Objects.ObjectSet{``0},``0,``0)">
+			<summary>지정된 원래 상태를 사용하여 지정된 엔터티를 수정된 엔터티로 연결합니다.</summary>
+			<param name="current">현재 엔터티 상태입니다.</param>
+			<param name="objectSet">연결할 대상 ObjectSet입니다.</param>
+			<param name="original">원래 엔터티 상태입니다.</param>
+		</member>
+	</members>
+</doc>

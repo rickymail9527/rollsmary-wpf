@@ -1,0 +1,11 @@
+﻿using RollsMary.Data.DataContext.StoreContext;
+using System.Collections.Generic;
+using System.Runtime.Serialization;
+
+namespace RollsMary.Wcf.ResponseModels.Store {
+    [DataContract]
+    public class GetTelebetTranDtlRp : BaseListRp {
+        [DataMember]
+        public List<GetTelebetTranDtlResult> wLst { get; set; }
+    }
+}
