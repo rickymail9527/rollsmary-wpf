@@ -41,7 +41,7 @@ namespace RollsMary.Expense.ViewModel {
         private bool __isLoadingEditData = false;
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.EXPTRANLST;
+            FunctionCd = ViewModelCode.EXPTRANDTL;
             ModuleTitle = Lang.txtExpTranLst;
 
             TitleName = Lang.txtExpTranLst;
@@ -748,8 +748,8 @@ namespace RollsMary.Expense.ViewModel {
                 Key = "",
                 Title = "--",
             });
-            _spvm.UcList2VM.ItemList = _itemList;
-            _spvm.UcList3VM.ItemList = _hotel;
+            //_spvm.UcList2VM.ItemList = _itemList;
+            //_spvm.UcList3VM.ItemList = _hotel;
 
         }
 
