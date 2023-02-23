@@ -21,13 +21,16 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Input;
 
-namespace RollsMary.Expense.ViewModel {
+namespace RollsMary.Expense.ViewModel
+{
     /// <summary>
     /// 消費->消費管理(List & Dtl在同一個頁面)
     /// </summary>
-    public class ExpTranLstViewModel : RollsMary.Base.ViewModel.ViewModelBase {
+    public class ExpTranLstViewModel : RollsMary.Base.ViewModel.ViewModelBase
+    {
 
-        public override void Cleanup() {
+        public override void Cleanup()
+        {
             if (_spvm != null && _spvm.UcList2VM != null) {
                 _spvm.UcList2VM.PropertyChanged -= UcList2VM_PropertyChanged;
             }
@@ -40,7 +43,8 @@ namespace RollsMary.Expense.ViewModel {
         private static string __addSign = "*";
         private ExpenseRepository _repository = new ExpenseRepository();
         private bool __isLoadingEditData = false;
-        public override void Set_ViewModel() {
+        public override void Set_ViewModel()
+        {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.EXPTRANLST;
             ModuleTitle = Lang.txtExpTranLst;
@@ -50,7 +54,8 @@ namespace RollsMary.Expense.ViewModel {
             base.Set_ViewModel();
         }
 
-        public ExpTranLstViewModel(IExpenseRepository pRepository) {
+        public ExpTranLstViewModel(IExpenseRepository pRepository)
+        {
             //_repository = pRepository;
             ShowNameColumnCommand = new RelayCommand(OnShowNameColumnCommand);
             ShowCustNameColumnCommand = new RelayCommand(OnShowCustNameColumnCommand);
@@ -125,7 +130,8 @@ namespace RollsMary.Expense.ViewModel {
             }
         }
 
-        void _UcAgentCodeVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        void _UcAgentCodeVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
             var obj = (UcAgentViewModel)sender;
             if (e.PropertyName == "AgentData" && ExpTranDtlResult != null && obj.AgentData != null) {
                 ExpTranDtlResult.wCustName = obj.AgentData.wCName;
@@ -411,14 +417,16 @@ namespace RollsMary.Expense.ViewModel {
 
 
         //Command Function
-        public override void Preload() {
+        public override void Preload()
+        {
             var param = ((ModelBase)ParamIn);
             UcAgentCodeVM.wAgentCodeIn = param.bAgentCodeIn;
             LoadNewData();
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public override void Run_AddCommand() {
+        public override void Run_AddCommand()
+        {
             LoadNewData();
             ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.EXPTRANDTL };
             CreatePopup(typeof(ExpTranDtlView), "EXPTRANDTL", _param, true, ActionType.INSERT, false);
@@ -426,7 +434,8 @@ namespace RollsMary.Expense.ViewModel {
             //Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public override void Run_ResetCommand() {
+        public override void Run_ResetCommand()
+        {
             if (_spvm != null) {
                 _spvm.Reset();
                 SetInitSearchPanel();
@@ -435,30 +444,35 @@ namespace RollsMary.Expense.ViewModel {
             base.Run_ResetCommand();
         }
 
-        public override bool Before_SearchCommand() {
+        public override bool Before_SearchCommand()
+        {
             //SearchStr = _spvm.GetSearchStr();
             //__PageAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn;
 
             return base.Before_SearchCommand();
         }
 
-        public override void Run_SearchCommand() {
-            //LoadData();
-            //SearchStr_Org = _spvm.GetSearchStr();
-            //_UcPagerVM.PageNum = 1;
+        public override void Run_SearchCommand()
+        {
+            LoadData();
+            SearchStr_Org = _spvm.GetSearchStr();
+            _UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
-        public override void Run_SaveCommand() {
+        public override void Run_SaveCommand()
+        {
             SaveData();
             base.Run_SaveCommand();
         }
 
-        public override void Run_ExportCommand() {
+        public override void Run_ExportCommand()
+        {
             OnExcelReport();
             base.Run_ExportCommand();
         }
 
-        public override bool Before_DelCommand() {
+        public override bool Before_DelCommand()
+        {
             //檢查是否有刪除的權限
             if (LoginInfo.wCompNo != ExpTranDtlResult.wCompNo) {
                 ShowMessage(DialogType.Information, Lang.global_msgInfoCannotEditOtherCompanyData);
@@ -467,13 +481,15 @@ namespace RollsMary.Expense.ViewModel {
             return base.Before_DelCommand();
         }
 
-        public override void Run_DelCommand() {
+        public override void Run_DelCommand()
+        {
             //if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
             DeleteData();
             //}
         }
 
-        public override bool Before_SaveCommand() {
+        public override bool Before_SaveCommand()
+        {
             //檢查是否有修改的權限
             if (!Validation())
                 return false;
@@ -501,7 +517,8 @@ namespace RollsMary.Expense.ViewModel {
 
         #region Function
 
-        void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
@@ -514,7 +531,8 @@ namespace RollsMary.Expense.ViewModel {
             }
         }
 
-        private void OnExcelReport() {
+        private void OnExcelReport()
+        {
             int __pxCompNo = SearchPanelVM.UcCompanyVM.SelectedCompany.wCompNo;
             string __pxCageCodeIn = SearchPanelVM.UcCompanyVM.SelectedCompany.wCageCodeIn ?? "";
             string _prtGrp = SearchPanelVM.UcList3VM.SelectedItem == null ? "" : SearchPanelVM.UcList3VM.SelectedItem.Key;
@@ -538,7 +556,8 @@ namespace RollsMary.Expense.ViewModel {
             Call_ExcelExport(strExtend, base.FunctionCd);
         }
 
-        private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
+        private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0)
+        {
             try {
                 GenAccessTokenRp _rp = await _repository.GenAccessToken(pParam);
                 if (_rp == null) return;
@@ -591,7 +610,8 @@ namespace RollsMary.Expense.ViewModel {
         ////        throw;
         ////    }
         ////}
-        void UcList2VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        void UcList2VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
             switch (e.PropertyName) {
                 case "SelectedItem":
                     if (_spvm.UcList2VM.SelectedItem != null && _spvm.UcList2VM.SelectedItem.Key == AcsExpType.HOTEL.ToString()) {
@@ -604,7 +624,8 @@ namespace RollsMary.Expense.ViewModel {
                     break;
             }
         }
-        private void RoomExt() {
+        private void RoomExt()
+        {
             IsRoomExt = true;
             IsNew = true;
             //RoomExtVisibility = Visibility.Visible;
@@ -615,13 +636,15 @@ namespace RollsMary.Expense.ViewModel {
             UcAgentCodeVM.wIsEnabled = false;
             UcAgentCodeVM.wAgentCodeIn = UcAgentCodeVM.wAgentCodeIn;
         }
-        private void Company_SelectionChanged(UcCompanyModel obj) {
+        private void Company_SelectionChanged(UcCompanyModel obj)
+        {
             ExpTypeResult_Level0 = ExpTypeResult_Level1 = ExpTypeResult_Level2 = ExpTypeResult_Level3 = null;
             if (obj != null) {
                 LoadExpenseManagement(obj.wCompNo);
             }
         }
-        private void Level0_SelectionChanged(GetExpenseManagementResult obj) {
+        private void Level0_SelectionChanged(GetExpenseManagementResult obj)
+        {
             if (obj == null || ExpTypeResult == null) return;
 
             if (obj.wExpCode == AcsExpType.HOTEL.ToString()) {
@@ -667,7 +690,8 @@ namespace RollsMary.Expense.ViewModel {
             ExpTypeResult_Level1 = new ObservableCollection<GetExpenseManagementResult>(ExpTypeResult.Where(x => x.wType == "TARGET" && x.wLevel == 1 && x.wExpParentCode == obj.wExpCode).ToList());
 
         }
-        private void Level1_SelectionChanged(GetExpenseManagementResult obj) {
+        private void Level1_SelectionChanged(GetExpenseManagementResult obj)
+        {
             if (obj == null || ExpTypeResult == null) return;
             if (!__isLoadingEditData) {
                 ExpTypeResult_Level3 = null;
@@ -676,7 +700,8 @@ namespace RollsMary.Expense.ViewModel {
                                                                        x.wExpCode == __addSign || x.wExpCode == "").ToList());
         }
 
-        private void Level2_SelectionChanged(GetExpenseManagementResult obj) {
+        private void Level2_SelectionChanged(GetExpenseManagementResult obj)
+        {
             if (obj == null || ExpTypeResult == null || SelectedItem_Level0 == null) return;
 
             ExpTypeResult_Level3 = new ObservableCollection<GetExpenseManagementResult>(ExpTypeResult.Where(x => (x.wType == "EXPITEM" && x.wLevel == 3 && x.wExpTypeCode == SelectedItem_Level0.wExpCode) ||
@@ -697,7 +722,8 @@ namespace RollsMary.Expense.ViewModel {
             }
         }
 
-        private void Level3_SelectionChanged(GetExpenseManagementResult obj) {
+        private void Level3_SelectionChanged(GetExpenseManagementResult obj)
+        {
             if (obj == null) return;
 
             if (obj.wExpCode == __addSign) {
@@ -713,7 +739,8 @@ namespace RollsMary.Expense.ViewModel {
             }
         }
 
-        private void PriceAndUnitTextChanged() {
+        private void PriceAndUnitTextChanged()
+        {
             if (ExpTranDtlResult != null && ExpTranDtlResult.wPrice.HasValue && ExpTranDtlResult.wUnit.HasValue) {
                 ExpTranDtlResult.wAmount = ExpTranDtlResult.wPrice * ExpTranDtlResult.wUnit;
             }
@@ -722,14 +749,16 @@ namespace RollsMary.Expense.ViewModel {
             //}
         }
 
-        private async void GetExpDefault(string pExpTypeCode, string pExpTargetCode, string pExpCode, string pExpSubCode1) {
+        private async void GetExpDefault(string pExpTypeCode, string pExpTargetCode, string pExpCode, string pExpSubCode1)
+        {
 
             ExpTranDtlResult.wPrice = await _repository.GetExpDefault(new GetExpDefaultRt() { pExpTypeCode = pExpTypeCode, pExpTargetCode = pExpTargetCode, pExpCode = pExpCode, pExpSubCode1 = pExpSubCode1 });
             PriceAndUnitTextChanged();
 
         }
 
-        private async void LoadExpenseManagement(int pCompNo) {
+        private async void LoadExpenseManagement(int pCompNo)
+        {
             GetExpenseManagementRp _u = await _repository.GetExpenseManagement(pCompNo);
             //__ddsTypeExpLst.Add(new mExpense() { wCompNo = 0, wExpCode = "", wCName = " ", wEName = " " });
             //__ddsTypeExpLst.Add(new mExpense() { wCompNo = 0, wExpCode = __addSign, wCName = "[" + Lang.btnAddNew + "]", wEName = "[" + Lang.btnAddNew + "]" });
@@ -752,12 +781,13 @@ namespace RollsMary.Expense.ViewModel {
                 Key = "",
                 Title = "--",
             });
-            //_spvm.UcList2VM.ItemList = _itemList;
-            //_spvm.UcList3VM.ItemList = _hotel;
+            _spvm.UcList2VM.ItemList = _itemList;
+            _spvm.UcList3VM.ItemList = _hotel;
 
         }
 
-        private void LoadNewData() {
+        private void LoadNewData()
+        {
             IsNew = true;
             IsRoomExt = false;
             RoomExtVisibility = Visibility.Collapsed;
@@ -798,26 +828,30 @@ namespace RollsMary.Expense.ViewModel {
         }
 
 
-        private async void LoadEditData(GetExpTranCardResult pRecord) {
+        private async void LoadEditData(GetExpTranCardResult pRecord)
+        {
             IsNew = false;
             //check 如果不是該記錄的公司不等於登入的公司就不讓修改和刪除
-            Set_CommandEnable(CommandLst.SaveCommand, LoginInfo.wCompNo == pRecord.wCompNo);
-            Set_CommandEnable(CommandLst.DelCommand, LoginInfo.wCompNo == pRecord.wCompNo);
+            //Set_CommandEnable(CommandLst.SaveCommand, LoginInfo.wCompNo == pRecord.wCompNo);
+            //Set_CommandEnable(CommandLst.DelCommand, LoginInfo.wCompNo == pRecord.wCompNo);
 
-            IsRoomExt = false;
-            RoomExtVisibility = Visibility.Collapsed;
+            //IsRoomExt = false;
+            //RoomExtVisibility = Visibility.Collapsed;
             __isLoadingEditData = true;
             GetExpTranCard_ByRowIDRp _u = await _repository.GetExpTranCard_ByRowId(pRecord.RowID);
             ExpTranDtlResult = _u.wLst;
             __isLoadingEditData = false;
             //UcAgentCodeVM.wAgentCode = ExpTranDtlResult.wAgentCode;
             UcAgentCodeVM.wAgentCodeIn = ExpTranDtlResult.wAgentCodeIn;
-            UcAgentCodeVM.GetAgentCommand.Execute(null);
+            //UcAgentCodeVM.GetAgentCommand.Execute(null);
 
             RoomExtVisibility = !IsNew && ExpTranDtlResult.wExpTypeCode == AcsExpType.HOTEL.ToString() ? Visibility.Visible : Visibility.Collapsed;
+            ModelBase _param = new ModelBase() { bActionType = ActionType.EDIT, bFunctionCd = ViewModelCode.EXPTRANDTL, bRowID = pRecord.RowID, bAgentCodeIn = pRecord.wAgentCodeIn };
+            CreatePopup(typeof(ExpTranDtlView), "EXPTRANDTL", _param, true, ActionType.EDIT, false);
         }
 
-        private async void LoadData() {
+        private async void LoadData()
+        {
             ////ddsExpTran.QueryParameters.Add(new Parameter() { ParameterName = "pLineGrp", Value = _lineGrp });
             ////ddsExpTran.QueryParameters.Add(new Parameter() { ParameterName = "pCompNo", Value = __pxCompNo });
             ////ddsExpTran.QueryParameters.Add(new Parameter() { ParameterName = "pCageCodeIn", Value = __pxCageCodeIn });
@@ -888,7 +922,8 @@ namespace RollsMary.Expense.ViewModel {
                 IsBusy = false;
             }
         }
-        private async void SaveData() {
+        private async void SaveData()
+        {
             ExpTranDtlResult.wUpdBy = base.UpdateUserRid ?? 0;
             ExpTranDtlResult.wUpdDt = DateTime.UtcNow.AddHours(8);
 
@@ -922,7 +957,8 @@ namespace RollsMary.Expense.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
             }
         }
-        private async void DeleteData() {
+        private async void DeleteData()
+        {
             SetExpTranCardRp _rtn = await _repository.SetExpTranCard(new List<GetExpTranCard_ByRowIDResult>() { ExpTranDtlResult }, 'D');
             if (_rtn.msg == "OK") {
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
@@ -933,7 +969,8 @@ namespace RollsMary.Expense.ViewModel {
             }
         }
 
-        private void SetInitSearchPanel() {
+        private void SetInitSearchPanel()
+        {
             _spvm.UcCompanyVM.wLocation = LoginInfo.wLocation;
             _spvm.UcCompanyVM.SelectedLocation = _spvm.UcCompanyVM.LocationResult.Where(q => q.wLocation == LoginInfo.wLocation).FirstOrDefault();
             _spvm.UcCompanyVM.wCompNo = LoginInfo.wCompNo;
@@ -950,7 +987,8 @@ namespace RollsMary.Expense.ViewModel {
 
         }
 
-        private GetExpTranCard_ByRowIDResult CreateRoomExtInfo(GetExpTranCard_ByRowIDResult __roomExtRec) {
+        private GetExpTranCard_ByRowIDResult CreateRoomExtInfo(GetExpTranCard_ByRowIDResult __roomExtRec)
+        {
             GetExpTranCard_ByRowIDResult _data = new GetExpTranCard_ByRowIDResult();
             _data.wCompNo = __roomExtRec.wCompNo;
             _data.wCageCodeIn = __roomExtRec.wCageCodeIn;
@@ -1028,11 +1066,13 @@ namespace RollsMary.Expense.ViewModel {
             return _data;
         }
 
-        private void OnPrintAllRoomCommand() {
+        private void OnPrintAllRoomCommand()
+        {
             CreatePopup(typeof(RollsMary.Expense.View.Popup.HotelRoomPrintoutPreview), "", new ModelBase() { });
         }
 
-        private bool Validation() {
+        private bool Validation()
+        {
             if (LoginInfo.wCompNo != ExpTranDtlResult.wCompNo) {
                 ShowMessage(DialogType.Information, Lang.global_msgInfoCannotEditOtherCompanyData);
                 return false;
@@ -1048,7 +1088,8 @@ namespace RollsMary.Expense.ViewModel {
             });
         }
 
-        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam)
+        {
             if (pActionType == "SEARCH_SECRET" && pFunctionCd == ViewModelCode.EXPTRANLST) {
                 if (pParam.bType == "ShowNameColumn") {
                     VisNameColumn = true;
@@ -1061,7 +1102,8 @@ namespace RollsMary.Expense.ViewModel {
             }
         }
 
-        private void OnShowNameColumnCommand() {
+        private void OnShowNameColumnCommand()
+        {
 
             if (!VisNameColumn) {
 
@@ -1073,7 +1115,8 @@ namespace RollsMary.Expense.ViewModel {
             }
         }
 
-        private void OnShowCustNameColumnCommand() {
+        private void OnShowCustNameColumnCommand()
+        {
 
             if (!VisCustNameColumn) {
 
