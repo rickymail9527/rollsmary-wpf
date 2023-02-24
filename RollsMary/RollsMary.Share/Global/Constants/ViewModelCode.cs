@@ -210,6 +210,7 @@
         public const string NEWMEMBERCARDLST = "NEWMEMBERCARDLST";
         public const string EXPTRANSUNPOSLST = "EXPTRANSUNPOSLST";
         public const string EXPTRANSUNPOSDTL = "EXPTRANSUNPOSDTL";
+        public const string EXPTRANDTL = "EXPTRANDTL";
 
         public const string PRINTPRIVIEWCONFIRM = "PRINTPRIVIEWCONFIRM";
 
