@@ -194,6 +194,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public GetAgentPointExp_V2Result FDBS_V2_BONUS_POINT_wAUD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BONUS_POINT" && q.wCurrCode == "AUD").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BONUS_POINT_wKRW { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BONUS_POINT" && q.wCurrCode == "KRW").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BONUS_POINT_wUSD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BONUS_POINT" && q.wCurrCode == "USD").FirstOrDefault(); } else { return null; } } }
+        //2023-03-02 新增VND
+        public GetAgentPointExp_V2Result FDBS_V2_BONUS_POINT_wVND { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BONUS_POINT" && q.wCurrCode == "VND").FirstOrDefault(); } else { return null; } } }
         #endregion
 
         #region 前累電投積分
@@ -212,6 +214,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public GetAgentPointExp_V2Result FDBS_V2_BF_TELB_POINT_wVietnam_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_TELB_POINT" && q.wCurrCode == "USD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_TELB_POINT_wVietnam_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_TELB_POINT" && q.wCurrCode == "HKD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_TELB_POINT_wVietnam_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_TELB_POINT" && q.wCurrCode == "CNY" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
+        //新增VND
+        public GetAgentPointExp_V2Result FDBS_V2_BF_TELB_POINT_wVietnam_VND { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_TELB_POINT" && q.wCurrCode == "VND" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_TELB_POINT_wCambo_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_TELB_POINT" && q.wCurrCode == "USD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_TELB_POINT_wCambo_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_TELB_POINT" && q.wCurrCode == "CNY" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_TELB_POINT_wCambo_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_TELB_POINT" && q.wCurrCode == "HKD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
@@ -233,6 +237,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public GetAgentPointExp_V2Result FDBS_V2_BF_POINT_wVietnam_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_POINT" && q.wCurrCode == "USD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_POINT_wVietnam_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_POINT" && q.wCurrCode == "HKD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_POINT_wVietnam_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_POINT" && q.wCurrCode == "CNY" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
+        public GetAgentPointExp_V2Result FDBS_V2_BF_POINT_wVietnam_VND { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_POINT" && q.wCurrCode == "VND" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_POINT_wCambo_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_POINT" && q.wCurrCode == "USD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_POINT_wCambo_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_POINT" && q.wCurrCode == "CNY" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_POINT_wCambo_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_POINT" && q.wCurrCode == "HKD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
@@ -255,6 +260,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public GetAgentPointExp_V2Result FDBS_V2_BF_MTB_POINT_wVietnam_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_MTB_POINT" && q.wCurrCode == "USD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_MTB_POINT_wVietnam_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_MTB_POINT" && q.wCurrCode == "HKD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_MTB_POINT_wVietnam_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_MTB_POINT" && q.wCurrCode == "CNY" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
+        public GetAgentPointExp_V2Result FDBS_V2_BF_MTB_POINT_wVietnam_VND { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_MTB_POINT" && q.wCurrCode == "VND" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_MTB_POINT_wCambo_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_MTB_POINT" && q.wCurrCode == "USD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_MTB_POINT_wCambo_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_MTB_POINT" && q.wCurrCode == "CNY" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_MTB_POINT_wCambo_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_MTB_POINT" && q.wCurrCode == "HKD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
@@ -277,6 +283,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public GetAgentPointExp_V2Result FDBS_V2_MTHINT_POINT_wVietnam_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "MTHINT_POINT" && q.wCurrCode == "USD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_MTHINT_POINT_wVietnam_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "MTHINT_POINT" && q.wCurrCode == "HKD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_MTHINT_POINT_wVietnam_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "MTHINT_POINT" && q.wCurrCode == "CNY" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
+        //2023-03-02 增加VND
+        public GetAgentPointExp_V2Result FDBS_V2_MTHINT_POINT_wVietnam_VND { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "MTHINT_POINT" && q.wCurrCode == "VND" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_MTHINT_POINT_wCambo_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "MTHINT_POINT" && q.wCurrCode == "USD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_MTHINT_POINT_wCambo_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "MTHINT_POINT" && q.wCurrCode == "CNY" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_MTHINT_POINT_wCambo_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "MTHINT_POINT" && q.wCurrCode == "HKD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
@@ -299,6 +307,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public GetAgentPointExp_V2Result FDBS_V2_CUR_TELB_POINT_wVietnam_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_TELB_POINT" && q.wCurrCode == "USD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_TELB_POINT_wVietnam_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_TELB_POINT" && q.wCurrCode == "HKD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_TELB_POINT_wVietnam_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_TELB_POINT" && q.wCurrCode == "CNY" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
+        //2023-03-02 增加 VND
+        public GetAgentPointExp_V2Result FDBS_V2_CUR_TELB_POINT_wVietnam_VND { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_TELB_POINT" && q.wCurrCode == "VND" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_TELB_POINT_wCambo_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_TELB_POINT" && q.wCurrCode == "USD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_TELB_POINT_wCambo_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_TELB_POINT" && q.wCurrCode == "CNY" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_TELB_POINT_wCambo_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_TELB_POINT" && q.wCurrCode == "HKD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
@@ -321,6 +331,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public GetAgentPointExp_V2Result FDBS_V2_CUR_MTB_POINT_wVietnam_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_MTB_POINT" && q.wCurrCode == "USD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_MTB_POINT_wVietnam_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_MTB_POINT" && q.wCurrCode == "HKD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_MTB_POINT_wVietnam_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_MTB_POINT" && q.wCurrCode == "CNY" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
+        //2023-03-02 增加 VND
+        public GetAgentPointExp_V2Result FDBS_V2_CUR_MTB_POINT_wVietnam_VND { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_MTB_POINT" && q.wCurrCode == "VND" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_MTB_POINT_wCambo_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_MTB_POINT" && q.wCurrCode == "USD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_MTB_POINT_wCambo_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_MTB_POINT" && q.wCurrCode == "CNY" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_MTB_POINT_wCambo_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_MTB_POINT" && q.wCurrCode == "HKD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
@@ -344,6 +356,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public GetAgentPointExp_V2Result FDBS_V2_CURRENT_POINT_wVietnam_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CURRENT_POINT" && q.wCurrCode == "USD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CURRENT_POINT_wVietnam_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CURRENT_POINT" && q.wCurrCode == "HKD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CURRENT_POINT_wVietnam_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CURRENT_POINT" && q.wCurrCode == "CNY" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
+        // 2023-03-02 增加 VND
+        public GetAgentPointExp_V2Result FDBS_V2_CURRENT_POINT_wVietnam_VND { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CURRENT_POINT" && q.wCurrCode == "VND" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CURRENT_POINT_wCambo_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CURRENT_POINT" && q.wCurrCode == "USD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CURRENT_POINT_wCambo_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CURRENT_POINT" && q.wCurrCode == "CNY" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CURRENT_POINT_wCambo_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CURRENT_POINT" && q.wCurrCode == "HKD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
@@ -365,6 +379,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public GetAgentPointExp_V2Result FDBS_V2_BF_EXP_wVietnam_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_EXP" && q.wCurrCode == "USD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_EXP_wVietnam_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_EXP" && q.wCurrCode == "HKD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_EXP_wVietnam_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_EXP" && q.wCurrCode == "CNY" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
+        //2023-03-02 增加 VND
+        public GetAgentPointExp_V2Result FDBS_V2_BF_EXP_wVietnam_VND { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_EXP" && q.wCurrCode == "VND" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_EXP_wCambo_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_EXP" && q.wCurrCode == "USD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_EXP_wCambo_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_EXP" && q.wCurrCode == "CNY" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_EXP_wCambo_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_EXP" && q.wCurrCode == "HKD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
@@ -386,6 +402,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public GetAgentPointExp_V2Result FDBS_V2_BF_EXP_CARD_wVietnam_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_EXP_CARD" && q.wCurrCode == "USD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_EXP_CARD_wVietnam_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_EXP_CARD" && q.wCurrCode == "HKD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_EXP_CARD_wVietnam_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_EXP_CARD" && q.wCurrCode == "CNY" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
+        // 2023-03-02 增加 VND
+        public GetAgentPointExp_V2Result FDBS_V2_BF_EXP_CARD_wVietnam_VND { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_EXP_CARD" && q.wCurrCode == "VND" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_EXP_CARD_wCambo_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_EXP_CARD" && q.wCurrCode == "USD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_EXP_CARD_wCambo_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_EXP_CARD" && q.wCurrCode == "CNY" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BF_EXP_CARD_wCambo_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_EXP_CARD" && q.wCurrCode == "HKD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
@@ -407,6 +425,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public GetAgentPointExp_V2Result FDBS_V2_CUR_EXP_wVietnam_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_EXP" && q.wCurrCode == "USD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_EXP_wVietnam_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_EXP" && q.wCurrCode == "HKD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_EXP_wVietnam_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_EXP" && q.wCurrCode == "CNY" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
+        // 2023-03-02 增加 VND
+        public GetAgentPointExp_V2Result FDBS_V2_CUR_EXP_wVietnam_VND { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_EXP" && q.wCurrCode == "VND" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_EXP_wCambo_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_EXP" && q.wCurrCode == "USD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_EXP_wCambo_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_EXP" && q.wCurrCode == "CNY" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_EXP_wCambo_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_EXP" && q.wCurrCode == "HKD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
@@ -428,6 +448,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wVietnam_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "USD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wVietnam_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "HKD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wVietnam_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "CNY" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
+        // 2023-03-02 增加 VND
+        public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wVietnam_VND { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "VND" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wCambo_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "USD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wCambo_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "CNY" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wCambo_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "HKD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
@@ -449,6 +471,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public GetAgentPointExp_V2Result FDBS_V2_CUR_EXP_CARD_wVietnam_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_EXP_CARD" && q.wCurrCode == "USD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_EXP_CARD_wVietnam_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_EXP_CARD" && q.wCurrCode == "HKD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_EXP_CARD_wVietnam_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_EXP_CARD" && q.wCurrCode == "CNY" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
+        // 2023-03-02 增加 VND
+        public GetAgentPointExp_V2Result FDBS_V2_CUR_EXP_CARD_wVietnam_VND { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_EXP_CARD" && q.wCurrCode == "VND" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_EXP_CARD_wCambo_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_EXP_CARD" && q.wCurrCode == "USD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_EXP_CARD_wCambo_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_EXP_CARD" && q.wCurrCode == "CNY" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_EXP_CARD_wCambo_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_EXP_CARD" && q.wCurrCode == "HKD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
@@ -670,6 +694,37 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         #endregion
 
+        // 2023-03-02 增加 VND
+        #region VND
+        private decimal _CurSharePoint_VND;
+        public decimal CurSharePoint_VND { get { return _CurSharePoint_VND; } set { Set(() => CurSharePoint_VND, ref _CurSharePoint_VND, value); } }
+
+        private decimal _CurTelbPoint_VND;
+        public decimal CurTelbPoint_VND { get { return _CurTelbPoint_VND; } set { Set(() => CurTelbPoint_VND, ref _CurTelbPoint_VND, value); } }
+
+        private decimal _CurMthPoint_VND;
+        public decimal CurMthPoint_VND { get { return _CurMthPoint_VND; } set { Set(() => CurMthPoint_VND, ref _CurMthPoint_VND, value); } }
+
+        private decimal _CurNonSharePoint_VND;
+        public decimal CurNonSharePoint_VND { get { return _CurNonSharePoint_VND; } set { Set(() => CurNonSharePoint_VND, ref _CurNonSharePoint_VND, value); } }
+
+        private decimal _SharePoint_VND;
+        public decimal SharePoint_VND { get { return _SharePoint_VND; } set { Set(() => SharePoint_VND, ref _SharePoint_VND, value); } }
+
+        private decimal _TelbPoint_VND;
+        public decimal TelbPoint_VND { get { return _TelbPoint_VND; } set { Set(() => TelbPoint_VND, ref _TelbPoint_VND, value); } }
+
+        private decimal _MthPoint_VND;
+        public decimal MthPoint_VND { get { return _MthPoint_VND; } set { Set(() => MthPoint_VND, ref _MthPoint_VND, value); } }
+
+        private decimal _TotalSharePoint_VND;
+        public decimal TotalSharePoint_VND { get { return _TotalSharePoint_VND; } set { Set(() => TotalSharePoint_VND, ref _TotalSharePoint_VND, value); } }
+
+        private decimal _NonSharePoint_VND;
+        public decimal NonSharePoint_VND { get { return _NonSharePoint_VND; } set { Set(() => NonSharePoint_VND, ref _NonSharePoint_VND, value); } }
+
+        #endregion
+
         #region 消費匯率 & 平均匯率
         private decimal __CNY_To_HKD_Rate;
         public decimal CNY_To_HKD_Rate {
@@ -761,6 +816,30 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => USD_To_HKD_Rate, ref __USD_To_HKD_Rate, value); }
         }
 
+        // 2023-03-02 增加 VND
+        private decimal __USD_To_VND_Rate;
+        public decimal USD_To_VND_Rate {
+            get { return __USD_To_VND_Rate; }
+            set { Set(() => USD_To_VND_Rate, ref __USD_To_VND_Rate, value); }
+        }
+
+        private decimal __HKD_To_VND_Rate;
+        public decimal HKD_To_VND_Rate {
+            get { return __HKD_To_VND_Rate; }
+            set { Set(() => HKD_To_VND_Rate, ref __HKD_To_VND_Rate, value); }
+        }
+
+        private decimal __KRW_To_VND_Rate;
+        public decimal KRW_To_VND_Rate {
+            get { return __KRW_To_VND_Rate; }
+            set { Set(() => KRW_To_VND_Rate, ref __KRW_To_VND_Rate, value); }
+        }
+
+        private decimal __CNY_To_VND_Rate;
+        public decimal CNY_To_VND_Rate {
+            get { return __CNY_To_VND_Rate; }
+            set { Set(() => CNY_To_VND_Rate, ref __CNY_To_VND_Rate, value); }
+        }
 
         //20180326
         private decimal __PHP_To_USD_Rate;
@@ -1084,6 +1163,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
             RaisePropertyChanged("FDBS_V2_BONUS_POINT_wVietnam_USD");
             RaisePropertyChanged("FDBS_V2_BONUS_POINT_wVietnam_HKD");
             RaisePropertyChanged("FDBS_V2_BONUS_POINT_wVietnam_CNY");
+            //2023-03-02 新增VND
+            RaisePropertyChanged("FDBS_V2_BONUS_POINT_wVietnam_VND");
+
             RaisePropertyChanged("FDBS_V2_BONUS_POINT_wCambo_USD");
             RaisePropertyChanged("FDBS_V2_BONUS_POINT_wCambo_CNY");
             RaisePropertyChanged("FDBS_V2_BONUS_POINT_wCambo_HKD");
@@ -1102,6 +1184,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
             RaisePropertyChanged("FDBS_V2_BF_TELB_POINT_wVietnam_USD");
             RaisePropertyChanged("FDBS_V2_BF_TELB_POINT_wVietnam_HKD");
             RaisePropertyChanged("FDBS_V2_BF_TELB_POINT_wVietnam_CNY");
+            // 2023-03-02 新增VND
+            RaisePropertyChanged("FDBS_V2_BF_TELB_POINT_wVietnam_VND");
+
             RaisePropertyChanged("FDBS_V2_BF_TELB_POINT_wCambo_USD");
             RaisePropertyChanged("FDBS_V2_BF_TELB_POINT_wCambo_CNY");
             RaisePropertyChanged("FDBS_V2_BF_TELB_POINT_wCambo_HKD");
@@ -1121,6 +1206,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
             RaisePropertyChanged("FDBS_V2_BF_MTB_POINT_wVietnam_USD");
             RaisePropertyChanged("FDBS_V2_BF_MTB_POINT_wVietnam_HKD");
             RaisePropertyChanged("FDBS_V2_BF_MTB_POINT_wVietnam_CNY");
+            // 2023-03-02 新增VND
+            RaisePropertyChanged("FDBS_V2_BF_MTB_POINT_wVietnam_VND");
+
             RaisePropertyChanged("FDBS_V2_BF_MTB_POINT_wCambo_USD");
             RaisePropertyChanged("FDBS_V2_BF_MTB_POINT_wCambo_CNY");
             RaisePropertyChanged("FDBS_V2_BF_MTB_POINT_wCambo_HKD");
@@ -1139,6 +1227,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
             RaisePropertyChanged("FDBS_V2_MTHINT_POINT_wVietnam_USD");
             RaisePropertyChanged("FDBS_V2_MTHINT_POINT_wVietnam_HKD");
             RaisePropertyChanged("FDBS_V2_MTHINT_POINT_wVietnam_CNY");
+            // 2023-03-02 新增VND
+            RaisePropertyChanged("FDBS_V2_MTHINT_POINT_wVietnam_VND");
+
             RaisePropertyChanged("FDBS_V2_MTHINT_POINT_wCambo_USD");
             RaisePropertyChanged("FDBS_V2_MTHINT_POINT_wCambo_CNY");
             RaisePropertyChanged("FDBS_V2_MTHINT_POINT_wCambo_HKD");
@@ -1157,6 +1248,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
             RaisePropertyChanged("FDBS_V2_CUR_TELB_POINT_wVietnam_USD");
             RaisePropertyChanged("FDBS_V2_CUR_TELB_POINT_wVietnam_HKD");
             RaisePropertyChanged("FDBS_V2_CUR_TELB_POINT_wVietnam_CNY");
+            // 203-03-02 新增VND
+            RaisePropertyChanged("FDBS_V2_CUR_TELB_POINT_wVietnam_VND");
+
             RaisePropertyChanged("FDBS_V2_CUR_TELB_POINT_wCambo_USD");
             RaisePropertyChanged("FDBS_V2_CUR_TELB_POINT_wCambo_CNY");
             RaisePropertyChanged("FDBS_V2_CUR_TELB_POINT_wCambo_HKD");
@@ -1193,6 +1287,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
             RaisePropertyChanged("FDBS_V2_BF_POINT_wVietnam_USD");
             RaisePropertyChanged("FDBS_V2_BF_POINT_wVietnam_HKD");
             RaisePropertyChanged("FDBS_V2_BF_POINT_wVietnam_CNY");
+            // 2023-03-02 新增 VND
+            RaisePropertyChanged("FDBS_V2_BF_POINT_wVietnam_VND");
+
             RaisePropertyChanged("FDBS_V2_BF_POINT_wCambo_USD");
             RaisePropertyChanged("FDBS_V2_BF_POINT_wCambo_CNY");
             RaisePropertyChanged("FDBS_V2_BF_POINT_wCambo_HKD");
@@ -1211,6 +1308,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
             RaisePropertyChanged("FDBS_V2_CURRENT_POINT_wVietnam_USD");
             RaisePropertyChanged("FDBS_V2_CURRENT_POINT_wVietnam_HKD");
             RaisePropertyChanged("FDBS_V2_CURRENT_POINT_wVietnam_CNY");
+            // 2023-03-02 新增 VND
+            RaisePropertyChanged("FDBS_V2_CURRENT_POINT_wVietnam_VND");
+
             RaisePropertyChanged("FDBS_V2_CURRENT_POINT_wCambo_USD");
             RaisePropertyChanged("FDBS_V2_CURRENT_POINT_wCambo_CNY");
             RaisePropertyChanged("FDBS_V2_CURRENT_POINT_wCambo_HKD");
@@ -1229,6 +1329,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
             RaisePropertyChanged("FDBS_V2_BF_EXP_wVietnam_USD");
             RaisePropertyChanged("FDBS_V2_BF_EXP_wVietnam_HKD");
             RaisePropertyChanged("FDBS_V2_BF_EXP_wVietnam_CNY");
+            // 2023-03-02 新增 VND
+            RaisePropertyChanged("FDBS_V2_BF_EXP_wVietnam_VND");
+
             RaisePropertyChanged("FDBS_V2_BF_EXP_wCambo_USD");
             RaisePropertyChanged("FDBS_V2_BF_EXP_wCambo_CNY");
             RaisePropertyChanged("FDBS_V2_BF_EXP_wCambo_HKD");
@@ -1248,6 +1351,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
             RaisePropertyChanged("FDBS_V2_BF_EXP_CARD_wVietnam_USD");
             RaisePropertyChanged("FDBS_V2_BF_EXP_CARD_wVietnam_HKD");
             RaisePropertyChanged("FDBS_V2_BF_EXP_CARD_wVietnam_CNY");
+            // 2023-03-02 新增 VND
+            RaisePropertyChanged("FDBS_V2_BF_EXP_CARD_wVietnam_VND");
+
             RaisePropertyChanged("FDBS_V2_BF_EXP_CARD_wCambo_USD");
             RaisePropertyChanged("FDBS_V2_BF_EXP_CARD_wCambo_CNY");
             RaisePropertyChanged("FDBS_V2_BF_EXP_CARD_wCambo_HKD");
@@ -1266,6 +1372,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
             RaisePropertyChanged("FDBS_V2_CUR_EXP_wVietnam_USD");
             RaisePropertyChanged("FDBS_V2_CUR_EXP_wVietnam_HKD");
             RaisePropertyChanged("FDBS_V2_CUR_EXP_wVietnam_CNY");
+            // 2023-03-02 新增 VND
+            RaisePropertyChanged("FDBS_V2_CUR_EXP_wVietnam_VND");
+
             RaisePropertyChanged("FDBS_V2_CUR_EXP_wCambo_USD");
             RaisePropertyChanged("FDBS_V2_CUR_EXP_wCambo_CNY");
             RaisePropertyChanged("FDBS_V2_CUR_EXP_wCambo_HKD");
@@ -1284,6 +1393,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
             RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wVietnam_USD");
             RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wVietnam_HKD");
             RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wVietnam_CNY");
+            // 2023-03-02 新增 VND
+            RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wVietnam_VND");
+
             RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wCambo_USD");
             RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wCambo_CNY");
             RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wCambo_HKD");
@@ -1302,6 +1414,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
             RaisePropertyChanged("FDBS_V2_CUR_EXP_CARD_wVietnam_USD");
             RaisePropertyChanged("FDBS_V2_CUR_EXP_CARD_wVietnam_HKD");
             RaisePropertyChanged("FDBS_V2_CUR_EXP_CARD_wVietnam_CNY");
+            // 2023-03-02 新增 VND
+            RaisePropertyChanged("FDBS_V2_CUR_EXP_CARD_wVietnam_VND");
+
             RaisePropertyChanged("FDBS_V2_CUR_EXP_CARD_wCambo_USD");
             RaisePropertyChanged("FDBS_V2_CUR_EXP_CARD_wCambo_CNY");
             RaisePropertyChanged("FDBS_V2_CUR_EXP_CARD_wCambo_HKD");
@@ -1401,6 +1516,17 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 TotalSharePoint_USD = AgentPointExp_V2Result.Where(x => x.wType == "SHARE_POINT_REMAIN" && x.wCurrCode == "USD").Sum(s => s.wAmount_Share).GetValueOrDefault();
                 NonSharePoint_USD = AgentPointExp_V2Result.Where(x => x.wType == "NON_SHARE_REMAIN" && x.wCurrCode == "USD").Sum(s => s.wAmount_NonShare).GetValueOrDefault();
                 #endregion
+
+                #region VND
+                CurSharePoint_VND = AgentPointExp_V2Result.Where(x => x.wType == "CUR_SHARE_REMAIN" && x.wCurrCode == "VND").Sum(s => s.wAmount_Share).GetValueOrDefault();
+                CurTelbPoint_VND = AgentPointExp_V2Result.Where(x => x.wType == "CUR_TELB_REMAIN" && x.wCurrCode == "VND").Sum(s => s.wAmount_Share).GetValueOrDefault();
+                CurMthPoint_VND = AgentPointExp_V2Result.Where(x => x.wType == "CUR_MONTH_REMAIN" && x.wCurrCode == "VND").Sum(s => s.wAmount_Share).GetValueOrDefault();
+                SharePoint_VND = AgentPointExp_V2Result.Where(x => x.wType == "ACT_SHARE_REMAIN" && x.wCurrCode == "VND").Sum(s => s.wAmount_Share).GetValueOrDefault();
+                TelbPoint_VND = AgentPointExp_V2Result.Where(x => x.wType == "ACT_TELB_REMAIN" && x.wCurrCode == "VND").Sum(s => s.wAmount_Share).GetValueOrDefault();
+                MthPoint_VND = AgentPointExp_V2Result.Where(x => x.wType == "ACT_MONTH_REMAIN" && x.wCurrCode == "VND").Sum(s => s.wAmount_Share).GetValueOrDefault();
+                TotalSharePoint_VND = AgentPointExp_V2Result.Where(x => x.wType == "SHARE_POINT_REMAIN" && x.wCurrCode == "VND").Sum(s => s.wAmount_Share).GetValueOrDefault();
+                NonSharePoint_VND = AgentPointExp_V2Result.Where(x => x.wType == "NON_SHARE_REMAIN" && x.wCurrCode == "VND").Sum(s => s.wAmount_NonShare).GetValueOrDefault();
+                #endregion
             }
         }
 
@@ -1431,6 +1557,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 USD_To_AUD_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "USD" && x.wToCurrCode == "AUD").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
                 USD_To_KRW_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "USD" && x.wToCurrCode == "KRW").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
 
+                //2023-03-02 新增VND
+                HKD_To_VND_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "HKD" && x.wToCurrCode == "VND").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                USD_To_VND_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "USD" && x.wToCurrCode == "VND").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                KRW_To_VND_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "KRW" && x.wToCurrCode == "VND").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                CNY_To_VND_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "CNY" && x.wToCurrCode == "VND").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+
             }
         }
 
@@ -1445,6 +1577,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 decimal pFxRate_KRW = 0;
                 decimal pFxRate_USD = 0;
                 decimal pFxRate_TWD = 0;
+                decimal pFxRate_VND = 0;
 
                 if (GetMthEndCurrListResult != null) {
                     pFxRate_HKD = GetMthEndCurrListResult.Where(x => x.wCurrCode == "HKD" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
@@ -1454,18 +1587,22 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     pFxRate_KRW = GetMthEndCurrListResult.Where(x => x.wCurrCode == "KRW" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
                     pFxRate_USD = GetMthEndCurrListResult.Where(x => x.wCurrCode == "USD" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
                     pFxRate_TWD = GetMthEndCurrListResult.Where(x => x.wCurrCode == "TWD" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                    // 2023-03-02 新增 VND
+                    pFxRate_VND = GetMthEndCurrListResult.Where(x => x.wCurrCode == "VND" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
                 }
 
 
 
                 //行程
+                //2023-03-02 新增 VND
                 decimal _totalTripAmt = AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD" && x.wType == "TRIP_POINT").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_HKD == 0) ? 1 : pFxRate_HKD) +
                                         AgentPointExp_V2Result.Where(x => x.wCurrCode == "CNY" && x.wType == "TRIP_POINT").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_CNY == 0) ? 1 : pFxRate_CNY) +
                                         AgentPointExp_V2Result.Where(x => x.wCurrCode == "PHP" && x.wType == "TRIP_POINT").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_PHP == 0) ? 1 : pFxRate_PHP) +
                                         AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "TRIP_POINT").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
                                         AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "TRIP_POINT").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
                                         AgentPointExp_V2Result.Where(x => x.wCurrCode == "TWD" && x.wType == "TRIP_POINT").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_TWD == 0) ? 1 : pFxRate_TWD) +
-                                        AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "TRIP_POINT").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD);
+                                        AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "TRIP_POINT").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD)+
+                AgentPointExp_V2Result.Where(x => x.wCurrCode == "VND" && x.wType == "TRIP_POINT").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_VND == 0) ? 1 : pFxRate_VND);
 
 
                 ////前累欠費
@@ -1496,6 +1633,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 //                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "BPOINT_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD);
 
                 //通用積分
+                //2023-03-02 新增 VND
                 decimal _totalSHAREPOINTAmt =
                                             AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_HKD == 0) ? 1 : pFxRate_HKD) +
                                             AgentPointExp_V2Result.Where(x => x.wCurrCode == "CNY" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_CNY == 0) ? 1 : pFxRate_CNY) +
@@ -1503,7 +1641,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                                             AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
                                             AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
                                             AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD) +
-                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "TWD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_TWD == 0) ? 1 : pFxRate_TWD);
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "TWD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_TWD == 0) ? 1 : pFxRate_TWD) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "VND" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_VND == 0) ? 1 : pFxRate_VND);
 
 
                 ////卡消費
@@ -1571,6 +1710,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     decimal pFxRate_KRW;
                     decimal pFxRate_USD;
                     decimal pFxRate_TWD;
+                    decimal pFxRate_VND;
 
                     pFxRate_HKD = GetMthEndCurrListResult.Where(x => x.wCurrCode == "HKD" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
                     pFxRate_CNY = GetMthEndCurrListResult.Where(x => x.wCurrCode == "CNY" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
@@ -1579,7 +1719,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     pFxRate_KRW = GetMthEndCurrListResult.Where(x => x.wCurrCode == "KRW" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
                     pFxRate_USD = GetMthEndCurrListResult.Where(x => x.wCurrCode == "USD" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
                     pFxRate_TWD = GetMthEndCurrListResult.Where(x => x.wCurrCode == "TWD" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
-
+                    //2023-03-02 新增 VND
+                    pFxRate_VND = GetMthEndCurrListResult.Where(x => x.wCurrCode == "VND" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
 
                     OutstandingPoints =
                     AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_HKD == 0) ? 1 : pFxRate_HKD) +
@@ -1589,6 +1730,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
                     AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD) +
                     AgentPointExp_V2Result.Where(x => x.wCurrCode == "TWD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_TWD == 0) ? 1 : pFxRate_TWD) +
+                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "VND" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_VND == 0) ? 1 : pFxRate_VND)
                     -
                     (Points)
                     ;
@@ -1600,7 +1742,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
                     AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
                     AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD) +
-                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "TWD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_TWD == 0) ? 1 : pFxRate_TWD);
+                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "TWD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_TWD == 0) ? 1 : pFxRate_TWD) +
+                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "VND" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_VND == 0) ? 1 : pFxRate_VND);
 
                     //OP#23539,消費計算機的問題，如果永利分Column的總數為負數，才需要加到餘額，否則不需要加
                     if (_totalNonSharePoint < 0) {

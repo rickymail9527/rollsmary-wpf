@@ -1573,7 +1573,7 @@
                     </Grid>
 
                     <!--  澳門  -->
-                    <Grid Margin="5,5,5,0" Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                    <Grid Margin="5,5,5,0" Visibility="Collapsed">
                         <Grid.RowDefinitions>
                             <RowDefinition />
                             <RowDefinition />
@@ -4485,7 +4485,7 @@
                     </Grid>
 
                     <!--  菲律賓  -->
-                    <Grid Margin="5,5,5,0">
+                    <Grid Margin="5,5,5,0" Visibility="Collapsed">
                         <Grid.RowDefinitions>
                             <RowDefinition />
                             <RowDefinition />
@@ -5954,7 +5954,7 @@
                     </Grid>
 
                     <!--  澳洲  -->
-                    <Grid Margin="5,5,5,0" Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                    <Grid Margin="5,5,5,0" Visibility="Collapsed">
                         <Grid.RowDefinitions>
                             <RowDefinition />
                             <RowDefinition />
@@ -7036,7 +7036,7 @@
                     </Grid>
 
                     <!--  韓國  -->
-                    <Grid Margin="5,5,5,0" Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                    <Grid Margin="5,5,5,0" Visibility="Collapsed">
                         <Grid.RowDefinitions>
                             <RowDefinition />
                             <RowDefinition />
@@ -7801,7 +7801,7 @@
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 Foreground="White"
-                                Text="CNY" />
+                                Text="VND" />
                         </Border>
                         <Border
                             Grid.Row="1"
@@ -7843,7 +7843,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_BONUS_POINT_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                                <TextBlock Text="{Binding FDBS_V2_BONUS_POINT_wVietnam_VND.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
 
@@ -7911,7 +7911,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_BF_TELB_POINT_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_BF_TELB_POINT_wVietnam_VND.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -7989,7 +7989,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_BF_POINT_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_BF_POINT_wVietnam_VND.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -8066,7 +8066,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_BF_MTB_POINT_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_BF_MTB_POINT_wVietnam_VND.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -8142,7 +8142,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_MTHINT_POINT_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_MTHINT_POINT_wVietnam_VND.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -8218,7 +8218,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_CUR_TELB_POINT_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_CUR_TELB_POINT_wVietnam_VND.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -8295,7 +8295,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_CUR_MTB_POINT_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_CUR_MTB_POINT_wVietnam_VND.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -8371,7 +8371,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_CURRENT_POINT_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_CURRENT_POINT_wVietnam_VND.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -8447,7 +8447,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_BF_EXP_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_BF_EXP_wVietnam_VND.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -8523,7 +8523,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_BF_EXP_CARD_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_BF_EXP_CARD_wVietnam_VND.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -8767,7 +8767,7 @@
                     </Grid>
 
                     <!--  柬埔寨  -->
-                    <Grid Margin="5,5,5,0" Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                    <Grid Margin="5,5,5,0" Visibility="Collapsed">
                         <Grid.RowDefinitions>
                             <RowDefinition />
                             <RowDefinition />
