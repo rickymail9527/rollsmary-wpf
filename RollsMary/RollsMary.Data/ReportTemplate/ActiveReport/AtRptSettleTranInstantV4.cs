@@ -116,10 +116,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
             //Footer
             //txtMacau.Text = __LookUpLangList.Where(w => w.wType == "TT_LOCATION" && w.wCode == "macau").Select(s => s.wTitle).FirstOrDefault() ?? "";
-            txtPhilippines.Text = __LookUpLangList.Where(w => w.wType == "TT_LOCATION" && w.wCode == "philippines").Select(s => s.wTitle).FirstOrDefault() ?? "";
+            //txtPhilippines.Text = __LookUpLangList.Where(w => w.wType == "TT_LOCATION" && w.wCode == "philippines").Select(s => s.wTitle).FirstOrDefault() ?? "";
             //txtAustralia.Text = __LookUpLangList.Where(w => w.wType == "TT_LOCATION" && w.wCode == "australia").Select(s => s.wTitle).FirstOrDefault() ?? "";
             //txtKorea.Text = __LookUpLangList.Where(w => w.wType == "TT_LOCATION" && w.wCode == "korea").Select(s => s.wTitle).FirstOrDefault() ?? "";
-            //txtVietnam.Text = __LookUpLangList.Where(w => w.wType == "TT_LOCATION" && w.wCode == "vietnam").Select(s => s.wTitle).FirstOrDefault() ?? "";
+            txtVietnam.Text = __LookUpLangList.Where(w => w.wType == "TT_LOCATION" && w.wCode == "vietnam").Select(s => s.wTitle).FirstOrDefault() ?? "";
             //txtMacau_Share_HKD.Text = __LangList.Where(w => w.wFieldName == "txtShare").Select(s => s.wValue).FirstOrDefault() ?? "";
             //txtMacau_Share_CNY.Text = __LangList.Where(w => w.wFieldName == "txtShare").Select(s => s.wValue).FirstOrDefault() ?? "";
             //txtMacau_WynnShare_HKD.Text = __LangList.Where(w => w.wFieldName == "txtWynnShare").Select(s => s.wValue).FirstOrDefault() ?? "";

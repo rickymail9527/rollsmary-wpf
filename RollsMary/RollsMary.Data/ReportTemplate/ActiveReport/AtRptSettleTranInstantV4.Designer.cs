@@ -125,7 +125,7 @@
             this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
             this.subReport1 = new DataDynamics.ActiveReports.SubReport();
             this.groupFooter2 = new DataDynamics.ActiveReports.GroupFooter();
-            this.txtPhilippines = new DataDynamics.ActiveReports.TextBox();
+            this.txtVietnam = new DataDynamics.ActiveReports.TextBox();
             this.txtCurDrink_Viet_VND = new DataDynamics.ActiveReports.TextBox();
             this.txtBFDrinkMthIntPoint_Viet_HKD = new DataDynamics.ActiveReports.TextBox();
             this.txtCurDrink_Viet_HKD = new DataDynamics.ActiveReports.TextBox();
@@ -229,7 +229,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtExpRemain_Viet_VND)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtExpRemain_Viet_HKD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtExpRemain_Viet_USD)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtPhilippines)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtVietnam)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurDrink_Viet_VND)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkMthIntPoint_Viet_HKD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurDrink_Viet_HKD)).BeginInit();
@@ -1524,7 +1524,7 @@
             // groupFooter2
             // 
             this.groupFooter2.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
-            this.txtPhilippines,
+            this.txtVietnam,
             this.txtCurDrink_Viet_VND,
             this.txtBFDrinkMthIntPoint_Viet_HKD,
             this.txtCurDrink_Viet_HKD,
@@ -1568,17 +1568,17 @@
             this.groupFooter2.Name = "groupFooter2";
             this.groupFooter2.Format += new System.EventHandler(this.groupFooter2_Format);
             // 
-            // txtPhilippines
+            // txtVietnam
             // 
-            this.txtPhilippines.Height = 0.456F;
-            this.txtPhilippines.Left = 2.25F;
-            this.txtPhilippines.Name = "txtPhilippines";
-            this.txtPhilippines.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
-            this.txtPhilippines.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
+            this.txtVietnam.Height = 0.456F;
+            this.txtVietnam.Left = 2.25F;
+            this.txtVietnam.Name = "txtVietnam";
+            this.txtVietnam.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
+            this.txtVietnam.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
     "ddo-char-set: 1";
-            this.txtPhilippines.Text = "越南";
-            this.txtPhilippines.Top = 0.242F;
-            this.txtPhilippines.Width = 6.002F;
+            this.txtVietnam.Text = "越南";
+            this.txtVietnam.Top = 0.242F;
+            this.txtVietnam.Width = 6.002F;
             // 
             // txtCurDrink_Viet_VND
             // 
@@ -2195,7 +2195,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtExpRemain_Viet_VND)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtExpRemain_Viet_HKD)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtExpRemain_Viet_USD)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtPhilippines)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtVietnam)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurDrink_Viet_VND)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkMthIntPoint_Viet_HKD)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurDrink_Viet_HKD)).EndInit();
@@ -2277,7 +2277,7 @@
         private DataDynamics.ActiveReports.TextBox txtExpRemain;
         private DataDynamics.ActiveReports.TextBox txtExp;
         private DataDynamics.ActiveReports.TextBox txtBFExp;
-        private DataDynamics.ActiveReports.TextBox txtPhilippines;
+        private DataDynamics.ActiveReports.TextBox txtVietnam;
         private DataDynamics.ActiveReports.TextBox textBox26;
         private DataDynamics.ActiveReports.TextBox textBox27;
         private DataDynamics.ActiveReports.TextBox textBox28;
