@@ -147609,6 +147609,11 @@ namespace RollsMary.Data.DataContext.ReportContext
 		private string _wCurrRateLst_Display;
 		
 		private System.Nullable<decimal> _wRpt_Viet_HKD;
+
+        // 2023-03-06 增加 _wRpt_Viet_USD, _wRpt_Viet_VND;
+        private System.Nullable<decimal> _wRpt_Viet_VND;
+
+        private System.Nullable<decimal> _wRpt_Viet_USD;
 		
 		private System.Nullable<decimal> _wRpt_Viet_CNY;
 		
@@ -148987,8 +148992,33 @@ namespace RollsMary.Data.DataContext.ReportContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_Viet_CNY", DbType="Decimal(18,4)")]
+
+        // 2023-03-06
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wRpt_Viet_USD", DbType = "Decimal(18,4)")]
+        public System.Nullable<decimal> wRpt_Viet_USD {
+            get {
+                return this._wRpt_Viet_USD;
+            }
+            set {
+                if ((this._wRpt_Viet_USD != value)) {
+                    this._wRpt_Viet_USD = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wRpt_Viet_VND", DbType = "Decimal(18,4)")]
+        public System.Nullable<decimal> wRpt_Viet_VND {
+            get {
+                return this._wRpt_Viet_VND;
+            }
+            set {
+                if ((this._wRpt_Viet_VND != value)) {
+                    this._wRpt_Viet_VND = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_Viet_CNY", DbType="Decimal(18,4)")]
 		public System.Nullable<decimal> wRpt_Viet_CNY
 		{
 			get
@@ -149429,6 +149459,10 @@ namespace RollsMary.Data.DataContext.ReportContext
 		private System.Nullable<decimal> _wRpt_Korea_CNY;
 		
 		private System.Nullable<decimal> _wRpt_Viet_HKD;
+
+        //2023-03-06 增加 Viet_VND, Viet_USD
+        private System.Nullable<decimal> _wRpt_Viet_USD;
+        private System.Nullable<decimal> _wRpt_Viet_VND;
 		
 		private System.Nullable<decimal> _wRpt_Viet_CNY;
 		
@@ -151051,6 +151085,24 @@ namespace RollsMary.Data.DataContext.ReportContext
 				}
 			}
 		}
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage ="_wRpt_Viet_USD",DbType ="Decimal(18,4)")]
+        public System.Nullable<decimal> wRpt_Viet_USD {
+            get { return this._wRpt_Viet_USD; }
+            set { if((this._wRpt_Viet_USD!= value)) {
+                    this._wRpt_Viet_USD = value;
+                } }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_Viet_VND",DbType="Decimal(18,4)")]
+        public System.Nullable<decimal> wRpt_Viet_VND {
+            get { return this._wRpt_Viet_VND; }
+            set {
+                if ((this._wRpt_Viet_VND != value)) {
+                    this._wRpt_Viet_VND = value;
+                }
+            }
+        }
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_Viet_CNY", DbType="Decimal(18,4)")]
 		public System.Nullable<decimal> wRpt_Viet_CNY
