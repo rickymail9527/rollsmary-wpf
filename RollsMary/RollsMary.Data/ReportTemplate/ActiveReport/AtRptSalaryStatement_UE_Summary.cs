@@ -134,16 +134,21 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             //2019-08-13  轉碼綁定數據 
             tbRoll_HKD.Value = __DataList.Where(w => w.wDataType == "Roll" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
             //tbRoll_CNY.Value = __DataList.Where(w => w.wDataType == "Roll" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
-            tbRoll_PHP.Value = __DataList.Where(w => w.wDataType == "Roll" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
-            tbRoll_TWD.Value = __DataList.Where(w => w.wDataType == "Roll" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //tbRoll_PHP.Value = __DataList.Where(w => w.wDataType == "Roll" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //tbRoll_TWD.Value = __DataList.Where(w => w.wDataType == "Roll" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            // 2023-03-07 增加 Viet_USD, Viet_VND
+            tbRoll_USD.Value = __DataList.Where(w => w.wDataType == "Roll" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbRoll_VND.Value = __DataList.Where(w => w.wDataType == "Roll" && w.wCurrCode == "VND").Select(s => s.wAmount ?? 0).FirstOrDefault();
 
             tbComm_HKD.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
             //tbComm_CNY.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
-            tbComm_PHP.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //tbComm_PHP.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
             //tbComm_AUD.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
             //tbComm_KRW.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
-            tbComm_TWD.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-            // tbComm_USD.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //tbComm_TWD.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //2023-03-07 增加 Viet_VND
+            tbComm_USD.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbComm_VND.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "VND").Select(s => s.wAmount ?? 0).FirstOrDefault();
 
             //if (__DataList.Where(w => w.wDataType == "DrinkToCash" && w.wAmount > 0).Any()) {
             //if (__LangCode == "en-GB") {
@@ -185,19 +190,23 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
             tbPenalty_HKD.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
             //tbPenalty_CNY.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
-            tbPenalty_PHP.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //tbPenalty_PHP.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
             //  tbPenalty_AUD.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
             // tbPenalty_KRW.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
-            tbPenalty_TWD.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-            // tbPenalty_USD.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //tbPenalty_TWD.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            // 2023-03-07 ADD VND
+            tbPenalty_USD.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbPenalty_VND.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "VND").Select(s => s.wAmount ?? 0).FirstOrDefault();
 
             tbPaidComm_HKD.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
             //tbPaidComm_CNY.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
-            tbPaidComm_PHP.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //tbPaidComm_PHP.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
             // tbPaidComm_AUD.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
             // tbPaidComm_KRW.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
-            tbPaidComm_TWD.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-            // tbPaidComm_USD.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //tbPaidComm_TWD.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            // 2023-03-07 ADD VND
+            tbPaidComm_USD.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbPaidComm_VND.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "VND").Select(s => s.wAmount ?? 0).FirstOrDefault();
 
             //   tbTotalCommHKD.Value = __DataList.Where(w => w.wDataType == "COMM").Sum(s => s.wAmountHKD ?? 0);
             //if (__DataList.Where(w => w.wDataType == "DrinkToCash" && w.wAmount > 0).Any()) {
@@ -212,10 +221,13 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             // tbPaidAmount.Value = (__DataList.Where(w => w.wDataType == "PAIDCOMM").Sum(s => s.wAmountHKD ?? 0)) / 10000;
             //  tbPointRemain.Value = (__DataList.Where(w => w.wDataType == "DRINKREMAIN").Sum(s => s.wAmountHKD ?? 0)) / 10000;
             //2019-08-15 實出佣金
+            // 2023-03-07 加 USD, VND的計算
             tbPaidCommTotalToHKD.Value = "$" + (__DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault()
-                                                + __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault()
-                                                + __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault()
-                                                + __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault()
+                                                //+ __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault()
+                                                //+ __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault()
+                                                //+ __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault()
+                                                + __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault()
+                                                + __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "VND").Select(s => s.wAmount ?? 0).FirstOrDefault()
                                                 );
             //Sub report 01
             int _rollAgentCount = 0;

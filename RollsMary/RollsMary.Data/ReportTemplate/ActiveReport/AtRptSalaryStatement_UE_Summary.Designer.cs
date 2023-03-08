@@ -25,20 +25,20 @@
             this.pageHeader = new DataDynamics.ActiveReports.PageHeader();
             this.detail = new DataDynamics.ActiveReports.Detail();
             this.tbComm_HKD = new DataDynamics.ActiveReports.TextBox();
-            this.tbComm_PHP = new DataDynamics.ActiveReports.TextBox();
+            this.tbComm_USD = new DataDynamics.ActiveReports.TextBox();
             this.tbPenalty_HKD = new DataDynamics.ActiveReports.TextBox();
-            this.tbPenalty_PHP = new DataDynamics.ActiveReports.TextBox();
+            this.tbPenalty_USD = new DataDynamics.ActiveReports.TextBox();
             this.tbPaidComm_HKD = new DataDynamics.ActiveReports.TextBox();
-            this.tbPaidComm_PHP = new DataDynamics.ActiveReports.TextBox();
+            this.tbPaidComm_USD = new DataDynamics.ActiveReports.TextBox();
             this.textBox5 = new DataDynamics.ActiveReports.TextBox();
             this.txtStarRefOne = new DataDynamics.ActiveReports.TextBox();
-            this.tbComm_TWD = new DataDynamics.ActiveReports.TextBox();
-            this.tbPaidComm_TWD = new DataDynamics.ActiveReports.TextBox();
-            this.tbPenalty_TWD = new DataDynamics.ActiveReports.TextBox();
+            this.tbComm_VND = new DataDynamics.ActiveReports.TextBox();
+            this.tbPaidComm_VND = new DataDynamics.ActiveReports.TextBox();
+            this.tbPenalty_VND = new DataDynamics.ActiveReports.TextBox();
             this.line10 = new DataDynamics.ActiveReports.Line();
             this.textBox20 = new DataDynamics.ActiveReports.TextBox();
-            this.tbRoll_PHP = new DataDynamics.ActiveReports.TextBox();
-            this.tbRoll_TWD = new DataDynamics.ActiveReports.TextBox();
+            this.tbRoll_USD = new DataDynamics.ActiveReports.TextBox();
+            this.tbRoll_VND = new DataDynamics.ActiveReports.TextBox();
             this.tbRoll_HKD = new DataDynamics.ActiveReports.TextBox();
             this.line15 = new DataDynamics.ActiveReports.Line();
             this.textBox17 = new DataDynamics.ActiveReports.TextBox();
@@ -65,12 +65,18 @@
             this.line19 = new DataDynamics.ActiveReports.Line();
             this.line21 = new DataDynamics.ActiveReports.Line();
             this.line22 = new DataDynamics.ActiveReports.Line();
-            this.line2 = new DataDynamics.ActiveReports.Line();
             this.line6 = new DataDynamics.ActiveReports.Line();
             this.line13 = new DataDynamics.ActiveReports.Line();
             this.line17 = new DataDynamics.ActiveReports.Line();
             this.line18 = new DataDynamics.ActiveReports.Line();
             this.line23 = new DataDynamics.ActiveReports.Line();
+            this.textBox4 = new DataDynamics.ActiveReports.TextBox();
+            this.textBox6 = new DataDynamics.ActiveReports.TextBox();
+            this.textBox9 = new DataDynamics.ActiveReports.TextBox();
+            this.line2 = new DataDynamics.ActiveReports.Line();
+            this.line24 = new DataDynamics.ActiveReports.Line();
+            this.line25 = new DataDynamics.ActiveReports.Line();
+            this.line4 = new DataDynamics.ActiveReports.Line();
             this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
             this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
             this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
@@ -85,26 +91,20 @@
             this.label4 = new DataDynamics.ActiveReports.Label();
             this.textBox2 = new DataDynamics.ActiveReports.TextBox();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
-            this.textBox4 = new DataDynamics.ActiveReports.TextBox();
-            this.textBox6 = new DataDynamics.ActiveReports.TextBox();
-            this.textBox9 = new DataDynamics.ActiveReports.TextBox();
-            this.line24 = new DataDynamics.ActiveReports.Line();
-            this.line25 = new DataDynamics.ActiveReports.Line();
-            this.line4 = new DataDynamics.ActiveReports.Line();
             ((System.ComponentModel.ISupportInitialize)(this.tbComm_HKD)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbComm_PHP)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbComm_USD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbPenalty_HKD)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPenalty_PHP)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPenalty_USD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbPaidComm_HKD)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPaidComm_PHP)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPaidComm_USD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox5)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtStarRefOne)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbComm_TWD)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPaidComm_TWD)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPenalty_TWD)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbComm_VND)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPaidComm_VND)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPenalty_VND)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox20)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbRoll_PHP)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbRoll_TWD)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbRoll_USD)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbRoll_VND)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbRoll_HKD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox17)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox13)).BeginInit();
@@ -115,6 +115,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtActualreceivablesAmt)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbPaidCommTotalToHKD)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox4)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox6)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox9)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox8)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label18)).BeginInit();
@@ -124,9 +127,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.label3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox4)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox6)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox9)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -140,20 +140,20 @@
             this.detail.ColumnSpacing = 0F;
             this.detail.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
             this.tbComm_HKD,
-            this.tbComm_PHP,
+            this.tbComm_USD,
             this.tbPenalty_HKD,
-            this.tbPenalty_PHP,
+            this.tbPenalty_USD,
             this.tbPaidComm_HKD,
-            this.tbPaidComm_PHP,
+            this.tbPaidComm_USD,
             this.textBox5,
             this.txtStarRefOne,
-            this.tbComm_TWD,
-            this.tbPaidComm_TWD,
-            this.tbPenalty_TWD,
+            this.tbComm_VND,
+            this.tbPaidComm_VND,
+            this.tbPenalty_VND,
             this.line10,
             this.textBox20,
-            this.tbRoll_PHP,
-            this.tbRoll_TWD,
+            this.tbRoll_USD,
+            this.tbRoll_VND,
             this.tbRoll_HKD,
             this.line15,
             this.textBox17,
@@ -208,17 +208,17 @@
             this.tbComm_HKD.Top = 3.009F;
             this.tbComm_HKD.Width = 1.564F;
             // 
-            // tbComm_PHP
+            // tbComm_USD
             // 
-            this.tbComm_PHP.Height = 0.2909999F;
-            this.tbComm_PHP.Left = 1.977001F;
-            this.tbComm_PHP.Name = "tbComm_PHP";
-            this.tbComm_PHP.OutputFormat = "#,##0;-#,##0";
-            this.tbComm_PHP.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+            this.tbComm_USD.Height = 0.2909999F;
+            this.tbComm_USD.Left = 1.977001F;
+            this.tbComm_USD.Name = "tbComm_USD";
+            this.tbComm_USD.OutputFormat = "#,##0;-#,##0";
+            this.tbComm_USD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
     " ddo-char-set: 0";
-            this.tbComm_PHP.Text = null;
-            this.tbComm_PHP.Top = 3.303F;
-            this.tbComm_PHP.Width = 1.564F;
+            this.tbComm_USD.Text = null;
+            this.tbComm_USD.Top = 3.303F;
+            this.tbComm_USD.Width = 1.564F;
             // 
             // tbPenalty_HKD
             // 
@@ -232,17 +232,17 @@
             this.tbPenalty_HKD.Top = 3.009F;
             this.tbPenalty_HKD.Width = 1.564001F;
             // 
-            // tbPenalty_PHP
+            // tbPenalty_USD
             // 
-            this.tbPenalty_PHP.Height = 0.2909999F;
-            this.tbPenalty_PHP.Left = 5.186F;
-            this.tbPenalty_PHP.Name = "tbPenalty_PHP";
-            this.tbPenalty_PHP.OutputFormat = "#,##0;-#,##0";
-            this.tbPenalty_PHP.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+            this.tbPenalty_USD.Height = 0.2909999F;
+            this.tbPenalty_USD.Left = 5.186F;
+            this.tbPenalty_USD.Name = "tbPenalty_USD";
+            this.tbPenalty_USD.OutputFormat = "#,##0;-#,##0";
+            this.tbPenalty_USD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
     " ddo-char-set: 0";
-            this.tbPenalty_PHP.Text = null;
-            this.tbPenalty_PHP.Top = 3.303F;
-            this.tbPenalty_PHP.Width = 1.564001F;
+            this.tbPenalty_USD.Text = null;
+            this.tbPenalty_USD.Top = 3.303F;
+            this.tbPenalty_USD.Width = 1.564001F;
             // 
             // tbPaidComm_HKD
             // 
@@ -256,17 +256,17 @@
             this.tbPaidComm_HKD.Top = 3.009F;
             this.tbPaidComm_HKD.Width = 1.564F;
             // 
-            // tbPaidComm_PHP
+            // tbPaidComm_USD
             // 
-            this.tbPaidComm_PHP.Height = 0.2829999F;
-            this.tbPaidComm_PHP.Left = 8.478001F;
-            this.tbPaidComm_PHP.Name = "tbPaidComm_PHP";
-            this.tbPaidComm_PHP.OutputFormat = "#,##0;-#,##0";
-            this.tbPaidComm_PHP.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+            this.tbPaidComm_USD.Height = 0.2829999F;
+            this.tbPaidComm_USD.Left = 8.478001F;
+            this.tbPaidComm_USD.Name = "tbPaidComm_USD";
+            this.tbPaidComm_USD.OutputFormat = "#,##0;-#,##0";
+            this.tbPaidComm_USD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
     " ddo-char-set: 0";
-            this.tbPaidComm_PHP.Text = null;
-            this.tbPaidComm_PHP.Top = 3.299F;
-            this.tbPaidComm_PHP.Width = 1.564F;
+            this.tbPaidComm_USD.Text = null;
+            this.tbPaidComm_USD.Top = 3.299F;
+            this.tbPaidComm_USD.Width = 1.564F;
             // 
             // textBox5
             // 
@@ -291,41 +291,41 @@
             this.txtStarRefOne.Top = 5.690001F;
             this.txtStarRefOne.Width = 1.639F;
             // 
-            // tbComm_TWD
+            // tbComm_VND
             // 
-            this.tbComm_TWD.Height = 0.262F;
-            this.tbComm_TWD.Left = 1.975F;
-            this.tbComm_TWD.Name = "tbComm_TWD";
-            this.tbComm_TWD.OutputFormat = "#,##0;-#,##0";
-            this.tbComm_TWD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+            this.tbComm_VND.Height = 0.262F;
+            this.tbComm_VND.Left = 1.975F;
+            this.tbComm_VND.Name = "tbComm_VND";
+            this.tbComm_VND.OutputFormat = "#,##0;-#,##0";
+            this.tbComm_VND.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
     " ddo-char-set: 0";
-            this.tbComm_TWD.Text = null;
-            this.tbComm_TWD.Top = 3.612F;
-            this.tbComm_TWD.Width = 1.564F;
+            this.tbComm_VND.Text = null;
+            this.tbComm_VND.Top = 3.612F;
+            this.tbComm_VND.Width = 1.564F;
             // 
-            // tbPaidComm_TWD
+            // tbPaidComm_VND
             // 
-            this.tbPaidComm_TWD.Height = 0.3140001F;
-            this.tbPaidComm_TWD.Left = 8.478001F;
-            this.tbPaidComm_TWD.Name = "tbPaidComm_TWD";
-            this.tbPaidComm_TWD.OutputFormat = "#,##0;-#,##0";
-            this.tbPaidComm_TWD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+            this.tbPaidComm_VND.Height = 0.3140001F;
+            this.tbPaidComm_VND.Left = 8.478001F;
+            this.tbPaidComm_VND.Name = "tbPaidComm_VND";
+            this.tbPaidComm_VND.OutputFormat = "#,##0;-#,##0";
+            this.tbPaidComm_VND.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
     " ddo-char-set: 0";
-            this.tbPaidComm_TWD.Text = null;
-            this.tbPaidComm_TWD.Top = 3.594F;
-            this.tbPaidComm_TWD.Width = 1.564F;
+            this.tbPaidComm_VND.Text = null;
+            this.tbPaidComm_VND.Top = 3.594F;
+            this.tbPaidComm_VND.Width = 1.564F;
             // 
-            // tbPenalty_TWD
+            // tbPenalty_VND
             // 
-            this.tbPenalty_TWD.Height = 0.292F;
-            this.tbPenalty_TWD.Left = 5.188001F;
-            this.tbPenalty_TWD.Name = "tbPenalty_TWD";
-            this.tbPenalty_TWD.OutputFormat = "#,##0;-#,##0";
-            this.tbPenalty_TWD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+            this.tbPenalty_VND.Height = 0.292F;
+            this.tbPenalty_VND.Left = 5.188001F;
+            this.tbPenalty_VND.Name = "tbPenalty_VND";
+            this.tbPenalty_VND.OutputFormat = "#,##0;-#,##0";
+            this.tbPenalty_VND.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
     " ddo-char-set: 0";
-            this.tbPenalty_TWD.Text = null;
-            this.tbPenalty_TWD.Top = 3.582F;
-            this.tbPenalty_TWD.Width = 1.564001F;
+            this.tbPenalty_VND.Text = null;
+            this.tbPenalty_VND.Top = 3.582F;
+            this.tbPenalty_VND.Width = 1.564001F;
             // 
             // line10
             // 
@@ -347,33 +347,33 @@
             this.textBox20.Name = "textBox20";
             this.textBox20.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
     "ddo-char-set: 0";
-            this.textBox20.Text = "PHP";
+            this.textBox20.Text = "USD";
             this.textBox20.Top = 1.225999F;
             this.textBox20.Width = 0.901F;
             // 
-            // tbRoll_PHP
+            // tbRoll_USD
             // 
-            this.tbRoll_PHP.Height = 0.2830001F;
-            this.tbRoll_PHP.Left = 1.975F;
-            this.tbRoll_PHP.Name = "tbRoll_PHP";
-            this.tbRoll_PHP.OutputFormat = "#,##0;-#,##0";
-            this.tbRoll_PHP.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+            this.tbRoll_USD.Height = 0.2830001F;
+            this.tbRoll_USD.Left = 1.975F;
+            this.tbRoll_USD.Name = "tbRoll_USD";
+            this.tbRoll_USD.OutputFormat = "#,##0;-#,##0";
+            this.tbRoll_USD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
     " ddo-char-set: 0";
-            this.tbRoll_PHP.Text = null;
-            this.tbRoll_PHP.Top = 1.233999F;
-            this.tbRoll_PHP.Width = 1.731F;
+            this.tbRoll_USD.Text = null;
+            this.tbRoll_USD.Top = 1.233999F;
+            this.tbRoll_USD.Width = 1.731F;
             // 
-            // tbRoll_TWD
+            // tbRoll_VND
             // 
-            this.tbRoll_TWD.Height = 0.262F;
-            this.tbRoll_TWD.Left = 1.973F;
-            this.tbRoll_TWD.Name = "tbRoll_TWD";
-            this.tbRoll_TWD.OutputFormat = "#,##0;-#,##0";
-            this.tbRoll_TWD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+            this.tbRoll_VND.Height = 0.262F;
+            this.tbRoll_VND.Left = 1.973F;
+            this.tbRoll_VND.Name = "tbRoll_VND";
+            this.tbRoll_VND.OutputFormat = "#,##0;-#,##0";
+            this.tbRoll_VND.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
     " ddo-char-set: 0";
-            this.tbRoll_TWD.Text = null;
-            this.tbRoll_TWD.Top = 1.534999F;
-            this.tbRoll_TWD.Width = 1.731F;
+            this.tbRoll_VND.Text = null;
+            this.tbRoll_VND.Top = 1.534999F;
+            this.tbRoll_VND.Width = 1.731F;
             // 
             // tbRoll_HKD
             // 
@@ -418,7 +418,7 @@
             this.textBox13.Name = "textBox13";
             this.textBox13.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
     "ddo-char-set: 0";
-            this.textBox13.Text = "UDC";
+            this.textBox13.Text = "VND";
             this.textBox13.Top = 1.534999F;
             this.textBox13.Width = 0.901F;
             // 
@@ -476,7 +476,7 @@
             this.line32.LineWeight = 1F;
             this.line32.Name = "line32";
             this.line32.Top = 2.504F;
-            this.line32.Width = 1.564F;
+            this.line32.Width = 1.563999F;
             this.line32.X1 = 1.977001F;
             this.line32.X2 = 3.541F;
             this.line32.Y1 = 2.504F;
@@ -508,7 +508,7 @@
             // 
             // line5
             // 
-            this.line5.Height = 0.9080005F;
+            this.line5.Height = 0.9080009F;
             this.line5.Left = 12.529F;
             this.line5.LineWeight = 1F;
             this.line5.Name = "line5";
@@ -544,7 +544,7 @@
             // 
             // line7
             // 
-            this.line7.Height = 1.414F;
+            this.line7.Height = 1.413999F;
             this.line7.Left = 3.742F;
             this.line7.LineWeight = 1F;
             this.line7.Name = "line7";
@@ -557,7 +557,7 @@
             // 
             // line8
             // 
-            this.line8.Height = 0.9710001F;
+            this.line8.Height = 0.9709997F;
             this.line8.Left = 1.056F;
             this.line8.LineWeight = 1F;
             this.line8.Name = "line8";
@@ -575,7 +575,7 @@
             this.line3.LineWeight = 1F;
             this.line3.Name = "line3";
             this.line3.Top = 4.782F;
-            this.line3.Width = 2.705001F;
+            this.line3.Width = 2.705F;
             this.line3.X1 = 9.824F;
             this.line3.X2 = 12.529F;
             this.line3.Y1 = 4.782F;
@@ -588,7 +588,7 @@
             this.line9.LineWeight = 1F;
             this.line9.Name = "line9";
             this.line9.Top = 5.690001F;
-            this.line9.Width = 2.705001F;
+            this.line9.Width = 2.705F;
             this.line9.X1 = 9.824F;
             this.line9.X2 = 12.529F;
             this.line9.Y1 = 5.690001F;
@@ -596,7 +596,7 @@
             // 
             // line1
             // 
-            this.line1.Height = 0.9080005F;
+            this.line1.Height = 0.9080009F;
             this.line1.Left = 9.824F;
             this.line1.LineWeight = 1F;
             this.line1.Name = "line1";
@@ -653,7 +653,7 @@
             this.line16.LineWeight = 1F;
             this.line16.Name = "line16";
             this.line16.Top = 2.504F;
-            this.line16.Width = 1.564001F;
+            this.line16.Width = 1.564F;
             this.line16.X1 = 8.48F;
             this.line16.X2 = 10.044F;
             this.line16.Y1 = 2.504F;
@@ -666,7 +666,7 @@
             this.line19.LineWeight = 1F;
             this.line19.Name = "line19";
             this.line19.Top = 2.947F;
-            this.line19.Width = 1.564F;
+            this.line19.Width = 1.563999F;
             this.line19.X1 = 8.478001F;
             this.line19.X2 = 10.042F;
             this.line19.Y1 = 2.947F;
@@ -679,7 +679,7 @@
             this.line21.LineWeight = 1F;
             this.line21.Name = "line21";
             this.line21.Top = 3.918F;
-            this.line21.Width = 1.564F;
+            this.line21.Width = 1.563999F;
             this.line21.X1 = 8.478001F;
             this.line21.X2 = 10.042F;
             this.line21.Y1 = 3.918F;
@@ -698,22 +698,9 @@
             this.line22.Y1 = 1.840999F;
             this.line22.Y2 = 0.427F;
             // 
-            // line2
-            // 
-            this.line2.Height = 1.414F;
-            this.line2.Left = 1.975F;
-            this.line2.LineWeight = 1F;
-            this.line2.Name = "line2";
-            this.line2.Top = 2.504001F;
-            this.line2.Width = 0F;
-            this.line2.X1 = 1.975F;
-            this.line2.X2 = 1.975F;
-            this.line2.Y1 = 3.918F;
-            this.line2.Y2 = 2.504001F;
-            // 
             // line6
             // 
-            this.line6.Height = 1.414F;
+            this.line6.Height = 1.413999F;
             this.line6.Left = 3.539001F;
             this.line6.LineWeight = 1F;
             this.line6.Name = "line6";
@@ -726,7 +713,7 @@
             // 
             // line13
             // 
-            this.line13.Height = 1.414F;
+            this.line13.Height = 1.413999F;
             this.line13.Left = 5.186F;
             this.line13.LineWeight = 1F;
             this.line13.Name = "line13";
@@ -739,7 +726,7 @@
             // 
             // line17
             // 
-            this.line17.Height = 1.414F;
+            this.line17.Height = 1.413999F;
             this.line17.Left = 6.750001F;
             this.line17.LineWeight = 1F;
             this.line17.Name = "line17";
@@ -752,7 +739,7 @@
             // 
             // line18
             // 
-            this.line18.Height = 1.414F;
+            this.line18.Height = 1.413999F;
             this.line18.Left = 8.48F;
             this.line18.LineWeight = 1F;
             this.line18.Name = "line18";
@@ -765,7 +752,7 @@
             // 
             // line23
             // 
-            this.line23.Height = 1.414F;
+            this.line23.Height = 1.413999F;
             this.line23.Left = 10.044F;
             this.line23.LineWeight = 1F;
             this.line23.Name = "line23";
@@ -775,6 +762,91 @@
             this.line23.X2 = 10.044F;
             this.line23.Y1 = 3.918F;
             this.line23.Y2 = 2.504001F;
+            // 
+            // textBox4
+            // 
+            this.textBox4.Height = 0.3040001F;
+            this.textBox4.Left = 1.058001F;
+            this.textBox4.Name = "textBox4";
+            this.textBox4.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
+    "ddo-char-set: 0";
+            this.textBox4.Text = "HKD";
+            this.textBox4.Top = 2.991001F;
+            this.textBox4.Width = 0.917F;
+            // 
+            // textBox6
+            // 
+            this.textBox6.Height = 0.2909999F;
+            this.textBox6.Left = 1.06F;
+            this.textBox6.Name = "textBox6";
+            this.textBox6.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
+    "ddo-char-set: 0";
+            this.textBox6.Text = "USD";
+            this.textBox6.Top = 3.299F;
+            this.textBox6.Width = 0.901F;
+            // 
+            // textBox9
+            // 
+            this.textBox9.Height = 0.262F;
+            this.textBox9.Left = 1.06F;
+            this.textBox9.Name = "textBox9";
+            this.textBox9.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
+    "ddo-char-set: 0";
+            this.textBox9.Text = "VND";
+            this.textBox9.Top = 3.612F;
+            this.textBox9.Width = 0.901F;
+            // 
+            // line2
+            // 
+            this.line2.Height = 1.413999F;
+            this.line2.Left = 1.975F;
+            this.line2.LineWeight = 1F;
+            this.line2.Name = "line2";
+            this.line2.Top = 2.504001F;
+            this.line2.Width = 0F;
+            this.line2.X1 = 1.975F;
+            this.line2.X2 = 1.975F;
+            this.line2.Y1 = 3.918F;
+            this.line2.Y2 = 2.504001F;
+            // 
+            // line24
+            // 
+            this.line24.Height = 0.971F;
+            this.line24.Left = 1.052F;
+            this.line24.LineWeight = 1F;
+            this.line24.Name = "line24";
+            this.line24.Top = 2.947F;
+            this.line24.Width = 0.001999974F;
+            this.line24.X1 = 1.054F;
+            this.line24.X2 = 1.052F;
+            this.line24.Y1 = 3.918F;
+            this.line24.Y2 = 2.947F;
+            // 
+            // line25
+            // 
+            this.line25.Height = 0F;
+            this.line25.Left = 1.054F;
+            this.line25.LineWeight = 1F;
+            this.line25.Name = "line25";
+            this.line25.Top = 2.947F;
+            this.line25.Width = 2.485F;
+            this.line25.X1 = 1.054F;
+            this.line25.X2 = 3.539F;
+            this.line25.Y1 = 2.947F;
+            this.line25.Y2 = 2.947F;
+            // 
+            // line4
+            // 
+            this.line4.Height = 0F;
+            this.line4.Left = 1.052F;
+            this.line4.LineWeight = 1F;
+            this.line4.Name = "line4";
+            this.line4.Top = 3.918F;
+            this.line4.Width = 2.487F;
+            this.line4.X1 = 1.052F;
+            this.line4.X2 = 3.539F;
+            this.line4.Y1 = 3.918F;
+            this.line4.Y2 = 3.918F;
             // 
             // pageFooter
             // 
@@ -927,78 +999,6 @@
             this.reportFooter1.Name = "reportFooter1";
             this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
             // 
-            // textBox4
-            // 
-            this.textBox4.Height = 0.3040001F;
-            this.textBox4.Left = 1.058001F;
-            this.textBox4.Name = "textBox4";
-            this.textBox4.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
-    "ddo-char-set: 0";
-            this.textBox4.Text = "HKD";
-            this.textBox4.Top = 2.991001F;
-            this.textBox4.Width = 0.917F;
-            // 
-            // textBox6
-            // 
-            this.textBox6.Height = 0.2909999F;
-            this.textBox6.Left = 1.06F;
-            this.textBox6.Name = "textBox6";
-            this.textBox6.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
-    "ddo-char-set: 0";
-            this.textBox6.Text = "PHP";
-            this.textBox6.Top = 3.299F;
-            this.textBox6.Width = 0.901F;
-            // 
-            // textBox9
-            // 
-            this.textBox9.Height = 0.262F;
-            this.textBox9.Left = 1.06F;
-            this.textBox9.Name = "textBox9";
-            this.textBox9.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
-    "ddo-char-set: 0";
-            this.textBox9.Text = "UDC";
-            this.textBox9.Top = 3.612F;
-            this.textBox9.Width = 0.901F;
-            // 
-            // line24
-            // 
-            this.line24.Height = 0.971F;
-            this.line24.Left = 1.052F;
-            this.line24.LineWeight = 1F;
-            this.line24.Name = "line24";
-            this.line24.Top = 2.947F;
-            this.line24.Width = 0.001999974F;
-            this.line24.X1 = 1.054F;
-            this.line24.X2 = 1.052F;
-            this.line24.Y1 = 3.918F;
-            this.line24.Y2 = 2.947F;
-            // 
-            // line25
-            // 
-            this.line25.Height = 0F;
-            this.line25.Left = 1.054F;
-            this.line25.LineWeight = 1F;
-            this.line25.Name = "line25";
-            this.line25.Top = 2.947F;
-            this.line25.Width = 2.485F;
-            this.line25.X1 = 1.054F;
-            this.line25.X2 = 3.539F;
-            this.line25.Y1 = 2.947F;
-            this.line25.Y2 = 2.947F;
-            // 
-            // line4
-            // 
-            this.line4.Height = 0F;
-            this.line4.Left = 1.052F;
-            this.line4.LineWeight = 1F;
-            this.line4.Name = "line4";
-            this.line4.Top = 3.918F;
-            this.line4.Width = 2.487F;
-            this.line4.X1 = 1.052F;
-            this.line4.X2 = 3.539F;
-            this.line4.Y1 = 3.918F;
-            this.line4.Y2 = 3.918F;
-            // 
             // AtRptSalaryStatement_UE_Summary
             // 
             this.Culture = new System.Globalization.CultureInfo("zh-HK");
@@ -1020,19 +1020,19 @@
             "lic", "Heading2", "Normal"));
             this.StyleSheet.Add(new DDCssLib.StyleSheetRule("font-size: 13pt; font-weight: bold", "Heading3", "Normal"));
             ((System.ComponentModel.ISupportInitialize)(this.tbComm_HKD)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbComm_PHP)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbComm_USD)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbPenalty_HKD)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPenalty_PHP)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPenalty_USD)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbPaidComm_HKD)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPaidComm_PHP)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPaidComm_USD)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox5)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtStarRefOne)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbComm_TWD)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPaidComm_TWD)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPenalty_TWD)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbComm_VND)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPaidComm_VND)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPenalty_VND)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox20)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbRoll_PHP)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbRoll_TWD)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbRoll_USD)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbRoll_VND)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbRoll_HKD)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox17)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox13)).EndInit();
@@ -1043,6 +1043,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtActualreceivablesAmt)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbPaidCommTotalToHKD)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox4)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox6)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox9)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox8)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label18)).EndInit();
@@ -1052,9 +1055,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.label3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox4)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox6)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox9)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }
@@ -1064,23 +1064,23 @@
         private DataDynamics.ActiveReports.ReportHeader reportHeader1;
         private DataDynamics.ActiveReports.ReportFooter reportFooter1;
         private DataDynamics.ActiveReports.TextBox tbComm_HKD;
-        private DataDynamics.ActiveReports.TextBox tbComm_PHP;
+        private DataDynamics.ActiveReports.TextBox tbComm_USD;
         private DataDynamics.ActiveReports.TextBox tbPenalty_HKD;
-        private DataDynamics.ActiveReports.TextBox tbPenalty_PHP;
+        private DataDynamics.ActiveReports.TextBox tbPenalty_USD;
         private DataDynamics.ActiveReports.TextBox tbPaidComm_HKD;
-        private DataDynamics.ActiveReports.TextBox tbPaidComm_PHP;
+        private DataDynamics.ActiveReports.TextBox tbPaidComm_USD;
         private DataDynamics.ActiveReports.TextBox textBox5;
         private DataDynamics.ActiveReports.Label txtTitle;
         private DataDynamics.ActiveReports.TextBox textBox8;
         private DataDynamics.ActiveReports.Label label18;
-        private DataDynamics.ActiveReports.TextBox tbComm_TWD;
-        private DataDynamics.ActiveReports.TextBox tbPaidComm_TWD;
-        private DataDynamics.ActiveReports.TextBox tbPenalty_TWD;
+        private DataDynamics.ActiveReports.TextBox tbComm_VND;
+        private DataDynamics.ActiveReports.TextBox tbPaidComm_VND;
+        private DataDynamics.ActiveReports.TextBox tbPenalty_VND;
         private DataDynamics.ActiveReports.TextBox txtStarRefOne;
         private DataDynamics.ActiveReports.Line line10;
         private DataDynamics.ActiveReports.TextBox textBox20;
-        private DataDynamics.ActiveReports.TextBox tbRoll_PHP;
-        private DataDynamics.ActiveReports.TextBox tbRoll_TWD;
+        private DataDynamics.ActiveReports.TextBox tbRoll_USD;
+        private DataDynamics.ActiveReports.TextBox tbRoll_VND;
         private DataDynamics.ActiveReports.TextBox tbRoll_HKD;
         private DataDynamics.ActiveReports.Line line15;
         private DataDynamics.ActiveReports.TextBox textBox17;
