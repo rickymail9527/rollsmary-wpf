@@ -1,4 +1,5 @@
-﻿using RollsMary.Data.Infos.Report;
+﻿using Newtonsoft.Json;
+using RollsMary.Data.Infos.Report;
 using RollsMary.Queue.DataContext;
 using RollsMary.Queue.Helper;
 using RollsMary.Queue.Model;
@@ -28,7 +29,8 @@ namespace RollsMary.Queue {
                     __info.UpdateApiLog(pData);
                     return;
                 }
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex, pData, "Error To CallApi");
             }
             //首先會到各自的keyType function找ApiName，如果找到，則run
@@ -36,68 +38,99 @@ namespace RollsMary.Queue {
             bool _isFind = false;
             if (pData.wQueueType == QueueType.Sms_Internal) {
                 CallApi_Sms_Internal(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.Sms_SunPeople) {
+            }
+            else if (pData.wQueueType == QueueType.Sms_SunPeople) {
                 CallApi_Sms_SunPeople(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.Sms_SunSMS || pData.wQueueType == QueueType.SMS_SUN_MTHINT) {
+            }
+            else if (pData.wQueueType == QueueType.Sms_SunSMS || pData.wQueueType == QueueType.SMS_SUN_MTHINT) {
                 CallApi_Sms_SunSMS(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.Sms_UO || pData.wQueueType == QueueType.SMS_MTHINT) {
+            }
+            else if (pData.wQueueType == QueueType.Sms_UO || pData.wQueueType == QueueType.SMS_MTHINT) {
                 System.Threading.Thread.Sleep(ApiUtil.GetSms_UODelayTimeOut());
                 CallApi_Sms_UO(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.CRM) {
+            }
+            else if (pData.wQueueType == QueueType.CRM) {
                 CallApi_CRM(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.MD_Trip_SMS) {
+            }
+            else if (pData.wQueueType == QueueType.MD_Trip_SMS) {
                 CallApi_MD_Trip_SMS(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.CRM_TRIP) {
+            }
+            else if (pData.wQueueType == QueueType.CRM_TRIP) {
                 CallApi_CRM_Trip(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.UOApp) {
+            }
+            else if (pData.wQueueType == QueueType.UOApp) {
                 CallApi_UOApp(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.SUNApp) {
+            }
+            else if (pData.wQueueType == QueueType.SUNApp) {
                 CallApi_SUNApp(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.BTM) {
+            }
+            else if (pData.wQueueType == QueueType.BTM) {
                 CallApi_BTM(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.BNU_VISA) {
+            }
+            else if (pData.wQueueType == QueueType.BNU_VISA) {
                 CallApi_BNU(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.ApiLog_DBJob) {
+            }
+            else if (pData.wQueueType == QueueType.ApiLog_DBJob) {
                 CallApi_ApiLogDbJob(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.CaliApi) {
+            }
+            else if (pData.wQueueType == QueueType.CaliApi) {
                 CallApi_CaliApi(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.SmartApi) {
+            }
+            else if (pData.wQueueType == QueueType.SmartApi) {
                 CallApi_SmartApi(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.Suncity) {
+            }
+            else if (pData.wQueueType == QueueType.Suncity) {
                 CallApi_Suncity(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.Centroid) {
+            }
+            else if (pData.wQueueType == QueueType.Centroid) {
                 CallApi_Centroid(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.SYNCOPSETTLE || pData.wApiName == "SyncOperateSettle") {
+            }
+            else if (pData.wQueueType == QueueType.SYNCOPSETTLE || pData.wApiName == "SyncOperateSettle") {
                 CallApi_SyncOpSettle(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.Other && pData.wApiName != ENUM_API_NAME.sms_TelbRequest.ToString()) {
+            }
+            else if (pData.wQueueType == QueueType.Other && pData.wApiName != ENUM_API_NAME.sms_TelbRequest.ToString()) {
                 CallApi_Other(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.TG) {
+            }
+            else if (pData.wQueueType == QueueType.TG) {
                 CallApi_TG(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.SOFITEL_FXRATE) {
+            }
+            else if (pData.wQueueType == QueueType.SOFITEL_FXRATE) {
                 CallApi_Sofitel_FxRate(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.LUCKY_DRAW) {
+            }
+            else if (pData.wQueueType == QueueType.LUCKY_DRAW) {
                 CallApi_Lucky_Draw(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.SMS_OPSMAN) {
+            }
+            else if (pData.wQueueType == QueueType.SMS_OPSMAN) {
                 CallApi_OpsMan(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.SMS_V2ARTICLE) {
+            }
+            else if (pData.wQueueType == QueueType.SMS_V2ARTICLE) {
                 CallApi_V2Article(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.Telebet) {
+            }
+            else if (pData.wQueueType == QueueType.Telebet) {
                 CallApi_Telebet(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.SUNPBX) {
+            }
+            else if (pData.wQueueType == QueueType.SUNPBX) {
                 CallApi_SUNPBX(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.SUN_POKER) {
+            }
+            else if (pData.wQueueType == QueueType.SUN_POKER) {
                 CallApi_SUN_POKER(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.SUNERP_API) {
+            }
+            else if (pData.wQueueType == QueueType.SUNERP_API) {
                 CallApi_SUNERP_API(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.SMS_SC) {
+            }
+            else if (pData.wQueueType == QueueType.SMS_SC) {
                 CallApi_SMS_SC(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.SUNFACE) {
+            }
+            else if (pData.wQueueType == QueueType.SUNFACE) {
                 CallApi_SunFace(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.NOTIFYURL) {
+            }
+            else if (pData.wQueueType == QueueType.NOTIFYURL) {
                 CallApi_NotifyUrl(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.MaryOther) {
+            }
+            else if (pData.wQueueType == QueueType.MaryOther) {
                 CallApi_MaryOther(pData, ref _isFind);
-            } else if (pData.wQueueType == QueueType.SMS_SFAPPS) {
+            }
+            else if (pData.wQueueType == QueueType.SMS_SFAPPS) {
                 CallApi_SMS_SFApps(pData, ref _isFind);
             }
 
@@ -142,7 +175,8 @@ namespace RollsMary.Queue {
             "MDMONITORLSTSMS","OP_TELEBET_MONITORING_SMS", "BDREMINDERFOLLOWSMS","AGENTSPECIALCREATESMS", "AGENTSPECIALCREATEREMINDSMS","SCMV3_OP_TELEBET_MONITORING_SMS","SCMV3_START_TELEBETTING_SMS","SCMV3_TELB_NEWCUSTOMER_SMS","SCMV3_TELB_RESENDPW_SMS","SCMV3_TELB_RESETPW_SMS",
             "SCMV3_TELB_AGENT_WEBPW_SMS","SCMV3_TELB_EXIT_SMS","SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS","SCMV3_TELB_WALLET_CUST_FUND_OUT_SMS","SCMV3_TELB_FUND_IN_FROM_EASYBET_SMS","SCMV3_TELEBET_EXCHANGE", "MTB_TELEBET_EXCHANGE","SCMV3_TELB_AGENT_DAILY_SUM_SMS","SCMV3_EASYBET_AGENT_DAILY_SMS","SCMV3_TELB_DATA_MONITORING_SMS","SCMV3_EASYBET_SUNPEOPLE_DAILY_SMS",
             "SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT_SMS","SCMV3_SUNPEOPLE_EASYBET_FUND_OUT_SMS","SCMV3_TELEBET_CHANGE_ZONE_SMS","ZONEDAYCUTOFF","SCMV3_MORE_THAN_EIGHT_MILLION_DAILY_SMS","OPERATERMSMS","AGENTPROFILECREDITSET_SMS","POKER_ACTIONSHIFTCUT_PROCESS","SCMV3_TELB_AGENT_RESET_WEBPW_SMS","AGENTPROFILECONDITIONSET_MARKERRETURNDAY_SMS",
-            "SMSIOUFOROVEROUTSTANDINGHALF","AGENTACCOUNTTYPE_G_SMS", "SMSPITTRAN_10MLOSS","CHECK_IF_NEED_CHECKIN_REMIND_COMP","RECAL_CHIPTRAN_FOR_INT","OPERATE_CUST_WIN_DOUBLE_SMS","PREFERENCE_AGENTPREFERENCEDTL_PROCESS", "CF_AGENT_UPDATE", "CF_AGENT_CHIPINT", "SF_LOGOUT", "LDAP_AD_CHECK"};
+            "SMSIOUFOROVEROUTSTANDINGHALF","AGENTACCOUNTTYPE_G_SMS", "SMSPITTRAN_10MLOSS","CHECK_IF_NEED_CHECKIN_REMIND_COMP","RECAL_CHIPTRAN_FOR_INT","OPERATE_CUST_WIN_DOUBLE_SMS","PREFERENCE_AGENTPREFERENCEDTL_PROCESS", "CF_AGENT_UPDATE", "CF_AGENT_CHIPINT", "SF_LOGOUT", "LDAP_AD_CHECK",
+            "FCM"};
 
             //因為有些類似call api的需要多次Retry,就需要加到_retryProcsType裡面
             //注意：如果是call多次sp,不建議retry,因為暫時沒做RollBack處理
@@ -175,24 +209,31 @@ namespace RollsMary.Queue {
                                 sValue = spParam.Substring(spParam.IndexOf("=") + 1, spParam.Length - spParam.IndexOf("=") - 1);
                                 if (spParam.StartsWith("@RowID")) {
                                     sRowID = sValue;
-                                } else if (spParam.StartsWith("@pSeqNo")) {
+                                }
+                                else if (spParam.StartsWith("@pSeqNo")) {
                                     sSeqNo = sValue;
-                                } else if (spParam.StartsWith("@pAgentCodeIn")) {
+                                }
+                                else if (spParam.StartsWith("@pAgentCodeIn")) {
                                     sAgentCodeIn = sValue;
-                                } else if (spParam.StartsWith("@pIntroducer")) {
+                                }
+                                else if (spParam.StartsWith("@pIntroducer")) {
                                     sIntroducer = sValue;
-                                } else if (spParam.StartsWith("@pLastSectionNo")) {
+                                }
+                                else if (spParam.StartsWith("@pLastSectionNo")) {
                                     sLastSectionNo = sValue;
-                                } else if (spParam.StartsWith("@pStatusOperate")) {
+                                }
+                                else if (spParam.StartsWith("@pStatusOperate")) {
                                     sStatusOperate = sValue;
-                                } else if (spParam.StartsWith("@pSetStatusPlace")) {
+                                }
+                                else if (spParam.StartsWith("@pSetStatusPlace")) {
                                     sSetStatusPlace = sValue;
                                 }
                             }
                             ProcessOperateRmSMS(pData.wCompNo.Value, Convert.ToInt64(sRowID), sAgentCodeIn, Convert.ToInt32(sSeqNo), sIntroducer, Convert.ToInt32(sLastSectionNo), sStatusOperate, sSetStatusPlace);
                             ProcessQueProcs(pData.RowID, ref pRtnBatchNo);
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -211,7 +252,8 @@ namespace RollsMary.Queue {
                             //    }
                             //    pChipIntTmpRowID = Convert.ToInt64(pChipIntTmpRowIDStr);
                             //    ProcessAgentTranLogSMS(pChipIntTmpRowID);
-                        } else if (!string.IsNullOrEmpty(pRtnBatchNo)) {
+                        }
+                        else if (!string.IsNullOrEmpty(pRtnBatchNo)) {
                             pData.wSpParam = pData.wSpParam.Replace(" ", "");
                             spParamLst = pData.wSpParam.Split(',');
                             string pYear = "";
@@ -219,7 +261,8 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pYear")) {
                                     pYear = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pMonth")) {
+                                }
+                                else if (spParam.StartsWith("@pMonth")) {
                                     pMonth = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
@@ -236,9 +279,11 @@ namespace RollsMary.Queue {
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pDate")) {
                                 pDateStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pMType")) {
+                            }
+                            else if (spParam.StartsWith("@pMType")) {
                                 pMType = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pTel")) {
+                            }
+                            else if (spParam.StartsWith("@pTel")) {
                                 pTel = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
@@ -255,13 +300,15 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pDate")) {
                                     pSMSDateStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pAgentCodeIn")) {
+                                }
+                                else if (spParam.StartsWith("@pAgentCodeIn")) {
                                     pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
                             pSMSDate = Convert.ToDateTime(pSMSDateStr);
                             ProcessEasyBetAgentDailySMS(pAgentCodeIn, pSMSDate);
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
@@ -280,7 +327,8 @@ namespace RollsMary.Queue {
                             }
                             pAgentTranLogRowID = Convert.ToInt64(pAgentTranLogRowIDStr);
                             ProcessAgentTranLogSMS(pAgentTranLogRowID);
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
@@ -297,7 +345,8 @@ namespace RollsMary.Queue {
                                 }
                             }
                             ProcessThumbnailPhoto(pGuid);
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
@@ -312,15 +361,18 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pDate")) {
                                     pDate = DateTime.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
-                                } else if (spParam.StartsWith("@pAgentCodeIn")) {
+                                }
+                                else if (spParam.StartsWith("@pAgentCodeIn")) {
                                     pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pSettleYearMth")) {
+                                }
+                                else if (spParam.StartsWith("@pSettleYearMth")) {
                                     pSettleYearMth = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
 
                             ProcessExpDaily(pDate, pSettleYearMth, pAgentCodeIn);
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -334,15 +386,18 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pDate")) {
                                     pDate = DateTime.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
-                                } else if (spParam.StartsWith("@pAgentCodeIn")) {
+                                }
+                                else if (spParam.StartsWith("@pAgentCodeIn")) {
                                     pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pSettleYearMth")) {
+                                }
+                                else if (spParam.StartsWith("@pSettleYearMth")) {
                                     pSettleYearMth = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
 
                             ProcessExpDailyV3(pDate, pSettleYearMth, pAgentCodeIn);
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -361,12 +416,14 @@ namespace RollsMary.Queue {
                             if (!string.IsNullOrEmpty(_agentCodeIn)) {
                                 AtRptAccAppFormReport _rpt = new AtRptAccAppFormReport(_agentCodeIn);
                                 _rpt.SavePDFReport();
-                            } else {
+                            }
+                            else {
                                 WriteEventLog("Record Not Found");
                                 __info.UpdateQueProcs(pData.RowID, "Record Not Found");
                             }
                             ProcessQueProcs(pData.RowID, ref pRtnBatchNo);
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -377,7 +434,8 @@ namespace RollsMary.Queue {
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pDate")) {
                                 pDate = DateTime.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
-                            } else if (spParam.StartsWith("@pAgentCodeIn")) {
+                            }
+                            else if (spParam.StartsWith("@pAgentCodeIn")) {
                                 _agentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
@@ -417,16 +475,19 @@ namespace RollsMary.Queue {
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pAgentCodeIn")) {
                                 pRoomApprovalAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pBookingRoomRidXML")) {
+                            }
+                            else if (spParam.StartsWith("@pBookingRoomRidXML")) {
                                 string _spParam = "";
                                 _spParam = spParam.Replace("wRoomBookingRid", " wRoomBookingRid ");
                                 _spParam = _spParam.Replace("wCheckInDate", " wCheckInDate ");
                                 _spParam = _spParam.Replace("@pBookingRoomRidXML=N'<DataSet>", "<DataSet>");
                                 _spParam = _spParam.Replace("</DataSet>'", "</DataSet>");
                                 pBookingRoomRidXML = _spParam;
-                            } else if (spParam.StartsWith("@pGuid")) {
+                            }
+                            else if (spParam.StartsWith("@pGuid")) {
                                 pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pLangCd")) {
+                            }
+                            else if (spParam.StartsWith("@pLangCd")) {
                                 pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
@@ -441,16 +502,19 @@ namespace RollsMary.Queue {
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pAgentCodeIn")) {
                                 pAgRoomApprovalAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pBookingRoomRidXML")) {
+                            }
+                            else if (spParam.StartsWith("@pBookingRoomRidXML")) {
                                 string _spParam = spParam.Replace("Record", "Record ");
                                 _spParam = spParam.Replace("wRoomBookingRid", " wRoomBookingRid ");
                                 _spParam = _spParam.Replace("wCheckInDate", " wCheckInDate ");
                                 _spParam = _spParam.Replace("@pBookingRoomRidXML=N'<DataSet>", "<DataSet>");
                                 _spParam = _spParam.Replace("</DataSet>'", "</DataSet>");
                                 @pAgBookingRoomRidXML = _spParam;
-                            } else if (spParam.StartsWith("@pGuid")) {
+                            }
+                            else if (spParam.StartsWith("@pGuid")) {
                                 pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pLangCd")) {
+                            }
+                            else if (spParam.StartsWith("@pLangCd")) {
                                 pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
@@ -463,9 +527,11 @@ namespace RollsMary.Queue {
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pBookingRid")) {
                                 pBookingRid = long.Parse(spParam.Substring(spParam.Replace("'", "").IndexOf("=") + 1));
-                            } else if (spParam.StartsWith("@pGuid")) {
+                            }
+                            else if (spParam.StartsWith("@pGuid")) {
                                 pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pLangCd")) {
+                            }
+                            else if (spParam.StartsWith("@pLangCd")) {
                                 pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
@@ -480,16 +546,19 @@ namespace RollsMary.Queue {
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pAgentCodeIn")) {
                                 pApprovalAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pPassengerRidXML")) {
+                            }
+                            else if (spParam.StartsWith("@pPassengerRidXML")) {
                                 string _spParam = spParam.Replace("Record", "Record ");
                                 _spParam = _spParam.Replace("wPassengerName", " wPassengerName ");
                                 _spParam = _spParam.Replace("wIsWait", " wIsWait ");
                                 _spParam = _spParam.Replace("@pPassengerRidXML=N'<DataSet>", "<DataSet>");
                                 _spParam = _spParam.Replace("</DataSet>'", "</DataSet>");
                                 pPDRidXML = _spParam;
-                            } else if (spParam.StartsWith("@pGuid")) {
+                            }
+                            else if (spParam.StartsWith("@pGuid")) {
                                 pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pLangCd")) {
+                            }
+                            else if (spParam.StartsWith("@pLangCd")) {
                                 pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
@@ -504,16 +573,19 @@ namespace RollsMary.Queue {
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pAgentCodeIn")) {
                                 pApprovAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pPassengerRidXML")) {
+                            }
+                            else if (spParam.StartsWith("@pPassengerRidXML")) {
                                 string _spParam = spParam.Replace("Record", "Record ");
                                 _spParam = _spParam.Replace("wPassengerName", " wPassengerName ");
                                 _spParam = _spParam.Replace("wIsWait", " wIsWait ");
                                 _spParam = _spParam.Replace("@pPassengerRidXML=N'<DataSet>", "<DataSet>");
                                 _spParam = _spParam.Replace("</DataSet>'", "</DataSet>");
                                 pRidXML = _spParam;
-                            } else if (spParam.StartsWith("@pGuid")) {
+                            }
+                            else if (spParam.StartsWith("@pGuid")) {
                                 pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pLangCd")) {
+                            }
+                            else if (spParam.StartsWith("@pLangCd")) {
                                 pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
@@ -526,9 +598,11 @@ namespace RollsMary.Queue {
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pBookingRid")) {
                                 pBookingRid = long.Parse(spParam.Substring(spParam.Replace("'", "").IndexOf("=") + 1));
-                            } else if (spParam.StartsWith("@pGuid")) {
+                            }
+                            else if (spParam.StartsWith("@pGuid")) {
                                 pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pLangCd")) {
+                            }
+                            else if (spParam.StartsWith("@pLangCd")) {
                                 pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
@@ -541,9 +615,11 @@ namespace RollsMary.Queue {
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pBookingRid")) {
                                 pBookingRid = long.Parse(spParam.Substring(spParam.Replace("'", "").IndexOf("=") + 1));
-                            } else if (spParam.StartsWith("@pGuid")) {
+                            }
+                            else if (spParam.StartsWith("@pGuid")) {
                                 pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pLangCd")) {
+                            }
+                            else if (spParam.StartsWith("@pLangCd")) {
                                 pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
@@ -558,14 +634,17 @@ namespace RollsMary.Queue {
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pAgentCodeIn")) {
                                 pPrivatePlaneAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pBookingRidXML")) {
+                            }
+                            else if (spParam.StartsWith("@pBookingRidXML")) {
                                 string _spParam = spParam.Replace("Record", "Record ");
                                 _spParam = _spParam.Replace("@pBookingRidXML=N'<DataSet>", "<DataSet>");
                                 _spParam = _spParam.Replace("</DataSet>'", "</DataSet>");
                                 pPrivatePlaneBkRidXML = _spParam;
-                            } else if (spParam.StartsWith("@pGuid")) {
+                            }
+                            else if (spParam.StartsWith("@pGuid")) {
                                 pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pLangCd")) {
+                            }
+                            else if (spParam.StartsWith("@pLangCd")) {
                                 pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
@@ -578,9 +657,11 @@ namespace RollsMary.Queue {
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pBookingRid")) {
                                 pBookingRid = long.Parse(spParam.Substring(spParam.Replace("'", "").IndexOf("=") + 1));
-                            } else if (spParam.StartsWith("@pGuid")) {
+                            }
+                            else if (spParam.StartsWith("@pGuid")) {
                                 pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pLangCd")) {
+                            }
+                            else if (spParam.StartsWith("@pLangCd")) {
                                 pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
@@ -593,9 +674,11 @@ namespace RollsMary.Queue {
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pBookingRid")) {
                                 pBookingRid = long.Parse(spParam.Substring(spParam.Replace("'", "").IndexOf("=") + 1));
-                            } else if (spParam.StartsWith("@pGuid")) {
+                            }
+                            else if (spParam.StartsWith("@pGuid")) {
                                 pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pLangCd")) {
+                            }
+                            else if (spParam.StartsWith("@pLangCd")) {
                                 pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
@@ -608,9 +691,11 @@ namespace RollsMary.Queue {
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pBookingRid")) {
                                 pBookingRid = long.Parse(spParam.Substring(spParam.Replace("'", "").IndexOf("=") + 1));
-                            } else if (spParam.StartsWith("@pGuid")) {
+                            }
+                            else if (spParam.StartsWith("@pGuid")) {
                                 pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pLangCd")) {
+                            }
+                            else if (spParam.StartsWith("@pLangCd")) {
                                 pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
@@ -624,9 +709,11 @@ namespace RollsMary.Queue {
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pBookingRid")) {
                                 pBookingRid = long.Parse(spParam.Substring(spParam.Replace("'", "").IndexOf("=") + 1));
-                            } else if (spParam.StartsWith("@pGuid")) {
+                            }
+                            else if (spParam.StartsWith("@pGuid")) {
                                 pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pLangCd")) {
+                            }
+                            else if (spParam.StartsWith("@pLangCd")) {
                                 pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
@@ -640,9 +727,11 @@ namespace RollsMary.Queue {
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pBookingRid")) {
                                 pBookingRid = long.Parse(spParam.Substring(spParam.Replace("'", "").IndexOf("=") + 1));
-                            } else if (spParam.StartsWith("@pGuid")) {
+                            }
+                            else if (spParam.StartsWith("@pGuid")) {
                                 pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pLangCd")) {
+                            }
+                            else if (spParam.StartsWith("@pLangCd")) {
                                 pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
@@ -668,7 +757,8 @@ namespace RollsMary.Queue {
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pYearMth")) {
                                 _yearMth = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pAgentCodeIn")) {
+                            }
+                            else if (spParam.StartsWith("@pAgentCodeIn")) {
                                 _agentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
@@ -681,7 +771,8 @@ namespace RollsMary.Queue {
                             LogUtil.Log(LogType.Info, "SALARYPDF SUCCESS");
 
                             ProcessQueProcs(pData.RowID, ref pRtnBatchNo);
-                        } else {
+                        }
+                        else {
                             LogUtil.Log(LogType.Fatal, "SALARYPDF SUCCESS");
 
                             __info.UpdateQueProcs(pData.RowID, "Generate Salary Statement Fail", "F");
@@ -700,7 +791,8 @@ namespace RollsMary.Queue {
                                 }
                             }
                             ProcessInactiveAgentMDFollowSMS(pAgentCodeIn);
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
@@ -718,7 +810,8 @@ namespace RollsMary.Queue {
                                 }
                             }
                             ProcessMDAgentFollowMovementSMS(pRowID);
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
@@ -736,7 +829,8 @@ namespace RollsMary.Queue {
                                 }
                             }
                             MDAGENTIDENTITYBATCHUPDATESMS(pRowID);
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
@@ -754,7 +848,8 @@ namespace RollsMary.Queue {
                                 }
                             }
                             ProcessIOUWarnOneDayToOverdueSMS(pRefNo);
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
@@ -771,7 +866,8 @@ namespace RollsMary.Queue {
                                 }
                             }
                             ProcessAccountTypeUpV2SMS(pAgentAccountTypeTranV2Rid, "ACCOUNTTYPE_UPV2SMS");
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
@@ -788,7 +884,8 @@ namespace RollsMary.Queue {
                                 }
                             }
                             ProcessAccountTypeNearlyDownV2SMS(pAgentAccountTypeTranV2Rid, "ACCOUNTTYPE_NEARLYDOWNV2SMS");
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
@@ -803,12 +900,14 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pAgentCodeIn")) {
                                     pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pTemplateType")) {
+                                }
+                                else if (spParam.StartsWith("@pTemplateType")) {
                                     pTemplateType = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
                             ProcessIntroduceFollowStaffSMS(pAgentCodeIn, pTemplateType);
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
@@ -829,14 +928,16 @@ namespace RollsMary.Queue {
                             foreach (string _spParam in spParamLst) {
                                 if (_spParam.StartsWith("@pSendDateTime")) {
                                     _sendDateTimeStr = _spParam.Substring(_spParam.IndexOf("\'") + 1, _spParam.LastIndexOf("\'") - 1 - _spParam.IndexOf("\'"));
-                                } else if (_spParam.StartsWith("@pAgentCodeIn")) {
+                                }
+                                else if (_spParam.StartsWith("@pAgentCodeIn")) {
                                     pAgentCodeIn = _spParam.Substring(_spParam.IndexOf("\'") + 1, _spParam.LastIndexOf("\'") - 1 - _spParam.IndexOf("\'"));
                                 }
                             }
                             _sendDateTime = Convert.ToDateTime(_sendDateTimeStr);
                             ProcessBirthDayRemindSMS(pAgentCodeIn, _sendDateTime, _procsType);
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
@@ -848,7 +949,8 @@ namespace RollsMary.Queue {
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pAgentCodeIn")) {
                                 pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                            } else if (spParam.StartsWith("@pCompNo")) {
+                            }
+                            else if (spParam.StartsWith("@pCompNo")) {
                                 pCompNo = spParam.Substring(spParam.IndexOf("=") + 1);
                             }
                         }
@@ -875,14 +977,16 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pRefNo")) {
                                     pRefNo = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pIsShift")) {
+                                }
+                                else if (spParam.StartsWith("@pIsShift")) {
                                     _pIsShift = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
                             ProcessOperateTableHisSMS(pRefNo, _pIsShift);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -900,9 +1004,11 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pThisDayStartDateTime")) {
                                     _thisDayStartDateTimeStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pThisDayEndDateTime")) {
+                                }
+                                else if (spParam.StartsWith("@pThisDayEndDateTime")) {
                                     _thisDayEndDateTimeStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pType")) {
+                                }
+                                else if (spParam.StartsWith("@pType")) {
                                     _type = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
@@ -917,7 +1023,8 @@ namespace RollsMary.Queue {
                             ProcessOpsTotalWinLossRollingByDateSMS(_param);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
@@ -937,7 +1044,8 @@ namespace RollsMary.Queue {
                             ProcessTelebetWalletAgentAssignPointSMS(_RowID);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -956,7 +1064,8 @@ namespace RollsMary.Queue {
                             ProcessTelebetWalletCustFundOutSMS(_RowID);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -974,7 +1083,8 @@ namespace RollsMary.Queue {
                             }
                             pSMSDate = Convert.ToDateTime(pSMSDateStr);
                             ProcessEasyBetDailySMS(pSMSDate);
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
 
@@ -998,7 +1108,8 @@ namespace RollsMary.Queue {
                             }
                             ProcessAgentSpecialCreateSMS(pAgentCodeIn);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1011,15 +1122,18 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pAgentCodeIn")) {
                                     pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pRemindAgentType")) {
+                                }
+                                else if (spParam.StartsWith("@pRemindAgentType")) {
                                     pRemindAgentType = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pRemindType")) {
+                                }
+                                else if (spParam.StartsWith("@pRemindType")) {
                                     pRemindType = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
                             ProcessAgentSpecialCreateRemindSMS(pAgentCodeIn, pRemindAgentType, pRemindType);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1039,7 +1153,8 @@ namespace RollsMary.Queue {
                             pSMSDate = Convert.ToDateTime(pSMSDateStr);
                             ProcessMDMonitorLstSMS(pSMSDate);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1059,7 +1174,8 @@ namespace RollsMary.Queue {
                             foreach (string _spParam in spParamLst) {
                                 if (_spParam.StartsWith("@pBirthDate")) {
                                     __birthDateStr = _spParam.Substring(_spParam.IndexOf("\'") + 1, _spParam.LastIndexOf("\'") - 1 - _spParam.IndexOf("\'"));
-                                } else if (_spParam.StartsWith("@pSendDateTime")) {
+                                }
+                                else if (_spParam.StartsWith("@pSendDateTime")) {
                                     _sendDateTimeStr = _spParam.Substring(_spParam.IndexOf("\'") + 1, _spParam.LastIndexOf("\'") - 1 - _spParam.IndexOf("\'"));
                                 }
                             }
@@ -1069,7 +1185,8 @@ namespace RollsMary.Queue {
                             ProcessVIPBirthDayRemindSMS(_birthDateTime, _sendDateTime, _procsType);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1086,20 +1203,25 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pOpStatus")) {
                                     _pOpStatus = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pOpRefNo")) {
+                                }
+                                else if (spParam.StartsWith("@pOpRefNo")) {
                                     _pOpRefNo = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pTelbCustomerID")) {
+                                }
+                                else if (spParam.StartsWith("@pTelbCustomerID")) {
                                     _pTelbCustomerID = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pTableName")) {
+                                }
+                                else if (spParam.StartsWith("@pTableName")) {
                                     _pTableName = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pSeatID")) {
+                                }
+                                else if (spParam.StartsWith("@pSeatID")) {
                                     _pSeatIDStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
                             ProcessOpTeleBetMonitoringSMS(_pOpStatus, _pOpRefNo, _pTelbCustomerID, _pTableName, Convert.ToInt32(_pSeatIDStr));
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1116,20 +1238,25 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pOpStatus")) {
                                     _pOpStatus = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pOpRefNo")) {
+                                }
+                                else if (spParam.StartsWith("@pOpRefNo")) {
                                     _pOpRefNo = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pTelbCustomerID")) {
+                                }
+                                else if (spParam.StartsWith("@pTelbCustomerID")) {
                                     _pTelbCustomerID = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pTableName")) {
+                                }
+                                else if (spParam.StartsWith("@pTableName")) {
                                     _pTableName = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pSeatID")) {
+                                }
+                                else if (spParam.StartsWith("@pSeatID")) {
                                     _pSeatIDStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
                             ProcessOpTeleBetMonitoringSMS(_pOpStatus, _pOpRefNo, _pTelbCustomerID, _pTableName, Convert.ToInt32(_pSeatIDStr));
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1145,7 +1272,8 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pCurDateTime")) {
                                     pSMSDateStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pDaysBeforeBD")) {
+                                }
+                                else if (spParam.StartsWith("@pDaysBeforeBD")) {
                                     pDaysBeforeBDStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
@@ -1154,7 +1282,8 @@ namespace RollsMary.Queue {
                             ProcessBirthdayReminderFollowSMS(pSMSDate, pDaysBeforeBD);
 
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1166,15 +1295,18 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pRowID")) {
                                     pRowID = long.Parse(spParam.Substring(spParam.Replace("'", "").IndexOf("=") + 1));
-                                } else if (spParam.StartsWith("@pGuid")) {
+                                }
+                                else if (spParam.StartsWith("@pGuid")) {
                                     pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pLangCd")) {
+                                }
+                                else if (spParam.StartsWith("@pLangCd")) {
                                     pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
                             ProcessPurchaseReminderSMSCRM(pRowID, pGuid, pLangCd);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1185,7 +1317,8 @@ namespace RollsMary.Queue {
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pTableRowID")) {
                                 pRowID = long.Parse(spParam.Substring(spParam.Replace("'", "").IndexOf("=") + 1));
-                            } else if (spParam.StartsWith("@pIsExpired")) {
+                            }
+                            else if (spParam.StartsWith("@pIsExpired")) {
                                 pHoldExpired = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
@@ -1204,16 +1337,19 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pCustomerRID")) {
                                     _pCustomerRID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
-                                } else if (spParam.StartsWith("@pCapitalAmt")) {
+                                }
+                                else if (spParam.StartsWith("@pCapitalAmt")) {
                                     _pCapitalAmt = decimal.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
-                                } else if (spParam.StartsWith("@pGunner")) {
+                                }
+                                else if (spParam.StartsWith("@pGunner")) {
                                     _pGunner = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
                             ProcessSCMv3StartTeleBettingSMS(_pCustomerRID, _pCapitalAmt, _pGunner);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1231,7 +1367,8 @@ namespace RollsMary.Queue {
                             ProcessSCMv3TelbNewCustomerSMS(_pCustomerRID);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1249,7 +1386,8 @@ namespace RollsMary.Queue {
                             ProcessSCMv3TelbResendPasswordSMS(_pCustomerRID);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1267,7 +1405,8 @@ namespace RollsMary.Queue {
                             ProcessSCMv3TelbResetPasswordSMS(_pCustomerRID);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1285,7 +1424,8 @@ namespace RollsMary.Queue {
                             ProcessSCMv3TelbAgentWebPasswordSMS(pAgentCodeIn);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1303,7 +1443,8 @@ namespace RollsMary.Queue {
                             ProcessSCMv3TelbAgentResetWebPasswordSMS(pAgentCodeIn);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1321,7 +1462,8 @@ namespace RollsMary.Queue {
                             ProcessSCMv3TelbExitSMS(_pAdmissionID);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1339,7 +1481,8 @@ namespace RollsMary.Queue {
                             ProcessSCMv3TelebetWalletAgentAssignPointSMS(_RowID);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1357,7 +1500,8 @@ namespace RollsMary.Queue {
                             ProcessSCMv3TelebetWalletCustFundOutSMS(_RowID);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1375,7 +1519,8 @@ namespace RollsMary.Queue {
                             ProcessSCMv3TelebetFundInFromEasyBetSMS(_RowID);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1387,14 +1532,16 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pDate")) {
                                     pDate = DateTime.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
-                                } else if (spParam.StartsWith("@pAgentCodeIn")) {
+                                }
+                                else if (spParam.StartsWith("@pAgentCodeIn")) {
                                     _agentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
                             ProcessSCMv3TelbAgentDailySumSMS(_agentCodeIn, pDate);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1404,7 +1551,8 @@ namespace RollsMary.Queue {
                             ProcessSendExchangeSMS(pRtnBatchNo);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1413,7 +1561,8 @@ namespace RollsMary.Queue {
                             ProcessQueProcs(pData.RowID, ref pRtnBatchNo);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1425,14 +1574,16 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pDate")) {
                                     pDate = DateTime.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
-                                } else if (spParam.StartsWith("@pAgentCodeIn")) {
+                                }
+                                else if (spParam.StartsWith("@pAgentCodeIn")) {
                                     _agentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
                             ProcessSCMv3EasyBetAgentDailySMS(_agentCodeIn, pDate);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1446,16 +1597,19 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pCustWinLossTranRID")) {
                                     _RowID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
-                                } else if (spParam.StartsWith("@pLocation")) {
+                                }
+                                else if (spParam.StartsWith("@pLocation")) {
                                     _location = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pIsAddCapital")) {
+                                }
+                                else if (spParam.StartsWith("@pIsAddCapital")) {
                                     _isAddCapital = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
                             ProcessSCMV3CustWinLossSMS(_RowID, _location, _isAddCapital, ref pMsg);
                             if (pMsg == "OK")
                                 __info.UpdateQueProcs(pData.RowID, "Success", "C");
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1473,7 +1627,8 @@ namespace RollsMary.Queue {
                             foreach (string _spParam in spParamLst) {
                                 if (_spParam.StartsWith("@pDeptRespRoomRid")) {
                                     pRowID = long.Parse(_spParam.Substring(_spParam.Replace("'", "").IndexOf("=") + 1));
-                                } else if (_spParam.StartsWith("@pSendDateTime")) {
+                                }
+                                else if (_spParam.StartsWith("@pSendDateTime")) {
                                     _sendDateTimeStr = _spParam.Substring(_spParam.IndexOf("\'") + 1, _spParam.LastIndexOf("\'") - 1 - _spParam.IndexOf("\'"));
                                 }
                             }
@@ -1482,7 +1637,8 @@ namespace RollsMary.Queue {
                             ProcessDeptrespRoomSMSCRM(pRowID, _sendDateTime, _procsType);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1499,7 +1655,8 @@ namespace RollsMary.Queue {
                             ProcessSCMv3EasyBetSunPeopleDailySMS(pDate);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1517,7 +1674,8 @@ namespace RollsMary.Queue {
                             if (pMsg == "OK")
                                 __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1535,7 +1693,8 @@ namespace RollsMary.Queue {
                             ProcessSCMv3SunPeopleEasyBetAssignPointSMS(_RowID);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1553,7 +1712,8 @@ namespace RollsMary.Queue {
                             ProcessSCMv3SunPeopleEasyBetFundOutSMS(_RowID);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1568,16 +1728,19 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pRowID")) {
                                     pRowID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
-                                } else if (spParam.StartsWith("@pStatus")) {
+                                }
+                                else if (spParam.StartsWith("@pStatus")) {
                                     _pStatus = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pTableName")) {
+                                }
+                                else if (spParam.StartsWith("@pTableName")) {
                                     _pTableName = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
                             ProcessSCMv3TelebetChangeZoneSMS(pRowID, _pStatus, _pTableName);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1589,14 +1752,16 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pDate")) {
                                     pDate = DateTime.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
-                                } else if (spParam.StartsWith("@pTranType")) {
+                                }
+                                else if (spParam.StartsWith("@pTranType")) {
                                     _pTranType = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
                             ProcessSCMv3MoreThanEightMillionDailySMS(pDate, _pTranType);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1625,7 +1790,8 @@ namespace RollsMary.Queue {
                                 __info.UpdateQueProcs(pData.RowID, "Success", "C"); ;
                             //    __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1638,14 +1804,16 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pRowID")) {
                                     pRowID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
-                                } else if (spParam.StartsWith("@pCreditStatus")) {
+                                }
+                                else if (spParam.StartsWith("@pCreditStatus")) {
                                     _pCreditStatus = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
                             ProcessAgentProfileCreditSetSMS(pRowID, _pCreditStatus);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1660,18 +1828,22 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pRowID")) {
                                     pRowID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
-                                } else if (spParam.StartsWith("@pFromMarkerReturnDay")) {
+                                }
+                                else if (spParam.StartsWith("@pFromMarkerReturnDay")) {
                                     _pFromMarkerReturnDay = int.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
-                                } else if (spParam.StartsWith("@pToMarkerReturnDay")) {
+                                }
+                                else if (spParam.StartsWith("@pToMarkerReturnDay")) {
                                     _pToMarkerReturnDay = int.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
-                                } else if (spParam.StartsWith("@pYearMth")) {
+                                }
+                                else if (spParam.StartsWith("@pYearMth")) {
                                     _pYearMth = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
                             ProcessAgentProfileConditionSetMarkerReturnDaySMS(pRowID, _pFromMarkerReturnDay, _pToMarkerReturnDay, _pYearMth);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1686,7 +1858,8 @@ namespace RollsMary.Queue {
                                 beginIndex = spParam.IndexOf("\'");
                                 if (spParam.StartsWith("@pGuid")) {
                                     pGuidStr = spParam.Substring(beginIndex + 1, spParam.LastIndexOf("\'") - 1 - beginIndex);
-                                } else if (spParam.StartsWith("@pIsSpecial")) {
+                                }
+                                else if (spParam.StartsWith("@pIsSpecial")) {
                                     pIsSpecialStr = spParam.Substring(beginIndex + 1, spParam.LastIndexOf("\'") - 1 - beginIndex);
                                 }
                             }
@@ -1697,7 +1870,8 @@ namespace RollsMary.Queue {
                                 throw new Exception(string.Format("{0}: {1}", errCode, errMsg));
                             }
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1710,14 +1884,16 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pRowID")) {
                                     pRowID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
-                                } else if (spParam.StartsWith("@pIsSendVIPFollow")) {
+                                }
+                                else if (spParam.StartsWith("@pIsSendVIPFollow")) {
                                     _pIsSendVIPFollow = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
                             ProcessAgentAccountType_GSMS(pRowID, _pIsSendVIPFollow);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1730,7 +1906,8 @@ namespace RollsMary.Queue {
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pAgentCodeIn")) {
                                     pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                } else if (spParam.StartsWith("@pRollTranNo")) {
+                                }
+                                else if (spParam.StartsWith("@pRollTranNo")) {
                                     _pRollTranNo = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
@@ -1741,7 +1918,8 @@ namespace RollsMary.Queue {
                                 throw new Exception(string.Format("{0}: {1}", _errCode, _errMsg));
                             }
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1758,7 +1936,8 @@ namespace RollsMary.Queue {
                                 beginIndex = spParam.IndexOf("\'");
                                 if (spParam.StartsWith("@pRowID")) {
                                     pRowIDStr = spParam.Substring(beginIndex + 1, spParam.LastIndexOf("\'") - 1 - beginIndex);
-                                } else if (spParam.StartsWith("@pUUID")) {
+                                }
+                                else if (spParam.StartsWith("@pUUID")) {
                                     pUUIDStr = spParam.Substring(beginIndex + 1, spParam.LastIndexOf("\'") - 1 - beginIndex);
                                 }
                             }
@@ -1767,7 +1946,8 @@ namespace RollsMary.Queue {
                             long rowID;
                             if (!string.IsNullOrEmpty(pRowIDStr)) {
                                 long.TryParse(pRowIDStr, out rowID);
-                            } else {
+                            }
+                            else {
                                 rowID = 0;
                             }
                             __info.SetSMSQueProcsPitTran10MLoss(rowID, pUUIDStr, ref errCode, ref errMsg);
@@ -1775,7 +1955,8 @@ namespace RollsMary.Queue {
                                 throw new Exception(string.Format("{0}: {1}", errCode, errMsg));
                             }
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1798,7 +1979,8 @@ namespace RollsMary.Queue {
                             }
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1826,7 +2008,8 @@ namespace RollsMary.Queue {
                             if (pMsg == "OK")
                                 __info.UpdateQueProcs(pData.RowID, "Success", "C"); ;
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1849,11 +2032,13 @@ namespace RollsMary.Queue {
 
                             if (_errMsg == "") {
                                 __info.UpdateQueProcs(pData.RowID, "Success", "C"); ;
-                            } else {
+                            }
+                            else {
                                 __info.UpdateQueProcs(pData.RowID, pMsg, "F"); ;
                             }
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1876,11 +2061,13 @@ namespace RollsMary.Queue {
 
                             if (_errMsg == "") {
                                 __info.UpdateQueProcs(pData.RowID, "Success", "C");
-                            } else {
+                            }
+                            else {
                                 __info.UpdateQueProcs(pData.RowID, pMsg, "F");
                             }
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1910,11 +2097,13 @@ namespace RollsMary.Queue {
                             ProcessSFLogout(_DialCode, _Tel, _AppType, ref _errCode, ref _errMsg);
                             if (_errMsg == "") {
                                 __info.UpdateQueProcs(pData.RowID, "Success", "C"); ;
-                            } else {
+                            }
+                            else {
                                 __info.UpdateQueProcs(pData.RowID, pMsg, "F");
                             }
 
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
@@ -1927,18 +2116,46 @@ namespace RollsMary.Queue {
                                 ProcessLimoLDAP_ADCheck(ref _errCode, ref _errMsg);
                                 if (_errMsg == "" || _errMsg == "OK") {
                                     __info.UpdateQueProcs(pData.RowID, "Success", "C");
-                                } else {
+                                }
+                                else {
                                     __info.UpdateQueProcs(pData.RowID, _errMsg, "F");
                                 }
-                            } else {
+                            }
+                            else {
                                 __info.UpdateQueProcs(pData.RowID, _errMsg, "F");
                             }
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
+                        }
+                        break;
+                    case "FCM":
+                        try {
+                            int? _errCode = 0;
+                            string _errMsg = "";
+                            string _response = "";
+                            FCMModel fcmData = JsonConvert.DeserializeObject<FCMModel>(pData.wSpParam);
+
+                            ProcessFCM(fcmData, ref _errCode, ref _errMsg, ref _response);
+                            if (_errMsg == "" || _errMsg == "OK") {
+                                if (_errMsg == "" || _errMsg == "OK") {
+                                    __info.UpdateQueProcs(pData.RowID, _response, "C");
+                                }
+                                else {
+                                    __info.UpdateQueProcs(pData.RowID, _errMsg, "F");
+                                }
+                            }
+                            else {
+                                __info.UpdateQueProcs(pData.RowID, _errMsg, "F");
+                            }
+                        }
+                        catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                 }
-            } else {
+            }
+            else {
                 bool _isSuccess = false;
                 bool _isNeedUpdateQueProcs = true;//默認需要update eQueProcs
                 Exception _errorException = null;
@@ -1962,18 +2179,22 @@ namespace RollsMary.Queue {
                                 foreach (string spParam in spParamLst) {
                                     if (spParam.StartsWith("@pZoneCd")) {
                                         pZoneCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                    } else if (spParam.StartsWith("@pSettleMonth")) {
+                                    }
+                                    else if (spParam.StartsWith("@pSettleMonth")) {
                                         pSettleMonth = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                    } else if (spParam.StartsWith("@pSettleDay")) {
+                                    }
+                                    else if (spParam.StartsWith("@pSettleDay")) {
                                         pSettleDay = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                                    } else if (spParam.StartsWith("@pCageStartTime")) {
+                                    }
+                                    else if (spParam.StartsWith("@pCageStartTime")) {
                                         pCageStartTime = DateTime.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
                                     }
                                 }
 
                                 ProcessZoneDayCutOff(pZoneCd, pSettleMonth, pSettleDay, pCageStartTime);
                                 _isSuccess = true;
-                            } catch (Exception _ex) {
+                            }
+                            catch (Exception _ex) {
                                 _errorException = _ex;
                             }
                             break;
@@ -1982,7 +2203,8 @@ namespace RollsMary.Queue {
                             try {
                                 ProcessQueProcs(pData.RowID, ref pRtnBatchNo);
                                 _isSuccess = true;
-                            } catch (Exception _ex) {
+                            }
+                            catch (Exception _ex) {
                                 _errorException = _ex;
                             }
                             break;
@@ -1994,7 +2216,8 @@ namespace RollsMary.Queue {
                 if (_isNeedUpdateQueProcs) {
                     if (_isSuccess) {
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
-                    } else if (_errorException != null) {//沒error就不update了
+                    }
+                    else if (_errorException != null) {//沒error就不update了
                         __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_errorException));
                     }
                 }
@@ -2068,7 +2291,8 @@ namespace RollsMary.Queue {
             if (pData.wApiName == ENUM_API_NAME.sms_sunpeople.ToString()) {
                 pIsFind = true;
                 ProcessSunPeopleSMS(pData);
-            } else if (pData.wApiName == ENUM_API_NAME.OpsTotalWinLossRollingToOpsMan.ToString() || pData.wApiName == ENUM_API_NAME.AgentStatusChangeSMS.ToString() ||
+            }
+            else if (pData.wApiName == ENUM_API_NAME.OpsTotalWinLossRollingToOpsMan.ToString() || pData.wApiName == ENUM_API_NAME.AgentStatusChangeSMS.ToString() ||
                        pData.wApiName == ENUM_API_NAME.OpTeleBetMonitoringSMSToOpsMan.ToString() || pData.wApiName == ENUM_API_NAME.OperateCustWinDoubleSMSToOpsMan.ToString()) {
                 pIsFind = true;
                 ProcessSunPeopleSMSWithOutSMSDtl(pData);
@@ -2219,51 +2443,55 @@ namespace RollsMary.Queue {
             if (pData.wApiName == ENUM_API_NAME.insertMAgent.ToString()) {
                 pIsFind = true;
                 ProcessOtherInsertMAgent(pData);
-            } else if (pData.wApiName == ENUM_API_NAME.updateMAgent.ToString()) {
+            }
+            else if (pData.wApiName == ENUM_API_NAME.updateMAgent.ToString()) {
                 pIsFind = true;
                 ProcessOtherUpdateMAgent(pData);
             }
-              // update Agent Acount Type (CRM)
-              else if (pData.wApiName == ENUM_API_NAME.updateAccountType.ToString()) {
+            // update Agent Acount Type (CRM)
+            else if (pData.wApiName == ENUM_API_NAME.updateAccountType.ToString()) {
                 pIsFind = true;
                 ProcessOtherUpdateAccountType(pData);
             }
-              // update Agent Photo (CRM)
-              else if (pData.wApiName == ENUM_API_NAME.insertAgentPhoto.ToString() || pData.wApiName == ENUM_API_NAME.updateAgentPhoto.ToString()) {
+            // update Agent Photo (CRM)
+            else if (pData.wApiName == ENUM_API_NAME.insertAgentPhoto.ToString() || pData.wApiName == ENUM_API_NAME.updateAgentPhoto.ToString()) {
                 pIsFind = true;
                 ProcessOtherAgentPhoto(pData);
             }
-              // update Credit (CRM)
-              else if (pData.wApiName == ENUM_API_NAME.updateCreditTranShare.ToString()) {
+            // update Credit (CRM)
+            else if (pData.wApiName == ENUM_API_NAME.updateCreditTranShare.ToString()) {
                 pIsFind = true;
                 ProcessOtherUpdateCreditTranShare(pData);
             }
-              // Update Expense (CRM) (即出)
-              else if (pData.wApiName == ENUM_API_NAME.updateExpense.ToString()) {
+            // Update Expense (CRM) (即出)
+            else if (pData.wApiName == ENUM_API_NAME.updateExpense.ToString()) {
                 pIsFind = true;
                 ProcessOtherUpdateExpense(pData);
             }
-              // update Member Card (CRM)
-              else if (pData.wApiName == ENUM_API_NAME.updateMemberCard.ToString()) {
+            // update Member Card (CRM)
+            else if (pData.wApiName == ENUM_API_NAME.updateMemberCard.ToString()) {
                 pIsFind = true;
                 ProcessOtherUpdateMemberCard(pData);
             }
-              // Rolling For Potential Agent (CRM)
-              else if (pData.wApiName == ENUM_API_NAME.rollPotentialAgent.ToString()) {
+            // Rolling For Potential Agent (CRM)
+            else if (pData.wApiName == ENUM_API_NAME.rollPotentialAgent.ToString()) {
                 pIsFind = true;
                 ProcessOtherRollPotentialAgent(pData);
             }
-              // update Rollex - Foreign Expense Type (Get From CRM)
-              else if (pData.wApiName == ENUM_API_NAME.updateForeignExpType_FromCRM.ToString()) {
+            // update Rollex - Foreign Expense Type (Get From CRM)
+            else if (pData.wApiName == ENUM_API_NAME.updateForeignExpType_FromCRM.ToString()) {
                 pIsFind = true;
                 ProcessOtherUpdateForeignExpType_FromCRM(pData);
-            } else if (pData.wApiName == ENUM_API_NAME.member_cash_deposit.ToString()) {
+            }
+            else if (pData.wApiName == ENUM_API_NAME.member_cash_deposit.ToString()) {
                 pIsFind = true;
                 ProcessOtherMemberCashDeposit(pData);
-            } else if (pData.wApiName == ENUM_API_NAME.OP_PUSH_NOTIFICATION.ToString()) {
+            }
+            else if (pData.wApiName == ENUM_API_NAME.OP_PUSH_NOTIFICATION.ToString()) {
                 pIsFind = true;
                 ProcessOtherOPPUSHNOTIFICATION(pData);
-            } else {
+            }
+            else {
                 pIsFind = true;
                 ProcessRestApi(pData);
             }
@@ -2285,60 +2513,74 @@ namespace RollsMary.Queue {
             if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_Agent.ToString())) {
                 pIsFind = true;
                 ProcessCaliApiAgent(pData);
-            } else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_CustomerPhoto.ToString())) {
+            }
+            else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_CustomerPhoto.ToString())) {
                 //sync customerPhoto
                 pIsFind = true;
                 ProcessCaliApiCustomerPhoto(pData);
-            } else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_Customer.ToString())) {//CALI_API_Customer_SPA
+            }
+            else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_Customer.ToString())) {//CALI_API_Customer_SPA
                 //sync Customer
                 pIsFind = true;
                 ProcessCaliApiCustomer(pData);
                 //end sync customer
-            } else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_CapitalTran.ToString())) {
+            }
+            else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_CapitalTran.ToString())) {
                 //CapitalTran
                 pIsFind = true;
                 ProcessCaliApiCapitalTran(pData);
-            } else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_ChipTran.ToString())) {
+            }
+            else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_ChipTran.ToString())) {
                 //ChipTran
                 pIsFind = true;
                 ProcessCaliApiChipTran(pData);
-            } else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_CustWinLossTran.ToString())) {
+            }
+            else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_CustWinLossTran.ToString())) {
                 //CustWinLossTran
                 pIsFind = true;
                 ProcessCaliApiCustWinLossTran(pData);
-            } else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_CompShift.ToString())) {
+            }
+            else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_CompShift.ToString())) {
                 //CompShift
                 pIsFind = true;
                 ProcessCaliApiCompShift(pData);
-            } else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_SettlePeriod.ToString())) {
+            }
+            else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_SettlePeriod.ToString())) {
                 //SettlePeriod
                 pIsFind = true;
                 ProcessCaliApiSettlePeriod(pData);
-            } else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_Expense.ToString())) {
+            }
+            else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_Expense.ToString())) {
                 //Expense
                 pIsFind = true;
                 ProcessCaliApiExpense(pData);
-            } else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_ExpTran.ToString())) {
+            }
+            else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_ExpTran.ToString())) {
                 //ExpTran
                 pIsFind = true;
                 ProcessCaliApiExpTran(pData);
-            } else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_RollTranDtl.ToString())) {
+            }
+            else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_RollTranDtl.ToString())) {
                 //RollTranDtl
                 pIsFind = true;
                 ProcessCaliApiRollTranDtl(pData);
-            } else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_PlaceShift.ToString())) {
+            }
+            else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_PlaceShift.ToString())) {
                 //PlaceShift
                 pIsFind = true;
                 ProcessCaliApiPlaceShift(pData);
-            } else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_RollTran.ToString())) {
+            }
+            else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_RollTran.ToString())) {
                 //RollTran
                 pIsFind = true;
                 ProcessCaliApiRollTran(pData);
-            } else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_IOUTran.ToString())) {
+            }
+            else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_IOUTran.ToString())) {
                 //IOUTran
                 pIsFind = true;
                 ProcessCaliApiIOUTran(pData);
-            } else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_SpecialIOUTran.ToString())) {
+            }
+            else if (pData.wApiName.Contains(ENUM_API_NAME.CALI_API_SpecialIOUTran.ToString())) {
                 //SpecialIOUTran
                 pIsFind = true;
                 ProcessCaliApiSpecialIOUTran(pData);
@@ -2349,7 +2591,8 @@ namespace RollsMary.Queue {
             if (pData.wApiName.Contains(ENUM_API_NAME.SUNERP_API_FundInBPlayInfo.ToString())) {
                 pIsFind = true;
                 ProcssFundInBPlayInfo(pData);
-            } else if (pData.wApiName.Contains(ENUM_API_NAME.SUNERP_API_SCMv3_ResetPassword.ToString())) {
+            }
+            else if (pData.wApiName.Contains(ENUM_API_NAME.SUNERP_API_SCMv3_ResetPassword.ToString())) {
                 pIsFind = true;
                 ProcessApiSUNERPSCMv3ResetPassword(pData);
             }
