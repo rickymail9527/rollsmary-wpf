@@ -128,6 +128,8 @@ namespace RollsMary.Data.Infos.Report {
                             item.wPHP = item.wPHP == 0 ? null : item.wPHP / 10000;
                             item.wAUD = item.wAUD == 0 ? null : item.wAUD / 10000;
                             item.wKRW = item.wKRW == 0 ? null : item.wKRW / 10000;
+                            item.wUSD = item.wUSD == 0 ? null : item.wUSD / 10000;
+                            item.wVND = item.wVND == 0 ? null : item.wVND / 10000;
 
                             // 下線
                             item.wDnHKD = item.wDnHKD == 0 ? null : item.wDnHKD / 10000;
@@ -135,6 +137,8 @@ namespace RollsMary.Data.Infos.Report {
                             item.wDnPHP = item.wDnPHP == 0 ? null : item.wDnPHP / 10000;
                             item.wDnAUD = item.wDnAUD == 0 ? null : item.wDnAUD / 10000;
                             item.wDnKRW = item.wDnKRW == 0 ? null : item.wDnKRW / 10000;
+                            item.wDnUSD = item.wDnUSD == 0 ? null : item.wDnUSD / 10000;
+                            item.wDnVND = item.wDnVND == 0 ? null : item.wDnVND / 10000;
 
                         }
                     }

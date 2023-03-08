@@ -118,12 +118,14 @@ namespace RollsMary.Data.Infos.Report {
                 __rptMonth = _fullMonthName;
                 __rptAccountTypeName = "Identity: " + GetAccountTypeLevelName(_mAgent.wAccountType);
                 __rptAgentName = string.IsNullOrEmpty(_mAgent.wEName) ? _mAgent.wCName : _mAgent.wEName;
-            } else if (__langCode == "ja-JP") {
+            }
+            else if (__langCode == "ja-JP") {
                 __rptYear = __year + " 年";
                 __rptMonth = __month + " 月";
                 __rptAccountTypeName = "身分: " + _mAgent.wAccountTypeCName;
                 __rptAgentName = _mAgent.wCName;
-            } else {        // default for ja-JP and zh-TW
+            }
+            else {        // default for ja-JP and zh-TW
                 __rptYear = __year + " 年";
                 __rptMonth = __month + " 月";
                 __rptAccountTypeName = "身份: " + _mAgent.wAccountTypeCName;
@@ -172,7 +174,8 @@ namespace RollsMary.Data.Infos.Report {
 
                 if (!string.IsNullOrEmpty(pWatermark)) rptSalaryStatementSummary_ExtraComm.Watermark = _watermark;
                 rptSalaryStatementSummary_ExtraComm.Run(false);
-            } else {
+            }
+            else {
                 rptSalaryStatementSummary.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = __rptYear, PromptUser = false });
                 rptSalaryStatementSummary.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = __rptMonth, PromptUser = false });
                 rptSalaryStatementSummary.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
@@ -201,7 +204,8 @@ namespace RollsMary.Data.Infos.Report {
                 rptSalaryStatement_CommAll_ExtraComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
                 rptSalaryStatement_CommAll_ExtraComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = __AgentCode, PromptUser = false });
                 rptSalaryStatement_CommAll_ExtraComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAccountType", Value = __rptAccountTypeName, PromptUser = false });
-            } else {
+            }
+            else {
                 rptSalaryStatement_CommAll.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = __rptYear, PromptUser = false });
                 rptSalaryStatement_CommAll.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = __rptMonth, PromptUser = false });
                 rptSalaryStatement_CommAll.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
@@ -260,7 +264,8 @@ namespace RollsMary.Data.Infos.Report {
                 rptSalaryStatement_CommAll_ExtraComm.Run(false);
 
                 rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(rptSalaryStatement_CommAll_ExtraComm.Document.Pages);
-            } else {
+            }
+            else {
                 rptSalaryStatement_CommAll.SetParam(__langList, __langCode);
                 rptSalaryStatement_CommAll.DataSource = _rptSalaryStatement_CommAll_DataList;
 
@@ -285,7 +290,8 @@ namespace RollsMary.Data.Infos.Report {
                 rptSalaryStatement_CommLocal_ExtraComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
                 rptSalaryStatement_CommLocal_ExtraComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = __AgentCode, PromptUser = false });
                 rptSalaryStatement_CommLocal_ExtraComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAccountType", Value = __rptAccountTypeName, PromptUser = false });
-            } else {
+            }
+            else {
                 rptSalaryStatement_CommLocal.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = __rptYear, PromptUser = false });
                 rptSalaryStatement_CommLocal.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = __rptMonth, PromptUser = false });
                 rptSalaryStatement_CommLocal.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
@@ -325,7 +331,8 @@ namespace RollsMary.Data.Infos.Report {
 
                 rptSalaryStatement_CommLocal_ExtraComm.Run(false);
                 rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(rptSalaryStatement_CommLocal_ExtraComm.Document.Pages);
-            } else {
+            }
+            else {
                 rptSalaryStatement_CommLocal.SetParam(__langList, __langCode, __lookupLangList);
                 rptSalaryStatement_CommLocal.DataSource = _local;
 
@@ -351,7 +358,8 @@ namespace RollsMary.Data.Infos.Report {
                 rptSalaryStatement_CommForeign_ExtraComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
                 rptSalaryStatement_CommForeign_ExtraComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = __AgentCode, PromptUser = false });
                 rptSalaryStatement_CommForeign_ExtraComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAccountType", Value = __rptAccountTypeName, PromptUser = false });
-            } else {
+            }
+            else {
                 rptSalaryStatement_CommForeign.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = __rptYear, PromptUser = false });
                 rptSalaryStatement_CommForeign.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = __rptMonth, PromptUser = false });
                 rptSalaryStatement_CommForeign.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
@@ -393,7 +401,8 @@ namespace RollsMary.Data.Infos.Report {
                 rptSalaryStatement_CommForeign_ExtraComm.Run(false);
 
                 rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(rptSalaryStatement_CommForeign_ExtraComm.Document.Pages);
-            } else {
+            }
+            else {
                 rptSalaryStatement_CommForeign.SetParam(__langList, __langCode);
                 rptSalaryStatement_CommForeign.DataSource = _foreign;
 
@@ -460,7 +469,8 @@ namespace RollsMary.Data.Infos.Report {
 
                 if (pIsExtraComm == "Y") {
                     rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(rptSalaryStatement_MPokerComm.Document.Pages);
-                } else {
+                }
+                else {
                     rptSalaryStatementSummary.Document.Pages.AddRange(rptSalaryStatement_MPokerComm.Document.Pages);
                 }
             }
@@ -513,12 +523,14 @@ namespace RollsMary.Data.Infos.Report {
 
                     if (pIsExtraComm == "Y") {
                         rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(rptBPlayCommissionSummary.Document.Pages);
-                    } else {
+                    }
+                    else {
                         rptSalaryStatementSummary.Document.Pages.AddRange(rptBPlayCommissionSummary.Document.Pages);
                     }
                 }
                 #endregion
-            } else {
+            }
+            else {
                 #region B數細數表
                 // **********************************************************************************************************************
                 // BPlay commission details
@@ -556,7 +568,8 @@ namespace RollsMary.Data.Infos.Report {
 
                     if (pIsExtraComm == "Y") {
                         rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(rptBPlayCommissionDtl.Document.Pages);
-                    } else {
+                    }
+                    else {
                         rptSalaryStatementSummary.Document.Pages.AddRange(rptBPlayCommissionDtl.Document.Pages);
                     }
                 }
@@ -597,7 +610,8 @@ namespace RollsMary.Data.Infos.Report {
 
                     if (pIsExtraComm == "Y") {
                         rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(rptEasyBetCommissionDtl.Document.Pages);
-                    } else {
+                    }
+                    else {
                         rptSalaryStatementSummary.Document.Pages.AddRange(rptEasyBetCommissionDtl.Document.Pages);
                     }
                 }
@@ -642,7 +656,8 @@ namespace RollsMary.Data.Infos.Report {
 
                 if (pIsExtraComm == "Y") {
                     rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(rptSalaryStatement_CommInstant.Document.Pages);
-                } else {
+                }
+                else {
                     rptSalaryStatementSummary.Document.Pages.AddRange(rptSalaryStatement_CommInstant.Document.Pages);
                 }
             }
@@ -722,7 +737,8 @@ namespace RollsMary.Data.Infos.Report {
                 rptSalarySummaryDownDtl.Run(false);
                 if (pIsExtraComm == "Y") {
                     rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(rptSalarySummaryDownDtl.Document.Pages);
-                } else {
+                }
+                else {
                     rptSalaryStatementSummary.Document.Pages.AddRange(rptSalarySummaryDownDtl.Document.Pages);
                 }
                 #endregion
@@ -753,7 +769,8 @@ namespace RollsMary.Data.Infos.Report {
                 rptSalaryStatement_PointExpDtl.Run(false);
                 if (pIsExtraComm == "Y") {
                     rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(rptSalaryStatement_PointExpDtl.Document.Pages);
-                } else {
+                }
+                else {
                     rptSalaryStatementSummary.Document.Pages.AddRange(rptSalaryStatement_PointExpDtl.Document.Pages);
                 }
 
@@ -770,7 +787,8 @@ namespace RollsMary.Data.Infos.Report {
                 if (!_doc_expSum.Equals(new Document())) {
                     if (pIsExtraComm == "Y") {
                         rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(_doc_expSum.Pages);
-                    } else {
+                    }
+                    else {
                         rptSalaryStatementSummary.Document.Pages.AddRange(_doc_expSum.Pages);
                     }
                 }
@@ -799,7 +817,8 @@ namespace RollsMary.Data.Infos.Report {
                 if (!_doc_markerSum.Equals(new Document())) {
                     if (pIsExtraComm == "Y") {
                         rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(_doc_markerSum.Pages);
-                    } else {
+                    }
+                    else {
                         rptSalaryStatementSummary.Document.Pages.AddRange(_doc_markerSum.Pages);
                     }
                 }
@@ -863,7 +882,8 @@ namespace RollsMary.Data.Infos.Report {
                     //for Loop location
                     _LocationGrpLst = _locGrpLst.Select(q => q.wLocationGrp).ToList();
                     _pLocGrp = string.Empty;
-                } else {
+                }
+                else {
                     _LocationGrpLst.Add(pLocationGrp);
                     _pLocGrp = pLocationGrp;
                 }
@@ -926,7 +946,8 @@ namespace RollsMary.Data.Infos.Report {
                             _payExpense = Lang.txtMthEndExpense + _rptMthEndExpenseLst2.FirstOrDefault().wTtlPayExpense.ToString("#,##0.####");
                             _sharePoint = Lang.txtMthEndShare + _rptMthEndExpenseLst2.FirstOrDefault().wBalPointShare.Value.ToString("#,##0.####");
                             _nonSharePoint = Lang.txtMthEndNonShare + _rptMthEndExpenseLst2.FirstOrDefault().wBalPointNonShare.Value.ToString("#,##0.####");
-                        } else {
+                        }
+                        else {
                             _payExpense = Lang.txtMthEndExpense + _rptMthEndExpenseLst2.FirstOrDefault().wTtlPayExpense.ToString("#,##0.####");
                             _sharePoint = Lang.txtMthEndForeignShare + _rptMthEndExpenseLst2.FirstOrDefault().wBalPointShare.Value.ToString("#,##0.####");
                         }
@@ -950,7 +971,8 @@ namespace RollsMary.Data.Infos.Report {
 
                         if (pIsExtraComm == "Y") {
                             rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(_rptMthEndExpenseTran.Document.Pages);
-                        } else {
+                        }
+                        else {
                             rptSalaryStatementSummary.Document.Pages.AddRange(_rptMthEndExpenseTran.Document.Pages);
                         }
 
@@ -981,7 +1003,8 @@ namespace RollsMary.Data.Infos.Report {
                 if (!_doc.Equals(new Document())) {
                     if (pIsExtraComm == "Y") {
                         rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(_doc.Pages);
-                    } else {
+                    }
+                    else {
                         rptSalaryStatementSummary.Document.Pages.AddRange(_doc.Pages);
                     }
                 }
@@ -1014,7 +1037,8 @@ namespace RollsMary.Data.Infos.Report {
                 rptSalaryStatement_BPointExpDtl.Run(false);
                 if (pIsExtraComm == "Y") {
                     rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(rptSalaryStatement_BPointExpDtl.Document.Pages);
-                } else {
+                }
+                else {
                     rptSalaryStatementSummary.Document.Pages.AddRange(rptSalaryStatement_BPointExpDtl.Document.Pages);
                 }
             }
@@ -1029,7 +1053,8 @@ namespace RollsMary.Data.Infos.Report {
                 if (!_doc.Equals(new Document())) {
                     if (pIsExtraComm == "Y") {
                         rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(_doc.Pages);
-                    } else {
+                    }
+                    else {
                         rptSalaryStatementSummary.Document.Pages.AddRange(_doc.Pages);
                     }
                 }
@@ -1068,7 +1093,8 @@ namespace RollsMary.Data.Infos.Report {
 
                     if (pIsExtraComm == "Y") {
                         rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(rptSalaryStatement_TripPointDtl.Document.Pages);
-                    } else {
+                    }
+                    else {
                         rptSalaryStatementSummary.Document.Pages.AddRange(rptSalaryStatement_TripPointDtl.Document.Pages);
                     }
 
@@ -1080,7 +1106,8 @@ namespace RollsMary.Data.Infos.Report {
 
             if (pIsExtraComm == "Y") {
                 return ExportPDF(rptSalaryStatementSummary_ExtraComm.Document);
-            } else {
+            }
+            else {
                 return ExportPDF(rptSalaryStatementSummary.Document);
             }
 
@@ -1146,12 +1173,14 @@ namespace RollsMary.Data.Infos.Report {
                 __rptMonth = _fullMonthName;
                 __rptAccountTypeName = "Identity: " + GetAccountTypeLevelName(_mAgent.wAccountType);
                 __rptAgentName = string.IsNullOrEmpty(_mAgent.wEName) ? _mAgent.wCName : _mAgent.wEName;
-            } else if (__langCode == "ja-JP") {
+            }
+            else if (__langCode == "ja-JP") {
                 __rptYear = __year + " 年";
                 __rptMonth = __month + " 月";
                 __rptAccountTypeName = "身分: " + _mAgent.wAccountTypeCName;
                 __rptAgentName = _mAgent.wCName;
-            } else {        // default for ja-JP and zh-TW
+            }
+            else {        // default for ja-JP and zh-TW
                 __rptYear = __year + " 年";
                 __rptMonth = __month + " 月";
                 __rptAccountTypeName = "身份: " + _mAgent.wAccountTypeCName;
@@ -1204,7 +1233,8 @@ namespace RollsMary.Data.Infos.Report {
 
                 if (!string.IsNullOrEmpty(pWatermark)) rptSalaryStatementSummary_ExtraComm.Watermark = _watermark;
                 rptSalaryStatementSummary_ExtraComm.Run(false);
-            } else {
+            }
+            else {
                 rptSalaryStatementSummary.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = __rptYear, PromptUser = false });
                 rptSalaryStatementSummary.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = __rptMonth, PromptUser = false });
                 rptSalaryStatementSummary.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
@@ -1293,7 +1323,8 @@ namespace RollsMary.Data.Infos.Report {
             rptSalarySummaryDownDtl_UE.Run(false);
             if (pIsExtraComm == "Y") {
                 rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(rptSalarySummaryDownDtl_UE.Document.Pages);
-            } else {
+            }
+            else {
                 rptSalaryStatementSummary.Document.Pages.AddRange(rptSalarySummaryDownDtl_UE.Document.Pages);
             }
 
@@ -1321,7 +1352,8 @@ namespace RollsMary.Data.Infos.Report {
             if (!_doc_markerSum.Equals(new Document())) {
                 if (pIsExtraComm == "Y") {
                     rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(_doc_markerSum.Pages);
-                } else {
+                }
+                else {
                     rptSalaryStatementSummary.Document.Pages.AddRange(_doc_markerSum.Pages);
                 }
             }
@@ -1350,7 +1382,8 @@ namespace RollsMary.Data.Infos.Report {
             if (!_doc.Equals(new Document())) {
                 if (pIsExtraComm == "Y") {
                     rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(_doc.Pages);
-                } else {
+                }
+                else {
                     rptSalaryStatementSummary.Document.Pages.AddRange(_doc.Pages);
                 }
             }
@@ -1362,7 +1395,8 @@ namespace RollsMary.Data.Infos.Report {
 
             if (pIsExtraComm == "Y") {
                 return ExportPDF(rptSalaryStatementSummary_ExtraComm.Document);
-            } else {
+            }
+            else {
                 return ExportPDF(rptSalaryStatementSummary.Document);
             }
 
@@ -1405,7 +1439,8 @@ namespace RollsMary.Data.Infos.Report {
 
                     rptExpSum.SetParam(_expenseSumLst, __langList, __langCode, _ExpSumSubLangList, _lookUpLangList);
 
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     AcsUtils.WriteEvtLog(ex.Message, ex);
                 }
 
@@ -1413,10 +1448,12 @@ namespace RollsMary.Data.Infos.Report {
                 rptExpSum.Run(false);
                 if (export) {
                     ExportPDF(rptExpSum.Document);
-                } else {
+                }
+                else {
                     return rptExpSum.Document;
                 }
-            } else {
+            }
+            else {
                 Document _rtn = new Document();
                 return _rtn;
             }
@@ -1583,7 +1620,8 @@ namespace RollsMary.Data.Infos.Report {
                                     .OrderBy(o => o.wAgentCode).ToList();
                     rptMarker.DataSource = _sumDataList;
 
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     AcsUtils.WriteEvtLog(ex.Message, ex);
                 }
 
@@ -1592,11 +1630,13 @@ namespace RollsMary.Data.Infos.Report {
                 rptMarkerFinal.Document.Pages.AddRange(rptMarker.Document.Pages);
                 if (export) {
                     ExportPDF(rptMarkerFinal.Document);
-                } else {
+                }
+                else {
                     return rptMarkerFinal.Document;
                 }
 
-            } else {
+            }
+            else {
                 Document _rtn = new Document();
                 return _rtn;
             }
@@ -1700,7 +1740,8 @@ namespace RollsMary.Data.Infos.Report {
 
                     rptMarker.SetParam(_markerDataLst, __langList, __langCode, _MarkerDtlSubLangList, (__year + __month));
 
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     AcsUtils.WriteEvtLog(ex.Message, ex);
                 }
                 rptMarker.DataSource = _markerDataLst;
@@ -1709,11 +1750,13 @@ namespace RollsMary.Data.Infos.Report {
                 rptMarkerFinal.Document.Pages.AddRange(rptMarker.Document.Pages);
                 if (export) {
                     ExportPDF(rptMarkerFinal.Document);
-                } else {
+                }
+                else {
                     return rptMarkerFinal.Document;
                 }
 
-            } else {
+            }
+            else {
                 Document _rtn = new Document();
                 return _rtn;
             }
@@ -1746,7 +1789,8 @@ namespace RollsMary.Data.Infos.Report {
 
                     rptRewardsSum.SetParam(_expenseSumLst, __langList, __langCode);
 
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     AcsUtils.WriteEvtLog(ex.Message, ex);
                 }
 
@@ -1754,10 +1798,12 @@ namespace RollsMary.Data.Infos.Report {
                 rptRewardsSum.Run(false);
                 if (export) {
                     ExportPDF(rptRewardsSum.Document);
-                } else {
+                }
+                else {
                     return rptRewardsSum.Document;
                 }
-            } else {
+            }
+            else {
                 Document _rtn = new Document();
                 return _rtn;
             }
@@ -1870,7 +1916,8 @@ namespace RollsMary.Data.Infos.Report {
                                 .OrderBy(o => o.wAgentCode).ToList();
                 rptMarker.DataSource = _sumDataList;
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 AcsUtils.WriteEvtLog(ex.Message, ex);
             }
 
@@ -1879,7 +1926,8 @@ namespace RollsMary.Data.Infos.Report {
             rptMarkerFinal.Document.Pages.AddRange(rptMarker.Document.Pages);
             if (export) {
                 ExportPDF(rptMarkerFinal.Document);
-            } else {
+            }
+            else {
                 return rptMarkerFinal.Document;
             }
 
@@ -1987,7 +2035,8 @@ namespace RollsMary.Data.Infos.Report {
 
                 rptMarker.SetParam(_markerDataLst, __langList, __langCode, _MarkerDtlSubLangList, (__year + __month));
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 AcsUtils.WriteEvtLog(ex.Message, ex);
             }
             rptMarker.DataSource = _markerDataLst;
@@ -1996,7 +2045,8 @@ namespace RollsMary.Data.Infos.Report {
             rptMarkerFinal.Document.Pages.AddRange(rptMarker.Document.Pages);
             if (export) {
                 ExportPDF(rptMarkerFinal.Document);
-            } else {
+            }
+            else {
                 return rptMarkerFinal.Document;
             }
 
@@ -2011,7 +2061,8 @@ namespace RollsMary.Data.Infos.Report {
             if (__langList.Count() > 0) {
                 if (__langList.Where(q => pLang == q.wLang && pFieldName == q.wFieldName && pType == q.wType).Any()) {
                     _rtn = __langList.Where(q => pLang == q.wLang && pFieldName == q.wFieldName && pType == q.wType).FirstOrDefault().wValue;
-                } else if (__langList.Where(q => pLang == q.wLang && pFieldName == q.wFieldName && q.wType == "GLOBAL").Any()) {
+                }
+                else if (__langList.Where(q => pLang == q.wLang && pFieldName == q.wFieldName && q.wType == "GLOBAL").Any()) {
                     _rtn = __langList.Where(q => pLang == q.wLang && pFieldName == q.wFieldName && q.wType == "GLOBAL").FirstOrDefault().wValue;
                 }
             }
@@ -2027,17 +2078,23 @@ namespace RollsMary.Data.Infos.Report {
 
             if (pAccountType == "1") {
                 _rtn = "Sun";
-            } else if (pAccountType == "2") {
+            }
+            else if (pAccountType == "2") {
                 _rtn = "Gold";
-            } else if (pAccountType == "3") {
+            }
+            else if (pAccountType == "3") {
                 _rtn = "Elite";
-            } else if (pAccountType == "4") {
+            }
+            else if (pAccountType == "4") {
                 _rtn = "Premium";
-            } else if (pAccountType == "5") {
+            }
+            else if (pAccountType == "5") {
                 _rtn = "Ace";
-            } else if (pAccountType == "6") {
+            }
+            else if (pAccountType == "6") {
                 _rtn = "Legend";
-            } else if (pAccountType == "7") {
+            }
+            else if (pAccountType == "7") {
                 _rtn = "Supreme";
             }
 

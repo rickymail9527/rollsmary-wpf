@@ -36141,8 +36141,12 @@ namespace RollsMary.Data.DataContext.ReportContext
 		private System.Nullable<decimal> _wAUD;
 		
 		private System.Nullable<decimal> _wKRW;
-		
-		private System.Nullable<decimal> _wDnHKD;
+
+        private System.Nullable<decimal> _wUSD;
+
+        private System.Nullable<decimal> _wVND;
+
+        private System.Nullable<decimal> _wDnHKD;
 		
 		private System.Nullable<decimal> _wDnCNY;
 		
@@ -36151,8 +36155,12 @@ namespace RollsMary.Data.DataContext.ReportContext
 		private System.Nullable<decimal> _wDnAUD;
 		
 		private System.Nullable<decimal> _wDnKRW;
-		
-		public GetMthEndRpt_ComplexResult()
+
+        private System.Nullable<decimal> _wDnUSD;
+
+        private System.Nullable<decimal> _wDnVND;
+
+        public GetMthEndRpt_ComplexResult()
 		{
 		}
 		
@@ -36411,8 +36419,32 @@ namespace RollsMary.Data.DataContext.ReportContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDnHKD", DbType="Decimal(22,4)")]
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wUSD", DbType = "Decimal(22,4)")]
+        public System.Nullable<decimal> wUSD {
+            get {
+                return this._wUSD;
+            }
+            set {
+                if ((this._wUSD != value)) {
+                    this._wUSD = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wVND", DbType = "Decimal(22,4)")]
+        public System.Nullable<decimal> wVND {
+            get {
+                return this._wVND;
+            }
+            set {
+                if ((this._wVND != value)) {
+                    this._wVND = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDnHKD", DbType="Decimal(22,4)")]
 		public System.Nullable<decimal> wDnHKD
 		{
 			get
@@ -36491,7 +36523,31 @@ namespace RollsMary.Data.DataContext.ReportContext
 				}
 			}
 		}
-	}
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wDnUSD", DbType = "Decimal(22,4)")]
+        public System.Nullable<decimal> wDnUSD {
+            get {
+                return this._wDnUSD;
+            }
+            set {
+                if ((this._wDnUSD != value)) {
+                    this._wDnUSD = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wDnVND", DbType = "Decimal(22,4)")]
+        public System.Nullable<decimal> wDnVND {
+            get {
+                return this._wDnVND;
+            }
+            set {
+                if ((this._wDnVND != value)) {
+                    this._wDnVND = value;
+                }
+            }
+        }
+    }
 	
 	public partial class GetSettleTranDtlFxRate_ComplexResult
 	{
