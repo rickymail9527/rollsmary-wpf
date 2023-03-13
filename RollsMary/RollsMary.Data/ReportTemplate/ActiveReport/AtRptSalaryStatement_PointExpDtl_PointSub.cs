@@ -58,11 +58,14 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             if (txb == null || txb.Text == null) return;
             if (__LangCode == "en-GB") {
                 txb.OutputFormat = "#,##0(TenK);-#,##0(TenK)";
-            } else if (__LangCode == "ko-KR") {
+            }
+            else if (__LangCode == "ko-KR") {
                 txb.OutputFormat = "#,##0(만);-#,##0(만)";
-            } else if (__LangCode == "ja-JP") {
+            }
+            else if (__LangCode == "ja-JP") {
                 txb.OutputFormat = "#,##0(万);-#,##0(万)";
-            } else if (__LangCode == "th-TH") {
+            }
+            else if (__LangCode == "th-TH") {
                 txb.OutputFormat = "#,##0(หมื่น);-#,##0(หมื่น)";
             }
         }
@@ -142,10 +145,12 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             string _text = txb.Text.ToString().Trim();
             if (string.IsNullOrEmpty(_text) || _text == "(TenK)" || _text == "萬" || _text == "$" || _text == "0萬" || _text == "0$" || _text == "0") {
                 txb.Text = string.Empty;
-            } else {
+            }
+            else {
                 if (_text.Contains("-")) {
                     txb.ForeColor = Color.Red;
-                } else {
+                }
+                else {
                     txb.ForeColor = Color.Black;
                 }
             }

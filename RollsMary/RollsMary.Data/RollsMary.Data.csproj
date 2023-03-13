@@ -1564,6 +1564,24 @@
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_BPlaySummary.designer.cs">
       <DependentUpon>AtRptSalaryStatement_BPlaySummary.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary_For_StarEmpire.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary_For_StarEmpire.Designer.cs">
+      <DependentUpon>AtRptSalaryStatement_Summary_For_StarEmpire.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary_PointSub_For_StarEmpire.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary_PointSub_For_StarEmpire.designer.cs">
+      <DependentUpon>AtRptSalaryStatement_Summary_PointSub_For_StarEmpire.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary_RollSub_For_StarEmpire.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary_RollSub_For_StarEmpire.designer.cs">
+      <DependentUpon>AtRptSalaryStatement_Summary_RollSub_For_StarEmpire.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_TripPointDtl.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -5388,6 +5406,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_BPlaySummary.resx">
       <DependentUpon>AtRptSalaryStatement_BPlaySummary.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary_For_StarEmpire.resx">
+      <DependentUpon>AtRptSalaryStatement_Summary_For_StarEmpire.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary_PointSub_For_StarEmpire.resx">
+      <DependentUpon>AtRptSalaryStatement_Summary_PointSub_For_StarEmpire.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary_RollSub_For_StarEmpire.resx">
+      <DependentUpon>AtRptSalaryStatement_Summary_RollSub_For_StarEmpire.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_TripPointDtl.resx">
       <DependentUpon>AtRptSalaryStatement_TripPointDtl.cs</DependentUpon>
