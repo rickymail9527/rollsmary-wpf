@@ -110,12 +110,13 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             //txtTotalValueInHKD_3.Text = __LangList.Where(w => w.wFieldName == "txtTotalValueInHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
             //  txtCommissionStar.Text = __LangList.Where(w => w.wFieldName == "txtCommissionStar").Select(s => s.wValue).FirstOrDefault() ?? "";
             //   txtPointsBalanceStar.Text = __LangList.Where(w => w.wFieldName == "txtPointsBalanceStar").Select(s => s.wValue).FirstOrDefault() ?? "";
-            txtStarRefOne.Text = __LangList.Where(w => w.wFieldName == "txtStarRefOne").Select(s => s.wValue).FirstOrDefault() ?? txtStarRefOne.Text;
+            //txtStarRefOne.Text = __LangList.Where(w => w.wFieldName == "txtStarRefOne").Select(s => s.wValue).FirstOrDefault() ?? txtStarRefOne.Text;
             //txtStarRefTwo.Text = __LangList.Where(w => w.wFieldName == "txtStarRefTwo").Select(s => s.wValue).FirstOrDefault() ?? "";
             //  txtStarRefThree.Text = __LangList.Where(w => w.wFieldName == "txtStarRefThree").Select(s => s.wValue).FirstOrDefault() ?? "";
         }
 
         private void ChangeOutputFormat(TextBox txb) {
+            //TODO: 需要越南的對應
             if (txb == null || txb.Text == null) return;
             if (__LangCode == "en-GB") {
                 txb.OutputFormat = "#,##0(TenK);-#,##0(TenK)";

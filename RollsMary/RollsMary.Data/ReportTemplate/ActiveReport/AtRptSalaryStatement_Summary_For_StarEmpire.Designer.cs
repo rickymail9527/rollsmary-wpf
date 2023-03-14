@@ -22,19 +22,19 @@
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent() {
+            DataDynamics.ActiveReports.Chart.ChartArea chartArea1 = new DataDynamics.ActiveReports.Chart.ChartArea();
+            DataDynamics.ActiveReports.Chart.Axis axis1 = new DataDynamics.ActiveReports.Chart.Axis();
+            DataDynamics.ActiveReports.Chart.Axis axis2 = new DataDynamics.ActiveReports.Chart.Axis();
+            DataDynamics.ActiveReports.Chart.Axis axis3 = new DataDynamics.ActiveReports.Chart.Axis();
+            DataDynamics.ActiveReports.Chart.Axis axis4 = new DataDynamics.ActiveReports.Chart.Axis();
+            DataDynamics.ActiveReports.Chart.Axis axis5 = new DataDynamics.ActiveReports.Chart.Axis();
+            DataDynamics.ActiveReports.Chart.Legend legend1 = new DataDynamics.ActiveReports.Chart.Legend();
+            DataDynamics.ActiveReports.Chart.Title title1 = new DataDynamics.ActiveReports.Chart.Title();
+            DataDynamics.ActiveReports.Chart.Title title2 = new DataDynamics.ActiveReports.Chart.Title();
+            DataDynamics.ActiveReports.Chart.Series series1 = new DataDynamics.ActiveReports.Chart.Series();
+            DataDynamics.ActiveReports.Chart.Title title3 = new DataDynamics.ActiveReports.Chart.Title();
+            DataDynamics.ActiveReports.Chart.Title title4 = new DataDynamics.ActiveReports.Chart.Title();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AtRptSalaryStatement_Summary_For_StarEmpire));
-            DataDynamics.ActiveReports.Chart.ChartArea chartArea2 = new DataDynamics.ActiveReports.Chart.ChartArea();
-            DataDynamics.ActiveReports.Chart.Axis axis6 = new DataDynamics.ActiveReports.Chart.Axis();
-            DataDynamics.ActiveReports.Chart.Axis axis7 = new DataDynamics.ActiveReports.Chart.Axis();
-            DataDynamics.ActiveReports.Chart.Axis axis8 = new DataDynamics.ActiveReports.Chart.Axis();
-            DataDynamics.ActiveReports.Chart.Axis axis9 = new DataDynamics.ActiveReports.Chart.Axis();
-            DataDynamics.ActiveReports.Chart.Axis axis10 = new DataDynamics.ActiveReports.Chart.Axis();
-            DataDynamics.ActiveReports.Chart.Legend legend2 = new DataDynamics.ActiveReports.Chart.Legend();
-            DataDynamics.ActiveReports.Chart.Title title5 = new DataDynamics.ActiveReports.Chart.Title();
-            DataDynamics.ActiveReports.Chart.Title title6 = new DataDynamics.ActiveReports.Chart.Title();
-            DataDynamics.ActiveReports.Chart.Series series2 = new DataDynamics.ActiveReports.Chart.Series();
-            DataDynamics.ActiveReports.Chart.Title title7 = new DataDynamics.ActiveReports.Chart.Title();
-            DataDynamics.ActiveReports.Chart.Title title8 = new DataDynamics.ActiveReports.Chart.Title();
             this.pageHeader = new DataDynamics.ActiveReports.PageHeader();
             this.detail = new DataDynamics.ActiveReports.Detail();
             this.tbTotalExpHKD = new DataDynamics.ActiveReports.TextBox();
@@ -95,6 +95,18 @@
             this.line3 = new DataDynamics.ActiveReports.Line();
             this.line23 = new DataDynamics.ActiveReports.Line();
             this.line13 = new DataDynamics.ActiveReports.Line();
+            this.textBox1 = new DataDynamics.ActiveReports.TextBox();
+            this.tbComm_Roll_B = new DataDynamics.ActiveReports.TextBox();
+            this.srPointSummary = new DataDynamics.ActiveReports.SubReport();
+            this.srRollingSummary = new DataDynamics.ActiveReports.SubReport();
+            this.chartControl1 = new DataDynamics.ActiveReports.ChartControl();
+            this.shape1 = new DataDynamics.ActiveReports.Shape();
+            this.txtCommissionStar = new DataDynamics.ActiveReports.Label();
+            this.tbPaidAmount = new DataDynamics.ActiveReports.TextBox();
+            this.txtPointsBalanceStar = new DataDynamics.ActiveReports.Label();
+            this.tbPointRemain = new DataDynamics.ActiveReports.TextBox();
+            this.line4 = new DataDynamics.ActiveReports.Line();
+            this.txtStarRefThree = new DataDynamics.ActiveReports.TextBox();
             this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
             this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
             this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
@@ -108,21 +120,6 @@
             this.txtVietnam = new DataDynamics.ActiveReports.TextBox();
             this.picture1 = new DataDynamics.ActiveReports.Picture();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
-            this.tbExp_PHP = new DataDynamics.ActiveReports.TextBox();
-            this.textBox1 = new DataDynamics.ActiveReports.TextBox();
-            this.tbComm_Roll_B = new DataDynamics.ActiveReports.TextBox();
-            this.tbComm_USD = new DataDynamics.ActiveReports.TextBox();
-            this.tbComm_ROLLB = new DataDynamics.ActiveReports.TextBox();
-            this.srPointSummary = new DataDynamics.ActiveReports.SubReport();
-            this.srRollingSummary = new DataDynamics.ActiveReports.SubReport();
-            this.chartControl1 = new DataDynamics.ActiveReports.ChartControl();
-            this.shape1 = new DataDynamics.ActiveReports.Shape();
-            this.txtCommissionStar = new DataDynamics.ActiveReports.Label();
-            this.tbPaidAmount = new DataDynamics.ActiveReports.TextBox();
-            this.txtPointsBalanceStar = new DataDynamics.ActiveReports.Label();
-            this.tbPointRemain = new DataDynamics.ActiveReports.TextBox();
-            this.line4 = new DataDynamics.ActiveReports.Line();
-            this.txtStarRefThree = new DataDynamics.ActiveReports.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.tbTotalExpHKD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtValueInOrgCurr_1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalValueInHKD_1)).BeginInit();
@@ -155,6 +152,14 @@
             ((System.ComponentModel.ISupportInitialize)(this.textBox48)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbPaidComm_HKD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtActualreceivablesAmt)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbComm_Roll_B)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chartControl1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCommissionStar)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPaidAmount)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtPointsBalanceStar)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPointRemain)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtStarRefThree)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbTranditionalChinese)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTranditionalChinese)).BeginInit();
@@ -163,17 +168,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbVietnam)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtVietnam)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbExp_PHP)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbComm_Roll_B)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbComm_USD)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbComm_ROLLB)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.chartControl1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCommissionStar)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPaidAmount)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtPointsBalanceStar)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPointRemain)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtStarRefThree)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -505,8 +499,8 @@
             this.tbTotalCommHKD.Left = 1.656F;
             this.tbTotalCommHKD.Name = "tbTotalCommHKD";
             this.tbTotalCommHKD.OutputFormat = "$#,##0;$-#,##0";
-            this.tbTotalCommHKD.Style = "background-color: #DDD9C4; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: b" +
-    "old; text-align: center; vertical-align: middle; ddo-char-set: 0";
+            this.tbTotalCommHKD.Style = "background-color: White; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bol" +
+    "d; text-align: center; vertical-align: middle; ddo-char-set: 0";
             this.tbTotalCommHKD.Text = "Amount";
             this.tbTotalCommHKD.Top = 0.6100002F;
             this.tbTotalCommHKD.Width = 1.075F;
@@ -645,7 +639,7 @@
             this.line18.LineWeight = 1F;
             this.line18.Name = "line18";
             this.line18.Top = 2.384186E-07F;
-            this.line18.Width = 0.005000114F;
+            this.line18.Width = 0.004999876F;
             this.line18.X1 = 2.735F;
             this.line18.X2 = 2.73F;
             this.line18.Y1 = 1.262F;
@@ -658,7 +652,7 @@
             this.line20.LineWeight = 1F;
             this.line20.Name = "line20";
             this.line20.Top = 0.009999931F;
-            this.line20.Width = 0.009998322F;
+            this.line20.Width = 0.009997845F;
             this.line20.X1 = 5.845F;
             this.line20.X2 = 5.835002F;
             this.line20.Y1 = 1.466F;
@@ -710,7 +704,7 @@
             this.line26.LineWeight = 1F;
             this.line26.Name = "line26";
             this.line26.Top = 0.4199999F;
-            this.line26.Width = 1.907349E-06F;
+            this.line26.Width = 2.384186E-06F;
             this.line26.X1 = 4.535F;
             this.line26.X2 = 4.535002F;
             this.line26.Y1 = 1.466F;
@@ -759,7 +753,7 @@
             this.line17.LineWeight = 1F;
             this.line17.Name = "line17";
             this.line17.Top = 2.216548E-07F;
-            this.line17.Width = 5.122274E-09F;
+            this.line17.Width = 4.656613E-09F;
             this.line17.X1 = 0.005F;
             this.line17.X2 = 0.004999995F;
             this.line17.Y1 = 1.442F;
@@ -772,7 +766,7 @@
             this.line15.LineWeight = 1F;
             this.line15.Name = "line15";
             this.line15.Top = 1.459F;
-            this.line15.Width = 2.502009F;
+            this.line15.Width = 2.50201F;
             this.line15.X1 = 3.333F;
             this.line15.X2 = 5.83501F;
             this.line15.Y1 = 1.459F;
@@ -785,7 +779,7 @@
             this.line19.LineWeight = 1F;
             this.line19.Name = "line19";
             this.line19.Top = 0F;
-            this.line19.Width = 0.007000685F;
+            this.line19.Width = 0.007000923F;
             this.line19.X1 = 3.326F;
             this.line19.X2 = 3.333001F;
             this.line19.Y1 = 1.459F;
@@ -824,7 +818,7 @@
             this.line37.LineWeight = 1F;
             this.line37.Name = "line37";
             this.line37.Top = 0F;
-            this.line37.Width = 2.384186E-07F;
+            this.line37.Width = 0F;
             this.line37.X1 = 2.735F;
             this.line37.X2 = 2.735F;
             this.line37.Y1 = 1.442F;
@@ -916,7 +910,7 @@
             // 
             // line12
             // 
-            this.line12.Height = 0.009999812F;
+            this.line12.Height = 0.009999931F;
             this.line12.Left = 9.577001F;
             this.line12.LineWeight = 1F;
             this.line12.Name = "line12";
@@ -934,7 +928,7 @@
             this.line3.LineWeight = 1F;
             this.line3.Name = "line3";
             this.line3.Top = 0.007000237F;
-            this.line3.Width = 0.01000118F;
+            this.line3.Width = 0.01000023F;
             this.line3.X1 = 12.005F;
             this.line3.X2 = 11.995F;
             this.line3.Y1 = 1.473F;
@@ -960,11 +954,266 @@
             this.line13.LineWeight = 1F;
             this.line13.Name = "line13";
             this.line13.Top = 1.473F;
-            this.line13.Width = 2.414001F;
+            this.line13.Width = 2.414F;
             this.line13.X1 = 9.577001F;
             this.line13.X2 = 11.991F;
             this.line13.Y1 = 1.473F;
             this.line13.Y2 = 1.473F;
+            // 
+            // textBox1
+            // 
+            this.textBox1.Height = 0.2F;
+            this.textBox1.Left = 0F;
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
+    "ddo-char-set: 0";
+            this.textBox1.Text = "ROLLB";
+            this.textBox1.Top = 1.266F;
+            this.textBox1.Width = 0.524F;
+            // 
+            // tbComm_Roll_B
+            // 
+            this.tbComm_Roll_B.Height = 0.2F;
+            this.tbComm_Roll_B.Left = 0.524F;
+            this.tbComm_Roll_B.Name = "tbComm_Roll_B";
+            this.tbComm_Roll_B.OutputFormat = "#,##0;-#,##0";
+            this.tbComm_Roll_B.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+    " ddo-char-set: 0";
+            this.tbComm_Roll_B.Text = null;
+            this.tbComm_Roll_B.Top = 1.266F;
+            this.tbComm_Roll_B.Width = 1.125F;
+            // 
+            // srPointSummary
+            // 
+            this.srPointSummary.CloseBorder = false;
+            this.srPointSummary.Height = 1F;
+            this.srPointSummary.Left = 0F;
+            this.srPointSummary.Name = "srPointSummary";
+            this.srPointSummary.Report = null;
+            this.srPointSummary.ReportName = "PointSummary";
+            this.srPointSummary.Top = 3.069F;
+            this.srPointSummary.Width = 3F;
+            // 
+            // srRollingSummary
+            // 
+            this.srRollingSummary.CloseBorder = false;
+            this.srRollingSummary.Height = 1F;
+            this.srRollingSummary.Left = 3.326F;
+            this.srRollingSummary.Name = "srRollingSummary";
+            this.srRollingSummary.Report = null;
+            this.srRollingSummary.ReportName = "RollingSummary";
+            this.srRollingSummary.Top = 3.069F;
+            this.srRollingSummary.Width = 3F;
+            // 
+            // chartControl1
+            // 
+            this.chartControl1.AutoRefresh = true;
+            this.chartControl1.Backdrop = new DataDynamics.ActiveReports.Chart.BackdropItem(DataDynamics.ActiveReports.Chart.Graphics.GradientType.Vertical, System.Drawing.Color.White, System.Drawing.Color.Transparent);
+            chartArea1.AntiAliasMode = DataDynamics.ActiveReports.Chart.Graphics.AntiAliasMode.Graphics;
+            axis1.AxisType = DataDynamics.ActiveReports.Chart.AxisType.Categorical;
+            axis1.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            axis1.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 1D, 0F, false);
+            axis1.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
+            axis1.Title = "www";
+            axis1.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            axis2.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            axis2.LabelsGap = 0;
+            axis2.LabelsVisible = false;
+            axis2.Line = new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None);
+            axis2.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
+            axis2.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
+            axis2.Position = 0D;
+            axis2.TickOffset = 0D;
+            axis2.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            axis2.Visible = false;
+            axis3.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            axis3.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 1D, 0F, true);
+            axis3.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
+            axis3.Position = 0D;
+            axis3.Title = "wwcw";
+            axis3.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F), -90F);
+            axis4.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            axis4.LabelsVisible = false;
+            axis4.Line = new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None);
+            axis4.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
+            axis4.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
+            axis4.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            axis4.Visible = false;
+            axis5.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            axis5.LabelsGap = 0;
+            axis5.LabelsVisible = false;
+            axis5.Line = new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None);
+            axis5.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
+            axis5.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
+            axis5.Position = 0D;
+            axis5.TickOffset = 0D;
+            axis5.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            axis5.Visible = false;
+            chartArea1.Axes.AddRange(new DataDynamics.ActiveReports.Chart.AxisBase[] {
+            axis1,
+            axis2,
+            axis3,
+            axis4,
+            axis5});
+            chartArea1.Backdrop = new DataDynamics.ActiveReports.Chart.BackdropItem(DataDynamics.ActiveReports.Chart.Graphics.BackdropStyle.Transparent, System.Drawing.Color.White, System.Drawing.Color.White, DataDynamics.ActiveReports.Chart.Graphics.GradientType.Vertical, System.Drawing.Drawing2D.HatchStyle.DottedGrid, null, DataDynamics.ActiveReports.Chart.Graphics.PicturePutStyle.Stretched);
+            chartArea1.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
+            chartArea1.Light = new DataDynamics.ActiveReports.Chart.Light(new DataDynamics.ActiveReports.Chart.Graphics.Point3d(10F, 40F, 20F), DataDynamics.ActiveReports.Chart.LightType.InfiniteDirectional, 0.3F);
+            chartArea1.Name = "defaultArea";
+            this.chartControl1.ChartAreas.AddRange(new DataDynamics.ActiveReports.Chart.ChartArea[] {
+            chartArea1});
+            this.chartControl1.ChartBorder = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
+            this.chartControl1.ColorPalette = DataDynamics.ActiveReports.Chart.ColorPalette.Greens;
+            this.chartControl1.Height = 4.05F;
+            this.chartControl1.Left = 8.203F;
+            legend1.Alignment = DataDynamics.ActiveReports.Chart.Alignment.Right;
+            legend1.Backdrop = new DataDynamics.ActiveReports.Chart.BackdropItem(System.Drawing.Color.White, ((byte)(128)));
+            legend1.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(), 0, System.Drawing.Color.Black);
+            legend1.DockArea = chartArea1;
+            legend1.DockInsideArea = true;
+            title1.Backdrop = new DataDynamics.ActiveReports.Chart.Graphics.Backdrop(DataDynamics.ActiveReports.Chart.Graphics.BackdropStyle.Transparent, System.Drawing.Color.White, System.Drawing.Color.White, DataDynamics.ActiveReports.Chart.Graphics.GradientType.Vertical, System.Drawing.Drawing2D.HatchStyle.DottedGrid, null, DataDynamics.ActiveReports.Chart.Graphics.PicturePutStyle.Stretched);
+            title1.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
+            title1.DockArea = null;
+            title1.Font = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            title1.Name = "";
+            title1.Text = "";
+            legend1.Footer = title1;
+            legend1.GridLayout = new DataDynamics.ActiveReports.Chart.GridLayout(0, 1);
+            title2.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.White, 2), 0, System.Drawing.Color.Black);
+            title2.DockArea = null;
+            title2.Font = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            title2.Name = "";
+            title2.Text = "Legend";
+            legend1.Header = title2;
+            legend1.LabelsFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 10F));
+            legend1.Name = "defaultLegend";
+            legend1.Visible = false;
+            this.chartControl1.Legends.AddRange(new DataDynamics.ActiveReports.Chart.Legend[] {
+            legend1});
+            this.chartControl1.Name = "chartControl1";
+            series1.AxisX = axis1;
+            series1.AxisY = axis3;
+            series1.ChartArea = chartArea1;
+            series1.ColorPalette = DataDynamics.ActiveReports.Chart.ColorPalette.Greens;
+            series1.Legend = legend1;
+            series1.LegendText = "";
+            series1.Name = "Series1";
+            series1.Properties = new DataDynamics.ActiveReports.Chart.CustomProperties(new DataDynamics.ActiveReports.Chart.KeyValuePair[] {
+            new DataDynamics.ActiveReports.Chart.KeyValuePair("BorderLine", new DataDynamics.ActiveReports.Chart.Graphics.Line()),
+            new DataDynamics.ActiveReports.Chart.KeyValuePair("Clockwise", true),
+            new DataDynamics.ActiveReports.Chart.KeyValuePair("OutsideLabels", true),
+            new DataDynamics.ActiveReports.Chart.KeyValuePair("HoleSize", 0.8F),
+            new DataDynamics.ActiveReports.Chart.KeyValuePair("Marker", new DataDynamics.ActiveReports.Chart.Marker(10, DataDynamics.ActiveReports.Chart.MarkerStyle.None, new DataDynamics.ActiveReports.Chart.Graphics.Backdrop(), new DataDynamics.ActiveReports.Chart.Graphics.Line(), new DataDynamics.ActiveReports.Chart.LabelInfo(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Black, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Backdrop(), new DataDynamics.ActiveReports.Chart.FontInfo(), "{Pct:#}%", DataDynamics.ActiveReports.Chart.Alignment.TopLeft))),
+            new DataDynamics.ActiveReports.Chart.KeyValuePair("Tooltip", new DataDynamics.ActiveReports.Chart.LabelInfo()),
+            new DataDynamics.ActiveReports.Chart.KeyValuePair("Radius", 1F)});
+            series1.Type = DataDynamics.ActiveReports.Chart.ChartType.Doughnut;
+            series1.ValueMembersY = null;
+            series1.ValueMemberX = null;
+            this.chartControl1.Series.AddRange(new DataDynamics.ActiveReports.Chart.Series[] {
+            series1});
+            title3.Alignment = DataDynamics.ActiveReports.Chart.Alignment.Center;
+            title3.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
+            title3.DockArea = null;
+            title3.Font = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            title3.Name = "header";
+            title3.Text = "";
+            title4.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
+            title4.DockArea = null;
+            title4.Docking = DataDynamics.ActiveReports.Chart.DockType.Bottom;
+            title4.Font = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            title4.Name = "footer";
+            title4.Text = "";
+            this.chartControl1.Titles.AddRange(new DataDynamics.ActiveReports.Chart.Title[] {
+            title3,
+            title4});
+            this.chartControl1.Top = 1.879F;
+            this.chartControl1.UIOptions = DataDynamics.ActiveReports.Chart.UIOptions.ForceHitTesting;
+            this.chartControl1.Width = 5.1F;
+            // 
+            // shape1
+            // 
+            this.shape1.Height = 2.15F;
+            this.shape1.Left = 9.688001F;
+            this.shape1.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(73)))), ((int)(((byte)(69)))), ((int)(((byte)(41)))));
+            this.shape1.LineWeight = 10F;
+            this.shape1.Name = "shape1";
+            this.shape1.RoundingRadius = 9.999999F;
+            this.shape1.Style = DataDynamics.ActiveReports.ShapeType.Ellipse;
+            this.shape1.Top = 2.863F;
+            this.shape1.Width = 2.15F;
+            // 
+            // txtCommissionStar
+            // 
+            this.txtCommissionStar.Height = 0.3F;
+            this.txtCommissionStar.HyperLink = null;
+            this.txtCommissionStar.Left = 10.137F;
+            this.txtCommissionStar.Name = "txtCommissionStar";
+            this.txtCommissionStar.Style = "color: #494529; font-family: 微軟正黑體; font-size: 20.25pt; font-weight: bold; text-a" +
+    "lign: center; vertical-align: middle; ddo-char-set: 136";
+            this.txtCommissionStar.Text = "佣金*";
+            this.txtCommissionStar.Top = 3.069002F;
+            this.txtCommissionStar.Width = 1.3F;
+            // 
+            // tbPaidAmount
+            // 
+            this.tbPaidAmount.Height = 0.3439996F;
+            this.tbPaidAmount.Left = 9.878F;
+            this.tbPaidAmount.Name = "tbPaidAmount";
+            this.tbPaidAmount.OutputFormat = "#,##0萬;-#,##0萬";
+            this.tbPaidAmount.Style = "color: #494529; font-family: 微軟正黑體; font-size: 18pt; font-weight: bold; text-alig" +
+    "n: center; vertical-align: middle; ddo-char-set: 136";
+            this.tbPaidAmount.Text = "Amount";
+            this.tbPaidAmount.Top = 3.485003F;
+            this.tbPaidAmount.Width = 1.778F;
+            // 
+            // txtPointsBalanceStar
+            // 
+            this.txtPointsBalanceStar.Height = 0.3F;
+            this.txtPointsBalanceStar.HyperLink = null;
+            this.txtPointsBalanceStar.Left = 10.137F;
+            this.txtPointsBalanceStar.Name = "txtPointsBalanceStar";
+            this.txtPointsBalanceStar.Style = "color: #494529; font-family: 微軟正黑體; font-size: 20.25pt; font-weight: bold; text-a" +
+    "lign: center; vertical-align: middle; ddo-char-set: 136";
+            this.txtPointsBalanceStar.Text = "積分結餘*";
+            this.txtPointsBalanceStar.Top = 4.405F;
+            this.txtPointsBalanceStar.Width = 1.3F;
+            // 
+            // tbPointRemain
+            // 
+            this.tbPointRemain.Height = 0.3439996F;
+            this.tbPointRemain.Left = 9.878F;
+            this.tbPointRemain.Name = "tbPointRemain";
+            this.tbPointRemain.OutputFormat = "#,##0萬;-#,##0萬";
+            this.tbPointRemain.Style = "color: #494529; font-family: 微軟正黑體; font-size: 18pt; font-weight: bold; text-alig" +
+    "n: center; vertical-align: middle; ddo-char-set: 136";
+            this.tbPointRemain.Text = "Amount";
+            this.tbPointRemain.Top = 3.944001F;
+            this.tbPointRemain.Width = 1.778F;
+            // 
+            // line4
+            // 
+            this.line4.Height = 0F;
+            this.line4.Left = 10.137F;
+            this.line4.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(73)))), ((int)(((byte)(69)))), ((int)(((byte)(41)))));
+            this.line4.LineWeight = 3F;
+            this.line4.Name = "line4";
+            this.line4.Top = 3.893004F;
+            this.line4.Width = 1.309999F;
+            this.line4.X1 = 10.137F;
+            this.line4.X2 = 11.447F;
+            this.line4.Y1 = 3.893004F;
+            this.line4.Y2 = 3.893004F;
+            // 
+            // txtStarRefThree
+            // 
+            this.txtStarRefThree.Height = 0.2F;
+            this.txtStarRefThree.Left = 8.203F;
+            this.txtStarRefThree.Name = "txtStarRefThree";
+            this.txtStarRefThree.OutputFormat = "";
+            this.txtStarRefThree.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-style: italic; text-align: right; ver" +
+    "tical-align: bottom; ddo-char-set: 136";
+            this.txtStarRefThree.Text = "*以月結滙率折合港幣計算以供参考";
+            this.txtStarRefThree.Top = 5.532F;
+            this.txtStarRefThree.Width = 5.099999F;
             // 
             // pageFooter
             // 
@@ -1110,295 +1359,6 @@
             this.reportFooter1.Name = "reportFooter1";
             this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
             // 
-            // tbExp_PHP
-            // 
-            this.tbExp_PHP.Height = 0.2F;
-            this.tbExp_PHP.Left = 3.699002F;
-            this.tbExp_PHP.Name = "tbExp_PHP";
-            this.tbExp_PHP.OutputFormat = "#,##0;-#,##0";
-            this.tbExp_PHP.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
-    " ddo-char-set: 0";
-            this.tbExp_PHP.Text = null;
-            this.tbExp_PHP.Top = 1.062F;
-            this.tbExp_PHP.Width = 0.827F;
-            // 
-            // textBox1
-            // 
-            this.textBox1.Height = 0.2F;
-            this.textBox1.Left = 0F;
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
-    "ddo-char-set: 0";
-            this.textBox1.Text = "ROLLB";
-            this.textBox1.Top = 1.266F;
-            this.textBox1.Width = 0.524F;
-            // 
-            // tbComm_Roll_B
-            // 
-            this.tbComm_Roll_B.Height = 0.2F;
-            this.tbComm_Roll_B.Left = 0.524F;
-            this.tbComm_Roll_B.Name = "tbComm_Roll_B";
-            this.tbComm_Roll_B.OutputFormat = "#,##0;-#,##0";
-            this.tbComm_Roll_B.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
-    " ddo-char-set: 0";
-            this.tbComm_Roll_B.Text = null;
-            this.tbComm_Roll_B.Top = 1.266F;
-            this.tbComm_Roll_B.Width = 1.125F;
-            // 
-            // tbComm_USD
-            // 
-            this.tbComm_USD.Height = 0.2F;
-            this.tbComm_USD.Left = 0.399F;
-            this.tbComm_USD.Name = "tbComm_USD";
-            this.tbComm_USD.OutputFormat = "#,##0;-#,##0";
-            this.tbComm_USD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
-    " ddo-char-set: 0";
-            this.tbComm_USD.Text = null;
-            this.tbComm_USD.Top = 1.885F;
-            this.tbComm_USD.Width = 1.132F;
-            // 
-            // tbComm_ROLLB
-            // 
-            this.tbComm_ROLLB.Height = 0.2F;
-            this.tbComm_ROLLB.Left = 0.399F;
-            this.tbComm_ROLLB.Name = "tbComm_ROLLB";
-            this.tbComm_ROLLB.OutputFormat = "#,##0;-#,##0";
-            this.tbComm_ROLLB.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
-    " ddo-char-set: 0";
-            this.tbComm_ROLLB.Text = null;
-            this.tbComm_ROLLB.Top = 1.885F;
-            this.tbComm_ROLLB.Width = 1.132F;
-            // 
-            // srPointSummary
-            // 
-            this.srPointSummary.CloseBorder = false;
-            this.srPointSummary.Height = 1F;
-            this.srPointSummary.Left = 0F;
-            this.srPointSummary.Name = "srPointSummary";
-            this.srPointSummary.Report = null;
-            this.srPointSummary.ReportName = "PointSummary";
-            this.srPointSummary.Top = 3.069F;
-            this.srPointSummary.Width = 3F;
-            // 
-            // srRollingSummary
-            // 
-            this.srRollingSummary.CloseBorder = false;
-            this.srRollingSummary.Height = 1F;
-            this.srRollingSummary.Left = 3.326F;
-            this.srRollingSummary.Name = "srRollingSummary";
-            this.srRollingSummary.Report = null;
-            this.srRollingSummary.ReportName = "RollingSummary";
-            this.srRollingSummary.Top = 3.069F;
-            this.srRollingSummary.Width = 3F;
-            // 
-            // chartControl1
-            // 
-            this.chartControl1.AutoRefresh = true;
-            this.chartControl1.Backdrop = new DataDynamics.ActiveReports.Chart.BackdropItem(DataDynamics.ActiveReports.Chart.Graphics.GradientType.Vertical, System.Drawing.Color.White, System.Drawing.Color.Transparent);
-            chartArea2.AntiAliasMode = DataDynamics.ActiveReports.Chart.Graphics.AntiAliasMode.Graphics;
-            axis6.AxisType = DataDynamics.ActiveReports.Chart.AxisType.Categorical;
-            axis6.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            axis6.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 1D, 0F, false);
-            axis6.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
-            axis6.Title = "www";
-            axis6.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            axis7.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            axis7.LabelsGap = 0;
-            axis7.LabelsVisible = false;
-            axis7.Line = new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None);
-            axis7.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
-            axis7.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
-            axis7.Position = 0D;
-            axis7.TickOffset = 0D;
-            axis7.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            axis7.Visible = false;
-            axis8.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            axis8.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 1D, 0F, true);
-            axis8.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
-            axis8.Position = 0D;
-            axis8.Title = "wwcw";
-            axis8.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F), -90F);
-            axis9.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            axis9.LabelsVisible = false;
-            axis9.Line = new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None);
-            axis9.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
-            axis9.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
-            axis9.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            axis9.Visible = false;
-            axis10.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            axis10.LabelsGap = 0;
-            axis10.LabelsVisible = false;
-            axis10.Line = new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None);
-            axis10.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
-            axis10.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
-            axis10.Position = 0D;
-            axis10.TickOffset = 0D;
-            axis10.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            axis10.Visible = false;
-            chartArea2.Axes.AddRange(new DataDynamics.ActiveReports.Chart.AxisBase[] {
-            axis6,
-            axis7,
-            axis8,
-            axis9,
-            axis10});
-            chartArea2.Backdrop = new DataDynamics.ActiveReports.Chart.BackdropItem(DataDynamics.ActiveReports.Chart.Graphics.BackdropStyle.Transparent, System.Drawing.Color.White, System.Drawing.Color.White, DataDynamics.ActiveReports.Chart.Graphics.GradientType.Vertical, System.Drawing.Drawing2D.HatchStyle.DottedGrid, null, DataDynamics.ActiveReports.Chart.Graphics.PicturePutStyle.Stretched);
-            chartArea2.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
-            chartArea2.Light = new DataDynamics.ActiveReports.Chart.Light(new DataDynamics.ActiveReports.Chart.Graphics.Point3d(10F, 40F, 20F), DataDynamics.ActiveReports.Chart.LightType.InfiniteDirectional, 0.3F);
-            chartArea2.Name = "defaultArea";
-            this.chartControl1.ChartAreas.AddRange(new DataDynamics.ActiveReports.Chart.ChartArea[] {
-            chartArea2});
-            this.chartControl1.ChartBorder = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
-            this.chartControl1.ColorPalette = DataDynamics.ActiveReports.Chart.ColorPalette.Greens;
-            this.chartControl1.Height = 4.05F;
-            this.chartControl1.Left = 8.203F;
-            legend2.Alignment = DataDynamics.ActiveReports.Chart.Alignment.Right;
-            legend2.Backdrop = new DataDynamics.ActiveReports.Chart.BackdropItem(System.Drawing.Color.White, ((byte)(128)));
-            legend2.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(), 0, System.Drawing.Color.Black);
-            legend2.DockArea = chartArea2;
-            legend2.DockInsideArea = true;
-            title5.Backdrop = new DataDynamics.ActiveReports.Chart.Graphics.Backdrop(DataDynamics.ActiveReports.Chart.Graphics.BackdropStyle.Transparent, System.Drawing.Color.White, System.Drawing.Color.White, DataDynamics.ActiveReports.Chart.Graphics.GradientType.Vertical, System.Drawing.Drawing2D.HatchStyle.DottedGrid, null, DataDynamics.ActiveReports.Chart.Graphics.PicturePutStyle.Stretched);
-            title5.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
-            title5.DockArea = null;
-            title5.Font = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            title5.Name = "";
-            title5.Text = "";
-            legend2.Footer = title5;
-            legend2.GridLayout = new DataDynamics.ActiveReports.Chart.GridLayout(0, 1);
-            title6.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.White, 2), 0, System.Drawing.Color.Black);
-            title6.DockArea = null;
-            title6.Font = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            title6.Name = "";
-            title6.Text = "Legend";
-            legend2.Header = title6;
-            legend2.LabelsFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 10F));
-            legend2.Name = "defaultLegend";
-            legend2.Visible = false;
-            this.chartControl1.Legends.AddRange(new DataDynamics.ActiveReports.Chart.Legend[] {
-            legend2});
-            this.chartControl1.Name = "chartControl1";
-            series2.AxisX = axis6;
-            series2.AxisY = axis8;
-            series2.ChartArea = chartArea2;
-            series2.ColorPalette = DataDynamics.ActiveReports.Chart.ColorPalette.Greens;
-            series2.Legend = legend2;
-            series2.LegendText = "";
-            series2.Name = "Series1";
-            series2.Properties = new DataDynamics.ActiveReports.Chart.CustomProperties(new DataDynamics.ActiveReports.Chart.KeyValuePair[] {
-            new DataDynamics.ActiveReports.Chart.KeyValuePair("BorderLine", new DataDynamics.ActiveReports.Chart.Graphics.Line()),
-            new DataDynamics.ActiveReports.Chart.KeyValuePair("Clockwise", true),
-            new DataDynamics.ActiveReports.Chart.KeyValuePair("OutsideLabels", true),
-            new DataDynamics.ActiveReports.Chart.KeyValuePair("HoleSize", 0.8F),
-            new DataDynamics.ActiveReports.Chart.KeyValuePair("Marker", new DataDynamics.ActiveReports.Chart.Marker(10, DataDynamics.ActiveReports.Chart.MarkerStyle.None, new DataDynamics.ActiveReports.Chart.Graphics.Backdrop(), new DataDynamics.ActiveReports.Chart.Graphics.Line(), new DataDynamics.ActiveReports.Chart.LabelInfo(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Black, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Backdrop(), new DataDynamics.ActiveReports.Chart.FontInfo(), "{Pct:#}%", DataDynamics.ActiveReports.Chart.Alignment.TopLeft))),
-            new DataDynamics.ActiveReports.Chart.KeyValuePair("Tooltip", new DataDynamics.ActiveReports.Chart.LabelInfo()),
-            new DataDynamics.ActiveReports.Chart.KeyValuePair("Radius", 1F)});
-            series2.Type = DataDynamics.ActiveReports.Chart.ChartType.Doughnut;
-            this.chartControl1.Series.AddRange(new DataDynamics.ActiveReports.Chart.Series[] {
-            series2});
-            title7.Alignment = DataDynamics.ActiveReports.Chart.Alignment.Center;
-            title7.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
-            title7.DockArea = null;
-            title7.Font = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            title7.Name = "header";
-            title7.Text = "";
-            title8.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
-            title8.DockArea = null;
-            title8.Docking = DataDynamics.ActiveReports.Chart.DockType.Bottom;
-            title8.Font = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            title8.Name = "footer";
-            title8.Text = "";
-            this.chartControl1.Titles.AddRange(new DataDynamics.ActiveReports.Chart.Title[] {
-            title7,
-            title8});
-            this.chartControl1.Top = 1.879F;
-            this.chartControl1.UIOptions = DataDynamics.ActiveReports.Chart.UIOptions.ForceHitTesting;
-            this.chartControl1.Width = 5.1F;
-            // 
-            // shape1
-            // 
-            this.shape1.Height = 2.15F;
-            this.shape1.Left = 9.688001F;
-            this.shape1.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(73)))), ((int)(((byte)(69)))), ((int)(((byte)(41)))));
-            this.shape1.LineWeight = 10F;
-            this.shape1.Name = "shape1";
-            this.shape1.RoundingRadius = 9.999999F;
-            this.shape1.Style = DataDynamics.ActiveReports.ShapeType.Ellipse;
-            this.shape1.Top = 2.863F;
-            this.shape1.Width = 2.15F;
-            // 
-            // txtCommissionStar
-            // 
-            this.txtCommissionStar.Height = 0.3F;
-            this.txtCommissionStar.HyperLink = null;
-            this.txtCommissionStar.Left = 10.137F;
-            this.txtCommissionStar.Name = "txtCommissionStar";
-            this.txtCommissionStar.Style = "color: #494529; font-family: 微軟正黑體; font-size: 20.25pt; font-weight: bold; text-a" +
-    "lign: center; vertical-align: middle; ddo-char-set: 136";
-            this.txtCommissionStar.Text = "佣金*";
-            this.txtCommissionStar.Top = 3.069002F;
-            this.txtCommissionStar.Width = 1.3F;
-            // 
-            // tbPaidAmount
-            // 
-            this.tbPaidAmount.Height = 0.3439996F;
-            this.tbPaidAmount.Left = 9.878F;
-            this.tbPaidAmount.Name = "tbPaidAmount";
-            this.tbPaidAmount.OutputFormat = "#,##0萬;-#,##0萬";
-            this.tbPaidAmount.Style = "color: #494529; font-family: 微軟正黑體; font-size: 18pt; font-weight: bold; text-alig" +
-    "n: center; vertical-align: middle; ddo-char-set: 136";
-            this.tbPaidAmount.Text = "Amount";
-            this.tbPaidAmount.Top = 3.485003F;
-            this.tbPaidAmount.Width = 1.778F;
-            // 
-            // txtPointsBalanceStar
-            // 
-            this.txtPointsBalanceStar.Height = 0.3F;
-            this.txtPointsBalanceStar.HyperLink = null;
-            this.txtPointsBalanceStar.Left = 10.137F;
-            this.txtPointsBalanceStar.Name = "txtPointsBalanceStar";
-            this.txtPointsBalanceStar.Style = "color: #494529; font-family: 微軟正黑體; font-size: 20.25pt; font-weight: bold; text-a" +
-    "lign: center; vertical-align: middle; ddo-char-set: 136";
-            this.txtPointsBalanceStar.Text = "積分結餘*";
-            this.txtPointsBalanceStar.Top = 4.405F;
-            this.txtPointsBalanceStar.Width = 1.3F;
-            // 
-            // tbPointRemain
-            // 
-            this.tbPointRemain.Height = 0.3439996F;
-            this.tbPointRemain.Left = 9.878F;
-            this.tbPointRemain.Name = "tbPointRemain";
-            this.tbPointRemain.OutputFormat = "#,##0萬;-#,##0萬";
-            this.tbPointRemain.Style = "color: #494529; font-family: 微軟正黑體; font-size: 18pt; font-weight: bold; text-alig" +
-    "n: center; vertical-align: middle; ddo-char-set: 136";
-            this.tbPointRemain.Text = "Amount";
-            this.tbPointRemain.Top = 3.944001F;
-            this.tbPointRemain.Width = 1.778F;
-            // 
-            // line4
-            // 
-            this.line4.Height = 0F;
-            this.line4.Left = 10.137F;
-            this.line4.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(73)))), ((int)(((byte)(69)))), ((int)(((byte)(41)))));
-            this.line4.LineWeight = 3F;
-            this.line4.Name = "line4";
-            this.line4.Top = 3.893004F;
-            this.line4.Width = 1.309999F;
-            this.line4.X1 = 10.137F;
-            this.line4.X2 = 11.447F;
-            this.line4.Y1 = 3.893004F;
-            this.line4.Y2 = 3.893004F;
-            // 
-            // txtStarRefThree
-            // 
-            this.txtStarRefThree.Height = 0.2F;
-            this.txtStarRefThree.Left = 8.203F;
-            this.txtStarRefThree.Name = "txtStarRefThree";
-            this.txtStarRefThree.OutputFormat = "";
-            this.txtStarRefThree.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-style: italic; text-align: right; ver" +
-    "tical-align: bottom; ddo-char-set: 136";
-            this.txtStarRefThree.Text = "*以月結滙率折合港幣計算以供参考";
-            this.txtStarRefThree.Top = 5.532F;
-            this.txtStarRefThree.Width = 5.099999F;
-            // 
             // AtRptSalaryStatement_Summary_For_StarEmpire
             // 
             this.Culture = new System.Globalization.CultureInfo("zh-HK");
@@ -1451,6 +1411,14 @@
             ((System.ComponentModel.ISupportInitialize)(this.textBox48)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbPaidComm_HKD)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtActualreceivablesAmt)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbComm_Roll_B)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chartControl1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCommissionStar)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPaidAmount)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtPointsBalanceStar)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPointRemain)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtStarRefThree)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbTranditionalChinese)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTranditionalChinese)).EndInit();
@@ -1459,17 +1427,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbVietnam)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtVietnam)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbExp_PHP)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbComm_Roll_B)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbComm_USD)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbComm_ROLLB)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.chartControl1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCommissionStar)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPaidAmount)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtPointsBalanceStar)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPointRemain)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtStarRefThree)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }
