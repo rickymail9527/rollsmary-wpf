@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" Class="SUNERPDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=SUNERP;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Queue.Properties.Settings" SettingsPropertyName="SUNERPConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=139.99.72.28;Initial Catalog=SUNERP;Persist Security Info=True;User ID=dbUser" SettingsObjectName="RollsMary.Queue.Properties.Settings" SettingsPropertyName="SUNERPConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetFundInBPlayInfo" Method="GetFundInBPlayInfo">
     <Parameter Name="pAdmissionID" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetFundInBPlayInfoResult">
@@ -207,6 +207,17 @@
       <Column Name="ItemCode" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="ItemDesc" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
       <Column Name="ItemValue" Type="System.String" DbType="NVarChar(4000) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetAgentAppFCMToken" Method="SetAgentAppFCMToken">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pReturnResultSet" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetAgentAppFCMTokenResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

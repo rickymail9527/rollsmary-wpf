@@ -1,7 +1,6 @@
 ﻿using FirebaseAdmin;
 using Google.Apis.Auth.OAuth2;
 using RollsMary.Queue.Helper;
-using System;
 using System.ServiceProcess;
 
 namespace RollsMary.Queue {
@@ -12,7 +11,7 @@ namespace RollsMary.Queue {
         public QueueService() {
             InitializeComponent();
 
-            string path = Environment.CurrentDirectory + "\\Key\\firebase-adminsdk.json";
+            string path = System.AppDomain.CurrentDomain.BaseDirectory + "\\Key\\firebase-adminsdk.json";
             FirebaseApp.Create(new AppOptions() {
                 Credential = GoogleCredential.FromFile(path),
                 ServiceAccountId = QueueUtil.GetAppConfigValue("FCMServiceAccountId"),

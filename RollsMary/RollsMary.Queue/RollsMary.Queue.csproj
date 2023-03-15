@@ -287,6 +287,7 @@
     <Compile Include="Model\Api\ResponseModels\ZoneDayCutOffRp.cs" />
     <Compile Include="Model\BaseJsonModel.cs" />
     <Compile Include="Model\DailyExpModelV3.cs" />
+    <Compile Include="Model\SetAgentAppFCMTokenModel.cs" />
     <Compile Include="Model\FCMModel.cs" />
     <Compile Include="Model\DailyFollowTipModel.cs" />
     <Compile Include="Model\DailyExpModel.cs" />

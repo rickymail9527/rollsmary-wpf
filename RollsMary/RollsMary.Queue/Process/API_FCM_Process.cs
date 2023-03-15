@@ -2,6 +2,7 @@
 using Newtonsoft.Json;
 using RollsMary.Queue.Model;
 using System.Collections.Generic;
+using System.Net;
 
 namespace RollsMary.Queue {
     public partial class ApiProcess {
@@ -27,6 +28,28 @@ namespace RollsMary.Queue {
             var response = FirebaseMessaging.DefaultInstance.SendMulticastAsync(message).Result;
 
             pResponse = JsonConvert.SerializeObject(response);
+
+
+            //Delete token when 
+            //UNREGISTERED (HTTP 404)
+            //INVALID_ARGUMENT(HTTP 400)
+            try {
+                if (response.FailureCount > 0) {
+                    List<HttpStatusCode> errorStatusCodeList = new List<HttpStatusCode>() { HttpStatusCode.NotFound, HttpStatusCode.BadRequest };
+                    List<SetAgentAppFCMTokenModel> failedTokens = new List<SetAgentAppFCMTokenModel>();
+                    for (int i = 0; i < response.Responses.Count; i++) {
+                        if (!response.Responses[i].IsSuccess && errorStatusCodeList.Contains(response.Responses[i].Exception.HttpResponse.StatusCode)) {
+                            failedTokens.Add(new SetAgentAppFCMTokenModel() { FCMToken = registrationTokens[i], RecordState = "D" });
+                        }
+                    }
+                    int? _errCode_del = 0;
+                    string _errMsg_del = "";
+                    __info.SetAgentAppFCMToken(failedTokens, ref _errCode_del, ref _errMsg_del);
+                }
+            }
+            catch (System.Exception) {
+
+            }
 
 
             //API

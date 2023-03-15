@@ -63,7 +63,8 @@ namespace RollsMary.Queue.Infos {
                 if (string.IsNullOrEmpty(SUNERPConnectionString)) {
                     SUNERPConnectionString = RollsMary.Queue.Properties.Settings.Default.SUNERPConnectionString;
                 }
-            } catch {
+            }
+            catch {
             }
         }
 
@@ -74,7 +75,8 @@ namespace RollsMary.Queue.Infos {
                 using (QueueDataContext _dc = new QueueDataContext(syncConnectionString)) {
                     _rtnList = _dc.GetApiLogQueue(pInclusive, pExclusive, pPrevDateTime, ref pCurrDateTime).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 WriteEvtLog("GetApiLogQueue", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -87,7 +89,8 @@ namespace RollsMary.Queue.Infos {
                 using (QueueDataContext _dc = new QueueDataContext(syncConnectionString)) {
                     _rtn = _dc.GetApiLog_ByRowID(pRowID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
             }
             return _rtn;
@@ -115,7 +118,8 @@ namespace RollsMary.Queue.Infos {
                     _dc.WriteApiLog(pCompNo, pApiName, pQueryStr, pPostData, wTranType, "MARY", "", 0, pReferRID, "O", pActionDt, pType, ref _errCode, ref _errMsg);
                 }
                 _rtn = true;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
             }
             return _rtn;
@@ -139,7 +143,8 @@ namespace RollsMary.Queue.Infos {
                 using (QueueDataContext _dc = new QueueDataContext(syncConnectionString)) {
                     _dc.spaUpdateApiLog(pApiLog.RowID, _response, pApiLog.wFailCnt, pApiLog.wStatus, pApiLog.wPostData);
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex, pApiLog, pExtLogMsg + "Error to Update ApiLog Db");
                 throw new Exception(_ex.Message);
             }
@@ -152,7 +157,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnList = _dc.GetSMSDtl_Queue(pRowId).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -164,7 +170,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _dc.SetSMSDtl_Queue(pRowId, pTranId, pStatus);
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -177,7 +184,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnList = _dc.GetUOAPP_Agent_ByRowID_Queue(pRowId).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -191,7 +199,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnList = _dc.GetSUNAPP_Agent_ByRowID_Queue(pRowId).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -205,7 +214,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnList = _dc.GetQueProcs(pPrevDateTime, ref pCurrDateTime).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -218,7 +228,8 @@ namespace RollsMary.Queue.Infos {
                     _dc.CommandTimeout = pDelayTime;
                     _dc.ExecuteQueProcs(pRowId, ref pRtnBatchNo);
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 string _exMsg = "ExecuteQueProcs" + string.Format("pRowId={0}", pRowId);
                 LogUtil.Log(LogType.Error, _ex, _exMsg);
                 UpdateQueProcs(pRowId, QueueUtil.GetErrorMsg(_ex));
@@ -231,7 +242,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _dc.UpdateQueProcs(pRowId, pMsg, pStatus);
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 string _exMsg = "ExecuteQueProcs" + string.Format("pRowId={0}", pRowId);
                 LogUtil.Log(LogType.Error, _ex, _exMsg);
                 //throw new Exception(_ex.Message);
@@ -244,7 +256,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnLst = _dc.GetIOUWarnByDate(pDate, pMType).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -257,7 +270,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnLst = _dc.SetIOUWarnSent(pRowID).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex); ;
                 throw new Exception(_ex.Message);
             }
@@ -270,7 +284,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnLst = _dc.GetChipTranInterestRowID_ByBatchNo(pBatchNo).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex); ;
                 throw new Exception(_ex.Message);
             }
@@ -283,7 +298,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnLst = _dc.GetSMSRollTranHoldExpired(pRowID).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex); ;
                 throw new Exception(_ex.Message);
             }
@@ -308,7 +324,8 @@ namespace RollsMary.Queue.Infos {
 
                 if (pMsg == "")
                     pMsg = "OK";
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
@@ -322,7 +339,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnList = _dc.GetCRM_Agent_ByRowID_Queue(pRowId).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -335,7 +353,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnList = _dc.GetCRM_RollTran_Queue(pApiName, pReferRID, pQueryStr).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -349,7 +368,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnList = _dc.GetAgentAccountTypeTran_ByRowID(pRowId).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -362,7 +382,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnList = _dc.GetDocumentByRefRid_Queue(pRefRid, pCategory, "O").ToList();
                 }
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -375,7 +396,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnList = _dc.GetCreditTran_Queue(pRowId, pAgentCodeIn, pStatus).ToList();
                 }
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -388,7 +410,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnList = _dc.GetAgent_Queue(pAgentCodeIn).ToList();
                 }
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -401,7 +424,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnList = _dc.GetExpTran_Queue(pRowId).ToList();
                 }
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -414,7 +438,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnList = _dc.GetAgentCard_Queue(pRowId).ToList();
                 }
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -426,7 +451,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _dc.eForeignExpTypeUpdate(XElement.Parse(pResponse), ref errCode, ref errMsg);
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -438,7 +464,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnList = _dc.GetAgentCardCashTran_Queue(pRowId).ToList();
                 }
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -452,7 +479,8 @@ namespace RollsMary.Queue.Infos {
                     GetSysTable_ByItemCodeResult _rtn = _dc.GetSysTable_ByItemCode(pItemCode).FirstOrDefault();
                     _value = (_rtn != null) ? _rtn.wValue : null;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message); ;
             }
@@ -466,7 +494,8 @@ namespace RollsMary.Queue.Infos {
                     GetSysTableValue_ByItemCodeResult _rtn = _dc.GetSysTableValue_ByItemCode(pItemCode).FirstOrDefault();
                     _value = (_rtn != null) ? _rtn.ItemValue : null;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message); ;
             }
@@ -479,7 +508,8 @@ namespace RollsMary.Queue.Infos {
                     _dc.SetApiLogProcessCRMAgentActivities(pBookingRid, pBookingType, pBookingStatus, 0, 'N', ref pErrCode, ref pMsg);
                     pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message); ;
@@ -495,7 +525,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetAgentByRowID_Queue(pRowID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -508,7 +539,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetIOUTran_ByRowID_Queue(pRowID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -521,7 +553,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.CEN_GetIOUIssueJsonStr(pRowID, pIOUType).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -534,7 +567,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.CEN_GetIOUSettleJsonStr(pRowID, pIOUType).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -547,7 +581,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetSpecialIOUTran_View_ByRowID_Queue(pRowID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -560,7 +595,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnList = _dc.GetRollTranDtlRatio_ByReferRID_Queue(pReferRID).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -573,7 +609,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnList = _dc.GetRollTran_ByTranNo_Queue(pTranNo).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -586,7 +623,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetRollTranDtl_ByRowID_Queue(pRowID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -599,7 +637,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetRollTranDtl_View_ByRowID_Queue(pRowID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -612,7 +651,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetSettlePeriod_ByRowID_Queue(pRowID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -625,7 +665,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetPlaceShift_ByRowID_Queue(pRowID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -638,7 +679,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetExpense_ByRowID_Queue(pRowID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -651,7 +693,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetExpTran_ByRowID_Cali_Queue(pRowID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -664,7 +707,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetCompShift_FirstRow_Queue(pCompNo, pCageCodeIn).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -682,7 +726,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetChipTran_ByRowID_Queue(pRowID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -695,7 +740,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetCompShift_ByRowID_Queue(pRowID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -708,7 +754,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnList = _dc.GetRollTran_ByTranNoAgentCodeIn_Queue(pTranNo, pAgentCodeIn).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -721,7 +768,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetCustWinLossTranDisplay_ByRowID_Queue(pRowID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -734,7 +782,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetCapitalTran_ByRowID_Queue(pRowID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -747,7 +796,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetChipTran_ByGuid_Queue(pGuid).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -760,7 +810,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetCustomer_ByRowID_Queue(pRowID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -773,7 +824,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetRollTran_View_ByRowID_Queue(pRowID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -786,7 +838,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetAgent_ByAgentCodeIn_LineGrp_Queue(pAgentCodeIn, pLineGrp).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -799,7 +852,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetSettlePeriod_ByCompAndDateTime_Queue(pCompNo, pCageCodeIn, pDateTime).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -812,7 +866,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetAgent_ForCaliSubMsg_ByAgentCodeIn_Queue(pAgentCodeIn).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -824,7 +879,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.CEN_GetIOUAuditJsonStr().FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -837,7 +893,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.CEN_GetIOUResync(RID).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -855,7 +912,8 @@ namespace RollsMary.Queue.Infos {
                     pMsg = "OK";
                     return _rtnList;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
@@ -886,7 +944,8 @@ namespace RollsMary.Queue.Infos {
                     }
 
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
             }
             return _rtnCode;
@@ -908,7 +967,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _db = new RollsMaryDataContext(connectionString)) {
                     _db.WriteErrorLog(bMainCompNo ?? -1, pCompNo ?? -1, pLocCode ?? string.Empty, pLogInfo, ref _return, ref _msg);
                 }
-            } catch (Exception) {// can not wirte data to database
+            }
+            catch (Exception) {// can not wirte data to database
             }
         }
 
@@ -924,7 +984,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _db = new RollsMaryDataContext(connectionString)) {
                     _db.WriteErrorLog(bMainCompNo ?? -1, pCompNo ?? -1, pSrc ?? string.Empty, _info, ref _return, ref _msg);
                 }
-            } catch (Exception) {// can not wirte data to database
+            }
+            catch (Exception) {// can not wirte data to database
             }
 
             //try {
@@ -940,7 +1001,8 @@ namespace RollsMary.Queue.Infos {
                     return pStr;
                 }
                 return pStr.Trim().Substring(0, pSize);
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 //_Log.Fatal(_ex);
             }
             return string.Empty;
@@ -959,7 +1021,8 @@ namespace RollsMary.Queue.Infos {
                         }
                     }
                 }
-            } catch (Exception subEx) {
+            }
+            catch (Exception subEx) {
                 _errMsg = subEx.Message;
             }
             return _errMsg;
@@ -1170,7 +1233,8 @@ namespace RollsMary.Queue.Infos {
                                         _ChipTranStore = _dc.GetSMSChip(RowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.ChipTranStoreModel>()).FirstOrDefault();
                                         _ttlAmt += _ChipTranStore.wTtlCashChip;
                                     }
-                                } else {
+                                }
+                                else {
                                     _ChipTranStore = _dc.GetSMSChip(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.ChipTranStoreModel>()).FirstOrDefault();
                                     _ttlAmt += _ChipTranStore.wTtlCashChip;
                                 }
@@ -1178,7 +1242,8 @@ namespace RollsMary.Queue.Infos {
                                 if (_ChipTranStore.wType == 'B') {
                                     _smsEbolaTemplateType = TemplateType.SMS_STORE;
                                     _smsTemplateType = SMSTemplateType.SMS_STORE;
-                                } else {
+                                }
+                                else {
                                     _smsEbolaTemplateType = TemplateType.SMS_CHIPI;
                                     _smsTemplateType = SMSTemplateType.SMS_CHIPI;
                                     _smsType = SMSTemplateType.SMS_CHIPI.ToString();
@@ -1508,7 +1573,8 @@ namespace RollsMary.Queue.Infos {
 
                                 if (!string.IsNullOrEmpty(_SMSAgentTranLog.wLineGrp)) {
                                     ManageSMSTypeList.Add(SMSTemplateType.SMS_AGENTTRAN.ToString() + "_" + _SMSAgentTranLog.wLineGrp);
-                                } else {
+                                }
+                                else {
                                     ManageSMSTypeList.Add(_smsType);
                                 }
 
@@ -1550,7 +1616,8 @@ namespace RollsMary.Queue.Infos {
                                     _smsTemplateType = SMSTemplateType.SMS_ACCOUNTTYPEUP_V2;
                                     _smsRecipientType = RecipientType.AGENT;
                                     _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _AccountTypeUpDownV2Model.wAgentCodeIn, "", "Y").ToList();
-                                } else if (pRt.pResult == "ACCOUNTTYPE_NEARLYDOWNV2SMS") {//戶口即將降級
+                                }
+                                else if (pRt.pResult == "ACCOUNTTYPE_NEARLYDOWNV2SMS") {//戶口即將降級
                                     _AccountTypeUpDownV2Model = _dc.GetSMSAccountTypeNearlyDownV2(pRt.pRowID).Select(s => s.CastWithPropertyNames<SMSAccountTypeUpDownV2Model>()).FirstOrDefault();
                                     _smsEbolaTemplateType = TemplateType.SMS_ACCOUNTTYPENEARLYDOWN_V2;
                                     _smsTemplateType = SMSTemplateType.SMS_ACCOUNTTYPENEARLYDOWN_V2;
@@ -1601,13 +1668,15 @@ namespace RollsMary.Queue.Infos {
                                     _smsTemplateType = SMSTemplateType.SMS_BIRTHDAY_REMIND_BOSS;
                                     _smsRecipientType = RecipientType.MANAGEMENT;
                                     ManageSMSTypeList.Add(SMSTemplateType.SMS_BIRTHDAY_REMIND_BOSS);
-                                } else if (pRt.pTranType == "BIRTHDAY_REMIND_MANAGESMS") {
+                                }
+                                else if (pRt.pTranType == "BIRTHDAY_REMIND_MANAGESMS") {
                                     _smsEbolaTemplateType = TemplateType.SMS_BIRTHDAY_REMIND_MANAGE;
                                     _smsTemplateType = SMSTemplateType.SMS_BIRTHDAY_REMIND_MANAGE;
                                     _smsRecipientType = RecipientType.MANAGEMENT;
                                     ManageSMSTypeList.Add(SMSTemplateType.SMS_BIRTHDAY_REMIND_MANAGE);
 
-                                } else if (pRt.pTranType == "BIRTHDAY_REMIND_CLIENTSMS") {
+                                }
+                                else if (pRt.pTranType == "BIRTHDAY_REMIND_CLIENTSMS") {
                                     _smsEbolaTemplateType = TemplateType.SMS_BIRTHDAY_REMIND_CLIENT;
                                     _smsTemplateType = SMSTemplateType.SMS_BIRTHDAY_REMIND_CLIENT;
                                     _smsRecipientType = RecipientType.AGENT;
@@ -1644,15 +1713,18 @@ namespace RollsMary.Queue.Infos {
                                 if (_isEnable_SMS_Welcome_V2 == "Y") {//2018-03-12 R#45388，OP#16177 新開戶及新會籍SMS的 新開戶訊息部分
                                     _smsTemplateType = SMSTemplateType.SMS_WELCOME_V2;
                                     _smsEbolaTemplateType = TemplateType.SMS_WELCOME_V2;
-                                } else {
+                                }
+                                else {
                                     if (_agent.wAgentLevel == 3) {
                                         _smsTemplateType = SMSTemplateType.SMS_WELCOMELVL3;
                                         _smsEbolaTemplateType = TemplateType.SMS_WELCOMELVL3;
-                                    } else if (_agent.wLineGrp == "X" || _agent.wLineGrp == "Z") {
+                                    }
+                                    else if (_agent.wLineGrp == "X" || _agent.wLineGrp == "Z") {
                                         _smsTemplateType = SMSTemplateType.SMS_WELCOMEUNDERXZ;
                                         _smsRecipientType = RecipientType.AGENT_XZ;
                                         _smsEbolaTemplateType = TemplateType.SMS_WELCOMEUNDERXZ;
-                                    } else {
+                                    }
+                                    else {
                                         _smsTemplateType = SMSTemplateType.SMS_WELCOMEUNDER;
                                         _smsEbolaTemplateType = TemplateType.SMS_WELCOMEUNDER;
                                     }
@@ -1859,12 +1931,14 @@ namespace RollsMary.Queue.Infos {
                                     _smsEbolaTemplateType = TemplateType.SMS_VIP_BIRTHDAY_BOSS;
                                     _smsTemplateType = SMSTemplateType.SMS_VIP_BIRTHDAY_BOSS;
                                     _smsRecipientType = RecipientType.MANAGEMENT;
-                                } else if (pRt.pTranType == "VIP_BIRTHDAY_MANAGESMS") {
+                                }
+                                else if (pRt.pTranType == "VIP_BIRTHDAY_MANAGESMS") {
                                     _smsEbolaTemplateType = TemplateType.SMS_VIP_BIRTHDAY_MANAGE;
                                     _smsTemplateType = SMSTemplateType.SMS_VIP_BIRTHDAY_MANAGE;
                                     _smsRecipientType = RecipientType.MANAGEMENT;
 
-                                } else if (pRt.pTranType == "VIP_BIRTHDAY_CLIENTSMS") {
+                                }
+                                else if (pRt.pTranType == "VIP_BIRTHDAY_CLIENTSMS") {
                                     _smsEbolaTemplateType = TemplateType.SMS_VIP_BIRTHDAY_CLIENT;
                                     _smsTemplateType = SMSTemplateType.SMS_VIP_BIRTHDAY_CLIENT;
                                     _smsRecipientType = RecipientType.AGENT;
@@ -1970,7 +2044,8 @@ namespace RollsMary.Queue.Infos {
                                     _lang = LanguageUtils.CountryCodeToLangCode(_upLvCust.wTelbWrittenLang);
                                     _upLvCustWrittenLang = _upLvCust.wTelbWrittenLang;
                                     _isUpLvCust = true;
-                                } else {
+                                }
+                                else {
                                     _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 }
                                 _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
@@ -2005,9 +2080,11 @@ namespace RollsMary.Queue.Infos {
                                     _telbCust.wTelbCustomerNumID = _telbCust.wGameOpUserId;
                                     if (_telbCust.wAgentCode_Old == _telb_LuckyStar_AgentCode || _telbCust.wAgentCode == _telb_LuckyStar_AgentCode) {
                                         _telbCust.wWebsite = _magWebSite;
-                                    } else if (_telbCust.wAgentCode_Old == _telb_Elite_AgentCode || _telbCust.wAgentCode == _telb_Elite_AgentCode) {
+                                    }
+                                    else if (_telbCust.wAgentCode_Old == _telb_Elite_AgentCode || _telbCust.wAgentCode == _telb_Elite_AgentCode) {
                                         _telbCust.wWebsite = _ELTWebSite;
-                                    } else if (_telbCust.wAgentCode_Old == _telb_JD_AgentCode || _telbCust.wAgentCode == _telb_JD_AgentCode) {
+                                    }
+                                    else if (_telbCust.wAgentCode_Old == _telb_JD_AgentCode || _telbCust.wAgentCode == _telb_JD_AgentCode) {
                                         _telbCust.wWebsite = _JDWebSite;
                                     }
                                 }
@@ -2087,9 +2164,11 @@ namespace RollsMary.Queue.Infos {
                                     _telbCust.wTelbCustomerNumID = _telbCust.wGameOpUserId;
                                     if (_telbCust.wAgentCode_Old == _telb_LuckyStar_AgentCode || _telbCust.wAgentCode == _telb_LuckyStar_AgentCode) {
                                         _telbCust.wWebsite = _magWebSite;
-                                    } else if (_telbCust.wAgentCode_Old == _telb_Elite_AgentCode || _telbCust.wAgentCode == _telb_Elite_AgentCode) {
+                                    }
+                                    else if (_telbCust.wAgentCode_Old == _telb_Elite_AgentCode || _telbCust.wAgentCode == _telb_Elite_AgentCode) {
                                         _telbCust.wWebsite = _ELTWebSite;
-                                    } else if (_telbCust.wAgentCode_Old == _telb_JD_AgentCode || _telbCust.wAgentCode == _telb_JD_AgentCode) {
+                                    }
+                                    else if (_telbCust.wAgentCode_Old == _telb_JD_AgentCode || _telbCust.wAgentCode == _telb_JD_AgentCode) {
                                         _telbCust.wWebsite = _JDWebSite;
                                     }
                                 }
@@ -2132,7 +2211,8 @@ namespace RollsMary.Queue.Infos {
                                     _smsEbolaTemplateType = TemplateType.SMS_CRM_DEPTRESPROOM_CL2;
                                     _smsTemplateType = SMSTemplateType.SMS_CRM_DEPTRESPROOM_CL2;
                                     _smsRecipientType = RecipientType.MANAGEMENT;
-                                } else if (pRt.pTranType == "DEPTRESPROOM_CL3SMS") {
+                                }
+                                else if (pRt.pTranType == "DEPTRESPROOM_CL3SMS") {
                                     _smsEbolaTemplateType = TemplateType.SMS_CRM_DEPTRESPROOM_CL3;
                                     _smsTemplateType = SMSTemplateType.SMS_CRM_DEPTRESPROOM_CL3;
                                     _smsRecipientType = RecipientType.MANAGEMENT;
@@ -2148,7 +2228,8 @@ namespace RollsMary.Queue.Infos {
                                             wIsUOSMS = 'N',
                                             wIsSunPeopleID = 'A'
                                         });
-                                } else if (pRt.pTranType == "DEPTRESPROOM_CSAHCSMS") {
+                                }
+                                else if (pRt.pTranType == "DEPTRESPROOM_CSAHCSMS") {
                                     _smsEbolaTemplateType = TemplateType.SMS_CRM_DEPTRESPROOM_CSAHC;
                                     _smsTemplateType = SMSTemplateType.SMS_CRM_DEPTRESPROOM_CSAHC;
                                     _smsRecipientType = RecipientType.MANAGEMENT;
@@ -2192,10 +2273,12 @@ namespace RollsMary.Queue.Infos {
                                     if (_telbCust.wAgentCode_Old == _telb_LuckyStar_AgentCode || _telbCust.wAgentCode == _telb_LuckyStar_AgentCode) {
                                         _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
                                         _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
-                                    } else if (_telbCust.wAgentCode_Old == _telb_Elite_AgentCode || _telbCust.wAgentCode == _telb_Elite_AgentCode) {
+                                    }
+                                    else if (_telbCust.wAgentCode_Old == _telb_Elite_AgentCode || _telbCust.wAgentCode == _telb_Elite_AgentCode) {
                                         _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
                                         _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
-                                    } else if (_telbCust.wAgentCode_Old == _telb_JD_AgentCode || _telbCust.wAgentCode == _telb_JD_AgentCode) {
+                                    }
+                                    else if (_telbCust.wAgentCode_Old == _telb_JD_AgentCode || _telbCust.wAgentCode == _telb_JD_AgentCode) {
                                         _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
                                         _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
                                     }
@@ -2208,7 +2291,8 @@ namespace RollsMary.Queue.Infos {
                                 _SMSTelBExit.wTelbRolling = _telbExitResult.wRollingAmt;
                                 if (_agent.wAgentCode_Old == "JJK9" && _telbCust.wIsTelbPremiumAcc == 'Y') {
                                     _SMSTelBExit.wShowRollingAmt = true;
-                                } else {
+                                }
+                                else {
                                     _SMSTelBExit.wShowRollingAmt = false;
                                 }
                                 _smsDataObj = _SMSTelBExit;
@@ -2347,13 +2431,16 @@ namespace RollsMary.Queue.Infos {
                                             _SMSIOUResult.wRemarkStr = _IOURemark;
                                             _SMSIOUResult.wIOURtnStr = _IOURtnRef;
                                         }
-                                    } else
+                                    }
+                                    else
                                         return _rtnSMSList;
-                                } else {
+                                }
+                                else {
                                     _SMSIOUList = _dc.GetSMSIOU(pRt.pRowID, "").Where(q => q.wRollSource != "HOLD_STORE").Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSIOUModel>()).ToList();
                                     if (_SMSIOUList.Count() > 0) {
                                         _SMSIOUResult = _SMSIOUList.FirstOrDefault();
-                                    } else
+                                    }
+                                    else
                                         return _rtnSMSList;
                                 }
                                 _agentRelationLst = _dc.GetSMSAgentRelation_Display(_SMSIOUResult.wAgentCodeIn, 'N').ToList();
@@ -2416,7 +2503,8 @@ namespace RollsMary.Queue.Infos {
                                 if (string.IsNullOrEmpty(_SMSIOUResult.wTranType) == false && _SMSIOUResult.wTranType.EndsWith("R")) {
                                     if (pRt.pSMSType == SMSTemplateType.SMS_IOU_FOREIGN) {
                                         pRt.pSMSType = SMSTemplateType.SMS_IOURTN_FOREIGN;
-                                    } else {
+                                    }
+                                    else {
                                         pRt.pSMSType = SMSTemplateType.SMS_IOURTN_OPERATE;
                                     }
 
@@ -2493,7 +2581,8 @@ namespace RollsMary.Queue.Infos {
                                         else
                                             _ttlAmt -= _ChipTranStore.wTtlCashChip;
                                     }
-                                } else {
+                                }
+                                else {
                                     _ChipTranStore = _dc.GetSMSChip(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.ChipTranStoreModel>()).FirstOrDefault();
                                     _ttlAmt += _ChipTranStore.wTtlCashChip;
                                 }
@@ -2723,7 +2812,8 @@ namespace RollsMary.Queue.Infos {
 
                                 if (pRt.pIsSendVIPFollow == "Y") {//單獨發給VIP的格式和MD,GROUPID不同
                                     _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agentAccountType_G.wAgentCodeIn, "HOUSEKEEPER", "Y").ToList();//發給VIP主跟進人
-                                } else {
+                                }
+                                else {
                                     _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agentAccountType_G.wAgentCodeIn, "DEVELOP", "Y").ToList();//發給MD主跟進人
                                     if (!string.IsNullOrEmpty(_agentAccountType_G.wMDFollowStaffCName)) {//如果沒有的話，不需要發給GROUPID:=bw6d3
                                         ManageSMSTypeList.Add(_smsType);//發給GROUPID
@@ -2753,12 +2843,14 @@ namespace RollsMary.Queue.Infos {
                         if (pRt.pSMSType == SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER)//#OP#19874
                         {
                             _globalModel.wEnquiryTel = _SpecialEnquiryTel;
-                        } else {
+                        }
+                        else {
                             if (CompEnquiryTelLst.Count > 0) {
                                 foreach (GetCompEnquiryTelResult enquiryTel in CompEnquiryTelLst) {
                                     _globalModel.wEnquiryTel += (string.IsNullOrEmpty(_globalModel.wEnquiryTel) ? "" : ",") + enquiryTel.wTel;
                                 }
-                            } else
+                            }
+                            else
                                 _globalModel.wEnquiryTel = "";
                         }
 
@@ -2836,7 +2928,8 @@ namespace RollsMary.Queue.Infos {
                             if (_agent.wWrittenLang == "CHN" || (_upLvCustWrittenLang == "CHN" && _isUpLvCust)) {
                                 _CHN_Msg = ChineseConverter.Convert(_rtnStrList[0], ChineseConversionDirection.TraditionalToSimplified);
                                 _smsMessage.Add(new SMSMessage { wLang = (_isUpLvCust ? _upLvCustWrittenLang : _agent.wWrittenLang), wMessage = _CHN_Msg });
-                            } else {
+                            }
+                            else {
                                 _smsMessage.Add(new SMSMessage { wLang = (_isUpLvCust ? _upLvCustWrittenLang : _agent.wWrittenLang), wMessage = _rtnStrList[0] });
                             }
 
@@ -2871,7 +2964,8 @@ namespace RollsMary.Queue.Infos {
                                     if (_telbCust.wTelbWrittenLang == "CHN") {
                                         _CHN_Msg = ChineseConverter.Convert(_rtnStrList[0], ChineseConversionDirection.TraditionalToSimplified);
                                         _smsMessage.Add(new SMSMessage { wLang = _custWrittenLang, wMessage = _CHN_Msg });
-                                    } else {
+                                    }
+                                    else {
                                         _smsMessage.Add(new SMSMessage { wLang = _custWrittenLang, wMessage = _rtnStrList[0] });
                                     }
                                 }
@@ -2950,12 +3044,14 @@ namespace RollsMary.Queue.Infos {
                                             _UsrSMSTelList = _dc.GetUsrSMSTel(_agent.wAgentCodeIn, 0, __SMSUserType.Agent, "", _smsType).ToList();
                                             if (pRt.pSMSType == SMSTemplateType.SMS_IOUWARN && !string.IsNullOrEmpty(pRt.pTelNo)) {
                                                 _SMSTelDtl.Add(new eSMSTelDtl { wLang = _agent.wWrittenLang, wTelNo = pRt.pTelNo });
-                                            } else {
+                                            }
+                                            else {
                                                 foreach (GetUsrSMSTelResult _telRecord in _UsrSMSTelList) {
                                                     _SMSTelDtl.Add(new eSMSTelDtl { wLang = _agent.wWrittenLang, wTelNo = _telRecord.wTel });
                                                 }
                                             }
-                                        } else {
+                                        }
+                                        else {
                                             List<GetUsrSMSTel_AgentAuthUpResult> _UsrSMSTelAuthList = new List<GetUsrSMSTel_AgentAuthUpResult>();
                                             _UsrSMSTelAuthList = _dc.GetUsrSMSTel_AgentAuthUp(_agent.wAgentCodeIn, 0, __SMSUserType.Agent, "", _smsType).ToList();
                                             foreach (GetUsrSMSTel_AgentAuthUpResult _telRecord in _UsrSMSTelAuthList) {
@@ -2964,7 +3060,8 @@ namespace RollsMary.Queue.Infos {
                                         }
                                         //發送給AGNET 及 CUSTOMER
                                         SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
-                                    } else {
+                                    }
+                                    else {
                                         //只發送給 CUSTOMER
                                         SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Customer, pRt.pPreviewMode, ref pMsg);
                                     }
@@ -3026,7 +3123,8 @@ namespace RollsMary.Queue.Infos {
                                     if (_ManageSMSTelList?.Count() > 0 && _manageSMSType == SMSTemplateType.SMS_VIP_BIRTHDAY) {
                                         if (_smsTemplateType == SMSTemplateType.SMS_VIP_BIRTHDAY_BOSS) {
                                             _ManageSMSTelList = _ManageSMSTelList.Where(obj => obj.wSMSGrp == "SMS_GRP_VIP_BIRTHDAY_BOSS").ToList();
-                                        } else if (_smsTemplateType == SMSTemplateType.SMS_VIP_BIRTHDAY_MANAGE) {
+                                        }
+                                        else if (_smsTemplateType == SMSTemplateType.SMS_VIP_BIRTHDAY_MANAGE) {
                                             _ManageSMSTelList = _ManageSMSTelList.Where(obj => obj.wSMSGrp == "SMS_GRP_VIP_BIRTHDAY_MANAGE").ToList();
                                         }
                                     }
@@ -3090,7 +3188,8 @@ namespace RollsMary.Queue.Infos {
                                 if (_telbCust.wTelbWrittenLang == "CHN") {
                                     _CHN_Msg = ChineseConverter.Convert(_rtnStrList[0], ChineseConversionDirection.TraditionalToSimplified);
                                     _smsMessage.Add(new SMSMessage { wLang = _custWrittenLang, wMessage = _CHN_Msg });
-                                } else {
+                                }
+                                else {
                                     _smsMessage.Add(new SMSMessage { wLang = _custWrittenLang, wMessage = _rtnStrList[0] });
                                 }
 
@@ -3171,7 +3270,8 @@ namespace RollsMary.Queue.Infos {
                                 if (_SMSAgentFollow.Count > 0) {
                                     AgentFollowLst = _SMSAgentFollow; // _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID).ToList();
                                     TeamFollowLst = _SMSAgentFollow.Select(s => s.wTeamSunPeopleID).Distinct().ToList();
-                                } else {
+                                }
+                                else {
                                     //OP#11497
                                     if (_MDStaffFollowSMSLst_MainInCharge.Contains(pRt.pSMSType.ToString()))
                                         _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "Y").ToList();
@@ -3248,7 +3348,8 @@ namespace RollsMary.Queue.Infos {
                             #endregion 只發送Agent & Customer, 不發送上線
 
                             #endregion set sms ebola
-                        } else {
+                        }
+                        else {
                             int _smsLevel = 1;
                             //_upLevelKey = "upiou";
                             Share.Models.SMS.SMSForeignShareTelModel _telRec = new SMSForeignShareTelModel();
@@ -3366,7 +3467,8 @@ namespace RollsMary.Queue.Infos {
                                     if (_IOU.wWrittenLang == "CHN") {
                                         _CHN_Msg = ChineseConverter.Convert(_SMSEbola.DebugStageList.Last().Content, ChineseConversionDirection.TraditionalToSimplified);
                                         _smsMessage.Add(new SMSMessage { wLang = _IOU.wWrittenLang, wMessage = _CHN_Msg });
-                                    } else {
+                                    }
+                                    else {
                                         _smsMessage.Add(new SMSMessage { wLang = _IOU.wWrittenLang, wMessage = _SMSEbola.DebugStageList.Last().Content });
                                     }
 
@@ -3639,10 +3741,12 @@ namespace RollsMary.Queue.Infos {
 
                                     pMsg = "";
 
-                                } catch (Exception _ex) {
+                                }
+                                catch (Exception _ex) {
                                     //AcsUtils.WriteEvtLog("", _ex);
                                     AcsUtils.WriteEvtLog("QueueInfo", new Exception(pRt.pRowID + " " + pRt.pSMSType.ToString() + " " + _ex.Message));
-                                } finally {
+                                }
+                                finally {
                                     _smsLevel++;
                                 }
                             }
@@ -3650,7 +3754,8 @@ namespace RollsMary.Queue.Infos {
                     }
                     return _rtnSMSList;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 Data.AcsUtils.WriteEvtLog("QueueInfo", new Exception(pRt.pRowID + " " + pRt.pSMSType.ToString() + " " + _ex.Message));
                 throw new Exception(_ex.Message);
@@ -3758,7 +3863,8 @@ namespace RollsMary.Queue.Infos {
                                 _item.wCRMTel = _bdTel;
                             }
                         }
-                    } catch (Exception _ex) {
+                    }
+                    catch (Exception _ex) {
                         Data.AcsUtils.WriteEvtLog("CRM", _ex);
                     }
 
@@ -3773,7 +3879,8 @@ namespace RollsMary.Queue.Infos {
                         pMsg = "OK";
                     }
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 Data.AcsUtils.WriteEvtLog("SetProcessSMS", _ex);
                 throw new Exception(_ex.Message);
@@ -3787,7 +3894,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _result = _dc.GetSMSAgentAssistance(pRt.pSmsType, pRt.pReferRid).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 Data.AcsUtils.WriteEvtLog("CheckGetTelFromCRM", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -3845,7 +3953,8 @@ namespace RollsMary.Queue.Infos {
 
                         try {
                             SetTransferSMS(pRt, ref pMsg);
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             LogUtil.Log(LogType.Error, _ex); ;
                             throw new Exception(_ex.Message);
                         }
@@ -3853,7 +3962,8 @@ namespace RollsMary.Queue.Infos {
 
                     //}
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 Data.AcsUtils.WriteEvtLog("DailyExpRollingSMS_Error", _ex);
                 throw new Exception(_ex.Message);
@@ -3892,13 +4002,15 @@ namespace RollsMary.Queue.Infos {
 
                         try {
                             SetTransferSMS(pRt, ref pMsg);
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             LogUtil.Log(LogType.Error, _ex); ;
                             throw new Exception(_ex.Message);
                         }
                     }
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 Data.AcsUtils.WriteEvtLog("SetDailyExpPointSMSV3", _ex);
                 throw new Exception(_ex.Message);
@@ -3924,13 +4036,15 @@ namespace RollsMary.Queue.Infos {
 
                         try {
                             SetTransferSMS(pRt, ref pMsg);
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             LogUtil.Log(LogType.Error, _ex); ;
                             throw new Exception(_ex.Message);
                         }
                     }
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -3956,13 +4070,15 @@ namespace RollsMary.Queue.Infos {
 
                     try {
                         SetTransferSMS(pRt, ref pMsg);
-                    } catch (Exception _ex) {
+                    }
+                    catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex); ;
                         throw new Exception(_ex.Message);
                     }
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -3988,13 +4104,15 @@ namespace RollsMary.Queue.Infos {
 
                     try {
                         SetTransferSMS(pRt, ref pMsg);
-                    } catch (Exception _ex) {
+                    }
+                    catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex); ;
                         throw new Exception(_ex.Message);
                     }
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4100,7 +4218,8 @@ namespace RollsMary.Queue.Infos {
                     _result = _dc.GetSMSAirTicketBooking(pBookingRid, pGuid, pLangCd).ToList();
                 }
                 return _result;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4114,7 +4233,8 @@ namespace RollsMary.Queue.Infos {
                     _result = _dc.GetSMSAirTicketBooking_Reminder(pAgentCodeIn, _PassengerRidXML, pGuid, pLangCd).ToList();
                 }
                 return _result;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4129,7 +4249,8 @@ namespace RollsMary.Queue.Infos {
                     _result = _dc.GetSMSRoomBooking_Reminder(pAgentCodeIn, _BookingRoomRidXML, pGuid, pLangCd).ToList();
                 }
                 return _result;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4144,7 +4265,8 @@ namespace RollsMary.Queue.Infos {
                     _result = _dc.GetSMSRoomBookingAgency_Reminder(pAgentCodeIn, _BookingRoomRidXML, pGuid, pLangCd).ToList();
                 }
                 return _result;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4159,7 +4281,8 @@ namespace RollsMary.Queue.Infos {
                     _result = _dc.GetSMSAirTicketBookingWait_Reminder(pAgentCodeIn, _PassengerRidXML, pGuid, pLangCd).ToList();
                 }
                 return _result;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4171,7 +4294,8 @@ namespace RollsMary.Queue.Infos {
                     _result = _dc.GetSMSCheckInBooking(pBookingRid, pGuid, pLangCd).ToList();
                 }
                 return _result;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4182,7 +4306,8 @@ namespace RollsMary.Queue.Infos {
                 using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
                     _result = _dc.GetCRMDBLookup(pLangCd).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4195,7 +4320,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetAgent_ByKey(pAgentCodeIn).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4208,7 +4334,8 @@ namespace RollsMary.Queue.Infos {
                 using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
                     _rtn = _dc.GetSMSHeliBooking(pBookingRid, pGuid, pLangCd).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4229,7 +4356,8 @@ namespace RollsMary.Queue.Infos {
 
                     _rtn.wShowTicketQuantity = _totalTicketQty;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4242,7 +4370,8 @@ namespace RollsMary.Queue.Infos {
                 using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
                     _rtn = _dc.GetSMSPrivatePlaneBooking(pBookingRid, pGuid, pLangCd).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4257,7 +4386,8 @@ namespace RollsMary.Queue.Infos {
                     _BookingRidXML = XElement.Parse(pBookingRidXML);
                     _rtn = _dc.GetSMSPrivatePlaneBooking_Reminder(pAgentCodeIn, _BookingRidXML, pGuid, pLangCd).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4270,7 +4400,8 @@ namespace RollsMary.Queue.Infos {
                 using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
                     _rtn = _dc.GetSMSFerryBooking(pBookingRid, pGuid, pLangCd).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4283,7 +4414,8 @@ namespace RollsMary.Queue.Infos {
                 using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
                     _rtn = _dc.GetSMSLeadingBooking(pBookingRid, pGuid, pLangCd).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4296,7 +4428,8 @@ namespace RollsMary.Queue.Infos {
                 using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
                     _rtn = _dc.GetSMSPickupDropOffBooking(pBookingRid, pGuid, pLangCd).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4309,7 +4442,8 @@ namespace RollsMary.Queue.Infos {
                     _result = _dc.GetSMSCustwinlossOpen(pAgentCodeIn, pCompNo, pLangCd).ToList();
                 }
                 return _result;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4409,13 +4543,15 @@ namespace RollsMary.Queue.Infos {
                                     SetBeforeProcessSMS(_agentResult, _result.wSMSMsg, _smsMessage, pRt, _SMSTelDtl, SMSTemplateType.SMS_MD_TRIP, __SMSUserType.Agent, false, ref pMsg);
                                 }
                             }
-                        } catch (Exception _ex) {
+                        }
+                        catch (Exception _ex) {
                             LogUtil.Log(LogType.Error, _ex);
                             throw new Exception(_ex.Message);
                         }
                     }
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4438,12 +4574,14 @@ namespace RollsMary.Queue.Infos {
 
                 try {
                     SetTransferSMS(pRt, ref pMsg);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     LogUtil.Log(LogType.Error, _ex); ;
                     throw new Exception(_ex.Message);
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4464,12 +4602,14 @@ namespace RollsMary.Queue.Infos {
 
                 try {
                     SetTransferSMS(pRt, ref pMsg);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     LogUtil.Log(LogType.Error, _ex); ;
                     throw new Exception(_ex.Message);
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4490,12 +4630,14 @@ namespace RollsMary.Queue.Infos {
 
                 try {
                     SetTransferSMS(pRt, ref pMsg);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     LogUtil.Log(LogType.Error, _ex); ;
                     throw new Exception(_ex.Message);
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4516,12 +4658,14 @@ namespace RollsMary.Queue.Infos {
 
                 try {
                     SetTransferSMS(pRt, ref pMsg);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     LogUtil.Log(LogType.Error, _ex); ;
                     throw new Exception(_ex.Message);
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4542,12 +4686,14 @@ namespace RollsMary.Queue.Infos {
 
                 try {
                     SetTransferSMS(pRt, ref pMsg);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     LogUtil.Log(LogType.Error, _ex); ;
                     throw new Exception(_ex.Message);
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4568,12 +4714,14 @@ namespace RollsMary.Queue.Infos {
 
                 try {
                     SetTransferSMS(pRt, ref pMsg);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     LogUtil.Log(LogType.Error, _ex); ;
                     throw new Exception(_ex.Message);
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4594,12 +4742,14 @@ namespace RollsMary.Queue.Infos {
 
                 try {
                     SetTransferSMS(pRt, ref pMsg);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     LogUtil.Log(LogType.Error, _ex); ;
                     throw new Exception(_ex.Message);
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4621,13 +4771,15 @@ namespace RollsMary.Queue.Infos {
 
                     try {
                         SetTransferSMS(pRt, ref pMsg);
-                    } catch (Exception _ex) {
+                    }
+                    catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex); ;
                         throw new Exception(_ex.Message);
                     }
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4649,13 +4801,15 @@ namespace RollsMary.Queue.Infos {
 
                     try {
                         SetTransferSMS(pRt, ref pMsg);
-                    } catch (Exception _ex) {
+                    }
+                    catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex); ;
                         throw new Exception(_ex.Message);
                     }
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4677,13 +4831,15 @@ namespace RollsMary.Queue.Infos {
 
                     try {
                         SetTransferSMS(pRt, ref pMsg);
-                    } catch (Exception _ex) {
+                    }
+                    catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex); ;
                         throw new Exception(_ex.Message);
                     }
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4706,12 +4862,14 @@ namespace RollsMary.Queue.Infos {
 
                     try {
                         SetTransferSMS(pRt, ref pMsg);
-                    } catch (Exception _ex) {
+                    }
+                    catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex);
                         throw new Exception(_ex.Message);
                     }
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4733,11 +4891,13 @@ namespace RollsMary.Queue.Infos {
 
                 try {
                     SetTransferSMS(pRt, ref pMsg);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     LogUtil.Log(LogType.Error, _ex);
                     throw new Exception(_ex.Message);
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4754,11 +4914,13 @@ namespace RollsMary.Queue.Infos {
                 pRt.bMainCompNo = 95;
                 try {
                     SetTransferSMS(pRt, ref pMsg);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     LogUtil.Log(LogType.Error, _ex);
                     throw new Exception(_ex.Message);
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4780,13 +4942,15 @@ namespace RollsMary.Queue.Infos {
 
                     try {
                         SetTransferSMS(pRt, ref pMsg);
-                    } catch (Exception _ex) {
+                    }
+                    catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex); ;
                         throw new Exception(_ex.Message);
                     }
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4808,13 +4972,15 @@ namespace RollsMary.Queue.Infos {
 
                     try {
                         SetTransferSMS(pRt, ref pMsg);
-                    } catch (Exception _ex) {
+                    }
+                    catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex); ;
                         throw new Exception(_ex.Message);
                     }
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4838,13 +5004,15 @@ namespace RollsMary.Queue.Infos {
 
                     try {
                         SetTransferSMS(pRt, ref pMsg);
-                    } catch (Exception _ex) {
+                    }
+                    catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex); ;
                         throw new Exception(_ex.Message);
                     }
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4863,11 +5031,13 @@ namespace RollsMary.Queue.Infos {
                 pRt.bMainCompNo = 95;
                 try {
                     SetTransferSMS(pRt, ref pMsg);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     LogUtil.Log(LogType.Error, _ex);
                     throw new Exception(_ex.Message);
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4885,11 +5055,13 @@ namespace RollsMary.Queue.Infos {
                 pRt.bMainCompNo = 95;
                 try {
                     SetTransferSMS(pRt, ref pMsg);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     LogUtil.Log(LogType.Error, _ex);
                     throw new Exception(_ex.Message);
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4909,11 +5081,13 @@ namespace RollsMary.Queue.Infos {
                 pRt.bMainCompNo = 95;
                 try {
                     SetTransferSMS(pRt, ref pMsg);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     LogUtil.Log(LogType.Error, _ex);
                     throw new Exception(_ex.Message);
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4931,11 +5105,13 @@ namespace RollsMary.Queue.Infos {
                 pRt.bMainCompNo = 95;
                 try {
                     SetTransferSMS(pRt, ref pMsg);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     LogUtil.Log(LogType.Error, _ex);
                     throw new Exception(_ex.Message);
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4948,7 +5124,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetSettleTranForSalaryPDF(pYearMth).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4961,7 +5138,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetSalaryPDF_ByAgentCodeIn(pAgentCodeIn, pYearMth, pType).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4974,7 +5152,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.SetQueProcsSalaryPDF(pYearMth, pAgentCodeIn).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4987,7 +5166,8 @@ namespace RollsMary.Queue.Infos {
                 using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
                     _rtn = _dc.GetSMSTravelPackageBooking(pBookingRid, pGuid, pLangCd).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -4999,7 +5179,8 @@ namespace RollsMary.Queue.Infos {
                 using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
                     _rtn = _dc.GetSMSTourGuideBooking(pBookingRid, pGuid, pLangCd).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -5012,7 +5193,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnList = _dc.GetSMSAgentFollow(pSmsType, pReferRid, pAgentCodeIn, pDepartment, pIsMainInCharge).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -5064,7 +5246,8 @@ namespace RollsMary.Queue.Infos {
                 }
                 pMsg = "";
                 return _rtnList;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -5077,7 +5260,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetSMSAccountStructure(pAgentCodeIn).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -5145,7 +5329,8 @@ namespace RollsMary.Queue.Infos {
                         }
                     }
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 Data.AcsUtils.WriteEvtLog("SetOperateTableHisSMS_Error", _ex);
                 throw new Exception(_ex.Message);
@@ -5159,7 +5344,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetSMSMDAgentFollowMovementDtl(RowID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -5236,18 +5422,22 @@ namespace RollsMary.Queue.Infos {
                                 string _pRateXMLStr = Transform.ToXML<OpsCurrencyPeriodParamModel>(_rateList).InnerXml;
                                 _pRateXML = XElement.Parse(_pRateXMLStr);
                                 _dc.SetProcessOpsTotalWinLossRollingByDateSMS(pXML, _pRateXML, ref _rtnCode, ref _msg);
-                            } else {
+                            }
+                            else {
                                 throw new Exception(_msg);
                             }
-                        } else {
+                        }
+                        else {
                             throw new Exception(_msg);
                         }
 
-                    } else {
+                    }
+                    else {
                         throw new Exception(_msg);
                     }
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 Data.AcsUtils.WriteEvtLog("SetOpsTotalWinLossRollingByDateSMS_Error", _ex);
                 throw new Exception(_ex.Message);
@@ -5260,7 +5450,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnList = _dc.GetEasyBetDailySMSInfo(pDate).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -5274,7 +5465,8 @@ namespace RollsMary.Queue.Infos {
                 using (OperateDbDataContext _dc = new OperateDbDataContext(operateconnectionString)) {
                     _dc.ReadyTo_OpsTotalWinLossRollingByDateSMS(pRowID, ref pIsBeginSMS);
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 Data.AcsUtils.WriteEvtLog("ReadyTo_OpsTotalWinLossRollingByDateSMS_Error", _ex);
                 throw new Exception(_ex.Message);
@@ -5288,7 +5480,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtnList = _dc.GetSMSAgentTypeImport(pRowID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -5303,7 +5496,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetSMSMDMonitorLst(pDateTime).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -5317,7 +5511,8 @@ namespace RollsMary.Queue.Infos {
                 using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
                     _rtn = _dc.GetSMSVIPBirthDayRemind(pxmlFilter, pLangCd).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -5329,7 +5524,8 @@ namespace RollsMary.Queue.Infos {
                 using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
                     _dc.SetBirthdaySMSStatus(pRowId);
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -5370,7 +5566,8 @@ namespace RollsMary.Queue.Infos {
                         }
                     }
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 Data.AcsUtils.WriteEvtLog("SetProcessOpTeleBetMonitoringSMS", _ex);
                 throw new Exception(_ex.Message);
@@ -5384,7 +5581,8 @@ namespace RollsMary.Queue.Infos {
                 using (SUNERPDataContext _dc = new SUNERPDataContext(SUNERPConnectionString)) {
                     _rtn = _dc.GetSMSBirthdayReminder(pDateTime, pDaysBeforeBD).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -5396,7 +5594,8 @@ namespace RollsMary.Queue.Infos {
                 using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
                     _rtn = _dc.GetSMSPurchase_Reminder(pRowID, 1, pGuid, pLangCd).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -5408,7 +5607,8 @@ namespace RollsMary.Queue.Infos {
                 using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
                     _rtn = _dc.GetAgentAuthTelByCodeIn(pAgentCodeIn).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -5420,7 +5620,8 @@ namespace RollsMary.Queue.Infos {
                 using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
                     _rtn = _dc.GetSMSDeptRespRoomRemind(pRowID, pLangCd).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -5433,7 +5634,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetTransferAllTran(pGuid).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -5446,7 +5648,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetLineGrpCompanyName(pCompNo, pLineGrp).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -5470,7 +5673,8 @@ namespace RollsMary.Queue.Infos {
                             if (_rtn != null && !AcsUtils.IsOutputMessageOK(_rtn.message, _rtn.code)) {
                                 _errorMsg = "Call Api zoneDayCutOff Failed:" + "code:" + _rtn.code.ToString() + ((_rtn != null && !string.IsNullOrEmpty(_rtn.message)) ? ("Message:" + _rtn.message) : string.Empty);
                             }
-                        } catch (Exception _apiEx) {
+                        }
+                        catch (Exception _apiEx) {
                             _errorMsg = "Call Api zoneDayCutOff Failed:" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
                         }
                         if (!string.IsNullOrEmpty(_errorMsg)) {
@@ -5478,7 +5682,8 @@ namespace RollsMary.Queue.Infos {
                         }
                     }
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 Data.AcsUtils.WriteEvtLog("SetProcessZoneDayCutOff", _ex);
                 throw new Exception(_ex.Message);
@@ -5491,7 +5696,8 @@ namespace RollsMary.Queue.Infos {
                 using (OperateDbDataContext _dc = new OperateDbDataContext(operateconnectionString)) {
                     _rtn = _dc.GetOperateTranSectionTemp(pOperateTranDtlRID).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -5563,7 +5769,8 @@ namespace RollsMary.Queue.Infos {
                                 List<GetSMSOperateCustStatusResult> _operateCustStatusList = new List<GetSMSOperateCustStatusResult>();
                                 if (pIsSMSResend) {
                                     _operateCustStatusList = _dc.GetSMSOperateCustStatus_Resend(pRt.pSMSType.ToString(), pRt.pRowID, pRt.pSectionNo, pRt.pIsUpdateRatio).Select(s => s.CastWithPropertyNames<GetSMSOperateCustStatusResult>()).ToList();
-                                } else {
+                                }
+                                else {
                                     _operateCustStatusList = _dc.GetSMSOperateCustStatus(pRt.pSMSType.ToString(), pRt.pRowID, pRt.pSectionNo, pRt.pIsUpdateRatio).ToList();
                                 }
 
@@ -5648,7 +5855,8 @@ namespace RollsMary.Queue.Infos {
                             foreach (WS_OP.OP_GetCompEnquiryTelResult enquiryTel in CompEnquiryTelLst) {
                                 _globalModel.wEnquiryTel += (string.IsNullOrEmpty(_globalModel.wEnquiryTel) ? "" : ",") + enquiryTel.wTel;
                             }
-                        } else
+                        }
+                        else
                             _globalModel.wEnquiryTel = "";
                         #endregion
                         ManageSMSTypeList.Add(_smsType);
@@ -5721,7 +5929,8 @@ namespace RollsMary.Queue.Infos {
                                             }
                                             if (!pIsSMSPreview) {       //Task #35272 營運重發 增加預覽功能 20170816
                                                 SetBeforeProcessSMS_Operate(new WS_OP.OP_GetAgent_ByKeyResult(), _rtnStrList[0], _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Management, pRt.pPreviewMode, ref pMsg);
-                                            } else {
+                                            }
+                                            else {
                                                 //2017-08-17 預覽需要顯示到
                                                 _SMSResultModel = new Share.Models.SMS.SMSResultModel();
                                                 _SMSResultModel.wAgentCName = _agent.wCName;
@@ -5803,7 +6012,8 @@ namespace RollsMary.Queue.Infos {
                                     if (!_OperateCustShareStatus.wIsNeedSend) {
                                         continue;
                                     }
-                                } else {
+                                }
+                                else {
                                     //來貨人  
                                     _recipientType = RecipientType.INTRODUCER;
                                     _smsDataObj = _OperateCustIntroduceStatus;
@@ -5853,7 +6063,8 @@ namespace RollsMary.Queue.Infos {
                                 if (_telRec.wSMSLanguage == "CHN") {
                                     _CHN_Msg = ChineseConverter.Convert(_SMSEbola.DebugStageList.Last().Content, ChineseConversionDirection.TraditionalToSimplified);
                                     _smsMessage.Add(new SMSMessage { wLang = _telRec.wSMSLanguage, wMessage = _CHN_Msg });
-                                } else {
+                                }
+                                else {
                                     _smsMessage.Add(new SMSMessage { wLang = _telRec.wSMSLanguage, wMessage = _SMSEbola.DebugStageList.Last().Content });
                                 }
 
@@ -6001,7 +6212,8 @@ namespace RollsMary.Queue.Infos {
 
                                             if (!pIsSMSPreview) {
                                                 SetBeforeProcessSMS_Operate(new WS_OP.OP_GetAgent_ByKeyResult(), _rtnStrList[0], _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Management, pRt.pPreviewMode, ref pMsg);
-                                            } else {
+                                            }
+                                            else {
                                                 //2017-08-17 預覽需要顯示到
                                                 _SMSResultModel = new Share.Models.SMS.SMSResultModel();
                                                 _SMSResultModel.wAgentCName = _agent.wCName;
@@ -6021,10 +6233,12 @@ namespace RollsMary.Queue.Infos {
                                 pMsg = "";
 
 
-                            } catch (Exception _ex) {
+                            }
+                            catch (Exception _ex) {
                                 //AcsUtils.WriteEvtLog("", _ex);
                                 WriteEvtLog("", "SMSInfo", new Exception(pRt.pRowID + " " + pRt.pSMSType.ToString() + " " + _ex.Message + " STEP " + _checkStep), "");
-                            } finally {
+                            }
+                            finally {
                                 _smsLevel++;
                             }
                         } // End _SMSLineIOUOutstanding foreach
@@ -6082,7 +6296,8 @@ namespace RollsMary.Queue.Infos {
                                 }
                                 if (!pIsSMSPreview) {       //Task #35272 營運重發 增加預覽功能 20170816
                                     SetBeforeProcessSMS_Operate(new WS_OP.OP_GetAgent_ByKeyResult(), _rtnStrList[0], _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Management, pRt.pPreviewMode, ref pMsg);
-                                } else {
+                                }
+                                else {
                                     //2017-08-17 預覽需要顯示到
                                     _SMSResultModel = new Share.Models.SMS.SMSResultModel();
                                     _SMSResultModel.wAgentCName = string.Empty;//_agent.wCName;
@@ -6114,7 +6329,8 @@ namespace RollsMary.Queue.Infos {
                 }
 
                 return _rtnSMSList;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 WriteEvtLog("", "SMSInfo", new Exception(pRt.pRowID + " " + pRt.pSMSType.ToString() + " " + _ex.Message + " STEP " + _checkStep), "");
                 throw new Exception(_ex.Message);
@@ -6214,7 +6430,8 @@ namespace RollsMary.Queue.Infos {
                     GetSMSOperateCustStatusResult _SMSOp = new GetSMSOperateCustStatusResult();
                     if (pIsSMSResend) {
                         _SMSOp = _dc.GetSMSOperateCustStatus_Resend(pTemplateType, _rt.RowID, _rt.pSectionNo, pIsUpdateRatio).Select(s => s.CastWithPropertyNames<GetSMSOperateCustStatusResult>()).FirstOrDefault();
-                    } else {
+                    }
+                    else {
                         _SMSOp = _dc.GetSMSOperateCustStatus(pTemplateType, _rt.RowID, _rt.pSectionNo, pIsUpdateRatio).FirstOrDefault();
 
                     }
@@ -6278,10 +6495,12 @@ namespace RollsMary.Queue.Infos {
                                                 o.wTelSMS = wTelSMS.Substring(0, 1) != "+" ? "+" + wTelSMS : wTelSMS;
                                             }
                                             o.wSMSLanguage = string.IsNullOrEmpty(wWrittenLang) ? "HKG" : wWrittenLang;
-                                        } else {
+                                        }
+                                        else {
                                             if (string.IsNullOrEmpty(o.wAgentCodeIn)) {
                                                 o.wSMSLanguage = "HKG";
-                                            } else {
+                                            }
+                                            else {
                                                 o.wSMSLanguage = string.IsNullOrEmpty(wWrittenLang) ? "HKG" : wWrittenLang;
                                             }
                                         }
@@ -6302,7 +6521,8 @@ namespace RollsMary.Queue.Infos {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -6468,7 +6688,8 @@ namespace RollsMary.Queue.Infos {
                         pMsg = "OK";
                     }
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetProcessSMS", _ex);
                 throw new Exception(_ex.Message);
@@ -6486,7 +6707,8 @@ namespace RollsMary.Queue.Infos {
                     _rtn = _dc.SetProcessPokerShift(pDate, CageCodeIn, pCompNo, 0, "", ref pErrCode, ref pMsg).ToList();
 
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("SetProcessPokerShift", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -6502,7 +6724,8 @@ namespace RollsMary.Queue.Infos {
                     _rtn = _dc.SetProcessAgentPreferenceDtl(AgentCodeIn, ProcessCode, ref pErrCode, ref pMsg).ToList();
 
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("SetProcessAgentPreferenceDtl", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -6558,7 +6781,8 @@ namespace RollsMary.Queue.Infos {
                             _rtn = JsonConvert.DeserializeObject<PokerSyncEventIDModel>(__res);
                             //rrorMsg = _AdminSiteAPIEndPoint;
 
-                        } catch (Exception _apiEx) {
+                        }
+                        catch (Exception _apiEx) {
 
                             _errorMsg = "Call Api Sync Poker Game Failed:" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
                         }
@@ -6633,7 +6857,8 @@ namespace RollsMary.Queue.Infos {
                     _sunerpdc.SetPokerTran(pPokerXML, result.CompNo, 0, "", ref pErrCode, ref pErrMsg);
 
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 Data.AcsUtils.WriteEvtLog("SetProcessSyncPokerGame", _ex);
                 throw new Exception(_ex.Message);
@@ -6649,7 +6874,8 @@ namespace RollsMary.Queue.Infos {
                 using (SUNERPDataContext _dc = new SUNERPDataContext(SUNERPConnectionString)) {
                     _rtn = _dc.GetPokerTran_ByRowID("", RowID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetPokerTran_ByRowID", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -6662,7 +6888,8 @@ namespace RollsMary.Queue.Infos {
                 using (SUNERPDataContext _dc = new SUNERPDataContext(SUNERPConnectionString)) {
                     _rtn = _dc.GetFundInBPlayInfo(pReferRID).FirstOrDefault();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetFundInBPlayInfo", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -6676,12 +6903,14 @@ namespace RollsMary.Queue.Infos {
                     using (SUNERPDataContext dc = new SUNERPDataContext(SUNERPConnectionString)) {
                         dc.SetSMSQueProcsIOUForOverOutstandingHalf(pGuid, pIsSpecial, ref pErrCode, ref ErrMsg);
                     }
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     LogUtil.Log(LogType.Error, _ex); ;
                     throw new Exception(_ex.Message);
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -6702,7 +6931,8 @@ namespace RollsMary.Queue.Infos {
                         if (_rtnResult != null && _rtnResult.Where(s => s.count_unused > 0 || s.count_unused == -1).Any()) {
                             _hasBenefit = "Y";
                         }
-                    } catch (Exception _apiEx) {
+                    }
+                    catch (Exception _apiEx) {
                         pErrCode = 999;
                         pErrMsg = "Call Api withAgentCodeIn Failed：" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
                     }
@@ -6713,7 +6943,8 @@ namespace RollsMary.Queue.Infos {
                         }
                     }
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("CheckIfNeedCheckInRemindComp", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -6726,12 +6957,14 @@ namespace RollsMary.Queue.Infos {
                         dc.CommandTimeout = 300;
                         dc.SetSMSQueProcsPitTran10MLoss(pRowID, pUUID, ref pErrCode, ref ErrMsg);
                     }
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     LogUtil.Log(LogType.Error, _ex); ;
                     throw new Exception(_ex.Message);
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -6781,7 +7014,8 @@ namespace RollsMary.Queue.Infos {
                         }
                     }
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 Data.AcsUtils.WriteEvtLog("SetProcessOperateCustWinDoubleSMS", _ex);
                 throw new Exception(_ex.Message);
@@ -6795,7 +7029,8 @@ namespace RollsMary.Queue.Infos {
                     _rtn = _dc.GetAccountInfoApplicationByRowID(pAccountInfoApplicationRid).FirstOrDefault();
 
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -6809,7 +7044,8 @@ namespace RollsMary.Queue.Infos {
                     _rtn = _dc.GetRebateApplicationByRowID(pRebateApplicationRid).FirstOrDefault();
 
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -6827,7 +7063,8 @@ namespace RollsMary.Queue.Infos {
                     dc.SUN_SetAgentApplication(pAgARowID, pAgARecType, pAgASubRecType, pAgAExecutedBy, pAgAAgentCodeIn, pAgARecStatus, pAgAAppliedReason, pAgAExaminedReason, pAgADeptRemark, pActionType, pIsExamined, pMainCompNo, pIndividualJson, pDtlJson, pNeedReturnResult, pTestMode, ref pErrCode, ref pErrMsg);
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -6840,7 +7077,8 @@ namespace RollsMary.Queue.Infos {
                     _dc.ProcessHoldChipInt(pAgentAppRowID, pExaminedBy, pAgentCodeIn, pJsonData, ref pErrCode, ref pErrMsg);
 
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
@@ -6852,7 +7090,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetUsr_Queue(pStatus).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetFundInBPlayInfo", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -6869,7 +7108,8 @@ namespace RollsMary.Queue.Infos {
                     _dc.SetUsr(pXML, 'U', 95, "", ref pErrCode, ref pErrMsg, ref _rtnRowId);
                 }
                 pErrMsg = string.IsNullOrEmpty(pErrMsg) ? "OK" : pErrMsg;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex); ;
                 throw new Exception(_ex.Message);
             }
@@ -6885,7 +7125,8 @@ namespace RollsMary.Queue.Infos {
                     _dc.SetUsrDisableMail(pXML, "", ref pErrCode, ref pErrMsg);
                 }
                 pErrMsg = string.IsNullOrEmpty(pErrMsg) ? "OK" : pErrMsg;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex); ;
                 throw new Exception(_ex.Message);
             }
@@ -6897,7 +7138,8 @@ namespace RollsMary.Queue.Infos {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetLimoUser_Queue(pStatus).ToList();
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetFundInBPlayInfo", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -6914,7 +7156,25 @@ namespace RollsMary.Queue.Infos {
                     _dc.UpdateLimoUsr(pXML, 'U', 95, "", ref pErrCode, ref pErrMsg, ref _rtnRowId);
                 }
                 pErrMsg = string.IsNullOrEmpty(pErrMsg) ? "OK" : pErrMsg;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex); ;
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetAgentAppFCMToken(List<SetAgentAppFCMTokenModel> pTokenLst, ref int? pErrCode, ref string pErrMsg) {
+            try {
+
+                string basejson = JsonConvert.SerializeObject(new Model.BaseJsonModel());
+                string json = JsonConvert.SerializeObject(pTokenLst);
+
+                using (SUNERPDataContext _dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                    _dc.SetAgentAppFCMToken(basejson, json, 99, 'N', ref pErrCode, ref pErrMsg);
+                }
+                pErrMsg = string.IsNullOrEmpty(pErrMsg) ? "OK" : pErrMsg;
+            }
+            catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex); ;
                 throw new Exception(_ex.Message);
             }
