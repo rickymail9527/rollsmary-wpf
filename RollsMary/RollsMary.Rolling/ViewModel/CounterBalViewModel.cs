@@ -252,7 +252,8 @@ namespace RollsMary.Rolling.ViewModel {
             get {
                 /*oldCode: Page_Loaded*/
                 if (LoginInfo.wCompLocationGrp == "mac01") {
-                } else {
+                }
+                else {
                     if (LoginInfo.wIsMultCurrCode != "Y") {
                         return false;
                     }
@@ -584,7 +585,8 @@ namespace RollsMary.Rolling.ViewModel {
                 //OldCode:btnUpdate.Visibility = Visibility.Collapsed;
                 // btnSaveCounterBalAudit.Visibility = Visibility.Visible;
                 _isSavecounterBalAudit = true;
-            } else {
+            }
+            else {
                 //OldCode: btnUpdate.Visibility = Visibility.Visible;
                 //btnSaveCounterBalAudit.Visibility = Visibility.Collapsed;
             }
@@ -660,7 +662,8 @@ namespace RollsMary.Rolling.ViewModel {
                 Set_CommandEnable(CommandLst.SaveCommand, true, false);
                 SelectCounterBalIndex = __CurrCounterBalIndex = 1;
                 CounterBalListVis = true;
-            } else if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) {
+            }
+            else if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) {
                 //2018-08-13 OP#20985 好E投櫃數表
                 FunctionCd = ViewModelCode.COUNTERBAL_EASYBET;
                 this.TitleName = Lang.typeCOUNTERBAL_EASYBET_Core;
@@ -672,13 +675,15 @@ namespace RollsMary.Rolling.ViewModel {
                 Set_CommandEnable(CommandLst.ExportCommand, true, false);
                 Set_CommandEnable(CommandLst.PrintCommand, true, false);
                 Set_CommandEnable(CommandLst.SaveCommand, true, false);
-            } else if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_POKER) {
+            }
+            else if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_POKER) {
                 FunctionCd = ViewModelCode.COUNTERBAL_POKER;
                 this.TitleName = Lang.typeCOUNTERBAL_POKER_Core;
                 CounterBalV3Rt.pShowType = "";
                 VisHiddenIsBShowType = Visibility.Visible;
                 VisHiddenIsEasyBetShowType = Visibility.Collapsed;
-            } else {
+            }
+            else {
                 FunctionCd = ViewModelCode.COUNTERBAL;
                 //@@ModuleTitle = Lang.txtCounterBal;
                 VisHiddenIsBShowType = Visibility.Visible;
@@ -886,7 +891,8 @@ namespace RollsMary.Rolling.ViewModel {
                 if (_spvm.UcDateShiftVM.wDate.Value == null) {
                     CounterBalV3Rt.pDate = LoginInfo.wInputDate;
                     _spvm.UcDateShiftVM.wDate = LoginInfo.wInputDate;
-                } else {
+                }
+                else {
                     CounterBalV3Rt.pDate = (DateTime?)_spvm.UcDateShiftVM.wDate.Value.Date;
                 }
 
@@ -898,14 +904,16 @@ namespace RollsMary.Rolling.ViewModel {
 
                     if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_POKER) {
                         _op = Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_POKER[0];
-                    } else {
+                    }
+                    else {
                         _op = (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_B) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_B[0] : Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_A[0];
                     }
 
                     _spvm.UcList2VM.SelectedItem = _op;
 
                     CounterBalV3Rt.pCounterChipCode = _op.Key;
-                } else {
+                }
+                else {
                     CounterBalV3Rt.pCounterChipCode = _spvm.UcList2VM.SelectedItem.Key;
                 }
 
@@ -925,7 +933,8 @@ namespace RollsMary.Rolling.ViewModel {
                     CounterBalV3Rt.pCheque = 0;
                     CounterBalV3Rt.pIOU = 0;
 
-                } else if (CounterBalV3Rt.pType == CounterBalActionType.UPD.ToString()) {
+                }
+                else if (CounterBalV3Rt.pType == CounterBalActionType.UPD.ToString()) {
                     CounterBalV3Rt.pTranNo = CounterBalV3Result.rTranNo;
                     //將萬 轉為金額
                     CounterBalV3Rt.pNNChip_Cur = Func.GetValueMultiBase(CounterBalV3Result.rNNChip_Cur);
@@ -946,7 +955,8 @@ namespace RollsMary.Rolling.ViewModel {
                 if (CounterBalV3Rt.pShowType == null) {
                     if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_B) {
                         CounterBalV3Rt.pShowType = "B";
-                    } else if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) {
+                    }
+                    else if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) {
                         //2019-02-23，EAB和TAB一樣，現在統一為EAB，sp中的TAB暫時沒去除
                         CounterBalV3Rt.pShowType = "EAB";
                         //if (_spvm.UcList2VM.SelectedItem.Key == "EB") {
@@ -957,7 +967,8 @@ namespace RollsMary.Rolling.ViewModel {
                         //    CounterBalV3Rt.pShowType = "TAB";
                         //}
 
-                    } else {
+                    }
+                    else {
                         CounterBalV3Rt.pShowType = "";
                     }
                 }
@@ -970,7 +981,8 @@ namespace RollsMary.Rolling.ViewModel {
                         //LoadRollInfoList();
                         if (_result.rTranNo == "") {
                             ShowMessage(DialogType.Information, Lang.txtBFShiftCounterBal);
-                        } else {
+                        }
+                        else {
                             CounterBalV3Result = _result;
                             _spvm.wText1 = CounterBalV3Result.rLineGrp;//改成SearchPanel
                             if (CounterBalV3Rt.pShowType == "B") {
@@ -980,20 +992,24 @@ namespace RollsMary.Rolling.ViewModel {
                             //轉碼列表
                             if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_POKER) {
                                 LoadPokerRollInfoListData();
-                            } else {
+                            }
+                            else {
                                 LoadRollInfoListData();
                             }
                         }
-                    } else {
+                    }
+                    else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
 
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
                 LoadChipTranBShift(_spvm.UcDateShiftVM.wDate, _spvm.UcDateShiftVM.wShift, _spvm.UcCompanyVM.wCompNo, _spvm.UcCompanyVM.wCageCodeIn, false, "AGENT");
 
-            } finally {
+            }
+            finally {
                 IsCounterBalV2Busy = false;
             }
         }
@@ -1023,19 +1039,23 @@ namespace RollsMary.Rolling.ViewModel {
                         if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                             CounterBalAuditV2Result = _rp.wLst.FirstOrDefault();
                             TotalCountAmt = ((CounterBalAuditV2Result.wCashAmt + CounterBalAuditV2Result.wCashChipAmt + CounterBalAuditV2Result.wNNChipAmt + CounterBalAuditV2Result.wNNChipForeignAmt + CounterBalAuditV2Result.wPromissoryNoteAmt + CounterBalAuditV2Result.wBalToBeSettledAmt) / (1000)).ToString(ConstantString.STR_AMT_FORMAT);
-                        } else {
+                        }
+                        else {
                             // ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                         }
 
-                    } else {
+                    }
+                    else {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                     }
                     PrintDate = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME);
-                } else {
+                }
+                else {
                     CounterBalAuditV2Result = null;
                     TxtDiffAmt = string.Empty;
                 }
-            } finally {
+            }
+            finally {
                 IsCounterBalAuditBusy = false;
             }
 
@@ -1061,14 +1081,17 @@ namespace RollsMary.Rolling.ViewModel {
                 if (_rp.msg == "OK") {
                     if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                         CounterRollInfoV2Result = new ObservableCollection<GetCounterRollInfoV2Result>(_rp.wLst.OrderBy(s => s.rSort1).ThenBy(s => s.rSort2));
-                    } else {
+                    }
+                    else {
                         // ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
 
                     }
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
-            } finally {
+            }
+            finally {
                 IsCounterRollInfoV2Busy = false;
             }
 
@@ -1096,7 +1119,8 @@ namespace RollsMary.Rolling.ViewModel {
                 } //else {
                   //ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                   //}
-            } finally {
+            }
+            finally {
                 IsCounterRollInfoV2Busy = false;
             }
 
@@ -1120,7 +1144,8 @@ namespace RollsMary.Rolling.ViewModel {
                 GetCounterChipTranV2Rp _rp = await _repository.GetCounterChipTranV2(_rt);
                 if (_rp.msg == "OK") {
                     _chipTranList = new List<GetCounterChipTranV2Result>(_rp.wLst);
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
 
@@ -1137,7 +1162,8 @@ namespace RollsMary.Rolling.ViewModel {
                 GetCounterCustChipTranRp _rpCust = await _repository.GetCounterCustChipTran(_rtCust);
                 if (_rpCust.msg == "OK") {
                     _custChipTranList = new List<GetCounterCustChipTranResult>(_rpCust.wLst);
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rpCust.msg);
                 }
 
@@ -1156,25 +1182,30 @@ namespace RollsMary.Rolling.ViewModel {
                     //Popup
                     if (_chipTranList != null && _chipTranList.Count() > 0) {
                         Check_ActionCodeProcess(At.ToString(), new ViewChipTranMessage() { pCounterChipTranV2 = _chipTranList, pIsV2 = true });
-                    } else {
+                    }
+                    else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
 
-                } else if (pIsPopup && pShowType == "CUST") {
+                }
+                else if (pIsPopup && pShowType == "CUST") {
                     ActionType At = ActionType.SEARCH;
                     Type = CounterBalActionType.CustChipTranBShift;
                     //Popup
                     if (_custChipTranList != null && _custChipTranList.Count() > 0) {
                         Check_ActionCodeProcess(At.ToString(), new ViewCustChipTranMessage() { pCounterCustChipTranData = _custChipTranList });
-                    } else {
+                    }
+                    else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
 
-                } else {
+                }
+                else {
                     ChipTranBShiftAmount = Func.GetValueByBase(_chipTranList.Sum(q => (q.wTranType == "CS" ? 1 : -1) * (q.wCashChip ?? 0)));
                     CustChipTranBShiftAmount = Func.GetValueByBase(_custChipTranList.Sum(q => (q.wTranType == "CS" ? 1 : -1) * (q.wCashChip ?? 0)));
                 }
-            } finally {
+            }
+            finally {
                 IsChipTranBusy = false;
             }
         }
@@ -1200,11 +1231,13 @@ namespace RollsMary.Rolling.ViewModel {
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                     base.Run_CloseCommand();
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
 
-            } finally {
+            }
+            finally {
                 IsSaveBusy = false;
             }
         }
@@ -1322,7 +1355,8 @@ namespace RollsMary.Rolling.ViewModel {
                 if (_ParamIn != null) {
                     if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_POKER) {
                         _spvm.UcList2VM.ItemList = Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_POKER;
-                    } else {
+                    }
+                    else {
                         _spvm.UcList2VM.ItemList = (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_EAB : ((base.MenuFunctionCd == ViewModelCode.COUNTERBAL_B) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_B_CounterBal : Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_A);
                     }
                     //這裡的bAgentCodeIn暫時當公司名稱用，bRefNo當籌碼代號用
@@ -1372,10 +1406,12 @@ namespace RollsMary.Rolling.ViewModel {
                         }
                     }
 
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
-            } finally {
+            }
+            finally {
                 IsCompSummaryBusy = false;
             }
         }
@@ -1395,10 +1431,12 @@ namespace RollsMary.Rolling.ViewModel {
                     TotalCashDepositeAmt = CompSummaryTotalResult.Select(x => x.wTotalCashDeposite).Sum();
                     TotalCardDepositeAmt = CompSummaryTotalResult.Select(x => x.wTotalCardDeposite).Sum();
                     TotalRollingAmt = CompSummaryTotalResult.Select(x => x.wTotalRolling).Sum();
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
-            } finally {
+            }
+            finally {
                 IsCompSummaryBusy = false;
             }
         }
@@ -1413,10 +1451,12 @@ namespace RollsMary.Rolling.ViewModel {
                 if (_b.msg == "OK" && _b.wRecordCount > 0) {
                     GetCompSummaryTotal_AppsPayResult _tmp = _b.wLst.FirstOrDefault();
                     TotalAppsAmt = _tmp.wTotalAppsPay;
-                } else {
+                }
+                else {
                     TotalAppsAmt = 0;
                 }
-            } finally {
+            }
+            finally {
 
             }
         }
@@ -1456,16 +1496,24 @@ namespace RollsMary.Rolling.ViewModel {
             if (CounterBalV3Result != null) {
                 if (FunctionCd == ViewModelCode.COUNTERBAL_POKER) {
                     _Chipcode = "POKER";
-                } else if (FunctionCd == ViewModelCode.COUNTERBAL_EASYBET) {
+                }
+                else if (FunctionCd == ViewModelCode.COUNTERBAL_EASYBET) {
                     //2018-08-13 OP#20985 好E投櫃數表
                     _Chipcode = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && q.wCounterChipCode == CounterBalV3Result.rCounterChipCode && q.wChipCode == _spvm.UcList2VM.SelectedItem.Key).FirstOrDefault().wChipCode;
 
-                } else {
-                    _Chipcode = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && q.wCounterChipCode == CounterBalV3Result.rCounterChipCode && q.wShowType == (FunctionCd == ViewModelCode.COUNTERBAL_B ? "B" : "")).FirstOrDefault().wChipCode;
-
+                }
+                else {
+                    if (SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && q.wCounterChipCode == CounterBalV3Result.rCounterChipCode && q.wShowType == (FunctionCd == ViewModelCode.COUNTERBAL_B ? "B" : "")).Count() > 0) {
+                        _Chipcode = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && q.wCounterChipCode == CounterBalV3Result.rCounterChipCode && q.wShowType == (FunctionCd == ViewModelCode.COUNTERBAL_B ? "B" : "")).FirstOrDefault().wChipCode;
+                    }
                 }
             }
-            Check_ActionCodeProcess(_at.ToString(), new EditCounterBalMessage() { pFatherType = "CounterBalV2Result", rTranNo = CounterBalV3Result.rTranNo, pCheckCurrCode = _checkCurrCode, pChipCode = _Chipcode, bType = CounterBalV3Rt.pShowType });
+            if (!string.IsNullOrEmpty(_Chipcode)) {
+                Check_ActionCodeProcess(_at.ToString(), new EditCounterBalMessage() { pFatherType = "CounterBalV2Result", rTranNo = CounterBalV3Result.rTranNo, pCheckCurrCode = _checkCurrCode, pChipCode = _Chipcode, bType = CounterBalV3Rt.pShowType });
+            }
+            else {
+                ShowMessage(DialogType.Error, "沒有對應籌碼");
+            }
         }
 
 
@@ -1531,9 +1579,11 @@ namespace RollsMary.Rolling.ViewModel {
 
 
                 Call_ExcelExport(_rptParam, base.FunctionCd);
-            } catch (CustomException _ce) {
+            }
+            catch (CustomException _ce) {
                 ShowMessage(_ce.dialogType, _ce.Message);
-            } catch (Exception) {
+            }
+            catch (Exception) {
                 throw;
             }
         }
@@ -1567,7 +1617,8 @@ namespace RollsMary.Rolling.ViewModel {
                 CounterBalV3Result.rCanUsedCompCapital = CounterBalV3Result.rCompCapital + CounterBalV3Result.rCompCapital_Lend + CounterBalV3Result.rStoreChip_Lend ?? 0;
                 CounterBalV3Result.rCanUsedCompCapital = CounterBalV3Result.rCompCapital ?? 0 + CounterBalV3Result.rCompCapital_Lend ?? 0 + CounterBalV3Result.rStoreChip_Lend ?? 0;
                 return true;
-            } catch {
+            }
+            catch {
                 return false;
             }
         }
@@ -1606,16 +1657,20 @@ namespace RollsMary.Rolling.ViewModel {
                         if (_grp.pData == null || _grp.pData.Length == 0)
                             throw new CustomException(Lang.global_msgNoRecord);
                         Open_Files(_grp.pData, pFunctionCd, ExportFileType.PDF, 0);
-                    } else {
+                    }
+                    else {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
                     }
 
-                } else {
+                }
+                else {
                     //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
                 }
-            } catch (CustomException _ce) {
+            }
+            catch (CustomException _ce) {
                 ShowMessage(_ce.dialogType, _ce.Message);
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 throw ex;
             }
         }
@@ -1660,18 +1715,23 @@ namespace RollsMary.Rolling.ViewModel {
                         if (_grp.pData == null || _grp.pData.Length == 0)
                             throw new CustomException(Lang.global_msgNoRecord);
                         Open_Files(_grp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
-                    } else {
+                    }
+                    else {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg + _grp.msgInfo);
                     }
 
-                } else {
+                }
+                else {
                     //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
                 }
-            } catch (CustomException _ce) {
+            }
+            catch (CustomException _ce) {
                 ShowMessage(_ce.dialogType, _ce.Message);
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 throw ex;
-            } finally {
+            }
+            finally {
                 IsSaveBusy = false;
             }
         }
@@ -1714,7 +1774,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        
+
         #endregion "private functions"
     }
 }

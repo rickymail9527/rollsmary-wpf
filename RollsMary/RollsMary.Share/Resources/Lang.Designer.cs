@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -71837,6 +71837,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 輪盤A.
+        /// </summary>
+        public static string type_CounterChipCode_ROLLA {
+            get {
+                return ResourceManager.GetString("type_CounterChipCode_ROLLA", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 電投碼.
         /// </summary>
         public static string type_CounterChipCode_TB {
@@ -71873,6 +71882,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 美金.
+        /// </summary>
+        public static string type_CounterChipCode_USD {
+            get {
+                return ResourceManager.GetString("type_CounterChipCode_USD", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 美金A.
         /// </summary>
         public static string type_CounterChipCode_USDA {
@@ -71887,6 +71905,15 @@ namespace RollsMary.Share.Resources {
         public static string type_CounterChipCode_USDB {
             get {
                 return ResourceManager.GetString("type_CounterChipCode_USDB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 越南盾.
+        /// </summary>
+        public static string type_CounterChipCode_VND {
+            get {
+                return ResourceManager.GetString("type_CounterChipCode_VND", resourceCulture);
             }
         }
         
