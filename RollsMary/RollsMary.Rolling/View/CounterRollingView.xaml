@@ -253,6 +253,7 @@
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtIOURecord}" />
                             <sc:ListBoxEx
                                 MinWidth="240"
+                                Width="350"
                                 MaxHeight="100"
                                 ItemContainerStyle="{StaticResource ListboxItemStyle}"
                                 ItemsSource="{Binding IOUTranForRollingRefLst}"

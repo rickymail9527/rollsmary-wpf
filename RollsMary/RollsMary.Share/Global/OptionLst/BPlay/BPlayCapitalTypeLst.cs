@@ -18,6 +18,7 @@ namespace RollsMary.Share.Global.OptionLst.BPlay {
             __lst.Add(new Option() { Key = "S", Title = Lang.typeBPlayCapital_CAPITAL });
             __lst.Add(new Option() { Key = "M", Title = Lang.typeBPlayCapital_MTH });
 
+            __lst_Comm.Add(new Option() { Key = "CC", Title = Lang.typeBPlayCapital_CHIP });
             __lst_Comm.Add(new Option() { Key = "C", Title = Lang.typeBPlayCapital_CASH });
             __lst_Comm.Add(new Option() { Key = "I", Title = Lang.typeBPlayCapital_IOU });
             __lst_Comm.Add(new Option() { Key = "CM", Title = Lang.typeBPlayCapital_MCASH });
