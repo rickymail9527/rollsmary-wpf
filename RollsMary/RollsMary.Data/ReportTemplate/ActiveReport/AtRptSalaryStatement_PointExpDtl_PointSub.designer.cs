@@ -24,79 +24,59 @@
         private void InitializeComponent() {
             this.pageHeader = new DataDynamics.ActiveReports.PageHeader();
             this.detail = new DataDynamics.ActiveReports.Detail();
-            this.wYearMth = new DataDynamics.ActiveReports.TextBox();
-            this.wHKD_SharePoint = new DataDynamics.ActiveReports.TextBox();
-            this.wCNY_SharePoint = new DataDynamics.ActiveReports.TextBox();
-            this.wHKD_NonSharePoint = new DataDynamics.ActiveReports.TextBox();
-            this.wCNY_NonSharePoint = new DataDynamics.ActiveReports.TextBox();
-            this.wAUD_SharePoint = new DataDynamics.ActiveReports.TextBox();
-            this.wExpirePeriod = new DataDynamics.ActiveReports.TextBox();
-            this.wPHP_SharePoint = new DataDynamics.ActiveReports.TextBox();
-            this.wTWD_SharePoint = new DataDynamics.ActiveReports.TextBox();
-            this.textBox15 = new DataDynamics.ActiveReports.TextBox();
+            this.tbHKDNonShareDtl_M = new DataDynamics.ActiveReports.TextBox();
+            this.tbCNYShareDtlWynn_M = new DataDynamics.ActiveReports.TextBox();
+            this.tbCNYShareDtl_M = new DataDynamics.ActiveReports.TextBox();
+            this.tbHKDShareDtlWynn_M = new DataDynamics.ActiveReports.TextBox();
+            this.tbHKDShareDtl_M = new DataDynamics.ActiveReports.TextBox();
+            this.textBox41 = new DataDynamics.ActiveReports.TextBox();
+            this.txtDispatchPoints = new DataDynamics.ActiveReports.TextBox();
+            this.tbUSDDtl_C = new DataDynamics.ActiveReports.TextBox();
+            this.tbCNYDtl_C = new DataDynamics.ActiveReports.TextBox();
+            this.tbHKDDtl_C = new DataDynamics.ActiveReports.TextBox();
+            this.tbCNYDtl_V = new DataDynamics.ActiveReports.TextBox();
+            this.tbHKDDtl_V = new DataDynamics.ActiveReports.TextBox();
+            this.tbCNYDtl_K = new DataDynamics.ActiveReports.TextBox();
+            this.tbKRWDtl_K = new DataDynamics.ActiveReports.TextBox();
+            this.tbCNYDtl_A = new DataDynamics.ActiveReports.TextBox();
+            this.tbHKDDtl_A = new DataDynamics.ActiveReports.TextBox();
+            this.tbAUDDtl_A = new DataDynamics.ActiveReports.TextBox();
+            this.tbTWDDtl_P = new DataDynamics.ActiveReports.TextBox();
+            this.tbCNYDtl_P = new DataDynamics.ActiveReports.TextBox();
+            this.tbHKDDtl_P = new DataDynamics.ActiveReports.TextBox();
+            this.tbPHPDtl_P = new DataDynamics.ActiveReports.TextBox();
+            this.tbCNYNonShareDtl_M = new DataDynamics.ActiveReports.TextBox();
+            this.tbUSDDtl_V = new DataDynamics.ActiveReports.TextBox();
             this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
             this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
             this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
             this.groupHeader2 = new DataDynamics.ActiveReports.GroupHeader();
             this.groupFooter2 = new DataDynamics.ActiveReports.GroupFooter();
             this.reportHeader1 = new DataDynamics.ActiveReports.ReportHeader();
-            this.txtPointsExpirationDate = new DataDynamics.ActiveReports.TextBox();
-            this.txtCycle = new DataDynamics.ActiveReports.TextBox();
-            this.textBox3 = new DataDynamics.ActiveReports.TextBox();
-            this.textBox4 = new DataDynamics.ActiveReports.TextBox();
-            this.textBox5 = new DataDynamics.ActiveReports.TextBox();
-            this.txtExpirationDate = new DataDynamics.ActiveReports.TextBox();
-            this.textBox10 = new DataDynamics.ActiveReports.TextBox();
-            this.txtUniversal = new DataDynamics.ActiveReports.TextBox();
-            this.txtNotUniversal = new DataDynamics.ActiveReports.TextBox();
-            this.textBox1 = new DataDynamics.ActiveReports.TextBox();
-            this.textBox2 = new DataDynamics.ActiveReports.TextBox();
-            this.textBox12 = new DataDynamics.ActiveReports.TextBox();
-            this.textBox13 = new DataDynamics.ActiveReports.TextBox();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
-            this.textBox6 = new DataDynamics.ActiveReports.TextBox();
-            this.textBox14 = new DataDynamics.ActiveReports.TextBox();
-            this.txtBalance = new DataDynamics.ActiveReports.TextBox();
-            this.textBox7 = new DataDynamics.ActiveReports.TextBox();
-            this.textBox8 = new DataDynamics.ActiveReports.TextBox();
-            this.textBox9 = new DataDynamics.ActiveReports.TextBox();
-            this.textBox24 = new DataDynamics.ActiveReports.TextBox();
-            this.textBox25 = new DataDynamics.ActiveReports.TextBox();
-            this.textBox11 = new DataDynamics.ActiveReports.TextBox();
-            this.line4 = new DataDynamics.ActiveReports.Line();
-            this.line6 = new DataDynamics.ActiveReports.Line();
-            ((System.ComponentModel.ISupportInitialize)(this.wYearMth)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wHKD_SharePoint)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wCNY_SharePoint)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wHKD_NonSharePoint)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wCNY_NonSharePoint)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wAUD_SharePoint)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wExpirePeriod)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wPHP_SharePoint)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wTWD_SharePoint)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox15)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtPointsExpirationDate)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCycle)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox3)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox4)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox5)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtExpirationDate)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox10)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtUniversal)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtNotUniversal)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox12)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox13)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox6)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox14)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBalance)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox7)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox8)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox9)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox24)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox25)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox11)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbHKDNonShareDtl_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbCNYShareDtlWynn_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbCNYShareDtl_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbHKDShareDtlWynn_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbHKDShareDtl_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox41)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtDispatchPoints)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbUSDDtl_C)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbCNYDtl_C)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbHKDDtl_C)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbCNYDtl_V)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbHKDDtl_V)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbCNYDtl_K)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbKRWDtl_K)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbCNYDtl_A)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbHKDDtl_A)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbAUDDtl_A)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbTWDDtl_P)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbCNYDtl_P)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbHKDDtl_P)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPHPDtl_P)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbCNYNonShareDtl_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbUSDDtl_V)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -109,151 +89,357 @@
             // 
             this.detail.ColumnSpacing = 0F;
             this.detail.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
-            this.wYearMth,
-            this.wHKD_SharePoint,
-            this.wCNY_SharePoint,
-            this.wHKD_NonSharePoint,
-            this.wCNY_NonSharePoint,
-            this.wAUD_SharePoint,
-            this.wExpirePeriod,
-            this.wPHP_SharePoint,
-            this.wTWD_SharePoint,
-            this.textBox15});
-            this.detail.Height = 0.2616667F;
+            this.tbHKDDtl_C,
+            this.tbUSDDtl_C,
+            this.tbUSDDtl_V,
+            this.tbHKDNonShareDtl_M,
+            this.tbCNYShareDtlWynn_M,
+            this.tbCNYShareDtl_M,
+            this.tbHKDShareDtlWynn_M,
+            this.tbHKDShareDtl_M,
+            this.textBox41,
+            this.txtDispatchPoints,
+            this.tbCNYDtl_C,
+            this.tbCNYDtl_V,
+            this.tbHKDDtl_V,
+            this.tbCNYDtl_K,
+            this.tbKRWDtl_K,
+            this.tbCNYDtl_A,
+            this.tbHKDDtl_A,
+            this.tbAUDDtl_A,
+            this.tbTWDDtl_P,
+            this.tbCNYDtl_P,
+            this.tbHKDDtl_P,
+            this.tbPHPDtl_P,
+            this.tbCNYNonShareDtl_M});
+            this.detail.Height = 0.22125F;
             this.detail.Name = "detail";
             this.detail.Format += new System.EventHandler(this.detail_Format);
             // 
-            // wYearMth
+            // tbHKDNonShareDtl_M
             // 
-            this.wYearMth.DataField = "wYearMth";
-            this.wYearMth.Height = 0.215F;
-            this.wYearMth.Left = 0F;
-            this.wYearMth.Name = "wYearMth";
-            this.wYearMth.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
-    "hite-space: nowrap; ddo-char-set: 0";
-            this.wYearMth.Text = "wYearMth";
-            this.wYearMth.Top = 0.02F;
-            this.wYearMth.Width = 0.7F;
+            this.tbHKDNonShareDtl_M.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbHKDNonShareDtl_M.DataField = "wMacau_HKD_NonShareStr";
+            this.tbHKDNonShareDtl_M.Height = 0.22F;
+            this.tbHKDNonShareDtl_M.Left = 5.675F;
+            this.tbHKDNonShareDtl_M.Name = "tbHKDNonShareDtl_M";
+            this.tbHKDNonShareDtl_M.OutputFormat = "#,###;-#,###";
+            this.tbHKDNonShareDtl_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbHKDNonShareDtl_M.Text = null;
+            this.tbHKDNonShareDtl_M.Top = 0F;
+            this.tbHKDNonShareDtl_M.Width = 0.8F;
             // 
-            // wHKD_SharePoint
+            // tbCNYShareDtlWynn_M
             // 
-            this.wHKD_SharePoint.DataField = "wHKD_SharePoint";
-            this.wHKD_SharePoint.Height = 0.215F;
-            this.wHKD_SharePoint.Left = 0.7F;
-            this.wHKD_SharePoint.Name = "wHKD_SharePoint";
-            this.wHKD_SharePoint.OutputFormat = "#,###;-#,###";
-            this.wHKD_SharePoint.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
-    "hite-space: nowrap; ddo-char-set: 0";
-            this.wHKD_SharePoint.Text = "wHKD_SharePoint";
-            this.wHKD_SharePoint.Top = 0.02F;
-            this.wHKD_SharePoint.Width = 0.8000001F;
+            this.tbCNYShareDtlWynn_M.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbCNYShareDtlWynn_M.DataField = "wMacau_CNY_WynnShareStr";
+            this.tbCNYShareDtlWynn_M.Height = 0.22F;
+            this.tbCNYShareDtlWynn_M.Left = 4.849F;
+            this.tbCNYShareDtlWynn_M.Name = "tbCNYShareDtlWynn_M";
+            this.tbCNYShareDtlWynn_M.OutputFormat = "#,###;-#,###";
+            this.tbCNYShareDtlWynn_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbCNYShareDtlWynn_M.Text = null;
+            this.tbCNYShareDtlWynn_M.Top = 0F;
+            this.tbCNYShareDtlWynn_M.Width = 0.826F;
             // 
-            // wCNY_SharePoint
+            // tbCNYShareDtl_M
             // 
-            this.wCNY_SharePoint.DataField = "wCNY_SharePoint";
-            this.wCNY_SharePoint.Height = 0.215F;
-            this.wCNY_SharePoint.Left = 1.5F;
-            this.wCNY_SharePoint.Name = "wCNY_SharePoint";
-            this.wCNY_SharePoint.OutputFormat = "#,###;-#,###";
-            this.wCNY_SharePoint.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
-    "hite-space: nowrap; ddo-char-set: 0";
-            this.wCNY_SharePoint.Text = "wCNY_SharePoint";
-            this.wCNY_SharePoint.Top = 0.02F;
-            this.wCNY_SharePoint.Width = 0.8000002F;
+            this.tbCNYShareDtl_M.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbCNYShareDtl_M.DataField = "wMacau_CNY_ShareStr";
+            this.tbCNYShareDtl_M.Height = 0.22F;
+            this.tbCNYShareDtl_M.Left = 3.979F;
+            this.tbCNYShareDtl_M.Name = "tbCNYShareDtl_M";
+            this.tbCNYShareDtl_M.OutputFormat = "#,###;-#,###";
+            this.tbCNYShareDtl_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbCNYShareDtl_M.Text = null;
+            this.tbCNYShareDtl_M.Top = 0F;
+            this.tbCNYShareDtl_M.Width = 0.86F;
             // 
-            // wHKD_NonSharePoint
+            // tbHKDShareDtlWynn_M
             // 
-            this.wHKD_NonSharePoint.DataField = "wHKD_NonSharePoint";
-            this.wHKD_NonSharePoint.Height = 0.215F;
-            this.wHKD_NonSharePoint.Left = 5.5F;
-            this.wHKD_NonSharePoint.Name = "wHKD_NonSharePoint";
-            this.wHKD_NonSharePoint.OutputFormat = "#,###;-#,###";
-            this.wHKD_NonSharePoint.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
-    "hite-space: nowrap; ddo-char-set: 0";
-            this.wHKD_NonSharePoint.Text = "wHKD_NonSharePoint";
-            this.wHKD_NonSharePoint.Top = 0.02F;
-            this.wHKD_NonSharePoint.Width = 0.8F;
+            this.tbHKDShareDtlWynn_M.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbHKDShareDtlWynn_M.DataField = "wMacau_HKD_WynnShareStr";
+            this.tbHKDShareDtlWynn_M.Height = 0.22F;
+            this.tbHKDShareDtlWynn_M.Left = 3.199F;
+            this.tbHKDShareDtlWynn_M.Name = "tbHKDShareDtlWynn_M";
+            this.tbHKDShareDtlWynn_M.OutputFormat = "#,###;-#,###";
+            this.tbHKDShareDtlWynn_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbHKDShareDtlWynn_M.Text = null;
+            this.tbHKDShareDtlWynn_M.Top = 0F;
+            this.tbHKDShareDtlWynn_M.Width = 0.79F;
             // 
-            // wCNY_NonSharePoint
+            // tbHKDShareDtl_M
             // 
-            this.wCNY_NonSharePoint.DataField = "wCNY_NonSharePoint";
-            this.wCNY_NonSharePoint.Height = 0.215F;
-            this.wCNY_NonSharePoint.Left = 6.3F;
-            this.wCNY_NonSharePoint.Name = "wCNY_NonSharePoint";
-            this.wCNY_NonSharePoint.OutputFormat = "#,###;-#,###";
-            this.wCNY_NonSharePoint.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
-    "hite-space: nowrap; ddo-char-set: 0";
-            this.wCNY_NonSharePoint.Text = "wCNY_NonSharePoint";
-            this.wCNY_NonSharePoint.Top = 0.02F;
-            this.wCNY_NonSharePoint.Width = 0.8F;
+            this.tbHKDShareDtl_M.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbHKDShareDtl_M.DataField = "wMacau_HKD_ShareStr";
+            this.tbHKDShareDtl_M.Height = 0.22F;
+            this.tbHKDShareDtl_M.Left = 2.389F;
+            this.tbHKDShareDtl_M.Name = "tbHKDShareDtl_M";
+            this.tbHKDShareDtl_M.OutputFormat = "#,###;-#,###";
+            this.tbHKDShareDtl_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbHKDShareDtl_M.Text = null;
+            this.tbHKDShareDtl_M.Top = 0F;
+            this.tbHKDShareDtl_M.Width = 0.8F;
             // 
-            // wAUD_SharePoint
+            // textBox41
             // 
-            this.wAUD_SharePoint.DataField = "wAUD_SharePoint";
-            this.wAUD_SharePoint.Height = 0.215F;
-            this.wAUD_SharePoint.Left = 3.1F;
-            this.wAUD_SharePoint.Name = "wAUD_SharePoint";
-            this.wAUD_SharePoint.OutputFormat = "#,###;-#,###";
-            this.wAUD_SharePoint.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
-    "hite-space: nowrap; ddo-char-set: 0";
-            this.wAUD_SharePoint.Text = "wAUD_SharePoint";
-            this.wAUD_SharePoint.Top = 0.02F;
-            this.wAUD_SharePoint.Width = 0.8F;
+            this.textBox41.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.textBox41.DataField = "wFxRateStr";
+            this.textBox41.Height = 0.22F;
+            this.textBox41.Left = 1.064F;
+            this.textBox41.Name = "textBox41";
+            this.textBox41.Style = "font-family: Cambria; font-size: 9pt; font-weight: normal; text-align: left; vert" +
+    "ical-align: bottom; white-space: nowrap; ddo-char-set: 0";
+            this.textBox41.Text = null;
+            this.textBox41.Top = 0F;
+            this.textBox41.Width = 1.325F;
             // 
-            // wExpirePeriod
+            // txtDispatchPoints
             // 
-            this.wExpirePeriod.DataField = "wExpirePeriod";
-            this.wExpirePeriod.Height = 0.215F;
-            this.wExpirePeriod.Left = 7.1F;
-            this.wExpirePeriod.Name = "wExpirePeriod";
-            this.wExpirePeriod.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
-    "hite-space: nowrap; ddo-char-set: 0";
-            this.wExpirePeriod.Text = "wExpirePeriod";
-            this.wExpirePeriod.Top = 0.02F;
-            this.wExpirePeriod.Width = 0.7F;
+            this.txtDispatchPoints.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.txtDispatchPoints.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.txtDispatchPoints.DataField = "wProcessType";
+            this.txtDispatchPoints.Height = 0.22F;
+            this.txtDispatchPoints.Left = 0F;
+            this.txtDispatchPoints.Name = "txtDispatchPoints";
+            this.txtDispatchPoints.Style = "font-family: Cambria; font-size: 9.75pt; font-weight: bold; text-align: left; ver" +
+    "tical-align: bottom; white-space: nowrap; ddo-char-set: 0";
+            this.txtDispatchPoints.Text = null;
+            this.txtDispatchPoints.Top = 0F;
+            this.txtDispatchPoints.Width = 1.064F;
             // 
-            // wPHP_SharePoint
+            // tbUSDDtl_C
             // 
-            this.wPHP_SharePoint.DataField = "wPHP_SharePoint";
-            this.wPHP_SharePoint.Height = 0.215F;
-            this.wPHP_SharePoint.Left = 2.3F;
-            this.wPHP_SharePoint.Name = "wPHP_SharePoint";
-            this.wPHP_SharePoint.OutputFormat = "#,###;-#,###";
-            this.wPHP_SharePoint.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
-    "hite-space: nowrap; ddo-char-set: 0";
-            this.wPHP_SharePoint.Text = "wPHP_SharePoint";
-            this.wPHP_SharePoint.Top = 0.02F;
-            this.wPHP_SharePoint.Width = 0.8F;
+            this.tbUSDDtl_C.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbUSDDtl_C.DataField = "wCambodia_USDStr";
+            this.tbUSDDtl_C.Height = 0.22F;
+            this.tbUSDDtl_C.Left = 18.476F;
+            this.tbUSDDtl_C.Name = "tbUSDDtl_C";
+            this.tbUSDDtl_C.OutputFormat = "#,###;-#,###";
+            this.tbUSDDtl_C.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbUSDDtl_C.Text = null;
+            this.tbUSDDtl_C.Top = 0F;
+            this.tbUSDDtl_C.Width = 0.8000019F;
             // 
-            // wTWD_SharePoint
+            // tbCNYDtl_C
             // 
-            this.wTWD_SharePoint.DataField = "wTWD_SharePoint";
-            this.wTWD_SharePoint.Height = 0.215F;
-            this.wTWD_SharePoint.Left = 3.9F;
-            this.wTWD_SharePoint.Name = "wTWD_SharePoint";
-            this.wTWD_SharePoint.OutputFormat = "#,###;-#,###";
-            this.wTWD_SharePoint.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
-    "hite-space: nowrap; ddo-char-set: 0";
-            this.wTWD_SharePoint.Text = "wTWD_SharePoint";
-            this.wTWD_SharePoint.Top = 0.02F;
-            this.wTWD_SharePoint.Width = 0.8F;
+            this.tbCNYDtl_C.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbCNYDtl_C.DataField = "wCambodia_CNYStr";
+            this.tbCNYDtl_C.Height = 0.22F;
+            this.tbCNYDtl_C.Left = 17.676F;
+            this.tbCNYDtl_C.Name = "tbCNYDtl_C";
+            this.tbCNYDtl_C.OutputFormat = "#,###;-#,###";
+            this.tbCNYDtl_C.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbCNYDtl_C.Text = null;
+            this.tbCNYDtl_C.Top = 0F;
+            this.tbCNYDtl_C.Width = 0.8F;
             // 
-            // textBox15
+            // tbHKDDtl_C
             // 
-            this.textBox15.DataField = "wUSD_SharePoint";
-            this.textBox15.Height = 0.215F;
-            this.textBox15.Left = 4.7F;
-            this.textBox15.Name = "textBox15";
-            this.textBox15.OutputFormat = "#,###;-#,###";
-            this.textBox15.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
-    "hite-space: nowrap; ddo-char-set: 0";
-            this.textBox15.Text = "wUSD_SharePoint";
-            this.textBox15.Top = 0.02F;
-            this.textBox15.Width = 0.8F;
+            this.tbHKDDtl_C.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbHKDDtl_C.DataField = "wCambodia_HKDStr";
+            this.tbHKDDtl_C.Height = 0.22F;
+            this.tbHKDDtl_C.Left = 16.876F;
+            this.tbHKDDtl_C.Name = "tbHKDDtl_C";
+            this.tbHKDDtl_C.OutputFormat = "#,###;-#,###";
+            this.tbHKDDtl_C.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbHKDDtl_C.Text = null;
+            this.tbHKDDtl_C.Top = 0F;
+            this.tbHKDDtl_C.Width = 0.8F;
+            // 
+            // tbCNYDtl_V
+            // 
+            this.tbCNYDtl_V.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbCNYDtl_V.DataField = "wVietnam_CNYStr";
+            this.tbCNYDtl_V.Height = 0.22F;
+            this.tbCNYDtl_V.Left = 15.295F;
+            this.tbCNYDtl_V.Name = "tbCNYDtl_V";
+            this.tbCNYDtl_V.OutputFormat = "#,###;-#,###";
+            this.tbCNYDtl_V.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbCNYDtl_V.Text = null;
+            this.tbCNYDtl_V.Top = 0F;
+            this.tbCNYDtl_V.Width = 0.8F;
+            // 
+            // tbHKDDtl_V
+            // 
+            this.tbHKDDtl_V.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbHKDDtl_V.DataField = "wVietnam_HKDStr";
+            this.tbHKDDtl_V.Height = 0.22F;
+            this.tbHKDDtl_V.Left = 14.495F;
+            this.tbHKDDtl_V.Name = "tbHKDDtl_V";
+            this.tbHKDDtl_V.OutputFormat = "#,###;-#,###";
+            this.tbHKDDtl_V.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbHKDDtl_V.Text = null;
+            this.tbHKDDtl_V.Top = 0F;
+            this.tbHKDDtl_V.Width = 0.8F;
+            // 
+            // tbCNYDtl_K
+            // 
+            this.tbCNYDtl_K.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbCNYDtl_K.DataField = "wKorea_CNYStr";
+            this.tbCNYDtl_K.Height = 0.22F;
+            this.tbCNYDtl_K.Left = 13.695F;
+            this.tbCNYDtl_K.Name = "tbCNYDtl_K";
+            this.tbCNYDtl_K.OutputFormat = "#,###;-#,###";
+            this.tbCNYDtl_K.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbCNYDtl_K.Text = null;
+            this.tbCNYDtl_K.Top = 0F;
+            this.tbCNYDtl_K.Width = 0.8F;
+            // 
+            // tbKRWDtl_K
+            // 
+            this.tbKRWDtl_K.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbKRWDtl_K.DataField = "wKorea_KRWStr";
+            this.tbKRWDtl_K.Height = 0.22F;
+            this.tbKRWDtl_K.Left = 12.895F;
+            this.tbKRWDtl_K.Name = "tbKRWDtl_K";
+            this.tbKRWDtl_K.OutputFormat = "#,###;-#,###";
+            this.tbKRWDtl_K.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbKRWDtl_K.Text = null;
+            this.tbKRWDtl_K.Top = 0F;
+            this.tbKRWDtl_K.Width = 0.8F;
+            // 
+            // tbCNYDtl_A
+            // 
+            this.tbCNYDtl_A.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbCNYDtl_A.DataField = "wAust_CNYStr";
+            this.tbCNYDtl_A.Height = 0.22F;
+            this.tbCNYDtl_A.Left = 12.095F;
+            this.tbCNYDtl_A.Name = "tbCNYDtl_A";
+            this.tbCNYDtl_A.OutputFormat = "#,###;-#,###";
+            this.tbCNYDtl_A.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbCNYDtl_A.Text = null;
+            this.tbCNYDtl_A.Top = 0F;
+            this.tbCNYDtl_A.Width = 0.8F;
+            // 
+            // tbHKDDtl_A
+            // 
+            this.tbHKDDtl_A.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbHKDDtl_A.DataField = "wAust_HKDStr";
+            this.tbHKDDtl_A.Height = 0.22F;
+            this.tbHKDDtl_A.Left = 11.285F;
+            this.tbHKDDtl_A.Name = "tbHKDDtl_A";
+            this.tbHKDDtl_A.OutputFormat = "#,###;-#,###";
+            this.tbHKDDtl_A.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbHKDDtl_A.Text = null;
+            this.tbHKDDtl_A.Top = 0F;
+            this.tbHKDDtl_A.Width = 0.8F;
+            // 
+            // tbAUDDtl_A
+            // 
+            this.tbAUDDtl_A.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbAUDDtl_A.DataField = "wAust_AUDStr";
+            this.tbAUDDtl_A.Height = 0.22F;
+            this.tbAUDDtl_A.Left = 10.485F;
+            this.tbAUDDtl_A.Name = "tbAUDDtl_A";
+            this.tbAUDDtl_A.OutputFormat = "#,###;-#,###";
+            this.tbAUDDtl_A.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbAUDDtl_A.Text = null;
+            this.tbAUDDtl_A.Top = 0F;
+            this.tbAUDDtl_A.Width = 0.8F;
+            // 
+            // tbTWDDtl_P
+            // 
+            this.tbTWDDtl_P.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbTWDDtl_P.DataField = "wPhilips_TWDStr";
+            this.tbTWDDtl_P.Height = 0.22F;
+            this.tbTWDDtl_P.Left = 9.685F;
+            this.tbTWDDtl_P.Name = "tbTWDDtl_P";
+            this.tbTWDDtl_P.OutputFormat = "#,###;-#,###";
+            this.tbTWDDtl_P.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbTWDDtl_P.Text = null;
+            this.tbTWDDtl_P.Top = 0F;
+            this.tbTWDDtl_P.Width = 0.8F;
+            // 
+            // tbCNYDtl_P
+            // 
+            this.tbCNYDtl_P.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbCNYDtl_P.DataField = "wPhilips_CNYStr";
+            this.tbCNYDtl_P.Height = 0.22F;
+            this.tbCNYDtl_P.Left = 8.885F;
+            this.tbCNYDtl_P.Name = "tbCNYDtl_P";
+            this.tbCNYDtl_P.OutputFormat = "#,###;-#,###";
+            this.tbCNYDtl_P.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbCNYDtl_P.Text = null;
+            this.tbCNYDtl_P.Top = 0F;
+            this.tbCNYDtl_P.Width = 0.8F;
+            // 
+            // tbHKDDtl_P
+            // 
+            this.tbHKDDtl_P.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbHKDDtl_P.DataField = "wPhilips_HKDStr";
+            this.tbHKDDtl_P.Height = 0.22F;
+            this.tbHKDDtl_P.Left = 8.085F;
+            this.tbHKDDtl_P.Name = "tbHKDDtl_P";
+            this.tbHKDDtl_P.OutputFormat = "#,###;-#,###";
+            this.tbHKDDtl_P.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbHKDDtl_P.Text = null;
+            this.tbHKDDtl_P.Top = 0F;
+            this.tbHKDDtl_P.Width = 0.8F;
+            // 
+            // tbPHPDtl_P
+            // 
+            this.tbPHPDtl_P.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbPHPDtl_P.DataField = "wPhilips_PHPStr";
+            this.tbPHPDtl_P.Height = 0.22F;
+            this.tbPHPDtl_P.Left = 7.285F;
+            this.tbPHPDtl_P.Name = "tbPHPDtl_P";
+            this.tbPHPDtl_P.OutputFormat = "#,###;-#,###";
+            this.tbPHPDtl_P.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbPHPDtl_P.Text = null;
+            this.tbPHPDtl_P.Top = 0F;
+            this.tbPHPDtl_P.Width = 0.8F;
+            // 
+            // tbCNYNonShareDtl_M
+            // 
+            this.tbCNYNonShareDtl_M.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbCNYNonShareDtl_M.DataField = "wMacau_CNY_NonShareStr";
+            this.tbCNYNonShareDtl_M.Height = 0.22F;
+            this.tbCNYNonShareDtl_M.Left = 6.485F;
+            this.tbCNYNonShareDtl_M.Name = "tbCNYNonShareDtl_M";
+            this.tbCNYNonShareDtl_M.OutputFormat = "#,###;-#,###";
+            this.tbCNYNonShareDtl_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbCNYNonShareDtl_M.Text = null;
+            this.tbCNYNonShareDtl_M.Top = 0F;
+            this.tbCNYNonShareDtl_M.Width = 0.8F;
+            // 
+            // tbUSDDtl_V
+            // 
+            this.tbUSDDtl_V.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbUSDDtl_V.DataField = "wVietnam_USDStr";
+            this.tbUSDDtl_V.Height = 0.22F;
+            this.tbUSDDtl_V.Left = 16.097F;
+            this.tbUSDDtl_V.Name = "tbUSDDtl_V";
+            this.tbUSDDtl_V.OutputFormat = "#,###;-#,###";
+            this.tbUSDDtl_V.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbUSDDtl_V.Text = null;
+            this.tbUSDDtl_V.Top = 0F;
+            this.tbUSDDtl_V.Width = 0.8F;
             // 
             // pageFooter
             // 
-            this.pageFooter.Height = 0.21875F;
+            this.pageFooter.Height = 0F;
             this.pageFooter.Name = "pageFooter";
             // 
             // groupHeader1
@@ -279,358 +465,24 @@
             // 
             // reportHeader1
             // 
-            this.reportHeader1.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
-            this.txtPointsExpirationDate,
-            this.txtCycle,
-            this.textBox3,
-            this.textBox4,
-            this.textBox5,
-            this.txtExpirationDate,
-            this.textBox10,
-            this.txtUniversal,
-            this.txtNotUniversal,
-            this.textBox1,
-            this.textBox2,
-            this.textBox12,
-            this.textBox13});
-            this.reportHeader1.Height = 0.7500001F;
+            this.reportHeader1.Height = 0F;
             this.reportHeader1.Name = "reportHeader1";
             this.reportHeader1.Format += new System.EventHandler(this.reportHeader1_Format);
             // 
-            // txtPointsExpirationDate
-            // 
-            this.txtPointsExpirationDate.Height = 0.35F;
-            this.txtPointsExpirationDate.Left = 0F;
-            this.txtPointsExpirationDate.Name = "txtPointsExpirationDate";
-            this.txtPointsExpirationDate.Style = "font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-align: left; vert" +
-    "ical-align: bottom; white-space: nowrap; ddo-char-set: 136";
-            this.txtPointsExpirationDate.Text = "積分到期日:";
-            this.txtPointsExpirationDate.Top = 0F;
-            this.txtPointsExpirationDate.Width = 1.365F;
-            // 
-            // txtCycle
-            // 
-            this.txtCycle.Height = 0.4F;
-            this.txtCycle.Left = 0F;
-            this.txtCycle.Name = "txtCycle";
-            this.txtCycle.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-weight: bold; text-align: center; ver" +
-    "tical-align: middle; ddo-char-set: 136";
-            this.txtCycle.Text = "週期";
-            this.txtCycle.Top = 0.35F;
-            this.txtCycle.Width = 0.7F;
-            // 
-            // textBox3
-            // 
-            this.textBox3.Height = 0.2F;
-            this.textBox3.Left = 0.7F;
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-weight: bold; text-align: center; ver" +
-    "tical-align: bottom; ddo-char-set: 136";
-            this.textBox3.Text = "HKD";
-            this.textBox3.Top = 0.55F;
-            this.textBox3.Width = 0.8F;
-            // 
-            // textBox4
-            // 
-            this.textBox4.Height = 0.2F;
-            this.textBox4.Left = 1.5F;
-            this.textBox4.Name = "textBox4";
-            this.textBox4.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-weight: bold; text-align: center; ver" +
-    "tical-align: bottom; ddo-char-set: 136";
-            this.textBox4.Text = "CNY";
-            this.textBox4.Top = 0.55F;
-            this.textBox4.Width = 0.8F;
-            // 
-            // textBox5
-            // 
-            this.textBox5.Height = 0.2F;
-            this.textBox5.Left = 2.3F;
-            this.textBox5.Name = "textBox5";
-            this.textBox5.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-weight: bold; text-align: center; ver" +
-    "tical-align: bottom; ddo-char-set: 136";
-            this.textBox5.Text = "PHP";
-            this.textBox5.Top = 0.55F;
-            this.textBox5.Width = 0.8F;
-            // 
-            // txtExpirationDate
-            // 
-            this.txtExpirationDate.Height = 0.4F;
-            this.txtExpirationDate.Left = 7.1F;
-            this.txtExpirationDate.Name = "txtExpirationDate";
-            this.txtExpirationDate.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-weight: bold; text-align: center; ver" +
-    "tical-align: middle; ddo-char-set: 136";
-            this.txtExpirationDate.Text = "到期日";
-            this.txtExpirationDate.Top = 0.35F;
-            this.txtExpirationDate.Width = 0.7F;
-            // 
-            // textBox10
-            // 
-            this.textBox10.Height = 0.2F;
-            this.textBox10.Left = 3.1F;
-            this.textBox10.Name = "textBox10";
-            this.textBox10.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-weight: bold; text-align: center; ver" +
-    "tical-align: bottom; ddo-char-set: 136";
-            this.textBox10.Text = "AUD";
-            this.textBox10.Top = 0.55F;
-            this.textBox10.Width = 0.8F;
-            // 
-            // txtUniversal
-            // 
-            this.txtUniversal.Height = 0.2F;
-            this.txtUniversal.Left = 0.7F;
-            this.txtUniversal.Name = "txtUniversal";
-            this.txtUniversal.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-weight: bold; text-align: center; ver" +
-    "tical-align: bottom; ddo-char-set: 136";
-            this.txtUniversal.Text = "通用(澳門,菲律賓)";
-            this.txtUniversal.Top = 0.35F;
-            this.txtUniversal.Width = 4.8F;
-            // 
-            // txtNotUniversal
-            // 
-            this.txtNotUniversal.Height = 0.2F;
-            this.txtNotUniversal.Left = 5.5F;
-            this.txtNotUniversal.Name = "txtNotUniversal";
-            this.txtNotUniversal.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-weight: bold; text-align: center; ver" +
-    "tical-align: bottom; ddo-char-set: 136";
-            this.txtNotUniversal.Text = "不通用(澳門,菲律賓)";
-            this.txtNotUniversal.Top = 0.35F;
-            this.txtNotUniversal.Width = 1.6F;
-            // 
-            // textBox1
-            // 
-            this.textBox1.Height = 0.2F;
-            this.textBox1.Left = 5.5F;
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-weight: bold; text-align: center; ver" +
-    "tical-align: bottom; ddo-char-set: 136";
-            this.textBox1.Text = "HKD";
-            this.textBox1.Top = 0.55F;
-            this.textBox1.Width = 0.8F;
-            // 
-            // textBox2
-            // 
-            this.textBox2.Height = 0.2F;
-            this.textBox2.Left = 6.3F;
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-weight: bold; text-align: center; ver" +
-    "tical-align: bottom; ddo-char-set: 136";
-            this.textBox2.Text = "CNY";
-            this.textBox2.Top = 0.55F;
-            this.textBox2.Width = 0.8F;
-            // 
-            // textBox12
-            // 
-            this.textBox12.Height = 0.2F;
-            this.textBox12.Left = 3.9F;
-            this.textBox12.Name = "textBox12";
-            this.textBox12.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-weight: bold; text-align: center; ver" +
-    "tical-align: bottom; ddo-char-set: 136";
-            this.textBox12.Text = "TWD";
-            this.textBox12.Top = 0.55F;
-            this.textBox12.Width = 0.8F;
-            // 
-            // textBox13
-            // 
-            this.textBox13.Height = 0.2F;
-            this.textBox13.Left = 4.7F;
-            this.textBox13.Name = "textBox13";
-            this.textBox13.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-weight: bold; text-align: center; ver" +
-    "tical-align: bottom; ddo-char-set: 136";
-            this.textBox13.Text = "USD";
-            this.textBox13.Top = 0.55F;
-            this.textBox13.Width = 0.8F;
-            // 
             // reportFooter1
             // 
-            this.reportFooter1.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
-            this.textBox6,
-            this.textBox14,
-            this.txtBalance,
-            this.textBox7,
-            this.textBox8,
-            this.textBox9,
-            this.textBox24,
-            this.textBox25,
-            this.textBox11,
-            this.line4,
-            this.line6});
-            this.reportFooter1.Height = 0.2254167F;
+            this.reportFooter1.Height = 0F;
             this.reportFooter1.KeepTogether = true;
             this.reportFooter1.Name = "reportFooter1";
             this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
             // 
-            // textBox6
-            // 
-            this.textBox6.DataField = "wUSD_SharePoint";
-            this.textBox6.Height = 0.215F;
-            this.textBox6.Left = 4.7F;
-            this.textBox6.Name = "textBox6";
-            this.textBox6.OutputFormat = "#,##0;-#,##0";
-            this.textBox6.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
-    "hite-space: nowrap; ddo-char-set: 0";
-            this.textBox6.SummaryGroup = "detail";
-            this.textBox6.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
-            this.textBox6.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
-            this.textBox6.Text = "wUSD_SharePoint";
-            this.textBox6.Top = 0F;
-            this.textBox6.Width = 0.8F;
-            // 
-            // textBox14
-            // 
-            this.textBox14.DataField = "wTWD_SharePoint";
-            this.textBox14.Height = 0.215F;
-            this.textBox14.Left = 3.9F;
-            this.textBox14.Name = "textBox14";
-            this.textBox14.OutputFormat = "#,##0;-#,##0";
-            this.textBox14.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
-    "hite-space: nowrap; ddo-char-set: 0";
-            this.textBox14.SummaryGroup = "detail";
-            this.textBox14.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
-            this.textBox14.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
-            this.textBox14.Text = "wTWD_SharePoint";
-            this.textBox14.Top = 0F;
-            this.textBox14.Width = 0.8F;
-            // 
-            // txtBalance
-            // 
-            this.txtBalance.Height = 0.215F;
-            this.txtBalance.Left = 0F;
-            this.txtBalance.Name = "txtBalance";
-            this.txtBalance.Style = "font-family: 微軟正黑體; font-size: 9pt; vertical-align: middle; white-space: nowrap; " +
-    "ddo-char-set: 0";
-            this.txtBalance.Text = "結餘";
-            this.txtBalance.Top = 0F;
-            this.txtBalance.Width = 0.7F;
-            // 
-            // textBox7
-            // 
-            this.textBox7.DataField = "wHKD_SharePoint";
-            this.textBox7.Height = 0.215F;
-            this.textBox7.Left = 0.7F;
-            this.textBox7.Name = "textBox7";
-            this.textBox7.OutputFormat = "#,##0;-#,##0";
-            this.textBox7.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
-    "hite-space: nowrap; ddo-char-set: 0";
-            this.textBox7.SummaryGroup = "detail";
-            this.textBox7.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
-            this.textBox7.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
-            this.textBox7.Text = "wHKD_SharePoint";
-            this.textBox7.Top = 0F;
-            this.textBox7.Width = 0.8000001F;
-            // 
-            // textBox8
-            // 
-            this.textBox8.DataField = "wPHP_SharePoint";
-            this.textBox8.Height = 0.215F;
-            this.textBox8.Left = 2.3F;
-            this.textBox8.Name = "textBox8";
-            this.textBox8.OutputFormat = "#,##0;-#,##0";
-            this.textBox8.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
-    "hite-space: nowrap; ddo-char-set: 0";
-            this.textBox8.SummaryGroup = "detail";
-            this.textBox8.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
-            this.textBox8.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
-            this.textBox8.Text = "wPHP_SharePoint";
-            this.textBox8.Top = 0F;
-            this.textBox8.Width = 0.8000002F;
-            // 
-            // textBox9
-            // 
-            this.textBox9.DataField = "wHKD_NonSharePoint";
-            this.textBox9.Height = 0.215F;
-            this.textBox9.Left = 5.5F;
-            this.textBox9.Name = "textBox9";
-            this.textBox9.OutputFormat = "#,##0;-#,##0";
-            this.textBox9.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
-    "hite-space: nowrap; ddo-char-set: 0";
-            this.textBox9.SummaryGroup = "detail";
-            this.textBox9.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
-            this.textBox9.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
-            this.textBox9.Text = "wHKD_NonSharePoint";
-            this.textBox9.Top = 0F;
-            this.textBox9.Width = 0.8099999F;
-            // 
-            // textBox24
-            // 
-            this.textBox24.DataField = "wCNY_NonSharePoint";
-            this.textBox24.Height = 0.215F;
-            this.textBox24.Left = 6.3F;
-            this.textBox24.Name = "textBox24";
-            this.textBox24.OutputFormat = "#,##0;-#,##0";
-            this.textBox24.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
-    "hite-space: nowrap; ddo-char-set: 0";
-            this.textBox24.SummaryGroup = "detail";
-            this.textBox24.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
-            this.textBox24.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
-            this.textBox24.Text = "wCNY_NonSharePoint";
-            this.textBox24.Top = 0F;
-            this.textBox24.Width = 0.8F;
-            // 
-            // textBox25
-            // 
-            this.textBox25.DataField = "wAUD_SharePoint";
-            this.textBox25.Height = 0.215F;
-            this.textBox25.Left = 3.1F;
-            this.textBox25.Name = "textBox25";
-            this.textBox25.OutputFormat = "#,##0;-#,##0";
-            this.textBox25.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
-    "hite-space: nowrap; ddo-char-set: 0";
-            this.textBox25.SummaryGroup = "detail";
-            this.textBox25.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
-            this.textBox25.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
-            this.textBox25.Text = "wAUD_SharePoint";
-            this.textBox25.Top = 0F;
-            this.textBox25.Width = 0.8F;
-            // 
-            // textBox11
-            // 
-            this.textBox11.DataField = "wCNY_SharePoint";
-            this.textBox11.Height = 0.215F;
-            this.textBox11.Left = 1.5F;
-            this.textBox11.Name = "textBox11";
-            this.textBox11.OutputFormat = "#,##0;-#,##0";
-            this.textBox11.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
-    "hite-space: nowrap; ddo-char-set: 0";
-            this.textBox11.SummaryGroup = "detail";
-            this.textBox11.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
-            this.textBox11.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
-            this.textBox11.Text = "wCNY_SharePoint";
-            this.textBox11.Top = 0F;
-            this.textBox11.Width = 0.8F;
-            // 
-            // line4
-            // 
-            this.line4.Height = 0F;
-            this.line4.Left = 0F;
-            this.line4.LineWeight = 1F;
-            this.line4.Name = "line4";
-            this.line4.Top = 0.215F;
-            this.line4.Width = 7.8F;
-            this.line4.X1 = 0F;
-            this.line4.X2 = 7.8F;
-            this.line4.Y1 = 0.215F;
-            this.line4.Y2 = 0.215F;
-            // 
-            // line6
-            // 
-            this.line6.Height = 0F;
-            this.line6.Left = 0F;
-            this.line6.LineWeight = 1F;
-            this.line6.Name = "line6";
-            this.line6.Top = 0F;
-            this.line6.Width = 7.8F;
-            this.line6.X1 = 0F;
-            this.line6.X2 = 7.8F;
-            this.line6.Y1 = 0F;
-            this.line6.Y2 = 0F;
-            // 
-            // AtRptSalaryStatement_Summary_PointSub
+            // AtRptSalaryStatement_PointExpDtl_PointSub
             // 
             this.Culture = new System.Globalization.CultureInfo("zh-HK");
             this.PageSettings.Orientation = DataDynamics.ActiveReports.Document.PageOrientation.Landscape;
             this.PageSettings.PaperHeight = 11F;
             this.PageSettings.PaperWidth = 8.5F;
-            this.PrintWidth = 7.800498F;
+            this.PrintWidth = 19.33566F;
             this.Sections.Add(this.reportHeader1);
             this.Sections.Add(this.pageHeader);
             this.Sections.Add(this.groupHeader1);
@@ -646,81 +498,61 @@
             this.StyleSheet.Add(new DDCssLib.StyleSheetRule("font-family: Times New Roman; font-size: 14pt; font-weight: bold; font-style: ita" +
             "lic", "Heading2", "Normal"));
             this.StyleSheet.Add(new DDCssLib.StyleSheetRule("font-size: 13pt; font-weight: bold", "Heading3", "Normal"));
-            ((System.ComponentModel.ISupportInitialize)(this.wYearMth)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wHKD_SharePoint)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wCNY_SharePoint)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wHKD_NonSharePoint)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wCNY_NonSharePoint)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wAUD_SharePoint)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wExpirePeriod)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wPHP_SharePoint)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wTWD_SharePoint)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox15)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtPointsExpirationDate)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCycle)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox3)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox4)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox5)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtExpirationDate)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox10)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtUniversal)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtNotUniversal)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox12)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox13)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox6)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox14)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBalance)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox7)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox8)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox9)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox24)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox25)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox11)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbHKDNonShareDtl_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbCNYShareDtlWynn_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbCNYShareDtl_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbHKDShareDtlWynn_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbHKDShareDtl_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox41)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtDispatchPoints)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbUSDDtl_C)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbCNYDtl_C)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbHKDDtl_C)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbCNYDtl_V)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbHKDDtl_V)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbCNYDtl_K)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbKRWDtl_K)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbCNYDtl_A)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbHKDDtl_A)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbAUDDtl_A)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbTWDDtl_P)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbCNYDtl_P)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbHKDDtl_P)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPHPDtl_P)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbCNYNonShareDtl_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbUSDDtl_V)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }
         #endregion
-        private DataDynamics.ActiveReports.TextBox wYearMth;
-        private DataDynamics.ActiveReports.TextBox wHKD_SharePoint;
-        private DataDynamics.ActiveReports.TextBox wCNY_SharePoint;
-        private DataDynamics.ActiveReports.TextBox wHKD_NonSharePoint;
         private DataDynamics.ActiveReports.GroupHeader groupHeader1;
         private DataDynamics.ActiveReports.GroupFooter groupFooter1;
         private DataDynamics.ActiveReports.GroupHeader groupHeader2;
         private DataDynamics.ActiveReports.GroupFooter groupFooter2;
         private DataDynamics.ActiveReports.ReportHeader reportHeader1;
         private DataDynamics.ActiveReports.ReportFooter reportFooter1;
-        private DataDynamics.ActiveReports.TextBox txtPointsExpirationDate;
-        private DataDynamics.ActiveReports.TextBox txtCycle;
-        private DataDynamics.ActiveReports.TextBox textBox3;
-        private DataDynamics.ActiveReports.TextBox textBox4;
-        private DataDynamics.ActiveReports.TextBox textBox5;
-        private DataDynamics.ActiveReports.TextBox txtBalance;
-        private DataDynamics.ActiveReports.TextBox textBox7;
-        private DataDynamics.ActiveReports.TextBox textBox8;
-        private DataDynamics.ActiveReports.TextBox textBox9;
-        private DataDynamics.ActiveReports.Line line4;
-        private DataDynamics.ActiveReports.Line line6;
-        private DataDynamics.ActiveReports.TextBox txtExpirationDate;
-        private DataDynamics.ActiveReports.TextBox textBox10;
-        private DataDynamics.ActiveReports.TextBox txtUniversal;
-        private DataDynamics.ActiveReports.TextBox txtNotUniversal;
-        private DataDynamics.ActiveReports.TextBox wCNY_NonSharePoint;
-        private DataDynamics.ActiveReports.TextBox wAUD_SharePoint;
-        private DataDynamics.ActiveReports.TextBox wExpirePeriod;
-        private DataDynamics.ActiveReports.TextBox textBox24;
-        private DataDynamics.ActiveReports.TextBox textBox25;
-        private DataDynamics.ActiveReports.TextBox textBox1;
-        private DataDynamics.ActiveReports.TextBox textBox2;
-        private DataDynamics.ActiveReports.TextBox wPHP_SharePoint;
-        private DataDynamics.ActiveReports.TextBox textBox11;
-        private DataDynamics.ActiveReports.TextBox wTWD_SharePoint;
-        private DataDynamics.ActiveReports.TextBox textBox12;
-        private DataDynamics.ActiveReports.TextBox textBox14;
-        private DataDynamics.ActiveReports.TextBox textBox15;
-        private DataDynamics.ActiveReports.TextBox textBox13;
-        private DataDynamics.ActiveReports.TextBox textBox6;
+        private DataDynamics.ActiveReports.TextBox txtDispatchPoints;
+        private DataDynamics.ActiveReports.TextBox tbCNYDtl_K;
+        private DataDynamics.ActiveReports.TextBox tbKRWDtl_K;
+        private DataDynamics.ActiveReports.TextBox tbCNYDtl_A;
+        private DataDynamics.ActiveReports.TextBox tbHKDDtl_A;
+        private DataDynamics.ActiveReports.TextBox tbAUDDtl_A;
+        private DataDynamics.ActiveReports.TextBox tbCNYDtl_P;
+        private DataDynamics.ActiveReports.TextBox tbHKDDtl_P;
+        private DataDynamics.ActiveReports.TextBox tbPHPDtl_P;
+        private DataDynamics.ActiveReports.TextBox tbCNYNonShareDtl_M;
+        private DataDynamics.ActiveReports.TextBox tbHKDNonShareDtl_M;
+        private DataDynamics.ActiveReports.TextBox tbCNYShareDtl_M;
+        private DataDynamics.ActiveReports.TextBox tbHKDShareDtl_M;
+        private DataDynamics.ActiveReports.TextBox textBox41;
+        private DataDynamics.ActiveReports.TextBox tbUSDDtl_C;
+        private DataDynamics.ActiveReports.TextBox tbHKDDtl_V;
+        private DataDynamics.ActiveReports.TextBox tbTWDDtl_P;
+        private DataDynamics.ActiveReports.TextBox tbCNYDtl_V;
+        private DataDynamics.ActiveReports.TextBox tbHKDDtl_C;
+        private DataDynamics.ActiveReports.TextBox tbCNYDtl_C;
+        private DataDynamics.ActiveReports.TextBox tbCNYShareDtlWynn_M;
+        private DataDynamics.ActiveReports.TextBox tbHKDShareDtlWynn_M;
+        private DataDynamics.ActiveReports.TextBox tbUSDDtl_V;
     }
 }
