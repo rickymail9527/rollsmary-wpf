@@ -288,24 +288,29 @@ namespace RollsMary.Settlement.ViewModel {
             if (__rtnStatus != "OK") {
                 ShowMessage(DialogType.Caution, Lang.txtMsgCannotSave);
                 return false;
-            } else if (__curYearMth != YearMonthVM.YearMth) {
+            }
+            else if (__curYearMth != YearMonthVM.YearMth) {
                 MessageBox.Show(Lang.txtHasPeriodUpdate);
                 return false;
-            } else if (SettleInstantInfoLst == null || SettleInstantInfoLst.Count == 0) {
+            }
+            else if (SettleInstantInfoLst == null || SettleInstantInfoLst.Count == 0) {
                 MessageBox.Show(Lang.txtNoRolling, Lang.txtError, MessageBoxButton.OK);
                 return false;
-            } else if (UcMthEndFxRateVM.MthEndFxRateLst != null && UcMthEndFxRateVM.MthEndFxRateLst.Count() > 0) {
+            }
+            else if (UcMthEndFxRateVM.MthEndFxRateLst != null && UcMthEndFxRateVM.MthEndFxRateLst.Count() > 0) {
                 DataList<Base.BaseService.GetMthEndFxRateResult> _CurrList = UcMthEndFxRateVM.MthEndFxRateLst;
                 foreach (Base.BaseService.GetMthEndFxRateResult _data in _CurrList) {
-                    if (_data.wFxRateDaily <= 0 || _data.wFxRateDivideDaily <= 0 || (_data.wFxRateDaily == 1 && _data.wFxRateDivideDaily == 1)) {
+                    if (_data.wFxRateDaily <= 0 || _data.wFxRateDivideDaily <= 0 || (_data.wFxRateDaily == 1 && _data.wFxRateDivideDaily == 1) && _data.wCurrCode != _data.wToCurrCode) {
                         MessageBox.Show(Lang.txtInvalidFxRate + ":" + _data.wCurrCode + "-->" + _data.wToCurrCode, Lang.txtError, MessageBoxButton.OK);
                         return false;
                     }
                 }
-            } else if (string.IsNullOrEmpty(UcCustomerVM.wCustCName) && string.IsNullOrEmpty(UcAgentVM.wAgentCName)) {
+            }
+            else if (string.IsNullOrEmpty(UcCustomerVM.wCustCName) && string.IsNullOrEmpty(UcAgentVM.wAgentCName)) {
                 MessageBox.Show(MsgLang.err_CUSTCNAME_EMPTY, Lang.txtError, MessageBoxButton.OK);
                 return false;
-            } else if (UcMthEndFxRateVM.MthEndFxRateLst == null || UcMthEndFxRateVM.MthEndFxRateLst.Count() == 0) {
+            }
+            else if (UcMthEndFxRateVM.MthEndFxRateLst == null || UcMthEndFxRateVM.MthEndFxRateLst.Count() == 0) {
                 ShowMessage(DialogType.Caution, Lang.txtInvalidFxRate + Lang.global_txtPreparing);
                 return false;
             }
@@ -535,23 +540,26 @@ namespace RollsMary.Settlement.ViewModel {
 
                 if (LoginInfo.wIsOverseaLocation == "Y") {
                     wGlobalPointFxRate = (double)_data.wGlobalPointFxRateToLocal;
-                } else {
+                }
+                else {
                     wGlobalPointFxRate = 1;
                 }
                 string _sRtnStatusDesc = _data.wRtnSettleTran;
                 // Show Instant Settle Information
                 if (_sRtnStatusDesc == "EARLY PAID") {
                     _sRtnStatusDesc = "(" + Lang.txtEarlyInstant + ")";
-                } else
+                }
+                else
                     _sRtnStatusDesc = "";
                 //
                 string __yearmth = _data.wYearMth;
 
-                skipCheckHandle:
+skipCheckHandle:
                 if (_data.wRtnStatus != "OK") {
                     if (_data.wRtnStatus.Trim() == "Missing Exchange Rate of Currency") {
                         ShowMessage(DialogType.Information, Lang.txtNoSettingWithCurrency);
-                    } else {
+                    }
+                    else {
                         ShowMessage(DialogType.Information, _data.wRtnStatus);
                     }
                     Set_CommandEnable(CommandLst.PreviewCommand, false);
@@ -625,14 +633,16 @@ namespace RollsMary.Settlement.ViewModel {
                 if (param == "Y") {
                     HideColumns = "14,16,18,20,22";
                     IsEnableHavePoint = _isAgentHavePoint;
-                } else {
+                }
+                else {
                     IsHavePoint = false;
                     HideColumns = "9,10,11,15,17,19,14,16,18,20,22";
                     IsEnableHavePoint = false;
                 }
 
                 LoadSettleInstantRollingInfo();
-            } else {
+            }
+            else {
                 IsHavePoint = false;
                 IsEnableHavePoint = false;
             }
@@ -642,7 +652,8 @@ namespace RollsMary.Settlement.ViewModel {
             if (__IsSysEnableMonSettle) {
                 if (param == "Y") {
                     HideColumns = "";
-                } else {
+                }
+                else {
                     HideColumns = "14,16,18,20,22";
                 }
             }
@@ -658,15 +669,19 @@ namespace RollsMary.Settlement.ViewModel {
                         if (_grp.pData == null || _grp.pData.Length == 0)
                             throw new CustomException(Lang.global_msgNoRecord);
                         Open_Files(_grp.pData, pFunctionCd, ExportFileType.PDF, 0);
-                    } else {
+                    }
+                    else {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
                     }
-                } else {
+                }
+                else {
                     //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
                 }
-            } catch (CustomException _ce) {
+            }
+            catch (CustomException _ce) {
                 ShowMessage(_ce.dialogType, _ce.Message);
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 throw ex;
             }
         }
@@ -754,7 +769,8 @@ namespace RollsMary.Settlement.ViewModel {
                     MessageBox.Show(Lang.txtInstantCommCard + Lang.txtError);
                     return;
                 }
-            } else if ((base.UpdateUserRid ?? 0) == 0) {
+            }
+            else if ((base.UpdateUserRid ?? 0) == 0) {
                 MessageBox.Show(Lang.global_msgEmptyUsr);
                 return;
             }
@@ -797,7 +813,8 @@ namespace RollsMary.Settlement.ViewModel {
                     ShowMessage(DialogType.Error, Lang.global_txtCustomerGroup_ST + " - " + Lang.global_msgInfoNotFound);
                     IsBusy = false;
                     return;
-                } else if ((_shareExp == "0" && _shareExpAmt > 0) || (_nonshareExp == "0" && _nonshareExpAmt > 0)) {
+                }
+                else if ((_shareExp == "0" && _shareExpAmt > 0) || (_nonshareExp == "0" && _nonshareExpAmt > 0)) {
                     if (MessageBox.Show(Lang.txtConfirmNotDeductExpense + "?", "", MessageBoxButton.OKCancel) == MessageBoxResult.Cancel) {
                         IsBusy = false;
                         return;
@@ -831,7 +848,8 @@ namespace RollsMary.Settlement.ViewModel {
                     SerializeObj_CompCurrencyLstXML(),
                     SettleInstantInfoLst.FirstOrDefault().wGuid
                     );
-            } else {
+            }
+            else {
                 IsBusy = false;
                 ShowMessage(DialogType.Information, Lang.txtError + " - Expected");
                 return;
@@ -896,7 +914,8 @@ namespace RollsMary.Settlement.ViewModel {
             if (rp.msg != "OK") {
                 ShowMessage(DialogType.Error, Lang.cbConfirmSettleTran + Lang.msgErrFail + ":" + rp.msg);
                 IsBusy = false;
-            } else {
+            }
+            else {
                 if (rp.wLst.Count() > 0) {
                     if (rp.wLst.FirstOrDefault().wRtnStatus == "OK") {
                         string _SettleTranNo = rp.wLst.FirstOrDefault().wRtnSettleTran;
@@ -905,7 +924,8 @@ namespace RollsMary.Settlement.ViewModel {
                         GetSettleTranInstantBySettleTranNo(_SettleTranNo, pYearMth, pUpdBy);
                         IsBusy = false;
                         Run_CloseCommand(true);
-                    } else {
+                    }
+                    else {
                         if (rp.wLst.FirstOrDefault().wRtnStatus.Contains("NO COMMISSION"))
                             ShowMessage(DialogType.Error, Lang.txtError + ":" + Lang.txtCommNotEnoughPaidExpense);
                         else if (string.IsNullOrEmpty(rp.wLst.FirstOrDefault().wRtnStatus))
@@ -915,7 +935,8 @@ namespace RollsMary.Settlement.ViewModel {
 
                         IsBusy = false;
                     }
-                } else {
+                }
+                else {
                     IsBusy = false;
                     ShowMessage(DialogType.Error, Lang.txtError);
                 }
