@@ -56,7 +56,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lstForPhi_ALL.AddRange(__lstForPhi);
 
 
-            //__lstForMTB.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "CNY" && w.wCurrCodeAvailable == 'Y').Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
+            __lstForMTB.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "CNY" && w.wCurrCodeAvailable == 'Y').Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
             __lstForMTB.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "HKD" && w.wCurrCodeAvailable == 'Y').Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
             //__lstForMTB.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "USD" && w.wCurrCodeAvailable == 'Y').Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
             __lstForMTB.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "PHP" && w.wCurrCodeAvailable == 'Y').Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
