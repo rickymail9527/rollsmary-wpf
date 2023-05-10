@@ -1,14 +1,4 @@
 ﻿
-using GalaSoft.MvvmLight.Command;
-using RollsMary.Base.ViewModel;
-using RollsMary.Core.CoreService;
-using RollsMary.Share;
-using RollsMary.Share.Global;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Global.OptionLst;
-using RollsMary.Share.Helper;
-using RollsMary.Share.Models;
-using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -20,6 +10,16 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.ViewModel;
+using RollsMary.Core.CoreService;
+using RollsMary.Share;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Core.ViewModel {
 
@@ -116,7 +116,8 @@ namespace RollsMary.Core.ViewModel {
                 GetCreditDaySet();
                 GetSMSDisplayTypeList();
                 GetLangList();
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 IsBusy = false;
                 txtErrMsg = Lang.global_msgConnectTimeOut;
                 VisErrLogin = Visibility.Visible;
@@ -146,7 +147,8 @@ namespace RollsMary.Core.ViewModel {
                 GetCreditDaySet();
                 GetAddressList();
                 AllowLogin = true;
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 txtErrMsg = Lang.global_msgConnectTimeOut;
                 VisErrLogin = Visibility.Visible;
                 VisReconnect = Visibility.Visible;
@@ -457,7 +459,8 @@ namespace RollsMary.Core.ViewModel {
 
                     if (BaseIsTelB) {
                         LoginInfo.wExt = __telSysPrefixCode.ToString() + value.ToString();
-                    } else {
+                    }
+                    else {
                         LoginInfo.wExt = int.Parse(__telSysPrefixCode + _extOut.ToString()).ToString();
                     }
 
@@ -500,7 +503,8 @@ namespace RollsMary.Core.ViewModel {
                     //wCurrCode = Share.Global.SysInfo.UcCompany.Where(c => c.wCompNo == wCompNo).FirstOrDefault().wCurrCode;
                     wCurrCode = __registryFixCurrCodeValue ?? "";
                     return Share.Global.OptionLst.CurrCodeLst.OptionsAll.Where(q => (SysInfo.UcCompany.Where(c => c.wCageCodeIn == wCageCodeIn).Select(s => s.wCurrCodeAvailable).FirstOrDefault() ?? "").Contains(q.Key)).ToList();
-                } else {
+                }
+                else {
                     return null;
                 }
             }
@@ -645,7 +649,8 @@ namespace RollsMary.Core.ViewModel {
             LoginInfo.wMachineName = Environment.MachineName;
             try {
                 LoginInfo.wCurrentIp = Utils.GetLocalIPAddress();
-            } catch { }
+            }
+            catch { }
             if (!string.IsNullOrEmpty(DomainName) && !string.IsNullOrEmpty(DomainID)) {
                 wUserID = DomainID;
                 isVisUserIDTips = Visibility.Collapsed;
@@ -686,11 +691,13 @@ namespace RollsMary.Core.ViewModel {
                     AllowLogin = true;
                     Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(wLangCode);
                     Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(wLangCode);
-                } else {
+                }
+                else {
                     isRegistryEnable = true;
                     AllowLogin = false;
                 }
-            } catch (Exception) {
+            }
+            catch (Exception) {
                 isRegistryEnable = true;
             }
         }
@@ -762,19 +769,22 @@ namespace RollsMary.Core.ViewModel {
                             //System.Uri _uri = new System.Uri("MainWindow.xaml", System.UriKind.Relative);
                             //Application.LoadComponent(this, _uri);
                             //App.LoadComponent(this,_uri);
-                        } else {
+                        }
+                        else {
                             AllowLogin = true;
                             txtErrMsg = Lang.msgErrLoginFailed;
                             VisErrLogin = Visibility.Visible;
                             IsBusy = false;
                         }
-                    } else {
+                    }
+                    else {
                         AllowLogin = true;
                         txtErrMsg = Lang.msgErrLoginFailed;
                         VisErrLogin = Visibility.Visible;
                         IsBusy = false;
                     }
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     ShowMessage(DialogType.Error, Lang.msgErrLoginFailed + "\n" + ex.Message);
                     AllowLogin = true;
                     IsBusy = false;
@@ -793,7 +803,8 @@ namespace RollsMary.Core.ViewModel {
             if (wEnableRegisterCore == ("#" + __enableRegisterCore + "#")) {
                 VisRegistry = Visibility.Visible;
                 wEnableRegisterCore = "";
-            } else {
+            }
+            else {
                 wUserID = "";
                 wPass = "";
             }
@@ -930,7 +941,8 @@ namespace RollsMary.Core.ViewModel {
                     GetRoleFunctionList_OfflineRp _rp = __repository.GetRoleFunctionList_Offline(LoginInfo.wUserId);
                     _rp.wLst.ToList().ForEach(e => _convertList.Add(e.CastWithPropertyNames<RollsMary.Share.Models.RoleFunctionModel>()));
 
-                } else {
+                }
+                else {
                     GetRoleFunctionListRp _rp = __repository.GetRoleFunctionList(LoginInfo.wUserId);
                     _rp.wLst.ToList().ForEach(e => _convertList.Add(e.CastWithPropertyNames<RollsMary.Share.Models.RoleFunctionModel>()));
 
@@ -987,7 +999,8 @@ namespace RollsMary.Core.ViewModel {
                 if (_u.wLst != null) {
                     _u.wLst.ToList().ForEach(e => _convertList.Add(e.CastWithPropertyNames<UcCompanyModel>()));
                 }
-            } else {
+            }
+            else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _u.msg);
             }
 
@@ -1010,10 +1023,12 @@ namespace RollsMary.Core.ViewModel {
                         SysInfo.mServiceCounter = new List<mServiceCounterModel>();
                         _u.wLst.ToList().ForEach(e => SysInfo.mServiceCounter.Add(e.CastWithPropertyNames<Share.Models.mServiceCounterModel>()));
                     }
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _u.msg);
                 }
-            } catch { }
+            }
+            catch { }
         }
 
         private void GetLookup() {
@@ -1023,7 +1038,8 @@ namespace RollsMary.Core.ViewModel {
             if (_u.msg == "OK") {
                 if (_u.mLst != null)
                     _u.mLst.ToList().ForEach(e => _convertList.Add(e.CastWithPropertyNames<Share.Models.mLookupModel>()));
-            } else {
+            }
+            else {
                 MessageBox.Show(Lang.global_msgFail + "\n" + _u.msg);
             }
             //過濾wUserLineGrp
@@ -1039,12 +1055,14 @@ namespace RollsMary.Core.ViewModel {
                 if (_u.msg == "OK") {
                     if (_u.wLst != null)
                         _u.wLst.ToList().ForEach(e => _convertList.Add(e.CastWithPropertyNames<mCRMLookupModel>()));
-                } else {
+                }
+                else {
                     MessageBox.Show(Lang.global_msgFail + "\n" + _u.msg);
                 }
 
                 SysInfo.mCRMDBLookup = _convertList;
-            } catch { }
+            }
+            catch { }
         }
 
         private void GetAccessCode() {
@@ -1080,7 +1098,8 @@ namespace RollsMary.Core.ViewModel {
 
             if (_rp != null && _rp.wLst != null) {
                 CiscoTelExtIn = _rp.wLst.Where(w => w.wType == "CISCO").Select(s => s.wIdentity).FirstOrDefault() ?? "";
-            } else {
+            }
+            else {
                 CiscoTelExtIn = "";
             }
         }
@@ -1294,7 +1313,10 @@ namespace RollsMary.Core.ViewModel {
             GetSMSDisplayTypeListRp _rp = __repository.GetSMSDisplayTypeList();
 
             if (_rp?.wLst != null)
-                _rp.wLst.ToList().ForEach(e => SMSTypeLst.Options.Add(new Option() { Key = e.DisplayType, Title = e.Title }));
+                _rp.wLst.ToList().ForEach(e => {
+                    SMSTypeLst.Options.Add(new Option() { Key = e.DisplayType, Title = e.Title });
+                    SMSTypeLst.TelBOptions.Add(new Option() { Key = e.DisplayType, Title = e.Title });
+                });
         }
 
         public void CheckUpdateApplicationUpdate() {
@@ -1320,7 +1342,8 @@ namespace RollsMary.Core.ViewModel {
                     if (__autoUpdateOn) {
                         CheckUpdateMary();
                     }
-                } else {
+                }
+                else {
                     //MessageBox.Show(Environment.GetCommandLineArgs()[1].ToString());
                     foreach (Process p in foundProcesses) {
                         p.Kill();
@@ -1328,7 +1351,8 @@ namespace RollsMary.Core.ViewModel {
                     }
                     CheckUpdateApplicationUpdate();
                 }
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 _Log.Fatal("Exception: " + e.Message);
             }
             IsBusy = false;
@@ -1348,7 +1372,8 @@ namespace RollsMary.Core.ViewModel {
             else {
                 if (BaseIsTelB) {
                     _setting.TelExtNo = CiscoTelExtOut;
-                } else {
+                }
+                else {
                     _setting.TelExtNo = int.Parse(CiscoTelExtOut).ToString();
                 }
 
