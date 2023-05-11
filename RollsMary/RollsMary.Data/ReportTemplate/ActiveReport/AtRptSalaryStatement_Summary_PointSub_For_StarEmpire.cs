@@ -152,12 +152,13 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         */
 
         private void reportHeader1_Format(object sender, EventArgs e) {
-            // txtTitleName.Text = GetRptTranslatedCode(__LangCode, "txtTitleName", "", txtTitleName.Text, "rSalarySummary");
+            //txtTitleName.Text = GetRptTranslatedCode(__LangCode, "txtTitleName", "", txtTitleName.Text, "rSalarySummary");
             //txtTitleName.Text = __LangDict["txtTitleName"];
             //if (__LangCode.ToString() == "zh-TW" || __LangCode.ToString() == "ja-JP" || __LangCode.ToString() == "ko-KR") {
             //    txtTitleName.Text = txtTitleName.Text.Replace("<wYear>", __YearMth.Substring(0, 4));
             //    txtTitleName.Text = txtTitleName.Text.Replace("<wMonth>", __YearMth.Substring(4, 2));
-            //} else {
+            //}
+            //else {
             //    DateTime _sDate = DateTime.ParseExact(__YearMth.Substring(0, 4) + "-" + __YearMth.Substring(4, 2) + "-01", ConstantString.STR_DATE,
             //                   System.Globalization.CultureInfo.InvariantCulture);
             //    string _sYearMth = _sDate.ToString("MMMM, yyyy", System.Globalization.CultureInfo.CreateSpecificCulture("en-US"));
