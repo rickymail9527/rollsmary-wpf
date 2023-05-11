@@ -40,8 +40,8 @@
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
             this.txtBalance = new DataDynamics.ActiveReports.TextBox();
             this.textBox7 = new DataDynamics.ActiveReports.TextBox();
-            this.line6 = new DataDynamics.ActiveReports.Line();
             this.line4 = new DataDynamics.ActiveReports.Line();
+            this.line6 = new DataDynamics.ActiveReports.Line();
             ((System.ComponentModel.ISupportInitialize)(this.wYearMth)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wHKD_SharePoint)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wExpirePeriod)).BeginInit();
@@ -86,7 +86,7 @@
             // 
             this.wHKD_SharePoint.DataField = "wHKD_SharePoint";
             this.wHKD_SharePoint.Height = 0.215F;
-            this.wHKD_SharePoint.Left = 1.365F;
+            this.wHKD_SharePoint.Left = 0.994F;
             this.wHKD_SharePoint.Name = "wHKD_SharePoint";
             this.wHKD_SharePoint.OutputFormat = "#,###;-#,###";
             this.wHKD_SharePoint.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
@@ -99,7 +99,7 @@
             // 
             this.wExpirePeriod.DataField = "wExpirePeriod";
             this.wExpirePeriod.Height = 0.215F;
-            this.wExpirePeriod.Left = 3.01F;
+            this.wExpirePeriod.Left = 2.165F;
             this.wExpirePeriod.Name = "wExpirePeriod";
             this.wExpirePeriod.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
     "hite-space: nowrap; ddo-char-set: 0";
@@ -169,7 +169,7 @@
             // textBox3
             // 
             this.textBox3.Height = 0.4F;
-            this.textBox3.Left = 1.365F;
+            this.textBox3.Left = 0.994F;
             this.textBox3.Name = "textBox3";
             this.textBox3.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-weight: bold; text-align: center; ver" +
     "tical-align: middle; ddo-char-set: 136";
@@ -180,7 +180,7 @@
             // txtExpirationDate
             // 
             this.txtExpirationDate.Height = 0.4F;
-            this.txtExpirationDate.Left = 3.01F;
+            this.txtExpirationDate.Left = 2.165F;
             this.txtExpirationDate.Name = "txtExpirationDate";
             this.txtExpirationDate.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-weight: bold; text-align: center; ver" +
     "tical-align: middle; ddo-char-set: 136";
@@ -215,7 +215,7 @@
             // 
             this.textBox7.DataField = "wHKD_SharePoint";
             this.textBox7.Height = 0.215F;
-            this.textBox7.Left = 1.365F;
+            this.textBox7.Left = 0.994F;
             this.textBox7.Name = "textBox7";
             this.textBox7.OutputFormat = "#,##0;-#,##0";
             this.textBox7.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: center; vertical-align: middle; w" +
@@ -226,6 +226,19 @@
             this.textBox7.Text = "wHKD_SharePoint";
             this.textBox7.Top = 0F;
             this.textBox7.Width = 0.8000001F;
+            // 
+            // line4
+            // 
+            this.line4.Height = 0.00999999F;
+            this.line4.Left = 0F;
+            this.line4.LineWeight = 1F;
+            this.line4.Name = "line4";
+            this.line4.Top = 0.215F;
+            this.line4.Width = 4.619F;
+            this.line4.X1 = 0F;
+            this.line4.X2 = 4.619F;
+            this.line4.Y1 = 0.215F;
+            this.line4.Y2 = 0.225F;
             // 
             // line6
             // 
@@ -240,26 +253,13 @@
             this.line6.Y1 = 0F;
             this.line6.Y2 = 0F;
             // 
-            // line4
-            // 
-            this.line4.Height = 0.01000001F;
-            this.line4.Left = 0F;
-            this.line4.LineWeight = 1F;
-            this.line4.Name = "line4";
-            this.line4.Top = 0.215F;
-            this.line4.Width = 4.619F;
-            this.line4.X1 = 0F;
-            this.line4.X2 = 4.619F;
-            this.line4.Y1 = 0.215F;
-            this.line4.Y2 = 0.225F;
-            // 
             // AtRptSalaryStatement_Summary_PointSub_For_StarEmpire
             // 
             this.Culture = new System.Globalization.CultureInfo("zh-HK");
             this.PageSettings.Orientation = DataDynamics.ActiveReports.Document.PageOrientation.Landscape;
             this.PageSettings.PaperHeight = 11F;
             this.PageSettings.PaperWidth = 8.5F;
-            this.PrintWidth = 4.300498F;
+            this.PrintWidth = 3.494942F;
             this.Sections.Add(this.reportHeader1);
             this.Sections.Add(this.pageHeader);
             this.Sections.Add(this.groupHeader1);

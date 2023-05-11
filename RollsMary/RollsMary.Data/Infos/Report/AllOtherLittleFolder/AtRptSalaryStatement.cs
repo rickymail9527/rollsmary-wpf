@@ -53,11 +53,12 @@ namespace RollsMary.Data.Infos.Report {
             //2019-08-13 OP#32688 UE糧單 
             //NOTE: 2023-03-14 變更成 ExportAtRptSalaryStatement_StartEmpire
             if (__IsTelB) {
-                return ExportAtRptSalaryStatement_UE();
+                //return ExportAtRptSalaryStatement_UE();
+                return ExportAtRptSalaryStatement_StarEmpire();
             }
             else {
-                //return ExportAtRptSalaryStatement();
-                return ExportAtRptSalaryStatement_StarEmpire();
+                return ExportAtRptSalaryStatement();
+                //return ExportAtRptSalaryStatement_StarEmpire();
             }
         }
 
@@ -1505,14 +1506,14 @@ namespace RollsMary.Data.Infos.Report {
 
             // Get lang list record
             // TODO: 語系對應該要有針對越南的部分
-            __langList = __info.GetRptLang(__langCode, "AtRptSS_UE_Summary");
+            __langList = __info.GetRptLang(__langCode, "AtRptSalaryStatement_Summary");
 
             __lookupLangList = __info.GetLookUpLang("", "", pLangCode).Where(q => q.wType == "TT_COMPANY" || q.wType == "TT_LOCATION" || q.wType == "TT_LINEGRP" || q.wType == "TT_EXPENSE_TYPE").ToList();
 
             __compNameByLang = __info.GetRptCompNameByLang(pLangCode).ToList();
 
-            List<GetRptLangResult> _PointLangList = __info.GetRptLang(__langCode, "AtRptSS_UE_Summary");
-            List<GetRptLangResult> _RollLangList = __info.GetRptLang(__langCode, "AtRptSS_UE_Summary");
+            List<GetRptLangResult> _PointLangList = __info.GetRptLang(__langCode, "SalaryStatementSum_PointSub");
+            List<GetRptLangResult> _RollLangList = __info.GetRptLang(__langCode, "SalaryStatementSum_RollSub");
 
 
 

@@ -13,7 +13,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
     /// Summary description for AtRptSalarySummaryLocalComplex.
     /// </summary>
     public partial class AtRptSalaryStatement_Summary_RollSub_For_StarEmpire : DataDynamics.ActiveReports.ActiveReport {
-		private List<GetRptLangResult> __RollLangList;
+        private List<GetRptLangResult> __RollLangList;
         private string __LangCode = "zh-TW";
 
         public AtRptSalaryStatement_Summary_RollSub_For_StarEmpire() {
@@ -35,60 +35,66 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         }
 
         public void SetParam(List<GetRptLangResult> _RollLangList, string _LangCode) {
-			__RollLangList = _RollLangList;
+            __RollLangList = _RollLangList;
             __LangCode = _LangCode;
 
-			if (__LangCode == "en-GB") {
-				txtTotalCount.DataField = "=\"Total rolling account in this Month: \" + param:pRollAgentCount";
-			} else if (__LangCode == "ko-KR") {
+            if (__LangCode == "en-GB") {
+                txtTotalCount.DataField = "=\"Total rolling account in this Month: \" + param:pRollAgentCount";
+            }
+            else if (__LangCode == "ko-KR") {
                 txtTotalCount.DataField = "=\"금월 전체 롤링 계정수: \" + param:pRollAgentCount";
-            } else if (__LangCode == "ja-JP") {
+            }
+            else if (__LangCode == "ja-JP") {
                 txtTotalCount.DataField = "=\"今月の全ライン総ローリング数： \" + param:pRollAgentCount";
-            } else if (__LangCode == "th-TH") {
+            }
+            else if (__LangCode == "th-TH") {
                 txtTotalCount.DataField = "=\"จำนวนลูกค้าชิปเปลี่ยนสายทั้งหมดเดือนนี้ต่อราย： \" + param:pRollAgentCount";
-            } else {
-				txtTotalCount.DataField = "=\"本月全線轉碼戶口數: \" + param:pRollAgentCount";
-			}
-            
+            }
+            else {
+                txtTotalCount.DataField = "=\"本月全線轉碼戶口數: \" + param:pRollAgentCount";
+            }
 
-           //Change OutputFormat by LangCode 
-           ChangeOutputFormat(wAgentAll_RollOrg);
-			ChangeOutputFormat(wDnAgentAll_RollOrg);
-			ChangeOutputFormat(wAllAgent_RollOrg);
-			ChangeOutputFormat(wTotAgentAll_RollOrg);
-			ChangeOutputFormat(wTotDnAgentAll_RollOrg);
-			ChangeOutputFormat(wTotAllAgent_RollOrg);
 
-			BindingLangList();
-		}
+            //Change OutputFormat by LangCode 
+            ChangeOutputFormat(wAgentAll_RollOrg);
+            ChangeOutputFormat(wDnAgentAll_RollOrg);
+            ChangeOutputFormat(wAllAgent_RollOrg);
+            ChangeOutputFormat(wTotAgentAll_RollOrg);
+            ChangeOutputFormat(wTotDnAgentAll_RollOrg);
+            ChangeOutputFormat(wTotAllAgent_RollOrg);
 
-		private void BindingLangList() {
-			txtTotalAmount.Text = __RollLangList.Where(w => w.wFieldName == "txtTotalAmount").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtOriginalCurrency.Text = __RollLangList.Where(w => w.wFieldName == "txtOriginalCurrency").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtThisAccount.Text = __RollLangList.Where(w => w.wFieldName == "txtThisAccount").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtSubAgent.Text = __RollLangList.Where(w => w.wFieldName == "txtSubAgent").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtOverall.Text = __RollLangList.Where(w => w.wFieldName == "txtOverall").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtTotalRollingInHKD.Text = __RollLangList.Where(w => w.wFieldName == "txtTotalRollingInHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
+            BindingLangList();
+        }
 
-		}
+        private void BindingLangList() {
+            txtTotalAmount.Text = __RollLangList.Where(w => w.wFieldName == "txtTotalAmount").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtOriginalCurrency.Text = __RollLangList.Where(w => w.wFieldName == "txtOriginalCurrency").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtThisAccount.Text = __RollLangList.Where(w => w.wFieldName == "txtThisAccount").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtSubAgent.Text = __RollLangList.Where(w => w.wFieldName == "txtSubAgent").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtOverall.Text = __RollLangList.Where(w => w.wFieldName == "txtOverall").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtTotalRollingInHKD.Text = __RollLangList.Where(w => w.wFieldName == "txtTotalRollingInHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
 
-		private void ChangeOutputFormat(TextBox txb) {
-			if (txb == null || txb.Text == null) return;
-			if (__LangCode == "en-GB") {
-				txb.OutputFormat = "#,##0(TenK);-#,##0(TenK)";
-			} else if (__LangCode == "ko-KR") {
+        }
+
+        private void ChangeOutputFormat(TextBox txb) {
+            if (txb == null || txb.Text == null) return;
+            if (__LangCode == "en-GB") {
+                txb.OutputFormat = "#,##0(TenK);-#,##0(TenK)";
+            }
+            else if (__LangCode == "ko-KR") {
                 txb.OutputFormat = "#,##0(만);-#,##0(만)";
-            } else if (__LangCode == "ja-JP") {
+            }
+            else if (__LangCode == "ja-JP") {
                 txb.OutputFormat = "#,##0(万);-#,##0(万)";
-            } else if (__LangCode == "th-TH") {
+            }
+            else if (__LangCode == "th-TH") {
                 txb.OutputFormat = "#,##0(หมื่น);-#,##0(หมื่น)";
             }
         }
-		
-		private void detail_Format(object sender, EventArgs e) {
+
+        private void detail_Format(object sender, EventArgs e) {
             CheckField(wDnAgentAll_RollOrg);
             CheckField(wAgentAll_RollOrg);
-            
             CheckField(wAllAgent_RollOrg);
             //CheckField(wAgentAll_CommOrg);
             //CheckField(wAllAgent_CommOrg);
@@ -158,10 +164,12 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             string _text = txb.Text.ToString().Trim();
             if (string.IsNullOrEmpty(_text) || _text == "萬" || _text == "$" || _text == "0萬" || _text == "0$") {
                 txb.Text = string.Empty;
-            } else {
+            }
+            else {
                 if (_text.Contains("-")) {
                     txb.ForeColor = Color.Red;
-                } else {
+                }
+                else {
                     txb.ForeColor = Color.Black;
                 }
             }
@@ -203,7 +211,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         }
 
         private void groupHeader2_Format(object sender, EventArgs e) {
-			/*
+            /*
             txtTitleName.Text = GetRptTranslatedCode(__LangCode, "txtTitleName", "", txtTitleName.Text);
             txtNo.Text = GetRptTranslatedCode(__LangCode, "txtNo", ":", txtNo.Text);
             txtFullName.Text = GetRptTranslatedCode(__LangCode, "txtFullName", ":", txtFullName.Text);
@@ -273,6 +281,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             lblTotComm.Text = __LangDict["txtReceivable"];
             lblSymbolPaid.Text = __LangDict["txtPayable"];
             */
-		}
-	}
+        }
+    }
 }
