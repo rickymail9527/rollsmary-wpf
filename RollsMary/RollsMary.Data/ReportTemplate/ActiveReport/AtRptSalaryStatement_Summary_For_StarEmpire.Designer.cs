@@ -130,6 +130,7 @@
             this.line28 = new DataDynamics.ActiveReports.Line();
             this.line30 = new DataDynamics.ActiveReports.Line();
             this.line31 = new DataDynamics.ActiveReports.Line();
+
             ((System.ComponentModel.ISupportInitialize)(this.tbTotalExpHKD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtValueInOrgCurr_1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalValueInHKD_1)).BeginInit();
@@ -278,6 +279,7 @@
             this.line28,
             this.line30,
             this.line31});
+
             this.detail.Height = 6.706669F;
             this.detail.Name = "detail";
             this.detail.Format += new System.EventHandler(this.detail_Format);
@@ -1042,10 +1044,12 @@
             chartArea2.Name = "defaultArea";
             this.chartControl1.ChartAreas.AddRange(new DataDynamics.ActiveReports.Chart.ChartArea[] {
             chartArea2});
+
             this.chartControl1.ChartBorder = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
             this.chartControl1.ColorPalette = DataDynamics.ActiveReports.Chart.ColorPalette.Greens;
             this.chartControl1.Height = 4.168F;
             this.chartControl1.Left = 8.197001F;
+
             legend2.Alignment = DataDynamics.ActiveReports.Chart.Alignment.Right;
             legend2.Backdrop = new DataDynamics.ActiveReports.Chart.BackdropItem(System.Drawing.Color.White, ((byte)(128)));
             legend2.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(), 0, System.Drawing.Color.Black);
@@ -1086,6 +1090,7 @@
             new DataDynamics.ActiveReports.Chart.KeyValuePair("Marker", new DataDynamics.ActiveReports.Chart.Marker(10, DataDynamics.ActiveReports.Chart.MarkerStyle.None, new DataDynamics.ActiveReports.Chart.Graphics.Backdrop(), new DataDynamics.ActiveReports.Chart.Graphics.Line(), new DataDynamics.ActiveReports.Chart.LabelInfo(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Black, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Backdrop(), new DataDynamics.ActiveReports.Chart.FontInfo(), "{Pct:#}%", DataDynamics.ActiveReports.Chart.Alignment.TopLeft))),
             new DataDynamics.ActiveReports.Chart.KeyValuePair("Tooltip", new DataDynamics.ActiveReports.Chart.LabelInfo()),
             new DataDynamics.ActiveReports.Chart.KeyValuePair("Radius", 1F)});
+
             series2.Type = DataDynamics.ActiveReports.Chart.ChartType.Doughnut;
             series2.ValueMembersY = null;
             series2.ValueMemberX = null;
@@ -1106,6 +1111,7 @@
             this.chartControl1.Titles.AddRange(new DataDynamics.ActiveReports.Chart.Title[] {
             title7,
             title8});
+
             this.chartControl1.Top = 1.761F;
             this.chartControl1.UIOptions = DataDynamics.ActiveReports.Chart.UIOptions.ForceHitTesting;
             this.chartControl1.Width = 5.217999F;
@@ -1139,7 +1145,9 @@
             this.tbPaidAmount.Height = 0.4619996F;
             this.tbPaidAmount.Left = 9.872001F;
             this.tbPaidAmount.Name = "tbPaidAmount";
+
             this.tbPaidAmount.OutputFormat = "#,##0.###萬;-#,##0.###萬;";
+
             this.tbPaidAmount.Style = "color: Goldenrod; font-family: 微軟正黑體; font-size: 18pt; font-weight: bold; text-al" +
     "ign: center; vertical-align: middle; ddo-char-set: 136";
             this.tbPaidAmount.Text = "Amount";
@@ -1163,7 +1171,7 @@
             this.tbPointRemain.Height = 0.4619999F;
             this.tbPointRemain.Left = 9.872001F;
             this.tbPointRemain.Name = "tbPointRemain";
-            this.tbPointRemain.OutputFormat = "#,##0.###萬;-#,##0.###萬;";
+            this.tbPointRemain.OutputFormat = "#,##0萬;-#,##0萬";
             this.tbPointRemain.Style = "color: Goldenrod; font-family: 微軟正黑體; font-size: 18pt; font-weight: bold; text-al" +
     "ign: center; vertical-align: middle; ddo-char-set: 136";
             this.tbPointRemain.Text = "Amount";
@@ -1477,6 +1485,7 @@
             this.tbPaidCommVND.Top = 1.163F;
             this.tbPaidCommVND.Width = 0.6880001F;
             // 
+
             // line28
             // 
             this.line28.Height = 1.046F;
@@ -1516,6 +1525,7 @@
             this.line31.Y1 = 1.473F;
             this.line31.Y2 = 0.4269998F;
             // 
+
             // AtRptSalaryStatement_Summary_For_StarEmpire
             // 
             this.Culture = new System.Globalization.CultureInfo("zh-HK");
