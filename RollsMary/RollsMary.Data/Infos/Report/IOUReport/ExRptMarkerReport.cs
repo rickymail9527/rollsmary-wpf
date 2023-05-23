@@ -192,10 +192,12 @@ namespace RollsMary.Data.Infos.Report {
                             _rec.wCurDateTime = ((DateTime)_rec.wCurDateTime).AddHours(-8).AddHours(__timeZoneDiff);
                             ((DateTime)_rec.wCurDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wCurDateTime)) ? 1 : 0);
                         }
-                        if (!__isMacauTime && _rec.wDueDate != null) {
-                            _rec.wDueDate = ((DateTime)_rec.wDueDate).AddHours(-8).AddHours(__timeZoneDiff);
-                            ((DateTime)_rec.wDueDate).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wDueDate)) ? 1 : 0);
-                        }
+                        // 2023-05-23 Osborn fix : comment code 
+                        // wDueDate 資料輸出只有日期, 做時區處理會產生跨日的錯誤
+                        //if (!__isMacauTime && _rec.wDueDate != null) {
+                        //    _rec.wDueDate = ((DateTime)_rec.wDueDate).AddHours(-8).AddHours(__timeZoneDiff);
+                        //    ((DateTime)_rec.wDueDate).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wDueDate)) ? 1 : 0);
+                        //}
                         _curCode = string.IsNullOrWhiteSpace(_rec.wCurrCode) ? "" : _rec.wCurrCode;
                         if (_dict.ContainsKey(_curCode)) {
                             _dict[_curCode].Add(_rec);
