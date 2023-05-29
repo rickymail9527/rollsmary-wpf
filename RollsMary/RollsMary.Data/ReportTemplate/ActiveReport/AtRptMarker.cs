@@ -118,14 +118,14 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
         private void pageHeader_Format(object sender, EventArgs e) {
             //txtMacau.Text = __LangDict["txtMacau"];
-            txtPhilippines.Text = __LangDict["txtPhilippines"];
+            //txtPhilippines.Text = __LangDict["txtPhilippines"];
             //txtAustralia.Text = __LangDict["txtAustralia"];
             //txtKorea.Text = __LangDict["txtKorea"];
             //txtUnitedStates.Text = __LangDict["txtUnitedStates"];
             //txtItaly.Text = __LangDict["txtItaly"];
             //txtCambodia.Text = __LangDict["txtCambodia"];
             //txtMalaysia.Text = __LangDict["txtMalaysia"];
-            //txtVietnam.Text = __LangDict["txtVietnam"];
+            txtVietnam.Text = __LangDict["txtVietnam"];
             //txtSingapore.Text = __LangDict["txtSingapore"];
             //txtCzechRepublic.Text = __LangDict["txtCzechRepublic"];
             txtCutOffDate.Text = __LangDict["txtCutOffDate"] + ":";

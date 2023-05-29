@@ -58,7 +58,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtPrtDateTime = new DataDynamics.ActiveReports.TextBox();
             this.lblPrintedSite = new DataDynamics.ActiveReports.Label();
             this.lblCurrency = new DataDynamics.ActiveReports.Label();
-            this.txtPhilippines = new DataDynamics.ActiveReports.Label();
+            this.txtVietnam = new DataDynamics.ActiveReports.Label();
             this.textBox18 = new DataDynamics.ActiveReports.TextBox();
             this.textBox19 = new DataDynamics.ActiveReports.TextBox();
             this.textBox20 = new DataDynamics.ActiveReports.TextBox();
@@ -147,7 +147,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ((System.ComponentModel.ISupportInitialize)(this.txtPrtDateTime)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblPrintedSite)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblCurrency)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtPhilippines)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtVietnam)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox18)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox19)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox20)).BeginInit();
@@ -219,7 +219,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtPrtDateTime,
             this.lblPrintedSite,
             this.lblCurrency,
-            this.txtPhilippines,
+            this.txtVietnam,
             this.textBox18,
             this.textBox19,
             this.textBox20,
@@ -652,17 +652,17 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.lblCurrency.Top = 2.728001F;
             this.lblCurrency.Width = 0.6030002F;
             // 
-            // txtPhilippines
+            // txtVietnam
             // 
-            this.txtPhilippines.Height = 0.479F;
-            this.txtPhilippines.HyperLink = null;
-            this.txtPhilippines.Left = 0.014F;
-            this.txtPhilippines.Name = "txtPhilippines";
-            this.txtPhilippines.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 16pt; fon" +
+            this.txtVietnam.Height = 0.479F;
+            this.txtVietnam.HyperLink = null;
+            this.txtVietnam.Left = 0.014F;
+            this.txtVietnam.Name = "txtVietnam";
+            this.txtVietnam.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 16pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 136";
-            this.txtPhilippines.Text = "";
-            this.txtPhilippines.Top = 0.89F;
-            this.txtPhilippines.Width = 9.009001F;
+            this.txtVietnam.Text = "";
+            this.txtVietnam.Top = 0.89F;
+            this.txtVietnam.Width = 9.009001F;
             // 
             // textBox18
             // 
@@ -1457,7 +1457,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ((System.ComponentModel.ISupportInitialize)(this.txtPrtDateTime)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblPrintedSite)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblCurrency)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtPhilippines)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtVietnam)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox18)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox19)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox20)).EndInit();
@@ -1581,6 +1581,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         private DataDynamics.ActiveReports.TextBox textBox23;
         private DataDynamics.ActiveReports.TextBox tbTick1;
         private DataDynamics.ActiveReports.TextBox label1;
-        private DataDynamics.ActiveReports.Label txtPhilippines;
+        private DataDynamics.ActiveReports.Label txtVietnam;
     }
 }
