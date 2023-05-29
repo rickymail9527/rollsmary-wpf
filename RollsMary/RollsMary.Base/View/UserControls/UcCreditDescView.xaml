@@ -7744,7 +7744,7 @@
                     </Grid>
 
                     <!--  越南  -->
-                    <Grid Margin="5,5,5,0" Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                    <Grid Margin="5,5,5,0" Visibility="{Binding BaseIsTelB, Converter={StaticResource BoolToVisibilityConverter}}">
                         <Grid.RowDefinitions>
                             <RowDefinition />
                             <RowDefinition />
