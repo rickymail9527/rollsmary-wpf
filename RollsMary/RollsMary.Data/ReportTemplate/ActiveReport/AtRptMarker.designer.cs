@@ -660,7 +660,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtPhilippines.Name = "txtPhilippines";
             this.txtPhilippines.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 16pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 136";
-            this.txtPhilippines.Text = "菲律賓";
+            this.txtPhilippines.Text = "";
             this.txtPhilippines.Top = 0.89F;
             this.txtPhilippines.Width = 9.009001F;
             // 
