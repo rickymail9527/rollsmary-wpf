@@ -480,6 +480,9 @@
     <Content Include="ExcelTemplate\RptChipTranBTemp_DICJ.xlsx" />
     <Content Include="ExcelTemplate\RptCheckOutSettleInstant.xlsx" />
     <Content Include="ExcelTemplate\RptMTBRollingComm.xlsx" />
+    <Content Include="DBConfigForAll_LAB.config" />
+    <Content Include="DBConfigForAll_PRD.config" />
+    <Content Include="DBConfigForAll_UAT.config" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
