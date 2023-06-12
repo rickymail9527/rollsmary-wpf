@@ -135,7 +135,7 @@ namespace RollsMary.Share.Models.SMS {
                         bool isCFOk_Org = (string.IsNullOrEmpty(wCFLabelOrg) || (wCFLabelOrg != "CF_INACTIVE" && wCFLabelOrg != "CF_NON_STANDARD"));//OP#45202[SMS]合資label結餘顯示
                         if (wAgentLevel != 1)
                             _group = "";
-
+                        
                         _rtn += Environment.NewLine + wAgentCode + _group + Environment.NewLine + Func.IOUUpLevelCurrencyAmtToListStrNew(wIOULocalOutstandingStr, 0, wWrittenLang);
 
                         /* OP#69

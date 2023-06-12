@@ -272,11 +272,23 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
                 foreach (var _multiStoretotalAmt in _multiStoreAmountLst.OrderBy(o => o.wSeq)) {
                     //if (_multiStoretotalAmt.wCurrCode != "USD") {
                     _msgStoretttl += _multiStoretotalAmt.wCurrCode.ToSMSLvl3Tag() + "：";
+                    // 2023-06-09 Osborn fix OP#562
+                    switch (pLangCode) {
+                        case "zh-TW":
+                        case "HKG":
+                        case "CHN":
+                            _msgStoretttl += formatHKGAmtWithString(_multiStoretotalAmt.wAmount);
+                            break;
+                        default:
+                            _msgStoretttl += formatAmtWithString(_multiStoretotalAmt.wAmount);
+                            break;
+                    }
+                    /*
                     if (pLangCode == "zh-TW") {
                         _msgStoretttl += formatHKGAmtWithString(_multiStoretotalAmt.wAmount);
                     } else {
                         _msgStoretttl += formatAmtWithString(_multiStoretotalAmt.wAmount);
-                    }
+                    }*/
                     _msgStoretttl += Environment.NewLine;
                     //}
                 }
