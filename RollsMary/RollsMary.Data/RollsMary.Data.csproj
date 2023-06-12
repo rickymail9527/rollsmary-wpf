@@ -4548,9 +4548,6 @@
     <None Include="DBConfigForAll.config">
       <SubType>Designer</SubType>
     </None>
-    <None Include="DBConfigForAll_LAB.config" />
-    <None Include="DBConfigForAll_PRD.config" />
-    <None Include="DBConfigForAll_UAT.config" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
