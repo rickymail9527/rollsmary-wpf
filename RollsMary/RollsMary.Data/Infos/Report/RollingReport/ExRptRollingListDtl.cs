@@ -158,6 +158,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                         }
                     }
                     if (!__isMacauTime) {
+                        // 2023-06-13 Osborn fix OP#526
                         if (pFDate != null) {
                             pFDate = ((DateTime)pFDate).AddHours(-8).AddHours(__timeZoneDiff);
                             ((DateTime)pFDate).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)pFDate)) ? 1 : 0);
