@@ -391,10 +391,28 @@ namespace RollsMary.Settlement.ViewModel {
             string _instantCardCodeIn = this.AgentVM.wAgentCodeIn ?? string.Empty;
 
             if (_instantCardCodeIn != "") {
-                if (_instantCardCodeIn == InstantBFExpCard.wInstantCodeIn || _instantCardCodeIn == InstantExpCard.wInstantCodeIn) {
+                // 2023-06-19 Osborn fix InstantBFExpCard or InstantExpCard is null
+                var checkCode = "";
+                if (InstantBFExpCard !=null) {
+                    checkCode += _instantCardCodeIn == InstantBFExpCard.wInstantCodeIn ? "1" : "0";
+                }
+                else {
+                    checkCode += "0";
+                }
+                if (InstantExpCard != null) {
+                    checkCode += _instantCardCodeIn == InstantExpCard.wInstantCodeIn ? "1" : "0";
+                }
+                else {
+                    checkCode += "0";
+                }
+                if (checkCode != "00") {
                     MessageBox.Show(Lang.txtInstantCommCard + Lang.txtError);
                     return;
                 }
+                //if (_instantCardCodeIn == InstantBFExpCard.wInstantCodeIn || _instantCardCodeIn == InstantExpCard.wInstantCodeIn) {
+                //    MessageBox.Show(Lang.txtInstantCommCard + Lang.txtError);
+                //    return;
+                //}
             }
 
             int _deductExpOpt = 3;
