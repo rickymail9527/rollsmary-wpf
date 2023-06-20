@@ -152,15 +152,21 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                         _curCode = string.IsNullOrWhiteSpace(_rec.wCurrCode) ? "" : _rec.wCurrCode;
                         if (_dict.ContainsKey(_curCode)) {
                             _dict[_curCode].Add(_rec);
-                        } else {
+                        }
+                        else {
                             _dict.Add(_curCode, new List<GetRptRollingLstDtlResult>() { _rec });
                         }
                     }
                     if (!__isMacauTime) {
-                        pFDate = ((DateTime)pFDate).AddHours(-8).AddHours(__timeZoneDiff);
-                        ((DateTime)pFDate).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)pFDate)) ? 1 : 0);
-                        pTDate = ((DateTime)pTDate).AddHours(-8).AddHours(__timeZoneDiff);
-                        ((DateTime)pTDate).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)pTDate)) ? 1 : 0);
+                        // 2023-06-13 Osborn fix pFDate and pTDate 是 NULL 值時不用轉換
+                        if (pFDate != null) {
+                            pFDate = ((DateTime)pFDate).AddHours(-8).AddHours(__timeZoneDiff);
+                            ((DateTime)pFDate).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)pFDate)) ? 1 : 0);
+                        }
+                        if (pTDate != null) {
+                            pTDate = ((DateTime)pTDate).AddHours(-8).AddHours(__timeZoneDiff);
+                            ((DateTime)pTDate).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)pTDate)) ? 1 : 0);
+                        }
                     }
                 }
                 char[] _ALChars = "IJKLMN".ToCharArray();
@@ -223,7 +229,8 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 if (__IsTelB) {
                     _tempWS.Cells["K5"].Value = "";
                     _tempWS.Cells["J3"].Value = "";
-                } else {
+                }
+                else {
                     _tempWS.Cells["J3"].Value = pShowTourDesc;
                 }
 
@@ -240,7 +247,8 @@ namespace RollsMary.Data.Infos.Report.Rolling {
 
                 if (_ShowSettleCurrCode) {
                     _tempWS.Cells["H" + _RowNumStr].Value = langDict["txtSettleCurrCode"];
-                } else {
+                }
+                else {
                     _tempWS.Cells["H" + _RowNumStr].Value = string.Empty;
                     _tempWS.Columns["H"].Width = 0;
                 }
@@ -346,11 +354,13 @@ namespace RollsMary.Data.Infos.Report.Rolling {
 
                 if (_allLst.Count == 0) {
                     _tempWS.Cells["A" + _tempStartRowNum.ToString()].Value = langDict["txtNoRecord"];
-                } else {
+                }
+                else {
                     __excel.Worksheets[0].Delete();
                 }
                 return ExportExcelStream(__excel);
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
             }
 

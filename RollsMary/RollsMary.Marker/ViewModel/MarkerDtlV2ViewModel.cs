@@ -1160,7 +1160,11 @@ namespace RollsMary.Marker.ViewModel {
 
                 case "wAgentCodeIn":
                     if (_data.wAgentCodeIn != null && IOUConTractNoResult != null) {
-                        _data.wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _data.wAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
+                        // 2023-06-09 Osborn fix : 找不到資料回應 null 
+                        var result = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _data.wAgentCodeIn).FirstOrDefault();
+                        if (result != null) {
+                            _data.wContractNo=result.wAgentIOUContractNo;
+                        }
                     }
                     break;
 
