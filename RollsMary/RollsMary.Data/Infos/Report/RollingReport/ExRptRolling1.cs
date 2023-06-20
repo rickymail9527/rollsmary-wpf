@@ -52,6 +52,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             string pIsExcludePropsChipAcctRolling = "";
             string pIncludeProgramRolling = "N";
             string pWithHiddenPlay = "N";//OP#44927,保密玩
+            string pIncludeStore = "N";//OP#604,包含內部卡
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pAgentID"] is string) pAgentCode = __valCollect["pAgentID"].ToString();
@@ -96,6 +97,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
             if (__valCollect["pIncludeProgramRolling"] is string) pIncludeProgramRolling = __valCollect["pIncludeProgramRolling"].ToString();
             if (__valCollect["pWithHiddenPlay"] is string) pWithHiddenPlay = __valCollect["pWithHiddenPlay"].ToString();
+            if (__valCollect["pIncludeStore"] is string) pIncludeStore = __valCollect["pIncludeStore"].ToString();
 
             if (pLocation == null) {
                 pLocation = "";
@@ -156,6 +158,8 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             AddLangDict("txtCompAll", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtCompAll", Lang.typeCompAll, "rRolling1"));                //集團
             if (!string.IsNullOrEmpty(pWithHiddenPlay) && pWithHiddenPlay == "Y")
                 AddLangDict("txtWithHiddenPlay", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWithHiddenPlay", Lang.txtWithHiddenPlay, "WithHiddenPlay")); //包含保密玩
+            AddLangDict("txtIncludeStore", _info.GetRptTranslatedCode(_langLst, pIncludeStore, "txtIncludeStore", Lang.txtIncludeStore, "IncludeStore")); // 包含內部卡
+
             try {
                 CellRange _cr;
                 // string[] companyList = _info.GetArrayCompanys(pLocation, String.Empty, pCompanies, StatusType.ALL, pLangCode);
@@ -197,12 +201,12 @@ namespace RollsMary.Data.Infos.Report.Rolling {
 
                 // if (companyList.Length > 0)
                 //     pCompaniesStr = string.Join(",", companyList);
-
+                
                 List<GetRptRollingSumResult> _allLst = _info.GetRollingSum(pAgentLevel, pAgentCodeIn, pShowLineGrp, pShowSubLevel, pCompanies, pCages, pFDate, pTDate, pYearMth,
                                                                        (pAmt * 10000), pIncludeOthLineGrp, pLineGrp, _groupByCardCode, _groupByMType, pShowTour, pRtnCur, pLocationGrp, pChipType,
                                                                        pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, "", pIsSpecialCashAcc, pIsSpecialMAcc, pIsSpecAppMAcc,
                                                                        pIsEasyBet, pLangCode, pIsIncludeSecLine, pIncludeInactiveAccount,
-                                                                       pIsExcludePropsChipAcctRolling, pIncludeProgramRolling, pWithHiddenPlay).ToList();
+                                                                       pIsExcludePropsChipAcctRolling, pIncludeProgramRolling, pWithHiddenPlay, pIncludeStore).ToList();
                 Dictionary<string, List<GetRptRollingSumResult>> _dict = new Dictionary<string, List<GetRptRollingSumResult>>();
                 //Dictionary<string, List<GetRptRollingSumResult>> _dictSettle = new Dictionary<string, List<GetRptRollingSumResult>>();
                 //Sort By Company
