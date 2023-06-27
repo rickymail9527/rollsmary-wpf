@@ -16,5 +16,3 @@ CREATE TABLE [dbo].[mAirport]
 GO
 ALTER TABLE [dbo].[mAirport] ADD CONSTRAINT [PK_mAirport] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'Refer to LookUp.CITY', 'SCHEMA', N'dbo', 'TABLE', N'mAirport', 'COLUMN', N'wCity'
-GO

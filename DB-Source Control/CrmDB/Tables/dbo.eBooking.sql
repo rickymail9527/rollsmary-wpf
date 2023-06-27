@@ -12,8 +12,8 @@ CREATE TABLE [dbo].[eBooking]
 [wDebitCustomerRid] [bigint] NOT NULL,
 [wReqDepartment] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wReqUserRid] [bigint] NOT NULL,
-[wAsstBooker] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wAssBookerTel] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wAsstBooker] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL,
+[wAssBookerTel] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wApprovalAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wDebitDt] [datetime2] NOT NULL,
 [wExpDt] [datetime2] NOT NULL,
@@ -25,13 +25,13 @@ CREATE TABLE [dbo].[eBooking]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wTravePkgRid] [bigint] NOT NULL DEFAULT ((0)),
+[wTravePkgRid] [bigint] NOT NULL CONSTRAINT [DF__RG_Recove__wTrav__158603F9] DEFAULT ((0)),
 [wEventCodeRid] [bigint] NOT NULL,
-[wAsstBookerEmail] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBooking_wAsstBookerEmail] DEFAULT (''),
+[wAsstBookerEmail] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [DF_eBooking_wAsstBookerEmail] DEFAULT (''),
 [wDeptFollwedCd] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBooking_wDeptFollwedCd] DEFAULT (''),
 [wStaffFollwedRid] [bigint] NOT NULL CONSTRAINT [DF_eBooking_wStaffFollwedRid] DEFAULT ((-1)),
-[wStaffTelephone] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBooking_wStaffTelephone] DEFAULT (''),
-[wOwnerAuthTelephone] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBooking_wOwnerAuthTelephone] DEFAULT (''),
+[wStaffTelephone] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF_eBooking_wStaffTelephone] DEFAULT (''),
+[wOwnerAuthTelephone] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF_eBooking_wOwnerAuthTelephone] DEFAULT (''),
 [wOtherReason] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBooking_wOtherReason] DEFAULT (''),
 [wDepositAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eBooking_wDepositAmt] DEFAULT ((0)),
 [wGiftReasonCd] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBooking_wGiftReasonCd] DEFAULT (''),
@@ -39,13 +39,13 @@ CREATE TABLE [dbo].[eBooking]
 [wHasDeposit] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBooking__wHasDe__2BF5FEB3] DEFAULT ('N'),
 [wDepositDebitDt] [datetime2] NOT NULL,
 [wBookingStatus] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBooking__wBooki__0EBAA187] DEFAULT (''),
-[wCoordinator] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBooking__wCoord__30DAAF61] DEFAULT (''),
-[wUser] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBooking__wUser__31CED39A] DEFAULT (''),
+[wCoordinator] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [DF__eBooking__wCoord__30DAAF61] DEFAULT (''),
+[wUser] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [DF__eBooking__wUser__31CED39A] DEFAULT (''),
 [wIsUser] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBooking__wIsUse__32C2F7D3] DEFAULT ('N'),
 [wProgramCentreRid] [bigint] NOT NULL CONSTRAINT [DF__eBooking__wProgr__36D37FD9] DEFAULT ((0))
 )
 GO
-ALTER TABLE [dbo].[eBooking] ADD CONSTRAINT [PK_eBooking] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[eBooking] ADD CONSTRAINT [PK_eBooking] PRIMARY KEY CLUSTERED ([RowID])
 GO
 CREATE NONCLUSTERED INDEX [PI_eBooking_04] ON [dbo].[eBooking] ([wDebitCounterRid]) INCLUDE ([RowID], [wDebitAgentCodeIn], [wReqAgentCodeIn])
 GO

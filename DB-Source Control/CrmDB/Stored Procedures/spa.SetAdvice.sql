@@ -112,7 +112,8 @@ AS
                               wUpdBy ,
                               wRefNo ,
                               wDealDt,
-                              wFollowBy
+                              wFollowBy,
+							  wClosedDt
 							)
                             SELECT
 								-- PRINT [dbo].[fnGetAllFieldNameInTable]('eAdvice', '', 'N', '', 'Y', 's')
@@ -134,7 +135,8 @@ AS
                                     wUpdBy = s.wUpdBy,
                                     wRefNo = s.wRefNo,
                                     wDealDt = dbo.fnUTC8Now(),
-                                    wFollowBy = s.wFollowBy
+                                    wFollowBy = s.wFollowBy,
+									wClosedDt=''
                             FROM    #sDataSet_SetAdvice s;
                 END;
             ELSE
@@ -159,10 +161,12 @@ AS
                                 wUpdBy = tmp.wUpdBy,
                                 -- wRefNo = tmp.wRefNo,
                                 wDealDt = IIF(d.wAdviceStatus = tmp.wAdviceStatus, d.wDealDt, dbo.fnUTC8Now()), -- 處理狀態沒有發生改變，處理日期不修改
-                                wFollowBy = tmp.wFollowBy
+                                wFollowBy = tmp.wFollowBy,
+								wClosedDt= IIF( tmp.wAdviceStatus='CLOSE' AND d.wAdviceStatus <> tmp.wAdviceStatus, dbo.fnUTC8Now(),  d.wClosedDt )
                         FROM    dbo.eAdvice AS d
                                 INNER JOIN #sDataSet_SetAdvice tmp ON d.RowID = tmp.RowID
                         WHERE   d.RowID = tmp.RowID;
+					
                     END;
                 ELSE
                     IF @pActionType = 'D'

@@ -15,7 +15,7 @@ AS
 
         DECLARE @sToken         NVARCHAR(64) = '007f6c988553e05a49e129099e969a90',
                 @sGroupID       NVARCHAR(64),
-                @sSender        NVARCHAR(64),
+                @sSender        NVARCHAR(64) = 'reservations.sp',
                 @sPostData      NVARCHAR(MAX),
                 @sAPILogErrCode INT,
                 @sAPILogErrMsg  NVARCHAR(200);
@@ -103,7 +103,7 @@ AS
             IF ISNULL(@pApplyStaff, '') = '' OR ISNULL(@pRequestNo, '') NOT LIKE 'P%'
                 CONTINUE;
 
-            SET @pRequestNo = CONCAT('[', @pRequestNo, ']', '(assistant://allocateroom?request_no=', @pRequestNo, ')');
+            SET @pRequestNo = CONCAT('[', @pRequestNo, ']');
 
             -- 轉換部門狀態
             ----------------------------------------------------------------

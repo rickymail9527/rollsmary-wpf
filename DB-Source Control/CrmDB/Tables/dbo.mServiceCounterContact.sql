@@ -16,5 +16,3 @@ CREATE TABLE [dbo].[mServiceCounterContact]
 GO
 ALTER TABLE [dbo].[mServiceCounterContact] ADD CONSTRAINT [PK_mServiceCounterContact] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-ALTER TABLE [dbo].[mServiceCounterContact] ADD CONSTRAINT [FK_mServiceCounterContact_mServiceCounter] FOREIGN KEY ([wSeriverCounterRid]) REFERENCES [dbo].[mServiceCounter] ([RowID])
-GO

@@ -22,7 +22,7 @@ CREATE PROCEDURE [spq].[GetAdviceLst]
 AS
     BEGIN
         SET NOCOUNT ON;	
-		/*
+	/*
 			DECLARE @rtn TABLE (
 				RowID				BIGINT NOT NULL,
 				wRefNo              VARCHAR(30),
@@ -48,6 +48,8 @@ AS
 				wUpdDt              DATETIME2(7)  NOT NULL,
 				wUpdBy              BIGINT  NOT NULL,
 				wUpdByName		    NVARCHAR(30),
+				wDealDt  DATETIME2(7)  NULL,
+				wClosedDt  DATETIME2(7)  NULL,
 				wRecordCount        INT
 			)
 			SELECT * FROM @rtn r RETURN
@@ -96,7 +98,9 @@ AS
                                 a.wUpdBy ,
                                 CASE WHEN @pLangCd = 'en-GB' THEN u.wName
                                      ELSE u.wCName
-                                END AS wUpdByName
+                                END AS wUpdByName,
+								wDealDt = CASE WHEN a.wDealDt = CONVERT(DATETIME2(7),'') THEN NULL ELSE a.wDealDt END,
+								wClosedDt = CASE WHEN a.wClosedDt = CONVERT(DATETIME2(7),'') THEN NULL ELSE a.wClosedDt END
                        FROM     dbo.eAdvice a
                                 LEFT JOIN RollsMary.dbo.mAgent ag ON a.wAgentCodeIn = ag.wAgentCodeIn
                                 LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = a.wUpdBy

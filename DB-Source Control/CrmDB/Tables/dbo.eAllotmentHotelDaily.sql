@@ -18,10 +18,11 @@ CREATE TABLE [dbo].[eAllotmentHotelDaily]
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wExtraBedPrice] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eAllotmen__wExtB__4ABA7CF5] DEFAULT ((0)),
-[wOnHoldQty] [int] NOT NULL CONSTRAINT [DF__eAllotmen__wOnHo__58147813] DEFAULT ((0))
+[wOnHoldQty] [int] NOT NULL CONSTRAINT [DF__eAllotmen__wOnHo__58147813] DEFAULT ((0)),
+[wPriceAdjRemark] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eAllotmentHotelDaily_wPriceAdjRemark] DEFAULT ((0))
 )
 GO
-ALTER TABLE [dbo].[eAllotmentHotelDaily] ADD CONSTRAINT [PK_eRoomAllotmentDailyRecord] PRIMARY KEY CLUSTERED  ([RowId])
+ALTER TABLE [dbo].[eAllotmentHotelDaily] ADD CONSTRAINT [PK_eRoomAllotmentDailyRecord] PRIMARY KEY CLUSTERED ([RowId])
 GO
 CREATE NONCLUSTERED INDEX [PI_eAllotmentHotelDaily_01] ON [dbo].[eAllotmentHotelDaily] ([wRoomRid], [wAllotmentGroupRid], [wDate]) INCLUDE ([RowId], [wBookedQty], [wExtraQty])
 GO

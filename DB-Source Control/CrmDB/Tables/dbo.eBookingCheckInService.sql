@@ -22,8 +22,8 @@ CREATE TABLE [dbo].[eBookingCheckInService]
 [wRelatedOrderNo] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCheckInService_wRelatedOrderNo_1] DEFAULT (''),
 [wArrivalTimeToG15nG16] [datetime2] NOT NULL CONSTRAINT [DF_eCheckInService_wArrivalTimeToG15nG16_1] DEFAULT (getdate()),
 [wNoOfBaggage] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCheckInService_wNoOfBaggage_1] DEFAULT ((-1)),
-[wPassengerName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCheckInService_wPassengerName_1] DEFAULT (''),
-[wPassengerPhoneTel] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCheckInService_wPassengerPhoneTel_1] DEFAULT (''),
+[wPassengerName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [DF_eCheckInService_wPassengerName_1] DEFAULT (''),
+[wPassengerPhoneTel] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF_eCheckInService_wPassengerPhoneTel_1] DEFAULT (''),
 [wVIPRoom] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCheckInService_wVIPRoom_1] DEFAULT (''),
 [wVIPRoomPrice] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCheckInService_wVIPRoomPrice_1] DEFAULT ((-1)),
 [wUnitPrice] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCheckInService_wUnitPrice_1] DEFAULT ((-1)),
@@ -42,7 +42,7 @@ CREATE TABLE [dbo].[eBookingCheckInService]
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingCheckInService_wStatus] DEFAULT ('A')
 )
 GO
-ALTER TABLE [dbo].[eBookingCheckInService] ADD CONSTRAINT [PK_eCheckInService] PRIMARY KEY CLUSTERED  ([RowId])
+ALTER TABLE [dbo].[eBookingCheckInService] ADD CONSTRAINT [PK_eCheckInService] PRIMARY KEY CLUSTERED ([RowId])
 GO
 CREATE NONCLUSTERED INDEX [PI_eBookingCheckInService_01] ON [dbo].[eBookingCheckInService] ([wBookingRid])
 GO

@@ -23,19 +23,3 @@ CREATE TABLE [dbo].[eUpdateFerryAndHeliCost]
 GO
 ALTER TABLE [dbo].[eUpdateFerryAndHeliCost] ADD CONSTRAINT [PK_eUpdateFerryAndHeliCost] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'LookUp Table, (refer to FERRY_CLASS)   Helicopter has no wClassCd', 'SCHEMA', N'dbo', 'TABLE', N'eUpdateFerryAndHeliCost', 'COLUMN', N'wClassCd'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Enable End Date if it is a special period  ', 'SCHEMA', N'dbo', 'TABLE', N'eUpdateFerryAndHeliCost', 'COLUMN', N'wEndDate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Rate from supplier', 'SCHEMA', N'dbo', 'TABLE', N'eUpdateFerryAndHeliCost', 'COLUMN', N'wRate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Selling Price ', 'SCHEMA', N'dbo', 'TABLE', N'eUpdateFerryAndHeliCost', 'COLUMN', N'wSellingAmt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'refer to LookUp.COMMON_STATUS', 'SCHEMA', N'dbo', 'TABLE', N'eUpdateFerryAndHeliCost', 'COLUMN', N'wStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Tax from supplier ', 'SCHEMA', N'dbo', 'TABLE', N'eUpdateFerryAndHeliCost', 'COLUMN', N'wTax'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'LookUp Table, (refer to FERRY_TICKET_TYPE)', 'SCHEMA', N'dbo', 'TABLE', N'eUpdateFerryAndHeliCost', 'COLUMN', N'wTicketType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'HELI, FERRY', 'SCHEMA', N'dbo', 'TABLE', N'eUpdateFerryAndHeliCost', 'COLUMN', N'wVehicleType'
-GO

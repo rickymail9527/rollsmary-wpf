@@ -9,7 +9,7 @@ CREATE TABLE [dbo].[eComplaintActionLog]
 [wPersonRid] [bigint] NOT NULL,
 [wComplainantNickname] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wComplainantTitle] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wComplainantTel] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wComplainantTel] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wType] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wChannel] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wReceivedBy] [bigint] NOT NULL,

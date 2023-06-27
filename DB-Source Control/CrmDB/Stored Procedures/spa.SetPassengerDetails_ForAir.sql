@@ -762,7 +762,7 @@ AS
                                                         wAmount = CASE tmp.wPassengerBookingStatus
                                                                     WHEN 'RF' THEN -1
                                                                     ELSE 1
-                                                                  END * CASE WHEN ISNULL(bat.wPaymentMethod, '') IN ( 'DA', 'GC', 'ST-CASH', 'ST-AP', 'ST-BT', 'ST-CC', 'ST-WC', 'PR' ) THEN tmp.wAmount
+                                                                  END * CASE WHEN ISNULL(bat.wPaymentMethod, '') IN ( 'DA', 'GC', 'PR' ) THEN tmp.wAmount
                                                                              ELSE 0
                                                                         END ,
                                                         wExpLocation = sc.wDefaultHotelCode ,

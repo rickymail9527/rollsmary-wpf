@@ -17,7 +17,7 @@ AS
                 wAgentCode_Old
         FROM    RollsMary.dbo.mAgent
         WHERE   wType IN ('AGENT','STORE','STOREC') 
-               AND (wAgentCodeIn ='1000028320' --消1
+               AND (wAgentCodeIn ='33000000010028' --消11000028320
                 OR wAgentCodeIn ='9500026239' --馬消1
                 OR wAgentCodeIn ='1000031096' --韓國9
                 OR wAgentCodeIn = '1600040933' --VZA86

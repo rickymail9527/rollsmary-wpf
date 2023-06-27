@@ -21,15 +21,3 @@ CREATE TABLE [dbo].[eVoucher]
 GO
 ALTER TABLE [dbo].[eVoucher] ADD CONSTRAINT [PK_eVoucher] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'Price of Coupon', 'SCHEMA', N'dbo', 'TABLE', N'eVoucher', 'COLUMN', N'wAmount'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Service Counter (refer to : M-Service Counter.Id)', 'SCHEMA', N'dbo', 'TABLE', N'eVoucher', 'COLUMN', N'wCounterRid'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'LookUp Table (refer to CURRENCY)', 'SCHEMA', N'dbo', 'TABLE', N'eVoucher', 'COLUMN', N'wCurrCode'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Code of parnter company, EG: V, VV, Q, P ', 'SCHEMA', N'dbo', 'TABLE', N'eVoucher', 'COLUMN', N'wLineGrp'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'LookUp Table, (refer to FERRY_TICKET_TYPE) [1:  Company Ticket][2: Ticket][3: Company Coupon][4: Lisboa Ticket]', 'SCHEMA', N'dbo', 'TABLE', N'eVoucher', 'COLUMN', N'wTicketType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'[CATER: Catering][GIFT: Gift]', 'SCHEMA', N'dbo', 'TABLE', N'eVoucher', 'COLUMN', N'wVoucherType'
-GO

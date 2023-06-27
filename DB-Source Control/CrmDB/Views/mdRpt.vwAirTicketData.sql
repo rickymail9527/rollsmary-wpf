@@ -4,6 +4,7 @@ SET ANSI_NULLS ON
 GO
 
 
+
 CREATE VIEW [mdRpt].[vwAirTicketData]
 AS
     WITH tDepartment AS (
@@ -72,7 +73,7 @@ AS
         SecondTakeOffDt =CONVERT(VARCHAR(100), ISNULL(rtnAP.wTakeOffDt, secAP.wTakeOffDt), 120)  ,
         SecondDepartFlightNo = ISNULL(rtnAP.wDepartFlightNo, secAP.wDepartFlightNo),
         Airline=airline.wTitle ,
-        Client = bm.wValue,
+        --Client = bm.wValue,
         ClassCdByName=class.wTitle,
         TotalAmt=bat.wTotalAmt ,
         Payment=payment.wTitle,

@@ -152,7 +152,7 @@ AS
 
         SELECT d.wDate, 
                 h.wHotelRid,
-                wPendingQty = SUM(IIF(dr.wDeptStatus IN ('CS_RC', 'CS_RU', 'CS_RA', 'CS_AH', 'RC', 'CB'), dr.wBigBedQty + dr.wTwinBedQty + dr.wSuiteRoom1Qty + dr.wSuiteRoom2Qty + dr.wSuiteRoom3Qty, 0)),
+                wPendingQty = SUM(IIF(dr.wDeptStatus IN ('CS_RC', 'CS_RU', 'CS_RA', 'CS_AH', 'RC', 'CB','RA'), dr.wBigBedQty + dr.wTwinBedQty + dr.wSuiteRoom1Qty + dr.wSuiteRoom2Qty + dr.wSuiteRoom3Qty, 0)),
                 wUnCompletedQty = SUM(dr.wBigBedQty + dr.wTwinBedQty + dr.wSuiteRoom1Qty + dr.wSuiteRoom2Qty + dr.wSuiteRoom3Qty)
         INTO #vRequestHotel
         FROM #vDay d

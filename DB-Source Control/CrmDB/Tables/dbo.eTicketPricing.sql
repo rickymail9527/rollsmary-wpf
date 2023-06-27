@@ -26,17 +26,3 @@ ALTER TABLE [dbo].[eTicketPricing] ADD CONSTRAINT [PK_eTicketPricing] PRIMARY KE
 GO
 ALTER TABLE [dbo].[eTicketPricing] WITH NOCHECK ADD CONSTRAINT [FK_eTicketPricing_mRoute] FOREIGN KEY ([wRouteId]) REFERENCES [dbo].[mRoute] ([RowID])
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'LookUp Table, (refer to FERRY_CLASS)', 'SCHEMA', N'dbo', 'TABLE', N'eTicketPricing', 'COLUMN', N'wClassCd'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'LookUp Table (refer to CURRENCY)', 'SCHEMA', N'dbo', 'TABLE', N'eTicketPricing', 'COLUMN', N'wCurrCode'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Enable only if the period is special', 'SCHEMA', N'dbo', 'TABLE', N'eTicketPricing', 'COLUMN', N'wEndDate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Fee for edit booking ', 'SCHEMA', N'dbo', 'TABLE', N'eTicketPricing', 'COLUMN', N'wHandlingFee'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'refer to LookUp.COMMON_STATUS', 'SCHEMA', N'dbo', 'TABLE', N'eTicketPricing', 'COLUMN', N'wStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'LookUp Table, (refer to FERRY_TICKET_TYPE)', 'SCHEMA', N'dbo', 'TABLE', N'eTicketPricing', 'COLUMN', N'wTicketType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'FERRY/HELI', 'SCHEMA', N'dbo', 'TABLE', N'eTicketPricing', 'COLUMN', N'wVehicleType'
-GO

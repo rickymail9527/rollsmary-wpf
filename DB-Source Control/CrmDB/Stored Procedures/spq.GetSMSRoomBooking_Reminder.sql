@@ -12,11 +12,18 @@ CREATE PROCEDURE [spq].[GetSMSRoomBooking_Reminder]
     @pGuid VARCHAR(50) ,
     @pLangCd VARCHAR(30)
 AS
+--DECLARE
+--	@pAgentCodeIn VARCHAR(14) ,
+--    @pBookingRoomRidXML XML = N'<DataSet><Record wRoomBookingRid="10000000001365" wCheckInDate="2017-10-22"/></DataSet>',
+--    @pGuid VARCHAR(50) ,
+--    @pLangCd VARCHAR(30);
+
     BEGIN
         SET NOCOUNT ON;
 		-- dbml
 		/*
 		declare @vRtnList table (
+			wHeaderType VARCHAR(50),
 			wCheckInDate DATETIME2(7),
 			wHotelRid	BIGINT,
 			wHotelName	NVARCHAR(200) NOT null,
@@ -28,7 +35,7 @@ AS
 		)
 		Select * from @vRtnList
 		return	
-		*/
+		--*/
 
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;  
@@ -43,8 +50,7 @@ AS
         INTO    #sData_BookingRoomRid
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (wRoomBookingRid BIGINT, wCheckInDate DATE);     
-
-	    ;
+		
         WITH    cteHotelCheckIn
                   AS ( SELECT   hc.wRoomBookingRid
                        FROM     CRM.dbo.eHotelCheckIn hc
@@ -62,6 +68,7 @@ AS
                   AS ( SELECT   b.wApprovalAgentCodeIn ,
                                 br.wHotelRid ,
                                 br.wStartDate ,
+								b.wDebitCounterRid,
                                 COUNT(*) AS wNoOfRoom
                        FROM     CRM.dbo.eBookingRoom br
                                 INNER JOIN cteHotelCheckIn hc ON hc.wRoomBookingRid = br.RowID
@@ -74,11 +81,15 @@ AS
                        WHERE    b.wApprovalAgentCodeIn <> ''
                                 AND br.wBookingStatus = 'C'
                                 AND br.wStatus = 'A'
-                       GROUP BY b.wApprovalAgentCodeIn ,
-                                br.wHotelRid ,
-                                br.wStartDate
+                       GROUP BY b.wApprovalAgentCodeIn,
+                                br.wHotelRid,
+                                br.wStartDate,
+                                b.wDebitCounterRid
                      )
-            SELECT  lst.wStartDate AS wCheckInDate ,
+            SELECT  CAST(( CASE WHEN sc.wCode IN ( 'CR', 'FY-MFM' ) THEN 'SUNTRAVEL'
+                            ELSE 'SUNGROUP'
+                       END ) AS VARCHAR(30)) AS wHeaderType ,				--"碼頭服務部" 及 "中央訂務部"  --> 顯示 「太陽旅遊溫馨提示：」 ---> SUNTRAVEL  = CR, FY-MFM, AP-MFM (Not Sure)   
+					lst.wStartDate AS wCheckInDate ,
                     lst.wHotelRid ,
                     h.wName AS wHotelName ,
                     lst.wNoOfRoom ,
@@ -90,7 +101,9 @@ AS
                     h.wSmsRemark
             FROM    cteReminderList lst
                     LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = lst.wApprovalAgentCodeIn
-                    LEFT JOIN mHotel h ON h.RowID = lst.wHotelRid;
+                    LEFT JOIN mHotel h ON h.RowID = lst.wHotelRid
+					LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = lst.wDebitCounterRid
+                                                        AND sc.wStatus = 'A';
 
         EXEC sp_xml_removedocument @sDocHandle;
         IF OBJECT_ID('tempdb..#sData_BookingRoomRid') IS NOT NULL

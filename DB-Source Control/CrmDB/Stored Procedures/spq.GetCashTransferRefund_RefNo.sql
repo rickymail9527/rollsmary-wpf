@@ -32,7 +32,9 @@ AS
 				mu.wCName AS wCrtByCName,
 				mu2.wCName AS wUpdByCName, 
 				ect.wRefNo AS wCashTransferRefNo,
-				ect.wTranDt AS wDebitDt
+				ect.wTranDt AS wDebitDt,
+				ctf.wCounterRid,
+				ctf.wCancelReason
         FROM    dbo.eCashTransferRefund ctf
 		INNER JOIN dbo.eCashTransfer ect
 		ON ctf.wRefRID = ect.RowID

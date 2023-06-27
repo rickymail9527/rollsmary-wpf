@@ -15,8 +15,7 @@ CREATE PROCEDURE [spa].[SetCashTransferRefund]
 AS 
     BEGIN
         SET NOCOUNT ON;
-
-		 
+				                 
 		
         DECLARE @sThisTableName VARCHAR(50) = 'eCashTransferRefund' , -- For RowID 
             @sBeginTranCount INT = 0 ,
@@ -53,6 +52,8 @@ AS
 			,wCrtDt	DATETIME2(7)
 			,wUpdBy	bigint
 			,wUpdDt	DATETIME2(7)
+			,wCounterRid BIGINT
+			,wCancelReason NVARCHAR(200)
 			,RecordState VARCHAR(1)
 
         );
@@ -105,6 +106,8 @@ AS
 									,wCrtDt
 									,wUpdBy
 									,wUpdDt
+									,wCounterRid
+									,wCancelReason
 								)
 						SELECT
 								RowID
@@ -122,6 +125,8 @@ AS
 								,dbo.fnUTC8Now() AS wCrtDt
 								,wUpdBy
 								,dbo.fnUTC8Now() AS wUpdDt
+								,wCounterRid
+								,wCancelReason
 						FROM    #sDataSet_SetCashTransferRefund s
 						WHERE 
 							wRowNum = @sLoopStart
@@ -144,7 +149,9 @@ AS
 							,wCrtBy					= tmp.wCrtBy				
 							,wCrtDt					= tmp.wCrtDt				
 							,wUpdBy					= tmp.wUpdBy				
-							,wUpdDt					= dbo.fnUTC8Now() 				
+							,wUpdDt					= dbo.fnUTC8Now() 
+							,wCounterRid			= tmp.wCounterRid
+							,wCancelReason			= tmp.wCancelReason	
 							FROM    dbo.eCashTransferRefund AS d
 									INNER JOIN #sDataSet_SetCashTransferRefund tmp ON d.RowID = tmp.RowID
 							WHERE   d.RowID = tmp.RowID

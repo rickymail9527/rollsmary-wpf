@@ -21,6 +21,7 @@ BEGIN
 	WHERE 
 		ctr.wStatus IN ('P', 'A') 
 		AND ctr.wUpdDT > @pLatestUpdateTime
+	HAVING MAX(ctr.wUpdDt) IS NOT NULL
 END;
 
 GO

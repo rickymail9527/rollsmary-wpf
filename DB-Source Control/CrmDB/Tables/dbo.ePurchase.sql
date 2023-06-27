@@ -26,10 +26,10 @@ CREATE TABLE [dbo].[ePurchase]
 [wGuestCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wReceiptDate] [datetime2] NULL,
 [wNotifier] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__ePurchase__wNoti__5B5AF912] DEFAULT (''),
-[wTelephone] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__ePurchase__wTele__5C4F1D4B] DEFAULT (''),
+[wTelephone] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF__ePurchase__wTele__5C4F1D4B] DEFAULT (''),
 [wServiceCounterRid] [bigint] NOT NULL CONSTRAINT [DF__ePurchase__wServ__6113D268] DEFAULT ((0)),
 [wPurchaseCounterRid] [bigint] NULL
 )
 GO
-ALTER TABLE [dbo].[ePurchase] ADD CONSTRAINT [PK_ePurchase] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[ePurchase] ADD CONSTRAINT [PK_ePurchase] PRIMARY KEY CLUSTERED ([RowID])
 GO

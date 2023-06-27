@@ -23,7 +23,7 @@ BEGIN
         @sCName = wCName,
 	    @sEName = wEName
     FROM RollsMary.dbo.mAgent
-    WHERE wStatus='A'
+    WHERE wStatus IN ('A','I')
         AND wType NOT IN ('AUTH')
         AND (wAgentCode=@pAgentCode Or wAgentCode_Old=@pAgentCode Or wAgentCode_Src=@pAgentCode Or wAgentCode_Display=@pAgentCode )
 

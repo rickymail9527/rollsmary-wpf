@@ -18,7 +18,32 @@ BEGIN
     SET @pToDt = FORMAT(@pToDt, 'yyyy-MM-dd 23:59:59');
     SET @pLangCd = ISNULL(@pLangCd, 'zh-TW');
 
-    WITH tDept AS (
+	/*
+		DECLARE @rtn TABLE (
+			wRefNo              BIGINT,
+			wAdviceStatus		VARCHAR(20),
+			wDate				DATE NOT NULL,
+			wAim				NVARCHAR(200) NOT NULL,
+			wAgentCode_Old	NVARCHAR(20),
+			wAgentCode_Display	NVARCHAR(30),
+			wAdviceType NVARCHAR(50),
+			wAdviceSubType NVARCHAR(50),
+			wIsHighPriority     CHAR(1)  NOT NULL,
+			wContent			NVARCHAR(2000)  NOT NULL,
+			wDepartment NVARCHAR(100),
+			wUsrName NVARCHAR(40),
+			wLastFollowDt DATETIME2(7) NULL,
+			wRelatedUsrName NVARCHAR(MAX) NULL,
+			wRelateUsrNo NVARCHAR(MAX) NULL,
+			wReceivedDt	 DATETIME2(7)  NOT NULL,
+			wDealDt DATETIME2(7),
+			wClosedDt  DATETIME2(7)
+			)
+			SELECT * FROM @rtn r RETURN
+		--	*/
+
+
+   ; WITH tDept AS (
         SELECT
             wCode,
             wName = CASE WHEN @pLangCd = 'en-GB' THEN wEName ELSE wCName END
@@ -52,7 +77,6 @@ BEGIN
         FROM dbo.mLookUp
         WHERE wLangCd = @pLangCd AND wType = 'ADVICE_SUB_TYPE'
     )
-
     SELECT
         RowId = a.RowID,
         wAdviceStatus = tas.wTitle,
@@ -66,7 +90,9 @@ BEGIN
         a.wContent,
         wDepartment = dept.wName,
         wUsrName = u.wName,
-        wReceivedDt = a.wCrtDt
+        wReceivedDt = a.wCrtDt,
+		wDealDt=a.wDealDt,
+		wClosedDt=a.wClosedDt
     INTO #tmpAdvice
     FROM dbo.eAdvice AS a
     LEFT JOIN tAdviceStatus AS tas ON tas.wCode = a.wAdviceStatus
@@ -113,10 +139,12 @@ BEGIN
         wContent,
         wDepartment,
         wUsrName,
-        wLastFollowDt,
-        wRelatedUsrName,
-        wRelateUsrNo,
-        wReceivedDt
+        wLastFollowDt = CASE WHEN wLastFollowDt = CONVERT(DATETIME2(7),'') THEN NULL ELSE wLastFollowDt END,
+        wRelatedUsrName = ISNULL(wRelatedUsrName,''),
+        wRelateUsrNo = ISNULL(wRelateUsrNo,''),
+        wReceivedDt,
+		wDealDt = CASE WHEN wDealDt = CONVERT(DATETIME2(7),'') THEN NULL ELSE wDealDt END,
+		wClosedDt = CASE WHEN wClosedDt = CONVERT(DATETIME2(7),'') THEN NULL ELSE wClosedDt END
     FROM #tmpAdvice AS ta
     LEFT JOIN #tmpUsr AS tu ON tu.wRelatedRid = ta.RowId
 

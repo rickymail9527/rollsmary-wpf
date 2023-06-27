@@ -15,6 +15,7 @@ CREATE TABLE [dbo].[eCashTransfer]
 [wIsAutoAdjust] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCashTransfer_wIsAutoAdjust] DEFAULT ('Y'),
 [wTranDt] [datetime2] NULL,
 [wRollexCompNo] [int] NOT NULL CONSTRAINT [DF_eCashTransfer_wRollexCompNo] DEFAULT ((0)),
+[wDepositor] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [DF_eCashTransfer_wDepositor] DEFAULT (''),
 [wRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCashTransfer_wStatus] DEFAULT ('A'),
 [wCashTransferStatus] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
@@ -24,11 +25,10 @@ CREATE TABLE [dbo].[eCashTransfer]
 [wCrtDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
-[wDepositor] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCashTransfer_wDepositor] DEFAULT (''),
 [wIsByPass] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCashTransfer_wIsByPass] DEFAULT ('N'),
 [wIsIVRProcess] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCashTransfer_wIsIVRProcess] DEFAULT ('Y'),
 [wExchangeFxRate] [numeric] (12, 6) NOT NULL CONSTRAINT [DF__eCashTran__wExch__173AD8EF] DEFAULT ((0))
 )
 GO
-ALTER TABLE [dbo].[eCashTransfer] ADD CONSTRAINT [PK_eCashTransfer] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[eCashTransfer] ADD CONSTRAINT [PK_eCashTransfer] PRIMARY KEY CLUSTERED ([RowID])
 GO
