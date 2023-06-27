@@ -243,7 +243,7 @@ BEGIN
 	);
 	  Select * from @MarkerReport;
 	return;
-	--*/
+	*/
 	
 	Create   table #Markertmp(
 		RowID bigint identity(1,1) primary key,

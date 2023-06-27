@@ -158,7 +158,7 @@ BEGIN
 			from eIOUTran iou
 				inner join #sTmpLevelList v on v.wAgentCodeIn=iou.wAgentCodeIn
 				inner join #sCompList c on c.wCompNo = iou.wCompNo
-			where wTranType in ('SR', 'IR', 'CIR')
+			where wTranType in ('SR', 'IR', 'CIR','PR')
 			AND
 				convert(date, iou.wCurDateTime) between @pFDate and @pTDate 
 			AND
@@ -178,7 +178,7 @@ BEGIN
 			from eIOUTran iou
 				inner join #sTmpLevelList v on v.wAgentCodeIn=iou.wAgentCodeIn
 				inner join #sCompList c on c.wCompNo = iou.wCompNo
-			where iou.wTranType in ('SO', 'IO', 'CIO')
+			where iou.wTranType in ('SO', 'IO', 'CIO','PO')
 			and
 		 		(iou.wStatus = 'O' or convert(date, iou.wLastSettleDate) > @pFDate)
 			AND
@@ -206,7 +206,7 @@ BEGIN
 					where wCurDateTime = (
 						select max(b.wCurDateTime)
 						from eIOUTran b
-						where b.wTranType in ('SR', 'IR', 'CIR') and convert(date, b.wCurDateTime) < @pFDate 
+						where b.wTranType in ('SR', 'IR', 'CIR','PR') and convert(date, b.wCurDateTime) < @pFDate 
 						and b.wAgentCodeIn = a.wAgentCodeIn
 						and b.wRefNo = a.wRefNo ) 
 					) as rtn on os.wAgentCodeIn = rtn.wAgentCodeIn and os.wRefNo=rtn.wRefNo 	
@@ -261,7 +261,7 @@ BEGIN
 						where wCurDateTime = (
 							select max(b.wCurDateTime)
 							from eIOUTran b
-							where b.wTranType in ('SR', 'IR', 'CIR') and convert(date, b.wCurDateTime) < @pFDate 
+							where b.wTranType in ('SR', 'IR', 'CIR','PR') and convert(date, b.wCurDateTime) < @pFDate 
 							and b.wAgentCodeIn = a.wAgentCodeIn
 							and b.wRefNo = a.wRefNo ) 
 						) as rtn on os.wAgentCodeIn = rtn.wAgentCodeIn and os.wRefNo=rtn.wRefNo 	
@@ -288,10 +288,10 @@ BEGIN
 			iou.wCurDateTime, iou.wRefNo, iou.wAmount, s.wTotSetAmt,
 			wOutstanding = (case 
 				when s.wLastSettleDate is null then 
-					(select sum((case when tot.wTranType in ('SO', 'IO', 'CIO') then 1 else -1 end) * tot.wAmount) from #sTmpIOUList tot
+					(select sum((case when tot.wTranType in ('SO', 'IO', 'CIO','PO') then 1 else -1 end) * tot.wAmount) from #sTmpIOUList tot
 						where tot.wAgentCodeIn=iou.wAgentCodeIn and tot.wCurDateTime<=iou.wCurDateTime)
 				else
-					(select sum((case when tot.wTranType in ('SO', 'IO', 'CIO') then 1 else -1 end) * tot.wAmount) from #sTmpIOUList tot
+					(select sum((case when tot.wTranType in ('SO', 'IO', 'CIO','PO') then 1 else -1 end) * tot.wAmount) from #sTmpIOUList tot
 						where tot.wAgentCodeIn=iou.wAgentCodeIn and tot.wCurDateTime<=s.wLastSettleDate)
 				end ),
 			--iou.wAmount - s.wTotSetAmt as wOutstanding,
@@ -302,7 +302,8 @@ BEGIN
 			iou.wTranType, 
 			(CASE WHEN REPLACE(iou.wTranType, 'R', 'O') = 'CIO' THEN N'公司 U'	 
 				  WHEN REPLACE(iou.wTranType, 'R', 'O') = 'IO' THEN N'IOU'
-				  WHEN REPLACE(iou.wTranType, 'R', 'O') = 'SO' THEN N'股本' ELSE iou.wTranType END) as wTranTypeDesc,
+				  WHEN REPLACE(iou.wTranType, 'R', 'O') = 'SO' THEN N'股本' 
+				  WHEN REPLACE(iou.wTranType, 'R', 'O') = 'PO' THEN N'Poker Marker' ELSE iou.wTranType END) as wTranTypeDesc,
 			iou.wRemark,	
 			(case when s.wLastSettleDate is not null then s.wLastSettleDate else iou.wCurDateTime end) as wLastSettleDate,	
 			usr.wCName as wGuarantor,ag.wSort1, ag.wSort2, ag.wSort3
@@ -320,7 +321,7 @@ BEGIN
 			left join mUsr usr on iou.wUpdBy = usr.RowID 
 			LEFT JOIN mCustomer mc on iou.wCustomerRid=mc.RowID
 		WHERE
-			iou.wTranType in ('SO', 'IO', 'CIO')
+			iou.wTranType in ('SO', 'IO', 'CIO','PO')
 		--AND
 		--	s.wLastSettleDate is not null and s.wLastSettleDate between @pFDate and @pTDate 
 		AND
@@ -328,7 +329,7 @@ BEGIN
 				(select * from #TmpExcludeAgentLst t 
 					where t.rAgentCodeIn = iou.wAgentCodeIn and t.rCompNo = iou.wCompNo))
 				OR ag.wLineGrp = @pLineGrp)
-		And	(iou.wTranType In ('IO','CIO') or  
+		And	(iou.wTranType In ('IO','CIO','PO') or  
 				(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
     --ORDER BY
     --	ag.wSort1, ag.wSort2, ag.wSort3, wLastSettleDate, wRefNo

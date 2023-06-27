@@ -25,6 +25,5 @@ BEGIN
 END
 
 
-GO
-GRANT EXECUTE ON  [cel].[spqGetCardRecInfo] TO [ITUserSU]
+
 GO

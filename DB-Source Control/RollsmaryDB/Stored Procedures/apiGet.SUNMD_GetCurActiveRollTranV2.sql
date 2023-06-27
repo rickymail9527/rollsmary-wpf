@@ -19,6 +19,14 @@ CREATE PROCEDURE [apiGet].[SUNMD_GetCurActiveRollTranV2] (
 
 
 AS
+--DECLARE 
+--	@pType VARCHAR(14) = '',
+--	@pCompNo INT = 10,
+--	@pRollTranNo VARCHAR(20),
+--	@pAgentCodeIn VARCHAR(14),
+--	@pIPAddress VARCHAR(20),
+--	@pLatitude AS numeric(11, 6),
+--	@pLongitude AS numeric(11, 6)
 BEGIN
 	SET NOCOUNT ON
 
@@ -194,12 +202,16 @@ BEGIN
 		),
 	cteWinLossSum
 	AS (
-		SELECT cwlt.wRollTranNo,
-			SUM(cwlt.wWinLoss * wFxRate) AS wWinLoss
+		SELECT cwlt.RollTranNo AS wRollTranNo,
+			CAST((SUM(IIF(ptc.RecType = 'LEAVE', ptc.Amt, 0) * cwlt.FxRate) - SUM(IIF(ptc.RecType = 'CAPITAL', ptc.Amt, 0) * cwlt.FxRate)) AS NUMERIC(18, 4)) AS wWinLoss
+			--SUM(cwlt.wWinLoss * wFxRate) AS wWinLoss
 		FROM #sRollTran rt
-		INNER JOIN dbo.eCustWinLossTran cwlt
-		ON rt.wTranNo = cwlt.wRollTranNo
-		GROUP BY wRollTranNo
+		INNER JOIN SUNERP.dbo.PitTran cwlt
+		ON rt.wTranNo = cwlt.RollTranNo
+		INNER JOIN SUNERP.dbo.PitTranCapital AS ptc
+		ON ptc.PitTranRID = cwlt.RowID
+		WHERE cwlt.RecStatus <> 'D' AND ptc.RecStatus = 'A'
+		GROUP BY cwlt.RollTranNo
 		)
 	   
 	SELECT rt.wAgentCodeIn,

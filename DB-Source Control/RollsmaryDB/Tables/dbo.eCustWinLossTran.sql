@@ -1,26 +1,26 @@
 CREATE TABLE [dbo].[eCustWinLossTran]
 (
 [RowID] [bigint] NOT NULL,
-[wCompNo] [int] NOT NULL CONSTRAINT [DF__eCustWinL__wComp__76832543] DEFAULT ((0)),
-[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCustWinL__wCage__7777497C] DEFAULT (''),
+[wCompNo] [int] NOT NULL CONSTRAINT [DF__eCustWinL__wComp__211A143B] DEFAULT ((0)),
+[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCustWinL__wCage__220E3874] DEFAULT (''),
 [wRollTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wDate] [date] NOT NULL,
-[wCustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wCustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wCapitalRemark] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wLeaveRemark] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCustRemark] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wLikeRemark] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wStartTime] [datetime2] NULL CONSTRAINT [DF__eCustWinL__wStar__786B6DB5] DEFAULT ([dbo].[fnUTC8Now]()),
+[wStartTime] [datetime2] NULL CONSTRAINT [DF__eCustWinL__wStar__48FABB07] DEFAULT ([dbo].[fnUTC8Now]()),
 [wEndTime] [datetime2] NULL,
-[wWinLoss] [numeric] (18, 4) NULL CONSTRAINT [DF__eCustWinL__wWinL__795F91EE] DEFAULT ((0)),
+[wWinLoss] [numeric] (18, 4) NULL CONSTRAINT [DF_eCustWinLossTran_wWinLoss] DEFAULT ((0)),
 [wTableCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRealStartTime] [datetime2] NULL,
 [wRealEndTime] [datetime2] NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRemark] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eCustWinL__wUpdD__7A53B627] DEFAULT ([dbo].[fnUTC8Now]()),
-[wCapitalAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__eCustWinL__wCapi__7B47DA60] DEFAULT ((0)),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eCustWinL__wUpdD__49EEDF40] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCapitalAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__eCustWinL__wCapi__19F74A09] DEFAULT ((0)),
 [wCustomerRid] [bigint] NULL,
 [wRollingAmt] [numeric] (18, 4) NULL,
 [wBatchNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -35,7 +35,7 @@ CREATE TABLE [dbo].[eCustWinLossTran]
 [wIsShareGame] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossTran_wIsShareGame] DEFAULT ('N'),
 [wIsGambleTableUp] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossTran_wIsGambleTableUp] DEFAULT ('N'),
 [wGambleTableUpAmt] [numeric] (18, 4) NULL,
-[wPotentialSMS] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCustWinL__wPote__0C3EF2E6] DEFAULT ('N'),
+[wPotentialSMS] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eCustWinLossTran_wPotentialSMS] DEFAULT ('N'),
 [wSeatType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossTran_wSeatType] DEFAULT ('SIT'),
 [wOccupiedTable] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossTran_wOccupiedTable] DEFAULT ('N'),
 [wGunterLogin] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossTran_wGunterLogin] DEFAULT (''),
@@ -44,11 +44,11 @@ CREATE TABLE [dbo].[eCustWinLossTran]
 [wShowSMSRemark] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossTran_wShowSMSRemark] DEFAULT ('Y'),
 [wMDAgentType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wOpenSMSStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossTran_wOpenSMSStatus] DEFAULT ('Y'),
-[wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCustWinL__wGuid__5BE901AA] DEFAULT (''),
+[wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL DEFAULT (''),
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossTran_wAgentCodeIn] DEFAULT (''),
-[wAgentStaffName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossTran_wAgentStaffName] DEFAULT (''),
+[wAgentStaffName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [DF_eCustWinLossTran_wAgentStaffName] DEFAULT (''),
 [wAdmissionID] [bigint] NULL
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -121,29 +121,29 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eCustWinLossTran] ADD CONSTRAINT [PK_eCustWinLossTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[eCustWinLossTran] ADD CONSTRAINT [PK_eCustWinLossTran] PRIMARY KEY CLUSTERED ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran02] ON [dbo].[eCustWinLossTran] ([wCompNo], [wDate], [RowID]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran02] ON [dbo].[eCustWinLossTran] ([wCompNo], [wDate], [RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran01] ON [dbo].[eCustWinLossTran] ([wCompNo], [wStartTime], [RowID]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran01] ON [dbo].[eCustWinLossTran] ([wCompNo], [wStartTime], [RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran10] ON [dbo].[eCustWinLossTran] ([wCurrCode]) INCLUDE ([RowID], [wRelateCustWLTranRID], [wRollTranNo], [wWinLoss]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran10] ON [dbo].[eCustWinLossTran] ([wCurrCode]) INCLUDE ([RowID], [wRelateCustWLTranRID], [wRollTranNo], [wWinLoss])
 GO
-CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran09] ON [dbo].[eCustWinLossTran] ([wDate]) INCLUDE ([RowID], [wRelateCustWLTranRID], [wRollingAmt], [wWinLoss]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran04] ON [dbo].[eCustWinLossTran] ([wDate]) INCLUDE ([RowID], [wAgentType], [wBatchNo], [wCageCodeIn], [wCapitalAmt], [wCapitalRemark], [wCompNo], [wCurrCode], [wCustomerRid], [wCustRemark], [wEndTime], [wFxRate], [wLeaveRemark], [wLikeRemark], [wMDAgentType], [wOpenSMSStatus], [wOperateType], [wPlayType], [wRealEndTime], [wRealStartTime], [wRemark], [wRollingAmt], [wRollTranNo], [wRouteSessionID], [wRouteUsrID], [wSeatType], [wStartTime], [wStatus], [wTableCodeIn], [wUpdBy], [wUpdDt], [wWinLoss])
 GO
-CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran04] ON [dbo].[eCustWinLossTran] ([wDate]) INCLUDE ([RowID], [wAgentType], [wBatchNo], [wCageCodeIn], [wCapitalAmt], [wCapitalRemark], [wCompNo], [wCurrCode], [wCustomerRid], [wCustRemark], [wEndTime], [wFxRate], [wLeaveRemark], [wLikeRemark], [wMDAgentType], [wOpenSMSStatus], [wOperateType], [wPlayType], [wRealEndTime], [wRealStartTime], [wRemark], [wRollingAmt], [wRollTranNo], [wRouteSessionID], [wRouteUsrID], [wSeatType], [wStartTime], [wStatus], [wTableCodeIn], [wUpdBy], [wUpdDt], [wWinLoss]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran09] ON [dbo].[eCustWinLossTran] ([wDate]) INCLUDE ([RowID], [wRelateCustWLTranRID], [wRollingAmt], [wWinLoss])
 GO
-CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran07] ON [dbo].[eCustWinLossTran] ([wRelateCustWLTranRID]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran07] ON [dbo].[eCustWinLossTran] ([wRelateCustWLTranRID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran12] ON [dbo].[eCustWinLossTran] ([wRollTranNo]) INCLUDE ([RowID], [wCapitalRemark], [wCurrCode], [wCustomerRid], [wEndTime], [wLeaveRemark], [wLikeRemark], [wPlayType], [wRealEndTime], [wRealStartTime], [wRelateCustWLTranRID], [wStartTime], [wStatus], [wUpdDt], [wWinLoss]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran12] ON [dbo].[eCustWinLossTran] ([wRollTranNo]) INCLUDE ([RowID], [wCapitalRemark], [wCurrCode], [wCustomerRid], [wEndTime], [wLeaveRemark], [wLikeRemark], [wPlayType], [wRealEndTime], [wRealStartTime], [wRelateCustWLTranRID], [wStartTime], [wStatus], [wUpdDt], [wWinLoss])
 GO
-CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran11] ON [dbo].[eCustWinLossTran] ([wRollTranNo]) INCLUDE ([RowID], [wCurrCode], [wRelateCustWLTranRID], [wWinLoss]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran11] ON [dbo].[eCustWinLossTran] ([wRollTranNo]) INCLUDE ([RowID], [wCurrCode], [wRelateCustWLTranRID], [wWinLoss])
 GO
-CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran03] ON [dbo].[eCustWinLossTran] ([wRollTranNo], [RowID]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran03] ON [dbo].[eCustWinLossTran] ([wRollTranNo], [RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran08] ON [dbo].[eCustWinLossTran] ([wStartTime]) INCLUDE ([wRollTranNo]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran08] ON [dbo].[eCustWinLossTran] ([wStartTime]) INCLUDE ([wRollTranNo])
 GO
-CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran05_wStatus] ON [dbo].[eCustWinLossTran] ([wStatus]) INCLUDE ([wTableCodeIn]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran05_wStatus] ON [dbo].[eCustWinLossTran] ([wStatus]) INCLUDE ([wTableCodeIn])
 GO
-CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran06] ON [dbo].[eCustWinLossTran] ([wUpdDt]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran06] ON [dbo].[eCustWinLossTran] ([wUpdDt])
 GO

@@ -87,5 +87,3 @@ BEGIN
 			AND luAuthId.wActive = 'Y'
 END
 GO
-GRANT EXECUTE ON  [apiGet].[SC_GetAgentInfo_Auth] TO [ITUserSU]
-GO

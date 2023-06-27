@@ -93,7 +93,7 @@ AS
             @sBeginTranCount	INT = 0 ,
             @sDocHandle			INT,
             @sRecCount			INT = 0,
-	        @sRuningIndex		INT = 1,
+	        @sCurrIndex		INT = 1,
 			@sRowID				BIGINT = 0,
 			@sNow				DATETIME2 = dbo.fnUTC8Now();
         
@@ -125,15 +125,15 @@ AS
 
 					SELECT @sRecCount = COUNT(*) FROM ' + @sTempTableName + '
 
-					WHILE @sRuningIndex <= @sRecCount BEGIN
+					WHILE @sCurrIndex <= @sRecCount BEGIN
 						 IF EXISTS ( SELECT 1 FROM ' + @sTempTableName + '
-									 WHERE RecordState = ''I'' AND wRowNum = @sRuningIndex)
+									 WHERE RecordState = ''I'' AND wRowNum = @sCurrIndex)
 							BEGIN
-								EXEC spq.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+								EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
 								UPDATE ' + @sTempTableName + '
-								SET RowID = @sRowID WHERE wRowNum = @sRuningIndex
+								SET RowID = @sRowID WHERE wRowNum = @sCurrIndex
 							END
-						SET @sRuningIndex = @sRuningIndex + 1;
+						SET @sCurrIndex = @sCurrIndex + 1;
 					END	
 
                     INSERT  INTO [dbo].[' + @pTableName + ']
@@ -202,12 +202,14 @@ AS
                 BEGIN
                     SET @pErrCode = 70001;
                 END;
-
-            SET @pErrMsg = CONCAT(''('', @sErrorNum, '') '', @sCatchErrorMessage);
+			
+			IF @pErrMsg = '''' BEGIN
+				SET @pErrMsg = CONCAT(''('', @sErrorNum, '') '', @sCatchErrorMessage);
+			END
 
             IF @sBeginTranCount = 0
                 BEGIN
-                    IF @xstate != 0
+                    IF @xstate <> 0
                         ROLLBACK;
 
                     -- Write Log

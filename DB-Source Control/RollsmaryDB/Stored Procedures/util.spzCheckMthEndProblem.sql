@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [util].[spzCheckMthEndProblem]
 (
 	/*		
@@ -31,6 +30,8 @@ CREATE PROCEDURE [util].[spzCheckMthEndProblem]
 		16. Month end excluded account, normally has rolling
 		17. Data Check - 佣金設定表GroupBy count>1 And wExpireYearMth <wEffectYearMth
 
+		2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
+		2020-07-27, OP#29498, eSettleItemSet 改為用 eSettleItemSetV2， 去掉wChipCode，wPlayType
 	*/
 	@pYearMth AS VARCHAR(6),
 	@pUpdate AS VARCHAR(1) = 'N'
@@ -48,6 +49,28 @@ BEGIN
     
 	SET @sNextYearMth = dbo.fnAddYearMth(@pYearMth, 1);
     SET @sNow = dbo.fnUTC8Now();
+
+	--
+
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleItemSet VARCHAR(1),
+				@sUseArchSettleItemSetLevel VARCHAR(1);
+
+		SET @sTable = 'eSettleItemSetV2';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleItemSet OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleItemSetLevel';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleItemSetLevel OUTPUT;	--varchar(1)
 
 	--SELECT * FROM dbo.mRollCombo
 	----------------------------------------------------------------------------
@@ -235,27 +258,27 @@ BEGIN
 		), 
 		cteSettleItemSetData AS (
 			SELECT  
-        		v.wAgentCodeIn, v.wCompNo, v.wChipCode, v.wCurrCode, ISNULL(v.wPlayType,'')AS wPlayType
+        		v.wAgentCodeIn, v.wCompNo, v.wCurrCode
 			FROM 
-				dbo.eSettleItemSet v
+				dbo.eSettleItemSetV2 v
 			Where 
 				(v.wEffectYearMth <= @pYearMth And (v.wExpireYearMth='' or v.wExpireYearMth>= @pYearMth))
 			AND 
 				v.wType = 'I'
 			GROUP BY 
-        		v.wAgentCodeIn, v.wCompNo, v.wChipCode, v.wCurrCode, ISNULL(v.wPlayType,'')
+        		v.wAgentCodeIn, v.wCompNo, v.wCurrCode
 		)
 		SELECT 
 			[6, Data Consistancy Check - Commission setting missing] = '',
 			crtd.wAgentCodeIn, crtd.wCompNo, crtd.wChipCode, crtd.wCurrCode, crtd.wPlayType,
-			[Desc] = '<- RollTran | SettleItemSet ->',
-			csid.wAgentCodeIn, csid.wCompNo, csid.wChipCode, csid.wCurrCode, csid.wPlayType
+			[Desc] = '<- RollTran | SettleItemSetV2 ->',
+			csid.wAgentCodeIn, csid.wCompNo, csid.wCurrCode
 		FROM cteRollTranData crtd
 		LEFT JOIN cteSettleItemSetData csid 
 			ON csid.wAgentCodeIn = crtd.wAgentCodeIn
-			AND csid.wChipCode = crtd.wChipCode
+			--AND csid.wChipCode = crtd.wChipCode
 			AND csid.wCurrCode = crtd.wCurrCode
-			AND csid.wPlayType = crtd.wPlayType
+			--AND csid.wPlayType = crtd.wPlayType   --2020-06-28, OP#29498, eSettleItemSet 改為用 eSettleItemSetV2， 去掉wChipCode，wPlayType
 			AND csid.wCompNo = crtd.wCompNo
 		WHERE 
 			crtd.wAgentCodeIn IS NULL
@@ -264,19 +287,19 @@ BEGIN
 	----------------------------------------------------------------------------
 
 	----------------------------------------------------------------------------
-	-- 7, Data Consistancy Check - eSettleItemSet have all 5 types
+	-- 7, Data Consistancy Check - eSettleItemSetV2 have all 5 types
 	----------------------------------------------------------------------------
 		;WITH cteAllSettleItemSet AS (
-		  SELECT wCompNo, wAgentCodeIn, wRollTypeCode, wPlayType, wCageCodeIn,
-		  wChipCode, wType, wCurrCode, wEffectYearMth, wExpireYearMth, wLineGrp 
-		  FROM dbo.eSettleItemSet AS esis
+		  SELECT wCompNo, wAgentCodeIn, wRollTypeCode, wCageCodeIn,
+		         wType, wCurrCode, wEffectYearMth, wExpireYearMth, wLineGrp 
+		  FROM dbo.eSettleItemSetV2 AS esis
 		  UNION ALL
-		  SELECT wCompNo, wAgentCodeIn, wRollTypeCode, wPlayType, wCageCodeIn,
-		  wChipCode, wType, wCurrCode, wEffectYearMth, wExpireYearMth, wLineGrp
-		  FROM arch.vwSettleItemSet AS vsis
+		  SELECT wCompNo, wAgentCodeIn, wRollTypeCode, wCageCodeIn,
+		        wType, wCurrCode, wEffectYearMth, wExpireYearMth, wLineGrp
+		  FROM arch.vwSettleItemSetV2 AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 	     )
 		SELECT  
-        	[7, 佣金設定轉碼類型不符五種] = '',v.wCompNo,v.wCageCodeIn,v.wChipCode,v.wCurrCode,ISNULL(v.wPlayType,''),v.wAgentCodeIn,COUNT(*) 
+        	[7, 佣金設定轉碼類型不符五種] = '',v.wCompNo,v.wCageCodeIn,v.wCurrCode,v.wAgentCodeIn,COUNT(*) 
 		FROM 
 			cteAllSettleItemSet v
 		Where 
@@ -284,11 +307,11 @@ BEGIN
 		AND 
 			v.wType = 'I'
 		GROUP BY 
-        	v.wCompNo,v.wCageCodeIn,v.wChipCode,v.wCurrCode,ISNULL(v.wPlayType,''),v.wAgentCodeIn
+        	v.wCompNo,v.wCageCodeIn,v.wCurrCode,v.wAgentCodeIn
 		HAVING 
         	COUNT(*) != @sNumberOfCommissionType
 	----------------------------------------------------------------------------
-	-- END 7, Data Consistancy Check - eSettleItemSet have all 5 types
+	-- END 7, Data Consistancy Check - eSettleItemSetV2 have all 5 types
 	----------------------------------------------------------------------------
 
 
@@ -310,7 +333,7 @@ BEGIN
 			GROUP BY sisl.wAgentCodeIn, sisl.wEffectYearMth, sisl.wExpireYearMth)
 		,
 		cteSettleItemSet AS (
-			SELECT sis.wAgentCodeIn, sis.wEffectYearMth, sis.wExpireYearMth FROM dbo.eSettleItemSet sis
+			SELECT sis.wAgentCodeIn, sis.wEffectYearMth, sis.wExpireYearMth FROM dbo.eSettleItemSetV2 sis
 			WHERE 
 				sis.wEffectYearMth > @pYearMth
 				OR sis.wExpireYearMth > @pYearMth
@@ -324,7 +347,7 @@ BEGIN
 			'eSettleItemSetLevel --> ',
 			csil.wEffectYearMth,
 			csil.wExpireYearMth,
-			'eSettleItemSet --> ',
+			'eSettleItemSetV2 --> ',
 			csis.wEffectYearMth,
 			csis.wExpireYearMth
 		FROM cteAgentLevel cal
@@ -455,7 +478,7 @@ BEGIN
     ;WITH cteAllSettleItemSetLevel AS (
 	   SELECT wAgentCodeIn, wLvlAgentCodeIn, wEffectYearMth, wExpireYearMth, wAgentLevel FROM dbo.eSettleItemSetLevel AS esisl
 	   UNION ALL
-	   SELECT wAgentCodeIn, wLvlAgentCodeIn, wEffectYearMth, wExpireYearMth, wAgentLevel FROM arch.vwSettleItemSetLevel AS vsisl
+	   SELECT wAgentCodeIn, wLvlAgentCodeIn, wEffectYearMth, wExpireYearMth, wAgentLevel FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArchSettleItemSetLevel = 'Y'
     ), cteAgentLevel AS (
 		SELECT 
         	v.wAgentCodeIn, v.wLvlAgentCodeIn 
@@ -579,6 +602,7 @@ BEGIN
 		    AND dtl.wPlayType = bs.wPlayType
 		    AND bt.wCurrCode = bs.wCurrCode
 		    AND bt.wCurDateTime > bs.wEffectDate AND bt.wCurDateTime < ISNULL(bs.wExpireDate, @sNow)
+			AND bs.wYearMth = @pYearMth
     WHERE 
     	bt.wDate >= CONCAT(@pYearMth, '01')
     AND 
@@ -629,18 +653,18 @@ BEGIN
 	 -- 17, Data Check - 佣金設定表GroupBy count>1 And wExpireYearMth <wEffectYearMth
 	 ----------------------------------------------------------------------------
     ;WITH cteAllSettleItemSet AS (
-	   SELECT wCompNo, wAgentCodeIn, wRollTypeCode, wPlayType, wCageCodeIn,
-        wChipCode, wType, wCurrCode, wEffectYearMth, wExpireYearMth, wLineGrp 
-	   FROM dbo.eSettleItemSet AS esis
+	   SELECT wCompNo, wAgentCodeIn, wRollTypeCode, wCageCodeIn,
+         wType, wCurrCode, wEffectYearMth, wExpireYearMth, wLineGrp 
+	   FROM dbo.eSettleItemSetV2 AS esis
 	   UNION ALL
-	   SELECT wCompNo, wAgentCodeIn, wRollTypeCode, wPlayType, wCageCodeIn,
-        wChipCode, wType, wCurrCode, wEffectYearMth, wExpireYearMth, wLineGrp
-	   FROM arch.vwSettleItemSet AS vsis
+	   SELECT wCompNo, wAgentCodeIn, wRollTypeCode, wCageCodeIn,
+         wType, wCurrCode, wEffectYearMth, wExpireYearMth, wLineGrp
+	   FROM arch.vwSettleItemSetV2 AS vsis WHERE @sUseArchSettleItemSet = 'Y'
     )
     SELECT  
 		[17. 佣金設定表 GroupBy count > 1] = '', 
-		s.wCompNo, s.wAgentCodeIn, s.wRollTypeCode, s.wPlayType,
-        s.wChipCode, s.wType, s.wCurrCode, s.wEffectYearMth, s.wExpireYearMth, s.wLineGrp
+		s.wCompNo, s.wAgentCodeIn, s.wRollTypeCode,
+        s.wType, s.wCurrCode, s.wEffectYearMth, s.wExpireYearMth, s.wLineGrp
     FROM cteAllSettleItemSet s
 	WHERE s.wEffectYearMth <= @pYearMth
 		AND 
@@ -650,8 +674,8 @@ BEGIN
 			s.wCageCodeIn,
             s.wAgentCodeIn ,
             s.wRollTypeCode ,
-            s.wPlayType ,
-            s.wChipCode ,
+            --s.wPlayType ,
+            --s.wChipCode ,
             s.wType ,
             s.wCurrCode ,
             s.wEffectYearMth ,
@@ -662,9 +686,9 @@ BEGIN
 
     SELECT  
 		[17. 佣金設定表 wExpireYearMth < wEffectYearMth] = '', 
-		s.wCompNo, s.wAgentCodeIn, s.wRollTypeCode, s.wPlayType, s.wChipCode,
+		s.wCompNo, s.wAgentCodeIn, s.wRollTypeCode, --s.wPlayType, s.wChipCode,
         s.wType, s.wCurrCode, s.wEffectYearMth, s.wExpireYearMth, s.wLineGrp
-    FROM dbo.eSettleItemSet s
+    FROM dbo.eSettleItemSetV2 s
     WHERE s.wExpireYearMth != ''
           AND s.wExpireYearMth < s.wEffectYearMth
     ORDER BY s.wAgentCodeIn;

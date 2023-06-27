@@ -5,6 +5,12 @@ GO
 CREATE PROCEDURE [spq].[GetAgentByAgentCode_UserControl]
 (
 	/*
+		***********************************************************
+		如果改動請通知UPDATE SUNERP-SERVER
+		***********************************************************
+	*/
+
+	/*
 		exec spq.GetAgentByAgentCode_UserControl '', 'AAV616', '', 0, 0
 		exec spqGetAgentByAgentCode '', '0011', '', 0, 0
 		exec spqGetAgentByAgentCode '', '001組 1', '', 0, 0
@@ -23,6 +29,14 @@ CREATE PROCEDURE [spq].[GetAgentByAgentCode_UserControl]
 AS
 BEGIN
 	SET NOCOUNT ON;	
+
+	DECLARE	@sLineGrp AS		NVARCHAR(10) = @pLineGrp,
+    @sAgentCode AS		NVARCHAR(20) = @pAgentCode,
+    @sAgentCodeIn AS	VARCHAR(14) = @pAgentCodeIn,
+    @sCompNo AS			INT = @pCompNo,
+    @sUserRid AS		BIGINT = @pUserRid,
+	@sIncludeTerminate	VARCHAR= @pIncludeTerminate,
+	@sLocation			VARCHAR(50)= @pLocation
 	
 	--IF @@trancount = 0
 	--	SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
@@ -87,29 +101,33 @@ BEGIN
 --	[wHasLabel] VARCHAR(1),
 	[wExpAutoTransfer] CHAR(1),
 	[wNationality] VARCHAR(3),
-	[wIsOtherLineGrp] CHAR(1)
+	[wIsOtherLineGrp] CHAR(1),
+	[wIsCF_INACTIVE] CHAR(1),
+	[wIsCF_NON_STANDARD] CHAR(1),
+	[wIsCF_NON_STANDARD_Label] CHAR(1)
+
 	)
 
---	SELECT * FROM @ResultData
---	RETURN;
+	--SELECT * FROM @ResultData
+	--RETURN;
 
 
-	SET @pCompNo = ISNULL(@pCompNo, 0); -- 如果不加，则ISNULL(wForCompNo, @pCompNo) = @pCompNo在pCompNo = NULL的情况下不成立
-	IF (@pAgentCode != '' AND @pAgentCodeIn = '')
+	SET @sCompNo = ISNULL(@sCompNo, 0); -- 如果不加，则ISNULL(wForCompNo, @sCompNo) = @sCompNo在pCompNo = NULL的情况下不成立
+	IF (@sAgentCode != '' AND @sAgentCodeIn = '')
 	BEGIN
-		-- PRINT @pAgentCode;		
-		SELECT TOP 1 @pAgentCodeIn = wAgentCodeIn FROM mAgent 
-				WHERE ((@pIncludeTerminate != '' AND wStatus = 'I') OR wStatus='A') AND (wAgentCode=@pAgentCode Or wAgentCode_Old=@pAgentCode Or wAgentCode_Src=@pAgentCode) 
+		-- PRINT @sAgentCode;		
+		SELECT TOP 1 @sAgentCodeIn = wAgentCodeIn FROM mAgent 
+				WHERE ((@sIncludeTerminate != '' AND wStatus = 'I') OR wStatus='A' ) AND (wAgentCode=@sAgentCode Or wAgentCode_Old=@sAgentCode Or wAgentCode_Src=@sAgentCode) 
 						And wType Not In ('AUTH')
 	END
 
 	-- 特別檢查, 巿場部不能使用查數易查 V 線 ----------------------------------------------
-	IF EXISTS(SELECT 1 FROM dbo.mUsr u WHERE wDept = 'DEVELOP' AND wLineGrp = '' AND RowID = @pUserRid) BEGIN
-		IF EXISTS(SELECT 1 FROM dbo.mAgent a WHERE wAgentCodeIn = @pAgentCodeIn AND wLineGrp = 'V') BEGIN
-			THROW 60000, N'沒有權限, 如有疑問, 請找資訊科技部協助', 1
-			RETURN;
-		END
-	END
+	--IF EXISTS(SELECT 1 FROM dbo.mUsr u WHERE wDept = 'DEVELOP' AND wLineGrp = '' AND RowID = @sUserRid) BEGIN
+	--	IF EXISTS(SELECT 1 FROM dbo.mAgent a WHERE wAgentCodeIn = @sAgentCodeIn AND wLineGrp = 'V') BEGIN
+	--		THROW 60000, N'沒有權限, 如有疑問, 請找資訊科技部協助', 1
+	--		RETURN;
+	--	END
+	--END
 	------------------------------------------------------------------------------------
 
 	DECLARE
@@ -130,7 +148,7 @@ BEGIN
 		INSERT INTO @sExcludeLineGrp(wLineGrp) SELECT 'P'	
 	END
 
-	SELECT @sUserDept = wDept FROM mUsr WHERE RowID = @pUserRid
+	SELECT @sUserDept = wDept FROM mUsr WHERE RowID = @sUserRid
 
 	CREATE TABLE #sLabel (
 	  wAgentCodeIn VARCHAR(14)
@@ -143,14 +161,47 @@ BEGIN
 	  )
 
 /*
-	IF ISNULL(@pAgentCodeIn,'') != ''
+	IF ISNULL(@sAgentCodeIn,'') != ''
 	BEGIN
 		INSERT INTO #sLabel
 		EXEC [spq].[GetAgentLabel] @pAgentCodeIn,'AGENTSUMMARY'
 	END
 */
-	---------------------------------------------------------------------
+	------------------------------------------------------------------------------------------------------------------------------------------
 
+	--OP#44937 修改達標戶口使用舊錢Logic
+	--所有人當哂不達標(特批除外)
+	DECLARE @sCF_NON_STANDARD CHAR(1) = 'Y'
+
+	--過數卡...公司戶口...SKIP
+	SELECT @sCF_NON_STANDARD = 'N' FROM dbo.mAgent ma WHERE ma.wAgentCodeIn = @sAgentCodeIn AND ma.wType NOT IN ('AGENT')
+	DECLARE @sMaxAgentCategoryYearMth varchar(6) 
+	SELECT TOP 1 @sMaxAgentCategoryYearMth = wYearMth FROM mAgentCategory ORDER BY wYearMth desc
+	SELECT @sCF_NON_STANDARD = 'N' FROM mAgentCategory mc WHERE mc.wValue = @sAgentCodeIn AND mc.wType = 'COMP_ACC' AND mc.wYearMth = @sMaxAgentCategoryYearMth
+	SELECT @sCF_NON_STANDARD = 'N' FROM dbo.mAgent ma WHERE 
+	ma.wAgentCodeIn = @sAgentCodeIn 
+	AND ma.wAgentCode_old IN (
+	N'AA1'
+	,N'A1凍結咭'   
+	,N'AA67'
+	,N'BB1'
+	,N'BB2'
+	,N'BB6'
+	,N'B2'
+	,N'B3B'
+	,N'B6B'
+	,N'CC31'
+	,N'CC32'
+	,N'CC1'
+	,N'GG68'
+	,N'GG1B'
+	,N'KK618'
+	,N'KK222B'
+	,N'MM8'
+	,N'YY1'
+	) AND ma.wType IN ('AGENT','STORE')
+
+	------------------------------------------------------------------------------------------------------------------------------------------
 	;WITH cteMLookup AS (
     	SELECT 
         	* 
@@ -159,7 +210,7 @@ BEGIN
         WHERE 
         	wType IN ('AGENTLEVEL', 'AGENTTYPE')
         AND 
-        	(lu.wUserLineGrp IS NULL OR lu.wUserLineGrp = @pLineGrp) 
+        	(lu.wUserLineGrp IS NULL OR lu.wUserLineGrp = @sLineGrp) 
         AND 
         	lu.wActive = 'Y'
     )
@@ -176,7 +227,7 @@ BEGIN
         LEFT JOIN
         	dbo.fnGetCurrList('', 'HKD', '', '', '') AS cur ON ab.wCurrCode = cur.wCurr
 		WHERE
-    		ab.wAgentCodeIn = @pAgentCodeIn 
+    		ab.wAgentCodeIn = @sAgentCodeIn 
 	),
 	cteAgentRemark AS (
 		SELECT
@@ -185,11 +236,11 @@ BEGIN
 		FROM
     		mAgentRemarkHis arh WITH (NOLOCK)
 		WHERE
-    		wAgentCodeIn = @pAgentCodeIn
+    		wAgentCodeIn = @sAgentCodeIn
 		AND
     		ISNULL(arh.wExpireDatetime, '9999-12-31') >= GETDATE()
 		--AND
-  --  		ISNULL(wForCompNo, @pCompNo) = @pCompNo
+  --  		ISNULL(wForCompNo, @sCompNo) = @sCompNo
 		AND
     		(wLocation = '' OR ',' + wLocation + ',' LIKE '%,' + @sUserDept + ',%')
 	), cteAllCreditTran AS (
@@ -198,6 +249,10 @@ BEGIN
 		SELECT RowID, wAgentCodeIn, wCreditDay, wCreditAmt, wPercent, wStatus FROM arch.vwCreditTran AS vct WITH (nolock)
 	)
 */
+
+	
+
+
 
 	SELECT 
 		a.RowID, a.wCompNo, a.wCageCodeIn, a.wGroupNo, a.wAgentNo, a.wAgentCode, a.wAgentCodeIn, a.wAgentCode_Src, a.wAgentCode_Old, a.wAgentCode_Display, a.wShareGrp,
@@ -218,13 +273,20 @@ BEGIN
         --CASE WHEN (SELECT COUNT(1) FROM #sLabel) > 0 THEN 'Y' ELSE 'N' END AS wHasLabel,
 		a.wExpAutoTransfer,
 		a.wNationality,
-		CASE WHEN selg.wLineGrp IS NULL THEN 'N' ELSE 'Y' END AS wIsOtherLineGrp
+		CASE WHEN selg.wLineGrp IS NULL THEN 'N' ELSE 'Y' END AS wIsOtherLineGrp,
+		ISNULL(mi1.wValue,'N')  AS wIsCF_INACTIVE,
+		@sCF_NON_STANDARD  AS wIsCF_NON_STANDARD,
+		ISNULL(mi2.wValue,'N')  AS wIsCF_NON_STANDARD_Label
 	FROM
 		mAgent a WITH (NOLOCK)
 	LEFT JOIN
 		mAgentExt mae WITH (NOLOCK) ON a.wAgentCodeIn = mae.wAgentCodeIn
 	LEFT JOIN 
 		mAgentIdentity mi ON a.wAgentCodeIn = mi.wAgentCodeIn AND mi.wType = 'STAR'
+	LEFT JOIN 
+		mAgentIdentity mi1 ON a.wAgentCodeIn = mi1.wAgentCodeIn AND mi1.wType = 'CF_INACTIVE'
+	LEFT JOIN 
+		mAgentIdentity mi2 ON a.wAgentCodeIn = mi2.wAgentCodeIn AND mi2.wType = 'CF_NON_STANDARD'
 --	LEFT JOIN
 --		cteAllCreditTran ct ON a.wAgentCodeIn = ct.wAgentCodeIn AND ct.wStatus='O'
 --	LEFT JOIN
@@ -240,13 +302,13 @@ BEGIN
 --	CROSS JOIN
 --		cteAgentRemark arh
 	WHERE
-		(@pLineGrp = '' OR a.wLineGrp = @pLineGrp OR a.wViewGrp = @pLineGrp)
+		(@sLineGrp = '' OR a.wLineGrp = @sLineGrp OR a.wViewGrp = @sLineGrp)
 	AND
-		a.wAgentCodeIn = @pAgentCodeIn
+		a.wAgentCodeIn = @sAgentCodeIn
 	AND
-		((@pIncludeTerminate != '' AND a.wStatus = 'I') OR a.wStatus='A')
+		((@sIncludeTerminate != '' AND a.wStatus = 'I') OR a.wStatus='A' )
 	AND
-		a.wType IN ('AGENT','STORE','STOREC')
+		a.wType IN ('AGENT','STORE','STOREC', 'SYS')
 	--OPTION (RECOMPILE);
 
 
@@ -254,5 +316,6 @@ BEGIN
 		DROP TABLE #sLabel
 
 END
+
 
 GO

@@ -255,9 +255,11 @@ BEGIN
     SELECT *
     FROM dbo.fnGetCurrList_All('', '', '', '');
 
+	DECLARE @sFixCurrCode VARCHAR(100) = 'HKD,CNY,USD,VND,TWD,KRW,PHP,AUD'
+
     --------------------------------------------------------------------------------------------------------------------------------
 
-    WITH comp (wCompNo, wCageCodeIn, wLocation, wCName, wCageCName, wStatus, wSortSeq, wCurrCode, wCurrCodeAvailable) AS
+    ;WITH comp (wCompNo, wCageCodeIn, wLocation, wCName, wCageCName, wStatus, wSortSeq, wCurrCode, wCurrCodeAvailable) AS
     (
         SELECT mc.wCompNo,
                cg.wCageCodeIn,
@@ -266,8 +268,10 @@ BEGIN
                cg.wCName,
                cg.wStatus,
                mc.wSortSeq,
-               CAST(LEFT(mc.wCurrCodeAvailable, CHARINDEX(',', mc.wCurrCodeAvailable + ',') - 1) AS NVARCHAR(MAX)),
-               STUFF(mc.wCurrCodeAvailable, 1, CHARINDEX(',', mc.wCurrCodeAvailable + ','), '')
+               --CAST(LEFT(mc.wCurrCodeAvailable, CHARINDEX(',', mc.wCurrCodeAvailable + ',') - 1) AS NVARCHAR(MAX)),
+               --STUFF(mc.wCurrCodeAvailable, 1, CHARINDEX(',', mc.wCurrCodeAvailable + ','), '')
+			   CAST(LEFT(@sFixCurrCode, CHARINDEX(',', @sFixCurrCode + ',') - 1) AS NVARCHAR(MAX)),
+			   STUFF(@sFixCurrCode, 1, CHARINDEX(',', @sFixCurrCode + ','), '') AS wCurrCodeAvailable
         FROM dbo.mCompany AS mc
         INNER JOIN dbo.mCage AS cg
             ON cg.wCompNo = mc.wCompNo
@@ -281,6 +285,7 @@ BEGIN
                comp.wSortSeq,
                CAST(LEFT(comp.wCurrCodeAvailable, CHARINDEX(',', comp.wCurrCodeAvailable + ',') - 1) AS NVARCHAR(MAX)),
                STUFF(comp.wCurrCodeAvailable, 1, CHARINDEX(',', comp.wCurrCodeAvailable + ','), '')
+			   --@sFixCurrCode
         FROM comp
         WHERE comp.wCurrCodeAvailable > ''
     )

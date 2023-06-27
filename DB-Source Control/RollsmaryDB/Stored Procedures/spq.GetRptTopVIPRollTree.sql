@@ -20,7 +20,9 @@ CREATE PROCEDURE [spq].[GetRptTopVIPRollTree]
 	@pVVIP int = 0,
 	@pHolder int = 0,
 	@pGolden int = 0,
-	@pNormal int = 0
+	@pNormal int = 0,
+	@pWithHiddenPlay AS VARCHAR(1) = 'N' --OP#44929,保密玩
+
 	--@pHolderLine int = 0,
 	--@pHolderGroup int = 0
 )
@@ -53,7 +55,7 @@ BEGIN
 		wCurrCode varchar(3)
 	)
 	SELECT * FROM  @Result	RETURN
-	*/
+	--*/
 
 	declare @sToday datetime = getdate()
 	declare @sDefaultMainCompNo int , @sDefaultMainCageCodeIn varchar(14)
@@ -219,16 +221,17 @@ BEGIN
 	--All RollTran
 	;WITH cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode
+		Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode, wIsHiddenPlay
 		from arch.vwRollTran WITH (nolock)
 		UNION ALL
-		Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode
+		Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode, wIsHiddenPlay
 		from dbo.eRollTran WITH (nolock)
 	)
 	SELECT DISTINCT rt.* INTO #sAllRollTran
 	FROM cteAllRollTran rt WITH (nolock)
 	INNER JOIN #taUserList usr on usr.rAgentCodeIn = rt.wAgentCodeIn
 	WHERE ISNULL(rt.wShowType,'') in ('','BX','E')
+	AND (rt.wIsHiddenPlay = 'N' OR @pWithHiddenPlay = 'Y')--OP#44929,保密玩
 
 	;WITH cteAllRollTranDtl AS
 	(

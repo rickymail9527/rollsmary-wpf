@@ -76,25 +76,26 @@ BEGIN
 							ON q.wRefNo = cm.wRefNo
 							-- 如果綜合同時還多單...回單時間有誤差
 							WHERE wCurDateTime <= DATEADD(SECOND,15,@pDateTime) AND 
-							(q.wTranType <> 'CIO' AND q.wTranType <> 'SO' AND q.wTranType <> 'IO')),
+							(q.wTranType <> 'CIO' AND q.wTranType <> 'SO' AND q.wTranType <> 'IO' AND q.wTranType <> 'PO')),
 			@pAmount = (SELECT SUM(wAmount) 
 						FROM cteView q
 						INNER JOIN cteMarker cm
 						ON q.wRefNo = cm.wRefNo
-						WHERE (q.wTranType = 'CIO' OR q.wTranType = 'SO' OR q.wTranType = 'IO')),
+						WHERE (q.wTranType = 'CIO' OR q.wTranType = 'SO' OR q.wTranType = 'IO' OR q.wTranType = 'PO')),
 			@pBorrower = (SELECT TOP 1 wBorrower 
 						 FROM cteView q
 						 INNER JOIN cteMarker cm
 						 ON q.wRefNo = cm.wRefNo
-						 WHERE (q.wTranType = 'CIO' OR q.wTranType = 'SO' OR q.wTranType = 'IO')),
+						 WHERE (q.wTranType = 'CIO' OR q.wTranType = 'SO' OR q.wTranType = 'IO' OR q.wTranType = 'PO')),
 			@pCustIDNo = (SELECT TOP 1 wCustIDNo 
 						 FROM cteView q
 						 INNER JOIN cteMarker cm
 						 ON q.wRefNo = cm.wRefNo
-						 WHERE (q.wTranType = 'CIO' OR q.wTranType = 'SO' OR q.wTranType = 'IO'))
+						 WHERE (q.wTranType = 'CIO' OR q.wTranType = 'SO' OR q.wTranType = 'IO' OR q.wTranType = 'PO'))
 
 
 	SET @pResult = ISNULL(@pAmount,0) - ISNULL(@pOutStanding,0)
 
 END
+
 GO

@@ -110,7 +110,7 @@ BEGIN
 				FROM mAgent
 				WHERE wAgentCodeIn = @pAgentCodeIn
 					AND wType IN ('AGENT', 'STORE', 'STOREC')
-					AND wStatus = 'A'
+					AND wStatus IN ('A','I')
 				) = 0
 		BEGIN
 			SET @pErrCode_In = 2;

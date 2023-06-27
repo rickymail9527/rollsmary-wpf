@@ -1316,5 +1316,3 @@ END;
 
 
 GO
-GRANT EXECUTE ON  [spq].[GetManagementMonitorListV2] TO [ITUserSU]
-GO

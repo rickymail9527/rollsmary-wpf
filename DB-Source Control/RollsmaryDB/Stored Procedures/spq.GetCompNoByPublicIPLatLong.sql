@@ -40,5 +40,4 @@ BEGIN
 	SELECT @CompNo AS wCompNo;
     
 END
-
 GO

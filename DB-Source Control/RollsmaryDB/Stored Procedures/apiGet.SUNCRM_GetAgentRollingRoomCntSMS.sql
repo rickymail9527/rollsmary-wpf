@@ -9,7 +9,13 @@ CREATE PROC [apiGet].[SUNCRM_GetAgentRollingRoomCntSMS]
 AS
     BEGIN
         SET NOCOUNT ON;
-        
+
+--DECLARE
+--    @pXMLFilter XML =  N'<Filter pLunarCalendar="Y" pFirstStartDate="2017-09-20T00:00:00Z" pFirstEndDate="2017-09-30T00:00:00Z" pSecondStartDate="2017-10-01T00:00:00Z" pSecondEndDate="2017-10-11T00:00:00Z"></Filter>',
+--    @pErrCode   INT ,
+--    @pErrMsg    NVARCHAR(200) 
+    
+	 
         -- dbml
         -----------------------------------------------------------
         --DECLARE @vResult TABLE (wValue NVARCHAR(MAX));
@@ -67,15 +73,17 @@ AS
             SET @pErrCode = 50001;
             RETURN;
         END
-
+		
         CREATE TABLE #vDateRange(wDate DATE PRIMARY KEY);
-        CREATE TABLE #vFirstDateRange(wDate DATE, RowNum INT, wAgentCnt INT, wRoomCnt INT, wRollingHKD NUMERIC(18, 4));
-        CREATE TABLE #vSecondDateRange(wDate DATE, RowNum INT, wAgentCnt INT, wRoomCnt INT, wRollingHKD NUMERIC(18, 4));
+        CREATE TABLE #vFirstDateRange(wDate DATE, RowNum INT, wAgentCnt INT, wRoomCnt INT, wRollingHKD NUMERIC(18, 4), wBkRoomAgentCnt INT);
+        CREATE TABLE #vSecondDateRange(wDate DATE, RowNum INT, wAgentCnt INT, wRoomCnt INT, wRollingHKD NUMERIC(18, 4), wBkRoomAgentCnt INT);
         CREATE TABLE #vCompany(wCompNo INT PRIMARY KEY);
         CREATE TABLE #vRollingResult(wAgentCodeIn VARCHAR(14), wDate DATE, wRollingHKD NUMERIC(18, 4), PRIMARY KEY(wAgentCodeIn, wDate));
         CREATE TABLE #vRollingCntResult(wDate DATE, wRollingHKD NUMERIC(18, 4), PRIMARY KEY (wDate));
         CREATE TABLE #vRollingAgentCntResult(wDate DATE, wAgentCnt INT, PRIMARY KEY(wDate));
-        CREATE TABLE #vDeptReqRoom(wDate DATE, wBookedQty INT, PRIMARY KEY (wDate));
+        CREATE TABLE #vDeptReqRoomByDate(wDate DATE, wBookedQty INT, PRIMARY KEY (wDate));
+		CREATE TABLE #vDeptReqRoomByAgentCodeIn(wDate DATE, wBookedAgentQty INT, PRIMARY KEY (wDate));
+		CREATE TABLE #vDeptReqRoom(wDate DATE, wReqAgentCodeIn VARCHAR(14));
 
         -- 把時間段轉成每一日（計算每一日轉碼數）
         -----------------------------------------------------------
@@ -158,14 +166,15 @@ AS
         GROUP BY wDate;
         -----------------------------------------------------------
 
-        -- 每日訂房數量
+        -- 每日訂房數量, 訂房戶口
         -----------------------------------------------------------
-        INSERT INTO #vDeptReqRoom (
+        INSERT INTO #vDeptReqRoom
+        (
             wDate,
-            wBookedQty
+            wReqAgentCodeIn
         )
         SELECT  dr.wDate,
-                wBookedQty = COUNT(1)
+                eb.wReqAgentCodeIn
         FROM #vDateRange dr
         INNER JOIN CRM.dbo.eHotelCheckIn ci WITH (NOLOCK) ON ci.wBookingDate = dr.wDate AND ci.wStatus = 'A'
         INNER JOIN CRM.dbo.eBookingRoom br WITH (NOLOCK) ON br.RowID = ci.wRoomBookingRid AND br.wStatus = 'A'
@@ -174,7 +183,32 @@ AS
         WHERE br.wPaymentMethod <> 'OS' -- 唔包海外點
             AND br.wBookingStatus IN ( 'C', 'CI', 'CO' ) /*C = Completed, CI = Check In, CO = Check Out*/
             AND eb.wDebitAgentCodeIn <> '9500026289' -- 唔包 “公司房”
-        GROUP BY dr.wDate;
+    
+		INSERT INTO #vDeptReqRoomByDate
+		(
+		    wDate,
+		    wBookedQty
+		)
+		SELECT  vdrr.wDate,
+        wBookedQty = COUNT(1)
+        FROM #vDeptReqRoom vdrr
+        GROUP BY vdrr.wDate;
+		
+		--訂房戶口
+		;WITH cteDistinctDeptReqRoom AS (
+		SELECT DISTINCT vdrr.wDate, vdrr.wReqAgentCodeIn
+		FROM #vDeptReqRoom AS vdrr
+		)
+		INSERT INTO #vDeptReqRoomByAgentCodeIn
+		(
+		    wDate,
+		    wBookedAgentQty
+		)
+		SELECT DISTINCT cddrr.wDate,
+        wBookedAgentQty = COUNT(1)
+        FROM cteDistinctDeptReqRoom cddrr
+        GROUP BY cddrr.wDate
+		
         -----------------------------------------------------------
         
         -- First: 當日轉碼戶口、轉碼數、房數
@@ -182,11 +216,13 @@ AS
         UPDATE fdr
         SET wAgentCnt   = ISNULL(racr.wAgentCnt, 0),
             wRollingHKD = ISNULL(rcr.wRollingHKD, 0),
-            wRoomCnt    = ISNULL(drr.wBookedQty, 0)
+            wRoomCnt    = ISNULL(drr.wBookedQty, 0),
+			wBkRoomAgentCnt = ISNULL(vdrrbaci.wBookedAgentQty, 0)
         FROM #vFirstDateRange fdr
         LEFT JOIN #vRollingAgentCntResult racr ON racr.wDate = fdr.wDate
         LEFT JOIN #vRollingCntResult rcr ON rcr.wDate = fdr.wDate
-        LEFT JOIN #vDeptReqRoom drr ON drr.wDate = fdr.wDate;
+        LEFT JOIN #vDeptReqRoomByDate drr ON drr.wDate = fdr.wDate
+		LEFT JOIN #vDeptReqRoomByAgentCodeIn AS vdrrbaci ON vdrrbaci.wDate = fdr.wDate;
         -----------------------------------------------------------
 
         -- First: 當日轉碼戶口、轉碼數、房數
@@ -194,21 +230,25 @@ AS
         UPDATE sdr
         SET wAgentCnt   = ISNULL(racr.wAgentCnt, 0),
             wRollingHKD = ISNULL(rcr.wRollingHKD, 0),
-            wRoomCnt    = ISNULL(drr.wBookedQty, 0)
+            wRoomCnt    = ISNULL(drr.wBookedQty, 0),
+			wBkRoomAgentCnt = ISNULL(vdrrbaci.wBookedAgentQty, 0)
         FROM #vSecondDateRange sdr
         LEFT JOIN #vRollingAgentCntResult racr ON racr.wDate = sdr.wDate
         LEFT JOIN #vRollingCntResult rcr ON rcr.wDate = sdr.wDate
-        LEFT JOIN #vDeptReqRoom drr ON drr.wDate = sdr.wDate;
+        LEFT JOIN #vDeptReqRoomByDate drr ON drr.wDate = sdr.wDate
+		LEFT JOIN #vDeptReqRoomByAgentCodeIn AS vdrrbaci ON vdrrbaci.wDate = sdr.wDate;
         -----------------------------------------------------------
 
-        SELECT  wFirstDate        = fdr.wDate,
-                wFirstAgentCnt    = fdr.wAgentCnt,
-                wFirstRollingHKD  = fdr.wRollingHKD / 100000000,
-                wFirstRoomCnt     = fdr.wRoomCnt,
-                wSecondDate       = sdr.wDate,
-                wSecondAgentCnt   = sdr.wAgentCnt,
-                wSecondRollingHKD = sdr.wRollingHKD / 100000000,
-                wSecondRoomCnt    = sdr.wRoomCnt
+        SELECT  wFirstDate			 = fdr.wDate,
+                wFirstAgentCnt		 = fdr.wAgentCnt,
+                wFirstRollingHKD	 = fdr.wRollingHKD / 100000000,
+                wFirstRoomCnt		 = fdr.wRoomCnt,
+				wFirstBkRoomAgentCnt = fdr.wBkRoomAgentCnt,
+                wSecondDate			 = sdr.wDate,
+                wSecondAgentCnt		 = sdr.wAgentCnt,
+                wSecondRollingHKD	 = sdr.wRollingHKD / 100000000,
+                wSecondRoomCnt		 = sdr.wRoomCnt,
+				wSecondBkRoomAgentCnt    = sdr.wBkRoomAgentCnt
         INTO #vResult
         FROM #vFirstDateRange fdr
         INNER JOIN #vSecondDateRange sdr ON sdr.RowNum = fdr.RowNum;
@@ -219,13 +259,17 @@ AS
                 SELECT CONCAT(
                             CHAR(10), 
                             CHAR(10),
-                            FORMAT(wFirstDate, 'yyyy/M/d'), IIF(@pLunarCalendar = 'Y', FORMAT(wFirstDate, ' yyyy-MM-dd'), ''),
+                           --FORMAT(wFirstDate, 'yyyy/M/d'), IIF(@pLunarCalendar = 'Y', FORMAT(wFirstDate, ' yyyy-MM-dd'), ''),
+							FORMAT(wFirstDate, 'yyyy/M/d'),
                             ' vs ',
-                            FORMAT(wSecondDate, 'yyyy/M/d'), IIF(@pLunarCalendar = 'Y', FORMAT(wSecondDate, ' yyyy-MM-dd'), ''),
+                            --FORMAT(wSecondDate, 'yyyy/M/d'), IIF(@pLunarCalendar = 'Y', FORMAT(wSecondDate, ' yyyy-MM-dd'), ''),
+							FORMAT(wSecondDate, 'yyyy/M/d'), IIF(@pLunarCalendar = 'Y', ' ' + right(dbo.fn_GetLunar(wFirstDate), charindex(N'月', reverse(dbo.fn_GetLunar(wFirstDate))) - 1), ''), --OP 42827  xxxx/xx/xx vs yyyy/yy/yy 的後面加上 firstDate 的初幾
                             CHAR(10),
                             N'戶口：', IIF(wFirstDate > @sToday, N'未定', CONCAT('[', FORMAT(wFirstAgentCnt, '#,##0'), ']', '(css://text?sp_text_color=', IIF(wFirstAgentCnt >= wSecondAgentCnt, '#89BF76', '#E59393'), ')')), ' ', '(', FORMAT(wSecondAgentCnt, '#,##0'), ')',
                             CHAR(10),
                             N'轉碼：', IIF(wFirstDate > @sToday, N'未定', CONCAT('[', FORMAT(wFirstRollingHKD, N'#,##0.##億'), ']', '(css://text?sp_text_color=', IIF(wFirstRollingHKD >= wSecondRollingHKD, '#89BF76', '#E59393'), ')')), ' ', '(', FORMAT(wSecondRollingHKD, N'#,##0.##億'), ')',
+							 CHAR(10),
+                            N'訂房戶口：', '[', FORMAT(wFirstBkRoomAgentCnt, '#,##0'), ']', '(css://text?sp_text_color=', IIF(wFirstBkRoomAgentCnt >= wSecondBkRoomAgentCnt, '#89BF76', '#E59393'), ')', ' ',  '(', FORMAT(wSecondBkRoomAgentCnt, '#,##0'), ')',
                             CHAR(10),
                             N'房數：', '[', FORMAT(wFirstRoomCnt, '#,##0'), ']', '(css://text?sp_text_color=', IIF(wFirstRoomCnt >= wSecondRoomCnt, '#89BF76', '#E59393'), ')', ' ',  '(', FORMAT(wSecondRoomCnt, '#,##0'), ')'
                         ) 
@@ -237,6 +281,7 @@ AS
             SELECT wValue = CONCAT(N'澳門區同期數據比對：', CHAR(10), CHAR(10), @sResult);
         END
         
+	
         IF OBJECT_ID('tempdb..#vDateRange') IS NOT NULL
             DROP TABLE #vDateRange;
 
@@ -260,6 +305,12 @@ AS
 
         IF OBJECT_ID('tempdb..#vDeptReqRoom') IS NOT NULL
             DROP TABLE #vDeptReqRoom;
+
+        IF OBJECT_ID('tempdb..#vDeptReqRoomByDate') IS NOT NULL
+            DROP TABLE #vDeptReqRoomByDate;
+
+        IF OBJECT_ID('tempdb..#vDeptReqRoomByAgentCodeIn') IS NOT NULL
+            DROP TABLE #vDeptReqRoomByAgentCodeIn;
 
         IF OBJECT_ID('tempdb..#vResult') IS NOT NULL
             DROP TABLE #vResult;

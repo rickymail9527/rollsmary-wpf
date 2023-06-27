@@ -623,25 +623,25 @@ BEGIN
     SELECT '1', '4', d.wSecondGroupCode, d.wAgentCodeIn, d.wRefRID FROM cteData AS d;
 
     --當月殺數及轉碼排名名股東/代理/玩家飯局
-    WITH cteCreditMaxDate AS
-    (
-	   SELECT
-		  mac.wAgentCodeIn,
-		  MAX(mac.wDate) AS wDate
-	   FROM dbo.mAgentCredit AS mac
-	   WHERE mac.wDate >= @sCurMonthStartDate
-		    AND mac.wDate < @sCurMonthEndDate
-	   GROUP BY mac.wAgentCodeIn
-    ),
-	    cteShareAgent AS
-    (
-	   SELECT mac.wAgentCodeIn
-	   FROM dbo.mAgentCredit AS mac
-	   INNER JOIN cteCreditMaxDate AS cmd ON cmd.wAgentCodeIn = mac.wAgentCodeIn
-									 AND mac.wDate = cmd.wDate
-	   WHERE mac.wCapitalAmt > 0
-    )
-    SELECT * INTO #sShareAgent FROM cteShareAgent;
+    --WITH cteCreditMaxDate AS
+    --(
+	   --SELECT
+		  --mac.wAgentCodeIn,
+		  --MAX(mac.wDate) AS wDate
+	   --FROM dbo.mAgentCredit AS mac
+	   --WHERE mac.wDate >= @sCurMonthStartDate
+		  --  AND mac.wDate < @sCurMonthEndDate
+	   --GROUP BY mac.wAgentCodeIn
+    --),
+	   -- cteShareAgent AS
+    --(
+	   --SELECT mac.wAgentCodeIn
+	   --FROM dbo.mAgentCredit AS mac
+	   --INNER JOIN cteCreditMaxDate AS cmd ON cmd.wAgentCodeIn = mac.wAgentCodeIn
+				--					 AND mac.wDate = cmd.wDate
+	   --WHERE mac.wCapitalAmt > 0
+    --)
+    --SELECT * INTO #sShareAgent FROM cteShareAgent;
 
     WITH cteData AS
     (

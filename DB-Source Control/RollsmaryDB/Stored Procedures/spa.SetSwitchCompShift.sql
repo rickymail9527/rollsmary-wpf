@@ -16,6 +16,12 @@ AS
     BEGIN
         SET NOCOUNT ON;
 
+		IF EXISTS (SELECT 1 FROM dbo.eCompShift ecs WHERE ecs.wComplete = 0 AND DATEADD(MINUTE, 5, ecs.wStartDateTime) >= dbo.fnUTC8Now() AND ecs.wCompNo = @pCompNo) -- 2023-06-19 OP#606, SE CAGE- 賬房不能同時不同系統進行[越南會安]和[會安中央]截更
+		BEGIN
+			RAISERROR (N'不能重覆截更', 16, 1);
+			RETURN;
+		END
+
 	----------------------------------------------------------------------------------------------------------------------
         DECLARE @sRID BIGINT ,
             @sPrcSwitchDate DATETIME ,
@@ -233,6 +239,4 @@ AS
                 wPeriodCodeIn = @sPeriodCodeIn ,
                 wLineGrp = '';
     END;
-
-
 GO

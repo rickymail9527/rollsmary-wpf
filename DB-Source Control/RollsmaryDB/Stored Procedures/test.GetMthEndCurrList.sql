@@ -7,7 +7,7 @@ CREATE PROCEDURE [test].[GetMthEndCurrList]
 	/*
 		版面: 查數易 --> 積分概況, [spa].[SetMthEndInfo]
 		exec [spq].[GetMthEndCurrList] '201804'
-		exec [test].[GetMthEndCurrList] '201804'
+		exec [test].[GetMthEndCurrList] '202306'
 	*/
 	@pSettlePeriod VARCHAR(6)
 )
@@ -39,7 +39,37 @@ BEGIN
 		wFxRateDaily		NUMERIC(12,6) default 0, 
 		wFxRateDivideDaily	NUMERIC(12,6) default 0
 	);
+	SELECT * FROM @sSettleCurrList; RETURN;
 	*/
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pSettlePeriod, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheMthEndFxRate VARCHAR(1),
+			@sUseArcheRollTran VARCHAR(1),
+			@sUseArcheBFTran VARCHAR(1),
+			@sUseArcheExpTran VARCHAR(1);
+
+	SET @sTable = 'eMthEndFxRate';
+	SET @sDateTime = CONCAT(@pSettlePeriod, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheMthEndFxRate OUTPUT;	
+
+	SET @sTable = 'eRollTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
+
+	SET @sTable = 'eBFTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheBFTran OUTPUT;
+						
+	SET @sTable = 'eExpTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheExpTran OUTPUT;
 	DECLARE @sSettleCurrList table
 	(	
 		wYearMth			VARCHAR(6),
@@ -63,7 +93,6 @@ BEGIN
 	( 'CNY','HKD' ),
 	( 'CNY','PHP' ),
 	( 'HKD','PHP' ),
-	( 'HKD','TWD' ),
 	( 'PHP','TWD' ),
 	( 'PHP','USD' ),
 	( 'USD','HKD' ),
@@ -102,7 +131,7 @@ BEGIN
 			vmefr.wFxRateDaily, 
 			vmefr.wFxRateDivideDaily,
 			vmefr.wType
-			FROM arch.vwMthEndFxRate AS vmefr
+			FROM arch.vwMthEndFxRate AS vmefr WHERE @sUseArcheMthEndFxRate = 'Y'
     )
     SELECT * INTO #sAllMthEndFxRate FROM cteAllMthEndFxRate WHERE cteAllMthEndFxRate.wYearMth = @pSettlePeriod AND cteAllMthEndFxRate.wType = 'MTH_END_SETTLE';
 
@@ -125,33 +154,29 @@ BEGIN
 	end
 	else
 	BEGIN
-		
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pSettlePeriod, '01'))
-
 		;With cteAllRollTran AS
 		(
-			Select RowID, wCurrCode, wPeriodCodeIn, wTableType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wCurrCode, wPeriodCodeIn, wTableType from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select RowID, wCurrCode, wPeriodCodeIn, wTableType  from dbo.eRollTran WITH (nolock)
 		),
 		cteAllIOUPenalty AS 
 		(
 			 SELECT eip.wCurrCode, eip.wPeriodCodeIn, eip.wStatus FROM dbo.eIOUPenalty AS eip
-			 UNION ALL
-			 SELECT vip.wCurrCode, vip.wPeriodCodeIn, vip.wStatus FROM arch.vwIOUPenalty AS vip
+			--  UNION ALL
+			--  SELECT vip.wCurrCode, vip.wPeriodCodeIn, vip.wStatus FROM arch.vwIOUPenalty AS vip
 		),
 		cteAllBFTran AS
 		(
 			 SELECT ebt.wCurrCode, ebt.wItemGrp, ebt.wActionType, ebt.wStatus, ebt.wExpirePeriod FROM dbo.eBFTran AS ebt
 			 UNION ALL
-			 SELECT vbt.wCurrCode, vbt.wItemGrp, vbt.wActionType, vbt.wStatus, vbt.wExpirePeriod FROM arch.vwBFTran AS vbt
+			 SELECT vbt.wCurrCode, vbt.wItemGrp, vbt.wActionType, vbt.wStatus, vbt.wExpirePeriod FROM arch.vwBFTran AS vbt WHERE @sUseArcheBFTran = 'Y'
 		),
 		cteAllExpTran AS 
 		(
 		  SELECT eet.wCurCode, eet.wPeriodCodeIn FROM dbo.eExpTran AS eet
 		  UNION ALL
-		  SELECT vet.wCurCode, vet.wPeriodCodeIn FROM arch.vwExpTran AS vet
+		  SELECT vet.wCurCode, vet.wPeriodCodeIn FROM arch.vwExpTran AS vet WHERE @sUseArcheExpTran = 'Y'
 		)
 		insert into #sTempCurrList_MEC
 		select 
@@ -196,10 +221,13 @@ BEGIN
 		--INNER JOIN mCage cg
 		--	on cg.wCageCodeIn = b.wCageCodeIn
 		Where 		
-			b.wItemGrp = 'DRINK' 
+			(
+			(b.wItemGrp = 'DRINK' AND b.wExpirePeriod >= @pSettlePeriod)
+			OR
+			b.wItemGrp = 'BFEXP')
 			AND b.wActionType = '' 
 			AND b.wStatus = 'O' 
-			AND b.wExpirePeriod >= @pSettlePeriod
+			
 		Group by b.wCurrCode
 
 		union
@@ -223,6 +251,9 @@ BEGIN
 		inner join #sTempCurrList_MEC tcl2
 			on tcl.wCurrCode <> tcl2.wCurrCode
 		order by tcl.wCurrCode
+
+		SELECT * FROM #sTempCurrList_MEC;
+		SELECT * FROM #sCurrList_MEC;
 
 
 		-- Month
@@ -342,8 +373,8 @@ BEGIN
                wToCurrCode ,
                wFxRate ,
                wFxRateDivide ,
-               wFxRateDaily ,
-               wFxRateDivideDaily 
+               wFxRate AS wFxRateDaily , -- for testing
+               wFxRateDivide AS wFxRateDivideDaily  -- for testing
 		FROM @sSettleCurrList cl
 		order by cl.wCurrCode
 
@@ -364,4 +395,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAllMthEndFxRate') IS NOT NULL
 		DROP TABLE #sAllMthEndFxRate
 END
+
 GO

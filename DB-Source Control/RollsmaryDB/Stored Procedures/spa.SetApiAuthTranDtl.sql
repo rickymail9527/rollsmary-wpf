@@ -101,6 +101,69 @@ CREATE PROCEDURE [spa].[SetApiAuthTranDtl]
 	
             SELECT  RowID = RowID
             FROM    #sDataSet_SetApiAuthTranDtl;
+
+
+			-- Agent 入面LABEL - CF_HADTRANSACTION -- 用於免審批限額 -- 戶主/幕佬用IPAD3BO
+			IF	@pActionType = 'I' 
+			AND EXISTS (SELECT 1 
+			FROM eApiAuthTran eaat 
+			INNER JOIN #sDataSet_SetApiAuthTranDtl dtl 
+			ON eaat.RowID = dtl.wRefRowID
+			LEFT JOIN dbo.mAgent ma
+			ON eaat.wAgentCodeIn_Auth = ma.wAgentCodeIn			
+			AND ma.wStatus = 'A'
+			WHERE dtl.wProcessID = 'RESPONSE_CHECKING_PASS'
+				AND eaat.wType IN ('IPAD3BO','PITPAD')
+				AND eaat.wProcessType = 'IVR_PARTIAL'
+				AND (eaat.wAgentCodeIn_Auth = '' OR ma.wAuthIdentity IN ('BOSS','OWNER'))  )
+			BEGIN
+				IF (SELECT COUNT(1)
+				FROM #sDataSet_SetApiAuthTranDtl dtl
+				INNER JOIN dbo.eApiAuthTran eaat		
+				ON dtl.wRefRowID = eaat.RowID
+				LEFT JOIN dbo.mAgentIdentity mai 						
+				ON mai.wAgentCodeIn = eaat.wAgentCodeIn				
+				AND eaat.wType IN ('IPAD3BO','PITPAD')
+				AND eaat.wProcessType = 'IVR_PARTIAL' 
+				AND mai.wType = 'CF_HADTRANSACTION'
+				WHERE dtl.wProcessID = 'RESPONSE_CHECKING_PASS' 
+				AND mai.RowID IS NULL ) > 0
+				BEGIN
+
+					DECLARE @sAgentIdentityXML NVARCHAR(max)
+					SET @sAgentIdentityXML = 
+					(SELECT eaat.wAgentCodeIn,
+						0 AS wDeptRid,
+						'CF_HADTRANSACTION' AS wType,
+						'Y' AS wValue,
+						GETDATE() AS wCurDateTime,
+						1000000000 AS wUpdBy,
+						GETDATE() AS wUpdDt,
+						'' AS wRemark,
+						NULL AS wAithBy,
+						'I' AS RecordState
+						FROM #sDataSet_SetApiAuthTranDtl dtl
+						INNER JOIN dbo.eApiAuthTran eaat		
+						ON dtl.wRefRowID = eaat.RowID
+						LEFT JOIN dbo.mAgentIdentity mai 						
+						ON mai.wAgentCodeIn = eaat.wAgentCodeIn				
+						AND eaat.wType IN ('IPAD3BO','PITPAD')
+						AND eaat.wProcessType = 'IVR_PARTIAL' 
+						AND mai.wType = 'CF_HADTRANSACTION'
+						WHERE dtl.wProcessID = 'RESPONSE_CHECKING_PASS' 
+						AND mai.RowID IS NULL
+					FOR XML RAW('Record'), ROOT('DataSet'))
+
+					DECLARE @pmiErrCode INT,
+					        @pmiErrMsg NVARCHAR(200);
+					EXEC spa.SetAgentIdentity @pXML = @sAgentIdentityXML,                 -- xml
+					                          @pMainCompNo = @pMainCompNo,             -- int
+					                          @pIsReturnRowID = 'N',         -- char(1)
+					                          @pNonceToken = '',            -- varchar(64)
+					                          @pErrCode = @pmiErrCode OUTPUT, -- int
+					                          @pErrMsg = @pmiErrMsg OUTPUT;    -- nvarchar(200)
+				END; 
+			END
 				
 	        IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
 	        	COMMIT

@@ -193,7 +193,7 @@ BEGIN
                                        OR ISNULL(@pYearMth, '') = ''
                                    )
                                    AND d.wTranType = 'CS'
-                                   AND d.wStoreType = 'WIN'
+                                   AND d.wStoreType IN ('WIN','WIN_N')
                                    AND d.wIsInternal = 'N',
                                    d.wCashChip * d.wFxRate,
                                    0)
@@ -225,7 +225,7 @@ BEGIN
                                      	                                         OR ISNULL(@pYearMth, '') = ''
                                      	                                     )
                                      	                                     AND
-                                     */ d.wStoreType = 'WIN'
+                                     */ d.wStoreType IN ('WIN','WIN_N')
                                      /*AND d.wIsInternal = 'N'*/,
                                      d.wCashChip * d.wFxRate * IIF(d.wTranType = 'CR', -1, 1),
                                      0)
@@ -237,7 +237,7 @@ BEGIN
                                         	                                            OR ISNULL(@pYearMth, '') = ''
                                         	                                        )
                                         	                                        AND
-                                        */ d.wStoreType = 'STORE_C'
+                                        */ d.wStoreType IN ('STORE_C','STORE_C_N')
                                         /*AND d.wIsInternal = 'N'*/,
                                         d.wCashChip * d.wFxRate * IIF(d.wTranType = 'CR', -1, 1),
                                         0)
@@ -387,7 +387,7 @@ BEGIN
             FROM cteData AS d
             INNER JOIN cteAllIOU AS iou
                 ON iou.wRefNo = d.wRefNo
-                   AND iou.wTranType IN ( 'SR', 'IR', 'CIR' )
+                   AND iou.wTranType IN ( 'SR', 'IR', 'CIR','PR' )
             LEFT JOIN #sCurrRate AS scr
                 ON iou.wCurrCode = scr.wToCurrCode
             WHERE d.wTranType LIKE '%O%'
@@ -444,7 +444,7 @@ BEGIN
         FROM cteAllIOU AS iou WITH (NOLOCK)
         LEFT JOIN #sCurrRate AS scr
             ON iou.wCurrCode = scr.wToCurrCode
-        WHERE iou.wTranType IN ( 'SO', 'IO', 'CIO' )
+        WHERE iou.wTranType IN ( 'SO', 'IO', 'CIO','PO' )
               AND
               (
                   ISNULL(iou.wLastSettleDate, '1900-01-01') > @sOverdueCompareDate
@@ -600,6 +600,7 @@ BEGIN
         DROP TABLE #sCurrRate;
 
 END;
+
 
 
 

@@ -110,5 +110,3 @@ BEGIN
 
 END
 GO
-GRANT EXECUTE ON  [apiGet].[UO_GetAgentInHouseSummaryRemark] TO [ITUserSU]
-GO

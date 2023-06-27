@@ -14,28 +14,22 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    --SELECT * FROM dbo.eAgentMD AS eam WHERE 1 = 0;
+    --SELECT * FROM SUNERP.dbo.AgentMD AS eam WHERE 1 = 0;
     --RETURN;
 
     DECLARE
-	   @sThisTableName	VARCHAR(50) = 'eAgentMD', -- For RowID
-	   @sBeginTranCount INT		  = 0,
-	   @sRecCount		INT		  = 0,
-	   @sRuningIndex	INT		  = 1,
-	   @sRowID		BIGINT	  = 0,
-	   @sDocHandle		INT,
-	   @sRefNo		VARCHAR(30) = '';
+	   @sBeginTranCount INT		  = 0;
 
     SET @sBeginTranCount = @@trancount;
     SELECT @pErrCode = 0, @pErrMsg = '';
 
     SELECT *
     INTO #sAgentMD
-    FROM dbo.eAgentMD AS eam
-    WHERE eam.wIDNo = @pIDNo
+    FROM SUNERP.dbo.AgentMD AS eam
+    WHERE eam.IDNo = @pIDNo
 		AND ISNULL(@pIDNo, '') <> ''
-		AND eam.wStatus <> 'D'
-		AND ISNULL(eam.wAgentCodeIn, '') = '';
+		AND eam.RecStatus <> 'D'
+		AND ISNULL(eam.AgentCodeIn, '') = '';
 
     BEGIN TRY
 	   -- Try to make the transaction scope as small as possible to reduce locking
@@ -54,7 +48,7 @@ BEGIN
 
 			 RAISERROR(@pErrMsg, 16, 1);
 		  END;
-		  ELSE IF EXISTS (SELECT 1 FROM #sAgentMD AS sam WHERE sam.wStatus = 'P')
+		  ELSE IF EXISTS (SELECT 1 FROM #sAgentMD AS sam WHERE sam.RecStatus = 'P')
 		  BEGIN
 			 SET @pErrCode = 1003;
 			 SET @pErrMsg = N'已有未批核紀錄';
@@ -62,7 +56,7 @@ BEGIN
 			 RAISERROR(@pErrMsg, 16, 1);
 		  END;
 
-		  IF EXISTS (SELECT 1 FROM dbo.eAgentMD AS eam WHERE eam.wAgentCodeIn = @pAgentCodeIn AND eam.wStatus <> 'D')
+		  IF EXISTS (SELECT 1 FROM SUNERP.dbo.AgentMD AS eam WHERE eam.AgentCodeIn = @pAgentCodeIn AND eam.RecStatus <> 'D')
 		  BEGIN
 			 SET @pErrCode = 1001;
 			 SET @pErrMsg = N'已有紀錄';
@@ -72,11 +66,11 @@ BEGIN
 
 		  UPDATE eam
 		  SET
-			 eam.wRefNo = CONCAT(@pAgentCodeIn, '-', CAST(eam.wEditCount AS VARCHAR(10))),
-			 eam.wAgentCodeIn = @pAgentCodeIn
-		  FROM dbo.eAgentMD AS eam
-		  WHERE eam.wIDNo = @pIDNo
-			   AND eam.wStatus <> 'D';
+			 eam.RefNo = CONCAT(@pAgentCodeIn, '-', CAST(eam.EditCount AS VARCHAR(10))),
+			 eam.AgentCodeIn = @pAgentCodeIn
+		  FROM SUNERP.dbo.AgentMD AS eam
+		  WHERE eam.IDNo = @pIDNo
+			   AND eam.RecStatus <> 'D';
 	   END;
 	   ELSE
 	   BEGIN
@@ -127,13 +121,13 @@ BEGIN
 	   END;
 
 	   -- Write Log
-	   --EXEC spa.WriteErrorLog
-		  --@pMainCompNo,
-		  --@pMainCompNo,
-		  --@sProcedureName,
-		  --@pErrMsg,
-		  --@sRtnCodeLog OUTPUT,
-		  --@sErrMessageLog OUTPUT;
+	   EXEC spa.WriteErrorLog
+		  @pMainCompNo,
+		  @pMainCompNo,
+		  @sProcedureName,
+		  @pErrMsg,
+		  @sRtnCodeLog OUTPUT,
+		  @sErrMessageLog OUTPUT;
     END CATCH;
 
     IF OBJECT_ID('tempdb..#sAgentMD') IS NOT NULL

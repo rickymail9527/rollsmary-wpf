@@ -148,5 +148,3 @@ BEGIN
 		DROP TABLE #sTranLst
 END
 GO
-GRANT EXECUTE ON  [apiGet].[SC_GetCreditLimitInfo] TO [ITUserSU]
-GO

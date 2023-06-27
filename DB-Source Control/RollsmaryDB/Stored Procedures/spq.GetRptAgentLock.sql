@@ -5,7 +5,7 @@ GO
 CREATE PROCEDURE [spq].[GetRptAgentLock]
 	/*
 		版面:二次授權報表
-		exec [spq].[GetRptAgentLock] 0 ,'20150101','20160101','',''
+		exec [spq].[GetRptAgentLock] 0 ,'20150101','20210101','',''
 	*/
 
 	@pCompNo INT = 0,
@@ -91,12 +91,11 @@ BEGIN
 	   FROM dbo.eAgentLock AS eal
 	   WHERE
 			(eal.wFinalAuthID IS NOT NULL) AND
-			(@pCompNo= 0 OR eal.wCompNo = @pCompNo) AND
+			(@pCompNo = 0 OR eal.wCompNo = @pCompNo) AND
 			(@pFDate IS NULL OR eal.wUpdDt >= @pFDate) AND
 			(@pTDate IS NULL OR eal.wUpdDt <= @pTDate) AND
-			(@pActionCode = '' OR eal.wActionCode = @pActionCode OR
-				(@pActionCode='BYPASS_IVR' AND eal.wHasIVR = 1 AND ISNULL(eal.wAuthID,'') != '')
-			)
+			((@pActionCode = '' OR eal.wActionCode = @pActionCode) OR 
+			(@pActionCode='BYPASS_IVR' AND eal.wHasIVR = 1 AND ISNULL(eal.wAuthID,'') != ''))
 	   UNION ALL
 	   SELECT  
 		  val.wCompNo,
@@ -120,11 +119,26 @@ BEGIN
 			)
 	),
 	cteAgentLock AS (
-		SELECT  al.wCompNo, mc.wCName AS wCompCName, al.wActionCode, lu.wTitle, al.wUpdDt, al.wAgentCodeIn, ag1.wAgentCode, ag1.wCName, ag1.wLineGrp, ag1.wViewGrp, al.wUpdBy, 
-				usr1.wCName AS wUpdByCName, usr1.wUsrId as wUpdUsrId, al.wFinalAuthID, 
-				usr2.wCName AS wAuthCName, usr2.wUsrId as wAuthUsrId,
-				(CASE WHEN al.wHasIVR = 1 THEN usrskip.wCName ELSE '' END) AS wSkipAuthCName, (CASE WHEN al.wHasIVR = 1 THEN usrskip.wUsrId ELSE '' END) as wSkipAuthUsrId,
-				(CASE WHEN al.wActionCode = 'TRANSFERCENTRE_UPDATE' THEN '' ELSE ISNULL(al.wRemark, '') END) AS wRemark, al.wHasIVR
+		SELECT  al.wCompNo, 
+				mc.wCName AS wCompCName, 
+				al.wActionCode, 
+				lu.wTitle, 
+				al.wUpdDt,
+				al.wAgentCodeIn, 
+				ag1.wAgentCode, 
+				ag1.wCName, 
+				ag1.wLineGrp, 
+				ag1.wViewGrp, 
+				al.wUpdBy, 
+				usr1.wCName AS wUpdByCName, 
+				usr1.wUsrId as wUpdUsrId, 
+				al.wFinalAuthID, 
+				usr2.wCName AS wAuthCName, 
+				usr2.wUsrId as wAuthUsrId,
+				(CASE WHEN al.wHasIVR = 1 THEN usrskip.wCName ELSE '' END) AS wSkipAuthCName, 
+				(CASE WHEN al.wHasIVR = 1 THEN usrskip.wUsrId ELSE '' END) as wSkipAuthUsrId,
+				(CASE WHEN al.wActionCode = 'TRANSFERCENTRE_UPDATE' THEN '' ELSE ISNULL(al.wRemark, '') END) AS wRemark, 
+				al.wHasIVR
 		FROM	cteAllAgentLock AS al LEFT OUTER JOIN
 				dbo.mLookUp AS lu ON lu.wType = 'AgentLockType' AND lu.wCode = al.wActionCode LEFT OUTER JOIN
 				dbo.mAgent AS ag1 ON al.wAgentCodeIn = ag1.wAgentCodeIn LEFT OUTER JOIN

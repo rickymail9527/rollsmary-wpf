@@ -16,12 +16,14 @@ GO
 	@pAgentCodeIn		VARCHAR(14) = '',
 	@pYearMth varchar(6),
 	@pLineGrp nvarchar(10),
-	@pIncludeInactiveAccount AS			VARCHAR(1)
+	@pIncludeInactiveAccount AS			VARCHAR(1),
+	@pWithHiddenPlay VARCHAR(1) = 'M'	--OP#44929,保密玩
  )
  AS
  BEGIN
        --for dbml
-   /* Declare @sResult table(
+   /* 
+   DECLARE @sResult table(
 		RecType VarChar(1) NOT NULL,
 		wCompNo Int,
 		wCompName NVarChar(30) NOT NULL,
@@ -39,7 +41,7 @@ GO
 		wSort3 NVarChar(20) ,
 		wCurrCode NVarChar(10)
 	);
-	  Select * from @sResult */
+	  Select * from @sResult --*/
 	
 	--DECLARE @sUseArch VARCHAR(1)
 	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
@@ -89,7 +91,8 @@ GO
 		RowID			BIGINT, 
 		wAgentCodeIn	VARCHAR(14), 
 		wTranNo			VARCHAR(14), 
-		wShowType		VARCHAR(3)
+		wShowType		VARCHAR(3),
+		wIsHiddenPlay	CHAR(1)
 	);
 
 	-- this is a temp table for PitTranRoll with Arch records (if any)
@@ -129,7 +132,7 @@ GO
 		(@pCompNo = 0 or pt.CompNo = @pCompNo)
 	AND (@pCageCodeIn = '' or pt.CageCodeIn = @pCageCodeIn)
 	AND (@pAgentCodeIn = '' or pt.AgentCodeIn = @pAgentCodeIn)
-	AND pt.CheckOutPitDate >= @sLastDayOfPrevMonth AND pt.CheckOutPitDate < @sLastDayOfMonth
+	AND pt.CheckOutPitDate > @sLastDayOfPrevMonth AND pt.CheckOutPitDate <= @sLastDayOfMonth
 	AND pt.RecStatus <> 'D'
 
 	;WITH ctePitWinLoss AS(
@@ -178,14 +181,15 @@ GO
 	    RowID,
 	    wAgentCodeIn,
 	    wTranNo,
-	    wShowType
+	    wShowType,
+		wIsHiddenPlay --OP#44929,保密玩
 	)
-	Select vwrt.RowID, vwrt.wAgentCodeIn, vwrt.wTranNo, vwrt.wShowType from arch.vwRollTran AS vwrt WITH (nolock) 
+	Select vwrt.RowID, vwrt.wAgentCodeIn, vwrt.wTranNo, vwrt.wShowType, vwrt.wIsHiddenPlay from arch.vwRollTran AS vwrt WITH (nolock) 
 	INNER JOIN #sPitTran spt ON vwrt.wTranNo = spt.RollTranNo
 	WHERE @sUseArchRollTran = 'Y'
 	UNION ALL
 	Select DISTINCT 
-	ert.RowID, ert.wAgentCodeIn, ert.wTranNo, ert.wShowType from dbo.eRollTran AS ert WITH (nolock)
+	ert.RowID, ert.wAgentCodeIn, ert.wTranNo, ert.wShowType, ert.wIsHiddenPlay from dbo.eRollTran AS ert WITH (nolock)
 	INNER JOIN #sPitWinLoss spwl ON ert.wTranNo = spwl.wRollTranNo
 
 
@@ -266,7 +270,10 @@ GO
 		wLAmt,
 		wCurrCode
 	)
-		SELECT a.wCompNo, a.wCageCodeIn, ag.wAgentCodeIn, sum(CASE WHEN a.wWinLoss >= 0 THEN a.wWinLoss ELSE 0 END),sum(CASE WHEN a.wWinLoss < 0 THEN a.wWinLoss ELSE 0 END), Isnull(a.wCurrCode,'') as wCurrCode
+		SELECT a.wCompNo, a.wCageCodeIn, ag.wAgentCodeIn, 
+			SUM(CASE WHEN a.wWinLoss >= 0 THEN a.wWinLoss ELSE 0 END),
+			SUM(CASE WHEN a.wWinLoss < 0 THEN a.wWinLoss ELSE 0 END), 
+			ISNULL(a.wCurrCode,'') as wCurrCode
 		FROM #sPitWinLoss a 
 			inner join #sAllRollTran r WITH (nolock) on  r.wTranNo = a.wRollTranNo
 			--INNER JOIN #sPitAgentTimePeriod spatp ON  spatp.wAgentCodeIn = r.wAgentCodeIn -- already filtered by @pCompNo, @pCageCodeIn,  @pAgentCodeIn, @sDateTime in #sPitAgentTimePeriod
@@ -280,6 +287,7 @@ GO
 			and (@pLocation='' or mc.wLocation = @pLocation)
 			and (@pLocationGrp='' or mc.wLocationGrp = @pLocationGrp)
 			AND ISNULL(r.wShowType,'') in ('','BX', 'E')
+			AND (r.wIsHiddenPlay = 'N' OR @pWithHiddenPlay = 'Y') --OP#44929,保密玩
 		Group by a.wCompNo, a.wCageCodeIn, ag.wAgentCodeIn,a.wCurrCode
      
 
@@ -341,6 +349,7 @@ GO
 
 
  END
+
 
 
 GO

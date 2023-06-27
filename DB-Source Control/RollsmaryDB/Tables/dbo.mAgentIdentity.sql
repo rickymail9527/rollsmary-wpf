@@ -4,12 +4,13 @@ CREATE TABLE [dbo].[mAgentIdentity]
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wDeptRid] [bigint] NOT NULL,
 [wType] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wValue] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentIde__wValu__40DE6F05] DEFAULT (''),
-[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__mAgentIde__wCurD__41D2933E] DEFAULT ([dbo].[fnUTC8Now]()),
-[wUpdBy] [bigint] NOT NULL CONSTRAINT [DF__mAgentIde__wUpdB__42C6B777] DEFAULT ((0)),
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__mAgentIde__wUpdD__43BADBB0] DEFAULT ([dbo].[fnUTC8Now]()),
-[wRemark] [nvarchar] (2000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [OLTP_DFG]
+[wValue] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentIdentity_wValue] DEFAULT (''),
+[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF_mAgentIdentity_wCurDateTime] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdBy] [bigint] NOT NULL CONSTRAINT [DF_mAgentIdentity_wUpdBy] DEFAULT ((0)),
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF_mAgentIdentity_wUpdDt] DEFAULT ([dbo].[fnUTC8Now]()),
+[wRemark] [nvarchar] (2000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wAuthBy] [bigint] NULL
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -67,7 +68,7 @@ BEGIN
 			(   @sRowID,             -- RowID - bigint
 			    @sCompNo,             -- wCompNo - int
 			    'SETAGENTLABEL_IDENTITY',            -- wProcsType - varchar(50)
-			    'SUNERP.util.SetAgentLabel_Identity',            -- wSpName - varchar(50)
+			    'SUNERP.util.SetAgentLabel_IDENTITY',            -- wSpName - varchar(50)
 			    @sSpParam,           -- wSpParam - nvarchar(max)
 			    'O',            -- wStatus - varchar(1)
 			    SYSDATETIME(), -- wCrtDt - datetime2(7)
@@ -194,9 +195,9 @@ BEGIN
     END;
 END;
 GO
-ALTER TABLE [dbo].[mAgentIdentity] ADD CONSTRAINT [PK_mAgentIdentity] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[mAgentIdentity] ADD CONSTRAINT [PK_mAgentIdentity] PRIMARY KEY CLUSTERED ([RowID])
 GO
-ALTER TABLE [dbo].[mAgentIdentity] ADD CONSTRAINT [IX_mAgentIdentity] UNIQUE NONCLUSTERED  ([wAgentCodeIn], [wDeptRid], [wType]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+ALTER TABLE [dbo].[mAgentIdentity] ADD CONSTRAINT [IX_mAgentIdentity] UNIQUE NONCLUSTERED ([wAgentCodeIn], [wDeptRid], [wType])
 GO
-CREATE NONCLUSTERED INDEX [PI_mAgentIdentity_01] ON [dbo].[mAgentIdentity] ([wType], [wValue]) INCLUDE ([wAgentCodeIn], [wDeptRid]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_mAgentIdentity_01] ON [dbo].[mAgentIdentity] ([wType], [wValue]) INCLUDE ([wAgentCodeIn], [wDeptRid])
 GO

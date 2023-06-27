@@ -534,7 +534,7 @@ AS
                                 INNER JOIN dbo.eIOUTran iou WITH ( NOLOCK ) ON tala.wAgentCodeIn = iou.wAgentCodeIn
                                                               AND iou.wTranType IN (
                                                               'SO', 'IO',
-                                                              'CIO' )
+                                                              'CIO','PO' )
                                                               AND ( iou.wLastSettleDate > @sCurMonthEndDate
                                                               OR iou.wStatus = 'O'
                                                               )
@@ -581,7 +581,7 @@ AS
                                 INNER JOIN dbo.eSpecialIOUTran iousp WITH ( NOLOCK ) ON tala.wAgentCodeIn = iousp.wAgentCodeIn
                                                               AND iousp.wTranType IN (
                                                               'SO', 'IO',
-                                                              'CIO' )
+                                                              'CIO','PO' )
                                                               AND ( iousp.wLastSettleDate > @sCurMonthEndDate
                                                               OR iousp.wStatus = 'O'
                                                               )
@@ -810,6 +810,7 @@ AS
             DROP TABLE #sAgentFollow;
 
     END;
+
 
 
 

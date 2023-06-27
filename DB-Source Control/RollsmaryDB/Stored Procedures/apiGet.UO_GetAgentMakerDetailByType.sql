@@ -156,7 +156,7 @@ BEGIN
 				(@pshowType IN ('marker_u', 'overdue_u') AND e.wAgentCodeIn <> @sAgentCodeIn)
 			)
         AND
-        	wTranType IN ('SO','IO','CIO')
+        	wTranType IN ('SO','IO','CIO','PO')
         --AND
         --	e.wStatus = 'O'
 		AND
@@ -251,6 +251,4 @@ BEGIN
 	ORDER BY 
 		wIOUType, wCurDateTime DESC
 END
-GO
-GRANT EXECUTE ON  [apiGet].[UO_GetAgentMakerDetailByType] TO [ITUserSU]
 GO

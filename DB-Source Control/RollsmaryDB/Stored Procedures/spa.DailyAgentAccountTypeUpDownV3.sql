@@ -80,7 +80,13 @@ BEGIN
 		@sShareLoopMth				INT = 3,
 		@sLoopYearMth				VARCHAR(6),
 		@sBeginTranCount			INT = 0,
-		@pMainCompNo				INT = 10;
+		@pMainCompNo				INT = 10,
+		@sOn_telb					VARCHAR(1);
+
+	SELECT @sOn_telb = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'ON_TELB'
+	IF (@sOn_telb = 'Y') BEGIN
+		RETURN;
+	END 
 
 
 	SET @sCurDateTime = ISNULL(@pDate, @sCurDateTime);
@@ -196,15 +202,14 @@ BEGIN
 		INSERT INTO #sOtherLine (wLineGrp) VALUES (N'舊01N')
 		INSERT INTO #sOtherLine (wLineGrp) VALUES (N'舊R')
 		INSERT INTO #sOtherLine (wLineGrp) VALUES (N'舊S1708')
-		--INSERT INTO #sOtherLine (wLineGrp) VALUES (N'RR')
+		INSERT INTO #sOtherLine (wLineGrp) VALUES (N'RR')
 		INSERT INTO #sOtherLine (wLineGrp) VALUES (N'R')
 		INSERT INTO #sOtherLine (wLineGrp) VALUES (N'F')
 		INSERT INTO #sOtherLine (wLineGrp) VALUES (N'Q')
 		INSERT INTO #sOtherLine (wLineGrp) VALUES (N'V')
-		INSERT INTO #sOtherLine (wLineGrp) VALUES (N'OJ')
 		INSERT INTO #sOtherLine (wLineGrp) VALUES (N'U')
 		INSERT INTO #sOtherLine (wLineGrp) VALUES (N'外OW')
-		--INSERT INTO #sOtherLine (wLineGrp) VALUES (N'P')
+		INSERT INTO #sOtherLine (wLineGrp) VALUES (N'P')
 		INSERT INTO #sOtherLine (wLineGrp) VALUES (N'F')
 		INSERT INTO #sOtherLine (wLineGrp) VALUES (N'N')
 
@@ -925,7 +930,7 @@ BEGIN
 				wAgentCodeIn 
 			FROM #sRtnList
 			WHERE 
-				wAccountTypeFm = 'N01'
+				LEFT(wAccountTypeFm, 1) <> 'G' 
 				AND LEFT(wAccountTypeTo, 1) = 'G'	
 
 			DECLARE 

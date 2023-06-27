@@ -15,7 +15,8 @@ GO
 	@pCurrCode			VARCHAR(3),
 	@pShowType VARCHAR(3) = '',
 	@pShowSubLevel	VARCHAR(1)	= 'N',	-- 單一:N,  包下線: Y
-	@pIncludeProgramRolling AS VARCHAR(1) = 'N' --OP#41370, 轉碼概況加入Filter : 加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+	@pIncludeProgramRolling AS VARCHAR(1) = 'N', --OP#41370, 轉碼概況加入Filter : 加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+	@pWithHiddenPlay VARCHAR(1) = 'M' --OP#44927,加入保密玩
 	/*
 	   2020-01-09_18:17:03 OP#36300 發現某個戶口包下線轉碼概況有Value, 但查不到, 所以更改為加上包下線 
 		EXEC [spq].[GetRollingByYearMth] '1000010180',0,'mac01','201510', 'HKD', 'CNY','A','N'  --不包下線
@@ -28,7 +29,8 @@ BEGIN
 	SET NOCOUNT ON
 
 	 --edmx
-    /*  DECLARE @sRtnList TABLE
+    /*  
+	DECLARE @sRtnList TABLE
     (	wCompNo int,
 		wYear  varchar(4),
 		wMonth varchar(2),
@@ -55,10 +57,11 @@ BEGIN
 		wCIOURoll NUMERIC(22,4),
 		wMIOURoll NUMERIC(22,4),
 		wSettleCurrCode VARCHAR(3),
-	  wPlaceUpdBy bigint,
-	  wPlaceUpdCName nvarchar(30)  
+		wPlaceUpdBy bigint,
+		wPlaceUpdCName nvarchar(30),
+		wIsHiddenPlay varchar(1)
     )
-	 SELECT * from @sRtnList RETURN; */
+	 SELECT * from @sRtnList RETURN; --*/
 
 
 	DECLARE @sYear	VARCHAR(4),
@@ -113,7 +116,8 @@ BEGIN
 		wDate datetime2(7),
 		wSettleCurrCode VARCHAR(3),
 		wPlaceUpdBy bigint,
-		wPlaceUpdCName nvarchar(30)
+		wPlaceUpdCName nvarchar(30),
+		wIsHiddenPlay VARCHAR(1)
     );
 
 	CREATE TABLE #sCageDailyBalByAll 
@@ -157,10 +161,10 @@ BEGIN
 	
 	;With cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wShowType, wChipCode, wCurrCode, wCompNo, wDate, wSettleCurrCode from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wShowType, wChipCode, wCurrCode, wCompNo, wDate, wSettleCurrCode, wIsHiddenPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		AND ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#41370, 轉碼概況加入Filter : 加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
 		UNION ALL
-		Select RowID, wAgentCodeIn, wTranNo, wShowType, wChipCode, wCurrCode, wCompNo, wDate, wSettleCurrCode from dbo.eRollTran WITH (nolock)
+		Select RowID, wAgentCodeIn, wTranNo, wShowType, wChipCode, wCurrCode, wCompNo, wDate, wSettleCurrCode, wIsHiddenPlay from dbo.eRollTran WITH (nolock)
 		WHERE ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#41370, 轉碼概況加入Filter : 加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
 	), cteAllRollTranDtl AS
 	(
@@ -179,6 +183,7 @@ BEGIN
 		Select 
         	wRollTranDtlRowID = rd.RowID,
             rt.wChipCode,
+			rt.wIsHiddenPlay,--OP#44927, 保密玩
 			Sum((CASE WHEN rr.wRollTypeCode = ('C') THEN rr.wRollRatio ELSE 0 END)) as wCashRollC,
 			Sum((CASE WHEN rr.wRollTypeCode = ('S') THEN rr.wRollRatio ELSE 0 END)) as wCashRollS,
 			Sum((CASE WHEN rr.wRollTypeCode = ('I') THEN rr.wRollRatio ELSE 0 END)) as wIOURoll,
@@ -207,12 +212,12 @@ BEGIN
 		AND 
 			rt.wChipCode = @pChipCode 
 		AND (mc.wLocationGrp = @pLocationGrp OR @pLocationGrp = '')
-		Group by rd.RowID, rt.wChipCode
+		Group by rd.RowID, rt.wChipCode, rt.wIsHiddenPlay
     )
 	INSERT INTO #sRollTranDtlTmp
 			( RowID, wCompNo, wYear, wMonth, wAgentCodeIn, wCurrCode, wChipCode, wRollDateTime, wCompCName, wRolling,
 				wCageDailyBal, wCageDailyBalByAll, wMthBalByAll, wDailyBalByCardCode, wMthBalByCardCode, wRemark, wSetType,
-				wSetTypeDesc, wUpdBy, wUpdDt, wUpdCName, wCashRollS, wCashRollC, wIOURoll, wCIOURoll, wMIOURoll, wDate, wSettleCurrCode,wPlaceUpdBy,wPlaceUpdCName )		
+				wSetTypeDesc, wUpdBy, wUpdDt, wUpdCName, wCashRollS, wCashRollC, wIOURoll, wCIOURoll, wMIOURoll, wDate, wSettleCurrCode,wPlaceUpdBy,wPlaceUpdCName, wIsHiddenPlay )		
 	select	d.RowID, d.wCompNo, d.wYear, d.wMonth, d.wAgentCodeIn,  d.wCurrCode, 
 			h.wChipCode,  d.wRollDateTime,mc.wCName as wCompCName,d.wRolling, d.wCageDailyBal, 
 			0 as wCageDailyBalByAll,
@@ -220,13 +225,14 @@ BEGIN
 			d.wDailyBal as wDailyBalByCardCode, wMthBal as wMthBalByCardCode, d.wRemark, d.wSetType, 
 			cast((case when d.wSetType='KEY' then N'加彩' else '' end) as nvarchar(10))as wSetTypeDesc,
 			d.wUpdBy, d.wUpdDt, u.wCName as wUpdCName
-			,wCashRollS,wCashRollC,wIOURoll,wCIOURoll,wMIOURoll,h.wDate, h.wSettleCurrCode , d.wPlaceUpdBy,ur.wCName as wPlaceUpdCName                     
+			,wCashRollS,wCashRollC,wIOURoll,wCIOURoll,wMIOURoll,h.wDate, h.wSettleCurrCode , d.wPlaceUpdBy,ur.wCName as wPlaceUpdCName, 
+			h.wIsHiddenPlay --OP#44927, 保密玩
 	from cteAllRollTran h with (nolock) 
 	left join cteAllRollTranDtl d with (nolock) on d.wTranNo =h.wTranNo
 	left join mUsr u with (nolock) on u.RowID=d.wUpdBy
 	left join mUsr ur with (nolock) on ur.RowID=d.wPlaceUpdBy
 	left join dbo.mCompany mc ON mc.wCompNo = d.wCompNo
-	LEFT JOIN cteRollSum  crs ON d.RowID = wRollTranDtlRowID AND crs.wChipCode = h.wChipCode
+	LEFT JOIN cteRollSum  crs ON d.RowID = wRollTranDtlRowID AND crs.wChipCode = h.wChipCode AND crs.wIsHiddenPlay = h.wIsHiddenPlay
 	INNER JOIN #sAgentCodeInList AS mal ON mal.wAgentCodeIn = h.wAgentCodeIn ----2020-01-09_18:17:03 OP#36300 發現某個戶口包下線轉碼概況有Value, 但查不到, 所以更改為加上包下線 
 			 AND (mal.wEffectYearMth <= (d.wYear+d.wMonth) AND 
 						(((d.wYear+d.wMonth) <= mal.wExpireYearMth)  OR mal.wExpireYearMth = ''))
@@ -239,6 +245,7 @@ BEGIN
 		and (ISNULL(h.wShowType, '') IN ('', 'BX', 'E') OR @pShowType IN ('B', 'BG', 'BE') )
 		AND (ISNULL(h.wShowType, '') IN ('B','BG', 'BE') OR @pShowType = 'A') 
 		AND (mc.wLocationGrp = @pLocationGrp OR @pLocationGrp = '') 
+		AND (@pWithHiddenPlay = 'Y' OR h.wIsHiddenPlay = 'N')--OP#44927, 保密玩
 
 
 	INSERT INTO #sCageDailyBalByAll
@@ -250,6 +257,7 @@ BEGIN
 	LEFT JOIN #sRollTranDtlTmp dtl
 		ON dtl.wRollDateTime <=b.wRollDateTime 
 		AND dtl.wDate =b.wDate		
+		AND dtl.wIsHiddenPlay = b.wIsHiddenPlay
 	GROUP BY
 		b.RowID
 		
@@ -260,7 +268,7 @@ BEGIN
 		wMthBalByAll = SUM(ISNULL(dtl.wRolling, 0))
 	FROM #sRollTranDtlTmp b
 	LEFT JOIN #sRollTranDtlTmp dtl
-		ON dtl.wRollDateTime <=b.wRollDateTime 			
+		ON dtl.wRollDateTime <=b.wRollDateTime AND dtl.wIsHiddenPlay = b.wIsHiddenPlay	
 	GROUP BY
 		b.RowID
 	
@@ -273,7 +281,8 @@ BEGIN
 			b.wDailyBalByCardCode, b.wMthBalByCardCode, b.wRemark, 
 			b.wSetType, b.wSetTypeDesc,
 			b.wUpdBy, b.wUpdDt, b.wUpdCName
-			, b.wCashRollC, b.wCashRollS,b.wIOURoll, b.wCIOURoll,b.wMIOURoll, b.wSettleCurrCode ,b.wPlaceUpdBy,b.wPlaceUpdCName
+			, b.wCashRollC, b.wCashRollS,b.wIOURoll, b.wCIOURoll,b.wMIOURoll, b.wSettleCurrCode ,b.wPlaceUpdBy,b.wPlaceUpdCName,
+			b.wIsHiddenPlay --OP#44927, 保密玩
 			 
 	from #sRollTranDtlTmp b 
 	INNER JOIN #sCageDailyBalByAll ccdb

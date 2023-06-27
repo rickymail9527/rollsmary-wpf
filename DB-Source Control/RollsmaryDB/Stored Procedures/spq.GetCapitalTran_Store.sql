@@ -26,12 +26,41 @@ CREATE PROCEDURE [spq].[GetCapitalTran_Store]
 		@pIOUType				varchar(10),
 		@pIOURefNo              VARCHAR(15) ='',
 		@pDept					VARCHAR(15) = '',
+		@pEstUnHoldDate			DATE = NULL,
 		@pSort					varchar(200),		
 		@pPageNum				int,
 		@pPageSize				INT
 		
 AS
 BEGIN
+	/*
+	-- added on 24/02/2021
+	EXEC spq.GetCapitalTran_Store @pAgentCodeIn = '1000010317',               -- varchar(14)
+                              @pAgentCName = N'',               -- nvarchar(30)
+                              @pLineGrp = N'',                  -- nvarchar(10)
+                              @pType = 'H',                      -- char(1)
+                              @pStatus = '',                    -- char(1)
+                              @pTranType = '',                  -- char(2)
+                              @pRefNo = '',                     -- varchar(15)
+                              @pCompNo = 0,                     -- int
+                              @pCageCodeIn = '',                -- varchar(14)
+                              @pCurrCode = 'HKD',                  -- varchar(3)
+                              @pLocation = 'macau',                  -- varchar(50)
+                              @pLocationGrp = '',               -- varchar(15)
+                              @pFmDate = NULL, -- datetime2(7)
+                              @pToDate = NULL, -- datetime2(7)
+                              @pShowStoreOutstanding = 'N',      -- char(1)
+                              @pDayIssueInterest = 0,           -- smallint
+                              @pIOUType = '',                   -- varchar(10)
+                              @pIOURefNo = '',                  -- varchar(15)
+                              @pDept = '',                      -- varchar(15)
+							  @pEstUnHoldDate = '',			-- date
+                              @pSort = '|wCurDateTime_DESC|',                      -- varchar(200)
+                              @pPageNum = 1,                    -- int
+                              @pPageSize = 20                    -- int
+	
+
+	*/
 	SET NOCOUNT ON;
 
 	--DECLARE @sUseArch VARCHAR(1)
@@ -77,14 +106,14 @@ BEGIN
 			wRefNo, wChipCode, wCurrCode, wFxRate, wAmount, wAmount_ToNew, wTotSetAmt, wType, wMType, wRemark, wSysRemark, 
 			wStatus, wLastSettleDate, wGrpTotAmt, wPeriodCodeIn, wPrtPage, wPrtRow, wLinkRefNo, wGuid, wUpdBy, wDayIssueInterest,
             wUpdDt, wIsInternal, wInterestYearMth, wIsInterest, wAuthBy, wIOURid, wIOUType, wIOURefNo, wIsIncludeCredit, wRate, wIsVoid, wVoidRid, wOperateRefNo,
-			wForeignTourNo, wBPlayRefNo, wToken, wAmountHKD, wAmount_ToNewHKD, wTotSetAmtHKD, wCustomerRid, wFBPlayRefNo, wCounter
+			wForeignTourNo, wBPlayRefNo, wToken, wAmountHKD, wAmount_ToNewHKD, wTotSetAmtHKD, wCustomerRid, wFBPlayRefNo, wCounter, wEstUnHoldDate 
 		FROM dbo.eCapitalTran AS ect WITH (nolock)
 		UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, wOrgDate, wTranType, wAgentCodeIn,
 			wRefNo, wChipCode, wCurrCode, wFxRate, wAmount, wAmount_ToNew, wTotSetAmt, wType, wMType, wRemark, wSysRemark, 
 			wStatus, wLastSettleDate, wGrpTotAmt, wPeriodCodeIn, wPrtPage, wPrtRow, wLinkRefNo, wGuid, wUpdBy, wDayIssueInterest,
             wUpdDt, wIsInternal, wInterestYearMth, wIsInterest, wAuthBy, wIOURid, wIOUType, wIOURefNo, wIsIncludeCredit, wRate, wIsVoid, wVoidRid, wOperateRefNo,
-			wForeignTourNo, wBPlayRefNo, wToken, wAmountHKD, wAmount_ToNewHKD, wTotSetAmtHKD, wCustomerRid, wFBPlayRefNo, wCounter
+			wForeignTourNo, wBPlayRefNo, wToken, wAmountHKD, wAmount_ToNewHKD, wTotSetAmtHKD, wCustomerRid, wFBPlayRefNo, wCounter , NULL AS wEstUnHoldDate
 		FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArcheCapitalTran = 'Y'
 	),cteAllIOUTran AS (
 		  SELECT RowID, wRefNo, wIOUType FROM dbo.eIOUTran AS eit
@@ -125,7 +154,8 @@ BEGIN
 						  
 						 CAST(NULL AS VARCHAR(10)) AS wNewRefNo, uu.wCName AS wAuthCName, ct.wCustomerRid AS wCustomerRowID, ct.wFBPlayRefNo,tn.wIOUType AS wIOUTranType,
 						 mc2.wCName AS wCageCName, ct.wCounter,
-						 ISNULL(md.wCode, '') AS wDeptCode, ISNULL(md.wCName, '') AS wDeptCName
+						 ISNULL(md.wCode, '') AS wDeptCode, ISNULL(md.wCName, '') AS wDeptCName,
+						 ct.wEstUnHoldDate -- added on 24/02/2021
 				FROM     cteAllCapitalTran AS ct WITH (NOLOCK) LEFT OUTER JOIN
                          dbo.mCompany AS m WITH (NOLOCK) ON m.wCompNo = ct.wCompNo LEFT OUTER JOIN
                          dbo.mAgent AS a WITH (NOLOCK) ON ct.wAgentCodeIn = a.wAgentCodeIn LEFT OUTER JOIN
@@ -170,6 +200,7 @@ BEGIN
 			AND (ISNULL(@pIOURefNo,'')='' OR ct.wIOURefNo = @pIOURefNo)
 			AND (@pCageCodeIn = '' OR @pCageCodeIn = ct.wCageCodeIn)
 			AND (ISNULL(@pDept,'') = '' OR @pDept = u.wDept)
+			AND ( @pEstUnHoldDate IS NULL OR @pEstUnHoldDate = ct.wEstUnHoldDate) -- added on 24/02/2021
 	), tCount AS (
 		SELECT COUNT(*) AS wRecordCount FROM tResult
 	)

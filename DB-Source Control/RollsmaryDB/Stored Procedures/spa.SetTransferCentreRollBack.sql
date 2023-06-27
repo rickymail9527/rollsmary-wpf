@@ -374,6 +374,25 @@ BEGIN
 						1
 						);
 			END;
+
+			--eChipTranMTBFundInSource if already use
+			IF (
+					ISNULL((
+							SELECT COUNT(1)
+							FROM dbo.eChipTranMTBFundInSource
+							WHERE wGuid = @pRollBackGUID AND wTotSetAmt > 0
+							), 0) > 0
+					)
+			BEGIN
+				SET @pErrCode = '666';				
+				SET @pErrMsg = N'記錄不能被刪除';
+
+				RAISERROR (
+						@pErrMsg,
+						16,
+						1
+						);
+			END;
 		END;
 
 		-- Check eBPlayExChangeLog		          
@@ -604,6 +623,36 @@ BEGIN
 						);
 			END;
 		END;
+
+		-- Check ROLLING_EXCHANGE
+		IF (@pType = 'ROLLING_EXCHANGE')
+		BEGIN
+			--即出後不能取消
+
+			IF EXISTS(SELECT 1
+			FROM  eRollingCentreDtl rcd
+			INNER JOIN dbo.eSettleTranInstantDtlSum estids
+				ON CAST(rcd.wRefNo AS BIGINT) = estids.wReferRID
+			INNER JOIN dbo.eSettleTranInstant esti			
+				ON estids.wSettleTranNo = esti.wSettleTranNo
+			WHERE 
+				esti.wType = 'NORMAL'
+				AND esti.wSettleType = 'RI'
+				AND estids.wTranType = 'D'
+				AND rcd.wGuid = @pRollBackGUID
+				AND rcd.wType = 'CHECKOUT')
+			BEGIN
+				SET @pErrCode = '666';
+				SET @pErrMsg = N'記錄己即出，不能被刪除';
+
+				RAISERROR (
+						@pErrMsg,
+						16,
+						1
+						);
+			END
+
+		END
 		
 		--GetBackRemark -- PROGRAM_EXCHANGER
 
@@ -613,6 +662,14 @@ BEGIN
 
 		IF @pType = 'PROGRAM_EXCHANGER'
 		BEGIN
+			IF (@pTryRun = 'N' AND @pUpdBy = @pAuthBy)
+			BEGIN
+				SET @pErrCode = 777
+				SET @pErrMsg = N'授權人與經手人相同'
+
+				RAISERROR (@pErrMsg, 16, 1);
+			END
+
 			INSERT INTO @sProgramExchangeRemark
 			SELECT pcel.CurrCode,
                    pcel.Remark	
@@ -1917,6 +1974,36 @@ BEGIN
 			END; 	
 		END
 
+		--Update eChipTranMTBFundInSource --------------------------------------------------------------------------------------------------------------
+		IF (@pTryRun = 'N' AND @pType IN ('CENTRE') AND RIGHT(@pRollBackGUID,3) = 'EBC')
+		BEGIN
+
+			DECLARE @sRollBackFundInBatchGuid VARCHAR(30)
+
+			SELECT TOP 1 @sRollBackFundInBatchGuid = ercd.wBatchGuid FROM dbo.eChipTranMTBFundInSource ercd WHERE ercd.wGuid = @pRollBackGUID
+
+			IF ((SELECT COUNT(*) FROM dbo.eChipTranMTBFundInSource ercd WHERE ercd.wGuid = @pRollBackGUID) > 0)
+			BEGIN
+				UPDATE ercd 
+				SET ercd.wStatus = 'V'
+				FROM dbo.eChipTranMTBFundInSource ercd WHERE ercd.wGuid = @pRollBackGUID
+			END
+
+			EXEC [SUNERP].[spa].[SetProcessMTBWalletFundInRollback] @pUUID = @sRollBackFundInBatchGuid,                   -- varchar(30)
+														   @pUUID_CHIPB = @sGuid,             -- varchar(30)
+														   @pUpdBy = @pUpdBy,                   -- bigint
+														   @pAuthBy = @pAuthBy,                  -- bigint
+														   @pMainCompNo = @pMainCompNo,              -- int
+														   @pTestMode = 0,                -- int
+														   @pNonceToken = '',             -- varchar(64)
+														   @pErrCode = @pErrCode OUTPUT, -- int
+														   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+
+			IF @pErrCode > 0 BEGIN
+				RAISERROR (@pErrMsg, 16, 1);
+			END
+		END
+
 		--------------------------------------------------------------------------------------------------------
 		
 		--Update eTransferCentre  ------------------------------------------------------------------------------
@@ -2062,16 +2149,6 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAllRollTranDtl') IS NOT NULL
 		DROP TABLE #sAllRollTranDtl
 END;
-
-
-SELECT @pErrCode, @pErrMsg
-
-
-
-
-
-
-
 
 
 GO

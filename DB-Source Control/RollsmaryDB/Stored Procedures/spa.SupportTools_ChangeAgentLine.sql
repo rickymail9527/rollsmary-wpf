@@ -187,7 +187,7 @@ BEGIN
 		SET @sUpperShareGrp = @pAgentPrefixNew + @sUpperShareGrp;
 		SET @sAgentCode_Format = @pAgentCode_DefaultFormat;
 		SET @sAgentCode_SrcFormat = N'<wGroupNo><wAgentNo>';
-		SET @sAgentCode_DisplayFormat = (CASE WHEN @sUpperGroupNo != '' THEN N'(<wShareGrp>) <wAgentCode>' ELSE N'<wAgentCode>' END);
+		SET @sAgentCode_DisplayFormat = N'<wAgentCode>';--(CASE WHEN @sUpperGroupNo != '' THEN N'(<wShareGrp>) <wAgentCode>' ELSE N'<wAgentCode>' END);
 		--
 		SET @sAgentCodeNew = REPLACE(REPLACE(@sAgentCode_Format, '<wGroupNo>', @sUpperGroupNo), '<wAgentNo>', @sNewAgentNo);		
 		SET @sAgentCodeNew_Src = REPLACE(REPLACE(@sAgentCode_SrcFormat, '<wGroupNo>', @sUpperGroupNo), '<wAgentNo>', @sNewAgentNo);		
@@ -247,8 +247,8 @@ BEGIN
 		END
 
 		--
-		SET @sAgentCodeNew = REPLACE(REPLACE(@sAgentCode_Format, '<wGroupNo>', @sUpperGroupNo), '<wAgentNo>', @sNewAgentNo);		
-		SET @sAgentCodeNew_Src = REPLACE(REPLACE(@sAgentCode_SrcFormat, '<wGroupNo>', @sUpperGroupNo), '<wAgentNo>', @sNewAgentNo);		
+		SET @sAgentCodeNew = REPLACE(REPLACE(REPLACE(@sAgentCode_Format, '<wGroupNo>', @sUpperGroupNo), '<wAgentNo>', @sNewAgentNo), '<wShareGrp>', @sUpperShareGrp);		
+		SET @sAgentCodeNew_Src = REPLACE(REPLACE(REPLACE(@sAgentCode_SrcFormat, '<wGroupNo>', @sUpperGroupNo), '<wAgentNo>', @sNewAgentNo), '<wShareGrp>', @sUpperShareGrp);		
 		SET @sAgentCodeNew_Display = REPLACE(REPLACE(@sAgentCode_DisplayFormat, '<wShareGrp>', @sUpperShareGrp), '<wAgentCode>', @sAgentCodeNew);
 		SET @sAgentCodeNew_Old = (CASE 
 									WHEN @sCurGroupNo = '' AND @sUpperGroupNo = '' THEN REPLACE(@sCurAgentCode_Old, @pAgentPrefixOld, @pAgentPrefixNew)
@@ -314,6 +314,8 @@ print @sAgentCode_DisplayFormat
 					    And wStatus <> 'T';	  --2020-03-05 防止Agent重複
 			IF (@sDupCount > 0)
 			BEGIN
+				PRINT @sAgentCodeNew_Src;
+
 				set @pRtn = 1
 				set @pErrMessage = 'The New Agent Code Already Existed'
 				raiserror (@pErrMessage, 11, 1);return;
@@ -953,47 +955,47 @@ print @sAgentCode_DisplayFormat
 		--ROLLBACK;
 
 		--------------------
-		IF (@pPreview = 'N')
-		BEGIN
-			BEGIN TRY
-				DECLARE
-    				@sRtnCode 		INT,
-					@sErrMsg 		NVARCHAR(2000),
-					@sNow			DATETIME2 = GETDATE(),
-					@sContentNew	NVARCHAR(MAX)
-				SET @sContentNew = 'pAgentCode:' + fns.ToString(@pAgentCode) + ','  + 
-										'sAgentCodeNew:' + fns.ToString(@sAgentCodeNew)  + ',' +
-										'pChgUpperTo: ' + fns.ToString(@pChgUpperTo) + ',' +
-										'pEffYearMth:' + fns.ToString (@pEffYearMth)  + ',' +								
-										'pUpdSettleItemSet:' + fns.ToString(@pUpdSettleItemSet) + ',' +
-										'pPreview:' + fns.ToString(@pPreview) + ','  +
-										'sGroupNoNew:' + fns.ToString(@sUpperGroupNo) + ',' + 
-										'sAgentNoNew:' + fns.ToString(@sNewAgentNo) + ',' + 
-										'sAgentCodeNew:' + fns.ToString(@sAgentCodeNew) + ',' + 
-										'sAgentCodeNew_Src:' + fns.ToString(@sAgentCodeNew_Src) + ',' + 
-										'sAgentCodeIn:' + fns.ToString(@sCurAgentCodeIn) + ',' + 
-										'sAgentLevel:' + fns.ToString(@sNewAgentLevel) + ',' + 
-										'sChgToUpperCodeIn:' + fns.ToString(@sChgToUpperCodeIn)
+		--IF (@pPreview = 'N')
+		--BEGIN
+		--	BEGIN TRY
+		--		DECLARE
+  --  				@sRtnCode 		INT,
+		--			@sErrMsg 		NVARCHAR(2000),
+		--			@sNow			DATETIME2 = GETDATE(),
+		--			@sContentNew	NVARCHAR(MAX)
+		--		SET @sContentNew = 'pAgentCode:' + fns.ToString(@pAgentCode) + ','  + 
+		--								'sAgentCodeNew:' + fns.ToString(@sAgentCodeNew)  + ',' +
+		--								'pChgUpperTo: ' + fns.ToString(@pChgUpperTo) + ',' +
+		--								'pEffYearMth:' + fns.ToString (@pEffYearMth)  + ',' +								
+		--								'pUpdSettleItemSet:' + fns.ToString(@pUpdSettleItemSet) + ',' +
+		--								'pPreview:' + fns.ToString(@pPreview) + ','  +
+		--								'sGroupNoNew:' + fns.ToString(@sUpperGroupNo) + ',' + 
+		--								'sAgentNoNew:' + fns.ToString(@sNewAgentNo) + ',' + 
+		--								'sAgentCodeNew:' + fns.ToString(@sAgentCodeNew) + ',' + 
+		--								'sAgentCodeNew_Src:' + fns.ToString(@sAgentCodeNew_Src) + ',' + 
+		--								'sAgentCodeIn:' + fns.ToString(@sCurAgentCodeIn) + ',' + 
+		--								'sAgentLevel:' + fns.ToString(@sNewAgentLevel) + ',' + 
+		--								'sChgToUpperCodeIn:' + fns.ToString(@sChgToUpperCodeIn)
                 
-        		EXEC spa.WriteTableLog 10, N'1000000001', @sCurAgentCodeIn, @sCurAgentRid, N'spzChangeAgentLine', NULL, 
-            		@sContentNew, 'u', 1000000000, @sNow --, @sRtnCode, @sErrMsg
-			END TRY
-			BEGIN CATCH
-			END CATCH
+  --      		EXEC spa.WriteTableLog 10, N'1000000001', @sCurAgentCodeIn, @sCurAgentRid, N'spzChangeAgentLine', NULL, 
+  --          		@sContentNew, 'u', 1000000000, @sNow --, @sRtnCode, @sErrMsg
+		--	END TRY
+		--	BEGIN CATCH
+		--	END CATCH
 
-			-- Process Sync Api	
-			DECLARE @vSync_ErrCode INT, @vSync_ErrMsg NVARCHAR(200)	
-			EXEC [spa].[SynRecToOtherParties]
-					@pCompMainNo = 95,
-					@pActionName = N'AGENT',
-					@pSyncRefRowID = @sCurAgentRid,
-					@pSyncData = NULL,
-					@pActionType = N'U',
-					@pErrCode = @vSync_ErrCode OUTPUT,
-					@pErrMsg = @vSync_ErrMsg OUTPUT				
-				--EXEC dbo.spaCreateApiLog 'AGENT', 10, @sCurAgentRid		-- Add Sync Record for UO and CRM
-				--EXEC util.ResendBTMAgentAccountType @sAgentCodeNew		-- Resend to BTM
-		END
+		--	-- Process Sync Api	
+		--	DECLARE @vSync_ErrCode INT, @vSync_ErrMsg NVARCHAR(200)	
+		--	EXEC [spa].[SynRecToOtherParties]
+		--			@pCompMainNo = 95,
+		--			@pActionName = N'AGENT',
+		--			@pSyncRefRowID = @sCurAgentRid,
+		--			@pSyncData = NULL,
+		--			@pActionType = N'U',
+		--			@pErrCode = @vSync_ErrCode OUTPUT,
+		--			@pErrMsg = @vSync_ErrMsg OUTPUT				
+		--		--EXEC dbo.spaCreateApiLog 'AGENT', 10, @sCurAgentRid		-- Add Sync Record for UO and CRM
+		--		--EXEC util.ResendBTMAgentAccountType @sAgentCodeNew		-- Resend to BTM
+		--END
 		--------------------
 		SET @pRtn = 0;
 		SET @pErrMessage = 'OK' 
@@ -1017,6 +1019,8 @@ print @sAgentCode_DisplayFormat
 		DROP TABLE #sAgentLst
 
 END
+
+
 
 
 

@@ -4,14 +4,18 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetAdditionalFeeExpTran] (
 
-	/* 2020-01-28 , OP#42165 [新會籍] 行程積分 - 扣減行程積分生成負消費 */
+	/* 
+		-- 2020-01-28 , OP#42165 [新會籍] 行程積分 - 扣減行程積分生成負消費
+		-- 2021-03-04 , OP#43072 行程積分生成負消費按選擇週期
+	*/
+
 
 	/*
 		exec  [spa].[SetAdditionalFeeExpTran] 10, '10000000015857', N'陳大明', '2021-01-20 16:26:57',
 												'2021-01-20 16:26:57','HKD','',1.00,1000000124,'', N'陳大明',0,''
 
 		exec  [spa].[SetAdditionalFeeExpTran] 10, '10000000015857', N'陳大明', '2021-01-20 16:26:57',
-												'2021-01-20','HKD','',1,1,'', N'陳大明',0,''
+												'2021-01-20','HKD','',1,1,'', N'陳大明','202102',0,''
 
 
 
@@ -30,6 +34,7 @@ CREATE PROCEDURE [spa].[SetAdditionalFeeExpTran] (
 	@pExtUpdBy NVARCHAR(50),
 	@pRemark NVARCHAR(500),
 	@pAuthorizerName NVARCHAR(200) = '',
+	@pYearMth NVARCHAR(6) = '',
 	@pErrCode_In INT = 0 OUTPUT,
 	@pErrMsg_In NVARCHAR(200) OUTPUT
 )
@@ -193,11 +198,20 @@ BEGIN
 					);
 		END;
 
-		SELECT TOP 1 @sPeriodCodeIn = wPeriodCodeIn,
+		--SELECT TOP 1 @sPeriodCodeIn = wPeriodCodeIn,
+		--	@sYearMth = wYear + wMonth
+		--FROM mSettlePeriod
+		--WHERE wCompNo = @pCompNo
+		--	AND @sDate BETWEEN wStartDate AND wEndDate;
+
+		/* 2021-03-04 , OP#43072 行程積分生成負消費按選擇週期 */
+		SELECT TOP 1 
+			@sPeriodCodeIn = wPeriodCodeIn,
 			@sYearMth = wYear + wMonth
-		FROM mSettlePeriod
-		WHERE wCompNo = @pCompNo
-			AND @sDate BETWEEN wStartDate AND wEndDate;
+		FROM RollsMary.dbo.mSettlePeriod 
+		WHERE wCompNo = @pCompNo AND wYear + wMonth = @pYearMth
+		/* 2021-03-04 , OP#43072 行程積分生成負消費按選擇週期 END*/
+
 
 		---
 		IF (isnull(@sPeriodCodeIn, '') = '')

@@ -49,11 +49,12 @@ BEGIN
 		SELECT rd.wTranNo,
 			MAX(rd.wCompNo) AS wCompNo,
 			SUM(rd.wRolling) AS wRolling,
-			MAX(rd.wIOURefNo) AS wIOURefNo,
+			MAX(ertdi.wIOURefNo) AS wIOURefNo,
 			MAX(rd.wYear + rd.wMonth) AS wYearMth
-		FROM eRollTranDtl rd
+		FROM eRollTranDtl rd	
 		INNER JOIN eRollTran rt
 			ON rt.wTranNo = rd.wTranNo
+		left JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=rd.RowID
 		WHERE rd.wDate >= @sPrevPeriodStartDate
 			AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'E')
 		GROUP BY rd.wTranNo
@@ -85,6 +86,8 @@ BEGIN
 	GROUP BY w.wCompNo
 	ORDER BY w.wCompNo
 END
+
+
 
 
 GO

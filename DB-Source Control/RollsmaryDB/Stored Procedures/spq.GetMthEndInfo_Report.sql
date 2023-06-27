@@ -216,6 +216,30 @@ BEGIN
 				AND est.wStatus <> 'X'
 				AND estds.wProcessType = 'PENALTY'
 			GROUP BY est.wAgentCodeIn, estds.wSettleTranNo
+		), cteAdditionalFeeOrg AS (
+			SELECT estaf.wAgentCodeIn, 
+				'10_'+@pYearMth+'_M' AS wSettleTranNo, 
+				SUM(estaf.wAmount) AS wAdditionalFeeOrg
+			FROM dbo.eSettleTranAdditionalFee estaf
+			WHERE (estaf.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '')
+				AND estaf.wYearMth = @pYearMth
+			GROUP BY estaf.wAgentCodeIn
+		), cteAdditionalFeeDeduct AS (
+			SELECT est.wAgentCodeIn, 
+				'10_'+@pYearMth+'_M' AS wSettleTranNo, 
+				SUM(ISNULL(estds.wExpense, 0)) AS wAdditionalFeeDeduct
+			FROM dbo.eSettleTran_TryRun est
+			INNER JOIN dbo.eSettleTranDtlSum_TryRun estds
+				ON estds.wAgentCodeIn = est.wAgentCodeIn
+					AND estds.wSettleTranNo = est.wSettleTranNo
+					AND estds.wGuid = est.wGuid
+			WHERE est.wAgentCodeIn = @pAgentCodeIn
+				AND est.wYearMth = @pYearMth
+				AND est.wStatus <> 'X'
+				AND estds.wTranType = 'H_CommDeAddFee'
+				AND estds.wProcessType = 'ADDITIONAL_FEE'
+			GROUP BY est.wAgentCodeIn
+
 		), cteIOUSpecialCommList AS (
 			SELECT estdtr.wAgentCodeIn,
 				SUM(
@@ -269,6 +293,8 @@ BEGIN
 			esttr.wBFDrink,
 			esttr.wBFExp,
 			esttr.wBFExpDeduct,
+			ISNULL(cafo.wAdditionalFeeOrg, 0) AS wAdditionalFeeOrg,
+			ISNULL(cafd.wAdditionalFeeDeduct, 0) AS wAdditionalFeeDeduct,
 			ISNULL(cp.wPenatly, 0) AS wPenaltyDeduct,
 			esttr.wPenalty,
 			esttr.wPenalty AS wBFPenalty,
@@ -342,6 +368,12 @@ BEGIN
 		LEFT JOIN ctePenalty cp
 			ON cp.wAgentCodeIn = esttr.wAgentCodeIn
 			AND cp.wSettleTranNo = esttr.wSettleTranNo
+		LEFT JOIN cteAdditionalFeeOrg cafo
+			ON cafo.wAgentCodeIn = esttr.wAgentCodeIn
+			AND cafo.wSettleTranNo = esttr.wSettleTranNo
+		LEFT JOIN cteAdditionalFeeDeduct cafd
+			ON cafd.wAgentCodeIn = esttr.wAgentCodeIn
+			AND cafd.wSettleTranNo = esttr.wSettleTranNo
 		LEFT JOIN cteIOUSpecialCommList ciscl
 			ON ciscl.wAgentCodeIn = esttr.wAgentCodeIn
 		WHERE esttr.wYearMth = @pYearMth
@@ -513,6 +545,30 @@ BEGIN
 			AND est.wStatus <> 'X'
 			AND estds.wProcessType = 'PENALTY'
 			GROUP BY est.wAgentCodeIn, estds.wSettleTranNo
+		), cteAdditionalFeeOrg AS (
+			SELECT estaf.wAgentCodeIn, 
+				'10_'+@pYearMth+'_M' AS wSettleTranNo, 
+				SUM(estaf.wAmount) AS wAdditionalFeeOrg
+			FROM dbo.eSettleTranAdditionalFee estaf
+			WHERE (estaf.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '')
+				AND estaf.wYearMth = @pYearMth
+			GROUP BY estaf.wAgentCodeIn
+		), cteAdditionalFeeDeduct AS (
+			SELECT est.wAgentCodeIn, 
+				'10_'+@pYearMth+'_M' AS wSettleTranNo, 
+				SUM(ISNULL(estds.wExpense, 0)) AS wAdditionalFeeDeduct
+			FROM dbo.eSettleTran est
+			INNER JOIN dbo.eSettleTranDtlSum estds
+				ON estds.wAgentCodeIn = est.wAgentCodeIn
+					AND estds.wSettleTranNo = est.wSettleTranNo
+					AND estds.wGuid = est.wGuid
+			WHERE est.wAgentCodeIn = @pAgentCodeIn
+				AND est.wYearMth = @pYearMth
+				AND est.wStatus <> 'X'
+				AND estds.wTranType = 'H_CommDeAddFee'
+				AND estds.wProcessType = 'ADDITIONAL_FEE'
+			GROUP BY est.wAgentCodeIn
+
 		), cteIOUSpecialCommList AS (
 			SELECT estdtr.wAgentCodeIn,
 				SUM(
@@ -566,6 +622,8 @@ BEGIN
 			esttr.wBFDrink,
 			esttr.wBFExp,
 			esttr.wBFExpDeduct,
+			ISNULL(cafo.wAdditionalFeeOrg, 0) AS wAdditionalFeeOrg,
+			ISNULL(cafd.wAdditionalFeeDeduct, 0) AS wAdditionalFeeDeduct,
 			ISNULL(cp.wPenatly, 0) AS wPenaltyDeduct,
 			esttr.wPenalty,
 			esttr.wPenalty AS wBFPenalty,
@@ -639,6 +697,12 @@ BEGIN
 		LEFT JOIN ctePenalty cp
 			ON cp.wAgentCodeIn = esttr.wAgentCodeIn
 			AND cp.wSettleTranNo = esttr.wSettleTranNo
+		LEFT JOIN cteAdditionalFeeOrg cafo
+			ON cafo.wAgentCodeIn = esttr.wAgentCodeIn
+			AND cafo.wSettleTranNo = esttr.wSettleTranNo
+		LEFT JOIN cteAdditionalFeeDeduct cafd
+			ON cafd.wAgentCodeIn = esttr.wAgentCodeIn
+			AND cafd.wSettleTranNo = esttr.wSettleTranNo
 		LEFT JOIN cteIOUSpecialCommList ciscl
 			ON ciscl.wAgentCodeIn = esttr.wAgentCodeIn
 		WHERE esttr.wYearMth = @pYearMth
@@ -684,4 +748,5 @@ BEGIN
 
 	END
 END
+
 GO

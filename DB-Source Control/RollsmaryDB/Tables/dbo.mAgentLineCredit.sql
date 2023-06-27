@@ -18,13 +18,3 @@ CREATE TABLE [dbo].[mAgentLineCredit]
 GO
 ALTER TABLE [dbo].[mAgentLineCredit] ADD CONSTRAINT [PK__mAgentLi__A23A7F57D9C12C7F] PRIMARY KEY CLUSTERED  ([wAgentCodeIn]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'M', 'SCHEMA', N'dbo', 'TABLE', N'mAgentLineCredit', 'COLUMN', N'wIOU'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'M + 海外 + 營運', 'SCHEMA', N'dbo', 'TABLE', N'mAgentLineCredit', 'COLUMN', N'wIOUAll'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'M + 海外', 'SCHEMA', N'dbo', 'TABLE', N'mAgentLineCredit', 'COLUMN', N'wIOUForeign'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'M + 營運', 'SCHEMA', N'dbo', 'TABLE', N'mAgentLineCredit', 'COLUMN', N'wIOUOperate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'扣減下線股本/月息', 'SCHEMA', N'dbo', 'TABLE', N'mAgentLineCredit', 'COLUMN', N'wSubAgentCapitalUsed'
-GO

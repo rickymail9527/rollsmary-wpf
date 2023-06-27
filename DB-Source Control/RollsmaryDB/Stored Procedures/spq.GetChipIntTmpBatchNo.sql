@@ -26,12 +26,12 @@ BEGIN
 						@pUseArch =  @sUseArcheChipIntTmp OUTPUT;
 
     /****** Script for SelectTopNRows command from SSMS  ******/
-	;WITH cteAllChipIntTmp AS (
-		SELECT RowID, wBatch, wYear, wMonth FROM dbo.eChipIntTmp AS ecit WITH (nolock)
-		UNION ALL
-		SELECT RowID, wBatch, wYear, wMonth FROM arch.vwChipIntTmp AS vcit WITH (nolock) WHERE @sUseArcheChipIntTmp = 'Y'
-	)
-	SELECT TOP 1 @pRtnBatchNo = ecit.wBatch FROM cteAllChipIntTmp ecit WHERE ecit.wYear = @pYear AND ecit.wMonth = @pMonth
+	--;WITH cteAllChipIntTmp AS (
+	--	SELECT RowID, wBatch, wYear, wMonth, wStatus FROM dbo.eChipIntTmp AS ecit WITH (nolock)
+	--	--UNION ALL
+	--	--SELECT RowID, wBatch, wYear, wMonth, wst FROM arch.vwChipIntTmp AS vcit WITH (nolock) WHERE @sUseArcheChipIntTmp = 'Y'
+	--)
+	SELECT TOP 1 @pRtnBatchNo = ecit.wBatch FROM eChipIntTmp ecit WHERE ecit.wYear = @pYear AND ecit.wMonth = @pMonth AND ecit.wStatus = 'C' AND ecit.wRecType = 'CUR_INT'
 
 	SELECT @pRtnBatchNo
 END

@@ -11,6 +11,7 @@ CREATE PROCEDURE [spq].[GetBPlayComm]
 		IF SecretPlay, then wIsDiffRate = 'N'
 		IF Not SecretPlay, then Get mBPlaySet - wIsDiffRate
 		2020-01-10  OP#35022,加@pPeriodCodeIn參數， mBPlaySet加wYearMth 過濾
+		2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 	--exec [spq].[GetBPlayComm] 25, '2500000001','C','N',48,'2015-03-31 18:41:11.0608578','','','','','N'
 	
@@ -31,6 +32,21 @@ BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
+
+	IF(ISNULL(@pPeriodCodeIn, '') = '')
+	BEGIN
+		DECLARE @sDate DATE
+		SELECT @sDate = ecs.wDate 
+		FROM dbo.eCompShift ecs
+		WHERE ecs.wCompNo = @pCompNo
+		AND ecs.wCageCodeIn = @pCageCodeIn
+		AND ecs.wComplete = 0
+
+		SELECT TOP 1 @pPeriodCodeIn = msp.wPeriodCodeIn
+		FROM dbo.mSettlePeriod msp
+		WHERE msp.wCompNo = @pCompNo
+		AND @sDate BETWEEN msp.wStartDate AND msp.wEndDate
+	END
 
 	/*
 	DECLARE @Result TABLE (
@@ -109,12 +125,14 @@ BEGIN
 		,0 AS wRewardCommRate
 		,bps.wIsDiffRate
 	FROM dbo.mBPlaySet AS bps
+	INNER JOIN dbo.mBPlayCapitalTypeMap bm
+	ON bps.wCapitalType = bm.wCapitalType_Comm
 	LEFT OUTER JOIN dbo.mCompany AS mc
 		ON bps.wCompNo = mc.wCompNo
 	LEFT OUTER JOIN dbo.mUsr AS mu
 		ON bps.wUpdBy = mu.RowID
 	WHERE bps.wCompNo = @pCompNo
-		AND bps.wCapitalType = @pCapitalType
+		AND bm.wCapitalType = @pCapitalType
 		AND bps.wCustType = @pCustType
 		AND bps.wAgentRatio = @pAgentRatio
 		AND bps.wEffectDate <= @pCurDateTime

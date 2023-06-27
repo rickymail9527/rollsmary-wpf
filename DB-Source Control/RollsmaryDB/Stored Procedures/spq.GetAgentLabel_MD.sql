@@ -937,7 +937,7 @@ BEGIN
 		--出佣回M
 		DECLARE @sIOUCnt INT = 0, @sSIOUCnt INT = 0;
 
-		WITH cteAllIOUTran AS (
+		;WITH cteAllIOUTran AS (
 		  SELECT RowID, wAgentCodeIn, wTranType, wStatus, wRollSource FROM dbo.eIOUTran AS eit WITH (nolock)
 		  UNION ALL
 		  SELECT RowID, wAgentCodeIn, wTranType, wStatus, wRollSource FROM arch.vwIOUTran AS vit WITH (nolock)
@@ -965,6 +965,40 @@ BEGIN
 		BEGIN
 			INSERT INTO #resultTable (wLabel)
 			VALUES ('MARKERHOLDCOMM')
+		END
+
+		--及時M
+		SET @sIOUCnt = 0
+		SET @sSIOUCnt = 0
+
+		;WITH cteAllIOUTran AS (
+		  SELECT RowID, wAgentCodeIn, wTranType, wStatus, wRollSource FROM dbo.eIOUTran AS eit WITH (nolock)
+		  UNION ALL
+		  SELECT RowID, wAgentCodeIn, wTranType, wStatus, wRollSource FROM arch.vwIOUTran AS vit WITH (nolock)
+		)
+		SELECT @sIOUCnt = COUNT(1)
+				FROM cteAllIOUTran
+				WHERE wAgentCodeIn = @pAgentCodeIn
+					AND RIGHT(wTranType, 1) = 'O'
+					AND wStatus = 'O'
+					AND wRollSource = 'TIMELY';
+		
+		;WITH cteAllSpecialIOUTran AS (
+			SELECT RowID, wAgentCodeIn, wTranType, wStatus, wRollSource FROM dbo.eSpecialIOUTran AS esit WITH (nolock)
+			UNION ALL
+			SELECT RowID, wAgentCodeIn, wTranType, wStatus, wRollSource FROM arch.vwSpecialIOUTran AS vsit WITH (nolock)
+		)
+	     SELECT @sSIOUCnt = COUNT(1)
+							FROM cteAllSpecialIOUTran
+							WHERE wAgentCodeIn = @pAgentCodeIn
+							AND RIGHT(wTranType, 1) = 'O'
+							AND wStatus = 'O'
+							AND wRollSource = 'TIMELY'
+
+		IF ((@sIOUCnt) > 0 OR (@sSIOUCnt) > 0 )
+		BEGIN
+			INSERT INTO #resultTable (wLabel)
+			VALUES ('MARKERTIMELY')
 		END
 
 		--沒有方案
@@ -1082,7 +1116,7 @@ BEGIN
 									'CHG_LINE_SUSPEND','CONTACT_FAIL', 'DONT_CONTACT',
 									'HIGHLY_VALUED', 'NORMAL',
 									'RELATED_USE', 'SMALL_CREDIT', 'SPECIAL_ACCT',
-									'STAR','EXP_BOSS_SPECIAL'									
+									'STAR','EXP_BOSS_SPECIAL', 'CF_INACTIVE', 'CF_NON_STANDARD'								
 									); -- 增加[消費特批]的lable 20171225
 
 		   INSERT INTO #resultTable ( wLabel )

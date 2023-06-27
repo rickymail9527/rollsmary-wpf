@@ -9,7 +9,7 @@ CREATE PROCEDURE [apiGet].[Finance_GetSubAgentLatestList]
 		 4.4 Get Sub Agent Latest List 下線管理-下線管理列表 [依類型]
 	*/
 	/*
-		exec apiGet.Finance_GetSubAgentLatestList '10000000015857', '', 'PN', '', 'All'
+		exec apiGet.Finance_GetSubAgentLatestList '10000000015857', '', 'PN', '', 'All',''
 
 		exec apiGet.Finance_GetSubAgentLatestList '1000010180', '', 'WL', '', ''
 		exec apiGet.Finance_GetSubAgentLatestList '1000010180', 'HKD', 'I', ''
@@ -28,7 +28,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetSubAgentLatestList]
     @pShowType		VARCHAR(5) = 'I',	-- 顯示類型 I: 借貸, P: 罰息,  PO: 罰息(營運), PF: 罰息(海外), O: 營運, F: 海外, R: 轉碼, WL: 上下數, PS: 共通積分, PN: 永利積分, C:佣金 , IOF = 借貸 + 營運 + 海外
 	@pLocationGrp	VARCHAR(15) = '',
 	@pSearchKey		NVARCHAR(100)='',
-	@pType          VARCHAR(3)=''       --2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型	
+	@pType          VARCHAR(3)='',       --2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型	
+	@pAppType VARCHAR(20)=''
 						----2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)		
 )
 AS

@@ -29,7 +29,8 @@ CREATE PROCEDURE [spq].[GetRptRollRatioEnq]
 	@pAmt         AS    NUMERIC(22,4),
 	@pAgentCodeIn_CompRelate AS VARCHAR(14) = '',
 	@pIncludeInactiveAccount AS			VARCHAR(1),
-	@pIncludeProgramRolling AS VARCHAR(1) = 'N' --OP#36774,介面&報表加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+	@pIncludeProgramRolling AS VARCHAR(1) = 'N', --OP#36774,介面&報表加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+	@pWithHiddenPlay AS VARCHAR(1)='N'		--OP#44929,保密玩
 )
 AS
 BEGIN
@@ -179,11 +180,11 @@ BEGIN
 	if @pYearMth <> '' begin
 		;With cteAllRollTran AS
 		(
-			Select RowID, wTranNo, wAgentCodeIn, wCompNo, wCageCodeIn, wCardCode, wCurrCode, wChipCode, wCustType, wPlayType, wShowType, wTelbSessionID
+			Select RowID, wTranNo, wAgentCodeIn, wCompNo, wCageCodeIn, wCardCode, wCurrCode, wChipCode, wCustType, wPlayType, wShowType, wTelbSessionID,wIsHiddenPlay
 			from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			AND ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#36774,介面&報表加入Program數Section顯示
 			UNION ALL
-			Select RowID, wTranNo, wAgentCodeIn, wCompNo, wCageCodeIn, wCardCode, wCurrCode, wChipCode, wCustType, wPlayType, wShowType, wTelbSessionID
+			Select RowID, wTranNo, wAgentCodeIn, wCompNo, wCageCodeIn, wCardCode, wCurrCode, wChipCode, wCustType, wPlayType, wShowType, wTelbSessionID,wIsHiddenPlay
 			from dbo.eRollTran WITH (nolock)
 			WHERE ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#36774,介面&報表加入Program數Section顯示
 		), cteAllRollTranDtl AS
@@ -232,16 +233,17 @@ BEGIN
 							(@pCurrCode = '' or @pCurrCode = rt.wCurrCode) AND
 							(@pCustType = '' or @pCustType = rt.wCustType)
 				AND ((@pLineGrp = '' AND NOT EXISTS(select * from @taExcludeAgentLst tmp where tmp.rCompNo = m.wCompNo and tmp.rAgentCodeIn = m.wAgentCodeIn)) OR m.wLineGrp = @pLineGrp OR m.wViewGrp = @pLineGrp) --2017-05-05 報表menu 加上包括wLineGrp的處理
+				AND (rt.wIsHiddenPlay = 'N' OR @pWithHiddenPlay = 'Y')--OP#44929,保密玩
 			Group by rt.wAgentCodeIn, rt.wCardCode, rd.wDate, rd.wRollDateTime, rr.wRollTypeCode, rd.wSetType, rd.wUpdBy, rd.wRemark, rd.wCompNo, rd.wCageCodeIn, rd.wFxRate,rt.wCurrCode,IIF(rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL,'BEX',ISNULL(rt.wShowType,''))
 	end
 	else begin
 		;With cteAllRollTran AS
 		(
-			Select RowID, wTranNo, wAgentCodeIn, wCompNo, wCageCodeIn, wCardCode, wCurrCode, wChipCode, wCustType, wPlayType, wShowType, wTelbSessionID
+			Select RowID, wTranNo, wAgentCodeIn, wCompNo, wCageCodeIn, wCardCode, wCurrCode, wChipCode, wCustType, wPlayType, wShowType, wTelbSessionID,wIsHiddenPlay
 			from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			AND ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#36774,介面&報表加入Program數Section顯示
 			UNION ALL
-			Select RowID, wTranNo, wAgentCodeIn, wCompNo, wCageCodeIn, wCardCode, wCurrCode, wChipCode, wCustType, wPlayType, wShowType, wTelbSessionID
+			Select RowID, wTranNo, wAgentCodeIn, wCompNo, wCageCodeIn, wCardCode, wCurrCode, wChipCode, wCustType, wPlayType, wShowType, wTelbSessionID,wIsHiddenPlay
 			from dbo.eRollTran WITH (nolock)
 			WHERE ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#36774,介面&報表加入Program數Section顯示
 		), cteAllRollTranDtl AS
@@ -289,6 +291,7 @@ BEGIN
 							(@pCurrCode = '' or @pCurrCode = rt.wCurrCode) AND
 							(@pCustType = '' or @pCustType = rt.wCustType)
 				AND ((@pLineGrp = '' AND NOT EXISTS(select * from @taExcludeAgentLst tmp where tmp.rCompNo = m.wCompNo and tmp.rAgentCodeIn = m.wAgentCodeIn)) OR m.wLineGrp = @pLineGrp OR m.wViewGrp = @pLineGrp) --2017-05-05 R#31220 報表menu 加上包括wLineGrp的處理
+				AND (rt.wIsHiddenPlay = 'N' OR @pWithHiddenPlay = 'Y')--OP#44929,保密玩
 			Group by rt.wAgentCodeIn, rt.wCardCode, rd.wDate, rd.wRollDateTime, rr.wRollTypeCode, rd.wSetType, rd.wUpdBy, rd.wRemark, rd.wCompNo, rd.wCageCodeIn, rd.wFxRate,rt.wCurrCode,IIF(rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL,'BEX',ISNULL(rt.wShowType,''))
 	end
 

@@ -4,11 +4,11 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetSettleTranInstant]
 	/*
-		EXEC [spq].[GetSettleTranInstant] @pYearMth = '201506', -- varchar(6)
+		EXEC [test].[GetSettleTranInstant] @pYearMth = '201510', -- varchar(6)
 		@pUserLineGrp = N'', -- nvarchar(10)
 		@pAgentCodeIn = '', -- varchar(14)
-		@pPaidCompNo = 43, -- int
-		@pPaidCageCodeIn = '4300000001', -- varchar(14)
+		@pPaidCompNo = 10, -- int
+		@pPaidCageCodeIn = '', -- varchar(14)
 		@pAgentCName = N'', -- nvarchar(30)
 		@pFromDt = NULL, -- datetime
 		@pToDt = NULL, -- datetime
@@ -32,48 +32,49 @@ BEGIN
 	SET NOCOUNT ON;
 
 	--For dbml
+	/*
+	DECLARE @dbml AS TABLE(
+		wCompNo INT,
+		wCageCodeIn varchar(14),
+		wSettleTranNo varchar(20),
+		wYearMth  varchar(6),
+		wDate DATE,
+		wCurDateTime DATETIME2,
+		wShift char(1),
+		wSettleType varchar(2),
+		wAgentCodeIn varchar(14),
+		wStatus char(1),
+		wPaidCompNo INT,
+		wPaidDate DATE,
+		wPaidShift varchar(50),
+		wPaidBy BIGINT,
+		wPaidDt DATETIME2,
+		wPaidByCName nvarchar(30),
+		wAuthCName nvarchar(30),---OP# 44932 即出交易詳細增加顯示即出授權人
+		wPaidCompCName nvarchar(30),
+		wAgentCode nvarchar(20),
+		wAgentCName nvarchar(30),    
+		wLineGrp nvarchar(10),
+		wViewGrp nvarchar(10),
+		wAgentCode_Display nvarchar(30),
+		wType varchar(50),
+		wToAgentCode nvarchar(20),
+		wIsRunMonthEnd Int,
+		wCompLocationGrp  varchar(15),
+		wRecByCName  nvarchar(30),
+		wRemark  nvarchar(100),
+		wRemarkCancel  nvarchar(100),
+		wEliteMember  varchar(15),
+		wInstantVersion  varchar(5),
+		wCommDtlSum_Display  nvarchar(200),
+		wCommissionCutoff NUMERIC(18,4),
+		wATARefNo VARCHAR(14),
+		wBatchGuid VARCHAR(30)
+	)
+	SELECT * FROM  @dbml
+	RETURN 
+	--*/	
 	
-	--DECLARE @dbml AS TABLE(
-	--	wCompNo INT,
-	--	wCageCodeIn varchar(14),
-	--	wSettleTranNo varchar(20),
-	--	wYearMth  varchar(6),
-	--	wDate DATE,
-	--	wCurDateTime DATETIME2,
-	--	wShift char(1),
-	--	wSettleType varchar(2),
-	--	wAgentCodeIn varchar(14),
-	--	wStatus char(1),
-	--	wPaidCompNo INT,
-	--	wPaidDate DATE,
-	--	wPaidShift varchar(50),
-	--	wPaidBy BIGINT,
-	--	wPaidDt DATETIME2,
-	--	wPaidByCName nvarchar(30),
-	--	wPaidCompCName nvarchar(30),
-	--	wAgentCode nvarchar(20),
-	--	wAgentCName nvarchar(30),
-	--	wLineGrp nvarchar(10),
-	--	wViewGrp nvarchar(10),
-	--	wAgentCode_Display nvarchar(30),
-	--	wType varchar(50),
-	--	wToAgentCode nvarchar(20),
-	--	wIsRunMonthEnd Int,
-	--	wCompLocationGrp  varchar(15),
-	--	wRecByCName  nvarchar(30),
-	--	wRemark  nvarchar(100),
-	--	wRemarkCancel  nvarchar(100),
-	--	wEliteMember  varchar(15),
-	--	wInstantVersion  varchar(5),
-	--	wCommDtlSum_Display  nvarchar(200),
-	--	wCommissionCutoff NUMERIC(18,4)
-	--)
-	--SELECT * FROM  @dbml
-	--RETURN 
-	
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
-
 	SET @pUserLineGrp = ISNULL(@pUserLineGrp,'');
 	DECLARE @tempLineGrp TABLE(
 		wLineGrp nvarchar(10)
@@ -102,6 +103,7 @@ BEGIN
 		wPaidBy BIGINT,
 		wPaidDt DATETIME2,
 		wPaidByCName nvarchar(30),
+		wAuthCName nvarchar(30), ---OP# 44932 即出交易詳細增加顯示即出授權人
 		wPaidCompCName nvarchar(30),
 		wAgentCode nvarchar(20),
 		wAgentCName nvarchar(30),
@@ -118,29 +120,98 @@ BEGIN
 		wEliteMember  varchar(15),
 		wInstantVersion  varchar(5),
 		wCommDtlSum_Display  nvarchar(200),
-		wCommissionCutoff	NUMERIC(18,4)
+		wCommissionCutoff	NUMERIC(18,4),
+		wATARefNo VARCHAR(14),
+		wBatchGuid VARCHAR(30)
 	)
 
-	;WITH cteAllSettleTranInstantDtlSum AS (
-		SELECT RowID, wSettleTranNo, wTranType, wComm, wPt_SettleCurrCode, wPt_FxRateDaily FROM dbo.eSettleTranInstantDtlSum AS ertdr WITH (nolock)
-		UNION ALL
-		SELECT RowID, wSettleTranNo, wTranType, wComm, wPt_SettleCurrCode, wPt_FxRateDaily FROM arch.vwSettleTranInstantDtlSum AS vrtdr WITH (nolock)
-	), cteAllSettleTranInstant AS (
-		SELECT esti.RowID, esti.wSettleTranNo, esti.wCompNo, esti.wCageCodeIn, esti.wYearMth, esti.wDate, esti.wCurDateTime, esti.wShift,
-		esti.wSettleType, esti.wAgentCodeIn, esti.wType, esti.wPaidCompNo, esti.wVoidDate, esti.wStatus, esti.wPaidDate, esti.wVoidShift,
-		esti.wPaidShift, esti.wVoidUpdBy, esti.wPaidBy, esti.wVoidUpdDt, esti.wPaidDt, esti.wSettleLineGrp, esti.wRemark, esti.wRemarkCancel,
-		esti.wSettleCurrCode, esti.wCommissionCutoff, esti.wEliteMember, esti.wToAgentCodeIn, esti.wVoidCompNo, esti.wCustomerRid
-		FROM dbo.eSettleTranInstant AS esti WITH (nolock)
-		UNION ALL
-		SELECT vsti.RowID, vsti.wSettleTranNo, vsti.wCompNo, vsti.wCageCodeIn, vsti.wYearMth, vsti.wDate, vsti.wCurDateTime, vsti.wShift,
-		vsti.wSettleType, vsti.wAgentCodeIn, vsti.wType, vsti.wPaidCompNo, vsti.wVoidDate, vsti.wStatus, vsti.wPaidDate, vsti.wVoidShift,
-		vsti.wPaidShift, vsti.wVoidUpdBy, vsti.wPaidBy, vsti.wVoidUpdDt, vsti.wPaidDt, vsti.wSettleLineGrp, vsti.wRemark, vsti.wRemarkCancel,
-		vsti.wSettleCurrCode, vsti.wCommissionCutoff, vsti.wEliteMember, vsti.wToAgentCodeIn, vsti.wVoidCompNo, vsti.wCustomerRid
-		FROM arch.vwSettleTranInstant AS vsti WITH (nolock) WHERE @sUseArch = 'Y'
-	), cteAllSettleTran AS (
-		 SELECT wYearMth, wAgentCodeIn FROM dbo.eSettleTran AS est with (nolock)
-		 UNION ALL
-		 SELECT wYearMth, wAgentCodeIn FROM arch.vwSettleTran AS vst with (nolock) WHERE @sUseArch = 'Y'
+	;WITH cteInstantList AS (
+		SELECT 
+			esti.wCompNo, 
+			esti.wCageCodeIn, 
+			esti.wSettleTranNo, 
+			esti.wYearMth, 
+			esti.wDate, 
+			esti.wCurDateTime, 
+			esti.wShift, 
+			esti.wSettleType, 
+			esti.wAgentCodeIn,
+			esti.wToAgentCodeIn,
+			esti.wType,
+			esti.wStatus,
+			esti.wVoidCompNo,
+			esti.wVoidDate,
+			esti.wVoidShift,
+			esti.wVoidUpdBy,
+			esti.wVoidUpdDt,
+			esti.wPaidCompNo,
+			esti.wPaidDate,
+			esti.wPaidShift,
+			esti.wPaidBy,
+			iif (esti.wAuthBy is NULL OR esti.wAuthBy = 0, 1000000000, esti.wAuthBy) AS wAuthBy, ---OP# 44932 即出交易詳細增加顯示即出授權人
+			esti.wPaidDt,
+			esti.wSettleLineGrp,
+			esti.wRemark,
+			esti.wRemarkCancel,
+			esti.wSettleCurrCode,
+			esti.wCommissionCutoff,
+			esti.wEliteMember,
+			esti.wCustomerRid
+		FROM dbo.eSettleTranInstant esti
+		WHERE 
+			(
+				(@pUserLineGrp = '' AND  esti.wSettleLineGrp NOT IN(SELECT wLineGrp FROM @tempLineGrp))OR 
+				@pUserLineGrp <>'' AND ( esti.wSettleLineGrp = @pUserLineGrp OR esti.wSettleLineGrp = @pUserLineGrp)) 
+			AND	(esti.wYearMth = @pYearMth) 
+			AND	(ISNULL(@pAgentCodeIn,'') = '' OR esti.wAgentCodeIn = @pAgentCodeIn) 
+			AND	(ISNULL(@pPaidCompNo,0)=0 OR esti.wPaidCompNo = @pPaidCompNo) 
+			AND	(ISNULL(@pPaidCageCodeIn,'')='' OR esti.wCageCodeIn = @pPaidCageCodeIn) 
+			AND	(ISNULL(@pType,'') = '' OR esti.wType = @pType) 
+			AND	(ISNULL(@pSettleType,'') ='' OR esti.wSettleType = @pSettleType) 
+			AND	(ISNULL(@pEliteMember,'') = '' OR esti.wEliteMember = @pEliteMember)
+	), 
+	cteSettleMth AS (
+		SELECT 
+			wYearMth,
+			wAgentCodeIn, 
+			count(*) as wCount 
+		FROM dbo.eSettleTran
+		WHERE 
+			(wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn, '') = '')
+			AND (wYearMth = @pYearMth OR ISNULL(@pYearMth, '') = '')
+		GROUP BY 
+			wYearMth, wAgentCodeIn
+	), 
+	cteInstantDtlSumList AS (
+		SELECT 
+			estids.wSettleTranNo,
+			estids.wReferRID,
+			estids.wTranType
+		FROM dbo.eSettleTranInstantDtlSum estids with (nolock)
+		INNER JOIN cteInstantList ci
+			ON ci.wSettleTranNo = estids.wSettleTranNo
+			AND ci.wAgentCodeIn = estids.wAgentCodeIn
+		WHERE
+			wTranType IN ('RPT', 'D')
+		GROUP BY
+    		estids.wSettleTranNo,
+			estids.wReferRID,
+			estids.wTranType
+	),
+	cteRollCentreDtl AS (
+		SELECT 
+			DISTINCT
+			erc.wRefNo,
+			ercd.wBatchGuid,
+			ci.wSettleTranNo
+		FROM dbo.eRollingCentreDtl ercd
+		INNER JOIN dbo.eRollingCentre erc
+			ON erc.wBatchGuid = ercd.wBatchGuid
+		INNER JOIN cteInstantDtlSumList ci
+			ON CAST(ci.wReferRID AS VARCHAR(14)) = ercd.wRefNo
+			AND ci.wTranType = 'D'
+		WHERE 
+			ercd.wType = 'ROLLING'
 	),
 	cteView
 		AS
@@ -155,6 +226,7 @@ BEGIN
 			(case when st.wType='VOID' then st.wVoidUpdBy else st.wPaidBy end) as wPaidBy, 
 			(case when st.wType='VOID' then st.wVoidUpdDt else st.wPaidDt end) as wPaidDt, 
 			(case when st.wType='VOID' then vu.wCName else u.wCName end) AS wPaidByCName,
+			au.wCName AS wAuthCName,---OP# 44932 即出交易詳細增加顯示即出授權人
 			(case when st.wType='VOID' then v.wCName else c.wCName end)  AS wPaidCompCName,
 			a.wAgentCode, 
 			a.wCName AS wAgentCName,
@@ -171,9 +243,11 @@ BEGIN
 			,cast(isnull(DtlSum_HD.wCommDtlSum_Display, st.wSettleCurrCode +':'+ dbo.FormatNumber(st.wCommissionCutoff/10000, 4, 0))   as nvarchar(200)) as wCommDtlSum_Display,
 			ISNULL(st.wEliteMember,'') as wEliteMember,
 			ISNULL(a.wViewGrp, '') AS wViewGrp,
-			st.wCommissionCutoff
+			st.wCommissionCutoff,
+			crcd.wRefNo,
+			crcd.wBatchGuid
 		FROM
-			cteAllSettleTranInstant st with (nolock)
+			cteInstantList st with (nolock)
 		LEFT JOIN
 			dbo.mAgent a with (nolock) ON st.wAgentCodeIn = a.wAgentCodeIn
 		LEFT JOIN
@@ -183,6 +257,8 @@ BEGIN
 		LEFT JOIN
 			dbo.mUsr vu with (nolock) ON st.wVoidUpdBy = vu.RowID
 		LEFT JOIN
+			dbo.mUsr au with (nolock) ON st.wAuthBy = au.RowID ---OP# 44932 即出交易詳細增加顯示即出授權人
+		LEFT JOIN
 			dbo.mCompany c with (nolock) ON st.wPaidCompNo = c.wCompNo
 		LEFT JOIN
 			dbo.mCompany v with (nolock) ON st.wVoidCompNo = v.wCompNo
@@ -190,30 +266,23 @@ BEGIN
 			dbo.mCompany c1 with (nolock) ON st.wCompNo = c1.wCompNo
 		LEFT JOIN
 			dbo.mCustomer cust with (nolock) ON st.wCustomerRid = cust.RowID
-		LEFT JOIN
-			(
-			SELECT wYearMth,
-				wAgentCodeIn, 
-				count(*) as wCount 
-			FROM cteAllSettleTran
-			GROUP BY 
-			wYearMth, wAgentCodeIn 
-			) AS mthend on mthend.wAgentCodeIn =st.wAgentCodeIn and mthend.wYearMth=st.wYearMth 
-		Left Join
-			(SELECT 
-				wSettleTranNo
-			 FROM
-    			cteAllSettleTranInstantDtlSum with (nolock)
-			 WHERE
-				wTranType='RPT'
-			 GROUP BY
-    			wSettleTranNo			 
-			) AS DtlSum ON DtlSum.wSettleTranNo = st.wSettleTranNo
+		LEFT JOIN cteSettleMth AS mthend 
+			ON mthend.wAgentCodeIn = st.wAgentCodeIn 
+			AND mthend.wYearMth = st.wYearMth 
+		Left JOIN cteInstantDtlSumList AS DtlSum 
+			ON DtlSum.wSettleTranNo = st.wSettleTranNo
+			AND DtlSum.wTranType = 'RPT'
+		Left JOIN cteRollCentreDtl crcd
+			ON crcd.wSettleTranNo = st.wSettleTranNo
 		LEFT JOIN
 			(SELECT
 				wSettleTranNo, wPage
 			 FROM
 				eSettleInstantLog with (nolock)
+			 WHERE 
+				(wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn, '') = '')
+				AND (wYearMth = @pYearMth OR ISNULL(@pYearMth, '') = '')
+				AND wSettleTranNo <> ''
 			 GROUP BY
 				wSettleTranNo, wPage
 			) AS SILog ON SILog.wSettleTranNo = st.wSettleTranNo
@@ -236,7 +305,7 @@ BEGIN
 					FOR XML PATH('')), 1, 1, '') as wCommDtlSum_Display
 				FROM
 					dbo.eSettleTranInstant h with (nolock)
-					GROUP BY h.wSettleTranNo
+				GROUP BY h.wSettleTranNo
 			) AS DtlSum_HD ON DtlSum_HD.wSettleTranNo = st.wSettleTranNo
 		)		
 		INSERT INTO #Result
@@ -257,6 +326,7 @@ BEGIN
 		          wPaidBy ,
 		          wPaidDt ,
 		          wPaidByCName ,
+				  wAuthCName, ---OP# 44932 即出交易詳細增加顯示即出授權人
 		          wPaidCompCName ,
 		          wAgentCode ,
 		          wAgentCName ,
@@ -273,7 +343,9 @@ BEGIN
 		          wEliteMember ,
 		          wInstantVersion ,
 		          wCommDtlSum_Display,
-				  wCommissionCutoff
+				  wCommissionCutoff,
+				  wATARefNo,
+				  wBatchGuid
 		        )
 		SELECT 
 		    v.wCompNo , -- wCompNo - int
@@ -292,6 +364,7 @@ BEGIN
 		    v.wPaidBy , -- wPaidBy - bigint
 		    v.wPaidDt , -- wPaidDt - datetime2
 		    v.wPaidByCName , -- wPaidByCName - nvarchar(30)
+			v.wAuthCName , -- wAuthCName - nvarchar(30) ---OP# 44932 即出交易詳細增加顯示即出授權人
 		    v.wPaidCompCName , -- wPaidCompCName - nvarchar(30)
 		    v.wAgentCode , -- wAgentCode - nvarchar(20)
 		    v.wAgentCName , -- wAgentCName - nvarchar(30)
@@ -308,53 +381,50 @@ BEGIN
 		    v.wEliteMember , -- wEliteMember - varchar(15)
 		    v.wInstantVersion , -- wInstantVersion - varchar(5)
 		    v.wCommDtlSum_Display, -- wCommDtlSum_Display - nvarchar(200) ,
-			SUM(v.wCommissionCutoff) AS wCommissionCutoff
+			SUM(v.wCommissionCutoff) AS wCommissionCutoff,
+			v.wRefNo,
+			v.wBatchGuid
 		FROM cteView v
-		WHERE ((@pUserLineGrp = '' AND  v.wLineGrp NOT IN(SELECT wLineGrp FROM @tempLineGrp))OR 
-				@pUserLineGrp <>'' AND ( v.wLineGrp = @pUserLineGrp OR v.wViewGrp = @pUserLineGrp)) AND
-				(v.wYearMth = @pYearMth) AND
-				(ISNULL(@pAgentCodeIn,'') = '' OR v.wAgentCodeIn = @pAgentCodeIn) AND
-				(ISNULL(@pPaidCompNo,0)=0 OR v.wPaidCompNo = @pPaidCompNo) AND
-				(ISNULL(@pPaidCageCodeIn,'')='' OR v.wCageCodeIn = @pPaidCageCodeIn) AND
-				(ISNULL(@pAgentCName,'')='' OR v.wAgentCName = @pAgentCName) AND
-				(@pFromDt IS NULL OR v.wPaidDt >= @pFromDt) AND
-				(@pToDt IS NULL OR v.wPaidDt <= @pToDt) AND
-				(ISNULL(@pType,'') = '' OR v.wType = @pType) AND
-				(ISNULL(@pSettleType,'') ='' OR v.wSettleType = @pSettleType) AND
-				(ISNULL(@pEliteMember,'') = '' OR v.wEliteMember = @pEliteMember)
+		WHERE 
+			(ISNULL(@pAgentCName,'')='' OR v.wAgentCName = @pAgentCName) AND
+			(@pFromDt IS NULL OR v.wPaidDt >= @pFromDt) AND
+			(@pToDt IS NULL OR v.wPaidDt <= @pToDt)
 		GROUP BY
-			v.wCompNo , -- wCompNo - int
-		    v.wCageCodeIn , -- wCageCodeIn - varchar(14)
-		    v.wSettleTranNo , -- wSettleTranNo - varchar(20)
-		    v.wYearMth , -- wYearMth - varchar(6)
-		    v.wDate , -- wDate - date
-		    v.wCurDateTime , -- wCurDateTime - datetime2
-		    v.wShift , -- wShift - char(1)
-		    v.wSettleType , -- wSettleType - varchar(2)
-		    v.wAgentCodeIn , -- wAgentCodeIn - varchar(14)
-		    v.wStatus , -- wStatus - char(1)
-		    v.wPaidCompNo , -- wPaidCompNo - int
-		    v.wPaidDate , -- wPaidDate - date
-		    v.wPaidShift , -- wPaidShift - varchar(50)
-		    v.wPaidBy , -- wPaidBy - bigint
-		    v.wPaidDt , -- wPaidDt - datetime2
-		    v.wPaidByCName , -- wPaidByCName - nvarchar(30)
-		    v.wPaidCompCName , -- wPaidCompCName - nvarchar(30)
-		    v.wAgentCode , -- wAgentCode - nvarchar(20)
-		    v.wAgentCName , -- wAgentCName - nvarchar(30)
-		    v.wLineGrp , -- wLineGrp - nvarchar(10)
-		    v.wViewGrp , -- wViewGrp - nvarchar(10)
-		    v.wAgentCode_Display , -- wAgentCode_Display - nvarchar(30)
-		    v.wType , -- wType - varchar(50)
+			v.wCompNo, -- wCompNo - int
+		    v.wCageCodeIn, -- wCageCodeIn - varchar(14)
+		    v.wSettleTranNo, -- wSettleTranNo - varchar(20)
+		    v.wYearMth, -- wYearMth - varchar(6)
+		    v.wDate, -- wDate - date
+		    v.wCurDateTime, -- wCurDateTime - datetime2
+		    v.wShift, -- wShift - char(1)
+		    v.wSettleType, -- wSettleType - varchar(2)
+		    v.wAgentCodeIn, -- wAgentCodeIn - varchar(14)
+		    v.wStatus, -- wStatus - char(1)
+		    v.wPaidCompNo, -- wPaidCompNo - int
+		    v.wPaidDate, -- wPaidDate - date
+		    v.wPaidShift, -- wPaidShift - varchar(50)
+		    v.wPaidBy, -- wPaidBy - bigint
+		    v.wPaidDt, -- wPaidDt - datetime2
+		    v.wPaidByCName, -- wPaidByCName - nvarchar(30)
+			v.wAuthCName, --wAuthCName - nvarchar(30)
+		    v.wPaidCompCName, -- wPaidCompCName - nvarchar(30)
+		    v.wAgentCode, -- wAgentCode - nvarchar(20)
+		    v.wAgentCName, -- wAgentCName - nvarchar(30) ---OP# 44932 即出交易詳細增加顯示即出授權人
+		    v.wLineGrp, -- wLineGrp - nvarchar(10)
+		    v.wViewGrp, -- wViewGrp - nvarchar(10)
+		    v.wAgentCode_Display, -- wAgentCode_Display - nvarchar(30)
+		    v.wType, -- wType - varchar(50)
 		    v.wToAgentCode , -- wToAgentCode - nvarchar(20)
 		    v.wIsRunMonthEnd, -- wIsRunMonthEnd - int
-		    v.wCompLocationGrp , -- wCompLocationGrp - varchar(15)
-		    v.wRecByCName , -- wRecByCName - nvarchar(30)
-		    v.wRemark , -- wRemark - nvarchar(100)
+		    v.wCompLocationGrp, -- wCompLocationGrp - varchar(15)
+		    v.wRecByCName, -- wRecByCName - nvarchar(30)
+		    v.wRemark, -- wRemark - nvarchar(100)
 		    v.wRemarkCancel , -- wRemarkCancel - nvarchar(100)
-		    v.wEliteMember , -- wEliteMember - varchar(15)
+		    v.wEliteMember, -- wEliteMember - varchar(15)
 		    v.wInstantVersion , -- wInstantVersion - varchar(5)
-		    v.wCommDtlSum_Display
+		    v.wCommDtlSum_Display,
+			v.wRefNo,
+			v.wBatchGuid
 
 		SELECT
 		    wCompNo ,
@@ -374,9 +444,10 @@ BEGIN
 		    wPaidBy ,
 		    wPaidDt ,
 		    wPaidByCName ,
+			wAuthCName,
 		    wPaidCompCName ,
 		    wAgentCode ,
-		    wAgentCName ,
+		    wAgentCName , ---OP# 44932 即出交易詳細增加顯示即出授權人
 		    wLineGrp ,
 		    wViewGrp ,
 		    wAgentCode_Display ,
@@ -390,11 +461,13 @@ BEGIN
 		    wEliteMember ,
 		    wInstantVersion ,
 		    wCommDtlSum_Display ,
-			wCommissionCutoff
+			wCommissionCutoff ,
+			wATARefNo,
+			wBatchGuid
 		FROM #Result r
 		ORDER BY r.wPaidDt
 
 	IF OBJECT_ID('tempdb..#Result') IS NOT NULL
-		DROP TABLE #Result	
+		DROP TABLE #Result
 END
 GO

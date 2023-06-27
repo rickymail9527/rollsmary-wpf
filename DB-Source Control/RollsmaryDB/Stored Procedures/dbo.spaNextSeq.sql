@@ -23,4 +23,5 @@ CREATE PROCEDURE [dbo].[spaNextSeq]
 
 
 
+
 GO

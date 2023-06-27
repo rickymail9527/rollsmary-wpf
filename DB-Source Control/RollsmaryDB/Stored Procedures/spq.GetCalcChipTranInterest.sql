@@ -428,7 +428,7 @@ BEGIN TRY
 					left join mCompany mc on iou.wCompNo = mc.wCompNo
 					left join mCage cg on cg.wCageCodeIn = iou.wCageCodeIn
 				WHERE
-					iou.wTranType IN ('SO','IO','CIO') 
+					iou.wTranType IN ('SO','IO','CIO','PO') 
 					And (iou.wStatus = 'O' or convert(date, iou.wLastSettleDate) > p.wCutOffDate )
 					And Convert(date, ISNULL(iou.wCheckOutDateTime,iou.wCurDateTime)) <= p.wCutOffDate 
 					And (datediff(day, CONVERT(date, ISNULL(iou.wCheckOutDateTime,iou.wCurDateTime)), p.wCutOffDate )+1-iou.wCreditDay) >  0

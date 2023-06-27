@@ -321,7 +321,7 @@ BEGIN
     		ab.wCompNo, 
 			ab.wCageCodeIn,
 			ab.wCurrCode,
-			(SUM(isnull(ab.wStoreCashChip,0)) + sum(isnull(ab.wCapitalAmt,0)) + sum(isnull(ab.wFreezeAmt,0)) + sum(isnull(ab.wYellowAmt,0)) + sum(isnull(ab.wForeignCapitalAmt,0)))/@sBase,
+			(SUM(isnull(ab.wStoreCashChip,0)) + SUM(isnull(ab.wChip_Discount,0)) + sum(isnull(ab.wCapitalAmt,0)) + sum(isnull(ab.wFreezeAmt,0)) + sum(isnull(ab.wYellowAmt,0)) + sum(isnull(ab.wForeignCapitalAmt,0)))/@sBase,
 			sum(isnull(ab.wMthInterestAmt,0))/@sBase,
 			sum(isnull(ab.wGroupMarkerAmt,0))/@sBase
 		From mAgentBal ab WITH (NOLOCK)

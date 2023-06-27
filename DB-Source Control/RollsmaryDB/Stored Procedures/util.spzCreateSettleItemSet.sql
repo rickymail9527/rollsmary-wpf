@@ -9,6 +9,7 @@ CREATE PROCEDURE [util].[spzCreateSettleItemSet]
 	Caution: This process run at Center (Table mAgent, mChip, mRollType, mSeqNo [eSettleItemSet], eSettleItemSet)
 	***************************************************************************************************************/
 	-- exec spzCreateSettleItemSet 0, 0, '', '201206', '1000000000', '', 'I', 'Y', 'N', ''	
+	--2020-06-28, OP#29498, eSettleItemSet 改為用 eSettleItemSetV2， 去掉wChipCode，wPlayType
 	@pCompMainNo int,
     @pCompNo int,
 	@pCageCodeIn VARCHAR(14),
@@ -76,7 +77,7 @@ BEGIN
 		[wCurrCode] [varchar](3)   NULL,
 		[wFxRate] NUMERIC(12,6) NULL,
 		[wPeriodCodeIn] [varchar](14)  NOT NULL,
-		[wChipCode] [varchar](10)  NOT NULL,
+		--[wChipCode] [varchar](10)  NOT NULL,
 		[wSettleType] [varchar](10)  NOT NULL,
 		[wType] [varchar](5)  NULL default '',
 		[wAgentCodeIn] [varchar](14)  NOT NULL,
@@ -153,7 +154,8 @@ BEGIN
 		wRollTypeCode varchar(5)  NOT NULL
     );
     ------------------------------------------------------------------------------------------------------------
-    Declare @sChipCode varchar(10), @sCurDateTime datetime, @sCashRoll nvarchar(10), @sCompCodeIn bigint
+    Declare --@sChipCode varchar(10), 
+	        @sCurDateTime datetime, @sCashRoll nvarchar(10), @sCompCodeIn bigint
     Declare @sRollType varchar(10), @sRecCount int, @sRID bigint, @sStartRID bigint, @sLastPeriodCodeIn varchar(14)
 	Declare @sSyncQ_Filter nvarchar(100), @sSyncQ_LastUpdDt datetime, @sPeriodCodeIn varchar(14) , @sCurCompNo INT, @sCurCageCodeIn VARCHAR(14)	
 	Declare @sDefaultMainCompNo int
@@ -163,7 +165,7 @@ BEGIN
 			SET @pCompMainNo = @sDefaultMainCompNo;
 		END	
 	--	
-    Select @sChipCode=wChipCode from dbo.mChip Where wCompNo=@sDefaultMainCompNo And wChipCode='HKD'
+    --Select @sChipCode=wChipCode from dbo.mChip Where wCompNo=@sDefaultMainCompNo And wChipCode='HKD'
     SET @sCurDateTime = getdate();
     SET @sCompCodeIn = '1000000000';	
 --Select @pCompNo
@@ -189,9 +191,9 @@ BEGIN
 		IF (@pType = 'D')
 		BEGIN
 			WITH cteAllSettleItemSet AS (
-				SELECT wCompNo, wAgentCodeIn, wType, wLineGrp FROM dbo.eSettleItemSet AS esis
+				SELECT wCompNo, wAgentCodeIn, wType, wLineGrp FROM dbo.eSettleItemSetV2 AS esis
 				UNION ALL
-				SELECT wCompNo, wAgentCodeIn, wType, wLineGrp FROM arch.vwSettleItemSet AS vsis
+				SELECT wCompNo, wAgentCodeIn, wType, wLineGrp FROM arch.vwSettleItemSetV2 AS vsis
 			)
 			Insert into #sAgent 
 				(wType, wCompNo, wPeriodCodeIn, wAgentCodeIn, wCompCodeIn, 
@@ -253,9 +255,9 @@ BEGIN
 		ELSE IF (@pType = 'I')
 		BEGIN
 			;WITH cteAllSettleItemSet AS (
-				SELECT wCompNo, wAgentCodeIn, wType, wLineGrp FROM dbo.eSettleItemSet AS esis
+				SELECT wCompNo, wAgentCodeIn, wType, wLineGrp FROM dbo.eSettleItemSetV2 AS esis
 				UNION ALL
-				SELECT wCompNo, wAgentCodeIn, wType, wLineGrp FROM arch.vwSettleItemSet AS vsis
+				SELECT wCompNo, wAgentCodeIn, wType, wLineGrp FROM arch.vwSettleItemSetV2 AS vsis
 			),
 			TmpAgentLevel as (
 			select pLevel.wAgentCodeIn, pLevel.[1], pLevel.[2], pLevel.[3], pLevel.[4], pLevel.[5], pLevel.[6], pLevel.[7], pLevel.[8], pLevel.[9], pLevel.[10]
@@ -335,12 +337,12 @@ BEGIN
 	BEGIN
 --select 1, @sRollType, count(*) From #sItemSet Where wRollTypeCode = @sCashRoll
 		Insert into #sItemSet
-			(RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
+			(RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
 			 wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09,  wAgentCodeIn10,   
 			 wIntroducerCodeIn01, wIntroducerCodeIn02, 
 			 wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07, wAgentLevel08, wAgentLevel09, wAgentLevel10,
 			 wRollTypeCode, wStatus, wUpdBy, wUpdDt, wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, wLineGrp)
-		Select 0, '', wCompNo, wPeriodCodeIn, @sChipCode, 'M', wType, wAgentCodeIn, wCompCodeIn, 
+		Select 0, '', wCompNo, wPeriodCodeIn, 'M', wType, wAgentCodeIn, wCompCodeIn, 
 			wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10,  
 			'' as wIntroducerCodeIn01, '' as wIntroducerCodeIn02, 
 			wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07, wAgentLevel08, wAgentLevel09, wAgentLevel10,
@@ -435,7 +437,7 @@ CREATEREC:
 	IF (@pPreview = 'Y')
 	BEGIN
 		Select @sStartRID +(ROW_NUMBER() OVER (ORDER BY wPeriodCodeIn)), 
-				  wItemSetCodeIn, wCompNo, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
+				  wItemSetCodeIn, wCompNo, wPeriodCodeIn, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
 				  wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10,   
 				  wIntroducerCodeIn01, wIntroducerCodeIn02, 
 				  wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07, wAgentLevel08, wAgentLevel09, wAgentLevel10,   
@@ -450,11 +452,11 @@ CREATEREC:
 	ELSE IF (@pPreview = 'N')
 	BEGIN
 		Select @sRecCount = count(*)+1 from #sItemSet;	
-		EXEC dbo.spaGetRowID @pCompMainNo, 'eSettleItemSet', @sRecCount, @rtn = @sRID output ;
+		EXEC dbo.spaGetRowID @pCompMainNo, 'eSettleItemSetV2', @sRecCount, @rtn = @sRID output ;
 		SET @sStartRID = @sRID - (@sRecCount-1)
 		-- Insert Record	
-		Insert into dbo.eSettleItemSet
-			( RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn,wCurrCode,wFxRate, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
+		Insert into dbo.eSettleItemSetV2
+			( RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn,wCurrCode,wFxRate, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
 			  wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10,    
 			  wIntroducerCodeIn01, wIntroducerCodeIn02, 
 			  wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07, wAgentLevel08, wAgentLevel09, wAgentLevel10,
@@ -465,7 +467,7 @@ CREATEREC:
 			  wIntroDrinkRate01, wIntroDrinkRate02, wStatus, wUpdBy, wUpdDt, wDrinkToCashRate, wDrinkToCashRate_Share,
 			  wDrinkPeriod, wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, wLineGRp)
 		Select @sStartRID +(ROW_NUMBER() OVER (ORDER BY wPeriodCodeIn)), 
-				  wItemSetCodeIn, wCompNo, wPeriodCodeIn,wCurrCode,wFxRate, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
+				  wItemSetCodeIn, wCompNo, wPeriodCodeIn,wCurrCode,wFxRate, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
 				  wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10,
 				  wIntroducerCodeIn01, wIntroducerCodeIn02, 
 				  wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07, wAgentLevel08, wAgentLevel09, wAgentLevel10,
@@ -477,7 +479,7 @@ CREATEREC:
 				  wDrinkPeriod, wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, wLineGrp
 			From #sItemSet
 		UPDATE s set wItemSetCodeIn=s.RowID 
-			FROM dbo.eSettleItemSet s
+			FROM dbo.eSettleItemSetV2 s
 			LEFT JOIN dbo.mSettlePeriod sp ON s.wPeriodCodeIn = sp.wPeriodCodeIn
 		WHERE s.wCompNo=@pCompNo 
 			--AND dbo.fnGetPeriodCodeInYearMth(wPeriodCodeIn, 'N', 'N') = @pYearMth 

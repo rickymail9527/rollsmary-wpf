@@ -33,6 +33,7 @@ CREATE TYPE [dbo].[eRollTranUpdate_TT] AS TABLE
 [wPeriodCodeIn] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wPlayType] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wStatus] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wStatus_Place] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+[wStatus_Place] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+PRIMARY KEY CLUSTERED ([wRecordNum])
 )
 GO

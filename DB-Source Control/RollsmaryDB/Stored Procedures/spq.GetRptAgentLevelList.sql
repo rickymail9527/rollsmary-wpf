@@ -20,6 +20,13 @@ CREATE PROCEDURE [spq].[GetRptAgentLevelList]
 AS
 BEGIN
 	SET NOCOUNT ON
+
+	IF (@pAgentCodeIn = '')
+	BEGIN
+		RAISERROR (N'請填寫戶口', 11,1)
+		RETURN;
+	END
+
 	if @pAgentCodeIn = '' begin
 		;with c (wAgentCodeIn, wUpLvlAgentCodeIn, wAgentCode, wAgentCode_Display, wAgentName, wColumn, wAgentLevel, wTreeIndex ) as (
 			select b.wAgentCodeIn, b.wUpLvlAgentCodeIn, b.wAgentCode, b.wAgentCode_Display, b.wCName, 1 as wColumn, b.wAgentLevel, cast(b.wAgentCode as nvarchar(max))  as wTreeIndex

@@ -235,5 +235,3 @@ END
 
 
 GO
-GRANT EXECUTE ON  [apiGet].[SC_GetCustInfo] TO [ITUserSU]
-GO

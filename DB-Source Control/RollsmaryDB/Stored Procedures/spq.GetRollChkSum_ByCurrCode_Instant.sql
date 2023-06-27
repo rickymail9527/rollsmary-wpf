@@ -10,7 +10,7 @@ CREATE PROCEDURE [spq].[GetRollChkSum_ByCurrCode_Instant]
 (
 	/* 
 		
-		exec spq.GetRollChkSum_ByCurrCode_Instant '1000010180', '2015', '10','macau', '',0,'', 1, 1000,1	-- AA1		
+		exec spq.GetRollChkSum_ByCurrCode_Instant '1000010180', '2015', '10','macau', '',0,'', 'Y', 1000,1	-- AA1		
 	*/
 	@pAgentCodeIn varchar(14),	
 	@pYear varchar(4),
@@ -19,7 +19,6 @@ CREATE PROCEDURE [spq].[GetRollChkSum_ByCurrCode_Instant]
 	@pCurrCode  as VARCHAR(3) = '',
 	@pCompNo as int,
 	@pCageCodeIn	as varchar(14),
-	@pSort VARCHAR(20),
 	@pPageNum INT,
 	@pPageSize INT
 )
@@ -48,7 +47,7 @@ BEGIN
     );
 	Select * from @sResult
 	return 
-	*/
+	--*/
 	DECLARE @dFirstRow AS INT,
 		@dLastRow AS INT;
 
@@ -85,9 +84,9 @@ BEGIN
 
 	;With cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wShowType, wChipCode from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
+		Select RowID, wTranNo, wShowType, wChipCode, ISNULL(wProgramCentreRID, 0) AS wProgramCentreRID, wIsHiddenPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
-		Select RowID, wTranNo, wShowType, wChipCode from dbo.eRollTran WITH (nolock)
+		Select RowID, wTranNo, wShowType, wChipCode, ISNULL(wProgramCentreRID, 0) AS wProgramCentreRID, wIsHiddenPlay from dbo.eRollTran WITH (nolock)
 	)
 	, 
 	cteAllRollTranDtl
@@ -144,6 +143,39 @@ BEGIN
 				inst.wYearMth=@pYear+@pMonth
 			AND
 				inst.wType ='NORMAL'
+		Group by 
+			rd.RowID, rt.wChipCode
+
+		UNION ALL
+
+		Select 
+        	wRollTranDtlRowID = rd.RowID,
+            rt.wChipCode,			
+			Sum((CASE WHEN rr.wRollTypeCode In ('C') THEN rr.wRollRatio  ELSE 0 END)) as wCashRollC,
+			Sum((CASE WHEN rr.wRollTypeCode In ('S') THEN rr.wRollRatio  ELSE 0 END)) as wCashRollS,
+			Sum((CASE WHEN rr.wRollTypeCode In ('I') THEN rr.wRollRatio  ELSE 0 END)) as wIOURoll,
+			Sum((CASE WHEN rr.wRollTypeCode In ('CI') THEN rr.wRollRatio ELSE 0 END)) as wCIOURoll,
+			SUM((CASE WHEN rr.wRollTypeCode IN ('MI') THEN rr.wRollRatio ELSE 0 END)) AS wCashRollMI
+		From 
+        	cteAllRollTranDtl rd (NOLOCK)		
+		inner Join 
+        	cteAllRollTranDtlRatio rr on rd.RowID = rr.wReferRid
+		inner Join 
+        	cteAllRollTran rt (NOLOCK) on rt.wTranNo = rd.wTranNo
+		INNER JOIN 
+			SUNERP.dbo.ProgramCentre pc	ON pc.RowID = rt.wProgramCentreRID
+		WHERE
+        	rd.wAgentCodeIn = @pAgentCodeIn
+			AND
+				rd.wYear = @pYear And rd.wMonth = @pMonth
+			AND 
+        		ISNULL(rt.wShowType,'') in ('','BX','E')
+			AND 
+        		(@pCurrCode = '' OR rd.wCurrCode = @pCurrCode)
+			AND
+        		(@pCompNo = 0 OR rd.wCompNo = @pCompNo)
+			AND
+				pc.RecStatus = 'C'
 		Group by 
 			rd.RowID, rt.wChipCode
     )

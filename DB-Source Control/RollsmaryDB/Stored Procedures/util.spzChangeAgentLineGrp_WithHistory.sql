@@ -7,6 +7,7 @@ CREATE PROCEDURE [util].[spzChangeAgentLineGrp_WithHistory]
 	-- Remark: Change Agent Group (level 2, include all downline) to other Line with all history (for 外線 only)
 	-- eg. Change All 'N' Level 2 Group to 'S' (exclude NB，NC，NN, keep at 'N' line)	
 	-- 1000031951 N  ->　1000010033	S
+	-- 2020-06-24, OP#29498, eSettleItemSet 改為用 eSettleItemSetV2
 	/* 
 		exec util.spzChangeAgentLineGrp_WithHistory 'N', 'S', '2', '|NG|NH|NJ|NK|NU|NV|NW|NY1|NZ|', 'Y', 0, ''
 	*/	
@@ -155,7 +156,7 @@ BEGIN
 			----------------------------------------------------------
 			-- Change eSettleItemSet
 			Select 5,v.*
-				From eSettleItemSet v
+				From eSettleItemSetV2 v
 					inner join #sAgentLst t on t.wAgentCodeIn = v.wAgentCodeIn And wAgentCodeIn01= @sAgentCodeIn_OldLineGrp
 			----------------------------------------------------------
 			-- Change eSettleTran
@@ -230,7 +231,7 @@ BEGIN
 			-- Change eSettleItemSet
 			update v SET
 					wAgentCodeIn01 = @sAgentCodeIn_NewLineGrp
-				From eSettleItemSet v
+				From eSettleItemSetV2 v
 					inner join #sAgentLst t on t.wAgentCodeIn = v.wAgentCodeIn And wAgentCodeIn01= @sAgentCodeIn_OldLineGrp
 			----------------------------------------------------------
 			-- Change eSettleTran

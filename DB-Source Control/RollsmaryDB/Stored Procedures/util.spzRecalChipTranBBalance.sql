@@ -280,7 +280,7 @@ BEGIN
 					AND c.wCurDateTime < ct.wCurDateTime
 			),
 			@sRunAmt_Store = (
-				SELECT SUM(CASE WHEN c.wTranType = 'CS' THEN 1 ELSE - 1 END * c.wCashChip * CASE WHEN c.wStoreType IN ('STORE_C', 'STORE_CC', 'STORE_CH','WIN_R') THEN 1 ELSE 0 END)
+				SELECT SUM(CASE WHEN c.wTranType = 'CS' THEN 1 ELSE - 1 END * c.wCashChip * CASE WHEN c.wStoreType IN ('STORE_C', 'STORE_CC', 'STORE_CH','WIN_R', 'STORE_C_N', 'STORE_CC_N', 'STORE_CH_N', 'WIN_R_N') THEN 1 ELSE 0 END)
 				FROM cteAllChipTran c WITH (NOLOCK)
 				WHERE c.wType = 'B'
 					AND c.wAgentCodeIn = ct.wAgentCodeIn
@@ -290,7 +290,7 @@ BEGIN
 					AND c.wCurDateTime < ct.wCurDateTime
 			),
 			@sRunAmt_Win = (
-				SELECT SUM(CASE WHEN c.wTranType = 'CS' THEN 1 ELSE - 1 END * c.wCashChip * CASE WHEN c.wStoreType IN ('WIN','WIN_C') THEN 1 ELSE 0 END)
+				SELECT SUM(CASE WHEN c.wTranType = 'CS' THEN 1 ELSE - 1 END * c.wCashChip * CASE WHEN c.wStoreType IN ('WIN','WIN_C', 'WIN_C_N', 'WIN_N') THEN 1 ELSE 0 END)
 				FROM cteAllChipTran c WITH (NOLOCK)
 				WHERE c.wType = 'B'
 					AND c.wAgentCodeIn = ct.wAgentCodeIn
@@ -323,11 +323,11 @@ BEGIN
 			tmpCT
 		SET
 			--@sRunAmt_Cash = @sRunAmt_Cash + 1 -- for testing update Seq
-			@sRunAmt_Cash = @sRunAmt_Cash + (CASE WHEN tmpCT.wTranType='CS' THEN 1 ELSE -1 END * tmpCT.wCashChip)
+			@sRunAmt_Cash = @sRunAmt_Cash + (CASE WHEN tmpCT.wTranType='CS' THEN 1 ELSE -1 END * tmpCT.wCashChip * CASE WHEN tmpCT.wStoreType IN ('CHIP_DIS') THEN 0 ELSE 1 END) -- 交易碼不計算
 			,tmpCT.wTotSetAmt_Cash = @sRunAmt_Cash 
-			,@sRunAmt_Store = @sRunAmt_Store + (CASE WHEN tmpCT.wTranType='CS' THEN 1 ELSE -1 END * tmpCT.wCashChip * CASE WHEN tmpCT.wStoreType IN ('STORE_C', 'STORE_CC', 'STORE_CH','WIN_R') THEN 1 ELSE 0 END)
+			,@sRunAmt_Store = @sRunAmt_Store + (CASE WHEN tmpCT.wTranType='CS' THEN 1 ELSE -1 END * tmpCT.wCashChip * CASE WHEN tmpCT.wStoreType IN ('STORE_C', 'STORE_CC', 'STORE_CH','WIN_R', 'STORE_C_N', 'STORE_CC_N', 'STORE_CH_N', 'WIN_R_N') THEN 1 ELSE 0 END)
 			,tmpCT.wTotAmt_Store = @sRunAmt_Store 
-			,@sRunAmt_Win = @sRunAmt_Win + (CASE WHEN tmpCT.wTranType='CS' THEN 1 ELSE -1 END * tmpCT.wCashChip * CASE WHEN tmpCT.wStoreType IN ('WIN','WIN_C') THEN 1 ELSE 0 END)
+			,@sRunAmt_Win = @sRunAmt_Win + (CASE WHEN tmpCT.wTranType='CS' THEN 1 ELSE -1 END * tmpCT.wCashChip * CASE WHEN tmpCT.wStoreType IN ('WIN','WIN_C', 'WIN_C_N', 'WIN_N') THEN 1 ELSE 0 END)
 			,tmpCT.wTotAmt_Win = @sRunAmt_Win 			
 		FROM
     		cteUpdate tmpCT 
@@ -386,7 +386,7 @@ Order by tmpCT.wUpdateID
 	    )
 		SELECT 
 			@sRunAmt_Cash = (
-				SELECT SUM(CASE WHEN c.wTranType = 'CS' THEN 1 ELSE - 1 END * c.wCashChip)
+				SELECT SUM(CASE WHEN c.wTranType = 'CS' THEN 1 ELSE - 1 END * c.wCashChip * CASE WHEN c.wStoreType IN ('CHIP_DIS') THEN 0 ELSE 1 END) -- 交易碼不計算
 				FROM cteAllChipTran c WITH (NOLOCK)
 				WHERE c.wType = 'B'
 					AND c.wAgentCodeIn = ct.wAgentCodeIn
@@ -394,7 +394,7 @@ Order by tmpCT.wUpdateID
 					AND c.wCurDateTime < ct.wCurDateTime
 			),
 			@sRunAmt_Store = (
-				SELECT SUM(CASE WHEN c.wTranType = 'CS' THEN 1 ELSE - 1 END * c.wCashChip * CASE WHEN c.wStoreType IN ('STORE_C', 'STORE_CC', 'STORE_CH','WIN_R') THEN 1 ELSE 0 END)
+				SELECT SUM(CASE WHEN c.wTranType = 'CS' THEN 1 ELSE - 1 END * c.wCashChip * CASE WHEN c.wStoreType IN ('STORE_C', 'STORE_CC', 'STORE_CH','WIN_R', 'STORE_C_N', 'STORE_CC_N', 'STORE_CH_N', 'WIN_R_N') THEN 1 ELSE 0 END)
 				FROM cteAllChipTran c WITH (NOLOCK)
 				WHERE c.wType = 'B'
 					AND c.wAgentCodeIn = ct.wAgentCodeIn
@@ -402,7 +402,7 @@ Order by tmpCT.wUpdateID
 					AND c.wCurDateTime < ct.wCurDateTime
 			),
 			@sRunAmt_Win = (
-				SELECT SUM(CASE WHEN c.wTranType = 'CS' THEN 1 ELSE - 1 END * c.wCashChip * CASE WHEN c.wStoreType IN ('WIN','WIN_C') THEN 1 ELSE 0 END)
+				SELECT SUM(CASE WHEN c.wTranType = 'CS' THEN 1 ELSE - 1 END * c.wCashChip * CASE WHEN c.wStoreType IN ('WIN','WIN_C', 'WIN_C_N', 'WIN_N') THEN 1 ELSE 0 END)
 				FROM cteAllChipTran c WITH (NOLOCK)
 				WHERE c.wType = 'B'
 					AND c.wAgentCodeIn = ct.wAgentCodeIn
@@ -433,11 +433,11 @@ Order by tmpCT.wUpdateID
 			tmpCT
 		SET
 			--@sRunAmt_Cash = @sRunAmt_Cash + 1 -- for testing update Seq
-			@sRunAmt_Cash = @sRunAmt_Cash + (CASE WHEN tmpCt.wTranType='CS' THEN 1 ELSE -1 END * tmpCt.wCashChip)
+			@sRunAmt_Cash = @sRunAmt_Cash + (CASE WHEN tmpCt.wTranType='CS' THEN 1 ELSE -1 END * tmpCt.wCashChip * CASE WHEN tmpCt.wStoreType IN ('CHIP_DIS') THEN 0 ELSE 1 END) -- 交易碼不計算
 			,tmpCt.wGrpTotAmt_Cash = @sRunAmt_Cash	
-			,@sRunAmt_Store = @sRunAmt_Store + (CASE WHEN tmpCt.wTranType='CS' THEN 1 ELSE -1 END * tmpCt.wCashChip * CASE WHEN tmpCt.wStoreType IN ('STORE_C', 'STORE_CC', 'STORE_CH','WIN_R') THEN 1 ELSE 0 END)
+			,@sRunAmt_Store = @sRunAmt_Store + (CASE WHEN tmpCt.wTranType='CS' THEN 1 ELSE -1 END * tmpCt.wCashChip * CASE WHEN tmpCt.wStoreType IN ('STORE_C', 'STORE_CC', 'STORE_CH','WIN_R', 'STORE_C_N', 'STORE_CC_N', 'STORE_CH_N', 'WIN_R_N') THEN 1 ELSE 0 END)
 			,tmpCt.wGrpTotAmt_Store = @sRunAmt_Store	
-			,@sRunAmt_Win = @sRunAmt_Win + (CASE WHEN tmpCt.wTranType='CS' THEN 1 ELSE -1 END * tmpCt.wCashChip * CASE WHEN tmpCt.wStoreType IN ('WIN','WIN_C') THEN 1 ELSE 0 END)
+			,@sRunAmt_Win = @sRunAmt_Win + (CASE WHEN tmpCt.wTranType='CS' THEN 1 ELSE -1 END * tmpCt.wCashChip * CASE WHEN tmpCt.wStoreType IN ('WIN','WIN_C', 'WIN_C_N', 'WIN_N') THEN 1 ELSE 0 END)
 			,tmpCt.wGrpTotAmt_Win = @sRunAmt_Win	
 		FROM
     		cteUpdate tmpCt  
@@ -495,7 +495,7 @@ Order by tmpCT.wUpdateID
 	    )
 		SELECT 
 			@sRunAmt_Cash = (
-				SELECT SUM(CASE WHEN ec.wTranType = 'CS' THEN 1 ELSE - 1 END * ec.wCashChip)
+				SELECT SUM(CASE WHEN ec.wTranType = 'CS' THEN 1 ELSE - 1 END * ec.wCashChip * CASE WHEN ec.wStoreType IN ('CHIP_DIS') THEN 0 ELSE 1 END) -- 交易碼不計算
 				FROM cteAllChipTran ec WITH (NOLOCK)
 				INNER JOIN dbo.mCompany mc ON ec.wCompNo = mc.wCompNo
 				WHERE ec.wType = 'B'
@@ -505,7 +505,7 @@ Order by tmpCT.wUpdateID
 					AND ec.wCurDateTime < ct.wCurDateTime
 			),
 			@sRunAmt_Store = (
-				SELECT SUM(CASE WHEN ec.wTranType = 'CS' THEN 1 ELSE - 1 END * ec.wCashChip * CASE WHEN ec.wStoreType IN ('STORE_C', 'STORE_CC', 'STORE_CH','WIN_R') THEN 1 ELSE 0 END)
+				SELECT SUM(CASE WHEN ec.wTranType = 'CS' THEN 1 ELSE - 1 END * ec.wCashChip * CASE WHEN ec.wStoreType IN ('STORE_C', 'STORE_CC', 'STORE_CH','WIN_R', 'STORE_C_N', 'STORE_CC_N', 'STORE_CH_N', 'WIN_R_N') THEN 1 ELSE 0 END)
 				FROM cteAllChipTran ec WITH (NOLOCK)
 				INNER JOIN dbo.mCompany mc ON ec.wCompNo = mc.wCompNo
 				WHERE ec.wType = 'B'
@@ -515,7 +515,7 @@ Order by tmpCT.wUpdateID
 					AND ec.wCurDateTime < ct.wCurDateTime
 			),
 			@sRunAmt_Win = (
-				SELECT SUM(CASE WHEN ec.wTranType = 'CS' THEN 1 ELSE - 1 END * ec.wCashChip * CASE WHEN ec.wStoreType IN ('WIN','WIN_C') THEN 1 ELSE 0 END)
+				SELECT SUM(CASE WHEN ec.wTranType = 'CS' THEN 1 ELSE - 1 END * ec.wCashChip * CASE WHEN ec.wStoreType IN ('WIN','WIN_C', 'WIN_C_N', 'WIN_N') THEN 1 ELSE 0 END)
 				FROM cteAllChipTran ec WITH (NOLOCK)
 				INNER JOIN dbo.mCompany mc ON ec.wCompNo = mc.wCompNo
 				WHERE ec.wType = 'B'
@@ -549,11 +549,11 @@ Order by tmpCT.wUpdateID
 			tmpCT
 		SET
 			--@sRunAmt_Cash = @sRunAmt_Cash + 1 -- for testing update Seq
-			@sRunAmt_Cash = @sRunAmt_Cash + (CASE WHEN tmpCt.wTranType='CS' THEN 1 ELSE -1 END * tmpCt.wCashChip)
+			@sRunAmt_Cash = @sRunAmt_Cash + (CASE WHEN tmpCt.wTranType='CS' THEN 1 ELSE -1 END * tmpCt.wCashChip * CASE WHEN tmpCt.wStoreType IN ('CHIP_DIS') THEN 0 ELSE 1 END) -- 交易碼不計算
 			,tmpCt.wLocGrpTotAmt_Cash = @sRunAmt_Cash	
-			,@sRunAmt_Store = @sRunAmt_Store + (CASE WHEN tmpCt.wTranType='CS' THEN 1 ELSE -1 END * tmpCt.wCashChip * CASE WHEN tmpCt.wStoreType IN ('STORE_C', 'STORE_CC', 'STORE_CH','WIN_R') THEN 1 ELSE 0 END)
+			,@sRunAmt_Store = @sRunAmt_Store + (CASE WHEN tmpCt.wTranType='CS' THEN 1 ELSE -1 END * tmpCt.wCashChip * CASE WHEN tmpCt.wStoreType IN ('STORE_C', 'STORE_CC', 'STORE_CH','WIN_R', 'STORE_C_N', 'STORE_CC_N', 'STORE_CH_N', 'WIN_R_N') THEN 1 ELSE 0 END)
 			,tmpCt.wLocTotAmt_Store = @sRunAmt_Store	
-			,@sRunAmt_Win = @sRunAmt_Win + (CASE WHEN tmpCt.wTranType='CS' THEN 1 ELSE -1 END * tmpCt.wCashChip * CASE WHEN tmpCt.wStoreType IN ('WIN','WIN_C') THEN 1 ELSE 0 END)
+			,@sRunAmt_Win = @sRunAmt_Win + (CASE WHEN tmpCt.wTranType='CS' THEN 1 ELSE -1 END * tmpCt.wCashChip * CASE WHEN tmpCt.wStoreType IN ('WIN','WIN_C', 'WIN_C_N', 'WIN_N') THEN 1 ELSE 0 END)
 			,tmpCt.wLocTotAmt_Win = @sRunAmt_Win	
 		FROM
     		 cteUpdate tmpCt 

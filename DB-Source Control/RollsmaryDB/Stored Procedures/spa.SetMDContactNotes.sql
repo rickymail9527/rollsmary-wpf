@@ -78,6 +78,10 @@ BEGIN
 			  wFollowInputType VARCHAR(20),
 			  wOnSiteContactInputType VARCHAR(20),
 			  wIsValidGPS CHAR(1),
+			  wRefRID BIGINT,
+			  wRefTable VARCHAR(50),
+			  wIsAbsent	CHAR(1),
+			  wAbsentRemark	NVARCHAR(3800),
 			  RecordState VARCHAR(1)
 		   );
 
@@ -125,7 +129,11 @@ BEGIN
 									   wOnSiteContactDt,
 									   wFollowInputType,
 									   wOnSiteContactInputType,
-									   wIsValidGPS 
+									   wIsValidGPS,
+									   wRefRID,
+									   wRefTable,
+									   wIsAbsent,
+									   wAbsentRemark
 								    )
 		  SELECT
 			 RowID,
@@ -145,24 +153,28 @@ BEGIN
 			 IIF(ISNULL(wOnSiteContactBy, 0) <> 0,  @sNow, NULL),
 			 wFollowInputType,
 			 wOnSiteContactInputType,
-			 ISNULL(wIsValidGPS, '')
-
+			 ISNULL(wIsValidGPS, ''),
+			 wRefRID,
+			 wRefTable,
+			 ISNULL(wIsAbsent, 'N'),
+			 ISNULL(wAbsentRemark, '')
 		  FROM #sDataSet_SetMDContactNotes
 		  WHERE RecordState = 'I';
 
 		 --For SUNERP SMS, resend hold sms
-		;WITH cteSMSQueProcs AS (
-			SELECT ROW_NUMBER() OVER (ORDER BY qp.CrtDT) AS RowNum, qp.RowID
-		  FROM #sDataSet_SetMDContactNotes sdssmn
-		  INNER JOIN SUNERP.dbo.PitTran AS pt ON sdssmn.wRollTranNo = pt.RollTranNo
-		  INNER JOIN SUNERP.dbo.SMSQueProcs qp ON qp.ReferRID = pt.RowID AND qp.RecStatus IN ('H','O', 'E') AND qp.SMSType IN ('PITTRAN', 'PITTRAN_TRIP')  
-		)
-		UPDATE qp SET
-			RecStatus = 'O', 
-			UpdDT = DATEADD(SECOND, RowNum * 20, dbo.fnUTC8Now()),
-			ActionDT = DATEADD(SECOND, RowNum * 20, dbo.fnUTC8Now())
-		FROM cteSMSQueProcs cqp 
-		INNER JOIN SUNERP.dbo.SMSQueProcs qp ON cqp.RowID = qp.RowID
+		--;WITH cteSMSQueProcs AS (
+		--	SELECT ROW_NUMBER() OVER (ORDER BY qp.CrtDT) AS RowNum, qp.RowID
+		--  FROM #sDataSet_SetMDContactNotes sdssmn
+		--  INNER JOIN SUNERP.dbo.PitTran AS pt ON sdssmn.wRollTranNo = pt.RollTranNo
+		--  INNER JOIN SUNERP.dbo.SMSQueProcs qp ON qp.ReferRID = pt.RowID AND qp.RecStatus IN ('H','O', 'E') AND qp.SMSType IN ('PITTRAN', 'PITTRAN_TRIP')  
+		--  WHERE ISNULL(sdssmn.wOnSiteContactBy, 0) <> 0 OR (sdssmn.wIsAbsent = 'N' AND ISNULL(sdssmn.wFollowBy, 0) <> 0)
+		--)
+		--UPDATE qp SET
+		--	RecStatus = 'O', 
+		--	UpdDT = DATEADD(SECOND, RowNum * 20, dbo.fnUTC8Now()),
+		--	ActionDT = DATEADD(SECOND, RowNum * 20, dbo.fnUTC8Now())
+		--FROM cteSMSQueProcs cqp 
+		--INNER JOIN SUNERP.dbo.SMSQueProcs qp ON cqp.RowID = qp.RowID
 
 		/*
 		CREATE TABLE #tmpApiLog ( 
@@ -388,8 +400,9 @@ BEGIN
 			 md.wOnSiteContactDt = IIF(ISNULL(md.wOnSiteContactBy,'') = '', (IIF(ISNULL(ds.wOnSiteContactBy, 0) <> 0,@sNow, NULL)),md.wOnSiteContactDt),
 			 md.wFollowInputType = ds.wFollowInputType,
 		     md.wOnSiteContactInputType = ds.wOnSiteContactInputType,
-			 md.wIsValidGPS = ISNULL(ds.wIsValidGPS,'')
-
+			 md.wIsValidGPS = ISNULL(ds.wIsValidGPS,''),
+			 md.wIsAbsent = ISNULL(ds.wIsAbsent, md.wIsAbsent),
+			 md.wAbsentRemark = ISNULL(ds.wAbsentRemark, md.wAbsentRemark)
 		  FROM dbo.eMDContactNotes AS md
 		  INNER JOIN #sDataSet_SetMDContactNotes AS ds ON ds.RowID = md.RowID
 		  WHERE ds.RecordState = 'U';
@@ -400,6 +413,25 @@ BEGIN
 		  --;THROW 70002, 'Deleted operation is not allowed', 1;
 		  SET @pErrCode = 1;
 		  RAISERROR('Deleted operation is not allowed', 16, 1);
+	   END;
+
+	   --For SUNERP SMS, resend hold sms
+	   IF EXISTS (SELECT 1 FROM #sDataSet_SetMDContactNotes WHERE RecordState IN ('I', 'U'))
+	   BEGIN			
+			;WITH cteSMSQueProcs AS (
+				SELECT ROW_NUMBER() OVER (ORDER BY qp.CrtDT) AS RowNum, qp.RowID
+			  FROM #sDataSet_SetMDContactNotes sdssmn
+			  INNER JOIN dbo.eMDContactNotes AS md ON md.RowID = sdssmn.RowID
+			  INNER JOIN SUNERP.dbo.PitTran AS pt ON md.wRollTranNo = pt.RollTranNo
+			  INNER JOIN SUNERP.dbo.SMSQueProcs qp ON qp.ReferRID = pt.RowID AND qp.RecStatus IN ('H','O', 'E') AND qp.SMSType IN ('PITTRAN', 'PITTRAN_TRIP')  
+			  WHERE ISNULL(md.wOnSiteContactBy, 0) <> 0 OR (md.wIsAbsent = 'N' AND ISNULL(md.wFollowBy, 0) <> 0)
+			)
+			UPDATE qp SET
+				RecStatus = 'O', 
+				UpdDT = DATEADD(SECOND, RowNum * 20, dbo.fnUTC8Now()),
+				ActionDT = DATEADD(SECOND, RowNum * 20, dbo.fnUTC8Now())
+			FROM cteSMSQueProcs cqp 
+			INNER JOIN SUNERP.dbo.SMSQueProcs qp ON cqp.RowID = qp.RowID
 	   END;
 
 	   IF @sBeginTranCount = 0

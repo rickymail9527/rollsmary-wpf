@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [spq].[GetIOUByRollTranNo_PLACE] (@pRollTranNo VARCHAR(30))
 	WITH RECOMPILE
 AS
@@ -11,9 +10,11 @@ BEGIN
 
 	WITH cteAllRollTranDtl AS
 	(
-		Select RowID, wTranNo, wIOURefNo from arch.vwRollTranDtl WITH (nolock)
+		Select ertd.RowID, ertd.wTranNo, ertdi.wIOURefNo from arch.vwRollTranDtl ertd WITH (nolock)
+		 LEFT JOIN dbo.eRollTranDtlIOU ertdi WITH (NOLOCK) ON ertdi.wReferRID=ertd.RowID
 		UNION ALL
-		Select RowID, wTranNo, wIOURefNo from dbo.eRollTranDtl WITH (nolock)
+		Select ertd.RowID,ertd.wTranNo, ertdi.wIOURefNo from dbo.eRollTranDtl ertd  WITH (NOLOCK)
+        LEFT JOIN dbo.eRollTranDtlIOU ertdi WITH (NOLOCK) ON ertdi.wReferRID=ertd.RowID
 	), cteAllIOUTran AS (
 	     SELECT
 		    wRefNo, wDate, wShift, wCurDateTime, wCurrCode, wAmount, wTotSetAmt, wUpdBy, wTranType
@@ -24,7 +25,7 @@ BEGIN
 	     FROM arch.vwIOUTran AS vit
 	), cteIOURefNoLst
 	AS (
-		SELECT ertd.wIOURefNo
+		SELECT  ertd.wIOURefNo
 		FROM cteAllRollTranDtl ertd WITH (nolock)
 		WHERE ertd.wTranNo = @pRollTranNo
 		GROUP BY ertd.wIOURefNo
@@ -46,4 +47,7 @@ BEGIN
 		ON ei.wRefNo = cinl.wIOURefNo
 	WHERE ei.wTranType LIKE '%O'
 END
+
+
+
 GO

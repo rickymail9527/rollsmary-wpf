@@ -3,6 +3,10 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [telb].[SCMv3_ActionSetTelebetRolling] (
+/*
+	2019-07-17 現在E城的SP, 預設COMPNO ,這個SP用改, 因爲@pMainCompNo會當CompNo直接用於TelebetRollTran等查Data
+	
+*/
 	@pMainCompNo	INT,
 	@pAdmissionID	BIGINT,
 	@pPitDate		DATE,
@@ -168,6 +172,7 @@ BEGIN
 		@sCageCodeIn VARCHAR(14),
 		@sTelebetTranRatio NUMERIC(18,4),
 		@sTelbTranVer INT,
+		@sCurrCode VARCHAR(3),
 		@sRefNoBPlay VARCHAR(30),
 		@sRefNoOperate VARCHAR(30),
 		@sShowType VARCHAR(5),
@@ -202,7 +207,8 @@ BEGIN
 		SELECT 
 			@sAgentCodeIn = tt.AgentCodeIn,
 			@sTelebetTranRatio = tt.Ratio,
-			@sTelbTranVer = tt.TelbTranVer
+			@sTelbTranVer = tt.TelbTranVer,
+			@sCurrCode = tt.CurrCode
 		FROM SUNERP.dbo.TelebetTran tt
 		WHERE tt.AdmissionID = @pAdmissionID
 		
@@ -232,22 +238,32 @@ BEGIN
 		IF (@sTelbTranVer = 1)
 		BEGIN
 			--SET @sChipCode = 'TB'
-			SET @sAdmissionIDRemark = N'[電投] [入場編號:' + CAST(@pAdmissionID AS NVARCHAR(10)) + ']'
+			SET @sAdmissionIDRemark = N'[入場編號:' + CAST(@pAdmissionID AS NVARCHAR(10)) + ']'
 
-			SELECT @sPROPSAgentCodeIn = ma.wAgentCodeIn
-			FROM dbo.mAgent ma
-			WHERE ma.wAgentCode_Old = 'JJ88889'
-				AND ma.wType = 'AGENT'
+			SELECT @sPROPSAgentCodeIn = mst.wValue 
+			FROM dbo.mSysTable mst
+			WHERE mst.wItemCode = 'PROPS_CHIP_ACCT_SCMV3'
+
+			--SELECT @sPROPSAgentCodeIn = ma.wAgentCodeIn
+			--FROM dbo.mAgent ma
+			--WHERE ma.wAgentCode_Old = 'EH88889'
+			--	AND ma.wType = 'AGENT'
 		END
 		ELSE
 		BEGIN
 			--SET @sChipCode = 'NEB'
-			SET @sAdmissionIDRemark = N'[好E投] [入場編號:' + CAST(@pAdmissionID AS NVARCHAR(10)) + ']'
+			SET @sAdmissionIDRemark = N'[入場編號:' + CAST(@pAdmissionID AS NVARCHAR(10)) + ']'
 
-			SELECT @sPROPSAgentCodeIn = ma.wAgentCodeIn
-			FROM dbo.mAgent ma
-			WHERE ma.wAgentCode_Old = 'JJ88888'
-				AND ma.wType = 'AGENT'
+			SELECT @sPROPSAgentCodeIn = mst.wValue 
+			FROM dbo.mSysTable mst
+			WHERE mst.wItemCode = 'PROPS_CHIP_ACCT'
+
+			--SELECT @sPROPSAgentCodeIn = ma.wAgentCodeIn
+			--FROM dbo.mAgent ma
+			--WHERE ma.wAgentCode_Old = 'EH88888'
+			--	AND ma.wType = 'AGENT'
+
+
 		END
 
 		-------------------------------------------------------
@@ -349,9 +365,24 @@ BEGIN
 			AND ttds.PitDate = @pPitDate
 			AND ttds.CompNo = @pMainCompNo
 			AND ttds.Rolling > 0
+
+		IF( SELECT COUNT(1) FROM #sDataSet_RolltranDtl AS sdsrd
+			LEFT JOIN SUNERP.dbo.TelebetRollCombo AS tc 
+			ON tc.ChipCode = sdsrd.wChipCode 
+			AND tc.CurrCode = sdsrd.wCurrCode
+			AND tc.ShowType = sdsrd.wShowType
+			AND tc.YearMth = ''--IIF(sdsrd.wYear + sdsrd.wMonth = @sCurYearMth, '', sdsrd.wYear + sdsrd.wMonth)--sdsrd.wYear + sdsrd.wMonth
+			AND sdsrd.wCompNo = tc.CompNo 
+			AND tc.CageCodeIn = sdsrd.wCageCodeIn 
+			AND tc.TelbTranVer = @sTelbTranVer  
+			WHERE ISNULL(tc.FxRateChip,0) = 0
+		) > 0
+		BEGIN
+			RAISERROR (N'沒有轉碼比例數據', 16, 1);
+		END
 				
 		------------------------------------------------------------------------------------------------
-		-- JJ88889 [電投] / JJ88888 [好E投] 
+		-- JJ88889 [電投] / JJ88888 [好運來] 
 		INSERT INTO #sDataSet_RolltranDtl
 			( 
 				wRollTranRID , RowID , wCompNo , wCageCodeIn , wTranNo ,
@@ -372,11 +403,13 @@ BEGIN
 				wTips , wWinLoss , wShowType, wSendSMS, wSettleCurrCode
 			)
 		SELECT 
-				ISNULL(spcccl.wRollTranRid, 0) , RowID , sdsrd.wCompNo , sdsrd.wCageCodeIn , CAST(ISNULL(spcccl.wRollTranRid, '') AS VARCHAR(14)) ,
+				0 , RowID , sdsrd.wCompNo , sdsrd.wCageCodeIn , '',
 				wSeqNo , wDate , wShift , @sRollDateTime , wCashType ,
-				wRolling * -1 , wDailyBal , wMthBal , wRemark , wSetType ,
+				--wRolling * -1 / IIF(@sCurrCode = 'KRW', 100, 1),
+				wRolling * -1 * IIF(ISNULL(tc.ChipCode,'') = '', 1, tc.FxRateChip),  
+				wDailyBal , wMthBal , wRemark , wSetType ,
 				wUpdBy , wUpdDt , wPrtPage , wPrtRow , wYear ,
-				wMonth , wIOURefNo , ISNULL(spcccl.wCardCode, '') , wPeriodCodeIn , IIF(sdsrd.wCompNo = 30, 'CNY', 'HKD'),
+				wMonth , wIOURefNo , '' , wPeriodCodeIn , 'PHP',
 				wFxRate , wChipCode , wCounter , wAgentStaffName , wRollTranRolling ,
 				@sPROPSAgentCodeIn , wAgentCode , wAgentCode_Old , wAgentCode_Src , wCName ,
 				wAgentCode_Display , wLineGrp , wSort1 , wSort2 , wSort3 ,
@@ -385,17 +418,27 @@ BEGIN
 				wCashRatioAmt , wCapitalRatioAmt , wIOURatioAmt , wCIOURatioAmt , wMIORatioAmt ,
 				1 , 0 , 0 , 0 , 0 ,
 				wUpdCName , '' , '' , '', wSettleInstantTranNo ,
-				wIsMthInterestRoll , wIsLocalCapital , wFxRateChip , wRollingHKD * -1 , NULL,
-				wCustType , wPlayType , wRollSource , wGuid , wTableCheckOutAmt ,
-				wTips , wWinLoss , 'BE', 'N', IIF(sdsrd.wCompNo = 30, 'CNY', 'HKD')
+				wIsMthInterestRoll , wIsLocalCapital , sdsrd.wFxRateChip , 
+				--wRollingHKD * -1 / IIF(@sCurrCode = 'KRW', 100, 1) ,
+				wRollingHKD * -1 * IIF(ISNULL(tc.ChipCode, '') = '', 1, tc.FxRateChip), 
+				NULL, wCustType , wPlayType , wRollSource , wGuid , wTableCheckOutAmt ,
+				wTips , wWinLoss , 'BE', 'N', 'PHP'
 		FROM #sDataSet_RolltranDtl sdsrd
-		LEFT JOIN @sPropsChipCardCodeLst spcccl
-			ON spcccl.wCompNo = sdsrd.wCompNo
-				AND spcccl.wCageCodeIn = sdsrd.wCageCodeIn
-				AND spcccl.wCurrCode = sdsrd.wCurrCode
+		--LEFT JOIN @sPropsChipCardCodeLst spcccl
+		--	ON spcccl.wCompNo = sdsrd.wCompNo
+		--		AND spcccl.wCageCodeIn = sdsrd.wCageCodeIn
+		--		AND spcccl.wCurrCode = sdsrd.wCurrCode
+		LEFT JOIN SUNERP.dbo.TelebetRollCombo AS tc 
+			ON tc.ChipCode = sdsrd.wChipCode 
+			AND tc.CurrCode = sdsrd.wCurrCode
+			AND tc.ShowType = sdsrd.wShowType
+			AND tc.YearMth = ''--IIF(sdsrd.wYear + sdsrd.wMonth = @sCurYearMth, '', sdsrd.wYear + sdsrd.wMonth)--sdsrd.wYear + sdsrd.wMonth
+			AND sdsrd.wCompNo = tc.CompNo 
+			AND tc.CageCodeIn = sdsrd.wCageCodeIn 
+			AND tc.TelbTranVer = @sTelbTranVer
 
 		--SELECT * FROM #sDataSet_RolltranDtl
-
+		--SELECT * FROM dbo.mCompany AS mc
 		------------------------------------------------------------------------------------------------
 		-- Update CardCode 
 		INSERT INTO @sCompCardCodeLst (
@@ -736,5 +779,10 @@ BEGIN
 	END CATCH
 
 END
+
+
+
+
+
 
 GO

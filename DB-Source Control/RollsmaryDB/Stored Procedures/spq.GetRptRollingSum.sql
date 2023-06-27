@@ -108,7 +108,8 @@ CREATE PROCEDURE [spq].[GetRptRollingSum]
  @pIsIncludeSecLine	AS VARCHAR(1) = 'N', --2018-10-19 OP#20931,優化轉碼報表連下線條件， 加CHECKBOX包下線連二線
  @pIncludeInactiveAccount AS			VARCHAR(1),
  @pIsExcludePropsChipAcctRolling AS VARCHAR(1) = 'N', --2019-04-10 R#57369,OP#56821,轉碼報表 5 份,加上一個CHECKBOX 叫 "不包括柴戶口轉碼",意思不顯示JJ88889, JJ88888 的轉碼數
- @pIncludeProgramRolling AS VARCHAR(1) = 'N' --OP#36774,介面&報表加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+ @pIncludeProgramRolling AS VARCHAR(1) = 'N', --OP#36774,介面&報表加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+ @pWithHiddenPlay AS VARCHAR(1)='N'		--OP#44929,保密玩, as not affect the return data set, only add the related flag upto #sRollTran
 )
 AS
 BEGIN
@@ -184,7 +185,8 @@ BEGIN
   wCustType VARCHAR(1),
   wPlayType VARCHAR(10),
   wChipCode VARCHAR(10),
-  wTranNo VARCHAR(14)
+  wTranNo VARCHAR(14),
+  wIsHiddenPlay CHAR(1)
  )
 
  Create table #sRollList (
@@ -582,12 +584,12 @@ BEGIN
   ;WITH cteAllRollTran AS
   (
    Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode, wCageCodeIn, wPlayType, wChipCode, wCustType, wTelbSessionID
-   , wCompNo, wCardCode, wSettleCurrCode
+   , wCompNo, wCardCode, wSettleCurrCode, wIsHiddenPlay
    from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
    AND ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#36774,介面&報表加入Program數Section顯示
    UNION ALL
    Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode, wCageCodeIn, wPlayType, wChipCode, wCustType, wTelbSessionID
-   , wCompNo, wCardCode, wSettleCurrCode
+   , wCompNo, wCardCode, wSettleCurrCode,wIsHiddenPlay
    from dbo.eRollTran WITH (nolock)
    WHERE ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#36774,介面&報表加入Program數Section顯示
   ),
@@ -622,6 +624,7 @@ BEGIN
   AND (@pIsSpecAppMAcc = 'N' OR (rt.wAgentCodeIn IN (SELECT samal.wAgentCodeIn FROM #sSpecAppMAccLst samal)))
   AND (@pIsSCMTelB = 'N' OR isnull(rt.wTelbSessionID,0) <> 0)
   AND (@pIsEasyBet = 'N' OR att.RowID IS NOT NULL)
+  AND (rt.wIsHiddenPlay = 'N' OR @pWithHiddenPlay = 'Y') --OP#44929,保密玩
     
   if @pAgentLevel = 0 begin
    -- 顯示所有
@@ -640,7 +643,7 @@ BEGIN
        )
    INSERT INTO #sRollTran
     (
-        wCompNo,wCageCodeIn,wAgentCodeIn,wTotRollAmt,wCashRollS,wCashRollC,wIOURoll,wCIOURoll,wMIOURoll,wCardCode,wCurrCode,wSettleCurrCode,wIsMthInterestRoll,wIsLocalCapital,wShowType,wCustType,wPlayType,wChipCode,wTranNo
+        wCompNo,wCageCodeIn,wAgentCodeIn,wTotRollAmt,wCashRollS,wCashRollC,wIOURoll,wCIOURoll,wMIOURoll,wCardCode,wCurrCode,wSettleCurrCode,wIsMthInterestRoll,wIsLocalCapital,wShowType,wCustType,wPlayType,wChipCode,wTranNo,wIsHiddenPlay
     )
     Select rt.wCompNo, rt.wCageCodeIn, rt.wAgentCodeIn,
      Sum(CASE WHEN @pRtnCur = 'HKD' THEN  rr.wRollRatio * rd.wFxRate * rd.wFxRateChip ELSE  rr.wRollRatio END) as wTotRollAmt,
@@ -658,7 +661,8 @@ BEGIN
      wCustType = ISNULL(rt.wCustType,''),
      wPlayType = ISNULL(rt.wPlayType,''),
      wChipCode = ISNULL(rt.wChipCode,''),
-     rt.wTranNo
+     rt.wTranNo,
+	 rt.wIsHiddenPlay--OP#44929,保密玩
     From #sAllRollTranDtlByPeriod rd
      inner Join #sTmpLevelList v on v.wAgentCodeIn = rd.wAgentCodeIn 
      inner Join #sAllRollTranByPeriod rt on rt.wTranNo = rd.wTranNo
@@ -682,7 +686,7 @@ BEGIN
       AND (@pIsSpecialMAcc = 'N' OR (rt.wAgentCodeIn IN (SELECT smal.wAgentCodeIn FROM #sSpecialMAccLst smal)))
       AND (@pIsSCMTelB = 'N' OR isnull(rt.wTelbSessionID,0) <> 0)
     Group by rt.wCompNo, rt.wCageCodeIn, rt.wAgentCodeIn, 
-     rt.wCardCode, rt.wCurrCode,rd.wSettleCurrCode,rd.wIsMthInterestRoll,rd.wIsLocalCapital,IIF(rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL,'BEX',ISNULL(rt.wShowType,'')),rt.wCustType,rt.wPlayType,rt.wChipCode,rt.wTranNo
+     rt.wCardCode, rt.wCurrCode,rd.wSettleCurrCode,rd.wIsMthInterestRoll,rd.wIsLocalCapital,IIF(rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL,'BEX',ISNULL(rt.wShowType,'')),rt.wCustType,rt.wPlayType,rt.wChipCode,rt.wTranNo,rt.wIsHiddenPlay
    ---
    ;with RollSum as (
     SELECT wCompNo, wCageCodeIn, wAgentCodeIn, Sum(wTotRollAmt) AS wTotRollAmt, Sum(wCashRollS) AS wCashRollS, Sum(wCashRollC) AS wCashRollC, Sum(wIOURoll) AS wIOURoll,
@@ -739,7 +743,7 @@ BEGIN
         )
     INSERT INTO #sRollTran
     (
-        wCompNo,wCageCodeIn,wAgentCodeIn,wTotRollAmt,wCashRollS,wCashRollC,wIOURoll,wCIOURoll,wMIOURoll,wCardCode,wCurrCode,wSettleCurrCode,wIsMthInterestRoll,wIsLocalCapital,wShowType,wCustType,wPlayType,wChipCode,wTranNo
+        wCompNo,wCageCodeIn,wAgentCodeIn,wTotRollAmt,wCashRollS,wCashRollC,wIOURoll,wCIOURoll,wMIOURoll,wCardCode,wCurrCode,wSettleCurrCode,wIsMthInterestRoll,wIsLocalCapital,wShowType,wCustType,wPlayType,wChipCode,wTranNo,wIsHiddenPlay
     )
     Select rt.wCompNo, rt.wCageCodeIn, rt.wAgentCodeIn,
      Sum(CASE WHEN @pRtnCur = 'HKD' THEN rr.wRollRatio * rd.wFxRate * rd.wFxRateChip  ELSE  rr.wRollRatio END) as wTotRollAmt,
@@ -757,7 +761,8 @@ BEGIN
      wCustType = ISNULL(rt.wCustType,''),
      wPlayType = ISNULL(rt.wPlayType,''),
      wChipCode = ISNULL(rt.wChipCode,''),
-     rt.wTranNo
+     rt.wTranNo,
+	 rt.wIsHiddenPlay--OP#44929,保密玩
     From #sAllRollTranDtlByPeriod rd
      inner Join #sTmpLevelList v on v.wAgentCodeIn = rd.wAgentCodeIn  
      inner Join #sAllRollTranByPeriod rt on rt.wTranNo = rd.wTranNo
@@ -783,7 +788,7 @@ BEGIN
       AND (@pIsSpecialMAcc = 'N' OR (rt.wAgentCodeIn IN (SELECT smal.wAgentCodeIn FROM #sSpecialMAccLst smal)))
       AND (@pIsSCMTelB = 'N' OR isnull(rt.wTelbSessionID,0) <> 0)
     Group by rt.wCompNo, rt.wCageCodeIn, rt.wAgentCodeIn, --rd.wYear, rd.wMonth, 
-     rt.wCardCode, rt.wCurrCode, rd.wSettleCurrCode,rd.wIsMthInterestRoll,rd.wIsLocalCapital,IIF(rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL,'BEX',ISNULL(rt.wShowType,'')),rt.wCustType,rt.wPlayType,rt.wChipCode,rt.wTranNo
+     rt.wCardCode, rt.wCurrCode, rd.wSettleCurrCode,rd.wIsMthInterestRoll,rd.wIsLocalCapital,IIF(rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL,'BEX',ISNULL(rt.wShowType,'')),rt.wCustType,rt.wPlayType,rt.wChipCode,rt.wTranNo,rt.wIsHiddenPlay
     ---
     ;with RollSum as (
      SELECT wCompNo, wCageCodeIn, wAgentCodeIn, Sum(wTotRollAmt) AS wTotRollAmt, Sum(wCashRollS) AS wCashRollS, Sum(wCashRollC) AS wCashRollC, Sum(wIOURoll) AS wIOURoll,
@@ -819,7 +824,7 @@ BEGIN
          )
      INSERT INTO #sRollTran
      (
-         wCompNo,wCageCodeIn,wAgentCodeIn,wTotRollAmt,wCashRollS,wCashRollC,wIOURoll,wCIOURoll,wMIOURoll,wCardCode,wCurrCode,wSettleCurrCode,wIsMthInterestRoll,wIsLocalCapital,wShowType,wCustType,wPlayType,wChipCode,wTranNo
+         wCompNo,wCageCodeIn,wAgentCodeIn,wTotRollAmt,wCashRollS,wCashRollC,wIOURoll,wCIOURoll,wMIOURoll,wCardCode,wCurrCode,wSettleCurrCode,wIsMthInterestRoll,wIsLocalCapital,wShowType,wCustType,wPlayType,wChipCode,wTranNo,wIsHiddenPlay
      )
      Select rt.wCompNo, rt.wCageCodeIn, rt.wAgentCodeIn, 
       Sum(CASE WHEN @pRtnCur = 'HKD' THEN rr.wRollRatio * rd.wFxRate * rd.wFxRateChip ELSE  rr.wRollRatio END) as wTotRollAmt,
@@ -837,7 +842,8 @@ BEGIN
       wCustType = ISNULL(rt.wCustType,''),
       wPlayType = ISNULL(rt.wPlayType,''),
       wChipCode = ISNULL(rt.wChipCode,''),
-      rt.wTranNo
+      rt.wTranNo,
+	  rt.wIsHiddenPlay--OP#44929,保密玩
      From #sAllRollTranDtlByPeriod rd
       inner Join #sTmpLevelList v on v.wAgentCodeIn = rd.wAgentCodeIn 
       inner Join #sAllRollTranByPeriod rt on rt.wTranNo = rd.wTranNo
@@ -863,7 +869,7 @@ BEGIN
       AND (@pIsSpecialMAcc = 'N' OR (rt.wAgentCodeIn IN (SELECT smal.wAgentCodeIn FROM #sSpecialMAccLst smal)))
       AND (@pIsSCMTelB = 'N' OR isnull(rt.wTelbSessionID,0) <> 0)
      Group by rt.wCompNo, rt.wCageCodeIn, rt.wAgentCodeIn, 
-      rt.wCardCode, rt.wCurrCode, rd.wSettleCurrCode, rt.wCurrCode,rd.wIsMthInterestRoll,rd.wIsLocalCapital,IIF(rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL,'BEX',ISNULL(rt.wShowType,'')),rt.wCustType,rt.wPlayType,rt.wChipCode,rt.wTranNo
+      rt.wCardCode, rt.wCurrCode, rd.wSettleCurrCode, rt.wCurrCode,rd.wIsMthInterestRoll,rd.wIsLocalCapital,IIF(rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL,'BEX',ISNULL(rt.wShowType,'')),rt.wCustType,rt.wPlayType,rt.wChipCode,rt.wTranNo,rt.wIsHiddenPlay
     ---
     ;with RollSum as (
      SELECT wCompNo, wCageCodeIn, wAgentCodeIn, Sum(wTotRollAmt) AS wTotRollAmt, Sum(wCashRollS) AS wCashRollS, Sum(wCashRollC) AS wCashRollC, Sum(wIOURoll) AS wIOURoll,
@@ -949,12 +955,12 @@ BEGIN
   ;WITH cteAllRollTran AS
   (
    Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode, wCageCodeIn, wPlayType, wChipCode, wCustType, wTelbSessionID
-   , wCompNo, wCardCode, wSettleCurrCode
+   , wCompNo, wCardCode, wSettleCurrCode, wIsHiddenPlay
    from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
    AND ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#36774,介面&報表加入Program數Section顯示
    UNION ALL
    Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode, wCageCodeIn, wPlayType, wChipCode, wCustType, wTelbSessionID
-   , wCompNo, wCardCode, wSettleCurrCode
+   , wCompNo, wCardCode, wSettleCurrCode, wIsHiddenPlay
    from dbo.eRollTran WITH (nolock)
    where ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#36774,介面&報表加入Program數Section顯示
   ),
@@ -989,6 +995,7 @@ BEGIN
   AND (@pIsSpecAppMAcc = 'N' OR (rt.wAgentCodeIn IN (SELECT samal.wAgentCodeIn FROM #sSpecAppMAccLst samal)))
   AND (@pIsSCMTelB = 'N' OR isnull(rt.wTelbSessionID,0) <> 0)
   AND (@pIsEasyBet = 'N' OR att.RowID IS NOT NULL)
+  AND (rt.wIsHiddenPlay = 'N' OR @pWithHiddenPlay = 'Y') --OP#44929,保密玩
 
   if @pAgentLevel = 0 BEGIN
    WITH cteAllRollTranDtlForeign AS (
@@ -1003,7 +1010,7 @@ BEGIN
        )
    INSERT INTO #sRollTran
     (
-        wCompNo,wCageCodeIn,wAgentCodeIn,wTotRollAmt,wCashRollS,wCashRollC,wIOURoll,wCIOURoll,wMIOURoll,wCardCode,wCurrCode,wSettleCurrCode,wIsMthInterestRoll,wIsLocalCapital,wShowType,wCustType,wPlayType,wChipCode,wTranNo
+        wCompNo,wCageCodeIn,wAgentCodeIn,wTotRollAmt,wCashRollS,wCashRollC,wIOURoll,wCIOURoll,wMIOURoll,wCardCode,wCurrCode,wSettleCurrCode,wIsMthInterestRoll,wIsLocalCapital,wShowType,wCustType,wPlayType,wChipCode,wTranNo, wIsHiddenPlay
     )
     Select rt.wCompNo, rt.wCageCodeIn, rt.wAgentCodeIn,
      Sum(CASE WHEN @pRtnCur = 'HKD' THEN rr.wRollRatio * rd.wFxRate * rd.wFxRateChip ELSE  rr.wRollRatio END) as wTotRollAmt,
@@ -1021,7 +1028,8 @@ BEGIN
      wCustType = ISNULL(rt.wCustType,''),
      wPlayType = ISNULL(rt.wPlayType,''),
      wChipCode = ISNULL(rt.wChipCode,''),
-     rt.wTranNo
+     rt.wTranNo,
+	 rt.wIsHiddenPlay--OP#44929,保密玩
     From #sAllRollTranDtlByDR rd
      inner Join #sTmpLevelList v on v.wAgentCodeIn = rd.wAgentCodeIn  
      inner Join #sAllRollTranByDR rt on rt.wTranNo = rd.wTranNo
@@ -1047,7 +1055,7 @@ BEGIN
      AND (@pIsSpecialCashAcc = 'N' OR (rt.wAgentCodeIn IN (SELECT scal.wAgentCodeIn FROM #sSpecialCashAccLst scal)))
      AND (@pIsSpecialMAcc = 'N' OR (rt.wAgentCodeIn IN (SELECT smal.wAgentCodeIn FROM #sSpecialMAccLst smal)))
      AND (@pIsSCMTelB = 'N' OR isnull(rt.wTelbSessionID,0) <> 0)
-    Group by rt.wCompNo, rt.wCageCodeIn, rt.wAgentCodeIn, rt.wCardCode, rt.wCurrCode, rd.wSettleCurrCode,rd.wIsMthInterestRoll,rd.wIsLocalCapital,IIF(rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL,'BEX',ISNULL(rt.wShowType,'')),rt.wCustType,rt.wPlayType,rt.wChipCode,rt.wTranNo
+    Group by rt.wCompNo, rt.wCageCodeIn, rt.wAgentCodeIn, rt.wCardCode, rt.wCurrCode, rd.wSettleCurrCode,rd.wIsMthInterestRoll,rd.wIsLocalCapital,IIF(rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL,'BEX',ISNULL(rt.wShowType,'')),rt.wCustType,rt.wPlayType,rt.wChipCode,rt.wTranNo,rt.wIsHiddenPlay
    ---
    ;with RollSum as (
     SELECT wCompNo, wCageCodeIn, wAgentCodeIn, Sum(wTotRollAmt) AS wTotRollAmt, Sum(wCashRollS) AS wCashRollS, Sum(wCashRollC) AS wCashRollC, Sum(wIOURoll) AS wIOURoll,
@@ -1099,7 +1107,7 @@ BEGIN
         )
      INSERT INTO #sRollTran
     (
-        wCompNo,wCageCodeIn,wAgentCodeIn,wTotRollAmt,wCashRollS,wCashRollC,wIOURoll,wCIOURoll,wMIOURoll,wCardCode,wCurrCode,wSettleCurrCode,wIsMthInterestRoll,wIsLocalCapital,wShowType,wCustType,wPlayType,wChipCode,wTranNo
+        wCompNo,wCageCodeIn,wAgentCodeIn,wTotRollAmt,wCashRollS,wCashRollC,wIOURoll,wCIOURoll,wMIOURoll,wCardCode,wCurrCode,wSettleCurrCode,wIsMthInterestRoll,wIsLocalCapital,wShowType,wCustType,wPlayType,wChipCode,wTranNo,wIsHiddenPlay
     )
      Select rt.wCompNo, rt.wCageCodeIn, rt.wAgentCodeIn,
       Sum(CASE WHEN @pRtnCur = 'HKD' THEN rr.wRollRatio * rd.wFxRate * rd.wFxRateChip ELSE  rr.wRollRatio END) as wTotRollAmt,
@@ -1117,7 +1125,8 @@ BEGIN
       wCustType = ISNULL(rt.wCustType,''),
       wPlayType = ISNULL(rt.wPlayType,''),
       wChipCode = ISNULL(rt.wChipCode,''),
-      rt.wTranNo
+      rt.wTranNo,
+	  rt.wIsHiddenPlay--OP#44929,保密玩
      From #sAllRollTranDtlByDR rd
       inner Join #sTmpLevelList v on v.wAgentCodeIn = rd.wAgentCodeIn  
       inner Join cteAllRollTranDtlRatio rr on rd.RowID = rr.wReferRid
@@ -1143,7 +1152,7 @@ BEGIN
       AND (@pIsSpecialCashAcc = 'N' OR (rt.wAgentCodeIn IN (SELECT scal.wAgentCodeIn FROM #sSpecialCashAccLst scal)))
       AND (@pIsSpecialMAcc = 'N' OR (rt.wAgentCodeIn IN (SELECT smal.wAgentCodeIn FROM #sSpecialMAccLst smal)))
       AND (@pIsSCMTelB = 'N' OR isnull(rt.wTelbSessionID,0) <> 0)
-     Group by rt.wCompNo, rt.wCageCodeIn, rt.wAgentCodeIn, rt.wCardCode, rt.wCurrCode, rd.wSettleCurrCode,rd.wIsMthInterestRoll,rd.wIsLocalCapital,IIF(rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL,'BEX',ISNULL(rt.wShowType,'')),rt.wCustType,rt.wPlayType,rt.wChipCode,rt.wTranNo
+     Group by rt.wCompNo, rt.wCageCodeIn, rt.wAgentCodeIn, rt.wCardCode, rt.wCurrCode, rd.wSettleCurrCode,rd.wIsMthInterestRoll,rd.wIsLocalCapital,IIF(rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL,'BEX',ISNULL(rt.wShowType,'')),rt.wCustType,rt.wPlayType,rt.wChipCode,rt.wTranNo,rt.wIsHiddenPlay
     ---
     ;with RollSum as (
      SELECT wCompNo, wCageCodeIn, wAgentCodeIn, Sum(wTotRollAmt) AS wTotRollAmt, Sum(wCashRollS) AS wCashRollS, Sum(wCashRollC) AS wCashRollC, Sum(wIOURoll) AS wIOURoll,
@@ -1178,7 +1187,7 @@ BEGIN
         )
     INSERT INTO #sRollTran
     (
-        wCompNo,wCageCodeIn,wAgentCodeIn,wTotRollAmt,wCashRollS,wCashRollC,wIOURoll,wCIOURoll,wMIOURoll,wCardCode,wCurrCode, wSettleCurrCode,wIsMthInterestRoll,wIsLocalCapital,wShowType,wCustType,wPlayType,wChipCode,wTranNo
+        wCompNo,wCageCodeIn,wAgentCodeIn,wTotRollAmt,wCashRollS,wCashRollC,wIOURoll,wCIOURoll,wMIOURoll,wCardCode,wCurrCode, wSettleCurrCode,wIsMthInterestRoll,wIsLocalCapital,wShowType,wCustType,wPlayType,wChipCode,wTranNo,wIsHiddenPlay
     )
      Select rt.wCompNo, rt.wCageCodeIn, rt.wAgentCodeIn,
       Sum(CASE WHEN @pRtnCur = 'HKD' THEN rr.wRollRatio * rd.wFxRate * rd.wFxRateChip ELSE  rr.wRollRatio END) as wTotRollAmt,
@@ -1196,7 +1205,8 @@ BEGIN
       wCustType = ISNULL(rt.wCustType,''),
       wPlayType = ISNULL(rt.wPlayType,''),
       wChipCode = ISNULL(rt.wChipCode,''),
-      rt.wTranNo
+      rt.wTranNo,
+	  rt.wIsHiddenPlay--OP#44929,保密玩
      From #sAllRollTranDtlByDR rd
       inner Join #sTmpLevelList v on v.wAgentCodeIn = rd.wAgentCodeIn  
       inner Join #sAllRollTranByDR rt on rt.wTranNo = rd.wTranNo
@@ -1222,7 +1232,7 @@ BEGIN
       AND (@pIsSpecialCashAcc = 'N' OR (rt.wAgentCodeIn IN (SELECT scal.wAgentCodeIn FROM #sSpecialCashAccLst scal)))
       AND (@pIsSpecialMAcc = 'N' OR (rt.wAgentCodeIn IN (SELECT smal.wAgentCodeIn FROM #sSpecialMAccLst smal)))
       AND (@pIsSCMTelB = 'N' OR isnull(rt.wTelbSessionID,0) <> 0)
-     Group by rt.wCompNo, rt.wCageCodeIn, rt.wAgentCodeIn, rt.wCardCode, rt.wCurrCode, rd.wSettleCurrCode,rd.wIsMthInterestRoll,rd.wIsLocalCapital,IIF(rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL,'BEX',ISNULL(rt.wShowType,'')),rt.wCustType,rt.wPlayType,rt.wChipCode,rt.wTranNo
+     Group by rt.wCompNo, rt.wCageCodeIn, rt.wAgentCodeIn, rt.wCardCode, rt.wCurrCode, rd.wSettleCurrCode,rd.wIsMthInterestRoll,rd.wIsLocalCapital,IIF(rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL,'BEX',ISNULL(rt.wShowType,'')),rt.wCustType,rt.wPlayType,rt.wChipCode,rt.wTranNo,rt.wIsHiddenPlay
     ---
     ;with RollSum as (
      SELECT wCompNo, wCageCodeIn, wAgentCodeIn, Sum(wTotRollAmt) AS wTotRollAmt, Sum(wCashRollS) AS wCashRollS, Sum(wCashRollC) AS wCashRollC, Sum(wIOURoll) AS wIOURoll,

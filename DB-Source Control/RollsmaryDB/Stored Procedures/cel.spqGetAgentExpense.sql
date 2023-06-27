@@ -106,5 +106,3 @@ END
 
 
 GO
-GRANT EXECUTE ON  [cel].[spqGetAgentExpense] TO [ITUserSU]
-GO

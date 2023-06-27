@@ -21,7 +21,7 @@ BEGIN
 	;WITH cteFilter AS (
 		SELECT  ROW_NUMBER() OVER (PARTITION BY wType ORDER BY wUpdDt desc) RN  ,
 			wType,
-			wDocName,
+			ISNULL(wDocName, '') AS wDocName,
 			wDocExt,
 			wFileData--,
 			--wGuid,

@@ -1,27 +1,29 @@
 CREATE TABLE [dbo].[eMDContactNotes]
 (
 [RowID] [bigint] NOT NULL,
+[wCompNo] [int] NOT NULL CONSTRAINT [DF_eMDContactNotes_wCompNo] DEFAULT ((0)),
+[wRollTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eMDContactNotes_wRollTranNo] DEFAULT ('0'),
 [wAgentType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wFieldIdentity] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wAuthIdentity] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eMDContactNotes_wAuthIdentity] DEFAULT (''),
 [wContactRemark] [nvarchar] (3800) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wOnSiteContactBy] [bigint] NOT NULL,
+[wOnSiteRemark] [nvarchar] (3800) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eMDContactNotes_wOnSiteRemark] DEFAULT (''),
+[wIsValid] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eMDContactNotes_wIsValid] DEFAULT ('N'),
 [wFollowBy] [bigint] NOT NULL,
+[wFollowDt] [datetime2] NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
-[wRollTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eMDContactNotes_wRollTranNo] DEFAULT ('0'),
-[wOnSiteRemark] [nvarchar] (3800) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eMDContactNotes_wOnSiteRemark] DEFAULT (''),
-[wAuthIdentity] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eMDContactNotes_wAuthIdentity] DEFAULT (''),
-[wIsValid] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eMDContactNotes_wIsValid] DEFAULT ('N'),
-[wFollowDt] [datetime2] NULL,
 [wMDAgentType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wOnSiteContactDt] [datetime2] NULL,
-[wCompNo] [int] NOT NULL CONSTRAINT [DF_eMDContactNotes_wCompNo] DEFAULT ((0)),
 [wOnSiteContactInputType] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wFollowInputType] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wIsValidGPS] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRefRID] [bigint] NOT NULL CONSTRAINT [D_eMDContactNotes_wRefRowID] DEFAULT ((0)),
-[wRefTable] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_eMDContactNotes_wRefTable] DEFAULT ('')
-) ON [OLTP_DFG]
+[wRefTable] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_eMDContactNotes_wRefTable] DEFAULT (''),
+[wIsAbsent] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eMDContactNotes_wIsAbsent] DEFAULT ('N'),
+[wAbsentRemark] [nvarchar] (3800) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eMDContactNotes_wAbsentRemark] DEFAULT ('')
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -100,9 +102,9 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eMDContactNotes] ADD CONSTRAINT [PK_eMDContactNotes] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[eMDContactNotes] ADD CONSTRAINT [PK_eMDContactNotes] PRIMARY KEY CLUSTERED ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eMDContactNotes_02] ON [dbo].[eMDContactNotes] ([wRollTranNo]) INCLUDE ([wFollowBy], [wOnSiteContactBy]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eMDContactNotes_02] ON [dbo].[eMDContactNotes] ([wRollTranNo]) INCLUDE ([wFollowBy], [wOnSiteContactBy])
 GO
-CREATE NONCLUSTERED INDEX [PI_eMDContactNotes_01] ON [dbo].[eMDContactNotes] ([wUpdDt]) INCLUDE ([wFollowBy], [wOnSiteContactBy], [wRollTranNo]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eMDContactNotes_01] ON [dbo].[eMDContactNotes] ([wUpdDt]) INCLUDE ([wFollowBy], [wOnSiteContactBy], [wRollTranNo])
 GO

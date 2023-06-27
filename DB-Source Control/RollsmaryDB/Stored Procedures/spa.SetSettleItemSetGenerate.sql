@@ -38,7 +38,7 @@ CREATE PROCEDURE [spa].[SetSettleItemSetGenerate]
 	@pShowType			VARCHAR(5),
 	@pUpdBy				BIGINT,
 	@pUpdDt				DATETIME,
-	@pAppRID			BIGINT,
+	--@pAppRID			BIGINT,
 	@pErrCode			INT = 0 OUTPUT,
     @pErrMsg			NVARCHAR(200) OUTPUT
 AS
@@ -1359,28 +1359,28 @@ BEGIN
 					ssil.wSettleCurrCode, ssil.wRemark, ssil.wPlayType, ssil.wCageCodeIn , ssil.wRewardsCodeIn01, ssil.wRewardsCommRate01, ssil.wRewardsDrinkRate01
 			FROM #SetSettleItemList ssil
 
-			IF @pAppRID > 0
-			BEGIN
-				DECLARE @sSettleItemSetRIDs VARCHAR(MAX)
+			--IF @pAppRID > 0
+			--BEGIN
+			--	DECLARE @sSettleItemSetRIDs VARCHAR(MAX)
 		
-				SELECT
-					@sSettleItemSetRIDs = STRING_AGG(SettleItemSetRID, '|')
-				FROM
-					#SetSettleItemList
-				EXEC [SUNERP].[spa].[SetSpecificCommissionApplicationSettleItemSetMap] @pAppRID = @pAppRID,
-																					   @pSettleItemSetRIDs = @sSettleItemSetRIDs,
-																					   @pUpdBy = @pUpdBy,
-																					   @pUpdDt = @pUpdDt,
-																					   @pMainCompNo = @pCompNo,
-																					   @pErrCode = @pErrCode OUTPUT, -- int
-																					   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+			--	SELECT
+			--		@sSettleItemSetRIDs = STRING_AGG(SettleItemSetRID, '|')
+			--	FROM
+			--		#SetSettleItemList
+			--	EXEC [SUNERP].[spa].[SetSpecificCommissionApplicationSettleItemSetMap] @pAppRID = @pAppRID,
+			--																		   @pSettleItemSetRIDs = @sSettleItemSetRIDs,
+			--																		   @pUpdBy = @pUpdBy,
+			--																		   @pUpdDt = @pUpdDt,
+			--																		   @pMainCompNo = @pCompNo,
+			--																		   @pErrCode = @pErrCode OUTPUT, -- int
+			--																		   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
             
-				IF @pErrCode <> 0
-				BEGIN
-					RAISERROR(@pErrMsg,16,1);
-				END	
+			--	IF @pErrCode <> 0
+			--	BEGIN
+			--		RAISERROR(@pErrMsg,16,1);
+			--	END	
 
-			END
+			--END
 			IF @sBeginTranCount = 0
 				AND @@trancount > 0
 			BEGIN
@@ -1432,4 +1432,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#AgentSettleItemList') IS NOT NULL
 		DROP TABLE #AgentSettleItemList	
 END
+
 GO

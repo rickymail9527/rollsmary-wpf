@@ -29,7 +29,7 @@ AS
 		INNER JOIN dbo.eRollTranDtlRatio ertdr
 			ON ertdr.wReferRID = ertd.RowID
 		WHERE 
-			ISNULL(ertd.wSettleInstantTranNo, '') = ''
+			ISNULL(ertd.wSettleInstantTranNo, '') = '' 
 		GROUP BY
 			ertd.wTranNo
 	),
@@ -127,12 +127,6 @@ AS
 	INNER JOIN cteMonthRate cmr
 		ON cmr.wCurrCode = ert.wCurrCode
 			AND cmr.wYearMth = cr.wYearMth
-	WHERE ma.wLineGrp <> 'V'
-
-
-
-
-
-
+	WHERE ma.wLineGrp <> 'V' AND (ISNULL(ert.wInDateTime,GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)) OR ISNULL(ert.wOutDateTime,GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)))
 
 GO

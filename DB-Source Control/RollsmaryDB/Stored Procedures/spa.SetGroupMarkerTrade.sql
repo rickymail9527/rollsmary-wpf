@@ -361,7 +361,7 @@ AS
 							(
 								SELECT
 								DtlID = CASE WHEN egms.wWinLoss >= 0 THEN '2' ELSE '3' END,
-								wStoreType = CASE WHEN egms.wWinLoss >= 0 THEN 'WIN' ELSE '' END
+								wStoreType = CASE WHEN egms.wWinLoss >= 0 THEN 'WIN_N' ELSE '' END
 								FROM
 								#sTmpGroupMarkerSettle AS egms
 								WHERE egms.RunID = @sRunIndex
@@ -449,7 +449,7 @@ AS
 							(
 								SELECT
 								DtlID = CASE WHEN egms.wWinLoss < 0 THEN '2' ELSE '4' END, --'4',
-								wStoreType = 'WIN' --CASE WHEN egms.wGrpSettleAmt >= 0 THEN 'WIN' ELSE '' END
+								wStoreType = 'WIN_N' --CASE WHEN egms.wGrpSettleAmt >= 0 THEN 'WIN' ELSE '' END
 								FROM
 								#sTmpGroupMarkerSettle AS egms
 								WHERE egms.RunID = @sRunIndex AND ABS(egms.wGrpSettleAmt) > 0
@@ -621,7 +621,7 @@ AS
 					,wTranType = 'CS'					
 					,wTransferType = CASE WHEN gms.wWinLoss >= 0 THEN 'CHIP' ELSE 'CAPITAL' END 
 					,wType = CASE WHEN gms.wWinLoss >= 0 THEN 'B' ELSE 'G' END
-					,wStoreType = CASE WHEN gms.wWinLoss >= 0 THEN 'WIN' END
+					,wStoreType = CASE WHEN gms.wWinLoss >= 0 THEN 'WIN_N' END
 					,wRefNo = ''
 					,RowID = 0
 					,wTranAgentCodeIn = ma.wAgentCodeIn
@@ -725,7 +725,7 @@ AS
 					,wTranType = 'CS'					
 					,wTransferType = 'CHIP'  
 					,wType = 'B'
-					,wStoreType = CASE WHEN gms.wWinLoss >= 0 THEN 'WIN' END
+					,wStoreType = CASE WHEN gms.wWinLoss >= 0 THEN 'WIN_N' END
 					,wRefNo = ''
 					,RowID = 0
 					,wTranAgentCodeIn = CASE WHEN gms.wGrpSettleAmt >= 0 THEN ma2.wAgentCodeIn ELSE ma.wAgentCodeIn END

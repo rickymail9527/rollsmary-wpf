@@ -6,29 +6,29 @@ CREATE TABLE [dbo].[mCustomer]
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wCustCName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wCustEName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
-[wNickName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wNickName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wFeatureRemark] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wLikeRemark] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wAddress] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCustomer__wAddr__53D90784] DEFAULT (''),
+[wAddress] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCustomer_wAddress__257187C8] DEFAULT (''),
 [wOccupation] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wPost] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wSex] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCustomer__wSex__54CD2BBD] DEFAULT (''),
+[wSex] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCustomer__wSex__245D69DE] DEFAULT (''),
 [wBirthDate] [date] MASKED WITH (FUNCTION = 'default()') NULL,
-[wBirthNationality] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCustomer__wBirt__55C14FF6] DEFAULT (''),
-[wIDType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCustomer__wIDTy__56B5742F] DEFAULT (''),
-[wIDNationality] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCustomer__wIDNa__57A99868] DEFAULT (''),
+[wBirthNationality] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCustomer__wBirthNationa__2CF2ADDF] DEFAULT (''),
+[wIDType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCustomer__wIDType__33BFA6FG] DEFAULT (''),
+[wIDNationality] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCustomer__wNationa__2CF3ADDG] DEFAULT (''),
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mCustomer__wUpdD__589DBCA1] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mCustomer__wUpdD__6BD9E2F0] DEFAULT ([dbo].[fnUTC8Now]()),
 [wIDNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wEliteCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wGroup] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wImportRid] [bigint] NULL,
-[wIsTelbet] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mCustomer__wIsTe__5991E0DA] DEFAULT ('N'),
+[wIsTelbet] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mCustomer__wIsTe__6CCE0729] DEFAULT ('N'),
 [wTelbCustomerID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wTelbPw] [varchar] (64) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wTelbSMS] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wTelbSMS] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wTelbCreditType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wTelbCredit] [numeric] (18, 4) NULL,
 [wTelbExpireDate] [date] NULL,
@@ -48,8 +48,9 @@ CREATE TABLE [dbo].[mCustomer]
 [wUpLvlCustomerRid] [bigint] NOT NULL CONSTRAINT [DF_mCustomer_wUpLvlCustomerRid] DEFAULT ((0)),
 [wTelbAcctVer] [int] NOT NULL CONSTRAINT [DF_mCustomer_wTelbAccVer] DEFAULT ((0)),
 [wPlatform] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCustomer_wPlatform] DEFAULT (''),
-[wIsCertification] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCustomer_wIsCertification] DEFAULT ('N')
-) ON [OLTP_DFG]
+[wIsCertification] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCustomer_wIsCertification] DEFAULT ('N'),
+[wTelegramID] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCustomer_wTelegramID] DEFAULT ('')
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -128,13 +129,13 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[mCustomer] ADD CONSTRAINT [PK_mCustomer] PRIMARY KEY CLUSTERED  ([RowID]) WITH (ALLOW_PAGE_LOCKS=OFF) ON [OLTP_DFG]
+ALTER TABLE [dbo].[mCustomer] ADD CONSTRAINT [PK_mCustomer] PRIMARY KEY CLUSTERED ([RowID]) WITH (ALLOW_PAGE_LOCKS=OFF)
 GO
-CREATE NONCLUSTERED INDEX [PI_mCustomer01] ON [dbo].[mCustomer] ([wAgentCodeIn]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PI_mCustomer01] ON [dbo].[mCustomer] ([wAgentCodeIn])
 GO
-CREATE NONCLUSTERED INDEX [PI_mCustomer03] ON [dbo].[mCustomer] ([wAgentCodeIn], [wTelbCustomerID], [wCustCName], [wStatus], [wUpdDt], [wIsTelbet]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PI_mCustomer03] ON [dbo].[mCustomer] ([wAgentCodeIn], [wTelbCustomerID], [wCustCName], [wStatus], [wUpdDt], [wIsTelbet])
 GO
-CREATE NONCLUSTERED INDEX [PI_mCustomer05] ON [dbo].[mCustomer] ([wCustCName]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PI_mCustomer05] ON [dbo].[mCustomer] ([wCustCName])
 GO
 SET NUMERIC_ROUNDABORT OFF
 GO
@@ -150,7 +151,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE UNIQUE NONCLUSTERED INDEX [UQ_mCustomer_wImportRid] ON [dbo].[mCustomer] ([wImportRid]) WHERE ([wImportRid] IS NOT NULL) ON [OLTP_DFG]
+CREATE UNIQUE NONCLUSTERED INDEX [UQ_mCustomer_wImportRid] ON [dbo].[mCustomer] ([wImportRid]) WHERE ([wImportRid] IS NOT NULL)
 GO
-CREATE NONCLUSTERED INDEX [PI_mCustomer02] ON [dbo].[mCustomer] ([wStatus]) INCLUDE ([RowID], [wCustCName]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PI_mCustomer02] ON [dbo].[mCustomer] ([wStatus]) INCLUDE ([RowID], [wCustCName])
 GO

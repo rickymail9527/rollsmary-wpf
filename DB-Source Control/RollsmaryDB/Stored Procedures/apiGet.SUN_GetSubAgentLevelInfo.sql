@@ -93,8 +93,6 @@ BEGIN
 			cteAgentLevel lv on lv.wAgentCodeIn=m.wAgentCodeIn
 		WHERE
 			(m.wAgentLevel != 1 OR m.wAgentCodeIn = @pAgentCodeIn)
-		AND 
-			m.wStatus = 'A'
 		order by
 			m.wAgentLevel
 
@@ -161,7 +159,7 @@ BEGIN
 		dbo.mAgent m with (nolock) on m.wAgentCodeIn =s.wAgentCodeIn
 	inner join 
 		dbo.mAgent up with (nolock) on up.wAgentCodeIn =s.wAgentCodeIn_Up
-	WHERE m.wStatus = 'A'
+	WHERE m.wStatus IN ('A','I')
 	order by 
 		wLevel, m.wAgentCode
 

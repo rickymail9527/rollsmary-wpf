@@ -15,8 +15,9 @@ CREATE PROCEDURE  [apiGet].[Finance_GetAgentRollingByMonths]
 
 	@pAgentCodeIn	VARCHAR(14),			-- 戶口 (必填)
 	@pShowMonths	INT = 3	,					-- 顯示月份數目
-	@pType          VARCHAR(3)=''       --2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型	
-	                                    --2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)
+	@pType          VARCHAR(3)='',       --2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型	
+	@pAppType VARCHAR(20)=''             --2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)
+	                                    
 )
 AS
 BEGIN

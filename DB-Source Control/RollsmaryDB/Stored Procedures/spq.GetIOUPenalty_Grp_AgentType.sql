@@ -38,6 +38,22 @@ BEGIN
 		wMType varchar(5)  
 	)
 
+	DECLARE @tmpCurrRate TABLE
+	(
+		wCurrCode VARCHAR(3),
+		wCName NVARCHAR(30),
+		wEName VARCHAR(30),
+		wFxRate DECIMAL(18,6),
+		wFxRateDivide DECIMAL(18,6),
+		wFxRate_Mth DECIMAL(18,6),
+		wFxRateDivide_Mth DECIMAL(18,6),
+		wToCurrCode VARCHAR(3),
+		wCurrCodeAvailable CHAR(1)
+	)
+	
+	INSERT INTO @tmpCurrRate        
+	SELECT * FROM [dbo].[fnGetCurrList_All]('', '', '', '')
+
 	-- SHR_MODE ----------------------------------------------------------------
 	Declare @sDefaultMainCompNo int, @sLocationGrp varchar(15), @sDefaultCageCodeIn varchar(14)
 	Declare @sYearMth varchar(6)
@@ -102,36 +118,69 @@ BEGIN
 		  FROM arch.vwIOUPenalty AS vip
      ), 
 	cteAllIOUTran AS (
-		  SELECT RowID, wCompNo, wCageCodeIn FROM dbo.eIOUTran AS eit
+		  SELECT RowID, wRefNo, wCompNo, wCageCodeIn, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wTranType FROM dbo.eIOUTran AS eit
 		  UNION ALL
-		  SELECT RowID, wCompNo, wCageCodeIn FROM arch.vwIOUTran AS vit
-	),
-	cteAllSpecialIOUTran AS (
-		SELECT RowID, wCompNo, wCageCodeIn FROM dbo.eSpecialIOUTran AS esit
-		UNION ALL
-		SELECT RowID, wCompNo, wCageCodeIn FROM arch.vwSpecialIOUTran AS vsit
+		  SELECT RowID, wRefNo, wCompNo, wCageCodeIn, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wTranType FROM arch.vwIOUTran AS vit
+		  UNION ALL
+		  SELECT RowID, wRefNo, wCompNo, wCageCodeIn, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wTranType FROM dbo.eSpecialIOUTran AS esit
+		  UNION ALL
+		  SELECT RowID, wRefNo, wCompNo, wCageCodeIn, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wTranType FROM arch.vwSpecialIOUTran AS vsit
 	),
      cteVw
 	AS (
-		SELECT  b.RowID, c.wLocation as wCompLocation,c.wLocationGrp as wCompLocationGrp,b.wCompNo, b.wCageCodeIn,
-			b.wAgentCodeIn, b.wIOURid, b.wRefNo,c.wCurrCode as wCompCurrCode,b.wCurrCode,b.wFxRate,
-			b.wDisable_Permanent, b.wDisable_Current,
-			b.wStatus, b.wActionType, b.wLastSettleDate, b.wPenaltyRID,
-			b.wSystem, 
-			(b.wCurPenalty - b.wTotSettleAmt) as wOutstandAmt,
-			(b.wCurPenaltyHKD - b.wTotSettleAmtHKD) as wOutstandAmtHKD,
-			c.wCName as wCompCName, c.wEName as wCompEName,
-			cg.wCName as wCageCName, cg.wEName as wCageEName,
-			c.wSortSeq as wCompSeq,
-			p.wCName as wUpdCName, p.wName as wUpdEName,		
-			a.wAgentCode as wAgentCode, a.wCName as wAgentCName, a.wEName as wAgentEName, a.wLineGrp, a.wViewGrp, a.wAgentCode_Display,
-			(CASE WHEN isnull(b.wMType,'') = '' THEN 'IOU' ELSE b.wMType END) as wMType
-		From cteAllIOUPenalty b
-		Left Join cteAllIOUPenalty bf on bf.RowID=b.wPenaltyRID
-		Left Join mCompany c on c.wCompNo = b.wCompNo
-		Left Join mCage cg on cg.wCageCodeIn = b.wCageCodeIn
-		Left Join mUsr p on p.RowId = b.wUpdBy	
-		Left Join mAgent a on a.wAgentCodeIn = b.wAgentCodeIn And UPPER(a.wType)='AGENT'
+		SELECT b.RowID,
+				c.wLocation AS wCompLocation,
+				c.wLocationGrp AS wCompLocationGrp,
+				b.wCompNo,
+				b.wCageCodeIn,
+				b.wAgentCodeIn,
+				b.wIOURid,
+				b.wRefNo,
+				c.wCurrCode AS wCompCurrCode,
+				b.wCurrCode,
+				b.wFxRate,
+				b.wDisable_Permanent,
+				b.wDisable_Current,
+				b.wStatus,
+				b.wActionType,
+				b.wLastSettleDate,
+				b.wPenaltyRID,
+				b.wSystem,
+				(b.wCurPenalty - b.wTotSettleAmt) AS wOutstandAmt,
+				--(b.wCurPenaltyHKD - b.wTotSettleAmtHKD) AS wOutstandAmtHKD,
+				--wOutstandAmtHKD = isnull(b.wCurPenalty - b.wTotSettleAmt,0) * CASE WHEN ISNULL(i.wRateType,'D') = 'D' THEN (1 / curr.wFxRate) ELSE (i.wSourceFxRate * (1 / currSrc.wFxRate)) END,
+				c.wCName AS wCompCName,
+				c.wEName AS wCompEName,
+				cg.wCName AS wCageCName,
+				cg.wEName AS wCageEName,
+				c.wSortSeq AS wCompSeq,
+				p.wCName AS wUpdCName,
+				p.wName AS wUpdEName,
+				a.wAgentCode AS wAgentCode,
+				a.wCName AS wAgentCName,
+				a.wEName AS wAgentEName,
+				a.wLineGrp,
+				a.wViewGrp,
+				a.wAgentCode_Display,
+				(CASE
+					WHEN ISNULL(b.wMType, '') = '' THEN
+						'IOU'
+					ELSE
+						b.wMType
+				END
+				) AS wMType
+		FROM cteAllIOUPenalty b
+
+			LEFT JOIN mCompany c
+				ON c.wCompNo = b.wCompNo
+			LEFT JOIN mCage cg
+				ON cg.wCageCodeIn = b.wCageCodeIn
+			LEFT JOIN mUsr p
+				ON p.RowID = b.wUpdBy
+			LEFT JOIN mAgent a
+				ON a.wAgentCodeIn = b.wAgentCodeIn
+					AND UPPER(a.wType) = 'AGENT'
+
 	)
 	INSERT INTO #stmpResult
 	SELECT ip.wAgentCodeIn, ip.wAgentCode,
@@ -139,14 +188,22 @@ BEGIN
 			'' AS wCurrCode,
 			--wOutstandAmt = sum((isnull(ip.wOutstandAmt,0))),
 			0 AS wOutstandAmt,
-			wOutstandAmtHKD = sum((CASE WHEN c.wLocation=@pLocation And ip.wMType = 'IOU' THEN isnull(ip.wOutstandAmt,0) ELSE isnull(ip.wOutstandAmtHKD,0) END))
+			wOutstandAmtHKD = sum(isnull(ip.wOutstandAmt,0) * CASE WHEN ISNULL(i.wRateType,'D') = 'D' THEN (1 / curr.wFxRate) ELSE (i.wSourceFxRate * (1 / currSrc.wFxRate)) END)
 			,ip.wMType
 		FROM cteVw ip
 			inner join #sTmpLevelList v on v.wAgentCodeIn=ip.wAgentCodeIn
-			Left Join cteAllIOUTran i on i.RowID = ip.wIOURid
-			LEFT JOIN cteAllSpecialIOUTran siou ON siou.RowID = ip.wIOURid
-			Left Join mCompany c on c.wCompNo = ISNULL(i.wCompNo, siou.wCompNo)
-			Left Join mCage cg on cg.wCageCodeIn = ISNULL(i.wCageCodeIn, siou.wCageCodeIn)
+			Left Join cteAllIOUTran i 				
+				ON RIGHT(i.wTranType, 1) = 'O'
+				AND i.wRefNo = ip.wRefNo
+			Left Join mCompany c on c.wCompNo = i.wCompNo
+			Left Join mCage cg on cg.wCageCodeIn = i.wCageCodeIn
+			LEFT JOIN @tmpCurrRate curr
+				ON curr.wCurrCode = 'HKD'
+				AND curr.wToCurrCode = i.wCurrCode
+			LEFT JOIN @tmpCurrRate currSrc
+				ON currSrc.wCurrCode = 'HKD'
+				AND currSrc.wToCurrCode = i.wSourceCurrCode
+
 		WHERE ip.wActionType = '' and ip.wDisable_Current != 1 And ip.wDisable_Permanent != 1
 			And (@pOutStandOnly = 'N' Or (@pOutStandOnly = 'Y' And ip.wStatus = 'O'))
 			--And ip.wAgentCodeIn = @pAgentCodeIn
@@ -159,7 +216,7 @@ BEGIN
 			AND (ip.wCurrCode = @pCurrCode OR @pCurrCode = '')
 		GROUP BY ip.wAgentCodeIn, ip.wAgentCode, ip.wMType
 		HAVING sum(isnull(ip.wOutstandamt,0)) <> 0
-		ORDER BY ip.wAgentCodeIn, ip.wAgentCode
+		ORDER BY ip.wAgentCodeIn, ip.wAgentCode;
 
 		INSERT INTO #stmpResult
 		SELECT wAgentCodeIn,wAgentCode,'', 0,sum(isnull(wOutstandAmtHKD,0)),'ALL' FROM #stmpResult sr GROUP BY wAgentCodeIn, wAgentCode
@@ -171,4 +228,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#stmpResult') IS NOT NULL
 		DROP TABLE #stmpResult
 END
+
+
+
 GO

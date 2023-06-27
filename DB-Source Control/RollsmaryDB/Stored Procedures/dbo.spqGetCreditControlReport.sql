@@ -429,7 +429,7 @@ BEGIN
 	WHERE
 		--(wDate > @pDate or (wDate = @pDate and wShift > @pShift))
 		Convert(DATE, e.wCurDateTime) > @pDate
-		AND e.wTranType IN ('SR', 'IR', 'CIR')
+		AND e.wTranType IN ('SR', 'IR', 'CIR','PR')
 		AND (
 			@pAgentCodeIn = ''
 			OR v.wLvlAgentCodeIn = @pAgentCodeIn
@@ -522,7 +522,7 @@ BEGIN
 		ON stgll.wAgentCodeIn = ag.wAgentCodeIn
 	INNER JOIN mAgent agg
 		ON agg.wAgentCodeIn = stgll.wLvlAgentCodeIn
-	WHERE (iou.wTranType IN ('IO', 'CIO', 'SO'))
+	WHERE (iou.wTranType IN ('IO', 'CIO', 'SO','PO'))
 		AND Convert(DATE, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)) <= @pDate
 		AND (
 			(

@@ -41,7 +41,7 @@ BEGIN
 	    @sDocHandle				INT,
 		@sXMLStr				NVARCHAR(MAX),
 		@sRtnRemark				NVARCHAR(2000),
-		@sIsDeductBFExp			VARCHAR(1)
+		@sIsDeductBFExp			VARCHAR(1)		
 
 	DECLARE
 	--Lang------------------------------
@@ -302,6 +302,13 @@ BEGIN
 			SET @pErrMsg = N'月息不能重覆派發'
 			RAISERROR (@pErrMsg, 16, 1);        
 		END       
+
+		IF	(SELECT COUNT(*) FROM #sDataSetProcess dsp) != 1
+		BEGIN
+			SET @pErrCode = '444'
+			SET @pErrMsg = N'月息不能多於一條'
+			RAISERROR (@pErrMsg, 16, 1);    
+		END
 		
 		DECLARE cur1 CURSOR LOCAL FOR
 		SELECT wRowNum
@@ -315,6 +322,7 @@ BEGIN
 			SET @cStatus = NULL			
 			
 			DECLARE @guid VARCHAR(30) = dbo.fnGetGuid(@pCompNo, 'MTI');
+			
 
 			SET @pRtnGuid = @guid;
 
@@ -355,6 +363,27 @@ BEGIN
 
 			SELECT TOP 1 @cStatus = wStatus, @cYearMth = wYearMth FROM @tempEM
 
+			DECLARE @sIsCFAgent CHAR(1) = 'N' -- OP#43415 [Mary] 更改利息類型 [不活躍]/[合資不活躍]/ [合資不達表] CF_INACTIVE,CF_NON_STANDARD
+
+			SELECT @sIsCFAgent = CASE WHEN em.wStatus = 'A' THEN 'N' ELSE 'Y' END 
+			FROM dbo.mAgent ma 
+			INNER JOIN @tempEM em
+			ON ma.wAgentCodeIn = em.wAgentCodeIn
+
+			IF @sIsCFAgent = 'N'
+			BEGIN
+				IF EXISTS (SELECT 1 
+				FROM dbo.mAgentIdentity mai
+				INNER JOIN @tempEM em
+				ON mai.wAgentCodeIn = em.wAgentCodeIn
+				WHERE mai.wType IN ('CF_INACTIVE','CF_NON_STANDARD')
+				AND mai.wValue = 'Y'
+				)
+				BEGIN
+					SET @sIsCFAgent = 'Y'
+				END
+			END
+						
 			---------------------------------------------------------------------------------------------------------------------
 			
 			IF @cStatus IN ('S','T')
@@ -472,8 +501,8 @@ BEGIN
 						wFxRate = "1"
 						wPenaltyRtnAmount = "' + CAST(wConfrimPenalty AS VARCHAR(50)) + '"															
 						wAgentCodeIn = "' + wAgentCodeIn + '"
-						wCurDateTime = "' + CONVERT(VARCHAR, wCurDateTime, 21) + '"
-						wDate ="' + CONVERT(VARCHAR, wCurDateTime, 21) + '"
+						wCurDateTime = "' + CONVERT(VARCHAR, dbo.fnUTC8Now(), 21) + '"
+						wDate ="' + CONVERT(VARCHAR, dbo.fnUTC8Now(), 21) + '"
 						wDepositor = "' + mi.wAgentCName + '"
 						wCustomerRid = "' + CONVERT(VARCHAR, wCustomerRid, 20) + '"
 						wRemark = "' + '' + '"
@@ -1112,7 +1141,7 @@ BEGIN
 
 						(SELECT 
 						DtlID = '2'
-						,wStoreType = 'WIN'
+						,wStoreType = CASE WHEN @sIsCFAgent = 'Y' THEN 'STORE_C' ELSE 'STORE_C_N' END
 						,wMonthlyRowID = mi.RowID
 						FROM @tMonthlyInterest mi
 						FOR XML RAW('ChipTranDtl'), TYPE) 
@@ -1154,9 +1183,9 @@ BEGIN
 						,mi.wCompNo AS wCompNo
 						,mi.wCageCodeIn AS wCageCodeIn
 						,cs.wDate AS wDate
-						,mi.wCurDateTime AS wCurDateTime
+						,dbo.fnUTC8Now() AS wCurDateTime
 						,cs.wShift AS wShift
-						,mi.wCurDateTime AS wOrgDate
+						,dbo.fnUTC8Now() AS wOrgDate
 						,'1' AS wCounter
 						,'CS' AS wTranType
 						,mi.wAgentCodeIn AS wAgentCodeIn
@@ -1167,7 +1196,7 @@ BEGIN
 						,0 AS wNNChip
 						,0 AS wCashChip_ToNew
 						,0 AS wNNChip_ToNew
-						,'WIN' AS wStoreType
+						,CASE WHEN @sIsCFAgent = 'Y' THEN 'WIN_C' ELSE 'WIN_C_N' END AS wStoreType
 						,'B' AS wType
 						--,mi.wRemark AS wRemark
 						,'' AS wRemark

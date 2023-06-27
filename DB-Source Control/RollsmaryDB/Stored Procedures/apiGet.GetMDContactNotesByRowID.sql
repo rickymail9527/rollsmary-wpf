@@ -30,19 +30,5 @@ BEGIN
 	LEFT OUTER JOIN dbo.mUsr mu3 
 		ON mu3.RowID = md.wUpdBy
 	WHERE md.RowID = @pRowID
-	
-
-
-	
 END
-
-
-
-
-
-
-
-
-
-
 GO

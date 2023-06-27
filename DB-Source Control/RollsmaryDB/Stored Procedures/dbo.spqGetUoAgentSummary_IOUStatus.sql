@@ -95,7 +95,7 @@ BEGIN
         		on va.wAgentCodeIn = e.wAgentCodeIn
 			inner join mAgent m on m.wAgentCodeIn =va.wAgentCodeIn
         WHERE
-        	e.wTranType IN ('SO','IO','CIO')
+        	e.wTranType IN ('SO','IO','CIO','PO')
         AND
         	e.wStatus = 'O'
         GROUP BY

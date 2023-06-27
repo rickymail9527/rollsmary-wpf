@@ -17,6 +17,13 @@ CREATE PROCEDURE [spa].[SynRecToOthLineGrp]
  @pIsPostNow  bit = 0,
  @pErrCode  int = 0 OUTPUT,
  @pErrMsg  nvarchar(200) OUTPUT
+ 
+ /*
+   DECLARE  @pErrCode  int = 0 ,
+   @pErrMsg  nvarchar(200) ;
+   EXEC [spa].[SynRecToOthLineGrp] 10,'mCustomerPhoto',10085,'I','','DEFAULT',0, @pErrCode OUTPUT ,@pErrMsg OUTPUT
+ */
+ -- 2020-06-30,JIRA#SUNERP-1516  Rollex舊版去掉mAgentPhoto & mCustomerPhoto 改爲Rollsmary_Doc.dbo.eDocument 
 )
 AS
 BEGIN
@@ -492,6 +499,25 @@ BEGIN
        #syncAgent
    FROM dbo.vwAgent WHERE RowID = @pRowId AND wAuthIdentity <> 'MDBOSS';
 
+	CREATE TABLE  #temeDocumentBymAgent (
+			[RowID] [BIGINT] NOT NULL,
+			[wCompNo] [INT] NOT NULL,
+			[wCageCodeIn] [VARCHAR](14) NOT NULL,
+			[wAgentCodeIn] [VARCHAR](14) NOT NULL,
+			[wPhoto] [VARBINARY](MAX) NULL,
+			[wIDCopy] [VARBINARY](MAX) NULL,
+			[wPassport] [VARBINARY](MAX) NULL,
+			[wAppForm] [VARBINARY](MAX) NULL,
+			[wSignature] [VARBINARY](MAX) NULL,
+			[wUpdBy] [BIGINT] NULL,
+			[wUpdDt] [DATETIME2](7) NULL,
+			[wPhotoDt] [DATETIME2](7) NULL,
+			[wIDCopyDt] [DATETIME2](7) NULL,
+			[wPassportDt] [DATETIME2](7) NULL,
+			[wAppFormDt] [DATETIME2](7) NULL,
+			[wSignatureDt] [DATETIME2](7) NULL
+	);
+
    IF @pAgentLineGrp = 'V'
    BEGIN
     IF @pSyncType <> 'PHOTOONLY'
@@ -524,6 +550,11 @@ BEGIN
     ELSE
     BEGIN
      IF @pActionType IN ('I','U')
+
+	  INSERT INTO
+	  #temeDocumentBymAgent
+	  EXEC [spq].[GetAgentDoc_Rollex] @dAgentCodeIn, 'M'
+
       SET @dDataXml = (
        SELECT a.wAgentCodeIn AS agentCodeIn, a.wType AS accType, a.wAgentCode AS agentCode, wAgentCode_Old AS agentCode_Old, a.wCName AS agentName, ISNULL(p.wPhoto, '') AS imgPhoto
        ,ISNULL(p.wIDCopy, '') AS imgID, ISNULL(p.wPassport, '') AS imgPassport, ISNULL(p.wSignature, '') AS imgSignature
@@ -536,7 +567,7 @@ BEGIN
           ,CAST(N'' AS XML).value('xs:base64Binary(xs:hexBinary(sql:column("wIDCopy")))', 'VARCHAR(MAX)') AS wIDCopy
           ,CAST(N'' AS XML).value('xs:base64Binary(xs:hexBinary(sql:column("wPassport")))', 'VARCHAR(MAX)') AS wPassport
           ,CAST(N'' AS XML).value('xs:base64Binary(xs:hexBinary(sql:column("wSignature")))', 'VARCHAR(MAX)') AS wSignature, wUpdDt, wAgentCodeIn
-         FROM (SELECT wPhoto, wIDCopy, wPassport, wSignature, wUpdDt, wAgentCodeIn FROM dbo.mAgentPhoto WHERE wAgentCodeIn = @dAgentCodeIn) AS pTmp) 
+         FROM (SELECT wPhoto, wIDCopy, wPassport, wSignature, wUpdDt, wAgentCodeIn FROM #temeDocumentBymAgent) AS pTmp) 
         AS p ON a.wAgentCodeIn = p.wAgentCodeIn
        FOR XML PATH ('photo')
       );
@@ -548,6 +579,11 @@ BEGIN
    END
    ELSE
    BEGIN
+
+	  INSERT INTO
+	  #temeDocumentBymAgent
+	  EXEC [spq].[GetAgentDoc_Rollex] @dAgentCodeIn, 'M'
+
     SET @dDataXml = (
      SELECT a.RowID, a.wCompNo, a.wCageCodeIn, a.wGroupNo, a.wAgentNo, a.wAgentCode_Old, a.wAgentCode_Src, a.wAgentCode_SrcStr, a.wAgentCode_Display, a.wAgentCode
       ,a.wSubCode, a.wAgentCodeIn, a.wCName, a.wEName, a.wNickName, a.wSex, a.wBirthDate, a.wAddress, a.wTel, a.wTelSMS, a.wTelSMS_Roll, a.wTelSMS_IOU, a.wIDType
@@ -572,7 +608,7 @@ BEGIN
         ,CAST(N'' AS XML).value('xs:base64Binary(xs:hexBinary(sql:column("wSignature")))', 'VARCHAR(MAX)') AS wSignature, wPhotoDt, wIDCopyDt, wPassportDt
         ,wAppFormDt, wSignatureDt, wAgentCodeIn
        FROM (SELECT wPhoto, wIDCopy, wPassport, wAppForm, wSignature, wPhotoDt, wIDCopyDt, wPassportDt, wAppFormDt, wSignatureDt, wAgentCodeIn 
-         FROM dbo.mAgentPhoto WHERE wAgentCodeIn = @dAgentCodeIn) AS pTmp) 
+         FROM #temeDocumentBymAgent) AS pTmp) 
       AS p ON a.wAgentCodeIn = p.wAgentCodeIn
      FOR XML PATH ('agentInfo')
     );
@@ -616,6 +652,27 @@ BEGIN
   BEGIN
    IF @pAgentLineGrp <> 'V'
    BEGIN
+
+   	CREATE TABLE  #temeDocumentByCustomer (
+		[RowID] [BIGINT] NOT NULL,
+		[wRefRid] [BIGINT] NOT NULL,
+		[wPhoto] [VARBINARY](MAX) NULL,
+		[wIDCopy] [VARBINARY](MAX) NULL,
+		[wPassport] [VARBINARY](MAX) NULL,
+		[wAppForm] [VARBINARY](MAX) NULL,
+		[wUpdBy] [BIGINT] NULL,
+		[wUpdDt] [DATETIME2](7) NULL,
+		[wPhotoDt] [DATETIME2](7) NULL,
+		[wIDCopyDt] [DATETIME2](7) NULL,
+		[wPassportDt] [DATETIME2](7) NULL,
+		[wAppFormDt] [DATETIME2](7) NULL,
+		[wImportRid] [BIGINT] NULL
+	);
+
+	INSERT INTO
+	#temeDocumentByCustomer
+	EXEC [spq].[GetCustomerDoc_Rollex] @pRowId, 'M'
+
     SET @dDataXml = (
      SELECT TOP 1 p.RowID, p.wRefRid, ISNULL(p.wPhoto, '') AS wPhoto, ISNULL(p.wIDCopy, '') AS wIDCopy, ISNULL(p.wPassport, '') AS wPassport
       ,ISNULL(p.wAppForm, '') AS wAppForm, ISNULL(CAST(p.wUpdBy AS varchar(20)), '') AS wUpdBy, ISNULL(p.wUpdDt, '') AS wUpdDt, ISNULL(p.wPhotoDt, '') AS wPhotoDt
@@ -627,7 +684,7 @@ BEGIN
        ,CAST(N'' AS XML).value('xs:base64Binary(xs:hexBinary(sql:column("wAppForm")))', 'VARCHAR(MAX)') AS wAppForm
        ,wPhotoDt, wIDCopyDt, wPassportDt, wAppFormDt, RowID, wRefRid, wUpdBy, wUpdDt, wImportRid
       FROM (SELECT TOP 1 wPhoto, wIDCopy, wPassport, wAppForm, wPhotoDt, wIDCopyDt, wPassportDt, wAppFormDt, RowID, wRefRid, wUpdBy, wUpdDt, wImportRid
-        FROM dbo.mCustomerPhoto WHERE RowID = @pRowId) AS pTmp) AS p 
+        FROM #temeDocumentByCustomer) AS pTmp) AS p 
       LEFT OUTER JOIN dbo.mCustomer AS c ON p.wRefRid = c.RowID WHERE p.RowID = @pRowId
      FOR XML PATH ('customer')
     );

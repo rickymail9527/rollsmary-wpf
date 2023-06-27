@@ -270,6 +270,10 @@ BEGIN
 		IF ((ISNULL(@sIsExternalLineGrp,'N') = 'N' AND ISNULL(@sIsExternalShareGrp,'N') = 'N' AND @sRollTypeCount != @sCurrSettleItemSetCount) OR
 			(@sRollTypeCount != @sCurrLineGrpSettleItemSetCount OR @sRollTypeCount != @sCurrShareGrpSettleItemSetCount))
 		BEGIN
+
+			declare @sSetSettleItemSetGenerateErrCode			INT = 0 ,
+				@sSetSettleItemSetGenerateErrMsg			NVARCHAR(200) 
+
 			EXEC spa.SetSettleItemSetGenerate 
 				@pCompNo = @dCompNo,
 				@pCageCodeIn = @dCageCodeIn,
@@ -279,9 +283,12 @@ BEGIN
 				@pFxRate = @sFxRate,
 				@pChipCode = @sChipCode,
 				@pPlayType = @sPlayType,
-				@pShowType = @dShowType,
+				@pShowType = @dShowType,				
 				@pUpdBy	= @sUpdBy,
-				@pUpdDt = @sUpdDt
+				@pUpdDt = @sUpdDt,
+				--@pAppRID = 0,
+				@pErrCode = @sSetSettleItemSetGenerateErrCode OUTPUT,
+				@pErrMsg = @sSetSettleItemSetGenerateErrMsg OUTPUT
 
 			-- #2 Nick 2018-06-04, spa.SetSettleItemSetGenerate 搬入去eQueProcs
 			DECLARE @sXML XML;
@@ -371,4 +378,5 @@ BEGIN
 
 	EXEC sp_xml_removedocument @sDocHandle
 END
+
 GO

@@ -12,7 +12,7 @@ CREATE PROCEDURE [spq].[GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm] (
 	@pAgentCodeIn VARCHAR(14),
 	@pIsUpAgent CHAR(1) = 'N',
 	@pType VARCHAR(5) = 'ALL',			--ALL | SO | IOU | CH | F | Y
-	@pMode	VARCHAR(5) = 'ALL',			--ALL | OD = Overdue | N = Normal | NS = Not Settle | STORE | L = Loan | OD_L = Overdue Loan | N_L = Normal Loan | H_M = Marker Hold Comm
+	@pMode	VARCHAR(5) = 'ALL',			--ALL | OD = Overdue | N = Normal | NS = Not Settle | STORE | L = Loan | OD_L = Overdue Loan | N_L = Normal Loan | H_M = Marker Hold Comm | TY = Marker Timely
 	@pCurrCode VARCHAR(3) = 'HKD'
 	)
 AS
@@ -71,11 +71,17 @@ BEGIN
 	--SELECT * FROM @ResultData
 	--RETURN
 
-	DECLARE @pMarkerHoldComm CHAR(1) = 'N'
+	DECLARE @pMarkerHoldComm CHAR(1) = 'N', @pMarkerTimely CHAR(1) = 'N'
 
 	IF	@pMode = 'H_M'
 	BEGIN
 		SET @pMarkerHoldComm = 'Y'
+		SET @pMode = 'ALL'
+	END 
+
+	IF	@pMode = 'TY'
+	BEGIN
+		SET @pMarkerTimely = 'Y'
 		SET @pMode = 'ALL'
 	END 
 	
@@ -323,7 +329,7 @@ BEGIN
 			WHEN iou.wTranType = 'CIO' THEN 'CIO'
 			WHEN iou.wTranType = 'PO' THEN 'POKER'
 		 END
-		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','CREDIT','HOLD_COMM','HOLD_STORE','MTHINT','MTHINT_M') THEN 'CAPITAL' 
+		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','CREDIT','HOLD_COMM','HOLD_STORE','MTHINT','MTHINT_M','TIMELY') THEN 'CAPITAL' 
 		 ELSE iou.wRollSource END AS wRollSource
 		,iou.wRateType 
 		,CASE WHEN iou.wCheckOutDateTime IS NULL THEN 'N' ELSE 'Y' END AS wIsSettle
@@ -334,8 +340,8 @@ BEGIN
 		INNER JOIN dbo.mAgentIOU iou
 		ON al.wAgentCodeIn = iou.wAgentCodeIn
 		AND 
-		((@pMarkerHoldComm = 'N' AND iou.wRollSource NOT IN ('HOLD_COMM','HOLD_STORE')) 
-		OR (@pMarkerHoldComm = 'Y' AND iou.wRollSource = 'HOLD_COMM'))
+		((@pMarkerTimely = 'N' AND @pMarkerHoldComm = 'N' AND iou.wRollSource NOT IN ('HOLD_COMM','HOLD_STORE')) 
+		OR (@pMarkerHoldComm = 'Y' AND iou.wRollSource = 'HOLD_COMM') OR (@pMarkerTimely = 'Y' AND iou.wRollSource = 'TIMELY'))
 		LEFT JOIN cteAllIOUTran u
 		ON iou.wRefNo = u.wRefNo
 		AND iou.wRefRID = u.RowID
@@ -389,7 +395,7 @@ BEGIN
 			WHEN iou.wTranType = 'CIO' THEN 'CIO'
 			WHEN iou.wTranType = 'PO' THEN 'POKER'
 		 END
-		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','CREDIT','HOLD_COMM','HOLD_STORE','MTHINT','MTHINT_M') THEN 'CAPITAL' 
+		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','CREDIT','HOLD_COMM','HOLD_STORE','MTHINT','MTHINT_M','TIMELY') THEN 'CAPITAL' 
 		 ELSE iou.wRollSource END AS wRollSource
 		,iou.wRateType 
 		,CASE WHEN iou.wCheckOutDateTime IS NULL THEN 'N' ELSE 'Y' END AS wIsSettle
@@ -399,7 +405,7 @@ BEGIN
 		FROM #tmpAgentLvl al
 		INNER JOIN dbo.mAgentIOU iou
 		ON al.wAgentCodeIn = iou.wAgentCodeIn
-		AND ((@pMarkerHoldComm = 'N') OR (@pMarkerHoldComm = 'Y' AND iou.wRollSource = 'HOLD_COMM'))
+		AND ((@pMarkerHoldComm = 'N' AND @pMarkerTimely = 'N') OR (@pMarkerHoldComm = 'Y' AND iou.wRollSource = 'HOLD_COMM') OR (@pMarkerTimely = 'Y' AND iou.wRollSource = 'TIMELY'))
 		INNER JOIN #tmpMaxIOUHold mh
 		ON iou.wRefNo = mh.wRefNo
 		AND iou.wRefRID = mh.RowID
@@ -441,7 +447,7 @@ BEGIN
 			WHEN iou.wTranType = 'CIO' THEN 'CIO'
 			WHEN iou.wTranType = 'PO' THEN 'POKER'
 		 END
-		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','CREDIT','HOLD_COMM','HOLD_STORE','MTHINT','MTHINT_M') THEN 'CAPITAL' 
+		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','CREDIT','HOLD_COMM','HOLD_STORE','MTHINT','MTHINT_M','TIMELY') THEN 'CAPITAL' 
 		 ELSE iou.wRollSource END AS wRollSource
 		,iou.wRateType 
 		,CASE WHEN iou.wCheckOutDateTime IS NULL THEN 'N' ELSE 'Y' END AS wIsSettle
@@ -454,7 +460,7 @@ BEGIN
 		WHERE iou.wStatus = 'O'
 		AND iou.wTranType IN ('CWO','TSO')		
 		AND @pType = 'Y'
-		AND ((@pMarkerHoldComm = 'N') OR (@pMarkerHoldComm = 'Y' AND iou.wRollSource = 'HOLD_COMM'))
+		AND ((@pMarkerHoldComm = 'N' AND @pMarkerTimely = 'N') OR (@pMarkerHoldComm = 'Y' AND iou.wRollSource = 'HOLD_COMM') OR (@pMarkerTimely = 'Y' AND iou.wRollSource = 'TIMELY'))
 	)
 		
 	INSERT INTO #tmpAgentIOU

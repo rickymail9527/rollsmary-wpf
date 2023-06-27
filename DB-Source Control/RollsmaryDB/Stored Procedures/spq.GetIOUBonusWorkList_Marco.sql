@@ -4,6 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetIOUBonusWorkList_Marco] (
 	-- exec [spq].[GetIOUBonusWorkList] '','',3,null,null, 'F151299', null,1,99999
+	-- 2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	@pLineGrp NVARCHAR(10),
 	@pStatus VARCHAR(2),
 	@pNormalMDay INT = 3,
@@ -141,11 +142,19 @@ BEGIN
 	/*
 		eIOUBonus - Status 'A'[未處理]
 	*/
+	;WITH cteROllTranDtl AS(
+		SELECT DISTINCT ertd.wTranNo,
+						ertdi.wIOURefNo,
+						ertd.wYear,
+						ertd.wMonth 
+				FROM eROllTranDtl ertd
+				LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ertd.RowID
+	)
 	INSERT INTO #sRollingRowId
 	SELECT rt.RowId,
 		rt.wAgentCodeIn
 	FROM dbo.eRollTran AS rt WITH (NOLOCK)
-	INNER JOIN dbo.eROllTranDtl AS rtd WITH (NOLOCK)
+	INNER JOIN cteROllTranDtl AS rtd WITH (NOLOCK)
 		ON rt.wTranNo = rtd.wTranNo
 	INNER JOIN dbo.mAgent AS a
 		ON a.wAgentCodeIn = rt.wAgentCodeIn
@@ -297,7 +306,7 @@ BEGIN
 				wIntroCommRate01 + s.wIntroCommRate02
 				) AS wCommRate_T
 		FROM cteYearMthLst a
-		INNER JOIN eSettleItemSet s
+		INNER JOIN eSettleItemSetV2 s
 			ON s.wEffectYearMth <= a.wYearMth
 				AND (
 					s.wExpireYearMth = ''
@@ -329,7 +338,13 @@ BEGIN
 
 	--SELECT * FROM #sSettleRate
 
-	;WITH cteRollIOU
+	;WITH cteROllTranDtl AS(
+		SELECT DISTINCT ertd.wTranNo,
+						ertdi.wIOURefNo,
+						ertd.wSetType
+				FROM eROllTranDtl ertd
+				LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ertd.RowID
+	), cteRollIOU
 	AS (
 		SELECT rtd.wTranNo,
 			SUM(wAmount) AS wAmount,
@@ -337,7 +352,7 @@ BEGIN
 			SUM(wAmount - wTotSetAmt) AS wOutstanding,
 			SUM(ct.wCnt) AS wChipTranICnt
 		FROM #sRollingRowId x
-		INNER JOIN dbo.eROllTranDtl rtd WITH (NOLOCK)
+		INNER JOIN cteROllTranDtl rtd WITH (NOLOCK)
 			ON x.RowId = rtd.wTranNo
 		INNER JOIN dbo.eIOUTran iou WITH (NOLOCK)
 			ON rtd.wIOURefNo = iou.wRefNo
@@ -351,7 +366,7 @@ BEGIN
 			GROUP BY wIOURefNo
 			) AS ct
 			ON ct.wIOURefNo = iou.wRefNo
-		WHERE iou.wTranType IN ('SO', 'IO', 'CIO')
+		WHERE iou.wTranType IN ('SO', 'IO', 'CIO','PO')
 			AND rtd.wSetType = 'KEY'
 		GROUP BY rtd.wTranNo
 		),
@@ -360,7 +375,7 @@ BEGIN
 		SELECT rtd.wTranNo,
 			rtd.wIOURefNo
 		FROM #sRollingRowId AS x
-		INNER JOIN dbo.eROllTranDtl rtd WITH (NOLOCK)
+		INNER JOIN cteROllTranDtl rtd WITH (NOLOCK)
 			ON x.RowId = rtd.wTranNo
 		GROUP BY rtd.wTranNo,
 			rtd.wIOURefNo
@@ -748,4 +763,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sSettleRate') IS NOT NULL
 		DROP TABLE #sSettleRate
 END
+
+
+
 GO

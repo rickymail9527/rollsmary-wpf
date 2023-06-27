@@ -8,12 +8,12 @@ CREATE TABLE [dbo].[eRollingCentreExchangeLog]
 [wCashChip] [decimal] (18, 4) NOT NULL,
 [wRemark] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wAgentCode] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wCName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wCName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL,
 [wGuidGen] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wGuidVoid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[eRollingCentreExchangeLog] ADD CONSTRAINT [PK_eRollingCentreExchangeLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[eRollingCentreExchangeLog] ADD CONSTRAINT [PK_eRollingCentreExchangeLog] PRIMARY KEY CLUSTERED ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eRollingCentreExchangeLog01] ON [dbo].[eRollingCentreExchangeLog] ([wGuidGen]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eRollingCentreExchangeLog01] ON [dbo].[eRollingCentreExchangeLog] ([wGuidGen])
 GO

@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [spq].[GetMDKPI_AgentFollow]
 (
     @pUsrRid AS BIGINT,
@@ -13,6 +14,15 @@ CREATE PROCEDURE [spq].[GetMDKPI_AgentFollow]
     @pJsonOutput NVARCHAR(MAX) OUTPUT
 )
 AS
+/*
+
+DECLARE  @pUsrRid AS BIGINT=0,
+    @pYearMth AS VARCHAR(6)='201909',
+    @pLineGrp AS NVARCHAR(10)='',
+    @pRole AS VARCHAR(10)='LEADER',
+    @pIsCurrent AS CHAR(1)='',
+    @pTeamList AS VARCHAR(1000)='',
+    @pJsonOutput NVARCHAR(MAX) 	   */
 BEGIN
     SET NOCOUNT ON;
 
@@ -28,8 +38,9 @@ BEGIN
         wKPIDevelopmentRateType VARCHAR(10),
         wIncludeCreditRatioTarget VARCHAR(1),
         wIsBossSpecial VARCHAR(1),
-        wIsBossCustomer VARCHAR(1)
-    );
+        wIsBossCustomer VARCHAR(1),
+		wAgentLevelIsStopM  VARCHAR(1)
+	);
 
     --DECLARE @pUsrRid BIGINT = 0,           --User ID
     --        @pYearMth VARCHAR(6) = '201510',
@@ -62,7 +73,8 @@ BEGIN
         wKPIDevelopmentRateType VARCHAR(10),
         wIncludeCreditRatioTarget VARCHAR(1),
         wIsBossSpecial VARCHAR(1),
-        wIsBossCustomer VARCHAR(1)
+        wIsBossCustomer VARCHAR(1),
+		wAgentLevelIsStopM  VARCHAR(1)
     );
 
     SET @pYearMth = CASE
@@ -152,6 +164,10 @@ BEGIN
            d.wValue
     FROM cteData AS d
     WHERE d.RN = 1;
+
+
+
+
 
 
     INSERT INTO @sTeam
@@ -285,6 +301,8 @@ BEGIN
               vtm.wUsrRID = @pUsrRid
               OR @pRole != 'MEMBER'
           )
+
+
 
     --SELECT * FROM #sAllTeamMembers
     -----------------------------------------------------------------------------------
@@ -436,7 +454,13 @@ BEGIN
           (
               l.wType = 'BOSS_CUSTOMER'
               AND l.wValue = 'Y'
+          ) 
+		  OR
+          (
+              l.wType = 'STOPM'
+              AND l.wValue = 'Y'
           );
+
 
     INSERT INTO #sAgentList
     (
@@ -450,7 +474,8 @@ BEGIN
         wKPIDevelopmentRateType,
         wIncludeCreditRatioTarget,
         wIsBossSpecial,
-        wIsBossCustomer
+        wIsBossCustomer,
+		wAgentLevelIsStopM
     )
     SELECT etm.wTeamRID,
            etm.wGroupID,
@@ -467,7 +492,8 @@ BEGIN
            etm.wKPIDevelopmentRateType,
            etm.wIncludeCreditRatioTarget,
            IIF(mai.wValue IS NULL, 'N', mai.wValue),
-           IIF(bc.wValue IS NULL, 'N', bc.wValue)
+           IIF(bc.wValue IS NULL, 'N', bc.wValue),
+		   IIF(stopm.wValue IS NULL, 'N', stopm.wValue)
     FROM #sAllTeamMembers AS etm
         INNER JOIN #sAgentFollow AS af
             ON (
@@ -485,6 +511,9 @@ BEGIN
         LEFT JOIN #sFilteredAgentLabelIdentity AS bc
             ON bc.wAgentCodeIn = gl.wLvlAgentCodeIn
                AND bc.wType = 'BOSS_CUSTOMER'
+		LEFT JOIN #sFilteredAgentLabelIdentity AS stopm
+		    ON stopm.wAgentCodeIn = gl.wLvlAgentCodeIn
+               AND bc.wType = 'STOPM'
     --LEFT JOIN dbo.mAgentIdentity AS mai
     --       ON mai.wAgentCodeIn = gl.wLvlAgentCodeIn
     --          AND mai.wType = 'BOSS_SPECIAL'
@@ -548,6 +577,8 @@ BEGIN
             ON ka.wAgentCodeIn = staf.wAgentCodeIn
                AND ka.wLvlAgentCodeIn <> staf.wLvlAgentCodeIn;
 
+
+
     INSERT INTO #sAgentListFinal
     (
         wTeamRID,
@@ -560,7 +591,8 @@ BEGIN
         wKPIDevelopmentRateType,
         wIncludeCreditRatioTarget,
         wIsBossSpecial,
-        wIsBossCustomer
+        wIsBossCustomer,
+		wAgentLevelIsStopM
     )
     SELECT staf.wTeamRID,
            staf.wGroupID,
@@ -572,12 +604,15 @@ BEGIN
            staf.wKPIDevelopmentRateType,
            staf.wIncludeCreditRatioTarget,
            staf.wIsBossSpecial,
-           staf.wIsBossCustomer
+           staf.wIsBossCustomer,
+		   staf.wAgentLevelIsStopM
     FROM #sAgentList AS staf
         LEFT JOIN @sDelAgent AS da
             ON da.wAgentCodeIn = staf.wAgentCodeIn
-               AND da.wLvlAgentCodeIn = staf.wLvlAgentCodeIn
+               AND da.wLvlAgentCodeIn = staf.wLvlAgentCodeIn   	 
     WHERE da.wLvlAgentCodeIn IS NULL;
+
+
 
     SET @pJsonOutput =
     (

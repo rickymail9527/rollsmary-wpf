@@ -56,7 +56,3 @@ CREATE NONCLUSTERED INDEX [PI_eCreditControlContact01] ON [dbo].[eCreditControlC
 GO
 CREATE NONCLUSTERED INDEX [PI_eCreditControlContact02] ON [dbo].[eCreditControlContact] ([wStatus], [wRefNo]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'A/T', 'SCHEMA', N'dbo', 'TABLE', N'eCreditControlContact', 'COLUMN', N'wStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'MEETING/PHONE/DATE', 'SCHEMA', N'dbo', 'TABLE', N'eCreditControlContact', 'COLUMN', N'wType'
-GO

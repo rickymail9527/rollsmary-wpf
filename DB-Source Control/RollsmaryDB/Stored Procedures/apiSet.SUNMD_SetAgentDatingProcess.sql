@@ -327,8 +327,8 @@ BEGIN
 
 			SET @pTXML = (	SELECT TOP 1
 							sts.RowID,
-							wCompNo = sc.wRollexCompNo , --wCompNo
-							sts.wCounterRid,
+							wCompNo = ISNULL(sc.wRollexCompNo, 10) , --wCompNo
+							CASE WHEN ISNULL(sts.wCounterRid, 0) = 0 THEN 10000000010005 ELSE sts.wCounterRid END AS wCounterRid,
 							wDeptCd = mcu.wDept,
 							sts.wUsrRid,
 							sts.wDate,
@@ -378,7 +378,7 @@ BEGIN
 			IF OBJECT_ID('tempdb..#sDataSet_TaskSheetUsr') IS NOT NULL
 				DROP TABLE #sDataSet_TaskSheetUsr
 			SELECT TOP 1 @sTRowID = RowID FROM @stRtn;
-			Select @sTRowID;
+			Select @sTRowID AS RowID;
 			SELECT @pTUXML = CAST(wTaskSheetUsrLstXML as XML) FROM #sDataSet_SetTaskSheet sts WHERE sts.wRowNum = @sRuningIndex
 			EXEC sp_xml_preparedocument @sTUDocHandle OUTPUT, @pTUXML;
 

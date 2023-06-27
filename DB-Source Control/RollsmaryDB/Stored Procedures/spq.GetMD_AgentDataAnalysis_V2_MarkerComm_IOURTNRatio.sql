@@ -266,11 +266,11 @@ BEGIN
 			 SUM(eit.wAmount * iou.wFxRate) AS wAmountHKD
 		  FROM cteAllIOU AS eit
 		  INNER JOIN cteAllIOU AS iou ON iou.wRefNo = eit.wRefNo
-								   AND iou.wTranType IN ('IO', 'SO', 'CIO')
+								   AND iou.wTranType IN ('IO', 'SO', 'CIO','PO')
 		  INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
 		  INNER JOIN #sSettlePeriod AS symism ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism.wStartDateTime
 										 AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
-		  WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
+		  WHERE eit.wTranType IN ('IR', 'SR', 'CIR','PR')
 			   --AND eit.wStatus = 'C'
 			   AND iou.wRollSource IN ('IOU', 'CIOU', 'CIO')
 		  GROUP BY symism.wYearMth,
@@ -313,7 +313,7 @@ BEGIN
 		  INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
 		  INNER JOIN #sSettlePeriod AS symism ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism.wStartDateTime
 										 AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
-		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO')
+		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO','PO')
 			   AND eit.wRollSource IN ('IOU', 'CIOU', 'CIO')
 		  GROUP BY symism.wYearMth,
 				 stgll.wAgentCodeIn
@@ -327,7 +327,7 @@ BEGIN
 		  INNER JOIN #sSettlePeriod AS symism ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism.wStartDateTime
 										 AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
 		  WHERE @sUseArch = 'Y'
-			   AND eit.wTranType IN ('IO', 'SO', 'CIO')
+			   AND eit.wTranType IN ('IO', 'SO', 'CIO','PO')
 			   AND eit.wRollSource IN ('IOU', 'CIOU', 'CIO')
 		  GROUP BY symism.wYearMth,
 				 stgll.wAgentCodeIn

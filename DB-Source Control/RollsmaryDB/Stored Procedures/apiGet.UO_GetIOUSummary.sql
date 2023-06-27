@@ -298,5 +298,3 @@ END
 
 
 GO
-GRANT EXECUTE ON  [apiGet].[UO_GetIOUSummary] TO [ITUserSU]
-GO

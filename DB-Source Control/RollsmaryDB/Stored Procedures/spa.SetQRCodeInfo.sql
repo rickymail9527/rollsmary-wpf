@@ -18,12 +18,13 @@ BEGIN
 		
 	DECLARE  @sAgentCode AS	NVARCHAR(20) = @pAgentCode,
     @sAgentCodeIn AS VARCHAR(14) = '',
-	@sAgentCName AS NVARCHAR(50)
+	@sAgentCName AS NVARCHAR(50),
+	@sAgentStatus AS CHAR(1)
 
 	IF @sAgentCode != ''
 	BEGIN
-		SELECT TOP 1 @sAgentCodeIn = wAgentCodeIn, @sAgentCName = wCName FROM mAgent 
-			WHERE (wStatus='A') AND (wAgentCode=@sAgentCode Or wAgentCode_Old=@sAgentCode Or wAgentCode_Src=@sAgentCode) 
+		SELECT TOP 1 @sAgentCodeIn = wAgentCodeIn, @sAgentCName = wCName, @sAgentStatus = wStatus FROM mAgent 
+			WHERE (wStatus IN ('A','I')) AND (wAgentCode=@sAgentCode Or wAgentCode_Old=@sAgentCode Or wAgentCode_Src=@sAgentCode) 
 				And wType Not In ('AUTH')
 	END
 
@@ -31,11 +32,15 @@ BEGIN
 	BEGIN
 		SET @pMsg = N'此戶口不存在'
 	END
-
-	IF REPLACE(ISNULL(TRIM(LOWER(@sAgentCName)), ''),' ','') <> REPLACE(TRIM(LOWER(@pAgentCName)),' ','')
+	ELSE IF @sAgentStatus = 'I'
+	BEGIN
+		SET @pMsg = N'戶口不活躍'
+	END 
+	ELSE IF REPLACE(ISNULL(TRIM(LOWER(@sAgentCName)), ''),' ','') <> REPLACE(TRIM(LOWER(@pAgentCName)),' ','')
 	BEGIN
 		SET @pMsg = N'戶口名不正確'
 	END
+	
 
 	SELECT @sAgentCodeIn AS  wAgentCodeIn, @sAgentCName AS wCName
 

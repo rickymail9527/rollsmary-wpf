@@ -173,6 +173,7 @@ BEGIN
 				mae.wLabelIsFreeMargin, 
 				mae.wIsFamous, 
 				mae.wSunAppTransferLimit,
+				mae.wIsSunAppTransfer,
 				mae.wIsSpecApprovedCredit, 
 				@sProvinceCode AS wProvinceCode, 
 				@sCityCode AS wCityCode, 
@@ -183,7 +184,8 @@ BEGIN
 				@sRollCompNo AS wRollCompNo,
 				@sRollTranDtlRID AS wRollTranDtlRID,
 				@sAuthBy AS wAuthBy,
-				mae.wIsAgentNameChanged
+				mae.wIsAgentNameChanged,
+				mae.wIsCFTransfer
 			FROM dbo.mAgentExt mae
 			WHERE mae.wAgentCodeIn = @sAgentCodeIn
 			FOR XML RAW('Record'), ROOT('DataSet')
@@ -192,7 +194,7 @@ BEGIN
 		IF	(ISNULL(@sAgentExtXmlNew,'')!='')
 		BEGIN
 			INSERT INTO #sAgentSet
-			EXEC [spa].[SetAgentExt] @sAgentExtXmlNew, 'U', @pMainCompNo, 'Y', '', @pErrCode OUT, @pErrMsg OUT
+			EXEC [spa].[SetAgentExt] @sAgentExtXmlNew, 'U', @pMainCompNo, 'Y', '',NULL, @pErrCode OUT, @pErrMsg OUT
 
 			IF (@pErrCode != 0)
 			begin

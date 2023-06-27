@@ -367,8 +367,8 @@ BEGIN
 		Insert into #sIOURtnCountList
 			Select er.wAgentCodeIn, er.wRefNo, count(*) as wRtnCount
 				From eIOUTran er
-					Left Join eIOUTran e on e.wTranType In ('IO','SO','CIO') And er.wAgentCodeIn=e.wAgentCodeIn And er.wRefNo=e.wRefNo 
-				Where er.wTranType In ('IR','SR','CIR') And convert(date, ISNULL(er.wCheckOutDateTime, er.wCurDateTime)) <= @sCutOffDate						
+					Left Join eIOUTran e on e.wTranType In ('IO','SO','CIO','PO') And er.wAgentCodeIn=e.wAgentCodeIn And er.wRefNo=e.wRefNo 
+				Where er.wTranType In ('IR','SR','CIR','PR') And convert(date, ISNULL(er.wCheckOutDateTime, er.wCurDateTime)) <= @sCutOffDate						
 						And DateAdd(d, e.wCreditDay, CONVERT(date, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) > @sStartDate
 				Group by er.wAgentCodeIn, er.wRefNo;
 			--Select wAgentCodeIn, wRefNo, count(*) as wRtnCount
@@ -982,7 +982,7 @@ BEGIN
 		(CASE WHEN i.wDisable_Permanent = 1 THEN '*' ELSE '' END) as wDisPerm,
 		(CASE WHEN i.wDisable_Current = 1 THEN '*' ELSE '' END) as wDisCur,
 		c.wLocation as wCompLocation,
-		isnull(i.wAgentCode,'') as wAgentCode, isnull(i.wAgentCode_Display,'') as wAgentCode_Display, isnull(i.wAgentName,'') as wAgentName, isnull(mc.wCustCName,'') as wBorrower, 
+		ISNULL(i.wAgentCode,'') as wAgentCode, isnull(i.wAgentCode_Display,'') as wAgentCode_Display, isnull(i.wAgentName,'') as wAgentName, isnull(mc.wCustCName,'') as wBorrower, 
 		i.wRefNo, i.wCreateDate as wCreateDate, (i.wAmount/@sBase) as wIOUAmount, (isnull(i.wAmount - pdg.wBFRemain_DtlGrp,0)/@sBase) as wIOUSettleAmt, 
 		i.wPenaltyStartDate, i.wCreditDays as wCreditDay, 
 		(pdg.wBFRemain_DtlGrp/@sBase) as wBFRemain, (pdg.wRtnAmt_DtlGrp/@sBase) as wRtnAmt, (pdg.wRemainAmt_DtlGrp/@sBase) as wRemainAmt, 

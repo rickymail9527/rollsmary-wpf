@@ -10,6 +10,10 @@ CREATE TABLE [dbo].[mSysTable]
 [wLocationGrp] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mSysTable__wLoca__3E73D64A] DEFAULT ('')
 ) ON [OLTP_DFG]
 GO
+DENY SELECT ON  [dbo].[mSysTable] TO [ITUserSU]
+GO
+DENY VIEW DEFINITION ON  [dbo].[mSysTable] TO [ITUserSU]
+GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
@@ -131,9 +135,7 @@ BEGIN
 	END
 END
 GO
+DISABLE TRIGGER [dbo].[trmSysTableUpdate] ON [dbo].[mSysTable]
+GO
 ALTER TABLE [dbo].[mSysTable] ADD CONSTRAINT [PK__mSysTable__797309D9] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
-GO
-DENY SELECT ON  [dbo].[mSysTable] TO [ITUserSU]
-GO
-DENY VIEW DEFINITION ON  [dbo].[mSysTable] TO [ITUserSU]
 GO

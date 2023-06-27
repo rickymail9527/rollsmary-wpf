@@ -852,6 +852,8 @@ BEGIN
 			OR t.wCompNo = @pCompNo)		
 		AND er.wCompNo IS NULL
 		AND ISNULL(t.wShowType, '') IN ('', 'E')
+		AND ISNULL(t.wProgramCentreRID, 0) = 0
+		AND t.wIsCheckOutSettle = 'N'
 	GROUP BY t.wCompNo,
 		rd.wCageCodeIn,
 		t.wAgentCodeIn,

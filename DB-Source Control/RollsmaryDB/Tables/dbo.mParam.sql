@@ -17,7 +17,3 @@ CREATE TABLE [dbo].[mParam]
 GO
 ALTER TABLE [dbo].[mParam] ADD CONSTRAINT [PK_mParam] PRIMARY KEY CLUSTERED  ([RowID], [wFunctionCd]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'Regular Expression', 'SCHEMA', N'dbo', 'TABLE', N'mParam', 'COLUMN', N'wInputValidation'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'TEXT/COMBO/LIST/CHECK', 'SCHEMA', N'dbo', 'TABLE', N'mParam', 'COLUMN', N'wParamType'
-GO

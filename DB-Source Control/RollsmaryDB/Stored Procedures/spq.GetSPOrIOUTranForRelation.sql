@@ -47,7 +47,7 @@ BEGIN
 		cteData AS(
 			SELECT iou.RowID, iou.wCompNo, iou.wCurDateTime, m.wCName AS wCompCName, iou.wRefNo, (ISNULL(iou.wAmount, 0) - ISNULL(iou.wTotSetAmt, 0)) AS wOutstandingAmt
 			FROM cteAllIOUTran AS iou LEFT OUTER JOIN
-				 cteAllIOUTran AS iouCS ON iou.wTranType IN ('SR', 'IR', 'CIR') AND iouCS.wTranType IN ('SO', 'IO', 'CIO') AND iou.wRefNo = iouCS.wRefNo INNER JOIN
+				 cteAllIOUTran AS iouCS ON iou.wTranType IN ('SR', 'IR', 'CIR','PR') AND iouCS.wTranType IN ('SO', 'IO', 'CIO','PO') AND iou.wRefNo = iouCS.wRefNo INNER JOIN
 				 dbo.mAgent AS a WITH (NOLOCK) ON iou.wAgentCodeIn = a.wAgentCodeIn LEFT OUTER JOIN              
 				 dbo.mCompany AS m WITH (NOLOCK) ON m.wCompNo = iou.wCompNo
 			WHERE (iou.wRefNo = @pRefNo OR @pRefNo = '')

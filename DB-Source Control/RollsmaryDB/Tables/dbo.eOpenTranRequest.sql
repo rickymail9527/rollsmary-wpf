@@ -26,7 +26,13 @@ CREATE TABLE [dbo].[eOpenTranRequest]
 [wUpdDt] [datetime2] NOT NULL,
 [wCageUpdBy] [bigint] NULL,
 [wCageUpdDt] [datetime2] NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[eOpenTranRequest] ADD CONSTRAINT [PK_eOpenTranRequest] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[eOpenTranRequest] ADD CONSTRAINT [PK_eOpenTranRequest] PRIMARY KEY CLUSTERED ([RowID])
+GO
+CREATE NONCLUSTERED INDEX [eOpenTranRequest_01_wAgentCodeIn] ON [dbo].[eOpenTranRequest] ([wAgentCodeIn])
+GO
+CREATE NONCLUSTERED INDEX [eOpenTranRequest_02_Date] ON [dbo].[eOpenTranRequest] ([wCurDateTime])
+GO
+CREATE NONCLUSTERED INDEX [eOpenTranRequest_03_TranType] ON [dbo].[eOpenTranRequest] ([wTranType], [wAction], [wOperator], [wCurDateTime])
 GO

@@ -25,7 +25,7 @@ BEGIN
     	wAgentCode = CAST('' AS VARCHAR(20)), 
         wAgentCodeIn = CAST('' AS VARCHAR(20)), 
         wTel = CAST('' AS VARCHAR(20)), 
-        wAgentCName = CAST('' AS VARCHAR(20)),
+        wAgentCName = CAST('' AS VARCHAR(50)),
         wCreditAmt = CAST(0 AS NUMERIC(18, 4)),
         wCreateDate = GETDATE(),
         wRollingAmt = CAST(0 AS NUMERIC(18, 4)),

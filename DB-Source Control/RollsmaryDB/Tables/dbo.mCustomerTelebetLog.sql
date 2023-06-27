@@ -3,7 +3,7 @@ CREATE TABLE [dbo].[mCustomerTelebetLog]
 [RowID] [bigint] NOT NULL,
 [wDate] [date] NULL,
 [wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__mCustomer__wCurD__666CB90B] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__mCustomer__wCurD__7286E07F] DEFAULT ([dbo].[fnUTC8Now]()),
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCustomerID] [varchar] (25) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wSessionID] [bigint] NULL,
@@ -12,15 +12,15 @@ CREATE TABLE [dbo].[mCustomerTelebetLog]
 [wRequestStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRollingStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wResponse] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mCustomer__wUpdD__6760DD44] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mCustomer__wUpdD__737B04B8] DEFAULT ([dbo].[fnUTC8Now]()),
 [wRolling] [numeric] (18, 4) NULL,
 [wExtNo] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wCompNo] [int] NULL CONSTRAINT [DF__mCustomer__wComp__6855017D] DEFAULT ((0)),
+[wCompNo] [int] NULL CONSTRAINT [DF__mCustomer__wComp__746F28F1] DEFAULT ((0)),
 [wOperateType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wCallBackStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCustomer__wCall__694925B6] DEFAULT ('O'),
+[wCallBackStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCustomer__wCall__75634D2A] DEFAULT ('O'),
 [wCreditType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCustomerRid] [bigint] NULL,
-[wTelSMS] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wTelSMS] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdby] [bigint] NULL,
 [wInProgress] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_mCustomerTelebetLog_wInProgress] DEFAULT ('N'),
@@ -36,7 +36,7 @@ CREATE TABLE [dbo].[mCustomerTelebetLog]
 [wRemark] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCustomerTelebetLog_wRemark] DEFAULT (''),
 [wIsAddCapital] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCustomerTelebetLog_wIsAddCapital] DEFAULT (''),
 [wIsVoiceCall] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCustomerTelebetLog_wIsVoiceCall] DEFAULT ('Y')
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -108,31 +108,22 @@ BEGIN
         DEALLOCATE curData
 	END
 END
-
 GO
-ALTER TABLE [dbo].[mCustomerTelebetLog] ADD CONSTRAINT [mCustomerTelebetLog_pk] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[mCustomerTelebetLog] ADD CONSTRAINT [mCustomerTelebetLog_pk] PRIMARY KEY CLUSTERED ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_mCustomerTelebetLog07] ON [dbo].[mCustomerTelebetLog] ([wAgentCodeIn], [wSessionID], [wRollTranID], [wType]) INCLUDE ([wCustomerID]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_mCustomerTelebetLog07] ON [dbo].[mCustomerTelebetLog] ([wAgentCodeIn], [wSessionID], [wRollTranID], [wType]) INCLUDE ([wCustomerID])
 GO
-CREATE NONCLUSTERED INDEX [PI_mCustomerTelebetLog02] ON [dbo].[mCustomerTelebetLog] ([wCompNo], [wRequestStatus], [wOperateType], [wType]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PI_mCustomerTelebetLog02] ON [dbo].[mCustomerTelebetLog] ([wCompNo], [wRequestStatus], [wOperateType], [wType])
 GO
-CREATE NONCLUSTERED INDEX [PI_mCustomerTelebetLog05] ON [dbo].[mCustomerTelebetLog] ([wCurDateTime], [wRequestStatus], [wOperateType], [wType]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_mCustomerTelebetLog05] ON [dbo].[mCustomerTelebetLog] ([wCurDateTime], [wRequestStatus], [wOperateType], [wType])
 GO
-CREATE NONCLUSTERED INDEX [PI_mCustomerTelebetLog03] ON [dbo].[mCustomerTelebetLog] ([wRequestStatus], [wCompNo], [wOperateType], [wType]) INCLUDE ([wCurDateTime]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PI_mCustomerTelebetLog03] ON [dbo].[mCustomerTelebetLog] ([wRequestStatus], [wCompNo], [wOperateType], [wType]) INCLUDE ([wCurDateTime])
 GO
-CREATE NONCLUSTERED INDEX [PI_mCustomerTelebetLog06] ON [dbo].[mCustomerTelebetLog] ([wRequestStatus], [wCompNo], [wType]) INCLUDE ([wActivationDt], [wCurDateTime]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_mCustomerTelebetLog06] ON [dbo].[mCustomerTelebetLog] ([wRequestStatus], [wCompNo], [wType]) INCLUDE ([wActivationDt], [wCurDateTime])
 GO
-CREATE NONCLUSTERED INDEX [PI_mCustomerTelebetLog04 ] ON [dbo].[mCustomerTelebetLog] ([wType]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PI_mCustomerTelebetLog04 ] ON [dbo].[mCustomerTelebetLog] ([wType])
 GO
-CREATE NONCLUSTERED INDEX [PI_mCustomerTelebetLog08] ON [dbo].[mCustomerTelebetLog] ([wType], [wSessionID], [wRollTranID]) INCLUDE ([wAgentCodeIn], [wCustomerID]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_mCustomerTelebetLog08] ON [dbo].[mCustomerTelebetLog] ([wType], [wSessionID], [wRollTranID]) INCLUDE ([wAgentCodeIn], [wCustomerID])
 GO
-CREATE NONCLUSTERED INDEX [PI_mCustomerTelebetLog01] ON [dbo].[mCustomerTelebetLog] ([wUpdDt]) ON [OLTP_DFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Status of calling back to TelebetAPI. O:open, C:Closed(success)', 'SCHEMA', N'dbo', 'TABLE', N'mCustomerTelebetLog', 'COLUMN', N'wCallBackStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'I: Init, S: success, F:Fail', 'SCHEMA', N'dbo', 'TABLE', N'mCustomerTelebetLog', 'COLUMN', N'wRequestStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'0: 已入場, 1: 已買碼, 2: 己離場, 3:已買碼但未入場, 5:買碼確認中, 9: Invalid。
-長期買碼 入場 0; 買碼成功 0->1; 離場 1->2。
-一次性買碼 要求買碼5;  買碼成功 5 ->3; 入場 3->1; 離場 1->2。', 'SCHEMA', N'dbo', 'TABLE', N'mCustomerTelebetLog', 'COLUMN', N'wRollingStatus'
+CREATE NONCLUSTERED INDEX [PI_mCustomerTelebetLog01] ON [dbo].[mCustomerTelebetLog] ([wUpdDt])
 GO

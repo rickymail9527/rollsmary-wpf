@@ -376,35 +376,21 @@ BEGIN
 			IF (@pErrCode != '10016012')
 			BEGIN
 				DECLARE @sLastSuccess DATETIME2, @sFailCnt_ByAgent_IVR INT = 0
-
-				--SELECT TOP 1 @sLastSuccess = eaatd.wStartDateTime
-				--	FROM dbo.eApiAuthTranDtl eaatd
-				--	INNER JOIN dbo.eApiAuthTran eaat
-				--	ON eaatd.wRefRowID = eaat.RowID
-				--	WHERE 
-				--	eaat.wType NOT IN ('IPAD3BO','PITPAD')			
-				--	AND (eaatd.wProcessID = 'RESPONSE_CHECKING_PASS' OR eaatd.wProcessID LIKE 'ACCOUNT_LOCK_%')
-				--	AND ((eaat.wAgentCodeIn = @sAgentCodeIn_Auth AND eaat.wAgentCodeIn_Auth = '') OR eaat.wAgentCodeIn_Auth = @sAgentCodeIn_Auth)
-				--	ORDER BY eaatd.wStartDateTime desc
-						
-				SELECT eaatd.wStartDateTime 
-				INTO #sApiAuthTranDtl_LastSuccess
-				FROM dbo.eApiAuthTranDtl eaatd
+					
+				SELECT TOP 1  @sLastSuccess = eaatd.wStartDateTime 
+				FROM dbo.eApiAuthTranDtl eaatd WITH (INDEX (PI_eApiAuthTranDtl02))
 				INNER JOIN dbo.eApiAuthTran eaat
 				ON eaatd.wRefRowID = eaat.RowID
 				WHERE 
 				eaat.wType NOT IN ('IPAD3BO','PITPAD')			
-				AND (eaatd.wProcessID = 'RESPONSE_CHECKING_PASS' OR eaatd.wProcessID LIKE 'ACCOUNT_LOCK_%')
+				AND (eaatd.wProcessID = 'RESPONSE_CHECKING_PASS' OR eaatd.wProcessID = 'FREE_ACCOUNT_LOCK')
 				AND ((eaat.wAgentCodeIn = @sAgentCodeIn_Auth AND eaat.wAgentCodeIn_Auth = '') OR eaat.wAgentCodeIn_Auth = @sAgentCodeIn_Auth)
-
-				SELECT TOP 1 @sLastSuccess = eaatd.wStartDateTime
-				FROM #sApiAuthTranDtl_LastSuccess eaatd	
 				ORDER BY eaatd.wStartDateTime DESC
 
 				SET @sLastSuccess = ISNULL(@sLastSuccess,'2010-01-01');
 
 				;WITH cteFailCnt_Source AS (
-					SELECT TOP (@sMAXFailCnt) eaatd.wProcessID
+					SELECT TOP 15 eaatd.wProcessID
 					FROM dbo.eApiAuthTranDtl eaatd
 					INNER JOIN dbo.eApiAuthTran eaat
 					ON eaatd.wRefRowID = eaat.RowID
@@ -572,8 +558,6 @@ BEGIN
 	IF object_id('tempdb..#Api_ReturnRowID') IS NOT NULL
 		DROP TABLE #Api_ReturnRowID
 
-	IF object_id('tempdb..#Api_ReturnRowID') IS NOT NULL
-		DROP TABLE #sApiAuthTranDtl_LastSuccess
 		
 END
 

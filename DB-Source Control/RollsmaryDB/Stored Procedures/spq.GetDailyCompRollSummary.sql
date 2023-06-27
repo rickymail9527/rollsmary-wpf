@@ -10,7 +10,7 @@ CREATE PROCEDURE [spq].[GetDailyCompRollSummary]
 	*/
 AS
 --DECLARE
---	@pDate DATE = '2019-06-25'
+--	@pDate DATE = '2019-05-23'
 BEGIN
 	SET NOCOUNT ON;
 
@@ -174,7 +174,7 @@ BEGIN
 		ma.wAgentCode_Display
 	ORDER BY SUM(ert.wRolling * ert.wFxRate * ert.wFxRateChip) DESC
 
-	SELECT TOP 1 @sTopRollingLocation = CASE WHEN mc.wLocation = 'cambodia' THEN mc.wCName ELSE lu.wTitle END 
+	SELECT TOP 1 @sTopRollingLocation = lu.wTitle
 	--SELECT lu.wTitle, SUM(ert.wRolling * ert.wFxRate * ert.wFxRateChip)
 	FROM #sAllRollTranDtl ert
 	INNER JOIN dbo.mCompany mc
@@ -184,7 +184,7 @@ BEGIN
 	AND  mc.wLocation = lu.wCode
 	WHERE ert.wAgentCodeIn = @sTopRollingAcc_wAgentCodeIn
 	GROUP BY ert.wAgentCodeIn,
-	CASE WHEN mc.wLocation = 'cambodia' THEN mc.wCName ELSE lu.wTitle END 
+	lu.wTitle
 	ORDER BY SUM(ert.wRolling * ert.wFxRate * ert.wFxRateChip) DESC
 
 
@@ -208,6 +208,4 @@ END
 
 
 
-GO
-GRANT EXECUTE ON  [spq].[GetDailyCompRollSummary] TO [ITUserSU]
 GO

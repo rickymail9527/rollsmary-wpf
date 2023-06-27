@@ -86,5 +86,3 @@ AS SELECT
 FROM [RollsMary].[dbo].[eSettleItemSetV2] AS sis
 WHERE 1 = 0
 GO
-EXEC sp_addextendedproperty N'MS_Description', '--2020-04-15 OP#29498  eSettleItemSetV2 ', 'SCHEMA', N'arch', 'VIEW', N'vwSettleItemSetV2', NULL, NULL
-GO

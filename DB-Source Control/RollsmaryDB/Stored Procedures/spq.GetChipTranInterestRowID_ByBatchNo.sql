@@ -18,9 +18,9 @@ BEGIN
 		Select RowID, wReferRid , wType from arch.vwSMS With (nolock)
 	),  
 	cteAllChipTran AS (
-		SELECT RowID, wGuid FROM dbo.eChipTran AS ect WITH (nolock)
+		SELECT RowID, wGuid FROM dbo.eChipTran AS ect WITH (nolock) WHERE ect.wTranType = 'CS'
 		UNION ALL
-		SELECT RowID, wGuid FROM arch.vwChipTran AS vct WITH (nolock) 
+		SELECT RowID, wGuid FROM arch.vwChipTran AS vct WITH (nolock) WHERE vct.wTranType = 'CS'
 	)
 	--INSERT INTO #tmpChipTranInterestRowID
 	--	(RowID, wSMSRowID)

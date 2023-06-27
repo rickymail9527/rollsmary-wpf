@@ -112,4 +112,5 @@ BEGIN
 	
 	EXEC sys.sp_xml_removedocument @sDocHandle;
 END;
+
 GO

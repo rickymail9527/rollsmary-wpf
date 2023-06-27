@@ -83,6 +83,7 @@ BEGIN
             @sBeginTranCount INT = 0,
             @sGuid VARCHAR(30),
 			@sIsCrossStoreCard CHAR(1),
+			@sCrossStoreCardFxRate NUMERIC(12,6),
             @sXMLStr NVARCHAR(MAX) = '',
             @sNow DATETIME2 = dbo.fnUTC8Now(),
 			@sLoopCnt INT,
@@ -138,6 +139,7 @@ BEGIN
 
 		,WithStore VARCHAR(1)
 		,IsCrossStoreCard CHAR(1)
+		,CrossStoreCardFxRate NUMERIC(12,6)
     );
 
     INSERT INTO #sDataSet_SetRemittanceExchange
@@ -185,7 +187,8 @@ BEGIN
 		CancelRemark,
 
 		WithStore,
-		IsCrossStoreCard
+		IsCrossStoreCard,
+		CrossStoreCardFxRate
 
     )
     SELECT 
@@ -235,7 +238,8 @@ BEGIN
 		   CancelRemark = T.tmp.value('@CancelRemark', 'Nvarchar(500)'),
 
 		   WithStore = T.tmp.value('@WithStore', 'varchar(1)'),
-		   IsCrossStoreCard = T.tmp.value('@IsCrossStoreCard', 'CHAR(1)')
+		   IsCrossStoreCard = T.tmp.value('@IsCrossStoreCard', 'CHAR(1)'),
+		   CrossStoreCardFxRate = T.tmp.value('@CrossStoreCardFxRate', 'NUMERIC(12,6)')
     FROM @pXML.nodes('/DataSet/Record') T(tmp);
 
     ----------------------------------------------------------------------------------------------
@@ -327,9 +331,10 @@ BEGIN
 
 					
 					SET @sXMLStr = N'';
-					SET @sIsCrossStoreCard = 'N';
+					SET @sIsCrossStoreCard = 'N'
+					SET @sCrossStoreCardFxRate = 1;
 
-					SELECT @sIsCrossStoreCard = IsCrossStoreCard FROM #sDataSet_SetRemittanceExchange ert WHERE ert.RunID = @sLoopIndex 
+					SELECT @sIsCrossStoreCard = IsCrossStoreCard, @sCrossStoreCardFxRate = CrossStoreCardFxRate FROM #sDataSet_SetRemittanceExchange ert WHERE ert.RunID = @sLoopIndex 
 
 
 					IF	@sIsCrossStoreCard = 'N'
@@ -514,7 +519,7 @@ BEGIN
 								),
 								(
 									SELECT DtlID = '2',
-										   wStoreType = 'WIN_R'
+										   wStoreType = 'WIN_R_N'
 									FOR XML RAW('ChipTranDtl'), TYPE
 								)
 							FOR XML PATH('DataSet')
@@ -589,6 +594,8 @@ BEGIN
 
 						SELECT @sFxRate = wFxRate FROM dbo.fnGetCurrList_All('CNY','HKD','','') fgcla
 						
+						--OP#39417
+						SET @sFxRate = @sCrossStoreCardFxRate
 
 						SET @sXMLStr =
 						(
@@ -902,7 +909,7 @@ BEGIN
 								),
 								(
 									SELECT DtlID = '2',
-										   wStoreType = 'WIN_R'
+										   wStoreType = 'WIN_R_N'
 									FOR XML RAW('ChipTranDtl'), TYPE
 								),
 								(
@@ -1060,7 +1067,7 @@ BEGIN
 								),
 								(
 									SELECT DtlID = '4',
-										   wStoreType = 'WIN_R'
+										   wStoreType = 'WIN_R_N'
 									FOR XML RAW('ChipTranDtl'), TYPE
 								),
 								(
@@ -1250,7 +1257,7 @@ BEGIN
 								),
 								(
 									SELECT DtlID = '6',
-										   wStoreType = 'WIN_R'
+										   wStoreType = 'WIN_R_N'
 									FOR XML RAW('ChipTranDtl'), TYPE
 								)
 

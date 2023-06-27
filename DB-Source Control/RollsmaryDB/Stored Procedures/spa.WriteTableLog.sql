@@ -70,5 +70,3 @@ End Catch
 
 
 GO
-GRANT EXECUTE ON  [spa].[WriteTableLog] TO [scaudit]
-GO

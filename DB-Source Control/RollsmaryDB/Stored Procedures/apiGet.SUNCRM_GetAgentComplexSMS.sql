@@ -225,7 +225,7 @@ AS
 
         WITH    cteChipTran
                   AS ( SELECT   ct.wAgentCodeIn ,
-                                SUM(CASE WHEN wStoreType = 'STORE_C'
+                                SUM(CASE WHEN wStoreType IN ('STORE_C','STORE_C_N')
                                               AND wType = 'B'
                                               AND wTranType = 'CS'
                                               AND RIGHT(wGuid, 3) != 'BPE'
@@ -236,7 +236,7 @@ AS
                                               AND ct.wIsInterest != 'Y' THEN wCashChip * wFxRate
                                          ELSE 0
                                     END) AS wIn_Cash ,		-- 存C 入
-                                SUM(CASE WHEN wStoreType = 'STORE_C'
+                                SUM(CASE WHEN wStoreType IN ('STORE_C','STORE_C_N')
                                               AND wType = 'I'
                                               AND wTranType = 'CS'
                                               AND RIGHT(wGuid, 3) != 'BPE'
@@ -247,7 +247,7 @@ AS
                                               AND ct.wIsInterest != 'Y' THEN wCashChip * wFxRate
                                          ELSE 0
                                     END) AS wIn_Chip ,		-- 存碼 
-                                SUM(CASE WHEN wStoreType = 'WIN'
+                                SUM(CASE WHEN wStoreType IN ('WIN','WIN_N')
                                               AND wType = 'B'
                                               AND wTranType = 'CS'
                                               AND RIGHT(wGuid, 3) != 'BPE'
@@ -269,7 +269,7 @@ AS
                                                   ) THEN wCashChip * wFxRate
                                          ELSE 0
                                     END) AS wIn_CommAndInterest ,	-- 佣金 + 日息+ 月息
-                                SUM(CASE WHEN wStoreType = 'STORE_C'
+                                SUM(CASE WHEN wStoreType IN ('STORE_C','STORE_C_N')
                                               AND wType = 'B'
                                               AND wTranType = 'CR'
                                               AND RIGHT(wGuid, 3) != 'BPE'
@@ -280,7 +280,7 @@ AS
                                               AND ct.wIsInterest != 'Y' THEN wCashChip * wFxRate
                                          ELSE 0
                                     END) AS wOut_Cash ,		-- 取C
-                                SUM(CASE WHEN wStoreType = 'STORE_C'
+                                SUM(CASE WHEN wStoreType IN ('STORE_C','STORE_C_N')
                                               AND wType = 'I'
                                               AND wTranType = 'CR'
                                               AND RIGHT(wGuid, 3) != 'BPE'
@@ -420,33 +420,33 @@ AS
 
 	   /*
 	    SET @sComment = N'戶口上下數與存卡狀況分析' + @sNewLine;
-        SET @sComment = @sComment + N'戶口 : AA9999' + @sNewLine;
-        SET @sComment = @sComment + N'名稱 : 陳大文' + @sNewLine + @sNewLine;
+        SET @sComment = @sComment + N'戶口 ： AA9999' + @sNewLine;
+        SET @sComment = @sComment + N'名稱 ： 陳大文' + @sNewLine + @sNewLine;
 
-        SET @sComment = @sComment + N'戶口總上下數 : 取場面管理的上下數' + @sNewLine;
-        SET @sComment = @sComment + N'上水數金額 : 戶口上數總額' + @sNewLine;
-        SET @sComment = @sComment + N'下水數金額 : 戶口下數總額' + @sNewLine + @sNewLine;
+        SET @sComment = @sComment + N'戶口總上下數 ： 取場面管理的上下數' + @sNewLine;
+        SET @sComment = @sComment + N'上水數金額 ： 戶口上數總額' + @sNewLine;
+        SET @sComment = @sComment + N'下水數金額 ： 戶口下數總額' + @sNewLine + @sNewLine;
 
-        SET @sComment = @sComment + N'現戶口存卡 : 集團概況總和' + @sNewLine;
-        SET @sComment = @sComment + N'已凍結存卡 : 信貸額概況V2的凍結數(包下線)' + @sNewLine + @sNewLine;
+        SET @sComment = @sComment + N'現戶口存卡 ： 集團概況總和' + @sNewLine;
+        SET @sComment = @sComment + N'已凍結存卡 ： 信貸額概況V2的凍結數(包下線)' + @sNewLine + @sNewLine;
 
-        SET @sComment = @sComment + N'所有存入總和: ' + @sNewLine;
+        SET @sComment = @sComment + N'所有存入總和： ' + @sNewLine;
         SET @sComment = @sComment + N'明細：' + @sNewLine;
-        SET @sComment = @sComment + N'1) 存C + 存碼 : 顯示離場的A數+營運存入' + @sNewLine;
-        SET @sComment = @sComment + N'2) 贏錢存入 : 計WinC存入' + @sNewLine;
-        SET @sComment = @sComment + N'3) B數存入 : B數存入戶口的1,000' + @sNewLine;
-        SET @sComment = @sComment + N'4) 佣金 + 日息 + 月息 : 公司出的佣金, 日息(回贈)及月息(已派發)' + @sNewLine + @sNewLine;
+        SET @sComment = @sComment + N'1) 存C + 存碼 ： 顯示離場的A數+營運存入' + @sNewLine;
+        SET @sComment = @sComment + N'2) 贏錢存入 ： 計WinC存入' + @sNewLine;
+        SET @sComment = @sComment + N'3) B數存入 ： B數存入戶口的1,000' + @sNewLine;
+        SET @sComment = @sComment + N'4) 佣金 + 日息 + 月息 ： 公司出的佣金, 日息(回贈)及月息(已派發)' + @sNewLine + @sNewLine;
         
-        SET @sComment = @sComment + N'所有提取總和 : 123,465' + @sNewLine;
+        SET @sComment = @sComment + N'所有提取總和 ： 123,465' + @sNewLine;
         SET @sComment = @sComment + N'明細' + @sNewLine;
-        SET @sComment = @sComment + N'1) 取C + 取碼 : 提卡+取碼(除B數外的數)' + @sNewLine;
-        SET @sComment = @sComment + N'2) 回M回息 : A數+營運的回M數及回罰息' + @sNewLine;
-        SET @sComment = @sComment + N'3) B數提取 : B數回M' + @sNewLine;
-        SET @sComment = @sComment + N'4) 開工取碼 :現金買碼 (A+營運)' + @sNewLine;
+        SET @sComment = @sComment + N'1) 取C + 取碼 ： 提卡+取碼(除B數外的數)' + @sNewLine;
+        SET @sComment = @sComment + N'2) 回M回息 ： A數+營運的回M數及回罰息' + @sNewLine;
+        SET @sComment = @sComment + N'3) B數提取 ： B數回M' + @sNewLine;
+        SET @sComment = @sComment + N'4) 開工取碼 ：現金買碼 (A+營運)' + @sNewLine;
         SET @sComment = @sComment + @sNewLine;
-        SET @sComment = @sComment + N'綜上分析 :' + @sNewLine;
-        SET @sComment = @sComment + N'存C與取C對比 :取C - 存C (提取總和-存入總和)' + @sNewLine;
-        SET @sComment = @sComment + N'總回M : sum of 現碼還M，贏錢回舊M和佣金回M' + @sNewLine;
+        SET @sComment = @sComment + N'綜上分析 ：' + @sNewLine;
+        SET @sComment = @sComment + N'存C與取C對比 ：取C - 存C (提取總和-存入總和)' + @sNewLine;
+        SET @sComment = @sComment + N'總回M ： sum of 現碼還M，贏錢回舊M和佣金回M' + @sNewLine;
 		*/
 		 
 		--from 		 戶口上下數與存卡狀況分析
@@ -458,29 +458,29 @@ AS
                 )
                 SELECT  wAgentCodeIn ,
                         wAgentCode_Old, 
-                        wComment = N'賬戶編號: [' + ag.wAgentCode_Display + '](rollsmary://' + ag.wAgentCodeIn + ')' + @sNewLine + 
-						N'名稱:' + ag.wAgentCName + @sNewLine + N'戶口總上下數:' + dbo.FormatNumber(ag.wWinLoss, 2, 0) + N'萬' + @sNewLine + 
-						--N'上水數金額:' + dbo.FormatNumber(ag.wWinAmt, 2, 0) + @sNewLine + 
-                        N'戶口上數總額:' + dbo.FormatNumber(ag.wWin, 2, 0) + N'萬' + @sNewLine + 
-						--N'下水數金額:' + dbo.FormatNumber(ag.wLossAmt, 2, 0) + @sNewLine + 
-                        N'戶口下數總額:' + dbo.FormatNumber(ag.wLoss, 2, 0) + N'萬' + @sNewLine + 
-						N'現戶口存卡:' + dbo.FormatNumber(ag.wStoreCard, 2, 0) + N'萬' + @sNewLine + 
-						N'已凍結存卡:' + dbo.FormatNumber(ag.wStoreCard_Freeze, 2, 0) + N'萬' + @sNewLine + @sNewLine + 
-						N'所有存入總和:' + dbo.FormatNumber(ag.wIn_Cash + ag.wIn_Chip + ag.wIn_Win + ag.wIn_BPlay + ag.wIn_CommAndInterest, 2, 0) + 
-						N'萬' + @sNewLine + N'明細:' + @sNewLine + 
-						N'存C + 存碼:' + dbo.FormatNumber(ag.wIn_Cash + ag.wIn_Chip, 2, 0) + N'萬' + @sNewLine + 
-						N'贏錢存入:' + dbo.FormatNumber(ag.wIn_Win, 2, 0) + N'萬' + @sNewLine + 
-						N'B數存入:' + dbo.FormatNumber(ag.wIn_BPlay, 2, 0) + N'萬' + @sNewLine + 
-						N'佣金 + 日息 + 月息:' + dbo.FormatNumber(ag.wIn_CommAndInterest, 2, 0) + N'萬' + @sNewLine + @sNewLine + 
-						N'所有提取總和:' + dbo.FormatNumber(ag.wOut_Cash + ag.wOut_Chip + ag.wOut_IOU + ag.wOut_BPlay + ag.wOut_Chip_Start, 2, 0) + N'萬' + @sNewLine + 
-						N'明細:' + @sNewLine + 
-						N'取C + 取碼:' + dbo.FormatNumber(ag.wOut_Cash + ag.wOut_Chip, 2, 0) + N'萬' + @sNewLine + 
-						N'回M回息:' + dbo.FormatNumber(ag.wOut_IOU, 2, 0) + N'萬' + @sNewLine + 
-						N'B數提取:' + dbo.FormatNumber(ag.wOut_BPlay, 2, 0) + N'萬' + @sNewLine + 
-						N'開工取碼:' + dbo.FormatNumber(ag.wOut_Chip_Start, 2, 0) + N'萬' + @sNewLine + @sNewLine + 
-						N'綜上分析 :' + @sNewLine + 
-						N'存C與取C對比:' + dbo.FormatNumber(( ag.wOut_Cash + ag.wOut_Chip + ag.wOut_IOU + ag.wOut_BPlay + ag.wOut_Chip_Start ) - ( ag.wIn_Cash + ag.wIn_Chip + ag.wIn_Win + ag.wIn_BPlay + ag.wIn_CommAndInterest ), 2, 0) + N'萬' + @sNewLine + 
-						N'總回M:' + dbo.FormatNumber(ag.wTotal_IOU, 2, 0) + N'萬'						
+                        wComment = N'賬戶編號： [' + ag.wAgentCode_Display + '](rollsmary://' + ag.wAgentCodeIn + ')' + @sNewLine + 
+						N'名稱：' + ag.wAgentCName + @sNewLine + N'戶口總上下數：' + dbo.FormatNumber(ag.wWinLoss, 2, 0) + N'萬' + @sNewLine + 
+						--N'上水數金額：' + dbo.FormatNumber(ag.wWinAmt, 2, 0) + @sNewLine + 
+                        N'戶口上數總額：' + dbo.FormatNumber(ag.wWin, 2, 0) + N'萬' + @sNewLine + 
+						--N'下水數金額：' + dbo.FormatNumber(ag.wLossAmt, 2, 0) + @sNewLine + 
+                        N'戶口下數總額：' + dbo.FormatNumber(ag.wLoss, 2, 0) + N'萬' + @sNewLine + 
+						N'現戶口存卡：' + dbo.FormatNumber(ag.wStoreCard, 2, 0) + N'萬' + @sNewLine + 
+						N'已凍結存卡：' + dbo.FormatNumber(ag.wStoreCard_Freeze, 2, 0) + N'萬' + @sNewLine + @sNewLine + 
+						N'所有存入總和：' + dbo.FormatNumber(ag.wIn_Cash + ag.wIn_Chip + ag.wIn_Win + ag.wIn_BPlay + ag.wIn_CommAndInterest, 2, 0) + 
+						N'萬' + @sNewLine + N'明細：' + @sNewLine + 
+						N'存C + 存碼：' + dbo.FormatNumber(ag.wIn_Cash + ag.wIn_Chip, 2, 0) + N'萬' + @sNewLine + 
+						N'贏錢存入：' + dbo.FormatNumber(ag.wIn_Win, 2, 0) + N'萬' + @sNewLine + 
+						N'B數存入：' + dbo.FormatNumber(ag.wIn_BPlay, 2, 0) + N'萬' + @sNewLine + 
+						N'佣金 + 日息 + 月息：' + dbo.FormatNumber(ag.wIn_CommAndInterest, 2, 0) + N'萬' + @sNewLine + @sNewLine + 
+						N'所有提取總和：' + dbo.FormatNumber(ag.wOut_Cash + ag.wOut_Chip + ag.wOut_IOU + ag.wOut_BPlay + ag.wOut_Chip_Start, 2, 0) + N'萬' + @sNewLine + 
+						N'明細：' + @sNewLine + 
+						N'取C + 取碼：' + dbo.FormatNumber(ag.wOut_Cash + ag.wOut_Chip, 2, 0) + N'萬' + @sNewLine + 
+						N'回M回息：' + dbo.FormatNumber(ag.wOut_IOU, 2, 0) + N'萬' + @sNewLine + 
+						N'B數提取：' + dbo.FormatNumber(ag.wOut_BPlay, 2, 0) + N'萬' + @sNewLine + 
+						N'開工取碼：' + dbo.FormatNumber(ag.wOut_Chip_Start, 2, 0) + N'萬' + @sNewLine + @sNewLine + 
+						N'綜上分析 ：' + @sNewLine + 
+						N'存C與取C對比：' + dbo.FormatNumber(( ag.wOut_Cash + ag.wOut_Chip + ag.wOut_IOU + ag.wOut_BPlay + ag.wOut_Chip_Start ) - ( ag.wIn_Cash + ag.wIn_Chip + ag.wIn_Win + ag.wIn_BPlay + ag.wIn_CommAndInterest ), 2, 0) + N'萬' + @sNewLine + 
+						N'總回M：' + dbo.FormatNumber(ag.wTotal_IOU, 2, 0) + N'萬'						
                 FROM    #sAgentList ag;
 		
 

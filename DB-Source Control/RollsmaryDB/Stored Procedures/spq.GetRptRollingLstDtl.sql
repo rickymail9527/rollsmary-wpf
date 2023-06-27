@@ -29,7 +29,8 @@ GO
 		@pPlayType = '', -- varchar(10)
 		@pCustType = '', -- varchar(1)
 		@pLang = 'en-GB', -- varchar(10)
-		@pIncludeInactiveAccount = 'N' --varchar(1)
+		@pIncludeInactiveAccount = 'N', --varchar(1)
+		@pWithHiddenPlay = 'N'
 */
 CREATE PROCEDURE [spq].[GetRptRollingLstDtl]
 (
@@ -59,14 +60,16 @@ CREATE PROCEDURE [spq].[GetRptRollingLstDtl]
 	@pLang				VARCHAR(10),
 	@pIncludeInactiveAccount AS			VARCHAR(1),
 	@pIsExcludePropsChipAcctRolling AS VARCHAR(1) = 'N', --2019-04-10 R#57369,OP#56821,轉碼報表 5 份,加上一個CHECKBOX 叫 "不包括柴戶口轉碼",意思不顯示JJ88889, JJ88888 的轉碼數
-	@pIncludeProgramRolling AS VARCHAR(1) = 'N' --OP#36774,介面&報表加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+	@pIncludeProgramRolling AS VARCHAR(1) = 'N', --OP#36774,介面&報表加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+	@pWithHiddenPlay AS VARCHAR(1) = 'N' --OP#44929,保密玩
 )
 AS
 BEGIN
 	SET NOCOUNT ON
 	
 	-- DBML
-	/*DECLARE @sRtnLst TABLE
+	/*
+	DECLARE @sRtnLst TABLE
     (
 		wCompName nvarchar(30),
 		wCompCName_TT NVARCHAR(100),
@@ -92,11 +95,12 @@ BEGIN
 		wPlayType VARCHAR(10),
 		wChipCode VARCHAR(10),
 		wRefNoBPlay varchar(200),
+		wProgramRefNo varchar(200),
 		wRemark varchar(100),
 		wShowType VARCHAR(3)
     );
 	SELECT * from @sRtnLst; 
-	RETURN */
+	RETURN --*/
 
 
 	DECLARE	@sDocHandle INT;
@@ -141,6 +145,7 @@ BEGIN
 		wPlayType VARCHAR(10),
 		wChipCode VARCHAR(10),
 		wRefNoBPlay varchar(200),
+		wProgramRefNo VARCHAR(200),
 		wRemark nvarchar(100),
 		wShowType VARCHAR(3)
 	)
@@ -176,40 +181,6 @@ BEGIN
 	WHERE ebpta.wRatio = 0
 	GROUP BY tt.AdmissionID;
 
-	-- DBML
-	
-	/*DECLARE @sRtnLst TABLE
-    (
-		wCompName nvarchar(30),
-		wCompCName_TT NVARCHAR(100),
-		wCageCName NVARCHAR(30),
-		wCageCName_TT NVARCHAR(100),
-		wAgentCode nvarchar(20),
-		wAgentCode_Display nvarchar(30),
-		wCardCode nvarchar(5),
-		wAgentName nvarchar(30),
-		wDate date,
-		wShift char(1),
-		wRollDateTime datetime2(7),
-		wRolling decimal(38,13),
-		wCashAmt decimal(38,10),
-		wCapitalAmt decimal(38,10),
-		wIOUAmt decimal(38,10),
-		wCIOUAmt decimal(38,10),
-		wMIOUAmt decimal(38,10),
-		wUpdateUser nvarchar(30),
-		wUsrId varchar(15),
-		wCurrCode varchar(3),
-		wSettleCurrCode VARCHAR(3),
-		wPlayType VARCHAR(10),
-		wChipCode VARCHAR(10),
-		wRefNoBPlay varchar(200),
-		wRemark varchar(100),
-		wShowType VARCHAR(3)
-    );
-	SELECT * from @sRtnLst; 
-	RETURN
-	--*/
 
     ---------------------------------------------------------------------
     --Declare @sAgentCount int, @sEndDateTime as datetime
@@ -336,12 +307,17 @@ BEGIN
 
 	;WITH cteAllRollTran AS
 	(
-		Select RowID, wCompNo, wCageCodeIn, wRefNoBPlay, wCardCode, wAgentCodeIn, wTranNo, wShowType, wPlayType, wCustType, wChipCode, wCurrCode, wSettleCurrCode, wTelbSessionID
-		from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
+		Select vrt.RowID, wCompNo, wCageCodeIn, wRefNoBPlay, wCardCode, wAgentCodeIn, wTranNo, wShowType, wPlayType, wCustType, wChipCode, wCurrCode, wSettleCurrCode, wTelbSessionID, pc.RefNo AS wProgramRefNo, vrt.wIsHiddenPlay
+		from arch.vwRollTran vrt WITH (nolock) 
+		LEFT JOIN SUNERP.dbo.ProgramCentre pc
+		ON vrt.wProgramCentreRID = pc.RowID
+		WHERE @sUseArchRollTran = 'Y'
 		AND ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#36774,介面&報表加入Program數Section顯示
 		UNION ALL
-		Select RowID, wCompNo, wCageCodeIn, wRefNoBPlay, wCardCode, wAgentCodeIn, wTranNo, wShowType, wPlayType, wCustType, wChipCode, wCurrCode, wSettleCurrCode, wTelbSessionID
-		from dbo.eRollTran WITH (nolock)
+		SELECT rt.RowID, wCompNo, wCageCodeIn, wRefNoBPlay, wCardCode, wAgentCodeIn, wTranNo, wShowType, wPlayType, wCustType, wChipCode, wCurrCode, wSettleCurrCode, wTelbSessionID, pc.RefNo AS wProgramRefNo, rt.wIsHiddenPlay
+		from dbo.eRollTran rt WITH (nolock)
+		LEFT JOIN SUNERP.dbo.ProgramCentre pc
+		ON rt.wProgramCentreRID = pc.RowID
 		WHERE ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#36774,介面&報表加入Program數Section顯示
 	),
 	cteAllRollTranDtlForeign AS (
@@ -349,7 +325,8 @@ BEGIN
 	   UNION ALL
 	   SELECT wTranNo FROM arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArchRollTran = 'Y'
 	)
-	SELECT DISTINCT rt.* INTO #sAllRollTran
+	SELECT DISTINCT rt.* 
+	INTO #sAllRollTran
 	FROM #sAllRollTranDtl rtd WITH (nolock)
 	INNER JOIN cteAllRollTran rt ON rt.wTranNo = rtd.wTranNo
 	inner join #sTmpLevelList as v on v.wAgentCodeIn=rt.wAgentCodeIn
@@ -364,6 +341,7 @@ BEGIN
 	And (@pShowTour ='' or 
 					(@pShowTour ='N' and rt.wTranNo not in (Select distinct wTranNo from cteAllRollTranDtlForeign)) or
 					(@pShowTour ='T' and rt.wTranNo in (Select distinct wTranNo from cteAllRollTranDtlForeign)) )
+	AND (rt.wIsHiddenPlay = 'N' OR @pWithHiddenPlay = 'Y')--OP#44929,保密玩
 
 	IF @pGroupByCardCode = N'Y'
 	BEGIN		
@@ -420,7 +398,7 @@ BEGIN
 			)
 		INSERT INTO #sTmpRollingList
 				( wCompNo, wAgentCodeIn, wCageCodeIn, wCardCode, wDate, wShift, wRollDateTime, wRolling, wCashAmt, wCapitalAmt, wIOUAmt,
-					wCIOUAmt, wMIOUAmt, wUpdBy, wCurrCode, wPlayType, wChipCode, wRefNoBPlay, wRemark, wSettleCurrCode, wShowType)
+					wCIOUAmt, wMIOUAmt, wUpdBy, wCurrCode, wPlayType, wChipCode, wRefNoBPlay, wProgramRefNo, wRemark, wSettleCurrCode, wShowType)
 		select 
 			rt.wCompNo, 
 			rt.wAgentCodeIn,
@@ -440,6 +418,7 @@ BEGIN
 			rs.wPlayType,
 			rs.wChipCode,
 			rt.wRefNoBPlay,
+			rt.wProgramRefNo,
 			rd.wRemark,
 			rs.wSettleCurrCode,
 			rs.wShowType
@@ -508,7 +487,7 @@ BEGIN
 			group by wReferRID, rt.wCurrCode, rt.wCustType, rt.wPlayType, rt.wChipCode, rt.wSettleCurrCode,IIF(rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL,'BEX',ISNULL(rt.wShowType,'')))
 		INSERT INTO #sTmpRollingList
 				( wCompNo, wAgentCodeIn, wCageCodeIn, wCardCode, wDate, wShift, wRollDateTime, wRolling, wCashAmt, wCapitalAmt, wIOUAmt,
-					wCIOUAmt, wMIOUAmt, wUpdBy, wCurrCode, wPlayType, wChipCode, wRefNoBPlay, wRemark, wSettleCurrCode, wShowType)
+					wCIOUAmt, wMIOUAmt, wUpdBy, wCurrCode, wPlayType, wChipCode, wRefNoBPlay, wProgramRefNo, wRemark, wSettleCurrCode, wShowType)
 		select 
 			rt.wCompNo,
 			rt.wAgentCodeIn, 
@@ -528,6 +507,7 @@ BEGIN
 			rs.wPlayType,
 			rs.wChipCode,
 			rt.wRefNoBPlay,
+			rt.wProgramRefNo,
 			'' AS wRemark,
 			rs.wSettleCurrCode,
 			rs.wShowType
@@ -583,6 +563,7 @@ BEGIN
 		strl.wPlayType, 
 		strl.wChipCode, 
 		strl.wRefNoBPlay, 
+		strl.wProgramRefNo,
 		strl.wRemark,
 		strl.wShowType
 	FROM #sTmpRollingList strl

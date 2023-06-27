@@ -295,7 +295,7 @@ BEGIN
 		WHERE esttr.wStatus <> 'X'
 			AND esttr.wYearMth = @pYearMth
 			AND esttr.wAgentCodeIn = @pAgentCodeIn
-			AND estds.wProcessType IN ('BONUS_POINT', 'MTHINT_POINT', 'BF_TELB_POINT', 'BF_POINT', 'CURRENT_POINT', 'CUR_TELB_POINT', 'FREE_POINT')
+			AND estds.wProcessType IN ('BONUS_POINT', 'MTHINT_POINT', 'BF_TELB_POINT', 'BF_POINT', 'BF_MTB_POINT', 'CURRENT_POINT', 'CUR_TELB_POINT','CUR_MTB_POINT', 'FREE_POINT')
 			AND estds.wTranType = 'H_PointExpDtl'
 		GROUP BY estds.wAgentCodeIn,
 			estds.wProcessType
@@ -739,7 +739,7 @@ BEGIN
 				WHERE esttr.wStatus <> 'X'
 					AND esttr.wYearMth = @pYearMth
 					AND esttr.wAgentCodeIn = @pAgentCodeIn
-					AND estds.wProcessType IN ('BONUS_POINT', 'MTHINT_POINT', 'BF_TELB_POINT', 'BF_POINT', 'CURRENT_POINT', 'CUR_TELB_POINT', 'FREE_POINT')
+					AND estds.wProcessType IN ('BONUS_POINT', 'MTHINT_POINT', 'BF_TELB_POINT', 'BF_POINT','BF_MTB_POINT', 'CURRENT_POINT', 'CUR_TELB_POINT', 'CUR_MTB_POINT', 'FREE_POINT')
 					AND estds.wTranType = 'H_PointExpDtl'
 				GROUP BY estds.wAgentCodeIn
 			----
@@ -1115,7 +1115,7 @@ BEGIN
 						AND estds2.wGuid = est2.wGuid
 				WHERE est.wYearMth = @pYearMth
 					AND est.wAgentCodeIn = @pAgentCodeIn
-					AND estds.wProcessType IN ('BONUS_POINT', 'MTHINT_POINT', 'BF_TELB_POINT', 'BF_POINT', 'CURRENT_POINT', 'CUR_TELB_POINT', 'FREE_POINT')
+					AND estds.wProcessType IN ('BONUS_POINT', 'MTHINT_POINT', 'BF_TELB_POINT', 'BF_POINT','BF_MTB_POINT', 'CURRENT_POINT', 'CUR_TELB_POINT', 'CUR_MTB_POINT', 'FREE_POINT')
 					AND est.wStatus <> 'X'
 					AND est2.wStatus <> 'X'
 					AND (
@@ -1316,7 +1316,7 @@ BEGIN
 		WHERE esttr.wStatus <> 'X'
 			AND esttr.wYearMth = @pYearMth
 			AND esttr.wAgentCodeIn = @pAgentCodeIn
-			AND estds.wProcessType IN ('BONUS_POINT', 'MTHINT_POINT', 'BF_TELB_POINT', 'BF_POINT', 'CURRENT_POINT', 'CUR_TELB_POINT', 'FREE_POINT', 'BF_WYNN_POINT', 'BF_WYNN_NONSHARE_PT', 'CUR_WYNN_NONSHARE_PT')
+			AND estds.wProcessType IN ('BONUS_POINT', 'MTHINT_POINT', 'BF_TELB_POINT', 'BF_POINT','BF_MTB_POINT', 'CURRENT_POINT', 'CUR_TELB_POINT', 'CUR_MTB_POINT', 'FREE_POINT', 'BF_WYNN_POINT', 'BF_WYNN_NONSHARE_PT', 'CUR_WYNN_NONSHARE_PT')
 			AND estds.wTranType = 'H_PointExpDtl'
 		GROUP BY estds.wAgentCodeIn,
 			CASE WHEN estds.wProcessType = 'CUR_WYNN_NONSHARE_PT' THEN 'CURRENT_POINT' WHEN	estds.wProcessType IN('BF_WYNN_POINT','BF_WYNN_NONSHARE_PT') THEN 'BF_POINT' ELSE estds.wProcessType END 
@@ -1768,7 +1768,7 @@ BEGIN
 				WHERE esttr.wStatus <> 'X'
 					AND esttr.wYearMth = @pYearMth
 					AND esttr.wAgentCodeIn = @pAgentCodeIn
-					AND estds.wProcessType IN ('BONUS_POINT', 'MTHINT_POINT', 'BF_TELB_POINT', 'BF_POINT', 'CURRENT_POINT', 'CUR_TELB_POINT', 'FREE_POINT', 'BF_WYNN_POINT','BF_WYNN_NONSHARE_PT','CUR_WYNN_NONSHARE_PT')
+					AND estds.wProcessType IN ('BONUS_POINT', 'MTHINT_POINT', 'BF_TELB_POINT', 'BF_POINT','BF_MTB_POINT', 'CURRENT_POINT', 'CUR_TELB_POINT','CUR_MTB_POINT', 'FREE_POINT', 'BF_WYNN_POINT','BF_WYNN_NONSHARE_PT','CUR_WYNN_NONSHARE_PT')
 					AND estds.wTranType = 'H_PointExpDtl'
 				GROUP BY estds.wAgentCodeIn
 			----
@@ -2162,7 +2162,7 @@ BEGIN
 						AND estds2.wGuid = est2.wGuid
 				WHERE est.wYearMth = @pYearMth
 					AND est.wAgentCodeIn = @pAgentCodeIn
-					AND estds.wProcessType IN ('BONUS_POINT', 'MTHINT_POINT', 'BF_TELB_POINT', 'BF_POINT', 'CURRENT_POINT', 'CUR_TELB_POINT', 'FREE_POINT', 'BF_WYNN_POINT','BF_WYNN_NONSHARE_PT','CUR_WYNN_NONSHARE_PT')
+					AND estds.wProcessType IN ('BONUS_POINT', 'MTHINT_POINT', 'BF_TELB_POINT', 'BF_POINT','BF_MTB_POINT', 'CURRENT_POINT', 'CUR_TELB_POINT', 'CUR_MTB_POINT', 'FREE_POINT', 'BF_WYNN_POINT','BF_WYNN_NONSHARE_PT','CUR_WYNN_NONSHARE_PT')
 					AND est.wStatus <> 'X'
 					AND est2.wStatus <> 'X'
 					AND (

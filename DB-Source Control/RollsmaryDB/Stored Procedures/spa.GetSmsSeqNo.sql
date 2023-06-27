@@ -29,4 +29,5 @@ BEGIN
     	UPDATE mSeqNoSMSDtl SET	wSeqNo = @rtn WHERE	wYear = @pYear AND wMonth = @pMonth AND wRoomId = @pRoomId AND wTel = @pTel;
     END    
 END
+
 GO

@@ -24,7 +24,7 @@ SET TRANSACTION ISOLATION LEVEL Repeatable Read
 	
 BEGIN TRY
 	declare @vProc nvarchar(50) = 'spa.eRollTranRecordUpdate'
-    declare @vKey bigint, @vCheck int, @vNow datetime = getdate()
+    declare @vKey bigint, @vCheck int, @vNow datetime = dbo.fnUTC8Now()
     declare @vAllowCreate int, @vAllowRead int, @vAllowUpdate int, @vAllowDelete int, @wRecordState int
 	declare @vToken varchar(50), @vServerId varchar(50), @vSessionUserId int, @vSessionTime datetime, @vSessionCulture varchar(10)	
     declare @key int, @vCount int
@@ -146,7 +146,7 @@ BEGIN TRY
 				wFxRate = @wFxRate,
 				wPlayType = @wPlayType,
 				wStatus = @wStatus,
-				wOutDateTime = case when @wStatus = 'O' then null else (case when wOutDateTime is not null then wOutDateTime else GetDate() end) end,
+				wOutDateTime = case when @wStatus = 'O' then null else (case when wOutDateTime is not null then wOutDateTime else dbo.fnUTC8Now() end) end,
 				wStatus_Place = case when @wStatus_Place = 'O' then null else @wStatus_Place end
 			where wTranNo = @wTranNo 
 

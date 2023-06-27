@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetAgentSummary_AmountByCurrCode] (
 	/*		
-		exec [spq].[GetAgentSummary_AmountByCurrCode] '1000010180', '2015', '10', '', 'N', '',0	,'1000000001'		-- AA1
+		exec [spq].[GetAgentSummary_AmountByCurrCode] '1000010180', '2015', '10', '', 'N', '',0	,'1000000001','N'		-- AA1
 		exec [spq].[GetAgentSummary_AmountByCurrCode] '1000048718', '2014', '06', '', 'N', '',0
 		exec [spq].[GetAgentSummary_AmountByCurrCode] '1000011604', '2015', '10', '', 'Y', '',0	
 
@@ -17,29 +17,75 @@ CREATE PROCEDURE [spq].[GetAgentSummary_AmountByCurrCode] (
 	,@pLocation AS VARCHAR(50) = 'MACAU'
 	,@pCompNo AS INT
 	,@pCageCodeIn AS VARCHAR(14)
+	,@pWithHiddenPlay AS CHAR = 'N'
 	-- 'global' = SHOW 環球概況
 	--@pCurrCode AS NVARCHAR(5) = 'HKD'
 	)
 AS
 BEGIN
-	SET NOCOUNT ON
+	SET NOCOUNT ON;
 
-	DECLARE @sFixCurrCode VARCHAR(100) = 'HKD,CNY,USD,VND,TWD,KRW,PHP,AUD'
+	-- Jay: Clone for VS get DataStructure ------
+	
+ --   DECLARE @sRtnLst TABLE
+ --   (
+ --   	RowID				BIGINT,
+	--	wCurrCode			VARCHAR(3),
+	--	wCurrCName			NVARCHAR(10),
+ --       wAgentCodeIn		VARCHAR(14),
+ --       wIOUAmount			NUMERIC (18,4) DEFAULT 0,
+ --       wIOUExpireAmount	NUMERIC (18,4) DEFAULT 0,
+	--	wIOUPenalty			NUMERIC (18,4) DEFAULT 0,
+ --       wIAmount			NUMERIC (18,4) DEFAULT 0,
+ --       wBAmount			NUMERIC (18,4) DEFAULT 0,
+ --       wRollingAmount		NUMERIC (22,4) DEFAULT 0,
+ --       wExpAmount			NUMERIC (18,4) DEFAULT 0,
+ --       wExpAmountUO		NUMERIC (18,4) DEFAULT 0,
+	--	wBFExpAmount		NUMERIC (18,4) DEFAULT 0,
+	--	wBFDrinkAmount		NUMERIC (18,4) DEFAULT 0,
+	--	wDrinkShareAmount	NUMERIC (18,4) DEFAULT 0,
+	--	wDrinkNonShareAmount NUMERIC (18,4) DEFAULT 0,
+	--	wPoints				NUMERIC (18,4) DEFAULT 0,
+	--	wCommAmount			NUMERIC (18,4) DEFAULT 0,
+	--	wHoldChipAmt		NUMERIC (18,4) DEFAULT 0,
+	--	wIOUAmount_M_ALL	NUMERIC (18,4) DEFAULT 0,
+	--	wIOUAmount_M_P		NUMERIC (18,4) DEFAULT 0,
+	--	wRollingAmount_Instant NUMERIC(18, 4) DEFAULT 0,
+	--	wSCC_Bal_before		NUMERIC(18, 4) DEFAULT 0,
+	--	wSCC_Bal_after		NUMERIC(18, 4) DEFAULT 0,
+	--	wChip_Discount		NUMERIC(18, 4) DEFAULT 0
+	--	--wEntryStatus			NVARCHAR(30),
+	--	--wIntroducer			NVARCHAR(100),
+	--	--wLstEntryDate		DATETIME2,
+	--	--wMthEntryCount			INT,
+	--	--wLst30DayEntryCount INT
+	--)
+	--SELECT * FROM @sRtnLst
+	--RETURN;
+	
 
+
+	--DECLARE @sFixCurrCode VARCHAR(100) = 'HKD,CNY,USD,VND,TWD,KRW,PHP,AUD';
+	DECLARE @sFixCurrCode VARCHAR(100) = 'CNY,HKD,PHP,UDC,USD,VND';
 	DECLARE @sAvaCurrList TABLE (
 		wCurrCode varchar(3)
-	)
-	
-	insert into @sAvaCurrList values ('HKD')
-	insert into @sAvaCurrList values ('CNY')
-	insert into @sAvaCurrList values ('USD')
-	insert into @sAvaCurrList values ('VND')
-	insert into @sAvaCurrList values ('TWD')
-	insert into @sAvaCurrList values ('KRW')
-	insert into @sAvaCurrList values ('PHP')
-	insert into @sAvaCurrList values ('AUD')
+	);
+	insert into @sAvaCurrList values ('CNY');
+	insert into @sAvaCurrList values ('HKD');
+	insert into @sAvaCurrList values ('PHP');
+	insert into @sAvaCurrList values ('UDC');
+	insert into @sAvaCurrList values ('USD');
+	insert into @sAvaCurrList values ('VND');
 
-	DECLARE @sYearMth VARCHAR(6) = CONCAT(@pYear ,@pMonth)
+	--insert into @sAvaCurrList values ('HKD');
+	--insert into @sAvaCurrList values ('CNY');
+	--insert into @sAvaCurrList values ('VND');
+	--insert into @sAvaCurrList values ('TWD');
+	--insert into @sAvaCurrList values ('KRW');
+	--insert into @sAvaCurrList values ('PHP');
+	--insert into @sAvaCurrList values ('AUD');
+
+	DECLARE @sYearMth VARCHAR(6) = CONCAT(@pYear ,@pMonth);
 
 	--DECLARE @sUseArch VARCHAR(1)
 	--SELECT @sUseArch = dbo.fnGetUseArch(@sYearMth + '01')
@@ -57,41 +103,7 @@ BEGIN
 						@pUseArch =  @sUseArcheRollTran OUTPUT;
 
 							
-	-- Jay: Clone for VS get DataStructure ------
-	/*
-    DECLARE @sRtnLst TABLE
-    (
-    	RowID				BIGINT,
-		wCurrCode			VARCHAR(3),
-		wCurrCName			NVARCHAR(10),
-        wAgentCodeIn		VARCHAR(14),
-        wIOUAmount			NUMERIC (18,4) DEFAULT 0,
-        wIOUExpireAmount	NUMERIC (18,4) DEFAULT 0,
-		wIOUPenalty			NUMERIC (18,4) DEFAULT 0,
-        wIAmount			NUMERIC (18,4) DEFAULT 0,
-        wBAmount			NUMERIC (18,4) DEFAULT 0,
-        wRollingAmount		NUMERIC (22,4) DEFAULT 0,
-        wExpAmount			NUMERIC (18,4) DEFAULT 0,
-        wExpAmountUO		NUMERIC (18,4) DEFAULT 0,
-		wBFExpAmount		NUMERIC (18,4) DEFAULT 0,
-		wBFDrinkAmount		NUMERIC (18,4) DEFAULT 0,
-		wDrinkShareAmount	NUMERIC (18,4) DEFAULT 0,
-		wDrinkNonShareAmount NUMERIC (18,4) DEFAULT 0,
-		wPoints				NUMERIC (18,4) DEFAULT 0,
-		wCommAmount			NUMERIC (18,4) DEFAULT 0,
-		wHoldChipAmt		NUMERIC (18,4) DEFAULT 0,
-		wIOUAmount_M_ALL	NUMERIC (18,4) DEFAULT 0,
-		wIOUAmount_M_P		NUMERIC (18,4) DEFAULT 0,
-		wRollingAmount_Instant NUMERIC(18, 4) DEFAULT 0
-		--wEntryStatus			NVARCHAR(30),
-		--wIntroducer			NVARCHAR(100),
-		--wLstEntryDate		DATETIME2,
-		--wMthEntryCount			INT,
-		--wLst30DayEntryCount INT
-	)
-	SELECT * FROM @sRtnLst
-	RETURN;
-	*/
+
 	-- End ---------------------------------------
 	CREATE TABLE #RtnList (
 		RowID BIGINT
@@ -117,6 +129,7 @@ BEGIN
 		,wIOUAmount_M_ALL NUMERIC(18, 4) DEFAULT 0
 		,wIOUAmount_M_P NUMERIC(18, 4) DEFAULT 0
 		,wRollingAmount_Instant NUMERIC(18, 4) DEFAULT 0
+		,wChip_Discount NUMERIC(18, 4) DEFAULT 0
 		);
 
 		CREATE TABLE #ResultCredit_UpLvl
@@ -269,36 +282,36 @@ BEGIN
 	　　,wIOUPenalty_CH_ExpiryDate DATE   
 		,wDnLvlAgentCodeIn varchar(14)
 
-	)
+	);
 	CREATE TABLE #sCredit_UpLvl_ByCurrCode (					
 		wCurrCode VARCHAR(3),
 		wIOUAmount_M_ALL numeric(18,4),
 		wIOUAmount_M_P numeric(18,4)
-	)
+	);
 	CREATE TABLE #sSettleTranInstant (					
 		wAgentCodeIn VARCHAR(14),
 		wCurrCode VARCHAR(3),
 		wRolling numeric(18,4),
 		wRollingHKD numeric(18,4)
-	)
+	);
 
-	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
+	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
 	
 	
 	--信貸額概況V2
-	declare @sIOUAmount_M_ALL numeric(18,4), @sIOUAmount_M_P numeric(18,4)
+	declare @sIOUAmount_M_ALL numeric(18,4), @sIOUAmount_M_P numeric(18,4);
 
 	--本月已即出轉碼
-	declare @sRollingAmount_Instant numeric(18,4)
+	declare @sRollingAmount_Instant numeric(18,4);
 
 	--SELECT * FROM @sRtnLst
 	-- SHR_MODE ----------------------------------------------------------------	
-	CREATE TABLE #sTmpLevelList (wAgentCodeIn varchar(14))
+	CREATE TABLE #sTmpLevelList (wAgentCodeIn varchar(14));
 
 	DECLARE @sSHRInterfaceOn VARCHAR(1) = 'N'
 		,@sIntroducer NVARCHAR(100) = ''
 		,@sHoldChipAmt NUMERIC(18, 4) = 0
-		,@sBonusPoints NUMERIC(18, 4) = 0
+		,@sBonusPoints NUMERIC(18, 4) = 0;
 
 	-----------------------------------------------------------------
 
@@ -313,10 +326,10 @@ BEGIN
 		,wFxRateDivide_Mth DECIMAL(18,6)
 		,wToCurrCode VARCHAR(3)
 		,wCurrCodeAvailable CHAR(1)
-	)
+	);
 
 	INSERT INTO #tmpCurrRate
-	SELECT * FROM [dbo].[fnGetCurrList_All]('', '', '', '')
+	SELECT * FROM [dbo].[fnGetCurrList_All]('', '', '', '');
 
 	-----------------------------------------------------------------
 
@@ -325,7 +338,7 @@ BEGIN
 		wFxRate numeric(12,6),
 		wFxRateMonth numeric(12,6),
 		wFxRateDefault numeric(12,6)
-	) 
+	); 
 
 	IF dbo.fnSHRInterfaceOn(@pAgentCodeIn) = 'Y'
 	BEGIN
@@ -334,13 +347,13 @@ BEGIN
 
 		INSERT INTO #sTmpLevelList
 		SELECT wAgentCodeIn
-		FROM dbo.fnGetLevelListWithFilter(NULL, @sYearMth, 'N', 'N', '', @pAgentCodeIn, 0, 'Y')
-	END
+		FROM dbo.fnGetLevelListWithFilter(NULL, @sYearMth, 'N', 'N', '', @pAgentCodeIn, 0, 'Y');
+	END;
 	ELSE
 	BEGIN
 		INSERT INTO #sTmpLevelList
-		SELECT @pAgentCodeIn
-	END
+		SELECT @pAgentCodeIn;
+	END;
 
 
 	--Get Agent 
@@ -348,8 +361,8 @@ BEGIN
 		wAgentCodeIn VARCHAR(14)
 		,wAgentLevel INT
 		,wUpLvlAgentCodeIn VARCHAR(14)
-	)
-	CREATE INDEX tmpAgentLvl_idx ON #tmpAgentLvl (wAgentCodeIn ASC,wAgentLevel ASC)
+	);
+	CREATE INDEX tmpAgentLvl_idx ON #tmpAgentLvl (wAgentCodeIn ASC,wAgentLevel ASC);
 
 	INSERT INTO #tmpAgentLvl
 	SELECT lv.wAgentCodeIn, ag.wAgentLevel, ag.wUpLvlAgentCodeIn
@@ -357,7 +370,7 @@ BEGIN
 	INNER JOIN dbo.mAgent ag
 	ON lv.wAgentCodeIn = ag.wAgentCodeIn
 	WHERE lv.wLvlAgentCodeIn = @pAgentCodeIn 	
-	AND lv.wExpireYearMth = ''
+	AND lv.wExpireYearMth = '';
 
 	----------------------------------------------------------------------------
 	----------wHoldChipAmt
@@ -365,7 +378,7 @@ BEGIN
 		wAgentCodeIn VARCHAR(14)
 		,wCurrCode VARCHAR(3)
 		,wHoldChipAmt NUMERIC(18, 4) DEFAULT 0
-		)
+		);
 
 	INSERT INTO #tmpHoldChipAmt
 	SELECT wAgentCodeIn
@@ -375,7 +388,7 @@ BEGIN
 	WHERE wAgentCodeIn = @pAgentCodeIn
 	AND wLineGrp = ''
 	GROUP BY wAgentCodeIn
-		,wCurrCode
+		,wCurrCode;
 
 	--SELECT * FROM #tmpHoldChipAmt thca
 	----------------------------------------------------------------------------
@@ -408,29 +421,29 @@ BEGIN
 
 	;With cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wInDateTime, wOutDateTime, wShowType, wCompNo, wCurrCode, wTranNo, wPeriodCodeIn, wUpdDt 
+		Select RowID, wAgentCodeIn, wInDateTime, wOutDateTime, wShowType, wCompNo, wCurrCode, wTranNo, wPeriodCodeIn, wUpdDt, ISNULL(wProgramCentreRID, 0) AS wProgramCentreRID, wIsHiddenPlay
 		from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION
-		Select RowID, wAgentCodeIn, wInDateTime, wOutDateTime, wShowType, wCompNo, wCurrCode, wTranNo, wPeriodCodeIn, wUpdDt  
+		Select RowID, wAgentCodeIn, wInDateTime, wOutDateTime, wShowType, wCompNo, wCurrCode, wTranNo, wPeriodCodeIn, wUpdDt, ISNULL(wProgramCentreRID, 0) AS wProgramCentreRID, wIsHiddenPlay
 		from dbo.eRollTran WITH (nolock)
 	)
 	Select Distinct rt.* Into #sAllRollTran
 	From cteAllRollTran rt WITH (NOLOCK)
-	INNER JOIN #sAllRollTranDtl rtd WITH (NOLOCK) ON rtd.wTranNo = rt.wTranNo
+	INNER JOIN #sAllRollTranDtl rtd WITH (NOLOCK) ON rtd.wTranNo = rt.wTranNo;
 	--------------------------------------------------------------------------------------------------------------------------------
 	DECLARE @sShowIOU VARCHAR(1)
 		,@sShowIOU_DnLv VARCHAR(1)
 		,@sShowDeposit VARCHAR(1)
 		,@sShowDepositCard VARCHAR(1)
 		,@sShowRoll VARCHAR(1)
-		,@sShowRoll_DnLv VARCHAR(1)
+		,@sShowRoll_DnLv VARCHAR(1);
 	DECLARE @sShowExp VARCHAR(1)
 		,@sShowComm VARCHAR(1)
-		,@sShowDrink VARCHAR(1)
+		,@sShowDrink VARCHAR(1);
 	DECLARE @sPrvYearMth VARCHAR(6)
 		,@sPrvMthEndExist VARCHAR(1)
-		,@sLineGrp NVARCHAR(10)
-	DECLARE @sCutOffDate DATETIME
+		,@sLineGrp NVARCHAR(10);
+	DECLARE @sCutOffDate DATETIME;
 	--
 
 	--- In ('V','P','Q','F')		
@@ -443,12 +456,12 @@ BEGIN
 		FROM dbo.fnSettleExcludeLineGrp('', @sYearMth, '')
 		) g
 		ON g.wLineGrp = m.wLineGrp
-	WHERE m.wAgentCodeIn = @pAgentCodeIn
+	WHERE m.wAgentCodeIn = @pAgentCodeIn;
 
 	IF (@sLineGrp IS NULL)
 	BEGIN
 		SET @sLineGrp = '';
-	END
+	END;
 
 	-- If CardCodeIn is not empty, check which info can show
 	SELECT @sShowIOU = 'Y'
@@ -473,16 +486,16 @@ BEGIN
 			,@sShowComm = wShowComm
 			,@sShowDrink = wShowDrink
 		FROM dbo.mAgentCard
-		WHERE wCardCodeIn = @pCardCodeIn
-	END
+		WHERE wCardCodeIn = @pCardCodeIn;
+	END;
 
 	--- Check Month End Exist 
 	-- (if Previous Month End haven't Run, don't show BF Drink of Next Month, Prevent confuse of using Remain BF Drink at Day 1-6)
 	--SET @sPrvYearMth = Convert(VARCHAR(6), DATEADD(month, - 1, CONVERT(DATETIME, Left(@sYearMth, 4) + '/' + Right(@sYearMth, 2) + '/01')), 112)
-	SET @sPrvYearMth = Convert(VARCHAR(6), DATEADD(month, - 1, CONVERT(DATETIME, @sYearMth + '01',112)), 112)
+	SET @sPrvYearMth = Convert(VARCHAR(6), DATEADD(month, - 1, CONVERT(DATETIME, @sYearMth + '01',112)), 112);
 
 	SET @sTable = 'eSettleTran';
-	SET @sDateTime = CONCAT(@sPrvYearMth, '01')
+	SET @sDateTime = CONCAT(@sPrvYearMth, '01');
 	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
 						@pDateTime = @sDateTime,  -- varchar(20)
 						@pUseArch =  @sUseArcheSettleTran OUTPUT;
@@ -503,7 +516,7 @@ BEGIN
 						@pUseArch =  @sUseArcheSettleTranInstant OUTPUT;
 
 	IF (@sYearMth <= '201206')
-		SET @sPrvMthEndExist = 'Y'
+		SET @sPrvMthEndExist = 'Y';
 	ELSE
 	BEGIN
 		--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sPrvYearMth, '01'))
@@ -516,16 +529,16 @@ BEGIN
 		SELECT @sPrvMthEndExist = (CASE WHEN COUNT(*) > 0 THEN 'Y' ELSE 'N' END)
 		FROM cteAllSettleTran
 		WHERE wYearMth = @sPrvYearMth
-			AND wSettleLineGrp = @sLineGrp
+			AND wSettleLineGrp = @sLineGrp;
 
 		-- For V Line, because no settlement Tran until now
 		IF @sLineGrp = 'V'
-			SET @sPrvMthEndExist = 'Y'
-	END
+			SET @sPrvMthEndExist = 'Y';
+	END;
 
 	-- Get Current Date of Shift
 	--Select top 1 @sCutOffDate=wDate from eCompShift Where wCompNo = 10 Order by wDate desc, wShift desc
-	SET @sCutOffDate = CONVERT(DATE, Getdate())
+	SET @sCutOffDate = CONVERT(DATE, Getdate());
 
 	INSERT INTO #sCurrRate
 	SELECT mc.wCurrCode,
@@ -545,7 +558,7 @@ BEGIN
 		WHERE mc.wCurrCode = mcp.wCurrCode 
 		AND mcp.wType = 'DEFAULT'
 		ORDER BY mcp.wYearMth DESC),1) 	
-	FROM dbo.mCurrency mc
+	FROM dbo.mCurrency mc;
 
 	--------------------------------------------------------------------------------------------------------------------------------
 	PRINT @sShowRoll
@@ -689,7 +702,7 @@ BEGIN
 	--RETURN
 		--SELECT * FROM comp
 	INSERT INTO #RtnList (RowID,wCompNo, wCageCodeIn, wLocation, wCurrCode,wCurrCName,wAgentCodeIn,wIOUAmount,wIOUAmountHKD,wIOUExpireAmount,wIOUPenalty
-						  ,wIAmount,wBAmount,wRollingAmount,wExpAmount,wExpAmountUO,wBFExpAmount,wBFDrinkAmount,wPoints,wHoldChipAmt
+						  ,wIAmount,wBAmount,wRollingAmount,wExpAmount,wExpAmountUO,wBFExpAmount,wBFDrinkAmount,wPoints,wHoldChipAmt,wChip_Discount
 						  )
 	SELECT ROW_NUMBER() OVER (
 			ORDER BY comp.wSortSeq
@@ -716,6 +729,7 @@ BEGIN
 		--,crl.wDrinkRate AS wPoints
 		, 0 AS wPoints
 		, 0 AS wHoldChipAmt
+		, chipb.wChip_Discount
 		--,0
 		--,comm.wComm AS wComm
 	FROM comp comp
@@ -783,6 +797,7 @@ BEGIN
 		(
 		SELECT mab.wCompNo, mab.wCageCodeIn, mab.wCurrCode AS wCurrCode
 			,SUM(mab.wStoreCashChip) AS wBAmount
+			,SUM(mab.wChip_Discount) AS wChip_Discount
 		FROM dbo.mAgentBal mab
 		WHERE 
 		--wAgentCodeIn IN (
@@ -806,6 +821,8 @@ BEGIN
 			FROM #sAllRollTranDtl rd WITH (NOLOCK)
 			INNER JOIN #sAllRollTran t WITH (NOLOCK)
 				ON t.wTranNo = rd.wTranNo
+			LEFT JOIN SUNERP.dbo.ProgramCentre pc
+				ON pc.RowID = t.wProgramCentreRID
 			WHERE 
 				--t.wAgentCodeIn IN (
 				--	SELECT wAgentCodeIn
@@ -816,6 +833,8 @@ BEGIN
 				AND rd.wMonth = @pMonth
 				AND @sShowRoll = 'Y'
 				AND ISNULL(t.wShowType, '') IN ('', 'BX', 'E')
+				AND ISNULL(pc.RecStatus, 'P') <> 'C'
+				AND (t.wIsHiddenPlay = 'N' OR @pWithHiddenPlay = 'Y')--OP#44927,保密玩
 		GROUP BY rd.wCompNo, rd.wCageCodeIn, rd.wCurrCode
 		) AS rolling
 		ON rolling.wCurrCode = comp.wCurrCode
@@ -950,7 +969,7 @@ BEGIN
 	LEFT JOIN dbo.mLookUp ml
 		ON comp.wLocation = ml.wCode
 			AND ml.wType = 'COUNTRY'
-	WHERE comp.wStatus <> 'T'
+	WHERE comp.wStatus <> 'T';
 	--*/
 	--ORDER BY comp.wSortSeq;
 	--SELECT * FROM #RtnList
@@ -964,16 +983,20 @@ BEGIN
 			wIOUPenaltyHKD NUMERIC(18, 4) DEFAULT 0,
 			wCompNo int,
 			wCageCodeIn varchar(14)
-			)
+			);
 
 		IF @sSHRInterfaceOn = 'Y'
-		BEGIN
+		BEGIN;
 			WITH cteAllIOUPenalty AS (
 				 SELECT eip.RowID, eip.wCurrCode, eip.wCurPenalty, eip.wTotSettleAmt, eip.wCurPenaltyHKD, eip.wTotSettleAmtHKD, 
 				 eip.wCompNo, eip.wAgentCodeIn, eip.wActionType, eip.wDisable_Current, eip.wDisable_Permanent, eip.wStatus, eip.wRefNo FROM dbo.eIOUPenalty AS eip
 				--  UNION ALL
 				--  SELECT vip.RowID, vip.wCurrCode, vip.wCurPenalty, vip.wTotSettleAmt, vip.wCurPenaltyHKD, vip.wTotSettleAmtHKD, 
 				--  vip.wCompNo, vip.wAgentCodeIn, vip.wActionType, vip.wDisable_Current, vip.wDisable_Permanent, vip.wStatus FROM arch.vwIOUPenalty AS vip
+			), cteiou AS (
+				SELECT wRefNo, wTranType, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wIOUType, wCreditDay, wCurDateTime, wPeriodCodeIn, wCheckOutDateTime FROM dbo.eIOUTran iou
+				UNION ALL 
+				SELECT wRefNo, wTranType, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wIOUType, wCreditDay, wCurDateTime, wPeriodCodeIn, wCheckOutDateTime FROM dbo.eSpecialIOUTran iou
 			)
 			INSERT INTO #tmpIOUPenalty
 			SELECT mc.wLocation AS wLocation, ip.wCurrCode
@@ -989,7 +1012,7 @@ BEGIN
 			INNER JOIN dbo.mCage cg
 				ON mc.wCompNo = cg.wCompNo
 				AND cg.wCageCode = '001'
-			LEFT JOIN dbo.eIOUTran iou
+			LEFT JOIN cteiou iou
 				ON RIGHT(iou.wTranType, 1) = 'O'
 				AND iou.wRefNo = ip.wRefNo
 			LEFT JOIN #tmpCurrRate curr
@@ -1003,16 +1026,20 @@ BEGIN
 				AND ip.wDisable_Current != 1
 				AND ip.wDisable_Permanent != 1
 				AND ip.wStatus = 'O'
-			GROUP BY mc.wLocation, ip.wCurrCode, ip.wCompNo, cg.wCageCodeIn
-		END
+			GROUP BY mc.wLocation, ip.wCurrCode, ip.wCompNo, cg.wCageCodeIn;
+		END;
 		ELSE
-		BEGIN
+		BEGIN;
 			WITH cteAllIOUPenalty AS (
 				SELECT eip.RowID, eip.wCurrCode, eip.wCurPenalty, eip.wTotSettleAmt, eip.wCurPenaltyHKD, eip.wTotSettleAmtHKD, 
 				 eip.wCompNo, eip.wAgentCodeIn, eip.wActionType, eip.wDisable_Current, eip.wDisable_Permanent, eip.wStatus, eip.wRefNo FROM dbo.eIOUPenalty AS eip
 				--  UNION ALL
 				--  SELECT vip.RowID, vip.wCurrCode, vip.wCurPenalty, vip.wTotSettleAmt, vip.wCurPenaltyHKD, vip.wTotSettleAmtHKD, 
 				--  vip.wCompNo, vip.wAgentCodeIn, vip.wActionType, vip.wDisable_Current, vip.wDisable_Permanent, vip.wStatus FROM arch.vwIOUPenalty AS vip
+			), cteiou AS (
+				SELECT wRefNo, wTranType, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wIOUType, wCreditDay, wCurDateTime, wPeriodCodeIn, wCheckOutDateTime FROM dbo.eIOUTran iou
+				UNION ALL 
+				SELECT wRefNo, wTranType, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wIOUType, wCreditDay, wCurDateTime, wPeriodCodeIn, wCheckOutDateTime FROM dbo.eSpecialIOUTran iou
 			)
 			INSERT INTO #tmpIOUPenalty
 			SELECT mc.wLocation AS wLocation, ip.wCurrCode
@@ -1026,7 +1053,7 @@ BEGIN
 			INNER JOIN dbo.mCage cg
 				ON mc.wCompNo = cg.wCompNo
 				AND cg.wCageCode = '001'
-			LEFT JOIN dbo.eIOUTran iou
+			LEFT JOIN cteiou iou
 				ON RIGHT(iou.wTranType, 1) = 'O'
 				AND iou.wRefNo = ip.wRefNo
 			LEFT JOIN #tmpCurrRate curr
@@ -1040,9 +1067,9 @@ BEGIN
 				AND ip.wDisable_Permanent != 1
 				AND ip.wStatus = 'O'
 				AND ip.wAgentCodeIn = @pAgentCodeIn
-			GROUP BY mc.wLocation, ip.wCurrCode, ip.wCompNo, cg.wCageCodeIn
+			GROUP BY mc.wLocation, ip.wCurrCode, ip.wCompNo, cg.wCageCodeIn;
 
-		END
+		END;
 
 		--SELECT * FROM #tmpIOUPenalty
 
@@ -1051,7 +1078,7 @@ BEGIN
 		FROM #RtnList rl
 		INNER JOIN
 		#tmpIOUPenalty ip ON rl.wCurrCode = ip.wCurrCode AND rl.wCompNo = ip.wCompNo
-		AND rl.wCageCodeIn = ip.wCageCodeIn
+		AND rl.wCageCodeIn = ip.wCageCodeIn;
 
 		--SELECT * FROM #RtnList
 		--RETURN
@@ -1119,7 +1146,7 @@ BEGIN
 				,  wDnLvlAgentCodeIn
 			)
 					
-		 	 exec spq.GetAgentSummaryCredit_UpLvl_V3 @pAgentCodeIn, 'N', 'A','HKD'
+		 	 exec spq.GetAgentSummaryCredit_UpLvl_V3 @pAgentCodeIn, 'N', 'A','HKD';
 
 		Select Top 1 
 			-- 全線 (包括自己)
@@ -1134,10 +1161,10 @@ BEGIN
 							wOutstanding_CH +
 							wOutstanding_Y +
 							wOutstanding_F + wOutstanding_POKER
-		 from #ResultCredit_UpLvl 
+		 from #ResultCredit_UpLvl; 
 
-		 set @sIOUAmount_M_ALL =isnull(@sIOUAmount_M_ALL, 0) 
-		 set @sIOUAmount_M_P=isnull(@sIOUAmount_M_P, 0)
+		 set @sIOUAmount_M_ALL =isnull(@sIOUAmount_M_ALL, 0); 
+		 set @sIOUAmount_M_P=isnull(@sIOUAmount_M_P, 0);
 
 		-- 信貸額概況V2 - By CurrCode
 		------------------------------------------------------------------
@@ -1162,12 +1189,12 @@ BEGIN
 			SELECT DISTINCT wSettleTranNo, wAgentCodeIn, wYearMth, wType FROM dbo.eSettleTranInstant AS esti WITH (nolock)
 			UNION ALL
 			SELECT DISTINCT wSettleTranNo, wAgentCodeIn, wYearMth, wType FROM arch.vwSettleTranInstant AS vsti WITH (nolock) WHERE @sUseArcheSettleTranInstant = 'Y'
-		)
-		 insert into #sSettleTranInstant (wAgentCodeIn , wCurrCode, wRolling, wRollingHKD)
+		),
+		cteRollTotal AS (		 
 			Select 
 				rd.wAgentCodeIn, rd.wCurrCode, 
-				sum(rd.wRolling * rd.wFxRateChip * -1),
-				sum(rd.wRolling * rd.wFxRateChip * mcp.wFxRateMonth *  -1)
+				sum(rd.wRolling * rd.wFxRateChip * -1) AS wRolling,
+				sum(rd.wRolling * rd.wFxRateChip * mcp.wFxRateMonth *  -1) AS wRollingHKD
 			from
 				cteAllSettleTranInstant inst with (nolock)
 			inner join 
@@ -1188,23 +1215,55 @@ BEGIN
 				and inst.wType ='NORMAL'				-- 正常即出交易, 而並非取消
 				and isnull(rt.wShowType,'') IN ('', 'BX', 'E')
 				and (@pLocation = '' OR @pLocation = mc.wLocation)
+				AND (rt.wIsHiddenPlay = 'N' OR @pWithHiddenPlay = 'Y')--OP#44927,保密玩
 			group by
 				rd.wAgentCodeIn, rd.wCurrCode
+
+			UNION ALL
+
+			SELECT rd.wAgentCodeIn, rd.wCurrCode
+				,SUM(rd.wRolling*rd.wFxRateChip) AS wRolling
+				,SUM(rd.wRolling*rd.wFxRateChip * mcp.wFxRateMonth) AS wRollingHKD
+			FROM #sAllRollTranDtl rd WITH (NOLOCK)
+			INNER JOIN #sAllRollTran t WITH (NOLOCK)
+				ON t.wTranNo = rd.wTranNo
+			INNER JOIN SUNERP.dbo.ProgramCentre pc
+				ON pc.RowID = t.wProgramCentreRID
+			left join 
+				#sCurrRate mcp ON rd.wCurrCode = mcp.wCurrCode
+			WHERE 
+				rd.wAgentCodeIn = @pAgentCodeIn
+				AND rd.wYear = @pYear
+				AND rd.wMonth = @pMonth
+				AND @sShowRoll = 'Y'
+				AND ISNULL(t.wShowType, '') IN ('', 'BX', 'E')
+				AND pc.RecStatus = 'C'
+				AND (t.wIsHiddenPlay = 'N' OR @pWithHiddenPlay = 'Y')--OP#44927,保密玩
+			GROUP BY rd.wAgentCodeIn, rd.wCurrCode
+		)
+		INSERT INTO #sSettleTranInstant (wAgentCodeIn , wCurrCode, wRolling, wRollingHKD)
+		SELECT 
+			crt.wAgentCodeIn,
+            crt.wCurrCode,
+            SUM(crt.wRolling),
+            SUM(crt.wRollingHKD) 
+		FROM cteRollTotal crt
+		GROUP BY crt.wAgentCodeIn, crt.wCurrCode;
 		
-			-- 折算港幣總和(即出轉碼)
-			Select 
-				@sRollingAmount_Instant=sum(wRollingHKD)
-			from
-				#sSettleTranInstant 
+		-- 折算港幣總和(即出轉碼)
+		Select 
+			@sRollingAmount_Instant=sum(wRollingHKD)
+		from
+			#sSettleTranInstant; 
 
 								
 		-------------------------------------------------------------------------------------------------------------------------
-		SELECT @sHoldChipAmt = SUM(thca.wHoldChipAmt * ISNULL(mcp.wFxRate,mcp.wFxRateDefault)) FROM  #tmpHoldChipAmt thca LEFT JOIN #sCurrRate mcp ON thca.wCurrCode = mcp.wCurrCode 
+		SELECT @sHoldChipAmt = SUM(thca.wHoldChipAmt * ISNULL(mcp.wFxRate,mcp.wFxRateDefault)) FROM  #tmpHoldChipAmt thca LEFT JOIN #sCurrRate mcp ON thca.wCurrCode = mcp.wCurrCode; 
 
 
 		INSERT INTO #RtnList (RowID,wCompNo, wCageCodeIn, wLocation, wCurrCode,wCurrCName,wAgentCodeIn,wIOUAmount,wIOUAmountHKD,wIOUExpireAmount,wIOUPenalty
 						  ,wIAmount,wBAmount,wRollingAmount,wExpAmount,wExpAmountUO,wBFExpAmount,wBFDrinkAmount,wPoints,wHoldChipAmt
-						  ,wIOUAmount_M_ALL, wIOUAmount_M_P)
+						  ,wIOUAmount_M_ALL, wIOUAmount_M_P, wChip_Discount)
 		SELECT (select count(*) FROM #RtnList)
 		,0 AS wCompNo
 		,'' AS wCageCodeIn
@@ -1228,9 +1287,10 @@ BEGIN
 		,@sHoldChipAmt AS wHoldChipAmt
 		,@sIOUAmount_M_ALL as wIOUAmount_M_ALL
 		,@sIOUAmount_M_P as wIOUAmount_M_P		
+		,SUM(ISNULL(rl.wChip_Discount,0) * ISNULL(mcp.wFxRate,mcp.wFxRateDefault)) AS wChip_Discount
 		FROM #RtnList rl
 		LEFT JOIN #sCurrRate mcp
-			ON rl.wCurrCode = mcp.wCurrCode
+			ON rl.wCurrCode = mcp.wCurrCode;
 		--LEFT JOIN #tmpIOUPenalty ip
 		--	ON rl.wCurrCode = ip.wCurrCode
 
@@ -1247,7 +1307,7 @@ BEGIN
 			inner join 
 				dbo.mCurrency mcc on mcc.wCurrCode=iou.wCurrCode
 			where 
-				not exists (Select wCurrCode from #RtnList where wCurrCode=iou.wCurrCode)
+				not exists (Select wCurrCode from #RtnList where wCurrCode=iou.wCurrCode);
 
 				
 		-- Update M 大數
@@ -1257,7 +1317,7 @@ BEGIN
 		from 
 			#RtnList r
 		inner join 
-			#sCredit_UpLvl_ByCurrCode iou on iou.wCurrCode =r.wCurrCode
+			#sCredit_UpLvl_ByCurrCode iou on iou.wCurrCode =r.wCurrCode;
 
 			
 			
@@ -1305,91 +1365,136 @@ BEGIN
 				,SUM(rt.wIOUAmount_M_ALL) as wIOUAmount_M_ALL
 				,SUM(rt.wIOUAmount_M_P) as wIOUAmount_M_P
 				,SUM(rt.wRollingAmount_Instant) as wRollingAmount_Instant
+				,SUM(ISNULL(rt.wChip_Discount,0)) AS wChip_Discount
 				--,Convert(NVARCHAR(30), '') AS wEntryStatus
 				--,Convert(NVARCHAR(100), '') AS wIntroducer
 				--,wLstEntryDate = NULL
 				--,wMthEntryCount = 0
-				--,wLst30DayEntryCount = 0
+				--,wLst30DayEntryCount = 0				
 			FROM #RtnList rt
 			--LEFT JOIN #tmpIOUPenalty ip
 			--	ON rt.wCurrCode = ip.wCurrCode
 			GROUP BY
 				rt.wCurrCode, wCurrCName
 				--SELECT * FROM @sRtnLst
+		), cteAgentBalDtl AS (
+			Select 
+				e.RowID
+				,e.wCurrCode 
+				,e.wCurrCName
+				,e.wAgentCodeIn
+				,e.wIOUAmount
+				,e.wIOUExpireAmount
+				,e.wIOUPenalty
+				,e.wIAmount
+				,e.wBAmount
+				,e.wRollingAmount
+				,e.wExpAmount
+				,e.wExpAmountUO
+				,e.wBFExpAmount
+				,e.wBFDrinkAmount
+				,e.Points
+				,CASE WHEN e.wCurrCode = '' THEN ISNULL(e.wHoldChipAmt,0) ELSE ISNULL(thca.wHoldChipAmt,0) END AS wHoldChipAmt
+				,(case when e.wCurrCode='' then e.wIOUAmount_M_ALL else isnull(iou.wIOUAmount_M_ALL,0) end) as wIOUAmount_M_ALL
+				,(case when e.wCurrCode='' then e.wIOUAmount_M_P else isnull(iou.wIOUAmount_M_P,0) end) as wIOUAmount_M_P
+				,(case when e.wCurrCode='' then isnull(@sRollingAmount_Instant,0) else isnull(inst.wRolling, 0) end) as wRollingAmount_Instant
+				,CASE WHEN mabd.wSCC_Bal_before < 0 THEN 0 ELSE mabd.wSCC_Bal_before END AS wSCC_Bal_before
+				,CASE WHEN mabd.wSCC_Bal_before < 0 THEN 0 ELSE mabd.wSCC_Bal_before END * ISNULL(mcp.wFxRate,mcp.wFxRateDefault) AS wSCC_Bal_before_HKD 
+				,CASE WHEN mabd.wSCC_Bal_before < 0 THEN mabd.wSCC_Bal_after + mabd.wSCC_Bal_before ELSE mabd.wSCC_Bal_after END AS wSCC_Bal_after
+				,CASE WHEN mabd.wSCC_Bal_before < 0 THEN mabd.wSCC_Bal_after + mabd.wSCC_Bal_before ELSE mabd.wSCC_Bal_after END * ISNULL(mcp.wFxRate,mcp.wFxRateDefault) AS wSCC_Bal_after_HKD 
+				,e.wChip_Discount
+			from 
+				cteTran e
+			left join 
+				#sCredit_UpLvl_ByCurrCode iou on iou.wCurrCode =e.wCurrCode
+			left join 
+				#sSettleTranInstant inst on inst.wCurrCode =e.wCurrCode
+			LEFT JOIN 
+				#tmpHoldChipAmt thca ON e.wCurrCode = thca.wCurrCode
+			LEFT JOIN dbo.mAgentBalDtl mabd ON 
+				e.wAgentCodeIn = mabd.wAgentCodeIn
+				AND mabd.wCurrCode = e.wCurrCode	
+			LEFT JOIN #sCurrRate mcp
+				ON e.wCurrCode = mcp.wCurrCode		
+		), cteAgentBalDtl_HKD AS (
+			SELECT TOP 1 SUM(wSCC_Bal_before_HKD) AS wSCC_Bal_before_HKD
+			,SUM(wSCC_Bal_after_HKD) AS wSCC_Bal_after_HKD
+			FROM cteAgentBalDtl dtl WHERE dtl.wCurrCode <> ''
 		)
-		Select 
-			e.RowID
-			,e.wCurrCode 
-			,e.wCurrCName
-			,e.wAgentCodeIn
-			,e.wIOUAmount
-			,e.wIOUExpireAmount
-			,e.wIOUPenalty
-			,e.wIAmount
-			,e.wBAmount
-			,e.wRollingAmount
-			,e.wExpAmount
-			,e.wExpAmountUO
-			,e.wBFExpAmount
-			,e.wBFDrinkAmount
-			,e.Points
-			,CASE WHEN e.wCurrCode = '' THEN ISNULL(e.wHoldChipAmt,0) ELSE ISNULL(thca.wHoldChipAmt,0) END AS wHoldChipAmt
-			,(case when e.wCurrCode='' then e.wIOUAmount_M_ALL else isnull(iou.wIOUAmount_M_ALL,0) end) as wIOUAmount_M_ALL
-			,(case when e.wCurrCode='' then e.wIOUAmount_M_P else isnull(iou.wIOUAmount_M_P,0) end) as wIOUAmount_M_P
-			,(case when e.wCurrCode='' then isnull(@sRollingAmount_Instant,0) else isnull(inst.wRolling, 0) end) as wRollingAmount_Instant
-		from 
-			cteTran e
-		left join 
-			#sCredit_UpLvl_ByCurrCode iou on iou.wCurrCode =e.wCurrCode
-		left join 
-			#sSettleTranInstant inst on inst.wCurrCode =e.wCurrCode
-		LEFT JOIN 
-			#tmpHoldChipAmt thca ON e.wCurrCode = thca.wCurrCode
 
+		SELECT rtn.RowID,
+               rtn.wCurrCode,
+               rtn.wCurrCName,
+               rtn.wAgentCodeIn,
+               rtn.wIOUAmount,
+               rtn.wIOUExpireAmount,
+               rtn.wIOUPenalty,
+               rtn.wIAmount,
+               ISNULL(rtn.wBAmount,0) AS wBAmount,
+               rtn.wRollingAmount,
+               rtn.wExpAmount,
+               rtn.wExpAmountUO,
+               rtn.wBFExpAmount,
+               rtn.wBFDrinkAmount,
+               rtn.Points,
+               rtn.wHoldChipAmt,
+               rtn.wIOUAmount_M_ALL,
+               rtn.wIOUAmount_M_P,
+               rtn.wRollingAmount_Instant,
+               CASE WHEN rtn.wCurrCode = '' THEN (SELECT wSCC_Bal_before_HKD FROM cteAgentBalDtl_HKD) ELSE rtn.wSCC_Bal_before END AS wSCC_Bal_before,
+			   CASE WHEN rtn.wCurrCode = '' THEN (SELECT wSCC_Bal_after_HKD FROM cteAgentBalDtl_HKD) ELSE rtn.wSCC_Bal_after END AS wSCC_Bal_after,
+			   rtn.wChip_Discount
+		FROM cteAgentBalDtl rtn
+		ORDER BY rtn.wCurrCode;
+
+
+		
 	--END
 
 	IF OBJECT_ID('tempdb..#tmpIOUPenalty') IS NOT NULL
-		DROP TABLE #tmpIOUPenalty
+		DROP TABLE #tmpIOUPenalty;
 
 	IF OBJECT_ID('tempdb..#RtnList') IS NOT NULL
-		DROP TABLE #RtnList
+		DROP TABLE #RtnList;
 
 	IF OBJECT_ID('tempdb..#sCurrRate') IS NOT NULL
-		DROP TABLE #sCurrRate
+		DROP TABLE #sCurrRate;
 
 	IF OBJECT_ID('tempdb..#CommList') IS NOT NULL
-		DROP TABLE #CommList
+		DROP TABLE #CommList;
 
 	IF OBJECT_ID('tempdb..#sTmpLevelList') IS NOT NULL
-		DROP TABLE #sTmpLevelList
+		DROP TABLE #sTmpLevelList;
 
 	IF OBJECT_ID('tempdb..#tmpHoldChipAmt') IS NOT NULL
-		DROP TABLE #tmpHoldChipAmt
+		DROP TABLE #tmpHoldChipAmt;
 
 	IF OBJECT_ID('tempdb..#ResultCredit_UpLvl') IS NOT NULL
-		DROP TABLE #ResultCredit_UpLvl
+		DROP TABLE #ResultCredit_UpLvl;
 	
 	IF object_id('tempdb..#tmpAgentLvl') IS NOT NULL
-		DROP TABLE #tmpAgentLvl
+		DROP TABLE #tmpAgentLvl;
 	
 	IF object_id('tempdb..#sCredit_UpLvl_ByCurrCode') IS NOT NULL
-		DROP TABLE #sCredit_UpLvl_ByCurrCode
+		DROP TABLE #sCredit_UpLvl_ByCurrCode;
 
 	IF object_id('tempdb..#sSettleTranInstant') IS NOT NULL
-		DROP TABLE #sSettleTranInstant
+		DROP TABLE #sSettleTranInstant;
 		
 	IF object_id('tempdb..#sAllRollTranDtl') IS NOT NULL
-		DROP TABLE #sAllRollTranDtl
+		DROP TABLE #sAllRollTranDtl;
 
 	IF object_id('tempdb..#sAllRollTran') IS NOT NULL
-		DROP TABLE #sAllRollTran
+		DROP TABLE #sAllRollTran;
 
 	IF object_id('tempdb..#tmpCurrRate') IS NOT NULL
-		DROP TABLE #tmpCurrRate
-END
+		DROP TABLE #tmpCurrRate;
+END;
 
 
 SET ANSI_NULLS ON
+
+
 
 
 

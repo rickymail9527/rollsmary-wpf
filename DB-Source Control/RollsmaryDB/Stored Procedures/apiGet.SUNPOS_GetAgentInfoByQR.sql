@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-Create PROCEDURE [apiGet].[SUNPOS_GetAgentInfoByQR]
+CREATE PROCEDURE [apiGet].[SUNPOS_GetAgentInfoByQR]
 (
     -- exec [apiGet].[BTM_GetAgentInfoByQR] '10000000010187'
 	--2020-08-07 Agent的wAuSunTrip,wAuShopping,wAuRest 要為true

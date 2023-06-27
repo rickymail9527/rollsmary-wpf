@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 
 
-create PROCEDURE  [apiGet].[SUN_GetAgentCommission]
+CREATE PROCEDURE  [apiGet].[SUN_GetAgentCommission]
 (	
 	/*
 	SUN Apps 2016, 

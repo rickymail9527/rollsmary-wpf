@@ -122,7 +122,7 @@ BEGIN
 	   wReservedByCName = ISNULL(mu.wCName, ''),
 	   wIsReserved = IIF(ISNULL(mu.wCName, '') = '', 'N', 'Y'),
 	   wIsBPlay = IIF(ISNULL(ebpt.wTelebetSessionID, 0) = 0, 'N', 'Y'),
-	   wIsExtGrp,
+	   wIsExtGrp = 'N',
 	   mctl.wIsVoiceCall
     FROM dbo.mCustomerTelebetLog mctl
     INNER JOIN #tmp fil ON fil.RowID = mctl.RowID

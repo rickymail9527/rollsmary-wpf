@@ -155,7 +155,66 @@ BEGIN
 		wProgramRollingBPlay NUMERIC(22, 4) NOT NULL,
 		wProgramRollingBPlayHKD NUMERIC(22, 4) NOT NULL,
 		wWinLossProgramAPlay NUMERIC(22, 4) NOT NULL,
-		wWinLossProgramAPlayHKD NUMERIC(22, 4) NOT NULL
+		wWinLossProgramAPlayHKD NUMERIC(22, 4) NOT NULL,
+		--wIsHiddenPlay CHAR(1) = 'N'--#OP44927,保密玩
+		wRollingHiddenPlay    NUMERIC(22, 4) NOT NULL,--#OP44927,保密玩
+		wRollingHiddenPlayHKD NUMERIC(22, 4) NOT NULL,--#OP44927,保密玩
+        wRollingAPlay_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingAPlayHKD_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingKeyAPlay_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingKeyAPlayHKD_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingClosedAPlay_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingClosedAPlayHKD_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingInstantSettledAPlay_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingInstantSettledAPlayHKD_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        --wRollingEasyBetSettledAPlay_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        --wRollingEasyBetSettledAPlayHKD_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        --wRollingEasyBetSettledBPlay_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        --wRollingEasyBetSettledBPlayHKD_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        --wRollingEasyBetSettledAPlay_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        --wRollingEasyBetSettledAPlayHKD_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        --wRollingEasyBetSettledBPlay_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        --wRollingEasyBetSettledBPlayHKD_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        --wRollingBPlay_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        --wRollingBPlayHKD_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        --wRollingKeyBPlay_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        --wRollingKeyBPlayHKD_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        --wRollingClosedBPlay_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        --wRollingClosedBPlayHKD_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingInstantSettledBPlay_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingInstantSettledBPlayHKD_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingAPlay_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingAPlayHKD_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingAPlayTypeC_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingAPlayTypeS_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingAPlayTypeI_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingAPlayTypeCI_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingAPlayTypeMI_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingAPlayTypeCHKD_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingAPlayTypeSHKD_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingAPlayTypeIHKD_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingAPlayTypeCIHKD_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingAPlayTypeMIHKD_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingBPlay_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingBPlayHKD_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingBPlayTypeC_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingBPlayTypeS_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingBPlayTypeI_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingBPlayTypeCI_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingBPlayTypeMI_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingBPlayTypeCHKD_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingBPlayTypeSHKD_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingBPlayTypeIHKD_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingBPlayTypeCIHKD_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wRollingBPlayTypeMIHKD_WithoutInstant_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wProgramRollingAPlay_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wProgramRollingAPlayHKD_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wProgramRollingBPlay_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wProgramRollingBPlayHKD_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wWinLoss_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wWinLossHKD_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wWinLossProgram_HiddenPlay NUMERIC(22, 4) NOT NULL,
+        wWinLossProgramHKD_HiddenPlay NUMERIC(22, 4) NOT NULL,
     );
     -----------------------------------------------
     -- Create Tmp Table
@@ -172,7 +231,7 @@ BEGIN
 	   r.wCurrCode, r.wCardCode, r.wRolling, r.wRollingKey, r.wCustWinLoss, r.wStatus, r.wStatus_Place, r.wStatus_SMS, r.wPeriodCodeIn, r.wUpdBy, r.wUpdDt,
 	   r.wAgentStaffName, r.wSettleInstantTranNo, r.wIsOperateTran, r.wIsGrpFirst, r.wIsCageFirst, r.wFxRate, r.wIsPotentialAgent, r.wPotentialFollowUpBy,
 	   r.wPotentialFollowUpDt, r.wTableType, r.wRefNoOperate, r.wRefNoForeign, r.wRefNoBPlay, r.wShowType, r.wTelbSessionID, r.wCustType, r.wPlayType,
-	   r.wIsSCGunner, r.wPointSettleType, r.wTableCheckOutAmt, r.wTips, r.wWinLoss, r.wGuid
+	   r.wIsSCGunner, r.wPointSettleType, r.wTableCheckOutAmt, r.wTips, r.wWinLoss, r.wGuid, r.wIsHiddenPlay
     INTO #tmpRollTran
     FROM dbo.eRollTran r WITH (NOLOCK)
     WHERE 1 <> 1;
@@ -271,6 +330,7 @@ BEGIN
 				  )
 	   )
 	   INSERT INTO #tmpRollTranDtl SELECT * FROM cteAllRollTranDtl rtd;
+	--    SELECT * FROM #tmpRollTranDtl --testing
     --WHERE (   @pCompNo = 0
     --  OR rtd.wCompNo = @pCompNo
     --  )
@@ -505,12 +565,12 @@ BEGIN
 	;WITH cteAllRollTran AS
     (
 	   SELECT CASE WHEN ert.wShowType = 'BE' AND ttapb.AdmissionID IS NOT NULL THEN 'BEX' ELSE ert.wShowType END AS wShowType, 
-	   wTranNo, wStatus, wTelbSessionID, wAgentCodeIn, wCurrCode, wProgramCentreRID
+	   wTranNo, wStatus, wTelbSessionID, wAgentCodeIn, wCurrCode, wProgramCentreRID, ert.wIsHiddenPlay AS wIsHiddenPlay
 	   FROM dbo.eRollTran AS ert WITH (NOLOCK)
 	   LEFT JOIN #TelebetTranAPlayBEX ttapb
 			ON wTelbSessionID = ttapb.AdmissionID
 	   UNION ALL
-	   SELECT wShowType, wTranNo, wStatus, wTelbSessionID, wAgentCodeIn, wCurrCode, wProgramCentreRID FROM arch.vwRollTran AS vrt WITH (NOLOCK)
+	   SELECT wShowType, wTranNo, wStatus, wTelbSessionID, wAgentCodeIn, wCurrCode, wProgramCentreRID, vrt.wIsHiddenPlay AS wIsHiddenPlay FROM arch.vwRollTran AS vrt WITH (NOLOCK)
     ),
     cteAllRollTranDtlRatio AS (
 	   SELECT wRollTypeCode, wRollRatio, wReferRID FROM dbo.eRollTranDtlRatio AS ertdr WITH (NOLOCK)
@@ -580,7 +640,8 @@ BEGIN
 		  wRollingBPlayTypeSHKD_WithoutInstant = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') AND ertdr.wRollTypeCode = 'S' THEN IIF(ISNULL(rtdI.wSettleInstantTranNo, '') <> '', 0, ertdr.wRollRatio * rtdI.wFxRate * rtdI.wFxRateChip) ELSE 0 END), 0),
 		  wRollingBPlayTypeIHKD_WithoutInstant = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') AND ertdr.wRollTypeCode = 'I' THEN IIF(ISNULL(rtdI.wSettleInstantTranNo, '') <> '', 0, ertdr.wRollRatio * rtdI.wFxRate * rtdI.wFxRateChip) ELSE 0 END), 0),
 		  wRollingBPlayTypeCIHKD_WithoutInstant = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') AND ertdr.wRollTypeCode = 'CI' THEN IIF(ISNULL(rtdI.wSettleInstantTranNo, '') <> '', 0, ertdr.wRollRatio * rtdI.wFxRate * rtdI.wFxRateChip) ELSE 0 END), 0),
-		  wRollingBPlayTypeMIHKD_WithoutInstant = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') AND ertdr.wRollTypeCode = 'MI' THEN IIF(ISNULL(rtdI.wSettleInstantTranNo, '') <> '', 0, ertdr.wRollRatio * rtdI.wFxRate * rtdI.wFxRateChip) ELSE 0 END), 0)
+		  wRollingBPlayTypeMIHKD_WithoutInstant = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') AND ertdr.wRollTypeCode = 'MI' THEN IIF(ISNULL(rtdI.wSettleInstantTranNo, '') <> '', 0, ertdr.wRollRatio * rtdI.wFxRate * rtdI.wFxRateChip) ELSE 0 END), 0),
+		  rt.wIsHiddenPlay
 	   FROM #tmpRollTranDtl AS rtdI
 	   INNER JOIN cteAllRollTranDtlRatio AS ertdr WITH (NOLOCK) ON rtdI.RowID = ertdr.wReferRID
 	   INNER JOIN cteAllRollTran AS rt WITH (NOLOCK) ON rtdI.wTranNo = rt.wTranNo
@@ -590,7 +651,8 @@ BEGIN
 			  rtdI.wCompNo,
 			  rt.wCurrCode,
 			  rtdI.wCageCodeIn,
-			  rtdI.wYear + rtdI.wMonth
+			  rtdI.wYear + rtdI.wMonth,
+			  rt.wIsHiddenPlay
     ),
 	    cteForeignTran AS
     (
@@ -644,12 +706,24 @@ BEGIN
 		  rtdI.wCageCodeIn,
 		  rt.wCurrCode,
 		  wYearMth = rtdI.wYear + rtdI.wMonth,
+		  ----overall hiddenPlay--OP#44927,保密玩
+		  wRollingHiddenPlay = ISNULL(SUM(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling ELSE 0 END), 0),
+		  wRollingHiddenPlayHKD = ISNULL(SUM(CASE WHEN  rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
+
 		  wRollingAPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') THEN rtdI.wRolling ELSE 0 END), 0),
 		  wRollingAPlayHKD = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
 		  wRollingKeyAPlay = ISNULL(SUM(CASE WHEN rtdI.wSetType = 'KEY' AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') THEN rtdI.wRolling ELSE 0 END), 0),
 		  wRollingKeyAPlayHKD = ISNULL(SUM(CASE WHEN rtdI.wSetType = 'KEY' AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
 		  wRollingClosedAPlay = ISNULL(SUM(CASE WHEN rt.wStatus = 'C' AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') THEN rtdI.wRolling ELSE 0 END), 0),
 		  wRollingClosedAPlayHKD = ISNULL(SUM(CASE WHEN rt.wStatus = 'C' AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
+		  ----hiddenPlay of APlay--OP#44927,保密玩
+		  wRollingAPlay_HiddenPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling ELSE 0 END), 0),
+		  wRollingAPlayHKD_HiddenPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
+		  wRollingKeyAPlay_HiddenPlay = ISNULL(SUM(CASE WHEN rtdI.wSetType = 'KEY' AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling ELSE 0 END), 0),
+		  wRollingKeyAPlayHKD_HiddenPlay = ISNULL(SUM(CASE WHEN rtdI.wSetType = 'KEY' AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
+		  wRollingClosedAPlay_HiddenPlay = ISNULL(SUM(CASE WHEN rt.wStatus = 'C' AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling ELSE 0 END), 0),
+		  wRollingClosedAPlayHKD_HiddenPlay = ISNULL(SUM(CASE WHEN rt.wStatus = 'C' AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
+
 		  --wTelAPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') THEN rtdI.wRolling ELSE 0 END), 0),
 		  --wTelAPlayHKD = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
 		  wTelAPlay = ISNULL(SUM(IIF(rtdI.wDate <= '2019-03-30',
@@ -681,6 +755,16 @@ BEGIN
 											    END
 											), 0
 										 ),
+		  --hiddenPlay of instantSettleAplay--OP#44927,保密玩
+		  wRollingInstantSettledAPlay_HiddenPlay = ISNULL(SUM(CASE WHEN ISNULL(rtdI.wSettleInstantTranNo, '') != '' AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling ELSE 0 END), 0),
+		  wRollingInstantSettledAPlayHKD_HiddenPlay = ISNULL(SUM(   CASE
+												    WHEN ISNULL(rtdI.wSettleInstantTranNo, '') != ''
+													    AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip
+												    ELSE 0
+											    END
+											), 0
+										 ),
+
 		  wRollingAPlayTypeC = ISNULL(MAX(crtdr.wRollingAPlayTypeC), 0),
 		  wRollingAPlayTypeS = ISNULL(MAX(crtdr.wRollingAPlayTypeS), 0),
 		  wRollingAPlayTypeI = ISNULL(MAX(crtdr.wRollingAPlayTypeI), 0),
@@ -732,12 +816,62 @@ BEGIN
 																		 CASE WHEN ISNULL(rt.wShowType, '') IN ('BE') AND tt.TelbTranVer = 2 AND ISNULL(rtdI.wSettleInstantTranNo, '')='' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END
 																		)
 																	), 0),
+		  ---- hidden play of Easy Bet--OP#44927,保密玩
+		  --wRollingEasyBetSettledAPlay_HiddenPlay = ISNULL(SUM(IIF(rtdI.wDate <= '2019-03-30',
+    --                                                            CASE WHEN ISNULL(rt.wShowType, '') IN ('E') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling ELSE 0 END,
+    --                                                            CASE WHEN ISNULL(rt.wShowType, '') IN ('BEX', 'E') AND tt.TelbTranVer = 2 AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling ELSE 0 END
+    --                                                            )
+    --                                                        ), 0),
+		  --wRollingEasyBetSettledAPlayHKD_HiddenPlay = ISNULL(SUM(IIF(rtdI.wDate <= '2019-03-30',
+    --                                                                CASE WHEN ISNULL(rt.wShowType, '') IN ('E') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END,
+    --                                                                CASE WHEN ISNULL(rt.wShowType, '') IN ('BEX', 'E') AND tt.TelbTranVer = 2 AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END
+    --                                                                )
+    --                                                            ), 0),
+		  --wRollingEasyBetSettledBPlay_HiddenPlay = ISNULL(SUM(IIF(rtdI.wDate <= '2019-03-30',
+    --                                                            CASE WHEN ISNULL(rt.wShowType, '') IN ('BE') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling ELSE 0 END,
+    --                                                            CASE WHEN ISNULL(rt.wShowType, '') IN ('BE') AND tt.TelbTranVer = 2 AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling ELSE 0 END
+    --                                                            )
+    --                                                        ), 0),
+		  --wRollingEasyBetSettledBPlayHKD_HiddenPlay = ISNULL(SUM(IIF(rtdI.wDate <= '2019-03-30',
+    --                                                                CASE WHEN ISNULL(rt.wShowType, '') IN ('BE') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END,
+    --                                                                CASE WHEN ISNULL(rt.wShowType, '') IN ('BE') AND tt.TelbTranVer = 2 AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END
+    --                                                                )
+    --                                                            ), 0),
+		  --wRollingEasyBetSettledAPlay_WithoutInstant_HiddenPlay = ISNULL(SUM(IIF(rtdI.wDate <= '2019-03-30',
+    --                                                                            CASE WHEN ISNULL(rt.wShowType, '') IN ('E') AND ISNULL(rtdI.wSettleInstantTranNo, '')='' AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling ELSE 0 END,
+    --                                                                            CASE WHEN ISNULL(rt.wShowType, '') IN ('BEX', 'E') AND tt.TelbTranVer = 2 AND ISNULL(rtdI.wSettleInstantTranNo, '')='' AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling ELSE 0 END
+    --                                                                            )
+    --                                                                        ), 0),
+		  --wRollingEasyBetSettledAPlayHKD_WithoutInstant_HiddenPlay = ISNULL(SUM(IIF(rtdI.wDate <= '2019-03-30',
+    --                                                                                CASE WHEN ISNULL(rt.wShowType, '') IN ('E') AND ISNULL(rtdI.wSettleInstantTranNo, '')='' AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END,
+    --                                                                                CASE WHEN ISNULL(rt.wShowType, '') IN ('BEX', 'E') AND tt.TelbTranVer = 2 AND ISNULL(rtdI.wSettleInstantTranNo, '')='' AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END
+    --                                                                                )
+    --                                                                            ), 0),
+		  --wRollingEasyBetSettledBPlay_WithoutInstant_HiddenPlay = ISNULL(SUM(IIF(rtdI.wDate <= '2019-03-30',
+    --                                                                            CASE WHEN ISNULL(rt.wShowType, '') IN ('BE') AND ISNULL(rtdI.wSettleInstantTranNo, '')='' AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling ELSE 0 END,
+    --                                                                            CASE WHEN ISNULL(rt.wShowType, '') IN ('BE') AND tt.TelbTranVer = 2 AND ISNULL(rtdI.wSettleInstantTranNo, '')='' AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling ELSE 0 END
+    --                                                                            )
+    --                                                                        ), 0),
+		  --wRollingEasyBetSettledBPlayHKD_WithoutInstant_HiddenPlay = ISNULL(SUM(IIF(rtdI.wDate <= '2019-03-30',
+    --                                                                                CASE WHEN ISNULL(rt.wShowType, '') IN ('BE') AND ISNULL(rtdI.wSettleInstantTranNo, '')='' AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END,
+    --                                                                                CASE WHEN ISNULL(rt.wShowType, '') IN ('BE') AND tt.TelbTranVer = 2 AND ISNULL(rtdI.wSettleInstantTranNo, '')='' AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END
+    --                                                                                )
+    --                                                                            ), 0),
+
 		  wRollingBPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN rtdI.wRolling ELSE 0 END), 0),
 		  wRollingBPlayHKD = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
 		  wRollingKeyBPlay = ISNULL(SUM(CASE WHEN rtdI.wSetType = 'KEY' AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN rtdI.wRolling ELSE 0 END), 0),
 		  wRollingKeyBPlayHKD = ISNULL(SUM(CASE WHEN rtdI.wSetType = 'KEY' AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
 		  wRollingClosedBPlay = ISNULL(SUM(CASE WHEN rt.wStatus = 'C' AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN rtdI.wRolling ELSE 0 END), 0),
 		  wRollingClosedBPlayHKD = ISNULL(SUM(CASE WHEN rt.wStatus = 'C' AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
+		  ----hiddenplay of BPlay--OP#44927,保密玩
+		  --wRollingBPlay_HiddenPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling ELSE 0 END), 0),
+		  --wRollingBPlayHKD_HiddenPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
+		  --wRollingKeyBPlay_HiddenPlay = ISNULL(SUM(CASE WHEN rtdI.wSetType = 'KEY' AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling ELSE 0 END), 0),
+		  --wRollingKeyBPlayHKD_HiddenPlay = ISNULL(SUM(CASE WHEN rtdI.wSetType = 'KEY' AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
+		  --wRollingClosedBPlay_HiddenPlay = ISNULL(SUM(CASE WHEN rt.wStatus = 'C' AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling ELSE 0 END), 0),
+		  --wRollingClosedBPlayHKD_HiddenPlay = ISNULL(SUM(CASE WHEN rt.wStatus = 'C' AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
+
 		  --wTelBPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN rtdI.wRolling ELSE 0 END), 0),
 		  --wTelBPlayHKD = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
 		  wTelBPlay = ISNULL(SUM(IIF(rtdI.wDate <= '2019-03-30', 
@@ -768,6 +902,15 @@ BEGIN
 											    END
 											), 0
 										 ),
+		  --hiddenPlay of InstantSettled--OP#44927,保密玩
+		  wRollingInstantSettledBPlay_HiddenPlay = ISNULL(SUM(CASE WHEN ISNULL(rtdI.wSettleInstantTranNo, '') != '' AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling ELSE 0 END), 0),
+		  wRollingInstantSettledBPlayHKD_HiddenPlay = ISNULL(SUM(   CASE
+															WHEN ISNULL(rtdI.wSettleInstantTranNo, '') != ''
+																AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip
+															ELSE 0
+														END
+													), 0
+												 ),
 		  wRollingBPlayTypeC = ISNULL(MAX(crtdr.wRollingBPlayTypeC), 0),
 		  wRollingBPlayTypeS = ISNULL(MAX(crtdr.wRollingBPlayTypeS), 0),
 		  wRollingBPlayTypeI = ISNULL(MAX(crtdr.wRollingBPlayTypeI), 0),
@@ -802,12 +945,43 @@ BEGIN
 		  wRollingBPlayTypeIHKD_WithoutInstant = ISNULL(MAX(crtdr.wRollingBPlayTypeIHKD_WithoutInstant), 0),
 		  wRollingBPlayTypeCIHKD_WithoutInstant = ISNULL(MAX(crtdr.wRollingBPlayTypeCIHKD_WithoutInstant), 0),
 		  wRollingBPlayTypeMIHKD_WithoutInstant = ISNULL(MAX(crtdr.wRollingBPlayTypeMIHKD_WithoutInstant), 0),
+		  --HiddenPlay of withoutInstant--OP#44927,保密玩
+		  wRollingAPlay_WithoutInstant_HiddenPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') AND rt.wIsHiddenPlay = 'Y' THEN IIF(ISNULL(rtdI.wSettleInstantTranNo, '') <> '', 0, rtdI.wRolling) ELSE 0 END), 0),
+		  wRollingAPlayHKD_WithoutInstant_HiddenPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') AND rt.wIsHiddenPlay = 'Y' THEN IIF(ISNULL(rtdI.wSettleInstantTranNo, '') <> '', 0, rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip) ELSE 0 END), 0),
+          wRollingAPlayTypeC_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingAPlayTypeC_WithoutInstant ELSE 0 END), 0),
+		  wRollingAPlayTypeS_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingAPlayTypeS_WithoutInstant ELSE 0 END), 0),
+		  wRollingAPlayTypeI_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingAPlayTypeI_WithoutInstant ELSE 0 END), 0),
+		  wRollingAPlayTypeCI_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingAPlayTypeCI_WithoutInstant ELSE 0 END), 0),
+		  wRollingAPlayTypeMI_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingAPlayTypeMI_WithoutInstant ELSE 0 END), 0),
+		  wRollingAPlayTypeCHKD_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingAPlayTypeCHKD_WithoutInstant ELSE 0 END), 0),
+		  wRollingAPlayTypeSHKD_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingAPlayTypeSHKD_WithoutInstant ELSE 0 END), 0),
+		  wRollingAPlayTypeIHKD_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingAPlayTypeIHKD_WithoutInstant ELSE 0 END), 0),
+		  wRollingAPlayTypeCIHKD_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingAPlayTypeCIHKD_WithoutInstant ELSE 0 END), 0),
+		  wRollingAPlayTypeMIHKD_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingAPlayTypeMIHKD_WithoutInstant ELSE 0 END), 0),
+		  wRollingBPlay_WithoutInstant_HiddenPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') AND rt.wIsHiddenPlay = 'Y' THEN IIF(ISNULL(rtdI.wSettleInstantTranNo, '') <> '', 0, rtdI.wRolling) ELSE 0 END), 0),
+		  wRollingBPlayHKD_WithoutInstant_HiddenPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') AND rt.wIsHiddenPlay = 'Y' THEN IIF(ISNULL(rtdI.wSettleInstantTranNo, '') <> '', 0, rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip) ELSE 0 END), 0),
+          wRollingBPlayTypeC_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingBPlayTypeC_WithoutInstant ELSE 0 END), 0),
+		  wRollingBPlayTypeS_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingBPlayTypeS_WithoutInstant ELSE 0 END), 0),
+		  wRollingBPlayTypeI_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingBPlayTypeI_WithoutInstant ELSE 0 END), 0),
+		  wRollingBPlayTypeCI_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingBPlayTypeCI_WithoutInstant ELSE 0 END), 0),
+		  wRollingBPlayTypeMI_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingBPlayTypeMI_WithoutInstant ELSE 0 END), 0),
+		  wRollingBPlayTypeCHKD_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingBPlayTypeCHKD_WithoutInstant ELSE 0 END), 0),
+		  wRollingBPlayTypeSHKD_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingBPlayTypeSHKD_WithoutInstant ELSE 0 END), 0),
+		  wRollingBPlayTypeIHKD_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingBPlayTypeIHKD_WithoutInstant ELSE 0 END), 0),
+		  wRollingBPlayTypeCIHKD_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingBPlayTypeCIHKD_WithoutInstant ELSE 0 END), 0),
+		  wRollingBPlayTypeMIHKD_WithoutInstant_HiddenPlay = ISNULL(MAX(CASE WHEN rt.wIsHiddenPlay = 'Y' THEN crtdr.wRollingBPlayTypeMIHKD_WithoutInstant ELSE 0 END), 0),
+
 		  wRollingSecretPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ('BX') THEN rtdI.wRolling ELSE 0 END), 0),
 		  wRollingSecretPlayHKD = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ('BX') THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
 		  wProgramRollingAPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wProgramCentreRID, 0) <> 0 AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') THEN rtdI.wRolling ELSE 0 END), 0),
 		  wProgramRollingAPlayHKD = ISNULL(SUM(CASE WHEN ISNULL(rt.wProgramCentreRID, 0) <> 0 AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
 		  wProgramRollingBPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wProgramCentreRID, 0) <> 0 AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN rtdI.wRolling ELSE 0 END), 0),
-		  wProgramRollingBPlayHKD = ISNULL(SUM(CASE WHEN ISNULL(rt.wProgramCentreRID, 0) <> 0 AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0)
+		  wProgramRollingBPlayHKD = ISNULL(SUM(CASE WHEN ISNULL(rt.wProgramCentreRID, 0) <> 0 AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
+		  --hiddenPlay of Program--OP#44927,保密玩
+		  wProgramRollingAPlay_HiddenPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wProgramCentreRID, 0) <> 0 AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling ELSE 0 END), 0),
+		  wProgramRollingAPlayHKD_HiddenPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wProgramCentreRID, 0) <> 0 AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
+		  wProgramRollingBPlay_HiddenPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wProgramCentreRID, 0) <> 0 AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling ELSE 0 END), 0),
+		  wProgramRollingBPlayHKD_HiddenPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wProgramCentreRID, 0) <> 0 AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') AND rt.wIsHiddenPlay = 'Y' THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0)
 	   FROM #tmpRollTranDtl AS rtdI
 	   INNER JOIN cteAllRollTran AS rt WITH (NOLOCK) ON rtdI.wTranNo = rt.wTranNo
 	   LEFT JOIN cteRollTranDtlRatio AS crtdr ON rtdI.wDate = crtdr.wDate
@@ -816,6 +990,7 @@ BEGIN
 										AND rt.wCurrCode = crtdr.wCurrCode
 										AND rtdI.wCageCodeIn = crtdr.wCageCodeIn
 										AND rtdI.wYear + rtdI.wMonth = crtdr.wYearMth
+										AND rt.wIsHiddenPlay = crtdr.wIsHiddenPlay
 		--電投
 		LEFT JOIN mCustomerTelebetLog mctl ON mctl.wType = 'CUSTLOG'
 			AND mctl.wRollingStatus <> 9
@@ -842,7 +1017,7 @@ BEGIN
 			SUM(CASE WHEN ISNULL(tsb.wBPlayRatio, 0) = 0 THEN ettieb.wRolling ELSE 0 END) AS wEasyBetAPlay,
 			SUM(CASE WHEN ISNULL(tsb.wBPlayRatio, 0) > 0 THEN ettieb.wRolling ELSE 0 END) AS wEasyBetBPlay,
 			SUM(CASE WHEN ISNULL(tsb.wBPlayRatio, 0) = 0 THEN ettieb.wRolling * curr.wFxRate ELSE 0 END) AS wEasyBetAPlayHKD,
-			SUM(CASE WHEN ISNULL(tsb.wBPlayRatio, 0) > 0 THEN ettieb.wRolling * curr.wFxRate ELSE 0 END) AS wEasyBetBPlayHKD			
+			SUM(CASE WHEN ISNULL(tsb.wBPlayRatio, 0) > 0 THEN ettieb.wRolling * curr.wFxRate ELSE 0 END) AS wEasyBetBPlayHKD
 		FROM dbo.eTelebetTranInfo_EasyBet ettieb
 		INNER JOIN dbo.eTelebetTran ett On ett.wSessionID = ettieb.wSessionID
 		LEFT JOIN #tmpCurrRate curr
@@ -940,7 +1115,12 @@ BEGIN
 		  wWinLossTel = ISNULL(SUM(CASE WHEN ISNULL(ert.wTelbSessionID, '') <> '' THEN ecwlt.WinLoss ELSE 0 END), 0),
 		  wWinLossTelHKD = ISNULL(SUM(CASE WHEN ISNULL(ert.wTelbSessionID, '') <> '' THEN ecwlt.WinLoss * ISNULL(ecwlt.FxRate, 1)ELSE 0 END), 0),
 		  wWinLossProgram = ISNULL(SUM(CASE WHEN ISNULL(ert.wProgramCentreRID, '') <> '' THEN ecwlt.WinLoss ELSE 0 END), 0),
-		  wWinLossProgramHKD = ISNULL(SUM(CASE WHEN ISNULL(ert.wProgramCentreRID, '') <> '' THEN ecwlt.WinLoss * ISNULL(ecwlt.FxRate, 1)ELSE 0 END), 0)
+		  wWinLossProgramHKD = ISNULL(SUM(CASE WHEN ISNULL(ert.wProgramCentreRID, '') <> '' THEN ecwlt.WinLoss * ISNULL(ecwlt.FxRate, 1)ELSE 0 END), 0),
+		  ---- hiddenPlay of winLossAplay--OP#44927,保密玩
+		  wWinLoss_HiddenPlay = SUM(CASE WHEN ert.wIsHiddenPlay = 'Y' THEN ecwlt.WinLoss ELSE 0 END),
+		  wWinLossHKD_HiddenPlay = SUM(CASE WHEN ert.wIsHiddenPlay = 'Y' THEN ecwlt.WinLoss * ISNULL(ecwlt.FxRate, 1) ELSE 0 END),
+		  wWinLossProgram_HiddenPlay = ISNULL(SUM(CASE WHEN ISNULL(ert.wProgramCentreRID, '') <> '' AND ert.wIsHiddenPlay = 'Y' THEN ecwlt.WinLoss ELSE 0 END), 0),
+		  wWinLossProgramHKD_HiddenPlay = ISNULL(SUM(CASE WHEN ISNULL(ert.wProgramCentreRID, '') <> '' AND ert.wIsHiddenPlay = 'Y' THEN ecwlt.WinLoss * ISNULL(ecwlt.FxRate, 1)ELSE 0 END), 0)
 	   FROM #sPitTranWinLoss AS ecwlt WITH (NOLOCK)
 	   INNER JOIN cteAllRollTran AS ert WITH (NOLOCK) ON ert.wTranNo = ecwlt.RollTranNo	   
 	   INNER JOIN dbo.mSettlePeriod AS msp WITH (NOLOCK) ON ecwlt.CompNo = msp.wCompNo
@@ -1307,7 +1487,66 @@ BEGIN
 			  wProgramRollingBPlay,
 			  wProgramRollingBPlayHKD,
 			  wWinLossProgramAPlay,
-			  wWinLossProgramAPlayHKD
+			  wWinLossProgramAPlayHKD,
+			  --hiddenPlay
+			  wRollingHiddenPlay,
+			  wRollingHiddenPlayHKD,
+			  wRollingAPlay_HiddenPlay,
+              wRollingAPlayHKD_HiddenPlay,
+              wRollingKeyAPlay_HiddenPlay,
+              wRollingKeyAPlayHKD_HiddenPlay,
+              wRollingClosedAPlay_HiddenPlay,
+              wRollingClosedAPlayHKD_HiddenPlay,
+              wRollingInstantSettledAPlay_HiddenPlay,
+              wRollingInstantSettledAPlayHKD_HiddenPlay,
+              --wRollingEasyBetSettledAPlay_HiddenPlay,
+              --wRollingEasyBetSettledAPlayHKD_HiddenPlay,
+              --wRollingEasyBetSettledBPlay_HiddenPlay,
+              --wRollingEasyBetSettledBPlayHKD_HiddenPlay,
+              --wRollingEasyBetSettledAPlay_WithoutInstant_HiddenPlay,
+              --wRollingEasyBetSettledAPlayHKD_WithoutInstant_HiddenPlay,
+              --wRollingEasyBetSettledBPlay_WithoutInstant_HiddenPlay,
+              --wRollingEasyBetSettledBPlayHKD_WithoutInstant_HiddenPlay,
+              --wRollingBPlay_HiddenPlay,
+              --wRollingBPlayHKD_HiddenPlay,
+              --wRollingKeyBPlay_HiddenPlay,
+              --wRollingKeyBPlayHKD_HiddenPlay,
+              --wRollingClosedBPlay_HiddenPlay,
+              --wRollingClosedBPlayHKD_HiddenPlay,
+              wRollingInstantSettledBPlay_HiddenPlay,
+              wRollingInstantSettledBPlayHKD_HiddenPlay,
+              wRollingAPlay_WithoutInstant_HiddenPlay,
+              wRollingAPlayHKD_WithoutInstant_HiddenPlay,
+              wRollingAPlayTypeC_WithoutInstant_HiddenPlay,
+              wRollingAPlayTypeS_WithoutInstant_HiddenPlay,
+              wRollingAPlayTypeI_WithoutInstant_HiddenPlay,
+              wRollingAPlayTypeCI_WithoutInstant_HiddenPlay,
+              wRollingAPlayTypeMI_WithoutInstant_HiddenPlay,
+              wRollingAPlayTypeCHKD_WithoutInstant_HiddenPlay,
+              wRollingAPlayTypeSHKD_WithoutInstant_HiddenPlay,
+              wRollingAPlayTypeIHKD_WithoutInstant_HiddenPlay,
+              wRollingAPlayTypeCIHKD_WithoutInstant_HiddenPlay,
+              wRollingAPlayTypeMIHKD_WithoutInstant_HiddenPlay,
+              wRollingBPlay_WithoutInstant_HiddenPlay,
+              wRollingBPlayHKD_WithoutInstant_HiddenPlay,
+              wRollingBPlayTypeC_WithoutInstant_HiddenPlay,
+              wRollingBPlayTypeS_WithoutInstant_HiddenPlay,
+              wRollingBPlayTypeI_WithoutInstant_HiddenPlay,
+              wRollingBPlayTypeCI_WithoutInstant_HiddenPlay,
+              wRollingBPlayTypeMI_WithoutInstant_HiddenPlay,
+              wRollingBPlayTypeCHKD_WithoutInstant_HiddenPlay,
+              wRollingBPlayTypeSHKD_WithoutInstant_HiddenPlay,
+              wRollingBPlayTypeIHKD_WithoutInstant_HiddenPlay,
+              wRollingBPlayTypeCIHKD_WithoutInstant_HiddenPlay,
+              wRollingBPlayTypeMIHKD_WithoutInstant_HiddenPlay,
+              wProgramRollingAPlay_HiddenPlay,
+              wProgramRollingAPlayHKD_HiddenPlay,
+              wProgramRollingBPlay_HiddenPlay,
+              wProgramRollingBPlayHKD_HiddenPlay,
+              wWinLoss_HiddenPlay,
+              wWinLossHKD_HiddenPlay,
+              wWinLossProgram_HiddenPlay,
+              wWinLossProgramHKD_HiddenPlay
             )    
     SELECT
 	   ck.wDate,
@@ -1419,7 +1658,66 @@ BEGIN
 	   wProgramRollingBPlay = ISNULL(crt.wProgramRollingBPlay, 0),
 	   wProgramRollingBPlayHKD = ISNULL(crt.wProgramRollingBPlayHKD, 0),
 	   wWinLossProgramAPlay = ISNULL(cwla.wWinLossProgram, 0),
-	   wWinLossProgramAPlayHKD = ISNULL(cwla.wWinLossProgramHKD, 0)
+	   wWinLossProgramAPlayHKD = ISNULL(cwla.wWinLossProgramHKD, 0),
+	   --hiddenPlay
+	   wRollingHiddenPlay = ISNULL(crt.wRollingHiddenPlay, 0),
+	   wRollingHiddenPlayHKD = ISNULL(crt.wRollingHiddenPlayHKD, 0),
+       wRollingAPlay_HiddenPlay = ISNULL(crt.wRollingAPlay_HiddenPlay, 0),
+       wRollingAPlayHKD_HiddenPlay = ISNULL(crt.wRollingAPlayHKD_HiddenPlay, 0),
+       wRollingKeyAPlay_HiddenPlay = ISNULL(crt.wRollingKeyAPlay_HiddenPlay, 0),
+       wRollingKeyAPlayHKD_HiddenPlay = ISNULL(crt.wRollingKeyAPlayHKD_HiddenPlay, 0),
+       wRollingClosedAPlay_HiddenPlay = ISNULL(crt.wRollingClosedAPlay_HiddenPlay, 0),
+       wRollingClosedAPlayHKD_HiddenPlay = ISNULL(crt.wRollingClosedAPlayHKD_HiddenPlay, 0),
+       wRollingInstantSettledAPlay_HiddenPlay = ISNULL(crt.wRollingInstantSettledAPlay_HiddenPlay, 0),
+       wRollingInstantSettledAPlayHKD_HiddenPlay = ISNULL(crt.wRollingInstantSettledAPlayHKD_HiddenPlay, 0),
+       --wRollingEasyBetSettledAPlay_HiddenPlay = ISNULL(crt.wRollingEasyBetSettledAPlay_HiddenPlay, 0),
+       --wRollingEasyBetSettledAPlayHKD_HiddenPlay = ISNULL(crt.wRollingEasyBetSettledAPlayHKD_HiddenPlay, 0),
+       --wRollingEasyBetSettledBPlay_HiddenPlay = ISNULL(crt.wRollingEasyBetSettledBPlay_HiddenPlay, 0),
+       --wRollingEasyBetSettledBPlayHKD_HiddenPlay = ISNULL(crt.wRollingEasyBetSettledBPlayHKD_HiddenPlay, 0),
+       --wRollingEasyBetSettledAPlay_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingEasyBetSettledAPlay_WithoutInstant_HiddenPlay, 0),
+       --wRollingEasyBetSettledAPlayHKD_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingEasyBetSettledAPlayHKD_WithoutInstant_HiddenPlay, 0),
+       --wRollingEasyBetSettledBPlay_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingEasyBetSettledBPlay_WithoutInstant_HiddenPlay, 0),
+       --wRollingEasyBetSettledBPlayHKD_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingEasyBetSettledBPlayHKD_WithoutInstant_HiddenPlay, 0),
+       --wRollingBPlay_HiddenPlay = ISNULL(crt.wRollingBPlay_HiddenPlay, 0),
+       --wRollingBPlayHKD_HiddenPlay = ISNULL(crt.wRollingBPlayHKD_HiddenPlay, 0),
+       --wRollingKeyBPlay_HiddenPlay = ISNULL(crt.wRollingKeyBPlay_HiddenPlay, 0),
+       --wRollingKeyBPlayHKD_HiddenPlay = ISNULL(crt.wRollingKeyBPlayHKD_HiddenPlay, 0),
+       --wRollingClosedBPlay_HiddenPlay = ISNULL(crt.wRollingClosedBPlay_HiddenPlay, 0),
+       --wRollingClosedBPlayHKD_HiddenPlay = ISNULL(crt.wRollingClosedBPlayHKD_HiddenPlay, 0),
+       wRollingInstantSettledBPlay_HiddenPlay = ISNULL(crt.wRollingInstantSettledBPlay_HiddenPlay, 0),
+       wRollingInstantSettledBPlayHKD_HiddenPlay = ISNULL(crt.wRollingInstantSettledBPlayHKD_HiddenPlay, 0),
+       wRollingAPlay_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingAPlay_WithoutInstant_HiddenPlay, 0),
+       wRollingAPlayHKD_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingAPlayHKD_WithoutInstant_HiddenPlay, 0),
+       wRollingAPlayTypeC_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingAPlayTypeC_WithoutInstant_HiddenPlay, 0),
+       wRollingAPlayTypeS_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingAPlayTypeS_WithoutInstant_HiddenPlay, 0),
+       wRollingAPlayTypeI_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingAPlayTypeI_WithoutInstant_HiddenPlay, 0),
+       wRollingAPlayTypeCI_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingAPlayTypeCI_WithoutInstant_HiddenPlay, 0),
+       wRollingAPlayTypeMI_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingAPlayTypeMI_WithoutInstant_HiddenPlay, 0),
+       wRollingAPlayTypeCHKD_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingAPlayTypeCHKD_WithoutInstant_HiddenPlay, 0),
+       wRollingAPlayTypeSHKD_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingAPlayTypeSHKD_WithoutInstant_HiddenPlay, 0),
+       wRollingAPlayTypeIHKD_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingAPlayTypeIHKD_WithoutInstant_HiddenPlay, 0),
+       wRollingAPlayTypeCIHKD_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingAPlayTypeCIHKD_WithoutInstant_HiddenPlay, 0),
+       wRollingAPlayTypeMIHKD_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingAPlayTypeMIHKD_WithoutInstant_HiddenPlay, 0),
+       wRollingBPlay_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingBPlay_WithoutInstant_HiddenPlay, 0),
+       wRollingBPlayHKD_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingBPlayHKD_WithoutInstant_HiddenPlay, 0),
+       wRollingBPlayTypeC_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingBPlayTypeC_WithoutInstant_HiddenPlay, 0),
+       wRollingBPlayTypeS_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingBPlayTypeS_WithoutInstant_HiddenPlay, 0),
+       wRollingBPlayTypeI_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingBPlayTypeI_WithoutInstant_HiddenPlay, 0),
+       wRollingBPlayTypeCI_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingBPlayTypeCI_WithoutInstant_HiddenPlay, 0),
+       wRollingBPlayTypeMI_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingBPlayTypeMI_WithoutInstant_HiddenPlay, 0),
+       wRollingBPlayTypeCHKD_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingBPlayTypeCHKD_WithoutInstant_HiddenPlay, 0),
+       wRollingBPlayTypeSHKD_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingBPlayTypeSHKD_WithoutInstant_HiddenPlay, 0),
+       wRollingBPlayTypeIHKD_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingBPlayTypeIHKD_WithoutInstant_HiddenPlay, 0),
+       wRollingBPlayTypeCIHKD_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingBPlayTypeCIHKD_WithoutInstant_HiddenPlay, 0),
+       wRollingBPlayTypeMIHKD_WithoutInstant_HiddenPlay = ISNULL(crt.wRollingBPlayTypeMIHKD_WithoutInstant_HiddenPlay, 0),
+       wProgramRollingAPlay_HiddenPlay = ISNULL(crt.wProgramRollingAPlay_HiddenPlay, 0),
+       wProgramRollingAPlayHKD_HiddenPlay = ISNULL(crt.wProgramRollingAPlayHKD_HiddenPlay, 0),
+       wProgramRollingBPlay_HiddenPlay = ISNULL(crt.wProgramRollingBPlay_HiddenPlay, 0),
+       wProgramRollingBPlayHKD_HiddenPlay = ISNULL(crt.wProgramRollingBPlayHKD_HiddenPlay, 0),
+       wWinLoss_HiddenPlay = ISNULL(cwla.wWinLoss_HiddenPlay, 0),
+       wWinLossHKD_HiddenPlay = ISNULL(cwla.wWinLossHKD_HiddenPlay, 0),
+       wWinLossProgram_HiddenPlay = ISNULL(cwla.wWinLossProgram_HiddenPlay, 0),
+       wWinLossProgramHKD_HiddenPlay = ISNULL(cwla.wWinLossProgramHKD_HiddenPlay, 0)
     FROM cteKey ck
     LEFT JOIN cteRollTran AS crt ON crt.wAgentCodeIn = ck.wAgentCodeIn
 							 AND crt.wCageCodeIn = ck.wCageCodeIn
@@ -1469,7 +1767,7 @@ BEGIN
 							    AND ck.wCurrCode = crecec.wCurrCode
 							    AND ck.wCageCodeIn = crecec.wCageCodeIn
 							    AND ck.wYearMth = crecec.wYearMth
-								;
+	;
     SELECT
 	   mabrd.wDate,
 	   mabrd.wAgentCodeIn,
@@ -1576,7 +1874,66 @@ BEGIN
 	   mabrd.wProgramRollingBPlay,
 	   mabrd.wProgramRollingBPlayHKD,
 	   mabrd.wWinLossProgramAPlay,
-	   mabrd.wWinLossProgramAPlayHKD
+	   mabrd.wWinLossProgramAPlayHKD,
+       --hiddenPlay
+       mabrd.wRollingHiddenPlay,
+       mabrd.wRollingHiddenPlayHKD,
+       mabrd.wRollingAPlay_HiddenPlay,
+       mabrd.wRollingAPlayHKD_HiddenPlay,
+       mabrd.wRollingKeyAPlay_HiddenPlay,
+       mabrd.wRollingKeyAPlayHKD_HiddenPlay,
+       mabrd.wRollingClosedAPlay_HiddenPlay,
+       mabrd.wRollingClosedAPlayHKD_HiddenPlay,
+       mabrd.wRollingInstantSettledAPlay_HiddenPlay,
+       mabrd.wRollingInstantSettledAPlayHKD_HiddenPlay,
+       --mabrd.wRollingEasyBetSettledAPlay_HiddenPlay,
+       --mabrd.wRollingEasyBetSettledAPlayHKD_HiddenPlay,
+       --mabrd.wRollingEasyBetSettledBPlay_HiddenPlay,
+       --mabrd.wRollingEasyBetSettledBPlayHKD_HiddenPlay,
+       --mabrd.wRollingEasyBetSettledAPlay_WithoutInstant_HiddenPlay,
+       --mabrd.wRollingEasyBetSettledAPlayHKD_WithoutInstant_HiddenPlay,
+       --mabrd.wRollingEasyBetSettledBPlay_WithoutInstant_HiddenPlay,
+       --mabrd.wRollingEasyBetSettledBPlayHKD_WithoutInstant_HiddenPlay,
+       --mabrd.wRollingBPlay_HiddenPlay,
+       --mabrd.wRollingBPlayHKD_HiddenPlay,
+       --mabrd.wRollingKeyBPlay_HiddenPlay,
+       --mabrd.wRollingKeyBPlayHKD_HiddenPlay,
+       --mabrd.wRollingClosedBPlay_HiddenPlay,
+       --mabrd.wRollingClosedBPlayHKD_HiddenPlay,
+       mabrd.wRollingInstantSettledBPlay_HiddenPlay,
+       mabrd.wRollingInstantSettledBPlayHKD_HiddenPlay,
+       mabrd.wRollingAPlay_WithoutInstant_HiddenPlay,
+       mabrd.wRollingAPlayHKD_WithoutInstant_HiddenPlay,
+       mabrd.wRollingAPlayTypeC_WithoutInstant_HiddenPlay,
+       mabrd.wRollingAPlayTypeS_WithoutInstant_HiddenPlay,
+       mabrd.wRollingAPlayTypeI_WithoutInstant_HiddenPlay,
+       mabrd.wRollingAPlayTypeCI_WithoutInstant_HiddenPlay,
+       mabrd.wRollingAPlayTypeMI_WithoutInstant_HiddenPlay,
+       mabrd.wRollingAPlayTypeCHKD_WithoutInstant_HiddenPlay,
+       mabrd.wRollingAPlayTypeSHKD_WithoutInstant_HiddenPlay,
+       mabrd.wRollingAPlayTypeIHKD_WithoutInstant_HiddenPlay,
+       mabrd.wRollingAPlayTypeCIHKD_WithoutInstant_HiddenPlay,
+       mabrd.wRollingAPlayTypeMIHKD_WithoutInstant_HiddenPlay,
+       mabrd.wRollingBPlay_WithoutInstant_HiddenPlay,
+       mabrd.wRollingBPlayHKD_WithoutInstant_HiddenPlay,
+       mabrd.wRollingBPlayTypeC_WithoutInstant_HiddenPlay,
+       mabrd.wRollingBPlayTypeS_WithoutInstant_HiddenPlay,
+       mabrd.wRollingBPlayTypeI_WithoutInstant_HiddenPlay,
+       mabrd.wRollingBPlayTypeCI_WithoutInstant_HiddenPlay,
+       mabrd.wRollingBPlayTypeMI_WithoutInstant_HiddenPlay,
+       mabrd.wRollingBPlayTypeCHKD_WithoutInstant_HiddenPlay,
+       mabrd.wRollingBPlayTypeSHKD_WithoutInstant_HiddenPlay,
+       mabrd.wRollingBPlayTypeIHKD_WithoutInstant_HiddenPlay,
+       mabrd.wRollingBPlayTypeCIHKD_WithoutInstant_HiddenPlay,
+       mabrd.wRollingBPlayTypeMIHKD_WithoutInstant_HiddenPlay,
+       mabrd.wProgramRollingAPlay_HiddenPlay,
+       mabrd.wProgramRollingAPlayHKD_HiddenPlay,
+       mabrd.wProgramRollingBPlay_HiddenPlay,
+       mabrd.wProgramRollingBPlayHKD_HiddenPlay,
+       mabrd.wWinLoss_HiddenPlay,
+       mabrd.wWinLossHKD_HiddenPlay,
+       mabrd.wWinLossProgram_HiddenPlay,
+       mabrd.wWinLossProgramHKD_HiddenPlay
     INTO #sOldRecord
     FROM dbo.mAgentBalRollingDay AS mabrd WITH (NOLOCK)
     WHERE (   @pAgentCodeIn = ''
@@ -1743,7 +2100,66 @@ BEGIN
 									   wProgramRollingBPlay,
 									   wProgramRollingBPlayHKD,
 									   wWinLossProgramAPlay,
-									   wWinLossProgramAPlayHKD
+									   wWinLossProgramAPlayHKD,
+                                       --hiddenPlay
+                                       wRollingHiddenPlay,
+                                       wRollingHiddenPlayHKD,
+                                       wRollingAPlay_HiddenPlay,
+                                       wRollingAPlayHKD_HiddenPlay,
+                                       wRollingKeyAPlay_HiddenPlay,
+                                       wRollingKeyAPlayHKD_HiddenPlay,
+                                       wRollingClosedAPlay_HiddenPlay,
+                                       wRollingClosedAPlayHKD_HiddenPlay,
+                                       wRollingInstantSettledAPlay_HiddenPlay,
+                                       wRollingInstantSettledAPlayHKD_HiddenPlay,
+                                       --wRollingEasyBetSettledAPlay_HiddenPlay,
+                                       --wRollingEasyBetSettledAPlayHKD_HiddenPlay,
+                                       --wRollingEasyBetSettledBPlay_HiddenPlay,
+                                       --wRollingEasyBetSettledBPlayHKD_HiddenPlay,
+                                       --wRollingEasyBetSettledAPlay_WithoutInstant_HiddenPlay,
+                                       --wRollingEasyBetSettledAPlayHKD_WithoutInstant_HiddenPlay,
+                                       --wRollingEasyBetSettledBPlay_WithoutInstant_HiddenPlay,
+                                       --wRollingEasyBetSettledBPlayHKD_WithoutInstant_HiddenPlay,
+                                       --wRollingBPlay_HiddenPlay,
+                                       --wRollingBPlayHKD_HiddenPlay,
+                                       --wRollingKeyBPlay_HiddenPlay,
+                                       --wRollingKeyBPlayHKD_HiddenPlay,
+                                       --wRollingClosedBPlay_HiddenPlay,
+                                       --wRollingClosedBPlayHKD_HiddenPlay,
+                                       wRollingInstantSettledBPlay_HiddenPlay,
+                                       wRollingInstantSettledBPlayHKD_HiddenPlay,
+                                       wRollingAPlay_WithoutInstant_HiddenPlay,
+                                       wRollingAPlayHKD_WithoutInstant_HiddenPlay,
+                                       wRollingAPlayTypeC_WithoutInstant_HiddenPlay,
+                                       wRollingAPlayTypeS_WithoutInstant_HiddenPlay,
+                                       wRollingAPlayTypeI_WithoutInstant_HiddenPlay,
+                                       wRollingAPlayTypeCI_WithoutInstant_HiddenPlay,
+                                       wRollingAPlayTypeMI_WithoutInstant_HiddenPlay,
+                                       wRollingAPlayTypeCHKD_WithoutInstant_HiddenPlay,
+                                       wRollingAPlayTypeSHKD_WithoutInstant_HiddenPlay,
+                                       wRollingAPlayTypeIHKD_WithoutInstant_HiddenPlay,
+                                       wRollingAPlayTypeCIHKD_WithoutInstant_HiddenPlay,
+                                       wRollingAPlayTypeMIHKD_WithoutInstant_HiddenPlay,
+                                       wRollingBPlay_WithoutInstant_HiddenPlay,
+                                       wRollingBPlayHKD_WithoutInstant_HiddenPlay,
+                                       wRollingBPlayTypeC_WithoutInstant_HiddenPlay,
+                                       wRollingBPlayTypeS_WithoutInstant_HiddenPlay,
+                                       wRollingBPlayTypeI_WithoutInstant_HiddenPlay,
+                                       wRollingBPlayTypeCI_WithoutInstant_HiddenPlay,
+                                       wRollingBPlayTypeMI_WithoutInstant_HiddenPlay,
+                                       wRollingBPlayTypeCHKD_WithoutInstant_HiddenPlay,
+                                       wRollingBPlayTypeSHKD_WithoutInstant_HiddenPlay,
+                                       wRollingBPlayTypeIHKD_WithoutInstant_HiddenPlay,
+                                       wRollingBPlayTypeCIHKD_WithoutInstant_HiddenPlay,
+                                       wRollingBPlayTypeMIHKD_WithoutInstant_HiddenPlay,
+                                       wProgramRollingAPlay_HiddenPlay,
+                                       wProgramRollingAPlayHKD_HiddenPlay,
+                                       wProgramRollingBPlay_HiddenPlay,
+                                       wProgramRollingBPlayHKD_HiddenPlay,
+                                       wWinLoss_HiddenPlay,
+                                       wWinLossHKD_HiddenPlay,
+                                       wWinLossProgram_HiddenPlay,
+                                       wWinLossProgramHKD_HiddenPlay
 								    )
 	   SELECT
 		  sabrd.wDate,
@@ -1852,7 +2268,66 @@ BEGIN
 		  sabrd.wProgramRollingBPlay,
 		  sabrd.wProgramRollingBPlayHKD,
 		  sabrd.wWinLossProgramAPlay,
-		  sabrd.wWinLossProgramAPlayHKD
+		  sabrd.wWinLossProgramAPlayHKD,
+		  --hiddenPlay
+          sabrd.wRollingHiddenPlay,
+          sabrd.wRollingHiddenPlayHKD,
+          sabrd.wRollingAPlay_HiddenPlay,
+          sabrd.wRollingAPlayHKD_HiddenPlay,
+          sabrd.wRollingKeyAPlay_HiddenPlay,
+          sabrd.wRollingKeyAPlayHKD_HiddenPlay,
+          sabrd.wRollingClosedAPlay_HiddenPlay,
+          sabrd.wRollingClosedAPlayHKD_HiddenPlay,
+          sabrd.wRollingInstantSettledAPlay_HiddenPlay,
+          sabrd.wRollingInstantSettledAPlayHKD_HiddenPlay,
+          --sabrd.wRollingEasyBetSettledAPlay_HiddenPlay,
+          --sabrd.wRollingEasyBetSettledAPlayHKD_HiddenPlay,
+          --sabrd.wRollingEasyBetSettledBPlay_HiddenPlay,
+          --sabrd.wRollingEasyBetSettledBPlayHKD_HiddenPlay,
+          --sabrd.wRollingEasyBetSettledAPlay_WithoutInstant_HiddenPlay,
+          --sabrd.wRollingEasyBetSettledAPlayHKD_WithoutInstant_HiddenPlay,
+          --sabrd.wRollingEasyBetSettledBPlay_WithoutInstant_HiddenPlay,
+          --sabrd.wRollingEasyBetSettledBPlayHKD_WithoutInstant_HiddenPlay,
+          --sabrd.wRollingBPlay_HiddenPlay,
+          --sabrd.wRollingBPlayHKD_HiddenPlay,
+          --sabrd.wRollingKeyBPlay_HiddenPlay,
+          --sabrd.wRollingKeyBPlayHKD_HiddenPlay,
+          --sabrd.wRollingClosedBPlay_HiddenPlay,
+          --sabrd.wRollingClosedBPlayHKD_HiddenPlay,
+          sabrd.wRollingInstantSettledBPlay_HiddenPlay,
+          sabrd.wRollingInstantSettledBPlayHKD_HiddenPlay,
+          sabrd.wRollingAPlay_WithoutInstant_HiddenPlay,
+          sabrd.wRollingAPlayHKD_WithoutInstant_HiddenPlay,
+          sabrd.wRollingAPlayTypeC_WithoutInstant_HiddenPlay,
+          sabrd.wRollingAPlayTypeS_WithoutInstant_HiddenPlay,
+          sabrd.wRollingAPlayTypeI_WithoutInstant_HiddenPlay,
+          sabrd.wRollingAPlayTypeCI_WithoutInstant_HiddenPlay,
+          sabrd.wRollingAPlayTypeMI_WithoutInstant_HiddenPlay,
+          sabrd.wRollingAPlayTypeCHKD_WithoutInstant_HiddenPlay,
+          sabrd.wRollingAPlayTypeSHKD_WithoutInstant_HiddenPlay,
+          sabrd.wRollingAPlayTypeIHKD_WithoutInstant_HiddenPlay,
+          sabrd.wRollingAPlayTypeCIHKD_WithoutInstant_HiddenPlay,
+          sabrd.wRollingAPlayTypeMIHKD_WithoutInstant_HiddenPlay,
+          sabrd.wRollingBPlay_WithoutInstant_HiddenPlay,
+          sabrd.wRollingBPlayHKD_WithoutInstant_HiddenPlay,
+          sabrd.wRollingBPlayTypeC_WithoutInstant_HiddenPlay,
+          sabrd.wRollingBPlayTypeS_WithoutInstant_HiddenPlay,
+          sabrd.wRollingBPlayTypeI_WithoutInstant_HiddenPlay,
+          sabrd.wRollingBPlayTypeCI_WithoutInstant_HiddenPlay,
+          sabrd.wRollingBPlayTypeMI_WithoutInstant_HiddenPlay,
+          sabrd.wRollingBPlayTypeCHKD_WithoutInstant_HiddenPlay,
+          sabrd.wRollingBPlayTypeSHKD_WithoutInstant_HiddenPlay,
+          sabrd.wRollingBPlayTypeIHKD_WithoutInstant_HiddenPlay,
+          sabrd.wRollingBPlayTypeCIHKD_WithoutInstant_HiddenPlay,
+          sabrd.wRollingBPlayTypeMIHKD_WithoutInstant_HiddenPlay,
+          sabrd.wProgramRollingAPlay_HiddenPlay,
+          sabrd.wProgramRollingAPlayHKD_HiddenPlay,
+          sabrd.wProgramRollingBPlay_HiddenPlay,
+          sabrd.wProgramRollingBPlayHKD_HiddenPlay,
+          sabrd.wWinLoss_HiddenPlay,
+          sabrd.wWinLossHKD_HiddenPlay,
+          sabrd.wWinLossProgram_HiddenPlay,
+          sabrd.wWinLossProgramHKD_HiddenPlay
 	   FROM #sToDo AS sabrd
 	   WHERE sabrd.wStatus = 'NEW';
 
@@ -1924,6 +2399,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sPitTranWinLoss') IS NOT NULL
 	   DROP TABLE #sPitTranWinLoss
 END;
+
 
 
 

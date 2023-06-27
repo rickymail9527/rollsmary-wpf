@@ -5,7 +5,7 @@ CREATE TABLE [dbo].[eCustWinLossTranLog]
 [wStep] [int] NULL,
 [wOperationType] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCustomerRid] [bigint] NULL,
-[wAgentStaffName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wAgentStaffName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wTableCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wSeatType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eCustWinLossTranLog_wSeatType] DEFAULT ('SIT'),
 [wSeatID] [int] NULL,
@@ -21,7 +21,7 @@ CREATE TABLE [dbo].[eCustWinLossTranLog]
 [wTableFollowBy] [bigint] NULL,
 [wUpdBy] [bigint] NULL,
 [wUpdDt] [datetime2] NULL CONSTRAINT [DF__eCustWinL__wUpdD__0EF3A464] DEFAULT ([dbo].[fnUTC8Now]()),
-[wAgentNickName] [nvarchar] (80) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wAgentNickName] [nvarchar] (80) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wWinLoss_IPad] [numeric] (18, 4) NULL,
 [wStatus_IPad] [nchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -38,8 +38,8 @@ CREATE TABLE [dbo].[eCustWinLossTranLog]
 [wWinLoss] [numeric] (18, 4) NULL,
 [wRollingAmt] [numeric] (18, 4) NULL,
 [wRefNoBPlay] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wCustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [OLTP_DFG]
+[wCustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL
+)
 GO
-ALTER TABLE [dbo].[eCustWinLossTranLog] ADD CONSTRAINT [PK_eCustWinLossTranLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[eCustWinLossTranLog] ADD CONSTRAINT [PK_eCustWinLossTranLog] PRIMARY KEY CLUSTERED ([RowID])
 GO

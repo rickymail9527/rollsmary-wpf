@@ -3,32 +3,51 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetAgentLabel] 
-	/*
-	 版面: 查數易, 信貸V2, 信貸V3, Remark Popup
+--	/*
+--	 版面: 查數易, 信貸V2, 信貸V3, Remark Popup
 
-	 2019-05-27 OP#28416 查數易加上 "永利特批積分" Label
-	 2019-05-29 OP#28413,月結按XXX，轉移到積分概況顯示，這裡去掉這個類型Label
-	 2019-05-30 當狀態為失效時,當月最後一天前 查數易加上 "永利特批積分" Label
-	 2019-05-31 當狀態為失效時,當月最後一天早上8:00 查數易加上 "永利特批積分" Label
-	 EXEC [spq].[GetAgentLabel] '', 'CREDITCONTROL', 'zh-TW'
-	 EXEC [spq].[GetAgentLabel] ''
-	 EXEC [spq].[GetAgentLabel] '1000049275'
-	 EXEC [spq].[GetAgentLabel] '1000010180','AGENTSUMMARY'
-	 EXEC [spq].[GetAgentLabel] '1000010180','CREDITCONTROL'
-	*/
+--	 2019-05-27 OP#28416 查數易加上 "永利特批積分" Label
+--	 2019-05-29 OP#28413,月結按XXX，轉移到積分概況顯示，這裡去掉這個類型Label
+--	 2019-05-30 當狀態為失效時,當月最後一天前 查數易加上 "永利特批積分" Label
+--	 2019-05-31 當狀態為失效時,當月最後一天早上8:00 查數易加上 "永利特批積分" Label
+--	 EXEC [spq].[GetAgentLabel] '', 'CREDITCONTROL', 'zh-TW'
+--	 EXEC [spq].[GetAgentLabel] ''
+--	 EXEC [spq].[GetAgentLabel] '1000049275'
+--	 EXEC [spq].[GetAgentLabel] '1000010180','AGENTSUMMARY'
+--	 EXEC [spq].[GetAgentLabel] '1000010180','CREDITCONTROL'
+--	*/
 
-	@pAgentCodeIn VARCHAR(14)
+--DECLARE 
+	@pAgentCodeIn VARCHAR(14) 
 	,@pType VARCHAR(20) = ''  -- ALL | CREDITCONTROL | AGENTSUMMARY
 	,@pLang VARCHAR(10) = 'zh-TW'
+	,@pDept VARCHAR(30) = ''
 AS
 BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
 
+	
+	--DECLARE @ResultData TABLE
+	-- (
+	--  wAgentCodeIn VARCHAR(14)
+	--  ,wLabel NVARCHAR(20)
+	--  ,wSeq INT
+	--  ,wColorA VARCHAR(20)
+	--  ,wColorB VARCHAR(20)
+	--  ,wTitle NVARCHAR(100) 
+	--  ,wTextColor VARCHAR(20)
+	--  ,wRemark NVARCHAR(2000) DEFAULT ('')
+	-- )
+
+	--SELECT * FROM @ResultData
+	--RETURN;
+
+
 	-- Need to handle Type = 'All' and AgentCodeIn = '' for Credit Control search
 
-
+	
 	CREATE TABLE #LabelList (
 		wLabel VARCHAR(30),
 		wSeq INT,
@@ -49,6 +68,7 @@ BEGIN
 		wUpdDt DATETIME2
 	)
 
+
 	INSERT INTO #LabelList (
 		wLabel,
 		wSeq,
@@ -68,6 +88,12 @@ BEGIN
 	WHERE mal.wLang = @pLang AND (mal.wLabelCode <> 'EXP_BOSS_SPECIAL' OR (mal.wLabelCode = 'EXP_BOSS_SPECIAL' AND mal.wDepartmentCD = 'ROOM'))
 	ORDER BY wLabelCode;
 
+	--OP 42620 [自動轉帳] 標籤設定為只有會籍部、信貸部、客戶服務部才可看到
+	DELETE #LabelList
+	WHERE wLabel = 'AUTOPAY'
+	AND @pDept NOT IN ('MEMBER', 'ROOM', 'CENTRALCREDIT')
+
+	
 	INSERT INTO #ShowLabel SELECT 'DIRECTCREDITACC', 'AGENTSUMMARY'
 	INSERT INTO #ShowLabel SELECT 'HASIVRPWD','AGENTSUMMARY'
 	INSERT INTO #ShowLabel SELECT 'INACTIVE','AGENTSUMMARY'
@@ -75,6 +101,7 @@ BEGIN
 	INSERT INTO #ShowLabel SELECT 'STOPM','AGENTSUMMARY'
 	INSERT INTO #ShowLabel SELECT 'MTHINTRELATE','AGENTSUMMARY'
 	INSERT INTO #ShowLabel SELECT 'MARKERHOLDCOMM',	'AGENTSUMMARY'
+	INSERT INTO #ShowLabel SELECT 'MARKERTIMELY',	'AGENTSUMMARY'
 	INSERT INTO #ShowLabel SELECT 'SMALL_CREDIT', 'AGENTSUMMARY'
 	INSERT INTO #ShowLabel SELECT 'CREDITEXPIRE', 'AGENTSUMMARY'
 	INSERT INTO #ShowLabel SELECT 'LVL2CREDIT', 'AGENTSUMMARY'
@@ -93,12 +120,13 @@ BEGIN
 	INSERT INTO #ShowLabel SELECT 'STATUS_RECOVER', 'AGENTSUMMARY'
 	INSERT INTO #ShowLabel SELECT 'NO_FOLLOW', 'AGENTSUMMARY'
 	INSERT INTO #ShowLabel SELECT 'DENY_CONTACT', 'AGENTSUMMARY'			--VIP拒絕接觸
-
+	INSERT INTO #ShowLabel SELECT 'FIELD_SERVICE', 'AGENTSUMMARY'           --只提供現場服務
+	INSERT INTO #ShowLabel SELECT 'LANGUAGE_SERVICE', 'AGENTSUMMARY'        --語言不通可接觸
 
 	INSERT INTO #ShowLabel SELECT 'SPECIALCREATE_UNQUALIFIED', 'AGENTSUMMARY' --開戶條件不達標停用
 
 	INSERT INTO #ShowLabel SELECT 'MD_RECOVER', 'AGENTSUMMARY_MD'
-	INSERT INTO #ShowLabel SELECT '90DAY_INACTIVE', 'AGENTSUMMARY_MD'c
+	INSERT INTO #ShowLabel SELECT '90DAY_INACTIVE', 'AGENTSUMMARY_MD'
 	INSERT INTO #ShowLabel SELECT '180DAY_INACTIVE', 'AGENTSUMMARY_MD'
 	INSERT INTO #ShowLabel SELECT 'MONTH_ACCOUNT_TYPE1', 'AGENTSUMMARY'
 	INSERT INTO #ShowLabel SELECT 'MONTH_ACCOUNT_TYPE2', 'AGENTSUMMARY'
@@ -114,21 +142,25 @@ BEGIN
 
 	INSERT INTO #ShowLabel SELECT 'CF_INACTIVE','AGENTSUMMARY' -- 合資不活躍
 	INSERT INTO #ShowLabel SELECT 'CF_NON_STANDARD','AGENTSUMMARY' -- 合資不達標
+
+	/*
+		如 **不是** 以下條件即為 現金客
+		股東
+		股東下線
+		有批額
+		直接授信
+		直接授信下線
+	*/
+	INSERT INTO #ShowLabel SELECT 'CASHCUST','AGENTSUMMARY' -- 現金客
+	INSERT INTO #ShowLabel SELECT 'CASHCUST_MTH','AGENTSUMMARY' -- 現金客-可月結
+
+	INSERT INTO #ShowLabel SELECT 'REFFERER','AGENTSUMMARY' -- 推薦人
+
+
 	---------------------------------------------------
 
-	--DECLARE @ResultData TABLE
-	-- (
-	--  wAgentCodeIn VARCHAR(14)
-	--  ,wLabel NVARCHAR(20)
-	--  ,wSeq INT
-	--  ,wColorA VARCHAR(20)
-	--  ,wColorB VARCHAR(20)
-	--  ,wTitle NVARCHAR(100) 
-	--	,wTextColor VARCHAR(20)
-	-- )
 
-	--SELECT * FROM @ResultData
-	--RETURN;
+
 	DECLARE @sNow DATETIME2 = dbo.fnUTC8Now();
 
 	CREATE TABLE #GetAgentLabel_ResultData
@@ -140,6 +172,7 @@ BEGIN
 		,wColorB VARCHAR(20)
 		,wTitle NVARCHAR(100)
 		,wTextColor VARCHAR(20)
+		,wRemark NVARCHAR(2000) DEFAULT ('')
 	)
 
 	CREATE TABLE #AgentSummaryCreditData
@@ -529,7 +562,7 @@ BEGIN
 	alss.AgentCodeIn ,
     alss.LabelCode  
 	FROM SUNERP.dbo.AgentLabelSnapshot alss
-	WHERE alss.LabelCode IN ('FAILSOLUTION','SUGGESTSTOPM','DISCONNECT','MTHINTRELATE','BLACKLIST','REGULARMEETING','NOAPPOINTMENT', 'MARKERHOLDCOMM','NOTTOSTANDARD')
+	WHERE alss.LabelCode IN ('FAILSOLUTION','SUGGESTSTOPM','DISCONNECT','MTHINTRELATE','BLACKLIST','REGULARMEETING','NOAPPOINTMENT', 'MARKERHOLDCOMM','MARKERTIMELY','NOTTOSTANDARD')
     AND (alss.AgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn, '') = '')
 
 	
@@ -595,17 +628,27 @@ BEGIN
 			 FROM cteAgentSummaryCreditData_ALL
 		)
 		INSERT INTO #GetAgentLabel_ResultData
-		  SELECT  
-				scc.wAgentCodeIn, ll.wLabel, ll.wSeq, ll.wColorA,ll.wColorB,ll.wTitle ,ll.wTextColor
-			FROM 
-				cteAgentSummaryCreditData_ALL scc
-			INNER JOIN #LabelList ll
-				ON ll.wLabel = 'CREDITOVER'
-			INNER JOIN cteCreditOver cco ON cco.wAgentCodeIn = scc.wAgentCodeIn
-			--INNER JOIN @sLineGrpAgentLst al
-			--ON al.wAgentCodeIn = scc.wAgentCodeIn
-			where 0.9 * (wCapitalAmt + wMthInterestAmt + wCreditAmt +wCreditCapitalAmt + wMasterCasinoCreditAmt + cco.POKERShareIOU + cco.FShareIOU + cco.YShareIOU) - (wRealOutstanding_CAP + wRealOutstanding_IOU + wRealOutstanding_CIO + wOutstanding_CH) < 0
-			--0.9 * 總信貸 - 已簽 < 0 -->overCredit
+		(
+		    wAgentCodeIn,
+		    wLabel,
+		    wSeq,
+		    wColorA,
+		    wColorB,
+		    wTitle,
+		    wTextColor,
+		    wRemark
+		)
+		SELECT  
+			scc.wAgentCodeIn, ll.wLabel, ll.wSeq, ll.wColorA,ll.wColorB,ll.wTitle ,ll.wTextColor,''
+		FROM 
+			cteAgentSummaryCreditData_ALL scc
+		INNER JOIN #LabelList ll
+			ON ll.wLabel = 'CREDITOVER'
+		INNER JOIN cteCreditOver cco ON cco.wAgentCodeIn = scc.wAgentCodeIn
+		--INNER JOIN @sLineGrpAgentLst al
+		--ON al.wAgentCodeIn = scc.wAgentCodeIn
+		where 0.9 * (wCapitalAmt + wMthInterestAmt + wCreditAmt +wCreditCapitalAmt + wMasterCasinoCreditAmt + cco.POKERShareIOU + cco.FShareIOU + cco.YShareIOU) - (wRealOutstanding_CAP + wRealOutstanding_IOU + wRealOutstanding_CIO + wOutstanding_CH) < 0
+		--0.9 * 總信貸 - 已簽 < 0 -->overCredit
 	END
 	ELSE IF (@pType = 'CREDITCONTROL' AND @pAgentCodeIn <> '') BEGIN
 		INSERT INTO #AgentSummaryCreditData	        
@@ -633,7 +676,17 @@ BEGIN
 			)
 
 			INSERT INTO #GetAgentLabel_ResultData
-			SELECT  @pAgentCodeIn, ll.wLabel, ll.wSeq, ll.wColorA,ll.wColorB,ll.wTitle ,ll.wTextColor
+			(
+		    wAgentCodeIn,
+		    wLabel,
+		    wSeq,
+		    wColorA,
+		    wColorB,
+		    wTitle,
+		    wTextColor,
+		    wRemark
+			)
+			SELECT  @pAgentCodeIn, ll.wLabel, ll.wSeq, ll.wColorA,ll.wColorB,ll.wTitle ,ll.wTextColor,''
 			FROM #LabelList ll
 			INNER JOIN #AgentSummaryCreditData ascd ON ascd.wAgentCodeIn = @pAgentCodeIn
 			INNER JOIN cteCreditOver2 cco2 ON cco2.wAgentCodeIn = ascd.wAgentCodeIn
@@ -693,16 +746,27 @@ BEGIN
 			INNER JOIN 
 				cteLastCredit cr WITH (nolock) ON cr.wAgentCodeIn = ec.wAgentCodeIn and ec.wCurDateTime=cr.wCurDateTime and cr.wRID=1
 		)
+
 		INSERT  INTO #GetAgentLabel_ResultData
-			SELECT  
-				wAgentCodeIn, ll.wLabel, ll.wSeq, ll.wColorA,ll.wColorB,ll.wTitle ,ll.wTextColor
-			FROM
-				cteCredit WITH (nolock) 
-			INNER JOIN
-				#LabelList ll 
-				ON ll.wLabel = 'CREDITEXPIRE'
-			where
-				wCreditExpire='Y'
+		(
+			wAgentCodeIn,
+			wLabel,
+			wSeq,
+			wColorA,
+			wColorB,
+			wTitle,
+			wTextColor,
+			wRemark
+		)
+		SELECT  
+			wAgentCodeIn, ll.wLabel, ll.wSeq, ll.wColorA,ll.wColorB,ll.wTitle ,ll.wTextColor,''
+		FROM
+			cteCredit WITH (nolock) 
+		INNER JOIN
+			#LabelList ll 
+			ON ll.wLabel = 'CREDITEXPIRE'
+		where
+			wCreditExpire='Y'
 	END
 	ELSE
 	BEGIN
@@ -725,7 +789,17 @@ BEGIN
 		IF (@sCreditExpire = 'Y')
 		BEGIN
 			INSERT  INTO #GetAgentLabel_ResultData
-			SELECT  @pAgentCodeIn, ll.wLabel, ll.wSeq, ll.wColorA,ll.wColorB,ll.wTitle ,ll.wTextColor
+			(
+		    wAgentCodeIn,
+		    wLabel,
+		    wSeq,
+		    wColorA,
+		    wColorB,
+		    wTitle,
+		    wTextColor,
+		    wRemark
+			)
+			SELECT  @pAgentCodeIn, ll.wLabel, ll.wSeq, ll.wColorA,ll.wColorB,ll.wTitle ,ll.wTextColor,''
 			FROM #LabelList ll
 			WHERE ll.wLabel = 'CREDITEXPIRE'
 		END
@@ -758,14 +832,17 @@ BEGIN
 	                                        wColorA ,
 	                                        wColorB ,
 	                                        wTitle ,
-	                                        wTextColor )
+	                                        wTextColor,
+											wRemark )
 	 SELECT salss.AgentCodeIn ,
             ll.wLabel ,
             ll.wSeq ,
             ll.wColorA ,
             ll.wColorB ,
             ll.wTitle ,
-            ll.wTextColor FROM #sAgentLabelSnapShot salss
+            ll.wTextColor,
+			'' 
+	 FROM #sAgentLabelSnapShot salss
 	 INNER JOIN #LabelList ll 
 	 ON salss.LabelCode = ll.wLabel
 
@@ -784,6 +861,16 @@ BEGIN
 	)
 
 	INSERT INTO #GetAgentLabel_ResultData
+	(
+		wAgentCodeIn,
+		wLabel,
+		wSeq,
+		wColorA,
+		wColorB,
+		wTitle,
+		wTextColor,
+		wRemark
+	)
 	SELECT ag.wAgentCodeIn
 	,ll.wLabel
 	,ll.wSeq
@@ -791,6 +878,7 @@ BEGIN
 	,ll.wColorB
 	,CASE WHEN ll.wLabel = 'STATUS_RECOVER' THEN CONCAT(ll.wTitle, ag.wStatusRecoverCount) ELSE ll.wTitle END 
 	,ll.wTextColor
+	,''
 	FROM cteAgentData ag 
 	JOIN #LabelList ll 
 	ON 1 = 1
@@ -818,6 +906,16 @@ BEGIN
 
 	--公司戶口
 	INSERT INTO #GetAgentLabel_ResultData
+	(
+		wAgentCodeIn,
+		wLabel,
+		wSeq,
+		wColorA,
+		wColorB,
+		wTitle,
+		wTextColor,
+		wRemark
+	)
 	SELECT ai.wAgentCodeIn
 	,ll.wLabel
 	,ll.wSeq
@@ -825,6 +923,7 @@ BEGIN
 	,ll.wColorB
 	,ll.wTitle
 	,ll.wTextColor
+	,''
 	FROM dbo.mAgentIdentity ai WITH (nolock) 
 	JOIN #LabelList ll
 	ON ll.wLabel = 'COMPANY_ACCT'
@@ -833,6 +932,16 @@ BEGIN
 	
 	-- 資金不達標 | 合資不活躍 | 合資不達標
 	INSERT INTO #GetAgentLabel_ResultData
+	(
+		wAgentCodeIn,
+		wLabel,
+		wSeq,
+		wColorA,
+		wColorB,
+		wTitle,
+		wTextColor,
+		wRemark
+	)
 	SELECT ai.wAgentCodeIn
 	,ll.wLabel
 	,ll.wSeq
@@ -840,16 +949,27 @@ BEGIN
 	,ll.wColorB
 	,ll.wTitle
 	,ll.wTextColor
+	,CASE WHEN ai.wType IN ('REFFERER') THEN ai.wRemark ELSE '' END
 	FROM dbo.mAgentIdentity ai WITH (nolock) 
 	JOIN #LabelList ll
 	ON ll.wLabel = ai.wType
-	WHERE ai.wType IN ('FUNDS_NON_STANDARD','CF_INACTIVE','CF_NON_STANDARD') 
+	WHERE ai.wType IN ('FUNDS_NON_STANDARD','CF_INACTIVE','CF_NON_STANDARD','CASHCUST_MTH','REFFERER') 
 	AND wValue = 'Y' AND
 	(ai.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
 
 
 	--消費特批
 	INSERT INTO #GetAgentLabel_ResultData
+	(
+		wAgentCodeIn,
+		wLabel,
+		wSeq,
+		wColorA,
+		wColorB,
+		wTitle,
+		wTextColor,
+		wRemark
+	)
 	SELECT ai.wAgentCodeIn
 	,ll.wLabel
 	,ll.wSeq
@@ -857,6 +977,7 @@ BEGIN
 	,ll.wColorB
 	,ll.wTitle
 	,ll.wTextColor
+	,''
 	FROM dbo.mAgentIdentity ai WITH (nolock) 
 	JOIN #LabelList ll
 	ON ll.wLabel = 'EXP_BOSS_SPECIAL'
@@ -936,6 +1057,16 @@ BEGIN
 
 	--MD客
 	INSERT INTO #GetAgentLabel_ResultData
+	(
+		wAgentCodeIn,
+		wLabel,
+		wSeq,
+		wColorA,
+		wColorB,
+		wTitle,
+		wTextColor,
+		wRemark
+	)
 	SELECT ai.wAgentCodeIn
 	,ll.wLabel
 	,ll.wSeq
@@ -943,6 +1074,7 @@ BEGIN
 	,ll.wColorB
 	,ll.wTitle
 	,ll.wTextColor
+	,''
 	FROM #sMDAgentList ai
 	INNER JOIN #LabelList ll
 	ON ll.wLabel = 'MD_CLIENT'
@@ -967,6 +1099,16 @@ BEGIN
 			ON ert.wAgentCodeIn = smal.wAgentCodeIn
 	)
 	INSERT INTO #GetAgentLabel_ResultData
+	(
+		wAgentCodeIn,
+		wLabel,
+		wSeq,
+		wColorA,
+		wColorB,
+		wTitle,
+		wTextColor,
+		wRemark
+	)
 	SELECT distinct mda.wAgentCodeIn
 	,ll.wLabel
 	,ll.wSeq
@@ -974,6 +1116,7 @@ BEGIN
 	,ll.wColorB
 	,ll.wTitle
 	,ll.wTextColor
+	,''
 	FROM #sMDAgentList mda
 	INNER JOIN #LabelList ll
 	ON ll.wLabel = 'NO_FOLLOW'
@@ -987,6 +1130,16 @@ BEGIN
 
 	--MD復甦x
 	INSERT INTO #GetAgentLabel_ResultData
+	(
+		wAgentCodeIn,
+		wLabel,
+		wSeq,
+		wColorA,
+		wColorB,
+		wTitle,
+		wTextColor,
+		wRemark
+	)
 	SELECT ai.wAgentCodeIn
 	,ll.wLabel
 	,ll.wSeq
@@ -994,6 +1147,7 @@ BEGIN
 	,ll.wColorB
 	,ll.wTitle + CAST(ai.wRecovery AS VARCHAR(18))
 	,ll.wTextColor
+	,''
 	FROM dbo.mAgentLossRecover ai
 	INNER JOIN #LabelList ll
 	ON ll.wLabel = 'MD_RECOVER'
@@ -1005,6 +1159,16 @@ BEGIN
 
 	--不活躍-90日流x
 	INSERT INTO #GetAgentLabel_ResultData
+	(
+		wAgentCodeIn,
+		wLabel,
+		wSeq,
+		wColorA,
+		wColorB,
+		wTitle,
+		wTextColor,
+		wRemark
+	)
 	SELECT ai.wAgentCodeIn
 	,ll.wLabel
 	,ll.wSeq
@@ -1012,6 +1176,7 @@ BEGIN
 	,ll.wColorB
 	,ll.wTitle + CAST(ai.w90DaysLost + IIF(ai.wDaysPassAfterLastRoll >= 90 AND ai.wDaysPassAfterLastRoll < 180, 1, 0) AS VARCHAR(18))
 	,ll.wTextColor
+	,''
 	FROM dbo.mAgentLossRecover ai
 	INNER JOIN #LabelList ll
 	ON ll.wLabel = '90DAY_INACTIVE'
@@ -1023,6 +1188,16 @@ BEGIN
 
 	--不活躍-180日流失x
 	INSERT INTO #GetAgentLabel_ResultData
+	(
+		wAgentCodeIn,
+		wLabel,
+		wSeq,
+		wColorA,
+		wColorB,
+		wTitle,
+		wTextColor,
+		wRemark
+	)
 	SELECT ai.wAgentCodeIn
 	,ll.wLabel
 	,ll.wSeq
@@ -1030,6 +1205,7 @@ BEGIN
 	,ll.wColorB
 	,ll.wTitle + CAST(ai.w180DaysLost + IIF(ai.wDaysPassAfterLastRoll >= 180, 1, 0) AS VARCHAR(18))
 	,ll.wTextColor
+	,''
 	FROM dbo.mAgentLossRecover ai
 	INNER JOIN #LabelList ll
 	ON ll.wLabel = '180DAY_INACTIVE'
@@ -1060,6 +1236,16 @@ BEGIN
 	GROUP BY ma.wAgentCodeIn
 
 	INSERT INTO #GetAgentLabel_ResultData
+	(
+		wAgentCodeIn,
+		wLabel,
+		wSeq,
+		wColorA,
+		wColorB,
+		wTitle,
+		wTextColor,
+		wRemark
+	)
 	SELECT uc.wAgentCodeIn
 	,ll.wLabel
 	,ll.wSeq
@@ -1067,6 +1253,7 @@ BEGIN
 	,ll.wColorB
 	,ll.wTitle
 	,ll.wTextColor
+	,''
 	FROM #UpLevelCheck uc
 	JOIN #LabelList ll 
 	ON 1 = 1
@@ -1090,6 +1277,16 @@ BEGIN
 			WHERE mst.wItemCode = 'AGENTCREATECHECK_DATE'
 
 			INSERT INTO #GetAgentLabel_ResultData
+			(
+				wAgentCodeIn,
+				wLabel,
+				wSeq,
+				wColorA,
+				wColorB,
+				wTitle,
+				wTextColor,
+				wRemark
+			)
 			SELECT mae.wAgentCodeIn
 			,ll.wLabel
 			,ll.wSeq
@@ -1097,6 +1294,7 @@ BEGIN
 			,ll.wColorB
 			,ll.wTitle
 			,ll.wTextColor
+			,''
 			FROM dbo.mAgent ma WITH(NOLOCK)
 			INNER JOIN dbo.mAgentExt mae WITH(NOLOCK) ON mae.wAgentCodeIn = ma.wAgentCodeIn
 			JOIN #LabelList ll
@@ -1118,10 +1316,11 @@ BEGIN
 		,ll.wColorB
 		,ll.wTitle
 		,ll.wTextColor
+		,''
 		FROM dbo.mAgentIdentity ai WITH (nolock) 
 		JOIN #LabelList ll
-		ON ll.wLabel = 'DENY_CONTACT'
-		WHERE ai.wType = 'DENY_CONTACT' AND wValue = 'Y' AND
+		ON ll.wLabel = ai.wType
+		WHERE ai.wType IN('FIELD_SERVICE' ,'DENY_CONTACT' ,'LANGUAGE_SERVICE') AND wValue = 'Y' AND
 		(ai.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
 	END
 
@@ -1159,7 +1358,17 @@ BEGIN
 				@sYearMth		VARCHAR(6) = '';
 
 		SET @sYearMth = CAST(YEAR(@sDate) AS VARCHAR(4)) + RIGHT('00' + CAST(MONTH(@sDate) AS VARCHAR(2)), 2)
-			    INSERT INTO #GetAgentLabel_ResultData
+		INSERT INTO #GetAgentLabel_ResultData
+		(
+		    wAgentCodeIn,
+		    wLabel,
+		    wSeq,
+		    wColorA,
+		    wColorB,
+		    wTitle,
+		    wTextColor,
+		    wRemark
+		)
 		SELECT 
 			awpss.AgentCodeIn
 			,ll.wLabel
@@ -1168,6 +1377,7 @@ BEGIN
 			,ll.wColorB
 			,ll.wTitle
 			,ll.wTextColor
+			,''
 		FROM SUNERP.dbo.AgentWynnPointSpecialSet awpss
 		INNER JOIN #LabelList ll ON 1=1
 		WHERE 
@@ -1181,25 +1391,36 @@ BEGIN
 		IF @sCount=0
 		   BEGIN
 		    INSERT INTO #GetAgentLabel_ResultData
-				SELECT 
-					awpss.AgentCodeIn
-					,ll.wLabel
-					,ll.wSeq
-					,ll.wColorA
-					,ll.wColorB
-					,ll.wTitle
-					,ll.wTextColor
-				FROM SUNERP.dbo.AgentWynnPointSpecialSet awpss
-				INNER JOIN #LabelList ll ON 1=1
-				WHERE 
-					awpss.RecStatus = 'EXPIRED'
-					 AND (awpss.AgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
-					  AND ll.wLabel = 'WYNN_POINT_SPECIAL'
-					AND (awpss.EffectYearMth <= @sYearMth AND (awpss.ExpiredYearMth >= @sYearMth OR awpss.ExpiredYearMth = ''))				
-					AND ISNULL(awpss.EffectYearMth,'') <> ''
-					AND  DATEDIFF(day,dbo.fnUTC8Now(),
-					 DATEADD(DAY,-1,DATEADD(MONTH,1,CAST((LEFT(awpss.EffectYearMth,4)+'-'+SUBSTRING(awpss.EffectYearMth,5,LEN(awpss.EffectYearMth))+'-'+'01 8:00') AS DATETIME)))
-					)>0
+			(
+				wAgentCodeIn,
+				wLabel,
+				wSeq,
+				wColorA,
+				wColorB,
+				wTitle,
+				wTextColor,
+				wRemark
+			)
+			SELECT 
+				awpss.AgentCodeIn
+				,ll.wLabel
+				,ll.wSeq
+				,ll.wColorA
+				,ll.wColorB
+				,ll.wTitle
+				,ll.wTextColor
+				,''
+			FROM SUNERP.dbo.AgentWynnPointSpecialSet awpss
+			INNER JOIN #LabelList ll ON 1=1
+			WHERE 
+				awpss.RecStatus = 'EXPIRED'
+					AND (awpss.AgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
+					AND ll.wLabel = 'WYNN_POINT_SPECIAL'
+				AND (awpss.EffectYearMth <= @sYearMth AND (awpss.ExpiredYearMth >= @sYearMth OR awpss.ExpiredYearMth = ''))				
+				AND ISNULL(awpss.EffectYearMth,'') <> ''
+				AND  DATEDIFF(day,dbo.fnUTC8Now(),
+					DATEADD(DAY,-1,DATEADD(MONTH,1,CAST((LEFT(awpss.EffectYearMth,4)+'-'+SUBSTRING(awpss.EffectYearMth,5,LEN(awpss.EffectYearMth))+'-'+'01 8:00') AS DATETIME)))
+				)>0
 		   END
            
 	END	
@@ -1245,17 +1466,89 @@ BEGIN
 		WHERE acit.AgentCodeIn = @pAgentCodeIn 
 		ORDER BY acit.YearMth DESC
 	)
-	INSERT INTO #GetAgentLabel_ResultData ( wAgentCodeIn, wLabel, wSeq, wColorA, wColorB, wTitle, wTextColor )
+	INSERT INTO #GetAgentLabel_ResultData ( wAgentCodeIn, wLabel, wSeq, wColorA, wColorB, wTitle, wTextColor, wRemark )
 	SELECT caci.wAgentCodeIn,
            caci.wLabel,
            caci.wSeq,
            caci.wColorA,
            caci.wColorB,
            caci.wTitle,
-           caci.wTextColor
+           caci.wTextColor,
+		   ''
 	FROM cteAgentChipIntType caci
 	WHERE caci.wLabel = 'HOLD_INT' OR caci.wLabel = 'EXPIRE_INT'
-    ------------------------
+    ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	--現金客
+	IF	(ISNULL(@pAgentCodeIn,'')) != '' AND @pType = 'AGENTSUMMARY'
+	BEGIN
+		DECLARE @sIsCashCustomer VARCHAR(1) = 'Y'
+
+		SELECT @sIsCashCustomer = dbo.fnGetCashCustByAgent(@pAgentCodeIn)
+
+		--;WITH cteAgent AS (
+		--	SELECT ma.wAgentCodeIn, 
+		--	ma.wIsDirectCreditAcc
+		--	FROM dbo.mAgentLevel mal 
+		--	INNER JOIN dbo.mAgent ma
+		--	ON mal.wLvlAgentCodeIn = ma.wAgentCodeIn
+		--	WHERE mal.wAgentCodeIn = @pAgentCodeIn 
+		--	AND mal.wExpireYearMth = ''
+		--), cteCapital AS (
+		--	SELECT ma.wAgentCodeIn, 
+		--	SUM(ISNULL(mab.wCapitalAmt,0)) AS wCapitalAmt 
+		--	FROM cteAgent ma
+		--	LEFT JOIN dbo.mAgentBal mab
+		--	ON ma.wAgentCodeIn = mab.wAgentCodeIn
+		--	AND mab.wCapitalAmt > 0	
+		--	GROUP BY ma.wAgentCodeIn
+		--), cteCredit AS (
+		--	SELECT ma.wAgentCodeIn, 
+		--	SUM(ISNULL(ect.wCreditAmt,0) + ISNULL(ect.wCreditCapitalAmt,0)) AS wCreditAmt
+		--	FROM cteAgent ma
+		--	LEFT JOIN dbo.eCreditTran ect
+		--	ON ma.wAgentCodeIn = ect.wAgentCodeIn
+		--	AND ect.wStatus = 'O'
+		--	GROUP BY ma.wAgentCodeIn
+		--)
+
+		--SELECT @sIsCashCustomer = 'N'
+		--FROM cteAgent ma
+		--INNER JOIN cteCapital cp
+		--ON ma.wAgentCodeIn = cp.wAgentCodeIn
+		--INNER JOIN cteCredit ct
+		--ON ma.wAgentCodeIn = ct.wAgentCodeIn
+		--WHERE ma.wIsDirectCreditAcc = 'Y'
+		--OR wCapitalAmt > 0
+		--OR ct.wCreditAmt > 0
+
+		INSERT INTO #GetAgentLabel_ResultData
+		(
+		    wAgentCodeIn,
+		    wLabel,
+		    wSeq,
+		    wColorA,
+		    wColorB,
+		    wTitle,
+		    wTextColor,
+			wRemark
+		)
+		SELECT @pAgentCodeIn AS wAgentCodeIn,
+               mal.wLabelCode AS wLabel,
+               mal.wSeqNo AS wSeq,
+			   mal.wBackGroundColorA AS wColorA,
+               mal.wBackGroundColorB AS wColorB,
+               mal.wLabelTitle AS wTitle,              
+               mal.wForeGroundColor AS wTextColor ,
+			   ''
+		FROM dbo.mAgentLabel mal 
+		INNER JOIN dbo.mAgent ma
+		ON ma.wAgentCodeIn = @pAgentCodeIn
+		WHERE mal.wLabelCode = 'CASHCUST'
+		AND ma.wType = 'AGENT'
+		AND @sIsCashCustomer = 'Y'
+	END
+
+-------------------------------------------------------------------------------------
 
 	--INSERT INTO #GetAgentLabel_ResultData
 	--SELECT ect.wAgentCodeIn
@@ -1298,11 +1591,26 @@ BEGIN
 	WHERE ISNULL(wTextColor,'') = ''
 	
 
-	SELECT DISTINCT * INTO #FinalResultData FROM #GetAgentLabel_ResultData;
+	SELECT DISTINCT wAgentCodeIn,
+                    wLabel,
+                    wSeq,
+                    wColorA,
+                    wColorB,
+                    wTitle,
+                    wTextColor,
+                    wRemark 
+	INTO #FinalResultData FROM #GetAgentLabel_ResultData;
 
 	IF @pType IN ('AGENTSUMMARY', 'AGENTSUMMARY_MD')
 	BEGIN
-		SELECT rd.* 
+		SELECT rd.wAgentCodeIn,
+               rd.wLabel,
+               rd.wSeq,
+               rd.wColorA,
+               rd.wColorB,
+               rd.wTitle,
+               rd.wTextColor,
+			   rd.wRemark 
 		FROM #FinalResultData rd 
 		INNER JOIN #ShowLabel sl 
 		ON rd.wLabel = sl.wLabel
@@ -1311,7 +1619,15 @@ BEGIN
 	END
 	ELSE
 	BEGIN
-		SELECT * FROM #FinalResultData ORDER BY wSeq
+		SELECT wAgentCodeIn,
+               wLabel,
+               wSeq,
+               wColorA,
+               wColorB,
+               wTitle,
+               wTextColor,
+			   wRemark 
+		FROM #FinalResultData ORDER BY wSeq
 	END
 
 	IF object_id('tempdb..#LabelList') IS NOT NULL

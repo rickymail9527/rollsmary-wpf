@@ -30,6 +30,8 @@ BEGIN
 		ag.wAgentCodeIn
 		,ag.wAgentCode_Display
 		,ag.wCName
+		,ag.wAgentCode_Src
+		,ag.wAgentCode_Old
 		,ctd.wIOURefNo
 		,ctd.wRefNo
 		,ctd.wIOURid

@@ -40,7 +40,8 @@ CREATE PROCEDURE [spq].[GetRptRollingShare]
 	@pDate AS DATETIME,
 	@pLineGrp AS NVARCHAR(10), --2017-05-16 R#30577 加上wLineGrp處理
 	@pIncludeInactiveAccount AS			VARCHAR(1),
-	@pIncludeProgramRolling AS VARCHAR(1) = 'N' --OP#36774,介面&報表加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+	@pIncludeProgramRolling AS VARCHAR(1) = 'N', --OP#36774,介面&報表加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+	@pWithHiddenPlay AS VARCHAR(1) = 'N'		--OP#44929,保密玩
 AS
 
 --DECLARE
@@ -138,7 +139,7 @@ BEGIN
 	FROM dbo.mAgent WHERE wAgentCode IN ( 'RR1', 'ZU88', 'AP1') AND wType = 'agent'
 	
 	-- For edmx	--
-/*	
+	/*	
 	DECLARE @taRtnLst TABLE
     (
     	wAgentCodeIn VARCHAR(14),
@@ -423,7 +424,7 @@ BEGIN
 			FROM Rollsmary.dbo.mCage AS mc INNER JOIN		
 			Rollsmary.dbo.mCompany AS c ON c.wCompNo = mc.wCompNo
 			WHERE (c.wLocationGrp = 'aust01') AND c.wStatus = 'A' AND c.wNotForRolling = 0 AND mc.wStatus = 'A';
-
+	
 	----------------------Hard Code 退股 的Agent 轉到 某一個上線戶口
 	--INSERT INTO #ChangeAgentUpLvl ( wOrgAgentCode_Old, wChangeAgentCode_Old ) VALUES  ( N'AD1', N'AA1')
 	--INSERT INTO #ChangeAgentUpLvl ( wOrgAgentCode_Old, wChangeAgentCode_Old ) VALUES  ( N'AEA2201', N'AE88')
@@ -1165,18 +1166,19 @@ BEGIN
 
 	;WITH cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode
+		Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode,wIsHiddenPlay
 		from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		AND ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#36774,介面&報表加入Program數Section顯示
 		UNION ALL
-		Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode
+		Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode,wIsHiddenPlay
 		from dbo.eRollTran WITH (nolock)
 		WHERE ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#36774,介面&報表加入Program數Section顯示
 	)
 	SELECT DISTINCT rt.* INTO #sAllRollTran
 	FROM #sAllRollTranDtl rtd WITH (nolock)
 	INNER JOIN cteAllRollTran rt ON rt.wTranNo = rtd.wTranNo
-	
+	AND (rt.wIsHiddenPlay = 'N' OR @pWithHiddenPlay = 'Y')--OP#44929,保密玩
+
 	INSERT INTO #Rolling (wAgentCodeIn,wLocationGrp,wCurrCode,wMonthlyRollAmt,wYearMth) 
 		--Gen 全年 Rolling 數的 Agent
 		SELECT wAgentCodeIn = ml.wLvlAgentCodeIn,
@@ -1353,7 +1355,7 @@ BEGIN
 
 	CREATE TABLE #sTmpCapitalList (
 		wYearMth VARCHAR(6),
-		wAgentCodeIn varchar(14),
+		wAgentCodeIn varchar(14), 
 		wAmount DECIMAL(18,4)
 	)
 
@@ -1563,7 +1565,12 @@ BEGIN
 	--SELECT stcl.wAgentCodeIn, SUM(wAmount) AS wMthIntAmt FROM #sTmpCapitalList stcl　 GROUP BY stcl.wAgentCodeIn
 
 	;WITH cteCapital AS (
-		SELECT stcl.wYearMth, stcl.wAgentCodeIn, SUM(wAmount) AS wMthIntAmt FROM #sTmpCapitalList stcl GROUP BY stcl.wYearMth,stcl.wAgentCodeIn
+		SELECT stcl.wYearMth, 
+            stcl.wAgentCodeIn, 
+            SUM(wAmount) AS wMthIntAmt 
+        FROM #sTmpCapitalList stcl 
+        GROUP BY stcl.wYearMth,
+        stcl.wAgentCodeIn
 	), cteRolling AS (
 		SELECT 
 		sall.wYearMth

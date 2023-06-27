@@ -73,20 +73,20 @@ GO
 	        END
 
 			-- Check Start Date & End Date 重覆
-			--IF (SELECT COUNT(1) FROM dbo.eCreditTranPreset ectt
-			--	INNER JOIN #sDataSet_SetCreditTranPreset sdssctt
-			--		ON sdssctt.wAgentCodeIn = ectt.wAgentCodeIn
-			--		AND sdssctt.wCurrCode = ectt.wCurrCode
-			--		AND ectt.RowID <> sdssctt.RowID
-			--	WHERE 			
-			--		(sdssctt.wCreditStartDate BETWEEN ectt.wCreditStartDate AND ectt.wCreditEndDate
-			--		or (sdssctt.wCreditEndDate >= ectt.wCreditStartDate AND ectt.wCreditStartDate > sdssctt.wCreditStartDate))
-			--		AND ectt.wStatus NOT IN ('C', 'D')) > 0
-			--BEGIN
-			--	SET @pErrCode = 1;
-			--	SET @pErrMsg = N'實行時間重覆, 請重新選擇'
-			--	RAISERROR (@pErrMsg, 11, 1)
-			--END
+			IF (SELECT COUNT(1) FROM dbo.eCreditTranPreset ectt
+				INNER JOIN #sDataSet_SetCreditTranPreset sdssctt
+					ON sdssctt.wAgentCodeIn = ectt.wAgentCodeIn
+					AND sdssctt.wCurrCode = ectt.wCurrCode
+					AND ectt.RowID <> sdssctt.RowID
+				WHERE 			
+					(sdssctt.wCreditStartDate BETWEEN ectt.wCreditStartDate AND ectt.wCreditEndDate
+					or (sdssctt.wCreditEndDate >= ectt.wCreditStartDate AND ectt.wCreditStartDate > sdssctt.wCreditStartDate))
+					AND ectt.wStatus NOT IN ('C', 'D')) > 0
+			BEGIN
+				SET @pErrCode = 1;
+				SET @pErrMsg = N'實行時間重覆, 請重新選擇'
+				RAISERROR (@pErrMsg, 11, 1)
+			END
 	        
 	        IF @pActionType = 'I' BEGIN
 				-- Set RowID by Sequence
@@ -293,7 +293,7 @@ GO
 				BEGIN
 					DECLARE @sIndividualJson NVARCHAR(3000)
 					DECLARE @sAgARowID BIGINT
-					SELECT @sAgARowID = RowID FROM SUNERP.dbo.AgentApplication WHERE AppRID = @sCreditAppRid
+					SELECT @sAgARowID = RowID FROM SUNERP.dbo.AgentApplication WHERE AppRID = @sCreditAppRid AND RecType = 'CREDIT_APP'
 					SET @sIndividualJson = (SELECT 
 							@sRowID AS CreditTranRID
 						FROM SUNERP.dbo.CreditApplication ca WHERE ca.RowID = @sCreditAppRid

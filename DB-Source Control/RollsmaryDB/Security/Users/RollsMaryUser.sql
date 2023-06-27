@@ -1,0 +1,2 @@
+CREATE USER [RollsMaryUser] WITHOUT LOGIN
+GO

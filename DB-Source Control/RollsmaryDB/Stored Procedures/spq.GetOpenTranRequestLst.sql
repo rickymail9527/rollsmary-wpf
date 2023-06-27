@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [spq].[GetOpenTranRequestLst]
     @pAgentCodeIn VARCHAR(14),
     @pCompNo INT,

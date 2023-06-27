@@ -316,7 +316,7 @@ BEGIN
 					mc.wCageCodeIn,
 					bps.wBPlayAgentCodeIn AS wAgentCodeIn,
 					(
-						CASE WHEN isnull(bpd.wCapitalType, '') IN ('C', 'CM') THEN 'C' WHEN isnull(bpd.
+						CASE WHEN isnull(bpd.wCapitalType, '') IN ('C', 'CM', 'CC') THEN 'C' WHEN isnull(bpd.
 									wCapitalType, '') IN ('M') THEN 'MI' ELSE bpd.wCapitalType END
 						) AS wRollTypeCode
 				From eBPlayTranSettle bps				
@@ -329,7 +329,7 @@ BEGIN
 					mc.wCageCodeIn,
 					bps.wBPlayAgentCodeIn,
 					(
-						CASE WHEN isnull(bpd.wCapitalType, '') IN ('C', 'CM') THEN 'C' WHEN isnull(bpd.
+						CASE WHEN isnull(bpd.wCapitalType, '') IN ('C', 'CM', 'CC') THEN 'C' WHEN isnull(bpd.
 									wCapitalType, '') IN ('M') THEN 'MI' ELSE bpd.wCapitalType END
 						)
 			)
@@ -419,7 +419,7 @@ BEGIN
 					mc.wCageCodeIn,
 					bps.wBPlayAgentCodeIn AS wAgentCodeIn,
 					(
-						CASE WHEN isnull(bpd.wCapitalType, '') IN ('C', 'CM') THEN 'C' WHEN isnull(bpd.
+						CASE WHEN isnull(bpd.wCapitalType, '') IN ('C', 'CM', 'CC') THEN 'C' WHEN isnull(bpd.
 									wCapitalType, '') IN ('M') THEN 'MI' ELSE bpd.wCapitalType END
 						) AS wRollTypeCode
 				From eBPlayTranSettle bps				
@@ -433,7 +433,7 @@ BEGIN
 					mc.wCageCodeIn,
 					bps.wBPlayAgentCodeIn,
 					(
-						CASE WHEN isnull(bpd.wCapitalType, '') IN ('C', 'CM') THEN 'C' WHEN isnull(bpd.
+						CASE WHEN isnull(bpd.wCapitalType, '') IN ('C', 'CM', 'CC') THEN 'C' WHEN isnull(bpd.
 									wCapitalType, '') IN ('M') THEN 'MI' ELSE bpd.wCapitalType END
 						)
 			)
@@ -899,8 +899,9 @@ BEGIN
 								--	GROUP BY ma.wShareGrp
 								--	)
 								AND ma.wAgentCodeIn NOT IN ( -- Temp Use for 201811 MthEnd
-									'1600042283',
+									--'1600042283',
 									'3400020772' --AA1393 特批唔計佣差
+									--,'3700020247'
 								)
 
    --demo

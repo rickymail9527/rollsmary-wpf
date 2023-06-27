@@ -11,11 +11,14 @@ CREATE PROCEDURE [util].[spaRemoveDupCustomer]
 		exec [util].[spaRemoveDupCustomer] 'CUST', @sRtn output
 		Select @sRtn
 		---
+
 		Declare @sRtn bigint
 		exec [util].[spaRemoveDupCustomer] 'TRAN', @sRtn output
 		Select @sRtn
 		----
 		select * from test.mCustomerDup Order by wAgentCodeIn, wGroup, wCustCName, wIsNew
+
+		--2020-07-09,JIRA#SUNERP-1516  Rollex舊版去掉mAgentPhoto & mCustomerPhoto 改爲Rollsmary_Doc.dbo.eDocument 
 	*/
 	@pMode AS VARCHAR(5),  -- 'CUST' - find duplicate and terminate, 'TRAN' - update all transaction from duplicate terminate customer to currenct Active Customer
     @prtn AS BIGINT OUTPUT
@@ -111,6 +114,53 @@ BEGIN
 					group by wAgentCodeIn, wGroup, wCustCName, isnull(wTelbCustomerID,'') having count(*)>1
 					order by wAgentCodeIn, wGroup, wCustCName, isnull(wTelbCustomerID,'')
 			*/
+		--2020-07-09 JIRA#SUNERP-1516  Rollex舊版去掉mCustomerPhoto改爲Rollsmary_Doc.dbo.eDocument
+		SELECT DISTINCT wRefRID AS  CustomerID
+		INTO #sCustomerList
+		FROM  RollsMary_Doc.dbo.eDocument ed
+		WHERE ed.wRefTable = 'mCustomer' 
+				AND ed.wType IN('PHOTO','ID','PASSPORT', 'APPLICATION') 
+				AND ed.wStatus = 'A'
+
+		;WITH cteDocList AS (
+		SELECT ed.RowID, mc.RowID AS CustomerID, ed.wRefRID,ed.wType, ed.wFileData,ed.wUpdDt,ed.wUpdBy,
+			RANK() OVER(PARTITION BY mc.RowID , ed.wType, ed.wSizeType  ORDER BY ed.wUpdDt DESC,ed.RowID) AS DocRank 
+		FROM #sCustomerList AS sal
+		INNER JOIN RollsMary.dbo.mCustomer AS mc ON mc.RowID = sal.CustomerID
+		INNER JOIN RollsMary_Doc.dbo.eDocument AS ed ON ed.wRefRID = mc.RowID
+		WHERE ed.wRefTable = 'mCustomer' 
+				AND ed.wType IN('PHOTO','ID','PASSPORT', 'APPLICATION') AND ed.wSizeType = 'M'
+				AND ed.wStatus = 'A'
+		)	
+
+	    SELECT RowID,CustomerID, wRefRID, wType, wFileData, wUpdDt,wUpdBy
+		INTO #sDocument
+		FROM cteDocList d
+		WHERE d.DocRank = 1;--取最新的一條出來
+
+		;WITH cteUpd AS ( --取Customer所有類型最新的日期
+			SELECT ed.RowID, ed.CustomerID, ed.wUpdDt, ed.wUpdBy, RANK() OVER(PARTITION BY ed.CustomerID  ORDER BY ed.wUpdDt DESC,ed.RowID) AS UpdRank 
+				FROM #sDocument ed
+			
+		),cteLastUpd AS (
+			SELECT u.RowID, u.CustomerID, u.wUpdDt, u.wUpdBy
+			FROM cteUpd u
+			WHERE u.UpdRank = 1 --取Customer所有類型最新的日期
+		),
+		cteDocList AS (
+			SELECT ISNULL(u.RowID, mc.RowID) AS RowID,u.CustomerID, cp.wFileData AS wPhoto, id.wFileData AS wIDCopy, pp.wFileData  AS wPassport, af.wFileData AS wAppForm, 
+				cp.wUpdDt AS wPhotoDt, id.wUpdDt AS wIDCopyDt, pp.wUpdDt AS wPassportDt, af.wUpdDt AS wAppFormDt, u.wUpdDt, u.wUpdBy
+				FROM #sCustomerList sal
+				INNER JOIN dbo.mCustomer AS mc  ON mc.RowID = sal.CustomerID
+				LEFT JOIN #sDocument cp ON cp.wType = 'PHOTO' AND cp.CustomerID = sal.CustomerID --上面查詢#sDocument已經保證一個Agent一個wType 只取最新的一條出來
+				LEFT JOIN #sDocument id ON id.wType = 'ID' AND  id.CustomerID = sal.CustomerID
+				LEFT JOIN #sDocument pp ON pp.wType = 'PASSPORT' AND  pp.CustomerID = sal.CustomerID
+				LEFT JOIN #sDocument af ON af.wType = 'APPLICATION' AND  af.CustomerID = sal.CustomerID
+				LEFT JOIN cteLastUpd u ON u.CustomerID = sal.CustomerID
+		)
+		SELECT d.RowID, d.CustomerID AS wRefRid, d.wPhoto, d.wIDCopy, d.wPassport, d.wAppForm,d.wUpdBy, d.wUpdDt,d.wPhotoDt, d.wIDCopyDt,d. wPassportDt, d.wAppFormDt, NULL AS wImportRid
+		INTO #sCustomerPhoto
+		FROM  cteDocList d;
 
 		-- list of duplicate customers
 		INSERT INTO #sDupCustomer
@@ -120,7 +170,7 @@ BEGIN
 				--NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, c.wIDNo, c.wLikeRemark, c.wFeatureRemark, c.wUpdBy, ISNULL(c.wUpdDt, CONVERT(datetime2(7), '1990-1-1'))
 			FROM mCustomer c 
 			INNER JOIN #sRealCustomer r ON c.wAgentCodeIn = r.wAgentCodeIn AND ISNULL(c.wGroup,'') = ISNULL(r.wGroup, '') AND ISNULL(c.wCustCName,'') = ISNULL(r.wCustCName,'')
-			LEFT join mCustomerPhoto cp on cp.wRefRid=c.RowID
+			LEFT join #sCustomerPhoto cp on cp.wRefRid=c.RowID
 			WHERE c.wStatus = 'A' And isnull(wIsTelBet,'') IN ('','N') And isnull(wTelbCustomerID,'')=''
 				--AND c.wUpdDt >= @sDupStartDate
 
@@ -226,7 +276,7 @@ BEGIN
 						 wAppForm = cpr.wAppForm,
 						 wAppFormDt = cpr.wAppFormDt
 					From mCustomer c
-					inner join mCustomerPhoto p on p.wRefRid = c.RowID
+					inner join #sCustomerPhoto p on p.wRefRid = c.RowID
 					inner join test.mCustomerDup cpr on cpr.wRealCustRid=c.RowID And cpr.wIsNew='Y'								
 			----
 			Update c Set wIDNo = cpr.wIDNo,
@@ -260,6 +310,12 @@ BEGIN
 			DROP TABLE #sRealCustomer
 		IF OBJECT_ID('tempdb..#sDupCustomer') IS NOT NULL
 			DROP TABLE #sDupCustomer
+		IF OBJECT_ID('tempdb..#sCustomerList') IS NOT NULL
+			DROP TABLE #sCustomerList
+		IF OBJECT_ID('tempdb..#sCustomerPhoto') IS NOT NULL
+			DROP TABLE #sCustomerPhoto
+		IF OBJECT_ID('tempdb..#sDocument') IS NOT NULL
+			DROP TABLE #sDocument
 	END
 	-----------
 	ELSE IF (@pMode = 'TRAN') BEGIN
@@ -466,5 +522,7 @@ BEGIN
 */
 
 END
+
+
 
 GO

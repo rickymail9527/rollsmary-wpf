@@ -80,13 +80,14 @@ BEGIN
     	mUsr u ON u.RowID = rt.wUpdBy
     LEFT JOIN
     	(SELECT 
-        	rtd.wTranNo, SUM(rtd.wRolling) AS wCapital, SUM(CASE WHEN rtd.wIOURefNo IS NOT NULL THEN 1 ELSE 0 END) AS wIOUCnt
+        	rtd.wTranNo, SUM(rtd.wRolling) AS wCapital, SUM(CASE WHEN ertdi.wIOURefNo IS NOT NULL THEN 1 ELSE 0 END) AS wIOUCnt
         FROM
-	    	eRollTranDtl rtd
+			 eRollTranDtl rtd  
+	    left JOIN dbo.eRollTranDtlIOU ertdi ON rtd.RowID = ertdi.wReferRID
         WHERE
         	rtd.wSetType = 'KEY'
         GROUP BY
-        	wTranNo
+        	rtd.wTranNo
         ) AS rtd ON rt.wTranNo = rtd.wTranNo
 	LEFT JOIN 
 		mCustomerTelebetLog mctl ON mctl.wType = 'CUSTLOG' AND rt.wTelbSessionID = mctl.wSessionID
@@ -97,6 +98,8 @@ BEGIN
 		rt.RowID = @pRollTranID
     
 END
+
+
 
 
 

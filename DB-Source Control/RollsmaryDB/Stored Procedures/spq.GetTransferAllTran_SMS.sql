@@ -120,6 +120,7 @@ BEGIN
 	LEFT JOIN cteAllRemittanceTran ert
 	ON ert.wGuid = ct.wGuid
 	WHERE ct.wGuid = @pGuid  AND ct.wAgentCodeIn = @pAgentCodeIn AND ct.wIsInternal <> 'Y'
+	AND ((RIGHT(@pGuid,3) = 'DTC' AND ct.wStoreType = 'CHIP_DIS') OR RIGHT(@pGuid,3) != 'DTC') -- 交易碼
 
 	UNION
 

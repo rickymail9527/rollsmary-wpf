@@ -57,7 +57,8 @@ BEGIN
 			  wUpdDt DATETIME2,
 			  wRemark	NVARCHAR(2000),
 			  RecordState VARCHAR(1),
-			  UpdateType VARCHAR(10)
+			  UpdateType VARCHAR(10),
+			  wAuthBy	BIGINT
 		   );
 
     -- better don't put everything within try, for example
@@ -90,6 +91,7 @@ BEGIN
 					Category = IIF(tmp.wType LIKE '%GIFT', 'GIFT', 'SERVICE'),
 					FreezeType = IIF(tmp.wValue = 'N' OR tmp.RecordState = 'D', CONCAT(IIF(tmp.wType LIKE 'DE_FREEZE_%', 'DE_FREEZE', 'FREEZE'), '_CANCEL'), IIF(tmp.wType LIKE 'DE_FREEZE_%', 'DE_FREEZE', 'FREEZE')),
 					UpdBy = tmp.wUpdBy,
+					wAuthBy = tmp.wAuthBy,
 					RecordState = 'I'
 				FROM
 					#sDataSet_SetAgentIdentity tmp
@@ -109,7 +111,15 @@ BEGIN
 					)
 				FOR JSON AUTO
 			);
-		END
+	   END
+
+
+	   --Checking for CF_INACTIVE, CF_NON_STANDARD
+	   IF(SELECT COUNT(1) FROM #sDataSet_SetAgentIdentity ds WHERE wType IN ('CF_INACTIVE','CF_NON_STANDARD') AND ds.RecordState = 'D') > 0
+	   BEGIN
+			SET @pErrCode = 1
+			RAISERROR(N'不能取消 合資不活躍/合資不達標, 請提出申請',16,1);				
+	   END	
 
 	   SET @sLoopStart = 1;
 	   WHILE (@sLoopStart <= (SELECT COUNT(*)FROM #sDataSet_SetAgentIdentity))
@@ -124,7 +134,8 @@ BEGIN
 										 wCurDateTime,
 										 wUpdBy,
 										 wUpdDt,
-										 wRemark
+										 wRemark,
+										 wAuthBy
 									  )
 			 SELECT
 				-- Can use dbo.fnGetAllFieldNameInTable('mAgentIdentity','','N','N','N','') to get below string
@@ -135,7 +146,8 @@ BEGIN
 				@sNow,
 				wUpdBy,
 				@sNow,
-				wRemark
+				wRemark,
+				wAuthBy
 			 FROM #sDataSet_SetAgentIdentity
 			 WHERE wRowNum = @sLoopStart
 			 -- 'STAR' AND 'HEAD' type are saved in mAgentExt
@@ -155,7 +167,8 @@ BEGIN
 				wCurDateTime = tmp.wCurDateTime,
 				wUpdBy = tmp.wUpdBy,
 				wUpdDt = @sNow,
-				ct.wRemark = tmp.wRemark
+				ct.wRemark = tmp.wRemark,
+				wAuthBy = tmp.wAuthBy
 			 FROM dbo.mAgentIdentity ct
 			 INNER JOIN #sDataSet_SetAgentIdentity tmp ON ct.RowID = tmp.RowID AND tmp.wRowNum = @sLoopStart
 			  -- 'STAR' AND 'HEAD' type are saved in mAgentExt
@@ -172,7 +185,8 @@ BEGIN
 				wValue = 'N',
 				wUpdBy = tmp.wUpdBy,
 				wUpdDt = @sNow,
-				ct.wRemark = tmp.wRemark
+				ct.wRemark = tmp.wRemark,
+				wAuthBy = tmp.wAuthBy
 			 FROM dbo.mAgentIdentity ct
 			 INNER JOIN #sDataSet_SetAgentIdentity tmp ON ct.RowID = tmp.RowID AND tmp.wRowNum = @sLoopStart
 			  -- 'STAR' AND 'HEAD' type are saved in mAgentExt
@@ -183,6 +197,15 @@ BEGIN
 		  SET @sLoopStart = @sLoopStart + 1;
 	   END;
 
+
+	   --CF_INACTIVE Update mAgent
+		IF EXISTS(SELECT * FROM #sDataSet_SetAgentIdentity WHERE wType = 'CF_INACTIVE' AND RecordState IN ('I','U'))
+		BEGIN 
+			UPDATE et SET et.wStatus = 'I', et.wUpdDt = dbo.fnUTC8Now(), et.wUpdBy = tmp.wUpdBy, et.wAuthBy = tmp.wAuthBy
+			FROM dbo.mAgent et
+			INNER JOIN #sDataSet_SetAgentIdentity tmp ON et.wAgentCodeIn = tmp.wAgentCodeIn
+			WHERE tmp.wType = 'CF_INACTIVE' AND et.wStatus = 'A'
+		END;
 
 	   -------------If Exist STAR / HEAD Type UPDATE mAgentExt
 	 --  IF EXISTS(SELECT * FROM #sDataSet_SetAgentIdentity WHERE wType = 'STAR' AND RecordState = 'I')
@@ -223,7 +246,7 @@ BEGIN
 		SELECT @sLabelIdentityHistXml =
 		(
 			SELECT mai.wAgentCodeIn                          AS wAgentCodeIn,
-				   'DEVELOP'                                 AS wDepartmentCD,
+				   CASE WHEN mai.wType IN ('BOSS_SPECIAL', 'BOSS_CUSTOMER') THEN 'DEVELOP' ELSE 'CAGE' END AS wDepartmentCD,
 				   dbo.fnGetNowPeriodYearMonth(@pMainCompNo) AS wYearMth,
 				   mai.wType								 AS wType,
 				   mai.wValue                                AS wValue,
@@ -235,7 +258,7 @@ BEGIN
 				ON mai.wAgentCodeIn = sdssai.wAgentCodeIn
 				   AND mai.wDeptRid = sdssai.wDeptRid
 				   AND mai.wType = sdssai.wType
-			WHERE mai.wType IN ('BOSS_SPECIAL', 'BOSS_CUSTOMER')
+			WHERE mai.wType IN ('BOSS_SPECIAL', 'BOSS_CUSTOMER', 'CF_INACTIVE','CF_NON_STANDARD')
 			FOR XML RAW('Record'), ROOT('DataSet')
 		);
 

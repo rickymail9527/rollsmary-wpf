@@ -15,4 +15,5 @@ BEGIN
 	SELECT TOP 1 @oPrice= wPrice FROM vwExpense 
 	WHERE wExpTypeCode = @pExpTypeCode AND wExpTargetCode = @pExpTargetCode AND wExpCode = @pExpCode AND wExpSubCode1 = @pExpSubCode1;
 END
+
 GO

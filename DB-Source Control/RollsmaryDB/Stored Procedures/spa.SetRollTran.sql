@@ -28,7 +28,10 @@ GO
 			@dXmlRowId BIGINT,
 			@dAgentLineGrp AS nvarchar(10),
 			@dAgentCodeIn AS varchar(14),
-			@vXML					XML;
+			@vXML					XML,
+			
+			@sAgentCodeIn VARCHAR(14),
+			@sTranNo VARCHAR(14);
 
 	    DECLARE @sReturnRowID TABLE (
 	    	RowID		BIGINT
@@ -38,7 +41,10 @@ GO
 	    	RowID		BIGINT,
 			wOldStatus	CHAR(1),
 			wNewStatus	CHAR(1),
-			wRowNum		BIGINT
+			wRowNum		BIGINT,
+			wTranNo		VARCHAR(14),
+			wAgentCodeIn VARCHAR(14),
+			wIsCheckOutSettle CHAR(1)
 	    )
 
 	    SET @sBeginTranCount = @@trancount;
@@ -63,7 +69,7 @@ GO
 	                    wPotentialFollowUpBy bigint,wPotentialFollowUpDt datetime2(7),wTableType varchar(10),wRefNoOperate varchar(200),wRefNoForeign varchar(200),
 	                    wRefNoBPlay varchar(200),wShowType varchar(3),wTelbSessionID BIGINT,wCustType char(1),wPlayType varchar(10),
 						wTableCheckOutAmt NUMERIC(22,4), wTips NUMERIC(22,4), wWinLoss NUMERIC(22,4), wGuid VARCHAR(30), wIsSkipNation CHAR(1), wSettleCurrCode VARCHAR(3),
-						wProgramCentreRID BIGINT
+						wProgramCentreRID BIGINT, wIsCheckOutSettle CHAR(1), wIsHiddenPlay CHAR(1)
 	    )
 
 	    -- better don't put everything within try, for example
@@ -85,7 +91,20 @@ GO
 					EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
 
 					UPDATE #sDataSet_SetRollTran SET RowID = @sRowID,wTranNo = CAST(@sRowID AS VARCHAR(14)) WHERE wRowNum = @sRuningIndex
-	                SET @sRuningIndex = @sRuningIndex + 1;
+
+					--改為場面入場
+					---- OP#44245, [Mary] 加入連續3場現金下水Marker - 發送提示SMS給MD/VIP跟進助理 & 跟進組別
+					--IF EXISTS (SELECT 1 FROM #sDataSet_SetRollTran AS sdssrt WHERE sdssrt.wRowNum = @sRuningIndex AND ISNULL(sdssrt.wSettleInstantTranNo, '') = '')
+					--BEGIN
+					--	SELECT @sAgentCodeIn = sdssrt.wAgentCodeIn, @sTranNo = sdssrt.wTranNo
+					--	FROM #sDataSet_SetRollTran AS sdssrt 
+					--	WHERE sdssrt.wRowNum = @sRuningIndex;
+
+					--    EXEC spa.SetQueProcsSMSQuickIOUNotice @pAgentCodeIn = @sAgentCodeIn,
+					--                                          @pRollTranNo = @sTranNo
+					--END;
+
+	                SET @sRuningIndex = @sRuningIndex + 1;					
 				END
 
 				-- MAIN Logic here, example here is inserting dataset to eRollTran
@@ -99,7 +118,7 @@ GO
 	                    wPotentialFollowUpBy,wPotentialFollowUpDt,wTableType,wRefNoOperate,wRefNoForeign,
 	                    wRefNoBPlay,wShowType,wTelbSessionID,wCustType,wPlayType,
 						wTableCheckOutAmt,wTips,wWinLoss, wGuid, wIsSkipNation, wSettleCurrCode,
-						wProgramCentreRID
+						wProgramCentreRID,wIsCheckOutSettle,wIsHiddenPlay
 						) 
 				SELECT
 	            	-- Can use dbo.fnGetAllFieldNameInTable('eRollTran','','N','N','N','') to get below string
@@ -111,7 +130,7 @@ GO
 	                    wIsOperateTran,wIsGrpFirst,wIsCageFirst,wFxRate,wIsPotentialAgent,
 	                    wPotentialFollowUpBy,wPotentialFollowUpDt,wTableType,ISNULL(wRefNoOperate, ''), ISNULL(wRefNoForeign, ''),
 	                    ISNULL(wRefNoBPlay,''),wShowType,wTelbSessionID,wCustType,wPlayType,ISNULL(wTableCheckOutAmt,0),ISNULL(wTips,0),ISNULL(wWinLoss,0), ISNULL(wGuid, ''), wIsSkipNation, ISNULL(wSettleCurrCode,wCurrCode),
-						wProgramCentreRID
+						wProgramCentreRID,ISNULL(wIsCheckOutSettle,'N'), ISNULL(wIsHiddenPlay,'N')
 				FROM
 					#sDataSet_SetRollTran
 	        END
@@ -120,15 +139,105 @@ GO
 	        	-- For exmaple Here, wCashChip & wNNChip is not allowed to update
 				
 				-- Checking change Status for Leaving
-				insert into @sPrevRollStatus (RowID, wOldStatus, wRowNum, wNewStatus)
-					Select 
-						ct.RowID, ct.wStatus, tmp.wRowNum, tmp.wStatus
-					FROM
-	            		[dbo].[eRollTran] ct 
-					INNER JOIN
-	            		#sDataSet_SetRollTran tmp ON ct.RowID = tmp.RowID
+				insert into @sPrevRollStatus (RowID, wOldStatus, wRowNum, wNewStatus, wTranNo, wAgentCodeIn, wIsCheckOutSettle)
+				Select 
+					ct.RowID, ct.wStatus, tmp.wRowNum, tmp.wStatus, ct.wTranNo, ct.wAgentCodeIn, ct.wIsCheckOutSettle
+				FROM
+	            	[dbo].[eRollTran] ct 
+				INNER JOIN
+	            	#sDataSet_SetRollTran tmp ON ct.RowID = tmp.RowID
 				-------------------------------------------------------------------
-				
+				--OP#44565 及時碼借貸單 提醒訊息 離場提示
+				IF EXISTS (SELECT 1 FROM @sPrevRollStatus ps 
+				INNER JOIN sunerp.dbo.SMSPending sp 
+				ON sp.SMSType = 'QUICK_IOU_NOTICE'
+				AND sp.DisplayType = 'QUICK_IOU_NOTICE_CHECKOUT'
+				AND sp.TableName = 'eRollTran'
+				AND ps.wTranNo = sp.RefNo
+				WHERE ps.wOldStatus != ps.wNewStatus 
+				AND sp.RecStatus = 'O'
+				AND ps.wNewStatus = 'C'
+				AND ps.wIsCheckOutSettle = 'N')
+				BEGIN
+					;WITH cteRoll AS (
+						SELECT DISTINCT ps.wTranNo, ps.wAgentCodeIn 
+						FROM @sPrevRollStatus ps 
+						INNER JOIN sunerp.dbo.SMSPending sp 
+						ON sp.SMSType = 'QUICK_IOU_NOTICE'
+						AND sp.DisplayType = 'QUICK_IOU_NOTICE_CHECKOUT'
+						AND sp.TableName = 'eRollTran'
+						AND ps.wTranNo = sp.RefNo
+						WHERE ps.wOldStatus != ps.wNewStatus 
+						AND sp.RecStatus = 'O'
+						AND ps.wNewStatus = 'C'
+						AND ps.wIsCheckOutSettle = 'N'
+					)
+
+					SELECT wRowNum = ROW_NUMBER() OVER(ORDER BY wTranNo),
+						   cr.wTranNo,
+                           cr.wAgentCodeIn 
+					INTO #sQUICK_IOU_NOTICE                           
+					FROM cteRoll cr
+
+					DECLARE @sQuickIdx INT = 1, @sQuickCnt INT = 0,
+					@sQuickAgentCodeIn VARCHAR(14), @sQuickTranNo VARCHAR(14)
+
+					SELECT @sQuickCnt = COUNT(1) FROM #sQUICK_IOU_NOTICE
+					WHILE @sQuickIdx <= @sQuickCnt
+					BEGIN
+						SELECT @sQuickTranNo = wTranNo ,@sQuickAgentCodeIn = wAgentCodeIn 
+						FROM #sQUICK_IOU_NOTICE WHERE wRowNum = @sQuickIdx
+						
+						EXEC spa.SetQueProcsSMSQuickIOUNotice @pAgentCodeIn = @sQuickAgentCodeIn,
+					                    @pRollTranNo = @sQuickTranNo,
+										@pPitTranRID = 0
+										
+
+						-- Set Status
+						DECLARE @sJsonSMSPendingRequest NVARCHAR(MAX)
+						SET @sJsonSMSPendingRequest =
+						(
+							SELECT sp.RowID,
+                                   sp.SMSType,
+                                   sp.DisplayType,
+                                   sp.DBName,
+                                   sp.TableName,
+                                   sp.ColName,
+                                   sp.RefRID,
+                                   sp.RefNo,
+                                   'C' AS RecStatus,
+                                   sp.CrtTimestamp,
+                                   dbo.fnUTC8Now() AS SendDateTime,
+                                   dbo.fnUTC8Now() AS UpdDT,
+								   'U' AS RecordState 
+								   FROM SUNERP.dbo.SMSPending sp
+								   WHERE sp.SMSType = 'QUICK_IOU_NOTICE'
+									AND sp.DisplayType = 'QUICK_IOU_NOTICE_CHECKOUT'
+									AND sp.TableName = 'eRollTran'
+									AND sp.RefNo = @sQuickTranNo
+									AND sp.RecStatus = 'O'
+
+							FOR JSON PATH
+						);
+
+						EXEC SUNERP.spa.SetSMSPending @pBaseJson = null,             -- nvarchar(max)
+											   @pJson = @sJsonSMSPendingRequest,                 -- nvarchar(max)
+											   @pMainCompNo = 0,             -- int
+											   @pReturnResultSet = 'N',       -- char(1)
+											   @pErrCode = @pErrCode OUTPUT, -- int
+											   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+									  
+						IF (@pErrCode > 0)
+						BEGIN
+							RAISERROR(@pErrMsg, 16, 1);
+						END;
+
+						SET @sQuickIdx = @sQuickIdx + 1
+					END
+				END
+
+				-------------------------------------------------------------------
+
 				UPDATE 
 					ct
 	            SET
@@ -142,8 +251,8 @@ GO
 					wPotentialFollowUpDt = tmp.wPotentialFollowUpDt,wTableType = tmp.wTableType,wRefNoOperate = tmp.wRefNoOperate,wRefNoForeign = tmp.wRefNoForeign,wRefNoBPlay = tmp.wRefNoBPlay,
 					wShowType = tmp.wShowType,wTelbSessionID = tmp.wTelbSessionID,wCustType = tmp.wCustType,wPlayType = tmp.wPlayType, 
 					wTableCheckOutAmt = tmp.wTableCheckOutAmt,wTips = tmp.wTips,wWinLoss = tmp.wWinLoss, wGuid = ISNULL(tmp.wGuid,ct.wGuid), wIsSkipNation = tmp.wIsSkipNation,
-					wSettleCurrCode = ISNULL(tmp.wSettleCurrCode, ct.wSettleCurrCode)--,
-					--wProgramCentreRID = tmp.wProgramCentreRID
+					wSettleCurrCode = ISNULL(tmp.wSettleCurrCode, ct.wSettleCurrCode), wIsHiddenPlay = ISNULL(tmp.wIsHiddenPlay, ct.wIsHiddenPlay)
+					--,wProgramCentreRID = tmp.wProgramCentreRID
 	            FROM
 	            	[dbo].[eRollTran] ct WITH (ROWLOCK, INDEX(PK_eRollTran))
 	            INNER JOIN
@@ -277,6 +386,48 @@ GO
 				--	END					
 				--END
 			---------------
+			
+			-- Agent 入面LABEL - CF_HADROLLING -- 用於免審批限額
+			IF @pActionType = 'I'
+			BEGIN
+				IF (SELECT COUNT(1)
+				FROM #sDataSet_SetRollTran ds
+				LEFT JOIN dbo.mAgentIdentity mai 
+				ON mai.wAgentCodeIn = ds.wAgentCodeIn
+				AND mai.wType = 'CF_HADROLLING'
+				WHERE mai.RowID IS NULL) > 0
+				BEGIN
+
+					DECLARE @sAgentIdentityXML NVARCHAR(max)
+					SET @sAgentIdentityXML = 
+					(SELECT ds.wAgentCodeIn,
+						0 AS wDeptRid,
+						'CF_HADROLLING' AS wType,
+						'Y' AS wValue,
+						GETDATE() AS wCurDateTime,
+						1000000000 AS wUpdBy,
+						GETDATE() AS wUpdDt,
+						'' AS wRemark,
+						NULL AS wAithBy,
+						'I' AS RecordState
+						FROM #sDataSet_SetRollTran ds 
+						LEFT JOIN dbo.mAgentIdentity mai
+						ON mai.wAgentCodeIn = ds.wAgentCodeIn
+						AND mai.wType = 'CF_HADROLLING'
+						WHERE mai.RowID IS NULL
+					FOR XML RAW('Record'), ROOT('DataSet'))
+
+					DECLARE @pmiErrCode INT,
+					        @pmiErrMsg NVARCHAR(200);
+					EXEC spa.SetAgentIdentity @pXML = @sAgentIdentityXML,                 -- xml
+					                          @pMainCompNo = @pMainCompNo,             -- int
+					                          @pIsReturnRowID = 'N',         -- char(1)
+					                          @pNonceToken = '',            -- varchar(64)
+					                          @pErrCode = @pmiErrCode OUTPUT, -- int
+					                          @pErrMsg = @pmiErrMsg OUTPUT;    -- nvarchar(200)
+				END; 
+			END
+
 	        IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
 	        	COMMIT
 	        END
@@ -325,6 +476,10 @@ GO
 	    END CATCH
 
 	    EXEC sp_xml_removedocument @sDocHandle
+
+
+		IF OBJECT_ID('tempdb..#sQUICK_IOU_NOTICE') IS NOT NULL
+            DROP TABLE #sQUICK_IOU_NOTICE;
 	END
 
 GO

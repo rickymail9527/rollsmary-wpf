@@ -127,7 +127,7 @@ BEGIN
 		AND (@pFmAgCode = '' OR m.wAgentCode >= @pFmAgCode)
 		AND (@pToAgCode = '' OR m.wAgentCode <= @pToAgCode)
 		AND (ISNULL(@pLineGrp,'') = '' OR  m.wLineGrp = @pLineGrp OR m.wViewGrp = @pLineGrp) --20170502 R#30577 加上wLineGrp處理 (注意: 舊版[dbo].[spqGetMthAccTypeUpDn]沒有通過mAgent過濾wLineGrp)
-	    AND (m.wStatus='A' OR @pIncludeInactiveAccount='Y')
+	    AND (m.wStatus='A' OR (@pIncludeInactiveAccount='Y' AND m.wStatus <> 'T'))
 	ORDER BY m.wSort1, m.wSort2, m.wSort3, tra.wUpdDt
 END
 GO

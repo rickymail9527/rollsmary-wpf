@@ -5,10 +5,33 @@ GO
 CREATE PROCEDURE [spq].[GetRollEnq_Grp]
     (
 	/*轉碼查詢*/
-    --  exec spq.GetRollEnq_Grp '1000010180', '10,40,50,90,16,19,21,22,60,70,18,15,23,25', '08/31/2012', '09/29/2012', '201209', 0, 3, '','','N'
-	-- 	exec spq.GetRollEnq_Grp '', '10,40,50,90,16,19,21,22,60,70,18,15,23,25', null, null, '201510', 0, 0, '','','','','','','','',''
-	-- 	exec spq.GetRollEnq_Grp '', '10,40,50,90,16,19,21,22,60,70,18,15,23,25', '01/25/2013', '01/30/2013', '201301', 0, 1, ''
-
+			--EXEC spq.GetRollEnq_Grp 
+			--@pAgentCodeIn = '',                 -- varchar(14)
+			--@pCompNo = '10,10,62,40,50,18,61,70,90,16,86,21,29,23,25,28,80,85,27,95,60,22,26,24,19,15',                      -- varchar(500)
+			--@pCageCodeIn ='1000000001,1000000002,6200000001,4000000001,5000000001,1800000001,6100000001,7000000001,9000000001,1600000001,8600000001,2100000001,2900000001,2300000001,2500000001,2800000001,8000000001,8500000001,2700000001,9500000001,6000000001,2200000001,2600000001,2400000001,1900000001,1500000001',                 -- nvarchar(1000)
+			--@pFromDate = NULL, -- datetime
+			--@pToDate = NULL,   -- datetime
+			--@pYearMth = '202008',                     -- varchar(6)
+			--@pRollingAmt = 0,                -- numeric(22, 4)
+			--@pShowLevel = '3',                   -- varchar(2)
+			--@pLineGrp = N'',                    -- nvarchar(10)
+			--@pRtnCur = '',                      -- varchar(3)
+			--@pLocationGrp = '',                 -- varchar(15)
+			--@pChipCode = '',                    -- varchar(10)
+			--@pCurrCode = 'HKD',                    -- varchar(3)
+			--@pPlayType = '',                    -- varchar(10)
+			--@pCustType = '',                    -- varchar(1)
+			--@pChipType = '',                    -- varchar(1)
+			--@pAgentCodeIn_CompRelate = '',      -- varchar(14)
+			--@pIncludeRollingInstant = 'N',       -- varchar(1)
+			--@pIncludeLineGrpType = 'N',          -- varchar(1)
+			--@pSettleCurrCode = '',              -- varchar(3)
+			--@pExcludePropsChipAcct = 'N',        -- varchar(1)
+			--@pIncludeDownAgent = 'N',            -- varchar(1)
+			--@pIncludeProgramRolling = 'Y' , 						       -- varchar(1)
+			--@pIncludeIsCheckOutSettle = 'Y' ,
+			--@pWithHiddenPlay = 'Y',
+			--@pIsNormalEnq = 'Y'
 	/*
 	    2019-04-10 E城碼特別Handle BE A數 B數 包不包偷食,  
 			1.A數 BE 包偷食, 判斷:開數 Agent wRatio =0, 有B數單
@@ -16,8 +39,8 @@ CREATE PROCEDURE [spq].[GetRollEnq_Grp]
 		2019-04-10 @pExcludePropsChipAcct 轉碼查詢 加上一個CHECKBOX 叫 "不包括柴戶口轉碼" Y : 不包括柴戶口,  N:包括柴戶口
 	*/
       @pAgentCodeIn AS VARCHAR(14) = '' ,
-      @pCompNo AS VARCHAR(200) = NULL ,
-	  @pCageCodeIn AS VARCHAR(500) = NULL ,
+      @pCompNo AS VARCHAR(500) = NULL ,
+	  @pCageCodeIn AS VARCHAR(1000) = NULL ,
       @pFromDate AS DATETIME = NULL ,
       @pToDate AS DATETIME = NULL ,
       @pYearMth AS VARCHAR(6) ,
@@ -37,7 +60,11 @@ CREATE PROCEDURE [spq].[GetRollEnq_Grp]
 	  @pSettleCurrCode AS VARCHAR(3) = '', --OP#25229，報表加入"結算貨幣"
 	  @pExcludePropsChipAcct VARCHAR(1) = 'N', -- 2019-04-10 轉碼查詢 加上一個CHECKBOX 叫 "不包括柴戶口轉碼" Y : 不包括柴戶口,  N:包括柴戶口
 	  @pIncludeDownAgent AS VARCHAR(1) = 'N',
-	  @pIncludeProgramRolling AS VARCHAR(1) = 'N' --OP#36774,介面&報表加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+	  @pIncludeProgramRolling AS VARCHAR(1) = 'N', --OP#36774,介面&報表加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+	  @pIncludeIsCheckOutSettle AS VARCHAR(1) = 'N', --OP#44579, 轉碼查詢加入現金客即出Filter  Y:包括現金客  N:不包括現金客  O:只顯示現金客
+	  @pWithHiddenPlay  AS VARCHAR(1)='N' , --OP#44927, [Mary] 系統加入保密玩
+	  @pIsNormalEnq AS VARCHAR(1)='N'--the name of option handling 保密玩, 現金客即出 and Program數 case
+
     )
 AS
     BEGIN
@@ -110,7 +137,7 @@ AS
     --            wRecType,
 				--wAgentCode_Display
     --    FROM    @sRollList r;
-        --RETURN; 
+    --    RETURN; 
 
         CREATE TABLE #sCompList ( wCompNo INT );
         CREATE CLUSTERED INDEX idx_tmp_sCompList ON #sCompList (wCompNo); 
@@ -166,7 +193,29 @@ AS
 
 		SELECT @sDefaultMainCageCodeIn = wCageCodeIn FROM dbo.mCage mc WHERE mc.wCompNo = @sDefaultMainCompNo AND mc.wCageCode = '001'
 	--------------------------------------------------------------------------------------------------------------------------------
-        IF ( @pYearMth <> '' )
+    -- handle for enquiry of 保密玩, 現金客即出 and Program數  (simplify checkbox)
+		-- Y = Yes /no
+		-- N = only no
+		-- O = only yes
+		IF @pIsNormalEnq = 'N'  
+			BEGIN
+				IF @pIncludeProgramRolling ='Y'
+				SET @pIncludeProgramRolling ='O' 
+		 
+				IF @pIncludeIsCheckOutSettle ='Y'
+				SET @pIncludeIsCheckOutSettle = 'O' 
+
+				IF @pWithHiddenPlay ='Y'
+				SET @pWithHiddenPlay = 'O'
+			END
+
+		IF @pIsNormalEnq = 'N' AND @pIncludeProgramRolling ='N' AND @pIncludeIsCheckOutSettle ='N' AND @pIncludeIsCheckOutSettle ='N'
+			-- result display
+			BEGIN
+				GOTO Result
+			END
+		   
+	   IF ( @pYearMth <> '' )
             BEGIN
                 SET @sYearMth = @pYearMth;
             END;
@@ -314,12 +363,43 @@ AS
 			(
 				  Select RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wChipCode, wCurrCode, wPlayType, wCustType, wTranNo, wShowType, wSettleCurrCode,wTelbSessionID
 				  from arch.vwRollTran et WITH (nolock) WHERE @sUseArchRollTran = 'Y'
-				  AND ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(et.wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(et.wProgramCentreRID,0)<>0))
+				  AND (
+						(@pIncludeProgramRolling='Y') 
+						OR (@pIncludeProgramRolling='N' AND ISNULL(et.wProgramCentreRID,0)=0) 
+						OR (@pIncludeProgramRolling='O' AND ISNULL(et.wProgramCentreRID,0)<>0)
+					)
+				  AND (
+					  (@pIncludeIsCheckOutSettle='Y')	
+					  OR (@pIncludeIsCheckOutSettle='N' AND (et.wIsCheckOutSettle = 'N' OR ISNULL(et.wProgramCentreRID,0)<>0)) 
+					  OR (@pIncludeIsCheckOutSettle='O' AND et.wIsCheckOutSettle = 'Y' AND ISNULL(et.wProgramCentreRID,0)=0)
+				  )
+				  AND (
+					  (@pWithHiddenPlay='Y') 
+					  OR (@pWithHiddenPlay='N' AND (et.wIsHiddenPlay = 'N'))
+					  OR (@pWithHiddenPlay='O' AND (et.wIsHiddenPlay = 'Y'))
+				  )
+
+
 				  UNION ALL
 				  Select RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wChipCode, wCurrCode, wPlayType, wCustType, wTranNo, wShowType, wSettleCurrCode,wTelbSessionID
 				  from dbo.eRollTran et WITH (nolock)
-				  WHERE (@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(et.wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(et.wProgramCentreRID,0)<>0)
-			),
+				  WHERE (
+					  (@pIncludeProgramRolling='Y') 
+					  OR (@pIncludeProgramRolling='N' AND ISNULL(et.wProgramCentreRID,0)=0) 
+					  OR (@pIncludeProgramRolling='O' AND ISNULL(et.wProgramCentreRID,0)<>0)
+					  )
+				  AND (
+					  (@pIncludeIsCheckOutSettle='Y') 
+					  OR (@pIncludeIsCheckOutSettle='N' AND (et.wIsCheckOutSettle = 'N' OR ISNULL(et.wProgramCentreRID,0)<>0)) 
+					  OR (@pIncludeIsCheckOutSettle='O' AND et.wIsCheckOutSettle = 'Y' AND ISNULL(et.wProgramCentreRID,0)=0)
+					  )
+				  AND (
+					  (@pWithHiddenPlay='Y') 
+					  OR (@pWithHiddenPlay='N' AND (et.wIsHiddenPlay = 'N'))
+					  OR (@pWithHiddenPlay='O' AND (et.wIsHiddenPlay = 'Y'))
+					   )	
+					),
+
 			cteAllRollTranDtl AS
 			(
 				  Select  RowID, wCompNo, wCageCodeIn, wDate, wYear, wMonth, wFxRate, wFxRateChip, wTranNo, wAgentCodeIn, wSettleInstantTranNo, wSettleCurrCode
@@ -487,12 +567,41 @@ AS
 			(
 				  Select RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wChipCode, wCurrCode, wPlayType, wCustType, wTranNo, wShowType, wSettleCurrCode, wTelbSessionID
 				  from arch.vwRollTran et WITH (nolock) WHERE @sUseArchRollTran = 'Y'
-				  AND ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(et.wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(et.wProgramCentreRID,0)<>0))
+				  AND (
+					  (@pIncludeProgramRolling='Y') 
+					  OR (@pIncludeProgramRolling='N' AND ISNULL(et.wProgramCentreRID,0)=0) 
+					  OR (@pIncludeProgramRolling='O' AND ISNULL(et.wProgramCentreRID,0)<>0)
+					)
+				  AND (
+					  (@pIncludeIsCheckOutSettle='Y')	
+					  OR (@pIncludeIsCheckOutSettle='N' AND (et.wIsCheckOutSettle = 'N' OR ISNULL(et.wProgramCentreRID,0)<>0)) 
+					  OR (@pIncludeIsCheckOutSettle='O' AND et.wIsCheckOutSettle = 'Y' AND ISNULL(et.wProgramCentreRID,0)=0)
+				    )
+				  AND (
+					  (@pWithHiddenPlay='Y')	
+					  OR (@pWithHiddenPlay='N' AND (et.wIsHiddenPlay = 'N'))
+					  OR (@pWithHiddenPlay='O' AND (et.wIsHiddenPlay = 'Y'))
+					  )
+					  
 				  UNION ALL
 				  Select RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wChipCode, wCurrCode, wPlayType, wCustType, wTranNo, wShowType, wSettleCurrCode, wTelbSessionID
 				  from dbo.eRollTran et WITH (nolock)
-				  WHERE (@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(et.wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(et.wProgramCentreRID,0)<>0)
-			),
+				  WHERE (
+					  (@pIncludeProgramRolling='Y') 
+					  OR (@pIncludeProgramRolling='N' AND ISNULL(et.wProgramCentreRID,0)=0) 
+					  OR (@pIncludeProgramRolling='O' AND ISNULL(et.wProgramCentreRID,0)<>0)
+					)
+				  AND (
+					  (@pIncludeIsCheckOutSettle='Y') 
+					  OR (@pIncludeIsCheckOutSettle='N' AND (et.wIsCheckOutSettle = 'N' OR ISNULL(et.wProgramCentreRID,0)<>0)) 
+					  OR (@pIncludeIsCheckOutSettle='O' AND et.wIsCheckOutSettle = 'Y' AND ISNULL(et.wProgramCentreRID,0)=0)
+				  )
+				  AND (
+					  (@pWithHiddenPlay='Y')	
+					  OR (@pWithHiddenPlay='N' AND (et.wIsHiddenPlay = 'N'))
+					  OR (@pWithHiddenPlay='O' AND (et.wIsHiddenPlay = 'Y'))
+					  )
+					),
 			cteAllRollTranDtlRatio AS (
 				SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr WITH ( NOLOCK ) 
 				UNION ALL
@@ -655,6 +764,8 @@ AS
 				wCustType;
 		END;
 
+
+Result:
 	-- Create Header Record
     INSERT INTO #sRollList
     SELECT  
@@ -714,7 +825,6 @@ AS
             m1.wSort2 ,
             m1.wSort3;
 	
-	
     IF OBJECT_ID('tempdb..#sCurrListTemp') IS NOT NULL
         DROP TABLE #sCurrListTemp;
     IF OBJECT_ID('tempdb..#sCurrList') IS NOT NULL
@@ -730,6 +840,8 @@ AS
 	IF OBJECT_ID('tempdb..#TelebetTranAPlayBEX') IS NOT NULL
 		DROP TABLE #TelebetTranAPlayBEX;
     END;
+
+
 
 
 

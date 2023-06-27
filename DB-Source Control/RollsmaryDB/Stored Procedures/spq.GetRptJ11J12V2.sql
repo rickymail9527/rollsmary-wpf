@@ -10,6 +10,7 @@ CREATE PROCEDURE [spq].[GetRptJ11J12V2]
     exec  [spq].[GetRptJ11J12V2] '201907',0,'','N','N'
 	2020-04-30_14:56:22 OP#31884 修改J11 & J12 Logic
 	2020-05-06_17:59:28  OP#31884 B數去掉 wType = 'MTHCOMM'的Filter
+	2021-08-11			 OP#44851, [Report] J11J12報表加入Program數 & 現金客即出 
 */
 	@pDatePeroid AS		VARCHAR(6),
 	@pCompNo	AS		INT,
@@ -32,7 +33,9 @@ BEGIN
 		wTotalComm DECIMAL(38,4),
 		wTotalDrink DECIMAL(38,4),
 		wWinLoss	DECIMAL(18, 4),
-		wDataType VARCHAR(1)
+		wDataType VARCHAR(1),
+		wBPlayRefNo VARCHAR(20),
+		wCommRate   DECIMAL(18, 4)
 	);
 	  SELECT * FROM @sResult;  RETURN;--*/
 	--DECLARE @sUseArch VARCHAR(1)
@@ -41,16 +44,18 @@ BEGIN
 	--Declare Table &  var
 	BEGIN
 		CREATE TABLE #sComm (
-				wDnAgentCodeIn  VARCHAR(14),
-				wAgentCodeIn	VARCHAR(14),
-				wAgentCode	NVARCHAR(20),
-				wCName		NVARCHAR(50),
-				wSettleLevel	INT,
-				wTotalRoll	DECIMAL(18, 4),
-				wTotalComm	DECIMAL(18, 4),
-				wTotalDrink	DECIMAL(18, 4),
-				wWinLoss	DECIMAL(18, 4),
-				wDataType   VARCHAR(1)
+			wDnAgentCodeIn  VARCHAR(14),
+			wAgentCodeIn	VARCHAR(14),
+			wAgentCode	NVARCHAR(20),
+			wCName		NVARCHAR(50),
+			wSettleLevel	INT,
+			wTotalRoll	DECIMAL(18, 4),
+			wTotalComm	DECIMAL(18, 4),
+			wTotalDrink	DECIMAL(18, 4),
+			wWinLoss	DECIMAL(18, 4),
+			wDataType   VARCHAR(1),
+			wBPlayRefNo VARCHAR(20),
+			wCommRate   DECIMAL(18, 4)
 		);
 
 		CREATE TABLE #sSpecialBPlayRefNo(
@@ -58,20 +63,22 @@ BEGIN
 		 )
 
 		CREATE TABLE #sBPlayComm (
-				RowNo INT,
-			   [wBPlayTranRID] BIGINT,
-				wRefBPlayNo	 VARCHAR(20),
-			   [wAgentCodeIn]	VARCHAR(14),
-			   [wAgentCode]	NVARCHAR(20),
-			   [wCName]		NVARCHAR(50),
-			   [wSettleLevel]	INT,
-			   wType  VARCHAR(5),
-			   [wTotalRoll]	DECIMAL(18, 4),
-			   [wWinLoss]	DECIMAL(18, 4),
-			   [wTotalComm]	DECIMAL(18, 4),
-			   [wCommRate]  DECIMAL(18, 4),
-			   [wTotalDrink]	DECIMAL(18, 4)
-			);
+			RowNo			INT,
+			wBPlayTranRID	BIGINT,
+			wRefBPlayNo		VARCHAR(20),
+			wDnAgentCodeIn	VARCHAR(14),
+			wAgentCodeIn	VARCHAR(14),
+			wAgentCode		NVARCHAR(20),
+			wCName			NVARCHAR(50),
+			wSettleLevel	INT,
+			wType			VARCHAR(5),
+			wTotalRoll		DECIMAL(18, 4),
+			wWinLoss		DECIMAL(18, 4),
+			wTotalComm		DECIMAL(18, 4),
+			wCommRate		DECIMAL(18, 4),
+			wTotalDrink		DECIMAL(18, 4)
+		);
+
 		CREATE TABLE #sCommBPlay (
 		   [wDnAgentCodeIn] VARCHAR(14),
 		   [wAgentCodeIn]	VARCHAR(14),
@@ -83,6 +90,37 @@ BEGIN
 		   [wTotalDrink]	DECIMAL(18, 4),
 		   wWinLoss	DECIMAL(18, 4),
 		   wDataType VARCHAR(1)
+		);
+
+		CREATE TABLE #sCheckoutSettle (
+			wDnAgentCodeIn  VARCHAR(14),
+			wAgentCodeIn	VARCHAR(14),
+			wAgentCode	NVARCHAR(20),
+			wCName		NVARCHAR(50),
+			wSettleLevel	INT,
+			wTotalRoll	DECIMAL(18, 4),
+			wTotalComm	DECIMAL(18, 4),
+			wTotalDrink	DECIMAL(18, 4),
+			wWinLoss	DECIMAL(18, 4),
+			wDataType   VARCHAR(1),
+			wBPlayRefNo VARCHAR(20),
+			wCommRate   DECIMAL(18, 4)
+		);
+
+
+		CREATE TABLE #sProgramRolling (
+			wDnAgentCodeIn  VARCHAR(14),
+			wAgentCodeIn	VARCHAR(14),
+			wAgentCode	NVARCHAR(20),
+			wCName		NVARCHAR(50),
+			wSettleLevel	INT,
+			wTotalRoll	DECIMAL(18, 4),
+			wTotalComm	DECIMAL(18, 4),
+			wTotalDrink	DECIMAL(18, 4),
+			wWinLoss	DECIMAL(18, 4),
+			wDataType   VARCHAR(1),
+			wBPlayRefNo VARCHAR(20),
+			wCommRate   DECIMAL(18, 4)
 		);
 
 		DECLARE @sTable VARCHAR(50),
@@ -177,7 +215,7 @@ BEGIN
 		--Q線戶口 OP#17950,  J11J12報表加入OJ線戶口 2018-04-11 
 		INSERT INTO #sComm (	  
 				wDnAgentCodeIn, wAgentCodeIn, wAgentCode,wCName,
-				wSettleLevel, wTotalRoll, wTotalComm, wTotalDrink, wWinLoss, wDataType
+				wSettleLevel, wTotalRoll, wTotalComm, wTotalDrink, wWinLoss, wDataType, wBPlayRefNo, wCommRate
 			)
 			SELECT
 			   tmp.wDnAgentCodeIn,
@@ -189,7 +227,9 @@ BEGIN
 			   IIF((SUM(tmp.wTotalComm) + SUM(tmp.wTotalDrink)) / SUM(tmp.wTotalRoll) > (1.25 / 100), (1.25 / 100) * SUM(tmp.wTotalRoll) - SUM(tmp.wTotalDrink), SUM(tmp.wTotalComm)),  --if > 1.25, set comm + drink / roll = 1.25
 			   SUM(tmp.wTotalDrink),
 			   0 AS wWinLoss,
-			   'A' AS wDataType
+			   'A' AS wDataType,
+			   '' AS wBPlayRefNo,
+			    0.0 AS wCommRate  --界面再計算
 			FROM(   
 				SELECT
 					ertd.wAgentCodeIn AS wDnAgentCodeIn,
@@ -221,7 +261,7 @@ BEGIN
 				GROUP BY ertd.wAgentCodeIn,
 					ma.wAgentCode,
 					ma.wCName
-				HAVING SUM(ertd.wRolling) > 0
+				HAVING SUM(ertd.wRolling) <> 0
 				UNION ALL
 				SELECT
 					ertd.wAgentCodeIn AS wDnAgentCodeIn,
@@ -251,7 +291,7 @@ BEGIN
 				GROUP BY ertd.wAgentCodeIn,
 					ma.wAgentCode,
 					ma.wCName
-				HAVING SUM(ertd.wRolling) > 0
+				HAVING SUM(ertd.wRolling) <> 0
 				UNION ALL --2018-04-11 加QJ線(股東組是OJ)
 				SELECT
 					ertd.wAgentCodeIn AS wDnAgentCodeIn,
@@ -281,7 +321,7 @@ BEGIN
 				GROUP BY ertd.wAgentCodeIn,
 					ma.wAgentCode,
 					ma.wCName
-				HAVING SUM(ertd.wRolling) > 0
+				HAVING SUM(ertd.wRolling) <> 0
 				UNION ALL
 				SELECT
 					ertd.wAgentCodeIn AS wDnAgentCodeIn,
@@ -312,7 +352,7 @@ BEGIN
 				GROUP BY ertd.wAgentCodeIn,
 					ma.wAgentCode,
 					ma.wCName
-				HAVING SUM(ertd.wRolling) > 0
+				HAVING SUM(ertd.wRolling) <> 0
 
 			--End2018-04-11 加QJ線
 			) AS tmp
@@ -326,7 +366,191 @@ BEGIN
 
 	END
 	   
+	  
+	BEGIN
+		--現金客即出
+				INSERT INTO #sCheckoutSettle (	  
+				wDnAgentCodeIn, wAgentCodeIn, wAgentCode,wCName,
+				wSettleLevel, wTotalRoll, wTotalComm, wTotalDrink, wWinLoss, wDataType, wBPlayRefNo, wCommRate
+			)
+			SELECT
+			   tmp.wDnAgentCodeIn,
+			   tmp.wAgentCodeIn,
+			   tmp.wAgentCode,
+			   tmp.wCName,
+			   tmp.wSettleLevel,
+			   SUM(tmp.wTotalRoll),
+			   IIF((SUM(tmp.wTotalComm) + SUM(tmp.wTotalDrink)) / SUM(tmp.wTotalRoll) > (1.25 / 100), (1.25 / 100) * SUM(tmp.wTotalRoll) - SUM(tmp.wTotalDrink), SUM(tmp.wTotalComm)),  --if > 1.25, set comm + drink / roll = 1.25
+			   SUM(tmp.wTotalDrink),
+			   0 AS wWinLoss,
+			   'A' AS wDataType,
+			   '' AS wBPlayRefNo,
+			    0.0 AS wCommRate  --界面再計算
+			FROM(   
+				SELECT
+					ertd.wAgentCodeIn AS wDnAgentCodeIn,
+					ertd.wAgentCodeIn,
+					ma.wAgentCode,
+					ma.wCName,
+					-1 AS wSettleLevel,
+					SUM(ertd.wRolling) AS wTotalRoll,
+					SUM(ertd.wRolling * ISNULL(ccdr.wCommRate, 0)) AS wTotalComm,
+					SUM(ertd.wRolling * ISNULL(ccdr.wDrinkRate, 0)) AS wTotalDrink
+				FROM dbo.eRollTranDtl AS ertd
+				INNER JOIN dbo.eRollTran AS ert ON ert.wTranNo = ertd.wTranNo
+				INNER JOIN dbo.mAgent AS ma ON ma.wAgentCodeIn = ertd.wAgentCodeIn
+				LEFT JOIN #sCommDrinkRate AS ccdr ON ccdr.wCageCodeIn = ertd.wCageCodeIn
+					AND ccdr.wCompNo = ertd.wCompNo
+					AND ccdr.wCurrCode = ertd.wCurrCode
+					AND ccdr.wChipCode = ert.wChipCode
+					AND ccdr.wPlayType = ert.wPlayType
+				LEFT JOIN dbo.mCompany AS mc ON mc.wCompNo = ertd.wCompNo
+				WHERE ert.wIsCheckOutSettle ='Y'
+					AND ertd.wYear + ertd.wMonth = @pDatePeroid
+					AND (  
+						   @pCompNo = 0
+						   OR @pCompNo = ertd.wCompNo
+					   )
+					AND mc.wLocation NOT IN ('australia', 'australia_hkd', 'korea')
 
+				GROUP BY ertd.wAgentCodeIn,
+					ma.wAgentCode,
+					ma.wCName
+				HAVING SUM(ertd.wRolling) <> 0  -- 2020-08-13_16:00:00  OP#38639 3.A數包括負轉碼
+				UNION ALL
+				SELECT
+					ertd.wAgentCodeIn AS wDnAgentCodeIn,
+					ertd.wAgentCodeIn,
+					ma.wAgentCode,
+					ma.wCName,
+					-1 AS wSettleLevel,
+					SUM(ertd.wRolling) AS wTotalRoll,
+					SUM(ertd.wRolling * ISNULL(ccdr.wCommRate, 0)) AS wTotalComm,
+					SUM(ertd.wRolling * ISNULL(ccdr.wDrinkRate, 0)) AS wTotalDrink
+				FROM dbo.eRollTranDtl AS ertd
+				INNER JOIN dbo.eRollTran AS ert ON ert.wTranNo = ertd.wTranNo
+				INNER JOIN dbo.mAgent AS ma ON ma.wAgentCodeIn = ertd.wAgentCodeIn
+				LEFT JOIN #sCommDrinkRate AS ccdr ON ccdr.wCageCodeIn = ertd.wCageCodeIn
+					AND ccdr.wCompNo = ertd.wCompNo
+					AND ccdr.wCurrCode = 'HKD'
+					AND ccdr.wChipCode = 'HKD'
+					AND ccdr.wPlayType = ert.wPlayType
+				LEFT JOIN dbo.mCompany AS mc ON mc.wCompNo = ertd.wCompNo
+				WHERE ert.wIsCheckOutSettle ='Y'
+					AND ertd.wYear + ertd.wMonth = @pDatePeroid
+					AND (	  @pCompNo = 0
+						  OR @pCompNo = ertd.wCompNo
+					   )
+					AND mc.wLocation IN ('australia', 'australia_hkd', 'korea')
+				GROUP BY ertd.wAgentCodeIn,
+					ma.wAgentCode,
+					ma.wCName
+				HAVING SUM(ertd.wRolling) <> 0 -- 2020-08-13_16:00:00  OP#38639 3.A數包括負轉碼
+			
+			--End2018-04-11 加QJ線
+			) AS tmp
+			--WHERE ISNULL(@pOnlyGreaterThanMaxComm,'N') = 'N' OR 
+			GROUP BY tmp.wDnAgentCodeIn,
+				tmp.wAgentCodeIn,
+				tmp.wAgentCode,
+				tmp.wCName,
+				tmp.wSettleLevel 
+			HAVING  ISNULL(@pOnlyGreaterThanMaxComm,'N') = 'N' OR (SUM(tmp.wTotalComm) + SUM(tmp.wTotalDrink)) / SUM(tmp.wTotalRoll) > (1.25 / 100);
+
+	END
+
+	BEGIN
+
+		--Program Rolling 
+				INSERT INTO #sProgramRolling (	  
+				wDnAgentCodeIn, wAgentCodeIn, wAgentCode,wCName,
+				wSettleLevel, wTotalRoll, wTotalComm, wTotalDrink, wWinLoss, wDataType, wBPlayRefNo, wCommRate
+			)
+			SELECT
+			   tmp.wDnAgentCodeIn,
+			   tmp.wAgentCodeIn,
+			   tmp.wAgentCode,
+			   tmp.wCName,
+			   tmp.wSettleLevel,
+			   SUM(tmp.wTotalRoll),
+			   IIF((SUM(tmp.wTotalComm) + SUM(tmp.wTotalDrink)) / SUM(tmp.wTotalRoll) > (1.25 / 100), (1.25 / 100) * SUM(tmp.wTotalRoll) - SUM(tmp.wTotalDrink), SUM(tmp.wTotalComm)),  --if > 1.25, set comm + drink / roll = 1.25
+			   SUM(tmp.wTotalDrink),
+			   0 AS wWinLoss,
+			   'A' AS wDataType,
+			   '' AS wBPlayRefNo,
+			    0.0 AS wCommRate  --界面再計算
+			FROM(   
+				SELECT
+					ertd.wAgentCodeIn AS wDnAgentCodeIn,
+					ertd.wAgentCodeIn,
+					ma.wAgentCode,
+					ma.wCName,
+					-1 AS wSettleLevel,
+					SUM(ertd.wRolling) AS wTotalRoll,
+					SUM(ertd.wRolling * ISNULL(ccdr.wCommRate, 0)) AS wTotalComm,
+					SUM(ertd.wRolling * ISNULL(ccdr.wDrinkRate, 0)) AS wTotalDrink
+				FROM dbo.eRollTranDtl AS ertd
+				INNER JOIN dbo.eRollTran AS ert ON ert.wTranNo = ertd.wTranNo
+				INNER JOIN dbo.mAgent AS ma ON ma.wAgentCodeIn = ertd.wAgentCodeIn
+				LEFT JOIN #sCommDrinkRate AS ccdr ON ccdr.wCageCodeIn = ertd.wCageCodeIn
+					AND ccdr.wCompNo = ertd.wCompNo
+					AND ccdr.wCurrCode = ertd.wCurrCode
+					AND ccdr.wChipCode = ert.wChipCode
+					AND ccdr.wPlayType = ert.wPlayType
+				LEFT JOIN dbo.mCompany AS mc ON mc.wCompNo = ertd.wCompNo
+				WHERE ISNULL(ert.wProgramCentreRID,0)<>0
+					AND ertd.wYear + ertd.wMonth = @pDatePeroid
+					AND (  
+						   @pCompNo = 0
+						   OR @pCompNo = ertd.wCompNo
+					   )
+					AND mc.wLocation NOT IN ('australia', 'australia_hkd', 'korea')
+
+				GROUP BY ertd.wAgentCodeIn,
+					ma.wAgentCode,
+					ma.wCName
+				HAVING SUM(ertd.wRolling) <> 0  -- 2020-08-13_16:00:00  OP#38639 3.A數包括負轉碼
+				UNION ALL
+				SELECT
+					ertd.wAgentCodeIn AS wDnAgentCodeIn,
+					ertd.wAgentCodeIn,
+					ma.wAgentCode,
+					ma.wCName,
+					-1 AS wSettleLevel,
+					SUM(ertd.wRolling) AS wTotalRoll,
+					SUM(ertd.wRolling * ISNULL(ccdr.wCommRate, 0)) AS wTotalComm,
+					SUM(ertd.wRolling * ISNULL(ccdr.wDrinkRate, 0)) AS wTotalDrink
+				FROM dbo.eRollTranDtl AS ertd
+				INNER JOIN dbo.eRollTran AS ert ON ert.wTranNo = ertd.wTranNo
+				INNER JOIN dbo.mAgent AS ma ON ma.wAgentCodeIn = ertd.wAgentCodeIn
+				LEFT JOIN #sCommDrinkRate AS ccdr ON ccdr.wCageCodeIn = ertd.wCageCodeIn
+					AND ccdr.wCompNo = ertd.wCompNo
+					AND ccdr.wCurrCode = 'HKD'
+					AND ccdr.wChipCode = 'HKD'
+					AND ccdr.wPlayType = ert.wPlayType
+				LEFT JOIN dbo.mCompany AS mc ON mc.wCompNo = ertd.wCompNo
+				WHERE ISNULL(ert.wProgramCentreRID,0)<>0
+					AND ertd.wYear + ertd.wMonth = @pDatePeroid
+					AND (	  @pCompNo = 0
+						  OR @pCompNo = ertd.wCompNo
+					   )
+					AND mc.wLocation IN ('australia', 'australia_hkd', 'korea')
+				GROUP BY ertd.wAgentCodeIn,
+					ma.wAgentCode,
+					ma.wCName
+				HAVING SUM(ertd.wRolling) <> 0 -- 2020-08-13_16:00:00  OP#38639 3.A數包括負轉碼
+				
+			--End2018-04-11 加QJ線
+			) AS tmp
+			--WHERE ISNULL(@pOnlyGreaterThanMaxComm,'N') = 'N' OR 
+			GROUP BY tmp.wDnAgentCodeIn,
+				tmp.wAgentCodeIn,
+				tmp.wAgentCode,
+				tmp.wCName,
+				tmp.wSettleLevel 
+			HAVING  ISNULL(@pOnlyGreaterThanMaxComm,'N') = 'N' OR (SUM(tmp.wTotalComm) + SUM(tmp.wTotalDrink)) / SUM(tmp.wTotalRoll) > (1.25 / 100);
+
+	END
 
 	--B數 & V & Q線的B數  --#sBPlayComm
 	/*
@@ -336,23 +560,9 @@ BEGIN
 	*/
 	BEGIN
 		PRINT('--')
-			;With cteAllBPlayTran AS (
-			  SELECT RowID, wStartDate, wEndDate, wCurDateTime, wRefNo, wLastSeqNo, wAgentCodeIn, wCompNo, wStatus, wPeriodCodeIn FROM dbo.eBPlayTran AS ebpt --因為
-			  UNION ALL
-			  SELECT RowID, wStartDate, wEndDate, wCurDateTime, wRefNo, wLastSeqNo, wAgentCodeIn, wCompNo, wStatus, wPeriodCodeIn FROM arch.vwBPlayTran AS vbpt
-			 )	
-			, cteAllBPlayTranDtl AS (
-				 SELECT wExternalAgentCodeName, wCapitalCurrCode,wCapitalFxRate, wCapitalFxRateDiv, wCustFxRate, wCustFxRateDiv, 
-				 wTableCheckOutAmt, wCommRate, wExpense, wCashOut , wCapitalType, wGameSite, wCapital, wBPlayTranRID, wSeqNo,
-				 wStatusPlace, wStatusBPlay, wRolling, wWinLoss FROM dbo.eBPlayTranDtl AS ebptd
-				 UNION ALL
-				 SELECT wExternalAgentCodeName, wCapitalCurrCode,wCapitalFxRate, wCapitalFxRateDiv, wCustFxRate, wCustFxRateDiv, 
-				 wTableCheckOutAmt, wCommRate, wExpense, wCashOut , wCapitalType, wGameSite, wCapital, wBPlayTranRID, wSeqNo,
-				 wStatusPlace, wStatusBPlay, wRolling, wWinLoss FROM arch.vwBPlayTranDtl AS vbptd
-			 )	
-			, cteBPlay as (
+			;With cteBPlay as (
 				Select p.RowID as wBPlayTranRID,p.wAgentCodeIn, p.wRefNo AS wRefBPlayNo --,(sp.wYear + sp.wMonth) AS wYearMonth
-					From cteAllBPlayTran p
+					From dbo.eBPlayTran p
 						LEFT JOIN #sSpecialBPlayRefNo sbprn ON sbprn.wBPlayRefNo = p.wRefNo
 						--Left Join cteAllBPlayTranDtl pd on pd.wBPlayTranRID= p.RowID And pd.wSeqNo = 1				-- first Tran
 						--Left Join cteAllBPlayTranDtl pde on pde.wBPlayTranRID = p.RowID And pde.wSeqNo = p.wLastSeqNo	-- Last Tran
@@ -364,7 +574,8 @@ BEGIN
 						LEFT JOIN (SELECT wLineGrp FROM #sOuterCompanyLineGrp GROUP BY wLineGrp) slgAg ON slgAg.wLineGrp = ma.wLineGrp OR slgAg.wLineGrp = ma.wViewGrp--是否外線Agent ，用于判斷是否是外線 2020-04-30_14:56:22 
 					WHERE --(sp.wYear + sp.wMonth) = @pDatePeroid 
 					-- AND 
-					 (ma.wLineGrp = 'V' OR ma.wShareGrp = 'OJ' OR  (p.wCompNo = @pCompNo AND @pCompNo <> 0) OR (@pCompNo = 0 AND c.wLocation = 'macau')) --V & QJ線包括所有公司 
+					 (--ma.wLineGrp = 'V' OR ma.wShareGrp = 'OJ' OR  
+					 (p.wCompNo = @pCompNo AND @pCompNo <> 0) OR (@pCompNo = 0 AND c.wLocation = 'macau')) --V & QJ線包括所有公司 
 					 /*						
 						2020-04-30_14:56:22 下面這些是外線, 
 						如果系這一條線， 在這一個場，會有Counter，在這個Counter做的任何數， 都不關太陽城事，
@@ -386,36 +597,37 @@ BEGIN
 			cteTempBPlayList AS(
 			SELECT t.wBPlayTranRID,t.wRefBPlayNo, t.wAgentCodeIn,SUM(td.wRolling) AS wRolling, SUM(td.wWinLoss) AS wWinLoss--,wYearMonth
 			FROM cteBPlay t
-			LEFT JOIN cteAllBPlayTranDtl td on td.wBPlayTranRID  = t.wBPlayTranRID
+			LEFT JOIN dbo.eBPlayTranDtl td on td.wBPlayTranRID  = t.wBPlayTranRID
 			Where 
 				( --(@pShowType = 'O' And Not ((td.wStatusBPlay  ='4' And td.wStatusPlace ='2') Or td.wStatusBPlay ='9')) Or  -- 未結算
 					(td.wStatusBPlay = '11'))  -- 已結算
 			GROUP BY  t.wBPlayTranRID,t.wRefBPlayNo, t.wAgentCodeIn--,wYearMonth
 			)
-		--;WITH
-		,
-		cteAllBPlayTranSettle AS (
-			SELECT wRatio,  wType, wParticipantName, wCommissionDiffHKD, wCapitalCommission, wRealWinLossHKD, wRealWinLossDiffHKD, wExchangeDiffHKD, 
-			wCommRate, wCapitalCashOut, wCapitalTips, wDrinkRate, wCustDrink, wSettleCashOut, wSettleCurrCode, wFxRate, wCapitalRealWinLoss, wSettleRealWinLoss, 
-			wSettleCommission, wBPlayAgentCodeIn, wSettleInstantTranNo, wRollTranYearMth, wBPlayTranRID, wRefNo FROM dbo.eBPlayTranSettle AS ebpts
-			UNION ALL
-			SELECT wRatio, wType, wParticipantName, wCommissionDiffHKD, wCapitalCommission, wRealWinLossHKD, wRealWinLossDiffHKD, wExchangeDiffHKD, 
-			wCommRate, wCapitalCashOut, wCapitalTips, wDrinkRate, wCustDrink, wSettleCashOut, wSettleCurrCode, wFxRate, wCapitalRealWinLoss, wSettleRealWinLoss, 
-			wSettleCommission, wBPlayAgentCodeIn, wSettleInstantTranNo, wRollTranYearMth, wBPlayTranRID, wRefNo FROM arch.vwBPlayTranSettle AS vbpts
+		,		
+		cteBPlayTipsList AS (
+			SELECT 
+				ctbl.wRefBPlayNo, ebpts.wSettleRealWinLoss AS wSettleTips
+			FROM dbo.eBPlayTranSettle ebpts
+			INNER JOIN cteTempBPlayList ctbl
+				ON ctbl.wRefBPlayNo = ebpts.wRefNo
+			WHERE ebpts.wType = 'CUST_TIPS'
 		)
 		INSERT INTO #sBPlayComm
-		SELECT  ROW_NUMBER() OVER(ORDER BY wRefBPlayNo) AS RowNo ,tmp.wBPlayTranRID, tmp.wRefBPlayNo ,tmp.wAgentCodeIn,a1.wAgentCode, a1.wCName, -1 AS wSettleLevel, 
-				tsc.wType, tmp.wRolling AS wTotalRoll, tmp.wWinLoss , 
-				tmp.wWinLoss * tsc.wFxRate * tsc.wRatio/100 AS wTotalComm, --2020-04-30_14:56:22 佔成取 eBPlayTranSettle.wRatio
-				tsc.wRatio AS wCommRate,--2020-04-30_14:56:22 佔成取 eBPlayTranSettle.wRatio
+		SELECT  ROW_NUMBER() OVER(ORDER BY tmp.wRefBPlayNo) AS RowNo, tmp.wBPlayTranRID, tmp.wRefBPlayNo , tmp.wAgentCodeIn AS wDnAgentCodeIn ,tsc.wBPlayAgentCodeIn AS wAgentCodeIn,ISNULL(a2.wAgentCode,tsc.wParticipantName) AS wAgentCode, ISNULL(a2.wCName,tsc.wParticipantName) AS wCName, -1 AS wSettleLevel, 
+				tsc.wType, tmp.wRolling AS wTotalRoll, tmp.wWinLoss + ISNULL(cbtl.wSettleTips, 0) AS wWinLoss, 
+				(tmp.wWinLoss + ISNULL(cbtl.wSettleTips, 0)) * tsc.wFxRate * tsc.wRatio/100 AS wTotalComm, --2020-04-30_14:56:22 佔成取 eBPlayTranSettle.wRatio
+				tsc.wRatio/100 AS wCommRate,--2020-04-30_14:56:22 佔成取 eBPlayTranSettle.wRatio
 				0 AS wTotalDrink
 		FROM cteTempBPlayList tmp
-		Left Join cteAllBPlayTranSettle tsc ON tsc.wBPlayTranRID  = tmp.wBPlayTranRID AND tsc.wType In ('COMP','OVERSEA')
+		Left Join dbo.eBPlayTranSettle tsc ON tsc.wBPlayTranRID  = tmp.wBPlayTranRID AND tsc.wType In ('COMP','OVERSEA')
+		LEFT JOIN cteBPlayTipsList cbtl ON cbtl.wRefBPlayNo = tmp.wRefBPlayNo
 		--2020-05-06_17:59:28  OP#31884 B數去掉 wType = 'MTHCOMM'的Filter
 		--LEFT JOIN cteAllBPlayTranSettle tsce ON tsce.wBPlayTranRID = tmp.wBPlayTranRID AND tsce.wType = 'MTHCOMM' and tsce.wBPlayAgentCodeIn = tmp.wAgentCodeIn --原AGENT
 		INNER JOIN dbo.mAgent a1 ON a1.wAgentCodeIn = tmp.wAgentCodeIn
+		LEFT JOIN dbo.mAgent a2 ON a2.wAgentCodeIn = tsc.wBPlayAgentCodeIn
 		WHERE --tsc.wCapitalCommission > 0 AND tsce.wBPlayAgentCodeIn <> tsc.wBPlayAgentCodeIn  
-			tmp.wWinLoss <> 0 AND tsc.wRatio > 0
+			--tmp.wWinLoss <> 0 AND 
+			(tsc.wRatio > 0 OR tsc.wBPlayAgentCodeIn = tmp.wAgentCodeIn)
 			AND (tsc.wRollTranYearMth = @pDatePeroid OR ISNULL(@pDatePeroid, '') = '') 
 			AND  a1.wAgentCodeIn IS NOT NULL AND (a1.wStatus='A' OR @pIncludeInactiveAccount='Y')
 	END
@@ -477,7 +689,8 @@ BEGIN
 			-- (wC_Roll + wCI_Roll + wI_Roll + wS_Roll) as wTotalRoll
 			-- SUM(wC_Comm+wCI_Comm+wI_Comm+wS_Comm) as wTotalComm,
 			-- SUM(wC_Drink+wCI_Drink+wI_Drink+wS_Drink) as wTotalDrink 
-			 , wWinLoss = 0.0 ,'A' AS wDataType
+			 , wWinLoss = 0.0 ,'A' AS wDataType, '' AS wBPlayRefNo,
+			 0.0 AS wCommRate  --界面再計算
 			FROM 
 				cteAllSettleTranDtl AS esd 
 			LEFT JOIN 
@@ -522,11 +735,15 @@ BEGIN
 			UNION
 			SELECT * FROM #sComm AS sc
 			UNION 
-			SELECT bc.wAgentCodeIn AS wDnAgentCodeIn,bc.wAgentCodeIn,bc.wAgentCode,bc.wCName,wSettleLevel = -1,	
-					SUM(bc.wTotalRoll) AS wTotalRoll, wTotalComm = SUM(bc.wWinLoss * bc.wCommRate / 100),  
-					SUM(bc.wTotalDrink) AS wTotalDrink, SUM(bc.wWinLoss) AS wWinLoss,'B' AS wDataType
+			SELECT * FROM #sProgramRolling spr
+			UNION
+			SELECT * FROM #sCheckoutSettle scos
+			UNION 
+			SELECT  bc.wDnAgentCodeIn,bc.wAgentCodeIn,bc.wAgentCode,bc.wCName, IIF(bc.wDnAgentCodeIn = bc.wAgentCodeIn, 1, 2) AS wSettleLevel,	
+					SUM(bc.wTotalRoll) AS wTotalRoll, wTotalComm = SUM(-bc.wWinLoss * bc.wCommRate),   --2020-08-13_16:00:00  OP#38639 5.B數的收入為負數時，佣金和總數變正數，收入為正數時，佣金和總數變負數
+					SUM(bc.wTotalDrink) AS wTotalDrink, SUM(bc.wWinLoss) AS wWinLoss,'B' AS wDataType, STRING_AGG(bc.wRefBPlayNo, ',') AS wBPlayRefNo, bc.wCommRate
 			FROM #sBPlayComm bc
-			GROUP BY bc.wAgentCodeIn,bc.wAgentCode,bc.wCName, bc.wCommRate
+			GROUP BY bc.wDnAgentCodeIn,bc.wAgentCodeIn,bc.wAgentCode,bc.wCName, bc.wCommRate--,bc.wRefBPlayNo
 			--INNER JOIN cteBPlayCommRate bcr ON bc.RowNo = bcr.RowNo
 			--LEFT JOIN (SELECT wRefBPlayNo FROM #sBPlayComm GROUP BY wRefBPlayNo HAVING SUM(wCommRate) > 1.25) maxr ON maxr.wRefBPlayNo = bc.wRefBPlayNo
 			--WHERE maxr.wRefBPlayNo  IS NOT NULL OR ISNULL(@pOnlyGreaterThanMaxComm,'') = 'N'
@@ -535,7 +752,10 @@ BEGIN
 					) AS rtn
 			ORDER BY 
 				wDnAgentCodeIn, 
-				wSettleLevel
+				wDataType,
+				wBPlayRefNo,
+				wSettleLevel,
+				wCommRate DESC
 	END
 	ELSE BEGIN
 		;WITH cteAllSettleTranDtl AS (
@@ -596,7 +816,8 @@ BEGIN
 			-- (wC_Roll + wCI_Roll + wI_Roll + wS_Roll) as wTotalRoll
 			-- SUM(wC_Comm+wCI_Comm+wI_Comm+wS_Comm) as wTotalComm,
 			-- SUM(wC_Drink+wCI_Drink+wI_Drink+wS_Drink) as wTotalDrink 
-			, wWinLoss = 0.0, 'A' AS wDataType
+			, wWinLoss = 0.0, 'A' AS wDataType, '' AS wBPlayRefNo,
+			 0.0 AS wCommRate  --界面再計算
 			FROM 
 				cteAllSettleTranDtl AS esd 
 			INNER JOIN
@@ -637,13 +858,50 @@ BEGIN
 			SUM(wC_Comm + ISNULL(wMI_Comm, 0) + wCI_Comm + wI_Comm + wS_Comm + 
 				wC_Drink + ISNULL(wMI_Drink, 0) + wCI_Drink + wI_Drink + wS_Drink) != 0
 			UNION
-			SELECT * FROM #sComm AS sc
+			SELECT 	sc.wDnAgentCodeIn,
+				sc.wAgentCodeIn,
+				sc.wAgentCode,
+				sc.wCName,
+				sc.wSettleLevel,
+				sc.wTotalRoll,
+				sc.wTotalComm,
+				sc.wTotalDrink,
+				sc.wWinLoss,
+				sc.wDataType,
+				sc.wBPlayRefNo,
+				sc.wCommRate FROM #sComm sc
 			UNION 
-			SELECT bc.wAgentCodeIn AS wDnAgentCodeIn,bc.wAgentCodeIn,bc.wAgentCode,bc.wCName,wSettleLevel = -1,	
-					SUM(bc.wTotalRoll) AS wTotalRoll, wTotalComm = SUM(bc.wWinLoss * bc.wCommRate / 100),  
-					SUM(bc.wTotalDrink) AS wTotalDrink, SUM(bc.wWinLoss) AS wWinLoss,'B' AS wDataType
+			SELECT spr.wDnAgentCodeIn,
+				spr.wAgentCodeIn,
+				spr.wAgentCode,
+				spr.wCName,
+				spr.wSettleLevel,
+				spr.wTotalRoll,
+				spr.wTotalComm,
+				spr.wTotalDrink,
+				spr.wWinLoss,
+				spr.wDataType,
+				spr.wBPlayRefNo,
+				spr.wCommRate  FROM #sProgramRolling spr
+			UNION
+			SELECT scos.wDnAgentCodeIn,
+				scos.wAgentCodeIn,
+				scos.wAgentCode,
+				scos.wCName,
+				scos.wSettleLevel,
+				scos.wTotalRoll,
+				scos.wTotalComm,
+				scos.wTotalDrink,
+				scos.wWinLoss,
+				scos.wDataType,
+				scos.wBPlayRefNo,
+				scos.wCommRate  FROM #sCheckoutSettle scos
+			UNION 
+			SELECT bc.wDnAgentCodeIn,bc.wAgentCodeIn,bc.wAgentCode,bc.wCName,IIF(bc.wDnAgentCodeIn = bc.wAgentCodeIn, 1, 2) AS wSettleLevel,	
+					SUM(bc.wTotalRoll) AS wTotalRoll, wTotalComm = SUM(-bc.wWinLoss * bc.wCommRate),  --2020-08-13_16:00:00  OP#38639 5.B數的收入為負數時，佣金和總數變正數，收入為正數時，佣金和總數變負數
+					SUM(bc.wTotalDrink) AS wTotalDrink, SUM(bc.wWinLoss) AS wWinLoss,'B' AS wDataType,'' AS wBPlayRefNo, bc.wCommRate
 			FROM #sBPlayComm bc
-			GROUP BY bc.wAgentCodeIn,bc.wAgentCode,bc.wCName, bc.wCommRate
+			GROUP BY bc.wDnAgentCodeIn,bc.wAgentCodeIn,bc.wAgentCode,bc.wCName, bc.wCommRate--,bc.wRefBPlayNo
 			--INNER JOIN cteBPlayCommRate bcr ON bc.RowNo = bcr.RowNo
 			--LEFT JOIN (SELECT wRefBPlayNo FROM #sBPlayComm GROUP BY wRefBPlayNo HAVING SUM(wCommRate) > 1.25) maxr ON maxr.wRefBPlayNo = bc.wRefBPlayNo
 			--WHERE maxr.wRefBPlayNo  IS NOT NULL OR ISNULL(@pOnlyGreaterThanMaxComm,'') = 'N'
@@ -651,8 +909,11 @@ BEGIN
 			--SELECT * FROM #sCommBPlay
 			) AS rtn
 			ORDER BY 
-				wDnAgentCodeIn, wDataType,
-				wSettleLevel
+				wDnAgentCodeIn, 
+				wDataType,
+				wBPlayRefNo,				
+				wSettleLevel,
+				wCommRate DESC
 	END
 
 END
@@ -671,7 +932,9 @@ IF OBJECT_ID('tempdb..#sCommBPlay') IS NOT NULL
   DROP TABLE #sCommBPlay
 IF OBJECT_ID('tempdb..#sOuterCompanyLineGrp') is not null
   DROP table #sOuterCompanyLineGrp
-
-
-
+IF OBJECT_ID('tempdb..#sProgramRolling') is not null
+  DROP table #sProgramRolling
+IF OBJECT_ID('tempdb..#sCheckoutSettle') is not null
+  DROP table #sCheckoutSettle
+  
 GO

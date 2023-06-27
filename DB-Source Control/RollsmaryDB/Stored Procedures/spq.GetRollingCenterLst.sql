@@ -60,11 +60,13 @@ BEGIN
 			wUsrId VARCHAR,
 			wCustomerRid bigint,
 			wDepositor nvarchar(50),
-			wRecordCount INT
+			wIsOneToOneProgram char(1),
+			wRecordCount INT,
+			wIsHiddenPlay char(1)
 		)
 		select * FROM @result
 		return
-		--*/
+		*/
 	DECLARE
 	@sAgentCodeIn AS VARCHAR(14),
 	@sLocation AS VARCHAR(50),
@@ -129,7 +131,9 @@ BEGIN
 		MIN(CASE WHEN dtl.wType = 'ROLLING' THEN dtl.wCurDateTime ELSE NULL END) AS wInTime,
 		MAX(CASE WHEN dtl.wType = 'ROLLING' THEN dtl.wCurDateTime ELSE NULL END) AS wOutTime,
 		rc.wCustomerRid,
-		rc.wDepositor
+		rc.wDepositor,
+		rc.wIsOneToOneProgram,
+		ISNULL(rc.wIsHiddenPlay,'N') AS wIsHiddenPlay
 		FROM cteRollingCenter_DateFilter df
 		INNER JOIN eRollingCentre rc 
 		ON df.wBatchGuid = rc.wBatchGuid
@@ -180,7 +184,9 @@ BEGIN
 		rc.wUpdBy,
 		rc.wUpdDt,
 		rc.wCustomerRid,
-		rc.wDepositor
+		rc.wDepositor,
+		rc.wIsOneToOneProgram,
+		rc.wIsHiddenPlay
 	)
 	
 
@@ -195,7 +201,9 @@ BEGIN
 		wInTime,
 		wOutTime,
 		wCustomerRid,
-		wDepositor
+		wDepositor,
+		wIsOneToOneProgram,
+		crcr.wIsHiddenPlay
 	INTO #sRollingCenterFilter
 		FROM cteRollingCenter crcr
 		WHERE
@@ -310,7 +318,9 @@ BEGIN
 			   rc.wUpdDt,
 			   mUsr.wUsrId,
 			   rc.wCustomerRid,
-			   rc.wDepositor
+			   rc.wDepositor,
+			   rc.wIsOneToOneProgram,
+			   rc.wIsHiddenPlay
         FROM #sRollingCenterFilter rc
             LEFT JOIN cteRCRolling crcr
                 ON crcr.wBatchGuid = rc.wBatchGuid
@@ -353,7 +363,9 @@ BEGIN
 		wUsrId,
 		wCustomerRid,
 		wDepositor,
-		wRecordCount
+		wIsOneToOneProgram,
+		wRecordCount,
+		cd.wIsHiddenPlay
     FROM cteData cd,
          cteCnt cc
     ORDER BY -- Sort More than one, First Sort = 1, Next Sort > 1
@@ -429,6 +441,12 @@ BEGIN
 	CASE WHEN CHARINDEX('|wCompName|', @pSort)  = 1
 		THEN cd.wCompName
 	END,
+	CASE WHEN CHARINDEX('|wIsHiddenPlay_DESC|', @pSort)  = 1
+		THEN cd.wIsHiddenPlay
+	END DESC,
+	CASE WHEN CHARINDEX('|wIsHiddenPlay|', @pSort)  = 1
+		THEN cd.wIsHiddenPlay
+	END,
 	-- Sort  more than one
 	CASE WHEN CHARINDEX('|wAgentCode_Display_DESC|', @pSort) > 1
 			THEN cd.wAgentCode_Display
@@ -501,6 +519,12 @@ BEGIN
 	END DESC,
 	CASE WHEN CHARINDEX('|wCompName|', @pSort) > 1
 		THEN cd.wCompName
+	END,
+	CASE WHEN CHARINDEX('|wIsHiddenPlay_DESC|', @pSort) > 1
+		THEN cd.wCompName
+	END DESC,
+	CASE WHEN CHARINDEX('|wIsHiddenPlay|', @pSort) > 1
+		THEN cd.wIsHiddenPlay
 	END
 
 	OFFSET @sPageSize * (@sPageNum - 1) ROWS FETCH NEXT @sPageSize ROWS ONLY;

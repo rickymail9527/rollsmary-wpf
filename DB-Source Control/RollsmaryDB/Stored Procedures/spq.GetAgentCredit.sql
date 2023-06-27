@@ -92,7 +92,7 @@ BEGIN
 		wCreditAmtForeignDiff, wURemarkDiff, wCreditYellow_TypeDiff, wCreditForeign_TypeDiff, wIOUContractNo, wAuthBy,
 		wLocationGrp, wCurrCode, wExpiryDateTime, wForeignCapitalAmt, wForeignCapitalAmtDiff, wCreditDay,
 		wPercent,wShareDate,wCreditExpiryDate,wExtGrpCreditAmt,wExtGrpCreditAmtDiff, ect.wCentralCreditUpdBy, ect.wCentralCreditUpdDt, ect.wCreditPresetAmt,
-		ect.wPokerCreditAmt, ect.wPokerCreditAmtDiff
+		ect.wPokerCreditAmt, ect.wPokerCreditAmtDiff,ect.wPokerPropsCreditAmt,ect.wPokerProsCreditAmtDiff,ect.wPokerPropsUnlimit
 		FROM dbo.eCreditTran AS ect WITH (nolock)
 		UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wAgentCodeIn, wType, wCreditAmt, wCashLoanAmt, wCapitalAmt, wCreditCapitalAmt,
@@ -102,7 +102,7 @@ BEGIN
 		wCreditAmtForeignDiff, wURemarkDiff, wCreditYellow_TypeDiff, wCreditForeign_TypeDiff, wIOUContractNo, wAuthBy,
 		wLocationGrp, wCurrCode, wExpiryDateTime, wForeignCapitalAmt, wForeignCapitalAmtDiff, wCreditDay,
 		wPercent,wShareDate,wCreditExpiryDate,wExtGrpCreditAmt,wExtGrpCreditAmtDiff, vct.wCentralCreditUpdBy, vct.wCentralCreditUpdDt, vct.wCreditPresetAmt,
-		wPokerCreditAmt, wPokerCreditAmtDiff
+		wPokerCreditAmt, wPokerCreditAmtDiff,wPokerPropsCreditAmt,wPokerProsCreditAmtDiff,wPokerPropsUnlimit
 		FROM arch.vwCreditTran AS vct WITH (nolock) WHERE @sUseArchCreditTran = 'Y'
 	),
 	tResult AS (
@@ -137,7 +137,10 @@ BEGIN
 					ct.wCentralCreditUpdDt,
 					ct.wCreditPresetAmt,
 					ct.wPokerCreditAmt,
-					ct.wPokerCreditAmtDiff
+					ct.wPokerCreditAmtDiff,
+					ct.wPokerPropsCreditAmt,
+					ct.wPokerProsCreditAmtDiff,
+					ct.wPokerPropsUnlimit
 	FROM
 		cteAllCreditTran ct
 	INNER JOIN

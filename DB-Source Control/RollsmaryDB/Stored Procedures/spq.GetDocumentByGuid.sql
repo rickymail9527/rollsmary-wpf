@@ -47,17 +47,20 @@ BEGIN
 	SET @sSql = '
 	DECLARE 
 		@pGuid VARCHAR(30) = ''' + ISNULL(@pGuid, '') + ''', ' + '
-		@pSizeType CHAR(1) = ''' + ISNULL(@pSizeType,'') + '''; ' + '
+		@pSizeType CHAR(1) = ''' + ISNULL(@pSizeType,'') + ''',
+		@wStatus varchar(1) = ''A'',
+		@empty varchar(1) = ''''; ' + '
 
 	SELECT 
     	doc.*
     FROM ' + @sDbName + '_Doc.dbo.eDocument doc 
 	WHERE 
 		doc.wGuid = @pGuid
-	AND (doc.wSizeType = @pSizeType OR ISNULL(@pSizeType, '''') = '''')
-	AND doc.wStatus = ''A'''
+	AND (doc.wSizeType = @pSizeType OR  @pSizeType = @empty)
+	AND doc.wStatus = @wStatus'
 
 	exec sp_executeSql @sSql
 END
+
 
 GO

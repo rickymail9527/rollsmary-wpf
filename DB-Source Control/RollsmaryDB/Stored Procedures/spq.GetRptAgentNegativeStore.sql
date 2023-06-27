@@ -105,7 +105,7 @@ BEGIN
 	--	    AND luMarketLevelType.wType ='MarketLevelType'
 	--		AND luMarketLevelType.wActive = 'Y'
 	WHERE 
-	     (m.wStatus ='A' or @pIncludeAll = 'Y' OR @pIncludeInactiveAccount='Y') and m.wStatus != 'H' and m.wType='AGENT' And m.wAgentLevel >1   And m.wIsShareGrp!='Y' 
+	     (m.wStatus ='A' or @pIncludeAll = 'Y' OR (@pIncludeInactiveAccount='Y' AND m.wStatus <> 'T')) and m.wStatus != 'H' and m.wType='AGENT' And m.wAgentLevel >1   And m.wIsShareGrp!='Y' 
 		 And m.wCreateDate >= @pFCreateDate and m.wCreateDate <= @pTCreateDate 
 		 And (s.wLvlAgentCodeIn = @pAgentCodeIn or @pAgentCodeIn = '')
 		 And m.wStoreNegative = 'Y'

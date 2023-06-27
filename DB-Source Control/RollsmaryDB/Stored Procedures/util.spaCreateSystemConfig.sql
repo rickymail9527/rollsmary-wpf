@@ -84,12 +84,14 @@ BEGIN
 
 			------------------------------------------------------------------------------------------	
 			-- Check YearMth mCurrencyPeriod and auto gen 
-			Select 
-    			@sYearMth = wYear + wMonth
-			From 
-				mSettlePeriod 
-			Where 
-				wCompNo= 10 And @sCurDate Between wStartDate And wEndDate
+			-- OP#40475
+			SET @sYearMth = CONCAT(year(DATEADD(DAY, 1, @sCurDate)),RIGHT('00' + CONVERT(NVARCHAR(2), DATEPART(MONTH, DATEADD(DAY, 1, @sCurDate))), 2))
+			--Select 
+   -- 			@sYearMth = wYear + wMonth
+			--From 
+			--	mSettlePeriod 
+			--Where 
+			--	wCompNo= 10 And @sCurDate Between wStartDate And wEndDate
 
 			;WITH cteCurrYearMthCombo
 			AS (
@@ -459,19 +461,22 @@ BEGIN
 		IF (@pType = 'GEN_BPLAYSET')
 		BEGIN
 			DECLARE @sNextYearMth VARCHAR(6);
+			DECLARE @sPrevDate DATE
+
+			SET @sPrevDate = DATEADD(DAY, -1, @sCurDate)
 
 			SELECT @sYearMth = wYear + wMonth
 				FROM dbo.mSettlePeriod
-				WHERE wCompNo = 10
-					AND @sCurDate BETWEEN wStartDate AND wEndDate;
+				WHERE wCompNo = 95
+					AND @sPrevDate BETWEEN wStartDate AND wEndDate;
 
 			--下一個月
 			SELECT TOP 1 @sNextYearMth = FORMAT(DATEADD(MONTH, 1 , CAST(wYear + '-'+ wMonth + '-01' as DATE)),'yyyyMM')
 				FROM dbo.mSettlePeriod
 				WHERE wCompNo = 10
-					AND @sCurDate BETWEEN wStartDate AND wEndDate;
+					AND @sPrevDate BETWEEN wStartDate AND wEndDate;
 
-			IF DATEPART(DAY,@sCurDate) >= 5   --每月5號生成， 如果5號沒有Gen到， 生成RUN時也會GEN
+			IF DATEPART(DAY,@sPrevDate) >= 5   --每月5號生成， 如果5號沒有Gen到， 生成RUN時也會GEN
 				AND (SELECT COUNT(1) FROM dbo.mBPlaySet bs WHERE bs.wYearMth = @sNextYearMth) = 0  
 				--2020-07-20_16:57:02  Gen B數佣金設 去掉Check 下月的mSettlePeriod
 				--AND EXISTS(SELECT * FROM dbo.mSettlePeriod msp WHERE msp.wCompNo = 10 AND msp.wYear + msp.wMonth = @sNextYearMth) --Check下一個月mSettlePeriod 存在還Gen
@@ -521,6 +526,115 @@ BEGIN
 
 		END
 
+
+		-- 'GEN_TELEBETCOMMSET'
+		--2021-10-29 OP#45340 e城佣金設定
+		IF (@pType = 'GEN_TELEBETCOMMSET')
+		BEGIN
+			  DECLARE @sTelebetNextYearMth VARCHAR(6);
+			DECLARE @sTelebetPrevDate DATE
+			SET @sTelebetPrevDate = DATEADD(DAY, -1, @sCurDate)
+
+
+			SELECT @sYearMth = wYear + wMonth
+				FROM dbo.mSettlePeriod
+				WHERE wCompNo = 95
+					AND @sTelebetPrevDate BETWEEN wStartDate AND wEndDate;
+
+			
+			--下一個月
+			SELECT TOP 1 @sTelebetNextYearMth = FORMAT(DATEADD(MONTH, 1 , CAST(wYear + '-'+ wMonth + '-01' as DATE)),'yyyyMM')
+				FROM dbo.mSettlePeriod
+				WHERE wCompNo = 95
+					AND @sTelebetPrevDate BETWEEN wStartDate AND wEndDate;
+
+				
+			IF DATEPART(DAY,@sTelebetPrevDate) >= DATEPART(DAY, DATEADD(DAY,-1,EOMONTH(@sCurDate)))   --每月最後2日生成， 如果最後2日沒有Gen到， 生成RUN時也會GEN
+				AND (SELECT COUNT(1) FROM sunerp.dbo.TelebetCommSet tbs WHERE tbs.YearMth = @sTelebetNextYearMth) = 0  
+			BEGIN
+				CREATE TABLE #sTelebetCommSet(	 					
+					[RowID] [bigint] IDENTITY(1,1) NOT NULL ,
+					[CompNo] [int] NOT NULL,
+					[YearMth] [varchar] (6) NOT NULL,
+					[CapitalType] [varchar] (15) NOT NULL,
+					[CurrCode] [varchar] (3)  NOT NULL,
+					[AgentRatio] [numeric] (18, 4) NOT NULL,
+					[ShareRatio] [numeric] (18, 4) NOT NULL,
+					[CommRate] [numeric] (18, 4) NOT NULL,
+					[ConsumeRate] [numeric] (18, 4) NOT NULL,
+					[EffectDt] [datetime2] NOT NULL,
+					[ExpireDt] [datetime2] NULL,
+					[UpdBy] [bigint] NOT NULL,
+					[UpdDt] [datetime2] NOT NULL
+				);	
+					   
+				INSERT INTO #sTelebetCommSet
+				(
+				    CompNo,
+				    YearMth,
+				    CapitalType,
+				    CurrCode,
+				    AgentRatio,
+				    ShareRatio,
+				    CommRate,
+				    ConsumeRate,
+				    EffectDt,
+				    ExpireDt,
+				    UpdBy,
+				    UpdDt
+				)
+					SELECT tbs.CompNo,
+                           @sTelebetNextYearMth,
+                           tbs.CapitalType,
+                           tbs.CurrCode,
+                           tbs.AgentRatio,
+                           tbs.ShareRatio,
+                           tbs.CommRate,
+                           tbs.ConsumeRate,
+                           tbs.EffectDt,
+                           tbs.ExpireDt,
+                           tbs.UpdBy,
+                           tbs.UpdDt
+						FROM SUNERP.dbo.TelebetCommSet tbs
+						WHERE tbs.YearMth = @sYearMth AND (tbs.ExpireDt IS NULL OR tbs.ExpireDt > @sNow);--GEN未過期的
+						
+			
+			INSERT INTO SUNERP.dbo.TelebetCommSet
+			(
+			    CompNo,
+			    YearMth,
+			    CapitalType,
+			    CurrCode,
+			    AgentRatio,
+			    ShareRatio,
+			    CommRate,
+			    ConsumeRate,
+			    EffectDt,
+			    ExpireDt,
+			    UpdBy,
+			    UpdDt
+			)			
+			SELECT tbs.CompNo,
+                   tbs.YearMth,
+                   tbs.CapitalType,
+                   tbs.CurrCode,
+                   tbs.AgentRatio,
+                   tbs.ShareRatio,
+                   tbs.CommRate,
+                   tbs.ConsumeRate,
+                   tbs.EffectDt,
+                   tbs.ExpireDt,
+                   tbs.UpdBy,
+                   @sNow
+				FROM #sTelebetCommSet tbs;								
+
+			END
+			IF OBJECT_ID('tempdb..#sTelebetCommSet') IS NOT NULL
+				DROP TABLE #sTelebetCommSet;
+
+	    END
+
+
 		IF @sBeginTranCount = 0
 			AND @@trancount > 0
 		BEGIN
@@ -540,3 +654,6 @@ BEGIN
 	END CATCH
 END
 
+
+
+GO

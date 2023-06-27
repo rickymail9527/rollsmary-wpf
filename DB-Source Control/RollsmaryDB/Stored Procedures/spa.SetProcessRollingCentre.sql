@@ -30,6 +30,8 @@ CREATE PROCEDURE [spa].[SetProcessRollingCentre]
 	@pCustomerRid			BIGINT=0,
 	@pDepositor				NVARCHAR(50)='',
 	@pIDNo					VARCHAR(50)='',
+	@pIsOneToOneProgram		CHAR(1)='N',
+	@pIsHiddenPlay			CHAR(1)='N',
     @pErrCode				INT = 0 OUTPUT,
     @pErrMsg				NVARCHAR(200) OUTPUT
 
@@ -153,7 +155,9 @@ BEGIN
 					@pUpdBy AS wUpdBy, @pUpdDt AS wUpdDt, ISNULL(@pFxRate,erc.wFxRate) AS wFxRate, ISNULL(@pRemark, erc.wRemark) AS wRemark,
 					CASE WHEN ISNULL(@pCustomerRid,0)=0 THEN  erc.wCustomerRid ELSE @pCustomerRid END  as	wCustomerRid,	
 					CASE WHEN ISNULL(@pDepositor,'')='' THEN erc.wDepositor ELSE @pDepositor END  AS wDepositor,	
-					CASE WHEN ISNULL(@pIDNo,'')='' THEN erc.wIDNo ELSE @pIDNo END   as	wIDNo
+					CASE WHEN ISNULL(@pIDNo,'')='' THEN erc.wIDNo ELSE @pIDNo END   as	wIDNo,
+					CASE WHEN ISNULL(@pIsOneToOneProgram,'N') = 'N' THEN erc.wIsOneToOneProgram ELSE @pIsOneToOneProgram END AS wIsOneToOneProgram,
+					CASE WHEN ISNULL(@pIsHiddenPlay,'N') = 'N' THEN erc.wIsHiddenPlay ELSE @pIsHiddenPlay END AS wIsHiddenPlay
 				FROM dbo.eRollingCentre erc WHERE @pBatchGuid = erc.wBatchGuid
 				FOR XML RAW('Record'),
 				ROOT('DataSet')
@@ -173,7 +177,9 @@ BEGIN
 					ISNULL(@pIsSkipNation,'') AS wIsSkipNation, ISNULL(@pSettleCurrCode,'') AS wSettleCurrCode, @sRefNo AS wRefNo, ISNULL(@pPlayType,'') AS wPlayType, ISNULL(@pCompNo, 0) AS wCompNo, 
 					@pUpdBy AS wUpdBy, @pUpdDt AS wUpdDt, ISNULL(@pFxRate,1) AS wFxRate, ISNULL(@pRemark, '') AS wRemark,
 					ISNULL(@pCustomerRid, 0) as	wCustomerRid,	ISNULL(@pDepositor,'') as	wDepositor,	
-					ISNULL(@pIDNo, '') as	wIDNo
+					ISNULL(@pIDNo, '') as	wIDNo,
+					ISNULL(@pIsOneToOneProgram,'N') AS wIsOneToOneProgram,
+					ISNULL(@pIsHiddenPlay,'N') AS wIsHiddenPlay
 				FOR XML RAW('Record'),
 				ROOT('DataSet')
 			)

@@ -69,10 +69,13 @@ BEGIN
 	WHERE ert.RowID=@pRowID
 
 	;WITH cteHoldSMS AS (
-		SELECT ert.RowID as wTableRowID 
-		FROM eRollTran ert 
-		LEFT JOIN dbo.eMDContactNotes AS emcn ON ert.wTranNo = emcn.wRollTranNo
-		WHERE ert.RowID = @pRowID AND emcn.RowID IS NULL
+		SELECT ert.RowID AS wTableRowID
+		FROM dbo.eRollTran            AS ert
+		LEFT JOIN dbo.eMDContactNotes AS emcn
+			ON ert.wTranNo = emcn.wRollTranNo
+		WHERE ert.RowID = @pRowID
+			  AND ISNULL(emcn.wOnSiteContactBy, 0) = 0
+			  AND ISNULL(emcn.wFollowBy, 0) = 0
 		GROUP BY ert.RowID
 	), cteRollSumWinLoss AS (
 		SELECT ert.RowID, SUM(CASE WHEN ptc.RecType = 'LEAVE' THEN ptc.Amt ELSE 0 END) - SUM(CASE WHEN ptc.RecType = 'CAPITAL' THEN ptc.Amt ELSE 0 END) AS wPitWinLoss
@@ -93,7 +96,7 @@ BEGIN
 	LEFT JOIN dbo.mLookUp mla
 		ON ma.wLevelType = mla.wCode
 			AND mla.wType = 'AGENTLEVEL'
-	WHERE ert.RowID = @pRowID
+	WHERE ert.RowID = @pRowID;
 
 	IF OBJECT_ID('tempdb..#tmpAgentIdentity') IS NOT NULL
 		DROP TABLE #tmpAgentIdentity

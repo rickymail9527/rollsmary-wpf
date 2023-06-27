@@ -77,7 +77,9 @@ BEGIN
 			 wFollowLatitude numeric(11, 6), wFollowLongitude numeric(11, 6), 
 			 wOnSiteLatitude numeric(11, 6), wOnSiteLongitude numeric(11, 6),
 			 wAuthIdentity VARCHAR(15), wAuthNickname NVARCHAR(50),
-			 wMDAgentType VARCHAR(15)
+			 wMDAgentType VARCHAR(15),
+			 wIsAbsent CHAR(1),  -- added on 20/10/2020
+			 wAbsentRemark NVARCHAR(3800) -- added on 20/10/2020
 	)
 
 	SELECT @sActionType = CASE WHEN ISNULL(emn.RowID, 0) = 0 THEN 'I' ELSE 'U' END
@@ -182,6 +184,21 @@ BEGIN
 				 RAISERROR (@pErrMsg, 11, 1)
 		END 
 
+		IF EXISTS (SELECT * FROM #sContactDataSet scds WHERE scds.wIsAbsent = 'N' AND  scds.wMDAgentType = '')
+		BEGIN
+			SET @pErrCode = 1006
+			SET @pErrMsg = N'未勾選不能在場接觸時,本場身份為必填'
+			RAISERROR (@pErrMsg, 11, 1)
+		END
+
+
+		IF EXISTS (SELECT * FROM #sContactDataSet scds WHERE scds.wIsAbsent = 'Y' AND scds.wAbsentRemark = '')
+		BEGIN
+			SET @pErrCode = 1007
+			SET @pErrMsg = N'勾選不能在場接觸時,不在場接觸原因為必填'
+			RAISERROR (@pErrMsg, 11, 1)
+		END
+
 		--IF EXISTS (SELECT * FROM #sContactDataSet WHERE wOnSiteContactBy IS NOT NULL AND (ISNULL(wOnSiteLatitude,0) = 0  OR ISNULL(wOnSiteLongitude, 0) = 0)) 
 		--BEGIN
 		--		 set @pErrCode = 9999
@@ -247,13 +264,55 @@ BEGIN
 			ELSE
 			BEGIN
 			    SET @pIsValidGPS = 'N'
+
+				IF 
+					( SELECT IIF((@sIsEditbyMDFollow='Y' AND ISNULL(ds.wMDFollowBy,0)<>0),'SunPeople',CASE WHEN ISNULL(et.RowID ,-1) = -1 THEN '' ELSE et.wFollowInputType END) 
+					FROM #sContactDataSet ds 
+					LEFT JOIN eMDContactNotes AS et ON ds.wTranNo = et.wRollTranNo
+					WHERE ds.wIsAbsent = 'N')= 'SunPeople' 
+				BEGIN
+					SET @pErrCode = 1008
+					SET @pErrMsg = N'現時位置不在客人所在場館內，無法提交。'
+					RAISERROR (@pErrMsg, 11, 1)
+				END
 			END
 		END 
 		ELSE
 		BEGIN
 			SET @pIsValid = 'N'
-			SET @pIsValidGPS = 'N'
+			SET @pIsValidGPS = ''
 		END
+
+		-- add on 20/10/2020
+		--IF (
+		--(
+		--	( SELECT IIF((@sIsEditbyMDFollow='Y' AND ISNULL(ds.wMDFollowBy,0)<>0),'SunPeople',CASE WHEN ISNULL(et.RowID ,-1) = -1 THEN '' ELSE et.wFollowInputType END) 
+		--	FROM #sContactDataSet ds 
+		--	LEFT JOIN eMDContactNotes AS et ON ds.wTranNo = et.wRollTranNo
+		--	WHERE ds.wIsAbsent = 'N')= 'SunPeople' 
+			
+		--)
+		--AND 
+		--	((SELECT COUNT(0) FROM #sContactDataSet ds
+		--	INNER JOIN dbo.eRollTran AS eRT ON eRT.wTranNo = ds.wTranNo
+		--	INNER JOIN dbo.mCompanyCoverage cc
+		--	ON eRT.wCompNo = cc.wCompNo AND cc.wStatus = 'A'
+		--	WHERE cc.wRadius < geography::Point(cc.wLatitude, cc.wLongitude, 4326).STDistance(geography::Point(ds.wFollowLatitude, ds.wFollowLongitude, 4326))
+		--	) > 0 
+
+		--	OR
+
+		--	(SELECT COUNT(0) FROM #sContactDataSet ds
+		--	INNER JOIN dbo.eRollTran AS eRT ON eRT.wTranNo = ds.wTranNo
+		--	INNER JOIN mCompanyPublicIP AS mCPIP 
+		--	ON mCPIP.wCompNo = eRT.wCompNo AND mCPIP.wStatus = 'A' AND mCPIP.wSitePublicIP = ds.wPublicIP
+		--	) = 0)
+		--)
+		--BEGIN
+		--		 SET @pErrCode = 1008
+		--		 SET @pErrMsg = N'現時位置不在客人所在場館內，無法提交。'
+		--		 RAISERROR (@pErrMsg, 11, 1)
+		--END 
 
 		--END
 
@@ -267,7 +326,9 @@ BEGIN
 			   AND ISNULL(o.wOnSiteRemark,'') = ISNULL(n.wOnSiteRemark,'')
                AND ISNULL(o.wOnSiteContactBy, 0) = ISNULL(n.wOnSiteContactBy, 0) 
 			   AND ISNULL(o.wFollowBy, 0) = ISNULL(n.wMDFollowBy, 0) 
-			   AND ISNULL(o.wMDAgentType,'') =ISNULL( n.wMDAgentType,'')) 
+			   AND ISNULL(o.wMDAgentType,'') =ISNULL( n.wMDAgentType,'')
+			   AND ISNULL(o.wIsAbsent, 'N') = ISNULL(n.wIsAbsent, 'N') 
+			   AND ISNULL(o.wAbsentRemark,'') =ISNULL( n.wAbsentRemark,'')) 
 			   AND NOT EXISTS (SELECT 1 FROM #sDtlDataSet n 
 			     INNER JOIN [dbo].[eMDContactNotesDtl] o 
 							  ON  n.wCategory = o.wCategory
@@ -298,7 +359,12 @@ BEGIN
 						ds.wMDAgentType,
 						IIF((@sIsEditbyMDFollow='Y' AND ISNULL(ds.wMDFollowBy,0)<>0),'SunPeople',CASE WHEN ISNULL(et.RowID ,-1) = -1 THEN '' ELSE et.wFollowInputType END) AS wFollowInputType,
 		                IIF((@sIsEditbyMDFollow='N' AND ISNULL(ds.wOnSiteContactBy,0)<>0),'SunPeople',CASE WHEN ISNULL(et.RowID ,-1) = -1 THEN '' ELSE et.wOnSiteContactInputType END) AS wOnSiteContactInputType,
-						@pIsValidGPS AS wIsValidGPS,
+						--@pIsValidGPS AS wIsValidGPS,
+						IIF((@sIsEditbyMDFollow='N' AND ISNULL(ds.wMDFollowBy,0)=0) AND ISNULL(et.wFollowInputType,'')='SunPeople',et.wIsValidGPS,@pIsValidGPS) AS wIsValidGPS,
+						CASE WHEN ISNULL(et.RowID ,-1) = -1 THEN '' ELSE et.wRefTable END AS wRefTable,
+						CASE WHEN ISNULL(et.RowID ,-1) = -1 THEN 0 ELSE et.wRefTable END AS wRefRID,
+						ISNULL(ds.wIsAbsent, 'N') AS wIsAbsent, -- added on 20/10/2020
+						ISNULL(ds.wAbsentRemark, '') AS wAbsentRemark, -- added on 20/10/2020
 						RecordState = CASE WHEN ISNULL(et.RowID, -1) = -1 THEN 'I' ELSE 'U' END
 					FROM #sContactDataSet AS ds
 					LEFT JOIN eMDContactNotes AS et ON ds.wTranNo = et.wRollTranNo
@@ -387,6 +453,10 @@ BEGIN
 						wFollowInputType,
 		                wOnSiteContactInputType,
 						wIsValidGPS,
+						wRefRID,
+						wRefTable,
+						wIsAbsent,
+						wAbsentRemark,
 						'I' AS  RecordState
 				FROM [dbo].[eMDContactNotes] WHERE RowID = @sRowID  ORDER BY RowID DESC
 				FOR XML RAW('Record'),ROOT('DataSet'))
@@ -547,7 +617,7 @@ BEGIN
 	    IF ISNULL(@pErrCode, 0) = 0 BEGIN
 	        SET @pErrCode = 999;
 	    END
-	    SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+	    -- SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
 
 	    IF @sBeginTranCount = 0 AND (@xstate = 1 OR @xstate = -1) BEGIN
 			-- transaction created within this sp

@@ -28,11 +28,17 @@ AS
         SET @pPageSize = 0;
 
 		
-    WITH		cteAllTelRequest AS (
-					SELECT etr.RowID, etr.wKey, etr.wAgentCodeIn, etr.wType, etr.wTelExt_In, etr.wTelExt_Out, etr.wTelNo, etr.wHasIVR, etr.wDuration, etr.wStatus
+    WITH cteAllTelRequest AS (
+					SELECT etr.RowID, etr.wKey, etr.wAgentCodeIn, etr.wType, etr.wTelExt_In, etr.wTelExt_Out, etr.wTelNo, etr.wHasIVR, etr.wDuration, etr.wStatus,
+					CASE WHEN etr.wType IN ('CLICK_TO_DIAL','CALLER_DISPLAY') THEN 'TEL'
+					WHEN etr.wType = 'IVR_PARTIAL' AND ISNULL(etr.wTelNo, '') = '' THEN 'IPAD3BO'
+					ELSE 'SUN' END AS wDevice
 					FROM dbo.eTelRequest AS etr WITH (nolock)
 					UNION ALL
-					SELECT vtr.RowID, vtr.wKey, vtr.wAgentCodeIn, vtr.wType, vtr.wTelExt_In, vtr.wTelExt_Out, vtr.wTelNo, vtr.wHasIVR, vtr.wDuration, vtr.wStatus 
+					SELECT vtr.RowID, vtr.wKey, vtr.wAgentCodeIn, vtr.wType, vtr.wTelExt_In, vtr.wTelExt_Out, vtr.wTelNo, vtr.wHasIVR, vtr.wDuration, vtr.wStatus,
+					CASE WHEN vtr.wType IN ('CLICK_TO_DIAL','CALLER_DISPLAY') THEN 'TEL'
+					WHEN vtr.wType = 'IVR_PARTIAL' AND ISNULL(vtr.wTelNo, '') = '' THEN 'IPAD3BO'
+					ELSE 'SUN' END AS wDevice 
 					FROM arch.vwTelRequest AS vtr WITH (nolock)
 				), 
 			cteAllPushData AS (
@@ -46,6 +52,7 @@ AS
                             a.wCName AS wAgentCName ,
                             a.wEName AS wAgentEName ,
 							a.wAgentCode_Display,
+							tr.wDevice,
                             tr.wType ,
                             tr.wTelExt_In ,
                             tr.wTelExt_Out ,
@@ -68,13 +75,62 @@ AS
                             END AS wIVRResult,
                             pd.wUpdDt
                    FROM     cteAllTelRequest tr
-                            LEFT JOIN cteAllPushData pd ON tr.wKey = pd.wKey
+                            LEFT JOIN cteAllPushData pd ON tr.wKey = pd.wKey AND tr.wDevice = 'TEL'
                             LEFT JOIN dbo.mAgent a ON a.wAgentCodeIn = tr.wAgentCodeIn
                                                       AND a.wStatus = 'A'
-					WHERE tr.wKey = @pGuid
-					--AND tr.wType != 'IVR_PARTIAL'
+					WHERE tr.wKey = @pGuid AND tr.wDevice = 'TEL'
 
 					UNION ALL
+
+					--APPS / IPAD3BO
+					SELECT   tr.RowID ,
+                            tr.wKey ,
+                            tr.wAgentCodeIn ,
+                            a.wCName AS wAgentCName ,
+                            a.wEName AS wAgentEName ,
+							a.wAgentCode_Display,
+							tr.wDevice,
+                            tr.wType ,
+                            tr.wTelExt_In ,
+                            tr.wTelExt_Out ,
+                            tr.wTelNo ,
+                            CASE WHEN eaatd.wProcessID = 'RESPONSE_CHECKING_PASS' THEN 'Y' ELSE 'N' END AS wHasIVR ,
+                            tr.wDuration ,
+                            tr.wStatus ,
+                            '' AS wTarget ,                            
+                            '' AS wValue ,
+                            '' AS wDetails,
+							CASE 
+								WHEN eaatd.wProcessID = 'REQUEST' THEN '1200'
+								WHEN eaatd.wProcessID = 'REQUEST_CHECKING' THEN '0002'
+								WHEN eaatd.wProcessID = 'RESPONSE_FAIL' THEN '0006'
+								WHEN eaatd.wProcessID = 'RESPONSE_FAIL_IVR' THEN '0006'
+								WHEN eaatd.wProcessID = 'RESPONSE_CHECKING_PASS' THEN '0007'
+							END AS wStatusCode ,
+                            CASE WHEN eaatd.wProcessID = 'RESPONSE_CHECKING_PASS' THEN 'Y' ELSE ''END AS wIVRResult,
+                            eaatd.wStartDateTime AS wUpdDt
+                   FROM     cteAllTelRequest tr
+							INNER JOIN dbo.eApiAuthTran eaat
+								ON tr.wKey = eaat.wReferGuid
+								   AND tr.wDevice = eaat.wType
+							INNER JOIN dbo.eApiAuthTranDtl eaatd
+								ON eaat.RowID = eaatd.wRefRowID
+
+                            LEFT JOIN dbo.mAgent a 
+							ON a.wAgentCodeIn = tr.wAgentCodeIn
+                              AND a.wStatus = 'A'
+					WHERE tr.wKey = @pGuid 
+					AND tr.wDevice IN ('IPAD3BO','SUN')
+					AND eaatd.wProcessID IN (
+						'REQUEST',
+						'REQUEST_CHECKING',
+						'RESPONSE_FAIL' ,
+						'RESPONSE_FAIL_IVR',
+						'RESPONSE_CHECKING_PASS'
+					)
+
+					UNION ALL
+
 					--OP#19745 新IVR ACTION流程 2018-06-28 11:49
 					SELECT 	ivr.RowID,
 							ivr.wGuid AS wKey,
@@ -82,6 +138,7 @@ AS
 							a.wCName AS wAgentCName,
 							a.wEName AS wAgentEName,
 							a.wAgentCode_Display,
+							'TEL' AS wDevice,
 							'IVR_VERIFY_TO_PLAY_ACTION' AS wType,
 							ivr.wTelExt_In,
 							'' AS wTelExt_Out,
@@ -115,7 +172,7 @@ AS
 
 
     IF OBJECT_ID('tempdb..#sTelRequest') IS NOT NULL
-        DROP TABLE #sTelRequest;	
+        DROP TABLE #sTelRequest;		
 	
     RETURN 0;
 

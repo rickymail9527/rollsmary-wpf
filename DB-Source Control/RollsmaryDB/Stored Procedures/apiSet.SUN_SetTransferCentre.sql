@@ -191,8 +191,8 @@ BEGIN
 	 ( 'aust01' ,  31 , '3100000001' , 1 )
 	 ,( 'kor01' ,  42 , '4200000001' , 1 )
 	 ,( 'mac01' ,  95 , '9500000001' , 1 )
-	 ,( 'philip01' , 97 , '9700000001' , 1 )
-	 ,( 'philip02' , 97 , '9700000001' , 1 )
+	 ,( 'philip01' , 43 , '4300000001' , 1 )
+	 ,( 'philip02' , 43 , '4300000001' , 1 )
 	 ,( 'viet01' ,  51 , '5100000001' , 1 )
 	 ,( 'camb01' ,  52 , '5200000001' , 1 )
 
@@ -296,11 +296,10 @@ BEGIN
 
 			--------------------------------------------------------------------------------------------------
 			--Special Checking 
-			--每日APPS+帳房綜合只可以轉帳一次....而嗰一次最多只可以500萬HKD
-			DECLARE @sIsCustTransfer CHAR(1) = 'Y'
-
-			IF @sIsCustTransfer = 'Y'
+			----每日APPS+帳房綜合只可以轉帳一次....而嗰一次最多只可以500萬HKD
+			--每日轉帳上限為200 MARY+APP
 			BEGIN
+				DECLARE @sTodayTranAmt NUMERIC(18,4)
 				--IF (SELECT COUNT(1) FROM dbo.eTransferCentreDtl etcd 
 				--INNER JOIN #sDataSet_SUN_SetTransferCentre_FM FM
 				--ON etcd.wAgentCodeIn = FM.wAgentCodeIn
@@ -314,7 +313,16 @@ BEGIN
 
 				--END
 
-				IF @sCurrWithdrawal + ISNULL(@sTodayWithdrawal,0)  > 2000000
+				SELECT @sTodayTranAmt = SUM(etcd.wAmountHKD) 
+				FROM dbo.eTransferCentreDtl etcd 
+				INNER JOIN #sDataSet_SUN_SetTransferCentre_FM FM
+				ON etcd.wAgentCodeIn = FM.wAgentCodeIn
+				WHERE etcd.wCurDateTime >= FORMAT(GETDATE(),'yyyy-MM-dd')
+				AND etcd.wIsTransfer = 'Y'
+				AND etcd.wProcessType IN ('SUN','STC')
+				AND etcd.wType = 'CHIP' AND etcd.wRelatType = 'CHIP'
+
+				IF @sCurrWithdrawal + ISNULL(@sTodayTranAmt,0)  > 2000000
 				BEGIN
 					SET @pErrCode = 10005002
 					SET @pErrMsg = CONCAT(CHAR(10),N'超出每天交易限額' )
@@ -324,49 +332,91 @@ BEGIN
 
 			END
 			--------------------------------------------------------------------------------------------------
+			--前後數 提款額不能大於後數
+			BEGIN
+				DECLARE @sAfterBalAmt NUMERIC(18,4) = 0
+
+				SELECT @sAfterBalAmt = CASE WHEN mabd.wSCC_Bal_before < 0  THEN mabd.wSCC_Bal_after + wSCC_Bal_before ELSE mabd.wSCC_Bal_after END 
+				FROM #sDataSet_SUN_SetTransferCentre_FM FM
+				INNER JOIN mAgentBalDtl mabd
+				ON FM.wAgentCodeIn = mabd.wAgentCodeIn
+				AND fm.wCurrCode = mabd.wCurrCode
+				
+				IF @sCurrWithdrawal > ISNULL(@sAfterBalAmt,0)
+				BEGIN
+					SET @pErrCode = 10005007
+					SET @pErrMsg = CONCAT(CHAR(10),N'不符合轉帳條件' )
+					RAISERROR (@pErrMsg, 16, 1);  
+				END	
+			END
+
+			--------------------------------------------------------------------------------------------------
 			--Special Checking
-			--2019年10月1號打後到今日為止都無轉碼既
+			--2019年10月1號打後到今日為止都無轉碼既 改為LABEL
+			--2019-10-01號至2020-07-01號沒有轉碼超過10萬HK的戶口為不達標戶口
 			--新開戶14日內都唔俾佢用apps轉帳
 			--除戶主為韓國籍外，其他JJ線不能使用APPS轉帳。
 
+
+			--IF (SELECT COUNT(1) FROM #sDataSet_SUN_SetTransferCentre_FM fm
+			--INNER JOIN dbo.mAgentBalRollingDay mabrd 
+			--ON fm.wAgentCodeIn = mabrd.wAgentCodeIn
+			--WHERE mabrd.wDate >= '2019-10-01' ) = 0
+			--BEGIN
+			--	SET @pErrCode = 10005007
+			--	SET @pErrMsg = CONCAT(CHAR(10),N'不符合轉帳條件' )
+			--	RAISERROR (@pErrMsg, 16, 1); 
+			--END
+
+			--;WITH cteRollingCnt AS (
+			--	SELECT ct.wAgentCodeIn, COUNT(1) AS wCnt
+			--	FROM #sDataSet_SUN_SetTransferCentre_TO ct
+			--	INNER JOIN dbo.mAgentBalRollingDay mabrd 
+			--	ON ct.wAgentCodeIn = mabrd.wAgentCodeIn		
+			--	WHERE mabrd.wDate >= '2019-10-01' 
+			--	GROUP BY ct.wAgentCodeIn 
+			--)
+
+			--SELECT ct.wAgentCodeIn, ISNULL(rc.wCnt,0) AS wCnt
+			--INTO #sRollingCnt
+			--FROM #sDataSet_SUN_SetTransferCentre_TO ct
+			--LEFT JOIN cteRollingCnt rc
+			--ON ct.wAgentCodeIn = rc.wAgentCodeIn
+
+			--IF (SELECT COUNT(1) FROM #sRollingCnt WHERE wCnt = 0) > 0
+			--BEGIN
+			--	SET @pErrCode = 10005007
+			--	SET @pErrMsg = CONCAT(CHAR(10),N'不符合轉帳條件' )
+			--	RAISERROR (@pErrMsg, 16, 1); 
+			--END
+
+			--不達標戶口
 			IF (SELECT COUNT(1) FROM #sDataSet_SUN_SetTransferCentre_FM fm
-			INNER JOIN dbo.mAgentBalRollingDay mabrd 
-			ON fm.wAgentCodeIn = mabrd.wAgentCodeIn
-			WHERE mabrd.wDate >= '2019-10-01' ) = 0
+			INNER JOIN sunerp.dbo.AgentLabelSnapshot als
+			ON fm.wAgentCodeIn = als.AgentCodeIn
+			WHERE als.LabelCode = 'NOTTOSTANDARD' ) > 0
 			BEGIN
 				SET @pErrCode = 10005007
 				SET @pErrMsg = CONCAT(CHAR(10),N'不符合轉帳條件' )
 				RAISERROR (@pErrMsg, 16, 1); 
 			END
 
-			;WITH cteRollingCnt AS (
-				SELECT ct.wAgentCodeIn, COUNT(1) AS wCnt
-				FROM #sDataSet_SUN_SetTransferCentre_TO ct
-				INNER JOIN dbo.mAgentBalRollingDay mabrd 
-				ON ct.wAgentCodeIn = mabrd.wAgentCodeIn		
-				WHERE mabrd.wDate >= '2019-10-01' 
-				GROUP BY ct.wAgentCodeIn 
-			)
-
-			SELECT ct.wAgentCodeIn, ISNULL(rc.wCnt,0) AS wCnt
-			INTO #sRollingCnt
-			FROM #sDataSet_SUN_SetTransferCentre_TO ct
-			LEFT JOIN cteRollingCnt rc
-			ON ct.wAgentCodeIn = rc.wAgentCodeIn
-
-			IF (SELECT COUNT(1) FROM #sRollingCnt WHERE wCnt = 0) > 0
+			IF (SELECT COUNT(1) FROM #sDataSet_SUN_SetTransferCentre_TO ct
+			INNER JOIN sunerp.dbo.AgentLabelSnapshot als
+			ON ct.wAgentCodeIn = als.AgentCodeIn
+			WHERE als.LabelCode = 'NOTTOSTANDARD' ) > 0
 			BEGIN
 				SET @pErrCode = 10005007
 				SET @pErrMsg = CONCAT(CHAR(10),N'不符合轉帳條件' )
 				RAISERROR (@pErrMsg, 16, 1); 
 			END
 
-			 			
+			--新開戶			 			
 			IF (SELECT COUNT(1) FROM #sDataSet_SUN_SetTransferCentre_FM fm
 			INNER JOIN dbo.mAgent ma
 			ON fm.wAgentCodeIn = ma.wAgentCodeIn
 			WHERE DATEDIFF(DAY,ma.wCreateDate, GETDATE()) <= 14 
-			OR (ma.wShareGrp IN ('JJ') AND ma.wNationality <> 'KOR')) > 0
+			OR (ma.wShareGrp IN ('JJ') AND ma.wNationality <> 'KOR')  AND ma.wAgentCode_Old <> 'JJ123') > 0
 			BEGIN
 				SET @pErrCode = 10005007
 				SET @pErrMsg = CONCAT(CHAR(10),N'不符合轉帳條件' )
@@ -377,7 +427,52 @@ BEGIN
 			INNER JOIN dbo.mAgent ma
 			ON ct.wAgentCodeIn = ma.wAgentCodeIn
 			WHERE DATEDIFF(DAY,ma.wCreateDate, GETDATE()) <= 14
-			OR (ma.wShareGrp IN ('JJ') AND ma.wNationality <> 'KOR')) > 0
+			OR ma.wStatus IN ('I','T')
+			OR (ma.wShareGrp IN ('JJ') AND ma.wNationality <> 'KOR')  AND ma.wAgentCode_Old <> 'JJ123') > 0
+			BEGIN
+				SET @pErrCode = 10005007
+				SET @pErrMsg = CONCAT(CHAR(10),N'不符合轉帳條件' )
+				RAISERROR (@pErrMsg, 16, 1); 
+			END
+
+			--帳房停用轉帳
+			IF (SELECT COUNT(1) FROM #sDataSet_SUN_SetTransferCentre_FM fm
+			INNER JOIN dbo.mAgentExt ma
+			ON fm.wAgentCodeIn = ma.wAgentCodeIn
+			WHERE ma.wIsSunAppTransfer = 'N') > 0
+			BEGIN
+				SET @pErrCode = 10005007
+				SET @pErrMsg = CONCAT(CHAR(10),N'不符合轉帳條件' )
+				RAISERROR (@pErrMsg, 16, 1); 
+			END
+
+			IF (SELECT COUNT(1) FROM #sDataSet_SUN_SetTransferCentre_TO ct
+			INNER JOIN dbo.mAgentExt ma
+			ON ct.wAgentCodeIn = ma.wAgentCodeIn
+			WHERE ma.wIsSunAppTransfer = 'N') > 0
+			BEGIN
+				SET @pErrCode = 10005007
+				SET @pErrMsg = CONCAT(CHAR(10),N'不符合轉帳條件' )
+				RAISERROR (@pErrMsg, 16, 1); 
+			END
+
+			--Check CF_INACTIVE
+			IF @pErrCode = 0 AND 
+			(SELECT COUNT(1) FROM #sDataSet_SUN_SetTransferCentre_FM fm 
+			INNER JOIN dbo.mAgentIdentity mai
+			ON fm.wAgentCodeIn = mai.wAgentCodeIn
+			AND mai.wType IN ('CF_INACTIVE','CF_NON_STANDARD') AND mai.wValue = 'Y') > 0
+			BEGIN
+				SET @pErrCode = 10005007
+				SET @pErrMsg = CONCAT(CHAR(10),N'不符合轉帳條件' )
+				RAISERROR (@pErrMsg, 16, 1); 
+			END
+
+			IF @pErrCode = 0 AND 
+			(SELECT COUNT(1) FROM #sDataSet_SUN_SetTransferCentre_TO ct 
+			INNER JOIN dbo.mAgentIdentity mai
+			ON ct.wAgentCodeIn = mai.wAgentCodeIn
+			AND mai.wType IN ('CF_INACTIVE') AND mai.wValue = 'Y') > 0
 			BEGIN
 				SET @pErrCode = 10005007
 				SET @pErrMsg = CONCAT(CHAR(10),N'不符合轉帳條件' )
@@ -436,12 +531,12 @@ BEGIN
 					,ab.wChip_Win
 					,ab.wLineGrp 
 				
-					,ab.wChip_S_Cash
-					,ab.wChip_S_CashChip
-					,ab.wChip_S_Cheque
-					,ab.wChip_W_Remittance
-					,ab.wChip_W_Comm
-					,ab.wChip_W_Win 
+					,ab.wChip_S_Cash_New AS wChip_S_Cash
+					,ab.wChip_S_CashChip_New AS wChip_S_CashChip
+					,ab.wChip_S_Cheque_New AS wChip_S_Cheque
+					,ab.wChip_W_Remittance_New AS wChip_W_Remittance
+					,ab.wChip_W_Comm_New AS wChip_W_Comm
+					,ab.wChip_W_Win_New  AS wChip_W_Win 
 
 					INTO #sSUN_AgentBal
 					FROM dbo.mAgentBal ab 
@@ -515,12 +610,12 @@ BEGIN
 						,@stmpwCounter VARCHAR(2) = ''
 						,@sTmpCompAmt NUMERIC(18,4) = 0 
 						,@sTmpLoctionGrp VARCHAR(15) = ''
-						,@sTmpChipStoreType VARCHAR(10) = 'STORCE_C'
+						,@sTmpChipStoreType VARCHAR(10) = 'STORCE_C_N'
 
 
 						;WITH cteCompSeq AS (
 							SELECT ROW_NUMBER() OVER (ORDER BY ab.wChip_S_Cash DESC) AS wCompSeq, 
-							mc.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCounterKey, 'STORE_C' AS wChipStoreType
+							mc.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCounterKey, 'STORE_C_N' AS wChipStoreType
 							FROM #sSUN_AgentBal ab
 									INNER JOIN  #sDataSet_SUN_SetTransferCentre_FM at ON ab.wAgentCodeIn = at.wAgentCodeIn 
 																		AND ab.wCurrCode = at.wCurrCode 																		
@@ -532,7 +627,7 @@ BEGIN
 							UNION ALL 
 
 							SELECT 2000 + ROW_NUMBER() OVER (ORDER BY ab.wChip_S_CashChip DESC) AS wCompSeq, 
-							mc.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCounterKey, 'STORE_CC' AS wChipStoreType
+							mc.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCounterKey, 'STORE_CC_N' AS wChipStoreType
 							FROM #sSUN_AgentBal ab
 									INNER JOIN  #sDataSet_SUN_SetTransferCentre_FM at ON ab.wAgentCodeIn = at.wAgentCodeIn 
 																		AND ab.wCurrCode = at.wCurrCode 																		
@@ -544,7 +639,7 @@ BEGIN
 							UNION ALL 
 
 							SELECT 3000 + ROW_NUMBER() OVER (ORDER BY ab.wChip_S_Cheque DESC) AS wCompSeq, 
-							mc.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCounterKey, 'STORE_CH' AS wChipStoreType
+							mc.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCounterKey, 'STORE_CH_N' AS wChipStoreType
 							FROM #sSUN_AgentBal ab
 									INNER JOIN  #sDataSet_SUN_SetTransferCentre_FM at ON ab.wAgentCodeIn = at.wAgentCodeIn 
 																		AND ab.wCurrCode = at.wCurrCode 																		
@@ -556,7 +651,7 @@ BEGIN
 							UNION ALL 
 
 							SELECT 4000 + ROW_NUMBER() OVER (ORDER BY ab.wChip_W_Remittance DESC) AS wCompSeq, 
-							mc.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCounterKey, 'WIN_R' AS wChipStoreType
+							mc.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCounterKey, 'WIN_R_N' AS wChipStoreType
 							FROM #sSUN_AgentBal ab
 									INNER JOIN  #sDataSet_SUN_SetTransferCentre_FM at ON ab.wAgentCodeIn = at.wAgentCodeIn 
 																		AND ab.wCurrCode = at.wCurrCode 																		
@@ -568,7 +663,7 @@ BEGIN
 							UNION ALL 
 
 							SELECT 5000 + ROW_NUMBER() OVER (ORDER BY ab.wChip_W_Comm DESC) AS wCompSeq, 
-							mc.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCounterKey, 'WIN_C' AS wChipStoreType
+							mc.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCounterKey, 'WIN_C_N' AS wChipStoreType
 							FROM #sSUN_AgentBal ab
 									INNER JOIN  #sDataSet_SUN_SetTransferCentre_FM at ON ab.wAgentCodeIn = at.wAgentCodeIn 
 																		AND ab.wCurrCode = at.wCurrCode 																		
@@ -580,7 +675,7 @@ BEGIN
 							UNION ALL 
 
 							SELECT 6000 + ROW_NUMBER() OVER (ORDER BY ab.wChip_W_Win DESC) AS wCompSeq, 
-							mc.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCounterKey, 'WIN' AS wChipStoreType
+							mc.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCounterKey, 'WIN_N' AS wChipStoreType
 							FROM #sSUN_AgentBal ab
 									INNER JOIN  #sDataSet_SUN_SetTransferCentre_FM at ON ab.wAgentCodeIn = at.wAgentCodeIn 
 																		AND ab.wCurrCode = at.wCurrCode 																		
@@ -603,7 +698,7 @@ BEGIN
 																			
 										INNER JOIN dbo.mCompany mc ON ab.wCompNo = mc.wCompNo
 										INNER JOIN cteCompSeq cs ON ab.wCompNo = cs.wCompNo AND ab.wCounterKey = cs.wCounterKey
-								WHERE cs.wChipStoreType = 'STORE_C'
+								WHERE cs.wChipStoreType = 'STORE_C_N'
 								AND ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_LingGrp) 
 								AND ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_STORE_C) 
 								ORDER BY cs.wCompSeq 
@@ -621,7 +716,7 @@ BEGIN
 																			
 										INNER JOIN dbo.mCompany mc ON ab.wCompNo = mc.wCompNo
 										INNER JOIN cteCompSeq cs ON ab.wCompNo = cs.wCompNo AND ab.wCounterKey = cs.wCounterKey
-								WHERE cs.wChipStoreType = 'STORE_CC'
+								WHERE cs.wChipStoreType = 'STORE_CC_N'
 								AND ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_LingGrp) 
 								AND ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_STORE_CC) 
 								ORDER BY cs.wCompSeq 
@@ -639,7 +734,7 @@ BEGIN
 																			
 										INNER JOIN dbo.mCompany mc ON ab.wCompNo = mc.wCompNo
 										INNER JOIN cteCompSeq cs ON ab.wCompNo = cs.wCompNo AND ab.wCounterKey = cs.wCounterKey
-								WHERE cs.wChipStoreType = 'STORE_CH'
+								WHERE cs.wChipStoreType = 'STORE_CH_N'
 								AND ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_LingGrp) 
 								AND ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_STORE_CH) 
 								ORDER BY cs.wCompSeq 
@@ -657,7 +752,7 @@ BEGIN
 																			
 										INNER JOIN dbo.mCompany mc ON ab.wCompNo = mc.wCompNo
 										INNER JOIN cteCompSeq cs ON ab.wCompNo = cs.wCompNo AND ab.wCounterKey = cs.wCounterKey
-								WHERE cs.wChipStoreType = 'WIN_R'
+								WHERE cs.wChipStoreType = 'WIN_R_N'
 								AND ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_LingGrp) 
 								AND ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_WIN_R) 
 								ORDER BY cs.wCompSeq 
@@ -675,7 +770,7 @@ BEGIN
 																			
 										INNER JOIN dbo.mCompany mc ON ab.wCompNo = mc.wCompNo
 										INNER JOIN cteCompSeq cs ON ab.wCompNo = cs.wCompNo AND ab.wCounterKey = cs.wCounterKey
-								WHERE cs.wChipStoreType = 'WIN_C'
+								WHERE cs.wChipStoreType = 'WIN_C_N'
 								AND ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_LingGrp) 
 								AND ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_WIN_C) 
 								ORDER BY cs.wCompSeq 
@@ -693,7 +788,7 @@ BEGIN
 																			
 										INNER JOIN dbo.mCompany mc ON ab.wCompNo = mc.wCompNo
 										INNER JOIN cteCompSeq cs ON ab.wCompNo = cs.wCompNo AND ab.wCounterKey = cs.wCounterKey 
-								WHERE cs.wChipStoreType = 'WIN'  
+								WHERE cs.wChipStoreType = 'WIN_N'  
 								AND ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_LingGrp)
 								AND ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_WIN)  
 								ORDER BY cs.wCompSeq 
@@ -721,27 +816,27 @@ BEGIN
 							FROM ctw_data	
 
 						-- Update ExcludeComp List
-						IF (@sTmpChipStoreType = 'STORE_C')
+						IF (@sTmpChipStoreType = 'STORE_C_N')
 						BEGIN
 							INSERT INTO @sTmpExcludeComp_STORE_C VALUES (@sTmpwCompNo,@sTmpwCageCodeIn,@sTmpwCounter,@sTmpwCageCodeIn + '_' + @sTmpwCounter);;
 						END
-						ELSE IF (@sTmpChipStoreType = 'STORE_CC')
+						ELSE IF (@sTmpChipStoreType = 'STORE_CC_N')
 						BEGIN								                       
 							INSERT INTO @sTmpExcludeComp_STORE_CC VALUES (@sTmpwCompNo,@sTmpwCageCodeIn,@sTmpwCounter,@sTmpwCageCodeIn + '_' + @sTmpwCounter);;     
 						END 
-						ELSE IF (@sTmpChipStoreType = 'STORE_CH')
+						ELSE IF (@sTmpChipStoreType = 'STORE_CH_N')
 						BEGIN								                       
 							INSERT INTO @sTmpExcludeComp_STORE_CH VALUES (@sTmpwCompNo,@sTmpwCageCodeIn,@sTmpwCounter,@sTmpwCageCodeIn + '_' + @sTmpwCounter);;     
 						END 
-						ELSE IF (@sTmpChipStoreType = 'WIN_R')
+						ELSE IF (@sTmpChipStoreType = 'WIN_R_N')
 						BEGIN								                       
 							INSERT INTO @sTmpExcludeComp_WIN_R VALUES (@sTmpwCompNo,@sTmpwCageCodeIn,@sTmpwCounter,@sTmpwCageCodeIn + '_' + @sTmpwCounter);;     
 						END 
-						ELSE IF (@sTmpChipStoreType = 'WIN_C')
+						ELSE IF (@sTmpChipStoreType = 'WIN_C_N')
 						BEGIN								                       
 							INSERT INTO @sTmpExcludeComp_WIN_C VALUES (@sTmpwCompNo,@sTmpwCageCodeIn,@sTmpwCounter,@sTmpwCageCodeIn + '_' + @sTmpwCounter);;     
 						END 
-						ELSE IF (@sTmpChipStoreType = 'WIN')
+						ELSE IF (@sTmpChipStoreType = 'WIN_N')
 						BEGIN								                       
 							INSERT INTO @sTmpExcludeComp_WIN VALUES (@sTmpwCompNo,@sTmpwCageCodeIn,@sTmpwCounter,@sTmpwCageCodeIn + '_' + @sTmpwCounter);;     
 						END 
@@ -827,7 +922,7 @@ BEGIN
 									@sToAgentCodeIn,
 									td.wCurrCode,
 									CASE WHEN @sCanTranAmt > @sTranAmt THEN @sTranAmt ELSE @sCanTranAmt END,
-									'STORE_C' AS wStoreType							
+									'STORE_C_N' AS wStoreType							
 								FROM #TransferData td 
 								INNER JOIN #TranComp comp
 								ON td.wLocationGrp = comp.wLocationGrp
@@ -875,7 +970,7 @@ BEGIN
 					(SELECT TOP 1 wAgentCodeIn FROM #sDataSet_SUN_SetTransferCentre_FM) AS wAgentCodeIn,
 					sto.wCurrCode,
 					sto.wAmount,
-					'STORE_C' AS wStoreType
+					'STORE_C_N' AS wStoreType
 				FROM #sDataSet_SUN_SetTransferCentre_TO sto
 				INNER JOIN dbo.mCompany mc
 				ON sto.wLocation = mc.wLocation
@@ -904,7 +999,7 @@ BEGIN
 					sto.wAgentCodeIn,
 					td.wCurrCode,
 					td.wAmount,
-					'STORE_C' AS wStoreType							
+					'STORE_C_N' AS wStoreType							
 				FROM #TransferData td 
 				INNER JOIN #sDataSet_SUN_SetTransferCentre_TO sto
 				ON td.RefRID = sto.wRowNum

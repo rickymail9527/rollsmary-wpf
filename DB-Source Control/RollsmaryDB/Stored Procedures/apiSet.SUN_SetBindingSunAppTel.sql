@@ -61,7 +61,6 @@ BEGIN
 			1000000000 AS wUpdBy,
 		    @sNow AS wUpdDt,
 		    'A' AS wStatus
-
 		INTO #sTmpUsrSMSTel
 		FROM dbo.eUsrSMSTel AS eust
 		LEFT JOIN #sDataSet_SunAppTel AS sdssat ON sdssat.tel_code = eust.wDialCode AND sdssat.tel = eust.wTel

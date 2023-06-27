@@ -98,5 +98,3 @@ ErrorHandle:
 	return
 END
 GO
-GRANT EXECUTE ON  [apiGet].[UO_GetSMSNotifySetting] TO [ITUserSU]
-GO

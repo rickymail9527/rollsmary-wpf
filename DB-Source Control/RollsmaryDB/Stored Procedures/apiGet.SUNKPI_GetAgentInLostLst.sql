@@ -145,18 +145,80 @@ BEGIN
     FROM #sRecentThreeYearMth AS srtym
     WHERE srtym.RN = 0;
 
-    SELECT fgmaf.wTeamRID,
-           fgmaf.wGroupID,
-           fgmaf.wUsrRiD,
-           fgmaf.wRole,
-           fgmaf.wLvlAgentCodeIn,
-           fgmaf.wAgentCodeIn,
-           fgmaf.wIsFollow,
-           fgmaf.wKPIDevelopmentRateType,
-           fgmaf.wIncludeCreditRatioTarget,
-           fgmaf.wIsBossSpecial
-    INTO #sTmpAgentFollowLst
-    FROM dbo.fnGetMDKPI_AgentFollow(@pUsrRid, @pYearMth, '', @sRole, @sIsCurrent, 0) AS fgmaf;
+    --SELECT fgmaf.wTeamRID,
+    --       fgmaf.wGroupID,
+    --       fgmaf.wUsrRiD,
+    --       fgmaf.wRole,
+    --       fgmaf.wLvlAgentCodeIn,
+    --       fgmaf.wAgentCodeIn,
+    --       fgmaf.wIsFollow,
+    --       fgmaf.wKPIDevelopmentRateType,
+    --       fgmaf.wIncludeCreditRatioTarget,
+    --       fgmaf.wIsBossSpecial
+    --INTO #sTmpAgentFollowLst
+    --FROM dbo.fnGetMDKPI_AgentFollow(@pUsrRid, @pYearMth, '', @sRole, @sIsCurrent, 0) AS fgmaf;
+
+	CREATE TABLE #sTmpAgentFollowLst
+	(
+		wTeamRID                  BIGINT,
+		wGroupID                  NVARCHAR(100),
+		wUsrRiD                   BIGINT,
+		wRole                     VARCHAR(10),
+		wLvlAgentCodeIn           VARCHAR(14),
+		wAgentCodeIn              VARCHAR(14),
+		wIsFollow                 VARCHAR(1),
+		wKPIDevelopmentRateType   VARCHAR(10),
+		wIncludeCreditRatioTarget VARCHAR(1),
+		wIsBossSpecial            VARCHAR(1)
+	);
+
+	DECLARE @pJsonOutput NVARCHAR(MAX);
+	EXEC spq.GetMDKPI_AgentFollow @pUsrRid = @pUsrRid,                       
+								  @pYearMth = @pYearMth,               
+								  @pLineGrp = '',                    
+								  @pRole = @sRole,                  
+								  @pIsCurrent = @sIsCurrent,                  
+								  @pTeamList = '',                    
+								  @pJsonOutput = @pJsonOutput OUTPUT;
+
+	INSERT INTO #sTmpAgentFollowLst
+	(
+		wTeamRID,
+		wGroupID,
+		wUsrRiD,
+		wRole,
+		wLvlAgentCodeIn,
+		wAgentCodeIn,
+		wIsFollow,
+		wKPIDevelopmentRateType,
+		wIncludeCreditRatioTarget,
+		wIsBossSpecial
+	)
+	SELECT faf.wTeamRID,
+		   faf.wGroupID,
+		   faf.wUsrRiD,
+		   faf.wRole,
+		   faf.wLvlAgentCodeIn,
+		   faf.wAgentCodeIn,
+		   faf.wIsFollow,
+		   faf.wKPIDevelopmentRateType,
+		   faf.wIncludeCreditRatioTarget,
+		   faf.wIsBossSpecial
+	FROM
+		OPENJSON(@pJsonOutput)
+		WITH
+		(
+			wTeamRID BIGINT '$.wTeamRID',
+			wGroupID NVARCHAR(100) '$.wGroupID',
+			wUsrRiD BIGINT '$.wUsrRiD',
+			wRole VARCHAR(10) '$.wRole',
+			wLvlAgentCodeIn VARCHAR(14) '$.wLvlAgentCodeIn',
+			wAgentCodeIn VARCHAR(14) '$.wAgentCodeIn',
+			wIsFollow VARCHAR(1) '$.wIsFollow', -- 'Y' = Follow Agent    
+			wKPIDevelopmentRateType VARCHAR(10) '$.wKPIDevelopmentRateType',
+			wIncludeCreditRatioTarget VARCHAR(1) '$.wIncludeCreditRatioTarget',
+			wIsBossSpecial VARCHAR(1) '$.wIsBossSpecial'
+		) AS faf;
 
 	SELECT wCurrCode,
            wCName,

@@ -54,6 +54,8 @@ CREATE PROCEDURE [util].[spzCreateCompany]
 		** 'Create Sample' at bottom
 		** 'Add Default Setting' at bottom
 		** 'Check Result' at bottom
+
+		2020-06-28, OP#29498, eSettleItemSet 改為用 eSettleItemSetV2， 去掉wChipCode，wPlayType
 	*/
 	@pSourceCompNo int,
 	@pCreateCompNo int,
@@ -147,7 +149,7 @@ BEGIN
 	DECLARE @sStoreCard_Code nvarchar(20), @sStoreCard_CName nvarchar(30)
 	DECLARE @sPlaceShift_wStartDate varchar(30)
 	DECLARE @sSettleSet_wPlayType varchar(30), @sSettleSet_wIsCreateTypeI varchar(1)		
-	DECLARE @sUsrSMSTel_SunPeopleID varchar(20), @sUsrSMSTel_SunPeopleID_Potential varchar(20)		
+	DECLARE @sUsrSMSTel_SunPeopleID varchar(20), @sUsrSMSTel_SunPeopleID_Potential varchar(20), @sUsrSMSTel_AccountTypeUpComp varchar(20), 	@sUsrSMSTel_CheckInRemindComp varchar(20)
 	DECLARE @sTelebetZoneCd VARCHAR(10), @sTelebetChipCode VARCHAR(20), @sEasybetChipCode VARCHAR(20)
 	DECLARE @vDocHandle INT	
 	EXEC sys.sp_xml_preparedocument @vDocHandle OUTPUT, @pInfoXML
@@ -184,6 +186,8 @@ BEGIN
 			,@sSettleSet_wIsCreateTypeI = wIsCreateTypeI_eSettleItemSet
 			,@sUsrSMSTel_SunPeopleID = wSunPeopleID_eUsrSMSTel
 			,@sUsrSMSTel_SunPeopleID_Potential = wSunPeopleID_Potential_eUsrSMSTel
+			,@sUsrSMSTel_AccountTypeUpComp = wSunPeopleID_AccountTypeUpComp
+			,@sUsrSMSTel_CheckInRemindComp = wSunPeopleID_CheckInRemindComp
 			,@sTelebetZoneCd = wTelebetZoneCd
 			,@sTelebetChipCode = wTelebetChipCode
 			,@sEasybetChipCode = wEasybetChipCode
@@ -226,6 +230,8 @@ BEGIN
 				----- eUsrSMSTel Setting
 				,wSunPeopleID_eUsrSMSTel varchar(20) '@wSunPeopleID_eUsrSMSTel'
 				,wSunPeopleID_Potential_eUsrSMSTel varchar(20) '@wSunPeopleID_Potential_eUsrSMSTel'
+				,wSunPeopleID_AccountTypeUpComp varchar(20) '@wSunPeopleID_AccountTypeUpComp'
+				,wSunPeopleID_CheckInRemindComp varchar(20) '@wSunPeopleID_CheckInRemindComp'
 				,wTelebetZoneCd VARCHAR(10) '@wTelebetZoneCd'
 				,wTelebetChipCode VARCHAR(20) '@wTelebetChipCode'
 				,wEasybetChipCode VARCHAR(20) '@wEasybetChipCode'
@@ -354,7 +360,7 @@ BEGIN
 				INSERT INTO dbo.mChip 
 						(RowID, wCompNo, wCageCodeIn, wChipCode, wCName, wEName, wStatus, wTerminateDate, wUpdBy, wUpdDt, wCurrCodeRelate, wSecretPlayGrpChip, wChipType, wRollingRounding)
 					SELECT (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), 
-							@pCreateCompNo, @sCreateCageCodeIn, wChipCode, wCName, wEName, wStatus, wTerminateDate, 1000000001, GETDATE(), wCurrCodeRelate, wSecretPlayGrpChip, wChipType, 10000
+							@pCreateCompNo, @sCreateCageCodeIn, wChipCode, wCName, wEName, wStatus, wTerminateDate, 1000000001, GETDATE(), wCurrCodeRelate, wSecretPlayGrpChip, wChipType, wRollingRounding
 						FROM dbo.mChip 
 						WHERE wStatus='A' AND wCompNo=@pSourceCompNo 
             END
@@ -374,10 +380,10 @@ BEGIN
 			/***** mSettlePeriod ****/
 			PRINT 'mSettlePeriod'			
 			DECLARE @sCompStartYearMth VARCHAR(6), @sCompStartYearMth_TypeI VARCHAR(6)
-			SET @sCompStartYearMth = ISNULL((SELECT MIN(esis.wEffectYearMth) FROM dbo.eSettleItemSet AS esis 
+			SET @sCompStartYearMth = ISNULL((SELECT MIN(esis.wEffectYearMth) FROM dbo.eSettleItemSetV2 AS esis 
 												WHERE wType = 'D' And wExpireYearMth='' And wCompNo=@pSourceCompNo), '')
 			IF @sSettleSet_wIsCreateTypeI = 'Y' BEGIN
-				SET @sCompStartYearMth_TypeI = ISNULL((SELECT MIN(esis.wEffectYearMth) FROM dbo.eSettleItemSet AS esis 
+				SET @sCompStartYearMth_TypeI = ISNULL((SELECT MIN(esis.wEffectYearMth) FROM dbo.eSettleItemSetV2 AS esis 
 														WHERE wType = 'I' And wExpireYearMth='' And wCompNo=@pSourceCompNo), '')
 				IF @sCompStartYearMth_TypeI != '' BEGIN
 					SET @sCompStartYearMth = (CASE WHEN @sCompStartYearMth_TypeI >= @sCompStartYearMth THEN @sCompStartYearMth ELSE @sCompStartYearMth_TypeI END)
@@ -471,6 +477,94 @@ BEGIN
 						WHERE wType = 'TT_CAGE' and wCode =CAST((convert(bigint, @pSourceCompNo) * 100000000)+1 AS VARCHAR)
 			END
 
+			/***** mBPlaySet ****/
+			PRINT 'mBPlaySet'
+			IF (SELECT COUNT(*) FROM dbo.mBPlaySet WHERE wCompNo=@pCreateCompNo) = 0 BEGIN
+				INSERT INTO dbo.mBPlaySet
+				(
+				    wCompNo,
+				    wYearMth,
+				    wCapitalType,
+				    wCustType,
+				    wAgentRatio,
+				    wShareRatio,
+				    wCommRate,
+				    wEffectDate,
+				    wExpireDate,
+				    wUpdBy,
+				    wUpdDt,
+				    wForeignType,
+				    wForeignCommRate,
+				    wPlayType,
+				    wChipCode,
+				    wCurrCode,
+				    wConsumeRate,
+				    wIsDiffRate
+				)
+				SELECT 
+					@pCreateCompNo, 
+				    wYearMth,
+				    wCapitalType,
+				    wCustType,
+				    wAgentRatio,
+				    wShareRatio,
+				    wCommRate,
+				    wEffectDate,
+				    wExpireDate,
+				    1000000000,
+				    getdate(),
+				    wForeignType,
+				    wForeignCommRate,
+				    wPlayType,
+				    wChipCode,
+				    wCurrCode,
+				    wConsumeRate,
+				    wIsDiffRate
+				FROM dbo.mBPlaySet 
+				WHERE wCompNo=@pSourceCompNo 
+            END
+
+			/***** mPrintoutAlign ****/
+			PRINT 'mPrintoutAlign'
+			IF (SELECT COUNT(*) FROM dbo.mPrintoutAlign WHERE wCompNo=@pCreateCompNo) = 0 BEGIN
+				INSERT INTO dbo.mPrintoutAlign
+				(
+				    wCompGroupID,
+				    wCompNo,
+				    wCageCodeIn,
+				    wLineGrp,
+				    wTableName,
+				    wFieldName,
+				    wLeft,
+				    wTop,
+				    wIsHeader,
+				    wWidth,
+				    wHeight,
+				    wFontSize,
+				    wConverter,
+				    wConverterParam,
+				    wStringFormat
+				)
+				SELECT 
+				    wCompGroupID,
+				    @pCreateCompNo,
+				    @sCreateCageCodeIn,
+				    wLineGrp,
+				    wTableName,
+				    wFieldName,
+				    wLeft,
+				    wTop,
+				    wIsHeader,
+				    wWidth,
+				    wHeight,
+				    wFontSize,
+				    wConverter,
+				    wConverterParam,
+				    wStringFormat
+				FROM dbo.mPrintoutAlign 
+				WHERE wCompNo=@pSourceCompNo 
+            END
+
 			/***** mAgent (add company 過數卡) ****/
 			PRINT 'mAgent'
 			Select @sRecCount = count(*)+1 From dbo.mAgent Where wType In ('STOREC') And wCompNo=@pSourceCompNo
@@ -500,8 +594,8 @@ BEGIN
 			/***** mSysTable ****/
 			PRINT 'mSysTable'
 			Insert into dbo.mSysTable 
-					(wItemCode, wDesc, wValue, wType, wCompNo)
-				Select wItemCode, wDesc, wValue, wType, @pCreateCompNo
+					(wItemCode, wDesc, wValue, wType, wCompNo, wLocationGrp, wIsEditByUser)
+				Select wItemCode, wDesc, wValue, wType, @pCreateCompNo, wLocationGrp, wIsEditByUser
 					From dbo.mSysTable 
 					Where wCompNo=@pSourceCompNo
 
@@ -692,8 +786,8 @@ BEGIN
 			(   @pCreateCompNo,										-- CompNo - int
 			    @sCreateCageCodeIn,	-- CageCodeIn - varchar(14)
 			    @sPlaceShift_wStartDate,							-- PitDate - date
-			    LEFT(@sCompStartYearMth, 4),						-- PitYear - varchar(4)
-			    RIGHT(@sCompStartYearMth, 2),						-- PitMonth - varchar(2)
+			    CAST(YEAR(@sPlaceShift_wStartDate) AS VARCHAR(4)),						-- PitYear - varchar(4)
+			    RIGHT('00' + CONVERT(NVARCHAR(2), DATEPART(MONTH, @sPlaceShift_wStartDate)), 2),						-- PitMonth - varchar(2)
 			    dbo.fnUTC8Now(),									-- CrtTimestamp - datetime2(7)
 			    @sPlaceShift_wStartDate +' 04:00:00',				-- StartDT - datetime2(7)
 			    '2099-12-31 00:00:00',						-- EndDT - datetime2(7)
@@ -723,31 +817,31 @@ BEGIN
 					    )
 			END
 			/***** eSettleItemSet ****/
-			PRINT 'eSettleItemSet'
+			PRINT 'eSettleItemSetV2'
 			--- Default Setting
-			Declare @cuPlayType varchar(30)
-			DECLARE cuSet_cursor CURSOR FOR				
+			--Declare @cuPlayType varchar(30)
+			--DECLARE cuSet_cursor CURSOR FOR				
 
-				Select isnull(wPlayType,'')
-					From #sSettleItemSet_PlayTypeList
-					Order by wPlayType
-			OPEN cuSet_cursor;
-			FETCH NEXT FROM cuSet_cursor INTO @cuPlayType
-			WHILE @@FETCH_STATUS = 0
-			BEGIN
+			--	Select isnull(wPlayType,'')
+			--		From #sSettleItemSet_PlayTypeList
+			--		Order by wPlayType
+			--OPEN cuSet_cursor;
+			--FETCH NEXT FROM cuSet_cursor INTO @cuPlayType
+			--WHILE @@FETCH_STATUS = 0
+			--BEGIN
 				--- Insert Default Setting
-				WITH cteAllSettleItemSet AS (
-				    SELECT wType, wLineGrp, wExpireYearMth, wCompNo, wPlayType FROM dbo.eSettleItemSet AS esis
+				;WITH cteAllSettleItemSet AS (
+				    SELECT wType, wLineGrp, wExpireYearMth, wCompNo FROM dbo.eSettleItemSetV2 AS esis
 				    --UNION ALL
 				    --SELECT wType, wLineGrp, wExpireYearMth, wCompNo, wPlayType FROM arch.vwSettleItemSet AS vsis
 				)
-				Select @sRecCount = count(*)+1 From cteAllSettleItemSet Where wType = 'D' And wLineGrp='' And wExpireYearMth='' And wCompNo=@pSourceCompNo And isnull(wPlayType,'')=@cuPlayType
+				Select @sRecCount = count(*)+1 From cteAllSettleItemSet Where wType = 'D' And wLineGrp='' And wExpireYearMth='' And wCompNo=@pSourceCompNo --And isnull(wPlayType,'')=@cuPlayType
 				--EXEC spaGetRowID @pCreateCompNo, 'eSettleItemSet', @sRecCount, @rtn = @sRID output;
-				EXEC spa.GetRowID_Mut @pCreateCompNo, 'eSettleItemSet',@sRecCount, @pReturnRID = @sRID output;
+				EXEC spa.GetRowID_Mut @pCreateCompNo, 'eSettleItemSetV2',@sRecCount, @pReturnRID = @sRID output;
 				SET @sStartRID = @sRID - (@sRecCount)
 
 				;WITH cteAllSettleItemSet AS (
-				    SELECT RowID, wItemSetCodeIn, wCompNo, wCageCodeIn, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+				    SELECT RowID, wItemSetCodeIn, wCompNo, wCageCodeIn, wPeriodCodeIn, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 						 wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 						 wIntroducerCodeIn01, wIntroducerCodeIn02, wRewardsCodeIn01, wRollTypeCode, 
 						 wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,  
@@ -756,7 +850,7 @@ BEGIN
 						 wIntroDrinkRate01, wIntroDrinkRate02, wRewardsDrinkRate01, wStatus, wUpdBy, wUpdDt, wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, 
 						 wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
    						 wAgentLevel08, wAgentLevel09, wAgentLevel10,
-						 wCurrCode, wFxRate, wSettleCurrCode, wPlayType FROM dbo.eSettleItemSet AS esis
+						 wCurrCode, wFxRate, wSettleCurrCode FROM dbo.eSettleItemSetV2 AS esis
 				   -- UNION ALL
 				   -- SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 						 --wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
@@ -769,8 +863,8 @@ BEGIN
    				--		 wAgentLevel08, wAgentLevel09, wAgentLevel10,
 						 --wCurrCode, wFxRate, wSettleCurrCode, wPlayType FROM arch.vwSettleItemSet AS vsis
 				)
-				Insert into dbo.eSettleItemSet 
-						(RowID, wItemSetCodeIn, wCompNo, wCageCodeIn, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+				Insert into dbo.eSettleItemSetV2 
+						(RowID, wItemSetCodeIn, wCompNo, wCageCodeIn, wPeriodCodeIn, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 						 wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 						 wIntroducerCodeIn01, wIntroducerCodeIn02, wRewardsCodeIn01, wRollTypeCode, 
 						 wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,  
@@ -779,9 +873,9 @@ BEGIN
 						 wIntroDrinkRate01, wIntroDrinkRate02, wRewardsDrinkRate01, wStatus, wUpdBy, wUpdDt, wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, 
 						 wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
    						 wAgentLevel08, wAgentLevel09, wAgentLevel10,
-						 wCurrCode, wFxRate, wSettleCurrCode, wPlayType)
+						 wCurrCode, wFxRate, wSettleCurrCode)
 					Select (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), 
-							@pCreateCompNo, @sCreateCageCodeIn, convert(varchar(10), @pCreateCompNo)+substring(wPeriodCodeIn,3,11), wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+							@pCreateCompNo, @sCreateCageCodeIn, convert(varchar(10), @pCreateCompNo)+substring(wPeriodCodeIn,3,11), wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 							wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 							wIntroducerCodeIn01, wIntroducerCodeIn02, wRewardsCodeIn01, wRollTypeCode, 
 							wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, 
@@ -790,22 +884,22 @@ BEGIN
 							wIntroDrinkRate01, wIntroDrinkRate02, wRewardsDrinkRate01, wStatus, 1000000001, getdate(), wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, 1000000001, getdate(), wEffectYearMth, wExpireYearMth, 
 							wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
 							wAgentLevel08, wAgentLevel09, wAgentLevel10,
-							wCurrCode, @sFxRateToHKD, 'HKD', @cuPlayType
-						From cteAllSettleItemSet Where wType = 'D' And wLineGrp=N'' And wExpireYearMth='' And wCompNo=@pSourceCompNo And isnull(wPlayType,'')=@cuPlayType
+							wCurrCode, @sFxRateToHKD, 'HKD'--, @cuPlayType
+						From cteAllSettleItemSet Where wType = 'D' And wLineGrp=N'' And wExpireYearMth='' And wCompNo=@pSourceCompNo --And isnull(wPlayType,'')=@cuPlayType
 
 				--- Insert Agent Individual Setting (linegrp!='') 外線
 				;WITH cteAllSettleItemSet AS (
-				    SELECT wType, wLineGrp, wExpireYearMth, wCompNo, wPlayType FROM dbo.eSettleItemSet AS esis
+				    SELECT wType, wLineGrp, wExpireYearMth, wCompNo FROM dbo.eSettleItemSetV2 AS esis
 				    --UNION ALL
 				    --SELECT wType, wLineGrp, wExpireYearMth, wCompNo, wPlayType FROM arch.vwSettleItemSet AS vsis
 				)
-				Select @sRecCount = count(*)+1 From cteAllSettleItemSet Where wType = 'D' And wLineGrp!='' And wExpireYearMth='' And wCompNo=@pSourceCompNo And isnull(wPlayType,'')=@cuPlayType
+				Select @sRecCount = count(*)+1 From cteAllSettleItemSet Where wType = 'D' And wLineGrp!='' And wExpireYearMth='' And wCompNo=@pSourceCompNo --And isnull(wPlayType,'')=@cuPlayType
 				--EXEC spaGetRowID @pCreateCompNo, 'eSettleItemSet', @sRecCount, @rtn = @sRID output;
-				EXEC spa.GetRowID_Mut @pCreateCompNo, 'eSettleItemSet',@sRecCount, @pReturnRID = @sRID output;
+				EXEC spa.GetRowID_Mut @pCreateCompNo, 'eSettleItemSetV2',@sRecCount, @pReturnRID = @sRID output;
 				SET @sStartRID = @sRID - (@sRecCount)
 				
 				;WITH cteAllSettleItemSet AS (
-				    SELECT RowID, wItemSetCodeIn, wCompNo, wCageCodeIn, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+				    SELECT RowID, wItemSetCodeIn, wCompNo, wCageCodeIn, wPeriodCodeIn, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 						 wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 						 wIntroducerCodeIn01, wIntroducerCodeIn02, wRewardsCodeIn01, wRollTypeCode, 
 						 wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,  
@@ -814,7 +908,7 @@ BEGIN
 						 wIntroDrinkRate01, wIntroDrinkRate02, wRewardsDrinkRate01, wStatus, wUpdBy, wUpdDt, wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, 
 						 wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
    						 wAgentLevel08, wAgentLevel09, wAgentLevel10,
-						 wCurrCode, wFxRate, wSettleCurrCode, wPlayType FROM dbo.eSettleItemSet AS esis
+						 wCurrCode, wFxRate, wSettleCurrCode FROM dbo.eSettleItemSetV2 AS esis
 				   -- UNION ALL
 				   -- SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 						 --wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
@@ -827,8 +921,8 @@ BEGIN
    				--		 wAgentLevel08, wAgentLevel09, wAgentLevel10,
 						 --wCurrCode, wFxRate, wSettleCurrCode, wPlayType FROM arch.vwSettleItemSet AS vsis
 				)
-				INSERT into dbo.eSettleItemSet 
-						(RowID, wItemSetCodeIn, wCompNo, wCageCodeIn, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+				INSERT into dbo.eSettleItemSetV2 
+						(RowID, wItemSetCodeIn, wCompNo, wCageCodeIn, wPeriodCodeIn, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 						 wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 						 wIntroducerCodeIn01, wIntroducerCodeIn02, wRewardsCodeIn01, wRollTypeCode, 
 						 wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,  
@@ -837,9 +931,9 @@ BEGIN
 						 wIntroDrinkRate01, wIntroDrinkRate02, wRewardsDrinkRate01, wStatus, wUpdBy, wUpdDt, wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, 
 						 wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
    						 wAgentLevel08, wAgentLevel09, wAgentLevel10,
-						 wCurrCode, wFxRate, wSettleCurrCode, wPlayType)
+						 wCurrCode, wFxRate, wSettleCurrCode)
 					Select (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), 
-							@pCreateCompNo, @sCreateCageCodeIn, convert(varchar(10), @pCreateCompNo)+substring(wPeriodCodeIn,3,11), wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+							@pCreateCompNo, @sCreateCageCodeIn, convert(varchar(10), @pCreateCompNo)+substring(wPeriodCodeIn,3,11), wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 							wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 							wIntroducerCodeIn01, wIntroducerCodeIn02, wRewardsCodeIn01, wRollTypeCode, 
 							wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,  
@@ -848,23 +942,23 @@ BEGIN
 							wIntroDrinkRate01, wIntroDrinkRate02, wRewardsDrinkRate01, wStatus, 1000000001, getdate(), wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, 1000000001, getdate(), wEffectYearMth, wExpireYearMth, 
 							wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
 							wAgentLevel08, wAgentLevel09, wAgentLevel10,
-							wCurrCode, @sFxRateToHKD, 'HKD', @cuPlayType
-						From cteAllSettleItemSet Where wType = 'D' And wLineGrp!=N'' And wExpireYearMth='' And wCompNo=@pSourceCompNo And isnull(wPlayType,'')=@cuPlayType
+							wCurrCode, @sFxRateToHKD, 'HKD'--, @cuPlayType
+						From cteAllSettleItemSet Where wType = 'D' And wLineGrp!=N'' And wExpireYearMth='' And wCompNo=@pSourceCompNo --And isnull(wPlayType,'')=@cuPlayType
 			
 				--- Insert Agent Individual Setting (linegrp='')
 				IF @sSettleSet_wIsCreateTypeI = 'Y' BEGIN
 				     WITH cteAllSettleItemSet AS (
-				        SELECT wType, wLineGrp, wExpireYearMth, wCompNo, wPlayType FROM dbo.eSettleItemSet AS esis
+				        SELECT wType, wLineGrp, wExpireYearMth, wCompNo FROM dbo.eSettleItemSetV2 AS esis
 				        --UNION ALL
 				        --SELECT wType, wLineGrp, wExpireYearMth, wCompNo, wPlayType FROM arch.vwSettleItemSet AS vsis
 				     )
-					Select @sRecCount = count(*)+1 From cteAllSettleItemSet Where wType = 'I' And wLineGrp='' And wExpireYearMth='' And wCompNo=@pSourceCompNo And isnull(wPlayType,'')=@cuPlayType
+					Select @sRecCount = count(*)+1 From cteAllSettleItemSet Where wType = 'I' And wLineGrp='' And wExpireYearMth='' And wCompNo=@pSourceCompNo --And isnull(wPlayType,'')=@cuPlayType
 					--EXEC spaGetRowID @pCreateCompNo, 'eSettleItemSet', @sRecCount, @rtn = @sRID output;
-					EXEC spa.GetRowID_Mut @pCreateCompNo, 'eSettleItemSet',@sRecCount, @pReturnRID = @sRID output;
+					EXEC spa.GetRowID_Mut @pCreateCompNo, 'eSettleItemSetV2',@sRecCount, @pReturnRID = @sRID output;
 					SET @sStartRID = @sRID - (@sRecCount)
 					
 					;WITH cteAllSettleItemSet AS (
-				         SELECT RowID, wItemSetCodeIn, wCompNo, wCageCodeIn, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+				         SELECT RowID, wItemSetCodeIn, wCompNo, wCageCodeIn, wPeriodCodeIn, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 				     		 wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 				     		 wIntroducerCodeIn01, wIntroducerCodeIn02, wRewardsCodeIn01, wRollTypeCode, 
 				     		 wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,  
@@ -873,7 +967,7 @@ BEGIN
 				     		 wIntroDrinkRate01, wIntroDrinkRate02, wRewardsDrinkRate01, wStatus, wUpdBy, wUpdDt, wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, 
 				     		 wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
    				     		 wAgentLevel08, wAgentLevel09, wAgentLevel10,
-				     		 wCurrCode, wFxRate, wSettleCurrCode, wPlayType FROM dbo.eSettleItemSet AS esis
+				     		 wCurrCode, wFxRate, wSettleCurrCode FROM dbo.eSettleItemSetV2 AS esis
 				        -- UNION ALL
 				        -- SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 				     		 --wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
@@ -886,8 +980,8 @@ BEGIN
    				     --		 wAgentLevel08, wAgentLevel09, wAgentLevel10,
 				     		 --wCurrCode, wFxRate, wSettleCurrCode, wPlayType FROM arch.vwSettleItemSet AS vsis
 				     )
-					INSERT into dbo.eSettleItemSet 
-							(RowID, wItemSetCodeIn, wCompNo, wCageCodeIn, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+					INSERT into dbo.eSettleItemSetV2 
+							(RowID, wItemSetCodeIn, wCompNo, wCageCodeIn, wPeriodCodeIn, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 							 wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 							 wIntroducerCodeIn01, wIntroducerCodeIn02, wRewardsCodeIn01, wRollTypeCode, 
 							 wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,   
@@ -896,9 +990,9 @@ BEGIN
 							 wIntroDrinkRate01, wIntroDrinkRate02, wRewardsDrinkRate01, wStatus, wUpdBy, wUpdDt, wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, 
 							 wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
 							 wAgentLevel08, wAgentLevel09, wAgentLevel10,
-							 wCurrCode, wFxRate, wSettleCurrCode, wPlayType)
+							 wCurrCode, wFxRate, wSettleCurrCode)
 						Select (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), 
-								@pCreateCompNo, @sCreateCageCodeIn, convert(varchar(10), @pCreateCompNo)+substring(wPeriodCodeIn,3,11), wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+								@pCreateCompNo, @sCreateCageCodeIn, convert(varchar(10), @pCreateCompNo)+substring(wPeriodCodeIn,3,11), wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 								wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 								wIntroducerCodeIn01, wIntroducerCodeIn02, wRewardsCodeIn01, wRollTypeCode, 						
 								wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, 
@@ -907,26 +1001,33 @@ BEGIN
 								wIntroDrinkRate01, wIntroDrinkRate02, wRewardsDrinkRate01, wStatus, 1000000001, getdate(), wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, 1000000001, getdate(), wEffectYearMth, wExpireYearMth, 
 								wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
 								wAgentLevel08, wAgentLevel09, wAgentLevel10,
-								wCurrCode, @sFxRateToHKD, 'HKD', @cuPlayType
-							From cteAllSettleItemSet Where wType = 'I' And wLineGrp=N'' And wExpireYearMth='' And wCompNo=@pSourceCompNo And isnull(wPlayType,'')=@cuPlayType
+								wCurrCode, @sFxRateToHKD, 'HKD'--, @cuPlayType
+							From cteAllSettleItemSet Where wType = 'I' And wLineGrp=N'' And wExpireYearMth='' And wCompNo=@pSourceCompNo --And isnull(wPlayType,'')=@cuPlayType
 				END
 										
 				------
-				FETCH NEXT FROM cuSet_cursor INTO @cuPlayType
-			END;
-			CLOSE cuSet_cursor;
-			DEALLOCATE cuSet_cursor;
+			--	FETCH NEXT FROM cuSet_cursor INTO @cuPlayType
+			--END;
+			--CLOSE cuSet_cursor;
+			--DEALLOCATE cuSet_cursor;
 
 			/***** eUsrSMSTel ****/
-			IF (@sUsrSMSTel_SunPeopleID != '' Or @sUsrSMSTel_SunPeopleID_Potential != '') 
+			IF (@sUsrSMSTel_SunPeopleID != '' Or @sUsrSMSTel_SunPeopleID_Potential != '' OR @sUsrSMSTel_AccountTypeUpComp != '' OR @sUsrSMSTel_CheckInRemindComp != '') 
 			BEGIN
 				PRINT 'eUsrSMSTel'
-				DECLARE	@return_value int
+				DECLARE	@return_value INT
+                
+				EXEC [SUNERP].[util].[CreateCompSMSGroupSet] @pCompNo = @pCreateCompNo,                   -- int
+				                                             @pSunPeopleGroup = @sUsrSMSTel_SunPeopleID,          -- varchar(20)
+				                                             @pPotentialSunPeopleGroup = @sUsrSMSTel_SunPeopleID_Potential, -- varchar(20)
+				                                             @pAccountTypeUpComp = @sUsrSMSTel_AccountTypeUpComp,       -- varchar(20)
+				                                             @pCheckInRemindComp = @sUsrSMSTel_CheckInRemindComp        -- varchar(20)
+				
 
-				EXEC	@return_value = [util].[CreateCompSMSGroupSet]
-						@pCompNo = @pCreateCompNo,
-						@pSunPeopleGroup = @sUsrSMSTel_SunPeopleID,
-						@pPotentialSunPeopleGroup = @sUsrSMSTel_SunPeopleID_Potential
+				--EXEC	@return_value = [util].[CreateCompSMSGroupSet]
+				--		@pCompNo = @pCreateCompNo,
+				--		@pSunPeopleGroup = @sUsrSMSTel_SunPeopleID,
+				--		@pPotentialSunPeopleGroup = @sUsrSMSTel_SunPeopleID_Potential
 			END
 
 		END
@@ -1071,29 +1172,29 @@ BEGIN
 			/***** Transaction ****************************************************/
 			/***** eSettleItemSet ****/
 			PRINT 'B-eSettleItemSet'
-			Declare @cuPlayType_OtherLine varchar(30)
-			DECLARE cuSet_cursor CURSOR FOR				
+			--Declare @cuPlayType_OtherLine varchar(30)
+			--DECLARE cuSet_cursor CURSOR FOR				
 
-				Select isnull(wPlayType,'')
-					From #sSettleItemSet_PlayTypeList
-					Order by wPlayType
-			OPEN cuSet_cursor;
-			FETCH NEXT FROM cuSet_cursor INTO @cuPlayType_OtherLine
-			WHILE @@FETCH_STATUS = 0
-			BEGIN
+			--	Select isnull(wPlayType,'')
+			--		From #sSettleItemSet_PlayTypeList
+			--		Order by wPlayType
+			--OPEN cuSet_cursor;
+			--FETCH NEXT FROM cuSet_cursor INTO @cuPlayType_OtherLine
+			--WHILE @@FETCH_STATUS = 0
+			--BEGIN
 				--- Insert Default Setting
-				WITH cteAllSettleItemSet AS (
-				   SELECT wType, wLineGrp, wExpireYearMth, wCompNo, wPlayType FROM dbo.eSettleItemSet AS esis
+				;WITH cteAllSettleItemSet AS (
+				   SELECT wType, wLineGrp, wExpireYearMth, wCompNo FROM dbo.eSettleItemSetV2 AS esis
 				   --UNION ALL
 				   --SELECT wType, wLineGrp, wExpireYearMth, wCompNo, wPlayType FROM arch.vwSettleItemSet AS vsis
 				)
-				Select @sRecCount = count(*)+1 From cteAllSettleItemSet Where wType = 'D' And wLineGrp=@pSourceLineGrp And wExpireYearMth='' And isnull(wPlayType,'')=@cuPlayType_OtherLine 
+				Select @sRecCount = count(*)+1 From cteAllSettleItemSet Where wType = 'D' And wLineGrp=@pSourceLineGrp And wExpireYearMth='' --And isnull(wPlayType,'')=@cuPlayType_OtherLine 
 				--EXEC spaGetRowID @pCreateCompNo, 'eSettleItemSet', @sRecCount, @rtn = @sRID output;
-				EXEC spa.GetRowID_Mut @pCreateCompNo, 'eSettleItemSet',@sRecCount, @pReturnRID = @sRID output;
+				EXEC spa.GetRowID_Mut @pCreateCompNo, 'eSettleItemSetV2',@sRecCount, @pReturnRID = @sRID output;
 				SET @sStartRID = @sRID - (@sRecCount)
 				
 				;WITH cteAllSettleItemSet AS (
-				    SELECT RowID, wItemSetCodeIn, wCompNo, wCageCodeIn, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+				    SELECT RowID, wItemSetCodeIn, wCompNo, wCageCodeIn, wPeriodCodeIn, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 						 wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 						 wIntroducerCodeIn01, wIntroducerCodeIn02, wRewardsCodeIn01, wRollTypeCode, 
 						 wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,  
@@ -1102,7 +1203,7 @@ BEGIN
 						 wIntroDrinkRate01, wIntroDrinkRate02, wRewardsDrinkRate01, wStatus, wUpdBy, wUpdDt, wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, 
 						 wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
    						 wAgentLevel08, wAgentLevel09, wAgentLevel10,
-						 wCurrCode, wFxRate, wSettleCurrCode, wPlayType FROM dbo.eSettleItemSet AS esis
+						 wCurrCode, wFxRate, wSettleCurrCode FROM dbo.eSettleItemSetV2 AS esis
 				   -- UNION ALL
 				   -- SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 						 --wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
@@ -1115,8 +1216,8 @@ BEGIN
    				--		 wAgentLevel08, wAgentLevel09, wAgentLevel10,
 						 --wCurrCode, wFxRate, wSettleCurrCode, wPlayType FROM arch.vwSettleItemSet AS vsis
 				)
-				INSERT into dbo.eSettleItemSet 
-						(RowID, wItemSetCodeIn, wCompNo, wCageCodeIn, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+				INSERT into dbo.eSettleItemSetV2 
+						(RowID, wItemSetCodeIn, wCompNo, wCageCodeIn, wPeriodCodeIn, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 						 wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 						 wIntroducerCodeIn01, wIntroducerCodeIn02, wRewardsCodeIn01, wRollTypeCode, 
 						 wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,  
@@ -1125,9 +1226,9 @@ BEGIN
 						 wIntroDrinkRate01, wIntroDrinkRate02, wRewardsDrinkRate01, wStatus, wUpdBy, wUpdDt, wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, 
 						 wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
    						 wAgentLevel08, wAgentLevel09, wAgentLevel10,
-						 wCurrCode, wFxRate, wSettleCurrCode, wPlayType)
+						 wCurrCode, wFxRate, wSettleCurrCode)
 					Select (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), 
-							@pCreateCompNo, @sCreateCageCodeIn, convert(varchar(10), @pCreateCompNo)+substring(wPeriodCodeIn,3,11), wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+							@pCreateCompNo, @sCreateCageCodeIn, convert(varchar(10), @pCreateCompNo)+substring(wPeriodCodeIn,3,11), wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 							wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 							wIntroducerCodeIn01, wIntroducerCodeIn02, wRewardsCodeIn01, wRollTypeCode, 
 							wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,  
@@ -1136,13 +1237,13 @@ BEGIN
 							wIntroDrinkRate01, wIntroDrinkRate02, wRewardsDrinkRate01, wStatus, 1000000001, getdate(), wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, 1000000001, getdate(), wEffectYearMth, wExpireYearMth, 
 							wDrinkToCashRate_Share, @pCreateLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
 							wAgentLevel08, wAgentLevel09, wAgentLevel10,
-							'HKD', @sFxRateToHKD, 'HKD', @cuPlayType_OtherLine
-						From cteAllSettleItemSet Where wType = 'D' And wLineGrp=@pSourceLineGrp And wExpireYearMth='' And isnull(wPlayType,'')=@cuPlayType_OtherLine 
+							'HKD', @sFxRateToHKD, 'HKD'--, @cuPlayType_OtherLine
+						From cteAllSettleItemSet Where wType = 'D' And wLineGrp=@pSourceLineGrp And wExpireYearMth='' --And isnull(wPlayType,'')=@cuPlayType_OtherLine 
 				------
-				FETCH NEXT FROM cuSet_cursor INTO @cuPlayType_OtherLine
-			END;
-			CLOSE cuSet_cursor;
-			DEALLOCATE cuSet_cursor;
+			--	FETCH NEXT FROM cuSet_cursor INTO @cuPlayType_OtherLine
+			--END;
+			--CLOSE cuSet_cursor;
+			--DEALLOCATE cuSet_cursor;
 		END
 
 		-------------------------------------------
@@ -1700,4 +1801,5 @@ spReturn:
 	*/
 		
 END
+
 GO

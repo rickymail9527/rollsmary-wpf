@@ -22,8 +22,10 @@ CREATE TABLE [dbo].[eMDContactNotesHist]
 [wFollowInputType] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wIsValidGPS] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRefRID] [bigint] NOT NULL CONSTRAINT [D_eMDContactNotesHist_wRefRowID] DEFAULT ((0)),
-[wRefTable] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_eMDContactNotesHist_wRefTable] DEFAULT ('')
-) ON [OLTP_DFG]
+[wRefTable] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_eMDContactNotesHist_wRefTable] DEFAULT (''),
+[wIsAbsent] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eMDContactNotesHist_wIsAbsent] DEFAULT ('N'),
+[wAbsentRemark] [nvarchar] (3800) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eMDContactNotesHist_wAbsentRemark] DEFAULT ('')
+)
 GO
-ALTER TABLE [dbo].[eMDContactNotesHist] ADD CONSTRAINT [PK_eMDContactNotesHist] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[eMDContactNotesHist] ADD CONSTRAINT [PK_eMDContactNotesHist] PRIMARY KEY CLUSTERED ([RowID])
 GO

@@ -221,10 +221,13 @@ BEGIN
 		--INNER JOIN mCage cg
 		--	on cg.wCageCodeIn = b.wCageCodeIn
 		Where 		
-			b.wItemGrp = 'DRINK' 
+			(
+			(b.wItemGrp = 'DRINK' AND b.wExpirePeriod >= @pSettlePeriod)
+			OR
+			b.wItemGrp = 'BFEXP')
 			AND b.wActionType = '' 
 			AND b.wStatus = 'O' 
-			AND b.wExpirePeriod >= @pSettlePeriod
+			
 		Group by b.wCurrCode
 
 		union
@@ -367,8 +370,8 @@ BEGIN
                wToCurrCode ,
                wFxRate ,
                wFxRateDivide ,
-               wFxRateDaily ,
-               wFxRateDivideDaily 
+               wFxRate AS wFxRateDaily , -- for testing
+               wFxRateDivide AS wFxRateDivideDaily  -- for testing
 		FROM @sSettleCurrList cl
 		order by cl.wCurrCode
 

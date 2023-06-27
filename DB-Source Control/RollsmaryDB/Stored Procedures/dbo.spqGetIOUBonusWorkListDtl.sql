@@ -12,23 +12,24 @@ SET NOCOUNT ON;
 
 WITH cteRolling AS (
 SELECT 
-	wIOURefNo, SUM(rtdr.wRollRatio) AS wRollingWithoutCash
-FROM
-	eRollTranDtl rtd
+	ertdi.wIOURefNo, SUM(rtdr.wRollRatio) AS wRollingWithoutCash
+FROM  eRollTranDtl rtd
+left JOIN 
+	dbo.eRollTranDtlIOU ertdi ON rtd.RowID=ertdi.wReferRID
 INNER JOIN
 	eRollTranDtlRatio rtdr ON rtd.RowId = rtdr.wReferRID
 INNER JOIN
-	eRollTran rt ON rt.wTranNo = rtd.wTranNo
+	eRollTran rt ON rt.wTranNo = ertdi.wTranNo
 WHERE
-	rtd.wTranNo = @pROllTranRID
+	ertdi.wTranNo = @pROllTranRID
 AND
 	rtdr.wRollTypeCode != 'C'
 AND
-	ISNULL(rtd.wIOURefNo,'') != ''
+	ISNULL(ertdi.wIOURefNo,'') != ''
 AND 
 	ISNULL(rt.wShowType,'') in ('','BX','E')
 GROUP BY
-	rtd.wIOURefNo
+	ertdi.wIOURefNo
 )
 
 SELECT
@@ -40,6 +41,8 @@ INNER JOIN
 WHERE
 	RIGHT(iou.wTranType, 1) = 'O'
 END
+
+
 
 
 

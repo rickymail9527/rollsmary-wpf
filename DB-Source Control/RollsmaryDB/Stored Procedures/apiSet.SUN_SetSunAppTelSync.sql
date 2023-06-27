@@ -50,6 +50,7 @@ BEGIN
 		   wUpdBy BIGINT,
 		   wUpdDt DATETIME2(7),
 		   wStatus CHAR(1),
+		   wReferrerRid BIGINT,
 		   RecordState VARCHAR(1)
 	)
 
@@ -92,6 +93,7 @@ BEGIN
 			1000000000 AS wUpdBy,
 		    @sNow AS wUpdDt,
 		    'A' AS wStatus,
+			eust.wReferrerRid,
 			'I' AS RecordState
 		FROM #sDataSet_SunAppTel AS sdssat
 		LEFT JOIN dbo.eUsrSMSTel AS eust ON sdssat.tel_code = eust.wDialCode AND sdssat.tel = eust.wTel AND eust.wSMSGrp = 'TEL_GRP_APP'  AND eust.wStatus <> 'T'
@@ -116,6 +118,7 @@ BEGIN
 			1000000000 AS wUpdBy,
 		    @sNow AS wUpdDt,
 		    'T' AS wStatus,
+			eust.wReferrerRid,
 			'D' AS RecordState
 		FROM dbo.eUsrSMSTel AS eust
 		LEFT JOIN #sDataSet_SunAppTel AS sdssat ON sdssat.tel_code = eust.wDialCode AND sdssat.tel = eust.wTel 
@@ -139,12 +142,13 @@ BEGIN
 		cust.wUpdBy,
 		cust.wUpdDt,
 		cust.wStatus,
+		cust.wReferrerRid,
 		cust.RecordState
 		FROM cteUsrSMSTel cust
 
 		SET @sUsrSMSTelXml = 
 		(SELECT stust.RowID, stust.wAgentCodeIn, stust.wCustomerRid, stust.wType, stust.wUserLineGrp, stust.wDialCode, stust.wTel, stust.wSMSGrp, stust.wManageLvlAgentCodeIn
-		,stust.wSeq, stust.wCountryCode,stust.wSunBinding,stust.wUpdBy,stust.wUpdDt,stust.wStatus, stust.RecordState AS RecordState FROM #sTmpUsrSMSTel AS stust
+		,stust.wSeq, stust.wCountryCode,stust.wSunBinding,stust.wUpdBy,stust.wUpdDt,stust.wStatus, stust.wReferrerRid, stust.RecordState AS RecordState FROM #sTmpUsrSMSTel AS stust
 		FOR XML RAW('Record'), ROOT('DataSet'))
 
 		EXEC [spa].[SetUsrSMSTel]

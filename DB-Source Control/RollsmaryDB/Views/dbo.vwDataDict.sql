@@ -8,7 +8,7 @@ GO
 CREATE VIEW [dbo].[vwDataDict]
 AS
       SELECT TOP 100 PERCENT
-                a.name AS [Table], b.name AS Attribute, 
+                SCHEMA_NAME(a.uid) AS [schema], a.name AS [Table], b.name AS Attribute, 
 				{ FN CONCAT(c.name, CASE WHEN c.name = 'numeric' THEN CONCAT('(', b.prec, ',', b.scale, ')') 
                       WHEN c.NAME LIKE '%CHAR' THEN CONCAT('(', CASE WHEN b.length = - 1 THEN 'MAX' ELSE CAST(b.length AS VARCHAR(100)) END, ')') ELSE '' END) } AS DataType, 
 				b.isnullable AS [Allow Nulls?], 
@@ -38,6 +38,7 @@ AS
                 AND (c.name <> 'sysname')
                 AND (a.name <> 'sysdiagrams')
       ORDER BY  [Table]
+
 
 
 

@@ -23,34 +23,35 @@ BEGIN
     SET @sAgentId = ISNULL(@pAgentId,'');
     SET @sStartDateTime = CASE WHEN @pStartDateTime = '' THEN @sDateLock ELSE ISNULL(@pStartDateTime,@sDateLock) END;
 
-	--Limo sync SP @pStartDateTime should be update
-	;WITH cteRolling AS (
-		SELECT  ertd.wAgentCodeIn AS wAgentId,
-				( ertd.wYear + ertd.wMonth ) AS wPeriod,
-				DATEADD(MONTH,-1,( ertd.wYear + '-' +  ertd.wMonth + '-01' )) AS wLastMth,
-				ertd.wDate AS wDate,
-				SUM(IIF(mc.wLocationGrp = 'mac01',ertd.wRollingHKD,0)) AS wLocalRolling, --澳門地區轉碼
-				SUM(IIF(mc.wLocationGrp = 'mac01',0,ertd.wRollingHKD)) AS wForeignRolling, --除澳門地區外的轉碼
-				MAX(CASE WHEN ertd.wRollDateTime > ertd.wUpdDt THEN ertd.wUpdDt ELSE ertd.wRollDateTime end) AS wUpdDatetime
-		FROM    dbo.eRollTranDtl ertd WITH (nolock)
-		INNER JOIN dbo.eRollTran AS ert WITH (nolock) ON ertd.wTranNo = ert.wTranNo
-		LEFT JOIN dbo.mCompany mc ON mc.wCompNo = ertd.wCompNo
-		WHERE   ( ertd.wAgentCodeIn = @sAgentId
-					OR @sAgentId = ''
+	SELECT  ertd.wAgentCodeIn AS wAgentId,
+			( ertd.wYear + ertd.wMonth ) AS wPeriod,
+			DATEADD(MONTH,-1,( ertd.wYear + '-' +  ertd.wMonth + '-01' )) AS wLastMth,
+			ertd.wDate AS wDate,
+			SUM(IIF(mc.wLocationGrp = 'mac01',ertd.wRollingHKD,0)) AS wLocalRolling, --澳門地區轉碼
+			SUM(IIF(mc.wLocationGrp = 'mac01',0,ertd.wRollingHKD)) AS wForeignRolling, --除澳門地區外的轉碼
+			MAX(CASE WHEN ertd.wRollDateTime > ertd.wUpdDt THEN ertd.wUpdDt ELSE ertd.wRollDateTime end) AS wUpdDatetime
+	INTO #sRolling
+	FROM dbo.eRollTranDtl ertd WITH (nolock)
+	INNER JOIN dbo.eRollTran AS ert WITH (nolock) ON ertd.wTranNo = ert.wTranNo
+	LEFT JOIN dbo.mCompany mc ON mc.wCompNo = ertd.wCompNo
+	WHERE   ( ertd.wAgentCodeIn = @sAgentId
+				OR @sAgentId = ''
+			)
+			AND (ertd.wRollDateTime > @sStartDateTime
 				)
-				AND (ertd.wRollDateTime > @sStartDateTime
-					)
-				AND ertd.wDate IS NOT NULL
-				AND ( ertd.wYear + ertd.wMonth ) != ''
-				AND @sStartDateTime >= @sDateLock
-				AND ertd.wSettleInstantTranNo = ''
-		GROUP BY ertd.wAgentCodeIn,
-				ertd.wDate,
-				( ertd.wYear + ertd.wMonth ),
-				DATEADD(MONTH,-1,( ertd.wYear + '-' +  ertd.wMonth + '-01' ))
-	),cteYearMth AS(
+			AND ertd.wDate IS NOT NULL
+			AND ( ertd.wYear + ertd.wMonth ) != ''
+			AND @sStartDateTime >= @sDateLock
+			AND ertd.wSettleInstantTranNo = ''
+	GROUP BY ertd.wAgentCodeIn,
+			ertd.wDate,
+			( ertd.wYear + ertd.wMonth ),
+			DATEADD(MONTH,-1,( ertd.wYear + '-' +  ertd.wMonth + '-01' ))
+
+	--Limo sync SP @pStartDateTime should be update
+	;WITH cteYearMth AS(
 		SELECT cr.wAgentId,cr.wPeriod AS wYearMth
-		FROM cteRolling cr
+		FROM #sRolling cr
 		GROUP BY cr.wAgentId,cr.wPeriod
 	),cteMonthRate AS(--月匯率
 		SELECT mcp.wYearMth, mcp.wCurrCode, mcp.wToCurrCode, mcp.wFxRate
@@ -100,11 +101,15 @@ BEGIN
 		SUM(CASE WHEN cr.wDate >= rt.wInDateTime AND cr.wDate <= rt.wOutDateTime THEN 1 ELSE 0 END) AS  wRollHeadCnt,
 		SUM(CASE WHEN DATEADD(MONTH,1,cr.wLastMth) <= rt.wInDateTime AND DATEADD(MONTH,2,cr.wLastMth) > rt.wInDateTime THEN 1 ELSE 0 END) AS wRollHeadCnt_Curr,
 		SUM(CASE WHEN cr.wLastMth <= rt.wInDateTime AND DATEADD(MONTH,1,cr.wLastMth) > rt.wInDateTime THEN 1 ELSE 0 END) AS wRollHeadCnt_LastMth
-	FROM cteRolling cr
+	FROM #sRolling cr
 	INNER JOIN dbo.eRollTran rt ON cr.wAgentId = rt.wAgentCodeIn AND rt.wInDateTime > cr.wLastMth
 	LEFT JOIN cteTotalHKDRollingMth cthrm ON cthrm.wAgentId = cr.wAgentId AND cthrm.wYearMth = cr.wPeriod
 	GROUP BY cr.wAgentId,cr.wPeriod,cr.wDate,ISNULL(cr.wLocalRolling,0),ISNULL(cr.wForeignRolling,0),ISNULL(cthrm.wLocalRollingMth,0),ISNULL(cthrm.wForeignRollingMth,0),cr.wUpdDatetime
 	ORDER BY cr.wAgentId, cr.wPeriod, cr.wDate
+
+	
+	IF OBJECT_ID('tempdb..#sRolling') IS NOT NULL
+		DROP TABLE #sRolling
 END;
 
 

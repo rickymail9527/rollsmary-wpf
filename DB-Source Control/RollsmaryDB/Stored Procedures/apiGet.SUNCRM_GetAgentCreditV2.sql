@@ -457,7 +457,7 @@ INNER JOIN cteAgentCnt ac
 
 SELECT
 	@pAgentCodeIn AS wAgentCodeIn
-   ,@sIOUContractNo AS wIOUContractNo
+   ,ISNULL(@sIOUContractNo, '') AS wIOUContractNo
    ,@sCommissionConditionType AS wCommissionConditionType
    ,@sTotalCreditAmountHKD AS wTotalCreditAmountHKD
    ,@sPresetCreditAmountHKD AS wPresetCreditAmountHKD

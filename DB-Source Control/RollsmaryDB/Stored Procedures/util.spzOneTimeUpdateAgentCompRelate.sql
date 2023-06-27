@@ -3,6 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [util].[spzOneTimeUpdateAgentCompRelate]
+--2020-06-28, OP#29498, eSettleItemSet 改為用 eSettleItemSetV2
 AS
 BEGIN
 	SET NOCOUNT ON;	
@@ -116,7 +117,7 @@ BEGIN
 				IF (@wAction_eSettleItemSet = 'UPD') BEGIN
 					UPDATE s SET
 							s.wIntroducerCodeIn02 = @wAgentCodeIn_CompRelate_New
-					FROM dbo.eSettleItemSet s
+					FROM dbo.eSettleItemSetV2 s
 					WHERE s.wExpireYearMth= '' AND s.wAgentCodeIn= @wAgentCodeIn
 				END
 

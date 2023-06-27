@@ -58,4 +58,5 @@ AS
 	WHERE ectm.wType = @pType;
 
 
+
 GO

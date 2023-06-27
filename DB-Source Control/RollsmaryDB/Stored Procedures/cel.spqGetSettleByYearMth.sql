@@ -38,6 +38,5 @@ Begin
 END
 
 
-GO
-GRANT EXECUTE ON  [cel].[spqGetSettleByYearMth] TO [ITUserSU]
+
 GO

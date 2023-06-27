@@ -145,5 +145,3 @@ BEGIN
 
 END
 GO
-GRANT EXECUTE ON  [apiGet].[UO_GetSubAgentCredit] TO [ITUserSU]
-GO

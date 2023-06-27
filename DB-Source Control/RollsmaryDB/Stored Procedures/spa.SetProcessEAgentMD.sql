@@ -24,7 +24,7 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 	DECLARE
-        @sThisTableName			VARCHAR(50) = 'eAgentMD', -- For RowID
+        @sThisTableName			VARCHAR(50) = 'AgentMD', -- For RowID
     	@sBeginTranCount		INT = 0,
         @sRecCount				INT = 0,
         @sRuningIndex			INT = 1,
@@ -118,26 +118,26 @@ BEGIN
 		TOP 1
 			1,
 			RowID,
-			wRefNo,
-			wAgentCodeIn,
-			wDeptRid,
-			wTeamRid,
-			wFollowBy,
-			wCurDateTime,
-			wStatus,
+			RefNo,
+			AgentCodeIn,
+			DeptRid,
+			TeamRid,
+			FollowBy,
+			CurDateTime,
+			RecStatus,
 			@pUpdBy,
 			@sNow,
-			wAuthBy,
-			wAuthDt,
-			wEditCount,
-			wFollowDt,
-			wIDNo
+			AuthBy,
+			AuthDt,
+			EditCount,
+			FollowDt,
+			IDNo
 		FROM 
-			[dbo].[eAgentMD]
+			[SUNERP].[dbo].[AgentMD]
 		WHERE
-			wAgentCodeIn = @pAgentCodeIn
+			AgentCodeIn = @pAgentCodeIn
 		AND
-			wStatus = 'C'
+			RecStatus = 'C'
 		IF NOT EXISTS(SELECT 1 FROM #sDataSetAgentMD)
 		BEGIN
 			SET @sActionType = 'I'
@@ -356,7 +356,8 @@ BEGIN
 	IF ISNULL(@sAgentCodeIn,'') <> '' BEGIN
 		IF (SELECT COUNT(1) 
 		FROM #sDataSetAgentMD sdsam
-		INNER JOIN dbo.eAgentMD eam ON ISNULL(eam.wAgentCodeIn,'') = ISNULL(sdsam.wAgentCodeIn,'') AND eam.wStatus <> 'D'
+		INNER JOIN SUNERP.dbo.AgentMD eam ON ISNULL(eam.AgentCodeIn,'') = ISNULL(sdsam.wAgentCodeIn,'')
+		WHERE eam.RecStatus = 'C'
 		) > 0 
 		AND
 			@sActionType = 'I'
@@ -369,8 +370,8 @@ BEGIN
 	ELSE BEGIN
 		IF (SELECT COUNT(1) 
 		FROM #sDataSetAgentMD sdsam
-		INNER JOIN dbo.eAgentMD eam ON ISNULL(eam.wIDNo,'') =  ISNULL(sdsam.wIDNo,'')
-		WHERE ISNULL(eam.wAgentCodeIn,'') = '' AND eam.wStatus <> 'D') > 0
+		INNER JOIN SUNERP.dbo.AgentMD eam ON ISNULL(eam.IDNo,'') =  ISNULL(sdsam.wIDNo,'')
+		WHERE ISNULL(eam.AgentCodeIn,'') = '' AND eam.RecStatus = 'C') > 0
 		AND
 			@sActionType = 'I'
 		BEGIN
@@ -382,7 +383,7 @@ BEGIN
 
 	/*IF(SELECT COUNT(1) 
 	FROM #sDataSetAgentMD sdsam
-	INNER JOIN dbo.eAgentMD eam ON eam.RowID = sdsam.RowID
+	INNER JOIN SUNERP.dbo.AgentMD eam ON eam.RowID = sdsam.RowID
 	WHERE eam.wStatus = 'C') > 0
 		BEGIN
 		SET @pErrCode = 1002
@@ -398,20 +399,20 @@ BEGIN
 		IF ISNULL(@sAgentCodeIn,'') = ''
 		BEGIN
 			SELECT @sIDFileCount = COUNT(1) FROM #sDataSetAgentMD am
-			INNER JOIN dbo.eAgentMD eam ON eam.wIDNo = am.wIDNo
-			WHERE eam.wStatus <> 'D'
+			INNER JOIN SUNERP.dbo.AgentMD eam ON eam.IDNo = am.wIDNo
+			WHERE eam.RecStatus <> 'D'
 
 			SELECT @sIDFileRefNo = eam.RowID FROM #sDataSetAgentMD am
-			INNER JOIN dbo.eAgentMD eam ON eam.wIDNo = am.wIDNo AND eam.wEditCount = 1
+			INNER JOIN SUNERP.dbo.AgentMD eam ON eam.IDNo = am.wIDNo AND eam.EditCount = 1
 			AND am.RowID <> eam.RowID
-			WHERE eam.wStatus <> 'D'
+			WHERE eam.RecStatus <> 'D'
 			
 		END
 		ELSE BEGIN
 			SELECT @sAgentFileCount = count(1) FROM #sDataSetAgentMD am
-			INNER JOIN dbo.eAgentMD eam ON eam.wAgentCodeIn = am.wAgentCodeIn
+			INNER JOIN SUNERP.dbo.AgentMD eam ON eam.AgentCodeIn = am.wAgentCodeIn
 			AND am.RowID <> eam.RowID
-			WHERE eam.wStatus <> 'D'
+			WHERE eam.RecStatus <> 'D'
 		END
 
 		SELECT @sXMLStr = (

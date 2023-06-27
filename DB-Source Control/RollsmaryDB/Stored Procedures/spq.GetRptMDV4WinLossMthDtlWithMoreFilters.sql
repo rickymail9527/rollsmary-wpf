@@ -42,7 +42,7 @@ BEGIN
     --	wAmountType nvarchar(30)
     --)
     --SELECT * FROM @Result
-
+	--RETURN
     -----------------------------------------------
     DECLARE @sCurYearMth VARCHAR(6),
             @sCount INT = 0,
@@ -524,6 +524,38 @@ BEGIN
 					ON tcn.wCompNo = mabrm.wCompNo
 				GROUP BY mabrm.wYearMth;
 			END
+
+			IF  @sAmountTypes = '' OR EXISTS(SELECT 1 FROM @sSelectedAmountTypes WHERE AmountType = 'RollingKey')
+			BEGIN
+				--Insert A RollingKey
+				INSERT INTO #FinalResult
+				(
+					wShowType,
+					wYearMth,
+					wValue,
+					wAmountType
+				)
+				SELECT 'A',
+					pt.PitYear + pt.PitMonth AS wYearMth,
+					SUM(ptc.Amt * IIF(ptc.RecType = 'CAPITAL', 1, 0) * cr.wFxRate) AS wCapitalAmt,
+					'RollingKey' AS wAmountType
+				FROM #sTmpGrpLevelList gll
+				INNER JOIN sunerp.dbo.PitTran pt
+				ON gll.wAgentCodeIn = pt.AgentCodeIn
+				AND gll.wYearMth = pt.PitYear + pt.PitMonth
+				INNER JOIN #tmpCompNo AS tcn
+				ON pt.CompNo = tcn.wCompNo
+				INNER JOIN SUNERP.dbo.PitTranCapital ptc
+				ON pt.RowID = ptc.PitTranRID
+				INNER JOIN #tmpCurrRate cr
+				ON pt.CurrCode = pt.CurrCode
+				AND gll.wYearMth = cr.wYearMth
+				INNER JOIN dbo.eRollTran ert
+				ON pt.RollTranNo = ert.wTranNo
+				WHERE pt.RecStatus = 'T'
+				AND ert.wShowType IN ('', 'BX', 'BEX', 'E')
+				GROUP BY pt.PitYear + pt.PitMonth
+			END
 		END
 		IF @sShowTypes = '' OR EXISTS(SELECT 1 FROM @sSelectedShowTypes WHERE ShowType = 'B')
 		BEGIN
@@ -613,6 +645,38 @@ BEGIN
 				INNER JOIN #tmpCompNo AS tcn
 					ON tcn.wCompNo = mabrm.wCompNo
 				GROUP BY mabrm.wYearMth;
+			END
+
+			IF  @sAmountTypes = '' OR EXISTS(SELECT 1 FROM @sSelectedAmountTypes WHERE AmountType = 'RollingKey')
+			BEGIN
+				--Insert B RollingKey
+				INSERT INTO #FinalResult
+				(
+					wShowType,
+					wYearMth,
+					wValue,
+					wAmountType
+				)
+				SELECT 'B',
+					pt.PitYear + pt.PitMonth AS wYearMth,
+					SUM(ptc.Amt * IIF(ptc.RecType = 'CAPITAL', 1, 0) * cr.wFxRate) AS wCapitalAmt,
+					'RollingKey' AS wAmountType
+				FROM #sTmpGrpLevelList gll
+				INNER JOIN sunerp.dbo.PitTran pt
+				ON gll.wAgentCodeIn = pt.AgentCodeIn
+				AND gll.wYearMth = pt.PitYear + pt.PitMonth
+				INNER JOIN #tmpCompNo AS tcn
+				ON pt.CompNo = tcn.wCompNo
+				INNER JOIN SUNERP.dbo.PitTranCapital ptc
+				ON pt.RowID = ptc.PitTranRID
+				INNER JOIN #tmpCurrRate cr
+				ON pt.CurrCode = pt.CurrCode
+				AND gll.wYearMth = cr.wYearMth
+				INNER JOIN dbo.eRollTran ert
+				ON pt.RollTranNo = ert.wTranNo
+				WHERE pt.RecStatus = 'T'
+				AND ert.wShowType IN ('B', 'BG', 'BE')
+				GROUP BY pt.PitYear + pt.PitMonth
 			END
 		END
 		IF @sShowTypes = '' OR EXISTS(SELECT 1 FROM @sSelectedShowTypes WHERE ShowType = 'Y')

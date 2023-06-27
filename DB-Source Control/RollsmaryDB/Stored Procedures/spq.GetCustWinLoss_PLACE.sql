@@ -27,7 +27,7 @@ BEGIN
 		*****
 	*/
 
-	/*
+	--/*
 	DECLARE @RTN table(
 			RowID bigint not null,
 			wCompLocation varchar(50),

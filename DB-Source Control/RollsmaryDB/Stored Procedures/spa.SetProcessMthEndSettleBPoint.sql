@@ -165,7 +165,7 @@ BEGIN
 
 			(SELECT 
 				DtlID = '2'
-				,wStoreType = 'WIN'
+				,wStoreType = 'WIN_N'
 				FOR XML RAW('ChipTranDtl'), TYPE) 
 
 			FOR XML PATH('DataSet'))
@@ -612,7 +612,7 @@ BEGIN
 
 						(SELECT 
 						DtlID = '2'
-						,wStoreType = 'WIN'
+						,wStoreType = 'WIN_N'
 						,wMonthlyRowID = mi.RowID
 						FROM @tMonthlyInterest mi
 						FOR XML RAW('ChipTranDtl'), TYPE) 
@@ -667,7 +667,7 @@ BEGIN
 						,0 AS wNNChip
 						,0 AS wCashChip_ToNew
 						,0 AS wNNChip_ToNew
-						,'WIN' AS wStoreType
+						,'WIN_N' AS wStoreType
 						,'B' AS wType
 						,mi.wRemark AS wRemark
 						,'O' AS wStatus
@@ -974,5 +974,6 @@ BEGIN
 	EXEC sp_xml_removedocument @sDocHandle
 	*/
 END
+
 
 GO

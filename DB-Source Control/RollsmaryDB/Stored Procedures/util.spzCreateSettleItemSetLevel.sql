@@ -4,7 +4,8 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [util].[spzCreateSettleItemSetLevel]
 (
-	-- exec spzCreateSettleItemSetLevel 10, '1000031466', 'Y', 0
+	-- exec [util].spzCreateSettleItemSetLevel 10, '1000031466', 'Y', 0
+	--2020-06-28, OP#29498, eSettleItemSet 改為用 eSettleItemSetV2
 	--@pYearMth varchar(6),
 	@pCompMainNo int,
 	@pAgentCodeIn varchar(14),
@@ -35,79 +36,79 @@ AS
 	Insert into #sLevelList
 	-- Level 1
 		select wAgentCodeIn, wAgentCodeIn01, wAgentLevel01, 'AGENT', wEffectYearMth, wExpireYearMth
-			From eSettleItemSet s Where wType = 'I' And wAgentCodeIn01 !=''
+			From eSettleItemSetV2 s Where wType = 'I' And wAgentCodeIn01 !=''
 				And (@pAgentCodeIn ='' or wAgentCodeIn = @pAgentCodeIn) And wExpireYearMth=''	
 			Group by wAgentCodeIn, wAgentCodeIn01, wAgentLevel01, wEffectYearMth, wExpireYearMth
 	-- Level 2
 		union all
 		select wAgentCodeIn, wAgentCodeIn02, wAgentLevel02, 'AGENT', wEffectYearMth, wExpireYearMth
-			From eSettleItemSet s Where wType = 'I' And wAgentCodeIn02 !=''
+			From eSettleItemSetV2 s Where wType = 'I' And wAgentCodeIn02 !=''
 				And (@pAgentCodeIn ='' or wAgentCodeIn = @pAgentCodeIn) And wExpireYearMth=''	
 			Group by wAgentCodeIn, wAgentCodeIn02, wAgentLevel02, wEffectYearMth, wExpireYearMth
 	-- Level 3
 		union all
 		select wAgentCodeIn, wAgentCodeIn03, wAgentLevel03, 'AGENT', wEffectYearMth, wExpireYearMth
-			From eSettleItemSet s Where wType = 'I' And wAgentCodeIn03 !=''
+			From eSettleItemSetV2 s Where wType = 'I' And wAgentCodeIn03 !=''
 				And (@pAgentCodeIn ='' or wAgentCodeIn = @pAgentCodeIn) And wExpireYearMth=''	
 			Group by wAgentCodeIn, wAgentCodeIn03, wAgentLevel03, wEffectYearMth, wExpireYearMth
 	-- Level 4
 		union all
 		select wAgentCodeIn, wAgentCodeIn04, wAgentLevel04, 'AGENT', wEffectYearMth, wExpireYearMth
-			From eSettleItemSet s Where wType = 'I' And wAgentCodeIn04 !=''
+			From eSettleItemSetV2 s Where wType = 'I' And wAgentCodeIn04 !=''
 				And (@pAgentCodeIn ='' or wAgentCodeIn = @pAgentCodeIn) And wExpireYearMth=''	
 			Group by wAgentCodeIn, wAgentCodeIn04, wAgentLevel04, wEffectYearMth, wExpireYearMth
 	-- Level 5
 		union all
 		select wAgentCodeIn, wAgentCodeIn05, wAgentLevel05, 'AGENT', wEffectYearMth, wExpireYearMth
-			From eSettleItemSet s Where wType = 'I' And wAgentCodeIn05 !='' 
+			From eSettleItemSetV2 s Where wType = 'I' And wAgentCodeIn05 !='' 
 				And (@pAgentCodeIn ='' or wAgentCodeIn = @pAgentCodeIn) And wExpireYearMth=''	
 			Group by wAgentCodeIn, wAgentCodeIn05, wAgentLevel05, wEffectYearMth, wExpireYearMth
 	-- Level 6
 		union all
 		select wAgentCodeIn, wAgentCodeIn06, wAgentLevel06, 'AGENT', wEffectYearMth, wExpireYearMth
-			From eSettleItemSet s Where wType = 'I' And wAgentCodeIn06 !='' 
+			From eSettleItemSetV2 s Where wType = 'I' And wAgentCodeIn06 !='' 
 				And (@pAgentCodeIn ='' or wAgentCodeIn = @pAgentCodeIn) And wExpireYearMth=''	
 			Group by wAgentCodeIn, wAgentCodeIn06, wAgentLevel06, wEffectYearMth, wExpireYearMth
 	-- Level 7
 		union all
 		select wAgentCodeIn, wAgentCodeIn07, wAgentLevel07, 'AGENT', wEffectYearMth, wExpireYearMth
-			From eSettleItemSet s Where wType = 'I' And wAgentCodeIn07 !='' 
+			From eSettleItemSetV2 s Where wType = 'I' And wAgentCodeIn07 !='' 
 				And (@pAgentCodeIn ='' or wAgentCodeIn = @pAgentCodeIn) And wExpireYearMth=''				
 			Group by wAgentCodeIn, wAgentCodeIn07, wAgentLevel07, wEffectYearMth, wExpireYearMth
 	-- Level 8
 		union all
 		select wAgentCodeIn, wAgentCodeIn08, wAgentLevel08, 'AGENT', wEffectYearMth, wExpireYearMth
-			From eSettleItemSet s Where wType = 'I' And wAgentCodeIn08 !='' 
+			From eSettleItemSetV2 s Where wType = 'I' And wAgentCodeIn08 !='' 
 				And (@pAgentCodeIn ='' or wAgentCodeIn = @pAgentCodeIn) And wExpireYearMth=''				
 			Group by wAgentCodeIn, wAgentCodeIn08, wAgentLevel08, wEffectYearMth, wExpireYearMth
 	-- Level 9
 		union all
 		select wAgentCodeIn, wAgentCodeIn09, wAgentLevel09, 'AGENT', wEffectYearMth, wExpireYearMth
-			From eSettleItemSet s Where wType = 'I' And wAgentCodeIn09 !='' 
+			From eSettleItemSetV2 s Where wType = 'I' And wAgentCodeIn09 !='' 
 				And (@pAgentCodeIn ='' or wAgentCodeIn = @pAgentCodeIn) And wExpireYearMth=''				
 			Group by wAgentCodeIn, wAgentCodeIn09, wAgentLevel09, wEffectYearMth, wExpireYearMth
 	-- Level 10
 		union all
 		select wAgentCodeIn, wAgentCodeIn10, wAgentLevel10, 'AGENT', wEffectYearMth, wExpireYearMth
-			From eSettleItemSet s Where wType = 'I' And wAgentCodeIn10 !='' 
+			From eSettleItemSetV2 s Where wType = 'I' And wAgentCodeIn10 !='' 
 				And (@pAgentCodeIn ='' or wAgentCodeIn = @pAgentCodeIn) And wExpireYearMth=''				
 			Group by wAgentCodeIn, wAgentCodeIn10, wAgentLevel10, wEffectYearMth, wExpireYearMth
 	-- Introducer 01
 		union all
 		select wAgentCodeIn, wIntroducerCodeIn01, 99, 'INTRO1', wEffectYearMth, wExpireYearMth
-			From eSettleItemSet s Where wType = 'I' And wIntroducerCodeIn01 !='' 
+			From eSettleItemSetV2 s Where wType = 'I' And wIntroducerCodeIn01 !='' 
 				And (@pAgentCodeIn ='' or wAgentCodeIn = @pAgentCodeIn) And wExpireYearMth=''	 
 			Group by wAgentCodeIn, wIntroducerCodeIn01, wEffectYearMth, wExpireYearMth
 	-- Introducer 02
 		union all
 		select wAgentCodeIn, wIntroducerCodeIn02, 99, 'INTRO2', wEffectYearMth, wExpireYearMth
-			From eSettleItemSet s Where wType = 'I' And wIntroducerCodeIn02 !='' 
+			From eSettleItemSetV2 s Where wType = 'I' And wIntroducerCodeIn02 !='' 
 				And (@pAgentCodeIn ='' or wAgentCodeIn = @pAgentCodeIn) And wExpireYearMth=''		
 			Group by wAgentCodeIn, wIntroducerCodeIn02, wEffectYearMth, wExpireYearMth
 	-- Reward 01
 		union all
 		select wAgentCodeIn, s.wRewardsCodeIn01, 99, 'REWARD1', wEffectYearMth, wExpireYearMth
-			From eSettleItemSet s Where wType = 'I' And wRewardsCodeIn01 !='' 
+			From eSettleItemSetV2 s Where wType = 'I' And wRewardsCodeIn01 !='' 
 				And (@pAgentCodeIn ='' or wAgentCodeIn = @pAgentCodeIn) And wExpireYearMth=''		
 			Group by wAgentCodeIn, wRewardsCodeIn01, wEffectYearMth, wExpireYearMth;
 	------------------------------------------------------------------------------------------------------

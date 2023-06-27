@@ -164,7 +164,7 @@ BEGIN
 				(@pshowType IN ('marker_u', 'overdue_u') AND e.wAgentCodeIn <> @sAgentCodeIn)
 			)
         AND
-        	wTranType IN ('SO','IO','CIO')
+        	wTranType IN ('SO','IO','CIO','PO')
         --AND
         --	e.wStatus = 'O'
 		AND

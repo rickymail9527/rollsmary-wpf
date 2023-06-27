@@ -334,5 +334,3 @@ BEGIN
 END
 
 GO
-GRANT EXECUTE ON  [dbo].[spqGetFoodDrinkBF] TO [ITUserSU]
-GO

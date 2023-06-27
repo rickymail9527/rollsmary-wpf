@@ -111,7 +111,9 @@ BEGIN
 		wNormInterst		NUMERIC (18,4) DEFAULT 0,
 		wCurrCode			VARCHAR(10),
 		wLocationGrp		VARCHAR(10),
-		wLocaionName		NVARCHAR(50)
+		wLocaionName		NVARCHAR(50),
+		wChipIntTypeStr		NVARCHAR(50),
+		wStatusStr			NVARCHAR(50)
 	);
 	SELECT * FROM @sRtnLst;return;
 --*/
@@ -135,6 +137,7 @@ BEGIN TRY
 	declare @sBeginChipShift int, @sBeginChipDate datetime, @sEndChipShift int, @sEndChipDate datetime, @sIOUOverDueShiftNum int
 	declare @sLastOverDueIOU int, @sLineGrp nvarchar(10),@sLocationGrp varchar(15)
 	DECLARE @sDebitName nvarchar(50) = 'IR_SYSDEBUCTACC'
+	
 	--declare @pGenerateData nvarchar(1) = 'N'
 	
 	set @pViewOnly = Isnull(@pViewOnly, 'N')
@@ -205,7 +208,9 @@ BEGIN TRY
 		wFxRate numeric(12, 6),
 		wUserLineGrp nvarchar(10),
 		wIsDividend char(1),
-		wLocationGrp varchar(15)
+		wLocationGrp varchar(15),
+		wRecType VARCHAR(20),
+		wStatus VARCHAR(1)
 	)
 
 	CREATE TABLE #tmpEChipTran(
@@ -511,6 +516,14 @@ BEGIN TRY
 			set @pErrMsg = N'找不到內部派息咭'		 
 			raiserror (@pErrMsg, 11, 1)
 		END
+
+		--留息戶口檢查
+		IF (SELECT COUNT(1) FROM dbo.mSysTable mst WHERE mst.wItemCode = 'SYSHOLDINT_ACC') = 0
+		BEGIN
+			set @pErrCode = 5
+			set @pErrMsg = N'找不到內部留息卡'		 
+			raiserror (@pErrMsg, 11, 1)
+		END
 	-------------------------------------------------------------------------------
 	
 
@@ -598,7 +611,7 @@ BEGIN TRY
 				GROUP BY ectfi.wAgentCodeIn,mc.wLocationGrp,ectfi.wCurrCode
 			)
 			INSERT INTO #taAgent (wAgentCodeIn,wLocationGrp,wCurrCode, wAmtBF)
-			SELECT cs.wAgentCodeIn,cs.wLocationGrp, cs.wCurrCode, cs.wAmt 
+			SELECT cs.wAgentCodeIn,cs.wLocationGrp, cs.wCurrCode, FLOOR(cs.wAmt/10000) * 10000 --OP#42212, 需Cut萬位
 			FROM cteChipTranForIntSum cs 
 			INNER JOIN dbo.mAgent a ON cs.wAgentCodeIn = a.wAgentCodeIn
 			LEFT JOIN #sLineGrpLst g ON g.wLineGrp IN (a.wLineGrp)		-- 不用filter ViewGrp
@@ -1256,7 +1269,8 @@ BEGIN TRY
 			from eChipIntTmp 
 			where wYear = @pYear and wMonth = @pMonth And wUserLineGrp = @sLineGrp 
 		END 
-		if @pViewOnly <> 'Y' BEGIN
+		if @pViewOnly <> 'Y' 
+		BEGIN
 		DECLARE @sBeginTranCount INT = 0
 		SET @sBeginTranCount = @@trancount;
 			IF @sBeginTranCount = 0 BEGIN
@@ -1305,12 +1319,28 @@ BEGIN TRY
 			----------------------
 			set @sUpdateCount = (select count(*) from #taInterestRate WHERE round(wInterest,0) > 0 AND wIsDividend = 'Y')
 			
-			if @pGenerateData = 'Y' and @sUpdateCount > 0 begin
+			if @pGenerateData = 'Y' and @sUpdateCount > 0 
+			BEGIN
 				delete eChipIntTmp where wYear=@pYear and wMonth=@pMonth And wUserLineGrp = @sLineGrp
 
-				INSERT INTO #tmpEChipIntTmp
-				SELECT  @pYear, @pMonth, @sNow, m.wAgentCodeIn, m.wInterest, m.wNormInterst ,m.wCurrCode, m.wFxRate, @sLineGrp, wIsDividend, wLocationGrp
+				INSERT INTO #tmpEChipIntTmp 
+				( 
+					wYear, wMonth, wUpdateDate, wAgentCodeIn, wInterest,
+				    wNormInterst, wCurrCode, wFxRate, wUserLineGrp, wIsDividend,
+				    wLocationGrp,
+				    wRecType,
+				    wStatus
+				)
+				SELECT  
+					@pYear, @pMonth, @sNow, m.wAgentCodeIn, m.wInterest, 
+					m.wNormInterst ,m.wCurrCode, m.wFxRate, @sLineGrp, m.wIsDividend, 
+					m.wLocationGrp,
+					ISNULL(acit.ChipIntType, 'CUR_INT'), 
+					'C'--IIF(ISNULL(acit.ChipIntType, 'CUR_INT') = 'HOLD_INT', 'O', 'C')
 				FROM #taInterestRate m
+				LEFT JOIN SUNERP.dbo.AgentChipIntType acit
+					ON m.wAgentCodeIn = acit.AgentCodeIn
+					AND acit.YearMth = @pYear+@pMonth
 
 				DECLARE @sEChipIntTmpXml xml
 				SET @sEChipIntTmpXml = (SELECT * FROM #tmpEChipIntTmp sxt FOR XML RAW('Record'), ROOT('DataSet'))
@@ -1525,7 +1555,8 @@ BEGIN TRY
 				END
 
 			end
-			else if @pConfirmUpdate = 'Y' and @sUpdateCount > 0 begin
+			else if @pConfirmUpdate = 'Y' and @sUpdateCount > 0 
+			BEGIN
 				--- Update eChipIntTmp and use to show normal Interest (left join) after data generate to eChipTran
 				--Jay Request If 派息時 不會重新 Gen 一次 record
 
@@ -1538,6 +1569,16 @@ BEGIN TRY
 				
 				--- Update eChipTran
 				--Rollex Insert
+				--派息的UPDATE COUNT
+				SELECT @sUpdateCount = COUNT(1) 
+				FROM #taInterestRate tir
+				LEFT JOIN SUNERP.dbo.AgentChipIntType acit
+					ON tir.wAgentCodeIn = acit.AgentCodeIn
+					AND acit.YearMth = @pYear+@pMonth
+				WHERE round(tir.wInterest, 0) > 0
+					AND tir.wIsDividend = 'Y'
+					AND ISNULL(acit.ChipIntType, 'CUR_INT') = 'CUR_INT'
+
 				exec [spa].[GetRowID_Mut] @pRowCompNo, 'eChipTran', @sUpdateCount, @sCTRowNo output
 				SELECT 'B4Set', @sCTRowNo, @sUpdateCount
 				set @sCTRowNo -= @sUpdateCount
@@ -1610,26 +1651,43 @@ BEGIN TRY
 					From #taInterestRate ti WHERE ti.wLocationGrp = 'mac01'
 
 					-- Nick: 2018-05-01, 因為馬尼拉TWD問題, 由晨麗1轉做菲律賓中央帳房
-					Update ti SET wCompNo = 97, wCageCodeIn = '9700000001'
+					-- 2020-09-29 OP#38622 [Cage] 菲律賓存入場館更改
+					Update ti SET wCompNo = 41, wCageCodeIn = '4100000001'
 					From #taInterestRate ti WHERE ti.wLocationGrp = 'philip02'
 				END 
+
+				SELECT ec.wCompNo,ec.wCageCodeIn,MAX(ec.wShift) AS wShift 
+				INTO #sIntCompShiftTable
+				FROM eCompShift ec 
+				WHERE wStartDateTime < @sNow and (wEndDateTime > @sNow or wEndDateTime is null) 
+				GROUP BY ec.wCompNo,ec.wCageCodeIn
+
+				SELECT ms.wCompNo,ms.wCageCodeIn,ms.wPeriodCodeIn 
+				INTO #sIntSettlePeriodTable
+				FROM  mSettlePeriod ms 
+				WHERE @sCTDate between ms.wStartDate and ms.wEndDate
+
 				DELETE #tmpEChipTran
 				--SELECT 'B4SetChipTran',GETDATE();
 				--SELECT * FROM #taInterestRate
 				--Rollex Insert
 				;with IntRec as (
-					SELECT (row_number() OVER (ORDER BY wAgentCodeIn)) AS wRowId,
-						wAgentCodeIn,
-						wCurrCode,
-						wFxRate,
-						wInterest,
-						wCompNo,
-						wCageCodeIn,
-						wIsDividend
-					FROM #taInterestRate
-					WHERE round(wInterest, 0) > 0
-						AND wIsDividend = 'Y')
-
+					SELECT (row_number() OVER (ORDER BY tir.wAgentCodeIn)) AS wRowId,
+						tir.wAgentCodeIn,
+						tir.wCurrCode,
+						tir.wFxRate,
+						tir.wInterest,
+						tir.wCompNo,
+						tir.wCageCodeIn,
+						tir.wIsDividend
+					FROM #taInterestRate tir
+					LEFT JOIN SUNERP.dbo.AgentChipIntType acit
+						ON tir.wAgentCodeIn = acit.AgentCodeIn
+						AND acit.YearMth = @pYear+@pMonth
+					WHERE round(tir.wInterest, 0) > 0
+						AND tir.wIsDividend = 'Y'
+						AND ISNULL(acit.ChipIntType, 'CUR_INT') = 'CUR_INT'
+				)
 				insert into eChipTran (RowId, wCompNo ,wCageCodeIn ,wDate ,wCurDateTime ,wShift
 					,wOrgDate ,wCounter ,wTranType ,wAgentCodeIn ,wDepositor ,wRefNo
 					,wChipCode ,wCashChip ,wNNChip ,wCashChip_ToNew ,wNNChip_ToNew
@@ -1639,18 +1697,12 @@ BEGIN TRY
 				select wRowId + @sCTRowNo, m.wCompNo, ecs.wCageCodeIn, @sCTDate, @sNow, ecs.wShift 
 						,@sCTDate, 1, 'CS', wAgentCodeIn, '', null
 						,'HKD', wInterest, 0, 0, 0
-						,'WIN', 'B', N'', @sCTRemark, 'O', null, 0, 0
+						,'STORE_C', 'B', N'', @sCTRemark, 'O', null, 0, 0
 						,0 ,msp.wPeriodCodeIn, 0, 0, null, @pBatchNo
 						,@pUpdBy, @pUpdDt, 'N', 'Y', @pYear+@pMonth,wCurrCode,wFxRate 
 					from IntRec m
-					INNER JOIN 
-					 ( SELECT ec.wCompNo,ec.wCageCodeIn,MAX(ec.wShift) AS wShift 
-						FROM eCompShift ec 
-						WHERE  wStartDateTime < @sNow and (wEndDateTime > @sNow or wEndDateTime is null) 
-						GROUP BY ec.wCompNo,ec.wCageCodeIn) ecs ON ecs.wCompNo = m.wCompNo AND ecs.wCageCodeIn = m.wCageCodeIn
-					INNER JOIN (SELECT ms.wCompNo,ms.wCageCodeIn,ms.wPeriodCodeIn 
-								FROM  mSettlePeriod ms 
-								WHERE @sCTDate between ms.wStartDate and ms.wEndDate) msp ON msp.wCompNo = m.wCompNo AND msp.wCageCodeIn = m.wCageCodeIn
+					INNER JOIN #sIntCompShiftTable ecs ON ecs.wCompNo = m.wCompNo AND ecs.wCageCodeIn = m.wCageCodeIn
+					INNER JOIN #sIntSettlePeriodTable msp ON msp.wCompNo = m.wCompNo AND msp.wCageCodeIn = m.wCageCodeIn
 				where 
 					  round(wInterest,0) > 0 AND wIsDividend = 'Y'
 				----Set ChipTran
@@ -1669,7 +1721,7 @@ BEGIN TRY
 				--SELECT m.wCompNo, cast(ecs.wCageCodeIn as varchar(14)), @sCTDate, @sNow, cast(ecs.wShift as char(1)) 
 				--		,@sCTDate, '1', 'CS', wAgentCodeIn, '', null
 				--		,'HKD', wInterest, 0, 0, 0
-				--		,'WIN', 'B', N''+@sCTRemark, 'O', null, 0, 0
+				--		,'STORE_C', 'B', N''+@sCTRemark, 'O', null, 0, 0
 				--		,0 ,msp.wPeriodCodeIn, 0, 0, null, @pBatchNo
 				--		,@pUpdBy, @pUpdDt, 'N', 'Y', @pYear+@pMonth,wCurrCode,wFxRate , 'N'
 				--	from IntRec m
@@ -1700,8 +1752,8 @@ BEGIN TRY
 					SELECT @sDebAgentCodeIn = wValue FROM mSysTable mst WHERE mst.wItemCode = @sDebitName + '_' + @pUserLineGrp
 				END
 
-				SET @sCTRowNo = 0 
-				SELECT @sUpdateCount = COUNT(*) FROM  #taInterestRate WHERE round(wInterest,0) > 0 AND wIsDividend = 'Y' GROUP BY wCompNo,wCageCodeIn,wCurrCode,wFxRate
+				--SET @sCTRowNo = 0 
+				--SELECT @sUpdateCount = COUNT(*) FROM  #taInterestRate WHERE round(wInterest,0) > 0 AND wIsDividend = 'Y' GROUP BY wCompNo,wCageCodeIn,wCurrCode,wFxRate
 				--Rollex Inset
 				--EXEC [spa].[GetRowID_Mut] @pRowCompNo, 'eChipTran', @sUpdateCount, @sCTRowNo OUTPUT
 				--SELECT 'B4Set', @sCTRowNo, @sUpdateCount
@@ -1739,8 +1791,18 @@ BEGIN TRY
 				----Set ChipTran
 				DELETE #tmpEChipTran
 				;WITH IntRec AS (
-					SELECT (row_number() OVER (ORDER BY wCompNo)) AS wRowId, wCompNo, wCageCodeIn, wCurrCode, wFxRate, SUM(wInterest) as wInterest
-						from #taInterestRate WHERE wIsDividend = 'Y' AND round(wInterest,0) > 0  GROUP BY wCompNo,wCageCodeIn,wCurrCode,wFxRate)
+					SELECT (ROW_NUMBER() OVER (ORDER BY tir.wCompNo)) AS wRowId, 
+						tir.wCompNo, tir.wCageCodeIn, tir.wCurrCode, tir.wFxRate, 
+						SUM(tir.wInterest) AS wInterest
+					FROM #taInterestRate tir
+					LEFT JOIN SUNERP.dbo.AgentChipIntType acit
+						ON tir.wAgentCodeIn = acit.AgentCodeIn
+						AND acit.YearMth = @pYear+@pMonth
+					WHERE ROUND(tir.wInterest,0) > 0   
+						AND tir.wIsDividend = 'Y' 
+						AND ISNULL(acit.ChipIntType, 'CUR_INT') = 'CUR_INT'
+					GROUP BY tir.wCompNo, tir.wCageCodeIn, tir.wCurrCode, tir.wFxRate
+				)
 				INSERT INTO #tmpEChipTran
 				(
 				    wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, 
@@ -1753,27 +1815,115 @@ BEGIN TRY
 				SELECT m.wCompNo, cast(ecs.wCageCodeIn as varchar(14)), @sCTDate, @sNow, cast(ecs.wShift as char(1)) 
 						,@sCTDate, '1', 'CR', @sDebAgentCodeIn, '', null
 						,'HKD', wInterest, 0, 0, 0
-						,'WIN', 'B', N'', N''+@sCTRemark, 'O', null, 0, 0
+						,'STORE_C', 'B', N'', N''+@sCTRemark, 'O', null, 0, 0
 						,0 ,msp.wPeriodCodeIn, 0, 0, null, null
 						,@pUpdBy, @pUpdDt, 'N', 'N', '',wCurrCode,wFxRate, 'N'
 					from IntRec m
-					INNER JOIN 
-					 ( SELECT ec.wCompNo, ec.wCageCodeIn, MAX(ec.wShift) AS wShift 
-						FROM eCompShift ec 
-						WHERE  wStartDateTime < @sNow and (wEndDateTime > @sNow or wEndDateTime is null) 
-						GROUP BY ec.wCompNo, ec.wCageCodeIn) ecs ON ecs.wCompNo = m.wCompNo AND ecs.wCageCodeIn = m.wCageCodeIn
-					INNER JOIN (SELECT ms.wCompNo,ms.wCageCodeIn,ms.wPeriodCodeIn 
-								FROM  mSettlePeriod ms 
-								WHERE @sCTDate between ms.wStartDate and ms.wEndDate) msp ON msp.wCompNo = m.wCompNo AND msp.wCageCodeIn = m.wCageCodeIn
+					INNER JOIN #sIntCompShiftTable ecs ON ecs.wCompNo = m.wCompNo AND ecs.wCageCodeIn = m.wCageCodeIn
+					INNER JOIN #sIntSettlePeriodTable msp ON msp.wCompNo = m.wCompNo AND msp.wCageCodeIn = m.wCageCodeIn
 
 				SET @sEChipTranXml = (SELECT * FROM #tmpEChipTran sxt FOR XML RAW('Record'), ROOT('DataSet'))
 				SELECT @sEChipTranXml
 				EXEC spa.SetChipTran @sEChipTranXml,'I',@pRowCompNo,NULL,'N',@sRowID output,@pErrCode output,@pErrMsg OUTPUT
+				
+				------------------------------------------------------------------------------------------------------------
+				--留息處理
+				--OP#43630 point:3
+				/*
+				DECLARE @sHoldIntAgentCodeIn varchar(14) = ''
+				SELECT @sHoldIntAgentCodeIn = wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'SYSHOLDINT_ACC'
+				
+				SET @sCTRemark = @pYear + N'年' + @pMonth + N'月份保留回贈'
+				---保留回贈 STEP-1 先勾回二咭 -----------------------------
+				DELETE #tmpEChipTran
+				;WITH IntRec AS (
+					SELECT (ROW_NUMBER() OVER (ORDER BY tir.wCompNo)) AS wRowId, 
+						tir.wCompNo, tir.wCageCodeIn, tir.wCurrCode, tir.wFxRate, 
+						SUM(tir.wInterest) AS wInterest
+					FROM #taInterestRate tir
+					LEFT JOIN SUNERP.dbo.AgentChipIntType acit
+						ON tir.wAgentCodeIn = acit.AgentCodeIn
+						AND acit.YearMth = @pYear+@pMonth
+					WHERE ROUND(tir.wInterest,0) > 0   
+						AND tir.wIsDividend = 'Y' 
+						AND ISNULL(acit.ChipIntType, 'CUR_INT') = 'HOLD_INT'
+					GROUP BY tir.wCompNo, tir.wCageCodeIn, tir.wCurrCode, tir.wFxRate
+				)
+				INSERT INTO #tmpEChipTran
+				(
+				    wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, 
+					wOrgDate, wCounter, wTranType, wAgentCodeIn, wDepositor, wRefNo, 
+					wChipCode, wCashChip, wNNChip, wCashChip_ToNew, wNNChip_ToNew, 
+					wStoreType, wType, wRemark, wSysRemark, wStatus, wLastSettleDate, wTotSetAmt_Cash, wTotSetAmt_NN,
+					wGrpTotAmt_Cash, wPeriodCodeIn, wPrtPage, wPrtRow, wLinkRefNo, wGuid, 
+					wUpdBy, wUpdDt, wIsInternal, wIsInterest, wInterestYearMth, wCurrCode, wFxRate, wIsTransfer
+				)
+				SELECT m.wCompNo, cast(ecs.wCageCodeIn as varchar(14)), @sCTDate, @sNow, cast(ecs.wShift as char(1)) 
+						,@sCTDate, '1', 'CR', @sDebAgentCodeIn, '', null
+						,'HKD', m.wInterest, 0, 0, 0
+						,'STORE_C', 'B', N'', N''+@sCTRemark, 'O', null, 0, 0
+						,0 ,msp.wPeriodCodeIn, 0, 0, null, null
+						,@pUpdBy, @pUpdDt, 'N', 'N', '',m.wCurrCode, m.wFxRate, 'N'
+					from IntRec m
+					INNER JOIN #sIntCompShiftTable ecs ON ecs.wCompNo = m.wCompNo AND ecs.wCageCodeIn = m.wCageCodeIn
+					INNER JOIN #sIntSettlePeriodTable msp ON msp.wCompNo = m.wCompNo AND msp.wCageCodeIn = m.wCageCodeIn
 
-				UPDATE eChipIntTmp
-				SET
-				    wBatch = @pBatchNo
-				WHERE wYear= @pYear AND wMonth = @pMonth
+				SET @sEChipTranXml = (SELECT * FROM #tmpEChipTran sxt FOR XML RAW('Record'), ROOT('DataSet'))
+				SELECT @sEChipTranXml
+				EXEC spa.SetChipTran @sEChipTranXml,'I',@pRowCompNo,NULL,'N',@sRowID output,@pErrCode output,@pErrMsg OUTPUT
+				
+				---保留回贈 STEP-2 存入留息卡 -----------------------------
+				DELETE #tmpEChipTran
+				;WITH IntRec AS (
+					SELECT (ROW_NUMBER() OVER (ORDER BY tir.wCompNo)) AS wRowId, 
+						tir.wCompNo, tir.wCageCodeIn, tir.wCurrCode, tir.wFxRate, 
+						SUM(tir.wInterest) AS wInterest
+					FROM #taInterestRate tir
+					LEFT JOIN SUNERP.dbo.AgentChipIntType acit
+						ON tir.wAgentCodeIn = acit.AgentCodeIn
+						AND acit.YearMth = @pYear+@pMonth
+					WHERE ROUND(tir.wInterest,0) > 0   
+						AND tir.wIsDividend = 'Y' 
+						AND ISNULL(acit.ChipIntType, 'CUR_INT') = 'HOLD_INT'
+					GROUP BY tir.wCompNo, tir.wCageCodeIn, tir.wCurrCode, tir.wFxRate
+				)
+				INSERT INTO #tmpEChipTran
+				(
+				    wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, 
+					wOrgDate, wCounter, wTranType, wAgentCodeIn, wDepositor, wRefNo, 
+					wChipCode, wCashChip, wNNChip, wCashChip_ToNew, wNNChip_ToNew, 
+					wStoreType, wType, wRemark, wSysRemark, wStatus, wLastSettleDate, wTotSetAmt_Cash, wTotSetAmt_NN,
+					wGrpTotAmt_Cash, wPeriodCodeIn, wPrtPage, wPrtRow, wLinkRefNo, wGuid, 
+					wUpdBy, wUpdDt, wIsInternal, wIsInterest, wInterestYearMth, wCurrCode, wFxRate, wIsTransfer
+				)
+				SELECT m.wCompNo, cast(ecs.wCageCodeIn as varchar(14)), @sCTDate, @sNow, cast(ecs.wShift as char(1)) 
+						,@sCTDate, '1', 'CS', @sHoldIntAgentCodeIn, '', null
+						,'HKD', m.wInterest, 0, 0, 0
+						,'STORE_C', 'B', N'', N''+@sCTRemark, 'O', null, 0, 0
+						,0 ,msp.wPeriodCodeIn, 0, 0, null, null
+						,@pUpdBy, @pUpdDt, 'N', 'N', '',m.wCurrCode,m.wFxRate, 'N'
+					from IntRec m
+					INNER JOIN #sIntCompShiftTable ecs ON ecs.wCompNo = m.wCompNo AND ecs.wCageCodeIn = m.wCageCodeIn
+					INNER JOIN #sIntSettlePeriodTable msp ON msp.wCompNo = m.wCompNo AND msp.wCageCodeIn = m.wCageCodeIn
+
+				SET @sEChipTranXml = (SELECT * FROM #tmpEChipTran sxt FOR XML RAW('Record'), ROOT('DataSet'))
+				SELECT @sEChipTranXml
+				EXEC spa.SetChipTran @sEChipTranXml,'I',@pRowCompNo,NULL,'N',@sRowID output,@pErrCode output,@pErrMsg OUTPUT
+				*/
+				------------------------------------------------------------------------------------------------------------
+				--Update chipintTmp batchNo
+				--只係今次Process 會處理完成的先update
+				--OP#43630 更改現金回贈條件
+				UPDATE ecit
+				SET ecit.wBatch = @pBatchNo
+				--SELECT * 
+				FROM dbo.eChipIntTmp ecit
+				WHERE ecit.wYear= @pYear AND ecit.wMonth = @pMonth
+
+				--UPDATE eChipIntTmp
+				--SET
+				--    wBatch = @pBatchNo
+				--WHERE wYear= @pYear AND wMonth = @pMonth
 
 				--2020-06-12 OP#38710，存款回贈扣除存款手續費
 				UPDATE ecitc
@@ -1842,9 +1992,17 @@ BEGIN TRY
 	)
 	select (row_number() over (order by m.wCurrCode,a.wSort1, a.wSort2, a.wSort3 )) as wRowId,isnull(@sLastCalcDt, '00:00:00') as wUpdateDate, 
 			a.wAgentCode, a.wAgentCode_Display, a.wAgentCodeIn,m.wCurrCode, a.wCName as wAgentName, @pYear+@pMonth as wPeriod, 
-			m.wInterest, m.wNormInterst,m.wLocationGrp, mlu.wTitle AS wLocaionName 
+			m.wInterest, m.wNormInterst,m.wLocationGrp, mlu.wTitle AS wLocaionName, 
+			CASE WHEN (ISNULL(acit.ChipIntType, 'CUR_INT') = 'CUR_INT') THEN N'本月派發'
+				 WHEN (ISNULL(acit.ChipIntType, 'CUR_INT') = 'HOLD_INT') THEN N'本月保留'
+				 WHEN (ISNULL(acit.ChipIntType, 'CUR_INT') = 'EXPIRE_INT') THEN N'本月扣除'
+			END AS wChipIntTypeStr,
+			N'已派發' AS wStatusStr
 		from #taInterestRate m 
 		INNER JOIN dbo.mAgent a on m.wAgentCodeIn = a.wAgentCodeIn
+		LEFT JOIN SUNERP.dbo.AgentChipIntType acit
+			ON m.wAgentCodeIn = acit.AgentCodeIn
+			AND acit.YearMth = @pYear+@pMonth
 		LEFT JOIN cteLocation cl on cl.wLocationGrp = m.wLocationGrp
 		LEFT JOIN dbo.mLookUp mlu ON mlu.wType = 'COUNTRY' AND mlu.wActive = 'Y' AND mlu.wCode = cl.wLocation
 		order by m.wCurrCode,a.wSort1, a.wSort2, a.wSort3 
@@ -1905,7 +2063,7 @@ begin CATCH
 		GROUP BY mc.wLocation, mc.wLocationGrp
 	)
 	select 0 as wRowID,isnull(@sLastCalcDt, '00:00:00') as wUpdateDate, a.wAgentCode, a.wAgentCode_Display, a.wAgentCodeIn, a.wCName as wAgentName, @pYear+@pMonth as wPeriod, 
-			m.wInterest, m.wNormInterst ,'HKD' as wCurrCode,m.wLocationGrp, mlu.wTitle AS wLocaionName 
+			m.wInterest, m.wNormInterst ,'HKD' as wCurrCode,m.wLocationGrp, mlu.wTitle AS wLocaionName, N'' AS wChipIntTypeStr, N'' AS wStatusStr
 		from #taInterestRate m 
 		INNER JOIN dbo.mAgent a on m.wAgentCodeIn = a.wAgentCodeIn 
 		LEFT JOIN cteLocation cl on cl.wLocationGrp = m.wLocationGrp
@@ -1954,10 +2112,18 @@ END CATCH
 	IF OBJECT_ID('tempdb..#sSettlePeriod') IS NOT NULL
 		DROP TABLE #sSettlePeriod
 	IF OBJECT_ID('tempdb..#sDeleteAgentList') IS NOT NULL
-		DROP TABLE #sDeleteAgentList		
+		DROP TABLE #sDeleteAgentList	
+	IF OBJECT_ID('tempdb..#sIntCompShiftTable') IS NOT NULL
+		DROP TABLE #sIntCompShiftTable	
+	IF OBJECT_ID('tempdb..#sIntSettlePeriodTable') IS NOT NULL
+		DROP TABLE #sIntSettlePeriodTable		
 			
 
 END
+
+
+
+
 
 
 

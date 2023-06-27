@@ -9,4 +9,5 @@ AS
 	FROM dbo.mTranLogTable
 	ORDER BY wSort 
 RETURN 0
+
 GO

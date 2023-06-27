@@ -85,10 +85,11 @@ BEGIN
 			ON cwdr.wCustWinLossTranRID = cwt.RowID
 		LEFT JOIN dbo.eCustWinLossTableStaff AS cwts 
 			ON cwt.wTableCodeIn  = CAST(cwts.wTableRID AS VARCHAR(14)) AND cwts.wStatus = 'O'
-		WHERE cwt.RowID = @pRowID
+		WHERE cwt.RowID = @pRowID 
 					
 
 END
+
 
 
 

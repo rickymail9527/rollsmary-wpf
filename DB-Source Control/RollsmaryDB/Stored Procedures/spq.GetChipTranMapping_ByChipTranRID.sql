@@ -55,4 +55,5 @@ BEGIN
 	WHERE ectm.wType = @pType;
 
 END
+
 GO

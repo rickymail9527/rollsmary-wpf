@@ -6,7 +6,7 @@ CREATE TABLE [dbo].[eSettleTran]
 [wSettleTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wDate] [date] NULL,
-[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__eSettleTr__wCurD__627C2C96] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__eSettleTr__wCurD__09D45A2B] DEFAULT ([dbo].[fnUTC8Now]()),
 [wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wSettleType] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -46,9 +46,9 @@ CREATE TABLE [dbo].[eSettleTran]
 [wPaidBy] [bigint] NULL,
 [wPaidDt] [datetime2] NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eSettleTr__wUpdD__637050CF] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eSettleTr__wUpdD__0AC87E64] DEFAULT ([dbo].[fnUTC8Now]()),
 [wSettleLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wCurTotDrinkRemain] [numeric] (18, 4) NULL CONSTRAINT [DF__eSettleTr__wCurT__64647508] DEFAULT ((0)),
+[wCurTotDrinkRemain] [numeric] (18, 4) NULL CONSTRAINT [DF__eSettleTr__wCurT__3B39D8F1] DEFAULT ((0)),
 [wRecBy] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRemarkCancel] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -72,9 +72,9 @@ CREATE TABLE [dbo].[eSettleTran]
 [wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wGuidSettle] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wGuidSettleVoid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wBFExpRemain] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eSettleTr__wBFEx__24F4C6C0] DEFAULT ((0)),
-[wBFExpRemainFinal_Normal] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eSettleTr__wBFEx__25E8EAF9] DEFAULT ((0)),
-[wBFExpRemainFinal_Card] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eSettleTr__wBFEx__26DD0F32] DEFAULT ((0)),
+[wBFExpRemain] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
+[wBFExpRemainFinal_Normal] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
+[wBFExpRemainFinal_Card] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
 [wMI_Roll] [numeric] (18, 4) NULL,
 [wMI_Comm] [numeric] (18, 4) NULL,
 [wMI_Drink] [numeric] (18, 4) NULL,
@@ -84,7 +84,7 @@ CREATE TABLE [dbo].[eSettleTran]
 [wRewardsI_Comm] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTran_wRewardsI_Comm] DEFAULT ((0)),
 [wRewardsCI_Comm] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTran_wRewardsCI_Comm] DEFAULT ((0)),
 [wRewardsMI_Comm] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTran_wRewardsMI_Comm] DEFAULT ((0))
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -158,21 +158,23 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eSettleTran] ADD CONSTRAINT [PK__eSettleTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[eSettleTran] ADD CONSTRAINT [PK__eSettleTran] PRIMARY KEY CLUSTERED ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eSettleTran01] ON [dbo].[eSettleTran] ([wSettleLineGrp], [wYearMth], [wLocationGrp]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eSettleTran09] ON [dbo].[eSettleTran] ([wGuidSettle]) INCLUDE ([wYearMth])
 GO
-CREATE NONCLUSTERED INDEX [PI_eSettleTran04] ON [dbo].[eSettleTran] ([wSettleTranNo], [wAgentCodeIn]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eSettleTran01] ON [dbo].[eSettleTran] ([wSettleLineGrp], [wYearMth], [wLocationGrp])
 GO
-CREATE NONCLUSTERED INDEX [PI_eSettleTran06] ON [dbo].[eSettleTran] ([wSettleTranNo], [wAgentCodeIn], [wGuid]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eSettleTran04] ON [dbo].[eSettleTran] ([wSettleTranNo], [wAgentCodeIn])
 GO
-CREATE NONCLUSTERED INDEX [PI_eSettleTran02] ON [dbo].[eSettleTran] ([wStatus], [wCurDateTime]) INCLUDE ([wAgentCodeIn], [wCommissionCutoff], [wCurrCode]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eSettleTran06] ON [dbo].[eSettleTran] ([wSettleTranNo], [wAgentCodeIn], [wGuid])
 GO
-CREATE NONCLUSTERED INDEX [PI_eSettleTran08] ON [dbo].[eSettleTran] ([wStatus], [wGuid]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eSettleTran02] ON [dbo].[eSettleTran] ([wStatus], [wCurDateTime]) INCLUDE ([wAgentCodeIn], [wCommissionCutoff], [wCurrCode])
 GO
-CREATE NONCLUSTERED INDEX [PI_eSettleTran03] ON [dbo].[eSettleTran] ([wStatus], [wYearMth]) INCLUDE ([wAgentCodeIn], [wCommissionCutoffHKD], [wCompNo], [wCurrCode], [wLocationGrp], [wPaidCompNo], [wRecBy], [wSettleTranNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eSettleTran08] ON [dbo].[eSettleTran] ([wStatus], [wGuid])
 GO
-CREATE NONCLUSTERED INDEX [PI_eSettleTran05] ON [dbo].[eSettleTran] ([wYearMth], [wAgentCodeIn], [wStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eSettleTran03] ON [dbo].[eSettleTran] ([wStatus], [wYearMth]) INCLUDE ([wAgentCodeIn], [wCommissionCutoffHKD], [wCompNo], [wCurrCode], [wLocationGrp], [wPaidCompNo], [wRecBy], [wSettleTranNo])
 GO
-CREATE NONCLUSTERED INDEX [PI_eSettleTran07] ON [dbo].[eSettleTran] ([wYearMth], [wSettleLineGrp]) INCLUDE ([wAgentCodeIn], [wGuid], [wLocationGrp], [wSettleTranNo]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eSettleTran05] ON [dbo].[eSettleTran] ([wYearMth], [wAgentCodeIn], [wStatus])
+GO
+CREATE NONCLUSTERED INDEX [PI_eSettleTran07] ON [dbo].[eSettleTran] ([wYearMth], [wSettleLineGrp]) INCLUDE ([wAgentCodeIn], [wGuid], [wLocationGrp], [wSettleTranNo])
 GO

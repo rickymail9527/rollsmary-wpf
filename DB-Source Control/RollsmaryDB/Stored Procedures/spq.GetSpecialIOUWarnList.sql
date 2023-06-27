@@ -1324,8 +1324,8 @@ BEGIN
 				Set @sTemplate_Hdr = N'您好,截到<wWarnDate>閣下' +
 									 (CASE  WHEN @pOverDueDays is NULL THEN N'今天到期' WHEN @pOverDueDays = 0 THEN N'今天到期' ELSE N'<wOverDueDays>天後到期' END) + N'<wMType>簽賬提示: ' + char(13) + 
 									 N'<wCageCName>-<wAgentCode> 簽賬共 <MULTI_CURR_AMT>' + char(13) + '<wTSDtl><wCWDtl>' +
-									 N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-									 N'辦公時間: 早上10:00至晚上7:30';
+									 N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+									 N'辦公時間: 10:00至19:30';
 				--<wTotOutstandAmt> 萬
 				Set @sTemplate_MultiCurrAmt = N'<wCurrCodeName> <wTotOutstandAmt> 萬'; 
 
@@ -1345,8 +1345,8 @@ BEGIN
 									 (CASE  WHEN @pOverDueDays is NULL THEN N'今天到期'WHEN @pOverDueDays = 0 THEN N'今天到期' ELSE N'<wOverDueDays>天後到期' END) + N'<wMType>簽賬提示: ' + char(13) + 
 								     N'<SMS_DETAIL>' +
 									 (CASE WHEN @pOverDueDays is null THEN N'' WHEN @pOverDueDays = 0 THEN N'' ELSE N'於<wDueDate>到期' + char(13) END) +
-									 N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-									 N'辦公時間: 早上10:00至晚上7:30'
+									 N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+									 N'辦公時間: 10:00至19:30'
 				Set @sTemplate_Dtl = N'<wCageCName>-<wDnAgentCode> <wDnAgentCName> 簽賬共 <DTL_MULTI_CURR_AMT>,'
 				--<wDnOutstandAmt> 萬
 				Set @sTemplate_Dtl_MultiCurrAmt = N'<wCurrCodeName> <wDnOutstandAmt> 萬';
@@ -1529,8 +1529,8 @@ BEGIN
 		/******* 過期簽賬 (戶口) *********/
 		else if (@pShowOverDue = 'Y' And @pShowSubLevel = 'N') begin
 			Set @sTemplate_Hdr = N'您好,截到<wCutOffDate> 閣下<wAgentCode>逾期<wMType>簽賬共 <MULTI_CURR_AMT>費用共 <MULTI_CURR_AMT_OTHER>' + char(13) + 
-								 N'<SMS_DETAIL>' + N'<wTSDtl><wCWDtl>' + N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-								 N'辦公時間: 早上10:00至晚上7:30';
+								 N'<SMS_DETAIL>' + N'<wTSDtl><wCWDtl>' + N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+								 N'辦公時間: 10:00至19:30';
 			 --轉為多貨幣<MULTI_CURR_AMT>:   <wTotOverDueAmt> 萬,費用共 <wTotPenalty> 萬
 			--Set @sTemplate_MultiCurrAmt = N'<wCurrCodeName> <wTotOverDueAmt> 萬,費用共 <wCurrCodeName> <wTotPenalty> 萬';
 			Set @sTemplate_MultiCurrAmt = N'<wCurrCodeName> <wTotOverDueAmt> 萬,'; --2017-04-10 參考GetIOUWarnList
@@ -1736,8 +1736,8 @@ BEGIN
 								 N'本月應收費用共 <MULTI_CURR_MTHPENALTY>' + char(13) +
 								 N'月息存款: <MULTI_CURR_INTERESTAMT>' + char(13) +
 								 -- N'累積費用合共: <wTotPenalty> 萬, ' + char(13) +
-								 N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName  + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-								 N'辦公時間: 早上10:00至晚上7:30'
+								 N'若有疑問,歡迎致電'+ @sCompanyGrpName  + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+								 N'辦公時間: 10:00至19:30'
 			Set @sTemplate_Dtl = N'<wDnAgentCode> <wDnAgentCName> 連下線簽賬共 <DTL_MULTI_CURR_OSAMT> 逾期  <DTL_MULTI_CURR_DUEAMT>(最長 <wMaxDnOverdueDay> 天), ' +
 								 N'費用 <DTL_MULTI_CURR_PENALTY>';
 
@@ -2025,8 +2025,8 @@ BEGIN
 		/******* 只有利息 (戶口) *********/
         else if (@pShowOverDue = 'I' AND @pShowSubLevel = 'N') begin	
 				Set @sTemplate_Hdr = N'您好,截到<wCutOffDate> 閣下<wAgentCode> <wmType>逾期費用共 <MULTI_CURR_AMT>' + char(13) + 
-									 N'<SMS_DETAIL>' + N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-									 N'辦公時間: 早上11:00至晚上7:00'
+									 N'<SMS_DETAIL>' + N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+									 N'辦公時間: 11:00至19:00'
 				SET @sTemplate_MultiCurrAmt = N'<wCurrCodeName> <wTotPenalty> 萬,'
 				--Set @sTemplate_Dtl = N'<wCompName>-單號 <wRefNo>, 逾期 <wOverDueDay> 天,費用 <wPenalty> 萬,'
 				Set @sTemplate_Dtl = N'<wCageCName>-單號 <wRefNo>, 逾期 <wOverDueDay> 天,費用 <wCurrCodeName> <wPenalty> 萬,'
@@ -2166,8 +2166,8 @@ BEGIN
         else if (@pShowOverDue = 'I' AND @pShowSubLevel IN ('Y', 'D')) begin	
 			Set @sTemplate_Hdr = N'您好,截到<wCutOffDate>' + N'您的下線' + char(13) +
 									 N'<SMS_DETAIL>' +
-									 N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-									 N'辦公時間: 早上10:00至晚上7:30'
+									 N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+									 N'辦公時間: 10:00至19:30'
 			Set @sTemplate_Dtl = N'<wDnAgentCode> <wDnAgentCName> <wmType>逾期費用 <wDnPenalty> 萬 (最長 <wMaxDnOverdueDay> 天),'
 				 --<wDnOutstandAmt> 萬
 			Set @sTemplate_Dtl_MultiCurrAmt = N'<wCurrCodeName> <wPenalty> 萬,';

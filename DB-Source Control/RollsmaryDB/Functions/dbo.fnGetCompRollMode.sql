@@ -46,7 +46,7 @@ BEGIN
 			ON item = mc.wCompNo
 	UNION ALL
 	-- 51 (vietname comp)
-	SELECT item AS wCompNo, mc.wCageCodeIn, '1' AS wAllSelectMode, '1' AS wSelectChipCode,  '1' AS wSelectCurrCode,  '1' AS wSelectPlayType, '1' AS wCreateSettleSetWhenRoll, 'vietnam' AS wLocation, '1' AS wBPlayMthComm , '0' AS wBPlayCheckChipCurr
+	SELECT item AS wCompNo, mc.wCageCodeIn, '1' AS wAllSelectMode, '1' AS wSelectChipCode,  '1' AS wSelectCurrCode,  '1' AS wSelectPlayType, '1' AS wCreateSettleSetWhenRoll, 'vietnam' AS wLocation, '1' AS wBPlayMthComm , '1' AS wBPlayCheckChipCurr
 		FROM fnSplit((Select wValue from mSysTable Where wItemCode='VIETNAM_COMP'), ',')
 		INNER JOIN dbo.mCage mc
 			ON item = mc.wCompNo

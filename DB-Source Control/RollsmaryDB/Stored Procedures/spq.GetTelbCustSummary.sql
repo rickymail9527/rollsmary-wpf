@@ -293,5 +293,4 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sCustomer') IS NOT NULL
 		DROP TABLE #sCustomer
 END
-
 GO

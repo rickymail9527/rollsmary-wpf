@@ -237,5 +237,3 @@ BEGIN
 END
 
 GO
-GRANT EXECUTE ON  [apiGet].[UO_GetAgentSummaryDetail] TO [ITUserSU]
-GO

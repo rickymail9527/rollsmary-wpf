@@ -64,7 +64,9 @@ GO
 			wRemark NVARCHAR(200),
 			wCustomerRid BIGINT,
 			wDepositor nvarchar(50),
-			wIDNo varchar(50)
+			wIDNo varchar(50),
+			wIsOneToOneProgram CHAR(1),
+			wIsHiddenPlay CHAR(1)
 	    )
 
 	    -- better don't put everything within try, for example
@@ -122,7 +124,9 @@ GO
 						wRemark,
 						wCustomerRid,
 						wDepositor,
-						wIDNo
+						wIDNo,
+						wIsOneToOneProgram,
+						wIsHiddenPlay
 						)
 				SELECT
 	            		RowID,
@@ -144,7 +148,9 @@ GO
 						wRemark,
 						ISNULL(wCustomerRid,0),
 						ISNULL(wDepositor,''),
-						ISNULL(wIDNo,'') 
+						ISNULL(wIDNo,'') ,
+						ISNULL(wIsOneToOneProgram,'N'),
+						ISNULL(wIsHiddenPlay,'N')
 				FROM
 					#sDataSet_SetRollingCentre rc
 	        END
@@ -169,7 +175,10 @@ GO
 						rc.wPlayType = tmp.wPlayType,
 						rc.wCustomerRid=ISNULL(tmp.wCustomerRid,0),
 						rc.wDepositor=ISNULL(tmp.wDepositor,''), 
-						rc.wIDNo=ISNULL(tmp.wIDNo,'')
+						rc.wIDNo=ISNULL(tmp.wIDNo,''),
+						rc.wIsOneToOneProgram = ISNULL(tmp.wIsOneToOneProgram,'N'),
+						rc.wIsHiddenPlay = ISNULL(tmp.wIsHiddenPlay,'N')
+
 	            FROM
 	            	[dbo].[eRollingCentre] rc
 	            INNER JOIN

@@ -220,4 +220,5 @@ AS
 			AND ( ect.wTranType = @pTranType
 				  OR @pTranType = '' );
 	END;
+
 GO

@@ -240,5 +240,3 @@ END
 
 
 GO
-GRANT EXECUTE ON  [apiGet].[UO_GetSpecialIOUSummary] TO [ITUserSU]
-GO

@@ -35,5 +35,3 @@ CREATE TABLE [opt].[eOPTranDtlSection]
 GO
 ALTER TABLE [opt].[eOPTranDtlSection] ADD CONSTRAINT [PK_opt.eOPTranDtlSection] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'From RollsMary_Operate.dbo.eOperateTranDtl.wGameSite, 用wImportRid(eOperateTranDtlSection.RowID)關聯 OP#35207', 'SCHEMA', N'opt', 'TABLE', N'eOPTranDtlSection', 'COLUMN', N'wGameSite'
-GO

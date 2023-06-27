@@ -6,6 +6,7 @@ CREATE PROCEDURE [util].[GenRptAccTypeWillUpDnDataV4]
 (
 /*
 用於Gen [spq].[GetRptAccTypeWillUpDn]的Data， 因爲要RUN 很久，所以每天8:00 RUN一次 預先Gen Data
+2020-05-06_15:29:30
 
 exec [util].[GenRptAccTypeWillUpDnDataV4] @pDate = NULl
 

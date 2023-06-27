@@ -956,7 +956,7 @@ BEGIN
 				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'CIO' THEN 'CIO'
 				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'PO' THEN 'POKER'
 			END
-			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL' 
+			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE','TIMELY') THEN 'CAPITAL' 
 			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
 			ELSE ISNULL(iou.wRollSource,spiou.wRollSource) END AS wRollSource
 
@@ -1022,7 +1022,7 @@ BEGIN
 				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'CIO' THEN 'CIO'
 				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'PO' THEN 'POKER'
 			END
-			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL' 
+			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE','TIMELY') THEN 'CAPITAL' 
 			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
 			ELSE ISNULL(iou.wRollSource,spiou.wRollSource) END AS wRollSource
 
@@ -1119,7 +1119,7 @@ BEGIN
 			WHEN iou.wTranType = 'CIO' THEN 'CIO'
 			WHEN iou.wTranType = 'PO' THEN 'POKER'
 		 END
-		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL' 
+		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE','TIMELY') THEN 'CAPITAL' 
 		 WHEN iou.wRollSource IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
 		 ELSE iou.wRollSource END AS wRollSource
 		,iou.wRateType 
@@ -1127,7 +1127,7 @@ BEGIN
 		,iou.wSourceCurrCode
 		,iou.wSourceFxRate
 		FROM  #tmpmAgentIOU iou
-		WHERE iou.wRollSource NOT IN ('HOLD_COMM','HOLD_STORE')
+		WHERE iou.wRollSource NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY')
 		AND iou.wMaxIOUHoldAmt = 0
 
 		UNION ALL
@@ -1172,7 +1172,7 @@ BEGIN
 			WHEN iou.wTranType = 'CIO' THEN 'CIO'
 			WHEN iou.wTranType = 'PO' THEN 'POKER'
 		 END
-		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL' 
+		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE','TIMELY') THEN 'CAPITAL' 
 		 WHEN iou.wRollSource IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
 		 WHEN iou.wRollSource = 'POKER' THEN 'POKER' 
 		 ELSE iou.wRollSource END AS wRollSource
@@ -1220,7 +1220,7 @@ BEGIN
 			WHEN iou.wTranType = 'CIO' THEN 'CIO'
 			WHEN iou.wTranType = 'PO' THEN 'POKER'
 		 END
-		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL' 
+		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE','TIMELY') THEN 'CAPITAL' 
 		 WHEN iou.wRollSource IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
 		 WHEN iou.wRollSource = 'POKER' THEN 'POKER' 
 		 ELSE iou.wRollSource END AS wRollSource
@@ -1681,8 +1681,11 @@ BEGIN
 	   --UNION ALL
 	   --SELECT RowID, wInAmt, wTotSettleAmt, wMType, wAgentCodeIn, wActionType, wStatus, wDisable_Permanent, wDisable_Current, wCurrCode  
 	   --FROM arch.vwIOUPenalty AS vip
-     ),
-	cte_AgentIOUPenalty AS (
+    ), cteiou AS (
+		SELECT wRefNo, wTranType, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wIOUType, wCreditDay, wCurDateTime, wPeriodCodeIn, wCheckOutDateTime FROM dbo.eIOUTran iou
+		UNION ALL 
+		SELECT wRefNo, wTranType, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wIOUType, wCreditDay, wCurDateTime, wPeriodCodeIn, wCheckOutDateTime FROM dbo.eSpecialIOUTran iou
+	), cte_AgentIOUPenalty AS (
 		SELECT al.wAgentCodeIn
 		,ISNULL(SUM((eip.wInAmt - eip.wTotSettleAmt) * CASE WHEN ISNULL(iou.wRateType,'D') = 'D' THEN (1 / curr.wFxRate) ELSE (iou.wSourceFxRate * (1 / currSrc.wFxRate)) END),0) AS  wIOUPenalty
 		,ISNULL(eip.wMType,'IOU') AS wMType
@@ -1700,7 +1703,7 @@ BEGIN
 			AND eip.wStatus = 'O'
 			AND eip.wDisable_Permanent != 1
 			AND eip.wDisable_Current != 1
-		LEFT JOIN dbo.eIOUTran iou
+		LEFT JOIN cteiou iou
 			ON RIGHT(iou.wTranType, 1) = 'O'
 			AND iou.wRefNo = eip.wRefNo
 		LEFT JOIN #tmpCurrRate curr

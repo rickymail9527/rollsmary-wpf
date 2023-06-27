@@ -6,6 +6,7 @@ CREATE PROCEDURE [spq].[GetSettleTranRewardsSummary_Report] (
 	/*	
 		exec [spq].[GetSettleTranRewardsSummary_Report] '201510', '1000010180'
 		exec [spq].[GetSettleTranRewardsSummary_Report] '201601', '4000029818'
+		exec [spq].[GetSettleTranRewardsSummary_Report] '201601', '4000029818'　,'Y'
 	*/
 	@pYearMth VARCHAR(6),
 	@pAgentCodeIn VARCHAR(14),
@@ -288,6 +289,30 @@ BEGIN
 		FROM @sCurrCodeDedault cccd
 		LEFT JOIN cteCurExp cce ON cce.wCurrCode = cccd.wCurrCode
 		LEFT JOIN @sMthEndFxRate smefr ON smefr.wCurrCode = cccd.wCurrCode AND smefr.wToCurrCode = 'HKD'
+
+		--------------------
+		--OP#42456, 月結加入額外支出
+		INSERT INTO @sRtn
+		( 
+			wDataType ,
+			wCurrCode ,
+			wFxRate ,
+			wAmount ,
+			wAmountHKD
+		)
+		SELECT 'ADDITIONALFEE', estds.wCurrCode, estds.wFxRate, SUM(ISNULL(estds.wExpense, 0)), SUM(ISNULL(estds.wExpense * estds.wFxRate, 0))
+		FROM dbo.eSettleTran_TryRun est
+		INNER JOIN dbo.eSettleTranDtlSum_TryRun estds
+			ON estds.wAgentCodeIn = est.wAgentCodeIn
+				AND estds.wSettleTranNo = est.wSettleTranNo
+				AND estds.wGuid = est.wGuid
+		WHERE est.wAgentCodeIn = @pAgentCodeIn
+			AND est.wYearMth = @pYearMth
+			AND est.wStatus <> 'X'
+			AND estds.wTranType = 'H_CommDeAddFee'
+			AND estds.wProcessType = 'ADDITIONAL_FEE'
+		GROUP BY estds.wCurrCode, estds.wFxRate
+
 	END
 	ELSE
 	BEGIN
@@ -436,10 +461,35 @@ BEGIN
 		FROM @sCurrCodeDedault cccd
 		LEFT JOIN cteCurExp cce ON cce.wCurrCode = cccd.wCurrCode
 		LEFT JOIN @sMthEndFxRate smefr ON smefr.wCurrCode = cccd.wCurrCode AND smefr.wToCurrCode = 'HKD'
+
+		--------------------
+		--OP#42456, 月結加入額外支出
+		INSERT INTO @sRtn
+		( 
+			wDataType ,
+			wCurrCode ,
+			wFxRate ,
+			wAmount ,
+			wAmountHKD
+		)
+		SELECT 'ADDITIONALFEE', estds.wCurrCode, estds.wFxRate, SUM(ISNULL(estds.wExpense, 0)), SUM(ISNULL(estds.wExpense * estds.wFxRate, 0))
+		FROM dbo.eSettleTran est
+		INNER JOIN dbo.eSettleTranDtlSum estds
+			ON estds.wAgentCodeIn = est.wAgentCodeIn
+				AND estds.wSettleTranNo = est.wSettleTranNo
+				AND estds.wGuid = est.wGuid
+		WHERE est.wAgentCodeIn = @pAgentCodeIn
+			AND est.wYearMth = @pYearMth
+			AND est.wStatus <> 'X'
+			AND estds.wTranType = 'H_CommDeAddFee'
+			AND estds.wProcessType = 'ADDITIONAL_FEE'
+		GROUP BY estds.wCurrCode, estds.wFxRate
+		--------------------
 	END
 
 	
 	SELECT * FROM @sRtn sr
 
 END
+
 GO

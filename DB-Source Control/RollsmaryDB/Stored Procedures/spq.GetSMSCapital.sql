@@ -25,75 +25,80 @@ BEGIN
 		@sAgentPortionStr NVARCHAR(300) = '',
 		@sIsSecretPlay AS CHAR(1)
 		;
+	DECLARE @sCFLabel VARCHAR(30)
+	/*
+	DECLARE @sRtn TABLE(
+		RowID					bigint,
+		wCompNo					int,
+		wCageCodeIn				varchar(14),  	     
+		wDate					date,
+		wCurDateTime			datetime2(7),    
+		wShift					char(1),	     	     
+		wOrgDate				datetime2(7),    
+		wTranType				char(2),	     	     
+		wAgentCodeIn			varchar(14),	     	     
+		wDepositor				nvarchar(30),	     	     
+		wRefNo					varchar(15),	     	     
+		wChipCode				varchar(10),	     	     
+		wAmount					numeric(18,6),    
+		wAmount_ToNew			numeric(18,6),    
+		wTotSetAmt				numeric(18,6),    
+		wType					char(1),	     	     
+		wRemark					nvarchar(500),	     	     
+		wStatus					char(1), 	     
+		wLastSettleDate			date,    
+		wPeriodCodeIn			varchar(14),	     	     
+		wPrtPage				int,
+		wPrtRow					int,
+		wLinkRefNo				varchar(15),	     	     
+		wGuid					varchar(30),	     	     
+		wUpdBy					bigint,
+		wUpdDt					datetime2(7),
+		wCageCName				nvarchar(30),	     	     
+		wAgentCode				nvarchar(20),	     	     
+		wAgentCName				nvarchar(30),	     	     
+		wAgentEName				nvarchar(40),     	     
+		wCurrCode				varchar(3),	     	     
+		wMthInterestAmt			numeric(18,4 ),   
+		wMthInterestAmtGroup	numeric(18,4),    
+		wCapitalAmt				numeric(18,4),    
+		wCapitalAmtGroup		numeric(18,4),    
+		wFreezeAmt				numeric(18,4),    
+		wFreezeAmtGroup			numeric(18,4),    
+		wYellowAmt				numeric(18,4),    
+		wYellowAmtGroup			numeric(18,4),
+		wGroupMarkerAmt			numeric(18,4),    
+		wGroupMarkerAmtGroup	numeric(18,4),  
+		wGrpTotAmt				numeric(18,6 ),   
+		wUsrId					varchar(15),	     	     
+		wUpdByCName				nvarchar(30),	     	     
+		wAuthByUsrId			varchar(15),	     	     
+		wAuthByCName			nvarchar(30),     	     
+		wAgentLine				nvarchar(100),	     	     
+		wMthInterestAmtStr		nvarchar(500),	     	     
+		wCapitalAmtStr			nvarchar(500),	     	     
+		wForeignCapitalAmtStr	nvarchar(500),	     	     
+		wFreezeAmtStr			nvarchar(500),	     	     
+		wHoldChipAmtStr			nvarchar(500),	     	     
+		wOperateAmtStr			nvarchar(500),
+		wGroupMarkerAmtStr		nvarchar(500),	     	     
+		wMthInterestAmtHKD		numeric(38,10),   
+		wCapitalAmtHKD			numeric(38,10),   
+		wForeignCapitalAmtHKD	numeric(38,8),    
+		wFreezeAmtHKD			numeric(38,10),   
+		wOperateAmtHKD			numeric(38,8),    
+		wHoldChipAmtHKD			numeric(38,8), 
+		wGroupMarkerAmtHKD		numeric(38,10),   
+		wBPlayRefNo				varchar(20),	     	     
+		wBPlayIsSecretPlay		char(1),	     	     
+		wBPlayAgentPortionStr	nvarchar(300),
+		wCFLabel				VARCHAR(30)    	     
+	)
 
-	--DECLARE @sRtn TABLE(
-	--	RowID					bigint,
-	--	wCompNo					int,
-	--	wCageCodeIn				varchar(14),  	     
-	--	wDate					date,
-	--	wCurDateTime			datetime2(7),    
-	--	wShift					char(1),	     	     
-	--	wOrgDate				datetime2(7),    
-	--	wTranType				char(2),	     	     
-	--	wAgentCodeIn			varchar(14),	     	     
-	--	wDepositor				nvarchar(30),	     	     
-	--	wRefNo					varchar(15),	     	     
-	--	wChipCode				varchar(10),	     	     
-	--	wAmount					numeric(18,6),    
-	--	wAmount_ToNew			numeric(18,6),    
-	--	wTotSetAmt				numeric(18,6),    
-	--	wType					char(1),	     	     
-	--	wRemark					nvarchar(500),	     	     
-	--	wStatus					char(1), 	     
-	--	wLastSettleDate			date,    
-	--	wPeriodCodeIn			varchar(14),	     	     
-	--	wPrtPage				int,
-	--	wPrtRow					int,
-	--	wLinkRefNo				varchar(15),	     	     
-	--	wGuid					varchar(30),	     	     
-	--	wUpdBy					bigint,
-	--	wUpdDt					datetime2(7),
-	--	wCageCName				nvarchar(30),	     	     
-	--	wAgentCode				nvarchar(20),	     	     
-	--	wAgentCName				nvarchar(30),	     	     
-	--	wAgentEName				nvarchar(40),     	     
-	--	wCurrCode				varchar(3),	     	     
-	--	wMthInterestAmt			numeric(18,4 ),   
-	--	wMthInterestAmtGroup	numeric(18,4),    
-	--	wCapitalAmt				numeric(18,4),    
-	--	wCapitalAmtGroup		numeric(18,4),    
-	--	wFreezeAmt				numeric(18,4),    
-	--	wFreezeAmtGroup			numeric(18,4),    
-	--	wYellowAmt				numeric(18,4),    
-	--	wYellowAmtGroup			numeric(18,4),
-	--	wGroupMarkerAmt			numeric(18,4),    
-	--	wGroupMarkerAmtGroup	numeric(18,4),  
-	--	wGrpTotAmt				numeric(18,6 ),   
-	--	wUsrId					varchar(15),	     	     
-	--	wUpdByCName				nvarchar(30),	     	     
-	--	wAuthByUsrId			varchar(15),	     	     
-	--	wAuthByCName			nvarchar(30),     	     
-	--	wAgentLine				nvarchar(100),	     	     
-	--	wMthInterestAmtStr		nvarchar(500),	     	     
-	--	wCapitalAmtStr			nvarchar(500),	     	     
-	--	wForeignCapitalAmtStr	nvarchar(500),	     	     
-	--	wFreezeAmtStr			nvarchar(500),	     	     
-	--	wHoldChipAmtStr			nvarchar(500),	     	     
-	--	wOperateAmtStr			nvarchar(500),
-	--	wGroupMarkerAmtStr		nvarchar(500),	     	     
-	--	wMthInterestAmtHKD		numeric(38,10),   
-	--	wCapitalAmtHKD			numeric(38,10),   
-	--	wForeignCapitalAmtHKD	numeric(38,8),    
-	--	wFreezeAmtHKD			numeric(38,10),   
-	--	wOperateAmtHKD			numeric(38,8),    
-	--	wHoldChipAmtHKD			numeric(38,8), 
-	--	wGroupMarkerAmtHKD		numeric(38,10),   
-	--	wBPlayRefNo				varchar(20),	     	     
-	--	wBPlayIsSecretPlay		char(1),	     	     
-	--	wBPlayAgentPortionStr	nvarchar(300)	     	     
-	--)
+	SELECT * FROM @sRtn sr 
+	RETURN
+	--*/
 
-	--SELECT * FROM @sRtn sr RETURN
 	;WITH cteAllCapitalTran AS (
 		SELECT RowID, wAgentCodeIn, wCurrCode, wBPlayRefNo, wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, wOrgDate, wTranType,
 		wRefNo, wChipCode, wAmount,  wAmount_ToNew,wTotSetAmt, wType, wRemark, wStatus, wLastSettleDate,  wPeriodCodeIn, wPrtPage, 
@@ -251,6 +256,13 @@ BEGIN
 			GROUP BY 
 				mab.wCurrCode
 			) mab GROUP BY wAmt ORDER BY wAmt FOR XML PATH('')), '')
+
+	SELECT @sCFLabel = mai.wType
+	FROM RollsMary.dbo.mAgentIdentity AS mai
+    WHERE mai.wValue = 'Y'
+          AND mai.wAgentCodeIn = @sAgentCodeIn
+          AND mai.wType IN ( 'CF_INACTIVE' )
+
 	SELECT
     	TOP 1 
     	ct.RowID, ct.wCompNo, ct.wCageCodeIn, ct.wDate, ct.wCurDateTime, ct.wShift, ct.wOrgDate, ct.wTranType, ct.wAgentCodeIn,
@@ -285,7 +297,8 @@ BEGIN
 		ctAmtGroupHKD.wHoldChipAmtHKD AS wHoldChipAmtHKD,
 		ctAmtGroupHKD.wGroupMarkerAmtHKD AS wGroupMarkerAmtHKD,
 		@sBPlayRefNo AS wBPlayRefNo,@sBPlayIsSecretPlay AS wBPlayIsSecretPlay,
-		@sAgentPortionStr AS wBPlayAgentPortionStr
+		@sAgentPortionStr AS wBPlayAgentPortionStr,
+		ISNULL(@sCFLabel,'') AS wCFLabel
     FROM
     	#sAllCapitalTran ct
 	LEFT JOIN 
@@ -342,6 +355,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAllCapitalTran') IS NOT NULL
 		DROP TABLE #sAllCapitalTran;
 END
+
 
 
 

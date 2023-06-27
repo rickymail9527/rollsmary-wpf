@@ -9,7 +9,8 @@ CREATE PROCEDURE [spq].[GetRptMDKPIRollComm] (
 )
 AS
 --DECLARE @pUsrRid BIGINT = 0,
---        @pYearMth VARCHAR(6) = '201510'
+--        @pYearMth VARCHAR(6) = '202005',
+--		@pIncludeProgramRolling AS VARCHAR(1) = 'N'
 /*
 	EXEC spq.GetRptMDKPIRollComm 0, '201808'
 */
@@ -17,6 +18,8 @@ BEGIN
 
     SET NOCOUNT ON;
 
+
+	
 	DECLARE @sRtn TABLE
 	(
 		wUsrRiD            BIGINT,
@@ -469,6 +472,19 @@ BEGIN
 			LEFT JOIN SUNERP.dbo.AgentMDCompInfo AS amci ON amci.RefRID = am.RowID AND amci.RecStatus = 'A'
 			GROUP BY ISNULL(ami.LoyaltyRating, ''),
                      caf.wAgentCodeIn
+		), cteIsCredit AS (
+			SELECT caf.wAgentCodeIn,
+				   (CASE
+						WHEN SUM(ISNULL(ect.wCreditAmt, 0) + ISNULL(ect.wCreditCapitalAmt, 0) + ISNULL(ect.wCreditAmtYellow, 0) + ISNULL(ect.wCreditAmtForeign, 0)) > 0 THEN
+							'Y'
+						ELSE
+							'N'
+					END
+				   ) AS wIsCredit
+			FROM cteAgentFollow       AS caf
+			LEFT JOIN dbo.eCreditTran AS ect
+				ON ect.wAgentCodeIn = caf.wAgentCodeIn AND ect.wStatus = 'O'
+			GROUP BY caf.wAgentCodeIn
 		)
 		INSERT INTO #sTmpAgentMiss
 		(
@@ -499,8 +515,10 @@ BEGIN
 				END
 			   )                                                               AS wIsNationality,
 			   0,
-			   IIF(amd.wCompCnt = 0, 'Y', 'N') AS wIsMDCompInfo,
-			   IIF((fgai.wIsCapital = 'Y' OR fgai.wAgentType = 'AGENT') AND amd.wLoyaltyRating = '', 'Y', 'N') AS wIsMDLoyaltyRating
+			   --IIF(amd.wCompCnt = 0 AND cis.wIsCredit = 'Y', 'Y', 'N') AS wIsMDCompInfo,
+			   --IIF((fgai.wIsCapital = 'Y' OR fgai.wAgentType = 'AGENT') AND amd.wLoyaltyRating = '' AND cis.wIsCredit = 'Y', 'Y', 'N') AS wIsMDLoyaltyRating
+			   'N' AS wIsMDCompInfo,
+			   'N' AS wIsMDLoyaltyRating
 		FROM cteAgentFollow                                 AS caf
 		INNER JOIN dbo.mAgent                               AS ma
 			ON ma.wAgentCodeIn = caf.wAgentCodeIn
@@ -509,8 +527,10 @@ BEGIN
 			ON mae.wAgentCodeIn = ma.wAgentCodeIn
 		INNER JOIN cteAgentRollDayCount AS ardc
 			ON ardc.wAgentCodeIn = caf.wAgentCodeIn
-		INNER JOIN cteAgentMD           AS amd
-			ON amd.wAgentCodeIn = caf.wAgentCodeIn
+		--INNER JOIN cteAgentMD           AS amd
+		--	ON amd.wAgentCodeIn = caf.wAgentCodeIn
+		--INNER JOIN cteIsCredit AS		cis
+		--	ON cis.wAgentCodeIn = caf.wAgentCodeIn
 		WHERE (
 				  ISNULL(ma.wNickName, '') = ''
 				  OR
@@ -522,27 +542,29 @@ BEGIN
 						  AND ISNULL(mae.wProvinceCode, '') = ''
 					  )
 				  )
-				  OR
-				  (
-					  (
-						  (
-							  fgai.wIsCapital = 'Y'
-							  OR fgai.wAgentType = 'AGENT'
-						  )
-						  AND
-						  (
-							  amd.wCompCnt = 0
-							  OR amd.wLoyaltyRating = ''
-						  )
-					  )
-					  OR
-					  (
-						  fgai.wAgentType = 'GAMBLERS'
-						  AND amd.wCompCnt = 0
-					  )
-				  )
+				  --OR
+				  --(
+					 -- ((
+						--  (
+						--	  fgai.wIsCapital = 'Y'
+						--	  OR fgai.wAgentType = 'AGENT'
+						--  )
+						--  AND
+						--  (
+						--	  amd.wCompCnt = 0
+						--	  OR amd.wLoyaltyRating = ''
+						--  )
+					 -- )
+					 -- OR
+					 -- (
+						--  fgai.wAgentType = 'GAMBLERS'
+						--  AND amd.wCompCnt = 0
+					 -- ))
+					 -- AND cis.wIsCredit = 'Y'
+				  --)
 			  )
 			  AND ardc.wRollDayCount >= 3;
+
 
     INSERT INTO #sTeamStructure
     (
@@ -891,7 +913,7 @@ IIF(eftd.wCapitalType IN ( 'C', 'S' ), 'CASH', 'IOU'),
             INNER JOIN #sTmpAgentRollTran AS tart
                 ON tart.wLvlAgentCodeIn = staf.wLvlAgentCodeIn
             LEFT JOIN #sTmpMDCommRateRoll AS stmcrr
-                ON stmcrr.wCurrCode = IIF(tart.wCurrCode NOT IN ( 'HKD', 'CNY' ), 'HKD', tart.wCurrCode)
+                ON stmcrr.wCurrCode = IIF(tart.wCurrCode NOT IN ( 'HKD', 'CNY', 'PHP' ), 'HKD', tart.wCurrCode)
                    AND stmcrr.wGroupID = staf.wGroupID
                    AND stmcrr.wLocation = tart.wLocation
                    AND stmcrr.wType = tart.wType
@@ -988,7 +1010,7 @@ IIF(eftd.wCapitalType IN ( 'C', 'S' ), 'CASH', 'IOU'),
                crts.wTeamName,
                crts.wLvlAgentCodeIn,
 			   crts.wAgentCode_Display,
-               crts.wAgentCName,
+			    crts.wAgentCName,
                --ma.wAgentCode_Display,
                --ma.wCName AS wAgentCName,
                crts.wCurrCode,

@@ -1,0 +1,3 @@
+CREATE SCHEMA [ipt]
+AUTHORIZATION [dbo]
+GO

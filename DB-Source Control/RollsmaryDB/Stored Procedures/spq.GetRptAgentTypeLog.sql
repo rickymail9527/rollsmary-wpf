@@ -8,8 +8,8 @@ CREATE PROCEDURE [spq].[GetRptAgentTypeLog]
 	 exec [spq].[GetRptAgentTypeLog] '1000010180','05/01/2016', '05/31/2017','N'
 	*/
 	@pAgentCodeIn varchar(14) = '',
-	@pFDate DATETIME,
-	@pTDate DATETIME,
+	@pFDate DATETIME2,
+	@pTDate DATETIME2,
 	@pIncludeInactiveAccount AS			VARCHAR(1)
 AS
 BEGIN
@@ -25,6 +25,10 @@ BEGIN
 		wUsrCName nvarchar(30)
 	)
 	SELECT * FROM @sRtn sr RETURN  --*/
+
+	IF DATEDIFF(MONTH, ISNULL(@pFDate, '19900101'), dbo.fnUTC8Now()) >= 6 BEGIN
+		; THROW 99999, 'Date range can only be last 6 months', 1;
+	END
 
 	CREATE TABLE #tmpAgentTypeLog(
 		wUpdDt datetime2,
@@ -77,8 +81,7 @@ BEGIN
 	SELECT * FROM #tmpAgentTypeLog
 	Order by wAgentCode_Display, wUpdDt DESC
 
-	IF OBJECT_ID('tempdb..#tmpAgentTypeLog') IS NOT NULL
-	DROP TABLE #tmpAgentTypeLog
+	DROP TABLE IF EXISTS #tmpAgentTypeLog
 
 END
 

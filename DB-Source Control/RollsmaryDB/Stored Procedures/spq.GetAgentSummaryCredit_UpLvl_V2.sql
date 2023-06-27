@@ -649,7 +649,7 @@ BEGIN
 				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'IO' THEN 'IOU'
 				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'CIO' THEN 'CIO'
 			END
-			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL' 
+			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE','TIMELY') THEN 'CAPITAL' 
 			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
 			ELSE ISNULL(iou.wRollSource,spiou.wRollSource) END AS wRollSource
 
@@ -714,7 +714,7 @@ BEGIN
 				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'IO' THEN 'IOU'
 				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'CIO' THEN 'CIO'
 			END
-			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL' 
+			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE','TIMELY') THEN 'CAPITAL' 
 			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
 			ELSE ISNULL(iou.wRollSource,spiou.wRollSource) END AS wRollSource
 
@@ -909,7 +909,7 @@ BEGIN
 			FROM #tmpAgentLvl_ASCV2 al
 				INNER JOIN dbo.eIOUTran eit WITH (NOLOCK) ON al.wAgentCodeIn = eit.wAgentCodeIn
 			Where eit.wStatus = 'O'
-				AND eit.wTranType IN ('CIO','IO','SO')
+				AND eit.wTranType IN ('CIO','IO','SO','PO')
 				AND eit.wMaxIOUHoldAmt > 0
 
 		UNION ALL
@@ -1062,14 +1062,14 @@ BEGIN
 			WHEN iou.wTranType = 'IO' THEN 'IOU'
 			WHEN iou.wTranType = 'CIO' THEN 'CIO'
 		 END
-		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL' 
+		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE','TIMELY') THEN 'CAPITAL' 
 		 WHEN iou.wRollSource IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
 		 ELSE iou.wRollSource END AS wRollSource
 		,iou.wRateType 
 		,CASE WHEN iou.wCheckOutDateTime IS NULL THEN 'N' ELSE 'Y' END AS wIsSettle
 		FROM #tmpAgentLvl_ASCV2 al
 		INNER JOIN #tmpmAgentIOU iou ON al.wAgentCodeIn = iou.wAgentCodeIn
-		WHERE iou.wRollSource NOT IN ('HOLD_COMM','HOLD_STORE')
+		WHERE iou.wRollSource NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY')
 		AND iou.wMaxIOUHoldAmt = 0
 
 		UNION ALL
@@ -1113,7 +1113,7 @@ BEGIN
 			WHEN iou.wTranType = 'IO' THEN 'IOU'
 			WHEN iou.wTranType = 'CIO' THEN 'CIO'
 		 END
-		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL' 
+		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE','TIMELY') THEN 'CAPITAL' 
 		 WHEN iou.wRollSource IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
 		 ELSE iou.wRollSource END AS wRollSource
 		,iou.wRateType 
@@ -1158,7 +1158,7 @@ BEGIN
 			WHEN iou.wTranType = 'IO' THEN 'IOU'
 			WHEN iou.wTranType = 'CIO' THEN 'CIO'
 		 END
-		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL' 
+		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE','TIMELY') THEN 'CAPITAL' 
 		 WHEN iou.wRollSource IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
 		 ELSE iou.wRollSource END AS wRollSource
 		,iou.wRateType 
@@ -3532,6 +3532,4 @@ END
 
 
 
-GO
-GRANT EXECUTE ON  [spq].[GetAgentSummaryCredit_UpLvl_V2] TO [ITUserSU]
 GO

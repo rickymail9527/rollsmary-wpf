@@ -95,5 +95,3 @@ CREATE UNIQUE NONCLUSTERED INDEX [eRollTranDtlRatio_idx03] ON [dbo].[eRollTranDt
 GO
 CREATE NONCLUSTERED INDEX [PI_eRollTranDtlRatio02] ON [dbo].[eRollTranDtlRatio] ([wRollRatio]) INCLUDE ([wReferRID], [wRollTypeCode]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'CASH/CAPITAL/IOU/CIOU', 'SCHEMA', N'dbo', 'TABLE', N'eRollTranDtlRatio', 'COLUMN', N'wRollTypeCode'
-GO

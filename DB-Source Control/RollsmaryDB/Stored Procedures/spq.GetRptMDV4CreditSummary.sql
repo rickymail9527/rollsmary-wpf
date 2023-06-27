@@ -592,7 +592,7 @@ BEGIN
         FROM dbo.mAgentIOU AS mai WITH (NOLOCK)
         INNER JOIN #sLvAgentLst AS tala  ON mai.wAgentCodeIn = tala.wAgentCodeIn		
 		left JOIN  cteCapitalTranFreezeDtl AS ectfd ON ectfd.wIOUAgentCodeIn = mai.wAgentCodeIn /*AND  ectfd.wLvlAgentCodeIn = @pAgentCodeIn*/ AND  ectfd.wIOURefNo=mai.wRefNo AND mai.wOutstanding=ectfd.wFreezeAmt
-        WHERE mai.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND mai.wOutstandingHKD > 0 AND mai.wOverdue = 'Y'
+        WHERE mai.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE', 'TIMELY' ) AND mai.wOutstandingHKD > 0 AND mai.wOverdue = 'Y'
 		AND (tala.wAgentCodeIn=@pAgentCodeIn OR @pShowSubLevel='Y' ) 
 		AND (ectfd.wIOURefNo IS NULL  )
     )
@@ -851,7 +851,7 @@ BEGIN
 	   --INNER JOIN #tmpCurrRate srcurrList ON miou.wSourceCurrCode = srcurrList.wToCurrCode AND srcurrList.wCurrCode = 'HKD'
 	   --INNER JOIN #sLvAgentLst AS tala ON miou.wAgentCodeIn = tala.wAgentCodeIn --AND ectfd.wAgentCodeIn = tala.wAgentCodeIn
 	   --INNER JOIN #sLvAgentLst AS tala2 ON ectfd.wAgentCodeIn = tala2.wAgentCodeIn
-    --    WHERE  tala.wLvlAgentCodeIn  = @pAgentCodeIn AND miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'Y' --AND ectfd.wEndDate = ''
+    --    WHERE  tala.wLvlAgentCodeIn  = @pAgentCodeIn AND miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE', 'TIMELY' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'Y' --AND ectfd.wEndDate = ''
 		--GROUP BY tala.wLvlAgentCodeIn 
 
 		--SELECT * FROM #sRtn
@@ -909,7 +909,7 @@ BEGIN
 	   INNER JOIN cteMAgentIOUWithType miou ON ectfd.wIOUAgentCodeIn = miou.wAgentCodeIn AND ectfd.wIOURefNo = miou.wRefNo
 	   INNER JOIN #tmpCurrRate currList ON miou.wCurrCode = currList.wToCurrCode AND currList.wCurrCode = 'HKD'
 	   INNER JOIN #tmpCurrRate srcurrList ON miou.wSourceCurrCode = srcurrList.wToCurrCode AND srcurrList.wCurrCode = 'HKD'
-	   WHERE  /*ectfd.wAgentCodeIn = @pAgentCodeIn AND */ectfd.wIOUAgentCodeIn=@pAgentCodeIn AND  miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'Y'
+	   WHERE  /*ectfd.wAgentCodeIn = @pAgentCodeIn AND */ectfd.wIOUAgentCodeIn=@pAgentCodeIn AND  miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE', 'TIMELY' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'Y'
 	   GROUP BY ectfd.wIOUAgentCodeIn
 	),
 	  ctelvlAgentFreezeDataByType AS (
@@ -930,7 +930,7 @@ BEGIN
 	   INNER JOIN #tmpCurrRate srcurrList ON miou.wSourceCurrCode = srcurrList.wToCurrCode AND srcurrList.wCurrCode = 'HKD'
 	   INNER JOIN #sLvAgentLst AS tala ON miou.wAgentCodeIn = tala.wAgentCodeIn --AND ectfd.wAgentCodeIn=tala.wAgentCodeIn
 	   --INNER JOIN #sLvAgentLst AS tala2 ON ectfd.wAgentCodeIn = tala2.wAgentCodeIn
-        WHERE  tala.wLvlAgentCodeIn  = @pAgentCodeIn AND miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'Y'
+        WHERE  tala.wLvlAgentCodeIn  = @pAgentCodeIn AND miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE', 'TIMELY' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'Y'
 		GROUP BY tala.wLvlAgentCodeIn 
 	   ),	
 	  cteAgentFreezeDataByType_N AS (
@@ -949,7 +949,7 @@ BEGIN
 	   INNER JOIN cteMAgentIOUWithType miou ON ectfd.wIOUAgentCodeIn = miou.wAgentCodeIn AND ectfd.wIOURefNo = miou.wRefNo
 	   INNER JOIN #tmpCurrRate currList ON miou.wCurrCode = currList.wToCurrCode AND currList.wCurrCode = 'HKD'
 	   INNER JOIN #tmpCurrRate srcurrList ON miou.wSourceCurrCode = srcurrList.wToCurrCode AND srcurrList.wCurrCode = 'HKD'
-	   WHERE /*ectfd.wAgentCodeIn = @pAgentCodeIn AND */ectfd.wIOUAgentCodeIn=@pAgentCodeIn AND  miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'N'
+	   WHERE /*ectfd.wAgentCodeIn = @pAgentCodeIn AND */ectfd.wIOUAgentCodeIn=@pAgentCodeIn AND  miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE', 'TIMELY' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'N'
 	   GROUP BY ectfd.wIOUAgentCodeIn
 	),
 	  ctelvlAgentFreezeDataByType_N AS (
@@ -971,7 +971,7 @@ BEGIN
 	   INNER JOIN #sLvAgentLst AS tala
         ON miou.wAgentCodeIn = tala.wAgentCodeIn 
 		--INNER JOIN #sLvAgentLst AS tala2 ON ectfd.wAgentCodeIn = tala2.wAgentCodeIn
-        WHERE  tala.wLvlAgentCodeIn  = @pAgentCodeIn AND miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'N'
+        WHERE  tala.wLvlAgentCodeIn  = @pAgentCodeIn AND miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE', 'TIMELY' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'N'
 		GROUP BY  tala.wLvlAgentCodeIn  
 	   )
 	    UPDATE rtn SET

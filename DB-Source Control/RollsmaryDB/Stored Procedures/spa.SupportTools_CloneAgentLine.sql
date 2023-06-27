@@ -680,7 +680,7 @@ BEGIN
 						wIsSupremacy, wStoreOutPeriodLimit, wStoreOutPeriodLimitAmt, wStoreOutOneTimeLimit, wStoreOutOneTimeLimitAmt, wIsManualAgentType, wIsPatron, wIsMDCount, wMDAdjust, 
 						wIsNewsSubscripted, wIsIntroSunChat, wIsOnDontDisturbList, wAgentTypeRemark, wExtGrpProfitRate, wIsExtGrp, wLabelCashSecretPlay, wLabelCreditSecretPlay, wLabelIsFreeMargin, 
 						wIsFamous, wSunAppTransferLimit, wIsSunAppTransfer, wIsSpecApprovedCredit, wProvinceCode, wCityCode, wCountyCode, wStreetCode, wIsCompRelate, wAgentCodeIn_CompRelate, wStatusRecoverCount, wFollowByUsrID, 
-						wAuRemark, wAuRemarkValue, wIsSpecialCreateAcct, wSpecialCreateDept, wSpecialCreateContent, wIsSpecialCreateQualified, wOtherLineGrpStoreNegative, wOtherLineGrpStoreNegativeAmt)
+						wAuRemark, wAuRemarkValue, wIsSpecialCreateAcct, wSpecialCreateDept, wSpecialCreateContent, wIsSpecialCreateQualified, wOtherLineGrpStoreNegative, wOtherLineGrpStoreNegativeAmt,wIsCFTransfer)
 				SELECT sal.wAgentCodeIn, maeOrg.wOutsideCreditRemark, maeOrg.wIntroducerCredit, wUpdBy = IIF(ISNULL(@pUpdBy,0) > 0, @pUpdBy, maeOrg.wUpdBy), wUpdDt = @sNow, maeOrg.wStopM, maeOrg.wStopSettleTran,
 					maeOrg.wCreditBlackList, maeOrg.wLastSettleDt, maeOrg.wLastOverdueSettleDt, maeOrg.wExpCreditAmt, maeOrg.wStopExp, maeOrg.wExpAutoPay, maeOrg.wMarketLevelType,
 					maeOrg.wAccAppFormData, maeOrg.wAccAppFormSignRID, maeOrg.wSmallAmount, maeOrg.wRollSMSUnderAgent, maeOrg.wDownloadSunCityApp, maeOrg.wSubscribeSunCity, maeOrg.wIntroSunChat, 
@@ -690,7 +690,7 @@ BEGIN
 					maeOrg.wExtGrpProfitRate, maeOrg.wIsExtGrp, maeOrg.wLabelCashSecretPlay, maeOrg.wLabelCreditSecretPlay, maeOrg.wLabelIsFreeMargin, maeOrg.wIsFamous, maeOrg.wSunAppTransferLimit, maeOrg.wIsSunAppTransfer,
 					maeOrg.wIsSpecApprovedCredit, maeOrg.wProvinceCode, maeOrg.wCityCode, maeOrg.wCountyCode, maeOrg.wStreetCode, maeOrg.wIsCompRelate, maeOrg.wAgentCodeIn_CompRelate, maeOrg.wStatusRecoverCount, 
 					maeOrg.wFollowByUsrID, maeOrg.wAuRemark, maeOrg.wAuRemarkValue, maeOrg.wIsSpecialCreateAcct, maeOrg.wSpecialCreateDept, maeOrg.wSpecialCreateContent, maeOrg.wIsSpecialCreateQualified, 
-					maeOrg.wOtherLineGrpStoreNegative, maeOrg.wOtherLineGrpStoreNegativeAmt
+					maeOrg.wOtherLineGrpStoreNegative, maeOrg.wOtherLineGrpStoreNegativeAmt, maeOrg.wIsCFTransfer
 					FROM dbo.mAgentExt AS maeOrg
 					INNER JOIN cteAllAgent AS sal ON sal.wAgentCodeIn_From = maeOrg.wAgentCodeIn;
 			END

@@ -28,6 +28,8 @@ BEGIN
 		ac.wType = 'RESERVED_ACC_NO' 
 	AND 
 		ac.wValue = @pAgentCodeOld 
+	AND
+		ac.wValue <> ''
 	AND 
 		(ac.wYearMth = '' OR ac.wYearMth >= FORMAT(dbo.fnUTC8Now(), 'yyyyMM'))
 END

@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE  [apiGet].[SUN_GetAgentExpenseDetail]
 (	
 	/*
@@ -129,4 +130,11 @@ BEGIN
 	ORDER BY 
 		c.wCurrCode, c.wCurDateTime DESC
 END
+
+
+
+
+
+
+
 GO

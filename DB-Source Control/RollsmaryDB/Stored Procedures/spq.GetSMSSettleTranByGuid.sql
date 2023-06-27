@@ -10,8 +10,106 @@ CREATE PROCEDURE [spq].[GetSMSSettleTranByGuid]
 AS
 BEGIN
 	SET NOCOUNT ON;
+	----DBML
+	/*
+	DECLARE @sRtn TABLE
+	(
+		RowID                         BIGINT         NOT NULL,
+		wCompNo                       INT            NOT NULL,
+		wCageCodeIn                   VARCHAR(14)    NOT NULL,
+		wSettleTranNo                 VARCHAR(14),
+		wYearMth                      VARCHAR(6),
+		wDate                         DATE,
+		wCurDateTime                  DATETIME2,
+		wShift                        CHAR(1),
+		wSettleType                   VARCHAR(1),
+		wAgentCodeIn                  VARCHAR(14),
+		wCurrCode                     VARCHAR(3),
+		wC_Roll                       DECIMAL(18, 4),
+		wC_Comm                       DECIMAL(18, 4),
+		wC_Drink                      DECIMAL(18, 4),
+		wS_Roll                       DECIMAL(18, 4),
+		wS_Comm                       DECIMAL(18, 4),
+		wS_Drink                      DECIMAL(18, 4),
+		wI_Roll                       DECIMAL(18, 4),
+		wI_Comm                       DECIMAL(18, 4),
+		wI_Drink                      DECIMAL(18, 4),
+		wCI_Roll                      DECIMAL(18, 4),
+		wCI_Comm                      DECIMAL(18, 4),
+		wCI_Drink                     DECIMAL(18, 4),
+		wBFDrink                      DECIMAL(18, 4),
+		wBFDrinkDeduct                DECIMAL(18, 4),
+		wBFExp                        DECIMAL(18, 4),
+		wBFExpDeduct                  DECIMAL(18, 4),
+		wPenalty                      DECIMAL(18, 4),
+		wPenaltyDeduct                DECIMAL(18, 4),
+		wCurTotComm                   DECIMAL(18, 4),
+		wCurTotDrink                  DECIMAL(18, 4),
+		wCurTotExp                    DECIMAL(18, 4),
+		wCurTotExp_Card               DECIMAL(18, 4),
+		wDrinkToNextMonth             DECIMAL(18, 4),
+		wDrinkToCash                  DECIMAL(18, 4),
+		wDrinkRemain                  DECIMAL(18, 4),
+		wExpRemain                    DECIMAL(18, 4),
+		wExpRemainFinal_Normal        DECIMAL(18, 4),
+		wExpRemainFinal_Card          DECIMAL(18, 4),
+		wCommission                   DECIMAL(18, 4),
+		wCommissionCutoff             DECIMAL(18, 4),
+		wStatus                       CHAR(1)        NOT NULL,
+		wPaidCompNo                   INT,
+		wPaidDate                     DATE,
+		wPaidShift                    VARCHAR(1),
+		wPaidBy                       BIGINT,
+		wPaidDt                       DATETIME2,
+		wUpdBy                        BIGINT,
+		wUpdDt                        DATETIME2,
+		wSettleLineGrp                NVARCHAR(10),
+		wCurTotDrinkRemain            DECIMAL(18, 4),
+		wPaidByCName                  NVARCHAR(30),
+		wPaidByEName                  NVARCHAR(40),
+		wPaidByUsrId                  VARCHAR(15),
+		wPaidCompCName                NVARCHAR(40),
+		wPaidCompEName                NVARCHAR(50),
+		wAgentCode                    NVARCHAR(20),
+		wAgentCName                   NVARCHAR(30),
+		wAgentEName                   NVARCHAR(40),
+		wLineGrp                      NVARCHAR(10),
+		wViewGrp                      NVARCHAR(10),
+		wIOUAmt                       DECIMAL(38, 4),
+		wAgentCode_Display            NVARCHAR(30),
+		wRecByCName                   NVARCHAR(50),
+		wRemark                       NVARCHAR(500),
+		wRemarkCancel                 NVARCHAR(500),
+		wDrinkToCashRate              DECIMAL(18, 4),
+		wCurTotExp_Org                DECIMAL(18, 4),
+		wCurTotExp_CardOrg            DECIMAL(18, 4),
+		wCurTotExpFxRate              DECIMAL(12, 6),
+		wGlobalPoint_InHKD            DECIMAL(18, 4),
+		wGlobalPointUse_InHKD         DECIMAL(18, 4),
+		wGlobalPointUse_InForeignCurr DECIMAL(18, 4),
+		wGlobalPointFxRateToLocal     DECIMAL(12, 6),
+		wCommissionCutoffHKD          DECIMAL(18, 4),
+		wRealCommissionCutoffHKD      DECIMAL(31, 10),
+		wLocationGrp                  VARCHAR(15),
+		wLocationName                 NVARCHAR(50),
+		wLocationEName                VARCHAR(30),
+		wCentralUpdBy                 BIGINT,
+		wCentralUpdbyCName            NVARCHAR(30),
+		wAuthBy                       BIGINT,
+		wAuthByCName                  NVARCHAR(30),
+		wAuthByUsrId                  VARCHAR(15),
+		wIVRAuthBy                    VARCHAR(14),
+		wIVRAuthByCName               NVARCHAR(30),
+		wIVRAuthDt                    DATETIME2,
+		wCustomerRid                  BIGINT,
+		wBFExpAmt                     DECIMAL(38, 4),
+		wIsTryRun                     BIT,
+		wCFLabel                      VARCHAR(30)
+	);
+	SELECT * FROM @sRtn RETURN
+    --*/
 	
-	    WITH cteAllBFTran AS (
+	    ;WITH cteAllBFTran AS (
 		  SELECT wAgentCodeIn, wInAmtHKD, wTotSetAmtHKD, wItemGrp, wStatus FROM dbo.eBFTran AS ebt
 		  UNION ALL
 		  SELECT wAgentCodeIn, wInAmtHKD, wTotSetAmtHKD, wItemGrp, wStatus FROM arch.vwBFTran AS vbt
@@ -35,6 +133,7 @@ BEGIN
 			wGlobalPoint_InHKD, wGlobalPointUse_InHKD, wGlobalPointUse_InForeignCurr,
 			wGlobalPointFxRateToLocal, wCommissionCutoffHKD, wLocationGrp, wCentralUpdBy, wAuthBy, wIVRAuthBy, wIVRAuthDt 
 			FROM dbo.eSettleTran AS est
+			WHERE wGuid = @pGuid
 			UNION ALL
 			SELECT RowID, wCompNo, wCageCodeIn, wSettleTranNo, wYearMth, wDate, wCurDateTime, wShift, 
 			wSettleType, wAgentCodeIn, wCurrCode, wC_Roll, wC_Comm, wC_Drink, 
@@ -49,6 +148,15 @@ BEGIN
 			wGlobalPoint_InHKD, wGlobalPointUse_InHKD, wGlobalPointUse_InForeignCurr,
 			wGlobalPointFxRateToLocal, wCommissionCutoffHKD, wLocationGrp, wCentralUpdBy, wAuthBy, wIVRAuthBy, wIVRAuthDt
 			FROM arch.vwSettleTran AS vst
+			WHERE wGuid = @pGuid
+		),
+		CFLabel AS (
+			SELECT t.wAgentCodeIn, MAX(mai.wType) AS wCFLabel
+			FROM cteAllSettleTran t
+			INNER JOIN RollsMary.dbo.mAgentIdentity AS mai ON mai.wAgentCodeIn = t.wAgentCodeIn
+			WHERE mai.wValue = 'Y'
+			AND mai.wType IN ( 'CF_INACTIVE', 'CF_NON_STANDARD' )-- OP#45202[SMS]合資不活躍/合資不達標label結餘顯示
+			GROUP BY t.wAgentCodeIn
 		)
 		SELECT
 			st.RowID, st.wCompNo, st.wCageCodeIn, st.wSettleTranNo, st.wYearMth, st.wDate, st.wCurDateTime, st.wShift, 
@@ -78,7 +186,8 @@ BEGIN
 			st.wCentralUpdBy as wCentralUpdBy, cent.wCName as wCentralUpdbyCName,
 			st.wAuthBy AS wAuthBy, auth.wCName AS wAuthByCName,auth.wUsrId AS wAuthByUsrId,
 			st.wIVRAuthBy AS wIVRAuthBy, ivr.wCName as wIVRAuthByCName, st.wIVRAuthDt as wIVRAuthDt, st.wCustomerRid AS wCustomerRid,
-			bfexp.wBFExpAmt,CONVERT(BIT, 0) AS wIsTryRun
+			bfexp.wBFExpAmt,CONVERT(BIT, 0) AS wIsTryRun,
+			ISNULL(cfl.wCFLabel,'') AS wCFLabel-- OP#45202[SMS]合資不活躍/合資不達標label結餘顯示
 		FROM
 			cteAllSettleTran st
 		LEFT JOIN
@@ -94,7 +203,7 @@ BEGIN
 				SUM(wAmountHKD - wTotSetAmtHKD) as wIOUAmt
 			FROM  
 				cteAllIOUTran 
-			WHERE wTranType IN ('IO','SO','CIO') and wStatus ='O'
+			WHERE wTranType IN ('IO','SO','CIO','PO') and wStatus ='O'
 			GROUP BY
 				wAgentCodeIn
 			) AS iou ON iou.wAgentCodeIn = st.wAgentCodeIn
@@ -130,6 +239,7 @@ BEGIN
 			GROUP BY
 				wAgentCodeIn
 		) AS bfexp ON bfexp.wAgentCodeIn =st.wAgentCodeIn
+		LEFT JOIN CFLabel cfl ON cfl.wAgentCodeIn = st.wAgentCodeIn
 		  WHERE 
 		  st.wGuid = @pGuid
 END

@@ -421,7 +421,7 @@ BEGIN TRY
 			 BEGIN
 				SET @sAgentCode_GroupFormat = '<wGroupNo><wAgentNo>'
 			 END
-		  SET @wAgentCode = REPLACE(REPLACE(@sAgentCode_GroupFormat, '<wGroupNo>', @wGroupNo), '<wAgentNo>', @wAgentNo);
+		  SET @wAgentCode = REPLACE(REPLACE(REPLACE(@sAgentCode_GroupFormat, '<wGroupNo>', @wGroupNo), '<wAgentNo>', @wAgentNo), '<wShareGrp>', @wShareGrp);
 	   END
     ----------------------------------------------------------------------------------------------
     -- **** For wAgentCode_Src *****	
@@ -437,7 +437,7 @@ BEGIN TRY
 			 BEGIN
 				SET @sAgentCode_SrcFormat = '<wGroupNo><wAgentNo>'
 			 END
-		  SET @wAgentCode_Src = REPLACE(REPLACE(@sAgentCode_SrcFormat, '<wGroupNo>', @wGroupNo), '<wAgentNo>', @wAgentNo);
+		  SET @wAgentCode_Src = REPLACE(REPLACE(REPLACE(@sAgentCode_SrcFormat, '<wGroupNo>', @wGroupNo), '<wAgentNo>', @wAgentNo), '<wShareGrp>', @wShareGrp);
 	   END
     ----------------------------------------------------------------------------------------------
     -- **** For wAgentCode_Display [(<wShareGrp>) <wAgentCode>] *****	
@@ -852,7 +852,7 @@ BEGIN TRY
 			   @wUpdDt AS wUpdDt
 			   FOR XML RAW('Record'), ROOT('DataSet'));
 
-	EXEC [spa].[SetAgentExt] @dExtDataXml, 'I', @pRowCompNo, 'N', '', @pRtnCode, @pErrMessage
+	EXEC [spa].[SetAgentExt] @dExtDataXml, 'I', @pRowCompNo, 'N', '',NULL, @pRtnCode, @pErrMessage
 
 	IF (@pRtnCode != 0)
 	BEGIN	 
@@ -1126,7 +1126,7 @@ BEGIN TRY
 				   @wUpdDt AS wUpdDt
 				   FOR XML RAW('Record'), ROOT('DataSet'));
 
-		EXEC [spa].[SetAgentExt] @dAuthExtDataXml, 'I', @pRowCompNo, 'N', '', @pRtnCode, @pErrMessage
+		EXEC [spa].[SetAgentExt] @dAuthExtDataXml, 'I', @pRowCompNo, 'N', '',NULL, @pRtnCode, @pErrMessage
 		--OP#20114
 		IF (@wAuComm = 'Y')
 		BEGIN
@@ -2141,51 +2141,51 @@ BEGIN TRY
 
 	/************************************************/
 	-- send Email when create agent
-    DECLARE @sRecipients VARCHAR(MAX)
-    DECLARE @sSubject NVARCHAR(100)
-    DECLARE @sMessage NVARCHAR(200)
-    BEGIN TRY
-	   SELECT
-			@sRecipients = wValue
-	   FROM mSysTable
-	   WHERE wItemCode = 'NOTIFY_AG_CHG'
-		AND wType = 'EMAIL'
-	   IF @sRecipients != ''
-	  AND ISNULL(@wAuthIdentity, '') != 'ASSISTANT'
-	  AND ISNULL(@wAuthIdentity, '') != 'BOSS'
-	  AND ISNULL(@wAuthIdentity, '') != 'MDBOSS'
-		  BEGIN
-			 SET @sSubject = N'新開戶口 ' + @wAgentCode
-			 SET @sMessage = N'新開戶口 : (' + @wAgentCode + N') ' + @wCName
-			 EXEC msdb.dbo.sp_send_dbmail 'SUNCITY', @recipients = @sRecipients,
-			 @subject = @sSubject,
-			 @body = @sMessage,
-			 @body_format = 'TEXT';
-		  END
-    END TRY
-    BEGIN CATCH
-    END CATCH
+  --  DECLARE @sRecipients VARCHAR(MAX)
+  --  DECLARE @sSubject NVARCHAR(100)
+  --  DECLARE @sMessage NVARCHAR(200)
+  --  BEGIN TRY
+	 --  SELECT
+		--	@sRecipients = wValue
+	 --  FROM mSysTable
+	 --  WHERE wItemCode = 'NOTIFY_AG_CHG'
+		--AND wType = 'EMAIL'
+	 --  IF @sRecipients != ''
+	 -- AND ISNULL(@wAuthIdentity, '') != 'ASSISTANT'
+	 -- AND ISNULL(@wAuthIdentity, '') != 'BOSS'
+	 -- AND ISNULL(@wAuthIdentity, '') != 'MDBOSS'
+		--  BEGIN
+		--	 SET @sSubject = N'新開戶口 ' + @wAgentCode
+		--	 SET @sMessage = N'新開戶口 : (' + @wAgentCode + N') ' + @wCName
+		--	 EXEC msdb.dbo.sp_send_dbmail 'SUNCITY', @recipients = @sRecipients,
+		--	 @subject = @sSubject,
+		--	 @body = @sMessage,
+		--	 @body_format = 'TEXT';
+		--  END
+  --  END TRY
+  --  BEGIN CATCH
+  --  END CATCH
     /************************************************/
 
 	-- Process Sync Api
-	IF (@wAppliedBy = 'HOLDER') BEGIN
-		EXEC [spa].[SynRecToOtherParties]
-			@pCompMainNo = @pRowCompNo,
-			@pActionName = N'AGENT',
-			@pSyncRefRowID = @Auth_RowID,
-			@pSyncData = NULL,
-			@pActionType = N'I',
-			@pErrCode = @vSync_ErrCode OUTPUT,
-			@pErrMsg = @vSync_ErrMsg OUTPUT
-	END	
-	EXEC [spa].[SynRecToOtherParties]
-		@pCompMainNo = @pRowCompNo,
-		@pActionName = N'AGENT',
-		@pSyncRefRowID = @RowID,
-		@pSyncData = NULL,
-		@pActionType = N'I',
-		@pErrCode = @vSync_ErrCode OUTPUT,
-		@pErrMsg = @vSync_ErrMsg OUTPUT
+	--IF (@wAppliedBy = 'HOLDER') BEGIN
+	--	EXEC [spa].[SynRecToOtherParties]
+	--		@pCompMainNo = @pRowCompNo,
+	--		@pActionName = N'AGENT',
+	--		@pSyncRefRowID = @Auth_RowID,
+	--		@pSyncData = NULL,
+	--		@pActionType = N'I',
+	--		@pErrCode = @vSync_ErrCode OUTPUT,
+	--		@pErrMsg = @vSync_ErrMsg OUTPUT
+	--END	
+	--EXEC [spa].[SynRecToOtherParties]
+	--	@pCompMainNo = @pRowCompNo,
+	--	@pActionName = N'AGENT',
+	--	@pSyncRefRowID = @RowID,
+	--	@pSyncData = NULL,
+	--	@pActionType = N'I',
+	--	@pErrCode = @vSync_ErrCode OUTPUT,
+	--	@pErrMsg = @vSync_ErrMsg OUTPUT
 
 	/* Move to sp [spa].[SynRecToOtherParties] 
 	/************************************************/
@@ -2542,4 +2542,6 @@ begin catch
 
 END CATCH
 --ENDREGION
+
+
 GO

@@ -15,7 +15,8 @@ CREATE PROCEDURE  [apiGet].[Finance_GetSubAgentLevelInfo]
 	
 	@pAgentCodeIn	VARCHAR(14),		
 	@pPageNo		INT = 0,
-	@pPageSize		INT = 100
+	@pPageSize		INT = 100,
+	@pAppType VARCHAR(20)=''       
 
 )
 AS

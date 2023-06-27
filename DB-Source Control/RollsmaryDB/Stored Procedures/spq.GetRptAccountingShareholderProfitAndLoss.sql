@@ -4,7 +4,8 @@ SET ANSI_NULLS ON
 GO
 
 
-CREATE PROCEDURE [spq].[GetRptAccountingShareholderProfitAndLoss] ( /*
+CREATE PROCEDURE [spq].[GetRptAccountingShareholderProfitAndLoss] ( 
+/*
 		股東盈虧報表 (OP#15916)
 		EXEC spq.GetRptAccountingShareholderProfitAndLoss '2015-10-09'	
 		
@@ -681,5 +682,6 @@ AS
             DROP TABLE #TelebetTranAPlayBEX_Cal;
 
     END;
+
 
 GO

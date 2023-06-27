@@ -227,6 +227,7 @@ BEGIN
 	WHERE emefr.wYearMth = @pYearMth
 		AND emefr.wLineGrp = ''
 		AND emefr.wType = 'MTH_END_SETTLE'
+		AND NOT EXISTS (SELECT 1 FROM dbo.eMthEndFxRate AS m WHERE m.wCurrCode = emefr.wCurrCode AND wFxRateDaily = 1 AND wFxRateDivideDaily = 1) -- 5-6-2023 David
 	GROUP BY emefr.wCurrCode
 
 	---------------

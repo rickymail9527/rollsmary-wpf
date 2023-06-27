@@ -30,8 +30,8 @@ CREATE PROCEDURE [spq].[GetRptBusinessRollingSum] (
 	@pRollingForeign int = 0, 
 	@pMarketLevelType VARCHAR(20) = 'EMPTY',
 	@pRtnCur VARCHAR(3),
-	@pAccountType VARCHAR(100)
-	
+	@pAccountType VARCHAR(100),
+	@pWithHiddenPlay VARCHAR(1) = 'N' --OP#44927,保密玩
 	)
 AS
 BEGIN
@@ -385,8 +385,14 @@ BEGIN
 			mabrm.wYearMth,
 			mabrm.wCurrCode,
 			'I',
-			SUM(mabrm.wRollingAPlay + (mabrm.wRollingInstantSettledAPlay *-1) + (mabrm.wRollingInstantSettledBPlay *-1)),
-			SUM(mabrm.wRollingAPlayHKD + (mabrm.wRollingInstantSettledAPlayHKD *-1) + (mabrm.wRollingInstantSettledBPlayHKD *-1))
+			CASE WHEN @pWithHiddenPlay = 'Y' 
+				THEN SUM(mabrm.wRollingAPlay + (mabrm.wRollingInstantSettledAPlay *-1) + (mabrm.wRollingInstantSettledBPlay *-1))
+				ELSE SUM(mabrm.wRollingAPlay + (mabrm.wRollingInstantSettledAPlay *-1) + (mabrm.wRollingInstantSettledBPlay *-1)) 
+					- SUM(mabrm.wRollingAPlay_HiddenPlay + (mabrm.wRollingInstantSettledAPlay_HiddenPlay *-1) + (mabrm.wRollingInstantSettledBPlay_HiddenPlay *-1)) END,--OP#44927,保密玩
+			CASE WHEN @pWithHiddenPlay = 'Y' 
+				THEN SUM(mabrm.wRollingAPlayHKD + (mabrm.wRollingInstantSettledAPlayHKD *-1) + (mabrm.wRollingInstantSettledBPlayHKD *-1))
+				ELSE SUM(mabrm.wRollingAPlayHKD + (mabrm.wRollingInstantSettledAPlayHKD *-1) + (mabrm.wRollingInstantSettledBPlayHKD *-1))
+					- SUM(mabrm.wRollingAPlayHKD_HiddenPlay + (mabrm.wRollingInstantSettledAPlayHKD_HiddenPlay *-1) + (mabrm.wRollingInstantSettledBPlayHKD_HiddenPlay *-1)) END--OP#44927,保密玩
 		FROM dbo.mAgentBalRollingMonth mabrm
 		INNER JOIN dbo.mCompany mc
 			ON mc.wCompNo = mabrm.wCompNo
@@ -430,8 +436,14 @@ BEGIN
 			SELECT mabrm.wAgentCodeIn,
 				mabrm.wYearMth,
 				mabrm.wCurrCode,
-				SUM(mabrm.wRollingAPlay + (mabrm.wRollingInstantSettledAPlay *-1) + (mabrm.wRollingInstantSettledBPlay *-1)) AS wRolling,
-				SUM(mabrm.wRollingAPlayHKD + (mabrm.wRollingInstantSettledAPlayHKD *-1) + (mabrm.wRollingInstantSettledBPlayHKD *-1)) AS wRollingHKD
+				CASE WHEN @pWithHiddenPlay = 'Y' 
+					THEN SUM(mabrm.wRollingAPlay + (mabrm.wRollingInstantSettledAPlay *-1) + (mabrm.wRollingInstantSettledBPlay *-1))
+					ELSE SUM(mabrm.wRollingAPlay + (mabrm.wRollingInstantSettledAPlay *-1) + (mabrm.wRollingInstantSettledBPlay *-1))
+						- SUM(mabrm.wRollingAPlay_HiddenPlay + (mabrm.wRollingInstantSettledAPlay_HiddenPlay *-1) + (mabrm.wRollingInstantSettledBPlay_HiddenPlay *-1)) END AS wRolling,--OP#44927,保密玩
+				CASE WHEN @pWithHiddenPlay = 'Y' 
+					THEN SUM(mabrm.wRollingAPlayHKD + (mabrm.wRollingInstantSettledAPlayHKD *-1) + (mabrm.wRollingInstantSettledBPlayHKD *-1))
+					ELSE SUM(mabrm.wRollingAPlayHKD + (mabrm.wRollingInstantSettledAPlayHKD *-1) + (mabrm.wRollingInstantSettledBPlayHKD *-1))
+						- SUM(mabrm.wRollingAPlayHKD_HiddenPlay + (mabrm.wRollingInstantSettledAPlayHKD_HiddenPlay *-1) + (mabrm.wRollingInstantSettledBPlayHKD_HiddenPlay *-1)) END AS wRollingHKD--OP#44927,保密玩
 			FROM dbo.mAgentBalRollingMonth mabrm
 			INNER JOIN dbo.mCompany mc
 				ON mc.wCompNo = mabrm.wCompNo

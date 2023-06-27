@@ -71,8 +71,21 @@ BEGIN
 
     EXEC sp_executesql @sSql;
 	*/
+
+	CREATE TABLE #tmpAgentCodeIn(
+	wAgentCodeIn varchar(14)
+	)
 	
-	SELECT TOP 500 ed.RowID,
+	INSERT INTO #tmpAgentCodeIn
+	(
+	    wAgentCodeIn
+	)
+	SELECT wAgentCodeIn 
+	FROM dbo.mAgentFollow maf
+	--WHERE maf.wStatus = 'A' AND maf.wYearMth = ''
+	GROUP BY maf.wAgentCodeIn
+	
+	SELECT TOP 10 ed.RowID,
 		   ed.wCompNo,
 		   ed.wCageCodeIn,
 		   ed.wRefTable,
@@ -90,16 +103,14 @@ BEGIN
 		   ed.wGuid,
 		   ed.wSizeType
 		   --count(ed.RowID) 
-	FROM dbo.mAgent ma
+	FROM #tmpAgentCodeIn taci
+	INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = taci.wAgentCodeIn
 	LEFT JOIN RollsMary_Doc.dbo.eDocument ed ON ed.wRefRID = ma.RowID AND ed.wRefTable = 'mAgent'
 	 WHERE ed.wDocExt IN ('jpeg', 'jpg', 'png')
 			AND ed.wStatus = 'A'
 			AND ed.wSizeType = 'O'
 			AND ISNULL(ed.wGuid, '') = ''
 			AND ed.wType = 'PHOTO'
-			AND ed.RowID NOT IN (100000041246,100000052888,100000090029,210000033685,500000015212,500000021893,610000011368,700000012875,900000018254,900000018817)
-			AND ma.wStatus <> 'T'
-	ORDER BY ed.RowID
 	
 	IF OBJECT_ID('tempdb..#tmpAgentCodeIn') IS NOT NULL
 		DROP TABLE #tmpAgentCodeIn

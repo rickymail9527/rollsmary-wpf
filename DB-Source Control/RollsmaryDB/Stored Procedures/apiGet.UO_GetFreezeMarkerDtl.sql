@@ -233,6 +233,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#subAgentCodeIn') IS NOT NULL
 		DROP TABLE #subAgentCodeIn
 END
-GO
-GRANT EXECUTE ON  [apiGet].[UO_GetFreezeMarkerDtl] TO [ITUserSU]
+
 GO

@@ -47,4 +47,5 @@ BEGIN
 	----
 	SET @rtn = isnull(@sMainCompNo,0);
 END
+
 GO

@@ -76,6 +76,18 @@ BEGIN
 		wCageWinLossDetailStr NVARCHAR(MAX)
 	)
 
+	CREATE TABLE #sPitWinloss ( 
+		[AgentCodeIn] varchar(14), 
+		[CageCodeIn] varchar(14), 
+		[wCageCName] nvarchar(30), 
+		[wCageLength] int, 
+		[CurrCode] varchar(3), 
+		[FxRate] decimal(12,6), 
+		[WinLoss] decimal(18,4),
+		[WinLossHKD] decimal(31,10), 
+		[wSysStatus] varchar(1) 
+	)
+
 	CREATE TABLE #sPitTranWinLoss(
 		wRowNum BIGINT IDENTITY(1,1),
 		wAgentCodeIn VARCHAR(14),
@@ -245,25 +257,38 @@ BEGIN
 		        )
 		     ) AND
 			 pt.RecStatus <> 'D'
-	),ctePitWinloss AS ( 
-		SELECT 
-			ptr.AgentCodeIn,
-			ptr.CageCodeIn,
-			mcg.wCName AS wCageCName,
-			ISNULL(LEN(mcg.wCName),0) AS wCageLength,
-			ptr.CurrCode,
-			ptr.FxRate,
-			ptr.WinLoss AS WinLoss,
-			(ptr.WinLoss * ptr.FxRate) AS WinLossHKD,
-			ptr.wSysStatus
-		FROM cteTmpPitTranRoll ptr
-		INNER JOIN dbo.mAgent ma ON ptr.AgentCodeIn = ma.wAgentCodeIn
-		INNER JOIN dbo.mCage mcg ON mcg.wCageCodeIn = ptr.CageCodeIn
-		WHERE ptr.RowNum = 1
-	),ctePitWinlossMoreThanEightMillionAgent AS(
+	)
+	INSERT INTO #sPitWinloss
+	(
+		AgentCodeIn,
+		CageCodeIn,
+		wCageCName,
+		wCageLength,
+		CurrCode,
+		FxRate,
+		WinLoss,
+		WinLossHKD,
+		wSysStatus
+	)
+	SELECT 
+		ptr.AgentCodeIn,
+		ptr.CageCodeIn,
+		mcg.wCName AS wCageCName,
+		ISNULL(LEN(mcg.wCName),0) AS wCageLength,
+		ptr.CurrCode,
+		ptr.FxRate,
+		ptr.WinLoss AS WinLoss,
+		(ptr.WinLoss * ptr.FxRate) AS WinLossHKD,
+		ptr.wSysStatus
+	FROM cteTmpPitTranRoll ptr
+	INNER JOIN dbo.mAgent ma ON ptr.AgentCodeIn = ma.wAgentCodeIn
+	INNER JOIN dbo.mCage mcg ON mcg.wCageCodeIn = ptr.CageCodeIn
+	WHERE ptr.RowNum = 1
+
+	;WITH ctePitWinlossMoreThanEightMillionAgent AS(
 		SELECT cpw.AgentCodeIn AS wAgentCodeIn,
 			   MAX(cpw.wCageLength) AS wMaxCageLength
-		FROM ctePitWinloss cpw
+		FROM #sPitWinloss cpw
 		GROUP BY cpw.AgentCodeIn
 		HAVING (SUM(cpw.WinLossHKD) >= 8000000 AND @pTranType = 'W') OR 
 			   (SUM(cpw.WinLossHKD) <= -8000000 AND @pTranType = 'L')
@@ -286,7 +311,8 @@ BEGIN
 		   'HKD',
 		   MAX(cpw.wSysStatus)
 	FROM ctePitWinlossMoreThanEightMillionAgent cpwmtema
-	INNER JOIN ctePitWinloss cpw ON cpw.AgentCodeIn = cpwmtema.wAgentCodeIn
+	INNER JOIN #sPitWinloss cpw 
+		ON cpw.AgentCodeIn = cpwmtema.wAgentCodeIn
 	GROUP BY cpw.AgentCodeIn,
 			 cpw.CageCodeIn,
 			 cpw.wCageCName,

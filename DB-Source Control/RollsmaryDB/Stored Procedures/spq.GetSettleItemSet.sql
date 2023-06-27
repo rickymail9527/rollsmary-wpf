@@ -496,7 +496,7 @@ BEGIN
 						And (@pTel ='' Or (@pTel !='' And m.wTel like '%'+@pTel+'%')) 
 						And (@pLang ='' Or (@pLang !='' And (m.wLang1 = @pLang Or m.wLang2 = @pLang))) 
 						And (@pOpenFrDate is null Or (@pOpenFrDate is not null And convert(nvarchar(8), m.wCreateDate, 112) between @sOpenDateFrStr and @sOpenDateToStr))		
-						And (m.wStatus = 'A')
+						And m.wStatus IN ('A', 'I')
 		--
 		IF (@pRollingOnly = 'Y')		 	
 		BEGIN
@@ -558,7 +558,7 @@ BEGIN
 							   AND (@pCurrCode IS NULL OR @pCurrCode = '' OR s.wCurrCode = @pCurrCode)
 							   And (@pType ='' Or (s.wType != 'D' And s.wType = @pType) Or (s.wType = 'D' And s.wLineGrp = @pLineGrp))
 							   And (s.wType ='D' or (@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
-							   And (m.wStatus = 'A')
+							   And m.wStatus IN ('A', 'I')
 							   AND sbcl.wChipCode IS NULL
 			END
 			ELSE

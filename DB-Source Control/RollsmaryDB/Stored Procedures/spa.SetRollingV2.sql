@@ -164,7 +164,8 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 			wRemark NVARCHAR(200),
 			wIDNo VARCHAR(50),
 			wCustomerRid BIGINT ,
-			wDepositor NVARCHAR(50)
+			wDepositor NVARCHAR(50),
+			wIsHiddenPlay CHAR(1)
 	    )
 
 		INSERT INTO #sDataSet_SetRollTranHdr(
@@ -210,7 +211,8 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 			wRemark,
 			wIDNo ,
 			wCustomerRid  ,
-			wDepositor 
+			wDepositor ,
+			wIsHiddenPlay
 		)
 		SELECT
 	        wTmpRowID,
@@ -255,7 +257,8 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 			wRemark,
 			wIDNo ,
 			wCustomerRid,
-			wDepositor 
+			wDepositor ,
+			wIsHiddenPlay
 	    FROM OPENXML (@sDocHdrHandle, 'DataSet/Record', 1)
 		WITH (
 			wTmpRowID bigint,
@@ -300,7 +303,8 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 			wRemark NVARCHAR(200),
 			wIDNo VARCHAR(50),
 			wCustomerRid  BIGINT,
-			wDepositor NVARCHAR(50)
+			wDepositor NVARCHAR(50),
+			wIsHiddenPlay CHAR(1)
 	    );
 
 		CREATE TABLE #sDataSet_SetRollTranBody(
@@ -506,7 +510,7 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 		    wCurrCode,wCardCode,wRolling,wRollingKey,wCustWinLoss,wStatus,wStatus_Place,wStatus_SMS,wPeriodCodeIn,wUpdBy,wUpdDt,
 		    wAgentStaffName,wSettleInstantTranNo,wIsOperateTran,wIsGrpFirst,wIsCageFirst,wFxRate,wIsPotentialAgent,wPotentialFollowUpBy,
 		    wPotentialFollowUpDt,wTableType,wRefNoOperate,wRefNoForeign,wRefNoBPlay,wShowType,wTelbSessionID,wCustType,wPlayType,
-		    wIsSCGunner,wPointSettleType,wTableCheckOutAmt,wTips,wWinLoss,wGuid,wArchive,wIsSkipNation,wSettleCurrCode,wProgramCentreRID
+		    wIsSCGunner,wPointSettleType,wTableCheckOutAmt,wTips,wWinLoss,wGuid,wArchive,wIsSkipNation,wSettleCurrCode,wProgramCentreRID,wIsCheckOutSettle,wIsHiddenPlay
 		INTO #tmpRollTran
 		FROM dbo.eRollTran ert (NOLOCK) WHERE 1 <> 1
 
@@ -947,7 +951,7 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 
 			SELECT 
 				@sTotalRealSource_C = SUM(CASE WHEN sd.wType IN ('CASH','CASH_CHIP') OR (sd.wType = 'ECHIP_B' AND sd.wTranType = 'CR') OR 
-					(sd.wType = 'EIOU' AND sd.wSourceType = 'HOLD_STORE' ) THEN wAmount ELSE 0 END),
+					(sd.wType = 'EIOU' AND sd.wSourceType IN ('HOLD_STORE','TIMELY') ) THEN wAmount ELSE 0 END),
 					@sTmpPokerIOUAmt = SUM(CASE WHEN sd.wType IN ('EIOU') AND sd.wSourceType IN ('POKER') THEN wAmount ELSE 0 END),
 				@sTotalRealSource_I = SUM(CASE WHEN sd.wType IN ('EIOU','ESPIOU') AND sd.wSourceType IN ('IOU') THEN wAmount ELSE 0 END),
 				@sTotalRealSource_CI = SUM(CASE WHEN sd.wType = 'EIOU' AND sd.wSourceType IN ('CIO','HOLD_MAXIOU','POKER') THEN wAmount ELSE 0 END),
@@ -1401,6 +1405,25 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 		--FROM #sDataSet_SetRollTranBody sdb
 		--INNER JOIN cteRollingSum crs ON crs.wTranNo = sdb.wTranNo
 
+		--現金客 離場即出
+		DECLARE @sIsCashCustomer VARCHAR(1) = 'Y'
+		SELECT @sIsCashCustomer = dbo.fnGetCashCustByAgent(@pAgentCodeIn)
+
+		IF @sIsCashCustomer = 'Y'
+		BEGIN
+			--現金客另外要CHECK 是否可月結
+			IF EXISTS (SELECT 1 FROM dbo.mAgentIdentity mai WHERE mai.wAgentCodeIn = @pAgentCodeIn AND mai.wType = 'CASHCUST_MTH' AND mai.wValue = 'Y')
+			BEGIN
+				SET @sIsCashCustomer = 'N'
+			END 
+
+			--澳門以外不能即出
+			IF (@sIsCashCustomer = 'Y' AND EXISTS (SELECT 1 FROM #sDataSet_SetRollTranHdr sdssrth INNER JOIN dbo.mCompany mc ON mc.wCompNo = sdssrth.wCompNo WHERE mc.wLocationGrp != 'mac01'))
+			BEGIN
+				SET @sIsCashCustomer = 'N'
+			END
+		END
+
 		-- Insert into TmpRollTran for new RollTran
 		INSERT INTO #tmpRollTran
 		(
@@ -1408,13 +1431,13 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 		    wCurrCode,wCardCode,wRolling,wRollingKey,wCustWinLoss,wStatus,wStatus_Place,wStatus_SMS,wPeriodCodeIn,wUpdBy,wUpdDt,
 		    wAgentStaffName,wSettleInstantTranNo,wIsOperateTran,wIsGrpFirst,wIsCageFirst,wFxRate,wIsPotentialAgent,wPotentialFollowUpBy,
 		    wPotentialFollowUpDt,wTableType,wRefNoOperate,wRefNoForeign,wRefNoBPlay,wShowType,wTelbSessionID,wCustType,wPlayType,
-		    wIsSCGunner,wPointSettleType,wTableCheckOutAmt,wTips,wWinLoss,wGuid,wArchive,wIsSkipNation,wSettleCurrCode,wProgramCentreRID
+		    wIsSCGunner,wPointSettleType,wTableCheckOutAmt,wTips,wWinLoss,wGuid,wArchive,wIsSkipNation,wSettleCurrCode,wProgramCentreRID,wIsCheckOutSettle,wIsHiddenPlay
 		)
 		SELECT sdb.wRowNum, sdb.wTranRowID, sdh.wCompNo, sdh.wCageCodeIn, sdb.wTranNo, sdh.wDate, sdh.wShift, sdh.wRollDateTime, NULL AS wOutDateTime, sdh.wCounter, 1, sdh.wChipCode, sdh.wAgentCodeIn,
 			sdh.wCurrCode, sdb.wCardCode, (CASE WHEN ISNULL(@sTotalSource_NNChip,0) <> 0 THEN 0 ELSE sdb.wRolling END), (CASE WHEN sdh.wSetType = 'KEY' THEN sdb.wRolling ELSE 0 END) AS wRollingKey, NULL AS wCustWinLoss, sdh.wStatus, NULL AS wStatus_Place, NULL AS wStatus_SMS, sdh.wPeriodCodeIn, sdh.wUpdBy, sdh.wUpdDt,
 			'' AS wAgentStaffName, NULL AS wSettleInstantTranNo, sdb.wIsOperateTran, 'N', 'N', sdh.wFxRate, 'N' AS wIsPotentialAgent, NULL AS wPotentialFollowUpBy,
 			NULL AS wPotentialFollowUpDt, '' AS wTableType, sdb.wRefNoOperate, sdb.wRefNoForeign, sdb.wRefNoBPlay, sdb.wShowType, NULL AS wTelbSessionID, sdh.wCustType, sdh.wPlayType,
-			'Y' AS wIsSCGunner, '' AS wPointSettleType, 0 AS wTableCheckOutAmt, 0 AS wTips, 0 AS wWinLoss, '', 'N', sdh.wIsSkipNation, sdh.wSettleCurrCode, sdb.wProgramCentreRID
+			'Y' AS wIsSCGunner, '' AS wPointSettleType, 0 AS wTableCheckOutAmt, 0 AS wTips, 0 AS wWinLoss, '', 'N', sdh.wIsSkipNation, sdh.wSettleCurrCode, sdb.wProgramCentreRID,@sIsCashCustomer,sdh.wIsHiddenPlay
 		FROM #sDataSet_SetRollTranHdr sdh
 		INNER JOIN #sDataSet_SetRollTranBody sdb ON sdh.wAgentCodeIn = sdb.wAgentCodeIn AND sdh.wTmpRowID = sdb.wTmpHdrRowID
 		WHERE wTranRowID = 0
@@ -1426,13 +1449,13 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 		    wCurrCode,wCardCode,wRolling,wRollingKey,wCustWinLoss,wStatus,wStatus_Place,wStatus_SMS,wPeriodCodeIn,wUpdBy,wUpdDt,
 		    wAgentStaffName,wSettleInstantTranNo,wIsOperateTran,wIsGrpFirst,wIsCageFirst,wFxRate,wIsPotentialAgent,wPotentialFollowUpBy,
 		    wPotentialFollowUpDt,wTableType,wRefNoOperate,wRefNoForeign,wRefNoBPlay,wShowType,wTelbSessionID,wCustType,wPlayType,
-		    wIsSCGunner,wPointSettleType,wTableCheckOutAmt,wTips,wWinLoss,wGuid,wArchive,wIsSkipNation,wSettleCurrCode,wProgramCentreRID
+		    wIsSCGunner,wPointSettleType,wTableCheckOutAmt,wTips,wWinLoss,wGuid,wArchive,wIsSkipNation,wSettleCurrCode,wProgramCentreRID,wIsCheckOutSettle,wIsHiddenPlay
 		)
 		SELECT sdb.wRowNum, ert.RowID,ert.wCompNo,ert.wCageCodeIn,ert.wTranNo,ert.wDate,ert.wShift,ert.wInDateTime,ert.wOutDateTime,ert.wCounter,ert.wRollCount,ert.wChipCode,ert.wAgentCodeIn,
 		    ert.wCurrCode,ert.wCardCode,(CASE WHEN ISNULL(@sTotalSource_NNChip,0) <> 0 THEN 0 ELSE sdb.wRolling END) + ert.wRolling,((CASE WHEN sdh.wSetType = 'KEY' THEN sdb.wRolling ELSE 0 END) + ert.wRollingKey) AS wRollingKey,ert.wCustWinLoss,ert.wStatus,ert.wStatus_Place,ert.wStatus_SMS,ert.wPeriodCodeIn, sdh.wUpdBy, sdh.wUpdDt,
 		    ert.wAgentStaffName,ert.wSettleInstantTranNo,ert.wIsOperateTran,ert.wIsGrpFirst,ert.wIsCageFirst,ert.wFxRate,ert.wIsPotentialAgent,ert.wPotentialFollowUpBy,
 		    ert.wPotentialFollowUpDt,ert.wTableType,ert.wRefNoOperate,ert.wRefNoForeign,ert.wRefNoBPlay,ert.wShowType,ert.wTelbSessionID,ert.wCustType,ert.wPlayType,
-		    ert.wIsSCGunner,ert.wPointSettleType,ert.wTableCheckOutAmt,ert.wTips,ert.wWinLoss,ert.wGuid,ert.wArchive,ert.wIsSkipNation,ert.wSettleCurrCode,sdb.wProgramCentreRID
+		    ert.wIsSCGunner,ert.wPointSettleType,ert.wTableCheckOutAmt,ert.wTips,ert.wWinLoss,ert.wGuid,ert.wArchive,ert.wIsSkipNation,ert.wSettleCurrCode,sdb.wProgramCentreRID,@sIsCashCustomer,ert.wIsHiddenPlay
 		FROM #sDataSet_SetRollTranHdr sdh
 		INNER JOIN #sDataSet_SetRollTranBody sdb ON sdh.wAgentCodeIn = sdb.wAgentCodeIn AND sdh.wTmpRowID = sdb.wTmpHdrRowID
 		INNER JOIN dbo.eRollTran ert (NOLOCK) ON sdb.wTranRowID = ert.RowID
@@ -1481,7 +1504,7 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 			    wAgentStaffName,wSettleInstantTranNo,wIsOperateTran,@sIsGrpFirst AS wIsGrpFirst,@sIsCageFirst AS wIsCageFirst,wFxRate,
 				wIsPotentialAgent,wPotentialFollowUpBy,
 			    wPotentialFollowUpDt,wTableType,wRefNoOperate,wRefNoForeign,wRefNoBPlay,wShowType,wTelbSessionID,wCustType,wPlayType,
-			    wIsSCGunner,wPointSettleType,wTableCheckOutAmt,wTips,wWinLoss,wGuid,wArchive,wIsSkipNation,wSettleCurrCode,wProgramCentreRID
+			    wIsSCGunner,wPointSettleType,wTableCheckOutAmt,wTips,wWinLoss,wGuid,wArchive,wIsSkipNation,wSettleCurrCode,wProgramCentreRID,wIsCheckOutSettle,wIsHiddenPlay
 				FROM #tmpRollTran trt WHERE trt.wNewRowID = @wNewRowID
 				FOR XML RAW('Record'), ROOT('DataSet'))
 
@@ -1724,7 +1747,7 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 			
 					SET @sRollTranDtlSectionXML = (
 						SELECT -1 AS RowID,
-							@sRollTranRID AS wTranNo,
+							@cuTranNo AS wTranNo,
 							dbo.fnUTC8Now() AS wCurDateTime,
 							@cuGuid AS wGuid,
 							1 AS wSection
@@ -1754,7 +1777,7 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 
 						SELECT RowID, wAmount, wUsedAmount, (CASE WHEN tsd.wType IN ('CASH','ECHIP_B') THEN 'C' ELSE 
 									(CASE WHEN tsd.wSourceType = 'HOLD_STORE' THEN 'C'  
-									 WHEN tsd.wSourceType IN ('CAPITAL','CAPITAL_M','CREDIT','HOLD_COMM','MTHINT_M') THEN 'S' 
+									 WHEN tsd.wSourceType IN ('CAPITAL','CAPITAL_M','CREDIT','HOLD_COMM','MTHINT_M','TIMELY') THEN 'S' 
 									 WHEN tsd.wSourceType = 'IOU' THEN 'I'
 									 WHEN tsd.wSourceType IN ('CIO','HOLD_MAXIOU') THEN 'CI' 
 									 WHEN tsd.wSourceType = 'MTHINT' THEN 'MI' ELSE 'I' END) END) AS wRollType
@@ -1814,7 +1837,7 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 									--		SET @sRollTypeCode = 'C'
 									--	END
 									--END
-									--ELSE IF @cuSource_SourceType IN ('CAPITAL','CAPITAL_M','CREDIT','HOLD_COMM','MTHINT_M') BEGIN
+									--ELSE IF @cuSource_SourceType IN ('CAPITAL','CAPITAL_M','CREDIT','HOLD_COMM','MTHINT_M','TIMELY') BEGIN
 									IF @cuRollType = 'S' BEGIN
 										IF @cuSource_OutstandingAmount >= @cuRolling BEGIN
 											SET @sDtlAmount = @cuRolling
@@ -2569,7 +2592,8 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 						@sCustomerRid   BIGINT,
 						@sDepositor		nvarchar(50),
 						@sIDNo			varchar(50),
-						@sIsOneToOneProgram VARCHAR(1)='N'
+						@sIsOneToOneProgram VARCHAR(1)='N',
+						@sIsHiddenPlay	CHAR(1) = 'N'
 
 				SELECT 
 					@sRateType = sdh.wRateType, 
@@ -2586,7 +2610,8 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 					@sRemark = sdh.wRemark,
 					@sCustomerRid=sdh.wCustomerRid,
 					@sDepositor=sdh.wDepositor,
-					@sIDNo=sdh.wIDNo
+					@sIDNo=sdh.wIDNo,
+					@sIsHiddenPlay = sdh.wIsHiddenPlay
 				FROM #sDataSet_SetRollTranHdr sdh
 
 				SELECT TOP 1 @sShowType = sdssrtb.wShowType				
@@ -3024,8 +3049,9 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 					@pDepositor				= @sDepositor,
 					@pIDNo					= @sIDNo,
 					@pIsOneToOneProgram		= @sIsOneToOneProgram,
-					@pErrCode				=@pErrCode OUTPUT,
-					@pErrMsg				=@pErrMsg OUTPUT
+					@pIsHiddenPlay			= @sIsHiddenPlay,
+					@pErrCode				= @pErrCode OUTPUT,
+					@pErrMsg				= @pErrMsg OUTPUT
 			END
 
 			--SELECT 'line2474', @sRollCentreDtlXML,@sRollCentreRatioXML
@@ -3464,6 +3490,34 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 			@pCompNo = @qCompNo,			-- int
 			@pCageCodeIn = @qCageCodeIn; -- varchar(14)
 
+
+			--Recal Timely iou CreditDay
+			IF (@sIsCashCustomer = 'Y' AND 
+				EXISTS (SELECT 1 
+				FROM #sDataSet_SetRollTranHdr sdh
+				INNER JOIN #sDataSet_SetRollTranBody sdb 
+				ON sdh.wAgentCodeIn = sdb.wAgentCodeIn 
+				AND sdh.wTmpRowID = sdb.wTmpHdrRowID
+				INNER JOIN #tmpNewRollTran rt
+				ON sdb.wTranNo = rt.wTranNo
+				WHERE sdh.wIsRealCash = 'Y'))
+			BEGIN
+				DECLARE @pErrCode_RecalTimel  INT,
+				        @pErrMsg_RecalTimel NVARCHAR(200),
+						@sRealCashAmt NUMERIC(18, 4);
+						
+				SELECT TOP 1 @sRealCashAmt = sdssrth.wRealCashAmt FROM #sDataSet_SetRollTranHdr sdssrth WHERE sdssrth.wIsRealCash = 'Y'
+
+				EXEC spa.RecalTimelyMarkerCreditDay @pAgentCodeIn = @pAgentCodeIn,           -- varchar(14)
+				                                    @pDate = null,        -- date
+													@pCurrCode = @sCurrCode,
+													@pRealCashAmt = @sRealCashAmt,
+				                                    @pTryRun = 'N',                -- varchar(1)
+				                                    @pRtnTable = 'N',              -- char(1)
+				                                    @pErrCode = @pErrCode_RecalTimel OUTPUT, -- int
+				                                    @pErrMsg = @pErrMsg_RecalTimel OUTPUT    -- nvarchar(200)
+	
+			END
 
 			IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
 			    COMMIT 

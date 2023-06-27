@@ -18,7 +18,8 @@ CREATE PROCEDURE  [apiGet].[Finance_GetAgentMarkerDetailByType]
     @pAgentCodeIn VARCHAR(14),
 	@pCurrCode VARCHAR(3),
 	@pShowType VARCHAR(10), --貸款類型(MARKER(貸款)/OVERDUE(過期貸款)
-	@pIncludeDown VARCHAR(1) --包下線類型(S(自己)/D(只是下線)/A(自己+下線)
+	@pIncludeDown VARCHAR(1), --包下線類型(S(自己)/D(只是下線)/A(自己+下線)
+	@pAppType VARCHAR(20)=''
 
 )
 AS
@@ -46,7 +47,8 @@ BEGIN
 		CompNo						INT NOT NULL, --公司編號
 		CompCName					NVARCHAR(30), --公司名稱
 		UpdByCName					NVARCHAR(30), --經手人
-		Remark						NVARCHAR(1500) --備註
+		Remark						NVARCHAR(1500), --備註
+		ExpiryDate					DATETIME2(7)
 	)
 
 	--FOR DBML 
@@ -96,6 +98,42 @@ BEGIN
 			(@pIncludeDown = 'D' AND mal.wAgentCodeIn <> mal.wLvlAgentCodeIn) OR
             (@pIncludeDown = 'A')
 		  )
+		  
+	---------------------------------------------------------------------------------------------------
+    --匯率
+	CREATE TABLE #tmpCurrRate
+	(
+		wCurrCode VARCHAR(3),
+		wCName NVARCHAR(30),
+		wEName VARCHAR(30),
+		wFxRate DECIMAL(18,6),
+		wFxRateDivide DECIMAL(18,6),
+		wFxRate_Mth DECIMAL(18,6),
+		wFxRateDivide_Mth DECIMAL(18,6),
+		wToCurrCode VARCHAR(3),
+		wCurrCodeAvailable CHAR(1)
+	)	
+
+	---------------------------------------------------------------------------------------------------------------------
+	--匯率
+	INSERT INTO #tmpCurrRate        
+	SELECT * FROM Rollsmary.[dbo].[fnGetCurrList_All]('HKD', '', NULL, '')
+	
+	---------------------------------------------------------------------------------------------------------------------
+	-- AppType Handle
+	DECLARE @sCompList TABLE
+    (
+		wCompNo INT
+	)
+
+	INSERT INTO @sCompList
+	(
+	    wCompNo
+	)
+	SELECT mc.wCompNo 
+	FROM Rollsmary.dbo.mCompany mc
+	WHERE (@pAppType = 'MACAU' OR mc.wLocation <> 'macau' OR @pAppType = '') 
+		AND (@pAppType = 'INTERNATIONAL' OR mc.wLocation = 'macau' OR @pAppType = '')
 
 	--------------------------------------------------------------------------------------------------------------------
 
@@ -103,6 +141,7 @@ BEGIN
 		--罰息
 		SELECT eip.wAgentCodeIn, eip.wRefNo, eip.wMType, SUM(eip.wCurPenalty - eip.wTotSettleAmt) as wPenalty				
 		FROM  Rollsmary.dbo.eIOUPenalty eip
+		INNER JOIN @sCompList scl ON scl.wCompNo = eip.wCompNo
 		INNER JOIN #sSubAgentCodeIn al ON eip.wAgentCodeIn = al.wAgentCodeIn 
 		WHERE ISNULL(eip.wRefNo,'') <> '' AND
 			  eip.wActionType = '' AND
@@ -129,14 +168,16 @@ BEGIN
 			e.wCreditDay AS CreditDays,
 			e.wCompNo AS CompNo,
 			e.wUpdBy AS UpdBy,
-			e.wRemark AS Remark	
+			e.wRemark AS Remark,
+			e.wCheckOutDateTime AS CheckOutDateTime
         FROM Rollsmary.dbo.eIOUTran e
+		INNER JOIN @sCompList scl ON scl.wCompNo = e.wCompNo
 		INNER JOIN #sSubAgentCodeIn al ON e.wAgentCodeIn = al.wAgentCodeIn
 		INNER JOIN Rollsmary.dbo.mAgent ag ON ag.wAgentCodeIn = e.wAgentCodeIn
 		LEFT JOIN Rollsmary.dbo.mCustomer mc ON e.wCustomerRid = mc.RowID
 		LEFT JOIN cteIOUPenalty cioup ON cioup.wRefNo = e.wRefNo AND e.wAgentCodeIn = cioup.wAgentCodeIn  AND cioup.wMType = 'IOU'
         WHERE e.wTranType IN ('SO','IO','CIO') AND
-			  (@pCurrCode = '' OR @pCurrCode = e.wCurrCode) AND
+			  (@pCurrCode = '' OR @pCurrCode = e.wCurrCode OR @pAppType = 'MACAU') AND
 		      CONVERT(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime)) <= @sCutOffDate AND
 		      (
 				 e.wStatus = 'O' OR
@@ -166,15 +207,17 @@ BEGIN
 				e.wCreditDay AS CreditDays,
 				e.wCompNo AS CompNo,
 				e.wUpdBy AS UpdBy,
-				e.wRemark AS Remark		
+				e.wRemark AS Remark		,
+				e.wCheckOutDateTime AS wCheckOutDateTime
 		FROM Rollsmary.dbo.eSpecialIOUTran e 
+		INNER JOIN @sCompList scl ON scl.wCompNo = e.wCompNo
 		INNER JOIN #sSubAgentCodeIn al ON e.wAgentCodeIn = al.wAgentCodeIn
 		INNER JOIN Rollsmary.dbo.mAgent ag ON ag.wAgentCodeIn = e.wAgentCodeIn 
         LEFT JOIN Rollsmary.dbo.mCustomer mc ON e.wCustomerRid = mc.RowID
 		LEFT JOIN cteIOUPenalty cioup ON cioup.wRefNo = e.wRefNo AND e.wAgentCodeIn = cioup.wAgentCodeIn  AND cioup.wMType IN ('Y','F')
 		WHERE e.wTranType IN ('SO','IO','CIO') AND 
 			  e.wType IN ('Y','F') AND
-			  (@pCurrCode = '' OR @pCurrCode = e.wCurrCode) AND
+			  (@pCurrCode = '' OR @pCurrCode = e.wCurrCode OR @pAppType = 'MACAU') AND
 			  CONVERT(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime)) <= @sCutOffDate AND
 			  (
 				 e.wStatus = 'O' OR
@@ -207,7 +250,8 @@ BEGIN
 	    CompNo,
 	    CompCName,
 	    UpdByCName,
-	    Remark
+	    Remark,
+		ExpiryDate
 	)
 	SELECT 0,
 		   ci.MarkerType,
@@ -219,20 +263,22 @@ BEGIN
 		   ci.IsExpired,
 		   ci.Borrower,
 		   ci.IouType,
-		   ci.Outstanding,
-		   ci.Penalty,
-		   ci.IouAmount,
+		   IIF(@pAppType = 'MACAU', ci.Outstanding * (1 / tcr.wFxRate), ci.Outstanding),
+		   IIF(@pAppType = 'MACAU', ci.Penalty * (1 / tcr.wFxRate), ci.Penalty),
+		   IIF(@pAppType = 'MACAU', ci.IouAmount * (1 / tcr.wFxRate), ci.IouAmount),
 		   ci.PassedDays,
 		   ci.RefNo,
 		   ci.CreditDays,
 		   ci.CompNo,
 		   mc.wCName,
 		   mu.wCName,
-		   ci.Remark
+		   ci.Remark,
+		   DateAdd(DAY, ci.CreditDays, CONVERT(date, ISNULL(ci.CheckOutDateTime, ci.CurDateTime)))
 	FROM cteIOU ci
+	INNER JOIN #tmpCurrRate tcr ON tcr.wToCurrCode = ci.wCurrCode
 	INNER JOIN Rollsmary.dbo.mCompany mc ON mc.wCompNo = ci.CompNo
 	LEFT JOIN Rollsmary.dbo.mUsr mu ON mu.RowID = ci.UpdBy
-	WHERE ci.IsExpired = (CASE WHEN @pShowType = 'MARKER' THEN 'N' WHEN @pShowType = 'OVERDUE' THEN 'Y' ELSE '' END)
+	WHERE (ci.IsExpired = (CASE WHEN @pShowType = 'OVERDUE' THEN 'Y' ELSE '' END) OR @pShowType = 'MARKER')
 
 	;WITH cteMarkerTypeTotalIouAmt AS(
 		SELECT srl.MarkerType, SUM(srl.Outstanding) AS MarkerTypeTotalIouAmt
@@ -248,7 +294,7 @@ BEGIN
 	INNER JOIN cteMarkerTypeTotalIouAmt cmttia ON cmttia.MarkerType = srl.MarkerType
 	INNER JOIN cteTotalIouAmount ctia ON 1 = 1
 
-	SELECT *
+	SELECT *	
 	FROM @sRtnList srl
 	ORDER BY (CASE WHEN srl.MarkerType = 'I' THEN 1
 				   WHEN srl.MarkerType = 'O' THEN 2
@@ -257,7 +303,11 @@ BEGIN
 	
 	IF OBJECT_ID('tempdb..#sSubAgentCodeIn') IS NOT NULL
 		DROP TABLE #sSubAgentCodeIn
+	IF OBJECT_ID('tempdb..#tmpCurrRate') IS NOT NULL
+	   DROP TABLE #tmpCurrRate;
 
 END
+
+
 
 GO

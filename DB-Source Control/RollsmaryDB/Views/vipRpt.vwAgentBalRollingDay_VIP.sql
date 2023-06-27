@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE VIEW [vipRpt].[vwAgentBalRollingDay_VIP]
 AS
 	/*
@@ -389,16 +390,8 @@ AS
 		SELECT crr.* FROM cteRollResult crr
 		INNER JOIN dbo.mAgent ma
 			ON ma.wAgentCodeIn = crr.wAgentCodeIn
-		WHERE ma.wLineGrp <> 'V'
-
-
-
-
-
-
-
-
-
+		WHERE ma.wLineGrp <> 'V' --AND crr.wDate >= CONVERT(DATE, DATEADD(MONTH, -6, GETDATE()))
+			AND crr.wDate >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0))	--2020-11-20 OP#40662, OP#40668 修改View為本月 + 前6個月數據
 
 
 GO

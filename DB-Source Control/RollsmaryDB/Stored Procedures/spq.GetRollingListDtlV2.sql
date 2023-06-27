@@ -10,6 +10,8 @@ CREATE PROCEDURE [spq].[GetRollingListDtlV2]
   2018-08-13 OP#20985 好E投櫃數表  1. A,B櫃 的籌碼 不用FILTER 走E, BE 的SHOWTYPE  2.好E投 EB 籌碼 一定要包 E+BE 的SHOWTYPE (Save到eCounterBal.wShowType='BE')
   2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
   2019-11-21 OP#33389,利澳AB櫃數 Share用同一籌碼
+  2021-11-08 OP#45443 [Cage] 越南會安場館美金碼籌碼代號更新
+
 */
 	@pAgentCodeIn 		AS varchar(14) = '',
 	@pShowSubLevel		as varchar(1),  -- Y = 下線 / N = 單一
@@ -299,7 +301,7 @@ BEGIN
 					(@pShowTour ='N' and rt.wTranNo not in (Select distinct wTranNo from cteAllRollTranDtlForeign)) or
 					(@pShowTour ='T' and rt.wTranNo in (Select distinct wTranNo from cteAllRollTranDtlForeign)) )
 	-- 2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
-	AND (((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') IN ('', 'E') 
+	AND (((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) OR (rt.wCompNo = 55 AND rt.wChipCode = 'USD') THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') IN ('', 'E') 
 	         OR rt.wCompNo = 26) and @pShowType ='') -- 2019-11-21 OP#33389,利澳AB櫃數 Share用同一籌碼
 		OR ((@pShowType = 'EAB' OR @pShowType = 'TAB')  and  rt.wShowType IN ('BE', 'E') ) -- 2018-08-13 OP#20985 好E投櫃數表
 		OR (@pShowType<>'' AND @pShowType <> 'EAB'  AND @pShowType <> 'TAB' and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') NOT IN ('', 'E') 
@@ -353,7 +355,7 @@ BEGIN
 			WHERE 
 			(rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '' OR (rt.wCompNo = 26 AND ISNULL(@pCounterChipCode,'') = 'HKDA' AND rc.wCounterChipCode = 'HKDB')) -- 2019-11-20 OP#33389,利澳AB櫃數 Share用同一籌碼
 			-- 2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
-			AND (((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') IN ('', 'E') 
+			AND (((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53) OR (rt.wCompNo = 55 AND rt.wChipCode = 'USD')) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') IN ('', 'E') 
 			         OR rt.wCompNo = 26) and @pShowType ='') -- 2019-11-21 OP#33389,利澳AB櫃數 Share用同一籌碼
 				OR ((@pShowType = 'EAB' OR @pShowType = 'TAB') and  rt.wShowType   IN ('BE', 'E') ) ----2018-08-13 OP#20985 好E投櫃數表
 				OR (@pShowType<>''  AND @pShowType <> 'EAB' AND @pShowType <> 'TAB'  and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') NOT IN ('', 'E') 
@@ -389,7 +391,7 @@ BEGIN
 					(@pShowTour ='T' and rt.wTranNo in (Select distinct wTranNo from cteAllRollTranDtlForeign)) )
 		AND (rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '' OR (rt.wCompNo = 26 AND ISNULL(@pCounterChipCode,'') = 'HKDA' AND rc.wCounterChipCode = 'HKDB')) -- 2019-11-20 OP#33389,利澳AB櫃數 Share用同一籌碼
 		-- 2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
-		AND (((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') IN ('', 'E') 
+		AND (((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53) OR (rt.wCompNo = 55 AND rt.wChipCode = 'USD')) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') IN ('', 'E') 
 		       OR rt.wCompNo = 26) and @pShowType ='') -- 2019-11-21 OP#33389,利澳AB櫃數 Share用同一籌碼
 			OR ((@pShowType = 'EAB' OR @pShowType = 'TAB')  and rt.wShowType IN ('BE', 'E') ) --2018-08-13 OP#20985 好E投櫃數表
 			OR (@pShowType<>''  AND @pShowType <> 'EAB' AND  @pShowType <> 'TAB'  and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') NOT IN ('', 'E') 
@@ -426,7 +428,7 @@ BEGIN
 			WHERE 
 			(rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '' OR (rt.wCompNo = 26 AND ISNULL(@pCounterChipCode,'') = 'HKDA' AND rc.wCounterChipCode = 'HKDB')) -- 2019-11-20 OP#33389,利澳AB櫃數 Share用同一籌碼
 			-- 2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
-			AND (((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') IN ('', 'E') 
+			AND (((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53) OR (rt.wCompNo = 55 AND rt.wChipCode = 'USD')) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') IN ('', 'E') 
 			        OR rt.wCompNo = 26) and @pShowType ='') -- 2019-11-21 OP#33389,利澳AB櫃數 Share用同一籌碼
 				OR ((@pShowType = 'EAB' OR @pShowType = 'TAB') and  rt.wShowType   IN ('BE', 'E') )--2018-08-13 OP#20985 好E投櫃數表
 				OR (@pShowType<>''  AND @pShowType <> 'EAB' AND  @pShowType <> 'TAB'  and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') NOT IN ('', 'E') 
@@ -476,7 +478,7 @@ BEGIN
 					(@pShowTour ='T' and rt.wTranNo in (Select distinct wTranNo from cteAllRollTranDtlForeign)) )
 		AND (rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '' OR (rt.wCompNo = 26 AND ISNULL(@pCounterChipCode,'') = 'HKDA' AND rc.wCounterChipCode = 'HKDB')) -- 2019-11-20 OP#33389,利澳AB櫃數 Share用同一籌碼
 		-- 2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
-		AND (((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') IN ('', 'E') 
+		AND (((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53) OR (rt.wCompNo = 55 AND rt.wChipCode = 'USD')) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') IN ('', 'E') 
 		        OR rt.wCompNo = 26) and @pShowType ='') -- 2019-11-21 OP#33389,利澳AB櫃數 Share用同一籌碼
 			OR ((@pShowType = 'EAB' OR @pShowType = 'TAB') and  rt.wShowType  IN ('BE', 'E') ) --2018-08-13 OP#20985 好E投櫃數表
 			OR (@pShowType<>''  AND @pShowType <> 'EAB' AND @pShowType <> 'TAB' and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') NOT IN ('', 'E') 

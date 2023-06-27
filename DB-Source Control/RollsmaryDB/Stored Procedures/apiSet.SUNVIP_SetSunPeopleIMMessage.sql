@@ -3,7 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 
-create PROC [apiSet].[SUNVIP_SetSunPeopleIMMessage]
+CREATE PROC [apiSet].[SUNVIP_SetSunPeopleIMMessage]
     @pXML XML
 AS
     BEGIN

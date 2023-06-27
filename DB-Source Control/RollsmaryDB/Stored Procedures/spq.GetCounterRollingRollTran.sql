@@ -68,7 +68,9 @@ BEGIN
 		wBatchGuid			VARCHAR(30),
 		wATARefNo			VARCHAR(30),
 		wIsSuspend			char(1),
-		TelbTranVer         int
+		TelbTranVer         int,
+		wIsHiddenPlay		char(1)
+
 
 	)
 	SELECT * FROM @sRtn sr RETURN
@@ -96,7 +98,7 @@ BEGIN
 		Select RowID, wCompNo, wCageCodeIn, wTranNo, wDate, wShift, wInDateTime, wOutDateTime, wCounter, wRollCount, wChipCode, wAgentCodeIn, 
 			wCurrCode, wCardCode, wRolling, wRollingKey, wCustWinLoss, wStatus, wStatus_Place, wStatus_SMS, wPeriodCodeIn, wUpdBy, wUpdDt,
 			wRefNoOperate, wRefNoForeign, wRefNoBPlay , wTableType, wShowType, wPlayType, wTelbSessionID, wIsSCGunner, wTableCheckOutAmt, wTips, wWinLoss,
-			wIsSkipNation, wSettleCurrCode
+			wIsSkipNation, wSettleCurrCode, vrt.wIsHiddenPlay
 		from arch.vwRollTran vrt WITH (nolock)
 		--WHERE (vrt.wTranNo = @pTranNo OR (ISNULL(@pTranNo, '-1') = '-1' AND vrt.wStatus = 'O')) 
 		--	AND (vrt.wCompNo = @pCompNo OR ISNULL(@pCompNo,0) = 0)
@@ -104,7 +106,7 @@ BEGIN
 		Select RowID, wCompNo, wCageCodeIn, wTranNo, wDate, wShift, wInDateTime, wOutDateTime, wCounter, wRollCount, wChipCode, wAgentCodeIn, 
 			wCurrCode, wCardCode, wRolling, wRollingKey, wCustWinLoss, wStatus, wStatus_Place, wStatus_SMS, wPeriodCodeIn, wUpdBy, wUpdDt,
 			wRefNoOperate, wRefNoForeign, wRefNoBPlay , wTableType, wShowType, wPlayType, wTelbSessionID, wIsSCGunner, wTableCheckOutAmt, wTips, wWinLoss,
-			wIsSkipNation, wSettleCurrCode
+			wIsSkipNation, wSettleCurrCode, crt.wIsHiddenPlay
 		from dbo.eRollTran crt WITH (nolock)
 		--WHERE (crt.wTranNo = @pTranNo OR (ISNULL(@pTranNo, '-1') = '-1' AND crt.wStatus = 'O')) 
 		--	AND (crt.wCompNo = @pCompNo OR ISNULL(@pCompNo,0) = 0)
@@ -189,7 +191,8 @@ BEGIN
 			ISNULL(ercd.wBatchGuid, '') AS wBatchGuid,
 			ISNULL(erc.wRefNo, '') AS wATARefNo,
 			CASE WHEN ISNULL(ercs.wBatchGuid,'') = '' THEN 'N' ELSE 'Y' END AS wIsSuspend,
-			tt.TelbTranVer 
+			tt.TelbTranVer,
+			rt.wIsHiddenPlay 
 		FROM
 			#sAllRollTran rt (nolock)
 		INNER JOIN
@@ -274,7 +277,8 @@ BEGIN
 			ISNULL(ercd.wBatchGuid, '') AS wBatchGuid,
 			ISNULL(erc.wRefNo, '') AS wATARefNo,
 			CASE WHEN ISNULL(ercs.wBatchGuid,'') = '' THEN 'N' ELSE 'Y' END AS wIsSuspend,
-		    tt.TelbTranVer
+		    tt.TelbTranVer,
+			rt.wIsHiddenPlay
 		FROM
 			#sAllRollTran rt (nolock)
 		INNER JOIN

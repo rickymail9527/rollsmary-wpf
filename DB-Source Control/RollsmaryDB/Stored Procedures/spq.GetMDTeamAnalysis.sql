@@ -13,7 +13,7 @@ AS
     BEGIN
         SET NOCOUNT ON;
 
-        DECLARE @sUseArch VARCHAR(1)
+        --DECLARE @sUseArch VARCHAR(1)
 
 	--代理組目標: 已回M總轉碼(億)-調整計算條件,計算已全部回數的M單(由讓M單所產生的轉碼)
 	--玩家組目標: 總轉碼(億)-已回M轉碼(億)+現金轉碼(億)
@@ -198,8 +198,30 @@ AS
                 RETURN;
             END;
 
-        SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'))
+        --SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheTeamTarget VARCHAR(1),
+			@sUseArcheTeamMembers VARCHAR(1),
+			@sUseArcheIOUTran VARCHAR(1);
 
+	SET @sTable = 'eTeamTarget';
+	SET @sDateTime = CONCAT(@sCurYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheTeamTarget OUTPUT;
+
+	SET @sTable = 'eTeamMembers';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheTeamMembers OUTPUT;
+
+	SET @sTable = 'eIOUTran';
+	SET @sDateTime = ISNULL(@sCurYearMthFm, '1900-01-01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheIOUTran OUTPUT;
+						
 	---------------------------------------------------------------------------------------------------------------------------------
 
 	--當前港幣的匯率
@@ -579,7 +601,7 @@ AS
                                                       ELSE 0
                                                  END
                        FROM     arch.vwTeamTarget vtt
-                       WHERE    @sUseArch = 'Y'
+                       WHERE    @sUseArcheTeamTarget = 'Y'
                                 AND @sIsCurrent = 'N'
                                 AND vtt.wYearMth = @sCurYearMth
                                 AND vtt.wTeamRid = @pTeamRID
@@ -671,7 +693,7 @@ AS
                                 vtm.wStatus ,
                                 vtm.wOrgRID
                        FROM     arch.vwTeamMembers vtm
-                       WHERE    @sUseArch = 'Y'
+                       WHERE    @sUseArcheTeamMembers = 'Y'
                                 AND ( @sIsCurrent = 'N'
                                   AND vtm.wYearMth = @sCurYearMth
                                 )
@@ -1009,41 +1031,43 @@ AS
         WITH    cteAllIOUTran
                   AS ( SELECT   wRefNo
                        FROM     arch.vwIOUTran
-                       WHERE    dbo.fnGetUseArch(ISNULL(@sCurYearMthFm, '1900-01-01')) = 'Y'
-								AND wTranType IN ( 'CIO', 'IO', 'SIO', 'SO' )
+                       WHERE    @sUseArcheIOUTran = 'Y'
+								AND wTranType IN ( 'CIO', 'IO', 'SIO', 'SO','PO' )
                                 AND wStatus = 'C'
                                 AND wLastSettleDate >= @sCurYearMthFm
                                 AND wLastSettleDate <= @sCurYearMthTo
                        UNION ALL
                        SELECT   wRefNo
                        FROM     dbo.eIOUTran
-                       WHERE    wTranType IN ( 'CIO', 'IO', 'SIO', 'SO' )
+                       WHERE    wTranType IN ( 'CIO', 'IO', 'SIO', 'SO','PO')
                                 AND wStatus = 'C'
                                 AND wLastSettleDate >= @sCurYearMthFm
                                 AND wLastSettleDate <= @sCurYearMthTo
                      ),
                 cteAllRollTranDtl
-                  AS ( SELECT   RowID ,
-                                wTranNo ,
-                                wIOURefNo ,
+                  AS ( SELECT  ertd.RowID ,
+                               ertd.wTranNo ,
+                               ertdi.wIOURefNo ,
                                 wAgentCodeIn ,
                                 wRollingHKD
-                       FROM     arch.vwRollTranDtl
+                       FROM     arch.vwRollTranDtl ertd
+					   LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ertd.RowID
                        WHERE    wYear = @sCurYear
                                 AND wMonth = @sCurMonth
-                                AND wIOURefNo IS NOT NULL
-                                AND wIOURefNo <> ''
+                                AND ertdi.wIOURefNo IS NOT NULL
+                                AND ertdi.wIOURefNo <> ''
                        UNION ALL
-                       SELECT   RowID ,
-                                wTranNo ,
-                                wIOURefNo ,
+                       SELECT   ertd.RowID ,
+                                ertd.wTranNo ,
+                                ertdi.wIOURefNo ,
                                 wAgentCodeIn ,
                                 wRollingHKD
-                       FROM     dbo.eRollTranDtl
+                       FROM     dbo.eRollTranDtl ertd
+					   LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ertd.RowID
                        WHERE    wYear = @sCurYear
                                 AND wMonth = @sCurMonth
-                                AND wIOURefNo IS NOT NULL
-                                AND wIOURefNo <> ''
+                                AND ertdi.wIOURefNo IS NOT NULL
+                                AND ertdi.wIOURefNo <> ''
                      ),
                 cteCurrentRollTranDtl
                   AS ( SELECT DISTINCT
@@ -1773,45 +1797,45 @@ AS
 
         UPDATE  rt
         SET     wTotalRollingMarker = wTargetTotalRollingMarker
-                / @sTeamMemberCnt ,
+                / NULLIF(@sTeamMemberCnt,0) ,
                 wTotalRollingReturnM = wTargetTotalRollingReturnM
-                / @sTeamMemberCnt ,
+                / NULLIF(@sTeamMemberCnt,0) ,
                 wTotalRollingOperate = wTargetTotalRollingOperate
-                / @sTeamMemberCnt ,
-                wTotalRollingCNY = wTargetTotalRollingCNY / @sTeamMemberCnt ,
-                wTotalRollingCash = wTargetTotalRollingCash / @sTeamMemberCnt ,
+                / NULLIF(@sTeamMemberCnt,0) ,
+                wTotalRollingCNY = wTargetTotalRollingCNY / NULLIF(@sTeamMemberCnt,0) ,
+                wTotalRollingCash = wTargetTotalRollingCash / NULLIF(@sTeamMemberCnt,0) ,
                 wTotalRollingRatio = wTargetTotalRollingRatio
-                / @sTeamMemberCnt ,
+                / NULLIF(@sTeamMemberCnt,0) ,
                 wTotalOverSeaRolling = wTargetTotalOverSeaRolling
-                / @sTeamMemberCnt ,
+                / NULLIF(@sTeamMemberCnt,0) ,
                 wTotalForeignTourCnt = wTargetTotalForeignTourCnt
-                / @sTeamMemberCnt ,
+                / NULLIF(@sTeamMemberCnt,0) ,
                 wCurrentMonthNewAgentCnt = wTargetCurrentMonthNewAgentCnt
-                / @sTeamMemberCnt ,
+                / NULLIF(@sTeamMemberCnt,0) ,
                 wCurrentMonthNewAgentRolling = wTargetCurrentMonthNewAgentRolling
-                / @sTeamMemberCnt ,
+                / NULLIF(@sTeamMemberCnt,0) ,
                 wCurrentMonthNewMarkerAgentCnt = wTargetCurrentMonthNewMarkerAgentCnt
-                / @sTeamMemberCnt ,
-                wRetentionRatio = wTargetRetentionRatio, -- / @sTeamMemberCnt ,
-                wBookingAgentRatio = wTargetBookingAgentRatio, -- / @sTeamMemberCnt ,
-                wRollingAgentCnt = wTargetRollingAgentCnt / @sTeamMemberCnt ,
-                wMarkerAgentCnt = wTargetMarkerAgentCnt / @sTeamMemberCnt ,
-                wOperateAgentCnt = wTargetOperateAgentCnt / @sTeamMemberCnt ,
-                wCNYAgentCnt = wTargetCNYAgentCnt / @sTeamMemberCnt ,
-                wAandBAgentCnt = wTargetAandBAgentCnt / @sTeamMemberCnt ,
+                / NULLIF(@sTeamMemberCnt,0) ,
+                wRetentionRatio = wTargetRetentionRatio, -- / NULLIF(@sTeamMemberCnt,0) ,
+                wBookingAgentRatio = wTargetBookingAgentRatio, -- / NULLIF(@sTeamMemberCnt,0) ,
+                wRollingAgentCnt = wTargetRollingAgentCnt / NULLIF(@sTeamMemberCnt,0) ,
+                wMarkerAgentCnt = wTargetMarkerAgentCnt / NULLIF(@sTeamMemberCnt,0) ,
+                wOperateAgentCnt = wTargetOperateAgentCnt / NULLIF(@sTeamMemberCnt,0) ,
+                wCNYAgentCnt = wTargetCNYAgentCnt / NULLIF(@sTeamMemberCnt,0) ,
+                wAandBAgentCnt = wTargetAandBAgentCnt / NULLIF(@sTeamMemberCnt,0) ,
                 wTotalRollingTelAgentCnt = wTargetTotalRollingTelAgentCnt
-                / @sTeamMemberCnt ,
+                / NULLIF(@sTeamMemberCnt,0) ,
                 wTotalTelebetAgentCnt = wTargetTotalTelebetAgentCnt
-                / @sTeamMemberCnt ,
-                wTotalRolling = wTargetTotalRolling / @sTeamMemberCnt ,
-                wTotalRollingTel = wTargetTotalRollingTel / @sTeamMemberCnt ,
+                / NULLIF(@sTeamMemberCnt,0) ,
+                wTotalRolling = wTargetTotalRolling / NULLIF(@sTeamMemberCnt,0) ,
+                wTotalRollingTel = wTargetTotalRollingTel / NULLIF(@sTeamMemberCnt,0) ,
                 wTotalRollingTelebet = wTargetTotalRollingTelebet
-                / @sTeamMemberCnt ,
-                wAreaMacau = wTargetAreaMacau / @sTeamMemberCnt ,
-                wAreaPhilippines = wTargetAreaPhilippines / @sTeamMemberCnt ,
-                wAreaKorea = wTargetAreaKorea / @sTeamMemberCnt ,
-                wAreaVietnam = wTargetAreaVietnam / @sTeamMemberCnt ,
-                wAreaAustralia = wTargetAreaAustralia / @sTeamMemberCnt
+                / NULLIF(@sTeamMemberCnt,0) ,
+                wAreaMacau = wTargetAreaMacau / NULLIF(@sTeamMemberCnt,0) ,
+                wAreaPhilippines = wTargetAreaPhilippines / NULLIF(@sTeamMemberCnt,0) ,
+                wAreaKorea = wTargetAreaKorea / NULLIF(@sTeamMemberCnt,0) ,
+                wAreaVietnam = wTargetAreaVietnam / NULLIF(@sTeamMemberCnt,0) ,
+                wAreaAustralia = wTargetAreaAustralia / NULLIF(@sTeamMemberCnt,0)
         FROM    @sRtn rt
         WHERE   wUsrRID = 0;
 
@@ -1837,6 +1861,7 @@ AS
 
 
     END;
+
 
 
 

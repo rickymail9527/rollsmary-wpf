@@ -50,14 +50,15 @@ BEGIN
 	--月結條件	即出條件	積分期限	B佣條件	罰息設定
 
 
+
 	IF @pIncludeSubAgent = 'Y'
 	BEGIN
 		;WITH cteAgentList AS (
 			SELECT ma.wAgentCodeIn, ma.wAgentCode_Display, ma.wAgentCode_Old,
-				ROW_NUMBER() OVER (ORDER BY ma.wAgentCode_Display) AS wRowNum
+				ROW_NUMBER() OVER (ORDER BY ma.wAgentCode_Old) AS wRowNum
 			FROM dbo.mAgent ma
-			WHERE ((@pAgentCodeIn = '' AND  ma.wLineGrp <> 'V')  OR ma.wUpLvlAgentCodeIn = @pAgentCodeIn) AND ma.wType = 'AGENT'
-			AND ma.wStatus IN('A','I') AND ma.wAgentLevel > 1 
+			WHERE (@pAgentCodeIn = '' OR ma.wUpLvlAgentCodeIn = @pAgentCodeIn) AND ma.wType = 'AGENT'
+			AND ma.wStatus IN('A','I') AND ma.wAgentLevel > 1
 		),
 		tCount AS (
 			SELECT COUNT(*) AS wRecordCount FROM cteAgentList
@@ -76,10 +77,10 @@ BEGIN
 	BEGIN
 		;WITH cteAgentList AS (
 			SELECT ma.wAgentCodeIn, ma.wAgentCode_Display, ma.wAgentCode_Old,
-				ROW_NUMBER() OVER (ORDER BY ma.wAgentCode_Display) AS wRowNum
+				ROW_NUMBER() OVER (ORDER BY ma.wAgentCode_Old) AS wRowNum
 			FROM dbo.mAgent ma
-			WHERE ((@pAgentCodeIn = '' AND  ma.wLineGrp <> 'V') OR ma.wAgentCodeIn = @pAgentCodeIn ) AND ma.wType = 'AGENT'
-			AND ma.wStatus IN('A','I') AND ma.wAgentLevel > 1  
+			WHERE (@pAgentCodeIn = '' OR ma.wAgentCodeIn = @pAgentCodeIn ) AND ma.wType = 'AGENT'
+			AND ma.wStatus IN('A','I') AND ma.wAgentLevel > 1
 		),
 		tCount AS (
 			SELECT COUNT(*) AS wRecordCount FROM cteAgentList
@@ -94,8 +95,6 @@ BEGIN
 		OFFSET (@pPageNum-1) * @pPageSize ROWS
 		FETCH NEXT @pPageSize ROWS ONLY;
 	END
-
-	
 
 
 	;WITH cteResult AS (
@@ -118,8 +117,7 @@ BEGIN
 			wIsBPlaySet,
 			wIsPenaltySet,
 			wIsOthersSet
-		FROM cteResult r
-		ORDER BY r.wAgentCode_Display;
+		FROM cteResult r;
 
 	
 	IF OBJECT_ID('tempdb..#sAgentList') IS NOT NULL

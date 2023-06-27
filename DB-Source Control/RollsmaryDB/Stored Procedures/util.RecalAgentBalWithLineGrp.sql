@@ -74,7 +74,15 @@ BEGIN
 		wChip_S_Cheque NUMERIC(18,6) DEFAULT 0 NOT NULL,
 		wChip_W_Remittance NUMERIC(18,6) DEFAULT 0 NOT NULL,
 		wChip_W_Comm NUMERIC(18,6) DEFAULT 0 NOT NULL,
-		wChip_W_Win NUMERIC(18,6) DEFAULT 0 NOT NULL
+		wChip_W_Win NUMERIC(18,6) DEFAULT 0 NOT NULL,
+		-- new
+		wChip_S_Cash_New NUMERIC(18,6) DEFAULT 0 NOT NULL,
+		wChip_S_CashChip_New NUMERIC(18,6) DEFAULT 0 NOT NULL,
+		wChip_S_Cheque_New NUMERIC(18,6) DEFAULT 0 NOT NULL,
+		wChip_W_Remittance_New NUMERIC(18,6) DEFAULT 0 NOT NULL,
+		wChip_W_Comm_New NUMERIC(18,6) DEFAULT 0 NOT NULL,
+		wChip_W_Win_New NUMERIC(18,6) DEFAULT 0 NOT NULL,
+		wChip_Discount NUMERIC(18,6) DEFAULT 0 NOT NULL
     )
 	ALTER TABLE #sCalAgentBal ADD PRIMARY KEY NONCLUSTERED (wAgentCodeIn, wCompNo, wCageCodeIn, wCounter, wCurrCode, wLineGrp)
     
@@ -104,7 +112,11 @@ BEGIN
 					WHEN ct.wTranType = 'CS'
 						THEN 1
 					ELSE - 1
-					END * ct.wCashChip) AS wBal
+					END * ct.wCashChip* CASE 
+					WHEN ISNULL(ct.wStoreType, 'STORE_C') IN ('CHIP_DIS')		--交易碼不計算總存卡
+						THEN 0
+					ELSE 1
+					END) AS wBal
 			,SUM(CASE 
 					WHEN ct.wTranType = 'CS'
 						THEN 1
@@ -160,9 +172,73 @@ BEGIN
 						THEN 1
 					ELSE 0
 					END) AS wChip_W_Comm
+			-- new
+			,SUM(CASE 
+					WHEN ct.wTranType = 'CS'
+						THEN 1
+					ELSE - 1
+					END * ct.wCashChip * CASE 
+					WHEN ISNULL(ct.wStoreType, 'STORE_C') IN ('STORE_C_N')
+						THEN 1
+					ELSE 0
+					END) AS wChip_S_Cash_New
+			,SUM(CASE 
+					WHEN ct.wTranType = 'CS'
+						THEN 1
+					ELSE - 1
+					END * ct.wCashChip * CASE 
+					WHEN ISNULL(ct.wStoreType, 'STORE_C') IN ('STORE_CC_N')
+						THEN 1
+					ELSE 0
+					END) AS wChip_S_CashChip_New
+			,SUM(CASE 
+					WHEN ct.wTranType = 'CS'
+						THEN 1
+					ELSE - 1
+					END * ct.wCashChip * CASE 
+					WHEN ISNULL(ct.wStoreType, 'STORE_C') IN ('STORE_CH_N')
+						THEN 1
+					ELSE 0
+					END) AS wChip_S_Cheque_New
+			,SUM(CASE 
+					WHEN ct.wTranType = 'CS'
+						THEN 1
+					ELSE - 1
+					END * ct.wCashChip * CASE 
+					WHEN ISNULL(ct.wStoreType, 'STORE_C') IN ('WIN_R_N')
+						THEN 1
+					ELSE 0
+					END) AS wChip_W_Remittance_New
+			,SUM(CASE 
+					WHEN ct.wTranType = 'CS'
+						THEN 1
+					ELSE - 1
+					END * ct.wCashChip * CASE 
+					WHEN ISNULL(ct.wStoreType, 'STORE_C') IN ('WIN_C_N')
+						THEN 1
+					ELSE 0
+					END) AS wChip_W_Comm_New
+			,SUM(CASE 
+					WHEN ct.wTranType = 'CS'
+						THEN 1
+					ELSE - 1
+					END * ct.wCashChip * CASE 
+					WHEN ISNULL(ct.wStoreType, 'STORE_C') IN ('WIN_N')
+						THEN 1
+					ELSE 0
+					END) AS wChip_W_Win_New
+			,SUM(CASE 
+					WHEN ct.wTranType = 'CS'
+						THEN 1
+					ELSE - 1
+					END * ct.wCashChip * CASE 
+					WHEN ISNULL(ct.wStoreType, 'STORE_C') IN ('CHIP_DIS')
+						THEN 1
+					ELSE 0
+					END) AS wChip_Discount
 		FROM
 			cteAllChipTran ct
-		LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = ct.wAgentCodeIn
+		inner JOIN dbo.mAgent ma ON ma.wAgentCodeIn = ct.wAgentCodeIn
 		LEFT JOIN dbo.mCompanyLineGrp mclg ON ma.wLineGrp = mclg.wLineGrp AND ct.wCompNo = mclg.wCompNo AND ct.wCageCodeIn = mclg.wCageCodeIn AND mclg.wExpireYearMth = '' AND mclg.wHaveCounter = 1
 		WHERE 
 			ct.wType = 'B'
@@ -179,7 +255,7 @@ BEGIN
 			ISNULL(mclg.wLineGrp, '') AS wLineGrp
 		FROM
 			cteAllChipTran ct
-		LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = ct.wAgentCodeIn
+		inner JOIN dbo.mAgent ma ON ma.wAgentCodeIn = ct.wAgentCodeIn
 		LEFT JOIN dbo.mCompanyLineGrp mclg ON ma.wLineGrp = mclg.wLineGrp AND ct.wCompNo = mclg.wCompNo AND ct.wCageCodeIn = mclg.wCageCodeIn AND mclg.wExpireYearMth = '' AND mclg.wHaveCounter = 1
 		WHERE
 			ct.wType = 'I' AND ct.wStatus = 'O' AND ct.wTranType = 'CS'
@@ -198,7 +274,7 @@ BEGIN
 			ISNULL(mclg.wLineGrp,'') AS wLineGrp
 		FROM
 			cteAllCapitalTran cap		
-		LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = cap.wAgentCodeIn
+		inner JOIN dbo.mAgent ma ON ma.wAgentCodeIn = cap.wAgentCodeIn
 		LEFT JOIN dbo.mCompanyLineGrp mclg ON ma.wLineGrp = mclg.wLineGrp AND cap.wCompNo = mclg.wCompNo AND cap.wCageCodeIn = mclg.wCageCodeIn
 		AND mclg.wExpireYearMth = '' AND mclg.wHaveCounter = 1
 		GROUP BY
@@ -216,7 +292,9 @@ BEGIN
 	)
 
 	INSERT 
-    	#sCalAgentBal (wAgentCodeIn, wCompNo, wCageCodeIn, wCounter, wCurrCode, wStoreCashChip, wMthInterestAmt, wCapitalAmt, wForeignCapitalAmt, wFreezeAmt, wYellowAmt, wHoldChipAmt, wGroupMarkerAmt, wStoreChip, wChip_Store, wChip_Win, wLineGrp, wChip_S_Cash, wChip_S_CashChip, wChip_S_Cheque, wChip_W_Remittance, wChip_W_Comm, wChip_W_Win)
+    	#sCalAgentBal 
+		(wAgentCodeIn, wCompNo, wCageCodeIn, wCounter, wCurrCode, wStoreCashChip, wMthInterestAmt, wCapitalAmt, wForeignCapitalAmt, wFreezeAmt, wYellowAmt, wHoldChipAmt, wGroupMarkerAmt, wStoreChip, wChip_Store, wChip_Win, wLineGrp, wChip_S_Cash, wChip_S_CashChip, wChip_S_Cheque, wChip_W_Remittance, wChip_W_Comm, wChip_W_Win,
+		wChip_S_Cash_New, wChip_S_CashChip_New, wChip_S_Cheque_New, wChip_W_Remittance_New, wChip_W_Comm_New, wChip_W_Win_New, wChip_Discount)
     SELECT
     	wAgentCodeIn = fa.wAgentCodeIn,
         wCompNo = fa.wCompNo,
@@ -232,22 +310,35 @@ BEGIN
         wHoldChipAmt = ISNULL(cap.wHoldChipAmt, 0),
 		wGroupMarkerAmt = ISNULL(cap.wGroupMarkerAmt, 0),
         wStoreChip = ISNULL(cti.wBal, 0),
-		--wChip_Store = ISNULL(ct.wChip_Store,0),
-		--wChip_Win = ISNULL(ct.wChip_Win,0),
-		--wLineGrp = (fa.wLineGrp),
 		wChip_Store = ISNULL(ct.wChip_S_Cash,0)
 						+ ISNULL(ct.wChip_S_CashChip,0)
 						+ ISNULL(ct.wChip_S_Cheque,0)
-						+ ISNULL(ct.wChip_W_Remittance,0),
+						+ ISNULL(ct.wChip_W_Remittance,0)
+						-- new
+						+ ISNULL(ct.wChip_S_Cash_New,0)
+						+ ISNULL(ct.wChip_S_CashChip_New,0)
+						+ ISNULL(ct.wChip_S_Cheque_New,0)
+						+ ISNULL(ct.wChip_W_Remittance_New,0),
 		wChip_Win = ISNULL(ct.wChip_W_Comm,0)
-						+ ISNULL(ct.wChip_W_Win,0),
+						+ ISNULL(ct.wChip_W_Win,0)
+						-- new
+						+ ISNULL(ct.wChip_W_Comm_New,0)
+						+ ISNULL(ct.wChip_W_Win_New,0),
 		wLineGrp = (fa.wLineGrp),
 		wChip_S_Cash = ISNULL(ct.wChip_S_Cash,0),
 		wChip_S_CashChip = ISNULL(ct.wChip_S_CashChip,0),
 		wChip_S_Cheque = ISNULL(ct.wChip_S_Cheque,0),
 		wChip_W_Remittance = ISNULL(ct.wChip_W_Remittance,0),
 		wChip_W_Comm = ISNULL(ct.wChip_W_Comm,0),
-		wChip_W_Win = ISNULL(ct.wChip_W_Win,0)
+		wChip_W_Win = ISNULL(ct.wChip_W_Win,0),
+		-- new
+		wChip_S_Cash_New = ISNULL(ct.wChip_S_Cash_New, 0),
+		wChip_S_CashChip_New = ISNULL(ct.wChip_S_CashChip_New, 0),
+		wChip_S_Cheque_New = ISNULL(ct.wChip_S_Cheque_New, 0),
+		wChip_W_Remittance_New = ISNULL(ct.wChip_W_Remittance_New, 0),
+		wChip_W_Comm_New = ISNULL(ct.wChip_W_Comm_New, 0),
+		wChip_W_Win_New = ISNULL(ct.wChip_W_Win_New, 0),
+		wChip_Discount = ISNULL(ct.wChip_Discount,0)
     FROM
 		cteFullAgent fa
 	FULL  OUTER JOIN 
@@ -260,6 +351,20 @@ BEGIN
 		fa.wAgentCodeIn IS NOT NULL
 
 	--SELECT * FROM #sCalAgentBal scab
+	SELECT 
+		mab.wAgentCodeIn, mab.wCompNo, mab.wCageCodeIn, mab.wCounter, mab.wCurrCode, mab.wLineGrp
+	INTO #sNoBalAgent
+	FROM dbo.mAgentBal mab
+	LEFT JOIN #sCalAgentBal scab
+		ON scab.wAgentCodeIn = mab.wAgentCodeIn
+		AND scab.wCompNo = mab.wCompNo
+		AND scab.wCageCodeIn = mab.wCageCodeIn
+		AND scab.wCounter = mab.wCounter
+		AND scab.wCurrCode = mab.wCurrCode
+		AND scab.wLineGrp = mab.wLineGrp
+	WHERE 
+		scab.wAgentCodeIn IS NULL
+
 	--/*
 	SELECT 
     	ab.*, wSep = '||', 
@@ -270,10 +375,11 @@ BEGIN
 		cab.wCurrCode as wCurrCode_Cal, 
 		cab.wStoreCashChip as wStoreCashChip_Cal, 
 		cab.wMthInterestAmt as wMthInterestAmt_Cal, 
-		cab.wFreezeAmt as wFreezeAmt_Cal, 
-		cab.wYellowAmt as wYellowAmt_Cal, 
 		cab.wCapitalAmt as wCapitalAmt_Cal,
-		cab.wForeignCapitalAmt as wForeignCapitalAmt_Cal, 
+		cab.wForeignCapitalAmt as wForeignCapitalAmt_Cal,
+		cab.wFreezeAmt as wFreezeAmt_Cal, 
+		cab.wYellowAmt as wYellowAmt_Cal,
+		cab.wOperateAmt as wOperateAmt_Cal,
 		cab.wHoldChipAmt as wHoldChipAmt_Cal,
 		cab.wGroupMarkerAmt as wGroupMarkerAmt_Cal,
         cab.wStoreChip AS wStoreChip_Cal,
@@ -286,6 +392,14 @@ BEGIN
 		,cab.wChip_W_Remittance
 		,cab.wChip_W_Comm
 		,cab.wChip_W_Win
+		-- new
+		,cab.wChip_S_Cash_New
+		,cab.wChip_S_CashChip_New
+		,cab.wChip_S_Cheque_New
+		,cab.wChip_W_Remittance_New
+		,cab.wChip_W_Comm_New
+		,cab.wChip_W_Win_New
+		,cab.wChip_Discount
     FROM
     	dbo.mAgentBal ab WITH (NOLOCK)
     FULL OUTER JOIN 
@@ -324,20 +438,42 @@ BEGIN
     	ISNULL(ab.wChip_W_Comm, 0) != cab.wChip_W_Comm
 	OR
     	ISNULL(ab.wChip_W_Win, 0) != cab.wChip_W_Win
+	OR
+    	ISNULL(ab.wChip_S_Cash_New, 0) != cab.wChip_S_Cash_New
+	OR
+    	ISNULL(ab.wChip_S_CashChip_New, 0) != cab.wChip_S_CashChip_New
+	OR
+    	ISNULL(ab.wChip_S_Cheque_New, 0) != cab.wChip_S_Cheque_New
+	OR
+    	ISNULL(ab.wChip_W_Remittance_New, 0) != cab.wChip_W_Remittance_New
+	OR
+    	ISNULL(ab.wChip_W_Comm_New, 0) != cab.wChip_W_Comm_New
+	OR
+    	ISNULL(ab.wChip_W_Win_New, 0) != cab.wChip_W_Win_New
+	OR
+    	ISNULL(ab.wChip_Discount, 0) != cab.wChip_Discount
     OR
     	ab.wAgentCodeIn IS NULL
 	ORDER BY 
     	ab.wAgentCodeIn, ab.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCurrCode, ab.wLineGrp
+
+	SELECT 'DELETE',ab.* FROM 
+		dbo.mAgentBal ab 
+	INNER JOIN 
+		#sNoBalAgent cal ON ab.wAgentCodeIn = cal.wAgentCodeIn AND ab.wCompNo = cal.wCompNo AND ab.wCageCodeIn = cal.wCageCodeIn AND ab.wCounter = cal.wCounter AND ab.wCurrCode = cal.wCurrCode AND ISNULL(ab.wLineGrp,'') = ISNULL(cal.wLineGrp,'')
+
     --*/
 	--- Keep Log
 	IF (@pUpdate = 'N')BEGIN
 	BEGIN TRY
 		Insert into dbo.zRecalAgentBalLog
 			(wCurDateTime, wIsUpdate, wAgentCodeIn, wCompNo, wCageCodeIn, wCounter, wCurrCode, wStoreCashChip, wMthInterestAmt, wCapitalAmt, wForeignCapitalAmt, wFreezeAmt, 
-			 wYellowAmt, wOperateAmt, wHoldChipAmt, wGroupMarkerAmt, wStoreChip, wChip_Store, wChip_Win, wLineGrp, wChip_S_Cash, wChip_S_CashChip, wChip_S_Cheque, wChip_W_Remittance, wChip_W_Comm, wChip_W_Win)
+			 wYellowAmt, wOperateAmt, wHoldChipAmt, wGroupMarkerAmt, wStoreChip, wChip_Store, wChip_Win, wLineGrp, wChip_S_Cash, wChip_S_CashChip, wChip_S_Cheque, wChip_W_Remittance, wChip_W_Comm, wChip_W_Win,
+			 wChip_S_Cash_New, wChip_S_CashChip_New, wChip_S_Cheque_New, wChip_W_Remittance_New, wChip_W_Comm_New, wChip_W_Win_New, wChip_Discount)
 		Select 
 			@sNow, @pUpdate, cab.wAgentCodeIn, cab.wCompNo, cab.wCageCodeIn, cab.wCounter, cab.wCurrCode, cab.wStoreCashChip, cab.wMthInterestAmt, cab.wCapitalAmt, cab.wForeignCapitalAmt, cab.wFreezeAmt, 
-			 cab.wYellowAmt, cab.wOperateAmt, cab.wHoldChipAmt, cab.wGroupMarkerAmt, cab.wStoreChip, cab.wChip_Store, cab.wChip_Win, cab.wLineGrp, cab.wChip_S_Cash, cab.wChip_S_CashChip, cab.wChip_S_Cheque, cab.wChip_W_Remittance, cab.wChip_W_Comm, cab.wChip_W_Win
+			 cab.wYellowAmt, cab.wOperateAmt, cab.wHoldChipAmt, cab.wGroupMarkerAmt, cab.wStoreChip, cab.wChip_Store, cab.wChip_Win, cab.wLineGrp, cab.wChip_S_Cash, cab.wChip_S_CashChip, cab.wChip_S_Cheque, cab.wChip_W_Remittance, cab.wChip_W_Comm, cab.wChip_W_Win,
+			 cab.wChip_S_Cash_New, cab.wChip_S_CashChip_New, cab.wChip_S_Cheque_New, cab.wChip_W_Remittance_New, cab.wChip_W_Comm_New, cab.wChip_W_Win_New, cab.wChip_Discount
     	FROM dbo.mAgentBal ab WITH (NOLOCK)
 		FULL OUTER JOIN 
     		#sCalAgentBal cab ON ab.wAgentCodeIn = cab.wAgentCodeIn AND ab.wCompNo = cab.wCompNo AND ab.wCageCodeIn = cab.wCageCodeIn AND ab.wCounter = cab.wCounter AND ab.wCurrCode = cab.wCurrCode AND ab.wLineGrp = cab.wLineGrp
@@ -376,6 +512,20 @@ BEGIN
 		OR
 			ISNULL(ab.wChip_W_Win, 0) != cab.wChip_W_Win
 		OR
+			ISNULL(ab.wChip_S_Cash_New, 0) != cab.wChip_S_Cash_New
+		OR
+			ISNULL(ab.wChip_S_CashChip_New, 0) != cab.wChip_S_CashChip_New
+		OR
+			ISNULL(ab.wChip_S_Cheque_New, 0) != cab.wChip_S_Cheque_New
+		OR
+			ISNULL(ab.wChip_W_Remittance_New, 0) != cab.wChip_W_Remittance_New
+		OR
+			ISNULL(ab.wChip_W_Comm_New, 0) != cab.wChip_W_Comm_New
+		OR
+			ISNULL(ab.wChip_W_Win_New, 0) != cab.wChip_W_Win_New
+		OR
+			ISNULL(ab.wChip_Discount, 0) != cab.wChip_Discount
+		OR
     		ab.wAgentCodeIn IS NULL
 		ORDER BY 
     		ab.wAgentCodeIn, ab.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCurrCode, ab.wLineGrp
@@ -392,9 +542,10 @@ BEGIN
   		---------------------------------------------------------------------------------------------------------------------------
 		--Keep Agent and Get data again
 		SELECT 
-    		ROW_NUMBER() OVER (order by ISNULL(ab.wAgentCodeIn,cab.wAgentCodeIn)) AS TmpID, ISNULL(ab.wAgentCodeIn,cab.wAgentCodeIn) AS wAgentCodeIn
+    		--ROW_NUMBER() OVER (order by ISNULL(ab.wAgentCodeIn,cab.wAgentCodeIn)) AS TmpID, 
+			ISNULL(ab.wAgentCodeIn,cab.wAgentCodeIn) AS wAgentCodeIn
 		INTO
-			#sCalAgent
+			#sTmpCalAgent
 		FROM
     		dbo.mAgentBal ab WITH (NOLOCK)
 		FULL OUTER JOIN 
@@ -434,8 +585,31 @@ BEGIN
 		OR
 			ISNULL(ab.wChip_W_Win, 0) != cab.wChip_W_Win
 		OR
+			ISNULL(ab.wChip_S_Cash_New, 0) != cab.wChip_S_Cash_New
+		OR
+			ISNULL(ab.wChip_S_CashChip_New, 0) != cab.wChip_S_CashChip_New
+		OR
+			ISNULL(ab.wChip_S_Cheque_New, 0) != cab.wChip_S_Cheque_New
+		OR
+			ISNULL(ab.wChip_W_Remittance_New, 0) != cab.wChip_W_Remittance_New
+		OR
+			ISNULL(ab.wChip_W_Comm_New, 0) != cab.wChip_W_Comm_New
+		OR
+			ISNULL(ab.wChip_W_Win_New, 0) != cab.wChip_W_Win_New
+		OR
+			ISNULL(ab.wChip_Discount, 0) != cab.wChip_Discount
+		OR
     		ab.wAgentCodeIn IS NULL
 		GROUP BY ISNULL(ab.wAgentCodeIn,cab.wAgentCodeIn)
+
+		SELECT 
+    		ROW_NUMBER() OVER (order by ISNULL(sca.wAgentCodeIn,snba.wAgentCodeIn)) AS TmpID, ISNULL(sca.wAgentCodeIn,snba.wAgentCodeIn) AS wAgentCodeIn
+		INTO
+			#sCalAgent
+		FROM #sTmpCalAgent sca
+		FULL OUTER JOIN #sNoBalAgent snba
+			ON snba.wAgentCodeIn = sca.wAgentCodeIn
+		GROUP BY ISNULL(sca.wAgentCodeIn,snba.wAgentCodeIn)
 	
 		-------------------------------------------------------------------------------------------------------------------------------------  
 		DECLARE @sLoopStart INT = 1, @sAgentCodeIn VARCHAR(14)
@@ -590,6 +764,12 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sCalAgentBal') IS NOT NULL
     DROP TABLE #sCalAgentBal
+    
+    IF OBJECT_ID('tempdb..#sNoBalAgent') IS NOT NULL
+	DROP TABLE #sNoBalAgent
+
+	IF OBJECT_ID('tempdb..#sTmpCalAgent') IS NOT NULL
+	DROP TABLE #sTmpCalAgent
 END
 
 

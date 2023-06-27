@@ -4,11 +4,11 @@ CREATE TABLE [dbo].[eAgentMDTel]
 [wRefRID] [bigint] NULL,
 [wType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wDialCode] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wTel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wTel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wSeq] [int] NOT NULL CONSTRAINT [DF_eAgentMDTel_wSeq] DEFAULT ((0)),
 [wCountryCode] [char] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRelation] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -83,7 +83,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eAgentMDTel] ADD CONSTRAINT [PK__eAgentMD__FFEE7451828E390C] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[eAgentMDTel] ADD CONSTRAINT [PK__eAgentMD__FFEE7451828E390C] PRIMARY KEY CLUSTERED ([RowID])
 GO
 DENY SELECT ([wDialCode]) ON [dbo].[eAgentMDTel] TO [ITUser]
 GO

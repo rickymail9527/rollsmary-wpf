@@ -118,5 +118,3 @@ BEGIN
 			AND luAccountType.wActive = 'Y'
 END
 GO
-GRANT EXECUTE ON  [apiGet].[SC_GetAgentInfo] TO [ITUserSU]
-GO

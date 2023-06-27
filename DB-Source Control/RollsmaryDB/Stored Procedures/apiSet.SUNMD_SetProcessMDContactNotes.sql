@@ -59,7 +59,7 @@ BEGIN
 			wCompNo INT,
 			wAgentType varchar (15) ,wTranNo VARCHAR(14),wContactRemark nvarchar (3800) ,
 			wOnSiteRemark NVARCHAR(3800),wFieldIdentity VARCHAR(15),wOnSiteContactBy bigint, 
-			wMDFollowBy bigint, wMDUpdBy bigint, wMDUpdDt DATETIME2, wPublicIP VARCHAR(50), wOnSitePublicIP VARCHAR(50), wAuthIdentity VARCHAR(15)
+			wMDFollowBy bigint, wMDUpdBy bigint, wMDUpdDt DATETIME2, wPublicIP VARCHAR(50), wOnSitePublicIP VARCHAR(50), wAuthIdentity VARCHAR(15), wIsAbsent CHAR(1), wAbsentRemark NVARCHAR(3800)
 	)
 
 	SELECT TOP 1 @sCompNo_FromXML = wCompNo FROM #sDataSet;
@@ -139,7 +139,9 @@ BEGIN
 			   AND ISNULL(o.wContactRemark,'') = ISNULL(n.wContactRemark,'')
 			   AND ISNULL(o.wOnSiteRemark,'') = ISNULL(n.wOnSiteRemark,'')
                AND ISNULL(o.wOnSiteContactBy, 0) = ISNULL(n.wOnSiteContactBy, 0)
-			   AND ISNULL(o.wFollowBy, 0) = ISNULL(n.wMDFollowBy, 0)) 
+			   AND ISNULL(o.wFollowBy, 0) = ISNULL(n.wMDFollowBy, 0)
+			   AND ISNULL(o.wIsAbsent, 'N') = ISNULL(n.wIsAbsent, 'N')
+			   AND ISNULL(o.wAbsentRemark, '') = ISNULL(n.wAbsentRemark, '')) 
 			   AND NOT EXISTS (SELECT 1 FROM #sDtlDataSet n 
 			     INNER JOIN [dbo].[eMDContactNotesDtl] o 
 							  ON n.wCategory = o.wCategory
@@ -169,6 +171,8 @@ BEGIN
 						wUpdDt = @sNow,
 						ISNULL(ds.wAuthIdentity, '') AS wAuthIdentity,
 						(CASE WHEN mCPIP.wSitePublicIP = ds.wPublicIP THEN 'Y' else 'N' END) AS wIsValid,
+						ISNULL(ds.wIsAbsent, et.wIsAbsent),
+						ISNULL(ds.wAbsentRemark, et.wAbsentRemark),
 						RecordState = CASE WHEN ISNULL(et.RowID, -1) = -1 THEN 'I' ELSE 'U' END
 					FROM #sDataSet AS ds
 					LEFT JOIN eMDContactNotes AS et ON ds.wTranNo = et.wRollTranNo
@@ -253,6 +257,8 @@ BEGIN
 						wUpdDt,
 						wIsValid,
 						wMDAgentType,
+						wIsAbsent,
+						wAbsentRemark,
 						'I' AS  RecordState
 				FROM [dbo].[eMDContactNotes] WHERE RowID = @sRowID  ORDER BY RowID DESC
 				FOR XML RAW('Record'),ROOT('DataSet'))

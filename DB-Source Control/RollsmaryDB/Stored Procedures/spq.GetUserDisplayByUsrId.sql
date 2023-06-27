@@ -17,6 +17,7 @@ BEGIN
 	SET NOCOUNT ON
 
 	Select 
+		mu.RowID AS UsrRID,
 		wCName + ' ' + wUsrId AS UsrDisplay
 	FROM dbo.mUsr mu 
 	WHERE 

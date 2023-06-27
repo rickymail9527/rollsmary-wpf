@@ -45,5 +45,3 @@ BEGIN
 
 END
 GO
-GRANT EXECUTE ON  [apiGet].[CRM_GetAgentBalRollingMth] TO [ITUserSU]
-GO

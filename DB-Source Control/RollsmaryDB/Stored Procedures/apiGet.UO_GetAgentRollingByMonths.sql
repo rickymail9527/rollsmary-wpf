@@ -101,5 +101,3 @@ BEGIN
 
 END
 GO
-GRANT EXECUTE ON  [apiGet].[UO_GetAgentRollingByMonths] TO [ITUserSU]
-GO

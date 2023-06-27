@@ -92,7 +92,7 @@ AS
 			wMDBossBirthDate DATETIME2,wMDBossProvinceCode varchar(14), wMDBossCityCode varchar(14), wMDBossCountyCode varchar(14), wMDBossStreetCode varchar(14),wMDBossNationality varchar(3),
 			wOtherLineGrpStoreNegative CHAR(1), wOtherLineGrpStoreNegativeAmt NUMERIC(18,4), wFreeHandlingFee CHAR(1), wIsAgentNameChanged CHAR(1), 
 			wProfessionCode VARCHAR(30), wProfessionRemark NVARCHAR(1000), wProfessionPosition NVARCHAR(100), wSourceOfFundCode VARCHAR(30), wSourceOfFundRemark NVARCHAR(1000), wReferrerProfileRID BIGINT, -- added on 30/09/2020 (OP 40782)
-			wExcludeSMSNotice CHAR(1)
+			wExcludeSMSNotice CHAR(1), wIsCFTransfer VARCHAR(1)
 	    );
 
 	    -- better don't put everything within try, for example
@@ -138,7 +138,7 @@ AS
 				RAISERROR (N'每日轉賬上限為500萬', 16, 1);
 			END 
 
-			IF(SELECT TOP 1 (CASE WHEN (ISNULL(sdssae.wNationality ,ma.wNationality) = 'CHN' AND ISNULL(mae.wProvinceCode,'') <> '' AND ISNULL(sdssae.wProvinceCode,'') = '') THEN 'N' ELSE 'Y' END) FROM #sDataSet_SetAgentExt sdssae 
+			IF(SELECT TOP 1 (CASE WHEN (ma.wNationality = 'CHN' AND ISNULL(mae.wProvinceCode,'') <> '' AND ISNULL(sdssae.wProvinceCode,'') = '') THEN 'N' ELSE 'Y' END) FROM #sDataSet_SetAgentExt sdssae 
 				INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = sdssae.wAgentCodeIn
 				INNER JOIN dbo.mAgentExt mae ON mae.wAgentCodeIn = ma.wAgentCodeIn
 				) = 'N' BEGIN
@@ -226,7 +226,8 @@ AS
 							  wSourceOfFundCode,
 							  wSourceOfFundRemark,
 							  wReferrerProfileRID,
-							  wExcludeSMSNotice
+							  wExcludeSMSNotice,
+							  wIsCFTransfer
 							)
 					SELECT
 	            		-- Can use dbo.fnGetAllFieldNameInTable('mAgentBal','','N','N','N','') to get below string
@@ -321,7 +322,8 @@ AS
 						ISNULL(ds.wSourceOfFundCode, ''),
 						ISNULL(ds.wSourceOfFundRemark, N''),
 						ISNULL(ds.wReferrerProfileRID, 0),
-						ISNULL(ds.wExcludeSMSNotice,'N')
+						ISNULL(ds.wExcludeSMSNotice,'N'),
+						ISNULL(ds.wIsCFTransfer,'N')
 					FROM
 						#sDataSet_SetAgentExt ds
 					INNER JOIN dbo.mAgent ma
@@ -517,7 +519,8 @@ AS
 							t.wSourceOfFundCode = ISNULL(tmp.wSourceOfFundCode, t.wSourceOfFundCode),
 							t.wSourceOfFundRemark  = ISNULL(tmp.wSourceOfFundRemark , t.wSourceOfFundRemark),
 							t.wReferrerProfileRID = ISNULL(tmp.wReferrerProfileRID, t.wReferrerProfileRID),
-							t.wExcludeSMSNotice = ISNULL(tmp.wExcludeSMSNotice, t.wExcludeSMSNotice)
+							t.wExcludeSMSNotice = ISNULL(tmp.wExcludeSMSNotice, t.wExcludeSMSNotice),
+							t.wIsCFTransfer = ISNULL(tmp.wIsCFTransfer, t.wIsCFTransfer)
 						FROM
 							[dbo].[mAgentExt] t
 						INNER JOIN #sDataSet_SetAgentExt tmp
@@ -542,7 +545,8 @@ AS
 
 							--SELECT @sMDBossAgentXML
 
-							EXEC spa.SetAgentInsert '',@pErrCode output,@pErrMsg output,@pMainCompNo, @sMDBossAgentXML,'0',@sTelXml,@sTelXml
+							EXEC spa.SetAgentInsert '',@pErrCode output,@pErrMsg output,@pMainCompNo, @sMDBossAgentXML,'0',@sTelXml,@sTelXml, NULL
+                            
 							--AgentDtlResult.wType = "AUTH";
 							--AgentDtlResult.wGroupNo = UpLvAgent.wGroupNo;
 							--AgentDtlResult.wAgentNo = UpLvAgent.wAgentNo;

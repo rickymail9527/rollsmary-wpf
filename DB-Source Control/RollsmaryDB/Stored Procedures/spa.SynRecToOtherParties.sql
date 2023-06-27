@@ -566,7 +566,7 @@ BEGIN
 					*/
 				    ;WITH cteUsrSMSTel AS (
 					    SELECT eust.wDialCode,eust.wTel,IIF(SUM(CASE WHEN  eust.wSMSGrp = 'TEL_GRP_APP' THEN 1 ELSE 0 END)>0,'Y','N') AS wSunBinding,
-						IIF(SUM(CASE WHEN  eust.wStatus = 'A' AND eust.wSMSGrp = 'TEL_GRP_APP' THEN 1 ELSE 0 END)>0,'A','T') AS wStatus
+						       IIF(SUM(CASE WHEN  eust.wStatus = 'A' AND eust.wSMSGrp = 'TEL_GRP_APP' THEN 1 ELSE 0 END)>0,'A','T') AS wStatus
                         FROM dbo.eUsrSMSTel AS eust 
 						WHERE eust.wAgentCodeIn = @sAgent_AgentCodeIn
 						AND eust.wSMSGrp IN ('TEL_GRP_TEL','TEL_GRP_APP','TEL_GRP_OTHERS') 
@@ -731,31 +731,32 @@ BEGIN
 				--THEN '[],"vipMainFollowerGroup":' ELSE @sMdMainFollowerGroup +',"vipMainFollowerGroup":' END + CASE WHEN  ISNULL(@sVipMainFollowerGroup,'')='' 
 				--THEN '[]}]' ELSE  +@sVipMainFollowerGroup+'}]'END  +'}'
 
-				IF @sDataStr <> ''
-				BEGIN
-					IF @pTestModel = 0 
-					BEGIN 
-						EXEC [spa].[WriteApiLog] 
-										@pCompNo = @pCompMainNo,
-										@pApiName = @sApiName,
-										@pQueryStr = @sSyncUrl,
-										@pPostData = @sDataStr,
-										@pTranType = 'O',
-										@pSrc = 'RollsMary',
-										@pResponse = '',
-										@pFailCnt = 0,
-										@pReferRID = @sSyncRefRowID,
-										@pStatus = 'O',
-										@pActionDt = NULL,
-										@pType = '',
-										@pRtnCode = @pErrCode OUTPUT,
-										@pErrMsg = @pErrMsg OUTPUT
-					END
-					ELSE
-					BEGIN
-						SELECT '##WriteApiLog Result',@pTestModel AS pTestModel, @sDataStr AS sDataStr, @sApiName AS sApiName;
-					END
-				END
+				----2021-03-02 OP#43046 暫停同步查數易APPS API
+				--IF @sDataStr <> ''
+				--BEGIN
+				--	IF @pTestModel = 0 
+				--	BEGIN 
+				--		EXEC [spa].[WriteApiLog] 
+				--						@pCompNo = @pCompMainNo,
+				--						@pApiName = @sApiName,
+				--						@pQueryStr = @sSyncUrl,
+				--						@pPostData = @sDataStr,
+				--						@pTranType = 'O',
+				--						@pSrc = 'RollsMary',
+				--						@pResponse = '',
+				--						@pFailCnt = 0,
+				--						@pReferRID = @sSyncRefRowID,
+				--						@pStatus = 'O',
+				--						@pActionDt = NULL,
+				--						@pType = '',
+				--						@pRtnCode = @pErrCode OUTPUT,
+				--						@pErrMsg = @pErrMsg OUTPUT
+				--	END
+				--	ELSE
+				--	BEGIN
+				--		SELECT '##WriteApiLog Result',@pTestModel AS pTestModel, @sDataStr AS sDataStr, @sApiName AS sApiName;
+				--	END
+				--END
 			END
 
 

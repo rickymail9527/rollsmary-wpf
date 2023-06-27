@@ -193,5 +193,3 @@ BEGIN
 END
 
 GO
-GRANT EXECUTE ON  [apiGet].[UO_GetAgentPoint] TO [ITUserSU]
-GO

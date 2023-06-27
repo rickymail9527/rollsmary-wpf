@@ -15,13 +15,35 @@ CREATE PROCEDURE [spq].[GetRptOutstandingComm] (
 	@pToYearMth		VARCHAR(6),
 	@pAgentCodeIn	VARCHAR(14),
 	@pLineGrp		NVARCHAR(10)  = '',
-	@pLocationGrp	VARCHAR(15) = ''
+	@pLocationGrp	VARCHAR(15) = '',
+	@pIncludeInactiveAccount VARCHAR(1)	
 	)
 AS
 
 BEGIN
 	SET NOCOUNT ON
 
+	--for dbml
+	/*
+	DECLARE @sRtn TABLE (
+		wAgentCodeIn	varchar(14)	not NULL,
+		wAgentCode_Display	nvarchar(30)	NULL,
+		wAgentCName	nvarchar(50)	NULL,
+		wAgentEName	nvarchar(40)	NULL,
+		wYearMth	varchar(6)	NULL,
+		wLocationName	nvarchar(50)	NULL,
+		wLocationEName	varchar(30)	not NULL,
+		wLocationGrp	VARCHAR(15)	NULL,
+		wCurrCode	varchar(3)	NULL,
+		wCommissionCutoff	NUMERIC(18,4)	NULL,
+		wCommissionCutoffHKD	NUMERIC(18,4)	NULL,
+		wIOUAmt		NUMERIC(18,4) NULL,
+		wBFExpAmt	NUMERIC(18,4)	NULL
+	)
+
+	SELECT * FROM @sRtn
+	RETURN;
+		--*/
 	--DECLARE @sUseArch VARCHAR(1)
 	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pFmYearMth, '01'))
 
@@ -101,7 +123,7 @@ BEGIN
 		INNER JOIN cteSettleTranDtlSum cstds
 			ON cstds.wAgentCodeIn = i.wAgentCodeIn
 		WHERE 
-			i.wTranType IN ('IO','SO','CIO') AND i.wStatus ='O'
+			i.wTranType IN ('IO','SO','CIO','PO') AND i.wStatus ='O'
 		GROUP BY
 			i.wAgentCodeIn
 	),
@@ -132,7 +154,7 @@ BEGIN
 				GROUP BY wCurrCode, wToCurrCode)
 			AND c.wToCurrCode = 'HKD'
 	)
-	
+
 	SELECT 
 		m.wAgentCodeIn, 
 		m.wAgentCode_Display, 
@@ -149,7 +171,7 @@ BEGIN
 		cbea.wBFExpAmt 
 	FROM cteSettleTranDtlSum AS stds
 	INNER JOIN dbo.mAgent m
-		ON m.wAgentCodeIn = stds.wAgentCodeIn
+		ON m.wAgentCodeIn = stds.wAgentCodeIn AND (m.wStatus='A' OR @pIncludeInactiveAccount='Y')
 	LEFT JOIN dbo.mCompany mc 
 		ON stds.wCompNo = mc.wCompNo
 	LEFT JOIN dbo.mLookUp ml 
@@ -162,6 +184,10 @@ BEGIN
 		ON crth.wCurrCode = stds.wCurrCode
 	
 END
+
+
+
+
 
 
 GO

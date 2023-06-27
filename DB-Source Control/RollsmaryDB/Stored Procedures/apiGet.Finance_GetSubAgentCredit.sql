@@ -12,7 +12,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetSubAgentCredit]
 	*/
 	@pAgentCodeIn	VARCHAR(14),
 	@pCurrCode		VARCHAR(3) = '',
-	@pLocationGrp	VARCHAR(15) = ''
+	@pLocationGrp	VARCHAR(15) = '',
+	@pAppType VARCHAR(20)=''
 )
 AS
 BEGIN

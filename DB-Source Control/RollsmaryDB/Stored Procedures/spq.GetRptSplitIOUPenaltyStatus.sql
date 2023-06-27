@@ -965,7 +965,8 @@ BEGIN
 	('CIO'), -- 公司U
 	('IOU'), --IOU
 	('HOLD_STORE'), --凍咭
-	('HOLD_COMM') --HOLD佣出M
+	('HOLD_COMM'), --HOLD佣出M
+	('TIMELY') --及時M
 
 	INSERT INTO #sLocationGrpList
 	(	

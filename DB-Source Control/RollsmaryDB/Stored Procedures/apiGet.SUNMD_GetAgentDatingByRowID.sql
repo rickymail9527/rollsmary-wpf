@@ -14,7 +14,14 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	WITH Temp AS(
+
+--DECLARE
+
+--	@pRowID			BIGINT = '99000000010268',
+--	@pLangCd		VARCHAR(30) = 'zh-TW'
+
+
+	;WITH Temp AS(
 SELECT 
        B.StrColumn AS wCategoryCd
 FROM
@@ -59,23 +66,23 @@ SELECT  STUFF(( SELECT  ',' + wTitle
 SELECT
 		et.RowID,
 		et.wCompNo,
-		CASE WHEN @pLangCd = 'en-GB' THEN mc.wEName ELSE mc.wCName END AS wCompName,
+		ISNULL(CASE WHEN @pLangCd = 'en-GB' THEN mc.wEName ELSE mc.wCName END, '') AS wCompName,
 		et.wContactTypeName,
 		et.wRefNo,
 		et.wLocation,
 		et.wCategoryCd,
 		cat.wCategoryName ,
         et.wSubCategoryCd,
-        sub.wSubCategoryName,
+        ISNULL(sub.wSubCategoryName, '') AS wSubCategoryName,
 		et.wDeptCd,
-		CASE WHEN @pLangCd = 'en-GB' THEN md.wEName ELSE md.wCName END AS wDeptName,
+		ISNULL(CASE WHEN @pLangCd = 'en-GB' THEN md.wEName ELSE md.wCName END, '') AS wDeptName,
 		et.wExpAmount,
 		et.wExpAmountCurrCode,
 		CASE WHEN @pLangCd = 'en-GB' THEN curr.wEName ELSE curr.wCName END AS wExpAmountCurrCodeName,
 		et.wDateFrom,
 		et.wDateTo,
 		et.wContactStatus,
-		cs.wTitle AS wContactStatusName,
+		ISNULL(cs.wTitle, '') AS wContactStatusName,
 		et.wRemark ,
 		et.wStatus,
 		et.wCrtDt,
@@ -86,15 +93,15 @@ SELECT
 		et.wUpdDt,
         et.wReason ,--應酬原因
         et.wPurpose ,--效益
-        p.wTitle AS wPurposeName,--效益名
+        ISNULL(p.wTitle, '') AS wPurposeName,--效益名
         et.wAdviceRid,--意見需求編號Rowid
-        ad.wRefNo AS wAdviceName,--意見需求編號
+        ISNULL(ad.wRefNo, '') AS wAdviceName,--意見需求編號
         et.wPeriod ,--時段
-        pd.wTitle AS wPeriodName,--時段名
+        ISNULL(pd.wTitle, '') AS wPeriodName,--時段名
         et.wApprover ,--批准經理id
-        CASE WHEN @pLangCd = 'en-GB' THEN mu3.wName ELSE mu3.wCName END AS wApproverName,--批准經理名
+        ISNULL(CASE WHEN @pLangCd = 'en-GB' THEN mu3.wName ELSE mu3.wCName END, '') AS wApproverName,--批准經理名
         et.wRegion ,--地區id
-        r.wTitle AS wRegionName,--地區名
+        ISNULL(r.wTitle, '') AS wRegionName,--地區名
         et.wAssistantDt ,--助理交報告日期
         et.wApproverDt --經理交報告日期
 	FROM CRM.dbo.eContactTran et

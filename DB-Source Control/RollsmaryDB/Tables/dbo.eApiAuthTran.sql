@@ -22,14 +22,3 @@ CREATE NONCLUSTERED INDEX [PI_eApiAuthTran01] ON [dbo].[eApiAuthTran] ([wAgentCo
 GO
 CREATE NONCLUSTERED INDEX [PI_eApiAuthTran02] ON [dbo].[eApiAuthTran] ([wReferGuid]) INCLUDE ([RowID], [wType]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'(Empty) -  錯
-IVR_CHANGE - 修改 IVR 密碼
-IVR_PARTIAL - 認證
-IVR_PARTIAL_CHANGE - 認證後修改 IVR 密碼
-IVR_RESET - RESET IVR (無用)
-SETEXPTRANSFER - 綜合理財, 轉帳
-SETEXPTRANSFER_V2 - 綜合理財, 轉帳 V2
-SETTRANSFERCENTRE - 綜合理財
-SYNC_EXPENSE - 消費預訂
-SYNC_EXPENSE_V2 - 消費預訂 V2', 'SCHEMA', N'dbo', 'TABLE', N'eApiAuthTran', 'COLUMN', N'wProcessType'
-GO

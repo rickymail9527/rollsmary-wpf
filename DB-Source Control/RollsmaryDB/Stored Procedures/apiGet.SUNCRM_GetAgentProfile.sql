@@ -193,9 +193,9 @@ BEGIN
 		,ma.wAccountType
 		,CASE WHEN ma.wShareLevel = 2 AND cap.wAgentCodeIn IS NOT NULL THEN 'S2' WHEN cap.wAgentCodeIn IS NOT NULL THEN 'S' ELSE ISNULL(ma.wIsDirectCreditAcc,'N') END	AS wAgent_identity	--S = 股東 | S2 = 二線股東 | Y = 直接授信 | N = AGENT
 		,sai.wAgentIdentity AS wAgent_identity_dtl
-		,ma.wAgentType AS wAgentTypeAP
+		,ISNULL(ma.wAgentType, '') AS wAgentTypeAP
 		,'' AS wAgentType
-		,ma.wIsDirectCreditAcc
+		,ISNULL(ma.wIsDirectCreditAcc, 'N') AS wIsDirectCreditAcc
 		,ma.wSex
 		,mlu.wTitle AS wLang1
 		,isnull(mc.wCName,'') + (CASE WHEN (ma.wNationality = 'CHN') THEN ISNULL(cd_Pro.wCName, '') + ISNULL(cd_Pro.wCSuffix, '') + ISNULL(cd_City.wCName, '') + ISNULL(cd_City.wCSuffix, '') + 
@@ -207,7 +207,7 @@ BEGIN
 			DATEDIFF(day, DATEADD(YEAR, DATEDIFF(YEAR, ma.wBirthDate,dbo.fnUTC8Now()) + 1, ma.wBirthDate), dbo.fnUTC8Now()) * -1
 		 End AS wBirthDiffDate
 		,ma.wCreateDate
-        ,ma.wIOUContractNo
+        ,ISNULL(ma.wIOUContractNo, '') AS wIOUContractNo
 		,DATEDIFF(DAY,ma.wCreateDate,dbo.fnUTC8Now()) AS wCreateDateDiff
 		,CASE WHEN DATEDIFF(DAY,ma.wCreateDate,dbo.fnUTC8Now()) <= 15 THEN 'Y' ELSE 'N' END AS wIsNewRegistered
 		,@sRelatedAgentStr AS wRelationAc

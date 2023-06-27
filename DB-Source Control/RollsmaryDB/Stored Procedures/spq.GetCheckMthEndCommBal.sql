@@ -465,9 +465,9 @@ BEGIN
 
 	;With cteAllRollTran AS
 	(
-		Select RowID,wAgentCodeIn, wTranNo, wCompNo, wPlayType, wChipCode, wCurrCode, wCustType, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
+		Select RowID,wAgentCodeIn, wTranNo, wCompNo, wPlayType, wChipCode, wCurrCode, wCustType, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y' AND wIsCheckOutSettle = 'N' AND ISNULL(wProgramCentreRID, 0) = 0
 		UNION ALL
-		Select RowID,wAgentCodeIn, wTranNo, wCompNo, wPlayType, wChipCode, wCurrCode, wCustType, wShowType  from dbo.eRollTran WITH (nolock)
+		Select RowID,wAgentCodeIn, wTranNo, wCompNo, wPlayType, wChipCode, wCurrCode, wCustType, wShowType  from dbo.eRollTran WITH (nolock) WHERE wIsCheckOutSettle = 'N' AND ISNULL(wProgramCentreRID, 0) = 0
 	), cteAllRollTranDtl AS
 	(
 		Select RowID, wTranNo, wFxRateChip, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'

@@ -75,6 +75,10 @@ BEGIN
 			  wFollowInputType VARCHAR(20),
 			  wOnSiteContactInputType VARCHAR(20),
 			  wIsValidGPS CHAR(1),
+			  wRefRID BIGINT,
+			  wRefTable VARCHAR(50),
+			  wIsAbsent CHAR(1),
+			  wAbsentRemark NVARCHAR(3800),
 			  RecordState VARCHAR(1)
 		   );
 
@@ -129,7 +133,11 @@ BEGIN
 									   wSeqNo,
 									   wFollowInputType,
 									   wOnSiteContactInputType,
-									   wIsValidGPS
+									   wIsValidGPS,
+									   wRefRID,
+									   wRefTable,
+									   wIsAbsent,
+									   wAbsentRemark
 								    )
 		  SELECT
 			 RowID,
@@ -151,7 +159,11 @@ BEGIN
 			 wSeqNo,
 			 wFollowInputType,
 			 wOnSiteContactInputType,
-			 ISNULL(wIsValidGPS,'')
+			 ISNULL(wIsValidGPS,''),
+			 wRefRID,
+		     wRefTable,
+			 ISNULL(wIsAbsent, 'N'),
+			 ISNULL(wAbsentRemark, '')
 		  FROM #sDataSet_SetMDContactNotes
 		  WHERE RecordState = 'I';
 
@@ -179,7 +191,9 @@ BEGIN
 			 md.wOnSiteContactDt = IIF(ISNULL(md.wOnSiteContactBy,'') = '', (IIF(ISNULL(ds.wOnSiteContactBy, 0) <> 0,@sNow, NULL)),md.wOnSiteContactDt),
 			 md.wFollowInputType = ds.wFollowInputType,
 		     md.wOnSiteContactInputType = ds.wOnSiteContactInputType,
-			 md.wIsValidGPS = ISNULL(ds.wIsValidGPS,'')
+			 md.wIsValidGPS = ISNULL(ds.wIsValidGPS,''),
+			 md.wIsAbsent = ISNULL(ds.wIsAbsent, md.wIsAbsent),
+		     md.wAbsentRemark = ISNULL(ds.wAbsentRemark, md.wAbsentRemark)
 		  FROM dbo.eMDContactNotesHist AS md
 		  INNER JOIN #sDataSet_SetMDContactNotes AS ds ON ds.RowID = md.wMDContactNotesRid
 		  WHERE md.wSeqNo = @sSeqNo AND ds.RecordState = 'U';

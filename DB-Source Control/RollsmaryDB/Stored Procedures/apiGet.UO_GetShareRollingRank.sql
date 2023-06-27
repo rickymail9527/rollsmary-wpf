@@ -106,5 +106,3 @@ BEGIN
 
 END
 GO
-GRANT EXECUTE ON  [apiGet].[UO_GetShareRollingRank] TO [ITUserSU]
-GO

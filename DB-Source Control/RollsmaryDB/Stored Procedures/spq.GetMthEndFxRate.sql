@@ -273,11 +273,30 @@ BEGIN
 			AND (@pLocationGrp = '' or mc.wLocationGrp = @pLocationGrp)
 		Group by et.wCurCode
 
+		UNION
+
+		select 
+			et.wCurrCode
+		from dbo.eBFTran et
+		INNER JOIN dbo.mSettlePeriod sp
+			on sp.wPeriodCodeIn = et.wPeriodCodeIn_Process
+		INNER JOIN dbo.mCompany mc 
+			on et.wCompNo = mc.wCompNo
+		INNER JOIN dbo.mCage cg
+			on cg.wCageCodeIn = sp.wCageCodeIn
+		where 
+			sp.wYear + sp.wMonth <= @pSettlePeriod
+			AND (@pAgentCodeIn = '' or et.wAgentCodeIn = @pAgentCodeIn) 
+			AND (@pLocationGrp = '' or mc.wLocationGrp = @pLocationGrp)
+			AND et.wStatus = 'O'
+		Group by et.wCurrCode
+
 		insert into @sCurrList (wCurrCode, wToCurrCode)
 		select tcl.wCurrCode, tcl2.wCurrCode
 		from @sTempCurrList tcl
 		inner join @sTempCurrList tcl2
-			on tcl.wCurrCode <> tcl2.wCurrCode
+			--on tcl.wCurrCode <> tcl2.wCurrCode
+			ON 1=1
 		order by tcl.wCurrCode
 
 
@@ -360,4 +379,5 @@ BEGIN
 		DROP TABLE #tempDailyRate
 
 END
+
 GO

@@ -108,7 +108,7 @@ CREATE PROCEDURE [spq].[GetAgentPointExp_V2]
 AS
 BEGIN
 
-/*
+
 	DECLARE @rst table(
 		   wAgentCodeIn varchar(14),
            wAgentCode_Display Nvarchar(30),
@@ -121,9 +121,9 @@ BEGIN
            wAmount_NonShare decimal(18,4)
 	
 	)
-	select * from @rst
-	return;
-	--*/
+	--select * from @rst
+	--return;
+	
 	
         SET NOCOUNT ON;
         SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
@@ -151,9 +151,13 @@ BEGIN
        --2018-10-09 OP#22408 改成用mSettlePeriod的中央賬房拿數據
        SELECT @pYearMth = msp.wYear + msp.wMonth
        FROM dbo.mSettlePeriod msp WITH(NOLOCK)
-       WHERE msp.wCompNo = 95 AND @sCutOffDate BETWEEN msp.wStartDateTime AND msp.wEndDateTime;
+       WHERE msp.wCompNo = 95 AND @sCutOffDate BETWEEN msp.wStartDate AND msp.wEndDate;
 
-
+	   -- 2023-05-29 Fix if 95 didn't update settle peroid
+	   SELECT @pYearMth = dbo.fnGetNowPeriodYearMonth(mc.wCompNo)
+	   FROM dbo.mCompany AS mc
+	   WHERE mc.wMain = 1 AND ISNULL(@pYearMth, '') = '';
+	   
         DECLARE @sTryRunDeveloperTestMode VARCHAR(1) = 'Y';
 	-- set to Y when testing the TryRun when develop (for code testing) 
         SET @sTryRunDeveloperTestMode = 'Y';
@@ -193,24 +197,24 @@ BEGIN
 		--UNIQUE Clustered (wAgentCodeIn)
             );
 
-        CREATE TABLE #sRateList
-            (
-              wRowId INT IDENTITY(1, 1)
-                         PRIMARY KEY ,
-              wCompNo INT ,
-              wCageCodeIn VARCHAR(14) ,
-              wRollTypeCode VARCHAR(10) ,
-              wPlayType VARCHAR(10) ,
-              wChipCode VARCHAR(10) ,
-              wCurrCode VARCHAR(3) ,
-              wAgentCodeIn VARCHAR(14) ,
-              wLvlAgentCodeIn VARCHAR(14) ,
-              wCommRate NUMERIC(18, 6) DEFAULT 0 ,
-              wDrinkRate NUMERIC(18, 6) DEFAULT 0 ,
-              wIsRewards VARCHAR(1) DEFAULT 'N' ,
-              wType VARCHAR(1) DEFAULT '' ,  -- B-Bonus, '' -Normal
-              UNIQUE CLUSTERED ( wAgentCodeIn, wLvlAgentCodeIn, wRowId )
-            );
+		Create table #sRateList
+		(
+			wRowId int identity(1,1) primary key,
+			wCompNo int,
+			wCageCodeIn VARCHAR(14), 
+			wRollTypeCode varchar(10) ,
+			wPlayType varchar (10) ,
+			wChipCode varchar (10) ,
+			wCurrCode varchar (3) ,
+			wAgentCodeIn varchar(14) ,
+			wLvlAgentCodeIn varchar(14) ,
+			wCommRate NUMERIC(18,6) default 0,
+			wCommRate_IOUSpecial NUMERIC(18,6) default 0,
+			wDrinkRate NUMERIC(18,6) default 0,
+			wIsRewards VARCHAR(1),
+			wType varchar(1)  default ''  -- B-Bonus, '' -Normal
+			UNIQUE Clustered (wAgentCodeIn, wLvlAgentCodeIn, wRowId)
+		);
 					
     
         CREATE TABLE #sIOUBonus
@@ -1570,7 +1574,8 @@ BEGIN
                                 INNER JOIN #sLocCompList lc ON lc.wCompNo = e.wCompNo
                                                                AND lc.wCageCodeIn = e.wCageCodeIn
                                 INNER JOIN mSettlePeriod m WITH ( NOLOCK ) ON m.wPeriodCodeIn = e.wPeriodCodeIn
-                                INNER JOIN #sCurrList cl ON e.wCurrCode = cl.wCurr
+                                --2023-06-07 Osborn fix : inner join > left
+								LEFT JOIN #sCurrList cl ON e.wCurrCode = cl.wCurr
                                                             AND wToCurr = 'HKD'
                         WHERE   ( m.wYear < @sYear
                                   OR ( m.wYear = @sYear
@@ -1628,7 +1633,7 @@ BEGIN
                                 e.wCageCodeIn ,
                                 e.wAgentCodeIn ,
                                 a.wAgentCode ,
-                                lc.wCurr ,
+                                e.wCurCode ,
                                 ISNULL(cl.wFxRateDaily, 1) / ISNULL(cl.wFxRateDivideDaily, 1) AS wFxRateLocalToHKD_Exp ,
                                 ROUND(SUM(( CASE WHEN lc.wDrinkGrp = 0 THEN ISNULL(e.wAmount, 0)
                                                  ELSE 0
@@ -1649,7 +1654,7 @@ BEGIN
                                 0 AS wExpShareRemain_Final ,
                                 0 AS wExpNonShareRemain_Final ,
                                 lc.wDrinkGrp ,
-                                ( CASE WHEN e.wExpGroup = 'UO'
+                                ( CASE WHEN e.wExpGroup IN ('UO', 'SUNPOS')
                                             AND e.wExpType IN ( 'E' ) THEN 'UO'
                                        ELSE ''
                                   END ) AS wExpGroup ,
@@ -1666,7 +1671,8 @@ BEGIN
                                 INNER JOIN #sLocCompList lc ON lc.wCompNo = e.wCompNo
                                                                AND lc.wCageCodeIn = e.wCageCodeIn
                                 INNER JOIN dbo.mAgent a WITH ( NOLOCK ) ON a.wAgentCodeIn = e.wAgentCodeIn
-                                INNER JOIN #sCurrList cl ON e.wCurCode = cl.wCurr
+                                -- 2023-06-07 Osborn fix : inner join > left join
+								LEFT JOIN #sCurrList cl ON e.wCurCode = cl.wCurr
                                                             AND wToCurr = 'HKD'
                         WHERE   s.wYear = @sYear
                                 AND s.wMonth = @sMonth
@@ -1678,13 +1684,13 @@ BEGIN
                                 e.wCageCodeIn ,
                                 e.wAgentCodeIn ,
                                 a.wAgentCode ,
-                                lc.wCurr ,
+                                e.wCurCode ,
                                 lc.wDrinkGrp ,
                                 e.wFxRateRMB ,
                                 e.wFxRateHKD ,
                                 cl.wFxRateDaily ,
                                 cl.wFxRateDivideDaily ,
-                                ( CASE WHEN e.wExpGroup = 'UO'
+                                ( CASE WHEN e.wExpGroup IN ('UO', 'SUNPOS')
                                             AND e.wExpType IN ( 'E' ) THEN 'UO'
                                        ELSE ''
                                   END ) ,
@@ -1769,9 +1775,11 @@ BEGIN
                           wLocationGrp
                         )
                         SELECT  (CASE WHEN ISNULL(e.wPointType,'') = 'TELEBET_POINT' THEN 'BF_TELB_POINT' 
+									  WHEN ISNULL(e.wPointType,'') = 'MTB_POINT' THEN 'BF_MTB_POINT' 
 									  WHEN ISNULL(e.wPointType,'') = 'MTHINT_POINT' THEN 'MTHINT_POINT' 
 									  WHEN ISNULL(e.wPointType,'') = 'WYNN_POINT' THEN 'BF_WYNN_POINT' 
 									  WHEN ISNULL(e.wPointType,'') = 'WYNN_NONSHARE_POINT' THEN 'BF_WYNN_NONSHARE_PT' 
+									  WHEN ISNULL(e.wPointType,'') = 'TRIP_POINT' THEN 'TRIP_POINT' 
 									  ELSE 'BF_POINT' END) as wType, 
                                 e.RowID ,
 								IIF(lc.wDrinkGrp = 0, lc.wMainCompNo_Share, lc.wMainCompNo_NonShare) AS wCompNo ,
@@ -1834,22 +1842,9 @@ BEGIN
 
 		---------------------------------------------------------------------------------	
 		-- Get Commission Rate of Rolling
+		Insert into #sRateList (wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wCommRate_IOUSpecial, wDrinkRate, wIsRewards)
+		EXEC [spq].[GetCommRateV2_Settlement] 0, '', @pYearMth, @pAgentCodeIn, '', @sLocationGrp, 'N', @sShowConfirmedSetting;
 
-                INSERT  INTO #sRateList
-                        ( wCompNo ,
-                          wCageCodeIn ,
-                          wRollTypeCode ,
-                          wPlayType ,
-                          wChipCode ,
-                          wCurrCode ,
-                          wAgentCodeIn ,
-                          wLvlAgentCodeIn ,
-                          wCommRate ,
-                          wDrinkRate ,
-                          wIsRewards
-                        )
-                        EXEC [spq].[GetCommRate_Settlement] 0, '', @pYearMth, @pAgentCodeIn, '', @sLocationGrp, 'N', @sShowConfirmedSetting;
-		
 		
 	--select getdate(), 7
 	--SELECT * from #sRateList Order by wAgentCodeIn, wCompNo;goto spReturn;
@@ -2012,6 +2007,7 @@ BEGIN
 						-- And rd.wTranNo Not in (Select distinct wTranNo from eRollTranDtlForeign)
 						--And rt.wCurrCode Not In (select wCurrCode From #sExcludeRollingCurr)
                                                 AND er.wCompNo IS NULL
+												AND ISNULL(rt.wProgramCentreRID, 0) = 0
                                         GROUP BY rt.wCompNo ,
                                                 rt.wCageCodeIn ,
                                                 rt.wTranNo ,
@@ -2092,12 +2088,8 @@ BEGIN
                                                                                                                           ELSE 1
                                                                                                                      END ) ---- 韓國華克-雙重身份 (佣金 除 2)
 									 AS wCommOrg ,
-                                                SUM(( CASE WHEN (r.wDrinkGrp = 0 OR smesat.wPointType = 'NORMAL') THEN ( ISNULL(ra.wDrinkRate, 0) ) * r.wRolling
-                                                           ELSE 0
-                                                      END )) AS wDrinkShareOrg ,
-                                                SUM(( CASE WHEN (r.wDrinkGrp = 1 AND smesat.wPointType = 'WYNN') THEN ( ISNULL(ra.wDrinkRate, 0) ) * r.wRolling
-                                                           ELSE 0
-                                                      END )) AS wDrinkNonShareOrg ,
+                                                SUM(ISNULL(ra.wDrinkRate, 0) * r.wRolling) AS wDrinkShareOrg ,
+                                                0 AS wDrinkNonShareOrg ,
                                                 ROUND(SUM(r.wRolling) * ISNULL(MAX(cu.wFxRate), 1) / ISNULL(MAX(cu.wFxRateDivide), 1), 0) AS wRolling ,
                                                 ROUND(( ( SUM(r.wRolling) * ( ISNULL(MAX(ra.wCommRate), 0) - ( CASE WHEN r.wAgentCodeIn = ra.wLvlAgentCodeIn THEN MAX(ISNULL(r.wBonusRate, 0))
                                                                                                                     ELSE 0
@@ -2105,13 +2097,9 @@ BEGIN
                                                                                                                                                                                                     ELSE 1
                                                                                                                                                                                                END )---- 韓國華克-雙重身份 (佣金 除 2)
 									, 4) AS wComm ,
-                                                ROUND(( SUM(( CASE WHEN (r.wDrinkGrp = 0 OR smesat.wPointType = 'NORMAL') THEN r.wRolling
-                                                                   ELSE 0
-                                                              END )) * ISNULL(MAX(ra.wDrinkRate), 0) ) * ISNULL(MAX(cu.wFxRate), 1) / ISNULL(MAX(cu.wFxRateDivide), 1), 4) AS wDrinkShare ,
-                                                ROUND(( SUM(( CASE WHEN (r.wDrinkGrp = 1 AND smesat.wPointType = 'WYNN') THEN r.wRolling
-                                                                   ELSE 0
-                                                              END )) * ISNULL(MAX(ra.wDrinkRate), 0) ) * ISNULL(MAX(cu.wFxRate), 1) / ISNULL(MAX(cu.wFxRateDivide), 1), 4) AS wDrinkNonShare ,
-                                                IIF((r.wDrinkGrp = 1 AND smesat.wPointType = 'WYNN'), 1, 0) AS wDrinkGrp ,
+                                                ROUND(( SUM(r.wRolling) * ISNULL(MAX(ra.wDrinkRate), 0) ) * ISNULL(MAX(cu.wFxRate), 1) / ISNULL(MAX(cu.wFxRateDivide), 1), 4) AS wDrinkShare ,
+                                                0 AS wDrinkNonShare ,
+                                                0 AS wDrinkGrp ,
                                                 'Y' AS wIsBonus ,
                                                 ( CASE WHEN r.wAgentCodeIn = ra.wLvlAgentCodeIn THEN 'BASE'
                                                        ELSE 'UPLINE'
@@ -2148,7 +2136,7 @@ BEGIN
                                                 LEFT JOIN #sCurrList cu ON cu.wTableType = r.wTableType
                                                                            AND cu.wCurr = r.wCurr
                                                                            AND cu.wToCurr = ccc.wCurrCode--@sLocationCurrCode
-												LEFT JOIN #sMthEndSettleAccountType smesat ON smesat.wAgentCodeIn = ra.wLvlAgentCodeIn									
+												--LEFT JOIN #sMthEndSettleAccountType smesat ON smesat.wAgentCodeIn = ra.wLvlAgentCodeIn									
                                         GROUP BY r.wCompNo ,
                                                 r.wCageCodeIn ,
                                                 r.wAgentCodeIn ,
@@ -2162,8 +2150,8 @@ BEGIN
                                                 ccc.wCurrCode ,
                                                 r.wDrinkGrp ,
                                                 r.wRollStatus ,
-                                                r.wRollTranNo,
-												smesat.wPointType
+                                                r.wRollTranNo--,
+												--smesat.wPointType
                                         ORDER BY r.wCompNo ,
                                                 r.wCageCodeIn ,
                                                 r.wAgentCodeIn ,
@@ -2177,8 +2165,8 @@ BEGIN
                                                 ccc.wCurrCode ,
                                                 r.wDrinkGrp ,
                                                 r.wRollStatus ,
-                                                r.wRollTranNo,
-												smesat.wPointType;
+                                                r.wRollTranNo--,
+												--smesat.wPointType;
 				--END
 				
 				-- Commission List Dtl of Bonus Tran's Bonus to Holder (if Bonus Status is 'P', then store Holer's bonus to 月結獎金暫存卡)
@@ -2448,6 +2436,7 @@ BEGIN
                                                         AND ISNULL(rt.wShowType, '') IN ( '', 'E' )
 								--AND rt.wCurrCode Not In (select wCurrCode From #sExcludeRollingCurr)
                                                         AND er.wCompNo IS NULL
+														AND ISNULL(rt.wProgramCentreRID, 0) = 0
                                                GROUP BY rt.wCompNo ,
                                                         rd.wCageCodeIn ,
                                                         bd.wRollTranNo ,
@@ -2682,6 +2671,7 @@ BEGIN
                                                                   AND erb.wRollTypeCode = rr.wRollTypeCode
                         WHERE   rd.wYear = @sYear
                                 AND rd.wMonth = @sMonth
+								AND ISNULL(rt.wProgramCentreRID, 0) = 0
 					--And (@pAgentCodeIn = '' Or rt.wAgentCodeIn In 
 					--	(Select v.wAgentCodeIn From eSettleItemSetLevel v Where v.wLvlAgentCodeIn = @pAgentCodeIn
 					--	And v.wEffectYearMth <= @pYearMth And (v.wExpireYearMth='' or v.wExpireYearMth>= @pYearMth)))
@@ -2797,7 +2787,8 @@ BEGIN
                                         AND ( @pAgentCodeIn = ''
                                               OR bps.wBPlayAgentCodeIn = @pAgentCodeIn
                                             )
-                                        AND ctb.wBPlayRefNo IS NULL	-- 不要好E投B月結出數						
+                                        AND ctb.wBPlayRefNo IS NULL	-- 不要好E投B月結出數	
+										AND ISNULL(rt.wProgramCentreRID, 0) = 0					
                                GROUP BY bpd.wCompNo ,
                                         rd.wCageCodeIn ,
                                         bps.wBPlayAgentCodeIn ,
@@ -2923,8 +2914,7 @@ BEGIN
                                                  ELSE 1
                                             END ) ---- 韓國華克-雙重身份 (佣金 除 2)
 					AS wCommOrg ,
-                                SUM(( CASE WHEN (r.wDrinkGrp = 0 OR smesat.wPointType = 'NORMAL')
-                                                AND r.wShowType IN ( '', 'E' ) 
+                                SUM(( CASE WHEN r.wShowType IN ( '', 'E' ) 
 						--A 數
                                                 THEN ISNULL(( CASE WHEN ( r.wIsTelbRolling = 'Y'
                                                                           AND r.wIsSCGunner = 'Y'
@@ -2937,15 +2927,7 @@ BEGIN
                                                        ELSE 0
                                                   END )
                                       END )) AS wDrinkShareOrg ,
-                                SUM(( CASE WHEN (r.wDrinkGrp = 1 AND smesat.wPointType = 'WYNN')
-                                                AND r.wShowType IN ( '', 'E' ) THEN ISNULL(( CASE WHEN ( r.wIsTelbRolling = 'Y'
-                                                                                                         AND r.wIsSCGunner = 'Y'
-                                                                                                         AND r.wPointSettleType = 'NONE'
-                                                                                                       ) THEN 0
-                                                                                                  ELSE ra.wDrinkRate
-                                                                                             END ), 0) * r.wRolling
-                                           ELSE 0
-                                      END )) AS wDrinkNonShareOrg ,
+                                0 AS wDrinkNonShareOrg ,
                                 ROUND(SUM(r.wRolling) * ISNULL(MAX(( CASE WHEN r.wIsLocalCapital = 'Y'
                                                                                OR r.wCurr != ccc.wCurrCode THEN cu.wFxRateDaily
                                                                           ELSE cu.wFxRate
@@ -2970,9 +2952,7 @@ BEGIN
 					, 4) AS wComm ,
                                 ROUND(( CASE WHEN r.wShowType IN ( '', 'E' ) 
 						--A 數
-                                                  THEN ( SUM(( CASE WHEN (r.wDrinkGrp = 0 OR smesat.wPointType = 'NORMAL') THEN r.wRolling
-                                                                    ELSE 0
-                                                               END )) * ISNULL(MAX(( CASE WHEN r.wShowType IN ( '', 'E' ) THEN ISNULL(( CASE WHEN ( r.wIsTelbRolling = 'Y'
+                                                  THEN ( SUM(r.wRolling) * ISNULL(MAX(( CASE WHEN r.wShowType IN ( '', 'E' ) THEN ISNULL(( CASE WHEN ( r.wIsTelbRolling = 'Y'
                                                                                                                                                     AND r.wIsSCGunner = 'Y'
                                                                                                                                                     AND r.wPointSettleType = 'NONE'
                                                                                                                                                   ) THEN 0
@@ -2991,23 +2971,8 @@ BEGIN
                                                                                                  OR r.wCurr != ccc.wCurrCode THEN cu.wFxRateDivideDaily
                                                                                             ELSE cu.wFxRateDivide
                                                                                        END )), 1), 4) AS wDrinkShare ,
-                                ROUND(( SUM(( CASE WHEN (r.wDrinkGrp = 1 AND smesat.wPointType = 'WYNN') THEN r.wRolling
-                                                   ELSE 0
-                                              END )) * ISNULL(MAX(( CASE WHEN r.wShowType IN ( '', 'E' ) THEN ISNULL(( CASE WHEN ( r.wIsTelbRolling = 'Y'
-                                                                                                                                   AND r.wIsSCGunner = 'Y'
-                                                                                                                                   AND r.wPointSettleType = 'NONE'
-                                                                                                                                 ) THEN 0
-                                                                                                                            ELSE ra.wDrinkRate
-                                                                                                                       END ), 0)
-                                                                         ELSE 0
-                                                                    END )), 0) ) * ISNULL(MAX(( CASE WHEN r.wIsLocalCapital = 'Y'
-                                                                                                          OR r.wCurr != ccc.wCurrCode THEN cu.wFxRateDaily
-                                                                                                     ELSE cu.wFxRate
-                                                                                                END )), 1) / ISNULL(MAX(( CASE WHEN r.wIsLocalCapital = 'Y'
-                                                                                                                                    OR r.wCurr != ccc.wCurrCode THEN cu.wFxRateDivideDaily
-                                                                                                                               ELSE cu.wFxRateDivide
-                                                                                                                          END )), 1), 4) AS wDrinkNonShare ,
-                                iif((r.wDrinkGrp = 1 AND smesat.wPointType = 'WYNN'), 1, 0) AS wDrinkGrp ,
+                                0 AS wDrinkNonShare ,
+                                0 AS wDrinkGrp ,
                                 'N' AS wIsBonus ,
                                 '' AS wType ,
                                 '' AS wCondition ,
@@ -3042,7 +3007,7 @@ BEGIN
                                 LEFT JOIN #sCurrList cu ON cu.wTableType = r.wTableType
                                                            AND cu.wCurr = r.wCurr
                                                            AND cu.wToCurr = ccc.wCurrCode --@sLocationCurrCode
-								LEFT JOIN #sMthEndSettleAccountType smesat ON smesat.wAgentCodeIn = ra.wLvlAgentCodeIn 	
+								--LEFT JOIN #sMthEndSettleAccountType smesat ON smesat.wAgentCodeIn = ra.wLvlAgentCodeIn 	
                         GROUP BY r.wCompNo ,
                                 r.wCageCodeIn ,
                                 ra.wLvlAgentCodeIn ,
@@ -3063,8 +3028,8 @@ BEGIN
                                 ra.wCommRate ,
                                 r.wIsTelbRolling ,
                                 r.wIsSCGunner ,
-                                wPointSettleType,
-								smesat.wPointType
+                                wPointSettleType--,
+								--smesat.wPointType
                         ORDER BY r.wCompNo ,
                                 r.wCageCodeIn ,
                                 ra.wLvlAgentCodeIn ,
@@ -3085,8 +3050,8 @@ BEGIN
                                 ra.wCommRate ,
                                 r.wIsTelbRolling ,
                                 r.wIsSCGunner ,
-                                wPointSettleType,
-								smesat.wPointType;
+                                wPointSettleType--,
+								--smesat.wPointType;
 		--END
 	--SELECT * FROM #sCommListDtl
 	--SELECT 'A', * FROM #sCommListDtl;goto spreturn;
@@ -3137,6 +3102,7 @@ BEGIN
                                               OR @pAgentCodeIn = ''
                                             )
                                         AND ISNULL(ebpts.wSettleInstantTranNo, '') = ''
+										AND ISNULL(rt.wProgramCentreRID, 0) = 0
                                GROUP BY ebpt.wCompNo ,
                                         rd.wCageCodeIn ,
                                         ebpts.wBPlayAgentCodeIn ,
@@ -3294,6 +3260,7 @@ BEGIN
                                               OR @pAgentCodeIn = ''
                                             )
                                         AND ISNULL(ebpts.wSettleInstantTranNo, '') = ''
+										AND ISNULL(rt.wProgramCentreRID, 0) = 0
                                GROUP BY ebpt.wCompNo ,
                                         rd.wCageCodeIn ,
                                         ebpts.wBPlayAgentCodeIn ,
@@ -3463,8 +3430,11 @@ BEGIN
                             INNER JOIN dbo.eRollTranDtlRatio ertdr WITH ( NOLOCK ) ON ertdr.wReferRID = ertd.RowID
                     WHERE   ertd.wYear + ertd.wMonth = @pYearMth
                             AND ertdr.wRollRatio <> 0
-                            AND ertd.wRemark LIKE N'%好E投%';
-                    WITH    cteRolling
+                            AND ertd.wRemark LIKE N'%好E投%'
+							AND ISNULL(ert.wProgramCentreRID, 0) = 0
+							
+							
+                    ;WITH    cteRolling
                               AS ( SELECT   srl.wTelbSessionID ,
                                             srl.wAgentCodeIn ,
                                             srl.wCompNo ,
@@ -3714,6 +3684,7 @@ BEGIN
                                                                             AND ert.wCompNo = cb.wCompNo
                                WHERE    ertd.wYear + ertd.wMonth = @pYearMth
                                         AND ertd.wSettleInstantTranNo != ''
+										AND ISNULL(ert.wProgramCentreRID, 0) = 0
                                GROUP BY cb.wRefNo ,
                                         cb.wCompNo
                              ),
@@ -3755,6 +3726,7 @@ BEGIN
                                         AND ( ertd.wAgentCodeIn = @pAgentCodeIn
                                               OR @pAgentCodeIn = ''
                                             )
+										AND ISNULL(ert.wProgramCentreRID, 0) = 0
                                GROUP BY cg.wBPlayRefNo ,
                                         ertd.wCompNo ,
                                         ertd.wCageCodeIn ,
@@ -3980,6 +3952,7 @@ BEGIN
                                         AND ( ertd.wSettleInstantTranNo IS NOT NULL
                                               AND ertd.wSettleInstantTranNo <> ''
                                             )
+										AND ISNULL(ert.wProgramCentreRID, 0) = 0
                                GROUP BY ertd.wAgentCodeIn ,
                                         cb.wCompNo ,
                                         cb.wCageCodeIn ,
@@ -4661,7 +4634,8 @@ BEGIN
                                     INNER JOIN #sLocCompList lc ON lc.wCompNo = ebpts.wCompNo
                                                                    AND lc.wCageCodeIn = ebpts.wCageCodeIn
                                     INNER JOIN mAgent a ON a.wAgentCodeIn = ebpts.wBPlayAgentCodeIn
-                                    INNER JOIN #sCurrList cl ON ebpts.wSettleCurrCode = cl.wCurr
+                                    -- 2023-06-07 Osborn fix : inner join > left join
+									LEFT JOIN #sCurrList cl ON ebpts.wSettleCurrCode = cl.wCurr
                                                                 AND wToCurr = 'HKD';
 
 	--SELECT * from #sCommListDtl;
@@ -4934,10 +4908,7 @@ BEGIN
                         SELECT  ( CASE WHEN b.wIsTelbRolling = 'Y' THEN 5
                                        ELSE 8
                                   END ) AS wPriority ,
-                                (CASE WHEN (b.wDrinkGrp = 0 OR smesat.wPointType = 'NORMAL') 
-									  THEN (CASE WHEN b.wIsTelbRolling = 'Y' THEN 'CUR_TELB_POINT' ELSE 'CURRENT_POINT' END) 
-									  ELSE 'CUR_WYNN_NONSHARE_PT'
-								 END) ,
+                                (CASE WHEN b.wIsTelbRolling = 'Y' THEN 'CUR_TELB_POINT' ELSE 'CURRENT_POINT' END),
                                 b.wRID ,
                                 b.wCompNo ,
                                 b.wCageCodeIn ,
@@ -4945,9 +4916,7 @@ BEGIN
                                 b.wCurr ,
                                 b.wFxRateCurrToHKD AS wFxRateLocalToHKD_Point_OrgTran ,
                                 @pYearMth AS wYearMth ,
-                                ( CASE WHEN (b.wDrinkGrp = 0 OR smesat.wPointType = 'NORMAL') THEN wDrinkShareExpirePeriod
-                                       ELSE wDrinkNonShareExpirePeriod
-                                  END ) AS wExpirePeriod ,
+                                wDrinkShareExpirePeriod AS wExpirePeriod ,
                                 0 AS wDrinkMix_Org ,
                                 b.wDrinkShareOrg AS wDrinkShare_Org ,
                                 b.wDrinkNonShareOrg AS wDrinkNonShare_Org ,
@@ -4957,12 +4926,8 @@ BEGIN
                                 0 AS wDrinkMixSettle ,
                                 b.wDrinkShareSettle ,
                                 b.wDrinkNonShareSettle ,
-                                ( CASE WHEN (b.wDrinkGrp = 0 OR smesat.wPointType = 'NORMAL') THEN wDrinkToCash
-                                       ELSE 0
-                                  END ) AS wDrinkShareToCash ,
-                                ( CASE WHEN (b.wDrinkGrp = 1 AND smesat.wPointType = 'WYNN') THEN wDrinkToCash
-                                       ELSE 0
-                                  END ) AS wDrinkNonShareToCash ,
+                                wDrinkToCash AS wDrinkShareToCash ,
+                                0 AS wDrinkNonShareToCash ,
                                 0 AS wDrinkToCashRate ,
                                 b.wDrinkGrp ,
                                 'Y' AS wIsDrinkToCash ,
@@ -4971,8 +4936,8 @@ BEGIN
                                 b.wCurrCodeLocal ,
                                 wLocationGrp
                         FROM    #sCommList b
-						LEFT JOIN #sMthEndSettleAccountType smesat
-							ON smesat.wAgentCodeIn = b.wAgentCodeIn		
+						--LEFT JOIN #sMthEndSettleAccountType smesat
+							--ON smesat.wAgentCodeIn = b.wAgentCodeIn		
                         WHERE   ROUND(b.wDrinkShare + b.wDrinkNonShare - b.wDrinkShareSettle - b.wDrinkNonShareSettle, 0, 1) > 0;			
 
 		-- Set IsDrinktoCash to 'N' when 月息積分 or In CompExcludeDrinkToCash List
@@ -10275,7 +10240,7 @@ BEGIN
 								SUM(spsl.wDrinkNonShareSettle) AS wDrinkNonShareSettle
                         FROM    #sPointSummaryList spsl
                         WHERE   spsl.wExpirePeriod = @pYearMth
-                                AND spsl.wType NOT IN ( 'MTHINT_POINT', 'CUR_TELB_POINT', 'BF_TELB_POINT' )
+                                AND spsl.wType NOT IN ( 'MTHINT_POINT', 'CUR_TELB_POINT', 'BF_TELB_POINT', 'TRIP_POINT' )
                                 
                         GROUP BY spsl.wAgentCodeIn , 
 								spsl.wLocationGrp ,
@@ -10427,7 +10392,7 @@ BEGIN
 								SUM(spsl.wDrinkNonShareSettle) AS  wDrinkNonShareSettle
                         FROM    #sPointSummaryList spsl
                         WHERE   spsl.wExpirePeriod > @pYearMth
-                                AND spsl.wType NOT IN ( 'MTHINT_POINT', 'CUR_TELB_POINT', 'BF_TELB_POINT' )                                
+                                AND spsl.wType NOT IN ( 'MTHINT_POINT', 'CUR_TELB_POINT', 'BF_TELB_POINT', 'TRIP_POINT')                                
                         GROUP BY spsl.wAgentCodeIn ,
 								spsl.wLocationGrp ,
                                 spsl.wCurrCode
@@ -10583,7 +10548,8 @@ BEGIN
 								SUM(spsl.wDrinkShareSettle) AS wDrinkShareSettle,
 								SUM(spsl.wDrinkNonShareSettle) AS wDrinkNonShareSettle
                         FROM    #sPointSummaryList spsl
-                        WHERE   spsl.wDrinkGrp = 0                                
+                        WHERE   spsl.wDrinkGrp = 0 
+							AND spsl.wType <> 'TRIP_POINT'
                         GROUP BY spsl.wAgentCodeIn , 
 								spsl.wLocationGrp ,
                                 spsl.wCurrCode
@@ -10622,7 +10588,7 @@ BEGIN
                         GROUP BY spsl.wAgentCodeIn , 
 								spsl.wLocationGrp ,
                                 spsl.wCurrCode;
-
+		
 				
 						
 		-- Total Non-Share point remain
@@ -10969,6 +10935,10 @@ BEGIN
 
 END
 SET ANSI_NULLS ON
+
+
+--SELECT  @pRtnCode , @pErrMessage 
+
 
 
 GO

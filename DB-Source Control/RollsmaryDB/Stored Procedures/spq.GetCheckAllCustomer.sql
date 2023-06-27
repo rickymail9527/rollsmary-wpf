@@ -71,4 +71,6 @@ BEGIN
 	from 
 		AllCustomer
 END
+
+
 GO

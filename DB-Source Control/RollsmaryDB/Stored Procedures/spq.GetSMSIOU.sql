@@ -10,7 +10,7 @@ CREATE PROCEDURE [spq].[GetSMSIOU]
 	 exec spq.GetSMSIOU 10000000010000,''
 	 exec spq.GetSMSIOU 100000010012,'F'
 	*/
-	-- exec spq.GetSMSIOU 10000000010000,''
+	-- exec spq.GetSMSIOU 10000000135629,''
 
 (
 	@pRowID AS				BIGINT,
@@ -35,7 +35,8 @@ BEGIN
 		@sBPlayRefNo	AS VARCHAR(20) = '',
 		@sAgentPortionStr NVARCHAR(300) = '',
 		@sIsSecretPlay AS CHAR(1),
-		@sDCLvlAgentCodeIn AS varchar(14)
+		@sDCLvlAgentCodeIn AS varchar(14),
+		@sCFLabel VARCHAR(30)
 
 	IF (@pType = '') BEGIN
 		SELECT 
@@ -147,7 +148,8 @@ BEGIN
 		wBPlayIsSecretPlay				char(1),
 		wRollSource						varchar(15), 
 		wMaxIOUHoldAmt					numeric(18,4),
-		wRatio					        numeric(18,4)
+		wRatio					        numeric(18,4),
+		wCFLabel						VARCHAR(30)	     
 	)
 	--SELECT * FROM @tmpRtn RETURN 
 	
@@ -195,6 +197,15 @@ BEGIN
 		,wMType varchar(10)
 		,wIOUCompNo int
 	)
+
+	----------------------------------------------------------------------------------------------------------------------------------------------
+	--get cf label
+	SELECT @sCFLabel = mai.wType
+	FROM RollsMary.dbo.mAgentIdentity AS mai
+    WHERE mai.wValue = 'Y'
+          AND mai.wAgentCodeIn = @sAgentCodeIn
+          AND mai.wType IN ( 'CF_INACTIVE', 'CF_NON_STANDARD' )-- OP#45202[SMS]合資不活躍/合資不達標label結餘顯示
+	----------------------------------------------------------------------------------------------------------------------------------------------
 
 	SELECT wCurr AS wCurrCode, wToCurr AS wToCurrCode, wFxRate, 'D' AS wRateType INTO #sCurrRate FROM dbo.fnGetCurrListByDate('HKD','', dbo.fnUTC8Now())
 
@@ -370,12 +381,19 @@ BEGIN
 				AND RIGHT(wTranType, 1) = 'O' AND miou.wCheckOutDateTime IS NOT NULL 
 				AND ISNULL(miou.wRollSource,'') <> 'HOLD_STORE'
 				AND ISNULL(miou.wRollSource,'') <> 'HOLD_COMM'
+				AND ISNULL(miou.wRollSource,'') <> 'TIMELY'
 			LEFT JOIN #tmpUpFreeze tuf ON miou.wCurrCode = tuf.wCurrCode
 			--WHERE 
 			--	miou.wRollSource <> 'HOLD_STORE'
 			--AND miou.wRollSource <> 'HOLD_COMM'
 			GROUP BY 
 				cur.item
+			HAVING ISNULL(SUM(CASE WHEN (
+                	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
+                	v.wUpAgentShareLevel=v.wShareLevel OR -- 同一條股東線
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND miou.wTranType!='SO') --不同股東線, 又唔包2線股本, 就唔計
+                ) AND miou.wTranType NOT IN ('TSO','CWO') --暫存 未取
+				THEN (CASE WHEN (miou.wAmount - miou.wTotSetAmt) > miou.wMaxIOUHoldAmt AND miou.wMaxIOUHoldAmt <> 0 THEN miou.wMaxIOUHoldAmt ELSE (miou.wAmount - miou.wTotSetAmt) END) ELSE 0 END) - MAX(ISNULL(tuf.wUpFreezeAmt,0)),0) <> 0
 			) iou GROUP BY wAmt ORDER BY wAmt FOR XML PATH('')), '')
 	-- Only get Local IOU outstanding total
 	IF (@pType = '') BEGIN
@@ -426,6 +444,7 @@ BEGIN
 				ioux.wStatus = 'O'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_STORE'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_COMM'
+			AND ISNULL(ioux.wRollSource,'') <> 'TIMELY'
 			GROUP BY ioux.wCompNo,ioux.wGuid, ioux.wCurrCode, ioux.wRateType, ioux.wIOUType
 			HAVING SUM(ioux.wMaxIOUHoldAmt) <> 0
 		)
@@ -466,6 +485,7 @@ BEGIN
 				ioux.wStatus = 'O'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_STORE'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_COMM'
+			AND ISNULL(ioux.wRollSource,'') <> 'TIMELY'
 			AND ioux.wCheckOutDateTime IS NOT NULL AND ioux.wTranType NOT IN ('TSO','CWO')
 			GROUP BY ioux.wCompNo,ioux.wGuid, ioux.wCurrCode, ioux.wRateType, ioux.wType
 			HAVING SUM(ioux.wMaxIOUHoldAmt) <> 0
@@ -511,6 +531,7 @@ BEGIN
 				v.wUpAgentCodeIn = @sAgentCodeIn
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_STORE'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_COMM'
+			AND ISNULL(ioux.wRollSource,'') <> 'TIMELY'
 			AND cmhi.wGuid IS NULL
 		)
 		, cteUpMacauMarkerSum AS (
@@ -539,6 +560,7 @@ BEGIN
 				ioux.wStatus = 'O'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_STORE'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_COMM'
+			AND ISNULL(ioux.wRollSource,'') <> 'TIMELY'
 			AND cmhi.wGuid IS NULL
 		)
 		, cteUpForeignMarkerSum AS (
@@ -566,6 +588,7 @@ BEGIN
 				ioux.wStatus = 'O' 
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_STORE'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_COMM'
+			AND ISNULL(ioux.wRollSource,'') <> 'TIMELY'
 			AND cmhi.wGuid IS NULL
 		)
 		, cteUpSpMarkerSum AS (
@@ -602,6 +625,7 @@ BEGIN
 				ioux.wStatus = 'O'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_STORE'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_COMM'
+			AND ISNULL(ioux.wRollSource,'') <> 'TIMELY'
 			AND cmhi.wGuid IS NULL		
 		)
 		, cteUpFreeze AS (
@@ -671,7 +695,8 @@ BEGIN
 			@sBPlayIsSecretPlay AS wBPlayIsSecretPlay,
 			iou.wRollSource,
 			cimi.wMaxIOUHoldAmt,
-			ISNULL(tawt.wRatio,tawt2.Ratio) AS wRatio
+			ISNULL(tawt.wRatio,tawt2.Ratio) AS wRatio,
+			ISNULL(@sCFLabel,'') AS wCFLabel
 		FROM
 			eIOUTran AS iou WITH (NOLOCK)
 			--select wtelebetrid,* from eIOUTran where wtelebetrid in (select rowid from telb.eTelebetAgentWalletTran)
@@ -856,6 +881,7 @@ BEGIN
 				ioux.wStatus = 'O'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_STORE'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_COMM'
+			AND ISNULL(ioux.wRollSource,'') <> 'TIMELY'
 			GROUP BY ioux.wCompNo,ioux.wGuid, ioux.wCurrCode, ioux.wRateType, ioux.wIOUType
 			HAVING SUM(ioux.wMaxIOUHoldAmt) <> 0
 		)
@@ -896,6 +922,7 @@ BEGIN
 				ioux.wStatus = 'O'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_STORE'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_COMM'
+			AND ISNULL(ioux.wRollSource,'') <> 'TIMELY'
 			AND ioux.wCheckOutDateTime IS NOT NULL AND ioux.wTranType NOT IN ('TSO','CWO')
 			GROUP BY ioux.wCompNo,ioux.wGuid, ioux.wCurrCode, ioux.wRateType, ioux.wType
 			HAVING SUM(ioux.wMaxIOUHoldAmt) <> 0
@@ -942,6 +969,7 @@ BEGIN
 				v.wUpAgentCodeIn = @sAgentCodeIn
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_STORE'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_COMM'
+			AND ISNULL(ioux.wRollSource,'') <> 'TIMELY'
 			AND cmhi.wGuid IS NULL
 		)
 		, cteUpMacauMarkerSum AS (
@@ -970,6 +998,7 @@ BEGIN
 				ioux.wStatus = 'O'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_STORE'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_COMM'
+			AND ISNULL(ioux.wRollSource,'') <> 'TIMELY'
 			AND cmhi.wGuid IS NULL
 		)
 		, cteUpForeignMarkerSum AS (
@@ -997,6 +1026,7 @@ BEGIN
 				ioux.wStatus = 'O'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_STORE'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_COMM'
+			AND ISNULL(ioux.wRollSource,'') <> 'TIMELY'
 			AND cmhi.wGuid IS NULL
 		   
 		)
@@ -1034,6 +1064,7 @@ BEGIN
 				ioux.wStatus = 'O'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_STORE'
 			AND ISNULL(ioux.wRollSource,'') <> 'HOLD_COMM'
+			AND ISNULL(ioux.wRollSource,'') <> 'TIMELY'
 			AND cmhi.wGuid IS NULL
 		)
 		, cteUpFreeze AS (
@@ -1110,7 +1141,8 @@ BEGIN
 			'N' AS wBPlayIsSecretPlay,
 			iou.wRollSource,
 			cimi.wMaxIOUHoldAmt,
-			NULL AS wRatio
+			NULL AS wRatio,
+			ISNULL(@sCFLabel,'') AS wCFLabel
 		FROM
 			eSpecialIOUTran AS iou WITH (NOLOCK)
 		LEFT JOIN

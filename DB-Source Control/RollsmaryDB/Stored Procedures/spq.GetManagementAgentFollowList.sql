@@ -24,5 +24,3 @@ BEGIN
 END
 
 GO
-GRANT EXECUTE ON  [spq].[GetManagementAgentFollowList] TO [ITUserSU]
-GO

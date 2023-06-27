@@ -97,4 +97,5 @@ BEGIN
 	Set @pAgentCreditAmt = @sCapitalAmt + @sMthInterestAmt + @sMasterCasinoCreditAmt + @sNonGroupCreditAmt + @sCreditCapitalAmt + @sFreezeLineAmt - @sAllLineIOUOutAmt - @sAllLineSpecialIOUOutAmt
 	--------------------------------------------------------------------------------------
 END
+
 GO

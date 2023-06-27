@@ -89,7 +89,7 @@ CREATE PROCEDURE [spa].[SetCapitalTran]
 	                    wFreezeType varchar(10),wOperateRefNo varchar(20),wForeignRefNo varchar(20),wForeignTourNo varchar(20),wCurrCode char(3),
 	                    wFxRate numeric(12, 6),wAmountHKD numeric(18, 6),wAmount_ToNewHKD numeric(18, 6),wTotSetAmtHKD numeric(18, 6),wGrpTotAmtHKD numeric(18, 6),
 	                    wToken varchar(40),wMType varchar(10),wBPlayRefNo varchar(20),wFBPlayRefNo varchar(20),wTelbSessionID varchar(50), 
-						wTelebetRid BIGINT, wTelebetSessionID BIGINT, wCustExternalRollDtlRowID BIGINT, wMIType VARCHAR(20)
+						wTelebetRid BIGINT, wTelebetSessionID BIGINT, wCustExternalRollDtlRowID BIGINT, wMIType VARCHAR(20), wEstUnHoldDate DATE
 	    )
 
 	    -- better don't put everything within try, for example
@@ -690,7 +690,7 @@ CREATE PROCEDURE [spa].[SetCapitalTran]
 	                    wFreezeType,wOperateRefNo,wForeignRefNo,wForeignTourNo,wCurrCode,
 	                    wFxRate,wAmountHKD,wAmount_ToNewHKD,wTotSetAmtHKD,wGrpTotAmtHKD,
 	                    wToken,wMType,wBPlayRefNo,wFBPlayRefNo,wTelbSessionID, 
-						wTelebetRid, wTelebetSessionID, wMIType)
+						wTelebetRid, wTelebetSessionID, wMIType, wEstUnHoldDate)
 				SELECT
 	            	-- Can use dbo.fnGetAllFieldNameInTable('eCapitalTran','','N','N','N','') to get below string
 					wCompNo,wCageCodeIn,wCounter,wDate,wCurDateTime,
@@ -704,7 +704,7 @@ CREATE PROCEDURE [spa].[SetCapitalTran]
 	                    wFreezeType,wOperateRefNo,wForeignRefNo,wForeignTourNo,wCurrCode,
 	                    wFxRate,wAmountHKD,wAmount_ToNewHKD,wTotSetAmtHKD,wGrpTotAmtHKD,
 	                    wToken,wMType,wBPlayRefNo,wFBPlayRefNo,wTelbSessionID,
-						wTelebetRid, wTelebetSessionID, wMIType
+						wTelebetRid, wTelebetSessionID, wMIType, wEstUnHoldDate
 				FROM
 					#sDataSet_SetCapitalTran
 				UPDATE #sDataSet_SetCapitalTran SET RowID = SCOPE_IDENTITY()
@@ -822,7 +822,7 @@ CREATE PROCEDURE [spa].[SetCapitalTran]
 	                    wFreezeType,wOperateRefNo,wForeignRefNo,wForeignTourNo,wCurrCode,
 	                    wFxRate,wAmountHKD,wAmount_ToNewHKD,wTotSetAmtHKD,wGrpTotAmtHKD,
 	                    wToken,wMType,wBPlayRefNo,wFBPlayRefNo,wTelbSessionID,
-						wTelebetRid, wTelebetSessionID, wMIType)
+						wTelebetRid, wTelebetSessionID, wMIType, wEstUnHoldDate)
 				SELECT
 	            	-- Can use dbo.fnGetAllFieldNameInTable('eCapitalTran','','N','N','N','') to get below string
 					wCompNo,wCageCodeIn,wCounter,wDate,wCurDateTime,
@@ -836,7 +836,7 @@ CREATE PROCEDURE [spa].[SetCapitalTran]
 	                    wFreezeType,wOperateRefNo,wForeignRefNo,wForeignTourNo,wCurrCode,
 	                    wFxRate,wAmountHKD,wAmount_ToNewHKD,wTotSetAmtHKD,wGrpTotAmtHKD,
 	                    wToken,wMType,wBPlayRefNo,wFBPlayRefNo,wTelbSessionID,
-						wTelebetRid, wTelebetSessionID, ISNULL(wMIType,'')
+						wTelebetRid, wTelebetSessionID, ISNULL(wMIType,''), wEstUnHoldDate
 				FROM
 					#sDataSet_SetCapitalTran
 				UPDATE #sDataSet_SetCapitalTran SET RowID = SCOPE_IDENTITY()
@@ -879,7 +879,7 @@ CREATE PROCEDURE [spa].[SetCapitalTran]
 	                    wOperateRefNo = tmp.wOperateRefNo,wForeignRefNo = tmp.wForeignRefNo,wForeignTourNo = tmp.wForeignTourNo,wCurrCode = tmp.wCurrCode,wFxRate = tmp.wFxRate,
 	                    wAmountHKD = tmp.wAmountHKD,wAmount_ToNewHKD = tmp.wAmount_ToNewHKD,wTotSetAmtHKD = tmp.wTotSetAmtHKD,wGrpTotAmtHKD = tmp.wGrpTotAmtHKD,wToken = tmp.wToken,
 	                    wMType = tmp.wMType,wBPlayRefNo = tmp.wBPlayRefNo,wFBPlayRefNo = tmp.wFBPlayRefNo,wTelbSessionID = tmp.wTelbSessionID, 
-						wTelebetRid = tmp.wTelebetRid, wTelebetSessionID = tmp.wTelebetSessionID, wMIType = tmp.wMIType
+						wTelebetRid = tmp.wTelebetRid, wTelebetSessionID = tmp.wTelebetSessionID, wMIType = tmp.wMIType, wEstUnHoldDate = tmp.wEstUnHoldDate
 	            FROM
 	            	[dbo].[eCapitalTran] ct 
 	            INNER JOIN

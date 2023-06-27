@@ -120,13 +120,14 @@ BEGIN
 		wRemark NVARCHAR(500),
 		wBPlayRatio numeric(18,4),
 
-		wIsSameLineGrp VARCHAR(1)
+		wIsSameLineGrp VARCHAR(1),
+		wCFLabelOrg VARCHAR(30)-- OP#45202[SMS]合資不活躍/合資不達標label of orginal trigger person
 	);
 	
 	/*
 		select * from @stmpIOU
 		    RETURN; 
-	*/
+	--*/
     
 	/*
 	CREATE TABLE #tmpSkipAgent(
@@ -289,9 +290,19 @@ BEGIN
 
 	DECLARE @sBPlayRowID			AS BIGINT,
 			@sBPlayDtlRowID			AS BIGINT,
-			@sBPlayIsSecretPlay			AS CHAR(1) ='N'
+			@sBPlayIsSecretPlay			AS CHAR(1) ='N',
+			@sCFLabelOrg AS VARCHAR(30)
 
 	SELECT wCurr AS wCurrCode, wToCurr AS wToCurrCode, wFxRate, 'D' AS wRateType INTO #sCurrRate FROM dbo.fnGetCurrListByDate('HKD','', dbo.fnUTC8Now())
+
+	----------------------------------------------------------------------------------------------------------------------------------------------
+	--get cf label of orginal trigger person
+	SELECT @sCFLabelOrg = mai.wType
+	FROM RollsMary.dbo.mAgentIdentity AS mai
+	WHERE mai.wValue = 'Y'
+	AND mai.wAgentCodeIn = @pAgentCodeIn
+	AND mai.wType IN ( 'CF_INACTIVE', 'CF_NON_STANDARD' )-- OP#45202[SMS]合資不活躍/合資不達標label
+	----------------------------------------------------------------------------------------------------------------------------------------------
 
 	-- AgentLevel Set
 	----------------------------------------------------------------------------------------------------
@@ -567,6 +578,7 @@ BEGIN
 	    			ei.wStatus = 'O'
 	    		AND ISNULL(ei.wRollSource,'') <> 'HOLD_STORE'
 	    		AND ISNULL(ei.wRollSource,'') <> 'HOLD_COMM'
+				AND ISNULL(ei.wRollSource,'') <> 'TIMELY'
 	    		GROUP BY v.wUpAgentCodeIn, ei.wCompNo,ei.wGuid, ei.wCurrCode, ei.wRateType, ei.wIOUType
 	    		HAVING SUM(ei.wMaxIOUHoldAmt) <> 0
 	    	),cteMaxHoldIOUTranSum AS (
@@ -603,6 +615,7 @@ BEGIN
 	    			ioux.wStatus = 'O'
 	    		AND ISNULL(ioux.wRollSource,'') <> 'HOLD_STORE'
 	    		AND ISNULL(ioux.wRollSource,'') <> 'HOLD_COMM'
+				AND ISNULL(ioux.wRollSource,'') <> 'TIMELY'
 	    		AND ioux.wCheckOutDateTime IS NOT NULL AND ioux.wTranType NOT IN ('TSO','CWO')
 	    		GROUP BY v.wUpAgentCodeIn, ioux.wCompNo,ioux.wGuid, ioux.wCurrCode, ioux.wRateType, ioux.wType
 	    		HAVING SUM(ioux.wMaxIOUHoldAmt) <> 0
@@ -636,7 +649,7 @@ BEGIN
 	    			v.wUpAgentCodeIn AS wAgentCodeIn, v.wGroupType, v.wAgentLevel,
 	                -- 個人 地區M大數
 	                wIOULocalOutstandingSole = 
-	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
 	                        CASE WHEN c.wLocationGrp = @sIOULocationGrp AND siou.wCurrCode = @pCurrCode AND siou.wMType = 'IOU' AND (
 	                    	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
@@ -645,7 +658,7 @@ BEGIN
 	                    ) THEN siou.wAmount - siou.wTotSetAmt ELSE 0 END),
 	    			-- Agent 地區M大數
 	                wIOULocalOutstandingAgent = 
-	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wAgentCodeIn = v.wUpAgentCodeIn THEN 1 ELSE 0 END *
 	                        CASE WHEN c.wLocationGrp = @sIOULocationGrp AND siou.wCurrCode = @pCurrCode AND siou.wMType = 'IOU' AND (
 	                    	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
@@ -654,7 +667,7 @@ BEGIN
 	                    ) THEN siou.wAmount - siou.wTotSetAmt ELSE 0 END),
 	    			--　澳門M大數
 	    			 wIOUMacauOutstandingHKDSole = 
-	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
 	                        CASE WHEN c.wLocationGrp = @sLocationGrp AND siou.wMType = 'IOU' AND (
 	                    	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
@@ -664,7 +677,7 @@ BEGIN
 	    				--　澳門M大數(包下線)
 	    			-- Agent　澳門M大數
 	    			 wIOUMacauOutstandingHKDAgent = 
-	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wAgentCodeIn = v.wUpAgentCodeIn THEN 1 ELSE 0 END *
 	                        CASE WHEN c.wLocationGrp = @sLocationGrp AND siou.wMType = 'IOU' AND (
 	                    	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
@@ -673,7 +686,7 @@ BEGIN
 	                    ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
 	    			--　海外廳M大數
 	    			wIOUForeignOutstandingHKDSole = 
-	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
 	                        CASE WHEN c.wLocationGrp != @sLocationGrp AND siou.wMType = 'IOU' AND (
 	                    	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
@@ -682,7 +695,7 @@ BEGIN
 	                    ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
 	    			--　Agent 海外廳M大數
 	    			wIOUForeignOutstandingHKDAgent = 
-	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wAgentCodeIn = v.wUpAgentCodeIn THEN 1 ELSE 0 END *
 	                        CASE WHEN c.wLocationGrp != @sLocationGrp AND siou.wMType = 'IOU' AND (
 	                    	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
@@ -690,12 +703,12 @@ BEGIN
 	                        (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType!='SO') --不同股東線, 又唔包2線股本, 就唔計
 	                    ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
 	                wIOULocalOutstandingCashSole =
-	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
 	                    	CASE WHEN c.wLocationGrp = @sIOULocationGrp AND siou.wCurrCode = @pCurrCode AND siou.wMType = 'CH' AND (v.wAgentLevel <=2 Or (v.wAgentLevel > 2 AND v.wAgentCodeIn = v.wUpAgentCodeIn)
 	                    ) THEN siou.wAmount - siou.wTotSetAmt ELSE 0 END),
 	                wIOUGlobalOutstandingHKDSole = 
-	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
 	                        CASE WHEN siou.wMType = 'IOU' AND (
 	                    	v.wUpAgentShareLevel IS NULL OR
@@ -703,48 +716,48 @@ BEGIN
 	                        (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType!='SO')
 	                    ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
 	    			wIOUGlobalOutstandingCashHKDSole =
-	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wMType = 'CH' AND (v.wAgentLevel <=2 Or (v.wAgentLevel > 2 AND v.wAgentCodeIn = v.wUpAgentCodeIn)
 	                    ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
 	    			wIOUGlobalOutstandingCashHKDAgent =
-	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wAgentCodeIn = v.wUpAgentCodeIn THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wMType = 'CH' AND (v.wAgentLevel <=2 Or (v.wAgentLevel > 2 AND v.wAgentCodeIn = v.wUpAgentCodeIn)
 	                    ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
 	                -- 全線 地區M大數
 	                wIOULocalOutstanding = 
-	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	    				CASE WHEN c.wLocationGrp = @sIOULocationGrp AND siou.wCurrCode = @pCurrCode AND siou.wMType = 'IOU' 
 	    				THEN siou.wAmount - siou.wTotSetAmt ELSE 0 END),
 	    			--澳門M大數
 	    			wIOUMacauOutstandingHKD = 
-	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	    				CASE WHEN c.wLocationGrp = @sLocationGrp AND siou.wMType = 'IOU'
 	    				THEN (siou.wAmount - siou.wTotSetAmt) * (CASE WHEN ISNULL(siou.wRateType,'D') = 'D' THEN 1/ISNULL(scr.wFxRate,1) ELSE siou.wFxRate END)  ELSE 0 END),
 	    			--海外廳M大數
 	    			wIOUForeignOutstandingHKD = 
-	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	    				CASE WHEN c.wLocationGrp != @sLocationGrp AND siou.wMType = 'IOU'
 	    				THEN (siou.wAmount - siou.wTotSetAmt) * (CASE WHEN ISNULL(siou.wRateType,'D') = 'D' THEN 1/ISNULL(scr.wFxRate,1) ELSE siou.wFxRate END) ELSE 0 END),
 	                wIOULocalOutstandingCash =
-	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	    				CASE WHEN c.wLocationGrp = @sIOULocationGrp AND siou.wCurrCode = @pCurrCode AND siou.wMType = 'CH' AND (v.wAgentLevel <=2 Or (v.wAgentLevel > 2 AND v.wAgentCodeIn = v.wUpAgentCodeIn))
 	        	             THEN siou.wAmount - siou.wTotSetAmt ELSE 0 END),
 	                wIOUGlobalOutstandingHKD = 
-	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	                	SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	    				CASE WHEN siou.wMType = 'IOU' AND (
 	                    	v.wUpAgentShareLevel IS NULL OR
 	                    	v.wUpAgentShareLevel=v.wShareLevel OR
 	                        (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType!='SO')
 	                    ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
 	                wIOUGlobalOutstandingCashHKD =
-	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	    				CASE WHEN siou.wMType = 'CH'
 	        	             THEN (siou.wAmount - siou.wTotSetAmt) * (CASE WHEN ISNULL(siou.wRateType,'D') = 'D' THEN 1/ISNULL(scr.wFxRate,1) ELSE siou.wFxRate END) ELSE 0 END),
 	    	
 	                wSIOULocalOutstandingYellowSole = 
-	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
 	                    	CASE WHEN c.wLocationGrp = @sIOULocationGrp AND siou.wMType = 'Y' AND siou.wCheckOutDateTime IS NOT NULL AND (
 	                    	v.wUpAgentShareLevel IS NULL OR
@@ -752,7 +765,7 @@ BEGIN
 	                        (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType != 'SO')
 	                    ) AND siou.wTranType NOT IN ('TSO','CWO') THEN siou.wAmount - siou.wTotSetAmt ELSE 0 END),
 	                wSIOULocalOutstandingForeignSole = 
-	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
 	                    	CASE WHEN c.wLocationGrp = @sIOULocationGrp AND siou.wMType = 'F' AND siou.wCheckOutDateTime IS NOT NULL AND (
 	                    	v.wUpAgentShareLevel IS NULL OR
@@ -760,7 +773,7 @@ BEGIN
 	                        (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType != 'SO')
 	                    ) AND siou.wTranType NOT IN ('TSO','CWO') THEN siou.wAmount - siou.wTotSetAmt ELSE 0 END),
 	                wSIOUGlobalOutstandingYellowHKDSole = 
-	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wMType = 'Y' AND siou.wCheckOutDateTime IS NOT NULL AND (
 	                    	v.wUpAgentShareLevel IS NULL OR
@@ -768,7 +781,7 @@ BEGIN
 	                        (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType != 'SO')
 	                    ) AND siou.wTranType NOT IN ('TSO','CWO') THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
 	    			wSIOUGlobalOutstandingYellowHKDAgent = 
-	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wAgentCodeIn = v.wUpAgentCodeIn THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wMType = 'Y' AND siou.wCheckOutDateTime IS NOT NULL AND (
 	                    	v.wUpAgentShareLevel IS NULL OR
@@ -776,7 +789,7 @@ BEGIN
 	                        (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType != 'SO')
 	                    ) AND siou.wTranType NOT IN ('TSO','CWO') THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
 	                wSIOUGlobalOutstandingForeignHKDSole = 
-	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wMType = 'F' AND siou.wCheckOutDateTime IS NOT NULL AND (
 	                    	v.wUpAgentShareLevel IS NULL OR
@@ -784,7 +797,7 @@ BEGIN
 	                        (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType != 'SO')
 	                    ) AND siou.wTranType NOT IN ('TSO','CWO') THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
 	    			 wSIOUGlobalOutstandingForeignHKDAgent = 
-	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wAgentCodeIn = v.wUpAgentCodeIn THEN 1 ELSE 0 END *
 	                    	CASE WHEN siou.wMType = 'F' AND siou.wCheckOutDateTime IS NOT NULL AND (
 	                    	v.wUpAgentShareLevel IS NULL OR
@@ -793,25 +806,25 @@ BEGIN
 	                    ) AND siou.wTranType NOT IN ('TSO','CWO') THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
 	                -- 全線
 	                wSIOULocalOutstandingYellow = 
-	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	    				CASE WHEN  siou.wMType = 'Y' AND siou.wCheckOutDateTime IS NOT NULL AND (
 	                    	v.wUpAgentShareLevel IS NULL OR
 	                    	v.wUpAgentShareLevel=v.wShareLevel OR 
 	                        (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType != 'SO')
 	                    ) AND siou.wTranType NOT IN ('TSO','CWO') THEN siou.wAmount - siou.wTotSetAmt ELSE 0 END),
 	                wSIOULocalOutstandingForeign = 
-	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	    				CASE WHEN  siou.wMType = 'F' AND siou.wCheckOutDateTime IS NOT NULL AND (
 	                    	v.wUpAgentShareLevel IS NULL OR
 	                    	v.wUpAgentShareLevel=v.wShareLevel OR 
 	                        (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType != 'SO')
 	                    ) AND siou.wTranType NOT IN ('TSO','CWO') THEN siou.wAmount - siou.wTotSetAmt ELSE 0 END),
 	                wSIOUGlobalOutstandingYellowHKD = 
-	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	    				CASE WHEN siou.wMType = 'Y' AND siou.wCheckOutDateTime IS NOT NULL
 	    				AND siou.wTranType NOT IN ('TSO','CWO') THEN (siou.wAmount - siou.wTotSetAmt) * (CASE WHEN ISNULL(siou.wRateType,'D') = 'D' THEN 1/ISNULL(scr.wFxRate,1) ELSE siou.wFxRate END) ELSE 0 END),
 	                wSIOUGlobalOutstandingForeignHKD = 
-	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') <> 'HOLD_COMM' AND ISNULL(siou.wRollSource,'') <> 'HOLD_STORE' AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
+	    	            SUM(CASE WHEN ISNULL(siou.wRollSource,'') NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY') AND ci.wRefNo IS NULL THEN 1 ELSE 0 END *
 	    				CASE WHEN siou.wMType = 'F' AND siou.wCheckOutDateTime IS NOT NULL
 	    				AND siou.wTranType NOT IN ('TSO','CWO') THEN (siou.wAmount - siou.wTotSetAmt) * (CASE WHEN ISNULL(siou.wRateType,'D') = 'D' THEN 1/ISNULL(scr.wFxRate,1) ELSE siou.wFxRate END) ELSE 0 END),
 	    			MAX(v.wIsSameLineGrp) AS wIsSameLineGrp
@@ -1277,7 +1290,7 @@ BEGIN
 		SELECT @sBPlayAgentPortionStr = wAgentPortionStr FROM #sBPlayShareTelList WHERE wAgentCodeIn = @wAgentCodeIn
 		--((@wAgentCodeIn = @pAgentCodeIn AND @sBPlayIsSecretPlay != 'Y') OR (@wAgentCodeIn != @pAgentCodeIn)) AND
 		IF  @sBPlayCount > 0 AND  @sBPlayAgentPortionStr != '' BEGIN
-			UPDATE a SET a.wBPlayAgentPortionStr = CASE WHEN a.wAgentCodeIn = @pAgentCodeIn AND @sBPlayIsSecretPlay = 'Y' THEN '' ELSE CASE WHEN a.wBPlayRatio = 0 AND a.wAgentLevel <> 3 THEN '' ELSE @sBPlayAgentPortionStr + a.wBPlayAgentPortionStr END END
+			UPDATE a SET a.wBPlayAgentPortionStr = CASE WHEN a.wAgentCodeIn = @pAgentCodeIn AND @sBPlayIsSecretPlay = 'Y' THEN '' ELSE CASE WHEN a.wBPlayRatio = 0 AND a.wAgentLevel < 3 /*<> 3 --Mark edit by 2023-01-03 */ THEN '' ELSE @sBPlayAgentPortionStr + a.wBPlayAgentPortionStr END END
 			FROM #tmpIOU a 
 			WHERE a.wAgentCodeIn = @wAgentCodeIn OR a.wAgentLevel < @wAgentLevel AND a.wLineGrp = @wLineGrp AND @wIsSameLineGrp = a.wIsSameLineGrp
 		END
@@ -1311,7 +1324,9 @@ BEGIN
 
 
 
-	SELECT * FROM #tmpIOU;
+	SELECT *,
+		@sCFLabelOrg AS wCFLabelOrg -- OP#45202[SMS]合資不活躍/合資不達標label of orginal trigger person
+	FROM #tmpIOU;
 
 	IF OBJECT_ID('tempdb..#sAgentUpLv') IS NOT NULL
 		DROP TABLE #sAgentUpLv
@@ -1328,6 +1343,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#tmpAgentFreeze_Source') IS NOT NULL
 		DROP TABLE #tmpAgentFreeze_Source
 END
+
 
 
 
