@@ -20290,6 +20290,9 @@
   <data name="wStore" xml:space="preserve">
     <value>內部卡</value>
   </data>
+  <data name="txtIncludeStore" xml:space="preserve">
+    <value>包含內部卡</value>
+  </data>
   <data name="wStoreLocalAmt10K" xml:space="preserve">
     <value>存回金額(萬)</value>
   </data>
@@ -35480,4 +35483,5 @@
   <data name="ERR_SETTLE_IS_EXIST" xml:space="preserve">
     <value>已有當日結算記錄</value>
   </data>
+  
 </root>
