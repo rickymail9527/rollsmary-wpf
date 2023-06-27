@@ -143,7 +143,7 @@ CREATE TABLE #DataSet_SetAgentDividend(
                sad.CrtTimestamp,
                'U' RecordState
 			   FROM dbo.AgentDividend ad
-		INNER JOIN #tmpDataSet_SetAgentDividend sad ON sad.YearMth=ad.YearMth AND ad.AgentCodeIn=sad.AgentCodeIn AND ad.RecStatus='A'
+		INNER JOIN #tmpDataSet_SetAgentDividend sad ON sad.RowID=ad.RowID AND ad.RecStatus='A'
 		UNION ALL
 		SELECT sad.RowID,
                sad.AgentCodeIn,
@@ -156,9 +156,9 @@ CREATE TABLE #DataSet_SetAgentDividend(
                sad.CrtBy,
                sad.CrtTimestamp,
                'I' RecordState
-			   FROM #tmpDataSet_SetAgentDividend sad
+		FROM #tmpDataSet_SetAgentDividend sad
 		LEFT JOIN  dbo.AgentDividend ad ON sad.YearMth=ad.YearMth AND ad.AgentCodeIn=sad.AgentCodeIn AND ad.RecStatus='A'
-		WHERE ad.RowID IS NULL
+		WHERE ad.RowID IS NULL  AND ISNULL(sad.RowID,0)=0
 		UNION ALL
 		SELECT ad.RowID,
                ad.AgentCodeIn,
@@ -172,9 +172,9 @@ CREATE TABLE #DataSet_SetAgentDividend(
                ad.CrtTimestamp,
                'D' RecordState
 	   FROM dbo.AgentDividend ad 
-		LEFT JOIN  #tmpDataSet_SetAgentDividend  sad   ON sad.YearMth=ad.YearMth AND ad.AgentCodeIn=sad.AgentCodeIn
+		LEFT JOIN  #tmpDataSet_SetAgentDividend  sad   ON sad.RowID=ad.RowID
 		WHERE ad.YearMth=@sYearMth and
-		 sad.RowID IS NULL AND ad.RecStatus='A'
+		 ISNULL(sad.RowID,0)<>0  AND ad.RecStatus='T'
 		)
 			INSERT INTO #DataSet_SetAgentDividend
 		(

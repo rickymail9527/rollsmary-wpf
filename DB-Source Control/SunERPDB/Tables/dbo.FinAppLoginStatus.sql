@@ -11,8 +11,9 @@ CREATE TABLE [dbo].[FinAppLoginStatus]
 [AppsLastFreeLock] [datetime2] NULL,
 [AppsIdLastLogin] [varchar] (80) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [UpdBy] [bigint] NOT NULL,
-[UpdDT] [datetime2] NOT NULL
+[UpdDT] [datetime2] NOT NULL,
+[AppType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_FinAppLoginStatus_AppType] DEFAULT ('MACAU')
 )
 GO
-ALTER TABLE [dbo].[FinAppLoginStatus] ADD CONSTRAINT [PK_FinAppLoginStatus] PRIMARY KEY CLUSTERED  ([DialCode], [Tel])
+ALTER TABLE [dbo].[FinAppLoginStatus] ADD CONSTRAINT [PK_FinAppLoginStatus] PRIMARY KEY CLUSTERED ([DialCode], [Tel], [AppType])
 GO

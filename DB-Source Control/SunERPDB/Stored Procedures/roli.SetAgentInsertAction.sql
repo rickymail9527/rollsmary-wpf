@@ -115,7 +115,12 @@ BEGIN
 		wStreetCode varchar(14),
 		wPlaceOfIssue varchar(14),
 		wFollowByUsrID VARCHAR(15), -- added on 12/03/2019
-		wStaffReferral NVARCHAR(30) -- added on 16/03/2020
+		wStaffReferral NVARCHAR(30), -- added on 16/03/2020
+		wProfessionCode VARCHAR(30), -- added on 05/10/2020 (OP 40782)
+		wProfessionRemark NVARCHAR(1000), -- added on 05/10/2020 (OP 40782)
+		wProfessionPosition NVARCHAR(100), -- added on 05/10/2020 (OP 40782)
+		wSourceOfFundCode VARCHAR(30), -- added on 05/10/2020 (OP 40782)
+		wSourceOfFundRemark NVARCHAR(1000) -- added on 05/10/2020 (OP 40782)
 	);
 	
 	-- for storing return result set after calling RollsMary.spa.SetAgentInsert
@@ -388,7 +393,8 @@ BEGIN
 		UsrSMSGroupSetXML  XML,
 		AuthAccessXML  XML,
 		SunAppsPermissionXML XML,
-		TermsVer INT -- added on 19/07/2019
+		TermsVer INT, -- added on 19/07/2019
+		UsrSMSLog NVARCHAR(2000) -- added on 15/07/2021 OP#44509
 	)
 
 	-- added on 17/03/2020
@@ -421,7 +427,8 @@ BEGIN
 		UsrSMSGroupSetXML,
 		AuthAccessXML,
 		SunAppsPermissionXML,  -- added on 26/11/2019
-		TermsVer -- added on 19/07/2019
+		TermsVer, -- added on 19/07/2019
+		UsrSMSLog -- added on 15/07/2021 OP#44509
 	)
 	SELECT 
 		RowID,
@@ -437,7 +444,8 @@ BEGIN
         UsrSMSGroupSetXML,
         AuthAccessXML,
 		SunAppsPermissionXML, -- added on 26/11/2019
-		TermsVer -- added on 19/07/2019
+		TermsVer, -- added on 19/07/2019
+		UsrSMSLog -- added on 15/07/2021 OP#44509
 	FROM dbo.AgentAccFormTran 
 	WHERE RowID = @pRowID
 
@@ -522,7 +530,12 @@ BEGIN
 	    wStreetCode,
 	    wPlaceOfIssue,
 		wFollowByUsrID, -- added on 12/03/2019
-		wStaffReferral -- added on 16/03/2020
+		wStaffReferral, -- added on 16/03/2020
+		wProfessionCode, -- added on 05/10/2020 (OP 40782)
+		wProfessionRemark, -- added on 05/10/2020 (OP 40782)
+		wProfessionPosition, -- added on 05/10/2020 (OP 40782)
+		wSourceOfFundCode, -- added on 05/10/2020 (OP 40782)
+		wSourceOfFundRemark -- added on 05/10/2020 (OP 40782)
 	)		
 	SELECT 
 		RowID = T.tmp.value('@RowID', 'BIGINT'),
@@ -587,7 +600,12 @@ BEGIN
 	    wStreetCode = T.tmp.value('@wStreetCode', 'VARCHAR(14)'),
 	    wPlaceOfIssue = T.tmp.value('@wPlaceOfIssue', 'VARCHAR(14)'),
 		wFollowByUsrID = T.tmp.value('@wFollowByUsrID', 'VARCHAR(15)'),
-		wStaffReferral = T.tmp.value('@wStaffReferral', 'NVARCHAR(30)')
+		wStaffReferral = T.tmp.value('@wStaffReferral', 'NVARCHAR(30)'),
+		wProfessionCode = T.tmp.value('@wProfessionCode', 'VARCHAR(30)'), -- added on 05/10/2020 (OP 40782)
+		wProfessionRemark = T.tmp.value('@wProfessionRemark', 'NVARCHAR(1000)'), -- added on 05/10/2020 (OP 40782)
+		wProfessionPosition = T.tmp.value('@wProfessionPosition', 'NVARCHAR(100)'), -- added on 05/10/2020 (OP 40782)
+		wSourceOfFundCode = T.tmp.value('@wSourceOfFundCode', 'VARCHAR(30)'), -- added on 05/10/2020 (OP 40782)
+		wSourceOfFundRemark = T.tmp.value('@wSourceOfFundRemark', 'NVARCHAR(1000)') -- added on 05/10/2020 (OP 40782)
 	FROM @sAgentXML.nodes('/DataSet/Record') T(tmp)
 	WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL
 
@@ -828,6 +846,7 @@ BEGIN
 		('', 'SMS_GRP_OTHER'),
 		('', 'SMS_GRP_PROMO'),
 		('', 'SMS_GRP_STORE'),
+		('', 'SMS_GRP_MTHINT'), -- added on 08/03/2021, OP# 43090  [Rolipad] 把ROLIPAD『存款與利息』分拆為『存款』和『利息』
 		('', 'SMS_GRP_TELEBET'),
 		('', 'SMS_GRP_ROLLING'),
 		('', 'SMS_GRP_IOU'),
@@ -1407,7 +1426,12 @@ BEGIN
 				wStreetCode,
 				wPlaceOfIssue,
 				wFollowByUsrID, -- updated on 12/03/2020
-				wStaffReferral -- addded on 16/03/2020
+				wStaffReferral, -- addded on 16/03/2020
+				wProfessionCode, -- added on 05/10/2020 (OP 40782)
+				wProfessionRemark, -- added on 05/10/2020 (OP 40782)
+				wProfessionPosition, -- added on 05/10/2020 (OP 40782)
+				wSourceOfFundCode, -- added on 05/10/2020 (OP 40782)
+				wSourceOfFundRemark -- added on 05/10/2020 (OP 40782)
 			FROM #sAgentFormTran          
 			FOR XML RAW('Record'), ROOT('DataSet')
 		)
@@ -1434,7 +1458,8 @@ BEGIN
 					CONVERT(NVARCHAR(MAX), saaft.UsrSMSGroupSetXML) AS UsrSMSGroupSetXML,
 					CONVERT(NVARCHAR(MAX), saaft.AuthAccessXML) AS AuthAccessXML,
 					CONVERT(NVARCHAR(MAX), saaft.SunAppsPermissionXML) AS SunAppsPermissionXML,
-					saaft.TermsVer AS TermsVer -- added on 19/07/2019
+					saaft.TermsVer AS TermsVer, -- added on 19/07/2019
+					saaft.UsrSMSLog -- added on 15/07/2021 OP#44509
 				FROM #sAgentAccFormTran saaft 
 			    FOR XML RAW('Record'), ROOT('DataSet')
 			);
@@ -1459,14 +1484,15 @@ BEGIN
 		@pErrMessage NVARCHAR(2000);
 
 		INSERT INTO #sAgentDtls	
-		EXEC RollsMary.spa.SetAgentInsert @pSessionInfo = N'',                -- nvarchar(255)
-										@pRtnCode = @pRtnCode OUTPUT,       -- int
-										@pErrMessage = @pErrMessage OUTPUT, -- nvarchar(2000)
-										@pRowCompNo = @pMainCompNo,                    -- int
-										@pMAgent = @sXML_AgentInsert,                    -- xml
-										@pIsSyncOthLineGrp = 1,          -- bit
-										@pUsrSMSTel = @sSMSTelXML,                 -- xml
-										@pUsrSMSGroupSet = @sSMSGroupSetXML             -- xml
+		EXEC RollsMary.spa.SetAgentInsert	@pSessionInfo = N'',                -- nvarchar(255)
+											@pRtnCode = @pRtnCode OUTPUT,       -- int
+											@pErrMessage = @pErrMessage OUTPUT, -- nvarchar(2000)
+											@pRowCompNo = @pMainCompNo,                    -- int
+											@pMAgent = @sXML_AgentInsert,                    -- xml
+											@pIsSyncOthLineGrp = 1,          -- bit
+											@pUsrSMSTel = @sSMSTelXML,                 -- xml
+											@pUsrSMSGroupSet = @sSMSGroupSetXML,             -- xml
+											@pLogDetail = NULL                   -- xml
 
 		IF @pRtnCode <> 0
 		BEGIN
@@ -1551,7 +1577,12 @@ BEGIN
 			    wStreetCode,
 			    wPlaceOfIssue,
 				wFollowByUsrID, -- updated on 12/03/2020
-				wStaffReferral -- addded on 16/03/2020
+				wStaffReferral, -- addded on 16/03/2020
+				wProfessionCode, -- added on 05/10/2020 (OP 40782)
+				wProfessionRemark, -- added on 05/10/2020 (OP 40782)
+				wProfessionPosition, -- added on 05/10/2020 (OP 40782)
+				wSourceOfFundCode, -- added on 05/10/2020 (OP 40782)
+				wSourceOfFundRemark -- added on 05/10/2020 (OP 40782)
 			FROM #sAgentFormTran          
 			FOR XML RAW('Record'), ROOT('DataSet')
 			)
@@ -1578,7 +1609,8 @@ BEGIN
 					CONVERT(NVARCHAR(MAX), saaft.UsrSMSGroupSetXML) AS UsrSMSGroupSetXML,
 					CONVERT(NVARCHAR(MAX), saaft.AuthAccessXML) AS AuthAccessXML,
 					CONVERT(NVARCHAR(MAX), saaft.SunAppsPermissionXML) AS SunAppsPermissionXML,
-					saaft.TermsVer AS TermsVer -- added on 19/07/2019
+					saaft.TermsVer AS TermsVer, -- added on 19/07/2019
+					saaft.UsrSMSLog -- added on 15/07/2021 OP#44509
 				FROM #sAgentAccFormTran saaft 
 				FOR XML RAW('Record'), ROOT('DataSet')
 				);
@@ -1726,20 +1758,20 @@ BEGIN
 
 			SET @sSunAppsPermissionDataStr = N'{"Agent_CodeIn":"' + @sNewAgentCodeIn + N'", "permissionNames":"' + @sPermissionNames + N'"}'
 
-			EXEC RollsMary.spa.WriteApiLog	@pCompNo = @pMainCompNo,                       -- int
-											@pApiName = @sApiName,                     -- varchar(50)
-											@pQueryStr = @sQueryStr ,                   -- nvarchar(max)
-											@pPostData = @sSunAppsPermissionDataStr,                   -- nvarchar(max)
-											@pTranType = 'O',                    -- varchar(1)
-											@pSrc = 'RollsMary',                         -- varchar(10)
-											@pResponse = N'',                   -- nvarchar(max)
-											@pFailCnt = 0,                      -- int
-											@pReferRID = 0,                     -- bigint
-											@pStatus = 'O',                      -- varchar(1)
-											@pActionDt = NULL, -- datetime2(7)
-											@pType = '',                        -- varchar(10)
-											@pRtnCode = @pErrCode OUTPUT,       -- int
-											@pErrMsg = @pErrMsg OUTPUT          -- nvarchar(2000)
+			--EXEC RollsMary.spa.WriteApiLog	@pCompNo = @pMainCompNo,                       -- int
+			--								@pApiName = @sApiName,                     -- varchar(50)
+			--								@pQueryStr = @sQueryStr ,                   -- nvarchar(max)
+			--								@pPostData = @sSunAppsPermissionDataStr,                   -- nvarchar(max)
+			--								@pTranType = 'O',                    -- varchar(1)
+			--								@pSrc = 'RollsMary',                         -- varchar(10)
+			--								@pResponse = N'',                   -- nvarchar(max)
+			--								@pFailCnt = 0,                      -- int
+			--								@pReferRID = 0,                     -- bigint
+			--								@pStatus = 'O',                      -- varchar(1)
+			--								@pActionDt = NULL, -- datetime2(7)
+			--								@pType = '',                        -- varchar(10)
+			--								@pRtnCode = @pErrCode OUTPUT,       -- int
+			--								@pErrMsg = @pErrMsg OUTPUT          -- nvarchar(2000)
 
 			IF @pErrCode > 0
 			BEGIN
@@ -1953,7 +1985,12 @@ BEGIN
 				mae.wSpecialCreateContent,
 				mae.wIsSpecialCreateQualified,
 				mae.wOtherLineGrpStoreNegative,
-				mae.wOtherLineGrpStoreNegativeAmt
+				mae.wOtherLineGrpStoreNegativeAmt,
+				saft.wProfessionCode, -- added on 05/10/2020 (OP 40782)
+				saft.wProfessionRemark, -- added on 05/10/2020 (OP 40782)
+				saft.wProfessionPosition, -- added on 05/10/2020 (OP 40782)
+				saft.wSourceOfFundCode, -- added on 05/10/2020 (OP 40782)
+				saft.wSourceOfFundRemark -- added on 05/10/2020 (OP 40782)
 			FROM RollsMary.dbo.mAgentExt mae 
 			INNER JOIN #sAgentFormTran saft 
 				ON mae.wAgentCodeIn = saft.wAgentCodeIn  
@@ -2000,6 +2037,7 @@ BEGIN
 									   @pMainCompNo = @pMainCompNo,             -- int
 									   @pRtnTable = '',              -- char(1)
 									   @pNonceToken = '',            -- varchar(64)
+									   @pLogDetail = NULL,
 									   @pErrCode = @pErrCode OUTPUT, -- int
 									   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 		IF @pErrCode > 0

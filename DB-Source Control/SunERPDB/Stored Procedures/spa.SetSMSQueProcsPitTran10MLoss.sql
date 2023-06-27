@@ -107,8 +107,8 @@ BEGIN
 				TotalRolling             NUMERIC(18, 4),
 				TotalWinLoss             NUMERIC(18, 4),
 				MaxRollingKey            NUMERIC(18, 4),
-				LastTripStartDateTime	 DATETIME2,
-				LastTripEndDateTime		 DATETIME2,
+				LastTripStartDateTime    DATETIME2,
+				LastTripEndDateTime      DATETIME2,
 				LastTripCapital          NUMERIC(18, 4),
 				LastTripWinLoss          NUMERIC(18, 4),
 				LastTripRolling          NUMERIC(22, 4),
@@ -127,6 +127,9 @@ BEGIN
 				FollowContactDatetime    DATETIME2(7),
 				FollowUsrCName           NVARCHAR(30),
 				FollowUsrId              VARCHAR(15),
+				FollowTeam               NVARCHAR(30),
+				IsAbsent                 CHAR(1),
+				AbsentRemark             NVARCHAR(3800),
 				BPlayRefNo               VARCHAR(15),
 				BPlayAgentPortionStr     NVARCHAR(300),
 				ThisRolling              NUMERIC(18, 4),
@@ -141,18 +144,20 @@ BEGIN
 				FollowSMS                CHAR(1),
 				ThisCompNo               INT,
 				ThisCageCodeIn           VARCHAR(14),
-				IsHighValued			 VARCHAR(1),
-				IsStar					 VARCHAR(1),
-				IsCredit				 VARCHAR(1),
-				SourceType	             NVARCHAR(30),
-				SourceLocation	         NVARCHAR(50),
+				IsHighValued             VARCHAR(1),
+				IsStar                   VARCHAR(1),
+				IsCredit                 VARCHAR(1),
+				SourceType               NVARCHAR(30),
+				SourceLocation           NVARCHAR(50),
 				AccountType              VARCHAR(15),
 				LevelType                NVARCHAR(15),
-				CompNo					 INT,
-				LineGrpCompCName		 NVARCHAR(40),
-				CustAgentType			 VARCHAR(15),
-				PitAuthType				 VARCHAR(10),
-				CustType				 VARCHAR(10)
+				CompNo                   INT,
+				LineGrpCompCName         NVARCHAR(40),
+				CustAgentType            VARCHAR(15),
+				PitAuthType              VARCHAR(10),
+				CustType                 VARCHAR(10),
+				RollTranNo               VARCHAR(14),
+				IsHiddenPlay			 CHAR(1)
 			);
 			INSERT INTO
 				@sPitTranTripResult
@@ -262,7 +267,8 @@ BEGIN
 							@sUpdBy				 AS UpdBy,
 							''                   AS Response,
 							5                    AS Priority,
-							@sNow           AS ActionDT
+							@sNow           AS ActionDT,
+							0				AS FailCount
 						FOR XML RAW('Record'), ROOT('DataSet')
 					);
 				END

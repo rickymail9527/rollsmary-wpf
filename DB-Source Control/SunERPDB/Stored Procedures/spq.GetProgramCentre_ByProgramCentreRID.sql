@@ -30,9 +30,9 @@ BEGIN
 		IDType				varchar(10), 
 		IDNo				varchar(30), 
 		CustRemark			nvarchar(500),
-		MemberClubCode		varchar(30), 
-		MemberCodeID		varchar(50), 
-		AgentCodeIn			VARCHAR(14)
+		BirthDate			DATE,
+		AgentCodeIn			VARCHAR(14),
+		MemberClubJson		NVARCHAR(max)
 	)
 	--*/
 
@@ -46,22 +46,25 @@ BEGIN
 		IDType				varchar(10), 
 		IDNo				varchar(30), 
 		CustRemark			nvarchar(500),
+		BirthDate			DATE,
 		AgentCodeIn			VARCHAR(14)
 	)
 
 
  
 	INSERT INTO #sCust ( 
-	RowID,
-	RefNo ,
-	CustType ,
-	CustomerRID ,
-	CustName ,
-	NickName ,
-	IDType ,
-	IDNo ,
-	CustRemark ,
-	AgentCodeIn )
+		RowID,
+		RefNo ,
+		CustType ,
+		CustomerRID ,
+		CustName ,
+		NickName ,
+		IDType ,
+		IDNo ,
+		CustRemark,
+		BirthDate,
+		AgentCodeIn 
+	)
 	SELECT 
 		pc.RowID,
 		pc.RefNo, 
@@ -70,36 +73,47 @@ BEGIN
 		pc.CustName, 
 		pc.NickName, 
 		pc.IDType, 
-		pc.IDNo, 
+		pc.IDNo, 		
 		pc.CustRemark ,
+		pc.BirthDate,
 		pc.AgentCodeIn
 	FROM dbo.ProgramCentre pc
 	WHERE 
 		pc.RowID = @sProgramCentreRID
 
-			DECLARE @sMemberClub NVARCHAR(MAX) =
-          (
-          SELECT  
-		  pccmc.MemberClubCode,
-		  pccmc.MemberCodeID
-		  FROM #sCust sc
-		  INNER JOIN dbo.ProgramCentreCustMemberClub pccmc ON
-          sc.RowID = pccmc.ProgramCentreRID
-		  FOR JSON AUTO, INCLUDE_NULL_VALUES
-          ); 
+	DECLARE @sMemberClub NVARCHAR(MAX) =
+	(
+		SELECT  
+			pccmc.MemberClubCode,
+			ISNULL(mlu.wTitle, N'') AS MemberClubCodeTitle,
+			pccmc.MemberCodeID,
+			pccmc.Remark
+		FROM #sCust sc
+		INNER JOIN dbo.ProgramCentreCustMemberClub pccmc 
+			ON sc.RowID = pccmc.ProgramCentreRID
+		LEFT JOIN RollsMary.dbo.mLookUp AS mlu
+		ON pccmc.MemberClubCode = mlu.wCode
+			AND mlu.wActive = 'Y'
+			AND
+			mlu.wType = 'MEMBERSHIP_CLUB'
+		
+		
+		FOR JSON AUTO, INCLUDE_NULL_VALUES
+	); 
 
-		  SELECT 
-			RefNo ,
-			CustType ,
-			CustomerRID ,
-			CustName ,
-			NickName ,
-			IDType ,
-			IDNo ,
-			CustRemark ,
-			AgentCodeIn,
-			ISNULL(@sMemberClub, N'') AS MemberClubJson 
-			FROM #sCust 
+	SELECT 
+		RefNo ,
+		CustType ,
+		CustomerRID ,
+		CustName ,
+		NickName ,
+		IDType ,
+		IDNo ,
+		CustRemark ,
+		BirthDate,
+		AgentCodeIn,
+		ISNULL(@sMemberClub, N'') AS MemberClubJson 
+	FROM #sCust 
 
 	IF OBJECT_ID('tempdb..#sCust') IS NOT NULL
         DROP TABLE #sCust;

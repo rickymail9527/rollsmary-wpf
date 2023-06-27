@@ -62,6 +62,43 @@ BEGIN
 		FROM dbo.TelebetTranPlayTypeInfo ttpti WITH(NOLOCK)
 		INNER JOIN dbo.TelebetTranDtl ttd WITH(NOLOCK) ON ttd.AdmissionID = ttpti.AdmissionID
 		WHERE ttd.RowID = @pTelebetTranDtlRowID
+	) ,cteGrpCustomerRatio AS(
+		SELECT ROW_NUMBER() OVER(PARTITION BY tt.CustomerRID ORDER BY tt.CrtTimestamp ASC) AS RowNum, 
+			tt.CustomerRID, 
+			tt.Ratio
+		FROM dbo.TelebetTran tt
+		INNER JOIN dbo.TelebetTranDtl ttd
+			ON ttd.AdmissionID = tt.AdmissionID
+		WHERE tt.SysStatus = 'O' 
+			AND ttd.ActionType IN ('FUND_IN_REQUEST', 'FUND_IN')
+			AND ttd.SysStatus = 'C'	
+	),cteTelebetTran AS(
+		SELECT tt.RowID,
+               tt.CompNo,
+               tt.CageCodeIn,
+               tt.CageDate,
+               tt.CageShift,
+               tt.PitDate,
+               tt.PitYear,
+               tt.PitMonth,
+               tt.CrtTimestamp,
+               tt.CheckOutDT,
+               tt.AgentCodeIn,
+               tt.CustomerRID,
+               tt.TelbTranVer,
+               tt.AdmissionID,
+               tt.CurrCode,
+               ISNULL(ctegcr.Ratio,tt.Ratio) AS Ratio,
+               tt.IsSCGunner,
+               tt.SysStatus,
+               tt.SysStage,
+               tt.UpdBy,
+               tt.UpdDT,
+               tt.UUID,
+			   ctegcr.Ratio AS CurrentActiveRatio
+			  FROM dbo.TelebetTran  tt
+			  LEFT JOIN cteGrpCustomerRatio ctegcr ON ctegcr.CustomerRID=tt.CustomerRID AND ctegcr.RowNum=1 
+
 	)
 	SELECT ma.wAgentCodeIn AS AgentCodeIn,
 	    ma.wAgentCode AS AgentCode,
@@ -92,8 +129,10 @@ BEGIN
 		ttpop.RefNo AS OperateRefNo,
 		twt.RowID AS TelebetWalletTranRID,
 		@sAmountChipB AS AmountChipB,
-		@sAmountMarker AS AmountMarker
-	FROM dbo.TelebetTran tt
+		@sAmountMarker AS AmountMarker,
+		tt.Ratio,
+		tt.CurrentActiveRatio
+	FROM cteTelebetTran tt
 	INNER JOIN dbo.TelebetTranDtl ttd
 		ON ttd.AdmissionID = tt.AdmissionID
 	INNER JOIN RollsMary.dbo.mCustomer mc
@@ -119,4 +158,6 @@ BEGIN
 		AND ttd.SysStatus = 'O'
 
 END
+
+
 GO

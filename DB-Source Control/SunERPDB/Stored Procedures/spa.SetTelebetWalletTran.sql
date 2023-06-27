@@ -17,13 +17,14 @@ Remark: 2019-06-18 OP#22095 好E投錢包轉碼比例， 即是清空錢并且�
 DECLARE @pErrCode INT,
         @pErrMsg NVARCHAR(200);
 EXEC spa.SetTelebetWalletTran  @pXML = '<DataSet>
-		  <Record RowID="0" CompNo="10" CageCodeIn="1000000001" CageDate="2018-01-01" CageShift="1" PitDate="2018-11-09" CrtTimestamp="2018-11-09 16:26:01"
-		  AgentCodeIn="1000010180" ActionType="CASH_IN" StoreType="CAPITAL" CapitalType="CHIPB" CurrCode="CNY" Ratio="85.0000" 
-		  Amount="100000" AmountC="100000" AmountS="0" AmountI="0" AmountCI="0" AmountMI="0" 
-		  SysStatus="C" Remark="Test By Mark" UUID="12345678910_TTT" UUIDChipB="12345678910_TTT" UUIDMarker="" 
+		  <Record RowID="0" CompNo="97" CageCodeIn="9700000001" CageDate="2019-06-18"  CageShift="1" 
+		  PitDate="2019-06-18" CrtTimestamp="2019-06-18 18:33:00" AgentCodeIn="1000031314" 
+		  TranType="CS" ActionType="CASH_IN" StoreType="CAPITAL" CapitalType="CHIPB" CurrCode="CNY" Ratio="50.0000" 
+		  Amount="10000.0000" AmountC="10000.0000" AmountS="0" AmountI="0" AmountCI="0" AmountMI="0" 
+		  SysStatus="C" Remark="Test By Mark" UUID="12345678911test_TTTT" UUIDChipB="12345678911test_TTT" UUIDMarker="" 
 		  UpdBy="1000000000" AuthBy="1000000000" RecordState="I"/>
 		</DataSet>',
-                              @pMainCompNo = 10,             -- int
+                              @pMainCompNo = 97,             -- int
                               @pTestMode = 0,               -- int
                               @pNonceToken = '',            -- varchar(64)
                               @pReturnResultSet = 'Y',       -- char(1)
@@ -37,6 +38,7 @@ BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
+
 	DECLARE
         @sThisTableName			VARCHAR(50) = 'TelebetWalletTran', -- For RowID
     	@sBeginTranCount		INT = 0,
@@ -45,7 +47,12 @@ BEGIN
         @sRowID					BIGINT = 0,
 		@sUpdDt					DATETIME2(7) = dbo.fnUTC8Now(),
 		@pOrgXML		    XML,
-		@pNewXML            XML;
+		@pNewXML            XML
+
+		,@tempAgentCodeIn	VARCHAR(14)
+		,@tempCurrCode		VARCHAR(3)
+		,@tempRatio			NUMERIC(18,4)
+		,@tempRowID			BIGINT;
 
 	DECLARE @vDataSet_SetTelebetWalletTranOrg TABLE(
 		RowID BIGINT,
@@ -148,9 +155,10 @@ BEGIN
 		UpdBy BIGINT,
 		AuthBy BIGINT,
 		UpdDT DATETIME2(7),
+		GrpTotAmount NUMERIC(18, 4),
 		RecordState VARCHAR(1)
 	)
-
+	
 	SET @sBeginTranCount = @@trancount;
     SELECT @pErrCode = 0, @pErrMsg = '';
 
@@ -224,6 +232,17 @@ BEGIN
         IF @sBeginTranCount = 0 BEGIN
         	BEGIN TRAN
         END
+
+		IF EXISTS ( SELECT  1
+                    FROM @vDataSet_SetTelebetWalletTran
+					WHERE Amount != (AmountC+AmountCI+AmountI+AmountMI+AmountS)
+						AND SysStatus = 'C'
+				)
+		BEGIN
+			SET @pErrCode = 999
+			SET @pErrMsg = 'WALLET_RATIO_NOT_MATCH'
+			RAISERROR(@pErrMsg, 16, 1);
+		END
 
 		INSERT INTO @vDataSet_SetTelebetWalletTranOrg
 		(
@@ -310,12 +329,35 @@ BEGIN
 			END	
 			
 			INSERT INTO dbo.TelebetWalletTran (
-				RowID, CompNo, CageCodeIn, CageDate, CageShift, PitDate,
-				CrtTimestamp, AgentCodeIn, TranType, ActionType, StoreType, CapitalType,
-				CurrCode, Ratio, Amount,
-				AmountC, AmountS, AmountI, AmountCI, AmountMI,
-				SysStatus, Remark, UUID, UUIDChipB, UUIDMarker,
-				UpdBy, AuthBy, UpdDT
+				RowID
+				, CompNo
+				, CageCodeIn
+				, CageDate
+				, CageShift
+				, PitDate
+				, CrtTimestamp
+				, AgentCodeIn
+				, TranType
+				, ActionType
+				, StoreType
+				, CapitalType
+				, CurrCode
+				, Ratio
+				, Amount
+				, AmountC
+				, AmountS
+				, AmountI
+				, AmountCI
+				, AmountMI
+				, SysStatus
+				, Remark
+				, UUID
+				, UUIDChipB
+				, UUIDMarker
+				, UpdBy
+				, AuthBy
+				, UpdDT
+				,GrpTotAmount
 				)
 			SELECT 
 				RowID, CompNo, CageCodeIn, CageDate, CageShift, PitDate,
@@ -323,9 +365,10 @@ BEGIN
 				CurrCode, Ratio, Amount,
 				AmountC, AmountS, AmountI, AmountCI, AmountMI,
 				SysStatus, Remark, UUID, UUIDChipB, UUIDMarker,
-				UpdBy, AuthBy, @sUpdDt
+				UpdBy, AuthBy, @sUpdDt , 0 as GrpTotAmount
 			FROM @vDataSet_SetTelebetWalletTran
 			WHERE RecordState = 'I';
+						
         END;
 			
         IF EXISTS ( SELECT  1
@@ -442,6 +485,7 @@ BEGIN
 			RAISERROR (@pErrMsg, 16, 1);
 		END
 
+		/*
 		--OP#22095 好E投錢包轉碼比例， 即是清空錢并且客人全部交易完成的時候需要重新計算轉碼比例，做法是加一pair wActionType IN ('RESET_CASH_IN','RESET_WALLET')數據來平 wActionType = 'CASH_IN' AND wType = 'CAPITAL'
 		IF ISNULL(@pErrCode,0) = 0 
 		BEGIN
@@ -576,6 +620,7 @@ BEGIN
 				    UpdBy,
 				    AuthBy,
 				    UpdDT,
+				    GrpTotAmount,
 				    RecordState
 				)
 				SELECT 0 AS RowID,
@@ -606,6 +651,7 @@ BEGIN
 					awtr.UpdBy,
 					awtr.AuthBy,
 					awtr.UpdDt,
+					0 AS GrpTotAmount,
 					'I' AS RecordState
 				FROM cteAgentWalletTranReset awtr
 				INNER JOIN @sCapitalTypeTable ctt ON 1 = 1
@@ -657,7 +703,8 @@ BEGIN
 				    UUIDMarker,
 				    UpdBy,
 				    AuthBy,
-				    UpdDT
+				    UpdDT,
+				    GrpTotAmount
 				)
 				SELECT RowID,
 				    CompNo,
@@ -686,7 +733,8 @@ BEGIN
 				    UUIDMarker,
 				    UpdBy,
 				    AuthBy,
-				    ISNULL(UpdDt,@sUpdDt)
+				    ISNULL(UpdDt,@sUpdDt),
+				    GrpTotAmount
 				FROM @vDataSet_SetTelebetWalletTranReset
 				WHERE   RecordState = 'I';
 
@@ -713,6 +761,7 @@ BEGIN
 				END
 			END
 		END
+		*/
 
 		-- Return RowID affected
 		IF (@pReturnResultSet = 'Y')
@@ -723,13 +772,40 @@ BEGIN
         		@vDataSet_SetTelebetWalletTran
 		END
 
-       IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
+		------------------------------------------------------------------------------------
+		----Recal [SUNERP].dbo.TelebetWalletTran - GrpTotAmoun by RowID(OpenStatus)
+		------------------------------------------------------------------------------------
+		SET @sRuningIndex = 1 
+		SELECT @sRecCount = COUNT(*) FROM @vDataSet_SetTelebetWalletTran
+
+		WHILE @sRuningIndex <= @sRecCount 
+		BEGIN
+			SELECT 
+   				@tempAgentCodeIn	= AgentCodeIn,
+				@tempCurrCode		= CurrCode,
+				@tempRatio			= Ratio,
+				@tempRowID			= RowID
+			FROM @vDataSet_SetTelebetWalletTran
+			WHERE wRowNum = @sRuningIndex;
+
+			EXEC [spa].[SetTelebetWalletTran_CalcRemainAmount_ByRowID] @tempAgentCodeIn
+																		,@tempCurrCode
+																		,@tempRatio
+																		,@tempRowID
+																		,@pErrCode = @pErrCode OUTPUT
+																		,@pErrMsg = @pErrMsg OUTPUT;
+
+			SET @sRuningIndex = @sRuningIndex + 1;
+		END	
+
+        IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
             IF @pTestMode = 1
                 ROLLBACK;
             ELSE
                 COMMIT;
         END
 		
+
     END TRY
     BEGIN CATCH
 		DECLARE 
@@ -764,6 +840,9 @@ BEGIN
 		   
 
 END
+
+
+
 
 
 GO

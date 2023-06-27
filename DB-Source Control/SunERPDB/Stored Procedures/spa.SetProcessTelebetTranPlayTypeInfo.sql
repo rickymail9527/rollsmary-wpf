@@ -190,7 +190,7 @@ AS
 						LEFT JOIN dbo.TelebetTranPlayTypeInfo ttpti ON ttpti.AdmissionID = ds.AdmissionID AND ttpti.PlayType = 'BPLAY'
 						INNER JOIN dbo.TelebetTran tt ON tt.AdmissionID = ds.AdmissionID
 						INNER JOIN RollsMary.dbo.eBPlayTran ebpt ON ebpt.wRefNo = ttpti.RefNo
-						INNER JOIN RollsMary.dbo.eBPlayTranAgent ebpta ON ebpta.wBPlayTranRID = ebpt.RowID --偷食的話，也需要update到TelebetTran
+						INNER JOIN RollsMary.dbo.eBPlayTranAgent ebpta ON ebpta.wBPlayTranRID = ebpt.RowID AND tt.AgentCodeIn=ebpta.wAgentCodeIn--偷食的話，也需要update到TelebetTran
 						WHERE ds.PlayType = 'BPLAY' AND 
 							  ISNULL(ds.RefNo,'') <> '' 
 						GROUP BY ds.AdmissionID

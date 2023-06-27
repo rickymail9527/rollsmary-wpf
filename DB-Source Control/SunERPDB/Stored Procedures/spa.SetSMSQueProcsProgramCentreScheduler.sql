@@ -135,7 +135,8 @@ BEGIN
 							1000000000				 AS UpdBy,
 							''                   AS Response,
 							5                    AS Priority,
-							@sNow           AS ActionDT
+							@sNow           AS ActionDT,
+							0				AS FailCount
 						FOR XML RAW('Record'), ROOT('DataSet')
 					);
 					EXEC SUNERP.spa.SetSMSQueProcs @pXML = @sXML_SMSQue,

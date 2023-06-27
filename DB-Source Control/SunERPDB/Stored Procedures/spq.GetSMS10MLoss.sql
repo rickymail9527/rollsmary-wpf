@@ -12,144 +12,145 @@ AS
 BEGIN
     SET NOCOUNT ON;
     
-  --  DECLARE @sRtn TABLE
-  --  (
-  --      RowID                    BIGINT,
-  --      AgentCode                NVARCHAR(20),
-		--AgentCodeIn              VARCHAR(14),
-  --      AgentCode_Display        NVARCHAR(30),
-  --      AgentName                NVARCHAR(50),
-  --      AgentNickName            NVARCHAR(40),
-		--AppliedBy                NVARCHAR(50),
-		--BPlayAgentPortionStr     NVARCHAR(300),
-		--BPlayRefNo               VARCHAR(15),
-		--CustName                 NVARCHAR(30),
-		--CustRemark               NVARCHAR(200),
-		--DaysAfterLastCheckIn     INT,
-  --      RollCount                INT,
-		--DaysAfterLastCheckInComp NVARCHAR(30),
-		--LevelType                NVARCHAR(15),
-		--CustAgentType            NVARCHAR(30),
-		--ThisMonthGrpCount        INT,
-		--AccountType              VARCHAR(15),
-		--Country                  NVARCHAR(100),
-  --      Province                 NVARCHAR(20),
-  --      City                     NVARCHAR(20),
-  --      County                   NVARCHAR(20),
-		--CRMAgentIdentity         VARCHAR(20),
-		--IsCageFirst              VARCHAR(1),
-  --      IsGrpFirst               VARCHAR(1),
-  --      --WinLoss                  NUMERIC(18, 4),
-  --      --Rolling                  NUMERIC(18, 4),
-  --		CurrCode				 VARCHAR(3),
-	 -- 	AgentCreateDate			 DATETIME2,
-  --      DaysAfterAgentCreated    INT,
-		--OutstandingIOUSum		 NUMERIC(18, 4),
-		--OutstandingIOUDaysPassed INT,
-  --      /*AgentWrittenLang         VARCHAR(50),
-  --      UpAgentCode_Display      NVARCHAR(30),
-  --      UpAgentName              NVARCHAR(50),
-  --      AgentStaffName           NVARCHAR(50),
+    /*DECLARE @sRtn TABLE
+    (
+        RowID                    BIGINT,
+        AgentCode                NVARCHAR(20),
+		AgentCodeIn              VARCHAR(14),
+        AgentCode_Display        NVARCHAR(30),
+        AgentName                NVARCHAR(50),
+        AgentNickName            NVARCHAR(40),
+		AppliedBy                NVARCHAR(50),
+		BPlayAgentPortionStr     NVARCHAR(300),
+		BPlayRefNo               VARCHAR(15),
+		CustName                 NVARCHAR(30),
+		CustRemark               NVARCHAR(200),
+		DaysAfterLastCheckIn     INT,
+        RollCount                INT,
+		DaysAfterLastCheckInComp NVARCHAR(30),
+		LevelType                NVARCHAR(15),
+		CustAgentType            NVARCHAR(30),
+		ThisMonthGrpCount        INT,
+		AccountType              VARCHAR(15),
+		Country                  NVARCHAR(100),
+        Province                 NVARCHAR(20),
+        City                     NVARCHAR(20),
+        County                   NVARCHAR(20),
+		CRMAgentIdentity         VARCHAR(20),
+		IsCageFirst              VARCHAR(1),
+        IsGrpFirst               VARCHAR(1),
+        --WinLoss                  NUMERIC(18, 4),
+        --Rolling                  NUMERIC(18, 4),
+  		CurrCode				 VARCHAR(3),
+	  	AgentCreateDate			 DATETIME2,
+        DaysAfterAgentCreated    INT,
+		OutstandingIOUSum		 NUMERIC(18, 4),
+		OutstandingIOUDaysPassed INT,
+        /*AgentWrittenLang         VARCHAR(50),
+        UpAgentCode_Display      NVARCHAR(30),
+        UpAgentName              NVARCHAR(50),
+        AgentStaffName           NVARCHAR(50),
         
         
         
-  --      ThisMthRolling           NUMERIC(22, 4),
-  --      IsCredit                 VARCHAR(1),
-  --      OutStanding              NUMERIC(18, 4),
-  --      IsShare                  VARCHAR(1),
-  --      IsHighDeposit            VARCHAR(1),
-  --      IsShareMth               VARCHAR(1),
+        ThisMthRolling           NUMERIC(22, 4),
+        IsCredit                 VARCHAR(1),
+        OutStanding              NUMERIC(18, 4),
+        IsShare                  VARCHAR(1),
+        IsHighDeposit            VARCHAR(1),
+        IsShareMth               VARCHAR(1),
         
-  --      AgentType                NVARCHAR(50),
+        AgentType                NVARCHAR(50),
         
         
         
-  --      ThisMonthCageCount       INT,
+        ThisMonthCageCount       INT,
         
-  --      Capital                  NUMERIC(18, 4),
-  --      CapitalRemark            NVARCHAR(1000),
-  --      LeaveRemark              NVARCHAR(200),
-  --      CurrCode                 VARCHAR(3),
-  --      CustWinLoss              NUMERIC(18, 4),
-  --      Status                   VARCHAR(5),
-  --      OperateType              VARCHAR(5),
-  --      UpdDt                    DATETIME2(7),
-  --      StartTime                DATETIME2(7),
-  --      EndTime                  DATETIME2(7),
-  --      RealEndTime              DATETIME2(7),
+        Capital                  NUMERIC(18, 4),
+        CapitalRemark            NVARCHAR(1000),
+        LeaveRemark              NVARCHAR(200),
+        CurrCode                 VARCHAR(3),
+        CustWinLoss              NUMERIC(18, 4),
+        Status                   VARCHAR(5),
+        OperateType              VARCHAR(5),
+        UpdDt                    DATETIME2(7),
+        StartTime                DATETIME2(7),
+        EndTime                  DATETIME2(7),
+        RealEndTime              DATETIME2(7),
 
-  --      DailyClientCount         INT,
-  --      DailyTtlClientCount      INT,
-  --      TtlAgentCount            INT,
-  --      VIPCount                 INT,
-  --      VVIPCount                INT,
-  --      ShareCount               INT,
-  --      OtherCount               INT,
+        DailyClientCount         INT,
+        DailyTtlClientCount      INT,
+        TtlAgentCount            INT,
+        VIPCount                 INT,
+        VVIPCount                INT,
+        ShareCount               INT,
+        OtherCount               INT,
         
         
-  --      DaysAfterLastCheckInDate DATETIME2(7),
-  --      -- ADD 'INTERNAL' For WCF, IF "[INTERNAL]" exist, this is internal sms using Staff API Flow (but now this must be Internal SMS
-  --      CompStaffTel             VARCHAR(500),
-  --      UpdByCName               NVARCHAR(30),
-  --      UsrID                    VARCHAR(15),
-  --      CompCName                NVARCHAR(30),
-  --      CompEName                NVARCHAR(40),
-  --      CageCName                NVARCHAR(30),
-  --      CageEName                NVARCHAR(40),
-  --      PlayType                 VARCHAR(10),
-  --      ShowType                 VARCHAR(10),
-  --      CapitalIOU               NUMERIC(18, 4),
-  --      BPlayDtlRowID            BIGINT,
-  --      IsShareGame              CHAR(1),
-  --      IsGambleTableUp          CHAR(1),
-  --      GambleTableUpAmt         NUMERIC(18, 4),
-  --      SMSRemark                NVARCHAR(200),
-  --      ShowSMSRemark            CHAR(1),
+        DaysAfterLastCheckInDate DATETIME2(7),
+        -- ADD 'INTERNAL' For WCF, IF "[INTERNAL]" exist, this is internal sms using Staff API Flow (but now this must be Internal SMS
+        CompStaffTel             VARCHAR(500),
+        UpdByCName               NVARCHAR(30),
+        UsrID                    VARCHAR(15),
+        CompCName                NVARCHAR(30),
+        CompEName                NVARCHAR(40),
+        CageCName                NVARCHAR(30),
+        CageEName                NVARCHAR(40),
+        PlayType                 VARCHAR(10),
+        ShowType                 VARCHAR(10),
+        CapitalIOU               NUMERIC(18, 4),
+        BPlayDtlRowID            BIGINT,
+        IsShareGame              CHAR(1),
+        IsGambleTableUp          CHAR(1),
+        GambleTableUpAmt         NUMERIC(18, 4),
+        SMSRemark                NVARCHAR(200),
+        ShowSMSRemark            CHAR(1),
         
 
         
         
-  --      Street                   NVARCHAR(20),
+        Street                   NVARCHAR(20),
         
-  --      OnSiteUsrId              VARCHAR(15),
-  --      OnSiteUsrCName           NVARCHAR(30),
-  --      OnSiteContactDatetime    DATETIME2(7),
-  --      FollowUsrId              VARCHAR(15),
-  --      FollowUsrCName           NVARCHAR(30),
-  --      FollowContactDatetime    DATETIME2(7),
-  --      FollowTeam               NVARCHAR(30),
-  --      InputType                VARCHAR(10),
-  --      CheckInSMS               CHAR(1),        
-  --      AddCapitalSMS            CHAR(1),
-  --      PotentialSMS             CHAR(1),
-  --      FollowSMS                CHAR(1),
-  --      ThisCompNo               INT,
-  --      ThisCageCodeIn           VARCHAR(14),
-  --      Location                 VARCHAR(50),
-		--IsHighValued			 VARCHAR(1),*/	
-		--CustType				 VARCHAR(10),
-		--CheckOutSMS              CHAR(1),
-  --      EditSMS                  CHAR(1),
-		--ThisMthTotalWinLoss		 NUMERIC(18, 4),
-		--ThisMthTotalRolling		 NUMERIC(18, 4),
-		--Previous2ndMthTotalWinLoss		 NUMERIC(18, 4),
-		--Previous2ndMthTotalRolling		 NUMERIC(18, 4),
-		--TotalPlaceCnt			 INT,
-		--TotalSelfPlayCnt		 INT,
-		--TotalSelfPlayWinLoss	 NUMERIC(18, 4),
-		--TotalWinLoss			 NUMERIC(18, 4),
-		--TotalRolling			 NUMERIC(18, 4),
-		--CreditAmt				 NUMERIC(22, 4),
-		--CreditDate			 DATE,
-		--AgentMDLatestUpdDt		 DATETIME2,
-		--CustIDNo				 VARCHAR(30),
-		--InDateTime				DATETIME2,
-		--OutDateTime				DATETIME2,
-		--PitAuthType            VARCHAR(10)
-  --  );
-  --  SELECT *
-  --  FROM @sRtn AS sr;
-  --  RETURN;
+        OnSiteUsrId              VARCHAR(15),
+        OnSiteUsrCName           NVARCHAR(30),
+        OnSiteContactDatetime    DATETIME2(7),
+        FollowUsrId              VARCHAR(15),
+        FollowUsrCName           NVARCHAR(30),
+        FollowContactDatetime    DATETIME2(7),
+        FollowTeam               NVARCHAR(30),
+        InputType                VARCHAR(10),
+        CheckInSMS               CHAR(1),        
+        AddCapitalSMS            CHAR(1),
+        PotentialSMS             CHAR(1),
+        FollowSMS                CHAR(1),
+        ThisCompNo               INT,
+        ThisCageCodeIn           VARCHAR(14),
+        Location                 VARCHAR(50),
+		IsHighValued			 VARCHAR(1),*/	
+		CustType				 VARCHAR(10),
+		CheckOutSMS              CHAR(1),
+        EditSMS                  CHAR(1),
+		ThisMthTotalWinLoss		 NUMERIC(18, 4),
+		ThisMthTotalRolling		 NUMERIC(18, 4),
+		Previous2ndMthTotalWinLoss		 NUMERIC(18, 4),
+		Previous2ndMthTotalRolling		 NUMERIC(18, 4),
+		TotalPlaceCnt			 INT,
+		TotalSelfPlayCnt		 INT,
+		TotalSelfPlayWinLoss	 NUMERIC(18, 4),
+		TotalWinLoss			 NUMERIC(18, 4),
+		TotalRolling			 NUMERIC(18, 4),
+		CreditAmt				 NUMERIC(22, 4),
+		CreditDate			 DATE,
+		AgentMDLatestUpdDt		 DATETIME2,
+		CustIDNo				 VARCHAR(MAX),
+		InDateTime				DATETIME2,
+		OutDateTime				DATETIME2,
+		PitAuthType            VARCHAR(10)
+    );
+    SELECT *
+    FROM @sRtn AS sr;
+    RETURN;
+	--*/
 
     --DECLARE @sPitTranRID BIGINT;
     --DECLARE @sPitTranCapitalResult Table(
@@ -382,7 +383,7 @@ BEGIN
             @sCity NVARCHAR(20),
             @sCounty NVARCHAR(20),
 			@sAgentIdentity VARCHAR(20),
-			@sCustIDNo VARCHAR(30),
+			@sCustIDNo VARCHAR(MAX),
 			@sLatestRollingAndWinLossMinDate DATE,
 			@sNow	DATETIME2 = dbo.fnUTC8Now(),
 			@sLatestRollingAndWinLossMaxDate DATE,
@@ -458,6 +459,14 @@ BEGIN
         WHERE pts.UUID <= @pUUID
               AND pts.PitTranRID = @pRowID
     ),
+		 cteCustomerID AS 
+	(
+		SELECT ci.CustomerRID,
+			   STRING_AGG(CAST(ci.IDNo AS VARCHAR(MAX)), '|') AS IDNo
+		FROM dbo.CustomerID AS ci
+		WHERE ci.RecStatus = 'A'
+		GROUP BY ci.CustomerRID
+	),
          cteAllCustWinLossTran AS
     (
         SELECT pt.RowID                                                                                                                        AS RowID,
@@ -488,8 +497,8 @@ BEGIN
                ISNULL(c.RowID, 0)                                                                                                              AS wCustomerRid,
                IIF(pt.AgentType = 'GAMBLERS', ma.wCName, IIF(ptc.CustType = 'TELBCUST', mc.wTelbCustomerID, ISNULL(c.CustName, ptc.CustName))) AS wCustName,
 			   pt.AgentCodeIn																												   AS wAgentCodeIn,
-			   ISNULL(ci.IDNo , '')																											   AS wCustIDNo, 
-			   pt.RollTranSection																												   AS wSection,
+			   IIF(pt.AgentType = 'GAMBLERS', ISNULL(ma.wIDNo, ''), ISNULL(ci.IDNo , ''))													   AS wCustIDNo, 
+			   pt.RollTranSection																											   AS wSection,
 			   ptc.CustType																													   AS wCustType,
 			   pt.PitAuthType
         FROM dbo.PitTran                  AS pt WITH (NOLOCK)
@@ -519,7 +528,7 @@ BEGIN
                )
         LEFT JOIN dbo.Customer            AS c WITH (NOLOCK)
             ON c.RowID = ptc.ReferRID
-		LEFT JOIN dbo.CustomerID AS ci
+		LEFT JOIN cteCustomerID AS ci
 			ON ci.CustomerRID = c.RowID
         LEFT JOIN Rollsmary.dbo.mAgent    AS ma
             ON ma.RowID = ptc.ReferRID

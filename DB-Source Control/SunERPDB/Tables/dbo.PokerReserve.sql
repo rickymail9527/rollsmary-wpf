@@ -17,8 +17,8 @@ CREATE TABLE [dbo].[PokerReserve]
 [CrtBy] [bigint] NULL,
 [CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [CustPhoto] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_PokerReserve_CustPhone] DEFAULT (''),
-[CustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_PokerReserve_CustName] DEFAULT (''),
-[CustNickName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_PokerReserve_CustNickName] DEFAULT (''),
+[CustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [D_PokerReserve_CustName] DEFAULT (''),
+[CustNickName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [D_PokerReserve_CustNickName] DEFAULT (''),
 [CustID] [varchar] (64) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_PokerReserve_CustID] DEFAULT (''),
 [PokerCentreRID] [bigint] NOT NULL CONSTRAINT [D_PokerReserve_PokerCentreRID] DEFAULT ((0))
 )
@@ -94,7 +94,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[PokerReserve] ADD CONSTRAINT [PK_PokerReserve] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[PokerReserve] ADD CONSTRAINT [PK_PokerReserve] PRIMARY KEY CLUSTERED ([RowID])
 GO
 CREATE NONCLUSTERED INDEX [PokerReserve_idx01] ON [dbo].[PokerReserve] ([GameType], [PokerAgentRollRID], [AgentCodeIn], [PokerTranRID], [ReservedDT])
 GO

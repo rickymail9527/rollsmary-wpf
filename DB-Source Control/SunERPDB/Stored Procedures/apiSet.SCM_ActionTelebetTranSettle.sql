@@ -5,6 +5,7 @@ GO
 CREATE PROCEDURE [apiSet].[SCM_ActionTelebetTranSettle]
 /*
 	版面: API
+	2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 */
 (
 	@pCompNo			INT,
@@ -159,6 +160,7 @@ BEGIN
 							AND @sRatio <= 50
 							)
 						)
+					AND mbps.wYearMth = @vYearMth  --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 				GROUP BY mbps.wCompNo,
 					mbps.wCapitalType
 			)
@@ -176,6 +178,7 @@ BEGIN
 				AND mbps.wPlayType = 'TEL'
 				AND mbps.wCurrCode = @sCurrCode
 				AND mbps.wExpireDate IS NULL
+				AND mbps.wYearMth = @vYearMth  --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 
 			SET @vCommRate_C = IIF(@vCommRate_C IS NULL OR @vCommRate_C = 99999, 0, @vCommRate_C)
 			SET @vCommRate_S  = IIF(@vCommRate_C IS NULL OR @vCommRate_S = 99999, 0, @vCommRate_S)
@@ -320,6 +323,7 @@ BEGIN
     END CATCH
 	--*/
 END
+
 
 
 

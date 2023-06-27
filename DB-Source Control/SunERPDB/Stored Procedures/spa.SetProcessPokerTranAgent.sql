@@ -388,7 +388,7 @@ BEGIN
 			   T.tmp.value('@CustCName', 'NVARCHAR(50)') AS CustCName,
 			   T.tmp.value('@CustNickName', 'NVARCHAR(50)') AS CustNickName,
 			   T.tmp.value('@CustIDType', 'VARCHAR(10)') AS CustIDType,
-			   T.tmp.value('@CustIDNo', 'VARCHAR(30)') AS CustIDNo,
+			   UPPER(T.tmp.value('@CustIDNo', 'VARCHAR(30)')) AS CustIDNo, -- UPDATED on 26/03/2021 全部要入大楷
 			   T.tmp.value('@CustRemark', 'NVARCHAR(500)') AS CustRemark
         FROM @pPokerTranAgentXML.nodes('/DataSet/Record') AS T(tmp);
     END;
@@ -687,6 +687,10 @@ BEGIN
 						'N' AS IsOwner,
 						0 AS Introducer,
 						tpar.CustRemark,
+						'' AS ProvinceCode,
+						'' AS CityCode,
+						'' AS CountyCode,
+						'' AS Remark,
 						'A' AS RecStatus,
 						tpar.UpdBy AS UpdBy,
 						@sNow AS UpdDt, 
@@ -733,7 +737,7 @@ BEGIN
 
 				EXEC spa.SetCustomerID
 				    @pXML = @sXML_CustomerID,               -- xml
-				    @pActionType = 'I', -- char(1)
+				   --  @pActionType = 'I', -- char(1)
 				    @pMainCompNo = @pMainCompNo,            -- int
 				    @pTestMode = @pTestMode,                -- int
 				    @pIsReturnRID = 'N',                    -- char(1)
@@ -760,6 +764,7 @@ BEGIN
 
 				EXEC spa.SetCustomerExt
 				    @pXML = @sXML_CustomerExt,               -- xml
+					@pPitTranRID = 0, -- added by Ryan on 21/01/2021, 呢個SP 同場面冇關, 入0 就OK
 				    @pMainCompNo = @pMainCompNo,            -- int
 				    @pTestMode = @pTestMode,                -- int
 				    @pNonceToken = '',                      -- varchar(64)
@@ -778,6 +783,7 @@ BEGIN
 			            @sCustomerRID AS  CustomerRID,
 			            tpar.AgentCodeIn,
 			            'A' AS RecStatus,
+						'OTHER' AS RecType,
 			            tpar.UpdBy,
 			            @sNow AS UpdDT,
 			            'I' AS RecordState

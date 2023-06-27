@@ -39,11 +39,14 @@ BEGIN
 	)
 	SELECT 
 		ps.CompNo, ps.CageCodeIn 
-	FROM dbo.PitShift ps	
+	FROM dbo.PitShift ps
+	INNER JOIN RollsMary.dbo.mCompany mc
+		ON ps.CompNo = mc.wCompNo
 	WHERE 
 		ps.EndDT = dbo.fnShiftCurrEndDT() 
 		AND ps.PitDate < @sCurrDate
-		AND ps.CageCodeIn IN ('3400000001', '3400000002', '3600000002', '4100000001', '4300000001', '5200000001', '5400000001')
+		AND (mc.wLocationGrp = @sLocationGrp OR @sLocationGrp = '')
+		AND mc.wStatus = 'A'
 
 
 	SET @sLoopStart = 1

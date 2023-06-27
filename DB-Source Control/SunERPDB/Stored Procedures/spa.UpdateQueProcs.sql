@@ -15,10 +15,11 @@ BEGIN
 	SET NOCOUNT ON;
 	DECLARE @sStatus   VARCHAR(1),
 			@sRowID	   BIGINT,
+			@sFailCount INT,
 			@sError	   NVARCHAR(100);
 	SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
 	BEGIN TRANSACTION;
-	SELECT @sRowID = RowID, @sStatus = RecStatus FROM dbo.SMSQueProcs WHERE RowID = @pQueRowId;
+	SELECT @sRowID = RowID, @sStatus = RecStatus, @sFailCount = FailCount FROM dbo.SMSQueProcs WHERE RowID = @pQueRowId;
 
 	IF (@sRowID IS NULL)
 	BEGIN
@@ -31,8 +32,12 @@ BEGIN
 		RAISERROR(@sError, 16 , 1)
 	END
 
-	UPDATE dbo.SMSQueProcs SET Response = @pResponse,  UpdDt = dbo.fnUTC8Now(), RecStatus = CASE WHEN RecStatus IN('C','F') OR @pStatus IS  NULL THEN RecStatus  ELSE @pStatus END
-		WHERE RowID = @pQueRowId;
+	UPDATE dbo.SMSQueProcs SET Response = @pResponse,  
+		UpdDt = dbo.fnUTC8Now(), 
+		RecStatus = CASE WHEN RecStatus = 'C' OR @pStatus IS  NULL THEN RecStatus 
+						WHEN @pStatus = 'F' AND FailCount < 9 THEN 'O' ELSE @pStatus END,
+		FailCount = CASE WHEN @pStatus = 'F' THEN FailCount + 1 ELSE FailCount END
+	WHERE RowID = @pQueRowId;
 
 	COMMIT
 END

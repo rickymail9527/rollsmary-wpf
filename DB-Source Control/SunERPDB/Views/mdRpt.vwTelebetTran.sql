@@ -3,7 +3,6 @@ GO
 SET ANSI_NULLS ON
 GO
 
-
 CREATE VIEW [mdRpt].[vwTelebetTran]
 AS	
 	SELECT RowID,
@@ -28,4 +27,5 @@ AS
            UpdDT,
            IsSCGunner
 	FROM dbo.TelebetTran
+	WHERE PitDate >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0))
 GO

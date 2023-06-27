@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROC [apiGet].[SUN_GetShareApplication]
 (   
 	  @pRowID BIGINT,
@@ -47,6 +48,7 @@ SET NOCOUNT ON
 	DECLARE @sIsReviewer BIT = 0,
 			@sIsApprover BIT = 0,
 			@sIsReadonly BIT = 0,
+			@sIsReadCreator BIT = 0,
 			@sOneDayInMilli BIGINT,
 			@sNow DATETIME2
 	IF @pUserID IS NOT NULL
@@ -56,7 +58,8 @@ SET NOCOUNT ON
 		SELECT 
 			@sIsReviewer = CASE WHEN @sIsReviewer = 1 OR ApproverType = 'REVIEWER' THEN 1 ELSE 0 END,
 			@sIsApprover = CASE WHEN @sIsApprover = 1 OR ApproverType = 'APPROVER' THEN 1 ELSE 0 END,
-			@sIsReadonly = CASE WHEN @sIsReadonly = 1 OR ApproverType = 'READONLY' THEN 1 ELSE 0 END
+			@sIsReadonly = CASE WHEN @sIsReadonly = 1 OR ApproverType = 'READONLY' THEN 1 ELSE 0 END,
+			@sIsReadCreator = CASE WHEN @sIsReadCreator = 1 OR ApproverType = 'READCREATOR' THEN 1 ELSE 0 END
 		FROM 
 			Approver 
 		WHERE 
@@ -66,7 +69,7 @@ SET NOCOUNT ON
 		AND 
 			UserID = @pUserID
 		AND
-			ApproverType IN ('REVIEWER', 'APPROVER', 'READONLY')
+			ApproverType IN ('REVIEWER', 'APPROVER', 'READONLY', 'READCREATOR')
 	END
 
 	SELECT
@@ -77,16 +80,26 @@ SET NOCOUNT ON
 		CASE WHEN aga.RecStatus = 'W' AND @sIsReviewer = 1 THEN 1 ELSE 0 END AS CanBeReviewed,
 		CASE WHEN aga.RecStatus = 'P' AND aga.CreatedBy <> @pUserID AND @sIsApprover = 1 THEN 1 ELSE 0 END AS CanBeApproved,
 		CASE WHEN aga.CreatedBy = @pUserID AND ((aga.RecStatus = 'R' AND aga.ExaminedDt IS NOT NULL AND DATEDIFF_BIG(millisecond, aga.ExaminedDt, @sNow) <= @sOneDayInMilli) OR (aga.RecStatus = 'T' AND aga.DeptDt IS NOT NULL AND DATEDIFF_BIG(millisecond, aga.DeptDt, @sNow) <= @sOneDayInMilli)) THEN 1 ELSE 0 END AS CanBeResubmitted,
-		sa.CapitalTranRID,
 		RefNo,
 		aga.CreatedBy,
 		creator.wUsrId AS CreatedByUsrID,
-		creator.wCName AS CreatedByName,
+		MAX(CONCAT(
+                     md.wCName,
+                     ' - ',
+                     creator.wCName,
+                     IIF(
+                         (
+                             ISNULL(creator.wPrivateTelCountryCode, '') = ''
+                             OR ISNULL(creator.wPrivateTel, '') = ''
+                         ),
+                         '',
+                         CONCAT(' (', '+', creator.wPrivateTelCountryCode, '-', creator.wPrivateTel, ')'))
+                 ))                       AS CreatedByName,
 		aga.AgentCodeIn,
 		wAgentCode_Display AS AgentCode_Display,
 		a.wCName AS AgentCName,
 		a.wEName AS AgentEName,
-		a.wNickName AS AgentNickName,
+		ISNULL(a.wNickName, '') AS AgentNickName,
 		aga.RecStatus,
 		string_agg(sad.RowID, '|') AS DtlRIDList,
 		string_agg(sad.MainType, '|') AS MainTypeList,
@@ -108,21 +121,22 @@ SET NOCOUNT ON
 		appliedBy.wUsrId AS AppliedByUsrID,
 		appliedBy.wCName AS AppliedByName,
 		AppliedDt,
-		NoticeGrp
+		NoticeGrp,
+		agid.wTitle AS AgentIdentityStr
 	FROM
 		[dbo].[AgentApplication] aga
-	INNER JOIN
-		[dbo].[ShareApplication] sa
-	ON aga.AppRID = sa.RowID
 	LEFT JOIN
 		[dbo].[ShareApplicationDtl] sad
-	ON sad.RefRID = sa.RowID AND sad.RecStatus = 'A'
+	ON sad.RefRID = aga.AppRID AND sad.RecStatus = 'A'
 	INNER JOIN
 		[RollsMary].[dbo].[mAgent] a
 	ON aga.AgentCodeIn = a.wAgentCodeIn
 	LEFT JOIN
 		[RollsMary].[dbo].[mUsr] creator
 	ON aga.CreatedBy = creator.RowID
+	LEFT JOIN 
+		RollsMary.dbo.mDepartment AS md
+	ON md.wCode = creator.wDept AND md.wUserLineGrp = ''
 	LEFT JOIN
 		[RollsMary].[dbo].[mUsr] examiner
 	ON aga.ExaminedBy = examiner.RowID
@@ -135,6 +149,10 @@ SET NOCOUNT ON
 	LEFT JOIN
 		[RollsMary].[dbo].[mUsr] dept
 	ON aga.DeptBy = dept.RowID
+	CROSS APPLY RollsMary.dbo.fnGetAgentIdentity(aga.AgentCodeIn) AS fgai
+	LEFT JOIN 
+		RollsMary.dbo.mLookUp AS agid 
+	ON agid.wType = 'AGENTIDENTITY' AND agid.wCode = fgai.wAgentIdentity
 	WHERE
 		aga.RowID = @pRowID
 	AND
@@ -148,6 +166,8 @@ SET NOCOUNT ON
 			@sIsReviewer = 1
 		OR 
 			@sIsReadonly = 1
+		OR 
+			@sIsReadCreator = 1
 		OR
 			(aga.RecStatus IN ('M', 'T') AND (@sIsApprover = 1))
 		)
@@ -155,7 +175,6 @@ SET NOCOUNT ON
 		aga.RowID,
 		aga.AppRID,
 		aga.SubRecType,
-		sa.CapitalTranRID,
 		aga.RecStatus,
 		RefNo,
 		aga.CreatedBy,
@@ -183,6 +202,7 @@ SET NOCOUNT ON
 		appliedBy.wUsrId,
 		appliedBy.wCName,
 		AppliedDt,
-		NoticeGrp
+		NoticeGrp,
+		agid.wTitle
 END
 GO

@@ -44,8 +44,9 @@ BEGIN
 	@sTestMode			INT = 0,	-- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
 	@sNonceToken		VARCHAR(64),
 	@StartDate			DATE, -- added on 31/01/2020
-	@sEndDate			DATE; -- added on 31/01/2020
-
+	@sEndDate			DATE, -- added on 31/01/2020
+	@sIsOneToOneRequest CHAR(1) = 'N',
+	@sIsAddCapital      CHAR(1) = 'N'
 
 
 	DECLARE @BaseJsonDataTable TABLE(
@@ -54,30 +55,33 @@ BEGIN
 	);
 
 	CREATE TABLE #sSetProgramCentre(
-		RowID BIGINT, 
-		CompNo INT, 
-		CageCodeIn VARCHAR(14), 
-		CrtTimestamp DATETIME2(7),
-		AgentCodeIn VARCHAR(14), 
-		ProgramGroupRID BIGINT,
-		ProgramRID BIGINT,
-		RefNo VARCHAR(30),
-		CustType VARCHAR(10),
-		CustomerRID BIGINT,
-		CustName NVARCHAR(50),
-		NickName NVARCHAR(50),
-		IDType VARCHAR(10),
-		IDNo VARCHAR(30),
-		CustRemark NVARCHAR(500),
-		RecStatus  CHAR(1),
-		CurrCode VARCHAR(3),
-		CapitalAmt NUMERIC(18,4),
-		StartDate DATE,
-		EndDate DATE,
-		ExpFreeAmt  NUMERIC(18,4),
-		Remark NVARCHAR(1000),
-		RecordState VARCHAR(1)
-	
+		RowID				BIGINT, 
+		CompNo				INT, 
+		CageCodeIn			VARCHAR(14), 
+		CrtTimestamp		DATETIME2(7),
+		AgentCodeIn			VARCHAR(14), 
+		ProgramGroupRID		BIGINT,
+		ProgramRID			BIGINT,
+		RefNo				VARCHAR(30),
+		CustType			VARCHAR(10),
+		CustomerRID			BIGINT,
+		CustName			NVARCHAR(50),
+		NickName			NVARCHAR(50),
+		IDType				VARCHAR(10),
+		IDNo				VARCHAR(30),
+		CustRemark			NVARCHAR(500),
+		BirthDate			DATE,
+		RecStatus			CHAR(1),
+		CurrCode			VARCHAR(3),
+		CapitalAmt			NUMERIC(18,4),
+		StartDate			DATE,
+		EndDate				DATE,
+		ExpFreeAmt			NUMERIC(18,4),
+		Remark				NVARCHAR(1000),
+		ReferrerRID			BIGINT,
+		ReferrerRecStatus	VARCHAR(1),
+		AddCapital          NUMERIC(18,4),
+		RecordState			VARCHAR(1)	
 	);
 
 	CREATE TABLE #sProgramCentreCustMemberClub(
@@ -85,6 +89,7 @@ BEGIN
 		ProgramCentreRID BIGINT,
 		MemberClubCode VARCHAR(30),
 		MemberCodeID VARCHAR(50), -- 賭場會藉
+		Remark NVARCHAR(2000),
 		RecordState VARCHAR(1)
 	
 	);
@@ -118,10 +123,6 @@ BEGIN
 		FROM @BaseJsonDataTable b
 	END
 
-
-
-
-
 	INSERT INTO #sSetProgramCentre
 	(
 	    RowID,
@@ -139,6 +140,7 @@ BEGIN
 	    IDType,
 	    IDNo,
 	    CustRemark,
+	    BirthDate,
 	    RecStatus,
 	    CurrCode,
 	    CapitalAmt,
@@ -146,56 +148,67 @@ BEGIN
 	    EndDate,
 	    ExpFreeAmt,
 	    Remark,
+	    ReferrerRID,
+	    ReferrerRecStatus,
+		AddCapital,
 	    RecordState
 	)
 	SELECT
 		RowID,
-		CompNo,
-		CageCodeIn,
-		CrtTimestamp,
-		AgentCodeIn,
-		ProgramGroupRID,
-		ProgramRID,
-		RefNo,
-		CustType,
-		CustomerRID,
-		CustName,
-		NickName,
-		IDType,
-		IDNo,
-		CustRemark,
-		RecStatus,
-		CurrCode,
-		CapitalAmt,
-		StartDate,
-		EndDate,
-		ExpFreeAmt,
-		Remark,
-		RecordState
+        CompNo,
+        CageCodeIn,
+        CrtTimestamp,
+        AgentCodeIn,
+        ProgramGroupRID,
+        ProgramRID,
+        RefNo,
+        CustType,
+        CustomerRID,
+        CustName,
+        NickName,
+        IDType,
+        IDNo,
+        CustRemark,
+        BirthDate,
+        RecStatus,
+        CurrCode,
+        CapitalAmt,
+        StartDate,
+        EndDate,
+        ExpFreeAmt,
+        Remark,
+        ReferrerRID,
+        ReferrerRecStatus,
+		AddCapital,
+        RecordState
 	FROM OPENJSON(@pJson) WITH (
-		RowID                   BIGINT  '$.RowID',
-		CompNo					INT '$.CompNo',
-		CageCodeIn				VARCHAR(14) '$.CageCodeIn',
-		CrtTimestamp			DATETIME2(7) '$.CrtTimestamp',
-		AgentCodeIn				VARCHAR(14) '$.AgentCodeIn', 
-		ProgramGroupRID			BIGINT '$.ProgramGroupRID',
-		ProgramRID				BIGINT '$.ProgramRID',
-		RefNo					VARCHAR(30) '$.RefNo',
-		CustType				VARCHAR(10) '$.CustType',
-		CustomerRID				BIGINT '$.CustomerRID',
-		CustName				NVARCHAR(50) '$.CustName',
-		NickName				NVARCHAR(50) '$.NickName',
-		IDType					VARCHAR(10) '$.IDType',
-		IDNo					VARCHAR(30) '$.IDNo',
-		CustRemark				NVARCHAR(500) '$.CustRemark',
-		RecStatus				CHAR(1) '$.RecStatus',
-		CurrCode				VARCHAR(3) '$.CurrCode',
-		CapitalAmt				NUMERIC(18,4) '$.CapitalAmt',
-		StartDate				DATE '$.StartDate',
-		EndDate					DATE '$.EndDate',
-		ExpFreeAmt				NUMERIC(18,4) '$.ExpFreeAmt',
-		Remark					NVARCHAR(1000) '$.Remark',
-		RecordState				VARCHAR(1) '$.RecordState'
+		RowID                   BIGINT			'$.RowID',
+		CompNo					INT				'$.CompNo',
+		CageCodeIn				VARCHAR(14)		'$.CageCodeIn',
+		CrtTimestamp			DATETIME2(7)	'$.CrtTimestamp',
+		AgentCodeIn				VARCHAR(14)		'$.AgentCodeIn', 
+		ProgramGroupRID			BIGINT			'$.ProgramGroupRID',
+		ProgramRID				BIGINT			'$.ProgramRID',
+		RefNo					VARCHAR(30)		'$.RefNo',
+		CustType				VARCHAR(10)		'$.CustType',
+		CustomerRID				BIGINT			'$.CustomerRID',
+		CustName				NVARCHAR(50)	'$.CustName',
+		NickName				NVARCHAR(50)	'$.NickName',
+		IDType					VARCHAR(10)		'$.IDType',
+		IDNo					VARCHAR(30)		'$.IDNo',
+		CustRemark				NVARCHAR(500)	'$.CustRemark',
+		BirthDate				DATE			'$.BirthDate',
+		RecStatus				CHAR(1)			'$.RecStatus',
+		CurrCode				VARCHAR(3)		'$.CurrCode',
+		CapitalAmt				NUMERIC(18,4)	'$.CapitalAmt',
+		StartDate				DATE			'$.StartDate',
+		EndDate					DATE			'$.EndDate',
+		ExpFreeAmt				NUMERIC(18,4)	'$.ExpFreeAmt',
+		Remark					NVARCHAR(1000)	'$.Remark',
+		ReferrerRID				BIGINT			'$.ReferrerRID',
+		ReferrerRecStatus		VARCHAR(1)		'$.ReferrerRecStatus',
+		AddCapital              NUMERIC(18,4)	'$.AddCapital',
+		RecordState				VARCHAR(1)		'$.RecordState'
 	)
 
 
@@ -207,6 +220,7 @@ BEGIN
 	    ProgramCentreRID,
 	    MemberClubCode,
 	    MemberCodeID,
+		Remark,
 	    RecordState
 	)
 	SELECT
@@ -214,12 +228,14 @@ BEGIN
 	    ProgramCentreRID,
 	    MemberClubCode,
 	    MemberCodeID,
+		Remark,
 	    RecordState
 	FROM OPENJSON(@pMemberClubJson) WITH (
 		RowID				BIGINT '$.RowID',
 		ProgramCentreRID	BIGINT '$.ProgramCentreRID',
 		MemberClubCode		VARCHAR(30) '$.MemberClubCode',
 		MemberCodeID		VARCHAR(50) '$.MemberCodeID', -- 賭場會藉
+		Remark				NVARCHAR(2000) '$.Remark',
 		RecordState			VARCHAR(1) '$.RecordState'
 	)
 
@@ -264,35 +280,53 @@ BEGIN
         END
 		SET @sJson = ''
 		SELECT @sJson =
-		( SELECT    RowID,
-					CompNo,
-					CageCodeIn,
-					CrtTimestamp,
-					AgentCodeIn,
-					ProgramGroupRID,
-					ProgramRID,
-					RefNo,
-					CustType,
-					CustomerRID,
-					CustName,
-					NickName,
-					IDType,
-					IDNo,
-					CustRemark,
-					RecStatus,
-					CurrCode,
-					CapitalAmt,
-					StartDate,
-					EndDate,
-					ExpFreeAmt,
-					Remark,
+			( SELECT    
+					sspc.RowID,
+					sspc.CompNo,
+					sspc.CageCodeIn,
+					sspc.CrtTimestamp,
+					sspc.AgentCodeIn,
+					sspc.ProgramGroupRID,
+					sspc.ProgramRID,
+					sspc.RefNo,
+					sspc.CustType,
+					sspc.CustomerRID,
+					sspc.CustName,
+					sspc.NickName,
+					sspc.IDType,
+					sspc.IDNo,
+					sspc.CustRemark,
+					sspc.BirthDate,
+					sspc.RecStatus,
+					sspc.CurrCode,
+					sspc.CapitalAmt,
+					sspc.StartDate,
+					sspc.EndDate,
+					sspc.ExpFreeAmt,
+					sspc.Remark,
+					sspc.ReferrerRID,
+					sspc.ReferrerRecStatus,
 					@sUpdBy AS UpdBy,
 					@sUpdDt AS UpdDT,
-					RecordState 
-				  FROM #sSetProgramCentre 
+					sspc.RecordState 
+				  FROM #sSetProgramCentre sspc
 				  FOR JSON PATH, INCLUDE_NULL_VALUES)
 
+		IF (SELECT COUNT(1) FROM #sSetProgramCentre AS spcri  
+			INNER JOIN dbo.Program AS p ON p.ProgramGroupRID = spcri.ProgramGroupRID AND p.RowID = spcri.ProgramRID
+			LEFT JOIN dbo.ProgramCentre AS pc ON pc.RowID = spcri.RowID
+			WHERE p.CapitalType = 'CASH_OTO' AND ISNULL(pc.RecStatus,'P') = 'P' AND spcri.RecStatus = 'R' AND ISNULL(spcri.CapitalAmt,0) <> 0) > 0 BEGIN
+			
+			SET @sIsOneToOneRequest = 'Y'
 
+		END
+		IF(SELECT COUNT(1) FROM #sSetProgramCentre AS spcri 
+			INNER JOIN dbo.Program AS p ON p.ProgramGroupRID = spcri.ProgramGroupRID AND p.RowID = spcri.ProgramRID
+			INNER JOIN dbo.ProgramCentre AS pc ON pc.RowID = spcri.RowID
+			WHERE p.CapitalType = 'CASH_OTO' AND (ISNULL(spcri.AddCapital,0) > 0 AND spcri.RecStatus IN ('P','A','R'))) > 0 BEGIN
+			SET @sIsOneToOneRequest = 'Y'
+			SET @sIsAddCapital = 'Y'
+		END		
 
 		INSERT INTO #sProgramCentreRowID
 		(
@@ -307,7 +341,40 @@ BEGIN
 		IF @pErrCode > 0
 		BEGIN
 			RAISERROR(@pErrMsg, 16, 1);
-		END;			
+		END;
+		
+		IF @sIsOneToOneRequest = 'Y' BEGIN
+			--DECLARE @pErrCode INT,
+			--		@pErrMsg  NVARCHAR(200);
+			DECLARE @sCompNo INT, @sCurrCode VARCHAR(3), @sAppliedAmt NUMERIC(18,4), @sProgramCentreRID BIGINT, @sIndividualJson NVARCHAR(MAX), @sAgentCodeIn VARCHAR(14)
+			SELECT @sAgentCodeIn = sspc.AgentCodeIn ,@sCompNo = sspc.CompNo, @sCurrCode = sspc.CurrCode, 
+				@sAppliedAmt = CASE WHEN @sIsAddCapital = 'Y' THEN ISNULL(sspc.AddCapital,0) ELSE ISNULL(sspc.CapitalAmt,0) END--,
+				--@sProgramCentreRID = sspc.RowID
+			FROM #sSetProgramCentre AS sspc
+
+			SELECT @sProgramCentreRID = RowID FROM #sProgramCentreRowID AS spcri
+
+			SET @sIndividualJson = N'[{"CompNo":'+ CAST(@sCompNo AS VARCHAR(10)) +',"CurrCode":"'+@sCurrCode+'","AppliedAmt":'+CAST(@sAppliedAmt AS varchar(25))+', "ProgramCentreRID":' + CAST(@sProgramCentreRID AS VARCHAR(20)) + '}]'
+
+			EXEC apiSet.SUN_SetAgentApplication @pAgARowID = 0,
+                                    @pAgARecType = 'ROLLING_APP',
+                                    @pAgASubRecType = 'ROLLING_APP',
+                                    @pAgAExecutedBy = @pUpdBy, -- to edit
+                                    @pAgAAgentCodeIn = @sAgentCodeIn, -- to edit
+                                    @pAgARecStatus = 'W',
+                                    @pAgAAppliedReason = N'一配一開工申請', -- to edit
+                                    @pAgAExaminedReason = NULL,
+                                    @pAgADeptRemark = N'',
+                                    @pActionType = 'I',
+                                    @pIsExamined = 0,
+                                    @pMainCompNo = @pMainCompNo, -- to edit
+                                    @pIndividualJson = @sIndividualJson, -- to edit
+                                    @pDtlJson = N'[{"RowID":0,"MainType":"ONETOONE_CH_PROGRAM","RecordState":"I"}]', -- to edit
+                                    @pNeedReturnResult = 0,
+                                    @pTestMode = 0,
+                                    @pErrCode = @pErrCode OUTPUT,
+                                    @pErrMsg = @pErrMsg OUTPUT;
+		END		
 
 		-- get ProgramCentreRID from exec SetProgramCentre
 		SELECT @sNewRowID = RowID FROM #sProgramCentreRowID
@@ -333,6 +400,7 @@ BEGIN
 				MemberCodeID,
 				@sUpdBy AS UpdBy,
 				@sUpdDt AS UpdDT,
+				Remark,
 				RecordState FROM #sProgramCentreCustMemberClub
 				FOR JSON PATH, INCLUDE_NULL_VALUES)
 

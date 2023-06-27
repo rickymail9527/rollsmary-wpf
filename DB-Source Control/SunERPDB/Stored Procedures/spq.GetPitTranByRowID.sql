@@ -71,8 +71,14 @@ BEGIN
 		CheckOutPitDate			DATE,             --null
 		UpdBy					BIGINT,
 		UpdDT					DATETIME2(7),
-		ProgramDisplay		NVARCHAR(44) -- added on 30/01/2020
-
+		ProgramDisplay			NVARCHAR(44) -- added on 30/01/2020
+		IsAnonymous				CHAR(1),
+		AnonymousName			VARCHAR(5),
+		MemberClubCode			VARCHAR(30), -- added on 27/11/2020
+		MemberCodeID			VARCHAR(50), -- added on 27/11/2020
+		PitRemark				NVARCHAR(500), -- added on 05/11/2021
+		PitTranRollUpdDTStr		VARCHAR(30),
+		PitTranSeatUpdDTStr		VARCHAR(30)
 	)	
 	--*/
 	
@@ -80,7 +86,9 @@ BEGIN
 		@sTotalWinLoss		NUMERIC(18,4) = 0,
 		@sPrePitDate		DATE, 
 		@sCurrCapital		NUMERIC(18,4) = 0, 
-		@sPrevTableAmt		NUMERIC(18,4) = 0
+		@sPrevTableAmt		NUMERIC(18,4) = 0,
+		@sPitTranRollUpdDTStr			VARCHAR(30),
+		@sPitTranSeatUpdDTStr			VARCHAR(30);
 
 	
 	CREATE TABLE #sPitCustTmpList (
@@ -149,9 +157,14 @@ BEGIN
 		TmpTableAmt				NUMERIC(18,4),	
 		IsNextShiftCheckIn		CHAR(1),
 		IsNextShiftCheckOut		CHAR(1),
-		CheckOutPitDate			DATE,	
+		CheckOutPitDate			DATE,
+		IsAnonymous				CHAR(1),
+		AnonymousName			VARCHAR(5),
 		UpdBy					BIGINT,
-		UpdDT					DATETIME2(7)
+		UpdDT					DATETIME2(7),
+		MemberClubCode			VARCHAR(30), -- added on 27/11/2020
+		MemberCodeID			VARCHAR(50), -- added on 27/11/2020
+		PitRemark				NVARCHAR(500) -- added on 05/11/2021
 	)
 
 	CREATE TABLE #sTmpPitTran(
@@ -181,9 +194,14 @@ BEGIN
 		RecStatus				CHAR(1),
 		IsNextShiftCheckIn		CHAR(1),
 		IsNextShiftCheckOut		CHAR(1),
-		CheckOutPitDate			DATE,	
+		CheckOutPitDate			DATE,
+		IsAnonymous				CHAR(1),
+		AnonymousName			VARCHAR(5),
 		UpdBy					BIGINT,
-		UpdDT					DATETIME2(7)
+		UpdDT					DATETIME2(7),
+		MemberClubCode			VARCHAR(30), -- added on 27/11/2020
+		MemberCodeID			VARCHAR(50), -- added on 27/11/2020
+		PitRemark				NVARCHAR(500) -- added on 05/11/2021
 	)
 
 	CREATE TABLE #sWinLoss (		
@@ -230,39 +248,51 @@ BEGIN
 	    IsNextShiftCheckIn,
 	    IsNextShiftCheckOut,
 	    CheckOutPitDate,
+		IsAnonymous,
+		AnonymousName,
 	    UpdBy,
-	    UpdDT
+	    UpdDT,
+		MemberClubCode, -- added on 27/11/2020
+		MemberCodeID, -- added on 27/11/2020
+		PitRemark	 -- added on 05/11/2021
 	)
-	SELECT RowID,
-           CompNo,
-           CageCodeIn,
-           PitDate,
-           PitYear,
-           PitMonth,
-           CheckInDT,
-           CheckOutDT,
-           AgentCodeIn,
-           PitAuthType,
-           AgentType,
-           MDAgentType,
-           RollTranNo,
-		   RollTranSection,
-           AgentStaffName,
-           CurrCode,
-           ChipCode,
-           PlayType,
-           FxRate,
-           OperateType,
-           RouteUsrID,
-           Remark,
-           SMSRemark,
-           RecStatus,
-		   IsNextShiftCheckIn,
-		   IsNextShiftCheckOut,
-		   CheckOutPitDate,
-           UpdBy,
-           UpdDT 
-		   FROM dbo.PitTran WHERE RowID = @pPitTranRID
+	SELECT 
+		pt.RowID,
+        pt.CompNo,
+        pt.CageCodeIn,
+        pt.PitDate,
+        pt.PitYear,
+        pt.PitMonth,
+        pt.CheckInDT,
+        pt.CheckOutDT,
+        pt.AgentCodeIn,
+        pt.PitAuthType,
+        pt.AgentType,
+        pt.MDAgentType,
+        pt.RollTranNo,
+		pt.RollTranSection,
+        pt.AgentStaffName,
+        pt.CurrCode,
+        pt.ChipCode,
+        pt.PlayType,
+        pt.FxRate,
+        pt.OperateType,
+        pt.RouteUsrID,
+        pt.Remark,
+        pt.SMSRemark,
+        pt.RecStatus,
+		pt.IsNextShiftCheckIn,
+		pt.IsNextShiftCheckOut,
+		pt.CheckOutPitDate,
+		pt.IsAnonymous,
+		pt.AnonymousName,
+        pt.UpdBy,
+        pt.UpdDT,
+		pt.MemberClubCode, -- added on 27/11/2020
+		pt.MemberCodeID, -- added on 27/11/2020
+		pt.PitRemark	-- added on 05/11/2021
+	FROM dbo.PitTran pt
+	WHERE RowID = @pPitTranRID
 
 	DECLARE @sIsBackDay CHAR(1) = 'Y',
 	@sCurShiftEndDT DATETIME2(7)
@@ -369,6 +399,7 @@ BEGIN
 				WHERE 
 					spctl2.PitTranRID = spctl.PitTranRID
 					AND spctl2.CustType = spctl.CustType
+					AND spctl2.IsCust = 'Y'
 				FOR XML PATH (''))
 				, 1, 0, '')  AS CustNameDisplay,
 		spctl.IsCust
@@ -459,8 +490,13 @@ BEGIN
 	    IsNextShiftCheckIn,
 	    IsNextShiftCheckOut,
 	    CheckOutPitDate,
+		IsAnonymous,
+		AnonymousName,
 	    UpdBy,
-	    UpdDT
+	    UpdDT,
+		MemberClubCode, -- added on 27/11/2020
+		MemberCodeID, -- added on 27/11/2020
+		PitRemark	-- added on 05/11/2021
 	)
 	SELECT 
 		pt.RowID AS PitTranRID,
@@ -502,8 +538,13 @@ BEGIN
 		pt.IsNextShiftCheckIn,
 		pt.IsNextShiftCheckOut,
 		pt.CheckOutPitDate,
+		pt.IsAnonymous,
+		pt.AnonymousName,
 		ISNULL(pts2.UpdBy, pt.UpdBy) AS UpdBy,
-		ISNULL(pts2.UpdDT, pt.UpdDT) AS UpdDT
+		ISNULL(pts2.UpdDT, pt.UpdDT) AS UpdDT,
+		pt.MemberClubCode, -- added on 27/11/2020
+		pt.MemberCodeID, -- added on 27/11/2020
+		pt.PitRemark	 -- added on 05/11/2021
 	FROM #sTmpPitTran pt
 	LEFT JOIN #sPitCustList spcl
 		ON pt.RowID = spcl.PitTranRID
@@ -563,6 +604,25 @@ BEGIN
 		AND ptr.PitTranRID = @pPitTranRID
 		AND ptr.IsShiftSum = 'Y'
 	ORDER BY ptr.CrtTimestamp DESC
+ 
+	--  ADD dbo.PitTranRoll Max UpdDT
+	-- @sPitTranRollUpdDT
+	SELECT
+    @sPitTranRollUpdDTStr = CONVERT( VARCHAR(30), MAX(ptr.UpdDT))
+	FROM dbo.PitTranRoll ptr
+	WHERE
+    ptr.PitTranRID = @pPitTranRID
+	AND
+    ptr.IsShiftSum = 'N'
+
+	-- add dbo.PitTranSeat Max UpdDT
+	-- @sPitTranSeatUpdDT
+
+	SELECT
+	@sPitTranSeatUpdDTStr = CONVERT( VARCHAR(30), MAX(pts.UpdDT))
+	FROM dbo.PitTranSeat pts
+	WHERE pts.PitTranRID = @pPitTranRID
+
 
 	INSERT INTO #sRollTranDetail
 	(
@@ -656,7 +716,14 @@ BEGIN
 			WHEN pc.CustType IN ('CUST','WALKIN') THEN N' ' + ISNULL(pc.CustName, N'') 
 			ELSE N''
 			END 
-		AS ProgramDisplay -- added on 30/01/2020
+		AS ProgramDisplay, -- added on 30/01/2020
+		pt.IsAnonymous,
+		pt.AnonymousName,
+		pt.MemberClubCode, -- added on 27/11/2020
+		pt.MemberCodeID, -- added on 27/11/2020
+		pt.PitRemark, -- added on 05/11/2021
+		@sPitTranRollUpdDTStr AS PitTranRollUpdDTStr,
+		@sPitTranSeatUpdDTStr AS PitTranSeatUpdDTStr
 	FROM #sPitTran pt
 	INNER JOIN #sPlayTypeDisplay sptd
 		ON sptd.PlayType = pt.PlayType

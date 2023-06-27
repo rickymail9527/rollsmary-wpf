@@ -60,8 +60,11 @@ AS
 					bl.BirthDate, bl.IDTypeName, bl.IDNo, bl.BlackListType, bl.BlackListCompNo,mc.wCName, bl.ProhibitEndDate, 
 					bl.Remark, bl.RecStatus, bl.UpdBy, bl.UpdDT, u.wCName AS wUpdCName
                   FROM dbo.BlackList AS bl
-                  LEFT OUTER JOIN RollsMary.dbo.mUsr AS u ON u.RowID = bl.UpdBy
-				  LEFT OUTER JOIN RollsMary.dbo.mCompany AS mc ON mc.wCompNo = bl.BlackListCompNo
+				  --<!----OP#40521 [黑名單] 黑名單優化-->
+				  --LEFT OUTER JOIN RollsMary.dbo.mUsr AS u ON u.RowID = bl.UpdBy
+				  --LEFT OUTER JOIN RollsMary.dbo.mCompany AS mc ON mc.wCompNo = bl.BlackListCompNo
+				  LEFT JOIN RollsMary.dbo.mUsr AS u ON u.RowID = bl.UpdBy
+				  LEFT JOIN RollsMary.dbo.mCompany AS mc ON mc.wCompNo = bl.BlackListCompNo
                   WHERE (@pBlackListName = ''  OR  bl.BlackListName LIKE '%' + @pBlackListName + '%')
                         AND (@pBlackListTransliterate = '' OR  bl.BlackListTransliterate LIKE '%' + @pBlackListTransliterate + '%')
 						AND ( @pNationality = '' OR @pNationality = bl.Nationality)

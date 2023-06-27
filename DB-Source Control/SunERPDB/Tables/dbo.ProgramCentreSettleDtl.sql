@@ -19,8 +19,11 @@ CREATE TABLE [dbo].[ProgramCentreSettleDtl]
 [RewardsAmtHKD] [numeric] (18, 4) NOT NULL,
 [FxRate] [numeric] (12, 6) NOT NULL,
 [UpdBy] [bigint] NOT NULL,
-[UpdDT] [datetime2] NOT NULL
+[UpdDT] [datetime2] NOT NULL,
+[ReferrerCommRate] [numeric] (12, 6) NOT NULL CONSTRAINT [DF_ProgramCentreSettleDtl_ReferrerCommRate] DEFAULT ((0)),
+[ReferrerCommAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_ProgramCentreSettleDtl_ReferrerCommAmt] DEFAULT ((0)),
+[ReferrerCommAmtHKD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_ProgramCentreSettleDtl_ReferrerCommAmtHKD] DEFAULT ((0))
 )
 GO
-ALTER TABLE [dbo].[ProgramCentreSettleDtl] ADD CONSTRAINT [PK_ProgramCentreSettleDtl] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[ProgramCentreSettleDtl] ADD CONSTRAINT [PK_ProgramCentreSettleDtl] PRIMARY KEY CLUSTERED ([RowID])
 GO

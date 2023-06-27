@@ -84,7 +84,7 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitTranTableFollow] ADD CONSTRAINT [PK_PitTranTableFollow] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[PitTranTableFollow] ADD CONSTRAINT [PK_PitTranTableFollow] PRIMARY KEY CLUSTERED ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PitTranTableFollow_idx01] ON [dbo].[PitTranTableFollow] ([CompNo], [CageCodeIn], [CrtTimestamp], [TableRID], [FollowBy]) INCLUDE ([RecStatus])
+CREATE NONCLUSTERED INDEX [PitTranTableFollow_idx01] ON [dbo].[PitTranTableFollow] ([CompNo], [CageCodeIn], [TableRID], [FollowBy]) INCLUDE ([CrtTimestamp], [RecStatus])
 GO

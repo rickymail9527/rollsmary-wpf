@@ -46,10 +46,20 @@ BEGIN
 		NationalityTitle nvarchar(100),	
 		Remark			NVARCHAR(500),
 		MemberClubJson	NVARCHAR(MAX),
-		CustomerIDJson	NVARCHAR(MAX)
+		CustomerIDJson	NVARCHAR(MAX),
+		IsCust			CHAR(1),
+		IsFullAuth		CHAR(1)
 
 	)
 	--*/
+
+	CREATE TABLE #sAuthAccess (
+		AgentCodeIn		VARCHAR(14),
+		wAuComm			CHAR(1), -- 取佣
+		wAuStore		CHAR(1), -- 取存碼
+		wAuIOU			CHAR(1) -- 簽貸款
+	)
+
 
 
 	DECLARE
@@ -77,6 +87,7 @@ BEGIN
 
 	SET @sCustomerID = (
 		SELECT DISTINCT
+		ci.RowID AS rowID,
 		ci.IDType AS iDType,
 		ci.IDNo AS iDNo
 		FROM  dbo.PitTranCust ptc
@@ -95,6 +106,32 @@ BEGIN
 	
 
 
+	-- OP#44318 added on 10/11/2021
+	INSERT INTO #sAuthAccess
+	(
+	    AgentCodeIn,
+	    wAuComm,
+	    wAuStore,
+	    wAuIOU
+	)
+	SELECT
+	maaa.wAgentCodeIn AS AgentCodeIn,
+	ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_COMM') THEN maaa.wValue END), 'N') AS wAuComm,
+	ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_STORE') THEN maaa.wValue END), 'N') AS wAuStore,
+	ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_IOU') THEN maaa.wValue END), 'N') AS wAuIOU
+	FROM RollsMary.dbo.mLookUp mlu
+	LEFT JOIN RollsMary.dbo.mAgentAuthAccess maaa
+		ON maaa.wAuTypeCode = mlu.wCode
+	LEFT JOIN dbo.PitTranCust AS ptc
+		ON CAST(ptc.ReferRID AS VARCHAR(14)) = maaa.wAgentCodeIn
+	WHERE 
+	mlu.wType = 'AG_AUTH_ACCESS'
+	AND mlu.wCode IN ('AU_COMM', 'AU_IOU', 'AU_STORE')
+	AND ptc.CustType = 'AUTH'
+	AND (@sPitTranRID = 0 OR ptc.PitTranRID = @sPitTranRID)
+	AND (@sReferRID = 0 OR ptc.ReferRID = @sReferRID)
+	GROUP BY maaa.wAgentCodeIn
+	-- SELECT * FROM #sAuthAccess AS saa
 	;WITH 
 	tResult AS (
 		SELECT 
@@ -120,7 +157,9 @@ BEGIN
 			'' AS NationalityTitle,
 			'' AS Remark,
 			'' AS MemberClubJson,
-			'' AS CustomerIDJson
+			'' AS CustomerIDJson,
+			ptc.IsCust,
+			'N' AS IsFullAuth
 		FROM dbo.PitTranCust ptc
 		WHERE 
 			(@sPitTranRID = 0 OR ptc.PitTranRID = @sPitTranRID)
@@ -152,7 +191,9 @@ BEGIN
 			ISNULL(mc.wCName, '') AS NationalityTitle,
 			c.Remark,
 			@sMemberClub AS MemberClubJson,
-			@sCustomerID AS CustomerIDJson
+			@sCustomerID AS CustomerIDJson,
+			ptc.IsCust,
+			'N' AS IsFullAuth
 		FROM dbo.PitTranCust ptc
 		INNER JOIN dbo.Customer c
 			ON c.RowID = ptc.ReferRID
@@ -195,7 +236,9 @@ BEGIN
 			'' AS NationalityTitle,
 			'' AS Remark,
 			'' AS MemberClubJson,
-			'' AS CustomerIDJson
+			'' AS CustomerIDJson,
+			ptc.IsCust,
+			'N' AS IsFullAuth
 		FROM dbo.PitTranCust ptc
 		INNER JOIN RollsMary.dbo.mCustomer mc
 			ON mc.RowID = ptc.ReferRID
@@ -228,7 +271,14 @@ BEGIN
 			'' AS NationalityTitle,
 			'' AS Remark,
 			'' AS MemberClubJson,
-			'' AS CustomerIDJson
+			'' AS CustomerIDJson,
+			ptc.IsCust,
+			-- OP#44318 added on 10/11/2021
+			CASE 
+				WHEN ISNULL(saa.wAuComm, 'N') = 'Y' AND  ISNULL(saa.wAuStore, 'N') = 'Y' AND ISNULL(saa.wAuIOU, 'N') = 'Y'
+				THEN 'Y'
+				ELSE 'N'
+			END AS IsFullAuth 
 		FROM dbo.PitTranCust ptc
 		INNER JOIN Rollsmary.dbo.mAgent ma
 			ON ma.RowID = ptc.ReferRID
@@ -239,6 +289,9 @@ BEGIN
 			AND ed.wCategory = 'AGENT'
 			AND ed.wStatus = 'A'
 			AND ed.wSizeType = 'S'
+		LEFT JOIN #sAuthAccess AS saa
+			ON CAST(ptc.ReferRID AS VARCHAR(14)) = saa.AgentCodeIn
+			AND ptc.CustType = 'AUTH'
 		WHERE 
 			(@sPitTranRID = 0 OR ptc.PitTranRID = @sPitTranRID)
 			AND (@sReferRID = 0 OR ptc.ReferRID = @sReferRID)
@@ -275,12 +328,19 @@ BEGIN
 		   tResult.Remark,
 		   ISNULL(tResult.MemberClubJson, N'') AS MemberClubJson,
 		   ISNULL(tResult.CustomerIDJson, N'') AS CustomerIDJson,
+		   tResult.IsCust,
+		   tResult.IsFullAuth,
 		   RecordCount
 		FROM tResult,tCount
 		  ORDER BY tResult.RowID
 		  OFFSET @sPageSize * (@sPageNum - 1) ROWS
 		  FETCH NEXT @sPageSize ROWS ONLY;
 	
+
+
+
+	IF OBJECT_ID('tempdb..#sAuthAccess') IS NOT NULL 
+		DROP TABLE #sAuthAccess
 END
 
 

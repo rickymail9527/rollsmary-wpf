@@ -174,6 +174,41 @@ BEGIN
 						((SELECT COUNT(1) AS TOTAL FROM ShareApplicationDtl currAad INNER JOIN ShareApplicationDtl aad ON currAad.RefRID = aad.RefRID AND aad.RecStatus = 'A' AND currAad.MainType = aad.MainType WHERE currAad.RecStatus = 'A' AND currAad.RowID = tmp.RowID) + 
 						 CASE (SELECT 1 FROM @sDtlTable otherTemp WHERE otherTemp.RecordState = 'I' AND otherTemp.MainType = tmp.MainType) WHEN 1 THEN 1 ELSE 0 END) = 1)
 			) failCases
+			IF EXISTS(SELECT 1 FROM @sResult)
+			BEGIN
+				RETURN
+			END
+		END
+	END
+	IF @pActionType IN ('I', 'U')
+	BEGIN
+		DECLARE @sTotalDtl INT
+		SELECT
+			@sTotalDtl = COUNT(1)
+		FROM
+			@sDtlTable tmp
+		WHERE
+			@pActionType = 'I' OR tmp.RecordState = 'I'
+		IF @sTotalDtl <= 1
+		BEGIN
+			SELECT
+				@sTotalDtl += COUNT(1)
+			FROM
+				ShareApplicationDtl sad
+			WHERE
+				sad.RefRID = @pRowID
+			AND
+				sad.RecStatus = 'A'
+			AND
+				NOT EXISTS(SELECT 1 FROM @sDtlTable tmp2 WHERE tmp2.RowID = sad.RowID AND tmp2.RecordState = 'D')
+		END
+		IF @sTotalDtl > 1
+		BEGIN
+			INSERT INTO
+			@sResult
+		VALUES
+			(222, 'The application can have only one record in Dtl.')
+		RETURN
 		END
 	END
 	RETURN

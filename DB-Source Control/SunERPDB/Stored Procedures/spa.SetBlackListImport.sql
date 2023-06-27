@@ -1,4 +1,4 @@
-﻿SET QUOTED_IDENTIFIER ON
+SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
@@ -122,6 +122,8 @@ BEGIN
 		ImportData NVARCHAR(MAX),
 		ClearData NVARCHAR(MAX)
 	); 
+	
+	--SELECT * FROM #sDataSet_SetBlackListImport
 
 	IF NOT EXISTS(SELECT * FROM  #sDataSet_SetBlackListImport)  
 	BEGIN
@@ -157,30 +159,38 @@ BEGIN
 		);
 
 		SELECT  @sTotalImportData = COUNT(*) FROM #sData_BlackListImport	
-
-		--匯入時Clear總數
-		SELECT  @sTotalClearData = COUNT(*) 
-		FROM SUNERP.dbo.BlackList bl
-		WHERE bl.CrtTimestamp = bl.UpdDT 
-			AND bl.BlackListType = 'DICJ' 
-			AND bl.RefRID IS NULL ;
-
-		SELECT @sClearDataJson = (	
-			SELECT bl.RowID , bl.CrtTimestamp, bl.BlackListType,bl.BlackListCompNo,bl.BlackListName, bl.BlackListTransliterate,
-				bl.BirthDate, bl.IDTypeName, bl.IDNo,  bl.ProhibitEndDate, bl.Remark, bl.RecStatus, bl.UpdBy, bl.UpdDT
+				
+		--2021-06-07 kim
+		SET @sTotalClearData = 0
+		IF (SELECT TOP 1 BlackListType FROM #sData_BlackListImport) = 'DICJ'
+		BEGIN
+			--匯入時Clear總數
+			SELECT  @sTotalClearData = COUNT(*) 
 			FROM SUNERP.dbo.BlackList bl
-		    WHERE bl.CrtTimestamp = bl.UpdDT 
-				AND bl.BlackListType = 'DICJ' 
-				AND bl.RefRID IS NULL 				
-			FOR JSON PATH
-			);
+			WHERE bl.CrtTimestamp = bl.UpdDT 
+				AND bl.BlackListType = 'DICJ'
+				--AND bl.BlackListType in ('DICJ','COMP','GROUP','EMPLOYEE' )  --2021-06-03 kim
+				AND bl.RefRID IS NULL ;
 
-		DELETE 
-		FROM  dbo.BlackList 
-		WHERE CrtTimestamp = UpdDT 
-			AND BlackListType = 'DICJ' 
-			AND RefRID IS NULL ;
-		 
+			SELECT @sClearDataJson = (	
+				SELECT bl.RowID , bl.CrtTimestamp, bl.BlackListType,bl.BlackListCompNo,bl.BlackListName, bl.BlackListTransliterate,
+					bl.BirthDate, bl.IDTypeName, bl.IDNo,  bl.ProhibitEndDate, bl.Remark, bl.RecStatus, bl.UpdBy, bl.UpdDT
+				FROM SUNERP.dbo.BlackList bl
+				WHERE bl.CrtTimestamp = bl.UpdDT 
+					AND bl.BlackListType = 'DICJ' 
+					--AND bl.BlackListType in ('DICJ','COMP','GROUP','EMPLOYEE' )
+					AND bl.RefRID IS NULL 				
+				FOR JSON PATH
+				);
+
+			DELETE 
+			FROM  dbo.BlackList 
+			WHERE CrtTimestamp = UpdDT 
+				AND BlackListType = 'DICJ' 
+				--AND BlackListType in ('DICJ','COMP','GROUP','EMPLOYEE' )
+				AND RefRID IS NULL ;
+		END
+		
 		--insert黑名單的信息 
 	    SELECT @sUpdate_BlackListJson = (
 			SELECT bid.BlackListType, bid.BlackListCompNo,bid.BlackListName, bid.BlackListTransliterate, bid.BirthDate, 
@@ -190,7 +200,9 @@ BEGIN
 			INNER JOIN #sData_BlackListImport bid ON 1=1
 			FOR JSON PATH
 		) ;
-    
+
+		--SELECT @pBaseJson AS a, @sUpdate_BlackListJson AS b 
+
 		INSERT INTO #sBlackList_ReturnRowID (RowID)
 		EXEC  [spa].[SetProcessBlackList] @pBaseJson= @pBaseJson, -- nvarchar(max)
 								   @pJson = @sUpdate_BlackListJson, -- nvarchar(max)
@@ -279,7 +291,7 @@ BEGIN
 		ELSE
 			COMMIT;
 		END;
-
+		
 	END TRY
 	BEGIN CATCH
 		DECLARE @sErrorNum INT ,
@@ -326,3 +338,4 @@ BEGIN
 		 DROP TABLE #sResultSet_BlackListImport;		 
 		 		
 END;
+GO

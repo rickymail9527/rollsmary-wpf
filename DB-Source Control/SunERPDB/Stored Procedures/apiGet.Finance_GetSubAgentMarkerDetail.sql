@@ -13,7 +13,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetSubAgentMarkerDetail]
 	*/
     @pAgentCodeIn VARCHAR(14),
 	@pCurrCode VARCHAR(3),
-	@pIncludeDown VARCHAR(1) --包下線類型(S(自己)/D(只是下線)
+	@pIncludeDown VARCHAR(1), --包下線類型(S(自己)/D(只是下線)
+	@pAppType VARCHAR(20)=''
 )
 AS
 BEGIN

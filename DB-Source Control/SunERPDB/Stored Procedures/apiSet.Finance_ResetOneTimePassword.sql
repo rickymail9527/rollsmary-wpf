@@ -10,13 +10,13 @@ CREATE PROCEDURE [apiSet].[Finance_ResetOneTimePassword]
 	@pLicenseKey VARCHAR(100),
 	@pSysSource  VARCHAR(80),
 	@pRequestId  BIGINT,
-
+	@pAppType	 VARCHAR(20), --2021 Add AppType
 	@pErrCode    INT = 0 OUTPUT ,
 	@pErrMsg     NVARCHAR(200) = '' OUTPUT
 	/*
 	DECLARE @pErrCode int = 0 ,
 			@pErrMsg NVARCHAR(2000) = '';
-	EXEC [apiSet].[Finance_ResetOneTimePassword] 'cc944270-fa49-404b-b602-1473f6e117dd', 'SFAPPS','99000000010006',
+	EXEC [apiSet].[Finance_ResetOneTimePassword] '2AF5A105-84B9-4669-BD5E-8961DD623586', 'SFAPPS','99000000012941','INTERNATIONAL',
 		@pErrCode OUTPUT, @pErrMsg OUTPUT;
 	SELECT @pErrCode As pErrCode, @pErrMsg AS ErrMsg
 	*/
@@ -84,7 +84,9 @@ BEGIN
 			RAISERROR (@pErrMsg, 16, 1);
 		END		   		
 		
-		SELECT * INTO #sApiAuthTran FROM dbo.FinanceAppsApiAuthTran WHERE RowID = @pRequestId
+		SELECT * INTO #sApiAuthTran FROM dbo.FinanceAppsApiAuthTran WHERE RowID = @pRequestId 
+		AND AppType = @pAppType  --2021 Add AppType
+
 		IF @@ROWCOUNT = 0 BEGIN
 			SET @pErrCode = 9001;
 			SET @pErrMsg = N'找不到序號';
@@ -149,7 +151,8 @@ BEGIN
 		FROM [dbo].[FinanceAppsApiAuthTran] aat
 		INNER JOIN [dbo].[FinanceAppsApiAuthTranDtl] aatd ON aatd.RefRowID = aat.RowID AND aat.RecStatus <> 'C'
 		LEFT JOIN [dbo].[FinanceAppsApiAuthTranDtl] unlockinfo ON unlockinfo.RefRowID = aat.RowID AND unlockinfo.StartDateTime >= aatd.StartDateTime AND unlockinfo.ProcessID = 'FREE_'+aatd.ProcessID
-		WHERE (aat.DialCode = @sDialCode AND aat.Tel = @sTel AND ISNULL(@sDialCode,'') <> '' AND ISNULL(@sTel,'') <> '') AND 
+		WHERE (aat.AppType = @pAppType  --2021 Add AppType
+				AND  aat.DialCode = @sDialCode AND aat.Tel = @sTel AND ISNULL(@sDialCode,'') <> '' AND ISNULL(@sTel,'') <> '') AND 
 				aatd.ProcessID LIKE 'OTP_%LOCK' AND 
 				unlockinfo.StartDateTime IS NULL AND (
 					(aatd.StartDateTime >= DATEADD(MINUTE, @sFailLockTime * -1, @sNow) AND aatd.ProcessID = 'OTP_LOCK') OR
@@ -183,7 +186,8 @@ BEGIN
 		INTO #sApiAuthTranDtl
 		FROM [dbo].[FinanceAppsApiAuthTran] aat
 		INNER JOIN [dbo].[FinanceAppsApiAuthTranDtl] aatd ON aatd.RefRowID = aat.RowID
-		WHERE aat.DialCode = @sDialCode AND aat.Tel = @sTel AND ISNULL(@sDialCode,'') <> '' AND ISNULL(@sTel,'') <> ''
+		WHERE aat.DialCode = @sDialCode AND aat.Tel = @sTel AND ISNULL(@sDialCode,'') <> '' AND ISNULL(@sTel,'') <> '' 
+		AND aat.AppType = @pAppType  --2021 Add AppType
 
 		-- 24小時內連續重發6次 而中間無成功就鎖
 		SELECT Top (1) 
@@ -297,6 +301,7 @@ BEGIN
 						   SysFailCnt,
 						   ISNULL(ResetOTPCnt, 0) + 1 AS ResetOTPCnt,
 						   IVRFailCnt,
+						   AppType, 
 						   'U' AS RecordState
 					FROM #sApiAuthTran
 					FOR JSON PATH
@@ -306,6 +311,7 @@ BEGIN
 										           @pJson = @sApiAuthTran_Json,           
 										           @pMainCompNo = @sMainCompNo,       
 										           @pReturnResultSet = 'N',      
+									--			   @pAppType = @pAppType,  --2021 Add AppType
 										           @pErrCode = @pErrCode OUTPUT, 
 										           @pErrMsg = @pErrMsg OUTPUT    
 				IF (@pErrCode <> 0) BEGIN
@@ -356,7 +362,8 @@ BEGIN
 											  UpdDt = @sNow,
 											  Response = '',
 											  Priority = 1, --因為有時間限制，所以優先發
-											  ActionDT = @sNow
+											  ActionDT = @sNow,
+											  FailCount = 0
 									  FOR XML RAW('Record'), ROOT('DataSet'))
 
 					--SELECT @vXML 

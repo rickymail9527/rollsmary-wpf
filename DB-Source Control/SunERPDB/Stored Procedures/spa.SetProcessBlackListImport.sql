@@ -170,17 +170,7 @@ BEGIN
 				FROM #sBaseDataSet_BlackListImport ds
 		END
 
-		SELECT @sDbTotalClearData = COUNT(1)
-			FROM dbo.BlackList AS bl 
-				WHERE bl.CrtTimestamp = bl.UpdDT 
-					AND bl.BlackListType = 'DICJ' 
-					AND bl.RefRID IS NULL ;
-
-		SELECT @sDbClearDataMaxDateTime = max(bl.CrtTimestamp)
-			FROM dbo.BlackList AS bl 
-				WHERE bl.CrtTimestamp = bl.UpdDT 
-					AND bl.BlackListType = 'DICJ' 
-					AND bl.RefRID IS NULL ;
+		
 
 		INSERT INTO #sBlackListImportData( BlackListTypeName, BlackListCompName,BlackListName, BlackListTransliterate, BirthDateStr, IDTypeName, IDNo,
 				ProhibitEndDateStr, Remark)
@@ -193,7 +183,23 @@ BEGIN
 				BirthDateStr NVARCHAR(30) ,IDTypeName NVARCHAR(30) ,IDNo NVARCHAR(100) ,
 				ProhibitEndDateStr NVARCHAR(30),Remark NVARCHAR(200)
 			); 
-	
+		--2021-06-07 kim
+		IF (SELECT TOP 1 BlackListTypeName FROM #sBlackListImportData) = N'DICJ黑名單'
+		BEGIN
+			SELECT @sDbTotalClearData = COUNT(1)
+				FROM dbo.BlackList AS bl 
+					WHERE bl.CrtTimestamp = bl.UpdDT 
+						AND bl.BlackListType = 'DICJ'  
+						--AND bl.BlackListType in ('DICJ','COMP','GROUP','EMPLOYEE') --2021-06-03 kim
+						AND bl.RefRID IS NULL ;
+
+			SELECT @sDbClearDataMaxDateTime = max(bl.CrtTimestamp)
+				FROM dbo.BlackList AS bl 
+					WHERE bl.CrtTimestamp = bl.UpdDT 
+						AND bl.BlackListType = 'DICJ' 
+						--AND bl.BlackListType in ('DICJ','COMP','GROUP','EMPLOYEE') --2021-06-03 kim
+						AND bl.RefRID IS NULL ;
+		END 			
 	END 
 
 	BEGIN TRY	     
@@ -221,16 +227,30 @@ BEGIN
 			END
 		END
 
+		
+
 		UPDATE sblid
 			SET BlackListType = 'DICJ',
-				BlackListCompNo = 0,
+			    BlackListCompNo = isnull(a.wCompNo, 0), --2021-06-03 KIM
+				--BlackListCompNo = 0,
 				BirthDateStr = IIF(BirthDateStr IN('N/A','') , NULL,BirthDateStr),
 				ProhibitEndDateStr = IIF(ProhibitEndDateStr IN(N'永久','N/A','','?')  OR ProhibitEndDateStr IS NULL, '2099-12-31', ProhibitEndDateStr),
 				BlackListTransliterate = IIF(BlackListTransliterate = N'N/A', '',BlackListTransliterate),
 				IDTypeName = IIF(IDTypeName IN( N'無證','N/A'), '', IDTypeName),
 				IDNo = IIF(IDNo IN( N'無證','N/A'), '', IDNo),
 				BlackListName = IIF(BlackListName = 'N/A', '',BlackListName)
-			FROM #sBlackListImportData AS sblid
+			FROM #sBlackListImportData AS sblid LEFT JOIN rollsMary.dbo.mcompany a on a.wCName = sblid.BlackListCompName OR a.wEName = sblid.BlackListCompName
+
+		--2021-06-03 KIM
+		UPDATE #sBlackListImportData  
+		SET     BlackListType = CASE  
+                        WHEN BlackListTypeName = N'DICJ黑名單' THEN 'DICJ' 
+                        WHEN BlackListTypeName = N'賭場黑名單' THEN 'COMP' 
+                        WHEN BlackListTypeName = N'集團黑名單' THEN 'GROUP' 
+                        WHEN BlackListTypeName = N'員工黑名單' THEN 'EMPLOYEE' 
+						ELSE 'DICJ'
+                    END 
+		WHERE   BlackListTypeName IN (N'DICJ黑名單', N'賭場黑名單',N'集團黑名單',N'員工黑名單')
 
 
 		IF EXISTS(SELECT  1  FROM #sBlackListImportData AS sblid WHERE ProhibitEndDateStr IS NOT NULL AND  TRY_CAST(ProhibitEndDateStr AS date) IS NULL)
@@ -316,6 +336,7 @@ BEGIN
 			 @pErrCode = @pErrCode OUTPUT, -- int
 			 @pErrMsg = @pErrMsg OUTPUT;   -- nvarchar(200)
 
+		
 		IF @pErrCode <> 0
 		BEGIN
 			; THROW 99999, @pErrMsg, 1;
@@ -374,12 +395,4 @@ BEGIN
 	   DROP TABLE #sBlackListImportData; 
 
 END;
-
-
-
-
-
-
-
-
 GO

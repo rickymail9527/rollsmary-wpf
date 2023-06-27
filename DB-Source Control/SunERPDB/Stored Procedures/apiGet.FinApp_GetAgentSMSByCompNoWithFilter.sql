@@ -12,7 +12,7 @@ CREATE PROCEDURE [apiGet].[FinApp_GetAgentSMSByCompNoWithFilter]
 		@pToDate		    DATETIME2(7) = '9999-12-31',	-- 發送時間 至
 		@pMsgKeywords       NVARCHAR(max) = '[]',
 		@pFilterJson	    NVARCHAR(max) = '[]',
-
+		@pAppType			VARCHAR(20),
 		@pPageNum			INT = 1,
 		@pPageSize			INT = 50
 	/*
@@ -50,7 +50,7 @@ BEGIN
 	);
 
 	/* dbml */
-	IF 1 = 2 BEGIN
+	IF 1 =0 BEGIN
 		SELECT * FROM @sRtnLst
 	--RETURN
 	END
@@ -155,7 +155,13 @@ BEGIN
 			sd.wAgentCodeIn,
 			sd.wSendDateTime AS wSendDateTime,
 			sh.wType AS wSMSType,
-			(CASE WHEN ISNULL(sh.wCompNo,0) = 0 THEN 95 ELSE sh.wCompNo END) AS wCompNo,
+			CASE WHEN sh.wType IN ('SMS_TRANSFER_CENTRE') THEN 9990 
+				 WHEN sh.wType IN ('SMS_IOUWARN') THEN 9991
+				 WHEN sh.wType IN ('SMS_IOU','SMS_IOURTN','SMS_IOURTN_FOREIGN','SMS_IOURTN_OPERATE','SMS_IOU_HOLDCARD','SMS_IOURTN_HOLDCARD') THEN 9992
+				 WHEN sh.wType IN ('MTB_TELB_STARTBET', 'MTB_TELB_RESETPW','MTB_TELB_NEWCUSTOMER','MTB_TELB_AGENT_WEBPW','MTB_TELB_WALLET_AGENT_ASSIGN_POINT','MTB_TELB_WALLET_CUST_FUND_OUT','MTB_TELB_WALLET','MTB_TELB_FUND_IN_FROM_EASYBET','MTB_TELB_FUND_OUT_TO_EASYBET','MTB_TELB_AGENT_DAILY_SUM','MTB_EASYBET_AGENT_DAILY','MTB_TELB_AGENT_BUYPOINT') THEN 9994
+				 ELSE IIF(ISNULL(sh.wCompNo,0) = 0, 95, sh.wCompNo) 
+			END AS wCompNo,
+			--(CASE WHEN ISNULL(sh.wCompNo,0) = 0 THEN 95 ELSE sh.wCompNo END) AS wCompNo,
 			sh.RowID AS wMessageId,
 			c.wCName AS wCompCName,
 			esm.wMessage AS wMessage,
@@ -172,6 +178,7 @@ BEGIN
 			AND (ISNULL(sd.wSMSProvider,'') <> 'INT')
 			AND (sd.wSendSMS = 'Y')	  
 			AND (ISNULL(sh.wSendType,'') <> 'MANAGE')
+			AND (@pAppType = 'INTERNATIONAL' OR sh.wType NOT IN ('MTB_TELB_STARTBET', 'MTB_TELB_RESETPW','MTB_TELB_NEWCUSTOMER','MTB_TELB_AGENT_WEBPW','MTB_TELB_WALLET_AGENT_ASSIGN_POINT','MTB_TELB_WALLET_CUST_FUND_OUT','MTB_TELB_WALLET','MTB_TELB_FUND_IN_FROM_EASYBET','MTB_TELB_FUND_OUT_TO_EASYBET','MTB_TELB_AGENT_DAILY_SUM','MTB_EASYBET_AGENT_DAILY','MTB_TELB_AGENT_BUYPOINT'))
 		GROUP BY sd.wAgentCodeIn, sd.wSendDateTime, sh.wType,  sh.wCompNo, sh.RowID, c.wCName, esm.wLang, esm.wMessage, sd.wTel
 	), 
 	cteUsrSMSGroup AS (
@@ -281,4 +288,5 @@ BEGIN
 	--------------------------------------------------------------------------------------------------------------------------------
 
 END
+
 GO

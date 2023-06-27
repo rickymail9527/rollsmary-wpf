@@ -90,6 +90,9 @@ BEGIN
             FxRate NUMERIC(12, 6),
             UpdBy BIGINT,
             UpdDT DATETIME2(7),
+			ReferrerCommRate NUMERIC(12, 6),
+			ReferrerCommAmt NUMERIC(18, 4),
+			ReferrerCommAmtHKD NUMERIC(18, 4),
             RecordState VARCHAR(1)
         );
     BEGIN TRY
@@ -149,7 +152,10 @@ BEGIN
                 RewardsAmtHKD,
                 FxRate,
                 UpdBy,
-                UpdDT
+                UpdDT,
+				ReferrerCommRate,
+				ReferrerCommAmt,
+				ReferrerCommAmtHKD
             )
             SELECT RowID,
                    @sNow,
@@ -170,7 +176,10 @@ BEGIN
                    RewardsAmtHKD,
                    FxRate,
                    UpdBy,
-                   @sNow
+                   @sNow,
+				   ReferrerCommRate,
+				   ReferrerCommAmt,
+				   ReferrerCommAmtHKD
             FROM #sDataSet_SetProgramCentreSettleDtl
             WHERE RecordState = 'I';
         END;
@@ -200,7 +209,10 @@ BEGIN
                 RewardsAmt = tmp.RewardsAmt,
                 RewardsAmtHKD = tmp.RewardsAmtHKD,
                 FxRate = tmp.FxRate,
-                UpdBy = tmp.UpdBy
+                UpdBy = tmp.UpdBy,
+				ReferrerCommRate = tmp.ReferrerCommRate,
+				ReferrerCommAmt = tmp.ReferrerCommAmt,
+				ReferrerCommAmtHKD = tmp.ReferrerCommAmtHKD
             FROM [dbo].[ProgramCentreSettleDtl] pcsd_t
                 INNER JOIN #sDataSet_SetProgramCentreSettleDtl tmp
                     ON pcsd_t.RowID = tmp.RowID

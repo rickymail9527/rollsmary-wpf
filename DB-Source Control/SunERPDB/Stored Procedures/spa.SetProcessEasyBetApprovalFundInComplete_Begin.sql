@@ -5,6 +5,7 @@ GO
 CREATE PROCEDURE [spa].[SetProcessEasyBetApprovalFundInComplete_Begin] (
 /*
 	版面：E城電投確認完成後的處理的最後步驟的Begin
+	2019-07-17 現在E城的SP, 預設COMPNO 如果不是30的成30  例如說拿ROWID 的
 
 	DECLARE @pErrCode INT,
 			@pErrMsg NVARCHAR(200);
@@ -58,6 +59,8 @@ BEGIN
 
 	SET @sBeginTranCount = @@trancount;
     SELECT @pErrCode = 0, @pErrMsg = '';
+	--2019-07-17 現在E城的SP, 預設COMPNO 如果不是30的成30  例如說拿ROWID 的
+	SET @pMainCompNo = 30;
 
 	BEGIN TRY
 	    -- Try to make the transaction scope as small as possible to reduce locking

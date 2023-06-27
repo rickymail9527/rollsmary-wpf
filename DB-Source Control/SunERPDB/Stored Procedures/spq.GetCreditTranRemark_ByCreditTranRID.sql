@@ -97,7 +97,6 @@ BEGIN
 		SELECT
 		ect.RowID AS CreditTranRID,
 		ect.wCurrCode AS CurrCode,
-		ISNULL(ectp.wCreditStartDate, ect.wCreateDate) AS CreditStartDate,
 		ISNULL(ect.wCreditAmt, 0) * fgcla.wFxRate AS CreditAmtHKD,
 		(ISNULL(ect.wCreditCapitalAmt, 0) - ISNULL(ectp.wCreditCapitalAmt, 0)) * fgcla.wFxRate AS CreditCapitalAmtHKD,
 		ISNULL(ect.wCapitalAmt, 0) * fgcla.wFxRate AS CapitalAmtHKD,
@@ -106,8 +105,8 @@ BEGIN
 		ISNULL(ect.wMthInterestAmt, 0) * fgcla.wFxRate AS MthInterestAmtHKD,
 		ISNULL(ectp.wCreditCapitalAmt, 0) * fgcla.wFxRate AS CreditCapitalPresetAmtHKD,
 		ect.wURemark AS URemark,
+		ect.wCurDateTime AS CurDateTime,
 		IIF(crn.RN = 1, 'Y', 'N') AS IsFirst
-
 		FROM RollsMary.dbo.eCreditTran AS ect
 		INNER JOIN cteRN crn
 			ON crn.CreditTranRID = ect.RowID
@@ -134,7 +133,7 @@ BEGIN
     cd.CreditCapitalPresetAmtHKD,
     cd.URemark,
     cd.IsFirst,
-	cd.CreditStartDate AS RecDate,
+	CAST(cd.CurDateTime AS DATE) AS RecDate,
     ctr.AmountHKD,
     ctr.OutstandingHKD,
     ctr.PenaltyHKD,

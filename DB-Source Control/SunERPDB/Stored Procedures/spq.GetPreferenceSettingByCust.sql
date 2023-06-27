@@ -14,6 +14,17 @@ CREATE PROCEDURE [spq].[GetPreferenceSettingByCust]
 )
 AS
 BEGIN
+			-----handle 關聯戶口
+			SET @pRefRID =ISNULL((SELECT DISTINCT r.PreferenceRefRid FROM SUNERP.dbo.RelationDtl AS rd 
+				INNER JOIN SUNERP.dbo.Relation AS r ON rd.RelationRid = r.RowID AND r.Relation = 'SELF'
+				INNER JOIN SUNERP.dbo.RelationDtl AS rd2 ON rd2.RelationRid = r.RowID
+				WHERE rd.RefTable like @pRefTable AND rd.RefRid = @pRefRID),@pRefRID)
+
+		
+			SET @pRefTable =ISNULL((SELECT DISTINCT r.PreferenceRefTable FROM SUNERP.dbo.RelationDtl AS rd 
+				INNER JOIN SUNERP.dbo.Relation AS r ON rd.RelationRid = r.RowID AND r.Relation = 'SELF'
+				INNER JOIN SUNERP.dbo.RelationDtl AS rd2 ON rd2.RelationRid = r.RowID
+				WHERE rd.RefTable like @pRefTable AND rd.RefRid = @pRefRID),@pRefTable)
 
 
 			CREATE TABLE #sPreferenceCombineName(

@@ -13,6 +13,7 @@ GO
     @pErrCode		INT = 0 OUTPUT,
     @pErrMsg		NVARCHAR(200) OUTPUT
 /*
+--2019-07-19 17:29 新SCM系統要用33的CompNo為default，因为CompNo为34的已經不存在了
 -- Sample Call
  DECLARE @vErrCode		INT = 0, @vErrMsg		NVARCHAR(200)
  EXEC [apiSet].[SCM_ActionTelebetFundOut] 123456, 654321, 100, 10, 0, '', @vErrCode, @vErrMsg
@@ -38,12 +39,12 @@ BEGIN
 			SET @pErrMsg = N'ERR_TABLECHECKOUT_NOT_EQUAL';
 			RETURN;
 		END
-		ELSE IF @pFundOutAmt > @pCustCurTableBal BEGIN
+		IF @pFundOutAmt > @pCustCurTableBal BEGIN
 			SET @pErrCode = 7008;
 			SET @pErrMsg = N'ERR_WITHDRAWALAMT_MORE_THAN_TABLECHECKOUTAMT';
 			RETURN;
 		END
-		ELSE IF (SELECT COUNT(1) FROM dbo.TelebetTran ttd WHERE AdmissionID = @pAdmissionID AND ttd.TelbTranVer = 1) > 0
+		IF (SELECT COUNT(1) FROM dbo.TelebetTran ttd WHERE AdmissionID = @pAdmissionID AND ttd.TelbTranVer = 1) > 0
 		BEGIN
 			SET @pErrCode = 7016;
 			SET @pErrMsg = N'ERR_WRONG_TYPE_FUND_OUT';
@@ -102,12 +103,18 @@ BEGIN
 				@vXMLSetTelebetTran NVARCHAR(MAX) = '',
 				@vTelebetTranDtlRid BIGINT;
 
+			--2019-07-19 17:29 新SCM系統要用33的CompNo為default，因为CompNo为34的已經不存在了
+			--SET @vXMLSetTelebetTran = CONCAT(N'<DataSet>
+			--	<Record AdmissionID="', @pAdmissionID ,'" ZoneCD="SOL11" WithdrawalCapital="', @vWithdrawalCapital,
+			--	'" WithdrawalWin="', @vWithdrawalWin, '" RefRID="', @pRefRID ,'"/>
+			--</DataSet>');
+
 			SET @vXMLSetTelebetTran = CONCAT(N'<DataSet>
 				<Record AdmissionID="', @pAdmissionID ,'" ZoneCD="SOL11" WithdrawalCapital="', @vWithdrawalCapital,
 				'" WithdrawalWin="', @vWithdrawalWin, '" RefRID="', @pRefRID ,'"/>
 			</DataSet>');
 
-			EXEC spa.SetProcessTelebetTran @pMainCompNo = 30,                       -- int
+			EXEC spa.SetProcessTelebetTran @pMainCompNo = 34,                       -- int
 	                               @pActionType = 'FUND_OUT_REQUEST',               -- varchar(20)
 	                               @pXML = @vXMLSetTelebetTran,                     -- xml
 	                               @pUpdBy = 1000000000,                            -- bigint
@@ -116,6 +123,10 @@ BEGIN
 	                               @pErrCode = @pErrCode OUTPUT,                    -- int
 	                               @pErrMsg = @pErrMsg OUTPUT,                      -- nvarchar(200)
 	                               @pTelebetTranDtlRid = @vTelebetTranDtlRid OUTPUT -- bigint
+
+			IF @pErrCode > 0 BEGIN
+				RAISERROR (@pErrMsg, 16, 1);
+			END
 
 			IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
 				IF @pTestMode = 1
@@ -156,4 +167,6 @@ BEGIN
             THROW; 
 	END CATCH
 END
+
+
 GO

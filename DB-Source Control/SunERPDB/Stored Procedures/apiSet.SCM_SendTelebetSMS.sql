@@ -29,7 +29,7 @@ BEGIN
 	--/*
 	DECLARE @sMainCompNo		INT = 95,
 			@sQueXML			XML,
-			@sProcsType			VARCHAR(50)
+			@sSMSType			VARCHAR(50)
 
 	BEGIN TRY
 		
@@ -56,21 +56,72 @@ BEGIN
 
 		IF(@pSMSType = 'ResendPw')
 		BEGIN
-			SET @sProcsType = 'SCMV3_TELB_RESENDPW_SMS'
+			SET @sSMSType = 'MTB_TELB_RESENDPW'
 		END
 		ELSE IF(@pSMSType = 'ResetPw')
 		BEGIN
-			SET @sProcsType = 'SCMV3_TELB_RESETPW_SMS'
+			SET @sSMSType = 'MTB_TELB_RESETPW'
 		END
 		ELSE IF(@pSMSType = 'CreateLogin')
 		BEGIN
-			SET @sProcsType = 'SCMV3_TELB_NEWCUSTOMER_SMS'
+			SET @sSMSType = 'MTB_TELB_NEWCUSTOMER'
 		END
 
-		SELECT @sQueXML = (SELECT @pCustomerRID AS CustomerRID
-						FOR XML RAW('Record'), ROOT('DataSet'));
+		--SELECT @sQueXML = (SELECT @pCustomerRID AS CustomerRID
+		--				FOR XML RAW('Record'), ROOT('DataSet'));
+		--SMS
+			DECLARE @sJsonSMSQueRequest NVARCHAR(4000), 
+				@sXML_SMSQue XML;
 
-		EXEC [RollsMary].[spa].[SetQueProcs] @sProcsType, @sQueXML, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+			--DECLARE @sRowID BIGINT, @sAgentCodeIn VARCHAR(14), @sCompNo int, @sCageCodeIn VARCHAR(14), @sVarUpdBy VARCHAR(14) = CAST(@pUpdBy AS VARCHAR(14))
+
+			--SELECT @sRowID = twt.RowID,
+			--	@sAgentCodeIn = twt.AgentCodeIn,
+			--	@sCompNo = twt.CompNo,
+			--	@sCageCodeIn = twt.CageCodeIn
+			--FROM dbo.TelebetWalletTran twt
+			--	WHERE twt.UUID = @pUUID
+			--		AND twt.SysStatus = 'O'
+
+			SET @sJsonSMSQueRequest
+				= N'{"pSMSType":"'+@sSMSType + N'","pRowID":' + CAST(@pCustomerRID AS VARCHAR(20)) + N',"pCageCName":null,"pCageEName":null,"pCompNo":97,"pCageCodeIn":null,"pUpdBy":null}';
+			
+			SET @sXML_SMSQue =
+			(
+				SELECT --TOP 1
+					0								AS RowID,
+					97								AS CompNo,
+					@sSMSType						AS SMSType,
+					@pCustomerRID					AS ReferRID,
+					''								AS UUID,
+					@sJsonSMSQueRequest				AS JsonRequest,
+					''								AS JsonContent,
+					'O'								AS RecStatus,
+					GETDATE()						AS CrtDT,
+					0							AS CrtBy,
+					GETDATE()						AS UpdDT,
+					0							AS UpdBy,
+					''								AS Response,
+					5								AS Priority,
+					GETDATE()						AS ActionDT
+				FOR XML RAW('Record'), ROOT('DataSet')
+			);
+			
+			EXEC spa.SetSMSQueProcs
+				@pXML = @sXML_SMSQue,
+				@pActionType = 'I',
+				@pMainCompNo = 97,
+				@pTestMode = 0,
+				@pIsReturnRID = 'N',
+				@pNonceToken = '',
+				@pErrCode = @pErrCode OUTPUT,
+				@pErrMsg = @pErrMsg OUTPUT;
+			IF @pErrCode > 0
+			BEGIN
+				RAISERROR(@pErrMsg, 16, 1);
+			END;
+			--end sms
+		--EXEC [RollsMary].[spa].[SetQueProcs] @sProcsType, @sQueXML, @pErrCode OUTPUT, @pErrMsg OUTPUT;
 
 	END TRY
 	BEGIN CATCH

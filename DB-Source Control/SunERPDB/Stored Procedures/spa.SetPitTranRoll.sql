@@ -188,7 +188,7 @@ BEGIN
 						RecStatus = tmp.RecStatus,
 						WinLoss = tmp.WinLoss,
 						Rolling = tmp.Rolling,
-						UpdDT =　@sUpdDt,
+						UpdDT = tmp.UpdDT,
 						UpdBy = tmp.UpdBy
 					FROM dbo.PitTranRoll ptr
 					INNER JOIN @vDataSet_SetPitTranRoll tmp 
@@ -261,7 +261,6 @@ BEGIN
         DROP TABLE #sPitShift;   
 
 END
-
 
 
 

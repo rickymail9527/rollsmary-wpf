@@ -22,6 +22,7 @@ BEGIN
 		DECLARE @rtn TABLE ( 
 			AgentCodeIn			VARCHAR(14),
 			AgentCodeDisplay	NVARCHAR(100),
+			AgentName			NVARCHAR(50),
 			CompNo				INT,
 			ContactType			VARCHAR(20),			
 			ContactRemark		NVARCHAR(max),
@@ -60,13 +61,26 @@ BEGIN
 			AND (evs.wCompNo = @sCompNo OR @sCompNo = 0)
 			AND evs.wUpdDt >= DATEADD(DAY, -1, dbo.fnUTC8Now())
 	), cteDtlRid AS (
-		SELECT MAX(vd.RowID) AS RowID, vd.wVIPServiceRid
+		SELECT MAX(vd.RowID) AS RowID, 
+		vd.wVIPServiceRid
 		FROM cteVIPService vs
 		INNER JOIN Rollsmary.dbo.eVIPServiceDtl vd
 			ON vs.RowID = vd.wVIPServiceRid
-		WHERE 
-			vd.wStatus <> 'T'
+		-- updated on 01/09/2020  (唔係呢度FILTER 住, 拎左最lastest既RECORD 先 , 如果WHERE 左 會拎左唔係最LATEST 既dtl)
+		-- WHERE  
+		-- vd.wStatus <> 'T'
 		GROUP BY vd.wVIPServiceRid
+	)
+	-- 呢個TEMP TABLE 再FILTER 走T 左既Record
+	,cteDtlRidFil AS (
+		SELECT 
+		cdr.RowID,
+        cdr.wVIPServiceRid	
+		FROM cteDtlRid cdr
+		INNER JOIN Rollsmary.dbo.eVIPServiceDtl vd
+			ON vd.RowID = cdr.RowID
+		WHERE 
+		vd.wStatus <> 'T'
 	)
 	INSERT INTO #sAgentContactList
 	(
@@ -90,7 +104,7 @@ BEGIN
 		evs.wStatus,
 		evs.wUpdDt
 	FROM cteVIPService evs
-	INNER JOIN cteDtlRid dr 
+	INNER JOIN cteDtlRidFil dr -- updated on 01/09/2020
 		ON evs.RowID = dr.wVIPServiceRid 
 	INNER JOIN Rollsmary.dbo.eVIPServiceDtl vd
 		ON vd.RowID = dr.RowID
@@ -162,11 +176,16 @@ BEGIN
 		ELSE
 			''
 		END
-		+ CASE WHEN emcn.wContactRemark <> '' THEN CHAR(13) + CHAR(10) + CHAR(13) + CHAR(10) ELSE '' END +
-		CASE WHEN emcn.wContactRemark <> '' THEN
+		+ CASE WHEN emcn.wOnSiteRemark <> '' THEN CHAR(13) + CHAR(10) + CHAR(13) + CHAR(10) ELSE '' END +
+		CASE WHEN emcn.wContactRemark <> '' OR emcn.wAbsentRemark <> '' THEN
 			N'MD原跟進接觸' + CHAR(13) + CHAR(10) +
 			N'負責人:' + ISNULL(mu2.wCName, '') + CHAR(13) + CHAR(10) +
-			N'接觸簡報:' + emcn.wContactRemark
+			N'接觸簡報:' + emcn.wContactRemark +
+			CASE WHEN emcn.wAbsentRemark <> '' THEN
+				CHAR(13) + CHAR(10) + N'不在場接觸原因:' + emcn.wAbsentRemark
+			ELSE
+				''
+			END
 		ELSE
 			''
 		END,
@@ -184,7 +203,7 @@ BEGIN
 		ert.wAgentCodeIn = @sAgentCodeIn
 		AND (ert.wCompNo = @sCompNo OR @sCompNo = 0)
 	ORDER BY 
-		emcn.wOnSiteContactDt DESC
+		emcn.wUpdDt DESC
 
 	INSERT INTO #sSuspendList
 	(
@@ -209,7 +228,8 @@ BEGIN
 
 	SELECT 
 		sacl.AgentCodeIn,
-		ma.wAgentCode_Display AS AgentCodeDisplay,
+		ISNULL(ma.wAgentCode_Display,N'') AS AgentCodeDisplay,
+		ISNULL(ma.wCName, N'') AS AgentName,
         sacl.CompNo,
         sacl.ContactType,
         sacl.ContactRemark,

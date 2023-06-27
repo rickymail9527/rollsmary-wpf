@@ -18,7 +18,7 @@ CREATE PROCEDURE [spa].[SetProcessFinanceAppsAccountInfo]
 		"wActionType": "APPS_LOGIN",
 		"wActionStatus": "S",
 		"wRefRid": 0
-	}',
+	}',"MACAU",
 	0, "error", 0
 
 
@@ -76,6 +76,7 @@ CREATE PROCEDURE [spa].[SetProcessFinanceAppsAccountInfo]
 */
 	@pActionType			CHAR(30),
 	@pJsonData				NVARCHAR(MAX),
+	--@pAppType				VARCHAR(20), --2021 Add AppType -kim 
 	@pErrCode				INT = 0 OUTPUT,
 	@pErrMsg				NVARCHAR(200) = '' OUTPUT,
 	@pReturnRID				BIGINT = 0 OUTPUT
@@ -147,6 +148,7 @@ BEGIN
 
 			EXEC [spa].[SetFinanceAppsAccountInfo] @pActionType = 'I',              -- char(1)
 			                                       @pJsonData = @pJsonData,         -- nvarchar(max)
+												   --@pAppType = @pAppType,			--2021 Add AppType -kim 
 			                                       @pErrCode = @pErrCode OUTPUT,    -- int
 			                                       @pErrMsg = @pErrMsg OUTPUT,      -- nvarchar(200)
 			                                       @pReturnRID = @pReturnRID OUTPUT -- bigint

@@ -2,6 +2,10 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
+
+
+
 -- =============================================
 -- Author:		<Author,,Name>
 -- Create date: <Create Date, ,>
@@ -15,6 +19,7 @@ CREATE FUNCTION [dbo].[CheckSpecificCommissionApplication]
 	@pIsReviewer BIT,
 	@pIsApprover BIT,
 	@pNewRecStatus CHAR(1),
+	@pRollSourceTypeList NVARCHAR(MAX),
 	@pNewAppliedReason NVARCHAR(MAX),
 	@pDtlJson	NVARCHAR(MAX)
 )
@@ -27,6 +32,7 @@ BEGIN
 	DECLARE @sDtlTable TABLE(
 		RowID BIGINT,
 		MainType VARCHAR(30),
+		SubType VARCHAR(30),
 		AppliedAmt NUMERIC(18, 4),
 		CurrCode VARCHAR(3),
 		ExtraPoint NUMERIC(18, 4),
@@ -37,6 +43,7 @@ BEGIN
 	SELECT
 		RowID,
 		MainType,
+		SubType,
 		AppliedAmt,
 		CurrCode,
 		ExtraPoint,
@@ -44,18 +51,27 @@ BEGIN
 	FROM OPENJSON(@pDtlJson) WITH (
 	RowID BIGINT '$.RowID', 
 	MainType VARCHAR(30) '$.MainType',
+	SubType VARCHAR(30) '$.SubType',
 	AppliedAmt NUMERIC(18, 4) '$.AppliedAmt',
 	CurrCode VARCHAR(3) '$.CurrCode',
 	ExtraPoint NUMERIC(18, 4) '$.ExtraPoint',
 	RecordState CHAR(1) '$.RecordState')
+	DECLARE @sRollSourceTypeTable TABLE(
+		RowID BIGINT,
+		RollSourceType VARCHAR(10),
+		RecordState CHAR(1)
+	)
+
 	IF EXISTS(
 		SELECT
 			MainType,
+			SubType,
 			CurrCode,
 			SUM(Total)
 			FROM(
 				SELECT
 					MainType,
+					SubType,
 					CurrCode,
 					COUNT(1) AS Total
 				FROM
@@ -66,10 +82,12 @@ BEGIN
 					(tmp.RecordState = 'U' AND EXISTS(SELECT 1 FROM SpecificCommissionApplicationDtl scad WHERE scad.RecStatus = 'A' AND scad.RowID = tmp.RowID))
 				GROUP BY
 					tmp.MainType,
+					tmp.SubType,
 					tmp.CurrCode
 				UNION ALL
 				SELECT
 					scad.MainType,
+					scad.SubType,
 					scad.CurrCode,
 					COUNT(1) AS Total
 				FROM
@@ -86,10 +104,12 @@ BEGIN
 					tmp.RowID IS NULL
 				GROUP BY
 					scad.MainType,
+					scad.SubType,
 					scad.CurrCode
 			) scad
 			GROUP BY
 				MainType,
+				SubType,
 				CurrCode
 			HAVING
 				SUM(Total) > 1
@@ -98,7 +118,7 @@ BEGIN
 		INSERT INTO
 			@sResult
 		VALUES
-			(216, 'The specific commission application has some duplicated main type and currCode grouping.')
+			(216, 'The specific commission application has some duplicated main type and subType and currCode grouping.')
 		RETURN
 	END
 	ELSE IF @pActionType <> 'I'
@@ -108,7 +128,6 @@ BEGIN
 		DECLARE 
 				@sRecStatus CHAR(1) = NULL,
 				@sAppliedReason NVARCHAR(MAX)
-
 
 		SELECT @sAppliedReason = AppliedReason, @sRecStatus = RecStatus FROM dbo.AgentApplication WHERE AppRID = @pRowID AND RecType = 'SPECIFICCOMM_APP'
 		IF @sRecStatus IS NULL
@@ -189,6 +208,35 @@ BEGIN
 			) failCases
 		END
 	END
+
+	INSERT INTO
+		@sRollSourceTypeTable
+	SELECT
+		RowID,
+		RollSourceType,
+		RecordState
+	FROM OPENJSON(@pRollSourceTypeList) WITH (
+		RowID BIGINT '$.RowID',
+		RollSourceType VARCHAR(10) '$.RollSourceType',
+		RecordState CHAR(1) '$.RecordState')
+
+	IF EXISTS(SELECT 1 FROM @sDtlTable WHERE MainType IN ('CASH_COND', 'SHARE_COND')) BEGIN
+		IF NOT EXISTS(SELECT 1 FROM @sRollSourceTypeTable) BEGIN
+			INSERT INTO
+				@sResult
+			VALUES
+				(230, 'RollSourceType should exist in this main type.')
+			RETURN
+		END
+	END
+	ELSE IF EXISTS(SELECT 1 FROM @sRollSourceTypeTable) BEGIN
+		INSERT INTO
+			@sResult
+		VALUES
+			(231, 'RollSourceType should not exist in this main type.')
+		RETURN
+	END
+
 	RETURN
 END
 GO

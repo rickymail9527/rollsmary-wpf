@@ -60,7 +60,9 @@ BEGIN
 		LangCName		NVARCHAR(20),
 		CustType		VARCHAR(20),
 		HaveIVR			CHAR(1),
-		Photo			VARBINARY(MAX)
+		Photo			VARBINARY(MAX),
+		PersonProfileRID	BIGINT,
+		AgentCodeDisplay	NVARCHAR(50)
 	)
 
 	IF (@pCustType <> 'CUST') BEGIN
@@ -101,7 +103,9 @@ BEGIN
 		    LangCName,
 			CustType,
 			HaveIVR,
-			Photo
+			Photo,
+			PersonProfileRID,
+			AgentCodeDisplay
 		)
 		SELECT 
 			ma.RowID,
@@ -120,7 +124,9 @@ BEGIN
 			ISNULL(mal.wCName, '') AS LangCName,
 			ma.wAuthIdentity,
 			CASE WHEN ISNULL(ma.wIVRPwd, '') = '' THEN 'N' ELSE 'Y' END,
-			ed.wFileData
+			ed.wFileData,
+			ISNULL(r.PersonProfileRID, 0) AS PersonProfileRID,
+			ISNULL(ma.wAgentCode_Display, '') AS AgentCodeDisplay
 		FROM RollsMary.dbo.mAgent ma
 		LEFT JOIN RollsMary.dbo.mAgentLang mal
 			ON mal.wLangCode = ma.wLang1
@@ -132,6 +138,8 @@ BEGIN
 			AND ed.wStatus = 'A'
 			AND ed.wSizeType = 'M'
 			AND ed.RowNum=1
+		LEFT JOIN SUNERP.dbo.RelationDtl rdtl ON rdtl.RefTable = 'mAgent' AND rdtl.RefRid = ma.RowID 
+		LEFT JOIN SUNERP.dbo.Relation r ON r.RowID = rdtl.RelationRid 
 		WHERE 
 			ma.wUpLvlAgentCodeIn = @pAgentCodeIn
 			AND ma.wType = 'AUTH'
@@ -139,7 +147,9 @@ BEGIN
 			AND 
 			(
 				ma.wAuthIdentity = @pCustType OR 
-				(@pCustType = '' AND ma.wAuthIdentity IN ('OWNER', 'BOSS', 'AUTH'))) 
+				(@pCustType = '' AND ma.wAuthIdentity IN ('OWNER', 'BOSS', 'AUTH')))
+			AND rdtl.RecStatus <> 'T'
+			AND r.RecStatus <> 'T'
 	END
 	
 	IF (@pCustType = 'CUST' OR @pCustType = '') 
@@ -162,7 +172,9 @@ BEGIN
 		    LangCName,
 			CustType,
 			HaveIVR,
-			Photo
+			Photo,
+			PersonProfileRID,
+			AgentCodeDisplay
 		)
 		SELECT 
 			c.RowID,
@@ -181,15 +193,22 @@ BEGIN
 			ISNULL(mal.wCName, '') AS LangCName,
 			'CUST',
 			'N',
-			NULL
+			NULL,
+			ISNULL(r.PersonProfileRID, 0) AS PersonProfileRID,
+			agent.wAgentCode_Display
 		FROM dbo.CustomerRelate cr
 		INNER JOIN dbo.Customer c
 			ON cr.CustomerRID = c.RowID
+		LEFT JOIN RollsMary.dbo.mAgent agent ON agent.wAgentCodeIn = cr.AgentCodeIn
 		LEFT JOIN RollsMary.dbo.mAgentLang mal
 			ON mal.wLangCode = c.Lang
+		LEFT JOIN SUNERP.dbo.RelationDtl rdtl ON rdtl.RefTable = 'Customer' AND rdtl.RefRid = c.RowID
+		LEFT JOIN SUNERP.dbo.Relation r ON r.RowID = rdtl.RelationRid
 		WHERE 
 			cr.RecStatus = 'A'
 			AND cr.AgentCodeIn = @pAgentCodeIn
+			AND rdtl.RecStatus <> 'T'
+			AND r.RecStatus <> 'T'
 		
 		;WITH cteLastID AS (
 			SELECT 
@@ -233,7 +252,9 @@ BEGIN
         scl.LangCName,
         scl.CustType,
         scl.HaveIVR,
-        scl.Photo 
+        scl.Photo,
+		scl.PersonProfileRID,
+		scl.AgentCodeDisplay
 	FROM #sCustList scl
 
 	IF OBJECT_ID('tempdb..#sCustList') IS NOT NULL 

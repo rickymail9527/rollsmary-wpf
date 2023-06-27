@@ -9,6 +9,7 @@ CREATE PROCEDURE [apiGet].[CRMDB_GetAgentLastTran]
 	-- 10.0 Get Agent the Last change transaction -->Date Time
 	--
 	-- exec [apiGet].[CRMDB_GetAgentLastTran] '1000010180'
+	--2020-07-01,JIRA#SUNERP-1516  Rollex舊版去掉mAgentPhoto & mCustomerPhoto 改爲Rollsmary_Doc.dbo.eDocument 
 	@pAgentCodeIn	VARCHAR(14)		-- AgentCodeIn
 )
 AS
@@ -89,8 +90,10 @@ BEGIN
 		select Top 1 
 			'mAgentExt', '', wUpdDt from RollsMary.dbo.mAgentExt with (nolock) where wAgentCodeIn=@pAgentCodeIn and wUpdDt is not null order by wUpdDt desc
 	insert into #sLastTran(wTableName, wType, wDateTime)	
-		select Top 1 
-			'mAgentPhoto', '', wUpdDt from RollsMary.dbo.mAgentPhoto with (nolock) where wAgentCodeIn=@pAgentCodeIn and wUpdDt is not null order by wUpdDt desc	
+		--select Top 1 
+		--	'mAgentPhoto', '', wUpdDt from RollsMary.dbo.mAgentPhoto with (nolock) where wAgentCodeIn=@pAgentCodeIn and wUpdDt is not null order by wUpdDt desc	
+		SELECT TOP 1 
+			'mAgentPhoto','',wUpdDt FROM  RollsMary_Doc.dbo.eDocument WHERE wRefTable ='magent' AND wRefRid = @pAgentCodeIn AND wType IN('PHOTO','ID','PASSPORT','SIGNATURE', 'APPLICATION') AND wStatus = 'A' AND wUpdDt is not null order by wUpdDt DESC
 	insert into #sLastTran(wTableName, wType, wDateTime)	
 		select Top 1 
 			'eIOUTran', wTranType, wUpdDt from RollsMary.dbo.eIOUTran with (nolock) where wAgentCodeIn=@pAgentCodeIn and wUpdDt is not null order by wUpdDt desc

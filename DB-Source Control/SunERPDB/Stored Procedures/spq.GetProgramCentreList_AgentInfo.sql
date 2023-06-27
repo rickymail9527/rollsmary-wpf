@@ -68,7 +68,6 @@ BEGIN
 		Comm				NUMERIC(18,4),--佣金
 		AvailableReward		numeric(12,6),--可用禮遇數
 		UsedReward          numeric(12,6),--已用禮遇數
-		RollTranNo			BIGINT,
 		ProgramRID			BIGINT,
 		RangeStart			INT,
 		RangeEnd			INT,
@@ -132,7 +131,6 @@ BEGIN
 	                          Comm ,
 	                          AvailableReward ,
 	                          UsedReward,
-							  RollTranNo,
 							  ProgramRID,
 							  RangeStart,
 							  RangeEnd ,
@@ -155,7 +153,6 @@ BEGIN
 		0,
 		0,
 		0,
-		ISNULL(spcd.RefRID, 0),
 		pc.ProgramRID,
 		0,
 		0,
@@ -165,16 +162,16 @@ BEGIN
 		ON pc.AgentCodeIn = ma.wAgentCodeIn
 	INNER JOIN dbo.Program p
 		ON pc.ProgramRID = p.RowID
-	LEFT JOIN #sProgramCentreDtl spcd
-		ON spcd.ProgramCentreRID = pc.RowID AND spcd.RecType = 'ROLLING' 
 	WHERE
 	pc.RowID = @sProgramCentreRID		
-	AND ma.wStatus =  'A'
+	AND ma.wStatus IN ('A', 'I')
 
 	 --update RollTran
 	;WITH cteRollingAmt AS ( --updated on 2/2/2020  ProgramCentreDtl Rolling改左放RollTran
 		SELECT
 		spcd.ProgramCentreRID,
+		ert.wCompNo AS CompNo,
+		ert.wCageCodeIn AS CageCodeIn,
 		SUM(ertd.wRolling) AS Rolling
 		--SUM(CASE WHEN ertd.wSetType = 'KEY' THEN ertd.wRolling ELSE 0 END) AS RollingKey 	
 		FROM #sProgramCentreDtl spcd
@@ -184,12 +181,15 @@ BEGIN
 		ON ert.wTranNo = ertd.wTranNo
 		WHERE spcd.RecType = 'ROLLING'
 		GROUP BY
-		spcd.ProgramCentreRID
+		spcd.ProgramCentreRID, ert.wCompNo, ert.wCageCodeIn
 	)
 
 
 	UPDATE sr
-	SET sr.Rolling = cra.Rolling,
+	SET 
+	sr.CompNo = cra.CompNo,
+	sr.CageCodeIn = cra.CageCodeIn,
+	sr.Rolling = cra.Rolling,
 	sr.RollingMultiple = (CASE WHEN sr.ProgramCapitalAmt = 0 THEN 0 ELSE cra.Rolling / sr.ProgramCapitalAmt END)
 	FROM #sTmpResult sr
 	LEFT JOIN cteRollingAmt cra
@@ -208,9 +208,11 @@ BEGIN
 	FROM dbo.fnSplit(@sRollingMultipleSet, ',') fs 
 	WHERE fs.RowId = 2
 
-	INSERT INTO #sCommSetList ( ProgramRID, CompNo, CageCodeIn, CommRate, RewardsRate, RangeStart, RangeEnd	)
-	EXEC spq.GetProgramCompCommSetList @pProgramRID = @sProgramRID -- bigint
-
+	IF (SELECT COUNT(1) FROM #sTmpResult AS sr WHERE sr.RecStatus NOT IN ('S','C') ) > 0
+	BEGIN
+		INSERT INTO #sCommSetList ( ProgramRID, CompNo, CageCodeIn, CommRate, RewardsRate, RangeStart, RangeEnd	)
+		EXEC spq.GetProgramCompCommSetList @pProgramRID = @sProgramRID -- bigint
+	END
 
 	--已用禮遇數
 	;WITH cteBooking AS (
@@ -224,6 +226,7 @@ BEGIN
 	cteCapitalAmt AS (
 		SELECT 
 			spcd.ProgramCentreRID,
+			pt.RecStatus,
 			SUM(CASE WHEN ptc.RecType = 'CAPITAL' THEN ptc.Amt ELSE 0 END) AS CapitalAmt,
 			SUM(CASE WHEN ptc.RecType = 'LEAVE' THEN ptc.Amt ELSE 0 END) AS LeaveAmt
 		FROM dbo.PitTranCapital ptc
@@ -235,19 +238,25 @@ BEGIN
 		spcd.ProgramCentreRID = @sProgramCentreRID
 		AND pt.RecStatus IN ('A', 'T')
 		AND	ptc.RecStatus = 'A'
-		GROUP BY spcd.ProgramCentreRID
+		GROUP BY spcd.ProgramCentreRID, pt.RecStatus
+	),
+	cteWinLoss AS (
+		SELECT 
+		cca.ProgramCentreRID,
+		SUM(CASE WHEN cca.RecStatus = 'T' THEN cca.LeaveAmt - cca.CapitalAmt ELSE 0 END) AS WinLoss 
+		FROM cteCapitalAmt cca
+		GROUP BY cca.ProgramCentreRID
 	)
 
 	UPDATE sr
 	SET
-		sr.WinLoss = CASE WHEN sr.RecStatus = 'T' THEN ISNULL(cca.LeaveAmt, 0) - ISNULL(cca.CapitalAmt, 0) ELSE 0 END,
-		sr.UsedReward =ISNULL(cb.Amount, 0)
+		sr.WinLoss = ISNULL(cca.WinLoss,0),
+		sr.UsedReward = ISNULL(cb.Amount, 0)
 	FROM #sTmpResult sr
-	LEFT JOIN cteCapitalAmt cca
+	LEFT JOIN cteWinLoss cca
 		ON sr.ProgramCentreRID = cca.ProgramCentreRID
 	LEFT JOIN cteBooking cb
 		ON sr.ProgramCentreRID = cb.ProgramCentreRID
-
 	
 	SELECT sr.ProgramCentreRID ,     
            sr.RefNo ,
@@ -261,17 +270,17 @@ BEGIN
            ISNULL( sr.Rolling, 0) AS Rolling,
            sr.WinLoss ,
            CASE WHEN sr.RollingMultiple >= @sMinRollingMultipleSet THEN 'N' ELSE 'Y' END AS IsRollingBelowStandard, 
-           ISNULL(CAST(sr.Rolling * ISNULL(scsl.CommRate, 0) / 100 AS NUMERIC(22,4)), 0) AS Comm ,
-		    ISNULL(sr.Rolling * ISNULL(scsl.RewardsRate, 0) / 100, 0) AS AvailableReward ,
+           CASE WHEN sr.RecStatus IN ('S','C') THEN ISNULL(pcs.CommAmt,0) ELSE ISNULL(CAST(sr.Rolling * ISNULL(scsl.CommRate, 0) / 100 AS NUMERIC(22,4)), 0) END AS Comm ,
+		   CASE WHEN sr.RecStatus IN ('S','C') THEN ISNULL(pcs.RewardsAmt,0) ELSE ISNULL(sr.Rolling * ISNULL(scsl.RewardsRate, 0) / 100, 0) END AS AvailableReward ,
            sr.UsedReward
 		FROM #sTmpResult sr
 		LEFT JOIN #sCommSetList scsl
-		ON scsl.CompNo = sr.CompNo
-		AND scsl.CageCodeIn = sr.CageCodeIn
-		AND sr.RollingMultiple >= scsl.RangeStart 
-		AND sr.RollingMultiple < scsl.RangeEnd
-	
-		
+			ON scsl.CompNo = sr.CompNo
+			AND scsl.CageCodeIn = sr.CageCodeIn
+			AND sr.RollingMultiple >= scsl.RangeStart 
+			AND sr.RollingMultiple < scsl.RangeEnd
+		LEFT JOIN dbo.ProgramCentreSettle pcs
+			ON sr.ProgramCentreRID = pcs.ProgramCentreRID AND pcs.RecStatus = 'A'
 
 	IF OBJECT_ID('tempdb..#sTmpResult') IS NOT NULL
 		DROP TABLE #sTmpResult
@@ -283,8 +292,6 @@ BEGIN
 		DROP TABLE #sProgramCentreDtl
 
 	IF OBJECT_ID('tempdb..#sProgramRolling') IS NOT NULL
-		DROP TABLE #sProgramRolling
-
-		
+		DROP TABLE #sProgramRolling		
 END
 GO

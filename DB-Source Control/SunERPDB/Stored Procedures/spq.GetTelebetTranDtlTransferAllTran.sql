@@ -110,7 +110,7 @@ BEGIN
 	   SET @sIsTelebetWalletTranExchange = 'Y'
 	END
 
-	IF @sActionType = 'FUND_IN' OR @sActionType = 'FUND_OUT_SUCCESS' OR (@sActionType IN ('EXCHANGE','ROLLBACK_EXCHANGE') AND @sIsTelebetWalletTranExchange = 'Y') 	--顯示好E投錢包管理V3的記錄
+	IF @sActionType IN('FUND_IN','FUND_OUT_SUCCESS','FUND_IN_REQUEST') OR (@sActionType IN ('EXCHANGE','ROLLBACK_EXCHANGE') AND @sIsTelebetWalletTranExchange = 'Y') 	--顯示好E投錢包管理V3的記錄
 	BEGIN
 		INSERT @sRtnTable
 		(
@@ -171,49 +171,49 @@ BEGIN
 		LEFT JOIN RollsMary.dbo.mUsr AS mu ON twt.UpdBy = mu.RowID 
 		WHERE twt.UUID = @sUUID
 	END
-	ELSE IF @sActionType = 'FUND_IN_REQUEST'  --直接顯示綜合理財相關Tran的記錄
-	BEGIN
-		IF @sTelbTranVer = 1
-		BEGIN
-			INSERT INTO @sTransferAllTranUUID
-			(
-			    UUID
-			)
-			SELECT ttdfir.UUID
-			FROM dbo.TelebetTranDtlFundInRef ttdfir
-			WHERE ttdfir.TelebetTranDtlRID = @pTelebetTranDtlRID AND
-				  ttdfir.ActionType IN ('CHIPB','MARKER')
-			GROUP BY ttdfir.UUID
-		END
-		ELSE IF @sTelbTranVer = 2
-		BEGIN
-			INSERT INTO @sTransferAllTranUUID
-			(
-			    UUID
-			)
-			SELECT twt.UUIDChipB
-			FROM dbo.TelebetTranDtlFundInRef ttdfir
-			INNER JOIN  dbo.TelebetWalletTran twt ON twt.UUID = ttdfir.UUID
-			WHERE ttdfir.TelebetTranDtlRID = @pTelebetTranDtlRID AND
-				  ttdfir.ActionType = 'WALLET' AND
-				  twt.UUIDChipB IS NOT NULL AND
-				  twt.UUIDChipB <> ''
-			GROUP BY twt.UUIDChipB
+	--ELSE IF @sActionType = 'FUND_IN_REQUEST'  --直接顯示綜合理財相關Tran的記錄
+	--BEGIN
+	--	IF @sTelbTranVer = 1
+	--	BEGIN
+	--		INSERT INTO @sTransferAllTranUUID
+	--		(
+	--		    UUID
+	--		)
+	--		SELECT ttdfir.UUID
+	--		FROM dbo.TelebetTranDtlFundInRef ttdfir
+	--		WHERE ttdfir.TelebetTranDtlRID = @pTelebetTranDtlRID AND
+	--			  ttdfir.ActionType IN ('CHIPB','MARKER')
+	--		GROUP BY ttdfir.UUID
+	--	END
+	--	ELSE IF @sTelbTranVer = 2
+	--	BEGIN
+	--		INSERT INTO @sTransferAllTranUUID
+	--		(
+	--		    UUID
+	--		)
+	--		SELECT twt.UUIDChipB
+	--		FROM dbo.TelebetTranDtlFundInRef ttdfir
+	--		INNER JOIN  dbo.TelebetWalletTran twt ON twt.UUID = ttdfir.UUID
+	--		WHERE ttdfir.TelebetTranDtlRID = @pTelebetTranDtlRID AND
+	--			  ttdfir.ActionType = 'WALLET' AND
+	--			  twt.UUIDChipB IS NOT NULL AND
+	--			  twt.UUIDChipB <> ''
+	--		GROUP BY twt.UUIDChipB
 
-			INSERT INTO @sTransferAllTranUUID
-			(
-			    UUID
-			)
-			SELECT twt.UUIDMarker
-			FROM dbo.TelebetTranDtlFundInRef ttdfir
-			INNER JOIN  dbo.TelebetWalletTran twt ON twt.UUID = ttdfir.UUID
-			WHERE ttdfir.TelebetTranDtlRID = @pTelebetTranDtlRID AND
-				  ttdfir.ActionType = 'WALLET' AND
-				  twt.UUIDMarker IS NOT NULL AND
-				  twt.UUIDMarker <> ''
-			GROUP BY twt.UUIDMarker
-		END
-	END
+	--		INSERT INTO @sTransferAllTranUUID
+	--		(
+	--		    UUID
+	--		)
+	--		SELECT twt.UUIDMarker
+	--		FROM dbo.TelebetTranDtlFundInRef ttdfir
+	--		INNER JOIN  dbo.TelebetWalletTran twt ON twt.UUID = ttdfir.UUID
+	--		WHERE ttdfir.TelebetTranDtlRID = @pTelebetTranDtlRID AND
+	--			  ttdfir.ActionType = 'WALLET' AND
+	--			  twt.UUIDMarker IS NOT NULL AND
+	--			  twt.UUIDMarker <> ''
+	--		GROUP BY twt.UUIDMarker
+	--	END
+	--END
 	ELSE IF(@sActionType = 'TRANSFER_FUND_IN' OR @sActionType = 'TRANSFER_FUND_OUT')
 	BEGIN
 		INSERT @sRtnTable

@@ -19,7 +19,8 @@ AS
 BEGIN
     SET NOCOUNT ON;
     
-    /*DECLARE @sRtn TABLE
+    /*
+	DECLARE @sRtn TABLE
     (
         RowID                    BIGINT,
         PitDate                  DATE,
@@ -102,10 +103,12 @@ BEGIN
         OnSiteUsrId              VARCHAR(15),
         OnSiteUsrCName           NVARCHAR(30),
         OnSiteContactDatetime    DATETIME2(7),
+        FollowContactDatetime    DATETIME2(7),
         FollowUsrId              VARCHAR(15),
         FollowUsrCName           NVARCHAR(30),
-        FollowContactDatetime    DATETIME2(7),
         FollowTeam               NVARCHAR(30),
+		IsAbsent				 CHAR(1),
+		AbsentRemark			 NVARCHAR(3800),
         InputType                VARCHAR(10),
         CheckInSMS               CHAR(1),
         CheckOutSMS              CHAR(1),
@@ -117,15 +120,21 @@ BEGIN
         ThisCageCodeIn           VARCHAR(14),
         Location                 VARCHAR(50),
 		IsHighValued			 VARCHAR(1),
-		CustIDNo				 VARCHAR(30),
+		CustIDNo				 VARCHAR(MAX),
 		CustBirthDate			 DATE,
 		CustType				 VARCHAR(10),
-		PitAuthType				 VARCHAR(10)
+		PitAuthType				 VARCHAR(10),
+		RollTranNo				 VARCHAR(14),
+		CustomerRID				 BIGINT,
+		InstantCommCutoff		 NUMERIC(18, 4),
+		IsHiddenPlay			 CHAR(1),
+		PitRemark				 NVARCHAR(500),--OP#43276,場面系統新增場面備註及訊息內容
+		IsAllAuthCust			 CHAR(1)
     );
     SELECT *
     FROM @sRtn AS sr;
     RETURN;
-    --*/
+	--*/
 
     --DECLARE @sPitTranRID BIGINT;
 
@@ -230,14 +239,21 @@ BEGIN
             @sFollowUsrId VARCHAR(15),
             @sFollowUsrCName NVARCHAR(30),
             @sFollowContactDatetime DATETIME2(7),
-            @sFollowTeam NVARCHAR(30),
+			@sFollowTeam NVARCHAR(30),
+			@sIsAbsent CHAR(1),
+			@sAbsentRemark NVARCHAR(3800),
             @sLocation VARCHAR(50),
             @sIsHighValued VARCHAR(1) = 'N',
-			@sCustIDNo VARCHAR(30), 
+			@sCustIDNo VARCHAR(MAX), 
 			@sCustBirthDate DATE,
 			@sSection INT, 
 			@sRollingInDtl NUMERIC(18, 4),
-			@sPitAuthType	VARCHAR(10);
+			@sPitAuthType	VARCHAR(10),
+			@sCustomerRID BIGINT,
+			@sRI_CommissionCutoff NUMERIC(18, 4),
+			@sIsHiddenPlay CHAR(1),
+			@sPitRemark NVARCHAR(500),--OP#43276,場面系統新增場面備註及訊息內容
+			@sIsAllAuthCust CHAR(1) = 'N' --OP#44319,場面授權人自賭推送群組內容優化
     -- 各部門電話
     --SELECT @sMarketingTel = wValue FROM mSysTable WHERE wItemCode='STAFF_CASHROLLSMS';
     -- Temp Use    
@@ -334,7 +350,8 @@ BEGIN
         wBPlayIsSecretPlay                       CHAR(1),
         wRemark                                  NVARCHAR(500),
         wBPlayRatio                              NUMERIC(18, 4),
-        wIsSameLineGrp                           VARCHAR(1)
+        wIsSameLineGrp                           VARCHAR(1),
+		wCFLabelOrg VARCHAR(30)-- OP#45202[SMS]合資不活躍/合資不達標label of orginal trigger person
     );
 
     CREATE TABLE #sBPlayShareTelList
@@ -354,15 +371,17 @@ BEGIN
         wCustomerCName     NVARCHAR(30)
     );
 
-    CREATE TABLE #sTmpPitTranCapital
-    (
-        SeqNo       INT,
-        RecType     VARCHAR(10),
-        LeaveAction NVARCHAR(50),
-        Amt         NUMERIC(18, 4),
-        DisplayType NVARCHAR(50),
-        RecCat      VARCHAR(3)
-    );
+	CREATE TABLE #sTmpPitTranCapital
+	(
+		SeqNo           INT,
+		RecType         VARCHAR(10),
+		LeaveActionCode VARCHAR(10),
+		LeaveAction     NVARCHAR(50),
+		Amt             NUMERIC(18, 4),
+		DisplayTypeCode VARCHAR(10),
+		DisplayType     NVARCHAR(50),
+		RecCat          VARCHAR(3)
+	);
 
 	DECLARE @sAllRollTranDtl TABLE
 	(
@@ -411,6 +430,14 @@ BEGIN
         WHERE pts.UUID <= @pUUID
               AND pts.PitTranRID = @pRowID
     ),
+		 cteCustomerID AS 
+	(
+		SELECT ci.CustomerRID,
+			   STRING_AGG(CAST(ci.IDNo AS VARCHAR(MAX)), '|') AS IDNo
+		FROM dbo.CustomerID AS ci
+		WHERE ci.RecStatus = 'A'
+		GROUP BY ci.CustomerRID
+	),
          cteAllCustWinLossTran AS
     (
         SELECT pt.RowID                                                                                                                        AS RowID,
@@ -435,18 +462,20 @@ BEGIN
                ISNULL(ptst.TableUpAmt, 0)                                                                                                      AS wGambleTableUpAmt,
                pt.AgentType                                                                                                                    AS wAgentType,
                ''                                                                                                                              AS wLikeRemark,
-               IIF(ptc.CustType = 'WALKIN', ptc.CustRemark, c.CustRemark)                                                                      AS wCustRemark,
+               IIF(ptc.CustType = 'CUST', c.CustRemark, ptc.CustRemark)                                                                        AS wCustRemark,
                'Y'                                                                                                                             AS wShowSMSRemark,
                pt.SMSRemark                                                                                                                    AS wSMSRemark,
                pt.CageCodeIn                                                                                                                   AS wCageCodeIn,
                ISNULL(c.RowID, 0)                                                                                                              AS wCustomerRid,
                IIF(pt.AgentType = 'GAMBLERS', ma.wCName, IIF(ptc.CustType = 'TELBCUST', mc.wTelbCustomerID, ISNULL(c.CustName, ptc.CustName))) AS wCustName,
 			   pt.AgentCodeIn																												   AS wAgentCodeIn,
-			   ISNULL(ci.IDNo, '')																											   AS wCustIDNo, 
-			   ISNULL(c.BirthDate, '')																										   AS wCustBirthDate,
+			   IIF(pt.AgentType = 'GAMBLERS', ISNULL(ma.wIDNo, ''), ISNULL(ci.IDNo , ''))													   AS wCustIDNo, 
+			   IIF(pt.AgentType = 'GAMBLERS', ISNULL(ma.wBirthDate, ''), ISNULL(c.BirthDate, ''))											   AS wCustBirthDate,
 			   pt.RollTranSection																											   AS wSection,
 			   ptc.CustType																													   AS wCustType,
-			   pt.PitAuthType																												   AS wPitAuthType
+			   pt.PitAuthType																												   AS wPitAuthType,
+			   rt.wIsHiddenPlay																												   AS wIsHiddenPlay,
+			   pt.PitRemark																													   AS PitRemark --OP#43276,場面系統新增場面備註及訊息內容
         FROM dbo.PitTran                  AS pt WITH (NOLOCK)
         LEFT JOIN ctePitTranRoll          AS ptr
             ON ptr.PitTranRID = pt.RowID
@@ -474,12 +503,14 @@ BEGIN
                )
         LEFT JOIN dbo.Customer            AS c WITH (NOLOCK)
             ON c.RowID = ptc.ReferRID
-		LEFT JOIN dbo.CustomerID AS ci
+		LEFT JOIN cteCustomerID AS ci
 			ON ci.CustomerRID = c.RowID
         LEFT JOIN Rollsmary.dbo.mAgent    AS ma
             ON ma.RowID = ptc.ReferRID
         LEFT JOIN Rollsmary.dbo.mCustomer AS mc WITH (NOLOCK)
             ON mc.RowID = ptc.ReferRID
+		LEFT JOIN Rollsmary.dbo.eRollTran AS rt
+			ON pt.RollTranNo = rt.wTranNo
         WHERE pt.RowID = @pRowID
     )
     SELECT @sRowID               = cwt.RowID,
@@ -521,7 +552,10 @@ BEGIN
 		   @sCustBirthDate		 = cwt.wCustBirthDate,
 		   @sSection			 = cwt.wSection,
 		   @sCustType			 = cwt.wCustType,
-		   @sPitAuthType		 = cwt.wPitAuthType
+		   @sPitAuthType		 = cwt.wPitAuthType,
+		   @sCustomerRID		 = cwt.wCustomerRid,
+		   @sIsHiddenPlay		 = cwt.wIsHiddenPlay,
+		   @sPitRemark			 = cwt.PitRemark --OP#43276,場面系統新增場面備註及訊息內容
     FROM cteAllCustWinLossTran       AS cwt WITH (NOLOCK)
     LEFT JOIN Rollsmary.dbo.mCompany AS c WITH (NOLOCK)
         ON cwt.wCompNo = c.wCompNo
@@ -530,6 +564,21 @@ BEGIN
     --LEFT JOIN dbo.Customer    AS mc
     --    ON mc.RowID = cwt.wCustomerRid
     --WHERE cwt.RowID = @sPitTranRID
+
+	--check isAllAuthCust --OP#44319,場面授權人自賭推送群組內容優化
+    IF (   SELECT        COUNT( 1 )
+           FROM          RollsMary.dbo.mAgentAuthAccess maaa
+               LEFT JOIN RollsMary.dbo.mLookUp mlu
+                         ON maaa.wAuTypeCode = mlu.wCode
+           WHERE         maaa.wAgentCodeIn = (   SELECT CONVERT( VARCHAR(14), ReferRID )
+                                                 FROM   dbo.PitTranCust
+                                                 WHERE  PitTranRID = @sRowID AND IsCust = 'Y')
+                     AND mlu.wType = 'AG_AUTH_ACCESS'
+                     AND mlu.wCode IN ( 'AU_COMM', 'AU_IOU', 'AU_STORE' )
+					 AND maaa.wValue = 'Y') = 3 --有**取佣,取存碼,簽貸款**權限之授權人為全授權
+    BEGIN
+        SET @sIsAllAuthCust = 'Y';
+    END;
 
 	-- Handle OperateType
 	IF (@sOperateType = '')
@@ -943,6 +992,8 @@ BEGIN
         --      AND ecwlt.wRealStartTime <= @sStartTime
         --ORDER BY ecwlt.wRealStartTime DESC;
         --SELECT * FROM #sAllRollTranByAgentCodeIn AS sartbaci;
+
+		-- OP#44822 [Sunpople SMS] 客人場面SMS 入場資訊logic更改2
         SELECT TOP 1
                @sDaysAfterLastCheckIn     = DATEDIFF(DAY, pt.CheckInDT, @sStartTime),
                @sDaysAfterLastCheckInComp = mc.wCName,
@@ -953,7 +1004,11 @@ BEGIN
         INNER JOIN Rollsmary.dbo.mCompany AS mc
             ON pt.CompNo = mc.wCompNo
         WHERE pt.CheckInDT < @sStartTime
+		AND pt.RollTranNo != @sRollTranNo
         ORDER BY pt.CheckInDT DESC;
+
+		
+
     END;
     ELSE
     BEGIN
@@ -961,11 +1016,21 @@ BEGIN
     END;
 
     -- 本月轉碼場數, 本月轉碼數
-    SELECT @sRollCount      = COUNT(DISTINCT wTranNo),
-           @sThisMthRolling = SUM(wRolling * wFxRate)
+    SELECT @sThisMthRolling = SUM(wRolling * wFxRate)
     FROM #sAllRollTranByAgentCodeIn WITH (NOLOCK)
     WHERE wAgentCodeIn = @sAgentCodeIn
           AND wPeriodCodeIn LIKE '%' + @sYearMth + '%'
+
+	-- 本月轉碼場數
+	-- 因為離場要出返同入場一樣數字..要用場面CUT OFF
+    SELECT @sRollCount      = COUNT(DISTINCT wTranNo)           
+    FROM #sAllRollTranByAgentCodeIn		AS rt WITH (NOLOCK)
+	INNER JOIN dbo.PitTran				AS pt WITH (NOLOCK)
+        ON pt.RollTranNo = rt.wTranNo
+    WHERE rt.wAgentCodeIn = @sAgentCodeIn
+          AND rt.wPeriodCodeIn LIKE '%' + @sYearMth + '%'
+		  AND pt.CheckInDT <= @sStartTime
+		  
 
     -- 本月轉碼場數, 本月轉碼數
     /* old version > OP#12360
@@ -1125,6 +1190,38 @@ BEGIN
         ON mcd3.wCountryDtlCode = mae.wCountyCode
     WHERE ma.wAgentCodeIn = @sAgentCodeIn;
 
+	--OP#43752 如果有MD幕老. 常駐地區要顯示MD幕老MD幕老的地區資料
+	IF	EXISTS (
+		SELECT 1 
+		FROM RollsMary.dbo.mAgent ma
+		WHERE ma.wUpLvlAgentCodeIn = @sAgentCodeIn
+		AND ma.wType = 'AUTH' 
+		AND ma.wAuthIdentity = 'MDBOSS'
+		AND ma.wStatus = 'A'
+	)
+	BEGIN
+		SELECT 
+			@sCountry               = mc.wCName,
+			@sProvince              = mcd.wCName + mcd.wCSuffix,
+			@sCity                  = mcd2.wCName + mcd2.wCSuffix,
+			@sCounty                = mcd3.wCName + mcd3.wCSuffix
+		FROM RollsMary.dbo.mAgent ma
+		LEFT JOIN Rollsmary.dbo.mAgentExt   AS mae
+			ON mae.wAgentCodeIn = ma.wAgentCodeIn
+		LEFT JOIN Rollsmary.dbo.mCountry    AS mc
+			ON mc.wCountryCode = ma.wNationality
+		LEFT JOIN Rollsmary.dbo.mCountryDtl AS mcd
+			ON mcd.wCountryDtlCode = mae.wProvinceCode
+		LEFT JOIN Rollsmary.dbo.mCountryDtl AS mcd2
+			ON mcd2.wCountryDtlCode = mae.wCityCode
+		LEFT JOIN Rollsmary.dbo.mCountryDtl AS mcd3
+			ON mcd3.wCountryDtlCode = mae.wCountyCode
+		WHERE ma.wUpLvlAgentCodeIn = @sAgentCodeIn
+		AND ma.wType = 'AUTH' 
+		AND ma.wAuthIdentity = 'MDBOSS'
+		AND ma.wStatus = 'A'
+	END
+
 
     PRINT @sAgentCodeIn;
 
@@ -1269,7 +1366,9 @@ BEGIN
            @sFollowUsrCName        = ISNULL(mu2.wCName, ''),
            @sFollowContactDatetime = emn.wFollowDt,
            @sFollowUsrId           = ISNULL(mu2.wUsrId, ''),
-           @sFollowTeam            = ISNULL(mt.wName, '')
+           @sFollowTeam            = ISNULL(mt.wName, ''),
+		   @sIsAbsent			   = emn.wIsAbsent,
+		   @sAbsentRemark		   = emn.wAbsentRemark
     FROM Rollsmary.dbo.eMDContactNotes   AS emn
     LEFT JOIN Rollsmary.dbo.mUsr         AS mu
         ON emn.wOnSiteContactBy = mu.RowID
@@ -1282,6 +1381,17 @@ BEGIN
     LEFT JOIN Rollsmary.dbo.mTeam        AS mt
         ON mt.RowId = etm.wTeamRID
     WHERE emn.wRollTranNo = @sRollTranNo;
+
+	-- Get RI即出佣金
+	SELECT TOP 1 @sRI_CommissionCutoff = esti.wCommissionCutoff 
+	FROM RollsMary.dbo.eSettleTranInstant esti
+	INNER JOIN RollsMary.dbo.eSettleTranInstantDtlSum estids
+		ON esti.wSettleTranNo = estids.wSettleTranNo
+	WHERE 
+		esti.wSettleType = 'RI'
+		AND estids.wTranType = 'D'
+		AND CAST(estids.wReferRID AS VARCHAR(14)) = @sRollTranNo
+		AND esti.wType = 'NORMAL'
 
     ---- default value "GAMBLERS" if @sAgentType is empty
     --SELECT @sAgentType = CASE WHEN @sAgentType = '' THEN 'GAMBLERS'
@@ -1453,6 +1563,9 @@ BEGIN
            @sFollowContactDatetime                                AS FollowContactDatetime,
            @sFollowUsrCName                                       AS FollowUsrCName,
            @sFollowUsrId                                          AS FollowUsrId,
+		   @sFollowTeam											  AS FollowTeam,
+		   @sIsAbsent											  AS IsAbsent,
+		   @sAbsentRemark										  AS AbsentRemark,
            pts.InputType,
            pts.CheckInSMS,
            pts.CheckOutSMS,
@@ -1467,7 +1580,13 @@ BEGIN
 		   @sCustIDNo											  AS CustIDNo,
 		   @sCustBirthDate										  AS CustBirthDate,
 		   ISNULL(@sCustType, '')								  AS CustType,
-		   ISNULL(@sPitAuthType, '')							  AS PitAuthType
+		   ISNULL(@sPitAuthType, '')							  AS PitAuthType,
+		   @sRollTranNo											  AS RollTranNo,
+		   @sCustomerRID										  AS CustomerRID,
+		   @sRI_CommissionCutoff								  AS InstantCommCutoff,
+		   @sIsHiddenPlay										  AS IsHiddenPlay,
+		   ISNULL(@sPitRemark,'')								  AS PitRemark,--OP#43276,場面系統新增場面備註及訊息內容
+		   @sIsAllAuthCust										  AS IsAllAuthCust----OP#44319,場面授權人自賭推送群組內容優化
     FROM dbo.PitTranSMS AS pts
     WHERE pts.UUID = @pUUID AND pts.PitTranRID = @pRowID;
     --FROM cteAllCustWinLossTran    AS cwt WITH (NOLOCK)

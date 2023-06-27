@@ -14,7 +14,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetAgentExpenseDetail] (
 	@pAgentCodeIn VARCHAR(14),
 	@pCurrCode VARCHAR(3)='',
 	@pYearMth	VARCHAR(6)='',
-	@pExpType	VARCHAR(7)=''		--  exp_type: Exp,CardExp   -- API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示: 把本月消費拆開消費/卡消費顯示 20180223
+	@pExpType	VARCHAR(7)='',		--  exp_type: Exp,CardExp   -- API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示: 把本月消費拆開消費/卡消費顯示 20180223
+	@pAppType VARCHAR(20)=''
 )
 AS
 BEGIN
@@ -87,6 +88,22 @@ BEGIN
 	--匯率
 	INSERT INTO #tmpCurrRate        
 	SELECT * FROM Rollsmary.[dbo].[fnGetCurrList_All]('', 'HKD', NULL, '')
+	
+	---------------------------------------------------------------------------------------------------
+	-- AppType Handle
+	DECLARE @sCompList TABLE
+    (
+		wCompNo INT
+	)
+
+	INSERT INTO @sCompList
+	(
+	    wCompNo
+	)
+	SELECT mc.wCompNo 
+	FROM Rollsmary.dbo.mCompany mc
+	WHERE (@pAppType = 'MACAU' OR mc.wLocation <> 'macau' OR @pAppType = '') 
+		AND (@pAppType = 'INTERNATIONAL' OR mc.wLocation = 'macau' OR @pAppType = '')
 
 	---------------------------------------------------------------------------------------------------------------------
 
@@ -96,6 +113,7 @@ BEGIN
 	--	SET @sYearMth = '201510'
 	--END
 
+	--AppType kim
 	;WITH cteTran AS(
 		SELECT 
 		   (CASE WHEN (e.wExpGroup = 'UO' AND e.wExpType In ('E')) THEN 'CardExp' ELSE 'Exp' END) AS wExpType,  -- 返回wExpType 20180313
@@ -108,9 +126,11 @@ BEGIN
 			e.wCurCode AS wCurrCode,
 			e.wAmount,
 			e.wExpTypeCode,
-			e.wShopName					 		
+			CASE WHEN e.wExpGroup = 'UO' THEN e.wShopName ELSE '' END AS wShopName
 		FROM 
 			RollsMary.dbo.eExpTran e WITH (NOLOCK) 
+		INNER JOIN @sCompList scl
+			ON scl.wCompNo = e.wCompNo
 		INNER JOIN 
 			RollsMary.dbo.mSettlePeriod m WITH (NOLOCK) ON m.wPeriodCodeIn=e.wPeriodCodeIn
 		WHERE 
@@ -186,6 +206,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#tmpCurrRate') IS NOT NULL
 		DROP TABLE #tmpCurrRate
 END
+
 
 
 

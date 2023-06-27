@@ -1,0 +1,29 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [spa].[SetSMSDtl_SendSuccess]
+	@pRowId BIGINT
+AS
+BEGIN
+	SET NOCOUNT ON
+	SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+	
+	BEGIN TRANSACTION;
+
+	--SUNERP
+	UPDATE sd
+	SET RecStatus = 'C1'
+	FROM dbo.SMSDtl sd
+	WHERE sd.RowID = @pRowId
+
+	--Rollsmary
+	UPDATE sd
+	SET wStatus = 'C1'
+	FROM RollsMary.dbo.eSMSDtl sd
+	WHERE sd.RowID = @pRowId
+
+	COMMIT
+END
+
+GO

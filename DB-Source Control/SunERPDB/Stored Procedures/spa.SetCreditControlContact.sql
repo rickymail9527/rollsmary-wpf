@@ -257,6 +257,8 @@ BEGIN
 		PresidentAppointment,
 	    RecordState*/
 	
+	SET @sBeginTranCount = @@trancount;
+    SELECT @pErrCode = 0, @pErrMsg = '';
 	
 
     BEGIN TRY

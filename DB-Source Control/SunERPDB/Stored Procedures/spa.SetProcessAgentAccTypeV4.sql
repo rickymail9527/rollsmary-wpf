@@ -1270,6 +1270,7 @@ BEGIN
 			
 						FROM cteUpdateAgentList u	;	
 
+			/*
 			--[util].[SetQueProcsWynnPointExchange]
 			--Call 積分轉換(非玩家-->玩家時, 才需要積分轉換)
 			SET @sUpdateJson = ''
@@ -1315,7 +1316,7 @@ BEGIN
 					RAISERROR(@pErrMsg,16,1);
 				END	
 			END
-
+			*/
 
 			IF (EOMONTH(@pDate) = @pDate) AND @pUpdDataAction = 'DAILY_ALL_AGENT'
 			BEGIN

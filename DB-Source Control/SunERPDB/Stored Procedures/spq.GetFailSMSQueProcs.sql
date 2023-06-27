@@ -25,7 +25,8 @@ BEGIN
            ep.Priority,
            ep.ActionDT
     FROM dbo.SMSQueProcs AS ep WITH (NOLOCK)
-    WHERE ep.RecStatus = 'F'
+    WHERE (ep.RecStatus = 'F'
+	OR (ep.FailCount > 0 AND ep.RecStatus = 'O'))
 	ORDER BY ep.Priority, ep.CrtDT;
 
     COMMIT;

@@ -7,8 +7,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetSubAgentRollingDetail]
     @pAgentCodeIn	VARCHAR(14),
 	@pCurrCode		VARCHAR(3) = '',
 	@pType			VARCHAR(3) = 'ALL',   -- 轉碼類型(A(A數)/B(B數)/ALL(A數+B數) 
-	@pIncludeDown	VARCHAR(3) = 'S'   -- 包下線類型(S(自己)/D(只是下線)
-
+	@pIncludeDown	VARCHAR(3) = 'S',   -- 包下線類型(S(自己)/D(只是下線)
+	@pAppType VARCHAR(20)=''
 	/*
 		Finance App
 		4.2 Get Sub Agent Rolling 下線管理-下線轉碼
@@ -30,24 +30,24 @@ BEGIN
 	DECLARE @sTotalRolling NUMERIC(22,4)
 
 	--FOR DBML 
-	/*
-	DECLARE @sRtnLst AS TABLE
-	 ( 
-		CustCName  NVARCHAR(20),
-		TotalRolling NUMERIC(18,4) NOT NULL, -- 下線轉碼
-		Type VARCHAR(3),                 -- 轉碼類型(A(A數)/B(B數)
-		AgentCodeIn VARCHAR(14),         -- 代理
-		AgentCode_Display NVARCHAR(20),  -- 戶口
-	    AgentCName  NVARCHAR(20) ,       -- 戶口名稱
-		CheckInDateTime  DATETIME2(7),   -- 入場時間
-		CheckOutDateTime DATETIME2(7),   -- 離場時間
-		CurrCode VARCHAR(3),             -- 貨幣
-		Rolling  NUMERIC(18,4) NOT NULL, -- 轉碼數
-		WinLoss  NUMERIC(18,4) NOT NULL  -- 輸贏數
-	);
-	Select * from @sRtnLst
-	RETURN
-	*/
+	
+	--DECLARE @sRtnLst AS TABLE
+	-- ( 
+	--	CustCName  NVARCHAR(20),
+	--	TotalRolling NUMERIC(18,4) NOT NULL, -- 下線轉碼
+	--	Type VARCHAR(3),                 -- 轉碼類型(A(A數)/B(B數)
+	--	AgentCodeIn VARCHAR(14),         -- 代理
+	--	AgentCode_Display NVARCHAR(20),  -- 戶口
+	--    AgentCName  NVARCHAR(20) ,       -- 戶口名稱
+	--	CheckInDateTime  DATETIME2(7),   -- 入場時間
+	--	CheckOutDateTime DATETIME2(7),   -- 離場時間
+	--	CurrCode VARCHAR(3),             -- 貨幣
+	--	Rolling  NUMERIC(18,4) NOT NULL, -- 轉碼數
+	--	WinLoss  NUMERIC(18,4) NOT NULL  -- 輸贏數
+	--);
+	--Select * from @sRtnLst
+	--RETURN
+	
 
     DECLARE @sAgentCodeIn varchar(14);
 	SET @sAgentCodeIn = @pAgentCodeIn;

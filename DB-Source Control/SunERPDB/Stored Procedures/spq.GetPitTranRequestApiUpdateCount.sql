@@ -17,7 +17,8 @@ BEGIN
 		ptra.CompNo,
         ptra.CageCodeIn,
         COUNT(ptra.RowID) AS RecCount,
-		'RequestApi' AS RefreshType
+		'RequestApi' AS RefreshType,
+		MAX(ptra.UpdDT) AS UpdDT
 	FROM dbo.PitTranRequest_Api ptra
 	WHERE 
 		ptra.UpdDT > @pLatestUpdateTime
@@ -28,5 +29,6 @@ BEGIN
         ptra.CageCodeIn
 
 END;
+
 
 GO

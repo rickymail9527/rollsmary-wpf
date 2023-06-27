@@ -17,7 +17,9 @@ BEGIN
 		twb.AgentCodeIn,
 		twb.CurrCode,
 		twb.Ratio,
-		SUM(twb.Amount) AS WalletAmount
+		SUM(twb.Amount) AS WalletAmount ,
+		SUM(twb.AmountC) AS WalletAmountCash ,
+		SUM(twb.AmountS+twb.AmountI+twb.AmountCI+twb.AmountMI) AS WalletAmountMarker	  
 	FROM dbo.TelebetWalletBal twb WITH (NOLOCK)
 	WHERE (
 			twb.AgentCodeIn = @pAgentCodeIn

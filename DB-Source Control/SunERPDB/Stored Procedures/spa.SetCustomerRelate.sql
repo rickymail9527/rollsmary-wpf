@@ -19,7 +19,8 @@ BEGIN
         @sThisTableName			VARCHAR(50) = 'CustomerRelate', -- For RowID
     	@sBeginTranCount		INT = 0,
         @sLoopStart				INT = 1,
-		@sUpdDt					DATETIME2 = dbo.fnUTC8Now()
+		@sUpdDt					DATETIME2 = dbo.fnUTC8Now(),
+		@sXML					XML
 
 	DECLARE @vDataSet_SetCustomerRelate TABLE(
 		wRowNum             BIGINT IDENTITY(1, 1) PRIMARY KEY,
@@ -27,6 +28,7 @@ BEGIN
 		AgentCodeIn			VARCHAR(14), 
 		RecStatus			CHAR(1), 
 		RecType				varchar(20),
+		DelBy				BIGINT,
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
 		RecordState			VARCHAR(1)
@@ -57,12 +59,29 @@ BEGIN
     FROM @pXML.nodes('/DataSet/Record') T (tmp)
     WHERE T.tmp.value('@CustomerRID', 'BIGINT') IS NOT NULL
 	
+	
+
+	
+
 	BEGIN TRY
 	    -- Try to make the transaction scope as small as possible to reduce locking
 
         IF @sBeginTranCount = 0 BEGIN
 	        	BEGIN TRAN
 	        END
+
+			IF (
+			SELECT COUNT(1) FROM @vDataSet_SetCustomerRelate 
+			WHERE 
+			(AgentCodeIn = '' OR CustomerRID = 0)
+			) > 0 
+			BEGIN
+				SET @pErrCode = 1
+				SET @pErrMsg = N'相關戶口/ 客人參數錯誤, 請重申輸入';
+
+				RAISERROR (@pErrMsg, 16, 1);
+			END
+
 				        
 				SET @sLoopStart = 1
 				WHILE (@sLoopStart <= (SELECT COUNT(*) FROM @vDataSet_SetCustomerRelate))
@@ -74,7 +93,7 @@ BEGIN
 						    CustomerRID,
 						    AgentCodeIn,
 						    RecStatus,
-							RecType,
+							RecType,					
 						    UpdBy,
 						    UpdDT
 						)
@@ -96,7 +115,7 @@ BEGIN
 						UPDATE 
 							cr
 						SET
-							cr.RecStatus = tmp.RecStatus,
+							cr.RecStatus = tmp.RecStatus,				
 							UpdBy = tmp.UpdBy, 
 							UpdDt = @sUpdDt
 						FROM dbo.CustomerRelate cr
@@ -125,6 +144,32 @@ BEGIN
 					Set @sLoopStart = @sLoopStart + 1
 	
 				END
+
+				--SetCustomerRelateLog
+				SET @sXML = '';
+				SELECT @sXML = (
+				SELECT
+                    vdsscr.CustomerRID,
+                    vdsscr.AgentCodeIn,
+                    vdsscr.RecStatus,
+                    vdsscr.RecType, 
+                    vdsscr.UpdBy
+					FROM @vDataSet_SetCustomerRelate AS vdsscr
+				FOR XML RAW('Record'), ROOT('DataSet')
+				);
+
+				EXEC spa.SetCustomerRelateLog @pXML = @sXML,                 -- xml
+				                              @pMainCompNo = @pMainCompNo,             -- int
+				                              @pTestMode = @pTestMode,               -- int
+				                              @pNonceToken = @pNonceToken,            -- varchar(64)
+				                              @pErrCode = @pErrCode OUTPUT, -- int
+				                              @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+				IF @pErrCode > 0
+				BEGIN
+				    RAISERROR(@pErrMsg, 16, 1);	
+					PRINT @pErrMsg
+				END;
+		
 	
 	        IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
             IF @pTestMode = 1

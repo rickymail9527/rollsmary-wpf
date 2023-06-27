@@ -17,7 +17,8 @@ CREATE PROCEDURE [apiGet].[FinApp_GetAgentSMSByTelWithFilter]
 	@pTop			    INT = 50,
 	@pMsgKeywords       NVARCHAR(MAX) = N'[]',
 	@pFilterJson	    NVARCHAR(MAX) = N'[]',
-	@pCompanyFilterJson NVARCHAR(MAX) = N'[]'
+	@pCompanyFilterJson NVARCHAR(MAX) = N'[]',
+	@pAppType			VARCHAR(20)
 )
 AS
 
@@ -81,13 +82,25 @@ BEGIN
 	END
 	
 	--------------------------------------------------------------------------------------------------------------------------------
-
-	SELECT DISTINCT
+	--Get all company
+	SELECT
 		wCompNo,
 		wCName
 	INTO #sDataSet_FilterCompNo
 	FROM RollsMary.dbo.mCompany mC WITH (NOLOCK)
 	
+	INSERT INTO #sDataSet_FilterCompNo
+	(
+	    wCompNo,
+	    wCName
+	)
+	VALUES
+	(   9990, N'綜合理財' ),
+	(   9991, N'信貸提示' ),
+	(   9992, N'綜合借貸' ),
+	(   9994, N'MTB')
+
+	------------------------------------------------------------
 	SELECT DISTINCT 
 		compNo
 	INTO #sDataSet_FilterCompNoList
@@ -101,7 +114,6 @@ BEGIN
 			SELECT DISTINCT compNo FROM #sDataSet_FilterCompNoList
 		)
 	END
-
 	--------------------------------------------------------------------------------------------------------------------------------
 	
 	CREATE TABLE #sDataSet_FilterKeywords (
@@ -134,6 +146,129 @@ BEGIN
 		SET @pToDate = DATEADD(DAY, 1, @pToDate)
 	END
 
+	CREATE TABLE #sAllMsgResult ( 
+		[wAgentCodeIn] varchar(14), 
+		[wSendDateTime] datetime2(7), 
+		[wSMSType] varchar(50), 
+		[wSMSGrp] varchar(50), 
+		[wCompNo] int, 
+		[wMessageId] bigint, 
+		[wCompCName] nvarchar(30), 
+		[wMessage] nvarchar(max) 
+	)
+
+	INSERT INTO #sAllMsgResult
+	(
+		wAgentCodeIn,
+		wSendDateTime,
+		wSMSType,
+		wSMSGrp,
+		wCompNo,
+		wMessageId,
+		wCompCName,
+		wMessage
+	)
+	SELECT 
+		/*
+		eSD.RowID, eSD.wRefRowID, eSD.wLang, eSD.wSendDateTime, eSD.wAgentCodeIn, eSD.wTel, eSD.wSMSProvider, eSD.wSendSMS,
+		eS.RowID, eS.wType, eS.wCompNo, eS.wSendType,
+		eSM.wLang, eSM.wMessage
+		*/
+		eSD.wAgentCodeIn, eSD.wSendDateTime, eS.wType AS wSMSType, sFST.wSMSGrp,
+		--(CASE WHEN eS.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN 9990 ELSE (CASE WHEN ISNULL(eS.wCompNo,0) = 0 THEN 95 ELSE eS.wCompNo END) END) AS wCompNo,
+		CASE WHEN eS.wType IN ('SMS_TRANSFER_CENTRE') THEN 9990 
+				WHEN eS.wType IN ('SMS_IOUWARN') THEN 9991
+				WHEN eS.wType IN ('SMS_IOU','SMS_IOURTN','SMS_IOURTN_FOREIGN','SMS_IOURTN_OPERATE','SMS_IOU_HOLDCARD','SMS_IOURTN_HOLDCARD') THEN 9992
+				ELSE IIF(ISNULL(eS.wCompNo,0) = 0, 95, eS.wCompNo) 
+		END AS wCompNo,
+		--(CASE WHEN ISNULL(eS.wCompNo,0) = 0 THEN 95 ELSE eS.wCompNo END) AS wCompNo,
+		eS.RowID AS wMessageId,
+		--(CASE WHEN eS.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN N'戶口理財' ELSE mC.wCName END) AS wCompCName,
+		mC.wCName AS wCompCName,
+		eSM.wMessage
+	FROM RollsMary.dbo.eSMSDtl eSD WITH (NOLOCK)
+	INNER JOIN RollsMary.dbo.eSMS eS WITH (NOLOCK) ON eSD.wRefRowID = eS.RowID
+	INNER JOIN RollsMary.dbo.eSMSMessage eSM WITH (NOLOCK) ON eSM.wRefRowID = eS.RowID AND eSD.wLang = eSM.wLang
+	INNER JOIN #sDataSet_FilterCompNo mC WITH (NOLOCK) ON mC.wCompNo = CASE WHEN eS.wType IN ('SMS_TRANSFER_CENTRE') THEN 9990 
+																				WHEN eS.wType IN ('SMS_IOUWARN') THEN 9991
+																				WHEN eS.wType IN ('SMS_IOU','SMS_IOURTN','SMS_IOURTN_FOREIGN','SMS_IOURTN_OPERATE','SMS_IOU_HOLDCARD','SMS_IOURTN_HOLDCARD') THEN 9992
+																				ELSE IIF(ISNULL(eS.wCompNo,0) = 0, 95, eS.wCompNo) 
+																		END
+	INNER JOIN #sDataSet_FilterSMSType sFST WITH (NOLOCK) ON eS.wType = sFST.wSMSType
+	WHERE eSD.wTel = @sSMSTel 
+	AND (ISNULL(eSD.wSMSProvider, '') <> 'INT') 
+	AND eSD.wSendSMS = 'Y' 
+	AND (@pAgentCodeIns = '' OR eSD.wAgentCodeIn IN (SELECT VALUE FROM OPENJSON (@pAgentCodeIns))) 
+	AND (eSD.wSendDateTime >= @pFromDate) 
+	AND (eSD.wSendDateTime < @pToDate)
+	AND eS.wType <> 'SMS_ONETIME_PW' --AND wLineGrp = '' 
+	AND (ISNULL(eS.wSendType, '') <> 'MANAGE')
+	GROUP BY 
+		eSD.wAgentCodeIn, eSD.wSendDateTime, eS.wType, sFST.wSMSGrp, 
+		CASE WHEN eS.wType IN ('SMS_TRANSFER_CENTRE') THEN 9990 
+				WHEN eS.wType IN ('SMS_IOUWARN') THEN 9991
+				WHEN eS.wType IN ('SMS_IOU','SMS_IOURTN','SMS_IOURTN_FOREIGN','SMS_IOURTN_OPERATE','SMS_IOU_HOLDCARD','SMS_IOURTN_HOLDCARD') THEN 9992
+				ELSE IIF(ISNULL(eS.wCompNo,0) = 0, 95, eS.wCompNo) 
+		END, eS.RowID, mC.wCName, eSM.wLang, eSM.wMessage
+
+	INSERT INTO #sAllMsgResult
+	(
+		wAgentCodeIn,
+		wSendDateTime,
+		wSMSType,
+		wSMSGrp,
+		wCompNo,
+		wMessageId,
+		wCompCName,
+		wMessage
+	)
+	SELECT 
+		/*
+		eSD.RowID, eSD.wRefRowID, eSD.wLang, eSD.wSendDateTime, eSD.wAgentCodeIn, eSD.wTel, eSD.wSMSProvider, eSD.wSendSMS,
+		eS.RowID, eS.wType, eS.wCompNo, eS.wSendType,
+		eSM.wLang, eSM.wMessage
+		*/
+		SD.AgentCodeIn AS wAgentCodeIn, SD.SendDateTime AS wSendDateTime, S.[Type] AS wSMSType, sFST.wSMSGrp,
+		--(CASE WHEN S.[Type] IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN 9990 ELSE (CASE WHEN ISNULL(S.CompNo,0) = 0 THEN 95 ELSE S.CompNo END) END) AS wCompNo,
+		CASE WHEN S.[Type] IN ('SMS_TRANSFER_CENTRE') THEN 9990 
+				WHEN S.[Type] IN ('SMS_IOUWARN') THEN 9991
+				WHEN S.[Type] IN ('SMS_IOU','SMS_IOURTN','SMS_IOURTN_FOREIGN','SMS_IOURTN_OPERATE','SMS_IOU_HOLDCARD','SMS_IOURTN_HOLDCARD') THEN 9992
+				WHEN S.[Type] IN ('MTB_TELB_STARTBET', 'MTB_TELB_RESETPW','MTB_TELB_NEWCUSTOMER','MTB_TELB_AGENT_WEBPW','MTB_TELB_WALLET_AGENT_ASSIGN_POINT','MTB_TELB_WALLET_CUST_FUND_OUT','MTB_TELB_WALLET','MTB_TELB_FUND_IN_FROM_EASYBET','MTB_TELB_FUND_OUT_TO_EASYBET','MTB_TELB_AGENT_DAILY_SUM','MTB_EASYBET_AGENT_DAILY','MTB_TELB_AGENT_BUYPOINT') THEN 9994
+				ELSE IIF(ISNULL(S.CompNo,0) = 0, 95, S.CompNo) 
+		END AS wCompNo,
+		--(CASE WHEN ISNULL(S.CompNo,0) = 0 THEN 95 ELSE S.CompNo END) AS wCompNo,
+		S.RowID AS wMessageId,
+		--(CASE WHEN S.[Type] IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN N'戶口理財' ELSE mC.wCName END) AS wCompCName,
+		mC.wCName AS wCompCName,
+		SM.Message AS wMessage
+	FROM SUNERP.dbo.SMSDtl SD WITH (NOLOCK)
+	INNER JOIN SUNERP.dbo.SMS S WITH (NOLOCK) ON SD.RefRowID = S.RowID
+	INNER JOIN SUNERP.dbo.SMSMessage SM WITH (NOLOCK) ON SM.RefRowID = S.RowID AND SD.Lang = SM.Lang
+	INNER JOIN #sDataSet_FilterCompNo mC WITH (NOLOCK) ON mC.wCompNo = CASE WHEN S.[Type] IN ('SMS_TRANSFER_CENTRE') THEN 9990 
+																				WHEN S.[Type] IN ('SMS_IOUWARN') THEN 9991
+																				WHEN S.[Type] IN ('SMS_IOU','SMS_IOURTN','SMS_IOURTN_FOREIGN','SMS_IOURTN_OPERATE','SMS_IOU_HOLDCARD','SMS_IOURTN_HOLDCARD') THEN 9992
+																				WHEN S.[Type] IN ('MTB_TELB_STARTBET', 'MTB_TELB_RESETPW','MTB_TELB_NEWCUSTOMER','MTB_TELB_AGENT_WEBPW','MTB_TELB_WALLET_AGENT_ASSIGN_POINT','MTB_TELB_WALLET_CUST_FUND_OUT','MTB_TELB_WALLET','MTB_TELB_FUND_IN_FROM_EASYBET','MTB_TELB_FUND_OUT_TO_EASYBET','MTB_TELB_AGENT_DAILY_SUM','MTB_EASYBET_AGENT_DAILY','MTB_TELB_AGENT_BUYPOINT') THEN 9994
+																				ELSE IIF(ISNULL(S.CompNo,0) = 0, 95, S.CompNo) 
+																		END
+	INNER JOIN #sDataSet_FilterSMSType sFST WITH (NOLOCK) ON S.[Type] = sFST.wSMSType
+	WHERE SD.Tel = @sSMSTel 
+	AND (ISNULL(SD.SMSProvider, '') <> 'INT') 
+	AND SD.SendSMS = 'Y' 
+	AND (@pAgentCodeIns = '' OR SD.AgentCodeIn IN (SELECT VALUE FROM OPENJSON (@pAgentCodeIns)))
+	AND (SD.SendDateTime >= @pFromDate) 
+	AND (SD.SendDateTime < @pToDate)
+	AND S.[Type] <> 'SMS_ONETIME_PW' --AND wLineGrp = '' 
+	AND (ISNULL(S.SendType, '') <> 'MANAGE')
+	AND (@pAppType = 'INTERNATIONAL' OR S.[Type] NOT IN ('MTB_TELB_STARTBET', 'MTB_TELB_RESETPW','MTB_TELB_NEWCUSTOMER','MTB_TELB_AGENT_WEBPW','MTB_TELB_WALLET_AGENT_ASSIGN_POINT','MTB_TELB_WALLET_CUST_FUND_OUT','MTB_TELB_WALLET','MTB_TELB_FUND_IN_FROM_EASYBET','MTB_TELB_FUND_OUT_TO_EASYBET','MTB_TELB_AGENT_DAILY_SUM','MTB_EASYBET_AGENT_DAILY','MTB_TELB_AGENT_BUYPOINT'))
+	GROUP BY 
+		SD.AgentCodeIn, SD.SendDateTime, S.[Type], sFST.wSMSGrp, 
+		CASE WHEN S.[Type] IN ('SMS_TRANSFER_CENTRE') THEN 9990 
+				WHEN S.[Type] IN ('SMS_IOUWARN') THEN 9991
+				WHEN S.[Type] IN ('SMS_IOU','SMS_IOURTN','SMS_IOURTN_FOREIGN','SMS_IOURTN_OPERATE','SMS_IOU_HOLDCARD','SMS_IOURTN_HOLDCARD') THEN 9992
+				WHEN S.[Type] IN ('MTB_TELB_STARTBET', 'MTB_TELB_RESETPW','MTB_TELB_NEWCUSTOMER','MTB_TELB_AGENT_WEBPW','MTB_TELB_WALLET_AGENT_ASSIGN_POINT','MTB_TELB_WALLET_CUST_FUND_OUT','MTB_TELB_WALLET','MTB_TELB_FUND_IN_FROM_EASYBET','MTB_TELB_FUND_OUT_TO_EASYBET','MTB_TELB_AGENT_DAILY_SUM','MTB_EASYBET_AGENT_DAILY','MTB_TELB_AGENT_BUYPOINT') THEN 9994
+				ELSE IIF(ISNULL(S.CompNo,0) = 0, 95, S.CompNo) 
+		END, S.RowID, mC.wCName, SM.Lang, SM.[Message]
+
 	/* pUseArch NOT used
 	DECLARE @sTable VARCHAR(50),
 			@sDateTime VARCHAR(20),
@@ -146,71 +281,11 @@ BEGIN
 									@pUseArch = @sUseArchSMS OUTPUT;	--varchar(1)
 	*/
 
-	;WITH cteAllMsgResult AS (
-		SELECT 
-			/*
-			eSD.RowID, eSD.wRefRowID, eSD.wLang, eSD.wSendDateTime, eSD.wAgentCodeIn, eSD.wTel, eSD.wSMSProvider, eSD.wSendSMS,
-			eS.RowID, eS.wType, eS.wCompNo, eS.wSendType,
-			eSM.wLang, eSM.wMessage
-			*/
-			eSD.wAgentCodeIn, eSD.wSendDateTime, eS.wType AS wSMSType, sFST.wSMSGrp,
-			--(CASE WHEN eS.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN 9990 ELSE (CASE WHEN ISNULL(eS.wCompNo,0) = 0 THEN 95 ELSE eS.wCompNo END) END) AS wCompNo,
-			(CASE WHEN ISNULL(eS.wCompNo,0) = 0 THEN 95 ELSE eS.wCompNo END) AS wCompNo,
-			eS.RowID AS wMessageId,
-			--(CASE WHEN eS.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN N'戶口理財' ELSE mC.wCName END) AS wCompCName,
-			mC.wCName AS wCompCName,
-			eSM.wMessage
-		FROM RollsMary.dbo.eSMSDtl eSD WITH (NOLOCK)
-		INNER JOIN RollsMary.dbo.eSMS eS WITH (NOLOCK) ON eSD.wRefRowID = eS.RowID
-		INNER JOIN RollsMary.dbo.eSMSMessage eSM WITH (NOLOCK) ON eSM.wRefRowID = eS.RowID AND eSD.wLang = eSM.wLang
-		INNER JOIN #sDataSet_FilterCompNo mC WITH (NOLOCK) ON mC.wCompNo = (CASE WHEN ISNULL(eS.wCompNo, 0) = 0 THEN 95 ELSE eS.wCompNo END)
-		INNER JOIN #sDataSet_FilterSMSType sFST WITH (NOLOCK) ON eS.wType = sFST.wSMSType
-		WHERE eSD.wTel = @sSMSTel 
-		AND (ISNULL(eSD.wSMSProvider, '') <> 'INT') 
-		AND eSD.wSendSMS = 'Y' 
-		AND (@pAgentCodeIns = '' OR eSD.wAgentCodeIn IN (SELECT VALUE FROM OPENJSON (@pAgentCodeIns))) 
-		AND (eSD.wSendDateTime >= @pFromDate) 
-		AND (eSD.wSendDateTime < @pToDate)
-		AND eS.wType <> 'SMS_ONETIME_PW' --AND wLineGrp = '' 
-		AND (ISNULL(eS.wSendType, '') <> 'MANAGE')
-		GROUP BY 
-			eSD.wAgentCodeIn, eSD.wSendDateTime, eS.wType, sFST.wSMSGrp, eS.wCompNo, eS.RowID, mC.wCName, eSM.wLang, eSM.wMessage
-		UNION ALL
-
-		SELECT 
-			/*
-			eSD.RowID, eSD.wRefRowID, eSD.wLang, eSD.wSendDateTime, eSD.wAgentCodeIn, eSD.wTel, eSD.wSMSProvider, eSD.wSendSMS,
-			eS.RowID, eS.wType, eS.wCompNo, eS.wSendType,
-			eSM.wLang, eSM.wMessage
-			*/
-			SD.AgentCodeIn AS wAgentCodeIn, SD.SendDateTime AS wSendDateTime, S.[Type] AS wSMSType, sFST.wSMSGrp,
-			--(CASE WHEN S.[Type] IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN 9990 ELSE (CASE WHEN ISNULL(S.CompNo,0) = 0 THEN 95 ELSE S.CompNo END) END) AS wCompNo,
-			(CASE WHEN ISNULL(S.CompNo,0) = 0 THEN 95 ELSE S.CompNo END) AS wCompNo,
-			S.RowID AS wMessageId,
-			--(CASE WHEN S.[Type] IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN N'戶口理財' ELSE mC.wCName END) AS wCompCName,
-			mC.wCName AS wCompCName,
-			SM.Message AS wMessage
-		FROM SUNERP.dbo.SMSDtl SD WITH (NOLOCK)
-		INNER JOIN SUNERP.dbo.SMS S WITH (NOLOCK) ON SD.RefRowID = S.RowID
-		INNER JOIN SUNERP.dbo.SMSMessage SM WITH (NOLOCK) ON SM.RefRowID = S.RowID AND SD.Lang = SM.Lang
-		INNER JOIN #sDataSet_FilterCompNo mC WITH (NOLOCK) ON mC.wCompNo = (CASE WHEN ISNULL(S.CompNo,0) = 0 THEN 95 ELSE S.CompNo END)
-		INNER JOIN #sDataSet_FilterSMSType sFST WITH (NOLOCK) ON S.[Type] = sFST.wSMSType
-		WHERE SD.Tel = @sSMSTel 
-		AND (ISNULL(SD.SMSProvider, '') <> 'INT') 
-		AND SD.SendSMS = 'Y' 
-		AND (@pAgentCodeIns = '' OR SD.AgentCodeIn IN (SELECT VALUE FROM OPENJSON (@pAgentCodeIns)))
-		AND (SD.SendDateTime >= @pFromDate) 
-		AND (SD.SendDateTime < @pToDate)
-		AND S.[Type] <> 'SMS_ONETIME_PW' --AND wLineGrp = '' 
-		AND (ISNULL(S.SendType, '') <> 'MANAGE')
-		GROUP BY 
-			SD.AgentCodeIn, SD.SendDateTime, S.[Type], sFST.wSMSGrp, S.CompNo, S.RowID, mC.wCName, SM.Lang, SM.[Message]
-	),
-	cteFilteredMsgResult AS 
+	;WITH cteFilteredMsgResult AS 
 	(
 		SELECT 
 			F.KeywordId, cAMR.*
-		FROM cteAllMsgResult cAMR
+		FROM #sAllMsgResult cAMR
 		INNER JOIN #sDataSet_FilterKeywords F ON cAMR.wMessage LIKE '%' + F.Keyword +'%' AND F.KeywordId = 1
 		UNION ALL
 		SELECT 
@@ -261,14 +336,26 @@ BEGIN
 	    CompNo,
 		unreadCount		
 	)
-	SELECT fas.CompNo, COUNT(1)
+	SELECT 
+		CASE WHEN fas.SMSType IN ('SMS_TRANSFER_CENTRE') THEN 9990 
+				WHEN fas.SMSType IN ('SMS_IOUWARN') THEN 9991
+				WHEN fas.SMSType IN ('SMS_IOU','SMS_IOURTN','SMS_IOURTN_FOREIGN','SMS_IOURTN_OPERATE','SMS_IOU_HOLDCARD','SMS_IOURTN_HOLDCARD') THEN 9992
+				WHEN fas.SMSType IN ('MTB_TELB_STARTBET', 'MTB_TELB_RESETPW','MTB_TELB_NEWCUSTOMER','MTB_TELB_AGENT_WEBPW','MTB_TELB_WALLET_AGENT_ASSIGN_POINT','MTB_TELB_WALLET_CUST_FUND_OUT','MTB_TELB_WALLET','MTB_TELB_FUND_IN_FROM_EASYBET','MTB_TELB_FUND_OUT_TO_EASYBET','MTB_TELB_AGENT_DAILY_SUM','MTB_EASYBET_AGENT_DAILY','MTB_TELB_AGENT_BUYPOINT') THEN 9994
+				ELSE fas.CompNo
+		END, COUNT(1)
 	FROM SUNERP.dbo.FinanceAppsSMS fas
 	INNER JOIN #sDataSet_FilterSMSType sFST WITH (NOLOCK) ON fas.SMSType = sFST.wSMSType
 	WHERE fas.IsReaded = 'N' 
 		AND fas.DialCode = @pDialCode 
 		AND fas.Tel = @pTel
 		AND (@pAgentCodeIns = '' OR fas.AgentCodeIn IN (SELECT VALUE FROM OPENJSON (@pAgentCodeIns)))
-	GROUP BY fas.CompNo 
+		AND (@pAppType = 'INTERNATIONAL' OR fas.SMSType NOT IN ('MTB_TELB_STARTBET', 'MTB_TELB_RESETPW','MTB_TELB_NEWCUSTOMER','MTB_TELB_AGENT_WEBPW','MTB_TELB_WALLET_AGENT_ASSIGN_POINT','MTB_TELB_WALLET_CUST_FUND_OUT','MTB_TELB_WALLET','MTB_TELB_FUND_IN_FROM_EASYBET','MTB_TELB_FUND_OUT_TO_EASYBET','MTB_TELB_AGENT_DAILY_SUM','MTB_EASYBET_AGENT_DAILY','MTB_TELB_AGENT_BUYPOINT'))
+	GROUP BY CASE WHEN fas.SMSType IN ('SMS_TRANSFER_CENTRE') THEN 9990 
+				WHEN fas.SMSType IN ('SMS_IOUWARN') THEN 9991
+				WHEN fas.SMSType IN ('SMS_IOU','SMS_IOURTN','SMS_IOURTN_FOREIGN','SMS_IOURTN_OPERATE','SMS_IOU_HOLDCARD','SMS_IOURTN_HOLDCARD') THEN 9992
+				WHEN fas.SMSType IN ('MTB_TELB_STARTBET', 'MTB_TELB_RESETPW','MTB_TELB_NEWCUSTOMER','MTB_TELB_AGENT_WEBPW','MTB_TELB_WALLET_AGENT_ASSIGN_POINT','MTB_TELB_WALLET_CUST_FUND_OUT','MTB_TELB_WALLET','MTB_TELB_FUND_IN_FROM_EASYBET','MTB_TELB_FUND_OUT_TO_EASYBET','MTB_TELB_AGENT_DAILY_SUM','MTB_EASYBET_AGENT_DAILY','MTB_TELB_AGENT_BUYPOINT') THEN 9994
+				ELSE fas.CompNo
+		END 
 	--------------------------------------------------------------------------------------------------------------------------------
 
 	INSERT @sResult
@@ -330,15 +417,26 @@ BEGIN
 	WHERE rn = 1
 
 	SELECT * FROM @sResult ORDER BY wSendDateTime DESC
-
-	DROP TABLE IF EXISTS #sDataSet_FilterSMSGrp
-	DROP TABLE IF EXISTS #sDataSet_FilterKeywords
-	DROP TABLE IF EXISTS #sDataSet_FilterSMSType
-	DROP TABLE IF EXISTS #sDataSet_FilteredMsg
-	DROP TABLE IF EXISTS #sDataSet_FilterCompNo
-	DROP TABLE IF EXISTS #sDataSet_FilterCompNoList
-	DROP TABLE IF EXISTS #sDataSet_UnreadMsgComp
+	
+	IF object_id('tempdb..#sDataSet_FilterSMSGrp') IS NOT NULL
+		DROP TABLE #sDataSet_FilterSMSGrp	
+	IF object_id('tempdb..#sDataSet_FilterKeywords') IS NOT NULL
+		DROP TABLE #sDataSet_FilterKeywords	
+	IF object_id('tempdb..#sDataSet_FilterSMSType') IS NOT NULL
+		DROP TABLE #sDataSet_FilterSMSType	
+	IF object_id('tempdb..#sDataSet_FilteredMsg') IS NOT NULL
+		DROP TABLE #sDataSet_FilteredMsg	
+	IF object_id('tempdb..#sDataSet_FilterCompNo') IS NOT NULL
+		DROP TABLE #sDataSet_FilterCompNo	
+	IF object_id('tempdb..#sDataSet_FilterCompNoList') IS NOT NULL
+		DROP TABLE #sDataSet_FilterCompNoList	
+	IF object_id('tempdb..#sDataSet_UnreadMsgComp') IS NOT NULL
+		DROP TABLE #sDataSet_UnreadMsgComp	
+	IF object_id('tempdb..#sAllMsgResult') IS NOT NULL
+		DROP TABLE #sAllMsgResult	
 	
 
 END
+
+
 GO

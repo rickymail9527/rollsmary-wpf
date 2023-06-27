@@ -5,18 +5,23 @@ GO
 CREATE PROCEDURE [spq].[GetCreditControl_AllIOUTrace]
     (
 
-	  --exec [spq].[GetCreditControl_AllIOUTrace]  '1000010317','','N','','|IOU||CIOU||Y||F|','',1,20
-
-
-      -- Remark: this sp include IOU, 營運, 海外 Transcation flow (借 and 還)
+	 
 	  @pAgentCodeIn AS VARCHAR(14) ,
       @pDnAgentCodeIn AS VARCHAR(14) ,
       @pShow2ndShareIOU AS VARCHAR(1) ,
       @pStartDateTime DATETIME = NULL ,--- filter 時間 if StartDateTime is null, then get approximately 50
       @pIncludeTraceType AS VARCHAR(30) , --filter for 類型 (Remarks: IOU, CIOU - M數, F - 海外, Y - 營運)
+	  @pCustName AS NVARCHAR(30) , --filter for 借款人
       @pSort VARCHAR(200) ,
       @pPageNum AS INT ,
       @pPageSize AS INT
+
+	  /*
+	   --exec [spq].[GetCreditControl_AllIOUTrace]  '1000010317','','N','','|IOU||CIOU||Y||F|',N'','',1,20
+      -- Remark: this sp include IOU, 營運, 海外 Transcation flow (借 and 還)
+	  2021-08-05 OP#43347 場面實名客人: 此欄名稱改為場面實名
+
+	  */
 	)
 	
 AS
@@ -41,6 +46,7 @@ AS
 			  UpdByCName NVARCHAR(30) ,  --經手人
 			  Remark NVARCHAR(1500) , --備註
               UpdBy BIGINT,
+			  PitTranRealCustCName	NVARCHAR(1000), -- add on 05/08/2021 OP#43347 場面實名客人: 此欄名稱改為場面實名
 			  RecordCount INT
               
 			)
@@ -51,6 +57,7 @@ AS
 				  @sShow2ndShareIOU VARCHAR(1) = @pShow2ndShareIOU ,
 				  @sStartDateTime DATETIME = @pStartDateTime,
 				  @sIncludeTraceType VARCHAR(30) = @pIncludeTraceType ,
+				  @sCustName NVARCHAR(30) = @pCustName ,
 				  @sSort VARCHAR(200) = CASE WHEN ISNULL(@pSort, '') = ''
 											THEN '|wCurDateTime_DESC|'
 										ELSE @pSort
@@ -116,6 +123,12 @@ AS
               GroupAllTotal_Real NUMERIC(18, 4) DEFAULT 0,
 			  
             )
+
+		-- add on 05/08/2021 OP#43347
+		CREATE TABLE #sPitTranRealCustCNames (
+			IOURefNo		VARCHAR(20), 
+			PitTranRealCustCName	NVARCHAR(1000)
+		)
 
 	
         DECLARE @sDefaultMainCompNo INT
@@ -623,8 +636,7 @@ AS
                                 INNER JOIN Rollsmary.dbo.mAgent ag2 WITH ( NOLOCK ) 
 								ON ag2.wAgentCodeIn = e.wAgentCodeIn
 								INNER JOIN #tmpCurrRate curr
-								ON curr.wCurrCode = 'HKD'
-								AND curr.wToCurrCode = e.wCurrCode
+								ON curr.wToCurrCode = e.wCurrCode
 								LEFT JOIN Rollsmary.dbo.eIOUNewCreditDayUpdateHistory ich
 								ON ich.wIOURefNo = e.wRefNo AND wIOURefTable = 'eIOUTran'
                        WHERE    CONVERT(DATE, ISNULL(e.wCheckOutDateTime,
@@ -689,7 +701,7 @@ AS
                                 INNER JOIN Rollsmary.dbo.mAgent ag2 WITH ( NOLOCK ) 
 								ON ag2.wAgentCodeIn = s.wAgentCodeIn
 								INNER JOIN #tmpCurrRate curr
-								ON curr.wCurrCode = 'HKD'
+								ON curr.wToCurrCode = s.wCurrCode
 								LEFT JOIN Rollsmary.dbo.eIOUNewCreditDayUpdateHistory ich
 									ON ich.wIOURefNo = s.wRefNo AND wIOURefTable = 'eSpecialIOUTran'
 								AND curr.wToCurrCode = s.wCurrCode
@@ -759,6 +771,8 @@ AS
                             LEFT JOIN RollsMary.dbo.mAgent a WITH ( NOLOCK ) ON a.wAgentCodeIn = f.wAgentCodeIn
                             LEFT JOIN RollsMary.dbo.mUsr u WITH ( NOLOCK ) ON u.RowID = f.wUpdBy
                             LEFT JOIN RollsMary.dbo.mCustomer cust WITH ( NOLOCK ) ON cust.RowID = f.wCustomerRid
+					WHERE
+						(@sCustName = '' OR cust.wCustCName = @sCustName) -- added on 20/11/2020
                     ORDER BY CASE WHEN CHARINDEX('|wCurDateTime_DESC|', @sSort) = 1
                                   THEN wCurDateTime
                              END DESC ,
@@ -915,37 +929,100 @@ AS
 
         DEALLOCATE curTran
 
+		-- 
+		;WITH cteRefNo AS (
+			SELECT
+			sr.RefNo
+			FROM #sTmpIOUList AS sr 
+		), ctePitTranRealCustNameRaw AS (
+			SELECT DISTINCT
+			ertdi.wIOURefNo AS IOURefNo,
+			c.CustName AS PitTranRealCustCName
+			FROM cteRefNo sr
+			INNER JOIN RollsMary.dbo.eRollTranDtlIOU AS ertdi
+				ON ertdi.wIOURefNo = sr.RefNo
+			INNER JOIN Rollsmary.dbo.eRollTranDtl ertd
+				ON ertd.RowID = ertdi.wReferRID
+			INNER JOIN dbo.PitTran pt
+				ON pt.RollTranNo = ertd.wTranNo AND pt.RollTranSection = ertd.wSection
+			INNER JOIN dbo.PitTranCust ptc
+				ON ptc.PitTranRID = pt.RowID
+			INNER JOIN dbo.Customer AS c
+				ON c.RowID = ptc.ReferRID
+			WHERE 
+			ptc.CustType = 'CUST' 
+			AND ptc.IsCust = 'Y'
+			AND pt.RecStatus <> 'D'
+		
+		)
+		INSERT INTO #sPitTranRealCustCNames
+		(
+			IOURefNo,
+			PitTranRealCustCName
+		)
+		SELECT
+		IOURefNo,
+		STRING_AGG(PitTranRealCustCName, N', ') AS PitTranRealCustCName
+		FROM ctePitTranRealCustNameRaw AS cptrccnr
+		GROUP BY cptrccnr.IOURefNo
 
-	;
-        WITH    cteCnt
-                  AS ( SELECT   COUNT(cd.RowID) AS wRecordCount
-                       FROM     #sTmpIOUList cd
-                     )
-            SELECT  
-              CompNo,
-			  CageCodeIn,
-			  AgentCodeIn,
-              CurDateTime AS CrtTimestamp, --記錄時間
-			  ISNULL(CompCName, '') AS CompCName,--公司
-			  ISNULL(RefNo, '') AS RefNo, --單號碼
-			  IOUTypeDesc, --類型
-			  TypeDesc,
-			  ISNULL(AgentCName, '') AS AgentCName, --戶口姓名
-			  ISNULL(CustCName, '') AS CustCName, --借款人
-			  AmountHKD, --HKD金額
-			  GroupAllTotal_Real AS GroupAllTotalReal, -- 折萛為港幣已簽貸款
-			  CurrCode, --貨幣
-              Amount,--金額
-			  ISNULL(UpdByCName, '') AS UpdByCName, --經手人
-			  ISNULL(cd.Remark, '') AS Remark, --備註
-			  UpdBy, 
-              wRecordCount AS RecordCount
-              
-              
-            FROM    #sTmpIOUList cd ,
-                    cteCnt cc
-            ORDER BY cd.RowID
-                    OFFSET @sPageSize * ( @sPageNum - 1 ) ROWS
+
+
+	
+        ;WITH cteResult AS (
+			SELECT
+			cd.RowID,
+			CompNo,
+			CageCodeIn,
+			AgentCodeIn,
+            CurDateTime AS CrtTimestamp, --記錄時間
+			ISNULL(CompCName, '') AS CompCName,--公司
+			ISNULL(RefNo, '') AS RefNo, --單號碼
+			IOUTypeDesc, --類型
+			TypeDesc,
+			ISNULL(AgentCName, '') AS AgentCName, --戶口姓名
+			ISNULL(CustCName, '') AS CustCName, --借款人
+			AmountHKD, --HKD金額
+			GroupAllTotal_Real AS GroupAllTotalReal, -- 折萛為港幣已簽貸款
+			CurrCode, --貨幣
+            Amount,--金額
+			ISNULL(UpdByCName, '') AS UpdByCName, --經手人
+			ISNULL(cd.Remark, '') AS Remark, --備註
+			UpdBy,
+			ISNULL(PitTranRealCustCName, N'') AS PitTranRealCustCName -- add on 05/08/2021 OP#43347
+            FROM #sTmpIOUList cd
+			LEFT JOIN #sPitTranRealCustCNames AS sptrccn -- add on 05/08/2021 OP#43347
+				ON sptrccn.IOURefNo = cd.RefNo 
+
+		), cteCnt  AS ( 
+			SELECT 
+			COUNT(cd.RowID) AS wRecordCount
+			FROM     #sTmpIOUList cd
+        )
+        SELECT  
+        cd.CompNo,
+        cd.CageCodeIn,
+        cd.AgentCodeIn,
+        cd.CrtTimestamp,
+        cd.CompCName,
+        cd.RefNo,
+        cd.IOUTypeDesc,
+        cd.TypeDesc,
+        cd.AgentCName,
+        cd.CustCName,
+        cd.AmountHKD,
+        cd.GroupAllTotalReal,
+        cd.CurrCode,
+        cd.Amount,
+        cd.UpdByCName,
+        cd.Remark,
+        cd.UpdBy,
+        cd.PitTranRealCustCName,
+        cc.wRecordCount AS RecordCount         
+        FROM    cteResult cd,
+                cteCnt cc
+        ORDER BY cd.RowID
+                OFFSET @sPageSize * ( @sPageNum - 1 ) ROWS
 
 		FETCH NEXT @sPageSize ROWS ONLY;
 
@@ -956,7 +1033,9 @@ AS
             DROP TABLE #sTmpIOUList
 		IF OBJECT_ID('tempdb..#tmpCurrRate') IS NOT NULL
 			DROP TABLE #tmpCurrRate
-
+		-- add on 05/08/2021 OP#43347
+		IF OBJECT_ID('tempdb..#sPitTranRealCustCNames') IS NOT NULL
+			DROP TABLE #sPitTranRealCustCNames;
 
 
 

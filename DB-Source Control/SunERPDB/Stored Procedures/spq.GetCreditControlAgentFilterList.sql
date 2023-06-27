@@ -48,6 +48,10 @@ CREATE PROCEDURE [spq].[GetCreditControlAgentFilterList] (
 			"SolutionStatus": "",
 			"SolutionFailCountFm": 0,
 			"SolutionFailCountTo": 0,
+			"IOUDateFm": null,
+			"IOUDateTo": null,
+			"OverdueDateFm": null,
+			"OverdueDateTo": null,
 			"CreditAmountFm": 0,
 			"CreditAmountTo": 0,
 			"CreditDateFm": null,
@@ -71,7 +75,8 @@ CREATE PROCEDURE [spq].[GetCreditControlAgentFilterList] (
 			"IsUploadContract": "",
 			"IsUploadFile": "",
 			"Borrower": "",
-			"FollowStatus": ""
+			"FollowStatus": "",
+			"CustName":""
 		}'
 	*/	
 	@pFilterJson					NVARCHAR(MAX) = ''
@@ -128,6 +133,11 @@ BEGIN
 		@sSolutionStatus				VARCHAR(30) = '',		-- 方案逹標情況 (LookUpItem - CREIDT_SOLUTION_STATUS)
 		@sSolutionFailCountFm			INT = 0,				-- 方案不逹標次數 
 		@sSolutionFailCountTo			INT = 0,				-- 方案不逹標次數
+		@sIOUDateFm						DATE = NULL,			-- 借貸日期(過期) -- added on 17/11/2020
+		@sIOUDateTo						DATE = NULL,			-- 借貸日期(過期) -- added on 17/11/2020
+		@sOverdueDateFm					DATE = NULL,			-- 過期日期	-- added on 17/11/2020
+		@sOverdueDateTo					DATE = NULL,			-- 過期日期	-- added on 17/11/2020
+
 		-- 批額
 		@sCreditAmountFm				NUMERIC(18,4) = 0,		-- 批額金額
 		@sCreditAmountTo				NUMERIC(18,4) = 0,		-- 批額金額
@@ -153,7 +163,8 @@ BEGIN
 		@sIsUploadContract				VARCHAR(1) = '',		-- 已上載合同: ' ' 所有 / Y 有 / N 無
 		@sIsUploadFile					VARCHAR(1) = '',		-- 已上載文件: ' ' 所有 / Y 有 / N 無
 		@sBorrower						NVARCHAR(100) = '',		-- 搜尋借款人
-		@sFollowStatus					CHAR(1) 				-- 待跟進狀態 'W' 待跟進 / '' 無
+		@sFollowStatus					CHAR(1), 				-- 待跟進狀態 'W' 待跟進 / '' 無
+		@sCustName						NVARCHAR(50) = ''		-- 搜尋場面客人 -- added on 17/11/2020
 
 	DECLARE
 		@sFilterJson			NVARCHAR(MAX) = ISNULL(@pFilterJson, ''),
@@ -184,6 +195,9 @@ BEGIN
 		17. 批額日期, 批額金額
 		18. 已上載資產, 已上載合同, 已上載文件
 		19. 搜尋借款人
+		20. 待跟進狀態
+		21. 搜尋場面客人
+		22. 借貸日期, 過期日期
 	*/
 
 
@@ -234,6 +248,11 @@ BEGIN
 			@sSolutionStatus = ISNULL(SolutionStatus, ''),
 			@sSolutionFailCountFm = ISNULL(SolutionFailCountFm, 0),
 			@sSolutionFailCountTo = ISNULL(SolutionFailCountTo, 0),
+			@sIOUDateFm		= IOUDateFm,  -- added on 17/11/2020
+			@sIOUDateTo		= IOUDateTo,  -- added on 17/11/2020
+			@sOverdueDateFm	= OverdueDateFm,  -- added on 17/11/2020
+			@sOverdueDateTo = OverdueDateTo,  -- added on 17/11/2020
+
 			-- 批額
 			@sCreditAmountFm = ISNULL(CreditAmountFm, 0),
 			@sCreditAmountTo = ISNULL(CreditAmountTo, 0),
@@ -260,6 +279,7 @@ BEGIN
 			@sIsUploadFile = ISNULL(IsUploadFile, ''),
 			@sBorrower = ISNULL(Borrower, ''),
 			@sFollowStatus = ISNULL(FollowStatus, ''),
+			@sCustName = ISNULL(CustName, ''),  -- added on 17/11/2020
 			@sShowLog = ISNULL(ShowLog, @sShowLog)
 		FROM OPENJSON(@sFilterJson) 
 		WITH (			 	  
@@ -311,6 +331,10 @@ BEGIN
 			SolutionStatus			VARCHAR(30)		'$.SolutionStatus', 
 			SolutionFailCountFm		INT				'$.SolutionFailCountFm', 
 			SolutionFailCountTo		INT				'$.SolutionFailCountTo', 
+			IOUDateFm				DATE			'$.IOUDateFm', -- added on 17/11/2020
+			IOUDateTo				DATE			'$.IOUDateTo',	-- added on 17/11/2020
+			OverdueDateFm			DATE			'$.OverdueDateFm',	-- added on 17/11/2020
+			OverdueDateTo			DATE			'$.OverdueDateTo',	-- added on 17/11/2020
 		
 			-- 批額
 			CreditAmountFm			NUMERIC(18,4)	'$.CreditAmountFm', 
@@ -342,6 +366,7 @@ BEGIN
 			IsUploadFile			VARCHAR(1)		'$.IsUploadFile', 
 			Borrower				NVARCHAR(100)	'$.Borrower',
 			FollowStatus			VARCHAR(1)		'$.FollowStatus',
+			CustName				NVARCHAR(50)	'$.CustName',  -- added on 17/11/2020
 			ShowLog					VARCHAR(1)		'$.ShowLog'
 		);
 	END
@@ -458,7 +483,8 @@ BEGIN
 		ON ma.wLineGrp = lg.wLineGrp
 	WHERE 
 		ma.wAgentLevel != 1		
-		AND lg.wLineGrp IS NULL
+		AND (lg.wLineGrp IS NULL
+			OR (ma.wLineGrp = 'O' AND ma.wShareGrp = 'OJ'))
 		AND ma.wType = 'AGENT'
 		AND 
 		(
@@ -999,7 +1025,8 @@ BEGIN
 				OR (
 					ma.wLineGrp = 'R'
 					AND miou.wCompNo != 29)
-				OR (filLineGrp.wLineGrp IS NULL And ma.wLineGrp Not In ('Q','R')))
+				OR (filLineGrp.wLineGrp IS NULL And ma.wLineGrp Not In ('Q','R'))
+				OR (ma.wLineGrp = 'O' AND ma.wShareGrp = 'OJ'))
 			AND miou.wMType <> 'CH'
 			AND (@sShowHoldComm = '' OR (CASE WHEN miou.wRollSource = 'HOLD_COMM' THEN 'Y' ELSE 'N' END = @sShowHoldComm)) -- HOLD佣
 			AND (@sShowShare = '' OR (CASE WHEN miou.wRollSource IN ('CAPITAL', 'CAPITAL_M') THEN 'Y' ELSE 'N' END = @sShowShare)) -- 股本
@@ -1571,7 +1598,7 @@ BEGIN
 			INNER JOIN dbo.CreditControlContactLabel cccl
 				ON ccc.RowID = cccl.ContactRID
 			LEFT JOIN SUNERP.dbo.CreditControlSolution ccs
-				ON ccc.RowID = ccs.ContactRID
+				ON ccc.SolutionRID = ccs.RowID
 			WHERE 
 				(cccl.LabelCode IN ('DISCONNECT')
 				OR ccs.SolutionStatus = 'FAILSOLUTION')
@@ -1822,22 +1849,6 @@ BEGIN
 				ON esit.wCustomerRid = mc.RowID
 			WHERE 
 				mc.wCustCName LIKE '%' + @sBorrower + '%'
-
-			UNION ALL
-
-			SELECT 
-				safl.AgentCodeIn
-			FROM dbo.PitTran pt
-			INNER JOIN #sAgentFilterList_Filter safl
-				ON safl.AgentCodeIn = pt.AgentCodeIn
-			INNER JOIN dbo.PitTranCust ptc
-				ON ptc.PitTranRID = pt.RowID
-				AND ptc.IsCust = 'Y'
-				--AND ((pt.AgentType = 'AGENT' AND ptc.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
-				--	OR pt.AgentType = 'GAMBLERS' AND ptc.CustType IN ('OWNER', 'BOSS', 'TELBCUST'))
-			WHERE 
-				pt.RecStatus <> 'D'
-				AND ptc.CustName LIKE '%' + @sBorrower + '%'
 		)
 		DELETE safl
 		FROM #sAgentFilterList_Filter safl
@@ -1889,6 +1900,106 @@ BEGIN
 	END
 
 
+	-- step 21 搜尋場面客人
+	IF @sCustName <> ''
+	BEGIN
+		/*
+		OP# 41212
+		信貸filter拆番開用 借款人 及 場面客人 名做搜尋
+		-- added on 17/11/2020
+		*/
+		;WITH cteTmpAgentLst AS (
+			SELECT 
+				safl.AgentCodeIn
+			FROM dbo.PitTran pt
+			INNER JOIN #sAgentFilterList_Filter safl
+				ON safl.AgentCodeIn = pt.AgentCodeIn
+			INNER JOIN dbo.PitTranCust ptc
+				ON ptc.PitTranRID = pt.RowID
+				AND ptc.IsCust = 'Y'
+			WHERE 
+				pt.RecStatus <> 'D'
+				AND ptc.CustName LIKE '%' + @sCustName + '%'
+		)
+		DELETE safl
+		FROM #sAgentFilterList_Filter safl
+		LEFT JOIN cteTmpAgentLst cta
+			ON cta.AgentCodeIn = safl.AgentCodeIn
+		WHERE
+			cta.AgentCodeIn IS NULL
+
+		IF (@sShowLog = 'Y')
+		BEGIN
+			SELECT @sAgentCount=COUNT(*) FROM #sAgentFilterList_Filter safl
+			PRINT '21. ' + CAST(sysdatetime() AS VARCHAR) + ', count : ' + CAST(@sAgentCount AS VARCHAR)
+		END
+	END
+
+	-- step 22 借貸日期(過期), 過期日期 added on 20/11/2020
+	IF (@sIOUDateFm IS NOT NULL OR @sIOUDateTo IS NOT NULL) OR (@sOverdueDateFm IS NOT NULL OR @sOverdueDateTo IS NOT NULL)
+	BEGIN 
+		;WITH cteAgentGrouping AS (  	
+			SELECT 
+				DISTINCT 
+				wAgentCodeIn,
+				CASE WHEN @sShowType <> 'D' THEN fil.wAgentCodeIn ELSE fil.wLvlAgentCodeIn END AS wLvlAgentCodeIn
+			FROM #sAgentGrouping_Filter fil			
+		), cteTmpAgentLstWithDate AS (
+			SELECT
+				CASE WHEN @sShowType <> 'D'  THEN fil.wAgentCodeIn ELSE fil.wLvlAgentCodeIn END AS AgentCodeIn,
+				(CASE WHEN mai.wMType IN ('Y','F') THEN mai.wCheckOutDateTime ELSE mai.wCurDateTime END) AS CheckOutDateTime,
+				CAST(DATEADD(DAY, mai.wCreditDay, (CASE WHEN mai.wMType IN ('Y','F') THEN mai.wCheckOutDateTime ELSE mai.wCurDateTime END)) AS DATE) AS ExpDate
+            FROM RollsMary.dbo.mAgent ma
+			INNER JOIN RollsMary.dbo.mAgentIOU AS mai 
+				ON mai.wAgentCodeIn = ma.wAgentCodeIn
+			INNER JOIN cteAgentGrouping fil 
+				ON ma.wAgentCodeIn = fil.wAgentCodeIn 
+			LEFT JOIN #sExcludeLineGrp_Filter filLineGrp 
+				ON ma.wLineGrp = filLineGrp.wLineGrp
+			WHERE
+				mai.wCheckOutDateTime IS NOT NULL
+				AND
+					(
+						(
+						ma.wLineGrp = 'Q'
+						AND mai.wCurDateTime > CAST('30-JUN-2016' AS DATETIME))
+					OR (
+						ma.wLineGrp = 'R'
+						AND mai.wCompNo != 29)
+					OR (filLineGrp.wLineGrp IS NULL And ma.wLineGrp Not In ('Q','R'))
+					OR (ma.wLineGrp = 'O' AND ma.wShareGrp = 'OJ'))
+				AND mai.wMType <> 'CH'
+				AND DATEDIFF(DAY, mai.wCheckOutDateTime, @sNow) - ISNULL(mai.wCreditDay, 0) + 1 > 0 -- Daypassed ref: GetCreditControlAgentListV4
+				AND mai.wTotSetAmt - mai.wAmount < 0
+		),
+		cteTmpAgentLst AS (
+			SELECT DISTINCT	
+			ctalwd.AgentCodeIn
+			FROM cteTmpAgentLstWithDate ctalwd
+			WHERE 
+			( 
+				(@sIOUDateFm IS NULL AND @sIOUDateTo IS NULL)
+				OR ctalwd.CheckOutDateTime BETWEEN @sIOUDateFm AND @sIOUDateTo
+			)
+			AND
+			( 
+				(@sOverdueDateFm IS NULL AND @sOverdueDateTo IS NULL)
+				OR ctalwd.ExpDate BETWEEN @sOverdueDateFm AND @sOverdueDateTo				
+			)
+		)
+		DELETE safl
+		FROM #sAgentFilterList_Filter safl
+		LEFT JOIN cteTmpAgentLst cta
+			ON cta.AgentCodeIn = safl.AgentCodeIn
+		WHERE
+			cta.AgentCodeIn IS NULL
+
+		IF (@sShowLog = 'Y')
+		BEGIN
+			SELECT @sAgentCount=COUNT(*) FROM #sAgentFilterList_Filter safl
+			PRINT '22. ' + CAST(sysdatetime() AS VARCHAR) + ', count : ' + CAST(@sAgentCount AS VARCHAR)
+		END
+	END
 
 	IF (@sShowLog = 'Y')
 	BEGIN

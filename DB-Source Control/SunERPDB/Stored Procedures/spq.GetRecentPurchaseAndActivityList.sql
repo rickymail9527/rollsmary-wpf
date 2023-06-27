@@ -172,7 +172,7 @@ BEGIN
         CompCName ,
         Remarks ,
         Title ,
-        SubTitle 
+        ISNULL(SubTitle , '') AS SubTitle
 	FROM #sResult sr
 	LEFT JOIN RollsMary.dbo.mAgent ma
 		ON ma.wAgentCodeIn = sr.AgentCodeIn

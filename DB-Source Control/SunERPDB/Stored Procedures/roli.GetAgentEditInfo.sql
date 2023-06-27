@@ -42,7 +42,12 @@ BEGIN
 		Relation NVARCHAR(50),        -- 關係
 		RelativeName NVARCHAR(30),    -- 姓名
 		RelativeDepartment NVARCHAR(50),  -- 部門
-		IsUploadedForm  CHAR(1) -- Upload 申請表 FLAG -- added on 03/01/2020
+		IsUploadedForm  CHAR(1), -- Upload 申請表 FLAG -- added on 03/01/2020
+		ProfessionCode VARCHAR(30), -- 職業  -- added on 30/09/2020 (OP 40782)
+		ProfessionRemark NVARCHAR(1000), -- 職業 ->備註 -- added on 30/09/2020 (OP 40782)
+		ProfessionPosition NVARCHAR(100), -- 職位   -- added on 30/09/2020 (OP 40782)
+		SourceOfFundCode VARCHAR(30), -- 資金來源 -- added on 30/09/2020 (OP 40782)
+		SourceOfFundRemark NVARCHAR(1000) -- 資金來源->備註  -- added on 30/09/2020 (OP 40782)
 	)
 	*/
 
@@ -81,7 +86,12 @@ BEGIN
 	ISNULL(ma.wRelation, N'') AS Relation,
 	ISNULL(ma.wRelativeName, N'') AS RelativeName,
 	ISNULL(ma.wRelativeDepartment, N'') AS RelativeDepartment,
-	CASE WHEN ISNULL(UploadCount, 0) > 0 OR aaftl.AgentCodeIn IS NULL THEN 'Y' ELSE 'N' END AS IsUploadedForm
+	CASE WHEN ISNULL(cufc.UploadCount, 0) > 0 OR aaftl.AgentCodeIn IS NULL THEN 'Y' ELSE 'N' END AS IsUploadedForm,
+	mae.wProfessionCode AS ProfessionCode,
+	mae.wProfessionRemark AS ProfessionRemark,
+	mae.wProfessionPosition AS ProfessionPosition,
+	mae.wSourceOfFundCode AS SourceOfFundCode,
+	mae.wSourceOfFundRemark AS SourceOfFundRemark
 	FROM 
 	RollsMary.dbo.mAgent ma
 	INNER JOIN

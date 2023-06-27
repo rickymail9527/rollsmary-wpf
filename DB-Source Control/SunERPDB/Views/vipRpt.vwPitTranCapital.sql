@@ -3,7 +3,6 @@ GO
 SET ANSI_NULLS ON
 GO
 
-
 CREATE VIEW [vipRpt].[vwPitTranCapital]
 AS	
 	SELECT RowID,
@@ -26,4 +25,5 @@ AS
            VoidBy,
            VoidDT			
 	FROM dbo.PitTranCapital
+	WHERE PitDate >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0))
 GO

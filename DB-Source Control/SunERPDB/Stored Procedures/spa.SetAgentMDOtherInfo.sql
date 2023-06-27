@@ -94,8 +94,6 @@ BEGIN
 			CreditDate date,
 			CreditItem varchar(15),
 			FollowBy bigint,
-			UpdBy BIGINT,
-            UpdDt datetime2(7),
             Remark NVARCHAR(4000),
 			GamblingType VARCHAR(30),
 			RecordState VARCHAR(1)

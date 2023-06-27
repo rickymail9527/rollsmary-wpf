@@ -4,7 +4,8 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [apiGet].[Finance_GetSubAgentSummary]
 (
-    @pAgentCodeIn VARCHAR(14)
+    @pAgentCodeIn VARCHAR(14),
+	@pAppType VARCHAR(20)='' 
 	/*
 		Finance App
 		4.14 Get Sub Agent Summary 下線管理-概覽

@@ -29,12 +29,6 @@ AS
         SET XACT_ABORT ON;
         SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
-		----------result set-----------
-		--DECLARE @sResultSet TABLE (
-		--  RowID  BIGINT
-		--)     
-		--SELECT * FROM @sResultSet; RETURN
-		---------end result set--------
 
         DECLARE 			
 			@sThisTableName		VARCHAR(50) = 'ProgramCentreExChange' ,
@@ -580,9 +574,57 @@ AS
 					
 					
 				DECLARE @sAgentCodeIn_Comm_mac VARCHAR(14), @sAgentCodeIn_Comm_other VARCHAR(14)
+				
+				SELECT @sAgentCodeIn_Comm_mac = wAgentCodeIn FROM RollsMary.dbo.mAgent ma WHERE ma.wAgentCode_old = 'ZZ29923' AND wtype = 'agent'
+				--SELECT @sAgentCodeIn_Comm_other = wAgentCodeIn FROM RollsMary.dbo.mAgent ma WHERE ma.wAgentCode = 'PCA2'
+				
+				--OP#43512 如即出佣金需要睇即出轉碼, 有$1新錢 (包括存卡新存款/開工帶黎新錢), 該條即出佣金當作新佣金
+				DECLARE @sStoreType VARCHAR(10) = 'WIN_C'
+						
+				IF(
+					SELECT COUNT(1) FROM RollsMary.dbo.mAgentIdentity mai
+					WHERE mai.wType IN (
+						'CF_NON_STANDARD','CF_INACTIVE'
+					)
+					AND mai.wValue = 'Y'
+					AND mai.wAgentCodeIn = @sAgentCodeIn 
+				) > 0
+				BEGIN
+					SET @sStoreType = 'WIN_C'
+				END
+				ELSE 
+				BEGIN
+					SET @sStoreType = 'WIN_C_N'
+				END
 
-				SELECT @sAgentCodeIn_Comm_mac = wAgentCodeIn FROM RollsMary.dbo.mAgent ma WHERE ma.wAgentCode = 'ZZ29923'
-				SELECT @sAgentCodeIn_Comm_other = wAgentCodeIn FROM RollsMary.dbo.mAgent ma WHERE ma.wAgentCode = 'PCA2'
+				IF @sStoreType = 'WIN_C'
+				BEGIN
+
+					DECLARE @sCashCount INT = 0
+					;WITH cteRollTran AS (
+						SELECT * FROM RollsMary.dbo.eRollTran ert WHERE ert.wProgramCentreRID = @sProgramCentreRID
+					),cteBatchGuid AS (
+						SELECT DISTINCT ercd.wBatchGuid 
+						FROM cteRollTran rt
+						INNER JOIN RollsMary.dbo.eRollingCentreDtl ercd 
+						ON rt.wTranNo = ercd.wRefNo
+						AND ercd.wType = 'ROLLING' 
+						AND ercd.wStatus <> 'L'
+					)
+
+					SELECT @sCashCount = COUNT(1) 
+					FROM RollsMary.dbo.eRollingCentreDtl ercd 
+					INNER JOIN cteBatchGuid erc
+					ON erc.wBatchGuid = ercd.wBatchGuid
+					WHERE ercd.wType IN ('CASH','ECHIP_B')
+					AND ((wSourceType = 'CASH' AND ercd.wTranType = 'CS')
+					OR (wSourceType IN ('STORE_C_N','STORE_CC_N','STORE_CH_N','WIN_R_N','WIN_C_N','WIN_N') AND ercd.wTranType = 'CR'))
+
+					IF @sCashCount > 0 
+					BEGIN
+						SET @sStoreType = 'WIN_C_N'
+					END
+				END		
 							
 				---------------------------------------------------------------------------------
 				SET @sLoopStart = 1
@@ -760,7 +802,7 @@ AS
 
 								(SELECT 
 								DtlID = '2'
-								,wStoreType = 'WIN_C'
+								,wStoreType = @sStoreType
 								,wTtlAmt = rct.CommAmt
 								FROM #sProgramCentreSettleDtl rct 
 								WHERE rct.wRunID = @sLoopStart
@@ -1088,6 +1130,7 @@ AS
 				--Program Centre
 				--Program Centre Dtl
 				--Program Centre Exchange Log
+				--SMS
 				IF (@sTryRun = 'N' OR @sTestTranferCentre = 'Y')
 				BEGIN
 					UPDATE pc SET pc.RecStatus = 'C'
@@ -1162,6 +1205,15 @@ AS
 						@sUpdBy AS UpdBy,
 						@sNow AS UpdDT						 
 					FROM #ResultePCExchange rpe
+
+					--SMS----------------------------------------------------------------------------------------------------------
+					EXEC spa.SetSMSQueProcsProgramCentreCheckInOut @pProgramCentreRID = @sProgramCentreRID,       -- bigint
+																   @pErrCode = @pErrCode OUTPUT, -- int
+																   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+
+					IF @pErrCode > 0 BEGIN		
+						RAISERROR (@pErrMsg, 16, 1);
+					END
 				END
 
 			END
@@ -1212,7 +1264,7 @@ AS
 				SET @pErrMsg = CONCAT('(', @sErrorNum, ') ', @sCatchErrorMessage);
 			END
 
-			SELECT * FROM @ResulteRCExchange rre -- GO need
+			SELECT * FROM #ResultePCExchange rre -- GO need
             IF @sBeginTranCount = 0
                 BEGIN
                     IF @xstate <> 0
@@ -1258,7 +1310,7 @@ AS
 			DROP TABLE #sDataSet_HoldData
     END;
 
-	SELECT @pErrCode, @pErrMsg
+	--SELECT @pErrCode, @pErrMsg
 
 
 

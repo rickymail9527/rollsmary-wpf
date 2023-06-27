@@ -8,11 +8,12 @@ CREATE PROCEDURE [apiGet].[FinApp_GetAgentTelLock]
 /*
 	版面: 15.14 [BO] Get Agent Tel Lock Status 獲取戶口電話鎖定狀態
 
-	EXEC [apiGet].[FinApp_GetAgentTelLock] @pAgentCodeIn = '1000010856', @pDialCode = '853', @pTel = '66663300'
+	EXEC [apiGet].[FinApp_GetAgentTelLock] @pAgentCodeIn = '1000010856', @pDialCode = '853', @pTel = '66660000'
 */
 	@pAgentCodeIn		VARCHAR(14),
 	@pDialCode			VARCHAR(5),
 	@pTel				VARCHAR(20)
+	
 )
 AS
 BEGIN
@@ -30,6 +31,7 @@ BEGIN
 		SELECT 
 			CONVERT(VARCHAR(50), '') AS ProcessType,
 			CONVERT(VARCHAR(50), '') AS ProcessID,
+			CONVERT(VARCHAR(20), '') AS AppType,
 			@sNow AS StartDateTime
 	END
 
@@ -40,11 +42,12 @@ BEGIN
 	SELECT @sIVRFailOtherLockTime = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = 'IVR_PWD_CONTINUE_FAIL_OTHER_LOCK_TIME'
 
 	-- select last active record of each kind of lock
-	SELECT otpl.ProcessType, otpl.ProcessID, otpl.StartDateTime FROM (
+	SELECT otpl.ProcessType, otpl.ProcessID, otpl.AppType, otpl.StartDateTime FROM (
 		SELECT
 			aat.RowID,
 			aat.ProcessType,  
 			aatd.ProcessID,
+			aat.AppType,
 			aatd.StartDateTime,
 			ROW_NUMBER() OVER (
 				PARTITION BY CASE WHEN aatd.ProcessID LIKE 'IVR_LOCK%' THEN 'IVR_LOCK' ELSE aatd.ProcessID END
@@ -66,6 +69,7 @@ BEGIN
 		SELECT TOP (1)
 			aat.ProcessType,  
 			CASE WHEN aatd.ProcessID LIKE 'IVR_LOCK%' THEN 'IVR_LOCK' ELSE aatd.ProcessID END AS ProcessID,
+			aat.AppType,
 			aatd.StartDateTime
 		FROM [dbo].[FinanceAppsApiAuthTran] aat
 		INNER JOIN [dbo].[FinanceAppsApiAuthTranDtl] aatd ON aatd.RefRowID = aat.RowID AND aat.RecStatus <> 'C'
@@ -85,6 +89,7 @@ BEGIN
 	SELECT 
 		'LOGIN' AS ProcessType, 
 		'ACCOUNT_LOCK' AS ProcessID,
+		als.AppType AS AppType,
 		als.AppsLastLock AS StartDateTime
 	FROM [dbo].[FinAppLoginStatus] als
 	WHERE als.DialCode = ISNULL(@pDialCode, '') AND

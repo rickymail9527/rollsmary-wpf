@@ -28,6 +28,7 @@ AS
               RecStatus CHAR(1) ,
               UpdBy BIGINT ,
               UpdDT DATETIME2(7) ,
+			  Remark NVARCHAR(2000),
               RecordState VARCHAR(1)
             );
 
@@ -35,12 +36,13 @@ AS
         SELECT  @pErrCode = 0 ,
                 @pErrMsg = '';
         INSERT  INTO @vDataSet_SetCustomerMemberClub
-                ( CustomerRID ,
-                  MemberClubCode ,
-                  MemberCodeID ,
-                  RecStatus ,
-                  UpdBy ,
-                  UpdDT ,
+                ( CustomerRID,
+                  MemberClubCode,
+                  MemberCodeID,
+                  RecStatus,
+                  UpdBy,
+                  UpdDT,
+				  Remark,
                   RecordState
 	            )
                 SELECT  CustomerRID = T.tmp.value('@CustomerRID', 'BIGINT') ,
@@ -49,6 +51,7 @@ AS
                         RecStatus = T.tmp.value('@RecStatus', 'CHAR(1)') ,
                         UpdBy = T.tmp.value('@UpdBy', 'BIGINT') ,
                         UpdDT = T.tmp.value('@UpdDT', 'DATETIME2(7)') ,
+						Remark = T.Tmp.value('@Remark','NVARCHAR(2000)'),
                         RecordState = T.tmp.value('@RecordState', 'VARCHAR(1)')
                 FROM    @pXML.nodes('/DataSet/Record') T ( tmp )
 				WHERE T.tmp.value('@CustomerRID', 'BIGINT') IS NOT NULL
@@ -74,19 +77,21 @@ AS
                        ) = 'I'
                         BEGIN
                             INSERT  INTO dbo.CustomerMemberClub
-                                    ( CustomerRID ,
-                                      MemberClubCode ,
-									  MemberCodeID ,
-                                      RecStatus ,
-                                      UpdBy ,
-                                      UpdDT
+                                    ( CustomerRID,
+                                      MemberClubCode,
+									  MemberCodeID,
+                                      RecStatus,
+                                      UpdBy,
+                                      UpdDT,
+									  Remark
 						            )
-                                    SELECT  CustomerRID ,
-                                            MemberClubCode ,
-                                            MemberCodeID ,
-											RecStatus ,
-                                            UpdBy ,
-                                            UpdDT
+                                    SELECT  CustomerRID,
+                                            MemberClubCode,
+                                            MemberCodeID,
+											RecStatus,
+                                            UpdBy,
+                                            UpdDT,
+											Remark
                                     FROM    @vDataSet_SetCustomerMemberClub
                                     WHERE   wRowNum = @sLoopStart;
 
@@ -101,9 +106,10 @@ AS
                                 UPDATE  cmc
                                 SET     
 										MemberCodeID = tmp.MemberCodeID,
-                                        RecStatus = tmp.RecStatus ,
-                                        UpdBy = tmp.UpdBy ,
-                                        UpdDt = tmp.UpdDT
+                                        RecStatus = tmp.RecStatus,
+                                        UpdBy = tmp.UpdBy,
+                                        UpdDt = tmp.UpdDT,
+										Remark = tmp.Remark
                                 FROM    dbo.CustomerMemberClub cmc
                                 INNER JOIN @vDataSet_SetCustomerMemberClub tmp ON tmp.wRowNum = @sLoopStart
                                                         AND cmc.CustomerRID = tmp.CustomerRID

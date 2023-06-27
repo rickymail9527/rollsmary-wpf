@@ -6,6 +6,7 @@ GO
 CREATE PROCEDURE [apiSet].[FinApp_AutoExpireToken](
 	@pBaseJson		NVARCHAR(MAX),
 	@pJson			NVARCHAR(MAX),
+	@pAppType		VARCHAR(20) = 'MACAU', --2021 Add AppType
     @pErrCode		INT = 0 OUTPUT,
     @pErrMsg		NVARCHAR(200) OUTPUT
 )
@@ -91,7 +92,9 @@ BEGIN
 
 		IF EXISTS (SELECT 1 FROM @vDataSet_SetFinAppAutoExpireToken s 
 		                    INNER JOIN dbo.FinAppRefreshToken spurt 
-							ON s.TokenUID = spurt.TokenUID AND s.DialCode = spurt.DialCode AND s.Tel = spurt.Tel AND spurt.RecStatus = 'A')
+							ON s.TokenUID = spurt.TokenUID AND s.DialCode = spurt.DialCode AND s.Tel = spurt.Tel AND spurt.RecStatus = 'A'
+							AND spurt.AppType = @pAppType --2021 Add AppType
+							)
 		BEGIN
 			SET @sBaseJson = (
 				SELECT *
@@ -109,6 +112,7 @@ BEGIN
 					   TokenUID       = spurt.TokenUID,
 					   UpdDt          = dbo.fnUTC8Now(),
 					   RecStatus      = 'T',
+					   spurt.AppType,
 					   RecordState    = 'U',
 					   HashKey        = spurt.HashKey,
 					   DeviceType     = spurt.DeviceType,
@@ -122,6 +126,7 @@ BEGIN
 					AND s.DialCode = spurt.DialCode
 					AND s.Tel = spurt.Tel
 					AND spurt.RecStatus = 'A'
+					AND spurt.AppType = @pAppType --2021 Add AppType
 				FOR JSON PATH
 			)
 
@@ -180,6 +185,7 @@ BEGIN
 
 	--*/
 END
+
 
 
 

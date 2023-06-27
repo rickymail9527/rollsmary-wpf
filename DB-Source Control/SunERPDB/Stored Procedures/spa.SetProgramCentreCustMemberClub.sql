@@ -31,6 +31,7 @@ BEGIN
 			MemberCodeID VARCHAR(50),
 			UpdBy BIGINT,
 			UpdDT DATETIME2(7),
+			Remark NVARCHAR(2000),
 			RecordState VARCHAR(1)
 	)
 
@@ -67,6 +68,7 @@ BEGIN
 				   MemberCodeID,
 				   UpdBy,
 				   UpdDT,
+				   Remark,
 				   RecordState
 		)
         SELECT  RowNum = ROW_NUMBER() OVER ( ORDER BY RowID ),
@@ -76,6 +78,7 @@ BEGIN
 				MemberCodeID,
 				UpdBy,
 				UpdDT,
+				Remark,
 				RecordState
         FROM OPENJSON(@pJson) WITH (
 			RowID				BIGINT '$.RowID',
@@ -84,6 +87,7 @@ BEGIN
 			MemberCodeID		VARCHAR(50) '$.MemberCodeID',
 			UpdBy				BIGINT '$.UpdBy',
 			UpdDT				DATETIME2(7) '$.UpdDT',
+			Remark				NVARCHAR(2000) '$.Remark',
 			RecordState			VARCHAR(1) '$.RecordState'
 		)
 
@@ -110,7 +114,8 @@ BEGIN
 						MemberClubCode,
 						MemberCodeID,
 						UpdBy,
-						UpdDT
+						UpdDT,
+						Remark
 					)
 					SELECT
 						@sRowID,
@@ -118,7 +123,8 @@ BEGIN
 						MemberClubCode,
 						MemberCodeID,
 						UpdBy, 
-						@sUpdDt AS UpdDT
+						@sUpdDt AS UpdDT,
+						Remark
 						
 					FROM
 						#sDataSet_SetProgramCentreCustMemberClub
@@ -136,7 +142,8 @@ BEGIN
 						MemberClubCode	 = tmp.MemberClubCode,
 						MemberCodeID	 = tmp.MemberCodeID,
 						UpdBy			 = tmp.UpdBy, 
-						UpdDT			 = @sUpdDt
+						UpdDT			 = @sUpdDt,
+						Remark			 = tmp.Remark
 						
 					FROM dbo.ProgramCentreCustMemberClub pccmc
 					INNER JOIN #sDataSet_SetProgramCentreCustMemberClub tmp 

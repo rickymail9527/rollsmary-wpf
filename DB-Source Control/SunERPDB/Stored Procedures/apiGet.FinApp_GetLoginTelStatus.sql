@@ -8,17 +8,24 @@ CREATE PROCEDURE [apiGet].[FinApp_GetLoginTelStatus]
 	SunFinance Apps API
 	1.1 Get Login Tel Status 獲取登錄電話的狀態
 
-	EXEC [apiGet].[Finance_GetLoginTelStatus] @pAppsId = 'd1886858f3f94b44885476e84924d11509382f14',
+	EXEC [apiGet].[FinApp_GetLoginTelStatus] @pAppsId = '30DAEE0D-9176-4FFD-8054-1ABD3EE50047',
 											 @pDialCode = '853',
-											 @pTel = '62880000'
+											 @pTel = '66660000',
+											 @pAppType = 'MACAU'
 */
 	@pAppsId VARCHAR(80),
     @pDialCode VARCHAR(5),
-	@pTel VARCHAR(20)
+	@pTel VARCHAR(20),
+	@pAppType VARCHAR(20) --2021 Add AppType -kim 
 )
 AS
 BEGIN
 	SET NOCOUNT ON;
+
+	--DBML
+	--DECLARE @RTN  AS TABLE  ( [AppsStatus] varchar(1), [IsFirstLogin] varchar(1), [NeedSpecialOTP] varchar(1), [InactiveLogout] varchar(1), [NeedAuth] varchar(1), [IsResetPW] varchar(1), [IsTempPW] varchar(1), [IsAppForgetPw] varchar(1), [IsFirstLoginResetPw] varchar(1), [TargetAgentCodeIn] varchar(14), [RequestId] bigint, [SysStatus] varchar(1) )
+	--SELECT * from @RTN
+	--RETURN
 
 	DECLARE @sNow					DATETIME2 = dbo.fnUTC8Now(),
 			@sTempPWDTimeout		int,
@@ -65,14 +72,14 @@ BEGIN
 	(
 	    AgentCodeIn
 	)
-	SELECT ma.wAgentCodeIn
+	SELECT DISTINCT ma.wAgentCodeIn
 	FROM Rollsmary.dbo.eUsrSMSTel eust
 	INNER JOIN Rollsmary.dbo.mAgent ma ON ma.wAgentCodeIn = eust.wAgentCodeIn
 	WHERE eust.wSMSGrp = 'TEL_GRP_APP' AND
 		eust.wDialCode = @pDialCode AND
 		eust.wTel = @pTel AND
 		eust.wType IN ('AGENT','AUTH') AND
-		ma.wStatus = 'A' AND
+		ma.wStatus IN ('A', 'I') AND
 		ma.wType IN ('AGENT','AUTH') AND
 		eust.wStatus <>'T'
 
@@ -83,7 +90,8 @@ BEGIN
 		FROM dbo.FinAppLoginInfo ali 
 		WHERE ali.DialCode = @pDialCode AND
 			ali.Tel = @pTel AND
-			ali.IsActive = 'Y'
+			ali.IsActive = 'Y' 
+			--ali.appType = @pAppType --2021 Add AppType -kim 
 		IF @@ROWCOUNT > 0 BEGIN
 			SET @sAppsStatus = 'A'
 		END
@@ -103,7 +111,11 @@ BEGIN
 			  WHERE alid.AppsId = @pAppsId AND
 					alid.DialCode = @pDialCode AND
 					alid.Tel = @pTel AND
-					alid.LoginStatus = 'SUCCESS') AND @sAppsStatus = 'A'
+					alid.LoginStatus = 'SUCCESS'
+					AND alid.appType = @pAppType --2021 Add AppType -kim 
+					) AND @sAppsStatus = 'A' 
+					
+
 	BEGIN
 		SET @sIsFirstLogin = 'N'
 	END
@@ -111,21 +123,29 @@ BEGIN
 	---------- NeedSpecialOTP ----------
 	SET @sNeedSpecialOTP = ISNULL((SELECT TOP 1 fali.NeedSpecialOTP 
 									FROM dbo.FinAppLoginInfo fali 
-									WHERE fali.Tel = @pTel AND fali.DialCode = @pDialCode AND fali.IsActive = 'Y'),'N')
+									WHERE fali.Tel = @pTel AND fali.DialCode = @pDialCode AND fali.IsActive = 'Y' 
+									--AND fali.appType = @pAppType --2021 Add AppType -kim 
+									),'N') 
 	---------- NeedAuth ----------
 	SET @sNeedAuth = ISNULL((SELECT TOP 1 fali.NeedAuth 
 									FROM dbo.FinAppLoginInfo fali 
-									WHERE fali.Tel = @pTel AND fali.DialCode = @pDialCode AND fali.IsActive = 'Y'),'N')
+									WHERE fali.Tel = @pTel AND fali.DialCode = @pDialCode AND fali.IsActive = 'Y'
+									--AND fali.appType = @pAppType --2021 Add AppType -kim 
+									),'N')
 	---------- NeedSpecialOTP ----------
 	SET @sInactiveLogout = ISNULL((SELECT TOP 1 fali.InactiveLogout 
 									FROM dbo.FinAppLoginInfo fali 
-									WHERE fali.Tel = @pTel AND fali.DialCode = @pDialCode AND fali.IsActive = 'Y'),'N')
+									WHERE fali.Tel = @pTel AND fali.DialCode = @pDialCode AND fali.IsActive = 'Y'
+									--AND fali.appType = @pAppType --2021 Add AppType -kim 
+									),'N')
 	
 	SELECT @sTempPWDTimeout = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = 'TEMP_PWD_TIMEOUT' --臨時密碼的有效時間為24h
 	SELECT @sLoginPWDTimeout = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = 'LOGIN_ONE_TIME_PWD_TIMEOUT' --登錄相關的有效時間為180s
 
 	---------- IsAppsForgetPW ----------
-	SELECT TOP (1) @sRecStatus = aaat.RecStatus, @sAgentCodeIn = AgentCodeIn, @sTempRequestId = RowID  FROM SUNERP.dbo.FinanceAppsApiAuthTran aaat WHERE aaat.RecType = 'PBX_API' AND aaat.ProcessType = 'APPS_FORGOT_PASSWORD' AND aaat.DialCode = @pDialCode AND aaat.Tel = @pTel AND aaat.CrtTimestamp > DATEADD(SECOND, -1 * @sLoginPWDTimeout, @sNow) ORDER BY aaat.CrtTimestamp DESC
+	SELECT TOP (1) @sRecStatus = aaat.RecStatus, @sAgentCodeIn = AgentCodeIn, @sTempRequestId = RowID  FROM SUNERP.dbo.FinanceAppsApiAuthTran aaat WHERE 
+	aaat.appType = @pAppType AND --2021 Add AppType -kim 
+	aaat.RecType = 'PBX_API' AND aaat.ProcessType = 'APPS_FORGOT_PASSWORD' AND aaat.DialCode = @pDialCode AND aaat.Tel = @pTel AND aaat.CrtTimestamp > DATEADD(SECOND, -1 * @sLoginPWDTimeout, @sNow) ORDER BY aaat.CrtTimestamp DESC
 	IF @@ROWCOUNT = 0  OR @sRecStatus <> 'O' BEGIN
 		SET @sIsAppForgetPw = 'N'
 		SET @sRequestId = CASE WHEN @sRequestId > 0 THEN @sRequestId ELSE 0 END 
@@ -136,7 +156,11 @@ BEGIN
 	END
 
 	---------- IsResetPW ----------
-	SELECT TOP (1) @sRecStatus = aaat.RecStatus, @sAgentCodeIn = aaat.AgentCodeIn, @sTempRequestId = aaat.RowID FROM SUNERP.dbo.FinanceAppsApiAuthTran aaat INNER JOIN SUNERP.dbo.FinanceAppsApiAuthTranDtl aatd ON aaat.RowID = aatd.RefRowID WHERE aaat.RecType = 'SFAPPS' AND aaat.ProcessType = 'BO_RESET_AGENT_PW' AND aaat.DialCode = @pDialCode AND aaat.Tel = @pTel AND aatd.StartDateTime > DATEADD(SECOND, -1 * @sLoginPWDTimeout, @sNow) ORDER BY aaat.CrtTimestamp DESC
+	SELECT TOP (1) @sRecStatus = aaat.RecStatus, @sAgentCodeIn = aaat.AgentCodeIn, @sTempRequestId = aaat.RowID FROM SUNERP.dbo.FinanceAppsApiAuthTran aaat INNER JOIN SUNERP.dbo.FinanceAppsApiAuthTranDtl aatd ON aaat.RowID = aatd.RefRowID 
+	WHERE 
+	--aaat.appType = @pAppType AND --2021 Add AppType -kim 
+	aaat.RecType = 'SFAPPS' AND aaat.ProcessType = 'BO_RESET_AGENT_PW' AND aaat.DialCode = @pDialCode AND aaat.Tel = @pTel AND aatd.StartDateTime > DATEADD(SECOND, -1 * @sLoginPWDTimeout, @sNow) ORDER BY aaat.CrtTimestamp DESC
+
 	IF @@ROWCOUNT = 0 OR @sRecStatus <> 'O' BEGIN
 		SET @sIsResetPW = 'N'
 		SET @sTargetAgentCodeIn = CASE WHEN @sTargetAgentCodeIn <> '' THEN @sTargetAgentCodeIn ELSE '' END
@@ -149,7 +173,11 @@ BEGIN
 	END
 
 	---------- IsTempPW ----------
-	SELECT TOP (1) @sRecStatus = aaat.RecStatus, @sAgentCodeIn = AgentCodeIn FROM SUNERP.dbo.FinanceAppsApiAuthTran aaat WHERE aaat.RecType = 'SFAPPS' AND aaat.ProcessType = 'BO_TEMP_AGENT_PW' AND aaat.DialCode = @pDialCode AND aaat.Tel = @pTel AND aaat.CrtTimestamp > DATEADD(SECOND, -1 * @sTempPWDTimeout, @sNow) ORDER BY aaat.CrtTimestamp DESC
+	SELECT TOP (1) @sRecStatus = aaat.RecStatus, @sAgentCodeIn = AgentCodeIn FROM SUNERP.dbo.FinanceAppsApiAuthTran aaat 
+	WHERE 
+	aaat.appType = @pAppType AND --2021 Add AppType -kim 
+	aaat.RecType = 'SFAPPS' AND aaat.ProcessType = 'BO_TEMP_AGENT_PW' AND aaat.DialCode = @pDialCode AND aaat.Tel = @pTel AND aaat.CrtTimestamp > DATEADD(SECOND, -1 * @sTempPWDTimeout, @sNow) ORDER BY aaat.CrtTimestamp DESC
+
 	IF @@ROWCOUNT = 0  OR @sRecStatus <> 'O' BEGIN
 		SET @sIsTempPW = 'N'
 		SET @sTargetAgentCodeIn = CASE WHEN @sTargetAgentCodeIn <> '' THEN @sTargetAgentCodeIn ELSE '' END
@@ -169,14 +197,21 @@ BEGIN
 		SET @sRequestId = CASE WHEN @sRequestId > 0 THEN @sRequestId ELSE 0 END
 	END
 	ELSE BEGIN
-		SET @sIsFirstLoginResetPw = 'Y'
+		--SET @sIsFirstLoginResetPw = 'Y'
+		--SET @sTargetAgentCodeIn = CASE WHEN @sTargetAgentCodeIn <> '' THEN @sTargetAgentCodeIn ELSE '' END
+		--SET @sRequestId = CASE WHEN @sRequestId > 0 THEN @sRequestId ELSE @sTempRequestId END
+		-- nick 2021-09-20: 暫時唔睇 by terry
+		SET @sIsFirstLoginResetPw = 'N'
 		SET @sTargetAgentCodeIn = CASE WHEN @sTargetAgentCodeIn <> '' THEN @sTargetAgentCodeIn ELSE '' END
-		SET @sRequestId = CASE WHEN @sRequestId > 0 THEN @sRequestId ELSE @sTempRequestId END
+		SET @sRequestId = CASE WHEN @sRequestId > 0 THEN @sRequestId ELSE 0 END
+
 	END
 
 	---------- Check Otp Vaild ----------
 	
     SELECT * INTO #sApiAuthTran FROM dbo.FinanceAppsApiAuthTran WHERE RowID = @sRequestID AND RecStatus = 'O'
+	--AND appType = @pAppType  --2021 Add AppType -kim 
+
     IF @@ROWCOUNT > 0 BEGIN
         DECLARE
             @sTimeOut_LimitKey            VARCHAR(50),

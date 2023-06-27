@@ -46,13 +46,14 @@ BEGIN
 	),
 	cteResult AS(
 		SELECT twt.CrtTimestamp, ma.wAgentCodeIn AS AgentCodeIn, ma.wAgentCode_Display AS AgentCode_Display, ma.wCName AS AgentCName, twt.ActionType, twt.TranType, twt.CurrCode,
-			   twt.Ratio, twt.Amount, tt.AdmissionID, mc.wTelbCustomerID AS TelbCustomerID, SUM(IIF(twt.ActionType = 'ASSIGN_POINT' AND ttd.ActionType = 'FUND_IN',ttd.Amount,NULL)) AS CapitalAmt, 
-			   SUM(IIF(twt.ActionType = 'FUND_OUT_SETTLE' AND ttd.ActionType = 'FUND_OUT',(ttd.WithdrawalCapital + ttd.WithdrawalWin) * (-1),NULL)) AS WithdrawalAmt,
+			   twt.Ratio, twt.Amount, tt.AdmissionID, mc.wTelbCustomerID AS TelbCustomerID, 
+			   SUM(IIF(twt.ActionType IN( 'ASSIGN_POINT','TB_ASSIGN_POINT') AND ttd.ActionType IN ('FUND_IN', 'FUND_IN_REQUEST'),ttd.Amount,NULL)) AS CapitalAmt, 
+			   SUM(IIF(twt.ActionType = 'FUND_OUT_SETTLE' AND ttd.ActionType = 'FUND_OUT_SUCCESS',(ttd.WithdrawalCapital + ttd.WithdrawalWin) * (-1),NULL)) AS WithdrawalAmt,
 			   SUM(IIF(twt.ActionType = 'PLAY_EXIT_SETTLE' AND ttd.ActionType = 'EXCHANGE',ttco.wWinLoss,NULL)) AS WinLoss, 
 			   SUM(IIF(twt.ActionType = 'PLAY_EXIT_SETTLE',twt.Amount * -1,NULL)) AS PlayExitAmt, 
 			   twt.Remark, mu.wCName AS UpdByCName
 		FROM cteTelebetWalletTran twt
-		LEFT JOIN dbo.TelebetTranDtl ttd ON twt.UUID = ttd.UUID AND ttd.ActionType IN ('FUND_IN','FUND_OUT','EXCHANGE')
+		LEFT JOIN dbo.TelebetTranDtl ttd ON twt.UUID = ttd.UUID AND ttd.ActionType IN ('FUND_IN', 'FUND_IN_REQUEST','FUND_OUT_SUCCESS','EXCHANGE')
 		LEFT JOIN dbo.TelebetTran tt ON tt.AdmissionID = ttd.AdmissionID
 		LEFT JOIN cteTelebetTranCheckOut ttco ON ttco.AdmissionID = tt.AdmissionID
 		LEFT JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = twt.AgentCodeIn

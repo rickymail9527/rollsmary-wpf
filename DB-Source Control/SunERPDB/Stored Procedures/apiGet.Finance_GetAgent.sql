@@ -29,7 +29,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetAgent]
 
 	@pAgentCodeIn	  VARCHAR(14)='',
 	@pAgentCode		  NVARCHAR(20)='',
-	@pStartDatetime		  DATETIME2 = NULL			-- Check Update date
+	@pStartDatetime		  DATETIME2 = NULL,			-- Check Update date
+	@pAppType VARCHAR(20)=''
 )
 AS
 --DECLARE @pAgentCodeIn	  VARCHAR(14)='1000049270',

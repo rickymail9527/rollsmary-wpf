@@ -9,7 +9,7 @@ CREATE PROCEDURE [spq].[GetAgentAccTypeLog]
 
 	exec SUNERP.spq.[GetAgentAccTypeLog] '',1,'Y','', null, null, '202102'
 
-	exec SUNERP.spq.[GetAgentAccTypeLog] '10000000015857',1,null,null, null, null, '202002'
+	exec SUNERP.spq.[GetAgentAccTypeLog] '10000000015857',1,null,'', null, null, '202102'
 
 
 */

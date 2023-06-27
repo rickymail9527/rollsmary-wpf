@@ -22,8 +22,10 @@ CREATE TABLE [dbo].[ProgramCentreSettle]
 [NetRewardsAmt] [numeric] (18, 4) NOT NULL,
 [NetRewardsAmtHKD] [numeric] (18, 4) NOT NULL,
 [UpdBy] [bigint] NOT NULL,
-[UpdDT] [datetime2] NOT NULL
+[UpdDT] [datetime2] NOT NULL,
+[ReferrerCommAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_ProgramCentreSettle_ReferrerCommAmt] DEFAULT ((0)),
+[ReferrerCommAmtHKD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_ProgramCentreSettle_ReferrerCommAmtHKD] DEFAULT ((0))
 )
 GO
-ALTER TABLE [dbo].[ProgramCentreSettle] ADD CONSTRAINT [PK_ProgramCentreSettle] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[ProgramCentreSettle] ADD CONSTRAINT [PK_ProgramCentreSettle] PRIMARY KEY CLUSTERED ([RowID])
 GO

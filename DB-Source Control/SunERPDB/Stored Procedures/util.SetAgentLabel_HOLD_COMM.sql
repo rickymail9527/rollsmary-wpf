@@ -11,7 +11,7 @@ CREATE PROCEDURE [util].[SetAgentLabel_HOLD_COMM]
 			MARKERHOLDCOMM
 
 		條件--
-			--eIOUTran/eSpecialIOUTran + HOLD_COMM
+			--eIOUTran/eSpecialIOUTran + HOLD_COMM / TIMELY
 
 		Trigger table--
 			eIOUTran
@@ -64,7 +64,7 @@ BEGIN
 		RecType
 	)
 	SELECT ls.LabelCode, ls.RecType FROM dbo.LabelSet ls
-	where SPName = 'SetAgentLabel_HOLD_COMM'
+	where SPName IN ('SetAgentLabel_HOLD_COMM','SetAgentLabel_TIMELY')
 
 
 	BEGIN
@@ -75,22 +75,28 @@ BEGIN
 		;WITH cteMarkerHold as 
 		(
 			SELECT 
-				eit.wAgentCodeIn	
+				eit.wAgentCodeIn, 
+				CASE eit.wRollSource	
+				WHEN 'HOLD_COMM' THEN 'MARKERHOLDCOMM' 
+				WHEN 'TIMELY' THEN 'MARKERTIMELY' END AS LabelCode	
 			FROM Rollsmary.dbo.eIOUTran eit WITH (nolock) 
 			WHERE 
 				RIGHT(eit.wTranType, 1) = 'O' 
 				AND eit.wStatus = 'O' 
-				AND eit.wRollSource = 'HOLD_COMM'
+				AND eit.wRollSource IN ('HOLD_COMM','TIMELY')
 				AND (eit.wAgentCodeIn = @sAgentCodeIn OR @sAgentCodeIn = '')
 
 			UNION ALL
 			SELECT 
-				wAgentCodeIn	
+				wAgentCodeIn, 
+				CASE esit.wRollSource	
+				WHEN 'HOLD_COMM' THEN 'MARKERHOLDCOMM' 
+				WHEN 'TIMELY' THEN 'MARKERTIMELY' END AS LabelCode
 			FROM Rollsmary.dbo.eSpecialIOUTran esit with (nolock) 
 			WHERE 
 				RIGHT(esit.wTranType, 1) = 'O' 
 				AND esit.wStatus = 'O' 
-				AND esit.wRollSource = 'HOLD_COMM'
+				AND esit.wRollSource IN ('HOLD_COMM','TIMELY')
 				AND (esit.wAgentCodeIn = @sAgentCodeIn OR @sAgentCodeIn = '')
 		)
 		INSERT INTO #CurrLabelList 
@@ -100,7 +106,7 @@ BEGIN
 		)
 		SELECT 
 			DISTINCT
-			wAgentCodeIn, 'MARKERHOLDCOMM'
+			wAgentCodeIn, LabelCode
 		FROM 
 			cteMarkerHold WITH (nolock) 
 

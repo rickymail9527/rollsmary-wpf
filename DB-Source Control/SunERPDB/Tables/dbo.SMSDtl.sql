@@ -3,7 +3,7 @@ CREATE TABLE [dbo].[SMSDtl]
 [RowID] [bigint] NOT NULL,
 [RefRowID] [bigint] NOT NULL,
 [AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[Tel] [varchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__SMSDtl__Tel__3A84152C] DEFAULT (''),
+[Tel] [varchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF__SMSDtl__Tel__3A84152C] DEFAULT (''),
 [SendDateTime] [datetime2] NULL DEFAULT ([dbo].[fnUTC8Now]()),
 [RecStatus] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [TranID] [varchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -19,7 +19,7 @@ CREATE TABLE [dbo].[SMSDtl]
 [Archive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL DEFAULT ('N')
 )
 GO
-ALTER TABLE [dbo].[SMSDtl] ADD CONSTRAINT [PK__SMSDtl__171946B0] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[SMSDtl] ADD CONSTRAINT [PK__SMSDtl__171946B0] PRIMARY KEY CLUSTERED ([RowID])
 GO
 CREATE NONCLUSTERED INDEX [PI_SMSDtl01] ON [dbo].[SMSDtl] ([Tel], [SendSMS]) INCLUDE ([AgentCodeIn], [Lang], [RefRowID], [SendDateTime], [SMSProvider])
 GO

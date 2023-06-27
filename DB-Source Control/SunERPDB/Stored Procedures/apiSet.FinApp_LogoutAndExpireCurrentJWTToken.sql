@@ -13,7 +13,7 @@ CREATE PROCEDURE [apiSet].[FinApp_LogoutAndExpireCurrentJWTToken]
     @pDialCode		VARCHAR(5),
 	@pTel			VARCHAR(20),
 	@pAppsId		VARCHAR(80),
-
+	@pAppType       VARCHAR(20),  --2021 Add AppType -kim 
 	@pErrCode		INT				OUTPUT,
     @pErrMsg		NVARCHAR(200)	OUTPUT
 )
@@ -63,18 +63,20 @@ BEGIN
 					IsPrivateMode,
 					'1016' AS ExpireReasonCd,
 					ExpireDateTime,
+					AppType,
 					'U' AS RecordState  --Update		
 				FROM [dbo].[FinAppRefreshToken]
 				WHERE DialCode = @pDialCode 
 					AND Tel = @pTel
 					AND AppsId = @pAppsId
 					AND RecStatus = 'A'
+					AND AppType = @pAppType
 				FOR JSON PATH)
 			-- terminate current login session
 			EXEC [spa].[SetFinAppRefreshToken] @pBaseJson = '', 
 			                                        @pJson = @sJson, 
 			                                        @pIsReturnRID = 'N',
-			                                        @pErrCode = @pErrCode OUTPUT, 
+	    	                                        @pErrCode = @pErrCode OUTPUT, 
 			                                        @pErrMsg = @pErrMsg OUTPUT
 			IF @pErrCode > 0 BEGIN
 				RAISERROR(@pErrMsg, 16, 1);

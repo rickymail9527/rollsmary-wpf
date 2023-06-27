@@ -9,6 +9,7 @@ CREATE PROCEDURE [apiSet].[FinApp_SetProccesRefreshToken]
 	*/
 	@pBaseJson		NVARCHAR(MAX),
 	@pJson			NVARCHAR(MAX),
+	@pAppType		VARCHAR(20), --2021 Add AppType -kim 
     @pErrCode		INT = 0 OUTPUT,
     @pErrMsg		NVARCHAR(200) OUTPUT
 AS
@@ -116,8 +117,9 @@ BEGIN
 			FROM @vDataSet_SetFinAppRefreshToken s
 			INNER JOIN dbo.FinAppRefreshToken spurt
 				ON s.DialCode = spurt.DialCode
-				AND s.Tel = spurt.Tel
+				AND s.Tel = spurt.Tel  
 				AND spurt.RecStatus = 'A'
+				AND spurt.AppType = @pAppType --2021 Add AppType -kim
 			) > 0
 		BEGIN
 			SET @sBaseJson = (
@@ -130,24 +132,26 @@ BEGIN
 				SELECT  
 					   RowID = spurt.RowID,
 					   CrtTimestamp = dbo.fnUTC8Now(),
-					   AppsId =s.AppsId,
+					   AppsId = spurt.AppsId,
 					   DialCode = s.DialCode,
 					   Tel = s.Tel,
 					   TokenUID = spurt.TokenUID,
 					   UpdDt = dbo.fnUTC8Now(),
 					   RecStatus = 'T',
+					   spurt.AppType,
 					   RecordState = 'U',
 					   HashKey = s.HashKey,
 					   DeviceType = spurt.DeviceType,
 					   DeviceName = spurt.DeviceName,
                        IsPrivateMode = s.IsPrivateMode,
-                       ExpireDateTime = s.ExpireDateTime,
+                       ExpireDateTime = spurt.ExpireDateTime,
                        ExpireReasonCd = '1013'
 				FROM @vDataSet_SetFinAppRefreshToken s
 				INNER JOIN dbo.FinAppRefreshToken spurt 
 					ON s.DialCode = spurt.DialCode
 					AND s.Tel = spurt.Tel
 					AND spurt.RecStatus = 'A'
+					AND spurt.AppType = @pAppType --2021 Add AppType -kim
 				FOR JSON PATH
 			)
 
@@ -165,6 +169,7 @@ BEGIN
 				ON s.DialCode = spurt.DialCode
 				AND s.Tel = spurt.Tel
 				AND spurt.RecStatus = 'A'
+				AND spurt.AppType = @pAppType --2021 Add AppType -kim
 			) = 0
 		BEGIN
 			SET @sBaseJson = (
@@ -182,6 +187,7 @@ BEGIN
 					   TokenUID,
 					   UpdDt = dbo.fnUTC8Now(),
 					   RecStatus = 'A',
+					   AppType = @pAppType, 
 					   RecordState = 'I',
 					   HashKey,
 					   DeviceType,
@@ -243,6 +249,8 @@ BEGIN
 
 	--*/
 END
+
+
 
 
 

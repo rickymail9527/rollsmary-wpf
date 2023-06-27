@@ -9,6 +9,45 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 --DECLARE @pAdmissionID BIGINT = 3217383     
+
+	SELECT 'TelebetTran', * 
+	FROM dbo.TelebetTran tt
+	WHERE tt.AdmissionID = @pAdmissionID
+
+	SELECT 'TelebetTranDtl', * 
+	FROM dbo.TelebetTranDtl ttd
+	WHERE ttd.AdmissionID = @pAdmissionID
+	ORDER BY ttd.CrtTimestamp DESC 
+
+	;WITH cteTelebetTranDtl AS (
+		SELECT ttd.RowID, ttd.Amount, ttd.Amount * (1 - (tt.Ratio / 100)) AS ActualAmount
+		FROM dbo.TelebetTranDtl ttd
+		INNER JOIN dbo.TelebetTran tt
+			ON tt.AdmissionID = ttd.AdmissionID
+		WHERE ttd.AdmissionID = @pAdmissionID
+			AND ttd.SysStatus = 'C'
+	), cteAdmissionIDFundInSource AS (
+		SELECT ttd.RowID, SUM(aifis.Amount) AS Amount, SUM(aifis.ActualAmount) AS ActualAmount
+		FROM dbo.TelebetTranDtl ttd
+		INNER JOIN dbo.AdmissionIDFundInSource aifis
+			ON aifis.UUID = ttd.UUID
+			AND aifis.AdmissionID = ttd.AdmissionID
+		WHERE aifis.AdmissionID = @pAdmissionID
+		GROUP BY ttd.RowID
+	)
+	SELECT 'FundInOut_Balance', ttd.ActionType,
+		   ctt.RowID,
+           ctt.Amount,
+           caifis.Amount,
+           ctt.ActualAmount,
+           caifis.ActualAmount 
+	FROM cteTelebetTranDtl ctt
+	INNER JOIN dbo.TelebetTranDtl ttd
+		ON ttd.RowID = ctt.RowID
+	LEFT JOIN cteAdmissionIDFundInSource caifis
+		ON caifis.RowID = ctt.RowID
+
+
 	SELECT 'TelebetTranCheckOut', * FROM dbo.TelebetTranCheckOut ttco
 	WHERE ttco.AdmissionID = @pAdmissionID 
 
@@ -51,14 +90,5 @@ BEGIN
 	SELECT 'TelebetTranCheckOut', * 
 	FROM dbo.TelebetTranCheckOut ttco
 	WHERE ttco.AdmissionID = @pAdmissionID
-
-	SELECT 'TelebetTran', * 
-	FROM dbo.TelebetTran tt
-	WHERE tt.AdmissionID = @pAdmissionID
-
-	SELECT 'TelebetTranDtl', * 
-	FROM dbo.TelebetTranDtl ttd
-	WHERE ttd.AdmissionID = @pAdmissionID
-	ORDER BY ttd.CrtTimestamp DESC 
 END
 GO

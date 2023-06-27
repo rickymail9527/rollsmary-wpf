@@ -11,10 +11,19 @@ CREATE PROCEDURE [spq].[GetGiftSummaryStatistics]
     @pSortingJson NVARCHAR(MAX) = NULL
 )
 AS
+--DECLARE
+
+--    @pUsrId 	BIGINT = NULL,
+--    @pPageSize INT = 99999,
+--    @pPageNum INT = 1,
+--	@pAgentCodeIn VARCHAR(20) = NULL,
+--    @pSortingJson NVARCHAR(MAX) = NULL
+
 BEGIN
 	SET NOCOUNT ON;
     DECLARE @pAgentCodeInJson NVARCHAR(MAX),
 		    @pCurTime  DATETIME2(7),
+			@pSortDefaultASC BIT,
             @pSortUnusedASC BIT,
             @pSortIssuedASC BIT,
             @pSortRedeemedASC BIT,
@@ -34,6 +43,7 @@ BEGIN
             SELECT 
                 gs.AgentCodeIn
             FROM dbo.GiftSummary gs
+			INNER JOIN Rollsmary.dbo.mAgent ma ON gs.AgentCodeIn = ma.wAgentCodeIn AND ma.wStatus IN ('A', 'I')
             WHERE gs.RecStatus = 'A'
             AND (@pAgentCodeIn IS NULL OR gs.AgentCodeIn = @pAgentCodeIn)
             GROUP BY gs.AgentCodeIn
@@ -98,6 +108,10 @@ BEGIN
             [Order] VARCHAR(10)
         )
     END
+	ELSE
+	BEGIN
+		SET @pSortDefaultASC = 1
+	END
  
     ;WITH cteLineGrp AS (
         SELECT mclg.wLineGrp 
@@ -171,6 +185,7 @@ BEGIN
                 ),
                 IsUnlimited = MAX(CAST(gs.IsUnlimited AS tinyint))
             FROM dbo.GiftSummary gs
+			INNER JOIN Rollsmary.dbo.mAgent ma ON gs.AgentCodeIn = ma.wAgentCodeIn AND ma.wStatus IN ('A', 'I')
             WHERE gs.RecStatus = 'A'
             AND (@pAgentCodeIn IS NULL OR gs.AgentCodeIn = @pAgentCodeIn)
             GROUP BY gs.AgentCodeIn
@@ -223,9 +238,9 @@ BEGIN
             ON cc.wLineGrp = a.wShareGrp
         WHERE a.wType = 'AGENT'
         AND a.wStatus IN ('A', 'I')
-        AND c.wLineGrp IS NULL
-        AND cc.wLineGrp IS NULL
-        AND a.wAgentLevel >= 3
+        --AND c.wLineGrp IS NULL
+        --AND cc.wLineGrp IS NULL
+        --AND a.wAgentLevel >= 3
         
         -- WHERE a.wType = 'AGENT' AND a.wStatus IN ('A', 'I') AND a.wIsShareGrp = '' AND a.wAgentLevel >= 3
         AND a.wAgentCodeIn = rs.AgentCodeIn
@@ -266,7 +281,7 @@ BEGIN
         wMthEndAccountType VARCHAR(10)
     )
 
-    SET @pAgentCodeInJson = (SELECT DISTINCT AgentCodeIn FROM #tmp_Dataset FOR JSON PATH)
+    SET @pAgentCodeInJson = (SELECT DISTINCT AgentCodeIn FROM #tmp_Dataset ds FOR JSON PATH)
 
     IF @pAgentCodeInJson <> '[]' 
     BEGIN
@@ -279,7 +294,7 @@ BEGIN
     INNER JOIN #sTmp_static_AgentAccountType aType ON tmp.AgentCodeIn = aType.wAgentCodeIn
     LEFT JOIN dbo.LookUpItem acctType ON acctType.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType.RecCode =  aType.wMthEndAccountType AND acctType.RecStatus = 'A'
 
-    SELECT *
+    SELECT tmp.*
     FROM #tmp_Dataset tmp
 	ORDER BY 
         CASE WHEN @pSortUnusedASC = 1 THEN tmp.RemainingQty END,
@@ -295,7 +310,8 @@ BEGIN
         CASE WHEN @pSortCancelledASC = 1 THEN tmp.CancelledQty END,
         CASE WHEN @pSortCancelledASC = 0 THEN tmp.CancelledQty END DESC,
         CASE WHEN @pSortDeletedASC = 1 THEN tmp.DeletedQty END,
-        CASE WHEN @pSortDeletedASC = 0 THEN tmp.DeletedQty END DESC
+        CASE WHEN @pSortDeletedASC = 0 THEN tmp.DeletedQty END DESC,
+		CASE WHEN @pSortDefaultASC = 1 THEN tmp.AgentCodeDisplay END 
     OFFSET ((@pPageNum - 1) * @pPageSize) ROWS FETCH NEXT @pPageSize ROWS ONLY
 
     DROP TABLE IF EXISTS #sTmp_static_AgentAccountType

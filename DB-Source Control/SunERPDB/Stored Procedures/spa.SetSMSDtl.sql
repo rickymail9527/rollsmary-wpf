@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+-- Stored Procedure
 
 /****85- eSMSDtl ****/
 CREATE PROCEDURE [spa].[SetSMSDtl]
@@ -55,12 +56,12 @@ BEGIN
 			@dRowId		  bigint, @dSendDateTime datetime2, @dType varchar(50), @dRoomId smallint, @dMessage nvarchar(MAX), @dReferRid bigint, 
 			@dCompNo int,  @dCompCName nvarchar(30), @dActionDt datetime2,
 			@cRegId		  varchar(500), @cAgentCodeIn varchar(14), @articleV2SunPeopleUrl varchar(500),
-			@sBubbleColor	VARCHAR(7) = NULL;
+			@sBubbleColor	VARCHAR(7) = '';
 
 	DECLARE @sSunPeopleSender varchar(50) = ''
 
 	DECLARE @sDial nvarchar(10), @sPhoneNo nvarchar(500)
-	
+
 								DECLARE @slenghtDial int
 								DECLARE @sIndexOfPlus int
 
@@ -123,21 +124,21 @@ BEGIN
 
 				-- Show the Sequense on the message top
                 -- 100 - need not show site name
-				IF (SELECT TOP 1 wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SHOW_SMS_SEQNO') = 'Y' 
-				BEGIN
-					IF (SELECT TOP 1 wValue FROM Rollsmary.dbo.mSysTable WHERE wItemCode = 'ON_TELB') = 'Y' BEGIN
-					-- Tranditional Chinese to Simplified Chinese
-						IF @pLang = 'CHN'
-							SET @lSeqNoMessage = CASE @lRoomId WHEN 15 THEN N'会计' WHEN 102 THEN N'環球貴賓會户口理财' END + CHAR(13)+CHAR(10);
-						ELSE
-							SET @lSeqNoMessage = CASE @lRoomId WHEN 15 THEN N'會計' WHEN 102 THEN N'環球貴賓會戶口理財' END + CHAR(13)+CHAR(10);
-					END ELSE BEGIN
-						IF @pLang = 'CHN'
-							SET @lSeqNoMessage = CASE @lRoomId WHEN 15 THEN N'会计' WHEN 102 THEN N'太阳城户口理财' END + CHAR(13)+CHAR(10);
-						ELSE
-							SET @lSeqNoMessage = CASE @lRoomId WHEN 15 THEN N'會計' WHEN 102 THEN N'太陽城戶口理財' END + CHAR(13)+CHAR(10);
-					END
-				END
+				--IF (SELECT TOP 1 wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SHOW_SMS_SEQNO') = 'Y' 
+				--BEGIN
+				--	IF (SELECT TOP 1 wValue FROM Rollsmary.dbo.mSysTable WHERE wItemCode = 'ON_TELB') = 'Y' BEGIN
+				--	-- Tranditional Chinese to Simplified Chinese
+				--		IF @pLang = 'CHN'
+				--			SET @lSeqNoMessage = CASE @lRoomId WHEN 15 THEN N'会计' WHEN 102 THEN N'環球貴賓會户口理财' END + CHAR(13)+CHAR(10);
+				--		ELSE
+				--			SET @lSeqNoMessage = CASE @lRoomId WHEN 15 THEN N'會計' WHEN 102 THEN N'環球貴賓會戶口理財' END + CHAR(13)+CHAR(10);
+				--	END ELSE BEGIN
+				--		IF @pLang = 'CHN'
+				--			SET @lSeqNoMessage = CASE @lRoomId WHEN 15 THEN N'会计' WHEN 102 THEN N'太阳城户口理财' END + CHAR(13)+CHAR(10);
+				--		ELSE
+				--			SET @lSeqNoMessage = CASE @lRoomId WHEN 15 THEN N'會計' WHEN 102 THEN N'太陽城戶口理財' END + CHAR(13)+CHAR(10);
+				--	END
+				--END
 
 				SET @lMessage = @dMessage;
 				IF (SELECT TOP 1 wValue FROM RollsMary.dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_SMS_MULTLANG') = 'Y' AND @dType NOT IN ('SMS_ROLLDAILY', 'SMS_IOUWARN')
@@ -149,6 +150,7 @@ BEGIN
 					SET @lSeqNoMessage = (CASE @pLang WHEN 'HKG' THEN N'[手動重發] ' WHEN 'CHN' THEN N'[手动重发] ' ELSE N'[Manual Resend] ' END) + @lSeqNoMessage
 				END
 				-- USE APP NOTIFICATION
+				/*
 				IF ISNULL(@pAppsID, '') <> ''
 				BEGIN
 					SET @pSMSProvider = 'GCM';
@@ -198,7 +200,7 @@ BEGIN
 					END 
 					CLOSE curOpApps
 					DEALLOCATE curOpApps
-				END
+				END*/
 
 				-- USE SMS
 				IF @pSendSMS = 'Y'
@@ -212,6 +214,12 @@ BEGIN
 							'SMS_ROLLING_CASH','SMS_ROLLING_CASH_RTN') BEGIN
 						SET @sSunPeopleSender = 'trade.sunpeople@suncity-group.com'
 					END
+
+					-- SunSupreme OTP 改為AWS 發送
+					--IF @dType IN ('SFV2_ONETIME_PASSWORD') AND @lTel = '+853-66121545'
+					--BEGIN
+					--	SET @pSMSProvider = 'SMS_SS_AWS'
+					--END
 
 					-- Sender from SMSFlowSet
 					IF ISNULL(@pSender, '') <> ''
@@ -229,34 +237,34 @@ BEGIN
 					DECLARE @sMaskName NVARCHAR(100)
 					DECLARE @sUnMaskNameTag NVARCHAR(100)
 					DECLARE @sUnMaskName NVARCHAR(100)
-					
+
 					WHILE @sMaskMessage LIKE N'%&*&%' OR @sMaskMessage LIKE N'%&#&%' BEGIN
-					
+
 						SET @sMaskNameTag = ''
 						SET @sMaskName = ''
 						SET @sUnMaskNameTag = ''
 						SET @sUnMaskName = ''
-						
+
 						IF @sMaskMessage LIKE N'%&*&%' BEGIN
 						SET @sIndexStartM = CHARINDEX('&*&',@sMaskMessage)
 						SET @sIndexEndM = CHARINDEX('&*&',@sMaskMessage, @sIndexStartM+3)
 						SET @sMaskNameTag = SUBSTRING(@sMaskMessage,@sIndexStartM,((@sIndexEndM+3) - @sIndexStartM))
 						SET @sMaskName = SUBSTRING(@sMaskMessage,@sIndexStartM+3,(@sIndexEndM - (@sIndexStartM+3)))
 						END
-						
+
 						IF @sMaskMessage LIKE N'%&#&%' BEGIN
 						SET @sIndexStartUM = CHARINDEX('&#&',@sUnMaskMessage)
 						SET @sIndexEndUM = CHARINDEX('&#&',@sUnMaskMessage, @sIndexStartUM+3)
 						SET @sUnMaskNameTag = SUBSTRING(@sUnMaskMessage,@sIndexStartUM,((@sIndexEndUM+3) - @sIndexStartUM))
 						SET @sUnMaskName = SUBSTRING(@sUnMaskMessage,@sIndexStartUM+3,(@sIndexEndUM - (@sIndexStartUM+3)))
 						END 
-						
+
 						SET @sMaskMessage = REPLACE(@sMaskMessage,@sMaskNameTag,@sMaskName)
 						SET @sMaskMessage = REPLACE(@sMaskMessage,@sUnMaskNameTag,'')
 						SET @sUnMaskMessage = REPLACE(@sUnMaskMessage,@sUnMaskNameTag,@sUnMaskName)
 						SET @sUnMaskMessage = REPLACE(@sUnMaskMessage,@sMaskNameTag,'')
-					
-					
+
+
 					END
 
 					SET @lSeqNoMessage = @sUnMaskMessage;
@@ -290,11 +298,13 @@ BEGIN
 						--		@pErrMsg = @pErrMsg OUTPUT;
 						--	--)
 						END
+						/*
 						ELSE 
 						IF @pSMSProvider = 'SUNPPL' 
 						BEGIN
 							SET @pStatus = 'O';
 							SET @lJson = ''
+							SET @sBubbleColor = ''
 
 							---------------- OP#39492 客人入場/加彩/離場SMS按條件加入底色 ----------------
 							IF @dType IN ('PITTRAN_CHECKIN', 'PITTRAN_CHECKOUT') AND EXISTS (
@@ -305,16 +315,20 @@ BEGIN
 									AND g.CompNo IN (21, 80, 90, 61, 23, 50, 29, 26, 70, 16, 27, 40, 10, 86, 25, 85)
 									AND @pTel LIKE CONCAT('%', t.Tel, '%'))
 							BEGIN
-								IF NOT EXISTS (
-									SELECT f.*, a.wAgentCodeIn 
+								IF (
+									SELECT COUNT(1)
 									FROM RollsMary.dbo.mAgentFollow f
-									INNER JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = f.wAgentCodeIn
+									INNER JOIN Rollsmary.dbo.mAgentFollowDtl AS mafd ON mafd.wAgentFollowRid = f.wOrgRID AND mafd.wStatus = f.wStatus AND mafd.wYearMth = f.wYearMth
+									INNER JOIN Rollsmary.dbo.mDepartment AS md ON md.RowID = f.wDeptRid
 									INNER JOIN RollsMary.dbo.mTeam mt ON mt.RowID = f.wTeamRid
-									WHERE f.wStatus <> 'T' AND a.wAgentCodeIn = @pAgentCodeIn AND mt.wName <> N'客戶推廣-C'
-								)
+									WHERE f.wStatus <> 'T' AND f.wAgentCodeIn = @pAgentCodeIn AND mt.wName <> N'客戶推廣-C' AND f.wYearMth = ''
+								) = 0
 								BEGIN 
 									SET @sBubbleColor = '#FEF6E6'
-								END
+								END 
+								ELSE BEGIN
+									SET @sBubbleColor = ''
+								END 
 							END
 							--------------------------------------------------------------------------------
 
@@ -350,7 +364,7 @@ BEGIN
 									SET @lJson = @lJson + '&bubble_color=' + @sBubbleColor + '&text_color=#D55C5C&ts_color=#D55C5C';
 								END
 							END
-							
+
 							--+'&token=4f022cc8c8b0cb221f4082b7cb2d750a&senderName=Rollex&uuid=' + CAST(@sRowID AS VARCHAR(20));
 							--SET @lJson = dbo.fn_UrlEncode(@lJson);
 
@@ -521,7 +535,7 @@ BEGIN
 									) AS base
 								FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES
 							);
-							
+
 							IF (ISNULL(@lJson, '') = '')
 							BEGIN
 								SET @pErrMsg = 'Json is empty. @pExtraPostData must be set correctly when using ARTICLE_V2 API';
@@ -552,7 +566,7 @@ BEGIN
 							--IF @dType <> 'SMS_ONETIME_PW' BEGIN
 								SET @pStatus = 'O';
 								SET @lJson = ''
-								
+
 								SET @sIndexOfPlus = charIndex('+',@lTel,0)
 								SET @slenghtDial = charIndex('-',@lTel,0)
 								SET @sDial = SUBSTRING(@lTel,@sIndexOfPlus+1,@slenghtDial-1-@sIndexOfPlus)
@@ -562,37 +576,56 @@ BEGIN
 									SET @dCompCName = N'戶口理財'
 									SET @dCompNo = 9990
 								END
-								
-								SELECT @sDial,@sPhoneNo
-								SET @lJson = @lJson + 'sms_message='+ ISNULL(@lSeqNoMessage,'') + '&dial_code='+ ISNULL(@sDial, '') + '&phone_no='+ISNULL(@sPhoneNo, '')+
-									'&messageid='+CAST(@pRefRowID AS varchar(30))+'&agent_codein='+@pAgentCodeIn+'&datetime='+CAST(@dSendDateTime AS varchar(20))+'&sms_type='+ISNULL(@dType,'')+
-									'&company_no='+CAST((CASE WHEN ISNULL(@dCompNo,0) = 0 THEN 95 ELSE @dCompNo END) AS varchar(10))+'&company_name='+
-									(CASE WHEN ISNULL(@dCompCName,'') = '' THEN N'中央賬房' ELSE @dCompCName END) +'&sms_grp=';
-								--+'&token=4f022cc8c8b0cb221f4082b7cb2d750a&senderName=Rollex&uuid=' + CAST(@sRowID AS VARCHAR(20));
-								--SET @lJson = dbo.fn_UrlEncode(@lJson);
 
-								EXEC spa.WriteApiLog
-								--(
-									@pCompNo = @pMainCompNo,
-									@pApiName = 'sms_sunsms',
-									@pQueryStr = @smsSunSMSUrl,
-									@pPostData = @lJson,
-									@pTranType = 'O',
-									@pSrc = 'MARY',
-									@pResponse = '',
-									@pFailCnt = 0,
-									@pReferRID = @sRowID,
-									@pStatus = 'O',
-									@pActionDt = @dActionDt,
-									@pType = '',
-									@pRtnCode = @pErrCode OUTPUT,
-									@pErrMsg = @pErrMsg OUTPUT;
-								--)
-								
+								SELECT @sDial,@sPhoneNo
+								----2021-03-02 OP#43046 暫停同步查數易APPS API
+								--SET @lJson = @lJson + 'sms_message='+ ISNULL(@lSeqNoMessage,'') + '&dial_code='+ ISNULL(@sDial, '') + '&phone_no='+ISNULL(@sPhoneNo, '')+
+								--	'&messageid='+CAST(@pRefRowID AS varchar(30))+'&agent_codein='+@pAgentCodeIn+'&datetime='+CAST(@dSendDateTime AS varchar(20))+'&sms_type='+ISNULL(@dType,'')+
+								--	'&company_no='+CAST((CASE WHEN ISNULL(@dCompNo,0) = 0 THEN 95 ELSE @dCompNo END) AS varchar(10))+'&company_name='+
+								--	(CASE WHEN ISNULL(@dCompCName,'') = '' THEN N'中央賬房' ELSE @dCompCName END) +'&sms_grp=';
+								----+'&token=4f022cc8c8b0cb221f4082b7cb2d750a&senderName=Rollex&uuid=' + CAST(@sRowID AS VARCHAR(20));
+								----SET @lJson = dbo.fn_UrlEncode(@lJson);
+								--IF @dType NOT IN (
+								--				'SMS_CRM_AIRTICKETBOOKING_REMINDER',
+								--				'SMS_CRM_AIRTICKETBOOKING_WAIT_REMINDER',
+								--				'SMS_CRM_CHECKINBOOKING_REMINDER',
+								--				'SMS_CRM_FERRYBOOKING_REMINDER',
+								--				'SMS_CRM_HELIBOOKING_REMINDER',
+								--				'SMS_CRM_LEADINGBOOKING_REMINDER',
+								--				'SMS_CRM_PICKUPDROPOFFBOOKING_REMINDER',
+								--				'SMS_CRM_PRIVATEPLANEBOOKING_REMINDER',
+								--				'SMS_CRM_ROOMBOOKING_COLLECTKEY',
+								--				'SMS_CRM_ROOMBOOKING_REMINDER',
+								--				'SMS_CRM_ROOMBOOKINGAGENCY_REMINDER',
+								--				'SMS_CRM_SHOWBOOKING_REMIND',
+								--				'SMS_CRM_SHOWBOOKING_REMINDER',
+								--				'SMS_CRM_TOURGUIDEBOOKING_REMINDER',
+								--				'SMS_CRM_TRAVELPACKAGEBOOKING_REMINDER') BEGIN
+								--EXEC spa.WriteApiLog
+								----(
+								--	@pCompNo = @pMainCompNo,
+								--	@pApiName = 'sms_sunsms',
+								--	@pQueryStr = @smsSunSMSUrl,
+								--	@pPostData = @lJson,
+								--	@pTranType = 'O',
+								--	@pSrc = 'MARY',
+								--	@pResponse = '',
+								--	@pFailCnt = 0,
+								--	@pReferRID = @sRowID,
+								--	@pStatus = 'O',
+								--	@pActionDt = @dActionDt,
+								--	@pType = '',
+								--	@pRtnCode = @pErrCode OUTPUT,
+								--	@pErrMsg = @pErrMsg OUTPUT;
+								----)
+								--END
+								--ELSE BEGIN 
+								--	SET @pSendSMS = 'N'
+								--END
 								-----------------------------------
 								-- SunFinance V2 Insert Unread Messge Record 
 								DECLARE @SMSJson nvarchar(max) = '';
-								
+
 								SELECT @SMSJson = (
 									SELECT
 											ISNULL(@sDial, '') AS wDialCode,
@@ -605,7 +638,7 @@ BEGIN
 									FOR JSON PATH, WITHOUT_ARRAY_WRAPPER 
 								);
 
-								EXEC [SUNERP].[spa].[SetProcessFinanceAppsSMS] 'SET_SMS_RECORD', @SMSJson, @pErrCode, @pErrMsg, 0
+								EXEC [SUNERP].[spa].[SetProcessFinanceAppsSMS] 'SET_SMS_RECORD', @SMSJson,'INTERNATIONAL', @pErrCode, @pErrMsg, 0
 								-----------------------------------
 
 								-- SunFinance V2 Push notification
@@ -619,7 +652,8 @@ BEGIN
 									) > 0 
 								BEGIN
 									SELECT ROW_NUMBER() OVER (ORDER BY fart.AppsId) AS RunID,
-										fart.AppsId
+										fart.AppsId,
+										fart.AppType
 									INTO #sTokenList
 									FROM SUNERP.dbo.FinAppRefreshToken fart 
 									WHERE (RIGHT(fart.AppsId, 4) = '|ios' OR RIGHT(fart.AppsId, 8) = '|android')
@@ -635,8 +669,10 @@ BEGIN
 									WHILE @sRunIndex <= @sRunCnt
 									BEGIN
 										DECLARE @sAppsID VARCHAR(80) = ''
+										DECLARE @sAppType VARCHAR(20) = ''
 
-										SELECT @sAppsID = AppsId
+										SELECT @sAppsID = AppsId,
+											@sAppType = AppType
 										FROM #sTokenList
 										WHERE RunID = @sRunIndex
 
@@ -647,7 +683,7 @@ BEGIN
 											SET @sMessageID = CAST(@pRefRowID AS VARCHAR(30))
 										END
 
-										
+
 										SELECT @lJson = (
 											SELECT @sAppsID AS appsId,
 													--CAST(@pRefRowID AS VARCHAR(30)) AS messageId,
@@ -658,11 +694,12 @@ BEGIN
 													ISNULL(@sPhoneNo, '') AS phoneNo,
 													'SMS' AS actionType,
 													'' AS extra,
-													ISNULL(@dType,'') AS typeCd
+													ISNULL(@dType,'') AS typeCd,
+													@sAppType AS appType
 											FOR JSON PATH, WITHOUT_ARRAY_WRAPPER 
 										);
 
-										EXEC spa.WriteApiLog
+										EXEC Rollsmary.spa.WriteApiLog
 										--(
 											@pCompNo = @pMainCompNo,
 											@pApiName = 'SFAPPS_API_AgentMessage',
@@ -680,12 +717,12 @@ BEGIN
 											@pErrMsg = @pErrMsg OUTPUT;
 										--)
 
-										
+
 
 										SET @sRunIndex = @sRunIndex + 1
 									END
 								END
-								
+
 							--END
 						END
 						ELSE IF @pSMSProvider = 'SMS_SC'
@@ -700,7 +737,7 @@ BEGIN
 								SET @slenghtDial = charIndex('-',@lTel,0)
 								SET @sDial = SUBSTRING(@lTel,@sIndexOfPlus+1,@slenghtDial-1-@sIndexOfPlus)
 								SET @sPhoneNo = SUBSTRING(@lTel,@slenghtDial+1,500)
-								
+
 								SET @lJson = '{"prefix":"'+ ISNULL(@sDial, '') + '",' + 
 										'"number":"' + ISNULL(@sPhoneNo, '') + '",' +
 										'"service":"rollsmary",' +
@@ -712,7 +749,28 @@ BEGIN
 										}'
 								--+'&token=4f022cc8c8b0cb221f4082b7cb2d750a&senderName=Rollex&uuid=' + CAST(@sRowID AS VARCHAR(20));
 								--SET @lJson = dbo.fn_UrlEncode(@lJson);
-
+								IF @dType NOT IN ('ACCOUNTTYPE_KEEP',
+												'ACCOUNTTYPE_UP',
+												'ROLLINGDAILY_V3',
+												'ACCOUNTTYPE_REMIND',
+												'SMS_CRM_PURCHASE_REMINDER',
+												'SMS_CRM_AIRTICKETBOOKING_REMINDER',
+												'SMS_CRM_AIRTICKETBOOKING_WAIT_REMINDER',
+												'SMS_CRM_CHECKINBOOKING_REMINDER',
+												'SMS_CRM_FERRYBOOKING_REMINDER',
+												'SMS_CRM_HELIBOOKING_REMINDER',
+												'SMS_CRM_LEADINGBOOKING_REMINDER',
+												'SMS_CRM_PICKUPDROPOFFBOOKING_REMINDER',
+												'SMS_CRM_PRIVATEPLANEBOOKING_REMINDER',
+												'SMS_CRM_ROOMBOOKING_COLLECTKEY',
+												'SMS_CRM_ROOMBOOKING_REMINDER',
+												'SMS_CRM_ROOMBOOKINGAGENCY_REMINDER',
+												'SMS_CRM_SHOWBOOKING_REMIND',
+												'SMS_CRM_SHOWBOOKING_REMINDER',
+												'SMS_CRM_TOURGUIDEBOOKING_REMINDER',
+												'SMS_CRM_TRAVELPACKAGEBOOKING_REMINDER',
+												'SMS_WELCOME_UPAGENT_NOTICE',
+												'SMS_WELCOME') BEGIN
 								EXEC [spa].[WriteApiLog]
 								--(
 									@pCompNo = @pMainCompNo,
@@ -730,9 +788,13 @@ BEGIN
 									@pRtnCode = @pErrCode OUTPUT,
 									@pErrMsg = @pErrMsg OUTPUT;
 								--)
+								END
+								ELSE BEGIN 
+									SET @pSendSMS = 'N'
+								END
 							--END
 						END
-						ELSE --UO
+						ELSE IF @pSMSProvider = 'SMS_SS_AWS' -- SunSupreme OTP
 						BEGIN
 							SET @lSeqNoMessage = @sMaskMessage;
 							IF ((@lSeqNoMessage LIKE N'%V%') OR (@lSeqNoMessage LIKE N'%赖%')) AND @lTel LIKE '%+86%' BEGIN
@@ -743,18 +805,14 @@ BEGIN
 							SET @lJson = @lJson + '&type=1&returnMode=1&username='+ ISNULL(@smsid,'') + '&password='+ ISNULL(@smspw,'') +'&company=3&number='+ ISNULL(@lTel, '') +'&content='+ ISNULL(@lSeqNoMessage,'')
 								+ '&roomId='+ CAST(@dRoomId AS varchar(10)) + '&FromSQL=1&flag='+ISNULL(@lOutputFlag,'2') + '&uuid=' + CAST(@sRowID AS VARCHAR(20)); --+ '&content='+ ISNULL(@lSeqNoMessage,'');
 							-- SET @lJson = dbo.fn_UrlEncode(@lJson);
-                            
-                            -- Temp Fix for encoding issue
-                            -- SET @lJson = REPLACE(REPLACE(REPLACE(REPLACE(@lJson, '%3d', '='), '%26', '&'), '+', '%2B'), ' ', '+');
-                            
-							EXEC spa.WriteApiLog
-							--(
+
+ 							EXEC spa.WriteApiLog
 								@pCompNo = @pMainCompNo,
-								@pApiName = 'sms',
+								@pApiName = 'SMS_SS_AWS',
 								@pQueryStr = @smsProviderUrl,
 								@pPostData = @lJson,
 								@pTranType = 'O',
-								@pSrc = 'MARY',
+								@pSrc = 'SS',
 								@pResponse = '',
 								@pFailCnt = 0,
 								@pReferRID = @sRowID,
@@ -763,8 +821,120 @@ BEGIN
 								@pType = '',
 								@pRtnCode = @pErrCode OUTPUT,
 								@pErrMsg = @pErrMsg OUTPUT;
-							--)
-							SET @pSMSProvider = 'UO';
+					
+						END*/
+						ELSE --UO
+						BEGIN
+							SET @lSeqNoMessage = @sMaskMessage;
+							--IF ((@lSeqNoMessage LIKE N'%V%') OR (@lSeqNoMessage LIKE N'%赖%')) AND @lTel LIKE '%+86%' BEGIN
+							--	SET @dRoomId = IIF(@dRoomId = 301, 503, @dRoomId + 400)
+							--END
+							
+							-- 只發送 +63 電話號碼
+							--IF (@dType IN ('SMS_MANUAL'))
+							IF (1 = 1)
+							BEGIN
+								SET @lJson = ''
+								SET @lJson = @lJson + '&type=1&returnMode=1&username='+ ISNULL(@smsid,'') + '&password='+ ISNULL(@smspw,'') +'&company=3&number='+ ISNULL(@lTel, '') +'&content='+ ISNULL(@lSeqNoMessage,'')
+									+ '&roomId='+ CAST(@dRoomId AS varchar(10)) + '&FromSQL=1&flag='+ISNULL(@lOutputFlag,'2') + '&uuid=' + CAST(@sRowID AS VARCHAR(20)); --+ '&content='+ ISNULL(@lSeqNoMessage,'');
+								-- SET @lJson = dbo.fn_UrlEncode(@lJson);
+
+								-- Temp Fix for encoding issue
+								-- SET @lJson = REPLACE(REPLACE(REPLACE(REPLACE(@lJson, '%3d', '='), '%26', '&'), '+', '%2B'), ' ', '+');
+								--IF @dType NOT IN ('ACCOUNTTYPE_KEEP',
+								--					'ACCOUNTTYPE_UP',
+								--					'ROLLINGDAILY_V3',
+								--					'ACCOUNTTYPE_REMIND',
+								--					'SMS_CRM_PURCHASE_REMINDER',
+								--					'SMS_CRM_AIRTICKETBOOKING_REMINDER',
+								--					'SMS_CRM_AIRTICKETBOOKING_WAIT_REMINDER',
+								--					'SMS_CRM_CHECKINBOOKING_REMINDER',
+								--					'SMS_CRM_FERRYBOOKING_REMINDER',
+								--					'SMS_CRM_HELIBOOKING_REMINDER',
+								--					'SMS_CRM_LEADINGBOOKING_REMINDER',
+								--					'SMS_CRM_PICKUPDROPOFFBOOKING_REMINDER',
+								--					'SMS_CRM_PRIVATEPLANEBOOKING_REMINDER',
+								--					'SMS_CRM_ROOMBOOKING_COLLECTKEY',
+								--					'SMS_CRM_ROOMBOOKING_REMINDER',
+								--					'SMS_CRM_ROOMBOOKINGAGENCY_REMINDER',
+								--					'SMS_CRM_SHOWBOOKING_REMIND',
+								--					'SMS_CRM_SHOWBOOKING_REMINDER',
+								--					'SMS_CRM_TOURGUIDEBOOKING_REMINDER',
+								--					'SMS_CRM_TRAVELPACKAGEBOOKING_REMINDER',
+								--					'SMS_WELCOME_UPAGENT_NOTICE',
+								--					'SMS_WELCOME') 
+								IF @dType IN (
+									'SMS_STORE',
+									--'SMS_ROLLING_CASH_RTN',
+									'SMS_ROLLING_CASH',
+									'SMS_TRANSFER_CENTRE',
+									'SMS_AGENTUPD',
+									'SMS_IOU',
+									--'SMS_CHIPI',
+									'SMS_IOURTN',
+									'SMS_CREDIT',
+									'SMS_WELCOME_UPAGENT_NOTICE',
+									'SMS_WELCOME',
+
+									'TABLEROLL',
+									'PITTRAN_TABLEROLL',
+
+									'MTB_TELB_AGENT_WEBPW',
+									'MTB_TELB_AGENT_RESET_WEBPW',
+									'MTB_TELB_WALLET',
+									'MTB_TELB_NEWCUSTOMER',
+									'MTB_TELB_RESENDPW',
+									'MTB_TELB_RESETPW',
+									'MTB_TELB_WALLET_AGENT_ASSIGN_POINT',
+									'MTB_TELB_WALLET_CUST_FUND_OUT',
+									'MTB_TELB_STARTBET',
+
+									'SMS_MANUAL'
+								)
+								BEGIN
+
+									--SMS
+									--EXEC spa.WriteApiLog
+									----(
+									--	@pCompNo = @pMainCompNo,
+									--	@pApiName = 'sms_access_you',
+									--	@pQueryStr = 'https://basic.accessyou-api.com/sms/sendsms-utf8-senderid.php',
+									--	@pPostData = @lJson,
+									--	@pTranType = 'O',
+									--	@pSrc = 'MARY',
+									--	@pResponse = '',
+									--	@pFailCnt = 0,
+									--	@pReferRID = @sRowID,
+									--	@pStatus = 'O',
+									--	@pActionDt = @dActionDt,
+									--	@pType = '',
+									--	@pRtnCode = @pErrCode OUTPUT,
+									--	@pErrMsg = @pErrMsg OUTPUT;
+
+									--Apps
+									DECLARE @vXML XML
+
+									SELECT @vXML=
+									(SELECT @lTel		AS Tel,
+											@pLang		AS Lang
+									FOR XML RAW('Record'), ROOT('DataSet'))
+
+									EXEC RollsMary.spa.SetQueProcs @pProcsType = 'FCM',             -- varchar(50)
+														 @pSpParamXML = @vXML,          -- xml
+														 @pErrCode = @pErrCode OUTPUT, -- int
+														 @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+
+								END
+								ELSE BEGIN 
+										SET @pSendSMS = 'N'
+									END
+								--)
+								SET @pSMSProvider = 'UO';
+							END
+							ELSE 
+							BEGIN 
+								SET @pSendSMS = 'N'
+							END
 						END
 					END
 					ELSE
@@ -802,9 +972,10 @@ BEGIN
 			END
 			--- end
 			*/
-			IF (@pSMSProvider = 'SUNSMS' AND @dType <> 'SMS_ONETIME_PW') OR  @pSMSProvider <> 'SUNSMS' BEGIN
-
-			INSERT INTO dbo.SMSDtl (RowID, RefRowID, AgentCodeIn,Tel, SendDateTime, RecStatus, TranID, ReportDateTime, DoneDateTime, Lang, SeqNo, AppsID, AppsStatus
+			-- OTP no need insert smsDtl
+			IF (@pSMSProvider = 'SUNSMS' AND @dType NOT IN ('SMS_ONETIME_PW', 'SFV2_ONETIME_PASSWORD')) OR  @pSMSProvider <> 'SUNSMS' 
+			BEGIN 
+				INSERT INTO dbo.SMSDtl (RowID, RefRowID, AgentCodeIn,Tel, SendDateTime, RecStatus, TranID, ReportDateTime, DoneDateTime, Lang, SeqNo, AppsID, AppsStatus
 				,AppReadStatus, SendSMS, SMSProvider)
 				VALUES (@sRowID, @pRefRowID, @pAgentCodeIn, @pTel, @pSendDateTime, @pStatus, @pTranID, @pReportDateTime, @pDoneDateTime, @pLang, @pSeqNo, @pAppsID, @pAppsStatus
 					,@pAppReadStatus, @pSendSMS, @pSMSProvider);
@@ -845,6 +1016,11 @@ BEGIN
 	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'DB', 'ERROR', @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
 	END CATCH
 END
+
+
+
+
+
 
 
 

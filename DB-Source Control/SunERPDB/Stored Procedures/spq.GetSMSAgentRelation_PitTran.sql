@@ -12,7 +12,7 @@ CREATE PROCEDURE [spq].[GetSMSAgentRelation_PitTran]
     @pAgentCodeIn VARCHAR(14),
     @pOtherAgent  CHAR(1)       = 'N', -- N = 相關戶口 | Y = 其他戶口
     @pCustCName   NVARCHAR(100) = N'',
-    @pCustIDNo    VARCHAR(30)   = '',
+    @pCustIDNo    VARCHAR(MAX)   = '',
 	@pBirthDate	  DATE			= NULL
 AS
 --DECLARE
@@ -279,6 +279,7 @@ BEGIN
 			   related.wBirthDate,
 			   'N'                   AS wIsManual
 		FROM RollsMary.dbo.mAgent       AS ma
+		CROSS APPLY STRING_SPLIT(@pCustIDNo, '|') AS ss
 		INNER JOIN RollsMary.dbo.mAgent AS related
 			ON related.wUpLvlAgentCodeIn = ma.wAgentCodeIn
 			   AND related.wCName = @pCustCName
@@ -286,7 +287,8 @@ BEGIN
 			   AND
 			   (
 				   (
-					   related.wIDNo = @pCustIDNo
+					   --related.wIDNo = @pCustIDNo
+					   related.wIDNo = ss.value
 					   AND ISNULL(@pCustIDNo, '') <> ''
 				   )
 				   OR

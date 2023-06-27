@@ -2,6 +2,9 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
+
+
 CREATE PROC [apiGet].[SUN_GetAgentApplicationListByStatus]
 (   
 	  @pUserID BIGINT,
@@ -78,7 +81,7 @@ SET NOCOUNT ON
 	BEGIN
 		SET @sKeywords = '%' + @sKeywords + '%'
 	END
-	
+
 	DECLARE @sSelectedTypeMapping TABLE (
 		RecType VARCHAR(30),
 		ApproverGroupType VARCHAR(20)
@@ -110,7 +113,52 @@ SET NOCOUNT ON
 			AND
 				recType.RecCode = m.ParentCode)
 
-	;WITH cteResult AS (
+	;WITH cteMainType AS
+	(
+		SELECT alad.RefRID,
+			   STRING_AGG(CAST(alad.MainType AS VARCHAR(MAX)), '|') AS MainType,
+			   'AGLABEL_APP' AS SubRecType
+		FROM dbo.AgentLabelApplicationDtl AS alad
+		WHERE alad.RecStatus = 'A'
+		GROUP BY alad.RefRID
+		UNION
+		SELECT rad.RefRID,
+			   STRING_AGG(CAST(rad.MainType AS VARCHAR(MAX)), '|') AS MainType,
+			   'ROLLING_APP' AS SubRecType
+		FROM dbo.RollingApplicationDtl AS rad
+		WHERE rad.RecStatus = 'A'
+		GROUP BY rad.RefRID
+		UNION
+		SELECT aiad.RefRID,
+			   STRING_AGG(CAST(aiad.MainType AS VARCHAR(MAX)), '|') AS MainType,
+			   'ACCTINFO_APP' AS SubRecType
+		FROM dbo.AccountInfoApplicationDtl AS aiad
+		WHERE aiad.RecStatus = 'A'
+		GROUP BY aiad.RefRID
+		UNION
+		SELECT rad.RefRID,
+			   STRING_AGG(CAST(rad.MainType AS VARCHAR(MAX)), '|') AS MainType,
+			   'REBATE_APP' AS SubRecType
+		FROM dbo.RebateApplicationDtl AS rad
+		WHERE rad.RecStatus = 'A'
+		GROUP BY rad.RefRID
+		UNION
+		SELECT irad.RefRID,
+			   STRING_AGG(CAST(irad.MainType AS VARCHAR(MAX)), '|') AS MainType,
+			   'INSREBATE_APP' AS SubRecType
+		FROM dbo.InstantRebateApplicationDtl AS irad
+		WHERE irad.RecStatus = 'A'
+		GROUP BY irad.RefRID
+		-- OP#44264 現金客設定
+		UNION
+		SELECT  mecad.RefRID,
+				STRING_AGG(CAST(mecad.MainType AS VARCHAR(MAX)),'|') AS MainType,
+				'MTHENDCOMM_APP' AS SubRecType
+		FROM dbo.MthEndCommissionApplicationDtl AS mecad
+		WHERE mecad.RecStatus = 'A'
+		GROUP BY mecad.RefRID
+	), 
+	cteResult AS (
 		SELECT
 			aga.RowID,
 			aga.RefNo,
@@ -123,18 +171,19 @@ SET NOCOUNT ON
 			wAgentCode_Display AS AgentCode_Display,
 			a.wCName AS AgentCName,
 			a.wEName AS AgentEName,
-			a.wNickName AS AgentNickName,
+			ISNULL(a.wNickName, '') AS AgentNickName,
 			a.wAccountType AS AgentAccountType,
 			a.wAgentType AS AgentType,
 			aga.AppliedBy,
 			appliedBy.wCName AS AppliedByName,
 			aga.AppliedDt,
-			string_agg(al2.LabelTitle, '|') AS AgentAccountTypeLabelTitleList,
-			string_agg(al2.FontColor, '|') AS AgentAccountTypeLabelFontColorList,
-			string_agg(al2.BackgroundColor, '|') AS AgentAccountTypeLabelBackgroundColorList,
-			string_agg(al.LabelTitle, '|') AS AgentTypeLabelTitleList,
-			string_agg(al.FontColor, '|') AS AgentTypeLabelFontColorList,
-			string_agg(al.BackgroundColor, '|') AS AgentTypeLabelBackgroundColorList
+			STRING_AGG(al2.LabelTitle, '|') AS AgentAccountTypeLabelTitleList,
+			STRING_AGG(al2.FontColor, '|') AS AgentAccountTypeLabelFontColorList,
+			STRING_AGG(al2.BackgroundColor, '|') AS AgentAccountTypeLabelBackgroundColorList,
+			STRING_AGG(al.LabelTitle, '|') AS AgentTypeLabelTitleList,
+			STRING_AGG(al.FontColor, '|') AS AgentTypeLabelFontColorList,
+			STRING_AGG(al.BackgroundColor, '|') AS AgentTypeLabelBackgroundColorList,
+			ISNULL(mt.MainType, '') AS MainType
 		FROM
 			[dbo].[AgentApplication] aga
 		INNER JOIN
@@ -147,7 +196,8 @@ SET NOCOUNT ON
 				a.GroupType,
 				SUM(CASE WHEN ApproverType = 'REVIEWER' THEN 1 ELSE 0 END) AS IsReviewer,
 				SUM(CASE WHEN ApproverType = 'APPROVER' THEN 1 ELSE 0 END) AS IsApprover,
-				SUM(CASE WHEN ApproverType = 'READONLY' THEN 1 ELSE 0 END) AS IsReadOnly
+				SUM(CASE WHEN ApproverType = 'READONLY' THEN 1 ELSE 0 END) AS IsReadOnly,
+				SUM(CASE WHEN ApproverType = 'READCREATOR' THEN 1 ELSE 0 END) AS IsReadCreator
 			FROM 
 				Approver a
 			WHERE 
@@ -157,7 +207,7 @@ SET NOCOUNT ON
 			AND 
 				UserID = @pUserID
 			AND
-				ApproverType IN ('REVIEWER', 'APPROVER', 'READONLY')
+				ApproverType IN ('REVIEWER', 'APPROVER', 'READONLY', 'READCREATOR')
 			GROUP BY
 				a.GroupType
 		) approver
@@ -174,12 +224,15 @@ SET NOCOUNT ON
 		LEFT JOIN 
 			[dbo].[AgentLabel] al2
 		ON 'ACCTYPE' + a.wAccountType = al2.LabelCode AND al2.RecStatus = 'A'
+		LEFT JOIN cteMainType     AS mt
+		ON mt.SubRecType = aga.SubRecType
+		   AND mt.RefRID = aga.AppRID
 		WHERE
 			(@sSubRecTypes = '' OR  EXISTS(SELECT 1 FROM @selectedSubRecTypes WHERE SubRecType = aga.SubRecType))
 		AND
 			(@sRecStatusKeys = '' OR EXISTS(SELECT 1 FROM @selectedRecStatuses WHERE RecStatusKey = aga.RecStatus))
 		AND
-			(@sKeywords = '' OR (wAgentCode=@pKeywords Or wAgentCode_Old=@pKeywords Or wAgentCode_Src=@pKeywords OR a.wCName LIKE @sKeywords OR a.wNickName LIKE @sKeywords OR aga.RefNo LIKE @sKeywords))
+			(@sKeywords = '' OR (wAgentCode=@pKeywords OR wAgentCode_Old=@pKeywords OR wAgentCode_Src=@pKeywords OR a.wCName LIKE @sKeywords OR a.wNickName LIKE @sKeywords OR aga.RefNo LIKE @sKeywords))
 		AND
 		(
 				aga.CreatedBy = @pUserID
@@ -189,6 +242,8 @@ SET NOCOUNT ON
 				approver.IsReviewer > 0
 			OR 
 				approver.IsReadOnly > 0
+			OR 
+				approver.IsReadCreator > 0
 			OR
 				(aga.RecStatus IN ('M', 'T') AND (approver.IsApprover > 0))
 		)
@@ -209,7 +264,8 @@ SET NOCOUNT ON
 			a.wAgentType,
 			aga.AppliedBy,
 			appliedBy.wCName,
-			aga.AppliedDt
+			aga.AppliedDt,
+			MainType
 	),
 	cteCount AS (
 		SELECT 

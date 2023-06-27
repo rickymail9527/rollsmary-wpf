@@ -1788,7 +1788,7 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 				(
 				    AgentCodeIn
 				)
-				EXEC RollsMary.spa.SetAgentExt @sXMLmAgentExt, 'U', @pMainCompNo, 'Y', @sNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT
+				EXEC RollsMary.spa.SetAgentExt @sXMLmAgentExt, 'U', @pMainCompNo, 'Y', @sNonceToken, NULL, @pErrCode OUTPUT, @pErrMsg OUTPUT
 	 
 				IF @pErrCode > 0 BEGIN
 					RAISERROR ('UPDATE SetAgent Ext ERROR', 16, 1);

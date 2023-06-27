@@ -4,7 +4,8 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [apiGet].[Finance_GetAgentCapital]
 (
-    @pAgentCodeIn VARCHAR(14)
+    @pAgentCodeIn VARCHAR(14),
+	@pAppType VARCHAR(20)=''
 	/*
        Finance App
 	   5.1 Get Agent Capital 戶口股本
@@ -29,7 +30,7 @@ BEGIN
 
 	--FOR DBML 
 	 
-	  --Select * from @sRtnLst
+	  --select * from @sRtnLst
 	  --RETURN
 	
     DECLARE @sAgentCodeIn VARCHAR(14),

@@ -4,22 +4,21 @@ CREATE TABLE [dbo].[PitTranFoodOrder]
 [CompNo] [int] NOT NULL,
 [CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [OrderTranNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranFoodOrder_AgentCodeIn] DEFAULT (''),
 [CustType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [CustReferRID] [bigint] NOT NULL,
-[CustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[CustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL,
+[LocationName] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranFoodOrder_LocationName] DEFAULT (''),
 [CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_PitTranFoodOrder_CrtTimestamp] DEFAULT ([dbo].[fnUTC8Now]()),
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranFoodOrder_RecStatus] DEFAULT ('P'),
 [UpdBy] [bigint] NOT NULL,
-[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranFoodOrder_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
-[AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranFoodOrder_AgentCodeIn] DEFAULT (''),
-[LocationName] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranFoodOrder_LocationName] DEFAULT ('')
+[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranFoodOrder_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
 )
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE TRIGGER [dbo].[trePitTranFoodOrder] ON [dbo].[PitTranFoodOrder]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -87,7 +86,6 @@ BEGIN
         DEALLOCATE curData
 	END
 END
-
 GO
-ALTER TABLE [dbo].[PitTranFoodOrder] ADD CONSTRAINT [PK_PitTranFoodOrder] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[PitTranFoodOrder] ADD CONSTRAINT [PK_PitTranFoodOrder] PRIMARY KEY CLUSTERED ([RowID])
 GO

@@ -5,21 +5,23 @@ GO
 CREATE PROCEDURE [spq].[GetSMSAgentOutstanding]
 (@pAgentCodeIn AS VARCHAR(14))
 AS
---DECLARE @pAgentCodeIn AS VARCHAR(14) = '';
+--DECLARE @pAgentCodeIn AS VARCHAR(14) = '1000010291';
 BEGIN
     SET NOCOUNT ON;
 
-  --  DECLARE @sRtn TABLE
-  --  (
-  --      AgentCodeIn            VARCHAR(14),
-  --      RealOutstanding_Sum    NUMERIC(18, 4),
-  --      RealOutstanding_OD_Sum NUMERIC(18, 4),
-		--DayPassed              INT,
-		--FreezeAmtHKD		   NUMERIC(18, 4)
-  --  );
-  --  SELECT *
-  --  FROM @sRtn AS sr;
-  --  RETURN;
+	/*
+    DECLARE @sRtn TABLE
+    (
+        AgentCodeIn            VARCHAR(14),
+        RealOutstanding_Sum    NUMERIC(18, 4),
+        RealOutstanding_OD_Sum NUMERIC(18, 4),
+		DayPassed              INT,
+		FreezeAmtHKD		   NUMERIC(18, 4)
+    );
+    SELECT *
+    FROM @sRtn AS sr;
+    RETURN;
+	--*/
 
     DECLARE @sGetAgentSummaryCredit_UpLvl_V3_ResultData TABLE
     (
@@ -208,13 +210,15 @@ BEGIN
     BEGIN
 		;WITH cteIOUList AS
 		(
-			SELECT ma.wAgentCodeIn,				   
-				   (ISNULL(miou.wFreezeAmt, 0) * ISNULL(CASE WHEN miou.wRateType = 'D' THEN scr.wFxRate ELSE miou.wFxRate END, 1)) AS FreezeAmtHKD,
-				   CASE
+			SELECT CASE
 					   WHEN miou.wMType IN ( 'Y', 'F' ) THEN DATEDIFF(DAY, ISNULL(miou.wCheckOutDateTime, miou.wCurDateTime), @sNow) - ISNULL(miou.wCreditDay, 0) + 1
 					   ELSE DATEDIFF(DAY, miou.wCurDateTime, @sNow) - ISNULL(miou.wCreditDay, 0) + 1
-				   END                                                                                                             AS DayPassed
+				   END                                                                                                             AS DayPassed,
+				   (ISNULL(miou.wFreezeAmt, 0) * ISNULL(CASE WHEN miou.wRateType = 'D' THEN scr.wFxRate ELSE miou.wFxRate END, 1)) AS FreezeAmtHKD
 			FROM RollsMary.dbo.mAgent         AS ma
+			INNER JOIN Rollsmary.dbo.mAgentLevel AS mal
+				ON ma.wAgentCodeIn = mal.wAgentCodeIn
+				AND ISNULL(mal.wExpireYearMth, '') = ''
 			LEFT JOIN RollsMary.dbo.mAgentIOU AS miou
 				ON miou.wAgentCodeIn = ma.wAgentCodeIn
 			LEFT JOIN #sCurrRate              AS scr
@@ -224,54 +228,25 @@ BEGIN
 					  OR miou.wAgentCodeIn IS NULL
 				  )
 				  AND miou.wMType <> 'CH'
-				  AND ma.wAgentCodeIn  = @pAgentCodeIn
+				  AND mal.wLvlAgentCodeIn  = @pAgentCodeIn
 		)
 		, cteIOUALL AS
 		(
-			SELECT cil.wAgentCodeIn,
-				   SUM(cil.FreezeAmtHKD) AS FreezeAmtHKD,
-				   MAX(cil.DayPassed)    AS DayPassed
+			SELECT MAX(cil.DayPassed)    AS DayPassed,
+				   SUM(cil.FreezeAmtHKD) AS FreezeAmtHKD
 			FROM cteIOUList AS cil
-			GROUP BY cil.wAgentCodeIn
 		)
 		SELECT @sDayPassed    = cteIOUALL.DayPassed,
 			   @sFreezeAmtHKD = cteIOUALL.FreezeAmtHKD
 		FROM cteIOUALL;
 
-  --      SELECT @sDayPassed    = MAX(   CASE
-  --                                         WHEN miou.wMType IN ( 'Y', 'F' ) THEN
-  --                                             DATEDIFF(DAY, ISNULL(miou.wCheckOutDateTime, miou.wCurDateTime), @sNow) - ISNULL(miou.wCreditDay, 0) + 1
-  --                                         ELSE
-  --                                             DATEDIFF(DAY, miou.wCurDateTime, @sNow) - ISNULL(miou.wCreditDay, 0) + 1
-  --                                     END
-  --                                 ),
-  --             @sFreezeAmtHKD = SUM(ISNULL(miou.wFreezeAmt, 0) * ISNULL(   CASE
-  --                                                                          WHEN miou.wRateType = 'D' THEN
-  --                                                                              scr.wFxRate
-  --                                                                          ELSE
-  --                                                                              miou.wFxRate
-  --                                                                      END,
-  --                                                                      1
-  --                                                                  )
-  --                              )
-  --      FROM RollsMary.dbo.mAgent         AS ma
-  --      LEFT JOIN RollsMary.dbo.mAgentIOU AS miou
-  --          ON miou.wAgentCodeIn = ma.wAgentCodeIn
-		--LEFT JOIN #sCurrRate              AS scr
-		--		ON miou.wCurrCode = scr.wCurrCode
-  --      WHERE (
-  --                miou.wCheckOutDateTime IS NOT NULL
-  --                OR miou.wAgentCodeIn IS NULL
-  --            )
-  --            AND miou.wMType <> 'CH'
-  --            AND ma.wAgentCodeIn = @pAgentCodeIn;
     END;
 
     -- 欠M
     BEGIN
         INSERT INTO @sGetAgentSummaryCredit_UpLvl_V3_ResultData
         EXEC RollsMary.spq.GetAgentSummaryCredit_UpLvl_V3 @pAgentCodeIn,
-                                                          'A',
+                                                          'N',
                                                           'A',
                                                           'HKD';
 
@@ -284,7 +259,9 @@ BEGIN
                       + gasculvrd.wRealOutstanding_CREDIT_OD + gasculvrd.wRealOutstanding_IOU_OD + gasculvrd.wRealOutstanding_CIO_OD
                       + gasculvrd.wRealOutstanding_F_OD + gasculvrd.wRealOutstanding_Y_OD + gasculvrd.wRealOutstanding_POKER_OD
                      )
-        FROM @sGetAgentSummaryCredit_UpLvl_V3_ResultData AS gasculvrd;
+			   --@sFreezeAmtHKD = gasculvrd.wTTLFreezeAmt
+        FROM @sGetAgentSummaryCredit_UpLvl_V3_ResultData AS gasculvrd
+		WHERE gasculvrd.wAgentCodeIn = @pAgentCodeIn;
     END;
 
     SELECT @pAgentCodeIn            AS AgentCodeIn,

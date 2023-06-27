@@ -4,16 +4,16 @@ CREATE TABLE [dbo].[AgentMDTel]
 [RefRID] [bigint] NULL,
 [RecType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [DialCode] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[Tel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[Tel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [Seq] [int] NOT NULL CONSTRAINT [DF_AgentMDTel_Seq] DEFAULT ((0)),
 [CountryCode] [char] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [Relation] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[CrtBy] [bigint] NOT NULL CONSTRAINT [DF__AgentMDTe__CrtBy__5F2D20A4] DEFAULT ((0)),
-[CrtDt] [datetime2] NOT NULL CONSTRAINT [DF__AgentMDTe__CrtDt__64E5F9FA] DEFAULT ('1753-1-1'),
-[UpdBy] [bigint] NOT NULL CONSTRAINT [DF__AgentMDTe__UpdBy__65DA1E33] DEFAULT ((0)),
-[UpdDt] [datetime2] NOT NULL CONSTRAINT [DF__AgentMDTe__UpdDt__66CE426C] DEFAULT ('1753-1-1'),
-[RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__AgentMDTe__RecSt__67C266A5] DEFAULT ('A')
-) ON [OLTP_DFG]
+[CrtBy] [bigint] NOT NULL DEFAULT ((0)),
+[CrtDt] [datetime2] NOT NULL DEFAULT ('1753-1-1'),
+[UpdBy] [bigint] NOT NULL DEFAULT ((0)),
+[UpdDt] [datetime2] NOT NULL DEFAULT ('1753-1-1'),
+[RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL DEFAULT ('A')
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -88,5 +88,5 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[AgentMDTel] ADD CONSTRAINT [PK_AgentMDTel] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentMDTel] ADD CONSTRAINT [PK_AgentMDTel] PRIMARY KEY CLUSTERED ([RowID])
 GO

@@ -5,7 +5,7 @@ CREATE TABLE [dbo].[FinanceAppsPitRequest]
 [RequestType] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [CreateAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [CreateDialCode] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[CreateTel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[CreateTel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [Title] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [CompNo] [int] NULL,
 [CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -15,7 +15,7 @@ CREATE TABLE [dbo].[FinanceAppsPitRequest]
 [CustType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [CustReferRID] [bigint] NULL,
 [CustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[CustTel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[CustTel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [LoginAppAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [TranType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [SeqNo] [int] NULL,
@@ -38,5 +38,5 @@ CREATE TABLE [dbo].[FinanceAppsPitRequest]
 [UpdDT] [datetime2] NULL
 )
 GO
-ALTER TABLE [dbo].[FinanceAppsPitRequest] ADD CONSTRAINT [PK__FinanceA__FFEE7451EE81D684] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[FinanceAppsPitRequest] ADD CONSTRAINT [PK__FinanceA__FFEE7451EE81D684] PRIMARY KEY CLUSTERED ([RowID])
 GO

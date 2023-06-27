@@ -20,6 +20,6 @@ AS
 	OR
 		(@pDeptCode = 'CENTRALCREDIT' AND aga.RecStatus IN ('A', 'F') AND aga.RecType IN ('PENALTY_APP', 'RETURNCOMM_APP'))
 	OR
-		(@pDeptCode = 'ACCOUNT' AND aga.RecStatus IN ('A', 'F') AND aga.RecType = 'SPECIFICCOMM_APP')
+		(@pDeptCode = 'ACCOUNT' AND aga.RecStatus IN ('A', 'F') AND aga.RecType IN ('SPECIFICCOMM_APP','RETURNCOMM_APP'))
     END;
 GO

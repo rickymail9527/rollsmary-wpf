@@ -75,6 +75,7 @@ BEGIN
 		IsStoreCashChipCode		VARCHAR(20),
 		FreezeGiftCode			VARCHAR(20), -- added on 13/01/2020
 		IsCFInactive			VARCHAR(20), -- added on 26/01/2021
+		IsCFNonStandard			VARCHAR(20), -- added on 26/01/2021
 		IsInactive				VARCHAR(20),-- added on 26/01/2021
 		AccountTitleCode		VARCHAR(50),
 	)
@@ -84,6 +85,7 @@ BEGIN
 		IsHighlyValued		CHAR(1),
 		IsStar				CHAR(1),
 		IsCFInactive		CHAR(1),
+		IsCFNonStandard		CHAR(1),
 		IsInactive			CHAR(1),
 	)
 
@@ -179,13 +181,15 @@ BEGIN
 		AgentCodeIn,
 		IsHighlyValued,
 		IsStar,
-		IsCFInactive
+		IsCFInactive,
+		IsCFNonStandard
 	)
 	SELECT 
 		vdsx.AgentCodeIn,
 		ISNULL(mai.wValue, 'N'),
 		ISNULL(mai2.wValue, 'N'),
-		ISNULL(mai3.wValue, 'N')
+		ISNULL(mai3.wValue, 'N'),
+		ISNULL(mai4.wValue, 'N')
 	FROM @vDataSet_XML vdsx
 	LEFT JOIN RollsMary.dbo.mAgentIdentity mai
 		ON mai.wAgentCodeIn = vdsx.AgentCodeIn
@@ -196,6 +200,9 @@ BEGIN
 	LEFT JOIN RollsMary.dbo.mAgentIdentity mai3
 		ON mai3.wAgentCodeIn = vdsx.AgentCodeIn
 		AND mai3.wType = 'CF_INACTIVE'
+	LEFT JOIN RollsMary.dbo.mAgentIdentity mai4
+		ON mai4.wAgentCodeIn = vdsx.AgentCodeIn
+		AND mai4.wType = 'CF_NON_STANDARD'
        
 
 	-- 加一個 "凍" 來顯示特批凍結禮遇這個是用查數易內的 "凍結禮遇", "特批凍結" 的 label.
@@ -230,6 +237,7 @@ BEGIN
 	    IsStoreCashChipCode,
 		FreezeGiftCode, -- added on 13/01/2020
 		IsCFInactive, -- added on 26/01/2021
+		IsCFNonStandard, -- added on 26/01/2021
 		IsInactive, -- added on 26/01/2021
 		AccountTitleCode
 	)
@@ -244,6 +252,7 @@ BEGIN
 		ISNULL(shdal.HighDepositLvl + ',', ''),
 		CASE WHEN sfgl.AgentCodeIn IS NOT NULL THEN 'FREEZEGIFT,' ELSE '' END, -- added on 13/01/2020
 		CASE WHEN sarl.IsCFInactive = 'Y' THEN 'CF_INACTIVE,' ELSE '' END, -- added on 26/01/2021
+		CASE WHEN sarl.IsCFNonStandard = 'Y' THEN 'CF_NON_STANDARD,' ELSE '' END, -- added on 26/01/2021
 		CASE WHEN salst.AgentStatus = 'I' THEN 'INACTIVE,' ELSE '' END,
 		'ACCTYPE' + mlu.wCode
 	FROM #sAgentLst salst
@@ -264,7 +273,7 @@ BEGIN
 	    AgentCodeIn,
 	    LabelCodeDisplay
 	)
-	SELECT AgentCodeIn, IsNewAgentCode + IsStarCode + IsHighlyValuedCode + IsMthInterestCode + IsCapitalCode + IsStoreCashChipCode + FreezeGiftCode + IsCFInactive + IsInactive + AccountTitleCode FROM #sAgentLabel
+	SELECT AgentCodeIn, IsNewAgentCode + IsStarCode + IsHighlyValuedCode + IsMthInterestCode + IsCapitalCode + IsStoreCashChipCode + FreezeGiftCode + IsCFInactive + IsCFNonStandard + IsInactive + AccountTitleCode FROM #sAgentLabel
 
 
 	INSERT INTO #sDataLabelList

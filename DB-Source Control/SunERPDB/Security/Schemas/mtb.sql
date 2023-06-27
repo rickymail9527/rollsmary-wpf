@@ -1,0 +1,3 @@
+CREATE SCHEMA [mtb]
+AUTHORIZATION [dbo]
+GO

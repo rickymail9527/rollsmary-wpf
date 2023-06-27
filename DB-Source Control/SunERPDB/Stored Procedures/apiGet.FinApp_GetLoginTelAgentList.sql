@@ -36,9 +36,73 @@ BEGIN
         IsPrivatePwdSet		VARCHAR(1),
         AuthCode            VARCHAR(10),
 		AuthIdentity		NVARCHAR(10),
-		WrittenLang         VARCHAR(10)
+		WrittenLang         VARCHAR(10),
+		IsForSwitchAcct		BIT,
+		RecType				VARCHAR(20)
 	)
 
+	DECLARE @sAuthIdentList TABLE(
+		wType VARCHAR(15),
+		wAuthIdentity VARCHAR(30),
+		wSeqNo INT
+	)
+
+	INSERT INTO @sAuthIdentList
+	(
+	    wType,
+	    wAuthIdentity,
+	    wSeqNo
+	)
+	VALUES
+	( 'AGENT', 'AGENT',  1 ),
+	( 'AUTH', 'OWNER',  2 ),
+	( 'AUTH', 'BOSS',  3 ),
+	( 'AUTH', 'AUTH',  4 ),
+	( 'AUTH', 'APPSAUTH',  5 ),
+	( 'AUTH', 'STAFF',  6 ),
+	( 'AUTH', 'PARTNER',  7 ),
+	( 'AUTH', 'FAMILY',  8 ),
+	( 'AUTH', 'PERSONAL',  9 ),
+	( 'AUTH', 'LIMOAUTH',  10 ),
+	( 'AUTH', 'WARRANTOR',  11 ),
+	( 'AUTH', 'DIRECTOR',  12 ),
+	( 'AUTH', 'ASSISTANT',  13 ),
+	( 'AUTH', 'CLIENT',  14 ),
+	( 'AUTH', 'CRM_CUST',  15 ),
+	( 'AUTH', 'MARKETNG',  16 ),
+	( 'AUTH', 'MDBOSS',  17 )
+	
+	;WITH cteDisplayAcct AS (
+		SELECT ma.wAgentCode, MIN(wSeqNo) AS wSeqNo
+		FROM Rollsmary.dbo.eUsrSMSTel eust
+		INNER JOIN Rollsmary.dbo.mAgent ma ON ma.wAgentCodeIn = eust.wAgentCodeIn
+		LEFT JOIN @sAuthIdentList sail ON CASE WHEN (ma.wType = 'AGENT') THEN 'AGENT' WHEN (ma.wType = 'AUTH') THEN ma.wAuthIdentity END = sail.wAuthIdentity
+		WHERE eust.wSMSGrp = 'TEL_GRP_APP' AND
+			eust.wDialCode = @pDialCode AND
+			eust.wTel = @pTel AND
+			eust.wType IN ('AGENT','AUTH') AND
+			ma.wStatus IN ('A', 'I') AND
+			ma.wType IN ('AGENT','AUTH') AND
+			eust.wStatus <> 'T'
+		GROUP BY ma.wAgentCode
+	),
+	agentInfos AS
+   (    SELECT eust.wAgentCodeIn, eust.wDialCode, eust.wTel, 'MARY' AS RecType
+		FROM   RollsMary.dbo.eUsrSMSTel eust
+		WHERE  eust.wSMSGrp = 'TEL_GRP_APP'
+			AND eust.wDialCode = @pDialCode
+			AND eust.wTel = @pTel
+			AND eust.wType IN ( 'AGENT', 'AUTH' )
+			AND eust.wStatus <> 'T'
+		UNION --OP#44724,新增設定APP 授權人
+		SELECT         aa.AppAuthAgentCodeIn AS wAgentCodeIn, aa.DialCode AS wDialCode, aa.Tel AS wTel, 'APPAUTH' AS RecType
+		FROM           dbo.SupremeAppAuthSettingDtl aa
+			INNER JOIN RollsMary.dbo.eUsrSMSTel eust --check the give auth not term-ed
+						ON aa.AgentCodeIn = eust.wAgentCodeIn
+						AND aa.DialCode = eust.wDialCode
+						AND aa.Tel = eust.wTel
+						AND eust.wStatus <> 'T'
+		WHERE          aa.AppAuthDialCode = @pDialCode AND aa.AppAuthTel = @pTel AND aa.RecStatus = 'A')
 	INSERT INTO @vRtn
 	(
 		ParentAgentCodeIn,
@@ -58,7 +122,9 @@ BEGIN
         IsPrivatePwdSet,
         AuthCode,
 	    AuthIdentity,
-		WrittenLang
+		WrittenLang,
+		IsForSwitchAcct,
+		RecType
 	)
 	SELECT CASE WHEN (ma.wType = 'AGENT') THEN ma.wAgentCodeIn WHEN (ma.wType = 'AUTH') THEN pma.wAgentCodeIn END,
 		   CASE WHEN (ma.wType = 'AGENT') THEN ma.wAgentCode_Old WHEN (ma.wType = 'AUTH') THEN pma.wAgentCode_Old END,
@@ -77,25 +143,29 @@ BEGIN
            (CASE WHEN (ISNULL(ali.AppsPrivatePassword,'') <> '') THEN 'Y' ELSE 'N' END) AS IsPrivatePwdSet,
            pmlu.wCode,
            pmlu.wTitle,
-		   ma.wWrittenLang
-	FROM Rollsmary.dbo.eUsrSMSTel eust
-	INNER JOIN Rollsmary.dbo.mAgent ma ON ma.wAgentCodeIn = eust.wAgentCodeIn
+		   ma.wWrittenLang,
+		   IIF(cda.wAgentCode IS NULL, 0, 1),
+		    ai.RecType --OP#44724,新增APP 授權
+	FROM agentInfos ai
+	INNER JOIN Rollsmary.dbo.mAgent ma ON ma.wAgentCodeIn = ai.wAgentCodeIn
 	INNER JOIN Rollsmary.dbo.mAgent pma ON pma.wAgentCodeIn = ma.wUpLvlAgentCodeIn
 	LEFT JOIN RollsMary.dbo.mLookUp mlu ON mlu.wType = 'AGENT_ACCT_TYPE' AND mlu.wCode = ma.wAccountType
     LEFT JOIN RollsMary.dbo.mLookUp pmlu ON pmlu.wType = 'AUTH_IDENT' AND pmlu.wCode = CASE WHEN (ma.wType = 'AGENT') THEN 'AGENT' WHEN (ma.wType = 'AUTH') THEN ma.wAuthIdentity END
-	LEFT JOIN SUNERP.dbo.FinAppLoginInfo ali ON ali.DialCode = eust.wDialCode AND ali.Tel = eust.wTel AND ali.IsActive = 'Y'
-	WHERE eust.wSMSGrp = 'TEL_GRP_APP' AND
-		  eust.wDialCode = @pDialCode AND
-		  eust.wTel = @pTel AND
-		  eust.wType IN ('AGENT','AUTH') AND
-		  ma.wStatus = 'A' AND
-		  ma.wType IN ('AGENT','AUTH') AND
-		  eust.wStatus <> 'T'
-
-	SELECT *
-	FROM @vRtn vr
+	LEFT JOIN SUNERP.dbo.FinAppLoginInfo ali ON ali.DialCode = ai.wDialCode AND ali.Tel = ai.wTel AND ali.IsActive = 'Y'
+	LEFT JOIN @sAuthIdentList sail ON CASE WHEN (ma.wType = 'AGENT') THEN 'AGENT' WHEN (ma.wType = 'AUTH') THEN ma.wAuthIdentity END = sail.wAuthIdentity
+	LEFT JOIN cteDisplayAcct cda ON cda.wAgentCode = ma.wAgentCode AND cda.wSeqNo = sail.wSeqNo
+	WHERE ma.wStatus IN ('A', 'I') AND
+		  ma.wType IN ('AGENT','AUTH');
+	
+	SELECT        vr.*
+	FROM          @vRtn vr
+		LEFT JOIN @vRtn vr_MARY
+				  ON vr_MARY.ParentAgentCodeIn = vr.ParentAgentCodeIn
+				 AND vr_MARY.RecType ='MARY' AND vr.RecType = 'APPAUTH'
+	WHERE         vr_MARY.AgentCodeIn IS NULL; --filter out app auth same account already created in mary
 	
 END
+
 
 
 

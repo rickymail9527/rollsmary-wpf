@@ -10,7 +10,7 @@ CREATE PROCEDURE [apiGet].[Finance_GetCompanyList]
 		1.15 Get Company List 獲取場館列表
 	*/
 
-	-- exec [apiGet].[Finance_GetCompanyList] '','zh-TW'
+	-- exec [apiGet].[Finance_GetCompanyList] '','en-GB'
 
 	@pLocation	NVARCHAR(14) = '',
 	@pLang		VARCHAR(10) = ''
@@ -18,6 +18,20 @@ CREATE PROCEDURE [apiGet].[Finance_GetCompanyList]
 AS
 BEGIN
 	SET NOCOUNT ON;
+	DECLARE @sRtn TABLE ( 
+		[RowID] bigint, 
+		[wCompNo] int, 
+		[wCompName] nvarchar(40), 
+		[wLocation] varchar(50), 
+		[CageName] nvarchar(30), 
+		[wCageCodeIn] varchar(14), 
+		[CageAddress] nvarchar(2000), 
+		[CageDesc] nvarchar(2000), 
+		[wCurrCodeAvailable] varchar(50),
+		[wIsForGeneral] BIT,
+		[wIsForSMS] BIT
+	)
+
 
 	DECLARE @sDefaultFinanceAppsCageInfo TABLE (
 		CompNo INT,
@@ -49,6 +63,20 @@ BEGIN
 	WHERE faci.SysStatus = 'A'
 	GROUP BY faci.CompNo
 
+	INSERT INTO @sRtn
+	(
+	    RowID,
+	    wCompNo,
+	    wCompName,
+	    wLocation,
+	    CageName,
+	    wCageCodeIn,
+	    CageAddress,
+	    CageDesc,
+	    wCurrCodeAvailable,
+		wIsForGeneral,
+	    wIsForSMS
+	)
 	SELECT mc.RowID,
            mc.wCompNo,
 		   ISNULL(CASE WHEN (ISNULL(faci.CageName, '') = '' AND @pLang IN ('zh-TW', 'zh-CN')) THEN mc.wCName
@@ -70,17 +98,40 @@ BEGIN
 				WHEN (faci.CageDesc IS NULL AND @pLang NOT IN ('zh-TW', 'zh-CN')) THEN sdfaci.CageEDesc
 				ELSE faci.CageDesc
 		   END, '') AS CageDesc,
-		   mc.wCurrCodeAvailable
+		   mc.wCurrCodeAvailable,
+		   1 AS wIsRealComp, 
+		   1 AS IsForSMS
 	FROM RollsMary.dbo.mCompany mc
+	INNER JOIN RollsMary.dbo.mCage mc2
+		ON mc2.wCompNo = mc.wCompNo
 	LEFT JOIN SUNERP.dbo.FinanceAppsCageInfo faci
 		ON mc.wCompNo = faci.CompNo
+		AND faci.CageCodeIn = mc2.wCageCodeIn
 		AND faci.SysStatus = 'A'
 		AND faci.Lang = @pLang
 	LEFT JOIN @sDefaultFinanceAppsCageInfo sdfaci
 		ON sdfaci.CompNo = faci.CompNo
 	WHERE (mc.wLocation = @pLocation OR ISNULL(@pLocation,'') = '')
+	
+	INSERT INTO @sRtn
+	(
+	    RowID, wCompNo, wCompName, wLocation, CageName,
+	    wCageCodeIn, CageAddress, CageDesc, wCurrCodeAvailable, 
+		wIsForGeneral, wIsForSMS
+	)
+	SELECT lul.RecCode, lul.RecCode, lul.Title, '', lul.Title, 
+	    '', N'', N'', '', 
+		0, 1 
+	FROM dbo.LookUpLang lul
+	WHERE lul.RecType = 'SF_SMS_OPTION'
+		AND lul.Lang = @pLang
+
+	SELECT *
+	FROM @sRtn sr
 
 END
+
+
 
 
 

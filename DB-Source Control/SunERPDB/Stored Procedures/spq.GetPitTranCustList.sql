@@ -3,7 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetPitTranCustList]
-	--EXEC [spq].[GetPitTranCustList] 0,'','','1000010180'
+	--EXEC [spq].[GetPitTranCustList] 0,'','','1000031235'
 	@pCompNo			INT,
 	@pCageCodeIn		VARCHAR(14),
 	@pCustType			NVARCHAR(10) = '',
@@ -20,8 +20,8 @@ BEGIN
 		ReferRID		BIGINT,
 		CustomerID		VARCHAR(14),
 		CName			NVARCHAR(50),
-		NickName		NVARCHAR(40),
-		NameDisplay		NVARCHAR(100),
+		NickName		NVARCHAR(50),
+		NameDisplay		NVARCHAR(150),
 		CustRemark		NVARCHAR(500),
 		MemberClubNo	VARCHAR(50),
 		Lang			VARCHAR(10),
@@ -30,7 +30,9 @@ BEGIN
 		HaveIVR			CHAR(1),
 		BirthDate		DATE,
 		Photo			VARBINARY(MAX), -- null
-		CustomerIDJson	NVARCHAR(MAX)
+		Remark			NVARCHAR(500),
+		CustomerIDJson	NVARCHAR(MAX),
+		IsFullAuth		CHAR(1) -- 全授權人FLAG  (CUST 一定DEFAULT 'N', AUTH 就睇) -- OP#44318 added on 10/11/2021
 	)
 
 	SELECT * FROM @sResult
@@ -45,12 +47,15 @@ BEGIN
 		
 	*/
 	
+	
+
+
 	CREATE TABLE #sCustList (
 		ReferRID		BIGINT,
 		CustomerID		VARCHAR(14),
 		CName			NVARCHAR(50),
-		NickName		NVARCHAR(40),
-		NameDisplay		NVARCHAR(100),
+		NickName		NVARCHAR(50),
+		NameDisplay		NVARCHAR(150),
 		CustRemark		NVARCHAR(500), -- added on 14/05/2019
 		MemberClubNo	VARCHAR(50),
 		Lang			VARCHAR(10),
@@ -59,8 +64,17 @@ BEGIN
 		HaveIVR			CHAR(1),
 		BirthDate		DATE,
 		Photo			VARBINARY(MAX),
+		Remark			NVARCHAR(500),
 		CustomerIDJson	NVARCHAR(MAX)
 	)
+
+	CREATE TABLE #sAuthAccess (
+		AgentCodeIn		VARCHAR(14),
+		wAuComm			CHAR(1), -- 取佣
+		wAuStore		CHAR(1), -- 取存碼
+		wAuIOU			CHAR(1) -- 簽貸款
+	)
+
 
 	IF (@pCustType <> 'CUST') BEGIN
 		INSERT INTO #sCustList
@@ -78,6 +92,7 @@ BEGIN
 			HaveIVR,
 			BirthDate,
 			Photo,
+			Remark,
 			CustomerIDJson
 		)
 		SELECT 
@@ -94,6 +109,7 @@ BEGIN
 			CASE WHEN ISNULL(ma.wIVRPwd, '') = '' THEN 'N' ELSE 'Y' END,
 			NULL,
 			ed.wFileData,
+			'' AS Remark,
 			'' AS CustomerIDJson
 		FROM RollsMary.dbo.mAgent ma
 		LEFT JOIN RollsMary.dbo.mAgentLang mal
@@ -114,6 +130,36 @@ BEGIN
 				ma.wAuthIdentity = @pCustType OR 
 				(@pCustType = '' AND ma.wAuthIdentity IN ('OWNER', 'BOSS', 'AUTH'))) 
 	END
+
+	-- OP#44318 added on 10/11/2021
+	INSERT INTO #sAuthAccess
+	(
+	    AgentCodeIn,
+	    wAuComm,
+	    wAuStore,
+	    wAuIOU
+	)
+	SELECT
+	maaa.wAgentCodeIn AS AgentCodeIn,
+	ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_COMM') THEN maaa.wValue END), 'N') AS wAuComm,
+	ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_STORE') THEN maaa.wValue END), 'N') AS wAuStore,
+	ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_IOU') THEN maaa.wValue END), 'N') AS wAuIOU
+	FROM RollsMary.dbo.mLookUp mlu
+	LEFT JOIN RollsMary.dbo.mAgentAuthAccess maaa
+		ON maaa.wAuTypeCode = mlu.wCode
+	LEFT JOIN #sCustList AS scl
+		ON CAST(scl.ReferRID AS VARCHAR(14)) = maaa.wAgentCodeIn
+	WHERE 
+	mlu.wType = 'AG_AUTH_ACCESS'
+	AND mlu.wCode IN ('AU_COMM', 'AU_IOU', 'AU_STORE')
+	AND scl.CustType = 'AUTH'
+	GROUP BY maaa.wAgentCodeIn
+
+
+	--SELECT * FROM #sCustList AS scl
+	--SELECT
+ --   * FROM #sAuthAccess
+
 	
 	IF (@pCustType = 'CUST' OR @pCustType = '') 
 	BEGIN
@@ -132,6 +178,7 @@ BEGIN
 			HaveIVR,
 			BirthDate,
 			Photo,
+			Remark,
 			CustomerIDJson
 		)
 		SELECT 
@@ -148,6 +195,7 @@ BEGIN
 			'N',
 			c.BirthDate,
 			NULL,
+			c.Remark,
 			'' AS CustomerIDJson
 		FROM dbo.CustomerRelate cr
 		INNER JOIN dbo.Customer c
@@ -158,32 +206,38 @@ BEGIN
 			cr.RecStatus = 'A'
 			AND cr.AgentCodeIn = @pAgentCodeIn
 		
-
-
-		
-		;WITH cteCustomer AS (
-			SELECT
-			ci.CustomerRID,
-			CAST((SELECT 
-			ci.iDType, 
-			ci.iDNo 
-			FOR JSON PATH) AS NVARCHAR(MAX)) AS CustomerIDJson
-			FROM #sCustList AS scl
-			INNER JOIN dbo.CustomerID AS ci
-				ON ci.CustomerRID = scl.ReferRID
+		-- 
+	
+		;WITH cteTmpCustomerIDList AS (
+			SELECT 			
+				scl.ReferRID AS CustomerRID, 
+				(SELECT cid.IDType AS iDType, cid.IDNo AS iDNo FOR JSON PATH, WITHOUT_ARRAY_WRAPPER) AS CustomerIDJson
+			FROM #sCustList scl 
+			INNER JOIN dbo.CustomerID cid
+				ON cid.CustomerRID = scl.ReferRID 		
 			WHERE 
-			ci.RecStatus = 'A'
-			AND
-			scl.CustType = 'CUST'
-			GROUP BY ci.CustomerRID, ci.IDType, ci.IDNo
+				scl.CustType = 'CUST'
+				AND 
+				cid.RecStatus = 'A'
+			GROUP BY 
+				scl.ReferRID, cid.IDType, cid.IDNo
+		),
+		cteCustomerIDList as (
+			SELECT 
+				ccl.CustomerRID,
+				STRING_AGG(ccl.CustomerIDJson, ',') AS CustomerIDJson
+			FROM cteTmpCustomerIDList ccl
+			GROUP BY ccl.CustomerRID
 		)
 		UPDATE scl
 		SET 
-		scl.CustomerIDJson = cc.CustomerIDJson
+			scl.CustomerIDJson = '[' + ccil.CustomerIDJson + ']'
 		FROM #sCustList AS scl
-		INNER JOIN cteCustomer cc
-			ON cc.CustomerRID = scl.ReferRID
-			AND scl.CustType = 'CUST'
+		INNER JOIN cteCustomerIDList ccil
+			ON ccil.CustomerRID = scl.ReferRID
+		WHERE
+			scl.CustType = 'CUST'
+		
 			
 	
 		 
@@ -203,11 +257,26 @@ BEGIN
         scl.HaveIVR,
 		scl.BirthDate,
         scl.Photo,
-		ISNULL(scl.CustomerIDJson , N'') AS CustomerIDJson
+		scl.Remark,
+		ISNULL(scl.CustomerIDJson , N'') AS CustomerIDJson,
+		-- 有 **取佣, 取存碼, 簽貸款** 權限之授權人為全授權
+		-- OP#44318 added on 10/11/2021
+		CASE 
+			WHEN ISNULL(saa.wAuComm, 'N') = 'Y' AND  ISNULL(saa.wAuStore, 'N') = 'Y' AND ISNULL(saa.wAuIOU, 'N') = 'Y'
+			THEN 'Y'
+			ELSE 'N'
+		END AS IsFullAuth 
 	FROM #sCustList scl
+	LEFT JOIN #sAuthAccess AS saa
+	ON CAST(scl.ReferRID AS VARCHAR(14)) = saa.AgentCodeIn
+		AND scl.CustType = 'AUTH'
+	
 
 	IF OBJECT_ID('tempdb..#sCustList') IS NOT NULL 
 		DROP TABLE #sCustList
+	IF OBJECT_ID('tempdb..#sAuthAccess') IS NOT NULL 
+		DROP TABLE #sAuthAccess
+		
 END
 
 

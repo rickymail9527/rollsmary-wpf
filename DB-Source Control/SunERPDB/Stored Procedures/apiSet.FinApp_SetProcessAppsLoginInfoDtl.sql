@@ -7,10 +7,22 @@ CREATE PROCEDURE [apiSet].[FinApp_SetProcessAppsLoginInfoDtl]
 (
 	/*
 		版面: SFAPPS API, Log住不同形式登入的內容
+				DECLARE @pErrCode INT = 0 ,
+				@pErrMsg NVARCHAR(200);
+		exec [apiSet].[FinApp_SetProcessAppsLoginInfoDtl]
+		N'{"TestMode":0,"NonceToken":"","LastUpdDT":"2021-06-16T03:45:24.7734072Z"}',
+		N'{"AppsId":"30DAEE0D-9176-4FFD-8054-1ABD3EE50046","DialCode":"853","Tel":"66660000","LoginStatus":"FAIL","ApiName":"setVerifyAllPass","ApiRequestStr":"{\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\"sysSource\":\"SFAPPS\",\"sysFunction\":\"APPS_TEL_FIRST_LOGIN\",\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\"dialCode\":\"853\",\"tel\":\"66660000\",\"agentCodeIn\":null,\"agentCodeInAuth\":null,\"requestId\":99000000012916,\"appsPassword\":\"123456\",\"oneTimePassword\":\"0000000\",\"ivrPassword\":null,\"newIvrPassword\":null,\"appsPrivatePassword\":null,\"newAppsPrivatePassword\":null,\"actionType\":null,\"oldAppsPassword\":null,\"newAppsPassword\":null,\"appType\":\"INTERNATIONAL\"}","ErrCode":8009,"ErrMsg":"ERR_INCORRECT_PASSWORD"}',
+		0,
+		'INTERNATIONAL',
+		0,
+		''
+		SELECT @pErrCode AS pErrCode, @pErrMsg AS ErrMsg 
+
 	*/	
 	@pBaseJson NVARCHAR(MAX),--TestMode,NonceToken & LastUpdDT
     @pJson NVARCHAR(MAX) ,    
 	@pMainCompNo INT,  	  
+	@pAppType VARCHAR(20),  --2021 Add AppType -kim 
     @pErrCode INT = 0 OUTPUT ,
     @pErrMsg NVARCHAR(200) OUTPUT
 )
@@ -63,6 +75,7 @@ BEGIN
 		AppsIdLastLogin VARCHAR(80),
 		UpdBy BIGINT,
 		UpdDT DATETIME2(7),
+		AppType  VARCHAR(20), --2021 Add AppType -kim 
 		RecordState VARCHAR(1)
 	)
 	--------------------CREATE  TABLE  END---------------------------
@@ -124,6 +137,8 @@ BEGIN
 		ErrMsg NVARCHAR(200)
 	);
 
+
+
 	BEGIN TRY
 
 		IF NOT EXISTS (SELECT 1 FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl)
@@ -139,7 +154,9 @@ BEGIN
 			SET @pErrMsg = N'ERR_ONLY_CAN_UPDATE_ONE_RECORD';
 			RAISERROR(@pErrMsg,16,1);
 		END
-	
+
+		
+
 		IF EXISTS(SELECT 1 
 				  FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl
 				  WHERE ISNULL(AppsId,'') = '' OR
@@ -156,6 +173,7 @@ BEGIN
 			SET @pErrMsg = N'ERR_REQUIRED_ATTR_MISSING';
 			RAISERROR(@pErrMsg,16,1);
 		END	
+
 
 		IF @sBeginTranCount = 0
 		BEGIN
@@ -176,6 +194,7 @@ BEGIN
 		    AppsIdLastLogin,
 			UpdBy,
 		    UpdDT,
+			AppType,
 		    RecordState
 		)
 		SELECT als.DialCode,
@@ -190,9 +209,13 @@ BEGIN
 		       als.AppsIdLastLogin,
 			   als.UpdBy,
 		       als.UpdDT,
+			   als.AppType,
 		       'U' AS RecordState
 		FROM dbo.FinAppLoginStatus als
 		INNER JOIN #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds ON ds.DialCode = als.DialCode AND ds.Tel = als.Tel
+		where als.AppType = @pAppType --2021 Add AppType -kim 
+
+
 
 		--AppsLoginStatus不存在記錄，需要Insert一條
 		IF NOT EXISTS(SELECT 1 FROM #sTmpAppsLoginStatus)
@@ -211,6 +234,7 @@ BEGIN
 			    AppsIdLastLogin,
 				UpdBy,
 			    UpdDT,
+				AppType,
 			    RecordState
 			)
 			SELECT ds.DialCode,
@@ -225,9 +249,12 @@ BEGIN
 				   NULL,
 				   @sUpdBy,
 				   UpdDT = @sNow,
+				   AppType = @pAppType,
 				   RecordState = 'I'
 			FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds
 		END
+
+
 
 		DECLARE @sLastLockTime DATETIME2(7), 
 			    @sFailCount INT,
@@ -268,6 +295,8 @@ BEGIN
 		)
 		ORDER BY tals.AppsLastLock DESC
 
+
+
 		IF @sLastLockTime IS NOT NULL BEGIN
 			SET @sLockTime = CASE WHEN @sFailCount = 5  THEN 15
 								  WHEN @sFailCount = 8  THEN 30
@@ -276,6 +305,8 @@ BEGIN
 			SET @pErrCode = 8012;
 			SET @pErrMsg = CASE WHEN @sFailCount <= 11 THEN CONVERT(VARCHAR(6), DATEDIFF(SECOND, @sNow, DATEADD(MINUTE, @sLockTime, @sLastLockTime)))
 			                    ELSE CONVERT(VARCHAR(6), 999999) END;
+
+			
 
 			INSERT INTO dbo.FinAppLoginInfoDtl(
 				CrtTimestamp, 
@@ -287,7 +318,8 @@ BEGIN
 				ApiRequestStr,
                 SysStatus,
 				ErrCode,
-				ErrMsg
+				ErrMsg,
+				AppType --2021 Add AppType -kim 
 			)
 			SELECT @sNow AS CrtTimestamp,
 				   ds.AppsId, 
@@ -298,7 +330,9 @@ BEGIN
 				   ds.ApiRequestStr,
                    'A' AS SysStatus,
 				   @pErrCode AS ErrCode,
-				   @pErrMsg AS ErrMsg
+				   @pErrMsg AS ErrMsg,
+				   @pAppType --2021 Add AppType -kim 
+
 			FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds
 		END
 		ELSE
@@ -313,7 +347,8 @@ BEGIN
 				ApiRequestStr,
                 SysStatus,
 				ErrCode,
-				ErrMsg
+				ErrMsg,
+				AppType --2021 Add AppType -kim 
 			)
 			SELECT @sNow AS CrtTimestamp,
 				   ds.AppsId, 
@@ -324,7 +359,8 @@ BEGIN
 				   ds.ApiRequestStr,
                    'A' AS SysStatus,
 				   ds.ErrCode,
-				   ds.ErrMsg
+				   ds.ErrMsg,
+				   @pAppType --2021 Add AppType -kim 
 			FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds
 
 			DECLARE @sAppsLoginContinueFailCnt INT = 0,
@@ -373,7 +409,8 @@ BEGIN
 							ApiRequestStr,
                             SysStatus,
 							ErrCode,
-							ErrMsg
+							ErrMsg,
+							AppType --2021 Add AppType -kim 
 						)
 						SELECT @sNow AS CrtTimestamp,
 							   ds.AppsId, 
@@ -384,7 +421,8 @@ BEGIN
 							   ds.ApiRequestStr,
                                'A' AS SysStatus,
 							   0 AS ErrCode,
-							   '' AS ErrMsg
+							   '' AS ErrMsg,
+							   @pAppType --2021 Add AppType -kim 
 						FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds
 						SET @sLockTime = CASE WHEN @sAppsLoginContinueFailCnt = 5  THEN 15
 								              WHEN @sAppsLoginContinueFailCnt = 8  THEN 30
@@ -409,14 +447,18 @@ BEGIN
 						   tals.AppsIdLastLogin, 
 						   UpdBy = @sUpdBy,
 						   UpdDT = @sNow,
+						   tals.AppType,
 						   tals.RecordState
 					FROM #sTmpAppsLoginStatus tals
 					FOR JSON PATH
 				);
 
+
+
 				EXEC spa.SetFinAppLoginStatus @pBaseJson = @pBaseJson,      -- nvarchar(max)
 										    @pJson = @sSetAppsLoginStatusJson,   -- nvarchar(max)
 										    @pMainCompNo = @pMainCompNo,             -- int
+											--@pAppType = @pAppType, --2021 Add AppType -kim 
 										    @pErrCode = @sExecErrcode OUTPUT, -- int
 										    @pErrMsg = @sExecErrMsg OUTPUT    -- nvarchar(200) 
 
@@ -444,14 +486,18 @@ BEGIN
 						   tals.AppsIdLastLogin, 
 						   UpdBy = @sUpdBy,
 						   UpdDT = @sNow,
+						    tals.AppType,
 						   tals.RecordState
 					FROM #sTmpAppsLoginStatus tals
 					FOR JSON PATH
 				);
 
+
+
 				EXEC spa.SetFinAppLoginStatus @pBaseJson = @pBaseJson,      -- nvarchar(max)
 										    @pJson = @sSetAppsLoginStatusJson,   -- nvarchar(max)
-										    @pMainCompNo = @pMainCompNo,             -- int
+										    @pMainCompNo = @pMainCompNo,  
+										--	@pAppType = @pAppType, --2021 Add AppType -kim -- int
 										    @pErrCode = @sExecErrcode OUTPUT, -- int
 										    @pErrMsg = @sExecErrMsg OUTPUT    -- nvarchar(200) 
 

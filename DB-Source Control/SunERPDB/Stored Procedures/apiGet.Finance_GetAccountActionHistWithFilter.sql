@@ -20,7 +20,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetAccountActionHistWithFilter]
 	@pFromDate		DATETIME2(7) = '1900-01-01',			-- 發送時間 由
 	@pToDate		DATETIME2(7) = '9999-12-31',			-- 發送時間 至
 	@pTop			INT = 50,
-	@pMsgKeywords   NVARCHAR(max) = '[]'
+	@pMsgKeywords   NVARCHAR(max) = '[]',
+	@pAppType		VARCHAR(20) = ''
 )
 AS
 BEGIN
@@ -110,12 +111,13 @@ BEGIN
 		LEFT JOIN SUNERP.dbo.FinanceAppsTransferDtlHist fatdh ON faai.ActionType = 'APPS_TRANSFER' AND  faai.RefRid = fatdh.RowID
 		LEFT JOIN RollsMary.dbo.mAgent maSub ON fatdh.ToAgentCodeIn = maSub.wAgentCodeIn
 		INNER JOIN (SELECT value FROM OpenJson(@sActionTypes)) s ON (ISNULL(s.value, 'ALL')  = 'ALL' OR faai.ActionType = s.value)
-		WHERE (faai.AgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
-			AND (faai.Tel = @pTel OR ISNULL(@pTel,'') = '')
+		WHERE --(faai.AgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '') AND
+			(faai.Tel = @pTel OR ISNULL(@pTel,'') = '')
 			AND (faai.DialCode = @pDialCode OR ISNULL(@pDialCode,'') = '')
 			AND (ISNULL(@pFromDate,'') = ''  OR  @pFromDate <= faai.CrtTimestamp) 
 			AND (ISNULL(@pToDate,'') = '' OR @pToDate > faai.CrtTimestamp)
 			AND (faai.ActionStatus = @pActionStatus OR @pActionStatus = 'ALL')
+			AND faai.AppType = @pAppType
 		ORDER BY CrtTimestamp DESC
 	END 
 	ELSE BEGIN 
@@ -176,12 +178,13 @@ BEGIN
 			LEFT JOIN SUNERP.dbo.FinanceAppsTransferDtlHist fatdh ON faai.ActionType = 'APPS_TRANSFER' AND  faai.RefRid = fatdh.RowID
 			LEFT JOIN RollsMary.dbo.mAgent maSub ON fatdh.ToAgentCodeIn = maSub.wAgentCodeIn
 			INNER JOIN (SELECT value FROM OpenJson(@sActionTypes)) s ON (ISNULL(s.value, 'ALL')  = 'ALL' OR faai.ActionType = s.value)
-			WHERE (faai.AgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
-				AND (faai.Tel = @pTel OR ISNULL(@pTel,'') = '')
+			WHERE --(faai.AgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '') AND 
+				(faai.Tel = @pTel OR ISNULL(@pTel,'') = '')
 				AND (faai.DialCode = @pDialCode OR ISNULL(@pDialCode,'') = '')
 				AND (ISNULL(@pFromDate,'') = ''  OR  @pFromDate <= faai.CrtTimestamp) 
 				AND (ISNULL(@pToDate,'') = '' OR @pToDate > faai.CrtTimestamp)
 				AND (faai.ActionStatus = @pActionStatus OR @pActionStatus = 'ALL')
+				AND faai.AppType = @pAppType
 		),
 		cte AS (
 			SELECT 
@@ -209,4 +212,5 @@ BEGIN
 	END
 	
 END
+
 GO

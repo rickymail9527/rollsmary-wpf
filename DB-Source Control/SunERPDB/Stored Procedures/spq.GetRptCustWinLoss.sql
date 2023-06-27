@@ -28,7 +28,8 @@ CREATE PROCEDURE [spq].[GetRptCustWinLoss]
       @pAmt NUMERIC(18, 4),
       @pLineGrp NVARCHAR(10),
       @pIncludeOthLineGrp VARCHAR(1),
-	  @pIncludeInactiveAccount AS VARCHAR(1)
+	  @pIncludeInactiveAccount AS VARCHAR(1),
+	  @pWithHiddenPlay VARCHAR(1) = 'N' --OP#44929,保密玩
     )
 AS
 
@@ -115,7 +116,7 @@ AS
 
 	SELECT * FROM @sRtnList
 	RETURN  
-	*/
+	--*/
 	-------------------------------------------------------------------------------------------------
 	--
     -- Get Line Group Info
@@ -191,6 +192,7 @@ AS
                       OR ag.wAgentCode_Old = @pAgentCode
                     )
 				AND ag.wType = 'AGENT'
+				AND ag.wStatus IN ('A', 'I')
 		END
 
 		SELECT pt.RowID 
@@ -243,9 +245,9 @@ AS
 
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wShowType,wChipCode,wProgramCentreRID from RollsMary.arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wShowType,wChipCode,wProgramCentreRID, wIsHiddenPlay from RollsMary.arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
-			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wShowType,wChipCode,wProgramCentreRID from RollsMary.dbo.eRollTran WITH (nolock)
+			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wShowType,wChipCode,wProgramCentreRID, wIsHiddenPlay from RollsMary.dbo.eRollTran WITH (nolock)
 		), ctePitTranSummary AS (
 			SELECT pt.RowID, (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0)) AS WinLoss, ptl.LeaveAmt, ptc.CapitalAmt , ptr.Rolling
 			FROM SUNERP.dbo.PitTran pt WITH (NOLOCK)
@@ -261,7 +263,8 @@ AS
 			pt.RecStatus AS wStatus, pt.Remark AS wCustRemark, pt.CurrCode AS wCurrCode, pt.PlayType AS wPlayType,pt.RollTranNo AS wRollTranNo, pt.CompNo AS wCompNo, pt.CageCodeIn AS wCageCodeIn, ISNULL(pts.TableRID, 0) AS  wTableCodeIn, ptc.ReferRID as wCustomerRid,
 			pt.AgentType AS wAgentType, 
 			--(CASE WHEN ptc.CustType IN ('OWNER','AUTH','BOSS') THEN ma.wCName WHEN ptc.CustType = 'CUST' THEN ct.CustName WHEN ptc.CustType  ='TELBCUST' THEN mcust.wTelbCustomerID ELSE ptc.CustName END) AS CustName
-			ptc.CustName AS CustName,pt.AdmissionID,pt.RollTranNo,ert.wRefNoBPlay,ert.wRefNoOperate , CASE pt.OperateType WHEN 'EXOP' THEN N'私營' WHEN 'OP' THEN N'營運' ELSE '' END AS OperateType
+			ptc.CustName AS CustName,pt.AdmissionID,pt.RollTranNo,ert.wRefNoBPlay,ert.wRefNoOperate , CASE pt.OperateType WHEN 'EXOP' THEN N'私營' WHEN 'OP' THEN N'營運' ELSE '' END AS OperateType,
+			ert.wIsHiddenPlay
 			FROM SUNERP.dbo.PitTran AS pt WITH (NOLOCK)		
 			INNER JOIN Rollsmary.dbo.mCompany AS mc ON mc.wCompNo = pt.CompNo
 			INNER JOIN SUNERP.dbo.PitTranCust AS ptc WITH (nolock) 
@@ -308,7 +311,8 @@ AS
 		, cteCapitalAmt AS(
 			SELECT 	
 				ptc.PitTranRID,		
-				 STRING_AGG(CAST(FORMAT(ptc.Amt / 10000, '0.####') AS VARCHAR(10)) + lui.Title, ' + ') AS AmtDisplay
+				 STRING_AGG(CAST(FORMAT(ptc.Amt / 10000, '0.####') AS VARCHAR(10)) + lui.Title, ' + ') AS AmtDisplay,
+				 pt.wIsHiddenPlay
 			FROM cteAllCustWinLossTran pt
 			INNER JOIN dbo.PitTranCapital ptc ON pt.RowID = ptc.PitTranRID
 			INNER JOIN dbo.LookUpItem lui
@@ -317,11 +321,12 @@ AS
 			WHERE 
 				 ptc.RecStatus = 'A'
 				AND ptc.RecType = 'CAPITAL'
-			GROUP BY ptc.PitTranRID
+			GROUP BY ptc.PitTranRID,pt.wIsHiddenPlay
 		), cteLeaveRemark AS(
 		SELECT 		
 			ptc.PitTranRID,		
-			STRING_AGG(ISNULL(lui.Title, '') + CAST(FORMAT(ptc.Amt / 10000, '0.####') AS VARCHAR(10)) + lui2.Title, ' + ') AS AmtDisplay
+			STRING_AGG(ISNULL(lui.Title, '') + CAST(FORMAT(ptc.Amt / 10000, '0.####') AS VARCHAR(10)) + lui2.Title, ' + ') AS AmtDisplay,
+			pt.wIsHiddenPlay
 		FROM cteAllCustWinLossTran pt
 			INNER JOIN dbo.PitTranCapital ptc ON pt.RowID = ptc.PitTranRID
 		LEFT JOIN dbo.LookUpItem lui
@@ -334,19 +339,20 @@ AS
 		
 			 ptc.RecStatus = 'A'
 			AND ptc.RecType = 'LEAVE'
-		GROUP BY ptc.PitTranRID
+		GROUP BY ptc.PitTranRID,pt.wIsHiddenPlay
 		), cteAtaRefNoList AS (
 			SELECT
 				DISTINCT
 				a.RowID,
-				erc.wRefNo
+				erc.wRefNo,
+				a.wIsHiddenPlay
 			FROM cteAllCustWinLossTran a
 			INNER JOIN RollsMary.dbo.eRollingCentreDtl ercd -- added on 10/01/2020
 				ON a.wRollTranNo = ercd.wRefNo
 				AND ercd.wType = 'ROLLING'
 				AND ercd.wStatus = 'O'
 			INNER JOIN RollsMary.dbo.eRollingCentre erc
-				ON erc.wBatchGuid = ercd.wBatchGuid
+				ON erc.wBatchGuid = ercd.wBatchGuid AND erc.wIsHiddenPlay = a.wIsHiddenPlay
 		)
         SELECT  a.RowID,
                 r.wCompNo AS rCompNo,
@@ -382,7 +388,7 @@ AS
 				ISNULL(cal.wRefNo,'' ) AS ATARefNo, -- added on 10/01/2020
 				ISNULL(p.ProgramName,'') AS ProgramName
         FROM    cteAllCustWinLossTran a
-                INNER JOIN cteAllRollTran r WITH (nolock) ON a.wRollTranNo = r.wTranNo
+                INNER JOIN cteAllRollTran r WITH (nolock) ON a.wRollTranNo = r.wTranNo AND r.wIsHiddenPlay = a.wIsHiddenPlay
                 INNER JOIN RollsMary.dbo.mAgent ag ON r.wAgentCodeIn = ag.wAgentCodeIn
                 INNER JOIN RollsMary.dbo.mCompany c ON a.wCompNo = c.wCompNo
 				INNER JOIN RollsMary.dbo.mCage cg ON a.wCageCodeIn = cg.wCageCodeIn
@@ -395,9 +401,9 @@ AS
 				LEFT JOIN RollsMary.dbo.mLookUp mlu ON mlu.wType = 'AGENTTYPE' AND mlu.wCode = ag.wAgentType
 				--LEFT JOIN cteCapitalRemark  cteRemark ON a.RowID=cteRemark.PitTranRID
 				LEFT JOIN #TelebetTranAPlayBEX ttab ON a.AdmissionID = ttab.AdmissionID
-				LEFT JOIN cteCapitalAmt cca ON cca.PitTranRID = a.RowID
-				LEFT JOIN cteLeaveRemark clr ON clr.PitTranRID = a.RowID
-				LEFT JOIN cteAtaRefNoList cal ON cal.RowID = a.RowID
+				LEFT JOIN cteCapitalAmt cca ON cca.PitTranRID = a.RowID AND cca.wIsHiddenPlay = a.wIsHiddenPlay
+				LEFT JOIN cteLeaveRemark clr ON clr.PitTranRID = a.RowID AND clr.wIsHiddenPlay = a.wIsHiddenPlay
+				LEFT JOIN cteAtaRefNoList cal ON cal.RowID = a.RowID AND cal.wIsHiddenPlay = a.wIsHiddenPlay
 				LEFT JOIN dbo.ProgramCentre pc ON r.wProgramCentreRID = pc.RowID
 				LEFT JOIN dbo.Program p ON pc.ProgramRID = p.RowID
 				
@@ -430,6 +436,7 @@ AS
 				AND (ISNULL(r.wShowType, '') IN ( '', 'BX', 'E' ) OR (r.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL))  
                 --AND ISNULL(r.wShowType, '') IN ( '', 'BX', 'E' )
 				AND (ag.wStatus='A' OR @pIncludeInactiveAccount='Y')
+				AND (a.wIsHiddenPlay = 'N' OR @pWithHiddenPlay = 'Y')--OP#44929,保密玩
         ORDER BY ag.wAgentCode,
                 a.wStartTime; 
 		IF OBJECT_ID('tempdb..#tmpPitTranRowID') IS NOT NULL 

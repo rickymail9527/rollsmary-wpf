@@ -493,7 +493,7 @@ BEGIN
 										SMSType = 'SFV2_ONETIME_PASSWORD',
 										ReferRID = 0,
 										UUID = '',
-										JsonRequest = CONCAT(N'{"pSMSType":"SFV2_ONETIME_PASSWORD","pRequestId":"', @sApiAuthTranRowID, '","pAgentCodeIn":"', @sAgentCodeIn, '"}'),
+										JsonRequest = CONCAT(N'{"pSMSType":"SFV2_ONETIME_PASSWORD","pRequestId":"', @sApiAuthTranRowID, '","pAgentCodeIn":"', '', '"}'),
 										JsonContent = '',
 										RecStatus= 'O',
 										CrtDT = @sNow,

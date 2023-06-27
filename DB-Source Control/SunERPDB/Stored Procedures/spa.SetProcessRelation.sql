@@ -29,6 +29,15 @@ BEGIN
 		@sTestMode		        INT = 0,	-- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test  -- added on 28/08/2019
 	    @sNonceToken            VARCHAR(64); 
 
+	DECLARE @sRelationJson NVARCHAR(max), 
+			@sRelationDtlJson NVARCHAR(max),
+			@sPersonProfileJson NVARCHAR(max),
+			@sBaseJson NVARCHAR(max)
+	
+	SET @sBaseJson = (SELECT '0' AS TestMode, 
+							 '' AS NonceToken
+					FOR JSON PATH)
+
 	 DECLARE @sReturnRowID TABLE (
 	    	RowID		BIGINT
 	    )
@@ -41,7 +50,7 @@ BEGIN
 		NonceToken VARCHAR(64)
 	);
 
-	DECLARE @vDataSet_SetRelationDtl Table(
+	CREATE Table #tmpDataSet_SetRelationDtl (
 			RowID BIGINT, 
 			RelationRid BIGINT, 
 			Relation VARCHAR(14),
@@ -56,7 +65,7 @@ BEGIN
 			RecordState VARCHAR(1)
 	)
 
-	DECLARE @vDataSet_SetRelation Table(
+	CREATE Table #sDataSet_Relation(
 			RowID BIGINT, 
 			PreferenceRefTable VARCHAR(20),
 			PreferenceRefRid BIGINT,
@@ -66,8 +75,23 @@ BEGIN
 			UpdDT DATETIME2(7),
 			CrtBy BIGINT,
 			CrtTimestamp DATETIME2(7),
-			RecordState VARCHAR(1)
+			RecordState VARCHAR(1),
+			PersonProfileRID BIGINT 
 	)
+
+	CREATE TABLE #sDataSet_RelationDtl
+        (
+            RowID BIGINT,
+            RelationRid BIGINT,
+            RefTable VARCHAR(20),
+            RefRid BIGINT,
+            RecStatus CHAR(1),
+            UpdBy BIGINT,
+            UpdDT DATETIME2(7),
+            CrtBy BIGINT,
+            CrtTimestamp DATETIME2(7),
+			RecordState VARCHAR(1)
+	);
 
 	CREATE TABLE #sRtnSetRelation (
 		RowID BIGINT,
@@ -78,14 +102,32 @@ BEGIN
 		RowID BIGINT
 	)
 
-	CREATE TABLE #sMasterRelation (
+	CREATE TABLE #sDataSet_PersonProfile
+	(
+	    RowID BIGINT,
+	    CName NVARCHAR(50),
+	    NickName NVARCHAR(50),
+	    Sex CHAR(1),
+	    BloodType VARCHAR(50),
+	    Marriage NVARCHAR(100),
+	    Mainhand VARCHAR(5),
+	    PreferenceContact NVARCHAR(200),
+	    Height INT,
+	    Weight INT,
+	    ShoeSize INT,
+	    ClotherSize VARCHAR(30),
+	    Measurements NVARCHAR(200),
+	    RecStatus CHAR(1),
+	    UpdBy BIGINT,
+	    UpdDT DATETIME2(7),
+	    CrtBy BIGINT,
+	    CrtTimestamp DATETIME2(7),
+	    BirthDate DATE,
+	    Nationality VARCHAR(3),
+	    Education NVARCHAR(50),
 		RelationRID BIGINT,
-		Relation VARCHAR(14),
-		RefTable VARCHAR(20), 
-	    RefRid BIGINT
-	)
-
-
+		RecordState VARCHAR(1)
+	);
     -- insert baseJson and Json into temp tables 
 
 	INSERT INTO @BaseJsonDataTable
@@ -112,7 +154,7 @@ BEGIN
 
 	IF @pJson <>''
 	BEGIN
-		INSERT INTO @vDataSet_SetRelationDtl
+		INSERT INTO #tmpDataSet_SetRelationDtl
 		(
 			RowID, 
 			RelationRid, 
@@ -155,84 +197,25 @@ BEGIN
 			RecordState		VARCHAR(1) '$.RecordState'
 			);
 
-        INSERT INTO #sMasterRelation
-        SELECT 
-		ISNULL(vdssrd.RelationRid,0),
-		vdssrd.Relation,
-		vdssrd.RefTable,
-		vdssrd.RefRid
-		FROM @vDataSet_SetRelationDtl AS vdssrd
-		WHERE vdssrd.IsMaster = 'Y' 
-		GROUP BY vdssrd.RelationRid,vdssrd.Relation,vdssrd.RefTable,vdssrd.RefRid
+		DECLARE @sMasterRelationRid BIGINT,
+			@sPersonProfileRid BIGINT 
 
-		--只有當Relation有，先可以拎來用(NOTSELF)
-		UPDATE mr
-		SET mr.RelationRID = r.RowID
-		FROM #sMasterRelation AS mr
-		INNER JOIN dbo.Relation AS r ON mr.RefTable = r.PreferenceRefTable AND mr.RefRid = r.PreferenceRefRid AND mr.Relation = r.Relation
-		WHERE r.RecStatus = 'A' 
-		AND mr.Relation = 'NOTSELF' AND r.PreferenceRefTable <>'' AND ISNULL(r.PreferenceRefRid,0)<>0
-
-
-		--當RelationDtl 有SELF record,就可以拎來用(SELF)
-		;WITH cteRelationDtl AS (
-		SELECT 
-		rd.*,
-		r.Relation
-		FROM dbo.RelationDtl AS rd
-		INNER JOIN dbo.Relation AS r ON rd.RelationRid = r.RowID 
-		WHERE rd.RecStatus = 'A' 
-		)
-		UPDATE mr
-		SET mr.RelationRID = crd.RelationRid
-		FROM #sMasterRelation AS mr
-		INNER JOIN cteRelationDtl AS crd ON mr.RefTable = crd.RefTable AND mr.RefRid = crd.RefRid AND mr.Relation = crd.Relation
-		WHERE mr.Relation = 'SELF'
-
-		--RelationDtl搵唔到，搵埋Relation
-		IF EXISTS (SELECT 1 FROM #sMasterRelation mr WHERE mr.Relation='SELF'AND mr.RelationRID=0)
-		BEGIN
-		   UPDATE mr
-			SET mr.RelationRID = r.RowID
-			FROM #sMasterRelation AS mr
-			INNER JOIN dbo.Relation AS r ON mr.RefTable = r.PreferenceRefTable AND mr.RefRid = r.PreferenceRefRid AND mr.Relation = r.Relation
-			WHERE r.RecStatus = 'A' 
-			AND mr.Relation = 'SELF' AND r.PreferenceRefTable <>'' AND ISNULL(r.PreferenceRefRid,0)<>0
-		END
 		--filter SELF already in RelationDtl
-		;WITH cteRelationDtl AS (
-		SELECT 
-		rd.*,
-		r.Relation
-		FROM dbo.RelationDtl AS rd
-		INNER JOIN dbo.Relation AS r ON rd.RelationRid = r.RowID 
-		WHERE rd.RecStatus = 'A' 
-		)
 		UPDATE vdssrd
-		SET vdssrd.RelationRid = crd.RelationRid
-		FROM @vDataSet_SetRelationDtl AS vdssrd 
-		INNER JOIN cteRelationDtl AS crd ON vdssrd.RefRid = crd.RefRid AND vdssrd.RefTable = crd.RefTable AND vdssrd.Relation = crd.Relation
-		WHERE vdssrd.Relation = 'SELF' AND vdssrd.RecordState = 'I' 
+		SET vdssrd.RelationRid = rd.RelationRid
+		FROM #tmpDataSet_SetRelationDtl AS vdssrd 
+		INNER JOIN dbo.RelationDtl AS rd ON vdssrd.RefTable = rd.RefTable AND vdssrd.RefRid = rd.RefRid
+		INNER JOIN dbo.Relation AS r ON vdssrd.Relation = r.Relation AND rd.RelationRid = r.RowID
+		WHERE vdssrd.Relation = 'SELF' --AND vdssrd.RecordState = 'I' 
 
-		--filter NOTSELF in RelationDtl 
-		;WITH cteRelationDtl AS (
-		SELECT r.RowID
-		FROM dbo.Relation AS r
-		INNER JOIN #sMasterRelation AS smr ON r.PreferenceRefRid = smr.RefRid AND r.PreferenceRefTable = smr.RefTable AND r.Relation = smr.Relation
-		WHERE r.RecStatus = 'A' AND smr.Relation = 'NOTSELF' 
-		)
-		UPDATE dssrd
-		SET
-        dssrd.RelationRid = crd.RowID
-		FROM @vDataSet_SetRelationDtl AS dssrd
-		INNER JOIN dbo.RelationDtl AS rd ON dssrd.RefRid = rd.RefRid AND dssrd.RefTable = rd.RefTable
-		INNER JOIN cteRelationDtl AS crd ON crd.RowID = rd.RelationRid
-		WHERE dssrd.RecordState = 'I'AND rd.RecStatus = 'A' AND dssrd.Relation = 'NOTSELF'
+		SELECT TOP 1 @sMasterRelationRid = vdssrd.RelationRid
+		FROM #tmpDataSet_SetRelationDtl AS vdssrd
+		WHERE vdssrd.IsMaster = 'Y'
 
-		IF EXISTS(SELECT 1 FROM #sMasterRelation mr WHERE mr.RelationRID <> 0)
-		BEGIN
-		DELETE FROM @vDataSet_SetRelationDtl WHERE RecordState = 'I' AND ISNULL(RelationRid,0)<>0
-		End
+		--IF EXISTS(SELECT 1 FROM #sMasterRelation mr WHERE mr.RelationRID <> 0)
+		--BEGIN
+		--DELETE FROM @vDataSet_SetRelationDtl WHERE RecordState = 'I' AND ISNULL(RelationRid,0)<>0
+		--End
 	END;
 
 	BEGIN TRY
@@ -240,100 +223,324 @@ BEGIN
 	        BEGIN TRAN
 	    END
 
-
-		IF EXISTS(SELECT 1 FROM #sMasterRelation AS smr  WHERE smr.RelationRID = 0)
+		IF (@sMasterRelationRid = 0)  --如果無Relation Header 同時都唔會有person profile, 所以先新增person profile
 		BEGIN
-
-		DECLARE @sUpdBy AS BIGINT = (SELECT TOP(1)UpdBy FROM  @vDataSet_SetRelationDtl);
-		    INSERT INTO @vDataSet_SetRelation
-		(
-			RowID, 
-			PreferenceRefTable,
-			PreferenceRefRid,
-			Relation,
-			RecStatus,
-			UpdBy,
-			UpdDT,
-			CrtBy,
-			CrtTimestamp,
-			RecordState
-		)   
-		SELECT 0 AS RowID, 
-			   mr.RefTable AS PreferenceRefTable,
-			   mr.RefRid AS PreferenceRefRid,
-			   mr.Relation AS Relation,
+			;WITH cteAllAgentCust
+			AS (SELECT 'mAgent' AS RefTable,
+			       agent.RowID AS RefRid,
+				   agent.wUpdBy AS UpdBy
+			FROM #tmpDataSet_SetRelationDtl AS vdssrd
+			INNER JOIN RollsMary.dbo.mAgent agent ON agent.RowID = vdssrd.RefRid 
+				AND agent.wType = 'AUTH'
+			    AND agent.wStatus <> 'T' 
+			WHERE vdssrd.RefTable = 'mAgent' AND vdssrd.IsMaster = 'Y'
+			      --AND agent.wAuthIdentity IN ( 'OWNER', 'BOSS', 'AUTH' )
+			UNION
+			SELECT 'Customer' AS RefTable,
+			       cust.RowID AS RefRid,
+				   cust.UpdBy
+			FROM #tmpDataSet_SetRelationDtl AS vdssrd
+			INNER JOIN dbo.Customer cust ON cust.RowID = vdssrd.RefRid AND cust.RecStatus <> 'T'
+			WHERE vdssrd.RefTable = 'Customer' AND vdssrd.IsMaster = 'Y'
+			), 
+			cteInsertedAgentCust 
+			AS (SELECT rd.RefTable,
+			           rd.RefRid
+				FROM #tmpDataSet_SetRelationDtl AS vdssrd
+			    INNER JOIN dbo.RelationDtl rd ON rd.RefTable = vdssrd.RefTable AND rd.RefRid = vdssrd.RefRid
+			    INNER JOIN dbo.Relation r
+			            ON r.RowID = rd.RelationRid AND r.RecStatus <> 'T' AND r.Relation = 'SELF'
+			    WHERE rd.RecStatus <> 'T')
+			INSERT INTO #sDataSet_Relation
+			(
+				RowID, 
+				PreferenceRefTable,
+				PreferenceRefRid,
+				Relation,
+				RecStatus,
+				UpdBy,
+				UpdDT,
+				CrtBy,
+				CrtTimestamp,
+				RecordState,
+				PersonProfileRID
+			)  
+			SELECT 0 AS RowID, 
+			   'PersonProfile' AS PreferenceRefTable,
+			   vdssrd.RefRid AS PreferenceRefRid,
+			   'SELF' AS Relation,
 			   'A' AS RecStatus,
-			   @sUpdBy AS UpdBy,
-			   dbo.fnUTC8Now() AS UpdDT,
-			   @sUpdBy AS CrtBy,
-			   dbo.fnUTC8Now() AS CrtTimestamp,
-			   'I' AS RecordState
-		FROM #sMasterRelation AS mr
-		WHERE mr.RelationRID = 0
+			   vdssrd.UpdBy,
+			   @sNow AS UpdDT,
+			   vdssrd.CrtBy,
+			   @sNow AS CrtTimestamp,
+			   'I' AS RecordState,
+			   0
+			FROM #tmpDataSet_SetRelationDtl AS vdssrd
+			WHERE vdssrd.RelationRID = 0 AND vdssrd.IsMaster = 'Y'
 
-			SET @sJsonRelation = ''
-		 SELECT @sJsonRelation =
-		( SELECT  RowID, 
-			      PreferenceRefTable,
-			      PreferenceRefRid,
-			      Relation,
-			      RecStatus,
-			      UpdBy,
-			      UpdDT,
-			      CrtBy,
-			      CrtTimestamp,
-			      RecordState
-				  FROM @vDataSet_SetRelation
-				  FOR JSON PATH, INCLUDE_NULL_VALUES)
+			INSERT INTO #sDataSet_PersonProfile
+			(
+			    RowID,
+			    CName,
+			    NickName,
+			    Sex,
+			    BloodType,
+			    Marriage,
+			    Mainhand,
+			    PreferenceContact,
+			    Height,
+			    Weight,
+			    ShoeSize,
+			    ClotherSize,
+			    Measurements,
+			    RecStatus,
+			    UpdBy,
+			    UpdDT,
+			    CrtBy,
+			    CrtTimestamp,
+			    BirthDate,
+			    Nationality,
+			    Education,
+			    RelationRID,
+				RecordState
+			)
+			SELECT 0,
+				 CASE
+				    WHEN vdssrd.RefTable = 'mAgent' THEN
+				        ISNULL(agent.wCName, N'')
+				    ELSE
+				        cust.CustName
+				END,
+				CASE
+				    WHEN vdssrd.RefTable = 'mAgent' THEN
+				        ISNULL(agent.wNickName, N'')
+				    ELSE
+				        cust.NickName
+				END,
+				CASE
+				    WHEN vdssrd.RefTable = 'mAgent' THEN
+				        agent.wSex
+				    ELSE
+				        cust.Sex
+				END,
+				'',
+				N'',
+				'',
+				N'',
+				0,
+				0,
+				0,
+				'',
+				N'',
+				'A',
+				vdssrd.UpdBy,
+				@sNow,
+				vdssrd.CrtBy,
+				@sNow,
+				CASE
+				    WHEN vdssrd.RefTable = 'mAgent' THEN
+				        ISNULL(agent.wBirthDate, '')
+				    ELSE
+				        ISNULL(cust.BirthDate, '')
+				END,
+				CASE
+				    WHEN vdssrd.RefTable = 'mAgent' THEN
+				        ISNULL(agent.wNationality, '')
+				    ELSE
+				        ISNULL(cust.Nationality, '')
+				END,
+				N'',
+				0,
+				'I'
+			FROM #tmpDataSet_SetRelationDtl AS vdssrd
+			LEFT JOIN RollsMary.dbo.mAgent agent
+			    ON vdssrd.RefTable = 'mAgent'
+			       AND vdssrd.RefRid = agent.RowID
+			LEFT JOIN dbo.Customer cust
+			    ON vdssrd.RefTable = 'Customer'
+			       AND vdssrd.RefRid = cust.RowID
+			WHERE vdssrd.IsMaster = 'Y'
 
-                INSERT INTO #sRtnSetRelation
-				EXEC spa.SetRelation     @pBaseJson = @pBaseJson,         -- nvarchar(max)
-				                         @pJSON = @sJsonRelation,                 -- nvarchar(max)
-									     @pMainCompNo = @pMainCompNo,             -- int
-									     @pIsReturnRID = 'Y',           -- char(1)
-									     @pErrCode = @pErrCode OUTPUT, -- int
-									     @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
-				IF @pErrCode > 0
-				BEGIN
-					RAISERROR(@pErrMsg, 16, 1);
-				END;	
+			INSERT INTO #sDataSet_RelationDtl
+			(
+			    RowID,
+			    RelationRid,
+			    RefTable,
+			    RefRid,
+			    RecStatus,
+			    UpdBy,
+			    UpdDT,
+			    CrtBy,
+			    CrtTimestamp,
+				RecordState
+			)
+			SELECT 0 AS RowID,
+			       RelationRid = vdssrd.RowID,
+			       RefTable = vdssrd.RefTable,
+			       RefRid = vdssrd.RefRid,
+			       RecStatus = 'A',
+			       vdssrd.UpdBy,
+			       @sNow,
+			       vdssrd.CrtBy,
+			       @sNow,
+				   'I'
+			FROM #tmpDataSet_SetRelationDtl vdssrd
+
+			EXEC spa.GetRowID @pMainCompNo, 'PersonProfile', @sPersonProfileRID OUTPUT;
+			EXEC spa.GetRowID @pMainCompNo, 'Relation', @sRelationRID OUTPUT;
+
+			SET @sMasterRelationRid = @sRelationRID
+
+			UPDATE #sDataSet_Relation SET RowID = @sRelationRID, PersonProfileRID = @sPersonProfileRID
+
+			UPDATE #sDataSet_PersonProfile SET RowID = @sPersonProfileRID, RelationRID = @sRelationRID
+
+			UPDATE #sDataSet_RelationDtl SET RelationRid = @sRelationRID
 		END
+		ELSE BEGIN
+			INSERT INTO #sDataSet_RelationDtl
+			(
+			    RowID,
+			    RelationRid,
+			    RefTable,
+			    RefRid,
+			    RecStatus,
+			    UpdBy,
+			    UpdDT,
+			    CrtBy,
+			    CrtTimestamp,
+				RecordState
+			)
+			SELECT 0 AS RowID,
+			       RelationRid = @sMasterRelationRid,
+			       RefTable = vdssrd.RefTable,
+			       RefRid = vdssrd.RefRid,
+			       RecStatus = 'A',
+			       vdssrd.UpdBy,
+			       @sNow,
+			       vdssrd.CrtBy,
+			       @sNow,
+				   'I'
+			FROM #tmpDataSet_SetRelationDtl vdssrd
+			WHERE vdssrd.IsMaster <> 'Y'
+		END 
 
+		--Term 非master 的relation Dtl, 如果佢本身有relation
+		INSERT INTO #sDataSet_RelationDtl
+		(
+		    RowID,
+		    RelationRid,
+		    RefTable,
+		    RefRid,
+		    RecStatus,
+		    UpdBy,
+		    UpdDT,
+		    CrtBy,
+		    CrtTimestamp,
+			RecordState
+		)
+		SELECT rd.RowID,
+			rd.RelationRid,
+		    rd.RefTable,
+		    rd.RefRid,
+		    'T',
+		    rd.UpdBy,
+		    rd.UpdDT,
+		    rd.CrtBy,
+		    rd.CrtTimestamp,
+			'U'
+		FROM #tmpDataSet_SetRelationDtl vdssrd
+		INNER JOIN dbo.RelationDtl AS rd ON rd.RefTable = vdssrd.RefTable AND rd.RefRid = vdssrd.RefRid AND rd.RecStatus = 'A' AND rd.RelationRid <> @sMasterRelationRid
+		INNER JOIN dbo.Relation AS r ON rd.RelationRid = r.RowID AND r.Relation = 'SELF' 
+		WHERE vdssrd.IsMaster <> 'Y'
 
-		IF EXISTS(SELECT 1 FROM @vDataSet_SetRelationDtl dssrd)
-		BEGIN
-			SET @sJsonRelationDtl = ''
-		 SELECT @sJsonRelationDtl =
-		( SELECT  dssrd.RowID, 
-				  CASE WHEN ISNULL(smr.RelationRID,0)<>0 THEN smr.RelationRID ELSE ISNULL(srsr.RowID,0) END AS RelationRid, 
-				  dssrd.RefTable, 
-				  dssrd.RefRid,
-			      dssrd.RecStatus,
-				  dssrd.UpdBy,
-				  dssrd.UpdDT,
-				  dssrd.CrtBy,
-				  dssrd.CrtTimestamp,
-				  dssrd.RecordState
-				  FROM @vDataSet_SetRelationDtl dssrd
-				  LEFT JOIN #sMasterRelation AS smr ON dssrd.Relation = smr.Relation AND ISNULL(smr.RelationRID,0)<>0
-				  LEFT JOIN #sRtnSetRelation AS srsr ON dssrd.Relation = srsr.Relation
-				  FOR JSON PATH, INCLUDE_NULL_VALUES)
-				 
-                INSERT INTO #sRtn ( RowID )
-				EXEC spa.SetRelationDtl       @pBaseJson = @pBaseJson,         -- nvarchar(max)
-				                              @pJSON = @sJsonRelationDtl,                 -- nvarchar(max)
-									          @pMainCompNo = @pMainCompNo,             -- int
-									          @pIsReturnRID = 'Y',           -- char(1)
-									          @pErrCode = @pErrCode OUTPUT, -- int
-									          @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
-				IF @pErrCode > 0
-				BEGIN
-					RAISERROR(@pErrMsg, 16, 1);
-				END;	
-		END
+		SET @sPersonProfileJson = (
+			SELECT sdspp.RowID AS RowID,
+				sdspp.CName AS CName,
+				sdspp.NickName AS NickName,
+				sdspp.Sex AS Sex,
+				sdspp.BloodType AS BloodType,
+				sdspp.Marriage AS Marriage,
+				sdspp.Mainhand AS Mainhand,
+				sdspp.PreferenceContact AS PreferenceContact,
+				sdspp.Height AS Height,
+				sdspp.Weight AS Weight,
+				sdspp.ShoeSize AS ShoeSize,
+				sdspp.ClotherSize AS ClotherSize,
+				sdspp.Measurements AS Measurements,
+				sdspp.RecStatus AS RecStatus,
+				sdspp.UpdBy AS UpdBy,
+				sdspp.UpdDT AS UpdDT,
+				sdspp.CrtBy AS CrtBy,
+				sdspp.CrtTimestamp AS CrtTimestamp,
+				sdspp.BirthDate AS BirthDate,
+				sdspp.Nationality as Nationality,
+				sdspp.Education AS Education,
+				sdspp.RecordState AS RecordState
+			FROM #sDataSet_PersonProfile AS sdspp
+			FOR JSON PATH
+		)
 
+		EXEC sunerp.spa.SetPersonProfile @pBaseJson = @sBaseJson,             -- nvarchar(max)
+		                                 @pJson = @sPersonProfileJson,                 -- nvarchar(max)
+		                                 @pMainCompNo = @pMainCompNo,             -- int
+		                                 @pIsReturnRID = 'N',           -- char(1)
+		                                 @pErrCode = @pErrCode OUTPUT, -- int
+		                                 @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+
+		SET @sRelationJson = (
+			SELECT 
+				sdsr.RowID AS RowID,
+				sdsr.PreferenceRefTable AS PreferenceRefTable,
+				sdsr.PreferenceRefRid AS PreferenceRefRid,
+				sdsr.Relation AS Relation,
+				sdsr.RecStatus AS RecStatus,
+				sdsr.UpdBy AS UpdBy,
+				sdsr.UpdDT AS UpdDT,
+				sdsr.CrtBy AS CrtBy,
+				sdsr.CrtTimestamp AS CrtTimestamp,
+				sdsr.PersonProfileRID AS PersonProfileRID,
+				sdsr.RecordState AS RecordState
+			FROM #sDataSet_Relation AS sdsr
+			FOR JSON PATH
+		)
+
+		EXEC sunerp.spa.SetRelation @pBaseJson = @sBaseJson,             -- nvarchar(max)
+		                            @pJson = @sRelationJson,                 -- nvarchar(max)
+		                            @pMainCompNo = @pMainCompNo,             -- int
+		                            @pIsReturnRID = 'N',           -- char(1)
+		                            @pErrCode = @pErrCode OUTPUT, -- int
+		                            @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 		
-    	-- Return RowID affected
+		SET @sRelationDtlJson = (
+			SELECT 
+				0 AS RowID,
+				sdsrd.RelationRid AS RelationRid,
+				sdsrd.RefTable AS RefTable,
+				sdsrd.RefRid AS RefRid,
+				sdsrd.RecStatus AS RecStatus,
+				sdsrd.UpdBy AS UpdBy,
+				sdsrd.UpdDT AS UpdDT,
+				sdsrd.CrtBy AS CrtBy,
+				sdsrd.CrtTimestamp AS CrtTimestamp,
+				sdsrd.RecordState AS RecordState
+			FROM #sDataSet_RelationDtl AS sdsrd
+			FOR JSON PATH
+		)
+
+		--		SELECT * FROM #sDataSet_PersonProfile AS sdspp
+		--SELECT * FROM #sDataSet_Relation AS sdsr
+		--SELECT * FROM #sDataSet_RelationDtl AS sdsrd
+		INSERT INTO #sRtn ( RowID )
+		EXEC sunerp.spa.SetRelationDtl @pBaseJson = @sBaseJson,             -- nvarchar(max)
+		                               @pJson = @sRelationDtlJson,                 -- nvarchar(max)
+		                               @pMainCompNo = @pMainCompNo,             -- int
+		                               @pIsReturnRID = 'Y',           -- char(1)
+		                               @pErrCode = @pErrCode OUTPUT, -- int
+		                               @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+
+		-- Return RowID affected
 		IF (@pIsReturnRID = 'Y') BEGIN
 		   
 			SELECT TOP 1 (RowID) AS RowID  FROM #sRtn

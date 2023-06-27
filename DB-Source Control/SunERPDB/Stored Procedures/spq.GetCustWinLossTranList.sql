@@ -29,7 +29,8 @@ CREATE PROCEDURE [spq].[GetCustWinLossTranList]
       @pSort AS VARCHAR(200) ,
       @pPageSize INT = 20 ,
       @pPageNum INT = 1 ,
-      @pMsg AS NVARCHAR(100) OUTPUT
+      @pMsg AS NVARCHAR(100) OUTPUT,
+      @pWithHiddenPlay AS CHAR(1) = 'N'
 	)
 AS
 
@@ -106,6 +107,7 @@ AS
 		wRefNoATA varchar(200),  
 		wBatchGuid VARCHAR(30), 
 		wSecretPlay varchar(1),
+		wIsHiddenPlay	char(1),
 		wOperateTranNo varchar(20),
 		wCnt	int,
 		wTtlWinLossHKD	NUMERIC(22,4),
@@ -233,9 +235,11 @@ AS
 				cteAllRollTran AS
 					(
 						Select RowID, wCardCode, wAgentStaffName, wIsOperateTran, wRefNoBPlay, 
+						ISNULL(wIsHiddenPlay,'N') AS wIsHiddenPlay,--OP44927,保密玩
 						wTranNo, wAgentCodeIn, wCurrCode, wShowType from RollsMary.arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 						UNION ALL
 						Select RowID, wCardCode, wAgentStaffName, wIsOperateTran, wRefNoBPlay, 
+						ISNULL(wIsHiddenPlay,'N') AS wIsHiddenPlay,--OP44927,保密玩
 						wTranNo, wAgentCodeIn, wCurrCode, wShowType from RollsMary.dbo.eRollTran WITH (nolock)
 					),
 				 cteAllBplayTranDtl AS
@@ -381,9 +385,11 @@ AS
 				 ),	cteAllRollTran AS
 					(
 						Select RowID, wCardCode, wAgentStaffName, wIsOperateTran, wRefNoBPlay, 
+						ISNULL(wIsHiddenPlay,'N') AS wIsHiddenPlay,--OP44927,保密玩
 						wTranNo, wAgentCodeIn, wCurrCode, wShowType from RollsMary.arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 						UNION ALL
 						Select RowID, wCardCode, wAgentStaffName, wIsOperateTran, wRefNoBPlay, 
+						ISNULL(wIsHiddenPlay,'N') AS wIsHiddenPlay,--OP44927,保密玩
 						wTranNo, wAgentCodeIn, wCurrCode, wShowType from RollsMary.dbo.eRollTran WITH (nolock)
 					),	  cteAgentBal
                   AS ( SELECT   mab.wAgentCodeIn ,
@@ -424,6 +430,7 @@ AS
                                 cwt.wFxRate ,
                                 cwt.wOperateType ,
                                 CASE WHEN ISNULL(cwt.wPlayType,'')='' THEN 'LIVE' ELSE cwt.wPlayType END AS wPlayType ,
+                                rt.wIsHiddenPlay,--OP44927,保密玩
                                 cwt.wRealEndTime ,
                                 cwt.wStatus ,
                                 cwt.wRemark ,
@@ -506,6 +513,7 @@ AS
 								--AND ( cwt.wDate >= ISNULL(@pStartDate, '1900-01-01') )
 								--AND ( cwt.wDate <= ISNULL(@pEndDate, '2099-12-31') ) )
                                 AND ( @pPlayType = '' OR (@pPlayType = 'LIVE' AND cwt.wPlayType IN ('LIVE', '')) OR cwt.wPlayType = @pPlayType)
+                                AND (rt.wIsHiddenPlay = 'N' OR @pWithHiddenPlay = 'Y')--OP#44927, 保密玩 default hidden
 								--AND ( @pPlayType = ''
         --                              OR cwt.wPlayType = @pPlayType
         --                            )
@@ -604,7 +612,8 @@ AS
 					cd.wOperateTranNo,
 					cc.wCnt,
 					cc.wTtlWinLossHKD,
-					wIsOneToOneProgram = ISNULL(cd.wIsOneToOneProgram, 'N')
+					wIsOneToOneProgram = ISNULL(cd.wIsOneToOneProgram, 'N'),
+					cd.wIsHiddenPlay--OP44927,保密玩
             FROM    cteData cd,
                     cteCnt cc
             ORDER BY  CASE WHEN CHARINDEX('|wStartTime_DESC|', @pSort) = 1
@@ -661,6 +670,12 @@ AS
                     CASE WHEN CHARINDEX('|wWinLoss|', @pSort) = 1 
 						THEN cd.wWinLoss
                     END , 
+                    CASE WHEN CHARINDEX('|wIsHiddenPlay_DESC|', @pSort) = 1 
+						THEN cd.wIsHiddenPlay
+                    END DESC,
+                    CASE WHEN CHARINDEX('|wIsHiddenPlay|', @pSort) = 1 
+						THEN cd.wIsHiddenPlay
+                    END ,
 					 CASE WHEN CHARINDEX('|wStartTime_DESC|', @pSort) > 1
                           THEN wStartTime
                      END DESC ,
@@ -714,7 +729,13 @@ AS
                     END DESC ,
                     CASE WHEN CHARINDEX('|wWinLoss|', @pSort) > 1 
 						THEN cd.wWinLoss
-                    END													
+                    END	,
+                    CASE WHEN CHARINDEX('|wIsHiddenPlay_DESC|', @pSort) > 1 
+						THEN cd.wIsHiddenPlay
+                    END DESC,
+                    CASE WHEN CHARINDEX('|wIsHiddenPlay|', @pSort) > 1 
+						THEN cd.wIsHiddenPlay
+                    END 												
 			--cd.wStartTime DESC
                     OFFSET @sPageSize * ( @sPageNum - 1 ) ROWS					
 	FETCH NEXT @sPageSize ROWS ONLY

@@ -12,7 +12,6 @@ CREATE PROCEDURE [apiSet].[FinApp_LogoutAgentTel]
 */
 	@pRowID             BIGINT, -- RowID of RefreshToken
 	@pUpdBy				BIGINT,
-
 	@pErrCode			INT				OUTPUT,
     @pErrMsg			NVARCHAR(200)	OUTPUT
 )
@@ -63,10 +62,12 @@ BEGIN
 					TokenUID,
 					'T' AS RecStatus,   --Terminate
 					@sNow AS UpdDt, 
+					AppType,  
 					'U' AS RecordState  --Update		
 				FROM [dbo].[FinAppRefreshToken]
 				WHERE RowID = @pRowID
 				AND RecStatus = 'A'
+
 			FOR JSON PATH)
 			IF @sJson IS NULL BEGIN -- no record found
 				SET @pErrCode = 1011

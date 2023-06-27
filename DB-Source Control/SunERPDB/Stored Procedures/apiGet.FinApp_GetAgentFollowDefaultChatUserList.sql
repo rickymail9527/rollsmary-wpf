@@ -22,12 +22,13 @@ BEGIN
 	SET NOCOUNT ON;
 
 	DECLARE @sIsGetAllAgent BIT = 0
+	DECLARE @sIsGetAll BIT = 0
 
 	
 	DECLARE @sTable AS TABLE (
 		wAgentCode        NVARCHAR(MAX),
 		wAgentCode_Old    NVARCHAR(MAX),
-		wUserRid			BIGINT,
+		wUserRid		  BIGINT,
 		wDialCode         VARCHAR(5),
 		wTel              VARCHAR(20),
 		wCName            NVARCHAR(50),
@@ -52,10 +53,19 @@ BEGIN
 	
 	IF (SELECT COUNT(*) 
 		FROM STRING_SPLIT(@tags, ',')  
-		WHERE RTRIM(value) <> '' AND TRIM(value) = @pRowID) > 0
+		WHERE RTRIM(value) <> '' AND TRIM(value) = @pRowID) > 0 
 	BEGIN 
 		SET @sIsGetAllAgent = 1;
 	END;
+	IF (   SELECT        COUNT( 1 )
+			   FROM          RollsMary.dbo.mUsr u
+				   LEFT JOIN RollsMary.dbo.mRoleFunction rf
+							 ON rf.wRoleCd = u.wRoleCd
+			   WHERE         u.RowID = @pRowID
+						 AND rf.wFunctionCd = 'SUNPPL_SUNCHAT'
+						 AND rf.wActionType = 'ALL_CONTACT' --OP#43049,加一個Flag來在rollsmary 用來control contact List 頁面可否show 所有客人的記錄
+						 AND rf.wStatus = 'A') > 0
+		SET @sIsGetAll = 1;
 	/* SUNERP-7154 想老闆ACC(Alvin)可以係SP既通訊錄度見到哂所有客(戶口, 戶主) END*/
 
 	CREATE TABLE #sTempTable_FollowAgentCodeIn (
@@ -91,7 +101,17 @@ BEGIN
 		wDeptCode_Display NVARCHAR(50),
 		wType             VARCHAR(50)
 	)
-
+	
+	IF @sIsGetAll = 1 --OP#43049,加一個Flag來在rollsmary 用來control contact List 頁面可否show 所有客人的記錄
+	BEGIN
+		INSERT INTO #sTempTable_FollowAgentCodeIn (
+				wAgentCodeIn
+			)
+		SELECT DISTINCT
+			ma.wAgentCodeIn
+		FROM Rollsmary.dbo.mAgent ma 
+		WHERE ma.wType = 'AGENT' AND ma.wStatus IN ('A', 'I')
+	END ELSE
 	IF @sIsGetAllAgent = 0 BEGIN
 		INSERT INTO #sTempTable_FollowAgentCodeIn (
 			wAgentCodeIn
@@ -107,14 +127,14 @@ BEGIN
 		FROM Rollsmary.dbo.mUsr usr 
 		INNER JOIN Rollsmary.dbo.mAgentFollowDtl afd ON afd.wUsrRid = usr.RowID AND afd.wStatus = 'A' AND afd.wYearMth = '' -- Empty = current following
 		INNER JOIN Rollsmary.dbo.mAgentFollow af ON af.RowID = afd.wAgentFollowRid AND af.wStatus = 'A'
-		INNER JOIN Rollsmary.dbo.mAgent ma ON (af.wAgentCodeIn = ma.wAgentCodeIn) AND ma.wStatus = 'A'
+		INNER JOIN Rollsmary.dbo.mAgent ma ON (af.wAgentCodeIn = ma.wAgentCodeIn) AND ma.wStatus IN ('A', 'I')
 		WHERE usr.wStatus = 'ACTIVE' AND usr.RowID = @pRowID
 		UNION
 		SELECT ma.wAgentCodeIn
 		FROM Rollsmary.dbo.mUsr usr 
 		INNER JOIN Rollsmary.dbo.mAgentFollowDtl afd ON afd.wUsrRid = usr.RowID AND afd.wStatus = 'A' AND afd.wYearMth = '' -- Empty = current following
 		INNER JOIN Rollsmary.dbo.mAgentFollow af ON af.RowID = afd.wAgentFollowRid AND af.wStatus = 'A'
-		INNER JOIN Rollsmary.dbo.mAgent ma ON (af.wAgentCodeIn = ma.wUpLvlAgentCodeIn AND ma.wType = 'AUTH') AND ma.wStatus = 'A'
+		INNER JOIN Rollsmary.dbo.mAgent ma ON (af.wAgentCodeIn = ma.wUpLvlAgentCodeIn AND ma.wType = 'AUTH') AND ma.wStatus IN ('A', 'I')
 		WHERE usr.wStatus = 'ACTIVE' AND usr.RowID = @pRowID
 
 	END
@@ -134,7 +154,7 @@ BEGIN
 		FROM Rollsmary.dbo.mUsr usr 
 		INNER JOIN Rollsmary.dbo.mAgentFollowDtl afd ON afd.wUsrRid = usr.RowID AND afd.wStatus = 'A' AND afd.wYearMth = '' -- Empty = current following
 		INNER JOIN Rollsmary.dbo.mAgentFollow af ON af.RowID = afd.wAgentFollowRid AND af.wStatus = 'A'
-		INNER JOIN Rollsmary.dbo.mAgent ma ON (af.wAgentCodeIn = ma.wAgentCodeIn AND ma.wType = 'AGENT') AND ma.wStatus = 'A'
+		INNER JOIN Rollsmary.dbo.mAgent ma ON (af.wAgentCodeIn = ma.wAgentCodeIn AND ma.wType = 'AGENT') AND ma.wStatus IN ('A', 'I')
 		WHERE usr.wStatus = 'ACTIVE' 
 		UNION
 		SELECT DISTINCT
@@ -142,7 +162,7 @@ BEGIN
 		FROM Rollsmary.dbo.mUsr usr 
 		INNER JOIN Rollsmary.dbo.mAgentFollowDtl afd ON afd.wUsrRid = usr.RowID AND afd.wStatus = 'A' AND afd.wYearMth = '' -- Empty = current following
 		INNER JOIN Rollsmary.dbo.mAgentFollow af ON af.RowID = afd.wAgentFollowRid AND af.wStatus = 'A'
-		INNER JOIN Rollsmary.dbo.mAgent ma ON (af.wAgentCodeIn = ma.wUpLvlAgentCodeIn AND ma.wType = 'AUTH' AND ma.wAuthIdentity = 'OWNER') AND ma.wStatus = 'A'
+		INNER JOIN Rollsmary.dbo.mAgent ma ON (af.wAgentCodeIn = ma.wUpLvlAgentCodeIn AND ma.wType = 'AUTH' AND ma.wAuthIdentity = 'OWNER') AND ma.wStatus IN ('A', 'I')
 		WHERE usr.wStatus = 'ACTIVE' 
 
 	END
@@ -184,7 +204,7 @@ BEGIN
 		ma.wAuthIdentity
 	FROM #sTempTable_FollowPhoneNo fpn
 	INNER JOIN Rollsmary.dbo.eUsrSMSTel eust ON eust.wDialCode = fpn.wDialCode AND eust.wTel = fpn.wTel AND eust.wSMSGrp = 'TEL_GRP_APP' AND eust.wStatus <> 'T'
-	INNER JOIN RollsMary.dbo.mAgent ma ON eust.wAgentCodeIn = ma.wAgentCodeIn AND ma.wStatus = 'A'
+	INNER JOIN RollsMary.dbo.mAgent ma ON eust.wAgentCodeIn = ma.wAgentCodeIn AND ma.wStatus IN ('A', 'I')
 	INNER JOIN SUNERP.dbo.FinAppLoginInfo ali ON ali.DialCode = eust.wDialCode AND ali.Tel = eust.wTel AND ali.IsActive = 'Y'
 	
 	;WITH cteFollowPhoneNoRelatedAgent AS (
@@ -195,7 +215,7 @@ BEGIN
 		SELECT 
 			ma.wAgentCodeIn 
 		FROM RollsMary.dbo.mAgent ma
-		INNER JOIN #sTempTable_FollowPhoneNoRelatedAgent fpnra ON fpnra.wUpLvlAgentCodeIn = ma.wAgentCodeIn AND fpnra.wType = 'AUTH' AND ma.wStatus = 'A'
+		INNER JOIN #sTempTable_FollowPhoneNoRelatedAgent fpnra ON fpnra.wUpLvlAgentCodeIn = ma.wAgentCodeIn AND fpnra.wType = 'AUTH' AND ma.wStatus IN ('A', 'I')
 		--WHERE ma.wAgentCodeIn IN (
 		--	SELECT wUpLvlAgentCodeIn AS wAgentCodeIn FROM #sTempTable_FollowPhoneNoRelatedAgent WHERE wType = 'AUTH'
 		--) AND ma.wStatus = 'A'
@@ -203,7 +223,7 @@ BEGIN
 		SELECT 
 			ma.wAgentCodeIn
 		FROM RollsMary.dbo.mAgent ma 
-		INNER JOIN #sTempTable_FollowPhoneNoRelatedAgent fpnra ON fpnra.wAgentCodeIn = ma.wUpLvlAgentCodeIn AND fpnra.wType = 'AGENT' AND ma.wStatus = 'A'
+		INNER JOIN #sTempTable_FollowPhoneNoRelatedAgent fpnra ON fpnra.wAgentCodeIn = ma.wUpLvlAgentCodeIn AND fpnra.wType = 'AGENT' AND ma.wStatus IN ('A', 'I')
 		--WHERE ma.wUpLvlAgentCodeIn IN (
 		--	SELECT wAgentCodeIn FROM #sTempTable_FollowPhoneNoRelatedAgent WHERE wType = 'AGENT'
 		--) AND ma.wStatus = 'A'
@@ -261,7 +281,7 @@ BEGIN
 				  FROM   #sTempTable_FollowPhoneNoRelatedAgentPhoneNo ttfp
 						 INNER JOIN Rollsmary.dbo.mAgent ma2
 								 ON ma2.wAgentCodeIn = ttfp.wAgentCodeIn
-									AND ma2.wStatus = 'A'
+									AND ma2.wStatus IN ('A', 'I')
 				  WHERE  ttfp.wDialCode = ttfp_d.wDialCode
 						 AND ttfp.wTel = ttfp_d.wTel
 				  FOR XML PATH('')), 1, 1, '') AS wAgentCode,
@@ -269,7 +289,7 @@ BEGIN
 				  FROM   #sTempTable_FollowPhoneNoRelatedAgentPhoneNo ttfp
 						 INNER JOIN Rollsmary.dbo.mAgent ma2
 								 ON ma2.wAgentCodeIn = ttfp.wAgentCodeIn
-									AND ma2.wStatus = 'A'
+									AND ma2.wStatus IN ('A', 'I')
 				  WHERE  ttfp.wDialCode = ttfp_d.wDialCode
 						 AND ttfp.wTel = ttfp_d.wTel
 				  FOR XML PATH('')), 1, 1, '') AS wAgentCode_Old,
@@ -284,7 +304,7 @@ BEGIN
 	FROM   cteTmpFollowPhoneNo ttfp_d
 		   INNER JOIN Rollsmary.dbo.mAgent ma
 				   ON ttfp_d.wAgentCodeInForCName = ma.wAgentCodeIn
-					  AND ma.wStatus = 'A' 
+					  AND ma.wStatus IN ('A', 'I')
 
 	INSERT INTO #sTempTable_Result (
 		wAgentCode,

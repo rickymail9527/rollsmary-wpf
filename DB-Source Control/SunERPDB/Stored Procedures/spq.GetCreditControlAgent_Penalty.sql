@@ -10,11 +10,13 @@ CREATE PROCEDURE [spq].[GetCreditControlAgent_Penalty] (
     @pPageSize				INT = 20
 	/*
 	版面 : 信貸V4LIST POPUP
+
+	2021-08-05 OP#43347 場面實名客人: 此欄名稱改為場面實名
 	*/
 )
 AS
 BEGIN
-	SET NOCOUNT ON;
+		SET NOCOUNT ON;
 	
 	--DECLARE
 	--@pAgentCodeIn			VARCHAR(14) = '1000010317',
@@ -60,6 +62,7 @@ BEGIN
 		   BadDebt = CAST('N' AS CHAR(1)) ,
 		   FreezeAmt = NUMERIC(18, 6) ,
 		   UpdByCName = CAST('' AS NVARCHAR(20)) ,
+		   PitTranRealCustCName = CAST('' AS NVARCHAR(1000)), -- add on 05/08/2021 OP#43347 場面實名客人: 此欄名稱改為場面實名
 		   RecStatus = CAST('O' AS CHAR(1))
     RETURN;
     */
@@ -113,10 +116,33 @@ BEGIN
 		RateType	CHAR(1)
 	);
 
+	CREATE TABLE #sCurrRate
+	(
+		CurrCode	VARCHAR(3),
+		FxRate		DECIMAL(18,6),
+		ToCurrCode	VARCHAR(3)
+	);
+
+	CREATE TABLE #sTempIOU (
+		wRefNo VARCHAR(15),
+		wRateType CHAR(1),
+		wSourceFxRate NUMERIC(12,6),
+		wCurrCode VARCHAR(3),
+		wSourceCurrCode VARCHAR(3)
+	)
+
 	CREATE TABLE #sAgentFilter
 	(
 		wAgentCodeIn		VARCHAR(14) PRIMARY KEY NOT NULL
 	);
+
+
+	-- add on 05/08/2021 OP#43347
+	CREATE TABLE #sPitTranRealCustCNames (
+		IOURefNo		VARCHAR(20), 
+		PitTranRealCustCName	NVARCHAR(1000)
+	)
+
     
     DECLARE @sNow AS DATETIME2;
     SET @sNow = dbo.fnUTC8Now();
@@ -135,6 +161,18 @@ BEGIN
 		1 / ISNULL(wFxRate,1) AS wFxRate,
 		'D' AS wRateType
 	FROM RollsMary.dbo.fnGetCurrListByDate('HKD','', @sNow);
+
+	INSERT INTO #sCurrRate
+	(
+	    CurrCode,
+	    FxRate,
+	    ToCurrCode
+	)
+	SELECT 
+		wCurrCode AS CurrCode,
+		wFxRate AS FxRate,
+		wToCurrCode AS ToCurrCode
+	FROM RollsMary.[dbo].[fnGetCurrList_All]('', '', '', '')
 
     
     IF @sIncludeDownLine = 'Y' BEGIN;
@@ -488,6 +526,40 @@ BEGIN
 	
 	------------------------------------------------------------------------------------------------------------------------------------
 	------------------------------------------------------------------------------------------------------------------------------------
+
+	INSERT INTO #sTempIOU
+	(
+	    wRefNo,
+	    wRateType,
+	    wSourceFxRate,
+	    wCurrCode,
+	    wSourceCurrCode
+	)
+	SELECT
+    iou.wRefNo, 
+	iou.wRateType,
+	iou.wSourceFxRate,
+	iou.wCurrCode,
+	iou.wSourceCurrCode
+	FROM  RollsMary.dbo.eIOUTran iou
+	INNER JOIN #sAgentFilter fil 
+		ON iou.wAgentCodeIn = fil.wAgentCodeIn
+	WHERE 
+	RIGHT(iou.wTranType, 1) = 'O'
+	UNION ALL
+	SELECT
+    esit.wRefNo,
+	esit.wRateType,
+	esit.wSourceFxRate,
+	esit.wCurrCode,
+	esit.wSourceCurrCode
+	FROM  RollsMary.dbo.eSpecialIOUTran AS esit
+	INNER JOIN #sAgentFilter fil 
+		ON esit.wAgentCodeIn = fil.wAgentCodeIn
+	WHERE 
+	RIGHT(esit.wTranType, 1) = 'O'
+
+
 	-- Special add empty row to join empty refno in eIOUPenalty ---------------------------------
 	;WITH cteAllIOUPenalty AS 
 	(
@@ -523,8 +595,17 @@ BEGIN
 		SELECT 
 		ip.wAgentCodeIn,ip.wCurrCode,ip.wRefNo,ip.wCompNo, ip.wCageCodeIn,
 		wIOUPenalty = SUM(ISNULL(ip.wCurPenalty,0)- ISNULL(ip.wTotSettleAmt,0)),
-		wIOUPenaltyHKD = SUM(ISNULL(ip.wCurPenaltyHKD,0)- ISNULL(ip.wTotSettleAmtHKD,0)) 		
+		wIOUPenaltyHKD = CASE WHEN ip.wRefNo IS NULL THEN  SUM(ISNULL(ip.wCurPenaltyHKD,0)- ISNULL(ip.wTotSettleAmtHKD,0)) ELSE SUM((ISNULL(ip.wCurPenalty,0) - ISNULL(ip.wTotSettleAmt,0)) * CASE WHEN ISNULL(iou.wRateType,'D') = 'D' THEN (1 / curr.FxRate) ELSE (iou.wSourceFxRate * (1 / currSrc.FxRate)) END)  END	
 		FROM cteAllIOUPenalty ip
+		LEFT JOIN #sTempIOU iou -- add on 08/09/2020
+			ON 
+			iou.wRefNo = ip.wRefNo
+		LEFT JOIN #sCurrRate curr
+			ON curr.CurrCode = 'HKD'
+			AND curr.ToCurrCode = iou.wCurrCode
+		LEFT JOIN #sCurrRate currSrc
+			ON currSrc.CurrCode = 'HKD'
+			AND currSrc.ToCurrCode = iou.wSourceCurrCode
 		GROUP BY ip.wAgentCodeIn,ip.wCurrCode,ip.wRefNo,ip.wCompNo, ip.wCageCodeIn
 	)
 
@@ -577,6 +658,8 @@ BEGIN
 	------------------------------------------------------------------------------------------------------------------------------------
 	------------------------------------------------------------------------------------------------------------------------------------
 
+	
+
 	-- Penalty
     ;WITH cteAllIOUPenalty AS 
 	(
@@ -603,13 +686,22 @@ BEGIN
      ),
 	cteIOUPenalty AS (
 		SELECT 
-        	wRefNo,
+        	ip.wRefNo,
 			wIOUPenalty = SUM(ISNULL(ip.wCurPenalty,0)- ISNULL(ip.wTotSettleAmt,0)),
-			wIOUPenaltyHKD = SUM(ISNULL(ip.wCurPenaltyHKD,0)- ISNULL(ip.wTotSettleAmtHKD,0))
+			wIOUPenaltyHKD = SUM((ISNULL(ip.wCurPenalty,0) - ISNULL(ip.wTotSettleAmt,0)) * CASE WHEN ISNULL(iou.wRateType,'D') = 'D' THEN (1 / curr.FxRate) ELSE (iou.wSourceFxRate * (1 / currSrc.FxRate)) END) -- updated on 08/09/2020 (reference [spq].[GetAgentSummary_AmountByCurrCode])
 		FROM 
         	cteAllIOUPenalty ip
+		LEFT JOIN #sTempIOU iou -- add on 08/09/2020
+			ON 
+			iou.wRefNo = ip.wRefNo
+		LEFT JOIN #sCurrRate curr
+			ON curr.CurrCode = 'HKD'
+			AND curr.ToCurrCode = iou.wCurrCode
+		LEFT JOIN #sCurrRate currSrc
+			ON currSrc.CurrCode = 'HKD'
+			AND currSrc.ToCurrCode = iou.wSourceCurrCode
         GROUP BY
-        	wRefNo
+        	ip.wRefNo
     )
 
 	UPDATE
@@ -637,7 +729,6 @@ BEGIN
 				ectfd.wCurrCode, 
 				ectfd.wFreezeAmt, 
 				ectfd.wSettleAmt, 
-				ectfd.wIOUAgentCodeIn, 
 				ectfd.wAgentCodeIn 
 			FROM RollsMary.dbo.eCapitalTranFreezeDtl AS ectfd WITH (nolock)
 			INNER JOIN #sRtn sr ON sr.AgentCodeIn = ectfd.wIOUAgentCodeIn
@@ -650,7 +741,6 @@ BEGIN
 				vctfd.wCurrCode, 
 				vctfd.wFreezeAmt, 
 				vctfd.wSettleAmt, 
-				vctfd.wIOUAgentCodeIn, 
 				vctfd.wAgentCodeIn 
 			FROM RollsMary.arch.vwCapitalTranFreezeDtl AS vctfd WITH (nolock) 
 			INNER JOIN #sRtn sr ON sr.AgentCodeIn = vctfd.wIOUAgentCodeIn
@@ -661,8 +751,7 @@ BEGIN
 			SELECT 		
 			crf.Refno,
 			ISNULL(crf.wCurrCode, '') AS CurrCode,
-			ISNULL((crf.wFreezeAmt - crf.wSettleAmt), 0)  AS FreezeAmt,		
-			crf.wIOUAgentCodeIn AS IOUAgentCodeIn			
+			ISNULL((crf.wFreezeAmt - crf.wSettleAmt), 0)  AS FreezeAmt
 			FROM cteCapitalTranFreezeDtl crf
 
 		)
@@ -674,15 +763,93 @@ BEGIN
     FROM
     	#sRtn rtn
     LEFT JOIN
-    	cteFreeZeData cfd ON rtn.AgentCodeIn = cfd.IOUAgentCodeIn
-		AND cfd.RefNo = rtn.RefNo
+    	cteFreeZeData cfd 
+		ON cfd.RefNo = rtn.RefNo
 	WHERE rtn.RowID != 0;
 
 	DELETE FROM #sRtn
 	WHERE RecStatus = 'C' AND PenaltyHKD = 0
 
+
+	-- add on 05/08/2021 OP#43347
+	;WITH cteRefNo AS (
+		SELECT
+		sr.RefNo
+		FROM #sRtn AS sr 
+		WHERE PenaltyHKD > 0  
+	), ctePitTranRealCustNameRaw AS (
+		SELECT DISTINCT
+		ertdi.wIOURefNo AS IOURefNo,
+		c.CustName AS PitTranRealCustCName
+		FROM cteRefNo sr
+		INNER JOIN RollsMary.dbo.eRollTranDtlIOU AS ertdi
+			ON ertdi.wIOURefNo = sr.RefNo
+		INNER JOIN Rollsmary.dbo.eRollTranDtl ertd
+			ON ertd.RowID = ertdi.wReferRID
+		INNER JOIN dbo.PitTran pt
+			ON pt.RollTranNo = ertd.wTranNo AND pt.RollTranSection = ertd.wSection
+		INNER JOIN dbo.PitTranCust ptc
+			ON ptc.PitTranRID = pt.RowID
+		INNER JOIN dbo.Customer AS c
+			ON c.RowID = ptc.ReferRID
+		WHERE 
+		ptc.CustType = 'CUST' 
+		AND ptc.IsCust = 'Y'
+		AND pt.RecStatus <> 'D'
+		
+	)
+	INSERT INTO #sPitTranRealCustCNames
+	(
+	    IOURefNo,
+	    PitTranRealCustCName
+	)
+	SELECT
+	IOURefNo,
+	STRING_AGG(PitTranRealCustCName, N', ') AS PitTranRealCustCName
+	FROM ctePitTranRealCustNameRaw AS cptrccnr
+	GROUP BY cptrccnr.IOURefNo
+
+
+
     ;WITH cteResult AS (
-    	SELECT * FROM #sRtn
+    	SELECT 
+		RowID,
+        AgentCodeIn,
+        AgentCode,
+        AgentCode_Display,
+        AgentCName,
+        CompCName,
+        CageCName,
+        CurDateTime,
+        CheckOutDateTime,
+        RefNo,
+        CustomerRid,
+        CurrCode,
+        MType,
+        TranType,
+        Amount,
+        AmountHKD,
+        Outstanding,
+        OutstandingHKD,
+        Overdue,
+        OverdueHKD,
+        CustCName,
+        Remark,
+        Penalty,
+        PenaltyHKD,
+        CreditDay,
+        DayPassed,
+        LastSettleDate,
+        IsAlmostDue,
+        IsOverdue,
+        BadDebt,
+        FreezeAmt,
+        UpdByCName,
+		ISNULL(PitTranRealCustCName, N'') AS PitTranRealCustCName, -- add on 05/08/2021 OP#43347
+        RecStatus		
+		FROM #sRtn sr
+		LEFT JOIN #sPitTranRealCustCNames AS sptrccn -- add on 05/08/2021 OP#43347
+			ON sptrccn.IOURefNo = sr.RefNo
         WHERE
         	PenaltyHKD > 0
     ), cteCount AS (
@@ -720,8 +887,9 @@ BEGIN
            cteResult.IsOverdue ,
            ISNULL(cteResult.BadDebt, 'N') AS BadDebt ,
 		   cteResult.FreezeAmt,
-           cteResult.UpdByCName ,
-           cteResult.RecStatus ,
+           cteResult.UpdByCName,
+		   cteResult.PitTranRealCustCName, -- add on 05/08/2021 OP#43347
+           cteResult.RecStatus,
            cteCount.RecordCount 
 	FROM cteResult, cteCount
     ORDER BY
@@ -737,8 +905,15 @@ BEGIN
 		DROP TABLE #sAgentFilter;
 	IF OBJECT_ID('tempdb..#sRtn') IS NOT NULL
 		DROP TABLE #sRtn;
-		IF OBJECT_ID('tempdb..#sCurrRate_IOU') IS NOT NULL
+	IF OBJECT_ID('tempdb..#sCurrRate_IOU') IS NOT NULL
 		DROP TABLE #sCurrRate_IOU;
+	IF OBJECT_ID('tempdb..#sCurrRate') IS NOT NULL
+		DROP TABLE #sCurrRate;
+	IF OBJECT_ID('tempdb..#sTempIOU') IS NOT NULL
+		DROP TABLE #sTempIOU;
+	-- add on 05/08/2021 OP#43347
+	IF OBJECT_ID('tempdb..#sPitTranRealCustCNames') IS NOT NULL
+		DROP TABLE #sPitTranRealCustCNames;
 END;
 
 

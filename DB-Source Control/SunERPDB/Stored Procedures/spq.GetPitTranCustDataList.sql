@@ -142,8 +142,9 @@ BEGIN
 		IsEnableContact			CHAR(1),
 		HasGift					CHAR(1), -- added on 13/01/2020
 		ProgramCentreRID		BIGINT,  -- added on 17/01/2020
-		ProgramDisplay			NVARCHAR(80), -- added on 30/01/2020
+		ProgramDisplay			NVARCHAR(200), -- added on 30/01/2020
 		ContactType				VARCHAR(50), -- added on 30/01/2020
+		IsHiddenPlay			CHAR(1), -- added on 08/09/2021 OP# 44927
 		Seq						INT
 	)
 	--*/
@@ -209,8 +210,9 @@ BEGIN
 		IsEnableContact		CHAR(1),
 		ProgramCentreRID	BIGINT,  -- added on 17/01/2020
 		ProgramRefNo		VARCHAR(14), -- added on 17/01/2020
-		ProgramDisplay		NVARCHAR(44), -- added on 30/01/2020
+		ProgramDisplay		NVARCHAR(200), -- added on 30/01/2020
 		ContactType			VARCHAR(50), -- added on 30/01/2020
+		IsHiddenPlay		CHAR(1), -- added on 08/09/2021
 		Seq					INT
 	)
 
@@ -261,7 +263,8 @@ BEGIN
 		AgentStaffName		NVARCHAR(50),
 		ProgramCentreRID	BIGINT,  -- added on 17/01/2020
 		ProgramRefNo		VARCHAR(14), -- added on 17/01/2020
-		ProgramDisplay		NVARCHAR(44) -- added on 30/01/2020
+		ProgramDisplay		NVARCHAR(200), -- added on 30/01/2020
+		IsHiddenPlay		CHAR(1) -- added on 08/09/2021
 
 	)
 	CREATE CLUSTERED INDEX idx_sAgentRollLst ON #sAgentRollLst(AgentCodeIn)
@@ -514,7 +517,8 @@ BEGIN
 	    AgentStaffName,
 		ProgramCentreRID,  -- added on 17/01/2020
 		ProgramRefNo, -- added on 17/01/2020
-		ProgramDisplay -- added on 30/01/2020
+		ProgramDisplay, -- added on 30/01/2020
+		IsHiddenPlay -- add on 08/09/2021
 	)
 	SELECT 
 		DISTINCT
@@ -548,7 +552,8 @@ BEGIN
 			WHEN pcen.CustType IN ('CUST','WALKIN') THEN N' ' + ISNULL(pcen.CustName, N'') 
 			ELSE N''
 			END 
-		AS ProgramDisplay -- added on 30/01/2020
+		AS ProgramDisplay, -- added on 30/01/2020
+		ert.wIsHiddenPlay AS IsHiddenPlay -- add on 08/09/2021
 	FROM RollsMary.dbo.eRollTran ert
 	INNER JOIN Rollsmary.dbo.mAgent ma
 		ON ma.wAgentCodeIn = ert.wAgentCodeIn
@@ -1114,6 +1119,7 @@ BEGIN
 		ProgramRefNo, -- added on 17/01/2020
 		ProgramDisplay, -- added on 30/01/2020
 		ContactType, -- added on 30/01/2020
+		IsHiddenPlay, -- added ON 08/09/2021
 	    Seq
 	)
 	SELECT 
@@ -1190,6 +1196,7 @@ BEGIN
 			END 
 		AS ProgramDisplay, -- added on 30/01/2020
 		sptl.ContactType, -- added on 30/01/2020
+		ISNULL(sarl.IsHiddenPlay,'N') AS IsHiddenPlay, -- added on 08/09/2021
 		CASE WHEN sptl.PitStatus = 'P' THEN 21 ELSE 25 END - CASE WHEN sarl.IsHighlyValued = 'Y' THEN 10 ELSE 0 END - CASE WHEN sptl.SeatStatus = 'P' THEN 20 ELSE 0 END 
 	FROM #sPitTranList sptl
 	LEFT JOIN #sAgentRollLst sarl
@@ -1327,6 +1334,7 @@ BEGIN
 			ProgramRefNo, -- added on 17/01/2020
 			ProgramDisplay, -- added on 30/01/2020
 			ContactType, -- added on 30/01/2020
+			IsHiddenPlay, -- added on 08/09/2020
 		    Seq
 		)
 		SELECT 
@@ -1392,6 +1400,7 @@ BEGIN
 			sarl.ProgramRefNo, -- added on 17/01/2020
 			sarl.ProgramDisplay, -- added on 30/01/2020
 			'' AS ContactType, -- added on 30/01/2020
+			sarl.IsHiddenPlay, -- added on 08/09/2021
 			22 - CASE WHEN sarl.IsHighlyValued = 'Y' THEN 10 ELSE 0 END + CASE WHEN sarl.RollTranStatus = 'C' THEN 1 ELSE 0 END
 		FROM #sAgentRollLst sarl
 		INNER JOIN cteMaxRoll cmr
@@ -1511,11 +1520,11 @@ BEGIN
 		sdl.AgentCodeIn,
 		'BENEFITS'
 	FROM #sDataList sdl
-	INNER JOIN SUNERP_Warehouse.dbo.AgentBenefits ab
-		ON sdl.AgentCodeIn = ab.AgentCodeIn
+	INNER JOIN dbo.GiftSummary gs
+		ON sdl.AgentCodeIn = gs.AgentCodeIn
 	WHERE
-		(ab.CountUnused = -1 OR ab.CountUnused > 0)
-		AND	ab.RecStatus = 'A'
+		(gs.IsUnlimited = 1 OR gs.RemainingQty > 0)
+		AND	gs.RecStatus = 'A'
 
 	INSERT INTO #sAgentTmpGiftLst
 	(
@@ -1622,7 +1631,7 @@ BEGIN
 		sal.CreateDate,
         CASE WHEN DATEDIFF(DAY, sal.CreateDate, @sNow) < 15 THEN 'Y' ELSE 'N' END AS IsNewAgent,			-- 新開戶
         sal.StoreLock,			-- 鎖卡
-        sal.LineGrp,
+        ISNULL(sal.LineGrp, '') AS LineGrp,
         ISNULL(sal.ViewGrp, '') AS ViewGrp,
         sal.StoreCashChip,		-- 大額 StoreCashChip + MthInterestAmt >= 10000000
         sal.CapitalAmt,			-- 股東
@@ -1695,6 +1704,7 @@ BEGIN
 		sr.ProgramDisplay, -- added on 30/01/2020
 		sr.ContactType, -- added on 30/01/2020
 		CASE WHEN sagl.AgentCodeIn IS NOT NULL THEN 'Y' ELSE 'N' END AS HasGift, -- added on 13/01/2020
+		sr.IsHiddenPlay, -- added on 08/09/2021
         sr.Seq 
 	FROM #sDataList sr
 	INNER JOIN #sAgentLst sal

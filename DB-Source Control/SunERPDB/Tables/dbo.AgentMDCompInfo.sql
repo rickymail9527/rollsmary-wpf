@@ -29,7 +29,7 @@ CREATE TABLE [dbo].[AgentMDCompInfo]
 [UpdBy] [bigint] NULL,
 [UpdDt] [datetime2] NULL,
 [DialCode] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[Tel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[Tel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [CountryCode] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [RegisteredFund] [numeric] (18, 4) NULL CONSTRAINT [DF_SomeName] DEFAULT ((0)),
@@ -108,5 +108,5 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[AgentMDCompInfo] ADD CONSTRAINT [PK_AgentMDCompInfo] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[AgentMDCompInfo] ADD CONSTRAINT [PK_AgentMDCompInfo] PRIMARY KEY CLUSTERED ([RowID])
 GO

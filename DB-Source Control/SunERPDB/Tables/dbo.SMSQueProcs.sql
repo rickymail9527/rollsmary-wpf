@@ -14,8 +14,9 @@ CREATE TABLE [dbo].[SMSQueProcs]
 [UpdBy] [bigint] NOT NULL,
 [Response] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [Priority] [int] NOT NULL CONSTRAINT [DF__SMSQueProcs__Priority] DEFAULT ((5)),
-[ActionDT] [datetime2] NOT NULL
+[ActionDT] [datetime2] NOT NULL,
+[FailCount] [int] NOT NULL CONSTRAINT [DF_SMSQueProcs_FailCount] DEFAULT ((0))
 )
 GO
-ALTER TABLE [dbo].[SMSQueProcs] ADD CONSTRAINT [PK__SMSQueProcs] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[SMSQueProcs] ADD CONSTRAINT [PK__SMSQueProcs] PRIMARY KEY CLUSTERED ([RowID])
 GO

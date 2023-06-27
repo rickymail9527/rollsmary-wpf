@@ -8,6 +8,7 @@ CREATE PROCEDURE [spq].[GetPitTranList] (
 	版面：iPad場面平面圖客人List
 
 	EXEC [spq].[GetPitTranList] 80, '8000000001', '', ''
+	EXEC [spq].[GetPitTranList] 10, '1000000001', '2019-03-28', ''
 	*/
 	@pCompNo			INT = 0,
 	@pCageCodeIn		VARCHAR(14) = '',
@@ -89,8 +90,9 @@ BEGIN
 		ATARefNo			VARCHAR(30), -- added on 10//01/2020
 		HasGift				CHAR(1), -- added on 13/01/2020
 		ProgramCentreRID	BIGINT,  -- added on 17/01/2020
-		ProgramDisplay		NVARCHAR(80), -- added on 30/01/2020
+		ProgramDisplay		NVARCHAR(200), -- added on 30/01/2020
 		ContactType			VARCHAR(50), -- added on 30/01/2020
+		IsHiddenPlay		CHAR(1), -- added on 08/09/2021 OP# 44927
 		Seq					INT
 	)
 	--*/
@@ -143,8 +145,9 @@ BEGIN
 		ATARefNo			VARCHAR(30), -- added on 10//01/2020
 		ProgramCentreRID	BIGINT,  -- added on 17/01/2020
 		ProgramRefNo		VARCHAR(14), -- added on 17/01/2020
-		ProgramDisplay		NVARCHAR(44), -- added on 30/01/2020
+		ProgramDisplay		NVARCHAR(200), -- added on 30/01/2020
 		ContactType			VARCHAR(50), -- added on 30/01/2020
+		IsHiddenPlay		CHAR(1), -- added on 08/09/2021
 		Seq					INT
 	)
 
@@ -170,7 +173,8 @@ BEGIN
 		RollDateTime		DATETIME2(7),
 		CustWinLoss			NUMERIC(22,4),
 		SetType				VARCHAR(5),
-		ATARefNo			VARCHAR(30) -- added on 10//01/2020
+		ATARefNo			VARCHAR(30), -- added on 10//01/2020
+		IsHiddenPlay		CHAR(1) -- added on 08/09/2021
 
 	)
 	CREATE CLUSTERED INDEX idx_sAgentRollLst ON #sAgentRollLst(AgentCodeIn)
@@ -200,7 +204,8 @@ BEGIN
 		CurrCode			varchar(3),
 		UpdBy				BIGINT,
 		UpdDT				DATETIME2(7),
-		ContactType			VARCHAR(50) -- added on 30/01/2020
+		ContactType			VARCHAR(50), -- added on 30/01/2020
+		MemberCodeID		VARCHAR(50) -- added on 02/11/2020
 	)
 
 	CREATE TABLE #sPitTranSeat (
@@ -244,7 +249,7 @@ BEGIN
 		CustName			NVARCHAR(50),
 		CustNickName		NVARCHAR(50),
 		CustName_Display	NVARCHAR(110),
-		MemberCodeID		varchar(50),
+		-- MemberCodeID		varchar(50),
 		IsCust				CHAR(1)
 	)
 
@@ -260,7 +265,7 @@ BEGIN
 		PitTranRID			BIGINT,
 		CustType			VARCHAR(10),
 		CustName_Display	NVARCHAR(500),
-		MemberCodeID		varchar(50),
+		-- MemberCodeID		varchar(50),
 		IsCust				CHAR(1)
 	)
 
@@ -349,7 +354,8 @@ BEGIN
 		CurrCode,
 		UpdBy,
 		UpdDT,
-		ContactType -- added on 30/01/2020
+		ContactType, -- added on 30/01/2020
+		MemberCodeID
 	)
 	SELECT 
 		pt.RowID,
@@ -376,7 +382,8 @@ BEGIN
 		pt.CurrCode,
 		pt.UpdBy,
 		pt.UpdDT,
-		pt.ContactType
+		pt.ContactType,
+		pt.MemberCodeID
 	FROM dbo.PitTran pt
 	INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = pt.AgentCodeIn
 	LEFT JOIN dbo.TelebetTran tt
@@ -424,7 +431,8 @@ BEGIN
 		RollDateTime,
 		CustWinLoss,
 		SetType,
-		ATARefNo
+		ATARefNo,
+		IsHiddenPlay
 	)
 	SELECT 
 		DISTINCT
@@ -449,7 +457,8 @@ BEGIN
 		ert.wInDateTime,
 		ert.wCustWinLoss,
 		'NORM',
-		ISNULL(erc.wRefNo,'') AS ATARefNo -- added on 10/01/2020
+		ISNULL(erc.wRefNo,'') AS ATARefNo, -- added on 10/01/2020
+		ert.wIsHiddenPlay AS IsHiddenPlay
 	FROM RollsMary.dbo.eRollTran ert
 	LEFT JOIN RollsMary.dbo.eRollTranDtl ertd
 		ON ertd.wTranNo = ert.wTranNo
@@ -700,7 +709,6 @@ BEGIN
 		CustName,
 		CustNickName,
 		CustName_Display,
-		MemberCodeID,
 		IsCust
 	)
 	SELECT 
@@ -710,7 +718,6 @@ BEGIN
 		ptc.CustName,
 		ptc.NickName AS CustNickName,
 		ptc.CustName + CASE WHEN ptc.NickName <> '' THEN ' (' + ptc.NickName + ')' ELSE '' END AS CustName_Display,
-		'',
 		ptc.IsCust
 	FROM dbo.PitTranCust ptc
 	INNER JOIN #sPitTranList sptl
@@ -743,8 +750,7 @@ BEGIN
 	UPDATE spctl
 	SET spctl.CustName = c.CustName,
 		spctl.CustNickName = c.NickName,
-		CustName_Display = c.CustName + CASE WHEN c.NickName <> '' THEN ' (' + c.NickName + ')'	ELSE ''	END,
-		spctl.MemberCodeID = ISNULL(cmc.MemberCodeID, '')
+		CustName_Display = c.CustName + CASE WHEN c.NickName <> '' THEN ' (' + c.NickName + ')'	ELSE ''	END
 	FROM #sPitCustTmpList spctl
 	INNER JOIN dbo.Customer c
 		ON spctl.ReferRID = c.RowID
@@ -757,20 +763,17 @@ BEGIN
 		PitTranRID,
 		CustType,
 		CustName_Display,
-		MemberCodeID,
 		IsCust
 	)
 	SELECT 		
 		spctl.PitTranRID,
 		spctl.CustType,
 		STRING_AGG(spctl.CustName_Display,  N'、 ') AS CustName_Display,
-		spctl.MemberCodeID,
 		spctl.IsCust
 	FROM #sPitCustTmpList spctl
 	GROUP BY 
 		spctl.PitTranRID,
 		spctl.CustType,
-		spctl.MemberCodeID,
 		spctl.IsCust
 
 
@@ -879,6 +882,7 @@ BEGIN
 		ProgramRefNo, -- added on 17/01/2020
 		ProgramDisplay, -- added on 30/01/2020
 		ContactType,
+		IsHiddenPlay, -- added ON 08/09/2021
 	    Seq
 	)
 	SELECT 
@@ -913,7 +917,7 @@ BEGIN
 		ISNULL(slu.PitPadUpdBy, 0) AS PitPadUpdBy,
 		ISNULL(sarl.RefNoOperate, '') AS RefNoOperate,
 		ISNULL(sarl.RefNoBPlay, '') AS RefNoBPlay,
-		ISNULL(spclc.MemberCodeID, '') AS MemberCodeID,
+		sptl.MemberCodeID,
 		ISNULL(pta.TableAmt,0) + ISNULL(scca.CapitalAmt,0) AS LastTableAmt,
 		sptl.PlayType,
 		ISNULL(sarl.Ratio, 0) AS Ratio,
@@ -938,6 +942,7 @@ BEGIN
 			END 
 		AS ProgramDisplay, -- added on 30/01/2020
 		sptl.ContactType,
+		ISNULL(sarl.IsHiddenPlay,'N') AS IsHiddenPlay, -- added on 08/09/2021
 		CASE WHEN ISNULL(sarl.RollTranStatusSMS, '') = 'C' THEN 99 ELSE CASE WHEN sptl.PitStatus = 'P' THEN 21 ELSE 23 END - CASE WHEN sarl.IsHighlyValued = 'Y' THEN 10 ELSE 0 END END AS Seq
 	FROM #sPitTranList sptl
 	LEFT JOIN #sAgentRollLst sarl
@@ -952,6 +957,7 @@ BEGIN
 	LEFT JOIN #sPitCustList spcl --updated on 31/3/2020 op : 37374
 		ON spcl.PitTranRID = sptl.PitTranRID
 		AND spcl.CustType = sptl.PitAuthType
+		AND spcl.IsCust = 'N'
 	LEFT JOIN #sPitCustList spclc
 		ON sptl.PitTranRID = spclc.PitTranRID
 		AND spclc.IsCust = 'Y'
@@ -1076,7 +1082,8 @@ BEGIN
 					WHEN pcen.CustType IN ('CUST','WALKIN') THEN N' ' + ISNULL(pcen.CustName, N'') 
 					ELSE N''
 					END 
-				AS ProgramDisplay -- added on 30/01/2020
+				AS ProgramDisplay, -- added on 30/01/2020
+				ert.wIsHiddenPlay AS IsHiddenPlay -- added on 08/90/2021
 			FROM RollsMary.dbo.eRollTran ert
 			INNER JOIN cteMaxRollSection ertd
 				ON ertd.RollTranNo = ert.wTranNo
@@ -1158,6 +1165,7 @@ BEGIN
 			ProgramRefNo, -- added on 17/01/2020
 			ProgramDisplay, -- added on 30/01/2020
 			ContactType, -- added on 30/01/2020
+			IsHiddenPlay, -- added on 08/09/2020
 			Seq
 		)
 		SELECT 
@@ -1209,6 +1217,7 @@ BEGIN
 			sarl.ProgramRefNo, -- added on 17/01/2020
 			sarl.ProgramDisplay, -- added on 30/01/2020
 			'' AS ContacType, -- added on 30/01/2020
+			sarl.IsHiddenPlay, -- added on 08/09/2021
 			1 - CASE WHEN sarl.IsHighlyValued = 'Y' THEN 1 ELSE 0 END
 		FROM cteRollTran sarl
 		LEFT JOIN #sPitTranList sptl
@@ -1273,11 +1282,11 @@ BEGIN
 		sdl.AgentCodeIn,
 		'BENEFITS'
 	FROM #sDataList sdl
-	INNER JOIN SUNERP_Warehouse.dbo.AgentBenefits ab
-		ON sdl.AgentCodeIn = ab.AgentCodeIn
+	INNER JOIN dbo.GiftSummary gs
+		ON sdl.AgentCodeIn = gs.AgentCodeIn
 	WHERE
-		(ab.CountUnused = -1 OR ab.CountUnused > 0)
-		AND	ab.RecStatus = 'A'
+		(gs.IsUnlimited = 1 OR gs.RemainingQty > 0)
+		AND	gs.RecStatus = 'A'
 
 	INSERT INTO #sAgentTmpGiftLst
 	(
@@ -1401,6 +1410,7 @@ BEGIN
 		sdl.ProgramCentreRID,
 		sdl.ProgramDisplay, -- updated on 30/01/2020
 		sdl.ContactType,
+		sdl.IsHiddenPlay, -- add on 08/09/2021
 		sdl.Seq
 	FROM #sDataList sdl
 	INNER JOIN RollsMary.dbo.mAgent ma

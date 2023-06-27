@@ -12,5 +12,7 @@ CREATE TABLE [dbo].[UserAppInfoLog]
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_UserAppInfoLog_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
 )
 GO
-ALTER TABLE [dbo].[UserAppInfoLog] ADD CONSTRAINT [PK_UserAppInfoLog] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[UserAppInfoLog] ADD CONSTRAINT [PK_UserAppInfoLog] PRIMARY KEY CLUSTERED ([RowID])
+GO
+CREATE NONCLUSTERED INDEX [PI_UserAppInfoLog_01] ON [dbo].[UserAppInfoLog] ([UserRID], [MacAddress], [AppName], [AppAction], [RecStatus])
 GO

@@ -14,6 +14,8 @@ CREATE PROCEDURE [spq].[GetPitContactTypeList]
 	Example Execution:
 	******************
 	EXEC [spq].[GetPitContactTypeList]
+
+	2021-04-19: OP#43572, 場面開工本金接觸條件更改
 	*/
     
 AS
@@ -80,7 +82,7 @@ BEGIN
 	AND
     luipct.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE' 
 	AND 
-	luipct.RecCode IN('FOLLOWLASTCOMPLAINT', 'EXPERIENCEENQUIRY', 'PRIMARYCONTACT')
+	luipct.RecCode IN('FOLLOWLASTCOMPLAINT', 'EXPERIENCEENQUIRY', 'PRIMARYCONTACT', 'PER_OTHERS')
 
 
 	-- SHAREBLACKORPLAT 股東身份/黑卡身份/鉑金咭 -> 推廣公司活動／安排專屬飲品和果盤/基本接觸
@@ -104,7 +106,7 @@ BEGIN
 	AND
     luipct.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE' 
 	AND 
-	luipct.RecCode IN('COMPPROMOTIONEVENT', 'DRINKANDFRUIT', 'PRIMARYCONTACT')
+	luipct.RecCode IN('COMPPROMOTIONEVENT', 'DRINKANDFRUIT', 'PRIMARYCONTACT', 'PER_OTHERS')
 
 	-- BIRTHDAY 當天生日 -> 提供生日禮遇 (餐飲/蛋糕/禮物) / 基本接觸
 	INSERT INTO #sResult
@@ -127,7 +129,7 @@ BEGIN
 	AND
     luipct.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE' 
 	AND 
-	luipct.RecCode IN('BIRTHDAYGIFT', 'PRIMARYCONTACT')
+	luipct.RecCode IN('BIRTHDAYGIFT', 'PRIMARYCONTACT', 'PER_OTHERS')
 
 
 	-- 60DAYSNOCHECKIN 60天或以上未進場 -> 了解貴賓沒開工之原因／推介近期公司所推廣活動及資訊/基本接觸
@@ -151,9 +153,9 @@ BEGIN
 	AND
     luipct.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE' 
 	AND 
-	luipct.RecCode IN('FORNOCHECKINREASON', 'PROMOTERECENTEVENT', 'PRIMARYCONTACT')
+	luipct.RecCode IN('FORNOCHECKINREASON', 'PROMOTERECENTEVENT', 'PRIMARYCONTACT', 'PER_OTHERS')
 
-	-- 500CAPITALCHECKIN 500萬本金開工 -> 了解貴賓沒開工之原因／推介近期公司所推廣活動及資訊/基本接觸
+	-- 200CAPITALCHECKIN 200萬本金開工 -> 了解貴賓沒開工之原因／推介近期公司所推廣活動及資訊/基本接觸
 	INSERT INTO #sResult
 	(
 	    ContactType,
@@ -170,11 +172,11 @@ BEGIN
 	WHERE 
 	lui.RecType = 'PIT_CONTACT_TYPE'
 	AND 
-	lui.RecCode = '500CAPITALCHECKIN'
+	lui.RecCode = '200CAPITALCHECKIN'
 	AND
     luipct.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE' 
 	AND 
-	luipct.RecCode IN('GROUPPROMOTIONEVENT', 'CURRENTEVENT', 'PRIMARYCONTACT')
+	luipct.RecCode IN('GROUPPROMOTIONEVENT', 'CURRENTEVENT', 'PRIMARYCONTACT', 'PER_OTHERS')
 
 
 	-- FIRSTCREDITCHECKIN 批額戶口首次本廳 -> 安排廳面介紹／介紹海外娛樂資訊/基本接觸
@@ -198,7 +200,7 @@ BEGIN
 	AND
     luipct.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE' 
 	AND 
-	luipct.RecCode IN('LOBBYINTRO', 'OVERSEASENTERTAINMENTINTRO', 'PRIMARYCONTACT')
+	luipct.RecCode IN('LOBBYINTRO', 'OVERSEASENTERTAINMENTINTRO', 'PRIMARYCONTACT', 'PER_OTHERS')
 
 
 	-- NEWAGENT 新開戶 -> 安排廳面介紹／介紹集團產品及服務／下載集團開發的應用程式/基本接觸
@@ -222,7 +224,7 @@ BEGIN
 	AND
     luipct.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE' 
 	AND 
-	luipct.RecCode IN('LOBBYINTRO', 'GROUPPRODUCTSERVICEINTRO', 'DOWNLOADAPP', 'PRIMARYCONTACT')
+	luipct.RecCode IN('LOBBYINTRO', 'GROUPPRODUCTSERVICEINTRO', 'DOWNLOADAPP', 'PRIMARYCONTACT', 'PER_OTHERS')
 
 
 	-- FIRSTCHECKIN 首次集團 -> 安排廳面介紹／介紹集團產品及服務／下載集團開發的應用程式/基本接觸
@@ -246,8 +248,32 @@ BEGIN
 	AND
     luipct.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE' 
 	AND 
-	luipct.RecCode IN('LOBBYINTRO', 'GROUPPRODUCTSERVICEINTRO', 'DOWNLOADAPP', 'PRIMARYCONTACT')
+	luipct.RecCode IN('LOBBYINTRO', 'GROUPPRODUCTSERVICEINTRO', 'DOWNLOADAPP', 'PRIMARYCONTACT', 'PER_OTHERS')
 
+	-- OTHERS 其他  -> PER_OTHERS 
+
+	INSERT INTO #sResult
+	(
+		ContactType,
+	    PersonalizedContactType,
+		SeqNo,
+		PersonalizedContactSeqNo
+		
+	)
+	SELECT 
+	lui.RecCode AS ContactType,
+	luipct.RecCode AS PersonalizedContactType,
+	lui.SeqNo,
+	luipct.SeqNo AS PersonalizedContactSeqNo
+	FROM #sLookUpItem lui, #sLookUpItem luipct
+	WHERE 
+	lui.RecType = 'PIT_CONTACT_TYPE'
+	AND 
+	lui.RecCode = 'OTHERS'
+	AND
+    luipct.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE' 
+	AND 
+	luipct.RecCode = 'PER_OTHERS'
 
 
 

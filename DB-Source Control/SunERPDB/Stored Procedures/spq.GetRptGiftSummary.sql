@@ -46,7 +46,7 @@ BEGIN
 		SELECT gs.AgentCodeIn, gs.GiftTicketRID, IIF(gtatr.IssueType = 'ONE_OFF', 'ONE_OFF', gtatr.IssueRule) IssueRule, IIF(MAX(CAST(gs.IsUnlimited as INT)) = 1, -1, SUM(gs.Qty)) Qty, SUM(gs.UsedQty) UsedQty, IIF(MAX(CAST(gs.IsUnlimited as INT)) = 1, -1, SUM(gs.RemainingQty)) RemainingQty 
 		FROM DBO.GiftSummary gs
 		INNER JOIN dbo.GiftTicketAcctTypeRule gtatr ON gtatr.GiftTicketRID = gs.GiftTicketRID 
-		AND gtatr.AccountType = gs.GiftTicketAcctType AND gs.AcquiredSource = 'SYSTEM'
+		AND gtatr.AccountType = gs.GiftTicketAcctType --AND gs.AcquiredSource = 'SYSTEM'
 		WHERE gs.SummaryStatus = 'ACTIVE'
 
 		GROUP BY gs.AgentCodeIn, gs.GiftTicketRID, IIF(gtatr.IssueType = 'ONE_OFF', 'ONE_OFF', gtatr.IssueRule)
@@ -123,7 +123,7 @@ BEGIN
 		LEFT JOIN cteLineGrp cc
 			ON cc.wLineGrp = ma.wShareGrp
 		WHERE ma.wType = 'AGENT'
-			AND ma.wStatus = 'A' 
+			AND ma.wStatus IN ('A','I') 
 			AND c.wLineGrp IS NULL
 			AND cc.wLineGrp IS NULL
 	)
@@ -177,6 +177,7 @@ BEGIN
 		ORDER BY gfls.RowID DESC
 	)
 	LEFT JOIN #tmpGiftSummaryExist tmp ON tmp.AgentCodeIn = ma.wAgentCodeIn
+	ORDER BY ma.wAgentCodeIn
 
     DROP TABLE IF EXISTS 
 		#tmpGiftAgentFollow,

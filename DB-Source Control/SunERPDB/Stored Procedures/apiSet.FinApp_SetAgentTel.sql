@@ -245,6 +245,7 @@ BEGIN
 						   fart.TokenUID,
 						   UpdDT = @sLastUpdDT,
 						   RecStatus = 'T',
+						   fart.AppType,
 						   RecordState = 'U'
 					FROM #sDataSet_SFApps_SetAgentTel ds
 					INNER JOIN dbo.FinAppRefreshToken fart ON ds.DialCode = fart.DialCode AND ds.Tel = fart.Tel AND fart.RecStatus = 'A'

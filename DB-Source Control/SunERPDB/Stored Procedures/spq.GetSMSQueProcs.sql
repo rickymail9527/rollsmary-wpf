@@ -70,21 +70,49 @@ BEGIN
     );
 
 	-- Special Handling for 'H', 'E' SMS
-	--BEGIN
-	--	UPDATE sqp
-	--	SET sqp.RecStatus = 'O',
-	--		sqp.UpdDT = DATEADD(SECOND, 5, GETDATE()),
-	--		sqp.ActionDT = DATEADD(SECOND, 5, GETDATE())
-	--	FROM dbo.SMSQueProcs                     AS sqp
-	--	INNER JOIN dbo.PitTran                   AS pt
-	--		ON pt.RowID = sqp.ReferRID
-	--	INNER JOIN RollsMary.dbo.eMDContactNotes AS emcn
-	--		ON emcn.wRollTranNo = pt.RollTranNo
-	--	WHERE sqp.RecStatus IN ( 'H', 'E' )
-	--		  AND sqp.SMSType IN ( 'PITTRAN', 'PITTRAN_TRIP' )
-	--		  AND sqp.UpdDT > @pPrevDateTime
-	--		  AND @pPrevDateTime IS NOT NULL; -- Don't run at first time
-	--END;
+	BEGIN
+		UPDATE sqp
+		SET sqp.RecStatus = 'O',
+			sqp.UpdDT = DATEADD(SECOND, 5, GETDATE()),
+			sqp.ActionDT = DATEADD(SECOND, 5, GETDATE())
+		FROM dbo.SMSQueProcs                     AS sqp
+		INNER JOIN dbo.PitTran                   AS pt
+			ON pt.RowID = sqp.ReferRID
+		INNER JOIN RollsMary.dbo.eMDContactNotes AS emcn
+			ON emcn.wRollTranNo = pt.RollTranNo
+		WHERE sqp.RecStatus IN ( 'H', 'E' )
+			  AND
+			  (
+				  ISNULL(emcn.wOnSiteContactBy, 0) <> 0
+				  OR ISNULL(emcn.wIsAbsent, 'Y') <> 'Y'
+			  )
+			  AND sqp.SMSType IN ( 'PITTRAN', 'PITTRAN_TRIP' )
+			  AND sqp.UpdDT > @pPrevDateTime
+			  AND @pPrevDateTime IS NOT NULL; -- Don't run at first time
+
+		-- 未接觸
+		UPDATE vdssqp
+		SET vdssqp.RecStatus = 'E',
+			vdssqp.ActionDT = DATEADD(MINUTE, IIF(DATEPART(HOUR, ert.wOutDateTime) BETWEEN 0 AND 7, 240, 120), ert.wOutDateTime)
+		FROM dbo.SMSQueProcs              AS vdssqp
+		INNER JOIN dbo.PitTran                  AS pt
+			ON pt.RowID = vdssqp.ReferRID
+		INNER JOIN RollsMary.dbo.eRollTran      AS ert
+			ON ert.wTranNo = pt.RollTranNo
+		LEFT JOIN RollsMary.dbo.eMDContactNotes AS emcn WITH (READCOMMITTEDLOCK)
+			ON emcn.wRollTranNo = pt.RollTranNo
+		WHERE pt.RecStatus <> 'D'
+			  AND ert.wStatus = 'C'
+			  AND
+			  (
+				  ISNULL(emcn.wOnSiteContactBy, 0) = 0
+				  AND ISNULL(emcn.wIsAbsent, 'Y') = 'Y'
+			  )
+			  AND vdssqp.RecStatus IN ( 'H' )
+			  AND vdssqp.SMSType IN ( 'PITTRAN', 'PITTRAN_TRIP' )
+			  AND vdssqp.UpdDT > @pPrevDateTime
+			  AND @pPrevDateTime IS NOT NULL; -- Don't run at first time
+	END;
 
     INSERT INTO #sRtn
     (
@@ -122,6 +150,8 @@ BEGIN
     FROM dbo.SMSQueProcs AS ep WITH (NOLOCK)
     WHERE ep.RecStatus IN ( 'O', 'E' )
 		AND
+		ep.FailCount < 10
+		AND 
 			(@pSMSTypeCSV = '' OR @pSMSTypeCSV LIKE '%' + ep.SMSType + '%')
           AND
           (
@@ -129,9 +159,12 @@ BEGIN
                   (ep.UpdDT > @pPrevDateTime)
                   OR (@pPrevDateTime IS NULL)
                   OR (ep.UpdDT = ep.CrtDT)
+				  OR ep.FailCount > 0 
                   --OR (ep.UpdDT < DATEADD(SECOND, -30, dbo.fnUTC8Now())) -- re try interval
               )
               AND ep.ActionDT <= @pCurrDateTime
+			  --AND ((ep.FailCount > 0 AND DATEADD(MINUTE, POWER(2,ep.FailCount - 1), ep.UpdDT) < @pCurrDateTime) OR ep.FailCount = 0)
+			  AND ((ep.FailCount > 0 AND DATEADD(MINUTE, IIF(ep.FailCount < 4, FailCount, 5), ep.UpdDT) < @pCurrDateTime) OR ep.FailCount = 0)
           );
 
     UPDATE dbo.SMSQueProcs
@@ -166,7 +199,8 @@ BEGIN
         OrigRowID,
         Response,
         Priority,
-        ActionDT
+        ActionDT,
+		FailCount
     )
     SELECT CompNo,
            SMSType,
@@ -182,7 +216,8 @@ BEGIN
            RowID,
            Response,
            Priority,
-           ActionDT
+           ActionDT,
+		   FailCount
     FROM dbo.SMSQueProcs
     WHERE RowID IN
           (

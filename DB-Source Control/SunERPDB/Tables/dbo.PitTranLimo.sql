@@ -8,9 +8,9 @@ CREATE TABLE [dbo].[PitTranLimo]
 [BookingAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [CustType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranLimo_CustType] DEFAULT (''),
 [ReferRID] [bigint] NOT NULL,
-[CustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[BookingCustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[BookingTelNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[CustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL,
+[BookingCustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL,
+[BookingTelNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [BookingDT] [datetime2] NOT NULL,
 [RequestUsrRID] [bigint] NOT NULL,
 [Remark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
@@ -94,7 +94,7 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitTranLimo] ADD CONSTRAINT [PK_PitTranLimo] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[PitTranLimo] ADD CONSTRAINT [PK_PitTranLimo] PRIMARY KEY CLUSTERED ([RowID])
 GO
 CREATE NONCLUSTERED INDEX [PitTranLimo_idx01] ON [dbo].[PitTranLimo] ([LimoTranNo], [CompNo], [CageCodeIn], [CrtTimestamp], [BookingAgentCodeIn], [CustType], [ReferRID], [CustName], [RequestUsrRID])
 GO

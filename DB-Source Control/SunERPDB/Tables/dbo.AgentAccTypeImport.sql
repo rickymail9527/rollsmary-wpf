@@ -13,21 +13,3 @@ CREATE TABLE [dbo].[AgentAccTypeImport]
 GO
 ALTER TABLE [dbo].[AgentAccTypeImport] ADD CONSTRAINT [PK_AgentAccTypeImport] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'eAgentAccountTypeTranV2.wBatchNo', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeImport', 'COLUMN', N'BatchNo'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'最終匯入更新到AgentAccType的Data OP#35292 ', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeImport', 'COLUMN', N'ImportData'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'匯入Key 
-AATI(順序號)_yyyyMMDD_(每天順序號)_數量', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeImport', 'COLUMN', N'ImportKey'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'匯入原始Data Json', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeImport', 'COLUMN', N'ImportOrgData'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'匯入Data Preview Json
-(對比Db，Check是否可以特批等)', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeImport', 'COLUMN', N'ImportPreData'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'OP#35292', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeImport', 'COLUMN', N'RowID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'匯入總數', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeImport', 'COLUMN', N'TotalImportData'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'經手人', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeImport', 'COLUMN', N'UpdBy'
-GO

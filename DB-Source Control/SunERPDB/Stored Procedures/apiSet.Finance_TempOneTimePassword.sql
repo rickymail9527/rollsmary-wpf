@@ -9,7 +9,7 @@ CREATE PROCEDURE [apiSet].[Finance_TempOneTimePassword]
 */	
 	@pRequestId  BIGINT,
 	@pUpdBy      BIGINT,
-
+	@pAppType	 VARCHAR(20), --2021 Add AppType
 	@pErrCode    INT = 0 OUTPUT ,
 	@pErrMsg     NVARCHAR(200) = '' OUTPUT
 	/*
@@ -74,7 +74,9 @@ BEGIN
 			RAISERROR (@pErrMsg, 16, 1);
 		END	
 
-		SELECT * INTO #sApiAuthTran FROM dbo.FinanceAppsApiAuthTran WHERE RowID = @pRequestId
+		SELECT * INTO #sApiAuthTran FROM dbo.FinanceAppsApiAuthTran WHERE RowID = @pRequestId 
+		AND AppType = @pAppType  --2021 Add AppType
+
 		IF @@ROWCOUNT = 0 BEGIN
 			SET @pErrCode = 9001;
 			SET @pErrMsg = N'找不到序號';
@@ -185,6 +187,7 @@ BEGIN
 						SysFailCnt,
 						ResetOTPCnt, --TOCONFIRM: count reset at BO?
 						IVRFailCnt,
+						AppType,--2021 Add AppType
 						'U' AS RecordState
 				FROM #sApiAuthTran
 				FOR JSON PATH
@@ -193,7 +196,8 @@ BEGIN
 			EXEC spa.SetFinanceAppsApiAuthTran @pBaseJson = @sBaseJson,           
 										       @pJson = @sApiAuthTran_Json,           
 										       @pMainCompNo = @sMainCompNo,       
-										       @pReturnResultSet = 'N',      
+										       @pReturnResultSet = 'N',    
+											  -- @pAppType = @pAppType,  --2021 Add AppType
 										       @pErrCode = @pErrCode OUTPUT, 
 										       @pErrMsg = @pErrMsg OUTPUT    
 			IF (@pErrCode <> 0) BEGIN

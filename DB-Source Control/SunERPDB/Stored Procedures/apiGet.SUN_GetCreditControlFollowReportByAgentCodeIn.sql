@@ -889,6 +889,7 @@ BEGIN
 		ISNULL(@sDirectCreditAccFreezeAmtHKD, 0) As DirectCreditAccFreezeAmtHKD,
 		IsDirectCreditAcc
 	FROM #sRtn
+	ORDER BY StartDate DESC
 
 	IF OBJECT_ID('tempdb..#sRtn') IS NOT NULL
 		DROP TABLE #sRtn

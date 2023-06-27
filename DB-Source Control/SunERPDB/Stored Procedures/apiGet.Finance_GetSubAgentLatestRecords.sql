@@ -4,7 +4,8 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [apiGet].[Finance_GetSubAgentLatestRecords]
 (
-    @pAgentCodeIn VARCHAR(14)
+    @pAgentCodeIn VARCHAR(14),
+	@pAppType VARCHAR(20)=''  
 	/*
        Finance App
 	   4.11 Get Sub Agent Latest Records 下線管理-下線最新記錄

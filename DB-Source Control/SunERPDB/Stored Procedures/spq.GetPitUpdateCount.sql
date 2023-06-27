@@ -47,6 +47,7 @@ BEGIN
 	SELECT 
 		cp.CompNo,
         cp.CageCodeIn,
+		MAX(cp.UpdDT) AS UpdDT,
         COUNT(cp.PitTranRID) AS RecCount,
 		'PIT' AS RefreshType
 	FROM ctePit cp
@@ -55,5 +56,6 @@ BEGIN
         cp.CageCodeIn
 
 END;
+
 
 GO

@@ -12,6 +12,7 @@ CREATE PROCEDURE [spa].[SetFinAppLoginStatus]
 	@pBaseJson NVARCHAR(MAX),--TestMode,NonceToken & LastUpdDT
     @pJson NVARCHAR(MAX) ,    
 	@pMainCompNo INT,  	  
+	--@pAppType VARCHAR(20),--2021 Add AppType -kim 
     @pErrCode INT = 0 OUTPUT ,
     @pErrMsg NVARCHAR(200) OUTPUT
 )
@@ -53,6 +54,7 @@ BEGIN
 		AppsIdLastLogin VARCHAR(80),
 		UpdBy BIGINT,
 		UpdDT DATETIME2(7),
+		AppType  VARCHAR(20),--2021 Add AppType
 		RecordState VARCHAR(1)
 	); 
 	        
@@ -99,6 +101,7 @@ BEGIN
 	    AppsIdLastLogin,
 		UpdBy,
 		UpdDT,
+		AppType,--2021 Add AppType
 	    RecordState
 	)
 	SELECT  DialCode,
@@ -113,6 +116,7 @@ BEGIN
 			AppsIdLastLogin,
 			UpdBy,
 			UpdDT,
+			AppType,--2021 Add AppType
 			RecordState
 	FROM OPENJSON(@pJson) 		
 	WITH (
@@ -128,6 +132,7 @@ BEGIN
 		AppsIdLastLogin VARCHAR(80),
 		UpdBy BIGINT,
 		UpdDT DATETIME2(7),
+		AppType  VARCHAR(20),--2021 Add AppType
 		RecordState VARCHAR(1)
 	);
 	    
@@ -136,6 +141,7 @@ BEGIN
 	    IF @sBeginTranCount = 0 BEGIN
 	        BEGIN TRAN
 	    END
+
 
 	    IF EXISTS(SELECT 1
 				  FROM #sDataSet_SetFinanceAppsLoginStatus
@@ -154,7 +160,8 @@ BEGIN
 			    AppsLastFreeLock,
 			    AppsIdLastLogin,
 				UpdBy,
-			    UpdDT
+			    UpdDT,
+				AppType--2021 Add AppType
 			)
 			SELECT DialCode,
 				   Tel,
@@ -167,10 +174,14 @@ BEGIN
 				   AppsLastFreeLock,
 				   AppsIdLastLogin,
 				   UpdBy,
-				   @sNow AS UpdDT
+				   @sNow AS UpdDT,
+				   AppType --2021 Add AppType -kim 
 			FROM  #sDataSet_SetFinanceAppsLoginStatus
 			WHERE RecordState = 'I' 
+
 		END
+
+
 
 		IF EXISTS(SELECT 1
 			      FROM #sDataSet_SetFinanceAppsLoginStatus
@@ -187,9 +198,11 @@ BEGIN
 				 als.AppsIdLastLogin = ds.AppsIdLastLogin,
 				 als.UpdBy = ds.UpdBy,
 				 als.UpdDT = @sNow
+				  
             FROM dbo.FinAppLoginStatus als
 			INNER JOIN #sDataSet_SetFinanceAppsLoginStatus ds ON ds.DialCode = als.DialCode AND ds.Tel = als.Tel
-			WHERE ds.RecordState = 'U'
+			WHERE ds.RecordState = 'U' 
+			AND als.AppType = ds.AppType --2021 Add AppType -kim 
 		END
 
 		IF EXISTS(SELECT 1

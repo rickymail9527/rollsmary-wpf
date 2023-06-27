@@ -317,6 +317,20 @@ BEGIN
 			RETURN;
 		END
 
+		-- Check ZoneCD
+		IF (
+			SELECT COUNT(1) 
+			FROM #vDataSet_SetProcessTelebet s
+			LEFT JOIN dbo.TelebetCompSet mtcs
+				ON s.ZoneCD = mtcs.ZoneCD
+			WHERE mtcs.ZoneCD IS NULL
+			) > 0
+		BEGIN
+			SET @pErrCode = 1003
+			SET @pErrMsg = 'ERR_INVALID_ZoneCD'
+			RETURN;
+		END
+
 		-- 5. Check AdmissionID does not exist
 		IF (SELECT COUNT(1) 
 			FROM dbo.TelebetTran ecer
@@ -358,20 +372,20 @@ BEGIN
 		END
 
 		--TRANSFER_FUND_IN不可以跟 FUND_IN 和 FUND_IN_REQUEST 同時存在
-		IF (@sHasTelebetTran = 1 
-			AND
-			(
-				SELECT COUNT(1) 
-				FROM dbo.TelebetTranDtl ttd
-				INNER JOIN #vDataSet_SetProcessTelebet sdsp ON sdsp.AdmissionID = ttd.AdmissionID
-				WHERE (ttd.SysStatus = 'C' AND ttd.ActionType = 'TRANSFER_FUND_IN') 
-			) > 0
-			)
-		BEGIN
-			SET @pErrCode = 7015;
-			SET @pErrMsg = 'ERR_WRONG_TYPE_FUND_IN'
-			RETURN;
-		END
+		--IF (@sHasTelebetTran = 1 
+		--	AND
+		--	(
+		--		SELECT COUNT(1) 
+		--		FROM dbo.TelebetTranDtl ttd
+		--		INNER JOIN #vDataSet_SetProcessTelebet sdsp ON sdsp.AdmissionID = ttd.AdmissionID
+		--		WHERE (ttd.SysStatus = 'C' AND ttd.ActionType = 'TRANSFER_FUND_IN') 
+		--	) > 0
+		--	)
+		--BEGIN
+		--	SET @pErrCode = 7015;
+		--	SET @pErrMsg = 'ERR_WRONG_TYPE_FUND_IN'
+		--	RETURN;
+		--END
 	END
 	ELSE IF (@pActionType IN ('PREMIUM_FUND_IN', 'EASYBET_FUND_IN'))
 	BEGIN 
@@ -428,21 +442,32 @@ BEGIN
 			RETURN;
 		END
 
-		--TRANSFER_FUND_IN不可以跟 FUND_IN 和 FUND_IN_REQUEST 同時存在
-		IF (@sHasTelebetTran = 1 
-			AND
-			(
-				SELECT COUNT(1) 
-				FROM dbo.TelebetTranDtl ttd
-				INNER JOIN #vDataSet_SetProcessTelebet sdsp ON sdsp.AdmissionIDTo = ttd.AdmissionID
-				WHERE (ttd.SysStatus = 'C' AND ttd.ActionType IN ('FUND_IN','FUND_IN_REQUEST')) 
+		IF (
+			SELECT COUNT(1) 
+			FROM #vDataSet_SetProcessTelebet s
+			WHERE (s.WithdrawalCapital + s.WithdrawalWin) != (s.AmountC + s.AmountS + s.AmountI + s.AmountCI + s.AmountMI)
 			) > 0
-			)
 		BEGIN
-			SET @pErrCode = 7015;
-			SET @pErrMsg = 'ERR_WRONG_TYPE_FUND_IN'
+			SET @pErrCode = 7013
+			SET @pErrMsg = 'ERR_RECORD_NOT_MATCH'
 			RETURN;
 		END
+
+		--TRANSFER_FUND_IN不可以跟 FUND_IN 和 FUND_IN_REQUEST 同時存在
+		--IF (@sHasTelebetTran = 1 
+		--	AND
+		--	(
+		--		SELECT COUNT(1) 
+		--		FROM dbo.TelebetTranDtl ttd
+		--		INNER JOIN #vDataSet_SetProcessTelebet sdsp ON sdsp.AdmissionIDTo = ttd.AdmissionID
+		--		WHERE (ttd.SysStatus = 'C' AND ttd.ActionType IN ('FUND_IN','FUND_IN_REQUEST')) 
+		--	) > 0
+		--	)
+		--BEGIN
+		--	SET @pErrCode = 7015;
+		--	SET @pErrMsg = 'ERR_WRONG_TYPE_FUND_IN'
+		--	RETURN;
+		--END
 	END
 	ELSE IF (@pActionType = 'FUND_OUT_REQUEST')
 	BEGIN
@@ -455,6 +480,20 @@ BEGIN
 		BEGIN 
 			SET @pErrCode = 1002
 			SET @pErrMsg = 'ERR_INVALID_ADMISSION_ID'
+			RETURN;
+		END
+
+		-- Check ZoneCD
+		IF (
+			SELECT COUNT(1) 
+			FROM #vDataSet_SetProcessTelebet s
+			LEFT JOIN dbo.TelebetCompSet mtcs
+				ON s.ZoneCD = mtcs.ZoneCD
+			WHERE mtcs.ZoneCD IS NULL
+			) > 0
+		BEGIN
+			SET @pErrCode = 1003
+			SET @pErrMsg = 'ERR_INVALID_ZoneCD'
 			RETURN;
 		END
 
@@ -1250,7 +1289,7 @@ BEGIN
 						s.WithdrawalWin AS WithdrawalWin,					
 						'C' AS SysStatus,
 						'S' AS ResponseStatus,
-						'' AS UUID,
+						s.UUID AS UUID,
 						s.RefRID AS RefRID,
 						@pUpdBy AS UpdBy,
 						@sNow AS UpdDT,
@@ -1356,7 +1395,7 @@ BEGIN
 							0 AS WithdrawalWin,					
 							'C' AS SysStatus,
 							'S' AS ResponseStatus,
-							'' AS UUID,
+							s.UUID AS UUID,
 							s.RefRID AS RefRID,
 							@pUpdBy AS UpdBy,
 							@sNow AS UpdDT,
@@ -1428,7 +1467,7 @@ BEGIN
 						0 AS WithdrawalWin,					
 						'C' AS SysStatus,
 						'S' AS ResponseStatus,
-						'' AS UUID,
+						s.UUID AS UUID,
 						s.RefRID AS RefRID,
 						@pUpdBy AS UpdBy,
 						@sNow AS UpdDT,
@@ -1487,7 +1526,7 @@ BEGIN
 						s.WithdrawalWin AS WithdrawalWin,					
 						'C' AS SysStatus,
 						'S' AS ResponseStatus,
-						'' AS UUID,
+						s.UUID AS UUID,
 						s.RefRID AS RefRID,
 						@pUpdBy AS UpdBy,
 						@sNow AS UpdDT,
@@ -1593,7 +1632,7 @@ BEGIN
 							0 AS WithdrawalWin,					
 							'C' AS SysStatus,
 							'S' AS ResponseStatus,
-							'' AS UUID,
+							s.UUID AS UUID,
 							s.RefRID AS RefRID,
 							@pUpdBy AS UpdBy,
 							@sNow AS UpdDT,
@@ -1704,7 +1743,7 @@ BEGIN
 						0 AS WithdrawalWin,					
 						'C' AS SysStatus,
 						'S' AS ResponseStatus,
-						'' AS UUID,
+						s.UUID AS UUID,
 						s.RefRID AS RefRID,
 						@pUpdBy AS UpdBy,
 						@sNow AS UpdDT,
@@ -1736,6 +1775,21 @@ BEGIN
 		ELSE IF (@pActionType = 'FUND_OUT_REQUEST')
 		BEGIN
 			--New FUND_OUT_REQUEST Details Record
+			;WITH cteOrgAdmissionIDInfo AS (
+					SELECT ttd.AdmissionID,
+						SUM(ttd.Amount) AS Amount,
+						SUM(ttd.AmountC) AS AmountC,
+						SUM(ttd.AmountS) AS AmountS,
+						SUM(ttd.AmountI) AS AmountI,
+						SUM(ttd.AmountCI) AS AmountCI,
+						SUM(ttd.AmountMI) AS AmountMI
+					FROM #vDataSet_SetProcessTelebet s
+					INNER JOIN dbo.TelebetTranDtl ttd
+						ON ttd.AdmissionID = s.AdmissionID
+					WHERE ttd.ActionType IN ('FUND_IN', 'FUND_IN_REQUEST', 'TRANSFER_FUND_IN')
+						AND ttd.SysStatus = 'C'
+					GROUP BY ttd.AdmissionID
+			)
 			SELECT @sXMLStr = (
 					SELECT 0 AS RowID,
 						s.AdmissionID AS AdmissionID,
@@ -1753,12 +1807,12 @@ BEGIN
 						0 AS AmountI, 
 						0 AS AmountCI,
 						0 AS AmountMI,
-						s.WithdrawalCapital + s.WithdrawalWin AS TotAmount,
-						0 AS TotAmountC,
-						0 AS TotAmountS,
-						0 AS TotAmountI, 
-						0 AS TotAmountCI,
-						0 AS TotAmountMI,
+						ISNULL(coaii.Amount, 0) AS TotAmount,
+						ISNULL(coaii.AmountC,0) AS TotAmountC,
+						ISNULL(coaii.AmountS,0) AS TotAmountS,
+						ISNULL(coaii.AmountI,0) AS TotAmountI,
+						ISNULL(coaii.AmountCI,0) AS TotAmountCI,
+						ISNULL(coaii.AmountMI,0) AS TotAmountMI,
 						s.WithdrawalCapital AS WithdrawalCapital,
 						s.WithdrawalWin AS WithdrawalWin,					
 						'O' AS SysStatus,
@@ -1777,6 +1831,8 @@ BEGIN
 						ON ps.CompNo = mtcs.CompNo
 							AND ps.CageCodeIn = mtcs.CageCodeIn
 							AND ps.EndDT = '2099-12-31 00:00:00'
+					LEFT JOIN cteOrgAdmissionIDInfo coaii
+						ON coaii.AdmissionID = s.AdmissionID
 					FOR XML RAW('Record'),
 						ROOT('DataSet')
 					)
@@ -2189,5 +2245,12 @@ BEGIN
 	IF OBJECT_ID('tempdb..#vDataSet_SetProcessTelebet') IS NOT NULL
         DROP TABLE #vDataSet_SetProcessTelebet;
 END
+
+
+
+
+
+
+
 
 GO

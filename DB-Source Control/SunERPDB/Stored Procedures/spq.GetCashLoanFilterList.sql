@@ -71,6 +71,7 @@ BEGIN
 		AND RIGHT(eit.wTranType, 1) = 'O'
 		AND (@sAgentCodeIn = '' OR eit.wAgentCodeIn = @sAgentCodeIn)
 		AND (@sRefNo = '' OR eit.wRefNo = @sRefNo)
+		AND eit.wTotSetAmt < eit.wAmount -- OP 40443 已回清的單不顯示
 		AND clel.RowID IS NULL
 END
 GO

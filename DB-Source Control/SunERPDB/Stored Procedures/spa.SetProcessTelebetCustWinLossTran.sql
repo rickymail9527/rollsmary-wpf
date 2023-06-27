@@ -10,6 +10,9 @@ CREATE PROCEDURE [spa].[SetProcessTelebetCustWinLossTran] (
 	2019-05-13  SUNERP.dbo.PitTranCust加了新Field CustRemark, Set一個 Default tempty Value, Fix 出現 NULL Error
 	2019-05-20  SCM V3 (OP#28265, [SCM] 電投出碼可以1次出碼, 兩種本金類型), 所以會有兩個Capital, dbo.PitTranCapita(C, M)
     2019-05-21  SCM V3 (OP#28265, [SCM] 電投出碼可以1次出碼, 兩種本金類型)  加彩
+	2019-07-18 新SCM系統不会再發給SUNCITY了
+	2019-07-26 新SCM需要發給UE PEOPLE
+
 	DECLARE @pErrCode INT,
 			@pErrMsg NVARCHAR(200);
 
@@ -89,6 +92,7 @@ BEGIN
 			@sXMLCustStr XML, --Cust
 			@sXMLCapitalStr XML,--加彩
 			@sXMLCustomerStr XML,--客人Customer
+			@sXMLCustomerExtStr XML,--客人CustomerExt
 			@sXMLPreferenceStr XML,--Preference
 			@sXMLAgentStr	XML; -- Agent
 
@@ -716,6 +720,7 @@ BEGIN
 							ISNULL(@sCustName,'') AS CustName, 
 							ISNULL(@sCustNickName,'') AS NickName,
 							'' AS CustRemark,
+							'Y' AS IsCust,
 							@pUpdBy AS UpdBy,
 							@sNow AS UpdDT, 
 							'I' AS RecordState
@@ -772,6 +777,7 @@ BEGIN
 
 				--Customer不用Param in
 				SELECT @sXMLCustomerStr = N'<DataSet></DataSet>';
+				SELECT @sXMLCustomerExtStr = N'<DataSet></DataSet>';
 
 				--客人喜好不用Param in
 				SELECT @sXMLPreferenceStr = N'<DataSet></DataSet>';
@@ -785,7 +791,10 @@ BEGIN
 				                @pXMLCapital = @sXMLCapitalStr,          -- xml
 				                @pXMLCustomer = @sXMLCustomerStr,         -- xml
 				                @pXMLPreference = @sXMLPreferenceStr,       -- xml
-				                @pXMLAgent = @sXMLAgentStr,            -- xml
+								@pXMLCustomerExt = @sXMLCustomerExtStr,         -- xml
+				                --@pXMLAgent = @sXMLAgentStr,            -- xml
+								@pIsBlackList = 'N',
+								@pAuthBy = 0,
 				                @pMainCompNo = @pMainCompNo,             -- int
 				                @pTestMode = @pTestMode,               -- int
 				                @pErrCode = @pErrCode OUTPUT, -- int
@@ -961,7 +970,9 @@ BEGIN
 
 					SELECT @sPitMaxSeqNo = MAX(ptc.SeqNo) 
 						FROM dbo.PitTranCapital ptc 
-						WHERE ptc.PitTranRID = @sPitTranRid AND ptc.RecType = 'CAPITAL';
+						WHERE ptc.PitTranRID = @sPitTranRid AND ptc.RecType = 'CAPITAL'
+						AND ptc.RecStatus = 'A'
+						;
 
 					--出M/卡錢,  或兩種類型: 卡錢 &  出M 
 					SELECT @sXMLCapitalStr = (
@@ -1311,5 +1322,4 @@ BEGIN
     END CATCH;
 
 END
-
 GO

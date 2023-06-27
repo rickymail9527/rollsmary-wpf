@@ -4,11 +4,11 @@ CREATE TABLE [dbo].[PitTranCust]
 [PitTranRID] [bigint] NOT NULL CONSTRAINT [DF_PitTranCust_PitTranRID] DEFAULT ((0)),
 [CustType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCust_CustType] DEFAULT (''),
 [ReferRID] [bigint] NOT NULL CONSTRAINT [DF_PitTranCust_CustomerRID] DEFAULT ((0)),
-[CustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCust_CustName] DEFAULT (''),
+[CustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [DF_PitTranCust_CustName] DEFAULT (''),
+[NickName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [DF_PitTranCust_NickName] DEFAULT (''),
+[CustRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCust_CustRemark] DEFAULT (''),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitTranCust_UpdBy] DEFAULT ((1000000000)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranCust_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
-[NickName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCust_NickName] DEFAULT (''),
-[CustRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCust_CustRemark] DEFAULT (''),
 [IsCust] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCust_IsCust] DEFAULT ('N')
 )
 GO
@@ -16,7 +16,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE TRIGGER [dbo].[trePitTranCust] ON [dbo].[PitTranCust]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -84,11 +83,10 @@ BEGIN
         DEALLOCATE curData
 	END
 END
-
 GO
-ALTER TABLE [dbo].[PitTranCust] ADD CONSTRAINT [PK_PitTranCust] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[PitTranCust] ADD CONSTRAINT [PK_PitTranCust] PRIMARY KEY CLUSTERED ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_PitTranCust_02] ON [dbo].[PitTranCust] ([CustType]) INCLUDE ([PitTranRID], [ReferRID], [RowID], [UpdBy], [UpdDT])
+CREATE NONCLUSTERED INDEX [PI_PitTranCust_02] ON [dbo].[PitTranCust] ([CustType], [ReferRID]) INCLUDE ([PitTranRID], [RowID], [UpdBy], [UpdDT])
 GO
-CREATE UNIQUE NONCLUSTERED INDEX [PitTranCust_idx01] ON [dbo].[PitTranCust] ([PitTranRID], [ReferRID], [CustName], [CustType])
+CREATE UNIQUE NONCLUSTERED INDEX [PitTranCust_idx01] ON [dbo].[PitTranCust] ([PitTranRID], [ReferRID], [CustName], [CustType], [IsCust])
 GO

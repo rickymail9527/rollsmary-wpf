@@ -16,12 +16,14 @@ BEGIN
 	SELECT 
 		ps.CompNo,
 		ps.CageCodeIn,
-		CASE WHEN ps.IsShiftSumPeriod = 'Y' THEN 'SHIFTSUM_ST' ELSE 'SHIFTSUM_ED' END AS RefreshType   
+		CASE WHEN ps.IsShiftSumPeriod = 'Y' THEN 'SHIFTSUM_ST' ELSE 'SHIFTSUM_ED' END AS RefreshType,
+		ps.UpdDT
 	FROM dbo.PitShift ps
 	WHERE 
 		ps.EndDT = @sEndShiftDT
 		AND ps.UpdDT > @pLatestUpdateTime
 
 END;
+
 
 GO

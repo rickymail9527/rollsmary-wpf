@@ -23,7 +23,7 @@ BEGIN
 	(
 		Select RowID, wTranNo, wAgentCodeIn, wCurrCode from RollsMary.arch.vwRollTran WITH (nolock)
 		UNION ALL
-		Select RowID, wTranNo, wAgentCodeIn, wCurrCode from RollsMary.dbo.eRollTran WITH (nolock)
+		Select RowID, wTranNo, wAgentCodeIn, wCurrCode from RollsMary.dbo.eRollTran WITH (nolock)		
 	)
 	SELECT TOP 1 @sAgentCodeIn = wAgentCodeIn, @sCurrCode = wCurrCode
 	FROM cteAllRollTran
@@ -31,9 +31,11 @@ BEGIN
 
 	;WITH cteAllRollTranDtl AS
 	(
-		SELECT RowID, wTranNo, wIOURefNo FROM RollsMary.arch.vwRollTranDtl WITH (NOLOCK)
+		SELECT ertd.RowID, ertd.wTranNo,ertdi.wIOURefNo FROM RollsMary.arch.vwRollTranDtl ertd WITH (NOLOCK)
+				LEFT JOIN RollsMary.dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ertd.RowID
 		UNION ALL
-		SELECT RowID, wTranNo, wIOURefNo FROM RollsMary.dbo.eRollTranDtl WITH (NOLOCK)
+		SELECT ertd.RowID, ertd.wTranNo, ertdi.wIOURefNo FROM RollsMary.dbo.eRollTranDtl ertd WITH (NOLOCK)
+		LEFT JOIN RollsMary.dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ertd.RowID
 	), cteIOURefNoList
 	AS (
 		SELECT DISTINCT wIOURefNo
@@ -208,6 +210,8 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAllRollTran') IS NOT NULL
 		DROP TABLE #sAllRollTran
 END
+
+
 
 
 

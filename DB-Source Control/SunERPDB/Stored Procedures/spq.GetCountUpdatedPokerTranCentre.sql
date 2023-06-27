@@ -19,7 +19,7 @@ BEGIN
            MAX(mu.wCName) AS UpdByName
     FROM dbo.PokerCentre ptc WITH (NOLOCK)
     LEFT JOIN RollsMary.dbo.mUsr mu WITH (NOLOCK) ON ptc.UpdBy = mu.RowID
-    WHERE /*ptc.RecStatus = 'A'  AND*/
+    WHERE ptc.RecType = 'FUND_IN' AND
 		  ptc.UpdDT > @pLatestUpdateTime
     GROUP BY ptc.CompNo
     ORDER BY MAX(ptc.UpdDT) DESC;

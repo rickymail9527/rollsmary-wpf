@@ -265,8 +265,6 @@ BEGIN
 		INNER JOIN #sAgentAccFormTranLog saaftl
 		ON sat.TermsVer = saaftl.TermsVer AND sat.RecType = saaftl.AgentType
 		WHERE 
-		sat.RecStatus = 'A'
-		AND 
 		RowNum = @sLoopStart
 		FOR XML RAW('Record'), ROOT('DataSet')		
 		)

@@ -21,7 +21,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetAgentPoint] (
 	
 	@pAgentCodeIn		VARCHAR(14),
 	@pYearMth			VARCHAR(6),
-	@pJson				NVARCHAR(MAX) 
+	@pJson				NVARCHAR(MAX) ,
+	@pAppType			VARCHAR(20) = 'MACAU'
 )
 AS
 BEGIN
@@ -158,12 +159,39 @@ BEGIN
 		wAmount_WynnShare decimal(18,4),
 		wAmount_NonShare decimal(18,4)
 	);
-
+	
+	-------------------------------------------------------------------------------
+	-- Handle MACAU Data to HKD only
+	IF (@pAppType = 'MACAU')
+	BEGIN
+		DELETE stdl
+		FROM #sPointTable stdl
+		WHERE stdl.wLocationGrp <> 'mac01'
+		
+		UPDATE stdl
+		SET stdl.wCurrCode = 'HKD', 
+			stdl.wAmount_Share = stdl.wAmount_Share * tcr.wFxRate, 
+			stdl.wAmount_WynnShare = stdl.wAmount_WynnShare * tcr.wFxRate, 
+			stdl.wAmount_NonShare = stdl.wAmount_NonShare * tcr.wFxRate
+		--SELECT * 
+		FROM #sPointTable stdl
+		INNER JOIN #tmpCurrRate tcr
+			ON tcr.wCurrCode = stdl.wCurrCode
+		WHERE stdl.wCurrCode <> 'HKD'
+	END
+	ELSE IF (@pAppType = 'INTERNATIONAL')
+	BEGIN
+		DELETE stdl
+		FROM #sPointTable stdl
+		WHERE stdl.wLocationGrp = 'mac01'
+	END
+	
+	-------------------------------------------------------------------------------
 	--SELECT * FROM	  #sPointTable WHERE wType IN ('BF_EXP', 'BF_EXP_CARD' )
 
-	UPDATE p SET p.wAmount_Share = p.wAmount_Share * -1, p.wAmount_NonShare = p.wAmount_NonShare * -1, p.wAmount_WynnShare = p.wAmount_WynnShare * -1
-	FROM #sPointTable p
-	WHERE p.wType = 'FREE_POINT'
+	--UPDATE p SET p.wAmount_Share = p.wAmount_Share * -1, p.wAmount_NonShare = p.wAmount_NonShare * -1, p.wAmount_WynnShare = p.wAmount_WynnShare * -1
+	--FROM #sPointTable p
+	--WHERE p.wType = 'FREE_POINT'
 
 	-- OP#11788 需要ROLLBACK 到之前的版本然後 把卡消費的數字*1.25 再扣  20180323  
 	--2018-08-16  FORMULA 是... 先用(積分減消費) * 0.8 - 卡消費
@@ -188,23 +216,23 @@ BEGIN
 		--欠前消費(永利) wNonShareBFExp
 		SUM((CASE WHEN spt.wType IN ('BF_EXP', 'BF_EXP_CARD' ) THEN spt.wAmount_NonShare ELSE 0 END) ) AS wBFExp_NonShare,
 		--本月消費(共用) wShareCurrentExp
-		SUM((CASE WHEN spt.wType IN ('CUR_EXP', 'CUR_EXP_CARD', 'NEGPOINT_EXP', 'FREE_POINT' ) THEN spt.wAmount_Share + spt.wAmount_WynnShare ELSE 0 END) ) AS wCurExp_Share,
+		SUM((CASE WHEN spt.wType IN ('CUR_EXP', 'CUR_EXP_CARD', 'NEGPOINT_EXP' ) THEN spt.wAmount_Share + spt.wAmount_WynnShare ELSE 0 END) ) AS wCurExp_Share,
 		--本月消費(永利) wNonShareCurrentExp
-		SUM((CASE WHEN spt.wType IN ('CUR_EXP', 'CUR_EXP_CARD', 'NEGPOINT_EXP', 'FREE_POINT' ) THEN spt.wAmount_NonShare ELSE 0 END) ) AS wCurExp_NonShare,
+		SUM((CASE WHEN spt.wType IN ('CUR_EXP', 'CUR_EXP_CARD', 'NEGPOINT_EXP' ) THEN spt.wAmount_NonShare ELSE 0 END) ) AS wCurExp_NonShare,
 		0 AS wNonShareNetPoint, 
 		0 AS wShareNetPoint,
 		--本月消費(共用)，不包卡消费
-		SUM((CASE WHEN spt.wType IN ('CUR_EXP', 'NEGPOINT_EXP', 'FREE_POINT', 'BF_EXP') THEN spt.wAmount_Share + spt.wAmount_WynnShare ELSE 0 END)) AS wTotalExp_NoCard_Share,
+		SUM((CASE WHEN spt.wType IN ('CUR_EXP', 'NEGPOINT_EXP', 'BF_EXP') THEN spt.wAmount_Share + spt.wAmount_WynnShare ELSE 0 END)) AS wTotalExp_NoCard_Share,
 		--本月卡消費(共用)，只包卡消费
 		SUM((CASE WHEN spt.wType IN ('CUR_EXP_CARD','BF_EXP_CARD') THEN spt.wAmount_Share + spt.wAmount_WynnShare ELSE 0 END)) AS wTotalExp_Card_Share,		
 		--本月消費(永利) 不包卡消费
-		SUM((CASE WHEN spt.wType IN ('CUR_EXP', 'NEGPOINT_EXP', 'FREE_POINT', 'BF_EXP' ) THEN spt.wAmount_NonShare ELSE 0 END) ) AS wTotalExp_NoCard_NonShare,	
+		SUM((CASE WHEN spt.wType IN ('CUR_EXP', 'NEGPOINT_EXP', 'BF_EXP' ) THEN spt.wAmount_NonShare ELSE 0 END) ) AS wTotalExp_NoCard_NonShare,	
 		--本月消費(永利) 只包卡消费
 		SUM((CASE WHEN spt.wType IN ('CUR_EXP_CARD','BF_EXP_CARD' ) THEN spt.wAmount_NonShare ELSE 0 END) ) AS wTotalExp_Card_NonShare						  				  		
 	FROM #sPointTable spt
 	WHERE
 		spt.wType IN ('BONUS_POINT', 'BF_TELB_POINT', 'MTHINT_POINT', 'BF_POINT', 'CURRENT_POINT', 'CUR_TELB_POINT',
-									   'BF_EXP', 'BF_EXP_CARD' , 'CUR_EXP', 'CUR_EXP_CARD', 'NEGPOINT_EXP', 'FREE_POINT'
+									   'BF_EXP', 'BF_EXP_CARD' , 'CUR_EXP', 'CUR_EXP_CARD', 'NEGPOINT_EXP'
 									   )
 	GROUP BY wCurrCode
 	
@@ -229,14 +257,14 @@ BEGIN
 						LEFT JOIN #tmpCurrRate curr ON tl.wCurrCode = curr.wCurrCode)
 
 	-- Total SharePoint (總積分 = 共用積分-欠前消費)
-	SET @sTotalSharePoint = (SELECT SUM((tl.wSharePoint-tl.wShareBFExp) * curr.wFxRate)  
+	SET @sTotalSharePoint = (SELECT SUM((tl.wSharePoint+tl.wNonSharePoint) * curr.wFxRate)  
 	FROM #sTranList tl 
-	LEFT JOIN #tmpCurrRate curr ON tl.wCurrCode = curr.wCurrCode)
+	LEFT JOIN #tmpCurrRate curr ON tl.wCurrCode = curr.wCurrCode) -@sTotalExp 
 
 	-- Total Non SharePoint
-	SET @sTotalNonSharePoint = (SELECT SUM(tl.wNonSharePoint * curr.wFxRate)
-								FROM #sTranList tl
-									LEFT JOIN #tmpCurrRate curr ON tl.wCurrCode = curr.wCurrCode)
+	--SET @sTotalNonSharePoint = (SELECT SUM(tl.wNonSharePoint * curr.wFxRate)
+	--							FROM #sTranList tl
+	--								LEFT JOIN #tmpCurrRate curr ON tl.wCurrCode = curr.wCurrCode)
 
 
 
@@ -271,6 +299,8 @@ BEGIN
 		DROP TABLE #tmpCurrRate
 
 END
+
+
 
 
 GO

@@ -9,12 +9,16 @@ CREATE PROCEDURE [apiGet].[FinApp_GetLoginTelUser]
 
 	EXEC [apiGet].[FinApp_GetLoginTelUser] @pDialCode = '852',      
 										   @pTel = '12345678',
-										   @pAppsId = '92dfa959b3e14251fc65f93dcc963f22ea8f5d4f0b98777964e9cef664aebda4|ios'
+										   @pAppsId = '30DAEE0D-9176-4FFD-8054-1ABD3EE50046',
+										   @pAgentCodeIn = '',
+										   @pAppType = 'INTERNATIONAL'
 
 */
     @pDialCode VARCHAR(5),
 	@pTel VARCHAR(20),
-	@pAppsId VARCHAR(80)
+	@pAppsId VARCHAR(80),
+	@pAgentCodeIn VARCHAR(14) = '',
+	@pAppType VARCHAR(20) = 'MACAU' --2021 Add AppType -kim 
 )
 AS
 BEGIN
@@ -27,11 +31,57 @@ BEGIN
 			  WHERE alid.AppsId = @pAppsId AND
 					alid.DialCode = @pDialCode AND
 					alid.Tel = @pTel AND
-					alid.LoginStatus = 'SUCCESS')
+					alid.LoginStatus = 'SUCCESS' AND
+					alid.AppType = @pAppType --2021 Add AppType -kim 
+					)
 	BEGIN
 		SET @sIsFirstLogin = 'N'
 	END
 
+	DECLARE
+		@sMaxTermVer		INT = 0,
+		@sCustomerTermVer	INT = -1,
+		@sAgentCode			NVARCHAR(20)
+
+	SELECT @sCustomerTermVer = ISNULL(MAX(fatl.TermsVer), -1) FROM dbo.FinAppTermsLog fatl
+	WHERE 
+		fatl.NickName = ''
+		AND fatl.DialCode = @pDialCode
+		AND fatl.Tel = @pTel
+
+	SELECT @sMaxTermVer = ISNULL(MAX(fat.TermsVer), 0) FROM dbo.FinAppTerms fat
+	WHERE fat.IsConfirm = 'Y'
+
+	--Get all this agentcode agent
+	IF (@pAgentCodeIn != '')
+	BEGIN
+		SELECT @sAgentCode = ma.wAgentCode
+		FROM Rollsmary.dbo.mAgent ma
+		WHERE ma.wAgentCodeIn = @pAgentCodeIn
+	END 
+
+	 ;WITH
+    agentCode AS
+    (   SELECT AppAuthAgentCodeIn AS wAgentCodeIn,
+               'APPAUTH' AS RecType,
+               AppAuthDialCode AS wDialCode,
+               AppAuthTel AS wTel
+        FROM   dbo.SupremeAppAuthSettingDtl --OP#44724,新增APP 授權
+        WHERE  AppAuthDialCode = @pDialCode
+           AND AppAuthTel = @pTel
+           AND RecStatus = 'A'
+           AND (AppAuthAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '')
+        UNION
+        SELECT         eust.wAgentCodeIn, 'MARY' AS RecType, eust.wDialCode, eust.wTel
+        FROM           RollsMary.dbo.eUsrSMSTel eust
+            INNER JOIN RollsMary.dbo.mAgent ma
+                       ON ma.wAgentCodeIn = eust.wAgentCodeIn AND ma.wStatus IN ( 'A', 'I' )
+        WHERE          eust.wSMSGrp = 'TEL_GRP_APP'
+                   AND eust.wDialCode = @pDialCode
+                   AND eust.wTel = @pTel
+                   AND eust.wType IN ( 'AGENT', 'AUTH' )
+                   AND eust.wStatus <> 'T'
+                   AND (ma.wAgentCode = @sAgentCode OR @pAgentCodeIn = ''))
 	SELECT 
 		CASE WHEN ali.SysStatus IN ('A', 'I', 'T') THEN ali.SysStatus ELSE 'I' END AS AppsStatus,
 		@sIsFirstLogin AS IsFirstLogin,
@@ -46,13 +96,16 @@ BEGIN
 		ma.wAgentCode_Old AS AgentCode_Old,
 		ma.wAgentCode_Display AS AgentCode_Display,
 		ma.wCName AS AgentCName,
-		ma.wType AS [Type], 
+        ma.wType AS [Type], 
 		ISNULL(ma.wAuthIdentity, '') AS AuthIdentity,
 		ISNULL(ma.wWrittenLang, 'HKG') AS WrittenLang,
-		mlu.wTitle AS AuthIdentityLookup
-	FROM Rollsmary.dbo.eUsrSMSTel eust
-	LEFT JOIN SUNERP.dbo.FinAppLoginInfo ali ON ali.DialCode = eust.wDialCode AND ali.Tel = eust.wTel AND ali.IsActive = 'Y'
-	INNER JOIN Rollsmary.dbo.mAgent ma ON ma.wAgentCodeIn = eust.wAgentCodeIn AND ma.wStatus = 'A'
+		mlu.wTitle AS AuthIdentityLookup,
+		CASE WHEN @sCustomerTermVer < @sMaxTermVer THEN 'Y' ELSE 'N' END AS NeedResignTC,
+		CONVERT(VARCHAR(100), CONVERT(VARBINARY(50), REVERSE(@pTel + @pDialCode))) AS RoutingKeySuffix,
+		ac.RecType--OP#44724,新增APP 授權
+	FROM agentCode ac
+	INNER JOIN Rollsmary.dbo.mAgent ma ON ma.wAgentCodeIn = ac.wAgentCodeIn AND ma.wStatus IN ('A', 'I')
+	LEFT JOIN SUNERP.dbo.FinAppLoginInfo ali ON ali.DialCode = ac.wDialCode AND ali.Tel = ac.wTel AND ali.IsActive = 'Y' --AND ali.AppType = @pAppType
 	OUTER APPLY (
 		SELECT TOP(1)
 			wTitle
@@ -61,12 +114,9 @@ BEGIN
 		AND ISNULL(pmlu.wCode, '') <> ''
 		AND CASE WHEN wCode = 'AGENT' THEN wCode ELSE 'AUTH' END = ma.wType AND CASE WHEN wCode = 'AGENT' THEN '' ELSE wCode END = ISNULL(ma.wAuthIdentity, '')
 	) mlu
-	WHERE eust.wSMSGrp = 'TEL_GRP_APP' AND
-		  eust.wDialCode = @pDialCode AND
-		  eust.wTel = @pTel AND
-		  eust.wType IN ('AGENT','AUTH') AND
-		  eust.wStatus <> 'T'
-	
+		  
 END
+
+
 
 GO

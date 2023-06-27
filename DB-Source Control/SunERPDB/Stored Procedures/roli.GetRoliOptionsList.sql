@@ -26,6 +26,8 @@ CREATE PROCEDURE [roli].[GetRoliOptionsList]
 	賬房授權
 	消費授權
 	新增電話號碼 (CountryCode)
+	職業 -- added on 05/10/2020
+	資金來源 -- added on 05/10/2020
 
 	Remarks: 
 	********
@@ -94,7 +96,7 @@ BEGIN
 	 lui.SeqNo
 	 FROM dbo.LookUpItem lui -- updated on 31/12/2019
 	 WHERE
-	 lui.RecType  IN ('ACCT_APPTYPE','ACCT_TITLE','ACCT_SPOKEN','ACCT_WRITTEN','ACCT_AUTHTYPE','ACCT_PASSPTTYPE','ACCT_COMMU','ACCT_SMSTELTYPE','AG_AUTH_ACCESS')
+	 lui.RecType  IN ('ACCT_APPTYPE','ACCT_TITLE','ACCT_SPOKEN','ACCT_WRITTEN','ACCT_AUTHTYPE','ACCT_PASSPTTYPE','ACCT_COMMU','ACCT_SMSTELTYPE','AG_AUTH_ACCESS','ROLI_PROFESSION','ROLI_SOURCE_OF_FUND')
 	 AND
 	 lui.RecStatus = 'A'
 

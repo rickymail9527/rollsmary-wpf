@@ -68,19 +68,16 @@ BEGIN
 	SET @sTable = 'eSMS';
 	SET @sDateTime = ISNULL(@pStartDate, '1900-01-01');
 	EXEC RollsMary.spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                        @pDateTime = @sDateTime, -- varchar(20)
-								@pUseArch = @sUseArchSMS OUTPUT;	--varchar(1)
+		                          @pDateTime = @sDateTime, -- varchar(20)
+								  @pUseArch = @sUseArchSMS OUTPUT;	--varchar(1)
 	-------------------------------------------------------
 	
 	SELECT DISTINCT
 		mUSG.wSMSType, mUSG.wSMSGrp
 	INTO #sDataSet_FilterSMSType
 	FROM RollsMary.dbo.mUsrSMSGroup mUSG WITH (NOLOCK) 
+	INNER JOIN RollsMary.dbo.mLookUp mLU ON mUSG.wSMSGrp = mLU.wCode AND mLU.wType = 'ACCT_SMSTELTYPE'
 	WHERE mUSG.wSMSGrp <> 'SMS_GRP_TELEBET'  -- NOT Display TELEBET @20200112
-	--mUSG.wDesc NOT LIKE '%?%'
-	AND mUSG.wSMSGrp IN (
-		SELECT wCode FROM RollsMary.dbo.mLookUp mLU WHERE mLU.wType = 'ACCT_SMSTELTYPE'
-	)
 	AND mUSG.wType = 'AGENT'
 
 	-------------------------------------------------------
@@ -123,15 +120,18 @@ BEGIN
 	-------------------------------------------------------
 	;With cteAllSMS AS
 	(
-		Select RowID, wType, wCompNo, wSendType, 'ROLLSMARY' AS wDB from RollsMary.dbo.eSMS WITH (nolock)
+		Select RowID, wType, wCompNo, wSendType, 'ROLLSMARY' AS wDB 
+		FROM RollsMary.dbo.eSMS WITH (nolock)
 		WHERE --wLineGrp = '' AND 
 		wType <> 'SMS_ONETIME_PW'
 		UNION ALL
-		Select RowID, wType, wCompNo, wSendType, 'ROLLSMARY' AS wDB from RollsMary.arch.vwSMS WITH (nolock)
+		Select RowID, wType, wCompNo, wSendType, 'ROLLSMARY' AS wDB 
+		FROM RollsMary.arch.vwSMS WITH (nolock)
 		WHERE @sUseArchSMS = 'Y' --AND wLineGrp = ''
 		AND wType <> 'SMS_ONETIME_PW'
 		UNION ALL
-		SELECT RowID, s.[Type] AS wType, s.CompNo AS wCompNo, s.SendType AS wSendType, 'SUNERP' AS wDB FROM SUNERP.dbo.SMS AS s WITH (nolock)
+		SELECT RowID, s.[Type] AS wType, s.CompNo AS wCompNo, s.SendType AS wSendType, 'SUNERP' AS wDB 
+		FROM SUNERP.dbo.SMS AS s WITH (nolock)
 		WHERE --s.LineGrp = '' AND 
 		s.[Type] <> 'SMS_ONETIME_PW'
 	),
@@ -141,16 +141,12 @@ BEGIN
 		FROM RollsMary.dbo.eSMSDtl ed WITH (nolock)
 		INNER JOIN @sAgentOrAuthTelList saoatl ON saoatl.wAgentCodeIn = ed.wAgentCodeIn AND saoatl.wPhoneNum = ed.wTel
 		--WHERE wTel = @sSMSTel
-		
 		UNION ALL
-
 		Select sd.RowID, sd.wRefRowID, sd.wLang, sd.wSendDateTime, sd.wAgentCodeIn, sd.wTel, sd.wSMSProvider, sd.wSendSMS, 'ROLLSMARY' AS wDB 
 		FROM RollsMary.arch.vwSMSDtl sd WITH (nolock) 
 		INNER JOIN @sAgentOrAuthTelList saoatl ON saoatl.wAgentCodeIn = sd.wAgentCodeIn AND saoatl.wPhoneNum = sd.wTel
 		--WHERE @sUseArchSMS = 'Y' AND  wTel = @sSMSTel
-
 		UNION ALL
-
         Select sd.RowID, sd.RefRowID AS wRefRowID, sd.Lang AS wLang, sd.SendDateTime AS wSendDateTime, 
 			AgentCodeIn AS wAgentCodeIn, Tel AS wTel, SMSProvider AS wSMSProvider, SendSMS AS wSendSMS, 'SUNERP' AS wDB 
 		FROM SUNERP.dbo.SMSDtl sd WITH (nolock)
@@ -169,7 +165,7 @@ BEGIN
 	),
 	cteAllSMSMessages AS 
 	(
-		SELECT
+		SELECT 
 			sd.wAgentCodeIn,
 			sd.wSendDateTime AS wSendDateTime,
 			sh.wType AS wSMSType,
@@ -245,7 +241,6 @@ BEGIN
 	WHERE (casm.wSendDateTime < @pStartDate OR @pStartDate ='1900-01-01 00:00:00.0000000')
 		AND (casm.wSendDateTime > @pEndDate OR @pEndDate ='9999-12-31 23:59:59.9999999')	
 		AND (@pCompNo = 0 OR @pCompNo = casm.wCompNo)
-	--	AND (@pAgentCodeIns = '' OR casm.wAgentCodeIn IN (SELECT VALUE FROM OPENJSON (@pAgentCodeIns)))
 	ORDER BY
 		CASE WHEN @pStartDate ='1900-01-01 00:00:00.0000000' AND @pEndDate ='9999-12-31 23:59:59.9999999'  THEN casm.wSendDateTime END DESC,
 		CASE WHEN @pStartDate ='1900-01-01 00:00:00.0000000' AND @pEndDate <> '9999-12-31 23:59:59.9999999' THEN casm.wSendDateTime END ASC,

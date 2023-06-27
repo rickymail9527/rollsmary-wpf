@@ -30,6 +30,9 @@ BEGIN
 			@sUpdDt DATETIME2(7) = dbo.fnUTC8Now(),
 			@sNonceToken VARCHAR(64)
 
+	DECLARE @sIsAppointmentDTChange CHAR(1) = 'N', 
+			@sAppointmentDT DATETIME2(7)
+
 	CREATE TABLE #sDataSet_PitTranRequest_Api(
 			RowNum				BIGINT IDENTITY(1, 1) PRIMARY KEY,
 			RowID				BIGINT, 
@@ -279,8 +282,12 @@ BEGIN
 
 						UPDATE #sDataSet_PitTranRequest_Api SET RowID = @sRowID WHERE RowNum = @sLoopStart
 				END
-
-					ELSE IF (SELECT RecordState FROM #sDataSet_PitTranRequest_Api where RowNum = @sLoopStart) = 'U' BEGIN						
+				ELSE IF (SELECT RecordState FROM #sDataSet_PitTranRequest_Api where RowNum = @sLoopStart) = 'U' BEGIN						
+					SELECT @sIsAppointmentDTChange = CASE WHEN ptrapi.AppointmentDT <> tmp.AppointmentDT THEN 'Y' ELSE 'N' END
+					FROM dbo.PitTranRequest_Api ptrapi
+					INNER JOIN #sDataSet_PitTranRequest_Api tmp 
+						ON tmp.RowNum = @sLoopStart 
+						AND tmp.RowID = ptrapi.RowID
 
 					UPDATE 
 						ptrapi
@@ -323,6 +330,52 @@ BEGIN
         			-- Delete is not allowed for many transaction tables, if not sure, just follow Rollex.Web.Service.wcf*
 					SET @pErrCode = 1;
 					RAISERROR ('Deleted operation is not allowed', 16, 1);
+
+				END
+
+				IF (SELECT RecordState FROM #sDataSet_PitTranRequest_Api where RowNum = @sLoopStart) = 'I' OR @sIsAppointmentDTChange = 'Y' BEGIN
+
+					SELECT @sRowID = RowID, @sAppointmentDT = AppointmentDT FROM #sDataSet_PitTranRequest_Api where RowNum = @sLoopStart
+
+					DELETE sqp
+					FROM sunerp.dbo.SMSQueProcs sqp WHERE SMSType = 'PIT_REQUEST_API' AND ReferRID = @sRowID
+					
+					DECLARE @sJsonSMSQueRequest NVARCHAR(4000), 
+							@sXML_RelatedAgentSMSQue XML;
+					
+					SET @sJsonSMSQueRequest
+						= N'{"pSMSType":"PIT_REQUEST_API","pRowID":"' + CAST(@sRowID AS VARCHAR(20)) + N'"}';
+					
+					SET @sXML_RelatedAgentSMSQue =
+					(
+						SELECT --TOP 1
+							0								AS RowID,
+							95								AS CompNo,
+							'PIT_REQUEST_API'				AS SMSType,
+							@sRowID							AS ReferRID,
+							''								AS UUID,
+							@sJsonSMSQueRequest				AS JsonRequest,
+							''								AS JsonContent,
+							'O'								AS RecStatus,
+							GETDATE()						AS CrtDT,
+							0								AS CrtBy,
+							GETDATE()						AS UpdDT,
+							0								AS UpdBy,
+							''								AS Response,
+							5								AS Priority,
+							@sAppointmentDT					AS ActionDT
+						FOR XML RAW('Record'), ROOT('DataSet')
+					);
+					
+					EXEC spa.SetSMSQueProcs
+						@pXML = @sXML_RelatedAgentSMSQue,
+						@pActionType = 'I',
+						@pMainCompNo = 99,
+						@pTestMode = 0,
+						@pIsReturnRID = 'N',
+						@pNonceToken = '',
+						@pErrCode = 0,
+						@pErrMsg = '';
 
 				END
 

@@ -48,6 +48,10 @@ CREATE PROCEDURE [spq].[GetCreditControlAgentListV4] (
 			"SolutionStatus": "",
 			"SolutionFailCountFm": 0,
 			"SolutionFailCountTo": 0,
+			"IOUDateFm": null,
+			"IOUDateTo": null,
+			"OverdueDateFm": null,
+			"OverdueDateTo": null,
 			"CreditAmountFm": 0,
 			"CreditAmountTo": 0,
 			"CreditDateFm": null,
@@ -70,7 +74,8 @@ CREATE PROCEDURE [spq].[GetCreditControlAgentListV4] (
 			"IsUploadAsset": "",
 			"IsUploadContract": "",
 			"IsUploadFile": "",
-			"Borrower": ""
+			"Borrower": "",
+			"CustName":""
 		}',
 		@pFilterTag = '',
 		@pFilterTeam = '',
@@ -143,8 +148,10 @@ BEGIN
 		NoticeTitle				NVARCHAR(50), -- 通報類型 -- added on 28/02/2020
 		LastRtnDate				DATE, -- 最後回款日期 -- added on 28/02/2020
 		IsStopMDisplay			NVARCHAR(10), -- 已停M -- added on 26/05/2020 
+		AgentGroupName			NVARCHAR(100), --戶口分類 -- added on 08/11/2021 OP45007
 		GroupName				NVARCHAR(100),
 		CreditStage				NVARCHAR(100), --狀態分類
+		BossName				NVARCHAR(100)
 
 		-- ApprovalStatus counts
 		WaitingCount			INT,
@@ -261,7 +268,8 @@ BEGIN
 		NoticeTitle					NVARCHAR(50), -- 通報類型 -- added on 28/02/2020
 		LastRtnDate					DATE, -- 最後回款日期 -- added on 28/02/2020
 		IsStopMDisplay				NVARCHAR(10), -- 已停M  -- added on 26/05/2020 
-		GroupName					NVARCHAR(100) --例會分類 -- added on 28/05/2020 OP38358
+		GroupName					NVARCHAR(100), --例會分類 -- added on 28/05/2020 OP38358
+		BossName					NVARCHAR(100) -- added on 04/08/2021 OP# 43347
 	)
 
 	CREATE TABLE #sCurrRate_IOU (
@@ -363,6 +371,11 @@ BEGIN
 	CREATE TABLE #sCreditStageList (
 		AgentCodeIn		VARCHAR(14),
 		CreditStage		NVARCHAR(100)
+	)
+
+	CREATE TABLE #sCreditAgentGroupList (      --戶口分類 -- added on 08/11/2021 OP45007
+		AgentCodeIn			VARCHAR(14),
+		AgentGroupName		NVARCHAR(100)
 	)
 
 	----------------------------------------------------------------------------
@@ -1054,7 +1067,8 @@ BEGIN
 				OR (
 					ma.wLineGrp = 'R'
 					AND miou.wCompNo != 29)
-				OR (filLineGrp.wLineGrp IS NULL And ma.wLineGrp Not In ('Q','R')))
+				OR (filLineGrp.wLineGrp IS NULL And ma.wLineGrp Not In ('Q','R'))
+				OR (ma.wLineGrp = 'O' AND ma.wShareGrp = 'OJ'))
 			AND miou.wMType <> 'CH'
 			AND (@sShowHoldComm = '' OR (CASE WHEN miou.wRollSource = 'HOLD_COMM' THEN 'Y' ELSE 'N' END = @sShowHoldComm)) -- HOLD佣
 			AND (@sShowShare = '' OR (CASE WHEN miou.wRollSource IN ('CAPITAL', 'CAPITAL_M') THEN 'Y' ELSE 'N' END = @sShowShare)) -- 股本
@@ -1210,14 +1224,49 @@ BEGIN
 			wLvlAgentCodeIn = CASE WHEN @sShowType <> 'D' THEN fil.wAgentCodeIn ELSE fil.wLvlAgentCodeIn END	
 		FROM #sAgentGrouping AS fil	
 	),
+
+	cteiou AS (
+		SELECT
+        iou.wRefNo, 
+		iou.wRateType,
+		iou.wSourceFxRate,
+		iou.wCurrCode,
+		iou.wSourceCurrCode
+		FROM  RollsMary.dbo.eIOUTran iou
+		INNER JOIN cteAgentGrouping fil 
+			ON iou.wAgentCodeIn = fil.wAgentCodeIn
+		WHERE 
+		RIGHT(iou.wTranType, 1) = 'O'
+		UNION ALL
+		SELECT
+        esit.wRefNo,
+		esit.wRateType,
+		esit.wSourceFxRate,
+		esit.wCurrCode,
+		esit.wSourceCurrCode
+		FROM  RollsMary.dbo.eSpecialIOUTran AS esit
+		INNER JOIN cteAgentGrouping fil 
+			ON esit.wAgentCodeIn = fil.wAgentCodeIn
+		WHERE 
+		RIGHT(esit.wTranType, 1) = 'O'
+	),
 	cteIOUPenaltyALL AS (
 		SELECT 
         	wAgentCodeIn = fil.wLvlAgentCodeIn,
 			wIOUPenalty = SUM(ISNULL(eip.wCurPenalty,0)- ISNULL(eip.wTotSettleAmt,0)),
-			wIOUPenaltyHKD = SUM(ISNULL(eip.wCurPenaltyHKD,0)- ISNULL(eip.wTotSettleAmtHKD,0))
+			wIOUPenaltyHKD = SUM((ISNULL(eip.wCurPenalty,0) - ISNULL(eip.wTotSettleAmt,0)) * CASE WHEN ISNULL(iou.wRateType,'D') = 'D' THEN (1 / curr.FxRate) ELSE (iou.wSourceFxRate * (1 / currSrc.FxRate)) END) -- updated on 08/09/2020 (reference [spq].[GetAgentSummary_AmountByCurrCode])
 		FROM RollsMary.dbo.eIOUPenalty AS eip WITH (NOLOCK)
 		INNER JOIN cteAgentGrouping fil 
 			ON eip.wAgentCodeIn = fil.wAgentCodeIn
+		LEFT JOIN cteiou iou -- add on 08/09/2020
+			ON 
+			iou.wRefNo = eip.wRefNo
+		LEFT JOIN #sCurrRate curr
+			ON curr.CurrCode = 'HKD'
+			AND curr.ToCurrCode = iou.wCurrCode
+		LEFT JOIN #sCurrRate currSrc
+			ON currSrc.CurrCode = 'HKD'
+			AND currSrc.ToCurrCode = iou.wSourceCurrCode
         WHERE 
         	eip.wActionType = '' 
 			AND eip.wDisable_Current != 1 
@@ -1264,16 +1313,20 @@ BEGIN
 		WHERE ccn.RecType = 'CREDITCONTROL'
 		GROUP BY ccn.AgentCodeIn
 	),
-	cteAgentBoss AS(
+	cteAgentBossInfo AS (  
+		-- ref SP: [spq].[GetCreditControlAgentBoss]  updated on 15/09/2021
 		SELECT 
-			ROW_NUMBER() OVER (PARTITION BY fil.AgentCodeIn ORDER BY ab.wCreateDate )AS RowNum,
-			fil.AgentCodeIn AS AgentCodeIn,
-			ab.wAgentCodeIn AS BossAgentCodeIn
+		ROW_NUMBER() OVER (PARTITION BY fil.AgentCodeIn, ab.wAuthIdentity ORDER BY ab.wUpdDt DESC) AS RowNum,
+		fil.AgentCodeIn AS AgentCodeIn,
+		ab.wAgentCodeIn AS BossAgentCodeIn,
+		ISNULL(ab.wCName, '') AS BossName,
+		ab.wAuthIdentity
 		FROM #sFilterAgentList fil
 		INNER JOIN RollsMary.dbo.mAgent ab
 			ON fil.AgentCodeIn = ab.wUpLvlAgentCodeIn 
-			AND ab.wAuthIdentity = 'BOSS'
-			AND ab.wStatus = 'A'	
+		WHERE 
+		ab.wAuthIdentity IN ('BOSS','MDBOSS')
+		AND ab.wStatus = 'A'	
 	),
 	cteChipStoreAmt AS (
 		SELECT 
@@ -1476,6 +1529,24 @@ BEGIN
 		FROM cteTmpLitigate ctl
 		WHERE ctl.RowNum = 1
 	)
+	-- OP# 43568
+	,cteTeamListGroupedUsrName AS (
+		SELECT
+		tl.AgentCodeIn,
+		
+		STRING_AGG(tl.UsrName, ',') AS UsrName 
+		FROM #sTeamList tl
+		GROUP BY tl.AgentCodeIn
+	)
+	,cteTeamListGroupedTeamName AS (
+		SELECT
+		tl.AgentCodeIn,
+		STRING_AGG(tl.TeamName, ',') AS TeamName
+		
+		FROM #sTeamList tl
+		WHERE tl.TeamRid <> 0 -- 冇teamRID 的不用GROUP
+		GROUP BY tl.AgentCodeIn
+	)
 	INSERT INTO #RtnTable
 	(
 	    AgentCName,
@@ -1525,7 +1596,8 @@ BEGIN
 		NoticeTitle, -- 通報類型 -- added on 28/02/2020
 		LastRtnDate, -- 最後回款日期 -- added on 28/02/2020
 		IsStopMDisplay, -- 已停M -- added on 26/05/2020 
-		GroupName
+		GroupName,
+		BossName
 	)
     SELECT
     	wAgentCName = ISNULL(a.wCName, '') + CASE WHEN ISNULL(a.wNickName,'') = '' THEN '' ELSE ' (' + a.wNickName + ')' END, 
@@ -1558,8 +1630,8 @@ BEGIN
 		ISNULL(saos.OutstandingStore, 0) AS OutstandingStoreAmt, 
 		ccs.SolutionExpDate AS SolutionExpireDate,
 		ccc.AppointmentDate,
-		ISNULL(tl.UsrName, '') AS CreditFollower,
-		ISNULL(tl.TeamName, '') AS CreditTeamName,
+		ISNULL(tlgun.UsrName, '') AS CreditFollower,
+		ISNULL(tlgtn.TeamName, '') AS CreditTeamName,
 		ISNULL(ccc.Response, N'') AS Response,
 		ISNULL(ccs.Solution,N'') AS Solution,
 		ISNULL(ccc.Remark,N'') AS Remark,
@@ -1577,7 +1649,8 @@ BEGIN
 		ISNULL(clccn.NoticeTitle, '') AS NoticeTitle,
 		clrd.LastRtnDate,
 		CASE WHEN mae.wStopM = 'Y' THEN N'停M' ELSE N'' END AS IsStopMDisplay, -- added on 26/05/2020
-		ISNULL(cg.GroupName, '')
+		ISNULL(cg.GroupName, ''),
+		ISNULL(aMDboss.BossName , ISNULL(aboss.BossName, N'')) AS BossName -- updated on 15/09/2021
     FROM #sFilterAgentList sfal
 	INNER JOIN RollsMary.dbo.mAgent a 
 		ON sfal.AgentCodeIn = a.wAgentCodeIn
@@ -1585,9 +1658,14 @@ BEGIN
 		ON mae.wAgentCodeIn = a.wAgentCodeIn
 	LEFT JOIN #sResult_IOU iou
 		ON iou.AgentCodeIn = sfal.AgentCodeIn    
-	LEFT JOIN cteAgentBoss aboss 
-		ON sfal.AgentCodeIn = aboss.AgentCodeIn
+	LEFT JOIN cteAgentBossInfo aboss
+		ON aboss.AgentCodeIn = sfal.AgentCodeIn
 		AND aboss.RowNum = 1
+		AND aboss.wAuthIdentity = 'BOSS'
+	LEFT JOIN cteAgentBossInfo aMDboss
+		ON aMDboss.AgentCodeIn = sfal.AgentCodeIn
+		AND aMDboss.RowNum = 1
+		AND aMDboss.wAuthIdentity = 'MDBOSS'
 	LEFT JOIN cteChipStoreAmt cssa 
 		ON sfal.AgentCodeIn = cssa.wAgentCodeIn
 	LEFT JOIN cteCreditAmt cca 
@@ -1606,8 +1684,10 @@ BEGIN
 		ON aif.wAgentCodeIn = sfal.AgentCodeIn
 	LEFT JOIN cteAllBFTranSum abf 
 		ON abf.wAgentCodeIn = sfal.AgentCodeIn
-	LEFT JOIN #sTeamList tl 
-		ON tl.AgentCodeIn = sfal.AgentCodeIn
+	LEFT JOIN cteTeamListGroupedUsrName tlgun 
+		ON tlgun.AgentCodeIn = sfal.AgentCodeIn
+	LEFT JOIN cteTeamListGroupedTeamName tlgtn 
+		ON tlgtn.AgentCodeIn = sfal.AgentCodeIn
 	LEFT JOIN cteLabelCount clc 
 		ON clc.AgentCodeIn = sfal.AgentCodeIn
 	LEFT JOIN cteFollowingStatus cfs 
@@ -1656,6 +1736,26 @@ BEGIN
 		css.RecType = 'CREDITCONTROL'
 		AND css.RecDate = @sToday
 	GROUP BY rt.AgentCodeIn
+
+
+	--Get 戶口分類 -- added on 08/11/2021 OP45007
+
+	INSERT INTO #sCreditAgentGroupList
+	(
+	    AgentCodeIn,
+	    AgentGroupName
+	)
+	SELECT 
+		rt.AgentCodeIn,
+        STRING_AGG(cag.GroupName , ', ') AS AgentGroupName
+	FROM dbo.CreditAgentGroupAgent AS caga
+	INNER JOIN #RtnTable rt
+		ON rt.AgentCodeIn = caga.AgentCodeIn
+	INNER JOIN dbo.CreditAgentGroup AS cag
+		ON cag.RowID = caga.GroupRID 
+		WHERE cag.RecStatus = 'A' AND caga.RecStatus = 'A'
+		GROUP BY rt.AgentCodeIn
+
 
 
 	------------------------------------------- Final Filter ---------------------------------------------------
@@ -1736,6 +1836,7 @@ BEGIN
 			rtn.LastRtnDate, -- 最後回款日期 -- added on 28/02/2020
 			rtn.IsStopMDisplay,  -- 已停M -- added on 26/05/2020 
 			rtn.GroupName,
+			rtn.BossName,
 			lui2.SeqNo AS RowNum -- added on 6/03/2020 --按通報類型的等級排序
 		FROM #RtnTable rtn
 		LEFT JOIN #sAgentPhotoList cap
@@ -1799,12 +1900,16 @@ BEGIN
 			cr.NoticeTitle, -- 通報類型 -- added on 28/02/2020
 			cr.LastRtnDate, -- 最後回款日期 -- added on 28/02/2020
 			cr.IsStopMDisplay,  -- 已停M -- added on 26/05/2020 
+			ISNULL(scagl.AgentGroupName, '') AS AgentGroupName, --戶口分類 -- added on 08/11/2021 OP45007
 			cr.GroupName,
 			ISNULL(scsl.CreditStage, '') AS CreditStage,
+			cr.BossName,
 			cr.RowNum 
 		FROM cteResult cr
 		LEFT JOIN #sCreditStageList scsl
 			ON cr.AgentCodeIn = scsl.AgentCodeIn
+		LEFT JOIN #sCreditAgentGroupList scagl					--戶口分類 -- added on 08/11/2021 OP45007
+			ON cr.AgentCodeIn = scagl.AgentCodeIn
 		WHERE 
 			(@sFreezeAmt <> 'D'
 			OR (@sFreezeAmt = 'D' AND cr.AmountHKD > 0))
@@ -1858,7 +1963,7 @@ BEGIN
 		cr.LitigateDate,
 		cr.LitigateRemark,
         cr.HaveBoss,
-        cr.SolutionExpireDate,
+        CASE WHEN cr.SolutionExpireDate >= @sToday THEN cr.SolutionExpireDate ELSE NULL END AS SolutionExpireDate, -- updated on 11/09/2020, OP# 39842 少於今日日期, 方案到期日日期不用顯示在版面內
         cr.AppointmentDate,
         cr.CreditFollower,
         cr.CreditTeamName,
@@ -1878,8 +1983,10 @@ BEGIN
 		cr.NoticeTitle, -- 通報類型 -- added on 28/02/2020
 		cr.LastRtnDate, -- 最後回款日期 -- added on 28/02/2020
 		cr.IsStopMDisplay,  -- 已停M -- added on 26/05/2020 
+		cr.AgentGroupName, --戶口分類 -- added on 08/11/2021 OP45007
 		cr.GroupName,
 		cr.CreditStage,
+		cr.BossName,
 		crc.WaitingCount,
 		crc.ApprovedCount,
 		crc.RejectedCount,
@@ -1935,5 +2042,7 @@ BEGIN
 		DROP TABLE #sAgentOutstandingStore
 	IF OBJECT_ID('tempdb..#sCreditStageList') IS NOT NULL
 		DROP TABLE #sCreditStageList
+	IF OBJECT_ID('tempdb..#sCreditAgentGroupList') IS NOT NULL
+		DROP TABLE #sCreditAgentGroupList
 END
 GO

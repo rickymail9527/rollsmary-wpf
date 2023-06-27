@@ -9,18 +9,18 @@ CREATE TABLE [dbo].[PokerTranAgentRoll]
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PokerTranAgentRoll_RecStatus] DEFAULT ('A'),
 [StartDT] [datetime2] NULL,
 [EndDT] [datetime2] NULL,
-[UpdBy] [bigint] NOT NULL,
-[UpdDT] [datetime2] NOT NULL,
 [ChipAmt] [numeric] (18, 4) NULL,
 [TableChipAmt] [numeric] (18, 4) NULL,
 [WinLossAmt] [numeric] (18, 4) NULL,
+[UpdBy] [bigint] NOT NULL,
+[UpdDT] [datetime2] NOT NULL,
 [CrtBy] [bigint] NOT NULL CONSTRAINT [DF_PokerTranAgentRoll_CrtBy] DEFAULT ((0)),
 [CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_PokerTranAgentRoll_CrtTimestamp] DEFAULT (''),
 [PlayType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_PokerTranAgentRoll_PlayType] DEFAULT (''),
 [CustType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PokerTranAgentRoll_CustType] DEFAULT (''),
 [CustRid] [bigint] NOT NULL CONSTRAINT [DF_PokerTranAgentRoll_CustRid] DEFAULT ((0)),
-[CustCName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PokerTranAgentRoll_CustCName] DEFAULT (''),
-[CustNickName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PokerTranAgentRoll_CustNickName] DEFAULT (''),
+[CustCName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [DF_PokerTranAgentRoll_CustCName] DEFAULT (''),
+[CustNickName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [DF_PokerTranAgentRoll_CustNickName] DEFAULT (''),
 [SMSStage] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PokerTranAgentRoll_SMSStage] DEFAULT ('')
 )
 GO
@@ -95,7 +95,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[PokerTranAgentRoll] ADD CONSTRAINT [PK_PokerTranAgentRoll] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[PokerTranAgentRoll] ADD CONSTRAINT [PK_PokerTranAgentRoll] PRIMARY KEY CLUSTERED ([RowID])
 GO
 CREATE NONCLUSTERED INDEX [PokerTranAgentRoll_idx01] ON [dbo].[PokerTranAgentRoll] ([PokerAgentRollRID], [PokerTranRID], [AgentCodeIn])
 GO

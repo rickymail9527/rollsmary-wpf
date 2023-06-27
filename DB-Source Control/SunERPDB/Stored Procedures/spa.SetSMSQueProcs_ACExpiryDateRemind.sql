@@ -90,7 +90,8 @@ BEGIN
 					UpdDt = @sNow,
 					Response = '',
 					[Priority] = 1,
-					ActionDT = @sNow
+					ActionDT = @sNow,
+					FailCount = 0
 			FROM #sACExpiryDateRemindList aced WHERE aced.RowNum = @sRuningIndex
 			FOR XML RAW('Record'), ROOT('DataSet'))
 

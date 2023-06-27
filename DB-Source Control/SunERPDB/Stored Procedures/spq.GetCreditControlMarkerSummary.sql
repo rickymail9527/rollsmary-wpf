@@ -10,7 +10,16 @@ CREATE PROCEDURE [spq].[GetCreditControlMarkerSummary]
 	/*		
 		版面: 借貸還款 - 現碼還M, 匯款還M,  WIN C 還M
 
+		
+		remarks:
+		===============
+		OP# 38417
+		借貸還款中的還款總數使用HKD
+		還款總數(HKD)=還本(HKD)+還息(HKD)
+
 		exec spq.GetCreditControlMarkerSummary '1000010180', 'R'
+
+
 
 	*/
 	
@@ -157,7 +166,7 @@ BEGIN
 		ISNULL(SUM(cteIOU.wOverDueAmountHKD), 0) AS OverDueAmountHKD,
 		ISNULL(SUM(cteIOU.wPenalty), 0) AS Penalty,
 		ISNULL(SUM(cteIOU.wPenaltyHKD), 0) AS PenaltyHKD,
-		ISNULL(SUM(cteIOU.wAmount),0) +ISNULL(SUM(cteIOU.wPenalty), 0) AS PaidAmt
+		SUM(ISNULL(cteIOU.wAmountHKD,0)) + SUM(ISNULL(cteIOU.wPenaltyHKD, 0) ) AS PaidAmt -- updated on 24/11/2020
 		--CAST(@sTtlOutStanding AS NUMERIC(18,4)) AS wTtlOutStanding 
 	FROM cteIOU 
 	GROUP BY cteIOU.wDate,cteIOU.wCurrCode

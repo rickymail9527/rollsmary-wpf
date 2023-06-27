@@ -46,12 +46,64 @@ BEGIN
 			RAISERROR(@pErrMsg,16,1)
 		END
 
-		SELECT @sQueXML = (SELECT @pCustomerRID AS CustomerRID,
-								  @pCapitalAmt AS CapitalAmt,
-								  @pGunner  AS Gunner
-						FOR XML RAW('Record'), ROOT('DataSet'));
+		--SELECT @sQueXML = (SELECT @pCustomerRID AS CustomerRID,
+		--						  @pCapitalAmt AS CapitalAmt,
+		--						  @pGunner  AS Gunner
+		--				FOR XML RAW('Record'), ROOT('DataSet'));
 
-		EXEC [RollsMary].[spa].[SetQueProcs] 'SCMV3_START_TELEBETTING_SMS', @sQueXML, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+		--EXEC [RollsMary].[spa].[SetQueProcs] 'SCMV3_START_TELEBETTING_SMS', @sQueXML, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+
+		--SMS
+			DECLARE @sJsonSMSQueRequest NVARCHAR(4000), 
+				@sXML_SMSQue XML;
+
+
+			--SELECT @sRowID = twt.RowID,
+			--	@sAgentCodeIn = twt.AgentCodeIn,
+			--	@sCompNo = twt.CompNo,
+			--	@sCageCodeIn = twt.CageCodeIn
+			--FROM dbo.TelebetWalletTran twt
+			--	WHERE twt.UUID = @pUUID
+			--		AND twt.SysStatus = 'O'
+
+			SET @sJsonSMSQueRequest
+				= N'{"pSMSType":"MTB_TELB_STARTBET","pRowID":' + CAST(@pCustomerRID AS VARCHAR(20)) + N',"pCageCName":null,"pCageEName":null,"pCompNo":97,"pCapitalAmt":'+ CAST(@pCapitalAmt AS VARCHAR(30))+',"pGunner":"'+@pGunner+N'","pCageCodeIn":null,"pUpdBy":null}';
+			
+			SET @sXML_SMSQue =
+			(
+				SELECT --TOP 1
+					0								AS RowID,
+					97								AS CompNo,
+					'MTB_TELB_STARTBET'				AS SMSType,
+					@pCustomerRID					AS ReferRID,
+					''								AS UUID,
+					@sJsonSMSQueRequest				AS JsonRequest,
+					''								AS JsonContent,
+					'O'								AS RecStatus,
+					GETDATE()						AS CrtDT,
+					0							AS CrtBy,
+					GETDATE()						AS UpdDT,
+					0							AS UpdBy,
+					''								AS Response,
+					5								AS Priority,
+					GETDATE()						AS ActionDT
+				FOR XML RAW('Record'), ROOT('DataSet')
+			);
+			
+			EXEC spa.SetSMSQueProcs
+				@pXML = @sXML_SMSQue,
+				@pActionType = 'I',
+				@pMainCompNo = 97,
+				@pTestMode = 0,
+				@pIsReturnRID = 'N',
+				@pNonceToken = '',
+				@pErrCode = @pErrCode OUTPUT,
+				@pErrMsg = @pErrMsg OUTPUT;
+			IF @pErrCode > 0
+			BEGIN
+				RAISERROR(@pErrMsg, 16, 1);
+			END;
+			--end sms
 
 	END TRY
 	BEGIN CATCH

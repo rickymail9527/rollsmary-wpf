@@ -2,6 +2,11 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
+
+
+
+
 CREATE PROC [apiGet].[SUN_GetAgentApplicationListForAdmin]
 (   
 	  @pUserID BIGINT,
@@ -664,6 +669,61 @@ SET NOCOUNT ON
 			aga.ExaminedDt,
 			aga.SubRecType,
 			NULL AS MainTypeList,
+			STRING_AGG(ISNULL(dtlSubType.Title, subType.SubType), ', ') AS SubTypeList
+		FROM 
+			[dbo].[AgentApplication] aga
+		INNER JOIN
+			[dbo].[SpecificCommissionApplication] sca
+		ON aga.SubRecType = 'SPECIFICCOMM_APP' AND aga.AppRID = sca.RowID
+		LEFT JOIN
+			(SELECT
+				DISTINCT scad.RefRID, scad.SubType
+			FROM
+				[dbo].[SpecificCommissionApplicationDtl] scad
+			WHERE
+				scad.RecStatus = 'A') subType
+		ON subType.RefRID = sca.RowID
+		LEFT JOIN
+			dbo.LookUpItem dtlSubType
+		ON dtlSubType.RecType = 'SPECIFIC_COMM_SUB_TYPE' AND dtlSubType.RecStatus = 'A' AND subType.SubType = dtlSubType.RecCode
+		WHERE
+			(@sSubRecTypes = '' OR  EXISTS(SELECT 1 FROM @selectedSubRecTypes WHERE SubRecType = aga.SubRecType))
+		GROUP BY
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType
+
+		UNION ALL
+
+		SELECT
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType,
+			NULL AS MainTypeList,
 			NULL AS SubTypeList
 		FROM 
 			[dbo].[AgentApplication] aga
@@ -672,6 +732,506 @@ SET NOCOUNT ON
 		ON aga.SubRecType = 'RETURNCOMM_APP' AND aga.AppRID = rca.RowID
 		WHERE
 			(@sSubRecTypes = '' OR  EXISTS(SELECT 1 FROM @selectedSubRecTypes WHERE SubRecType = aga.SubRecType))
+
+		
+		UNION ALL
+
+		SELECT
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType,
+			STRING_AGG(ISNULL(dtlMainType.Title, mainType.MainType), ', ')  AS MainTypeList,
+			NULL AS SubTypeList
+		FROM 
+			[dbo].[AgentApplication] aga
+		INNER JOIN
+			[dbo].[AgentLabelApplication] sca
+		ON aga.SubRecType = 'AGLABEL_APP' AND aga.AppRID = sca.RowID
+		LEFT JOIN
+			(SELECT
+				DISTINCT scad.RefRID, scad.MainType
+			FROM
+				[dbo].[AgentLabelApplicationDtl] scad
+			WHERE
+				scad.RecStatus = 'A') mainType
+		ON mainType.RefRID = sca.RowID
+		LEFT JOIN
+			dbo.LookUpItem dtlMainType
+		ON dtlMainType.RecType = 'AGLABEL_APP_MAIN_TYPE' AND dtlMainType.RecStatus = 'A' AND mainType.MainType = dtlMainType.RecCode
+		WHERE
+			(@sSubRecTypes = '' OR  EXISTS(SELECT 1 FROM @selectedSubRecTypes WHERE SubRecType = aga.SubRecType))
+		GROUP BY
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType
+
+		UNION ALL
+
+		SELECT
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType,
+			STRING_AGG(ISNULL(dtlMainType.Title, mainType.MainType), ', ')  AS MainTypeList,
+			NULL AS SubTypeList
+		FROM 
+			[dbo].[AgentApplication] aga
+		INNER JOIN
+			[dbo].[RollingApplication] sca
+		ON aga.SubRecType = 'ROLLING_APP' AND aga.AppRID = sca.RowID
+		LEFT JOIN
+			(SELECT
+				DISTINCT scad.RefRID, scad.MainType
+			FROM
+				[dbo].[RollingApplicationDtl] scad
+			WHERE
+				scad.RecStatus = 'A') mainType
+		ON mainType.RefRID = sca.RowID
+		LEFT JOIN
+			dbo.LookUpItem dtlMainType
+		ON dtlMainType.RecType = 'ROLLING_APP_MAIN_TYPE' AND dtlMainType.RecStatus = 'A' AND mainType.MainType = dtlMainType.RecCode
+		WHERE
+			(@sSubRecTypes = '' OR  EXISTS(SELECT 1 FROM @selectedSubRecTypes WHERE SubRecType = aga.SubRecType))
+		GROUP BY
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType
+
+		UNION ALL
+
+		SELECT
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType,
+			STRING_AGG(ISNULL(dtlMainType.Title, mainType.MainType), ', ') AS MainTypeList,
+			NULL AS SubTypeList
+		FROM 
+			[dbo].[AgentApplication] aga
+		INNER JOIN
+			[dbo].[AccountInfoApplication] aa
+		ON
+			aga.RecType = 'ACCTINFO_APP' AND aga.AppRID = aa.RowID
+		LEFT JOIN
+			(SELECT
+				DISTINCT aad.RefRID, aad.MainType
+			FROM
+				[dbo].[AccountInfoApplicationDtl] aad
+			WHERE
+				aad.RecStatus = 'A') mainType
+		ON mainType.RefRID = aa.RowID 
+		LEFT JOIN
+			dbo.LookUpItem dtlMainType
+		ON dtlMainType.RecType = 'ACCTINFO_APP_MAIN_TYPE' AND dtlMainType.RecStatus = 'A' AND mainType.MainType = dtlMainType.RecCode
+		WHERE
+			(@sSubRecTypes = '' OR  EXISTS(SELECT 1 FROM @selectedSubRecTypes WHERE SubRecType = aga.SubRecType))
+		GROUP BY
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType
+
+		UNION ALL
+
+		SELECT
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType,
+			NULL AS MainTypeList,
+			STRING_AGG(ISNULL(dtlSubType.Title, subType.SubType), ', ') AS SubTypeList
+		FROM 
+			[dbo].[AgentApplication] aga
+		INNER JOIN
+			[dbo].[AccountInfoApplication] aa
+		ON
+			aga.RecType = 'ACCTINFO_APP' AND aga.AppRID = aa.RowID
+		LEFT JOIN
+			(SELECT
+				DISTINCT aad.RefRID, aad.SubType
+			FROM
+				[dbo].[AccountInfoApplicationDtl] aad
+			WHERE
+				aad.RecStatus = 'A') subType
+		ON subType.RefRID = aa.RowID
+		LEFT JOIN
+			dbo.LookUpItem dtlSubType
+		ON dtlSubType.RecType = 'ACCTINFO_APP_SUB_TYPE' AND dtlSubType.RecStatus = 'A' AND subType.SubType = dtlSubType.RecCode
+		WHERE
+			(@sSubRecTypes = '' OR  EXISTS(SELECT 1 FROM @selectedSubRecTypes WHERE SubRecType = aga.SubRecType))
+		GROUP BY
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType
+	
+		UNION ALL
+
+		SELECT
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType,
+			STRING_AGG(ISNULL(dtlMainType.Title, mainType.MainType), ', ')  AS MainTypeList,
+			NULL AS SubTypeList
+		FROM 
+			[dbo].[AgentApplication] aga
+		INNER JOIN
+			[dbo].[RebateApplication] ra
+		ON aga.SubRecType = 'REBATE_APP' AND aga.AppRID = ra.RowID
+		LEFT JOIN
+			(SELECT
+				DISTINCT rad.RefRID, rad.MainType
+			FROM
+				[dbo].[RebateApplicationDtl] rad
+			WHERE
+				rad.RecStatus = 'A') mainType
+		ON mainType.RefRID = ra.RowID
+		LEFT JOIN
+			dbo.LookUpItem dtlMainType
+		ON dtlMainType.RecType = 'REBATE_APP_MAIN_TYPE' AND dtlMainType.RecStatus = 'A' AND mainType.MainType = dtlMainType.RecCode
+		WHERE
+			(@sSubRecTypes = '' OR  EXISTS(SELECT 1 FROM @selectedSubRecTypes WHERE SubRecType = aga.SubRecType))
+		GROUP BY
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType
+
+		UNION ALL
+
+		SELECT
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType,
+			STRING_AGG(ISNULL(dtlMainType.Title, mainType.MainType), ', ') AS MainTypeList,
+			NULL AS SubTypeList
+		FROM 
+			[dbo].[AgentApplication] aga
+		INNER JOIN
+			[dbo].[CreditControlApplication] cca
+		ON
+			aga.RecType = 'CREDITCONTROL_APP' AND aga.AppRID = cca.RowID
+		LEFT JOIN
+			(SELECT
+				DISTINCT ccad.RefRID, ccad.MainType
+			FROM
+				[dbo].[CreditControlApplicationDtl] ccad
+			WHERE
+				ccad.RecStatus = 'A') mainType
+		ON mainType.RefRID = cca.RowID
+		LEFT JOIN
+			dbo.LookUpItem dtlMainType
+		ON dtlMainType.RecType = 'CREDIT_CONTROL_APP_MAIN_TYPE' AND dtlMainType.RecStatus = 'A' AND mainType.MainType = dtlMainType.RecCode
+		WHERE
+			(@sSubRecTypes = '' OR  EXISTS(SELECT 1 FROM @selectedSubRecTypes WHERE SubRecType = aga.SubRecType))
+		GROUP BY
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType
+
+		UNION ALL
+
+		SELECT
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType,
+			NULL AS MainTypeList,
+			STRING_AGG(ISNULL(dtlSubType.Title, subType.SubType), ', ') AS SubTypeList
+		FROM 
+			[dbo].[AgentApplication] aga
+		INNER JOIN
+			[dbo].[CreditControlApplication] cca
+		ON
+			aga.RecType = 'CREDITCONTROL_APP' AND aga.AppRID = cca.RowID
+		LEFT JOIN
+			(SELECT
+				DISTINCT ccad.RefRID, ccad.SubType
+			FROM
+				[dbo].[CreditControlApplicationDtl] ccad
+			WHERE
+				ccad.RecStatus = 'A') subType
+		ON subType.RefRID = cca.RowID
+		LEFT JOIN
+			dbo.LookUpItem dtlSubType
+		ON dtlSubType.RecType = 'CREDIT_CONTROL_APP_SUB_TYPE' AND dtlSubType.RecStatus = 'A' AND subType.SubType = dtlSubType.RecCode
+		WHERE
+			(@sSubRecTypes = '' OR  EXISTS(SELECT 1 FROM @selectedSubRecTypes WHERE SubRecType = aga.SubRecType))
+		GROUP BY
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType
+
+		UNION ALL
+
+		SELECT
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType,
+			STRING_AGG(ISNULL(dtlMainType.Title, mainType.MainType), ', ')  AS MainTypeList,
+			NULL AS SubTypeList
+		FROM 
+			[dbo].[AgentApplication] aga
+		INNER JOIN
+			[dbo].[InstantRebateApplication] ira
+		ON aga.SubRecType = 'INSREBATE_APP' AND aga.AppRID = ira.RowID
+		LEFT JOIN
+			(SELECT
+				DISTINCT irad.RefRID, irad.MainType
+			FROM
+				[dbo].[InstantRebateApplicationDtl] irad
+			WHERE
+				irad.RecStatus = 'A') mainType
+		ON mainType.RefRID = ira.RowID
+		LEFT JOIN
+			dbo.LookUpItem dtlMainType
+		ON dtlMainType.RecType = 'INSREBATE_APP_MAIN_TYPE' AND dtlMainType.RecStatus = 'A' AND mainType.MainType = dtlMainType.RecCode
+		WHERE
+			(@sSubRecTypes = '' OR  EXISTS(SELECT 1 FROM @selectedSubRecTypes WHERE SubRecType = aga.SubRecType))
+		GROUP BY
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType
+		-- OP#44264 現金客設定
+		UNION ALL
+		SELECT
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType,
+			STRING_AGG(ISNULL(dtlMainType.Title, mainType.MainType), ', ')  AS MainTypeList,
+			NULL AS SubTypeList
+		FROM 
+			[dbo].[AgentApplication] aga
+		INNER JOIN
+			[dbo].[MthEndCommissionApplication] meca
+		ON aga.SubRecType = 'MTHENDCOMM_APP' AND aga.AppRID = meca.RowID
+		LEFT JOIN
+			(SELECT
+				DISTINCT mecad.RefRID, mecad.MainType
+			FROM 
+				[dbo].[MthEndCommissionApplicationDtl] AS mecad
+			WHERE
+				mecad.RecStatus = 'A') mainType
+		ON mainType.RefRID = meca.RowID
+		LEFT JOIN
+			dbo.LookUpItem dtlMainType
+		ON dtlMainType.RecType = 'MTHENDCOMM_APP_MAIN_TYPE' AND dtlMainType.RecStatus = 'A' AND mainType.MainType = dtlMainType.RecCode
+		WHERE
+			(@sSubRecTypes = '' OR  EXISTS(SELECT 1 FROM @selectedSubRecTypes WHERE SubRecType = aga.SubRecType))
+		GROUP BY
+			aga.RowID,
+			aga.RefNo,
+			aga.RecType,
+			aga.RecStatus,
+			aga.AgentCodeIn,
+			aga.CreatedBy,
+			aga.CrtTimestamp,
+			aga.AppliedBy,
+			aga.AppliedDt,
+			aga.AppliedReason,
+			aga.UpdBy,
+			aga.UpdDt,
+			aga.ExaminedBy,
+			aga.ExaminedDt,
+			aga.SubRecType
+
 	), cteResult AS (
 		SELECT
 			aga.RowID,
@@ -688,7 +1248,7 @@ SET NOCOUNT ON
 			wAgentCode_Display AS AgentCode_Display,
 			a.wCName AS AgentCName,
 			a.wEName AS AgentEName,
-			a.wNickName AS AgentNickName,
+			ISNULL(a.wNickName, '') AS AgentNickName,
 			a.wAccountType AS AgentAccountType,
 			a.wAgentType AS AgentType,
 			aga.ExaminedBy,
@@ -730,7 +1290,8 @@ SET NOCOUNT ON
 				a.GroupType,
 				SUM(CASE WHEN ApproverType = 'REVIEWER' THEN 1 ELSE 0 END) AS IsReviewer,
 				SUM(CASE WHEN ApproverType = 'APPROVER' THEN 1 ELSE 0 END) AS IsApprover,
-				SUM(CASE WHEN ApproverType = 'READONLY' THEN 1 ELSE 0 END) AS IsReadOnly
+				SUM(CASE WHEN ApproverType = 'READONLY' THEN 1 ELSE 0 END) AS IsReadOnly,
+				SUM(CASE WHEN ApproverType = 'READCREATOR' THEN 1 ELSE 0 END) AS IsReadCreator
 			FROM 
 				Approver a
 			WHERE 
@@ -740,7 +1301,7 @@ SET NOCOUNT ON
 			AND 
 				UserID = @pUserID
 			AND
-				ApproverType IN ('REVIEWER', 'APPROVER', 'READONLY')
+				ApproverType IN ('REVIEWER', 'APPROVER', 'READONLY', 'READCREATOR')
 			GROUP BY
 				a.GroupType
 		) approver
@@ -750,7 +1311,7 @@ SET NOCOUNT ON
 		AND
 			(@sRefNo = '' OR aga.RefNo LIKE @sRefNo)
 		AND
-			(@sAgentCode = '' OR (wAgentCode = @pAgentCode Or wAgentCode_Old = @pAgentCode Or wAgentCode_Src = @pAgentCode))
+			(@sAgentCode = '' OR (wAgentCode = @pAgentCode OR wAgentCode_Old = @pAgentCode OR wAgentCode_Src = @pAgentCode))
 		AND
 			(@sAgentName = '' OR (a.wCName LIKE @sAgentName OR a.wNickName LIKE @sAgentName))
 		AND
@@ -775,7 +1336,9 @@ SET NOCOUNT ON
 				approver.IsReviewer > 0
 			OR 
 				approver.IsReadOnly > 0
-			OR
+			OR 
+				approver.IsReadCreator > 0
+			OR 
 				(aga.RecStatus IN ('M', 'T') AND (approver.IsApprover > 0))
 		)
 		GROUP BY
@@ -791,7 +1354,7 @@ SET NOCOUNT ON
 			wAgentCode_Display,
 			a.wCName,
 			a.wEName,
-			a.wNickName,
+			ISNULL(a.wNickName, ''),
 			a.wAccountType,
 			a.wAgentType,
 			aga.ExaminedBy,

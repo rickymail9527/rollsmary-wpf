@@ -110,8 +110,8 @@ BEGIN
 		AgentFollowMD NVARCHAR(MAX),
 		AgentFollowVIP NVARCHAR(MAX),
 		AgentFollowMEM NVARCHAR(MAX),
-		AgentIsCF_INACTIVE CHAR(1),		--OP#42619 合資不活躍,
-		AgentIsCF_NON_STANDARD CHAR(1)  --OP#42619 合資不達標 
+		AgentIsCF_INACTIVE CHAR(1),		--OP#42619, 會籍部報表新增欄位-合資不活躍,
+		AgentIsCF_NON_STANDARD CHAR(1)  --OP#42619, 會籍部報表新增欄位-合資不達標 
 	)
 
 	--DBML
@@ -198,8 +198,8 @@ BEGIN
 		AgentFollowMD NVARCHAR(MAX),
 		AgentFollowVIP NVARCHAR(MAX),
 		AgentFollowMEM NVARCHAR(MAX),
-		AgentIsCF_INACTIVE CHAR(1),		--OP#42619 合資不活躍,
-		AgentIsCF_NON_STANDARD CHAR(1)  --OP#42619 合資不達標 
+		AgentIsCF_INACTIVE CHAR(1),		--OP#42619, 會籍部報表新增欄位-合資不活躍,
+		AgentIsCF_NON_STANDARD CHAR(1)  --OP#42619, 會籍部報表新增欄位-合資不達標 
 	)
 
 	DECLARE @sNow DATETIME2(7) = dbo.fnUTC8Now(),

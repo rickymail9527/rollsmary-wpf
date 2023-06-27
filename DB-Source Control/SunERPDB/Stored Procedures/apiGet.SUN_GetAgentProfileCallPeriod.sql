@@ -21,8 +21,8 @@ BEGIN
 	apcp.UsrSMSTelRID,CONCAT('+',eust.wDialCode,eust.wTel)  AS Tel, apcp.WeekDayList, apcp.StartTime, apcp.EndTime, apcp.TelStatus
 	FROM dbo.AgentProfileCallPeriod apcp WITH(NOLOCK)
 	INNER JOIN RollsMary.dbo.mAgent ma WITH(NOLOCK) ON ma.wAgentCodeIn = apcp.AuthAgentCodeIn
-	INNER JOIN RollsMary.dbo.eUsrSMSTel eust WITH(NOLOCK) ON eust.RowID = apcp.UsrSMSTelRID AND eust.wStatus <> 'T'
-	WHERE apcp.AgentCodeIn = @pAgentCodeIn AND apcp.RecStatus = 'A'
+	INNER JOIN RollsMary.dbo.eUsrSMSTel eust WITH(NOLOCK) ON eust.RowID = apcp.UsrSMSTelRID 
+	WHERE apcp.AgentCodeIn = @pAgentCodeIn AND apcp.RecStatus = 'A' AND eust.wStatus <> 'T' 
 
 END
 

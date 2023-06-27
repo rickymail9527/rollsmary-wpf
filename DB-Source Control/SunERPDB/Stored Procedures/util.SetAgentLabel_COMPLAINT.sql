@@ -15,6 +15,8 @@ CREATE PROCEDURE [util].[SetAgentLabel_COMPLAINT]
 
 		exec [util].[SetAgentLabel_COMPLAIN] '', 'N', 0 ,''
 		--查看戶口最後一次投訴的時間, 如果接觸時間是大於最後一次投訴時間, label 便會消除.
+
+		OP#44948, 場面投訴標籤取消旅程條件
 	*/
 
 	@pAgentCodeIn	VARCHAR(14) = '',
@@ -62,90 +64,95 @@ BEGIN
 		RecType
 	)
 	SELECT ls.LabelCode, ls.RecType FROM dbo.LabelSet ls
-	WHERE ls.SPName = 'SetAgentLabel_COMPLAIN'
+	WHERE ls.SPName = 'SetAgentLabel_COMPLAINT'
+
+
 	BEGIN
-
-
-	;WITH cteMaxDtComplainList AS(
-		SELECT ec.wAgentCodeIn, MAX(ec.wCrtDt) AS MaxCrtDt
-		FROM CRM.dbo.eComplaint ec
-		INNER JOIN Rollsmary.dbo.eTrip et
-			ON et.wAgentCodeIn = ec.wAgentCodeIn
-		WHERE 	(ec.wAgentCodeIn = @sAgentCodeIn OR @sAgentCodeIn = '')
-		AND  ec.wStatus = 'A' 
-			GROUP BY ec.wAgentCodeIn
+		;WITH cteMaxDtComplainList AS(
+			SELECT ec.wAgentCodeIn, MAX(ec.wCrtDt) AS MaxCrtDt
+			FROM CRM.dbo.eComplaint ec
+			WHERE 
+				(ec.wAgentCodeIn = @sAgentCodeIn OR @sAgentCodeIn = '')
+				AND ec.wStatus = 'A' 
+				GROUP BY ec.wAgentCodeIn
 		),
 		cteMaxPitContact AS (
-	SELECT pt.AgentCodeIn, MAX(pcd.UpdDT) AS MaxContactDt
-		FROM cteMaxDtComplainList cmcl		
-		inner JOIN dbo.PitTran AS pt 
-		ON pt.AgentCodeIn = cmcl.wAgentCodeIn AND pt.RecStatus != 'D'
-		inner JOIN dbo.PitContact AS pc
-		ON pt.RowID = pc.PitTranRID
-		inner JOIN dbo.PitContactDtl AS pcd
-		ON pcd.PitContactRID = pc.RowID 
-		WHERE  pcd.RecType = 'PIT_CONTACT_TYPE' AND pcd.ContactValue = 'Y' AND pcd.ItemCode = 'COMPLAINCUSTOMER' AND pc.RecStatus = 'A'
-		GROUP BY pt.AgentCodeIn
+			SELECT 
+				pt.AgentCodeIn, 
+				MAX(pcd.UpdDT) AS MaxContactDt
+			FROM cteMaxDtComplainList cmcl		
+			INNER JOIN dbo.PitTran AS pt 
+				ON pt.AgentCodeIn = cmcl.wAgentCodeIn 
+				AND pt.RecStatus != 'D'
+			INNER JOIN dbo.PitContact AS pc
+				ON pt.RowID = pc.PitTranRID
+			INNER JOIN dbo.PitContactDtl AS pcd
+				ON pcd.PitContactRID = pc.RowID 
+			WHERE 
+				pcd.RecType = 'PIT_CONTACT_TYPE' 
+				AND pcd.ContactValue = 'Y' 
+				AND pcd.ItemCode = 'COMPLAINCUSTOMER' 
+				AND pc.RecStatus = 'A'
+			GROUP BY pt.AgentCodeIn
+		)	
+		INSERT INTO #CurrLabelList 
+		( 
+			AgentCodeIn ,
+			LabelCode 
 		)
-	
-	
-	INSERT INTO #CurrLabelList 
-	( AgentCodeIn ,
-	  LabelCode 
-	)
-	SELECT cmcl.wAgentCodeIn, 'COMPLAIN' FROM cteMaxDtComplainList cmcl
-	LEFT JOIN cteMaxPitContact cmp
-	ON cmcl.wAgentCodeIn = cmp.AgentCodeIn
-	WHERE 
-		(cmp.AgentCodeIn IS NULL OR cmcl.MaxCrtDt > cmp.MaxContactDt)
+		SELECT cmcl.wAgentCodeIn, 'COMPLAIN' FROM cteMaxDtComplainList cmcl
+		LEFT JOIN cteMaxPitContact cmp
+			ON cmcl.wAgentCodeIn = cmp.AgentCodeIn
+		WHERE 
+			(cmp.AgentCodeIn IS NULL OR cmcl.MaxCrtDt > cmp.MaxContactDt)
 
 
-	-- 新增Label
-	INSERT INTO #LabelList
-	(
-		AgentCodeIn,
-		LabelCode,
-		LabelCount,
-		RecordState
-	)
-	SELECT 
-		cll.AgentCodeIn,
-        cll.LabelCode,
-		-1,
-		'I' 
-	FROM #ShowLabel sl
-	INNER JOIN #CurrLabelList cll
-		ON cll.LabelCode = sl.LabelCode
-	LEFT JOIN dbo.AgentLabelSnapshot als
-		ON als.LabelCode = cll.LabelCode
-		AND als.AgentCodeIn = cll.AgentCodeIn
-	WHERE 
-		sl.RecType = 'COMPLAIN'
-		AND als.AgentCodeIn IS NULL
+		-- 新增Label
+		INSERT INTO #LabelList
+		(
+			AgentCodeIn,
+			LabelCode,
+			LabelCount,
+			RecordState
+		)
+		SELECT 
+			cll.AgentCodeIn,
+			cll.LabelCode,
+			-1,
+			'I' 
+		FROM #ShowLabel sl
+		INNER JOIN #CurrLabelList cll
+			ON cll.LabelCode = sl.LabelCode
+		LEFT JOIN dbo.AgentLabelSnapshot als
+			ON als.LabelCode = cll.LabelCode
+			AND als.AgentCodeIn = cll.AgentCodeIn
+		WHERE 
+			sl.RecType = 'COMPLAIN'
+			AND als.AgentCodeIn IS NULL
 
-	-- Del舊Label
-	INSERT INTO #LabelList
-	(
-		AgentCodeIn,
-		LabelCode,
-		LabelCount,
-		RecordState
-	)
-	SELECT 
-		als.AgentCodeIn,
-        als.LabelCode,
-		als.LabelCount,
-		'D' 
-	FROM #ShowLabel sl
-	INNER JOIN dbo.AgentLabelSnapshot als
-		ON als.LabelCode = sl.LabelCode
-	LEFT JOIN #CurrLabelList cll
-		ON cll.LabelCode = als.LabelCode 
-		AND cll.AgentCodeIn = als.AgentCodeIn
-	WHERE 
-		sl.RecType = 'COMPLAIN'
-		AND (als.AgentCodeIn = @sAgentCodeIn OR @sAgentCodeIn = '')
-		AND cll.AgentCodeIn IS NULL
+		-- Del舊Label
+		INSERT INTO #LabelList
+		(
+			AgentCodeIn,
+			LabelCode,
+			LabelCount,
+			RecordState
+		)
+		SELECT 
+			als.AgentCodeIn,
+			als.LabelCode,
+			als.LabelCount,
+			'D' 
+		FROM #ShowLabel sl
+		INNER JOIN dbo.AgentLabelSnapshot als
+			ON als.LabelCode = sl.LabelCode
+		LEFT JOIN #CurrLabelList cll
+			ON cll.LabelCode = als.LabelCode 
+			AND cll.AgentCodeIn = als.AgentCodeIn
+		WHERE 
+			sl.RecType = 'COMPLAIN'
+			AND (als.AgentCodeIn = @sAgentCodeIn OR @sAgentCodeIn = '')
+			AND cll.AgentCodeIn IS NULL
 	END
 	
 	

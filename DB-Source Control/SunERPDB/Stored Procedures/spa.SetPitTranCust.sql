@@ -69,6 +69,7 @@ BEGIN
 		RecordState		= T.tmp.value('@RecordState',	'VARCHAR(1)')
     FROM @pXML.nodes('/DataSet/Record') T (tmp)
 	WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL
+	ORDER BY T.tmp.value('@RecordState',	'VARCHAR(1)') -- added 20211122, for perform delete action first. D>I>U
     
 
 	BEGIN TRY

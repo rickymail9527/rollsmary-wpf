@@ -70,7 +70,7 @@ BEGIN
 		IsMatchBirthDate VARCHAR(1),
 		BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), Nationality VARCHAR(3), 
 		BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(100), BlackListType VARCHAR(10), BlackListCompNo INT
-		,PhotoData VARBINARY(MAX),PhotoUUID VARCHAR(30)
+		,PhotoData VARBINARY(MAX),PhotoUUID VARCHAR(30), ProhibitEndDate DATE, Remark NVARCHAR(200)
 	);
 	SELECT * FROM @sRtnTable;
 	*/
@@ -88,7 +88,7 @@ BEGIN
 		IsMatchBirthDate VARCHAR(1),
 		BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), Nationality VARCHAR(3), 
 		BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(100), BlackListType VARCHAR(10), BlackListCompNo INT
-		,PhotoData VARBINARY(MAX),PhotoUUID VARCHAR(30),ProhibitEndDate DATE
+		,PhotoData VARBINARY(MAX),PhotoUUID VARCHAR(30),ProhibitEndDate DATE, Remark NVARCHAR(200)
 	);
 
 	DECLARE @sName  NVARCHAR(30),--AGENT/CUST  Name
@@ -191,7 +191,7 @@ BEGIN
 					IsMatchIDNo = CASE WHEN  (EXISTS(SELECT 1 FROM #sIDNoList) AND bl.IDNo IN(SELECT IDNo FROM #sIDNoList)) THEN 'Y' ELSE 'N' END,
 					IsMatchBirthDate = CASE WHEN (@sBirthDate IS NOT NULL AND bl.BirthDate IS NOT NULL AND @sBirthDate = bl.BirthDate) THEN 'Y' ELSE 'N' END,		      
 					bl.BlackListName, bl.BlackListTransliterate, bl.Nationality, bl.BirthDate, bl.IDTypeName,  bl.IDNo, bl.BlackListType, bl.BlackListCompNo,
-					bl.ProhibitEndDate
+					bl.ProhibitEndDate, bl.Remark
 			FROM dbo.BlackList bl 
 			WHERE bl.RecStatus = 'A' 
 				AND (bl.ProhibitEndDate >= @sNow OR bl.ProhibitEndDate IS NULL) --2020-08-07 禁止期限爲NULL時也要出
@@ -208,7 +208,7 @@ BEGIN
 					 ) 
 		)
 		INSERT INTO #sRtnTable(CompNo, LogType, AgentCodeIn, CustFromDB, CustomerRID, BlackListRID, LogCondition, IsMatchName, IsMatchIDNo, IsMatchBirthDate, 
-				BlackListName, BlackListTransliterate, Nationality, BirthDate, IDTypeName, IDNo, BlackListType, BlackListCompNo, PhotoData, PhotoUUID, ProhibitEndDate)
+				BlackListName, BlackListTransliterate, Nationality, BirthDate, IDTypeName, IDNo, BlackListType, BlackListCompNo, PhotoData, PhotoUUID, ProhibitEndDate, Remark)
 
 		SELECT cbl.CompNo, cbl.LogType, cbl.AgentCodeIn, cbl.CustFromDB, cbl.CustomerRID, cbl.BlackListRID, 
 			LogCondition =  CASE WHEN  cbl.IsMatchName = 'Y' AND cbl.IsMatchIDNo = 'Y' AND cbl.IsMatchBirthDate = 'Y'	
@@ -224,7 +224,7 @@ BEGIN
 								ELSE '' END,  
 				cbl.IsMatchName, cbl.IsMatchIDNo, cbl.IsMatchBirthDate, 
 				cbl.BlackListName, cbl.BlackListTransliterate, cbl.Nationality, cbl.BirthDate, cbl.IDTypeName, cbl.IDNo, cbl.BlackListType, cbl.BlackListCompNo, NULL AS PhotoData, NULL AS PhotoUUID,
-				ProhibitEndDate
+				ProhibitEndDate, cbl.Remark
 			FROM cteBlackListResult cbl;
 	
 	IF ISNULL(@pRtnResult,'') = 'Y'
@@ -232,14 +232,14 @@ BEGIN
 		  IF @pLogType = 'CREATE_ACCOUNT' BEGIN
 			SELECT rt.CompNo ,rt.LogType,rt.AgentCodeIn ,rt.CustFromDB ,rt.CustomerRID ,rt.BlackListRID ,rt.LogCondition ,rt.IsMatchName, rt.IsMatchIDNo, rt.IsMatchBirthDate,
 			rt.BlackListName , rt.BlackListTransliterate, rt.Nationality, rt.BirthDate, rt.IDTypeName, rt.IDNo, rt.BlackListType, rt.BlackListCompNo ,
-			PhotoData = dt.FileData, dt.UUID AS PhotoUUID, rt.ProhibitEndDate
+			PhotoData = dt.FileData, dt.UUID AS PhotoUUID, rt.ProhibitEndDate, rt.Remark
 			FROM #sRtnTable rt
 			LEFT JOIN SUNERP_Doc.[dbo].[Document] dt ON dt.RefTable = 'BlackList' AND dt.RefRID = rt.BlackListRID AND dt.RecStatus = 'A' AND dt.SizeType = 'M' 
 		  END
 		  ELSE BEGIN
 			  SELECT rt.CompNo, rt.LogType, rt.AgentCodeIn, rt.CustFromDB, rt.CustomerRID, rt.BlackListRID, rt.LogCondition, rt.IsMatchName, rt.IsMatchIDNo, rt.IsMatchBirthDate, 
 			  rt.BlackListName, rt.BlackListTransliterate, rt.Nationality, rt.BirthDate, rt.IDTypeName, rt.IDNo, rt.BlackListType, rt.BlackListCompNo
-				, rt.PhotoData, rt.PhotoUUID, rt.ProhibitEndDate 
+				, rt.PhotoData, rt.PhotoUUID, rt.ProhibitEndDate, rt.Remark
 				FROM #sRtnTable rt
 		  END
 	  END
@@ -248,14 +248,14 @@ BEGIN
 	    IF @pLogType = 'CREATE_ACCOUNT' BEGIN
 			SELECT @pResultJson = (SELECT rt.CompNo ,rt.LogType,rt.AgentCodeIn ,rt.CustFromDB ,rt.CustomerRID ,rt.BlackListRID ,rt.LogCondition ,rt.IsMatchName, rt.IsMatchIDNo, rt.IsMatchBirthDate,
 				rt.BlackListName , rt.BlackListTransliterate, rt.Nationality, rt.BirthDate, rt.IDTypeName, rt.IDNo, rt.BlackListType, rt.BlackListCompNo ,
-				PhotoData = dt.FileData, dt.UUID AS PhotoUUID, rt.ProhibitEndDate
+				PhotoData = dt.FileData, dt.UUID AS PhotoUUID, rt.ProhibitEndDate, rt.Remark
 				FROM #sRtnTable rt
 				LEFT JOIN SUNERP_Doc.[dbo].[Document] dt ON dt.RefTable = 'BlackList' AND dt.RefRID = rt.BlackListRID AND dt.RecStatus = 'A' AND dt.SizeType = 'M' 
 				FOR JSON PATH);
 		  END
 		  ELSE BEGIN
 			  	SELECT @pResultJson = (SELECT rt.CompNo, rt.LogType, rt.AgentCodeIn, rt.CustFromDB, rt.CustomerRID, rt.BlackListRID, rt.LogCondition, rt.IsMatchName, rt.IsMatchIDNo, rt.IsMatchBirthDate, 
-					  rt.BlackListName, rt.BlackListTransliterate, rt.Nationality, rt.BirthDate, rt.IDTypeName, rt.IDNo, rt.BlackListType, rt.BlackListCompNo
+					  rt.BlackListName, rt.BlackListTransliterate, rt.Nationality, rt.BirthDate, rt.IDTypeName, rt.IDNo, rt.BlackListType, rt.BlackListCompNo, rt.Remark
 						FROM #sRtnTable rt
 						FOR JSON PATH);
 		  END
