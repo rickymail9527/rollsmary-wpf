@@ -26,8 +26,9 @@ CREATE PROCEDURE [spq].[GetRptRollingSum]
 */
 
 -- AgentLevel =0
+ -- exec [spq].[GetRptRollingSum] 0, '', '', 'N', '55', '', '', '202305', 0, 'N', 'ZU', 'Y','', '', 'N'
  -- exec [spq].[GetRptRollingSum] 0, '', '', 'N', '21', '', '', '201405', 0, 'N', 'ZU', 'Y','', ''
- -- exec [spq].[GetRptRollingSum] 0, '', '', 'N', '10,40,50,90,16,19,21,22,60,70,18,15,23,25', '08/31/2012', '09/29/2014', '', 0, 'Y', '', 'Y','T'
+ -- exec [spq].[GetRptRollingSum] 0, '', '', 'N', '55', '05/01/2023', '05/26/2023', '', 0, 'Y', '', 'Y','T','N'
  -- exec [spq].[GetRptRollingSum] 0, '1000010180', '', 'Y', '10,40,50,90,27,16,86,19,21,24,29,22,60,70,18,61,15,23,25,26,80,28,85,62,95,30,33,34,36,37,38,35,31,96', null, null, '201410', 0, 'Y', '', 'Y','N'
  -- exec [spq].[GetRptRollingSum] 0, '', '', 'N', '10,40,50,90,27,16,86,19,21,24,22,60,70,18,61,15,23,25,26,80,28,85,62,95', null, null, '201410', 0, 'N', '', 'Y', 'Y', '', 'HKD', 'mac01', '', ''
 
@@ -109,7 +110,8 @@ CREATE PROCEDURE [spq].[GetRptRollingSum]
  @pIncludeInactiveAccount AS			VARCHAR(1),
  @pIsExcludePropsChipAcctRolling AS VARCHAR(1) = 'N', --2019-04-10 R#57369,OP#56821,轉碼報表 5 份,加上一個CHECKBOX 叫 "不包括柴戶口轉碼",意思不顯示JJ88889, JJ88888 的轉碼數
  @pIncludeProgramRolling AS VARCHAR(1) = 'N', --OP#36774,介面&報表加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
- @pWithHiddenPlay AS VARCHAR(1)='N'		--OP#44929,保密玩, as not affect the return data set, only add the related flag upto #sRollTran
+ @pWithHiddenPlay AS VARCHAR(1)='N',		--OP#44929,保密玩, as not affect the return data set, only add the related flag upto #sRollTran
+ @pIncludeStore AS VARCHAR(1)='N' --OP#604,新增包含內部卡
 )
 AS
 BEGIN
@@ -127,7 +129,7 @@ BEGIN
  )
 
  --dbml
- /*
+
  DECLARE @sRollList TABLE (
   RecType NVARCHAR(2),
   wCompNo INT,
@@ -163,7 +165,7 @@ BEGIN
   );
  SELECT * FROM @sRollList;
  RETURN  
- --*/
+ 
  
 
  CREATE TABLE #sRollTran(
@@ -504,9 +506,29 @@ BEGIN
       vs.wAgentCodeIn = vs.wLvlAgentCodeIn
 
  end
+
 --select * from #sTmpLevelList;return;
 --SELECT * FROM #sRollList
 --PRINT 'A'
+
+---------------------------------------------------------------
+ -- OP#604 包含內部卡
+ IF(@pIncludeStore = 'Y')
+	 BEGIN
+		Insert INTO #sTmpLevelList
+		SELECT  m.wAgentCodeIn, 0, m.wShareLevel, m.wAgentLevel
+		FROM dbo.mAgent m
+		WHERE m.wType IN ('STORE', 'STOREC')
+		
+		INSERT INTO #sTmpLevelListOwn
+		Select m.wAgentCodeIn, m.wAgentCode, m.wAgentCode_Display, m.wCName, m.wSort1, m.wSort2, m.wSort3, m.wShareLevel, m.wLineGrp, m.wViewGrp, m.wAgentType
+		From mAgent m
+		WHERE m.wType IN ('STORE', 'STOREC')
+		 
+	 END
+
+
+
 ---------------------------------------------------------------
 --Add company account list in temp table.
  INSERT INTO #sCompAccLst (wAgentCodeIn)
@@ -567,13 +589,13 @@ BEGIN
   -- All RollTranDtl 
   ;WITH cteAllRollTranDtl AS
   (
-   Select RowID, wTranNo, wAgentCodeIn, wRolling, wFxRateChip, wCompNo, wCageCodeIn, wYear, 
-   wMonth, wDate, wFxRate, wIsMthInterestRoll, wIsLocalCapital, wSettleCurrCode
-   from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
-   UNION ALL
-   Select RowID, wTranNo, wAgentCodeIn, wRolling, wFxRateChip, wCompNo, wCageCodeIn, wYear, 
-   wMonth, wDate, wFxRate, wIsMthInterestRoll, wIsLocalCapital, wSettleCurrCode
-   from dbo.eRollTranDtl WITH (nolock)
+	   Select RowID, wTranNo, wAgentCodeIn, wRolling, wFxRateChip, wCompNo, wCageCodeIn, wYear, 
+	   wMonth, wDate, wFxRate, wIsMthInterestRoll, wIsLocalCapital, wSettleCurrCode
+	   from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
+	   UNION ALL
+	   Select RowID, wTranNo, wAgentCodeIn, wRolling, wFxRateChip, wCompNo, wCageCodeIn, wYear, 
+	   wMonth, wDate, wFxRate, wIsMthInterestRoll, wIsLocalCapital, wSettleCurrCode
+	   from dbo.eRollTranDtl WITH (nolock)
   )
   SELECT rtd.* INTO #sAllRollTranDtlByPeriod
   FROM cteAllRollTranDtl rtd WITH (nolock) 
@@ -587,6 +609,7 @@ BEGIN
    , wCompNo, wCardCode, wSettleCurrCode, wIsHiddenPlay
    from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
    AND ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#36774,介面&報表加入Program數Section顯示
+   
    UNION ALL
    Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode, wCageCodeIn, wPlayType, wChipCode, wCustType, wTelbSessionID
    , wCompNo, wCardCode, wSettleCurrCode,wIsHiddenPlay
@@ -717,7 +740,7 @@ BEGIN
      rs.wPlayType,
      rs.wChipCode 
     From RollSum rs
-                    inner Join #sTmpLevelList v on v.wAgentCodeIn = rs.wAgentCodeIn
+     inner Join #sTmpLevelList v on v.wAgentCodeIn = rs.wAgentCodeIn
      Left Join #sTmpLevelListOwn m on m.wAgentCodeIn = rs.wAgentCodeIn
      Left Join mAgent m2 on m2.wAgentCodeIn = v.wLvlAgentCodeIn
     Where (@pShowLineGrp='' or (m2.wLineGrp=@pShowLineGrp AND v.wAgentCodeIn = v.wLvlAgentCodeIn))
