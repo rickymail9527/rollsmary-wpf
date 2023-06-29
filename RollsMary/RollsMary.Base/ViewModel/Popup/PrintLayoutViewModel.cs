@@ -109,8 +109,9 @@ namespace RollsMary.Base.ViewModel.Popup {
                 Height = 394;
             }
 
+            // 2023-06-29 OP#470 增加判斷是否為M單
             //2019-07-17 SCM獨立版本時去掉Logo
-            if (SysInfo.IsTelB) {
+            if (SysInfo.IsTelB && !Msg.wTableName.Equals("Marker")) {
                 PrintBackground = null;
             }
         }
