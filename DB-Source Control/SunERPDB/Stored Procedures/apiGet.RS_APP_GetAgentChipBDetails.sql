@@ -27,7 +27,7 @@ BEGIN
 			CAST(ect.wCashChip AS NUMERIC(22,0)) AS wCashChip ,
 			CAST(ect.wGrpTotAmt_Cash AS NUMERIC(22,0)) AS wGrpTotAmt_Cash,
 			ect.wTranType,
-			ect.wSysRemark,
+			ect.wRemark,
 			ect.wCurDateTime						
 		FROM RollsMary.dbo.eChipTran ect	
 		WHERE 
@@ -48,7 +48,7 @@ BEGIN
 		cteect.wCashChip, 
 		cteect.wGrpTotAmt_Cash, 
 		cteect.wTranType , 
-		cteect.wSysRemark
+		cteect.wRemark
 	FROM cteechiptran cteect
 	INNER JOIN ctesettleperiod
 		ON ctesettleperiod.wPeriodCodeIn = cteect.wPeriodCodeIn
