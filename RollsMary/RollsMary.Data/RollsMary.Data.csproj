@@ -368,6 +368,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Rolling_SUNERP.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\Settlement.cs">
+      <DependentUpon>Settlement.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\Settlement.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
