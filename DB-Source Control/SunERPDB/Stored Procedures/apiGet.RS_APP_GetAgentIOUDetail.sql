@@ -13,7 +13,7 @@ CREATE PROCEDURE [apiGet].[RS_APP_GetAgentIOUDetail]
 	/*
 		EXEC [apiGet].[RS_APP_GetAgentIOUDetail] N'33000000010575', 'HKD', '', 'P'
 		EXEC [apiGet].[RS_APP_GetAgentIOUDetail] N'33000000010575', 'HKD', '', 'S'		
-		EXEC [apiGet].[RS_APP_GetAgentIOUDetail] N'55000000010066', '', '', 'P'
+		EXEC [apiGet].[RS_APP_GetAgentIOUDetail] N'55000000010085', 'HKD', '', 'S'
 	*/
 AS
 BEGIN
@@ -57,7 +57,7 @@ BEGIN
 			(@sIsOverdue ='' OR  mai.wOverdue = @sIsOverdue)
 			AND
 			(@sCurrCode = '' OR mai.wCurrCode = @sCurrCode)
-			AND
+			AND			
 			eit.wTranType IN ('SO','IO','CIO')
 	), cteiouPenalty AS (
 		SELECT 
@@ -83,7 +83,7 @@ BEGIN
 		iou.wDate,
 		iou.wOutstanding,
 		ISNULL(ioup.wPenalty, 0) AS wPenalty,
-		wRemark
+		iou.wRemark AS wRemark
 	FROM cteIOU iou
 	LEFT JOIN cteiouPenalty ioup
 			ON ioup.wRefNo = iou.wRefNo
