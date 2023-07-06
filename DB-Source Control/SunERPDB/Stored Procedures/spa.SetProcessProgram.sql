@@ -378,13 +378,23 @@ BEGIN
 			IF EXISTS(SELECT 1 FROM  @vDataSet_SetProgram dssp
 				      inner JOIN dbo.Program p ON dssp.RowID = p.RowID 
 					  INNER JOIN dbo.ProgramCentre pc ON dssp.RowID = pc.ProgramRID AND pc.RecStatus IN ('P','A','R','S')
-					  WHERE dssp.RecStatus = 'T'
+					  WHERE dssp.RecordState = 'D'
 					  )
 			BEGIN
 			SET @pErrCode=1007;
 		    SET @pErrMsg=N'Not All Program Agent are terminated';
 		    RETURN;
 		    END
+
+
+			IF (SELECT COUNT(1) FROM @vDataSet_SetProgram dssp WHERE dssp.CapitalAmt <= 0) > 0
+			BEGIN
+				SET @pErrCode=1008;
+				SET @pErrMsg=N'要求本金不能少於或等於 0';
+				RAISERROR(@pErrMsg, 11, 1);
+				
+
+			END
 
 
 			SELECT TOP 1 

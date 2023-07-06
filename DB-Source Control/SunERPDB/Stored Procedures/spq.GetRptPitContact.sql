@@ -2,6 +2,8 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
+
 CREATE PROCEDURE [spq].[GetRptPitContact]
 	/*
 		exec [spq].[GetRptPitContact] 0 ,'', '2019-02-01 10:00:00.0000000', '2020-04-27 10:00:00.0000000'
@@ -32,6 +34,7 @@ BEGIN
 	*/
 	
 	SET NOCOUNT ON;
+	--SET FMTONLY OFF;
 
 	-- 0.1  declare variables
 	DECLARE
@@ -189,6 +192,41 @@ BEGIN
 		CageCodeIn		VARCHAR(14),
 		EndPitDate		DATE
 	)
+
+	-- for dbml
+	--SELECT 
+	--	st.RowID,
+ --       st.PitTranRID,
+ --       st.PitDate,
+ --       st.CheckInDT,
+	--	st.CheckOutDT,
+ --       st.CrtTimestamp,
+ --       st.AgentCodeIn,
+ --       st.AgentCodeDisplay,
+	--	st.AgentCName,
+ --       st.AgentOwnerCName,
+ --       ISNULL(spt.CapitalDisplay, N'') AS CapitalDisplay,
+	--	st.ContactPersonDisplay,
+ --       st.ContactCodeDisplay,
+	--	st.PersonalizedContactDisplay, 
+ --       st.Step,
+	--	st.IsBooking, 
+	--	st.IsGift,
+	--	st.IsSchedule,
+	--	st.IsPromotionEvent,
+	--	st.IsOthers,
+	--	st.ContactDetail,
+ --       st.UpdByCName,
+	--	saal.LabelName,
+	--	st.PrimaryContact,
+	--	st.CompNo,
+	--	st.CompCName
+	--FROM #sTmpResult st
+	--INNER JOIN #sAggAgentLabel saal
+	--	ON st.AgentCodeIn = saal.AgentCodeIn
+	--LEFT JOIN #sPitCapital spt
+	--	ON spt.PitTranRID = st.PitTranRID
+	--ORDER BY st.CompNo, st.PitDate, st.PitTranRID, st.Step
 
 
 	-- 1.1 find @sStartPitDate , @sEndPitDate
@@ -629,14 +667,6 @@ BEGIN
 
 
 END
-
-
-
-
-
-
-
-
 
 
 GO

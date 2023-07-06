@@ -737,5 +737,3 @@ END
 
 
 GO
-GRANT EXECUTE ON  [dbo].[spqGetAgentCommDrink] TO [ITUserSU]
-GO

@@ -28,14 +28,14 @@ CREATE PROCEDURE [spa].[SetFinanceAppsApiAuthTran]
 			"ReferGuid":"",
 			"UUID":"",
 			"OneTimePassword": "123456",
-			"PasswordType": null,
+			"PasswordType": "",
 			"RecStatus": "O",
 			"FailCnt": 0,
 			"SysFailCnt": 0,
 			"ResetOTPCnt":0,
 			"IVRFailCnt":0,
 			"RecordState":"I"}'
-			,0,'Y',@pErrCode OUTPUT, @pErrMsg OUTPUT
+			,0,'Y','MACAU',@pErrCode OUTPUT, @pErrMsg OUTPUT
 		SELECT @pErrCode AS pErrCode, @pErrMsg AS ErrMsg 
 	*/
 
@@ -43,6 +43,7 @@ CREATE PROCEDURE [spa].[SetFinanceAppsApiAuthTran]
     @pJson NVARCHAR(MAX) ,    
 	@pMainCompNo INT,  	  
 	@pReturnResultSet CHAR(1) = 'N',
+	--@pAppType        VARCHAR(20), --2021 Add AppType -kim 
     @pErrCode INT = 0 OUTPUT ,
     @pErrMsg NVARCHAR(200) OUTPUT
 )
@@ -99,6 +100,7 @@ BEGIN
 	    SysFailCnt INT,
 	    ResetOTPCnt INT,
 	    IVRFailCnt INT,
+		AppType VARCHAR(20),
 		RecordState VARCHAR(1)
 	); 
 
@@ -147,6 +149,7 @@ BEGIN
 	    SysFailCnt,
 	    ResetOTPCnt,
 	    IVRFailCnt,
+		AppType,
 		RecordState
 	)
 	SELECT  RowID,
@@ -166,6 +169,7 @@ BEGIN
 			SysFailCnt,
 			ResetOTPCnt,
 			IVRFailCnt,
+			AppType,
 			RecordState
 	FROM OPENJSON(@pJson) 		
 	WITH (
@@ -186,6 +190,7 @@ BEGIN
 	    SysFailCnt INT,
 	    ResetOTPCnt INT,
 	    IVRFailCnt INT,
+		AppType VARCHAR(20),
 		RecordState VARCHAR(1)
 	);
 	    
@@ -235,7 +240,8 @@ BEGIN
 			    FailCnt,
 			    SysFailCnt,
 			    ResetOTPCnt,
-			    IVRFailCnt
+			    IVRFailCnt,
+				AppType
 			)
 			SELECT	RowID,
 					RecType,
@@ -253,7 +259,8 @@ BEGIN
 					FailCnt,
 					SysFailCnt,
 					ResetOTPCnt,
-					IVRFailCnt
+					IVRFailCnt,
+					AppType  --2021 Add AppType -kim 
 			FROM #sDataSet_SetFinanceAppsApiAuthTran
 			WHERE RecordState = 'I'
 		END
@@ -278,7 +285,8 @@ BEGIN
 				aat.FailCnt = tmp.FailCnt,
 				aat.SysFailCnt = tmp.SysFailCnt,
 				aat.ResetOTPCnt = tmp.ResetOTPCnt,
-				aat.IVRFailCnt = tmp.IVRFailCnt
+				aat.IVRFailCnt = tmp.IVRFailCnt,
+				aat.AppType = tmp.AppType --2021 Add AppType -kim 
             FROM dbo.FinanceAppsApiAuthTran aat
 			INNER JOIN #sDataSet_SetFinanceAppsApiAuthTran tmp ON tmp.RowID = aat.RowID
 			WHERE tmp.RecordState = 'U'

@@ -14,12 +14,19 @@ CREATE PROCEDURE [spq].[GetAgentSummary_RollingMonthLst]
 	@pCompNo INT,
 	@pCageCodeIn VARCHAR(14),
 	@pLocationGrp VARCHAR(15),
-	@pShowSubLevel VARCHAR(1) ='Y'		-- OP#17347 [查數易]轉碼概況加入包下線選項20180322 
+	@pShowSubLevel VARCHAR(1) ='Y',		-- OP#17347 [查數易]轉碼概況加入包下線選項20180322 
+	@pWithHiddenPlay CHAR(1) = 'N'		-- OP#44927 保密玩
 )
 AS
 BEGIN
 	SET NOCOUNT ON
 	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
+
+		--DECLARE @dbml AS TABLE(
+		--	wMonth VARCHAR(2)
+		--)
+		--SELECT * FROM  @dbml
+		--RETURN 
 
 	SET @pShowSubLevel = ISNULL(@pShowSubLevel,'Y')
 
@@ -65,9 +72,13 @@ BEGIN
 
 	;WITH cteAllRollTran AS
 	(
-		SELECT wAgentCodeIn, wTranNo, wChipCode FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArcheRollTran = 'Y'
+		SELECT wAgentCodeIn, wTranNo, wChipCode,
+		ISNULL(wIsHiddenPlay,'N') AS wIsHiddenPlay
+		FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
-		SELECT wAgentCodeIn, wTranNo, wChipCode FROM dbo.eRollTran WITH (NOLOCK)
+		SELECT wAgentCodeIn, wTranNo, wChipCode,
+		ISNULL(wIsHiddenPlay,'N') AS wIsHiddenPlay
+		FROM dbo.eRollTran WITH (NOLOCK)
 	), cteAllRollTranDtl AS
 	(
 		SELECT wTranNo, wCageCodeIn, wCompNo, wCurrCode, wYear, wMonth, wAgentCodeIn FROM arch.vwRollTranDtl WITH (NOLOCK)
@@ -108,6 +119,10 @@ BEGIN
 		AND (
 			ertd.wCageCodeIn = @pCageCodeIn
 			OR @pCageCodeIn = ''
+			)
+		AND (
+			ert.wIsHiddenPlay = 'N'
+			OR @pWithHiddenPlay = 'Y'
 			)
 	GROUP BY ertd.wMonth
 END

@@ -328,9 +328,19 @@ BEGIN
 				PRINT 'Update'     
 
 				
-				
+		IF (SELECT COUNT(1) FROM dbo.PreferenceScene ps 
+			INNER JOIN #sDataSet_SetPreferenceScene sdssps ON sdssps.DeptCode=ps.DeptCode AND sdssps.SysPage =ps.SysPage AND ps.RecStatus='A' 
+			WHERE RowNum=@sLoopCount 			
+			) >0  AND 
+			(SELECT COUNT(1) FROM dbo.PreferenceScene ps 
+			INNER JOIN #sDataSet_SetPreferenceScene sdssps ON ps.RowID=sdssps.PreferenceSceneRID 
+			WHERE RowNum=@sLoopCount AND ps.RecStatus='T' AND sdssps.RecStatus='A'
+			) >0
+			BEGIN
+			RAISERROR ('Preference Scene is already exist', 16, 1);
+		END
 
-				   SET @sJson = ''
+				 SET @sJson = ''
 				 set @sJson =
 				( SELECT  
 						 ISNULL(PreferenceSceneRID,0) AS  RowID,

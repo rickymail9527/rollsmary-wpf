@@ -11,6 +11,7 @@ CREATE PROCEDURE [spq].[GetRptMarkerReturnTypeLst]
 	   2020-05-12 OP#38394,HIDE前外團櫃數報表記錄
 	   2020-05-18 OP#38394,HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
 	   2020-06-01_15:35:23  OP#38394, OP#38832  原本INNER JOIN mSettlePeriod改爲LEFT JOIN因爲有一些Period不齊全,會拿不出來.
+	   2020-12-08 OP#41223, 貸款人顯示內容為歸還人而非貸款人, 需更正
 		exec spq.GetRptMarkerReturnTypeLst '', 'N', '10,40,50,90,27,16,86,19,21,24,29,22,60,70,18,61,15,23,25,26,80,28,85,62,95', '2015-09-14 00:00:00', '2015-11-15 00:00:00', '', '', 'N', '', '', 'Y', '2015-11-15 00:00:00',''
 
 		 declare @sCompNoXML xml
@@ -38,7 +39,7 @@ CREATE PROCEDURE [spq].[GetRptMarkerReturnTypeLst]
 			@pIncludeInactiveAccount = 'N'
 
 
-	*/
+--	*/
 	@pAgentCodeIn				VARCHAR(14) = NULL,
 	@pShowSubLevel				VARCHAR(1) = NULL,		-- Y = 下線 / N = 單一
     @pCompNoXML					XML,
@@ -61,6 +62,8 @@ CREATE PROCEDURE [spq].[GetRptMarkerReturnTypeLst]
 )
 AS
 BEGIN
+
+
 	SET NOCOUNT ON
 	DECLARE	@sDocHandle INT;
 
@@ -123,7 +126,9 @@ BEGIN
 		wRefTable		varchar(1),
 		wRID			bigint,
 		wNoOfOverDue	int default(0),
-		wRealCustName NVARCHAR(30)
+		wRealCustName NVARCHAR(30),
+		wBorrowerCustomerRid BIGINT, -- 歸還人RID
+		wRepayMan  nvarchar(100)-- 歸還人
 	);
 	Create table #sRtnNoOfOverDueList
 	(		
@@ -186,7 +191,8 @@ BEGIN
 		wOverDueDays int,
 		wRtnDays int,
 		wNoOfOverDue	int default(0),
-		wRealCustName NVARCHAR(30)
+		wRealCustName NVARCHAR(30),	
+		wRepayMan  nvarchar(100)
 	)
 	SELECT * FROM @MarkerReturnTypeList; return; 
 	--*/
@@ -361,8 +367,8 @@ BEGIN
 		)
 		Insert into #MarkerReturnTypeList (wCompNo,	wCompanyName, wCageCodeIn, wCageCName, wAgentCode, wAgentCode_Display, wAgentCode_Old, wAgentCodeIn, wAgentName,	wBorrower, wRefNo, wRollSource, wIOUDate, wCheckOutDateTime,
 											wTranType, wTranTypeName, wIOUAmount, wIOUAmountHKD, wRtnAmt, wRtnAmtHKD, wDeposit_toM, wReturnM_toM, wCashChip_toM, wWinCash_toM, wComm_toM, wRemittance_toM,
-											wRtnDate, wUpdBy, wUpdByName, wUsrId, wCurrCode, wPassDays, wCreditDay,	wOverDueDays, wRtnDays, wRefTable, wRID, wNoOfOverDue, wRealCustName)
-		select rtn.wCompNo, comp.wCName as wCompanyName, rtn.wCageCodeIn, mc2.wCName AS wCageCName, ag.wAgentCode, ag.wAgentCode_Display, ag.wAgentCode_Old, rtn.wAgentCodeIn, ag.wCName as wAgentName, isnull(mc.wCustCName,'') as wBorrower, 
+											wRtnDate, wUpdBy, wUpdByName, wUsrId, wCurrCode, wPassDays, wCreditDay,	wOverDueDays, wRtnDays, wRefTable, wRID, wNoOfOverDue, wRealCustName, wBorrowerCustomerRid, wRepayMan)
+		select rtn.wCompNo, comp.wCName as wCompanyName, rtn.wCageCodeIn, mc2.wCName AS wCageCName, ag.wAgentCode, ag.wAgentCode_Display, ag.wAgentCode_Old, rtn.wAgentCodeIn, ag.wCName as wAgentName, '', 
 			rtn.wRefNo,rtn.wRollSource, iou.wCurDateTime as wIOUDate, iou.wCheckOutDateTime, iou.wTranType, 
 			(case iou.wTranType 
 				when 'IO' then N'IOU'
@@ -397,7 +403,9 @@ BEGIN
 			'N' as wRefTable, 
 			rtn.RowID as wRID, 
 			0 as wNoOfOverDue,
-			CASE WHEN eicduh.wIsUpdate = 'Y' THEN eicduh.wCustomerCName ELSE '' END AS wRealCustName
+			CASE WHEN eicduh.wIsUpdate = 'Y' THEN eicduh.wCustomerCName ELSE '' END AS wRealCustName,
+			iou.wCustomerRid,
+			isnull(mc.wCustCName,'') as wRepayMan
 		from cteAllIOUTran rtn 
 			inner join cteAllIOUTran iou on rtn.wRefNo = iou.wRefNo and iou.wTranType in ('SO','IO','CIO','PO')
 			inner join #sTmpLevelList v on v.wAgentCodeIn=rtn.wAgentCodeIn
@@ -447,6 +455,13 @@ BEGIN
 				(@pRollSource = '' OR iou.wRollSource = @pRollSource)
 	    AND
 		     (ag.wStatus='A' OR @pIncludeInactiveAccount='Y')
+
+			 
+		UPDATE rtn
+		SET rtn.wBorrower = mc.wCustCName
+		FROM #MarkerReturnTypeList rtn
+		INNER JOIN dbo.mCustomer AS mc
+		ON rtn.wBorrowerCustomerRid = mc.RowID
 	END
 	--- Special Marker
 	IF ((@sSHRInterfaceOn = 'Y' AND @pMarkerType != 'O') OR @pMarkerType = 'Y' OR @pMarkerType = 'F') BEGIN   --2019-03-26 OP#26372,加O狀態,不包括營運和海外
@@ -461,8 +476,8 @@ BEGIN
 		)
 		Insert into #MarkerReturnTypeList (wCompNo,	wCompanyName, wCageCodeIn, wCageCName, wAgentCode, wAgentCode_Display, wAgentCode_Old, wAgentCodeIn, wAgentName,	wBorrower, wRefNo, wRollSource, wIOUDate, wCheckOutDateTime,
 											wTranType, wTranTypeName, wIOUAmount, wIOUAmountHKD, wRtnAmt, wRtnAmtHKD, wDeposit_toM, wReturnM_toM, wCashChip_toM, wWinCash_toM, wComm_toM, wRemittance_toM,
-											wRtnDate, wUpdBy, wUpdByName, wUsrId, wCurrCode, wPassDays, wCreditDay,	wOverDueDays, wRtnDays, wRefTable, wRID, wNoOfOverDue, wRealCustName)
-		select rtn.wCompNo, comp.wCName as wCompanyName, rtn.wCageCodeIn, mc2.wCName AS wCageCName, ag.wAgentCode, ag.wAgentCode_Display, ag.wAgentCode_Old, rtn.wAgentCodeIn, ag.wCName as wAgentName, isnull(mc.wCustCName,'') as wBorrower, 
+											wRtnDate, wUpdBy, wUpdByName, wUsrId, wCurrCode, wPassDays, wCreditDay,	wOverDueDays, wRtnDays, wRefTable, wRID, wNoOfOverDue, wRealCustName, wBorrowerCustomerRid, wRepayMan)
+		select rtn.wCompNo, comp.wCName as wCompanyName, rtn.wCageCodeIn, mc2.wCName AS wCageCName, ag.wAgentCode, ag.wAgentCode_Display, ag.wAgentCode_Old, rtn.wAgentCodeIn, ag.wCName as wAgentName, '',
 				rtn.wRefNo,rtn.wRollSource, iou.wLoanDateTime as wIOUDate, iou.wCheckOutDateTime, iou.wTranType, 
 				(case iou.wTranType 
 					when 'IO' then N'IOU'
@@ -496,7 +511,9 @@ BEGIN
 				'S' as wRefTable, 
 				rtn.RowID as wRID, 
 				0 as wNoOfOverDue,
-				CASE WHEN eicduh.wIsUpdate = 'Y' THEN eicduh.wCustomerCName ELSE '' END AS wRealCustName 							
+				CASE WHEN eicduh.wIsUpdate = 'Y' THEN eicduh.wCustomerCName ELSE '' END AS wRealCustName,
+				iou.wCustomerRid,
+				ISNULL(mc.wCustCName,'') as wRepayMan
 			from cteAllSpecialIOUTran rtn 
 				inner join cteAllSpecialIOUTran iou on rtn.wType = iou.wType And rtn.wRefNo = iou.wRefNo and iou.wTranType in ('SO','IO','CIO','TSO','CWO')
 				inner join #sTmpLevelList v on v.wAgentCodeIn=rtn.wAgentCodeIn
@@ -549,6 +566,12 @@ BEGIN
 				(@pRollSource = '' OR iou.wRollSource = @pRollSource)	
 		   AND (rtn.wCheckOutDateTime IS NOT NULL OR @pIncludeNonSettle = 'Y' OR @pMarkerType != 'F')
 		   AND (ag.wStatus='A' OR @pIncludeInactiveAccount='Y')
+
+		   UPDATE rtn
+		   SET rtn.wBorrower = mc.wCustCName
+		   FROM #MarkerReturnTypeList rtn
+		   INNER JOIN dbo.mCustomer AS mc
+		   ON rtn.wBorrowerCustomerRid = mc.RowID
 	END
 
 	--- 借貸單過期次數: 借貸單還款日數>限期, 計 +1 次過 期
@@ -661,7 +684,8 @@ BEGIN
 		m.wOverDueDays, 
 		m.wRtnDays, 
 		m.wNoOfOverDue,
-		m.wRealCustName
+		m.wRealCustName,
+		m.WRepayMan
 	FROM 
 		#MarkerReturnTypeList m
 	LEFT JOIN dbo.mLookUpLang comp 
@@ -683,7 +707,8 @@ BEGIN
 		DROP TABLE #sRtnNoOfOverDueList
 	IF OBJECT_ID('tempdb..#sCompanyLineGrp') is not null
 	    DROP TABLE #sCompanyLineGrp;
-
+	IF OBJECT_ID('tempdb..#tmpCurrRate') is not null
+	    DROP TABLE #tmpCurrRate;
 	EXEC sp_xml_removedocument @sDocHandle
 END
 

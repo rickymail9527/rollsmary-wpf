@@ -3,7 +3,6 @@ GO
 SET ANSI_NULLS ON
 GO
 
-
 CREATE VIEW [mdRpt].[vwAgentBalRollingDay_MD] AS 
 
 SELECT
@@ -91,7 +90,7 @@ r.wEasyBetBPlayHKD
 FROM dbo.mAgentBalRollingDay r
 INNER JOIN dbo.mAgent ma
 	ON ma.wAgentCodeIn = r.wAgentCodeIn
-WHERE ma.wLineGrp <> 'V'
+WHERE ma.wLineGrp <> 'V' AND r.wDate >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0))
 
 
 GO

@@ -8,6 +8,7 @@ CREATE PROCEDURE [spa].[SetFinanceAppsApiAuthDone] (
 	@pUUID VARCHAR(30),
 	@pIsSuccess CHAR(1) = 'N',
 	@pQueryStr NVARCHAR(MAX) = '',
+	@pAppType VARCHAR(20), --2021 Add AppType -kim 
 	@pErrCode INT = 0 OUTPUT,
 	@pErrMsg NVARCHAR(1000) OUTPUT
 	)
@@ -93,6 +94,7 @@ BEGIN
 					aat.SysFailCnt,
 					aat.ResetOTPCnt,
 					aat.IVRFailCnt,
+					@pAppType AS AppType,
 					'U' AS RecordState
 				   FROM dbo.FinanceAppsApiAuthTran aat
 				   WHERE aat.RowID = @pRequestID
@@ -103,6 +105,7 @@ BEGIN
 									@pJson = @sApiAuthTran_Json,           
 									@pMainCompNo = @sMainCompNo,       
 									@pReturnResultSet = 'N',      
+									--@pAppType = @pAppType, --2021 Add AppType -kim 
 									@pErrCode = @pErrCode OUTPUT, 
 									@pErrMsg = @pErrMsg OUTPUT  
 			IF (@pErrCode != 0)

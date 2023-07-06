@@ -322,5 +322,3 @@ BEGIN
 	
 END
 GO
-GRANT EXECUTE ON  [apiGet].[CRM_GetExpDrink] TO [ITUserSU]
-GO

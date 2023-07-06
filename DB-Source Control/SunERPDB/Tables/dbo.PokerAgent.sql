@@ -2,7 +2,7 @@ CREATE TABLE [dbo].[PokerAgent]
 (
 [RowID] [bigint] NOT NULL CONSTRAINT [D_PokerAgent_RowID] DEFAULT ((0)),
 [AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[PokerNickName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[PokerNickName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL,
 [IsActivatePoker] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [IsInsurePoker] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [IsPokerMNotic] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
@@ -17,8 +17,8 @@ CREATE TABLE [dbo].[PokerAgent]
 [IsActivateAgent] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_PokerAgent_IsActivateAgent] DEFAULT ('N'),
 [UserId] [varchar] (64) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_PokerAgent_UserId] DEFAULT (''),
 [Password] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_PokerAgent_Password] DEFAULT (''),
-[Tel] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_PokerAgent_Tel] DEFAULT (''),
-[PassportName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_PokerAgent_PassportName] DEFAULT (''),
+[Tel] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [D_PokerAgent_Tel] DEFAULT (''),
+[PassportName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [D_PokerAgent_PassportName] DEFAULT (''),
 [PassportId] [varchar] (64) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_PokerAgent_PassportId] DEFAULT (''),
 [BirthDate] [date] NOT NULL CONSTRAINT [D_PokerAgent_BirthDate] DEFAULT (getdate()),
 [UpdBy] [bigint] NOT NULL,
@@ -100,5 +100,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[PokerAgent] ADD CONSTRAINT [PK_PokerAgent] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[PokerAgent] ADD CONSTRAINT [PK_PokerAgent] PRIMARY KEY CLUSTERED ([RowID])
+GO
+CREATE NONCLUSTERED INDEX [PI_PokerAgent_01] ON [dbo].[PokerAgent] ([AgentCodeIn])
 GO

@@ -29,7 +29,7 @@ BEGIN
 	                           @step_name = NULL,   -- sysname
 	                           @output_flag = 0     -- int
 	
-	EXEC msdb.dbo.sp_start_job @job_name = 'LSBackup_Rollex_Acct',    -- sysname
+	EXEC msdb.dbo.sp_start_job @job_name = 'LSBackup_RollexAcct',    -- sysname
 	                           @job_id = NULL,      -- uniqueidentifier
 	                           @error_flag = 0,     -- int
 	                           @server_name = NULL, -- sysname

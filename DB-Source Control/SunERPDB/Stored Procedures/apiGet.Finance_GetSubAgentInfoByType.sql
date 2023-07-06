@@ -14,7 +14,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetSubAgentInfoByType]
 		EXEC [apiGet].[Finance_GetSubAgentInfoByType] '1000010180','COMM'
 	*/
     @pAgentCodeIn VARCHAR(14),
-	@pShowType VARCHAR(10) --類型(MARKER(下線貸款)/ROLLING(下線轉碼),COMM(下線收益))
+	@pShowType VARCHAR(10), --類型(MARKER(下線貸款)/ROLLING(下線轉碼),COMM(下線收益))
+	@pAppType VARCHAR(20)='' 
 )
 AS
 BEGIN
@@ -38,8 +39,8 @@ BEGIN
 
 	--FOR DBML 
 	 
-	--  SELECT * FROM @sRtnList
-	--  RETURN
+	  --SELECT * FROM @sRtnList
+	  --RETURN
 	
 
 	DECLARE @sAgentCodeIn VARCHAR(14),

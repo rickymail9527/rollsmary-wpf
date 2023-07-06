@@ -12,9 +12,11 @@ EXEC	[spq].[GetAgentPreferenceByAgent]
     BEGIN
         SET NOCOUNT ON;	
 
+		DECLARE @sAgentCodeIn VARCHAR(14) = @pAgentCodeIn		
+
 		--Find Owner ID
 		DECLARE @sOwnerCodeIn VARCHAR(14)		
-		SELECT TOP 1 @sOwnerCodeIn = wAgentCodeIn FROM dbo.mAgent ma WHERE ma.wUpLvlAgentCodeIn = @pAgentCodeIn AND wType = 'AUTH' AND ma.wAuthIdentity = 'OWNER'
+		SELECT TOP 1 @sOwnerCodeIn = wAgentCodeIn FROM dbo.mAgent ma WHERE ma.wUpLvlAgentCodeIn = @sAgentCodeIn AND wType = 'AUTH' AND ma.wAuthIdentity = 'OWNER'
 
 		IF(ISNULL(@sOwnerCodeIn,'')= '')
 		BEGIN

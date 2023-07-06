@@ -114,24 +114,38 @@ BEGIN
 	( 'MEMBER' , 1 )
 	-----------------------------------------
 	CREATE TABLE #sCurMemberTable (
-		wRole		VARCHAR(30),
-		wLevel		INT,
-		wTeamRID	BIGINT
+		wRole			VARCHAR(30),
+		wLevel			INT,
+		wTeamRID		BIGINT,
+		wRoleStatus		VARCHAR(1)
 	)
 
 	INSERT INTO #sCurMemberTable
 	(
 	    wRole,
 	    wLevel,
-		wTeamRID
+		wTeamRID,
+		wRoleStatus
 	)
 	SELECT 
 		etm.wRole, 
 		rlt.wLevel,
-		etm.wTeamRID  
+		etm.wTeamRID,
+		mrf.wStatus
 	FROM Rollsmary.dbo.eTeamMembers etm 
-	LEFT JOIN #sRoleLvlTable rlt ON rlt.wRole = etm.wRole
-	WHERE etm.wUsrRID = @pRowID AND	etm.wStatus = 'A' AND etm.wYearMth = ''
+	INNER JOIN #sRoleLvlTable rlt 
+		ON rlt.wRole = etm.wRole
+	INNER JOIN Rollsmary.dbo.mUsr mu
+		ON mu.RowID = etm.wUsrRID
+	INNER JOIN RollsMary.dbo.mRole mr 
+		ON mu.wRoleCd = mr.wRoleCd
+	LEFT JOIN RollsMary.dbo.mRoleFunction mrf 
+		ON mr.RowID = mrf.wRoleRid 
+		AND mrf.wFunctionCd = 'SUNPPL_SUNCHATTEAM'
+	WHERE 
+		etm.wUsrRID = @pRowID 
+		AND etm.wStatus = 'A' 
+		AND etm.wYearMth = ''
 
 	--SELECT * FROM #sCurMemberTable scmt
 	-----------------------------------------
@@ -149,22 +163,30 @@ BEGIN
 			CASE WHEN mD.wDeptCode_Display = '' THEN mD.wCName ELSE mD.wDeptCode_Display END AS wDeptCode_Display,
 			'AGENTFOLLOW' AS wType
 		FROM #sCurMemberTable scmt
-		LEFT JOIN Rollsmary.dbo.eTeamMembers etm ON etm.wTeamRID = scmt.wTeamRID
-		INNER JOIN Rollsmary.dbo.mUsr mu ON etm.wUsrRID = mu.RowID
-		INNER JOIN Rollsmary.dbo.mDepartment mD ON mu.wDept = mD.wCode AND mu.wLineGrp = md.wUserLineGrp AND mD.wActive = 'A'
-		INNER JOIN RollsMary.dbo.mRole AS mr ON mu.wRoleCd = mr.wRoleCd
-		INNER JOIN RollsMary.dbo.mRoleFunction AS mrf ON mr.RowID = mrf.wRoleRid AND mrf.wStatus = 'A'
-		INNER JOIN RollsMary.dbo.mFunction AS mf ON mf.wFunctionCd = 'SUNPPL_SUNCHAT' AND mrf.wFunctionCd = mf.wFunctionCd AND mf.wActionType = 'MENU' AND mrf.wActionType = mf.wActionType AND mf.wStatus = 'A'
-		LEFT JOIN RollsMary.dbo.mRoleFunction AS mrf2 ON mr.RowID = mrf2.wRoleRid  AND mrf2.wFunctionCd = 'SUNPPL_SUNCHATTEAM' 
-		LEFT JOIN #sRoleLvlTable tt ON tt.wRole = etm.wRole
-		WHERE (
-				(scmt.wLevel > tt.wLevel AND ISNULL(mrf2.wStatus, 'T') = 'T') OR -- SUNPPL_SUNCHATTEAM deny
-				(scmt.wLevel >= tt.wLevel AND ISNULL(mrf2.wStatus, 'T') = 'A') -- SUNPPL_SUNCHATTEAM alow
+		INNER JOIN Rollsmary.dbo.eTeamMembers etm 
+			ON etm.wTeamRID = scmt.wTeamRID
+		INNER JOIN Rollsmary.dbo.mUsr mu 
+			ON etm.wUsrRID = mu.RowID
+		INNER JOIN Rollsmary.dbo.mDepartment mD 
+			ON mu.wDept = mD.wCode 
+			AND mu.wLineGrp = md.wUserLineGrp 
+			AND mD.wActive = 'A'
+		INNER JOIN #sRoleLvlTable tt 
+			ON tt.wRole = etm.wRole
+		INNER JOIN RollsMary.dbo.mRole AS mr 
+			ON mu.wRoleCd = mr.wRoleCd
+		LEFT JOIN RollsMary.dbo.mRoleFunction AS mrf 
+			ON mr.RowID = mrf.wRoleRid 
+			AND mrf.wFunctionCd = 'SUNPPL_SUNCHATTEAM' 
+		WHERE 
+		(
+				(scmt.wLevel > tt.wLevel AND scmt.wRoleStatus = 'T') OR -- SUNPPL_SUNCHATTEAM deny
+				(scmt.wLevel >= tt.wLevel AND scmt.wRoleStatus = 'A') OR -- SUNPPL_SUNCHATTEAM alow
+				(scmt.wLevel = tt.wLevel AND scmt.wRoleStatus <> ISNULL(mrf.wStatus, 'T') AND scmt.wRoleStatus = 'A')
 			  ) AND
 			  mu.wStatus = 'ACTIVE' AND
 			  etm.wStatus = 'A' AND
 			  etm.wYearMth = '' 
-		--ORDER BY etm.wTeamRID ASC
 	)
 	INSERT INTO @sTable
 	SELECT * FROM cteTempResult ctr

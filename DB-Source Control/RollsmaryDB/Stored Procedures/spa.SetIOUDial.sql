@@ -60,7 +60,6 @@ BEGIN
     SET NOCOUNT ON
 
     DECLARE
-	        -- @sThisTableName		    VARCHAR(50) = 'mBPlaySet', -- For RowID
 	    	@sBeginTranCount		INT = 0,
 	        @sRowID					BIGINT = 0,
 	        @sDocHandleIOUDial		INT,

@@ -53,13 +53,14 @@ BEGIN
 	FROM RollsMary.dbo.mLookUp mlu 
 	LEFT JOIN cteUsrSMSGroup musg ON mlu.wCode = musg.wSMSGrp
 	WHERE mlu.wType = 'ACCT_SMSTELTYPE' AND
-			(mlu.wCode = @pSMSCode OR @pSMSCode IS NULL OR @pSMSCode = '') AND
-			(musg.wSMSType = @pSMSType OR @pSMSType IS NULL OR @pSMSType = '') 
-
+		  musg.wSMSGrp <> 'SMS_GRP_TELEBET' AND
+		  (mlu.wCode = @pSMSCode OR @pSMSCode IS NULL OR @pSMSCode = '') AND
+		  (musg.wSMSType = @pSMSType OR @pSMSType IS NULL OR @pSMSType = '') 
 	ORDER BY mlu.wSeqNo, musg.wSMSType
 	
 	SELECT * FROM @sRtnLst srl 
 END
+
 
 
 GO

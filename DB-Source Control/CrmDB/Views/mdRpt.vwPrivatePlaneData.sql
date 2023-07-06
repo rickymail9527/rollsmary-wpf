@@ -5,6 +5,7 @@ GO
 
 
 
+
 CREATE VIEW [mdRpt].[vwPrivatePlaneData]
 AS
     WITH tDepartment AS (
@@ -74,7 +75,7 @@ AS
         AsstBooker = eb.wAsstBooker ,
         TakeOffDt = CONVERT(VARCHAR(100), dpt.wTakeOffDt, 120),
         ArrivalDt = CONVERT(VARCHAR(100), dest.wArrivalDt, 120),
-        Client = bm.wValue,
+        --Client = bm.wValue,
         TotalAmt = pp.wTotalAmt ,
         SupplierByName = CASE pp.wSupplier WHEN 'HO' THEN ho.wName WHEN 'TA' THEN ta.wName ELSE NULL END,
         RequestedServiceCounterName = msc.wName ,

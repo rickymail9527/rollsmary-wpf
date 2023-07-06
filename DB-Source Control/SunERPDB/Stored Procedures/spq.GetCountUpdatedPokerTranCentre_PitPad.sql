@@ -31,7 +31,7 @@ BEGIN
             ON pt.RowID = ptar.PokerTranRID
         LEFT JOIN RollsMary.dbo.mUsr     AS mu WITH (NOLOCK)
             ON ptc.UpdBy = mu.RowID
-        WHERE /*ptc.RecStatus = 'A'  AND*/
+        WHERE ptc.RecType = 'FUND_IN' AND
             ptc.UpdDT > @pLatestUpdateTime
         GROUP BY ptc.CompNo,
                  ptc.CageCodeIn,

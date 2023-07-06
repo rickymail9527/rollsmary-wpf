@@ -1874,22 +1874,35 @@ BEGIN TRY
 
 			DECLARE @sXML_PitRequest XML ;
 
-			DECLARE @sTotalRollingHKD DECIMAL(18,4) = (SELECT SUM(vrtd.wRolling) FROM #sVwRollTranDtl vrtd 
+			DECLARE @sTotalRollingHKD NUMERIC(18,4) = (SELECT SUM(vrtd.wRolling) FROM #sVwRollTranDtl vrtd 
 			                                          INNER JOIN dbo.fnGetCurrList('', 'HKD', @sYearMth, '', '') gcl on gcl.wCurr = vrtd.wCurrCode)
 
-			DECLARE @sTotalAmtPitRequestHKD DECIMAL(18,4) = (SELECT SUM(ISNULL(ptrd2.Amt,0)* gcl.wFxRate)
+			DECLARE @sPitRequestRID BIGINT,  @sTotalAmtPitRequestHKD NUMERIC(18,4), @sPitRequestShowType VARCHAR(MAX)
+
+			SELECT @sTotalAmtPitRequestHKD = SUM(ISNULL(ptrd2.Amt,0)* gcl.wFxRate), @sPitRequestShowType = MAX(ptrd2.ShowType), @sPitRequestRID = MAX(ptr.RowID)
 			                                          FROM SUNERP.dbo.PitTranRequestDtl ptrd
 			                                          INNER JOIN SUNERP.dbo.PitTranRequest ptr ON ptrd.PitTranRequestRID = ptr.RowID AND ptrd.RollType = 'BPLAY' AND ptrd.ReferNo = @wRefNoBPlay
 													  INNER JOIN SUNERP.dbo.PitTranRequestDtl ptrd2 ON ptrd2.PitTranRequestRID = ptr.RowID AND ptrd2.RollType <> 'BPLAY'
 			                                          INNER JOIN dbo.fnGetCurrList('', 'HKD', @sYearMth, '', '') gcl ON ptrd2.CurrCode = gcl.wCurr
-			                                           )
+			                                           
 
-			DECLARE @sPitRequestShowType VARCHAR(MAX) = (SELECT TOP 1 (ptrd2.ShowType)
-			                                          FROM SUNERP.dbo.PitTranRequestDtl ptrd
-			                                          INNER JOIN SUNERP.dbo.PitTranRequest ptr ON ptrd.PitTranRequestRID = ptr.RowID AND ptrd.RollType = 'BPLAY' AND ptrd.ReferNo = @wRefNoBPlay
-													  INNER JOIN SUNERP.dbo.PitTranRequestDtl ptrd2 ON ptrd2.PitTranRequestRID = ptr.RowID AND ptrd2.RollType <> 'BPLAY')
+			--DECLARE @sPitRequestShowType VARCHAR(MAX) = (SELECT TOP 1 (ptrd2.ShowType)
+			--                                          FROM SUNERP.dbo.PitTranRequestDtl ptrd
+			--                                          INNER JOIN SUNERP.dbo.PitTranRequest ptr ON ptrd.PitTranRequestRID = ptr.RowID AND ptrd.RollType = 'BPLAY' AND ptrd.ReferNo = @wRefNoBPlay
+			--										  INNER JOIN SUNERP.dbo.PitTranRequestDtl ptrd2 ON ptrd2.PitTranRequestRID = ptr.RowID AND ptrd2.RollType <> 'BPLAY')
 
-            IF @sTotalRollingHKD = @sTotalAmtPitRequestHKD AND @sPitRequestShowType='B'
+			DECLARE @sTotalAmtPitRequestHKD_ChipI NUMERIC(18,4), @sPitRequestShowType_ChipI VARCHAR(10)
+			SELECT @sTotalAmtPitRequestHKD_ChipI = SUM(ISNULL(ptrd2.Amt,0)* gcl.wFxRate), @sPitRequestRID = MAX(ptrd.PitTranRequestRID)
+			FROM dbo.eBPlayTran AS ebpt 
+			INNER JOIN eChipTranMapping ectm ON ebpt.wRefNo=ectm.wRefNo AND ectm.wType='BPLAY_B'
+			INNER JOIN eChipTran ect ON ectm.wChipTranRid=ect.RowID 
+			INNER JOIN SUNERP.dbo.PitTranRequestDtl AS ptrd ON ptrd.ReferNo = ect.wRefNo
+			INNER JOIN SUNERP.dbo.PitTranRequestDtl ptrd2 ON ptrd2.PitTranRequestRID = ptrd.PitTranRequestRID AND ptrd2.RollType <> 'BPLAY'
+			INNER JOIN dbo.fnGetCurrList('', 'HKD', @sYearMth, '', '') gcl ON ptrd2.CurrCode = gcl.wCurr
+			WHERE ebpt.wRefNo = @wRefNoBPlay
+
+
+            IF (@sTotalRollingHKD = @sTotalAmtPitRequestHKD AND @sPitRequestShowType='B') OR (@sTotalRollingHKD = @sTotalAmtPitRequestHKD_ChipI)
 			BEGIN
 			SET @sXML_PitRequest = '';					
 			SELECT @sXML_PitRequest = (
@@ -1924,12 +1937,45 @@ BEGIN TRY
 		            ptr.TableTranRID,
 		            ptr.AppointmentCode,
 					'U' as RecordState
-			FROM SUNERP.dbo.PitTranRequestDtl ptrd
-			INNER JOIN SUNERP.dbo.PitTranRequest ptr
-			ON ptrd.PitTranRequestRID = ptr.RowID
-			WHERE ptrd.RollType = 'BPLAY'
-			AND ptrd.ReferNo = @wRefNoBPlay
-			ORDER BY ptrd.UpdDT desc
+			FROM SUNERP.dbo.PitTranRequest ptr
+			WHERE ptr.RowID = @sPitRequestRID
+			--SELECT  TOP 1 
+			--		ptr.RowID,
+			--		ptr.CompNo,
+			--		ptr.CageCodeIn,
+			--		ptr.TicketNumber,
+			--		ptr.CrtTimestamp,
+			--		ptr.AgentCodeIn,
+			--		ptr.CustType,
+			--		ptr.CustReferRID,
+			--		ptr.CustName,
+			--		ptr.CustTel,
+			--		ptr.TranType,
+			--		'C' AS RecStatus,
+			--		ptr.RequestRemark,
+			--		ptr.ResponseRemark,
+			--		ptr.UUID,
+			--		ptr.SettleUUID,
+			--		ptr.IsIVR,
+			--		ptr.SeqNo,
+			--		ptr.FollowBy,
+			--		ptr.UpdBy,
+			--		@wUpdDt AS UpdDT,
+			--		ptr.ReferTable,
+			--		ptr.ReferRID,
+			--		ptr.TickType,
+			--		ptr.IVRPwd,
+			--		ptr.AuthAgentCodeIn,		
+		 --           ptr.IVRType,
+		 --           ptr.TableTranRID,
+		 --           ptr.AppointmentCode,
+			--		'U' as RecordState
+			--FROM SUNERP.dbo.PitTranRequestDtl ptrd
+			--INNER JOIN SUNERP.dbo.PitTranRequest ptr
+			--ON ptrd.PitTranRequestRID = ptr.RowID
+			--WHERE ptrd.RollType = 'BPLAY'
+			--AND ptrd.ReferNo = @wRefNoBPlay
+			--ORDER BY ptrd.UpdDT desc
 
 			FOR XML RAW('Record'),
 				ROOT('DataSet')
@@ -2251,7 +2297,7 @@ BEGIN TRY
 	   @pToDate = @wDate,			-- date
 	   @pCompNo = @wCompNo,			-- int
 	   @pCageCodeIn = @wCageCodeIn; -- varchar(14)
-
+	/*
     IF @sIsSendToSunPeople = 'Y'
         BEGIN
              EXEC spa.SetQueProcsCustwinlossOpenSMSCRM @pRollTranRowID = @sRollTranRowNo
@@ -2267,7 +2313,7 @@ BEGIN TRY
 				 RAISERROR(@sCheckIfNeedRemindCompErrMsg, 11, 1)
 			 END
         END;
-
+		*/
 	SET @vLogInfo_flow += ', #32:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))      
 
 	----------------------------------------------------
@@ -2540,6 +2586,7 @@ IF OBJECT_ID('tempdb..#tmpRollTranDtlSourceRatio') IS NOT NULL
 IF object_id('tempdb..#sMDAgentLst') IS NOT NULL
 	DROP TABLE #sMDAgentLst	
 /*ENDREGION*/
+
 
 
 

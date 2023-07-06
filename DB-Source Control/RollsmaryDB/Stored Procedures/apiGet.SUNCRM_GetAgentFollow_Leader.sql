@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentFollow_Leader]
 (
 	/*
@@ -55,4 +54,6 @@ BEGIN
 
 	 	
 END
+
+
 GO

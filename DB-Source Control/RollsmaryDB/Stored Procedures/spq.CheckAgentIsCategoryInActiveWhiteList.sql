@@ -22,4 +22,5 @@ BEGIN
 	WHERE mac.wValue = @pAgentCodeIn AND
 		  mac.wType = 'INACTIVE_WHITELST_ACC'
 END
+
 GO

@@ -291,7 +291,7 @@ GO
 						    pUpdDT,
 						    pSMSGrpSetChangedLst
 						)
-						SELECT 'AGENT_SMSGROUPSET_CHANGE', @sAgentCodeIn, @pMainCompNo, @sCageCodeIn, ma.wUpdBy, ma.wAuthBy, ma.wUpdDt, @sSMSGrpSetChangedLstJson
+						SELECT 'AGENT_SMSGROUPSET_CHANGE', @sAgentCodeIn, @pMainCompNo, @sCageCodeIn, ma.wUpdBy, ma.wAuthBy, @sUpdDt AS wUpdDt, @sSMSGrpSetChangedLstJson
 						FROM dbo.mAgent AS ma WHERE ma.wAgentCodeIn = @sAgentCodeIn
 
 						SET @sJsonRequest = (SELECT pSMSType,

@@ -90,5 +90,3 @@ BEGIN
 END
 
 GO
-GRANT EXECUTE ON  [apiGet].[SC_GetAgentLevel] TO [ITUserSU]
-GO

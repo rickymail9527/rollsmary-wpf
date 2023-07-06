@@ -29,5 +29,3 @@ END
 
 
 GO
-GRANT EXECUTE ON  [cel].[spqGetStaffList] TO [ITUserSU]
-GO

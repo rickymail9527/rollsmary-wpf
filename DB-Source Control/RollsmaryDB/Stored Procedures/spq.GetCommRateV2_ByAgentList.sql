@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-create PROCEDURE [spq].[GetCommRateV2_ByAgentList]
+CREATE PROCEDURE [spq].[GetCommRateV2_ByAgentList]
 (
 	/*
 		DECLARE @sYearMth VARCHAR(6), @sAgentListXML XML

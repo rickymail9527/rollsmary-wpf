@@ -26,7 +26,7 @@ CREATE TABLE [dbo].[mAgentExt]
 [wMembershipClubRemark] [nvarchar] (300) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wMembershipClubRemark] DEFAULT (''),
 [wInternalUse] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wInternalUse] DEFAULT ('N'),
 [wPlaceOfIssue] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wPlaceOfIssue] DEFAULT (''),
-[wBindingSunAppTel] [nvarchar] (300) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wBindingSunAppTel] DEFAULT (''),
+[wBindingSunAppTel] [nvarchar] (300) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF_mAgentExt_wBindingSunAppTel] DEFAULT (''),
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__mAgentExt__wUpdD__7A361C9B] DEFAULT ([dbo].[fnUTC8Now]()),
 [wIsSupremacy] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_IsSupremacy] DEFAULT ('N'),
@@ -67,32 +67,17 @@ CREATE TABLE [dbo].[mAgentExt]
 [wOtherLineGrpStoreNegative] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wOtherLineGrpStoreNegative] DEFAULT ('N'),
 [wOtherLineGrpStoreNegativeAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentExt_wOtherLineGrpStoreNegativeAmt] DEFAULT ((0)),
 [wFreeHandlingFee] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wFreeHandlingFee] DEFAULT ('N'),
-[wIsAgentNameChanged] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wIsAgentNameChanged] DEFAULT ('N')
+[wIsAgentNameChanged] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wIsAgentNameChanged] DEFAULT ('N'),
+[wIsSunAppTransfer] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wIsSunAppTransfer] DEFAULT ('N'),
+[wProfessionCode] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wProfessionCode] DEFAULT (''),
+[wProfessionRemark] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wProfessionRemark] DEFAULT (''),
+[wProfessionPosition] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wProfessionPosition] DEFAULT (''),
+[wSourceOfFundCode] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wCashSourceCode] DEFAULT (''),
+[wSourceOfFundRemark] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wCashSourceRemark] DEFAULT (''),
+[wReferrerProfileRID] [bigint] NOT NULL CONSTRAINT [DF_mAgentExt_wReferrerProfileRID] DEFAULT ((0)),
+[wExcludeSMSNotice] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wExcludeSMSNotice] DEFAULT ('N'),
+[wIsCFTransfer] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wIsCFTransfer] DEFAULT ('N')
 )
-GO
-GRANT SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [ITUser]
-GO
-GRANT SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [ITUser]
-GO
-GRANT SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [ITUser]
-GO
-GRANT SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [ITUserSU]
-GO
-GRANT SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [ITUserSU]
-GO
-GRANT SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [ITUserSU]
-GO
-DENY SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [MDReportViewer]
-GO
-DENY SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [MDReportViewer]
-GO
-DENY SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [MDReportViewer]
-GO
-DENY SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [VIPReportViewer]
-GO
-DENY SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [VIPReportViewer]
-GO
-DENY SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [VIPReportViewer]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -261,9 +246,33 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[mAgentExt] ADD CONSTRAINT [PK__mAgentEx__A23A7F57CEABF2AD] PRIMARY KEY CLUSTERED  ([wAgentCodeIn])
+ALTER TABLE [dbo].[mAgentExt] ADD CONSTRAINT [PK__mAgentEx__A23A7F57CEABF2AD] PRIMARY KEY CLUSTERED ([wAgentCodeIn])
+GO
+CREATE NONCLUSTERED INDEX [mAgentExt_idx02] ON [dbo].[mAgentExt] ([wAgentCodeIn]) INCLUDE ([wCreditBlackList], [wLabelCashSecretPlay], [wLabelCreditSecretPlay], [wLabelIsFreeMargin], [wSmallAmount], [wStopM], [wStopSettleTran])
 GO
 CREATE NONCLUSTERED INDEX [mAgentExt_idx] ON [dbo].[mAgentExt] ([wAgentCodeIn]) INCLUDE ([wLastOverdueSettleDt], [wLastSettleDt])
 GO
-CREATE NONCLUSTERED INDEX [mAgentExt_idx02] ON [dbo].[mAgentExt] ([wAgentCodeIn]) INCLUDE ([wCreditBlackList], [wLabelCashSecretPlay], [wLabelCreditSecretPlay], [wLabelIsFreeMargin], [wSmallAmount], [wStopM], [wStopSettleTran])
+GRANT SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [ITUser]
+GO
+GRANT SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [ITUser]
+GO
+GRANT SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [ITUser]
+GO
+GRANT SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [ITUserSU]
+GO
+GRANT SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [ITUserSU]
+GO
+GRANT SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [ITUserSU]
+GO
+DENY SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [MDReportViewer]
+GO
+DENY SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [MDReportViewer]
+GO
+DENY SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [MDReportViewer]
+GO
+DENY SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [VIPReportViewer]
+GO
+DENY SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [VIPReportViewer]
+GO
+DENY SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [VIPReportViewer]
 GO

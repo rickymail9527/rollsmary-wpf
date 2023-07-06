@@ -123,6 +123,7 @@ BEGIN
     )
 
 	CREATE TABLE #sAgentDayPassWithFreeze (
+		wType		VARCHAR(1),
 		AgentCodeIn				VARCHAR(14),
 		DayPassed				INT
 	)
@@ -198,7 +199,7 @@ BEGIN
 	INSERT INTO #sExcludeLineGrp(wLineGrp)
 	SELECT wLineGrp FROM [dbo].[fnAgentCreditControlUpDownOtherLineList]()
 
-
+	-- directCredit 
 	INSERT INTO #sDistinctAgentGrouping ---此處過濾重複的股東單號	
 	(
 	    wAgentCodeIn,
@@ -328,8 +329,10 @@ BEGIN
 	GROUP BY iou.wAgentCodeIn, iou.wType
 	ORDER BY iou.wAgentCodeIn
 
+
 	;WITH cteCapitalTranFreezeDtl AS (
-		SELECT ectfd.wIOUAgentCodeIn, ectfd.wIOURefNo, SUM(ISNULL(ectfd.wFreezeAmt, 0) - ISNULL(ectfd.wSettleAmt, 0)) AS wFreezeAmt
+		SELECT 
+		'D' AS wType, ectfd.wIOUAgentCodeIn, ectfd.wIOURefNo, SUM(ISNULL(ectfd.wFreezeAmt, 0) - ISNULL(ectfd.wSettleAmt, 0)) AS wFreezeAmt
 		FROM Rollsmary.dbo.eCapitalTranFreezeDtl ectfd
 		INNER JOIN #sDistinctAgentGrouping stgll
 			ON stgll.wAgentCodeIn = ectfd.wIOUAgentCodeIn
@@ -337,9 +340,20 @@ BEGIN
 			ectfd.wEndDate IS NULL
 		GROUP BY
 			ectfd.wIOUAgentCodeIn, ectfd.wIOURefNo
+		UNION ALL
+		SELECT 
+		'N' AS wType, ectfd.wIOUAgentCodeIn, ectfd.wIOURefNo, SUM(ISNULL(ectfd.wFreezeAmt, 0) - ISNULL(ectfd.wSettleAmt, 0)) AS wFreezeAmt
+		FROM Rollsmary.dbo.eCapitalTranFreezeDtl ectfd
+		WHERE
+			ectfd.wEndDate IS NULL
+			AND
+            ectfd.wAgentCodeIn = @sAgentCodeIn
+		GROUP BY
+			ectfd.wIOUAgentCodeIn, ectfd.wIOURefNo
 	),
 	cteDayPassed AS (
 		SELECT 
+			'D' AS wType, -- 分直接授信
 			stgll.wLvlAgentCodeIn AS wAgentCodeIn,
 			ROW_NUMBER() OVER (
 				PARTITION BY stgll.wLvlAgentCodeIn ORDER BY (
@@ -363,6 +377,7 @@ BEGIN
 		LEFT JOIN cteCapitalTranFreezeDtl ectfd
 			ON ectfd.wIOUAgentCodeIn = miou.wAgentCodeIn
 			AND miou.wRefNo = ectfd.wIOURefNo	
+			AND ectfd.wType = 'D'
 		INNER JOIN #sDistinctAgentGrouping stgll
 			ON stgll.wAgentCodeIn = miou.wAgentCodeIn
 		WHERE 
@@ -370,52 +385,216 @@ BEGIN
 			AND (miou.wOutstanding - ISNULL(ectfd.wFreezeAmt, 0)) > 0
 			AND (ISNULL(ectfd.wFreezeAmt, 0) > 0 OR ectfd.wFreezeAmt IS NULL)
 			AND miou.wMType <> 'CH'
+		UNION ALL
+		-- added on 11/11/2021
+		SELECT 
+			'N' AS wType, -- 分單一 
+			miou.wAgentCodeIn AS wAgentCodeIn,
+			ROW_NUMBER() OVER (
+				PARTITION BY miou.wAgentCodeIn ORDER BY (
+						CASE 
+							WHEN miou.wMType IN (
+									'Y'
+									,'F'
+									)
+								THEN DATEDIFF(DAY, ISNULL(miou.wCheckOutDateTime, miou.wCurDateTime), @sNow) - ISNULL(miou.wCreditDay, 0) + 1
+							ELSE DATEDIFF(DAY, miou.wCurDateTime, @sNow) - ISNULL(miou.wCreditDay, 0) + 1
+							END
+						) DESC
+				) AS wSeq,
+			CASE WHEN miou.wMType IN ('Y','F')
+			THEN  
+				DATEDIFF(DAY, ISNULL(miou.wCheckOutDateTime,miou.wCurDateTime), @sNow) - ISNULL(miou.wCreditDay, 0) + 1
+			ELSE
+				DATEDIFF(DAY, miou.wCurDateTime, @sNow) - ISNULL(miou.wCreditDay, 0) + 1
+			END AS wDayPassed
+		FROM Rollsmary.dbo.mAgentIOU miou
+		LEFT JOIN cteCapitalTranFreezeDtl ectfd
+			ON ectfd.wIOUAgentCodeIn = miou.wAgentCodeIn
+			AND miou.wRefNo = ectfd.wIOURefNo	
+			AND ectfd.wType = 'N'
+		WHERE 
+			miou.wAgentCodeIn = @sAgentCodeIn
+			AND (miou.wOutstanding - ISNULL(ectfd.wFreezeAmt, 0)) > 0
+			AND (ISNULL(ectfd.wFreezeAmt, 0) > 0 OR ectfd.wFreezeAmt IS NULL)
+			AND miou.wMType <> 'CH'
+
 	)
 	-- 扣除凍結數後的最長天期
 	INSERT INTO #sAgentDayPassWithFreeze
 	(
+		wType,
 		AgentCodeIn,
 		DayPassed
 	)
 	SELECT 
 		DISTINCT 
+		cdp.wType,
 		cdp.wAgentCodeIn,
 		cdp.wDayPassed 
 	FROM cteDayPassed cdp
 	WHERE wSeq = 1
 
+
+	-- 
+	;WITH cteAgentIsFreezed AS (	
+		-- 被上線凍M 之金額
+		SELECT
+			wAgentCodeIn = al.wLvlAgentCodeIn,
+            wIsFreezedAmtLineHKD = SUM((ectd.wFreezeAmt - ectd.wSettleAmt) * CASE WHEN ISNULL(iou.wRateType, spiou.wRateType) = 'D' THEN ISNULL(curr.FxRate,spcurr.FxRate) ELSE (ISNULL(iou.wSourceFxRate,spiou.wSourceFxRate) * (ISNULL(currSrc.FxRate,spcurrSrc.FxRate))) END)
+		FROM RollsMary.dbo.eCapitalTranFreezeDtl ectd WITH (NOLOCK)
+        INNER JOIN RollsMary.dbo.mAgentLevel al 
+			ON ectd.wIOUAgentCodeIn = al.wAgentCodeIn
+		LEFT JOIN RollsMary.dbo.eIOUTran iou WITH (NOLOCK)
+			ON ectd.wIOURefNo = iou.wRefNo 
+			AND ectd.wIOURid = iou.RowID 
+		LEFT JOIN RollsMary.dbo.eSpecialIOUTran spiou  WITH (NOLOCK)
+			ON ectd.wIOURefNo = spiou.wRefNo 
+			AND ectd.wIOURid = spiou.RowID 
+		LEFT JOIN #sCurrRate_IOU curr 
+			ON curr.CurrCode = iou.wCurrCode
+		LEFT JOIN #sCurrRate_IOU spcurr 
+			ON spcurr.CurrCode = spiou.wCurrCode 
+		LEFT JOIN #sCurrRate_IOU currSrc 
+			ON currSrc.CurrCode = iou.wSourceCurrCode
+	    LEFT JOIN #sCurrRate_IOU spcurrSrc 
+			ON spcurrSrc.CurrCode = spiou.wSourceCurrCode 
+        WHERE
+        	al.wLvlAgentCodeIn IN (SELECT wLvlAgentCodeIn FROM #sAgentGrouping GROUP BY wLvlAgentCodeIn)
+        AND
+        	al.wExpireYearMth = ''
+        GROUP BY
+        	al.wLvlAgentCodeIn 
+	)
 	SELECT 
-		@sDirectCreditAccAmountHKD = ir.wActualOverdueAmtHKD,
+		@sDirectCreditAccAmountHKD = ir.wAmountHKD - ISNULL(aif.wIsFreezedAmtLineHKD,0) ,
 		@sDirectCreditAccOverdueHKD = ir.wActualOverdueAmtHKD,
-		@sDirectCreditAccDayPassed = ISNULL(sadpwf.DayPassed, ir.wDayPassed)
+		@sDirectCreditAccDayPassed = ISNULL(sadpwf.DayPassed, 0) 
 	FROM #IOUResult AS ir
 	LEFT JOIN #sAgentDayPassWithFreeze sadpwf
 		ON ir.wAgentCodeIn = sadpwf.AgentCodeIn
+		AND sadpwf.wType = 'D'
+	LEFT JOIN cteAgentIsFreezed aif 
+		ON ir.wAgentCodeIn = aif.wAgentCodeIn
 	WHERE 
 		ir.wType = 'D' 
 		AND @sIsDirectCreditAcc = 'Y'
 
+	;WITH cteAgentIsFreezedNonDirectCredit AS (
+		SELECT
+			wAgentCodeIn = al.wLvlAgentCodeIn,
+            wIsFreezedAmtHKD = SUM(CASE WHEN ectd.wIOUAgentCodeIn = al.wLvlAgentCodeIn THEN (ectd.wFreezeAmt - ectd.wSettleAmt) * CASE WHEN ISNULL(iou.wRateType, spiou.wRateType) = 'D' THEN ISNULL(curr.FxRate,spcurr.FxRate) ELSE (ISNULL(iou.wSourceFxRate,spiou.wSourceFxRate) * (ISNULL(currSrc.FxRate,spcurrSrc.FxRate))) END ELSE 0 END)
+			--OP#33487查數易 - 信貸額概況V2 凍結金額總數與系統滙出的報表總數不一致,參考是[RollsMary].[spq].[GetAgentSummaryCredit_FreezeDtl]和[RollsMary].[spq].[GetAgentSummaryCredit_UpLvl_V3],區別是:這裡是被上線凍結的數，GetAgentSummaryCredit_FreezeDtl裡面是凍結下線的數
+            
+		FROM RollsMary.dbo.eCapitalTranFreezeDtl ectd WITH (NOLOCK)
+        INNER JOIN RollsMary.dbo.mAgentLevel al 
+			ON ectd.wIOUAgentCodeIn = al.wAgentCodeIn
+		LEFT JOIN RollsMary.dbo.eIOUTran iou WITH (NOLOCK)
+			ON ectd.wIOURefNo = iou.wRefNo 
+			AND ectd.wIOURid = iou.RowID 
+		LEFT JOIN RollsMary.dbo.eSpecialIOUTran spiou  WITH (NOLOCK)
+			ON ectd.wIOURefNo = spiou.wRefNo 
+			AND ectd.wIOURid = spiou.RowID 
+		LEFT JOIN #sCurrRate_IOU curr 
+			ON curr.CurrCode = iou.wCurrCode
+		LEFT JOIN #sCurrRate_IOU spcurr 
+			ON spcurr.CurrCode = spiou.wCurrCode 
+		LEFT JOIN #sCurrRate_IOU currSrc 
+			ON currSrc.CurrCode = iou.wSourceCurrCode
+	    LEFT JOIN #sCurrRate_IOU spcurrSrc 
+			ON spcurrSrc.CurrCode = spiou.wSourceCurrCode 
+        WHERE
+        	al.wLvlAgentCodeIn = @sAgentCodeIn
+        AND
+        	al.wExpireYearMth = ''
+        GROUP BY
+        	al.wLvlAgentCodeIn 
+	)
 	SELECT 
-		@sAmountHKD = ir.wActualOverdueAmtHKD,
+		@sAmountHKD = ir.wAmountHKD - ISNULL(aifndc.wIsFreezedAmtHKD, 0),
 		@sOverdueHKD = ir.wActualOverdueAmtHKD,
-		@sDayPassed = ISNULL(sadpwf.DayPassed, ir.wDayPassed)
+		@sDayPassed = ISNULL(sadpwf.DayPassed, 0) 
 	FROM #IOUResult AS ir
 	LEFT JOIN #sAgentDayPassWithFreeze sadpwf
 		ON ir.wAgentCodeIn = sadpwf.AgentCodeIn
+		AND sadpwf.wType = 'N'
+	LEFT JOIN cteAgentIsFreezedNonDirectCredit aifndc 
+		ON ir.wAgentCodeIn = aifndc.wAgentCodeIn
 	WHERE 
 		ir.wType = 'N'
 
 	--1.3 Penalty---------------------------------------------------------------------------------------------------------------------
 	
-	;WITH cteDirectAccIOUPenaltyALL AS (
+	;WITH cteiou AS (
+		SELECT
+		'D' AS wType,
+        iou.wRefNo, 
+		iou.wRateType,
+		iou.wSourceFxRate,
+		iou.wCurrCode,
+		iou.wSourceCurrCode
+		FROM  RollsMary.dbo.eIOUTran iou
+		INNER JOIN #sDistinctAgentGrouping fil 
+			ON iou.wAgentCodeIn = fil.wAgentCodeIn
+		WHERE 
+		RIGHT(iou.wTranType, 1) = 'O'
+		UNION ALL
+		SELECT
+		'D' AS wType, 
+        esit.wRefNo,
+		esit.wRateType,
+		esit.wSourceFxRate,
+		esit.wCurrCode,
+		esit.wSourceCurrCode
+		FROM  RollsMary.dbo.eSpecialIOUTran AS esit
+		INNER JOIN #sDistinctAgentGrouping fil 
+			ON esit.wAgentCodeIn = fil.wAgentCodeIn
+		WHERE 
+		RIGHT(esit.wTranType, 1) = 'O'
+		UNION ALL
+		SELECT
+		'N' AS wType,
+        iou.wRefNo, 
+		iou.wRateType,
+		iou.wSourceFxRate,
+		iou.wCurrCode,
+		iou.wSourceCurrCode
+		FROM  RollsMary.dbo.eIOUTran iou
+		WHERE 
+		RIGHT(iou.wTranType, 1) = 'O'
+		AND iou.wAgentCodeIn = @sAgentCodeIn
+		UNION ALL
+		SELECT
+		'N' AS wType, 
+        esit.wRefNo,
+		esit.wRateType,
+		esit.wSourceFxRate,
+		esit.wCurrCode,
+		esit.wSourceCurrCode
+		FROM  RollsMary.dbo.eSpecialIOUTran AS esit
+		WHERE 
+		RIGHT(esit.wTranType, 1) = 'O'
+		AND esit.wAgentCodeIn = @sAgentCodeIn
+	),
+	cteDirectAccIOUPenaltyALL AS (
 		SELECT 
 			'D' AS wType,
         	wAgentCodeIn = fil.wLvlAgentCodeIn,
 			wIOUPenalty = SUM(ISNULL(eip.wCurPenalty,0)- ISNULL(eip.wTotSettleAmt,0)),
-			wIOUPenaltyHKD = SUM(ISNULL(eip.wCurPenaltyHKD,0)- ISNULL(eip.wTotSettleAmtHKD,0))
+			wIOUPenaltyHKD = SUM((ISNULL(eip.wCurPenalty,0) - ISNULL(eip.wTotSettleAmt,0)) * CASE WHEN ISNULL(iou.wRateType,'D') = 'D' THEN (1 / curr.FxRate) ELSE (iou.wSourceFxRate * (1 / currSrc.FxRate)) END) -- updated on 08/09/2020 (reference [spq].[GetAgentSummary_AmountByCurrCode])
 		FROM RollsMary.dbo.eIOUPenalty AS eip WITH (NOLOCK)
 		INNER JOIN #sDistinctAgentGrouping fil 
 			ON eip.wAgentCodeIn = fil.wAgentCodeIn
+		LEFT JOIN cteiou iou -- add on 08/09/2020
+			ON	iou.wRefNo = eip.wRefNo
+				AND 
+				iou.wType = 'D'
+		LEFT JOIN #sCurrRate_CreditAmt curr -- can use #sCurrRate_CreditAmt as currency table 
+			ON curr.CurrCode = 'HKD'
+			AND curr.ToCurrCode = iou.wCurrCode
+		LEFT JOIN #sCurrRate_CreditAmt currSrc
+			ON currSrc.CurrCode = 'HKD'
+			AND currSrc.ToCurrCode = iou.wSourceCurrCode
         WHERE 
 			@sIsDirectCreditAcc = 'Y'		 
         	AND eip.wActionType = '' 
@@ -435,8 +614,18 @@ BEGIN
 			'N' AS wType,
 			wAgentCodeIn = @sAgentCodeIn,
 			wIOUPenalty = SUM(ISNULL(eip.wCurPenalty,0)- ISNULL(eip.wTotSettleAmt,0)),
-			wIOUPenaltyHKD = SUM(ISNULL(eip.wCurPenaltyHKD,0)- ISNULL(eip.wTotSettleAmtHKD,0))
+			wIOUPenaltyHKD = SUM((ISNULL(eip.wCurPenalty,0) - ISNULL(eip.wTotSettleAmt,0)) * CASE WHEN ISNULL(iou.wRateType,'D') = 'D' THEN (1 / curr.FxRate) ELSE (iou.wSourceFxRate * (1 / currSrc.FxRate)) END) -- updated on 08/09/2020 (reference [spq].[GetAgentSummary_AmountByCurrCode])
 		FROM RollsMary.dbo.eIOUPenalty AS eip WITH (NOLOCK)
+		LEFT JOIN cteiou iou -- add on 08/09/2020
+			ON	iou.wRefNo = eip.wRefNo
+				AND 
+				iou.wType = 'N'
+		LEFT JOIN #sCurrRate_CreditAmt curr -- can use #sCurrRate_CreditAmt as currency table 
+			ON curr.CurrCode = 'HKD'
+			AND curr.ToCurrCode = iou.wCurrCode
+		LEFT JOIN #sCurrRate_CreditAmt currSrc
+			ON currSrc.CurrCode = 'HKD'
+			AND currSrc.ToCurrCode = iou.wSourceCurrCode
 		WHERE 
 			eip.wAgentCodeIn = @sAgentCodeIn
 			AND eip.wActionType = '' 

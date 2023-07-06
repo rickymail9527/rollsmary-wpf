@@ -61,6 +61,23 @@ BEGIN TRY
 	   wKey   VARCHAR(50)  --沒有RowID的Table，寫入此Field
 	 );
 
+	 
+	 CREATE TABLE #sDataSet_SetTranLogDetail (
+			  wRowNum BIGINT,
+	 		  RowID BIGINT,
+			  wType	NVARCHAR(50),
+			  wObjectName	NVARCHAR(50),
+			  wAction		VARCHAR(10),
+			  wOldValue		NVARCHAR(max),
+			  wNewValue		NVARCHAR(max),
+			  wStatus		CHAR(1),
+			  wTranLogRowID	BIGINT,
+			  wCurDateTime	DATETIME2(7),
+			  wUpdDT		DATETIME2(7)
+	 )
+      
+
+
 	SELECT  @sRecordCountStr =  CAST(@pDataXmlNew.query(('count(/*/*[local-name()=''Record''])')) AS varchar(10));
 	SET @sXmlRecordCount = CAST(@sRecordCountStr AS INT);
 	--Get Index
@@ -253,7 +270,7 @@ BEGIN TRY
 				   @sDataCode = 'mAgentExt',
 				   @sAgentCodeIn = ae.wAgentCodeIn,
 				   @sRecRid = (CASE WHEN (isnumeric(ae.wAgentCodeIn) = 1) THEN CAST( ae.wAgentCodeIn AS bigint ) ELSE 0 END),
-				   @sAuthBy = NULL,
+				   @sAuthBy = a.wAuthBy,
 				   @sCompNo = a.wCompNo,
 				   @sCageCodeIn = a.wCageCodeIn
 				FROM [dbo].[mAgentExt] ae
@@ -264,7 +281,7 @@ BEGIN TRY
 			BEGIN
 				SELECT @sLogDesc = CONCAT('<_wAgentCode_>' , ':' , ISNULL(ma.wAgentCode,'') , '(' , ISNULL(ma.wCName,'') , ')' , ', ' ,
 								'<_wExpCreditAmt_>' , ':',  FORMAT(a.wExpCreditAmt, 'F2') , ', ', 
-								IIF(@sSunAppTransferLimit_Org <>　@sSunAppTransferLimit_New, CONCAT('<_wSunAppTransferLimit_>:', @sSunAppTransferLimit_Org, ' => ', @sSunAppTransferLimit_New, ', '), ''),
+								IIF(@sSunAppTransferLimit_Org <>　@sSunAppTransferLimit_New, CONCAT('<_wSunAppTransferLimit_>:',  FORMAT(@sSunAppTransferLimit_Org/10000, 'F2'), N'萬 => ', FORMAT(@sSunAppTransferLimit_New/10000, 'F2'), N'萬, '), ''),
 								CHAR(13) + char(10))
 
 				FROM [dbo].[mAgentExt] AS a  LEFT OUTER JOIN
@@ -861,7 +878,7 @@ BEGIN TRY
 						[dbo].[mAgent] AS ma WITH (NOLOCK) ON ma.wAgentCodeIn = a.wAgentCodeIn AND ma.wType = 'AGENT'
 				WHERE a.wAgentCodeIn = @sKey;
 		END
-				
+			
 
 		IF ISNULL(@sLogDesc,'') <> ''
 		BEGIN			
@@ -924,10 +941,34 @@ BEGIN TRY
 
 		EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pDataXmlNew
 
+		DELETE FROM #sDataSet_SetTranLogDetail
+         
+		INSERT INTO #sDataSet_SetTranLogDetail
+		(
+		    wRowNum,
+		    RowID,
+		    wType,
+		    wObjectName,
+		    wAction,
+		    wOldValue,
+		    wNewValue,
+		    wStatus,
+		    wTranLogRowID,
+		    wCurDateTime,
+		    wUpdDT
+		)			   	
 		SELECT 
 			wRowNum = ROW_NUMBER() OVER(ORDER BY RowID), 
-			*
-		INTO #sDataSet
+			RowID,
+            wType,
+            wObjectName,
+            wAction,
+            wOldValue,
+            wNewValue,
+            wStatus,
+            wTranLogRowID,
+            wCurDateTime,
+            wUpdDT		
 		FROM OPENXML (@sDocHandle, 'DataSet/Record/LogDetail/DataSet/Record', 1)
 		WITH (RowID BIGINT,
 			  wType	NVARCHAR(50),
@@ -940,16 +981,16 @@ BEGIN TRY
 			  wCurDateTime	DATETIME2(7),
 			  wUpdDT		DATETIME2(7))
 
-		UPDATE #sDataSet SET wTranLogRowID = @sLogRowID WHERE wTranLogRowID = 0
-		UPDATE #sDataSet SET wCurDateTime = @sFnUpdDt, wUpdDT = @sFnUpdDt 
+		UPDATE #sDataSet_SetTranLogDetail SET wTranLogRowID = @sLogRowID WHERE wTranLogRowID = 0
+		UPDATE #sDataSet_SetTranLogDetail SET wCurDateTime = @sFnUpdDt, wUpdDT = @sFnUpdDt 
 
 		IF EXISTS (
 			SELECT 1
-			FROM #sDataSet
+			FROM #sDataSet_SetTranLogDetail
 		) BEGIN 
 			SELECT @sLogDetailXML= (
 				SELECT *
-				FROM #sDataSet
+				FROM #sDataSet_SetTranLogDetail
 				FOR XML RAW('Record'), ROOT('DataSet')
 			)
 			EXEC [spa].[SetTranLogDetail] @sLogDetailXML, 'I', 0, '', @pErrCode OUTPUT, @pErrMsg OUTPUT
@@ -968,6 +1009,7 @@ BEGIN TRY
 			--select @vXML
 						EXEC [spa].[SetQueProcs] 'AGENTTRANLOGSMS', @vXML,@pErrCode OUTPUT, @pErrMsg OUTPUT
 		END
+		
 	END
 END TRY
 BEGIN CATCH
@@ -995,4 +1037,7 @@ BEGIN CATCH
 	    -- Write Log
 	    EXEC spa.WriteErrorLog -1, -1, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
 END CATCH
+
+IF OBJECT_ID('tempdb..#sDataSet_SetTranLogDetail') IS NOT NULL
+        DROP TABLE #sDataSet_SetTranLogDetail;
 GO

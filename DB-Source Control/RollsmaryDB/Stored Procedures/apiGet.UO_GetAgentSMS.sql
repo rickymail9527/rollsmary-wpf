@@ -109,5 +109,3 @@ BEGIN
 	Order by sd.wSendDateTime desc
 END
 GO
-GRANT EXECUTE ON  [apiGet].[UO_GetAgentSMS] TO [ITUserSU]
-GO

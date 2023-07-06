@@ -14,6 +14,15 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
+	--BEGIN -- For Testing ONLY
+	--    EXEC spq.GetSMSLvl2Template_Test @pTemplateType = @pTemplateType,
+	--                                     @pRecipientType = @pRecipientType,
+	--                                     @pLang = @pLang,
+	--                                     @pPageSize = @pPageSize,
+	--                                     @pPageNum = @pPageNum
+	--    RETURN;
+	--END;
+
 	WITH cteData
 	AS (
 		SELECT RowID,

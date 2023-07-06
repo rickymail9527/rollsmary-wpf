@@ -161,9 +161,16 @@ AS
 				v.wAgentLevel,
 				ps.wCurDateTime DESC;
 
+		--及時M 30 天期
+
+		IF @pRollSource = 'TIMELY'
+		BEGIN
+			SET @sCreditDay = 30
+		END
+
 --------------------------------------------------------------------------------------------------------------------------------------------------------
 
-		WITH	cteAllIOUTran AS (
+		;WITH	cteAllIOUTran AS (
 		  SELECT RowID, wAgentCodeIn, wAmountHKD, wTotSetAmtHKD, wTranType, wStatus, wCageCodeIn, wCurrCode 
 		  FROM dbo.eIOUTran AS eit WITH (nolock)
 		  UNION ALL

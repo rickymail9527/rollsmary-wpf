@@ -8,7 +8,7 @@ CREATE PROCEDURE [apiGet].[FinApp_GetTenMessageByMessageId]
 		Finance Apps 
 		2.10 Get Ten Messages By MessageId 訊息功能-全部訊息詳情 (上下五條)
 
-		exec apiGet.FinApp_GetTenMessageByMessageId '[""]','853', '62290222', 90, '',''
+		exec apiGet.FinApp_GetTenMessageByMessageId '[""]','853', '62290222', 90, '','',''
 		exec apiGet.FinApp_GetTenMessageByMessageId '','853', '66663300', 95, '99000000116379','SFV2_ONETIME_PASSWORD'
 		exec apiGet.FinApp_GetTenMessageByMessageId '[""]','852', '91118888', 0, '',''
 
@@ -19,7 +19,8 @@ CREATE PROCEDURE [apiGet].[FinApp_GetTenMessageByMessageId]
 	@pTel	  		VARCHAR(20),	-- Telephone No.
 	@pCompNo		INT = 0,
 	@pMessageId		VARCHAR(14),
-	@pSMSType	  	NVARCHAR(50)
+	@pSMSType	  	NVARCHAR(50),
+	@pAppType			VARCHAR(20)
 )
 AS
 
@@ -28,6 +29,26 @@ BEGIN
 
     SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
   
+
+  	DECLARE @sResult TABLE (
+			type VARCHAR(20), 
+			wAgentCodeIn VARCHAR(14),
+			wTel VARCHAR(500),
+			[wCompNo] INT,  
+			[wMessage] NVARCHAR(4000),	
+			[wMessageId] BIGINT,
+			wSendDateTime DATETIME2(7),
+			wSMSType VARCHAR(50),
+			wDesc NVARCHAR(200),
+			[IsReaded] CHAR(1)
+	)
+
+	-- For DBML
+	IF 1 =0 BEGIN
+		SELECT * FROM @sResult
+	END
+
+
 	DECLARE @sCount INT 
 	DECLARE @sSMSTel VARCHAR(30) 
 	SET @sSMSTel ='+' + @pDialCode +'-'+ @pTel
@@ -103,7 +124,13 @@ BEGIN
 			sd.wSendDateTime AS wSendDateTime,
 			sh.wType AS wSMSType,
 			--(CASE WHEN sh.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN 9990 ELSE (CASE WHEN ISNULL(sh.wCompNo,0) = 0 THEN 95 ELSE sh.wCompNo END) END) AS wCompNo,
-			(CASE WHEN ISNULL(sh.wCompNo,0) = 0 THEN 95 ELSE sh.wCompNo END) AS wCompNo,
+			CASE WHEN sh.wType IN ('SMS_TRANSFER_CENTRE') THEN 9990 
+				 WHEN sh.wType IN ('SMS_IOUWARN') THEN 9991
+				 WHEN sh.wType IN ('SMS_IOU','SMS_IOURTN','SMS_IOURTN_FOREIGN','SMS_IOURTN_OPERATE','SMS_IOU_HOLDCARD','SMS_IOURTN_HOLDCARD') THEN 9992
+				 WHEN sh.wType IN ('MTB_TELB_STARTBET', 'MTB_TELB_RESETPW','MTB_TELB_NEWCUSTOMER','MTB_TELB_AGENT_WEBPW','MTB_TELB_WALLET_AGENT_ASSIGN_POINT','MTB_TELB_WALLET_CUST_FUND_OUT','MTB_TELB_WALLET','MTB_TELB_FUND_IN_FROM_EASYBET','MTB_TELB_FUND_OUT_TO_EASYBET','MTB_TELB_AGENT_DAILY_SUM','MTB_EASYBET_AGENT_DAILY','MTB_TELB_AGENT_BUYPOINT') THEN 9994
+				 ELSE IIF(ISNULL(sh.wCompNo,0) = 0, 95, sh.wCompNo) 
+			END AS wCompNo,
+			--(CASE WHEN ISNULL(sh.wCompNo,0) = 0 THEN 95 ELSE sh.wCompNo END) AS wCompNo,
 			sh.RowID AS wMessageId,
 			--(CASE WHEN sh.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN N'戶口理財' ELSE c.wCName END) AS wCompCName,
 			c.wCName AS wCompCName,
@@ -124,6 +151,7 @@ BEGIN
 			AND (isnull(sd.wSMSProvider,'') !='INT')
 			AND (sd.wSendSMS='Y')	  
 			AND (isnull(sh.wSendType,'') !='MANAGE')
+			AND (@pAppType = 'INTERNATIONAL' OR sh.wType NOT IN ('MTB_TELB_STARTBET', 'MTB_TELB_RESETPW','MTB_TELB_NEWCUSTOMER','MTB_TELB_AGENT_WEBPW','MTB_TELB_WALLET_AGENT_ASSIGN_POINT','MTB_TELB_WALLET_CUST_FUND_OUT','MTB_TELB_WALLET','MTB_TELB_FUND_IN_FROM_EASYBET','MTB_TELB_FUND_OUT_TO_EASYBET','MTB_TELB_AGENT_DAILY_SUM','MTB_EASYBET_AGENT_DAILY','MTB_TELB_AGENT_BUYPOINT'))
 		GROUP BY sd.wAgentCodeIn, sd.wSendDateTime, sh.wType,  sh.wCompNo, sh.RowID, c.wCName, esm.wLang,  esm.RowID,esm.wRefRowID,esm.wDB, sd.wTel
 		--ORDER BY sd.wSendDateTime DESC
 	) ,cteUsrSMSGroup AS 
@@ -192,6 +220,7 @@ BEGIN
 
 	DROP TABLE IF EXISTS #sDataSet_FilterSMSType
 END
+
 
 
 

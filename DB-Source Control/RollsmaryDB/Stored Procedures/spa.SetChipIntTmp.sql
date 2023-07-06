@@ -42,7 +42,7 @@ GO
 		WITH (
 			RowID bigint,wYear char(4),wMonth char(2),wUpdateDate datetime2(7),wAgentCodeIn varchar(14),
 	                    wInterest numeric(18, 4),wNormInterst numeric(18, 4),wCurrCode char(3),wFxRate numeric(12, 6),wUserLineGrp nvarchar(10),
-	                    wIsDividend char(1),wLocationGrp varchar(15)
+	                    wIsDividend char(1),wLocationGrp varchar(15), wRecType VARCHAR(20), wStatus VARCHAR(1)
 	    )
 	    
 	    -- better don't put everything within try, for example
@@ -71,12 +71,12 @@ GO
 				INSERT INTO 
 					[dbo].[eChipIntTmp](wYear,wMonth,wUpdateDate,wAgentCodeIn,
 	                    wInterest,wNormInterst,wCurrCode,wFxRate,wUserLineGrp,
-	                    wIsDividend,wLocationGrp)
+	                    wIsDividend,wLocationGrp, wRecType, wStatus)
 				SELECT
 	            	-- Can use dbo.fnGetAllFieldNameInTable('eChipIntTmp','','N','N','N','') to get below string
 					wYear,wMonth,wUpdateDate,wAgentCodeIn,
 	                    wInterest,wNormInterst,wCurrCode,wFxRate,wUserLineGrp,
-	                    wIsDividend,wLocationGrp
+	                    wIsDividend,wLocationGrp, wRecType, wStatus
 				FROM
 					#sDataSet
 	        END
@@ -89,7 +89,7 @@ GO
 	            	-- Can use dbo.fnGetAllFieldNameInTable('eChipIntTmp','','N','N','Y','tmp') to get below string
 	wYear = tmp.wYear,wMonth = tmp.wMonth,wUpdateDate = tmp.wUpdateDate,wAgentCodeIn = tmp.wAgentCodeIn,wInterest = tmp.wInterest,
 	                    wNormInterst = tmp.wNormInterst,wCurrCode = tmp.wCurrCode,wFxRate = tmp.wFxRate,wUserLineGrp = tmp.wUserLineGrp,wIsDividend = tmp.wIsDividend,
-	                    wLocationGrp = tmp.wLocationGrp
+	                    wLocationGrp = tmp.wLocationGrp, ct.wRecType = tmp.wRecType, ct.wStatus = tmp.wStatus
 	            FROM
 	            	[dbo].[eChipIntTmp] ct 
 	            INNER JOIN
@@ -144,4 +144,5 @@ GO
 	
 	    EXEC sp_xml_removedocument @sDocHandle
 	END
+
 GO

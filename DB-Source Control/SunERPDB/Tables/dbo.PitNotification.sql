@@ -1,19 +1,19 @@
 CREATE TABLE [dbo].[PitNotification]
 (
 [RowID] [bigint] NOT NULL,
-[ReferRID] [bigint] NOT NULL CONSTRAINT [DF_PitNotification_PitTranRID] DEFAULT ((0)),
 [CompNo] [int] NOT NULL,
 [CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitNotification_CageCodeIn] DEFAULT (''),
 [CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_PitNotification_CrtTimestamp] DEFAULT ([dbo].[fnUTC8Now]()),
 [PitDate] [date] NOT NULL,
+[ReferRID] [bigint] NOT NULL CONSTRAINT [DF_PitNotification_PitTranRID] DEFAULT ((0)),
 [TableRID] [bigint] NOT NULL CONSTRAINT [DF_PitNotification_TableRID] DEFAULT ((0)),
 [FollowBy] [bigint] NOT NULL,
 [RecType] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[ContentMsg] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitNotification_Content] DEFAULT (''),
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitNotification_RecStatus] DEFAULT ('O'),
 [IsRead] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitNotification_IsRead] DEFAULT ('N'),
 [UpdBy] [bigint] NOT NULL,
-[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitNotification_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
-[ContentMsg] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitNotification_Content] DEFAULT ('')
+[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitNotification_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
 )
 GO
 SET QUOTED_IDENTIFIER ON
@@ -89,7 +89,9 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitNotification] ADD CONSTRAINT [PK_PitNotification] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[PitNotification] ADD CONSTRAINT [PK_PitNotification] PRIMARY KEY CLUSTERED ([RowID])
+GO
+CREATE NONCLUSTERED INDEX [PI_PitNotification_02] ON [dbo].[PitNotification] ([CompNo], [CageCodeIn], [PitDate], [FollowBy], [IsRead])
 GO
 CREATE NONCLUSTERED INDEX [PitNotification_idx01] ON [dbo].[PitNotification] ([ReferRID], [CompNo], [CageCodeIn], [PitDate], [TableRID], [FollowBy])
 GO

@@ -16,4 +16,5 @@ AS
 	      wTranType='CS'
 	      
 RETURN 0
+
 GO

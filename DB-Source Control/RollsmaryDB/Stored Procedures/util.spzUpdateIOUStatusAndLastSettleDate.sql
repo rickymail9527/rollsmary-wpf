@@ -10,54 +10,64 @@ AS
 BEGIN
 SET NOCOUNT ON;
 
-;WITH cteIOUR AS (
+;WITH cteAllIOUTran AS (
+    SELECT wAgentCodeIn, wRefNo, wDate, wAmount, wTranType, wStatus, wLastSettleDate, wTotSetAmt FROM dbo.eIOUTran AS eit WITH (NOLOCK)
+    UNION ALL
+    SELECT wAgentCodeIn, wRefNo, wDate, wAmount, wTranType, wStatus, wLastSettleDate, wTotSetAmt FROM arch.vwIOUTran AS vit WITH (NOLOCK)
+),
+cteIOUR AS (
 	SELECT 
-    	wAgentCodeIn, wRefNo, MAX(wDate) AS wLastSettleDate, SUM(wAmount) AS wAmountRtn
+    	iou.wAgentCodeIn, iou.wRefNo, MAX(iou.wDate) AS wLastSettleDate, SUM(iou.wAmount) AS wAmountRtn
 	FROM
-    	eIOUTran iou WITH (NOLOCK)
+    	cteAllIOUTran iou
     WHERE
     	RIGHT(iou.wTranType, 1) = 'R'
     GROUP BY
-    	wAgentCodeIn, wRefNo
+    	iou.wAgentCodeIn, iou.wRefNo
 )
 
 SELECT
 	iou.wStatus, iou.wAmount, iou.wLastSettleDate, iou.wTotSetAmt, iou.*
 FROM
-	eIOUTran iou
+	cteAllIOUTran iou
 INNER JOIN
-	cteIOUR iouR ON iou.wRefNo = iouR.wRefNo AND iou.wAGentCOdeIn = iouR.wAgentCodeIn
+	cteIOUR iouR ON iou.wRefNo = iouR.wRefNo AND iou.wAgentCodeIn = iouR.wAgentCodeIn
 WHERE
 	RIGHT(iou.wTranType, 1) = 'O'
 AND
 	iou.wStatus != 'C'
 AND
-	(iou.wAmount = ISNULL(iour.wAmountRtn, 0))
+	(iou.wAmount = ISNULL(iouR.wAmountRtn, 0))
 
 IF @pIsGoUpdate = 'Y' BEGIN
 	declare @sContext_info varbinary(128)
 	set @sContext_info = cast('skipTableLog' as varbinary(128))
 	set Context_info @sContext_info
     
-    ;WITH cteIOUR AS (
+    ;WITH cteAllIOUTran AS (
+	   SELECT wAgentCodeIn, wRefNo, wDate, wAmount, wTranType, wStatus, wLastSettleDate, wTotSetAmt FROM dbo.eIOUTran AS eit WITH (NOLOCK)
+	   UNION ALL
+	   SELECT wAgentCodeIn, wRefNo, wDate, wAmount, wTranType, wStatus, wLastSettleDate, wTotSetAmt FROM arch.vwIOUTran AS vit WITH (NOLOCK)
+    ),
+    cteIOUR AS (
 		SELECT 
-    		wAgentCodeIn, wRefNo, MAX(wDate) AS wLastSettleDate, SUM(wAmount) AS wAmountRtn
+    		iou.wAgentCodeIn, iou.wRefNo, MAX(iou.wDate) AS wLastSettleDate, SUM(iou.wAmount) AS wAmountRtn
 		FROM
-    		eIOUTran iou WITH (NOLOCK)
+    		cteAllIOUTran iou 
 	    WHERE
     		RIGHT(iou.wTranType, 1) = 'R'
 	    GROUP BY
-    		wAgentCodeIn, wRefNo
+    		iou.wAgentCodeIn, iou.wRefNo
 	)
 
 	UPDATE
 		iou
 	SET
-		wStatus = 'C',
-	    wLastSettleDate = iouR.wLastSettleDate,
-        wTotSetAmt = ISNULL(iour.wAmountRtn, 0)
+		iou.wStatus = 'C',
+	    iou.wLastSettleDate = iouR.wLastSettleDate,
+        iou.wTotSetAmt = ISNULL(iouR.wAmountRtn, 0)
 	FROM
-		eIOUTran iou
+		cteAllIOUTran iou
 	LEFT JOIN
 		cteIOUR iouR ON iou.wRefNo = iouR.wRefNo AND iou.wAgentCodeIn = iouR.wAgentCodeIn
 	WHERE
@@ -65,10 +75,11 @@ IF @pIsGoUpdate = 'Y' BEGIN
 	AND
 		iou.wStatus != 'C'
 	AND
-		(iou.wAmount = ISNULL(iour.wAmountRtn, 0))
+		(iou.wAmount = ISNULL(iouR.wAmountRtn, 0))
 END
 
 
 END
+
 
 GO

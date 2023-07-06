@@ -236,7 +236,7 @@ BEGIN
 	INNER JOIN dbo.Program p
 		ON pc.ProgramRID = p.RowID
 	WHERE 
-	ma.wStatus = 'A'
+	ma.wStatus IN ('A', 'I')
 	AND	(pc.RefNo = @sRefNo OR @sRefNo = '')
 	AND (pc.AgentCodeIn = @sAgentCodeIn OR @sAgentCodeIn = '')
 	AND (pc.CustName LIKE '%' + @sCustName + '%' OR @sCustName = '')

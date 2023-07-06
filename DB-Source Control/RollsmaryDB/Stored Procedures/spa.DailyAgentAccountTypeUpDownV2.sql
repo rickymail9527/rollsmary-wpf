@@ -1278,7 +1278,8 @@ AS
 					ma.wRelativeDepartment, ma.wAgentCreateAmt, ma.wOperateBidPwd, ma.wPercentAgent, ma.wPercentPlayer,
 					ma.wIsDirectCreditAcc, ma.wNoIVR, ma.wImportRid, ma.wFormNumber, ma.wViewGrp, ma.wWeChat, ma.wIDExpireDate,
 					ma.wExpTerminate, ma.wExpAutoTransfer, ma.wSMS_Remark, ma.wWhatsapp, ma.wLine, ma.wExpireDatetime,
-					ma.wEliteMember, ma.wOthersIDType, ma.wTelebetCurrCode, ma.wIsSysTelbPw, ma.wTelbCashType,
+					ma.wEliteMember, ma.wOthersIDType, 
+					ma.wTelebetCurrCode, ma.wIsSysTelbPw, ma.wTelbCashType,
 					ma.wLvl2CreditContractNo, ma.wGroupID
 			FROM dbo.mAgent ma
 			INNER JOIN eAgentAccountTypeTran att

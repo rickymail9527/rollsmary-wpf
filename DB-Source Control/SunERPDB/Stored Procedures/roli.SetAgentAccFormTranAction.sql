@@ -9,6 +9,7 @@ CREATE PROCEDURE [roli].[SetAgentAccFormTranAction]
 	@pXMLAgentAuthAccess XML,
 	@pXMLSunAppsPermission XML,
 	@pTermsVer			INT, -- added on 19/07/2019
+	@pUsrSMSLog			NVARCHAR(2000) = '',
 	@pActionType	CHAR(1),							  
     @pMainCompNo	INT,
 	@pTestMode INT = 0,	-- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
@@ -124,7 +125,12 @@ BEGIN
 		wAuthBy		BIGINT, -- added on 12/03/2020
 		wApprovedby BIGINT, -- added on 12/03/2020
 		wFollowByUsrID VARCHAR(15), -- added on 12/03/2020
-		wStaffReferral NVARCHAR(30) -- added on 16/03/2020
+		wStaffReferral NVARCHAR(30), -- added on 16/03/2020
+		wProfessionCode VARCHAR(30), -- added on 05/10/2020 (OP 40782)
+		wProfessionRemark NVARCHAR(1000), -- added on 05/10/2020 (OP 40782)
+		wProfessionPosition NVARCHAR(100), -- added on 05/10/2020 (OP 40782)
+		wSourceOfFundCode VARCHAR(30), -- added on 05/10/2020 (OP 40782)
+		wSourceOfFundRemark NVARCHAR(1000) -- added on 05/10/2020 (OP 40782)
 
 	);
 
@@ -195,7 +201,12 @@ BEGIN
 		wStreetCode varchar(14),
 		wPlaceOfIssue varchar(14),
 		wFollowByUsrID VARCHAR(15), -- added on 12/03/2019
-		wStaffReferral NVARCHAR(30)-- added on 16/03/2020
+		wStaffReferral NVARCHAR(30), -- added on 16/03/2020
+		wProfessionCode VARCHAR(30),  -- added on 05/10/2020 (OP 40782)
+		wProfessionRemark NVARCHAR(1000), -- added on 05/10/2020 (OP 40782)
+		wProfessionPosition NVARCHAR(100), -- added on 05/10/2020 (OP 40782)
+		wSourceOfFundCode VARCHAR(30), -- added on 05/10/2020 (OP 40782)
+		wSourceOfFundRemark NVARCHAR(1000) -- added on 05/10/2020 (OP 40782)
 	);
 
 	DECLARE @vDataSet_SetAgentAuthAccess TABLE
@@ -312,7 +323,12 @@ BEGIN
 		wAuthBy, -- added on 12/03/2020
 		wApprovedby, -- added on 12/03/2020
 		wFollowByUsrID, -- added on 12/03/2020
-		wStaffReferral -- added on 16/03/2020
+		wStaffReferral, -- added on 16/03/2020
+		wProfessionCode, -- added on 05/10/2020 (OP 40782)
+		wProfessionRemark, -- added on 05/10/2020 (OP 40782)
+		wProfessionPosition, -- added on 05/10/2020 (OP 40782)
+		wSourceOfFundCode, -- added on 05/10/2020 (OP 40782)
+		wSourceOfFundRemark -- added on 05/10/2020 (OP 40782)
 	)
 	SELECT 
 		RowID = T.tmp.value('@RowID', 'BIGINT'),	
@@ -374,7 +390,12 @@ BEGIN
 		wAuthBy = T.tmp.value('@wAuthBy', 'BIGINT'),
 		wApprovedby = T.tmp.value('@wApprovedby', 'BIGINT'),
 		wFollowByUsrID = T.tmp.value('@wFollowByUsrID', 'VARCHAR(15)'),
-		wStaffReferral = T.tmp.value('@wStaffReferral', 'NVARCHAR(30)')
+		wStaffReferral = T.tmp.value('@wStaffReferral', 'NVARCHAR(30)'),
+		wProfessionCode = T.tmp.value('@wProfessionCode', 'VARCHAR(30)'), -- added on 05/10/2020 (OP 40782)
+		wProfessionRemark = T.tmp.value('@wProfessionRemark', 'NVARCHAR(1000)'), -- added on 05/10/2020 (OP 40782)
+		wProfessionPosition = T.tmp.value('@wProfessionPosition', 'NVARCHAR(100)'), -- added on 05/10/2020 (OP 40782)
+		wSourceOfFundCode = T.tmp.value('@wSourceOfFundCode', 'VARCHAR(30)'), -- added on 05/10/2020 (OP 40782)
+		wSourceOfFundRemark = T.tmp.value('@wSourceOfFundRemark', 'NVARCHAR(1000)') -- added on 05/10/2020 (OP 40782)
 	FROM @pXMLAgent.nodes('/DataSet/Record') T(tmp)
 	WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL
 	ORDER BY wType ; --Agent wRowNum會係第一
@@ -523,7 +544,7 @@ BEGIN
 		   ) > 0
 		BEGIN
 			SET @pErrCode = 2;
-			SET @pErrMsg = N'戶口號碼錯誤';  -- 'INVALID_AGENT_NO'
+			SET @pErrMsg = N'新開戶保留的戶口不能被選取';  -- 'INVALID_AGENT_NO' -- updatd on 31/07/2020 
 			RAISERROR(@pErrMsg, 11, 1);
 		END;
 	
@@ -584,7 +605,32 @@ BEGIN
 			SET @pErrMsg = N'開戶客人未滿21歲'; -- 'AGENT_LESS_THAN_21'
 			RAISERROR(@pErrMsg, 11, 1);
 		END
-	
+
+		IF (SELECT COUNT(1) FROM #sAgentParam AS sap WHERE sap.wProfessionCode = '' AND sap.wAgentCodeIn = '.') > 0 BEGIN
+			SET @pErrCode = 7;
+			SET @pErrMsg = N'第一部分->職業一欄為必選'; 
+			RAISERROR(@pErrMsg, 11, 1);
+		END
+
+		IF (SELECT COUNT(1) FROM #sAgentParam AS sap WHERE sap.wSourceOfFundCode = '' AND sap.wAgentCodeIn = '.') > 0 BEGIN
+			SET @pErrCode = 8;
+			SET @pErrMsg = N'第一部分->資金來源一欄為必選'; 
+			RAISERROR(@pErrMsg, 11, 1);
+		END
+
+		-- 職業和資金來源選項 checking
+		IF (SELECT COUNT(1) FROM #sAgentParam AS sap WHERE sap.wProfessionCode = 'OTHERS' AND sap.wProfessionRemark = '') > 0 BEGIN
+			SET @pErrCode = 9;
+			SET @pErrMsg = N'職業選其他時, 備註必選填寫'; 
+			RAISERROR(@pErrMsg, 11, 1);
+		END
+
+		IF (SELECT COUNT(1) FROM #sAgentParam AS sap WHERE sap.wSourceOfFundCode = 'OTHERS' AND sap.wSourceOfFundRemark = '') > 0 BEGIN
+			SET @pErrCode = 10;
+			SET @pErrMsg = N'資金來源選其他時, 備註必選填寫'; 
+			RAISERROR(@pErrMsg, 11, 1);
+		END	
+
 		--GEN FORMNUMBER
 		-- EXEC spa.GetRowId @pMainCompNo, @sFormNumberTableName, @sFormNumber OUTPUT
 
@@ -662,7 +708,12 @@ BEGIN
 			wStreetCode,
 			wPlaceOfIssue,
 			wFollowByUsrID, --  added on 12/03/2020
-			wStaffReferral -- added on 16/03/2020
+			wStaffReferral, -- added on 16/03/2020
+			wProfessionCode, -- added on 05/10/2020 (OP 40782)
+			wProfessionRemark, -- added on 05/10/2020 (OP 40782)
+			wProfessionPosition, -- added on 05/10/2020 (OP 40782)
+			wSourceOfFundCode, -- added on 05/10/2020 (OP 40782)
+			wSourceOfFundRemark -- added on 05/10/2020 (OP 40782)
 		)
 		SELECT 
 			RowID,
@@ -727,7 +778,12 @@ BEGIN
 			wStreetCode,
 			wPlaceOfIssue,
 			wFollowByUsrID, --  added on 12/03/2020
-			wStaffReferral -- added on 16/03/2020
+			wStaffReferral, -- added on 16/03/2020
+			wProfessionCode, -- added on 05/10/2020 (OP 40782)
+			wProfessionRemark, -- added on 05/10/2020 (OP 40782)
+			wProfessionPosition, -- added on 05/10/2020 (OP 40782)
+			wSourceOfFundCode, -- added on 05/10/2020 (OP 40782)
+			wSourceOfFundRemark -- added on 05/10/2020 (OP 40782)
 		FROM #sAgentParam	
 
 
@@ -817,7 +873,12 @@ BEGIN
 					wStreetCode,
 					wPlaceOfIssue,
 					wFollowByUsrID, --  added on 12/03/2020
-					wStaffReferral -- added on 16/03/2020
+					wStaffReferral, -- added on 16/03/2020
+					wProfessionCode, -- added on 05/10/2020 (OP 40782)
+					wProfessionRemark, -- added on 05/10/2020 (OP 40782)
+					wProfessionPosition, -- added on 05/10/2020 (OP 40782)
+					wSourceOfFundCode, -- added on 05/10/2020 (OP 40782)
+					wSourceOfFundRemark -- added on 05/10/2020 (OP 40782)
 					FROM #sAgent sa WHERE sa1.wAgentCodeIn = sa.wAgentCodeIn
 					FOR XML RAW('Record'), ROOT('DataSet')),
 			(SELECT vdssusms.RowID,
@@ -882,7 +943,8 @@ BEGIN
 				ISNULL(SMSGroupSet, '') AS UsrSMSGroupSetXML,
 				ISNULL(AuthAccess, '') AS AuthAccessXML,
 				ISNULL(SunAppsPermission,'') AS SunAppsPermissionXML,
-				@pTermsVer AS TermsVer -- added on 19/07/2019
+				@pTermsVer AS TermsVer, -- added on 19/07/2019
+				@pUsrSMSLog AS UsrSMSLog
 			FROM #sALLXMLDetail
 			FOR XML RAW('Record'), ROOT('DataSet'))
 

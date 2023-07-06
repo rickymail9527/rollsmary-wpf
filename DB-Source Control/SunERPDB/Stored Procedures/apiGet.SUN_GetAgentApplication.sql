@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROC [apiGet].[SUN_GetAgentApplication]
 (   
 	  @pRowID BIGINT,
@@ -47,6 +48,7 @@ SET NOCOUNT ON
 	DECLARE @sIsReviewer BIT = 0,
 			@sIsApprover BIT = 0,
 			@sIsReadonly BIT = 0,
+			@sIsReadCreator BIT = 0,
 			@sOneDayInMilli BIGINT,
 			@sNow DATETIME2
 	IF @pUserID IS NOT NULL
@@ -56,7 +58,8 @@ SET NOCOUNT ON
 		SELECT 
 			@sIsReviewer = CASE WHEN @sIsReviewer = 1 OR ApproverType = 'REVIEWER' THEN 1 ELSE 0 END,
 			@sIsApprover = CASE WHEN @sIsApprover = 1 OR ApproverType = 'APPROVER' THEN 1 ELSE 0 END,
-			@sIsReadonly = CASE WHEN @sIsReadonly = 1 OR ApproverType = 'READONLY' THEN 1 ELSE 0 END
+			@sIsReadonly = CASE WHEN @sIsReadonly = 1 OR ApproverType = 'READONLY' THEN 1 ELSE 0 END,
+			@sIsReadCreator = CASE WHEN @sIsReadCreator = 1 OR ApproverType = 'READCREATOR' THEN 1 ELSE 0 END
 		FROM 
 			[dbo].[AgentApplication] aga WITH(NOLOCK)
 		INNER JOIN
@@ -66,7 +69,7 @@ SET NOCOUNT ON
 		INNER JOIN
 			Approver a WITH(NOLOCK)
 		ON
-			a.GroupType = lui.RecCode AND a.RecStatus = 'A' AND ApproverType IN ('REVIEWER', 'APPROVER', 'READONLY') AND UserID = @pUserID
+			a.GroupType = lui.RecCode AND a.RecStatus = 'A' AND ApproverType IN ('REVIEWER', 'APPROVER', 'READONLY', 'READCREATOR') AND UserID = @pUserID
 		WHERE 
 			aga.RowID = @pRowID		
 	END
@@ -88,7 +91,7 @@ SET NOCOUNT ON
 		wAgentCode_Display AS AgentCode_Display,
 		a.wCName AS AgentCName,
 		a.wEName AS AgentEName,
-		a.wNickName AS AgentNickName,
+		ISNULL(a.wNickName, '') AS AgentNickName,
 		aga.RecStatus,
 		AppliedReason,
 		ExaminedReason,
@@ -141,6 +144,8 @@ SET NOCOUNT ON
 			@sIsReviewer = 1
 		OR 
 			@sIsReadonly = 1
+		OR 
+			@sIsReadCreator = 1
 		OR
 			(aga.RecStatus IN ('M', 'T') AND (@sIsApprover = 1))
 		)

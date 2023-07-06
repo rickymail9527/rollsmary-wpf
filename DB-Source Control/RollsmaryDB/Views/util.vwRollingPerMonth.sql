@@ -4,6 +4,9 @@ SET ANSI_NULLS ON
 GO
 
 
+
+
+
 CREATE VIEW [util].[vwRollingPerMonth]
 AS
 
@@ -12,7 +15,7 @@ SELECT
 FROM
 	mAgentBalRollingMonth abr
 INNER JOIN
-	mCompany c ON abr.wCompNo = abr.wCompNo AND c.wLocationGrp = 'mac01'
+	mCompany c ON abr.wCompNo = abr.wCompNo -- AND c.wLocationGrp = 'mac01'
 INNER JOIN 
 	dbo.mCage mc ON mc.wCageCodeIn = abr.wCageCodeIn
 GROUP BY

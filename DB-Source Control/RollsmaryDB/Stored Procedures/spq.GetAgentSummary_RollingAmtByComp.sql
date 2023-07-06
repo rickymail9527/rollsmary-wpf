@@ -7,21 +7,24 @@ CREATE PROCEDURE [spq].[GetAgentSummary_RollingAmtByComp] (
 		exec spqGetAgentSummary_RollingAmt '1000010180', '201410', 0, ''
 		exec spqGetAgentSummary_RollingAmt '1000010180', '201410', 0, 'mac01'
 		exec spqGetAgentSummary_RollingAmt '1000010180', '201410', 10, 'mac01'
-		exec [spq].[GetAgentSummary_RollingAmtByComp] '1000010180', '201410', 0, '','mac01',''
+		exec [spq].[GetAgentSummary_RollingAmtByComp] '1000010180', '201410', 0, '','mac01','','N'
+		exec [spq].[GetAgentSummary_RollingAmtByComp] '1000010180', '202008', 0, '','mac01','','N'
+		exec [spq].[GetAgentSummary_RollingAmtByComp] '1000010180', '202008', 0, '','mac01','','Y'
 	*/
 	@pAgentCodeIn varchar(14),
 	@pYearMth VARCHAR(6),
 	@pCompNo INT, 
 	@pCageCodeIn varchar(14),
 	@pLocationGrp varchar(15),
-	@pCurrCode CHAR(3)
+	@pCurrCode CHAR(3),
+	@pWithHiddenPlay CHAR = 'N'--OP#44927,保密玩
 )
 AS
 BEGIN
 	SET NOCOUNT ON
 	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
 	/*
-	DECLARE @rtn TABLE (
+	DECLARE @rtnDBML TABLE (
 		RowID BIGINT,
 		wType VARCHAR(10),
 		wCompNo int,
@@ -37,8 +40,9 @@ BEGIN
 		wRollingCurrAmt NUMERIC(18, 4),
 		wRollingHKD NUMERIC(18, 4)
 		)
-		Select * from @rtn
-	*/
+		Select * from @rtnDBML
+		RETURN;
+	--*/
 	DECLARE @sCutOffDate DATETIME
 	SET @sCutOffDate = CONVERT(DATE, Getdate())
 
@@ -236,9 +240,9 @@ BEGIN
 
 	;WITH cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wShowType, wAgentCodeIn from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
+		Select RowID, wTranNo, wShowType, wAgentCodeIn, ISNULL(wProgramCentreRID, 0) AS wProgramCentreRID, wIsHiddenPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
-		Select RowID, wTranNo, wShowType, wAgentCodeIn from dbo.eRollTran WITH (nolock)
+		Select RowID, wTranNo, wShowType, wAgentCodeIn, ISNULL(wProgramCentreRID, 0) AS wProgramCentreRID, wIsHiddenPlay FROM dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
 		Select RowID, wCompNo, wCageCodeIn, wCurrCode, wRolling, wFxRateChip, wPeriodCodeIn, wTranNo from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
@@ -319,6 +323,8 @@ BEGIN
 					ON rd.wPeriodCodeIn = s.wPeriodCodeIn
 				INNER JOIN cteAllRollTran t
 					ON t.wTranNo = rd.wTranNo
+				LEFT JOIN sunerp.dbo.ProgramCentre pc
+					ON pc.RowID = t.wProgramCentreRID
 				WHERE 
 					--t.wAgentCodeIn IN (
 					--	SELECT wAgentCodeIn
@@ -329,6 +335,8 @@ BEGIN
 					AND s.wMonth = @sMonth
 					--AND @sShowRoll = 'Y'
 					AND ISNULL(t.wShowType, '') IN ('', 'BX', 'E')
+					AND ISNULL(pc.RecStatus, 'P') <> 'C'
+					AND (ISNULL(t.wIsHiddenPlay,'N') = 'N' OR @pWithHiddenPlay = 'Y')--OP#44927,保密玩
 				GROUP BY rd.wCompNo, rd.wCageCodeIn, rd.wCurrCode
 				) tmp
 			GROUP BY wCompNo, wCageCodeIn, wCurrCode

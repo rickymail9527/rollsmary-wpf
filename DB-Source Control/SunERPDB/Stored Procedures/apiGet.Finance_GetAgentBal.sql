@@ -13,7 +13,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetAgentBal]
 
 	@pAgentCodeIn	VARCHAR(14),
 	@pLocation		VARCHAR(50) = '',
-	@pCurrCode		VARCHAR(3) = ''
+	@pCurrCode		VARCHAR(3) = '',
+	@pAppType		VARCHAR(20)=''
 )
 AS
 BEGIN
@@ -31,8 +32,7 @@ BEGIN
 		ChipBAmt NUMERIC(18,4) NOT NULL,      --存款結餘
 		ChipIAmt NUMERIC(18,4) NOT NULL,       --存單
 		MthInterestAmt NUMERIC(18,4) NOT NULL, --月息
-		CapitalAmt NUMERIC(18,4) NOT NULL,     --股本
-		CommissionAmt NUMERIC(18,4) NOT NULL  --個人佣金
+		CapitalAmt NUMERIC(18,4) NOT NULL     --股本
 	);
 
 	----FOR DBML 
@@ -51,8 +51,7 @@ BEGIN
 		ChipBAmt NUMERIC(18,4),
 		ChipIAmt NUMERIC(18,4),
 		MthInterestAmt NUMERIC(18,4),
-		CapitalAmt NUMERIC(18,4),
-		CommissionAmt  NUMERIC(18,4) 
+		CapitalAmt NUMERIC(18,4)
 	)
 
 	CREATE TABLE #sCurrLst (
@@ -74,8 +73,24 @@ BEGIN
 		wCurrCodeAvailable CHAR(1)
 	)
 	----------CREATE TABLE END --------------
+	
+	---------------------------------------------------------------------------------------------------
+	-- AppType Handle
+	DECLARE @sCompList TABLE
+    (
+		wCompNo INT
+	)
 
-
+	INSERT INTO @sCompList
+	(
+	    wCompNo
+	)
+	SELECT mc.wCompNo 
+	FROM Rollsmary.dbo.mCompany mc
+	WHERE (@pAppType = 'MACAU' OR mc.wLocation <> 'macau' OR @pAppType = '') 
+		AND (@pAppType = 'INTERNATIONAL' OR mc.wLocation = 'macau' OR @pAppType = '')
+		
+	---------------------------------------------------------------------------------------------------
     DECLARE @sAgentCode NVARCHAR(20) ,
 			@sType VARCHAR(10)
 
@@ -92,9 +107,6 @@ BEGIN
 
 	DECLARE @sYearMth VARCHAR(6),
 			@sCutOffDate DATETIME = CONVERT(DATE, GETDATE()),
-			@sTable VARCHAR(50),
-			@sDateTime VARCHAR(20),
-			@sUseArchAgentCommDrinkDtl VARCHAR(1),
 			@sTotalAmountHKD NUMERIC(18,4)
 
 	-- Get YearMth
@@ -106,15 +118,9 @@ BEGIN
 	BEGIN
 		SET @sYearMth = CONVERT(VARCHAR(4), YEAR(@sCutOffDate)) + RIGHT('0' + CAST(MONTH(@sCutOffDate) AS VARCHAR(2)), 2);
 	END
-
-	SET @sTable = 'eAgentCommDrinkDtl';
-	SELECT @sDateTime = @sYearMth + '01';
-	EXEC Rollsmary.spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		            @pDateTime = @sDateTime ,	 -- varchar(20)
-					@pUseArch = @sUseArchAgentCommDrinkDtl OUTPUT;	--varchar(1)
-
+	
 	INSERT INTO #tmpCurrRate        
-	SELECT * FROM Rollsmary.[dbo].[fnGetCurrList_All]('HKD', '', NULL, '')
+	SELECT * FROM Rollsmary.[dbo].[fnGetCurrList_All]('', 'HKD', NULL, '')
 
 	INSERT INTO #sCurrLst(CurrCode) 
 	SELECT mc.wCurrCode
@@ -131,57 +137,67 @@ BEGIN
 			  wMthInterestAmt = SUM(ISNULL(mab.wMthInterestAmt,0)),
 			  wCapitalAmt = SUM(ISNULL(mab.wCapitalAmt,0) + ISNULL(mab.wForeignCapitalAmt,0))
 	   FROM Rollsmary.dbo.mAgentBal mab
-	   LEFT JOIN (SELECT mc.wLocation, mc.wCompNo FROM RollsMary.dbo.mCompany mc) AS mcomp ON mcomp.wCompNo = mab.wCompNo
+	   INNER JOIN @sCompList scl
+			ON scl.wCompNo = mab.wCompNo
+	   INNER JOIN　RollsMary.dbo.mCompany AS mcomp 
+			ON mcomp.wCompNo = mab.wCompNo
 	   WHERE mab.wAgentCodeIn = @sAgentCodeIn 
 			AND (mcomp.wLocation = @pLocation  OR ISNULL(@pLocation, '') = '')
 			AND (mab.wCurrCode = @pCurrCode OR ISNULL(@pCurrCode, '') = '')
 	   GROUP BY mab.wCurrCode
-	),cteAllAgentCommDrinkDtl AS(
-	   SELECT eacdd.wAgentCodeIn, eacdd.wSettleCurrCode, eacdd.wCommOrg FROM Rollsmary.dbo.eAgentCommDrinkDtl AS eacdd
-	   UNION ALL
-	   SELECT vacdd.wAgentCodeIn, vacdd.wSettleCurrCode, vacdd.wCommOrg FROM Rollsmary.arch.vwAgentCommDrinkDtl AS vacdd WHERE @sUseArchAgentCommDrinkDtl = 'Y'
-	),cteAgentCommCurrLst AS(
-	   SELECT acd.wSettleCurrCode AS wCurrCode,
-	          SUM(ISNULL(acd.wCommOrg,0)) AS wCommissionAmt
-	   FROM cteAllAgentCommDrinkDtl acd
-	   WHERE acd.wAgentCodeIn  = @sAgentCodeIn 
-	   GROUP BY acd.wSettleCurrCode
 	)
-	INSERT INTO #sAgentBalCurrLst (AgentCodeIn ,CurrCode,Amount,ChipBAmt,ChipIAmt,MthInterestAmt,CapitalAmt,CommissionAmt)
+	INSERT INTO #sAgentBalCurrLst (AgentCodeIn ,CurrCode,Amount,ChipBAmt,ChipIAmt,MthInterestAmt,CapitalAmt)
 	   SELECT cl.AgentCodeIn,
 		    cl.CurrCode,
-			Amount = ISNULL(cabcl.wChipB,0) + ISNULL(cabcl.wChipI,0) + ISNULL(cabcl.wMthInterestAmt,0) + ISNULL(cabcl.wCapitalAmt,0) +ISNULL(accl.wCommissionAmt,0),
+			Amount = ISNULL(cabcl.wChipB,0) + ISNULL(cabcl.wChipI,0) + ISNULL(cabcl.wMthInterestAmt,0) + ISNULL(cabcl.wCapitalAmt,0),
 			ISNULL(cabcl.wChipB,0) ,
 			ISNULL(cabcl.wChipI,0) ,
 			ISNULL(cabcl.wMthInterestAmt,0) ,
-			ISNULL(cabcl.wCapitalAmt,0) ,
-			ISNULL(accl.wCommissionAmt,0)           
+			ISNULL(cabcl.wCapitalAmt,0)          
 	 FROM #sCurrLst cl
 	 LEFT JOIN cteAgentBalCurrLst cabcl ON cabcl.wCurrCode = cl.CurrCode
-	 LEFT JOIN cteAgentCommCurrLst accl ON accl.wCurrCode = cl.CurrCode
-	 WHERE ISNULL(cabcl.wChipB,0) + ISNULL(cabcl.wChipI,0) + ISNULL(cabcl.wMthInterestAmt,0) + ISNULL(cabcl.wCapitalAmt,0) + ISNULL(accl.wCommissionAmt,0) <> 0
+	 WHERE ISNULL(cabcl.wChipB,0) + ISNULL(cabcl.wChipI,0) + ISNULL(cabcl.wMthInterestAmt,0) + ISNULL(cabcl.wCapitalAmt,0) <> 0
 
+	-------------------------------------------------------------------------------
+	-- Handle MACAU Data to HKD only
+	IF (@pAppType = 'MACAU')
+	BEGIN
+		UPDATE stdl
+		SET stdl.CurrCode = 'HKD', 
+			stdl.Amount = stdl.Amount * tcr.wFxRate, 
+			stdl.ChipBAmt = stdl.ChipBAmt * tcr.wFxRate, 
+			stdl.ChipIAmt = stdl.ChipIAmt * tcr.wFxRate, 
+			stdl.MthInterestAmt = stdl.MthInterestAmt * tcr.wFxRate, 
+			stdl.CapitalAmt = stdl.CapitalAmt * tcr.wFxRate
+		--SELECT * 
+		FROM #sAgentBalCurrLst stdl
+		INNER JOIN #tmpCurrRate tcr
+			ON tcr.wCurrCode = stdl.CurrCode
+		WHERE stdl.CurrCode <> 'HKD'
+	END
+		
+	-------------------------------------------------------------------------------
 	 --insert CurrLst
-	INSERT INTO @sRtnLst (JsonType ,AgentCodeIn,TotalAmountHKD ,CurrCode, Amount, ChipBAmt , ChipIAmt, MthInterestAmt,CapitalAmt,CommissionAmt )  
+	INSERT INTO @sRtnLst (JsonType ,AgentCodeIn,TotalAmountHKD ,CurrCode, Amount, ChipBAmt , ChipIAmt, MthInterestAmt,CapitalAmt )  
 	SELECT 'CURRLST',
 	        abl.AgentCodeIn,
 			0,
 			abl.CurrCode,
-			abl.Amount,
-			abl.ChipBAmt,
-		    abl.ChipIAmt,
-			abl.MthInterestAmt,
-			abl.CapitalAmt,
-			abl.CommissionAmt
+			SUM(abl.Amount),
+			SUM(abl.ChipBAmt),
+		    SUM(abl.ChipIAmt),
+			SUM(abl.MthInterestAmt),
+			SUM(abl.CapitalAmt)
 	FROM #sAgentBalCurrLst abl 
+	GROUP BY abl.AgentCodeIn, abl.CurrCode
 
-	SELECT @sTotalAmountHKD = SUM(ISNULL(abl.Amount,0)* (1/ISNULL(curr.wFxRate,1))) 
+	SELECT @sTotalAmountHKD = SUM(ISNULL(abl.Amount,0) * curr.wFxRate)
 	FROM #sAgentBalCurrLst abl
-	LEFT JOIN #tmpCurrRate curr ON abl.CurrCode = curr.wToCurrCode
+	LEFT JOIN #tmpCurrRate curr ON abl.CurrCode = curr.wCurrCode
 	GROUP BY abl.AgentCodeIn
 
 	--insert total
-	 INSERT INTO @sRtnLst (JsonType ,AgentCodeIn,TotalAmountHKD ,CurrCode, Amount, ChipBAmt , ChipIAmt, MthInterestAmt,CapitalAmt,CommissionAmt )  
+	 INSERT INTO @sRtnLst (JsonType ,AgentCodeIn,TotalAmountHKD ,CurrCode, Amount, ChipBAmt , ChipIAmt, MthInterestAmt,CapitalAmt )  
      SELECT 'TOTAL',
 	        @sAgentCodeIn,
 			ISNULL(@sTotalAmountHKD,0),
@@ -190,8 +206,7 @@ BEGIN
 			0,     --存款結餘
 			0,     --存單
 			0,     --月息
-			0,     --股本
-			0      --個人佣金
+			0     --股本
 
 	SELECT * FROM  @sRtnLst
 
@@ -204,6 +219,7 @@ BEGIN
 
 
 END
+
 
 
 

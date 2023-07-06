@@ -11,7 +11,8 @@ CREATE TABLE [dbo].[PitTranRequestDtl]
 [SettleUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequestDtl_SettleUUID] DEFAULT (''),
 [ToAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequestDtl_ToAgentCodeIn] DEFAULT (''),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitTranRequestDtl_UpdBy] DEFAULT ((0)),
-[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranRequestDtl_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
+[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranRequestDtl_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
+[IsEdited] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL DEFAULT ('N')
 )
 GO
 SET QUOTED_IDENTIFIER ON
@@ -84,14 +85,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[PitTranRequestDtl] ADD CONSTRAINT [PK_PitTranRequestDtl] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[PitTranRequestDtl] ADD CONSTRAINT [PK_PitTranRequestDtl] PRIMARY KEY CLUSTERED ([RowID])
 GO
 CREATE NONCLUSTERED INDEX [PitTranRequestDtl_idx01] ON [dbo].[PitTranRequestDtl] ([PitTranRequestRID])
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'IOU  -  出M
-HOLD  - 取暫存
-CASH  -  現金
-CHIPB  -  存卡', 'SCHEMA', N'dbo', 'TABLE', N'PitTranRequestDtl', 'COLUMN', N'RollType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'A - A數 / B - B數', 'SCHEMA', N'dbo', 'TABLE', N'PitTranRequestDtl', 'COLUMN', N'ShowType'
 GO

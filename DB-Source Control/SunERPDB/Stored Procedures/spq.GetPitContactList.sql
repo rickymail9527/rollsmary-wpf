@@ -129,7 +129,9 @@ BEGIN
 	LEFT JOIN dbo.PitContactDtl pcd
 		ON pcd.PitContactRID = pc.RowID
 		AND pcd.ItemCode = lui.RecCode
-	WHERE lui.RecType = 'PIT_CONTACT_TYPE' AND lui.RecStatus = 'A'
+		AND pcd.RecType = 'PIT_CONTACT_TYPE' 
+	WHERE 
+	lui.RecType = 'PIT_CONTACT_TYPE' AND lui.RecStatus = 'A'
 	
 
 	-- 個性化接觸
@@ -183,6 +185,7 @@ BEGIN
 	LEFT JOIN dbo.PitContactDtl pcd
 		ON pcd.PitContactRID = pc.RowID
 		AND pcd.ItemCode = lui.RecCode
+		AND pcd.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE' 
 	WHERE lui.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE' AND lui.RecStatus = 'A'
 
 	-- 接觸內容
@@ -236,6 +239,7 @@ BEGIN
 	LEFT JOIN dbo.PitContactDtl pcd
 		ON pcd.PitContactRID = pc.RowID
 		AND pcd.ItemCode = lui.RecCode
+		AND pcd.RecType = 'PIT_CONTACT_CONTENT_TYPE' 
 	WHERE lui.RecType = 'PIT_CONTACT_CONTENT_TYPE' AND lui.RecStatus = 'A'
 
 	SELECT

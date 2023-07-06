@@ -130,8 +130,8 @@ BEGIN
   LEFT JOIN dbo.mUsr u1 ON tt.[wCrtBy] = u1.RowID
   LEFT JOIN dbo.mUsr u2 ON tt.[wUpdBy] = u2.RowID
   LEFT JOIN dbo.mUsr u3 ON tt.[wTranBy] = u3.RowID
-  LEFT JOIN dbo.eTeamMembers tm ON tt.wUpdBy = tm.wUsrRID AND tm.wStatus = 'A' AND tm.wYearMth = ''
-  LEFT JOIN dbo.mTeam t ON t.RowID = tm.wTeamRID AND t.wStatus = 'A' AND t.wYearMth = ''
+ -- LEFT JOIN dbo.eTeamMembers tm ON tt.wUpdBy = tm.wUsrRID AND tm.wStatus = 'A' AND tm.wYearMth = ''
+ -- LEFT JOIN dbo.mTeam t ON t.RowID = tm.wTeamRID AND t.wStatus = 'A' AND t.wYearMth = ''
   LEFT JOIN dbo.mUsr u4 ON ttd.wUsrRID = u4.RowID AND ttd.wType = 'STAFF'
   LEFT JOIN dbo.mAgent agent ON ttd.wAgentCodeIn = agent.wAgentCodeIn AND ttd.wType = 'AGENT'
 	)

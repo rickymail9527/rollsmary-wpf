@@ -30,6 +30,7 @@ BEGIN
 	AND
 	(eus.wManageLvlAgentCodeIn = @pLvlAgentCodeIn OR @pLvlAgentCodeIn = '' OR ISNULL(eus.wManageLvlAgentCodeIn,'') = '')
 	AND (mus.wCompNo = @pCompNo OR mus.wCompNo = 0)
+	AND eus.wStatus <>'T'
 	GROUP BY eus.wDialCode, eus.wTel
 END
 

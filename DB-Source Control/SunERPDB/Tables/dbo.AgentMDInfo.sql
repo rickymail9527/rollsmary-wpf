@@ -10,16 +10,16 @@ CREATE TABLE [dbo].[AgentMDInfo]
 [AccountBookRemark] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [Character] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [AgentExperience] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[CName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_AgentMDInfo_CName] DEFAULT (''),
-[EName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentMDInfo_EName] DEFAULT (''),
-[NickName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentMDInfo_NickName] DEFAULT (''),
+[CName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF_AgentMDInfo_CName] DEFAULT (''),
+[EName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [DF_AgentMDInfo_EName] DEFAULT (''),
+[NickName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [DF_AgentMDInfo_NickName] DEFAULT (''),
 [Sex] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentMDInfo_Sex] DEFAULT (''),
 [BirthDate] [date] NULL,
 [AgentType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentMDInfo_AgentType] DEFAULT (''),
 [AccountType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentMDInfo_AccountType] DEFAULT (''),
 [Nationality] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentMDInfo_Nationality] DEFAULT (''),
 [IDType] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentMDInfo_IDType] DEFAULT (''),
-[IDNo] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentMDInfo_IDNo] DEFAULT (''),
+[IDNo] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF_AgentMDInfo_IDNo] DEFAULT (''),
 [PassptExpiry] [date] NULL,
 [Lang1] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentMDInfo_Lang1] DEFAULT (''),
 [Email] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentMDInfo_Email] DEFAULT (''),
@@ -108,5 +108,5 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[AgentMDInfo] ADD CONSTRAINT [PK_AgentMDInfo] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[AgentMDInfo] ADD CONSTRAINT [PK_AgentMDInfo] PRIMARY KEY CLUSTERED ([RowID])
 GO

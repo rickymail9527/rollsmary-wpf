@@ -141,11 +141,10 @@ BEGIN
 		  SELECT RowID, wRefNo, wCompNo, wCageCodeIn, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wTranType FROM dbo.eIOUTran AS eit
 		  UNION ALL
 		  SELECT RowID, wRefNo, wCompNo, wCageCodeIn, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wTranType FROM arch.vwIOUTran AS vit
-	),
-	cteAllSpecialIOUTran AS (
-		SELECT RowID, wRefNo, wCompNo, wCageCodeIn, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wTranType FROM dbo.eSpecialIOUTran AS esit
-		UNION ALL
-		SELECT RowID, wRefNo, wCompNo, wCageCodeIn, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wTranType FROM arch.vwSpecialIOUTran AS vsit
+		  UNION ALL
+		  SELECT RowID, wRefNo, wCompNo, wCageCodeIn, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wTranType FROM dbo.eSpecialIOUTran AS esit
+		  UNION ALL
+		  SELECT RowID, wRefNo, wCompNo, wCageCodeIn, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wTranType FROM arch.vwSpecialIOUTran AS vsit
 	),
      cteVw
 	AS (
@@ -163,7 +162,6 @@ BEGIN
 			a.wAgentCode as wAgentCode, a.wCName as wAgentCName, a.wEName as wAgentEName, a.wLineGrp, a.wViewGrp, a.wAgentCode_Display,
 			(CASE WHEN isnull(b.wMType,'') = '' THEN 'IOU' ELSE b.wMType END) as wMType
 		From cteAllIOUPenalty b
-		Left Join cteAllIOUPenalty bf on bf.RowID=b.wPenaltyRID
 		Left Join dbo.mCompany c on c.wCompNo = b.wCompNo
 		Left Join dbo.mCage cg ON cg.wCageCodeIn = b.wCageCodeIn
 		Left Join dbo.mUsr p on p.RowID = b.wUpdBy	
@@ -174,11 +172,7 @@ BEGIN
 	AS (
 	SELECT ip.wAgentCodeIn, ip.wAgentCode, ISNULL(c.wCompNo,0) as wCompNo, c.wCName as wCompCName, 
 			ISNULL(cg.wCageCodeIn,'') as wCageCodeIn, cg.wCName as wCageCName, ISNULL(ip.wIOURid,0) as wIOURid, 
-			wRefNo = CASE ip.wMType 
-						WHEN 'IOU' THEN ISNULL(i.wRefNo,'')
-						WHEN 'F' THEN ISNULL(siou.wRefNo,'')
-						WHEN 'Y' THEN ISNULL(siou.wRefNo,'')
-					END, 
+			wRefNo = ip.wRefNo, 
 			ip.wCurrCode,
 			wOutstandAmt = sum((isnull(ip.wOutstandAmt,0))),
 			--wOutstandAmtHKD = sum((CASE WHEN c.wLocation=@pLocation And ip.wMType = 'IOU' THEN isnull(ip.wOutstandAmt,0) ELSE isnull(ip.wOutstandAmtHKD,0) END)),
@@ -189,15 +183,14 @@ BEGIN
 			Left Join cteAllIOUTran i 				
 				ON RIGHT(i.wTranType, 1) = 'O'
 				AND i.wRefNo = ip.wRefNo
-			LEFT JOIN cteAllSpecialIOUTran siou ON siou.RowID = ip.wIOURid
-			Left Join dbo.mCompany c on c.wCompNo = ISNULL(i.wCompNo, siou.wCompNo)
-			Left JOin dbo.mCage cg on cg.wCageCodeIn = ISNULL(i.wCageCodeIn, siou.wCageCodeIn)
+			Left Join dbo.mCompany c on c.wCompNo = i.wCompNo
+			Left JOin dbo.mCage cg on cg.wCageCodeIn = i.wCageCodeIn
 			LEFT JOIN @tmpCurrRate curr
-				ON curr.wCurrCode = IIF (@pCurrCode = '','HKD',@pCurrCode)
+				ON curr.wCurrCode = 'HKD'
 				AND curr.wToCurrCode = i.wCurrCode
 			LEFT JOIN @tmpCurrRate currSrc
-				ON currSrc.wCurrCode = IIF (@pCurrCode = '','HKD',@pCurrCode)
-			AND currSrc.wToCurrCode = i.wSourceCurrCode
+				ON currSrc.wCurrCode = 'HKD'
+				AND currSrc.wToCurrCode = i.wSourceCurrCode
 
 		WHERE ip.wActionType = '' and ip.wDisable_Current != 1 And ip.wDisable_Permanent != 1
 			And (@pOutStandOnly = 'N' Or (@pOutStandOnly = 'Y' And ip.wStatus = 'O'))
@@ -210,7 +203,7 @@ BEGIN
 			AND (cg.wCageCodeIn = @pCageCodeIn OR @pCageCodeIn = '')
 			AND (ip.wCurrCode = @pCurrCode OR @pCurrCode = '')
 		GROUP BY ip.wAgentCodeIn, ip.wAgentCode, c.wCompNo, c.wCName, cg.wCageCodeIn, cg.wCName,
-				c.wSortSeq, isnull(ip.wIOURid,0), isnull(i.wRefNo,''), isnull(siou.wRefNo,''), ip.wMType,ip.wCurrCode
+				c.wSortSeq, isnull(ip.wIOURid,0), isnull(i.wRefNo,''), ip.wRefNo, ip.wMType,ip.wCurrCode
 		HAVING sum(isnull(ip.wOutstandAmt,0)) <> 0
 		--ORDER BY RowID, ip.wAgentCodeIn, ip.wAgentCode, c.wSortSeq, isnull(i.wRefNo,'')
 		),cteCnt

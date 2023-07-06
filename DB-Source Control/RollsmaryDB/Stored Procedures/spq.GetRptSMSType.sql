@@ -6,8 +6,8 @@ CREATE   PROCEDURE [spq].[GetRptSMSType]
 	/*
 		版面: 戶口SMS類型表
 
-		exec [spq].[GetRptSMSType] '90901234;92311222;91520125'
-		exec [spq].[GetRptSMSType] '','q'
+		exec [spq].[GetRptSMSType] '90901234;92311222;91520125', '', 'N'
+		exec [spq].[GetRptSMSType] '','q', 'N'
 	*/
 	@TEL NVARCHAR(200),
 	@pLineGrp NVARCHAR(10),
@@ -32,6 +32,9 @@ DECLARE @tmpTEL NVARCHAR(200)
 select * From @sTmpListSMS
 Return  --*/
 
+IF TRIM(@TEL) = '' BEGIN
+	;THROW 51000, '必需輸入電話號碼', 1;   
+END
 
 CREATE TABLE #tmpListSMS
 (
@@ -104,10 +107,7 @@ DECLARE LoopTEL cursor FORWARD_ONLY for
 	select * from #TmpListSMS
 	
 		
-	IF OBJECT_ID('tempdb..#tmpListSMS') IS NOT NULL
-		DROP TABLE #tmpListSMS
+	DROP TABLE IF EXISTS #tmpListSMS
 
 END
-
-
 GO

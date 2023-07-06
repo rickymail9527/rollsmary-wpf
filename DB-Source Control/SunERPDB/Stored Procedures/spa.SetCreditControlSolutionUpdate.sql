@@ -56,12 +56,12 @@ BEGIN
 
 	-- 0.1 Declare Variables
 	DECLARE
-	@sBeginTranCount		INT = 0,
-	@sNowDate				DATE = CAST(dbo.fnUTC8Now() AS DATE),
-	@sBaseJson				NVARCHAR(MAX) = N'{"TestMode":0,"NonceToken":""}',
-	@sUpdBy					BIGINT = 1000000000,
-	@sUpdDT					DATETIME2(7) = dbo.fnUTC8Now(),
-	@sJson					NVARCHAR(MAX)
+		@sBeginTranCount		INT = 0,
+		@sNowDate				DATE = CAST(dbo.fnUTC8Now() AS DATE),
+		@sBaseJson				NVARCHAR(MAX) = N'{"TestMode":0,"NonceToken":""}',
+		@sUpdBy					BIGINT = 1000000000,
+		@sUpdDT					DATETIME2(7) = dbo.fnUTC8Now(),
+		@sJson					NVARCHAR(MAX)
 
 
 	-- 	0.2 Declare Tables
@@ -156,26 +156,20 @@ BEGIN
 			ccs.UpdBy,
 			ccs.UpdDT
 		FROM dbo.CreditControlSolution ccs
-		INNER JOIN dbo.CreditControlSolutionRefIOU ccsri
-			ON ccs.RowID = ccsri.SolutionRID
 		WHERE
-		ccs.SolutionExpDate < DATEADD(DAY, -1, @sNowDate) -- 尋日過左期先處理
-		AND 
-		ccs.SolutionStatus = 'FOLLOWUP'
+			ccs.SolutionExpDate <= DATEADD(DAY, -1, @sNowDate) -- 尋日過左期先處理
+			AND ccs.SolutionStatus = 'FOLLOWUP'
+			AND ccs.RecStatus = 'A'
 
 
 
 		-- 1.2 UPDATE STATUS
 		-- 每次還MARKER, 已經計左 , RealRtnAmt, RealPenaltyRtnAmt 唔洗計
 		UPDATE stccs
-		SET 
-		SolutionStatus = CASE WHEN stccs.RealRtnAmt >= stccs.TargetRtnAmt AND stccs.RealPenaltyRtnAmt >= stccs.TargetPenaltyRtnAmt 
+		SET SolutionStatus = CASE WHEN stccs.RealRtnAmt >= stccs.TargetRtnAmt AND stccs.RealPenaltyRtnAmt >= stccs.TargetPenaltyRtnAmt 
 							THEN 'SUCCESS' 
 							ELSE 'FAIL' END
 		FROM #sTmpCreditControlSolution stccs
-
-
-		
 		
 
 		IF (SELECT COUNT(*) FROM #sTmpCreditControlSolution) > 0 
@@ -184,34 +178,36 @@ BEGIN
 		-- 1.3 Call SetCreditControlSolution
 			SET @sJson = ''
 					SELECT @sJson =
-					( SELECT  stccs.RowID,
-							  stccs.CompNo,
-							  stccs.CageCodeIn,
-							  stccs.CrtTimestamp,
-							  stccs.AgentCodeIn,
-							  stccs.StartDate,
-							  stccs.EndDate,
-							  stccs.Solution,
-							  stccs.Postpone,
-							  stccs.SolutionExpDate,
-							  stccs.SolutionStatus,
-							  stccs.TargetRtnAmt,
-							  stccs.TargetPenaltyRtnAmt,
-							  stccs.OverdueAmt,
-							  ISNULL(stccs.RealRtnAmt, 0 ) AS RealRtnAmt,
-							  ISNULL(stccs.RealPenaltyRtnAmt, 0 ) AS RealPenaltyRtnAmt,
-							  stccs.ReturnType, -- added on 15/05/2020
-							  stccs.TotalRtnAmt,  -- added on 15/05/2020
-							  stccs.CurrPeriod, -- added on 15/05/2020
-							  stccs.TotalPeriod, -- added on 15/05/2020
-							  stccs.RecStatus,
-							  ccs.UpdBy,
-							  @sUpdDT AS UpdDT,
-							  'U' AS RecordState		
-							  FROM #sTmpCreditControlSolution stccs
-							  INNER JOIN dbo.CreditControlSolution ccs
-								ON ccs.RowID = stccs.RowID
-							  FOR JSON PATH, INCLUDE_NULL_VALUES)
+					( 
+						SELECT  
+							stccs.RowID,
+							stccs.CompNo,
+							stccs.CageCodeIn,
+							stccs.CrtTimestamp,
+							stccs.AgentCodeIn,
+							stccs.StartDate,
+							stccs.EndDate,
+							stccs.Solution,
+							stccs.Postpone,
+							stccs.SolutionExpDate,
+							stccs.SolutionStatus,
+							stccs.TargetRtnAmt,
+							stccs.TargetPenaltyRtnAmt,
+							stccs.OverdueAmt,
+							ISNULL(stccs.RealRtnAmt, 0 ) AS RealRtnAmt,
+							ISNULL(stccs.RealPenaltyRtnAmt, 0 ) AS RealPenaltyRtnAmt,
+							stccs.ReturnType, -- added on 15/05/2020
+							stccs.TotalRtnAmt,  -- added on 15/05/2020
+							stccs.CurrPeriod, -- added on 15/05/2020
+							stccs.TotalPeriod, -- added on 15/05/2020
+							stccs.RecStatus,
+							ccs.UpdBy,
+							@sUpdDT AS UpdDT,
+							'U' AS RecordState		
+						FROM #sTmpCreditControlSolution stccs
+						INNER JOIN dbo.CreditControlSolution ccs
+							ON ccs.RowID = stccs.RowID
+						FOR JSON PATH, INCLUDE_NULL_VALUES)
 
 		
 
@@ -232,42 +228,44 @@ BEGIN
 			-- 1.4 Call SetCreditControlContact
 			SET @sJson = ''
 			SELECT @sJson =
-			( SELECT ccc.RowID ,
-					 ccc.CompNo ,
-					 ccc.CageCodeIn ,
-					 ccc.CrtTimestamp ,
-					 ccc.AgentCodeIn ,
-					 ccc.ContactType ,
-					 ccc.ContactDate ,
-					 ccc.Response ,
-					 ccc.Solution ,
-					 ccc.Remark ,
-					 ccc.NextFollowDate ,
-					 ccc.RecStatus ,
-					 ccc.UpdBy ,
-					 @sUpdDT AS UpdDT ,
-					 ccc.AppointmentStatus ,
-					 ccc.AppointmentContactDate ,
-					 ccc.AppointmentDate ,
-					 ccc.AppointmentCount ,
-					 ccc.SolutionExpDate ,
-					 stccs.SolutionStatus , -- update SolutionStatus
-					 ccc.ResponseStatus ,
-					 ccc.CannotContactDate ,
-					 ccc.IsNotice ,
-					 ccc.IOUOutstanding ,
-					 ccc.IOUOverdue ,
-					 ccc.Penalty ,
-					 ccc.IOUOutstandingF ,
-					 ccc.IOUOutstandingY ,
-					 ccc.DayPassed ,
-					 ccc.SolutionRID, -- added on 02/03/2020
-					 ccc.HaveSolution, -- added on 18/03/2020
-					 ccc.PresidentAppointment,
-					 'U' AS RecordState 
-					 FROM #sTmpCreditControlSolution stccs
-					 INNER JOIN dbo.CreditControlContact ccc
-						ON ccc.SolutionRID = stccs.RowID
+			( 
+				SELECT 
+					ccc.RowID ,
+					ccc.CompNo ,
+					ccc.CageCodeIn ,
+					ccc.CrtTimestamp ,
+					ccc.AgentCodeIn ,
+					ccc.ContactType ,
+					ccc.ContactDate ,
+					ccc.Response ,
+					ccc.Solution ,
+					ccc.Remark ,
+					ccc.NextFollowDate ,
+					ccc.RecStatus ,
+					ccc.UpdBy ,
+					@sUpdDT AS UpdDT ,
+					ccc.AppointmentStatus ,
+					ccc.AppointmentContactDate ,
+					ccc.AppointmentDate ,
+					ccc.AppointmentCount ,
+					ccc.SolutionExpDate ,
+					stccs.SolutionStatus , -- update SolutionStatus
+					ccc.ResponseStatus ,
+					ccc.CannotContactDate ,
+					ccc.IsNotice ,
+					ccc.IOUOutstanding ,
+					ccc.IOUOverdue ,
+					ccc.Penalty ,
+					ccc.IOUOutstandingF ,
+					ccc.IOUOutstandingY ,
+					ccc.DayPassed ,
+					ccc.SolutionRID, -- added on 02/03/2020
+					ccc.HaveSolution, -- added on 18/03/2020
+					ccc.PresidentAppointment,
+					'U' AS RecordState 
+				FROM #sTmpCreditControlSolution stccs
+				INNER JOIN dbo.CreditControlContact ccc
+					ON ccc.SolutionRID = stccs.RowID
 				FOR JSON PATH, INCLUDE_NULL_VALUES)
 			
 		

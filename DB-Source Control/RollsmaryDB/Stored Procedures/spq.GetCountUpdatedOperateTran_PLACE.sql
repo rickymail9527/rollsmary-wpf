@@ -27,6 +27,7 @@ BEGIN
          )
     SELECT COUNT(*) AS wCount,
            otd.wGameSite AS wCompNo,
+		   MAX(ot.wUpdDt) AS wUpdDt,
            MAX(u.wCName) AS wUpdByName
     FROM cteAllOperateTran ot
         INNER JOIN cteAllOperateTranDtl otd
@@ -43,5 +44,6 @@ BEGIN
           AND ot.wUpdDt > @pLatestUpdateTime
     GROUP BY otd.wGameSite;
 END;
+
 
 GO

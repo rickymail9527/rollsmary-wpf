@@ -11,7 +11,7 @@ CREATE PROCEDURE [apiSet].[FinApp_UnlockAgentTel]
 	DECLARE @pErrCode int
 	DECLARE @pErrMsg nvarchar(500)
 
-	EXEC [apiSet].[FinApp_UnlockAgentTel] '', '853', '66660000', 'ACCOUNT_LOCK', 10000000010060, @pErrCode OUTPUT, @pErrMsg OUTPUT
+	EXEC [apiSet].[FinApp_UnlockAgentTel] '', '86', '99990003', 'IVR_LOCK', 10000000010060, @pErrCode OUTPUT, @pErrMsg OUTPUT
 	SELECT @pErrCode, @pErrMsg
 
 */
@@ -20,7 +20,7 @@ CREATE PROCEDURE [apiSet].[FinApp_UnlockAgentTel]
 	@pTel				VARCHAR(20),
 	@pLockType          VARCHAR(50), -- ACCOUNT_LOCK, IVR_LOCK, OTP_LOCK, OTP_RESET_LOCK
 	@pUpdBy             BIGINT,
-
+	@pAppType			VARCHAR(20), --2021 Add AppType
 	@pErrCode			INT				OUTPUT,
     @pErrMsg			NVARCHAR(200)	OUTPUT
 )
@@ -96,6 +96,7 @@ BEGIN
 				INTO #sTmpAppsLoginStatus
 				FROM [dbo].[FinAppLoginStatus] als
 				WHERE DialCode = @pDialCode
+				AND AppType = @pAppType --2021 Add AppType
 				AND Tel = @pTel
 				AND (als.AppsLastLock >= als.AppsLastFreeLock OR als.AppsLastFreeLock IS NULL) 
 				AND (als.AppsLastLock >= DATEADD(MINUTE, -15, @sNow) AND als.AppsLastLockContinueFailCnt = 5) OR  --鎖15分鐘，
@@ -122,6 +123,7 @@ BEGIN
 						   AppsIdLastLogin, 
 						   UpdBy = @pUpdBy,
 						   UpdDT = @sNow,
+						   tals.AppType,
 						   'U' AS RecordState
 					FROM #sTmpAppsLoginStatus tals
 					FOR JSON PATH
@@ -130,6 +132,7 @@ BEGIN
 				EXEC spa.SetFinAppLoginStatus @pBaseJson = @sBaseJson,           -- nvarchar(max)
 											  @pJson = @sSetAppsLoginStatusJson, -- nvarchar(max)
 											  @pMainCompNo = @sMainCompNo,       -- int
+											  --@pAppType = @pAppType,			 --2021 Add AppType
 											  @pErrCode = @pErrCode OUTPUT,      -- int
 											  @pErrMsg = @pErrMsg OUTPUT         -- nvarchar(200) 
 
@@ -161,6 +164,7 @@ BEGIN
 				WHERE ((aat.AgentCodeIn = ISNULL(@pAgentCodeIn, '') AND @pLockType = 'IVR_LOCK') OR @pLockType LIKE 'OTP_%LOCK') AND
 					  aat.DialCode = ISNULL(@pDialCode, '') AND
 					  aat.Tel = ISNULL(@pTel, '') AND
+					  aat.AppType = @pAppType AND--2021 Add AppType
 					  aatd.ProcessID LIKE @pLockType+'%' AND 
 					  unlockinfo.StartDateTime IS NULL AND (
 						  (aatd.StartDateTime >= DATEADD(MINUTE, @sFailLockTime * -1, @sNow) AND aatd.ProcessID = 'OTP_LOCK') OR

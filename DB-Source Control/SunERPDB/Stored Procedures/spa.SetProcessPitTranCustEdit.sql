@@ -12,8 +12,10 @@ CREATE PROCEDURE [spa].[SetProcessPitTranCustEdit]
 	@pIsBlackList	 CHAR(1), -- added on 14/04/2020
     @pMainCompNo     INT,
 	@pAuthBy		 BIGINT, -- added on 14/04/2020
-	@pPitAuthType	 VARCHAR(10), -- added on 15/04/2020
-	@pAgentType		 VARCHAR(15), -- added on 14/04/2020
+	@pPitAuthType	 VARCHAR(10), -- OWNER/BOSS/AUTH, the type of auth, added on 15/04/2020
+	@pAgentType		 VARCHAR(15), -- AGENT/GAMBLERS, added on 14/04/2020
+	@pMemberClubCode VARCHAR(30), -- added on 03/11/2020
+	@pMemberCodeID	 VARCHAR(50), -- added on 03/11/2020
 	@pMacAddress	 VARCHAR(100),
     @pTestMode       INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
     @pErrCode        INT           = 0 OUTPUT,
@@ -28,15 +30,21 @@ BEGIN
 
 		3019	請填寫證件資料
 		3020	證件重覆 + @sDuplicateIDType
-
+		3021	證件號碼已被登記, 請通知主管處理
+		3022	保存失敗, 身份證類別的證件號碼重覆, 請檢查後重新提交
 		2001	新增客人已有紀錄
 
-		4001	有幕老/戶主 API資料輸入錯誤, 不能更改操作人及客人 (4)
+		9004	當選擇授權人+自賭時，操作人只能是全授權的授權人， 客人只能是戶主+幕佬+全授權的授權人
+		9005	當選擇戶主/幕佬+自賭時，操作人只能是戶主+幕佬，客人只能是戶主+幕佬+全授權的授權人
+		9006	當選擇沒有操作人+自賭時，沒有操作人，客人只能是戶主+幕佬+全授權的授權人
+
+		4001	有幕老/戶主/授權人 API資料輸入錯誤, 不能更改操作人及客人 (4)
 		4002	更改場面數類型為玩家時不能有實名客人/街客 (5)
 		4003	更改場面數類型為代理時,不能沒有實名客人/街客 (6)
-		4004	更改場面數為幕老/戶主自賭 時, 不能有其他操作人/客人 (7)
+		-- 4004	更改場面數為幕老/戶主自賭 時, 不能有其他操作人/客人 (7) -- OP# 44318 新FLOW 後REMOVE CHECKING
 		4005	幕老/戶主帶客時, 操作人不能多於一個人 (8)
-		4006	伙記或幕老/戶主帶客時, 客人不能多於一個人 (9)
+		4006	客人不能多於一個人 (9)
+		
 
 		5001	需要經手人確認 (4)
 	
@@ -79,298 +87,250 @@ BEGIN
 	@sCustBirthDate_Log		 DATE,
 	@sCustType_Log			 VARCHAR(10),
 	@sIsSendSMS				 CHAR(1) = 'N',
-	@sDuplicateIDType			VARCHAR(10);
+	@sDuplicateIDType		 VARCHAR(10),
+	@sSPName				 VARCHAR(100),
+	@sCustIDs_Log			 NVARCHAR(100), -- add on 15/12/2020
+	@sContact_Log				NVARCHAR(2000),
+	@sOrgCustType			 VARCHAR(10),
+	@sNewCustType			 VARCHAR(10),
+	@sOrgPitTranCustReferRID BIGINT,
+	@sNewPitTranCustReferRID BIGINT
+
+	DECLARE @sIsSelfPlay  CHAR(1)    = CASE WHEN @pAgentType = 'GAMBLERS' THEN 'Y' ELSE 'N' END, --自賭
+			@sIsValidPitAuth CHAR(1) = 'N', --操作人
+			@sIsValidCust CHAR(1)    = 'N'; --客人
 
 
 
 
-	-- For SetPitTranCust
-	DECLARE @vDataSet_SetPitTranCust TABLE
-    (
-        wRowNum     BIGINT IDENTITY(1, 1) PRIMARY KEY,
-        RowID       BIGINT,
-        PitTranRID  BIGINT,
-        CustType    VARCHAR(10),
-        ReferRID    BIGINT,
-        CustName    NVARCHAR(50),
-        NickName    NVARCHAR(50),
-		CustRemark	NVARCHAR(500),
-        UpdBy       BIGINT,
-        UpdDT       DATETIME2(7),
-		IsCust		CHAR(1),
-        RecordState CHAR(1)
-    );
+	--Temp Table
+	BEGIN
+		-- For SetPitTranCust
+		DECLARE @vDataSet_SetPitTranCust TABLE
+		(
+			wRowNum     BIGINT IDENTITY(1, 1) PRIMARY KEY,
+			RowID       BIGINT,
+			PitTranRID  BIGINT,
+			CustType    VARCHAR(10),
+			ReferRID    BIGINT,
+			CustName    NVARCHAR(50),
+			NickName    NVARCHAR(50),
+			CustRemark	NVARCHAR(500),
+			UpdBy       BIGINT,
+			UpdDT       DATETIME2(7),
+			IsCust		CHAR(1),
+			RecordState CHAR(1)
+		);
 
-	DECLARE @vDataSet_SetCustomer TABLE
-    (
-        wRowNum      BIGINT IDENTITY(1, 1) PRIMARY KEY,
-        RowID        BIGINT,
-        CustomerRID  BIGINT,
-        AgentCodeIn  VARCHAR(14),
-        CustName     NVARCHAR(50),
-        NickName     NVARCHAR(50),
-        IsOwner      CHAR(1),
-        RecStatus    CHAR(1),
-        CustRemark   NVARCHAR(500),
-        UpdBy        BIGINT,
-        UpdDT        DATETIME2(7),
-		BirthDate	 DATE,
-		Nationality		VARCHAR(3),
-		ProvinceCode	VARCHAR(14),
-		CityCode		VARCHAR(14),
-		CountyCode		VARCHAR(14),
-		Remark   NVARCHAR(500),
-        RecordState  CHAR(1)
-    );
+		DECLARE @vDataSet_SetCustomer TABLE
+		(
+			wRowNum      BIGINT IDENTITY(1, 1) PRIMARY KEY,
+			RowID        BIGINT,
+			CustomerRID  BIGINT,
+			AgentCodeIn  VARCHAR(14),
+			CustName     NVARCHAR(50),
+			NickName     NVARCHAR(50),
+			IsOwner      CHAR(1),
+			RecStatus    CHAR(1),
+			CustRemark   NVARCHAR(500),
+			UpdBy        BIGINT,
+			UpdDT        DATETIME2(7),
+			BirthDate	 DATE,
+			Nationality		VARCHAR(3),
+			ProvinceCode	VARCHAR(14),
+			CityCode		VARCHAR(14),
+			CountyCode		VARCHAR(14),
+			Remark   NVARCHAR(500),
+			RecordState  CHAR(1)
+		);
 
 	
-    DECLARE @vDataSet_SetCustomerExt TABLE
-    (
-        RowID        BIGINT,
-        ExtType		 VARCHAR(30),
-        ExtValue     NVARCHAR(200),
-        RecordState  CHAR(1)
-    );
+		DECLARE @vDataSet_SetCustomerExt TABLE
+		(
+			RowID        BIGINT,
+			ExtType		 VARCHAR(30),
+			ExtValue     NVARCHAR(200),
+			RecordState  CHAR(1)
+		);
 
-	-- add on 15/07/2020
-	DECLARE @vDataSet_SetCustomerID TABLE
-	(
-		IDType			VARCHAR(10),
-	    IDNo			VARCHAR(30),
-		IDName			NVARCHAR(50),
-		UpdBy			BIGINT
+		-- add on 15/07/2020
+		DECLARE @vDataSet_SetCustomerID TABLE
+		(
+			IDType			VARCHAR(10),
+			IDNo			VARCHAR(30),
+			IDName			NVARCHAR(50),
+			UpdBy			BIGINT
 		
-	);
+		);
 
 
-	 CREATE TABLE #sPitTranSMS
-    (
-        RowID         BIGINT,
-        PitTranRID    BIGINT,
-        CrtTimestamp  DATETIME2(7),
-        InputType     VARCHAR(10),
-        CheckInSMS    CHAR(1),
-        CheckOutSMS   CHAR(1),
-        EditSMS       CHAR(1),
-        AddCapitalSMS CHAR(1),
-        PotentialSMS  CHAR(1),
-        FollowSMS     CHAR(1),
-        RecStatus     CHAR(1),
-        UUID          VARCHAR(30),
-        MacAddress    VARCHAR(100),
-        UpdBy         BIGINT,
-        UpdDT         DATETIME2(7),
-        RecordState   CHAR(1)
-    );
+		 CREATE TABLE #sPitTranSMS
+		(
+			RowID         BIGINT,
+			PitTranRID    BIGINT,
+			CrtTimestamp  DATETIME2(7),
+			InputType     VARCHAR(10),
+			CheckInSMS    CHAR(1),
+			CheckOutSMS   CHAR(1),
+			EditSMS       CHAR(1),
+			AddCapitalSMS CHAR(1),
+			PotentialSMS  CHAR(1),
+			FollowSMS     CHAR(1),
+			RecStatus     CHAR(1),
+			UUID          VARCHAR(30),
+			MacAddress    VARCHAR(100),
+			UpdBy         BIGINT,
+			UpdDT         DATETIME2(7),
+			RecordState   CHAR(1)
+		);
 
-   CREATE TABLE #sPitTranCust
-    (
-        RowID       BIGINT,
-        PitTranRID  BIGINT,
-        CustType    VARCHAR(10),
-        ReferRID    BIGINT,
-        CustName    NVARCHAR(50),
-        NickName    NVARCHAR(50),
-        CustRemark  NVARCHAR(500),
-        UpdBy       BIGINT,
-        UpdDT       DATETIME2(7),
-		IsCust		CHAR(1),
-        RecordState CHAR(1)
-    );
+	   CREATE TABLE #sPitTranCust
+		(
+			RowID       BIGINT,
+			PitTranRID  BIGINT,
+			CustType    VARCHAR(10),
+			ReferRID    BIGINT,
+			CustName    NVARCHAR(50),
+			NickName    NVARCHAR(50),
+			CustRemark  NVARCHAR(500),
+			UpdBy       BIGINT,
+			UpdDT       DATETIME2(7),
+			IsCust		CHAR(1),
+			RecordState CHAR(1)
+		);
 
-	-- added on 21/04/2020
-	CREATE TABLE #sTmpPitTranCust(
-		RowID       BIGINT,
-        PitTranRID  BIGINT,
-        CustType    VARCHAR(10),
-        ReferRID    BIGINT,
-        CustName    NVARCHAR(50),
-        NickName    NVARCHAR(50),
-        CustRemark  NVARCHAR(500),
-        UpdBy       BIGINT,
-        UpdDT       DATETIME2(7),
-		IsCust		CHAR(1)
-	)
+		-- added on 21/04/2020
+		CREATE TABLE #sTmpPitTranCust(
+			RowID       BIGINT,
+			PitTranRID  BIGINT,
+			CustType    VARCHAR(10),
+			ReferRID    BIGINT,
+			CustName    NVARCHAR(50),
+			NickName    NVARCHAR(50),
+			CustRemark  NVARCHAR(500),
+			UpdBy       BIGINT,
+			UpdDT       DATETIME2(7),
+			IsCust		CHAR(1)
+		)
 
-	CREATE TABLE #sExistCustomer
-    (
-        ExistCust   CHAR(1),
-        CustomerRID BIGINT
-    );
+		CREATE TABLE #sExistCustomer
+		(
+			ExistCust   CHAR(1),
+			CustomerRID BIGINT
+		);
 
-    CREATE TABLE #sCustomer
-    (
-        RowID        BIGINT,
-        CustomerID   VARCHAR(14),
-        CustName     NVARCHAR(50),
-        NickName     NVARCHAR(50),
-        BirthDate    DATE,
-        CrtTimestamp DATETIME2(7),
-        Nationality  VARCHAR(3),
-        PlaceOfBirth VARCHAR(3),
-        Sex          CHAR(1),
-        Lang         VARCHAR(3),
-        SMSLang      VARCHAR(3),
-        IsOwner      CHAR(1),
-        Introducer   BIGINT,
-        CustRemark   NVARCHAR(500),
-		ProvinceCode	VARCHAR(14),
-		CityCode		VARCHAR(14),
-		CountyCode		VARCHAR(14),
-		Remark		 NVARCHAR(500),
-        RecStatus    CHAR(1),
-        UpdBy        BIGINT,
-        UpdDt        DATETIME2(7),
-        RecordState  CHAR(1)
-    );
+		CREATE TABLE #sCustomer
+		(
+			RowID        BIGINT,
+			CustomerID   VARCHAR(14),
+			CustName     NVARCHAR(50),
+			NickName     NVARCHAR(50),
+			BirthDate    DATE,
+			CrtTimestamp DATETIME2(7),
+			Nationality  VARCHAR(3),
+			PlaceOfBirth VARCHAR(3),
+			Sex          CHAR(1),
+			Lang         VARCHAR(3),
+			SMSLang      VARCHAR(3),
+			IsOwner      CHAR(1),
+			Introducer   BIGINT,
+			CustRemark   NVARCHAR(500),
+			ProvinceCode	VARCHAR(14),
+			CityCode		VARCHAR(14),
+			CountyCode		VARCHAR(14),
+			Remark		 NVARCHAR(500),
+			RecStatus    CHAR(1),
+			UpdBy        BIGINT,
+			UpdDt        DATETIME2(7),
+			RecordState  CHAR(1)
+		);
 
-	CREATE TABLE #sCustomerExt
-	(
-		RowID BIGINT ,
-		CustomerRID BIGINT ,
-		ExtType VARCHAR(30) ,
-		ExtValue NVARCHAR(200) ,
-		UpdBy BIGINT ,
-		UpdDT DATETIME2(7) ,
-		RecordState CHAR(1)
-	);
+		CREATE TABLE #sCustomerExt
+		(
+			RowID BIGINT ,
+			CustomerRID BIGINT ,
+			ExtType VARCHAR(30) ,
+			ExtValue NVARCHAR(200) ,
+			UpdBy BIGINT ,
+			UpdDT DATETIME2(7) ,
+			RecordState CHAR(1)
+		);
 
-    CREATE TABLE #sCustomerID
-    (
-        RowID         BIGINT,
-        CustomerRID   BIGINT,
-        CrtTimestamp  DATETIME2(7),
-        IDType        VARCHAR(10),
-        IDNo          VARCHAR(30),
-        IDNationality VARCHAR(3),
-        IDName        NVARCHAR(50),
-        RecStatus     CHAR(1),
-        UpdBy         BIGINT,
-        UpdDT         DATETIME2(7),
-        RecordState   CHAR(1)
-    );
+		CREATE TABLE #sCustomerID
+		(
+			RowID         BIGINT,
+			CustomerRID   BIGINT,
+			CrtTimestamp  DATETIME2(7),
+			IDType        VARCHAR(10),
+			IDNo          VARCHAR(30),
+			IDNationality VARCHAR(3),
+			IDName        NVARCHAR(50),
+			RecStatus     CHAR(1),
+			UpdBy         BIGINT,
+			UpdDT         DATETIME2(7),
+			RecordState   CHAR(1)
+		);
 
-    CREATE TABLE #sCustomerRelate --see whether record exist if status is active -->pop up error,
-    (
-        CustomerRID BIGINT,
-        AgentCodeIn VARCHAR(14),
-        RecStatus   CHAR(1),
-		RecType		VARCHAR(20),
-        UpdBy       BIGINT,
-        UpdDT       DATETIME2(7),
-        RecordState CHAR(1)
-    );
+		CREATE TABLE #sCustomerRelate --see whether record exist if status is active -->pop up error,
+		(
+			CustomerRID BIGINT,
+			AgentCodeIn VARCHAR(14),
+			RecStatus   CHAR(1),
+			RecType		VARCHAR(20),
+			UpdBy       BIGINT,
+			UpdDT       DATETIME2(7),
+			RecordState CHAR(1)
+		);
 
-    CREATE TABLE #sCustomerMemberClub
-    (
-        CustomerRID    BIGINT,
-        MemberClubCode VARCHAR(30),
-        MemberCodeID   VARCHAR(50),
-        RecStatus      CHAR(1),
-        UpdBy          BIGINT,
-        UpdDT          DATETIME2(7),
-        RecordState    CHAR(1)
-    );
-
-
-	DECLARE @CustomerRowId TABLE
-    (
-        RowID BIGINT
-    );
+		CREATE TABLE #sCustomerMemberClub
+		(
+			CustomerRID    BIGINT,
+			MemberClubCode VARCHAR(30),
+			MemberCodeID   VARCHAR(50),
+			RecStatus      CHAR(1),
+			UpdBy          BIGINT,
+			UpdDT          DATETIME2(7),
+			Remark		   NVARCHAR(2000),
+			RecordState    CHAR(1)
+		);
 
 
-	DECLARE @PitTranRowId TABLE
-    (
-        PitTranRowID BIGINT
-    );
-
-	DECLARE @sOrgPitTranLog AS TABLE (
-		RowID  BIGINT,
-		PitTranRID  BIGINT,
-		CompNo  INT,
-		CageCodeIn  varchar(14),
-		AgentCodeIn  varchar(14),
-		UUID  varchar(30),
-		PitAuthType  varchar(10),
-		AgentType  varchar(15),
-		TableRID  BIGINT,
-		SeatType  varchar(5),
-		SeatID   INT,
-		SeatStatus CHAR(1),
-		CapitalRemark   nvarchar(1000),
-		LeaveRemark   nvarchar(400),
-		CurrCode   varchar(3),
-		WinLoss   numeric(18, 4),
-		RollingAmt   numeric(18, 4),
-		TableAmt   numeric(18, 4),
-		TmpTableAmt   numeric(18, 4),
-		TableUpAmt   numeric(18, 4),
-		AuthName   nvarchar(50),
-		CustName   nvarchar(50),
-		FromFollowBy BIGINT,
-		ToFollowBy BIGINT,
-		OperateType   varchar(5),
-		Remark		NVARCHAR(500),
-		SMSRemark		NVARCHAR(500),
-		FollowBy   BIGINT,
-		UpdBy   BIGINT,
-		UpdDT   datetime2(7),
-		StartDT   datetime2(7),
-		EndDT   datetime2(7),
-		PitStatus CHAR(1),
-		CustNickName NVARCHAR(50), -- added on 10/02/2020	
-		CapitalAmt NUMERIC(18,4), -- added on 18/02/2020
-		ChangeSeatType CHAR(1), -- added on 18/02/2020
-		CustBirthDate		DATE, -- added on 29/06/2020
-		CustType			VARCHAR(10) -- added on 29/06/2020
-	)
-
-	DECLARE @sNewPitTranLog AS TABLE (
-		RowID  BIGINT,
-		PitTranRID  BIGINT,
-		CompNo  INT,
-		CageCodeIn  varchar(14),
-		AgentCodeIn  varchar(14),
-		UUID  varchar(30),
-		PitAuthType  varchar(10),
-		AgentType  varchar(15),
-		TableRID  BIGINT,
-		SeatType  varchar(5),
-		SeatID   INT,
-		SeatStatus CHAR(1),
-		CapitalRemark   nvarchar(1000),
-		LeaveRemark   nvarchar(400),
-		CurrCode   varchar(3),
-		WinLoss   numeric(18, 4),
-		RollingAmt   numeric(18, 4),
-		TableAmt   numeric(18, 4),
-		TmpTableAmt   numeric(18, 4),
-		TableUpAmt   numeric(18, 4),
-		AuthName   nvarchar(50),
-		CustName   nvarchar(50),
-		FromFollowBy BIGINT,
-		ToFollowBy BIGINT,
-		OperateType   varchar(5),
-		Remark		NVARCHAR(500),
-		SMSRemark		NVARCHAR(500),
-		FollowBy   BIGINT,
-		UpdBy   BIGINT,
-		UpdDT   datetime2(7),
-		StartDT   datetime2(7),
-		EndDT   datetime2(7),
-		PitStatus CHAR(1),
-		CustNickName NVARCHAR(50), -- added on 10/02/2020	
-		CapitalAmt NUMERIC(18,4), -- added on 18/02/2020
-		ChangeSeatType CHAR(1), -- added on 18/02/2020
-		CustBirthDate		DATE, -- added on 29/06/2020
-		CustType			VARCHAR(10) -- added on 29/06/2020
-	)
+		DECLARE @CustomerRowId TABLE
+		(
+			RowID BIGINT
+		);
 
 
+		DECLARE @PitTranRowId TABLE
+		(
+			PitTranRowID BIGINT
+		);
 
+		DECLARE @sOrgPitTranLog AS TABLE (
+		RowID BIGINT, PitTranRID BIGINT, CompNo INT, CageCodeIn varchar(14), AgentCodeIn varchar(14), UUID varchar(30), PitAuthType varchar(10), 
+		AgentType varchar(15), TableRID BIGINT, SeatType varchar(5), SeatID INT, SeatStatus CHAR(1), CapitalRemark nvarchar(1000), LeaveRemark nvarchar(400), CurrCode varchar(3),
+		WinLoss numeric(18, 4), RollingAmt numeric(18, 4), TableAmt numeric(18, 4), TmpTableAmt numeric(18, 4), TableUpAmt numeric(18, 4), AuthName nvarchar(100), 
+		CustName nvarchar(50), FromFollowBy BIGINT, ToFollowBy BIGINT, OperateType varchar(5), Remark NVARCHAR(500), SMSRemark NVARCHAR(500), FollowBy BIGINT, UpdBy BIGINT, 
+		UpdDT datetime2(7), StartDT datetime2(7), EndDT datetime2(7), PitStatus CHAR(1), CustNickName NVARCHAR(50), CapitalAmt NUMERIC(18,4), -- added on 18/02/2020
+		ChangeSeatType CHAR(1), CustBirthDate DATE, CustType VARCHAR(10), -- OP# 27099 -- added on 11/12/2020 
+		CustReferRID BIGINT, MemberClubCode NVARCHAR(200), CustRemark NVARCHAR(500), ID NVARCHAR(100), Nationality VARCHAR(3), ProvinceCode VARCHAR(14), CityCode VARCHAR(14), 
+		CountyCode VARCHAR(14), CustomerRemark NVARCHAR(500), AdmissionID BIGINT, IsNextShiftCheckIn CHAR(1), IsNextShiftCheckOut CHAR(1), PitDate DATE, CheckoutPitDate DATE, 
+		Contact NVARCHAR(2000), SPName VARCHAR(100), InputType VARCHAR(10), PitTranRollPitDate DATE, WinLossOld NUMERIC(18,4), TableAmtOld NUMERIC(18,4), PitRemark NVARCHAR(500)
+		)
 
+		DECLARE @sNewPitTranLog AS TABLE ( 
+		RowID BIGINT, PitTranRID BIGINT, CompNo INT, CageCodeIn varchar(14), AgentCodeIn varchar(14), UUID varchar(30), PitAuthType varchar(10), 
+		AgentType varchar(15), TableRID BIGINT, SeatType varchar(5), SeatID INT, SeatStatus CHAR(1), CapitalRemark nvarchar(1000), LeaveRemark nvarchar(400), CurrCode varchar(3),
+		WinLoss numeric(18, 4), RollingAmt numeric(18, 4), TableAmt numeric(18, 4), TmpTableAmt numeric(18, 4), TableUpAmt numeric(18, 4), AuthName nvarchar(100), 
+		CustName nvarchar(50), FromFollowBy BIGINT, ToFollowBy BIGINT, OperateType varchar(5), Remark NVARCHAR(500), SMSRemark NVARCHAR(500), FollowBy BIGINT, UpdBy BIGINT, 
+		UpdDT datetime2(7), StartDT datetime2(7), EndDT datetime2(7), PitStatus CHAR(1), CustNickName NVARCHAR(50), CapitalAmt NUMERIC(18,4), -- added on 18/02/2020
+		ChangeSeatType CHAR(1), CustBirthDate DATE, CustType VARCHAR(10), -- OP# 27099 -- added on 11/12/2020 
+		CustReferRID BIGINT, MemberClubCode NVARCHAR(200), CustRemark NVARCHAR(500), ID NVARCHAR(100), Nationality VARCHAR(3), ProvinceCode VARCHAR(14), CityCode VARCHAR(14), 
+		CountyCode VARCHAR(14), CustomerRemark NVARCHAR(500), AdmissionID BIGINT, IsNextShiftCheckIn CHAR(1), IsNextShiftCheckOut CHAR(1), PitDate DATE, CheckoutPitDate DATE, 
+		Contact NVARCHAR(2000), SPName VARCHAR(100), InputType VARCHAR(10), PitTranRollPitDate DATE, WinLossOld NUMERIC(18,4), TableAmtOld NUMERIC(18,4), PitRemark NVARCHAR(500)
+		)
+	END
 
-	
 	-- main logic
 	SET @sBeginTranCount = @@trancount;
 
@@ -421,12 +381,47 @@ BEGIN
 	@sCompNo = pt.CompNo, 
 	@sCageCodeIn = pt.CageCodeIn,
 	@sAgentCodeIn = pt.AgentCodeIn,
-	@sUpdBy = pt.UpdBy
+	@sUpdBy = vdsspt.UpdBy
 	FROM @vDataSet_SetPitTranCust vdsspt
 		 INNER JOIN dbo.PitTran pt  
 			 ON pt.RowID = vdsspt.PitTranRID
 
 	SET @sUUID = Rollsmary.dbo.fnGetGuid(@pMainCompNo, 'PIT');
+
+	-- check the change on PitTranCust OP#44318
+	BEGIN
+		--classify UPDATE OR insert
+		UPDATE        spc
+		SET           spc.RecordState = CASE WHEN spc.RowID = 0 OR pc.RowID IS NULL THEN 'I' ELSE 'U' END
+		FROM          @vDataSet_SetPitTranCust spc
+			LEFT JOIN dbo.PitTranCust pc
+					  ON (spc.RowID <> 0 AND pc.RowID = spc.RowID)
+					  OR (spc.RowID = 0
+						   AND pc.PitTranRID = spc.PitTranRID
+						   AND pc.IsCust = spc.IsCust
+						   AND spc.ReferRID = pc.ReferRID);
+		-- add back the delete item
+		INSERT INTO @vDataSet_SetPitTranCust
+		SELECT        pc.RowID,
+					  pc.PitTranRID,
+					  pc.CustType,
+					  pc.ReferRID,
+					  pc.CustName,
+					  pc.NickName,
+					  pc.CustRemark,
+					  pc.UpdBy,
+					  pc.UpdDT,
+					  pc.IsCust,
+					  'D' AS RecordState
+		FROM          dbo.PitTranCust pc
+			LEFT JOIN @vDataSet_SetPitTranCust spc
+					  ON (spc.RowID <> 0 AND pc.RowID = spc.RowID)
+					  OR (spc.RowID = 0
+						   AND pc.PitTranRID = spc.PitTranRID
+						   AND pc.IsCust = spc.IsCust
+						   AND spc.ReferRID = pc.ReferRID)
+		WHERE         pc.PitTranRID = @sPitTranRID AND spc.RowId IS NULL;
+	END
 		
     INSERT INTO @vDataSet_SetCustomer
     (
@@ -508,6 +503,7 @@ BEGIN
 	    RecStatus,
 	    UpdBy,
 	    UpdDT,
+		Remark,
 	    RecordState
 	)
 	SELECT
@@ -517,6 +513,7 @@ BEGIN
 		RecStatus = T.tmp.value('@RecStatus', 'CHAR(1)'),
 		UpdBy = T.tmp.value('@UpdBy', 'BIGINT'),
         UpdDT = T.tmp.value('@UpdDT', 'DATETIME2(7)'),
+		Remark = T.Tmp.value('@Remark','NVARCHAR(2000)'),
         RecordState = T.tmp.value('@RecordState', 'CHAR(1)')
 	FROM @pXMLCustomerMemberClub.nodes('/DataSet/Record') T(tmp)
 	WHERE
@@ -532,7 +529,7 @@ BEGIN
 	)
 	SELECT
 		IDType = T.tmp.value('@IDType', 'nvarchar(10)'),	
-		IDNo = T.tmp.value('@IDNo', 'nvarchar(30)'),
+		IDNo = UPPER(T.tmp.value('@IDNo', 'nvarchar(30)')), -- UPDATED on 26/03/2021 全部要入大楷
 		IDName = T.tmp.value('@IDName', 'nvarchar(50)'),
 		UpdBy = T.tmp.value('@UpdBy', 'BIGINT')
 	FROM @pXMLCustomerID.nodes('/DataSet/Record') T(tmp)
@@ -723,56 +720,23 @@ BEGIN
 
 
 
-	-- get log
-
+	--log--------------------------------------------------------------------------------------------------------------------------
 	SELECT @sEnablePitLog = ItemValue FROM dbo.SysTable WHERE ItemCode = 'Is_Enable_PitLog'
 	IF @sEnablePitLog = 'Y' BEGIN
 	INSERT INTO @sOrgPitTranLog
-	(
-		RowID,
-		PitTranRID,
-		CompNo,
-		CageCodeIn,
-		AgentCodeIn,
-		UUID,
-		PitAuthType,
-		AgentType,
-		TableRID,
-		SeatType,
-		SeatID,
-		SeatStatus,
-		CapitalRemark,
-		LeaveRemark,
-		CurrCode,
-		WinLoss,
-		RollingAmt,
-		TableAmt,
-		TmpTableAmt,
-		TableUpAmt,
-		AuthName,
-		CustName,
-		FromFollowBy,
-		ToFollowBy,
-		OperateType,
-		Remark,
-		SMSRemark,
-		FollowBy,
-		UpdBy,
-		UpdDT,
-		StartDT,
-		EndDT,
-		PitStatus,
-		CustNickName,
-		CapitalAmt, -- added on 18/02/2020
-		ChangeSeatType, -- added on 18/02/2020
-		CustBirthDate, -- added on 29/06/2020
-		CustType -- added on 29/06/2020
-	)
-	EXEC spq.GetPitTranForLog @pPitTranRID = @sPitTranRID -- bigint
+		( 
+		RowID, PitTranRID, CompNo, CageCodeIn, AgentCodeIn, UUID, PitAuthType, AgentType, TableRID, SeatType, SeatID, SeatStatus, CapitalRemark, LeaveRemark, CurrCode, 
+		WinLoss, RollingAmt, TableAmt, TmpTableAmt, TableUpAmt, AuthName, CustName, FromFollowBy, ToFollowBy, OperateType, Remark, SMSRemark, FollowBy, UpdBy, UpdDT,
+		StartDT, EndDT, PitStatus, CustNickName, CapitalAmt, -- added on 18/02/2020 
+		ChangeSeatType, CustBirthDate, CustType, -- OP # 27099 [場面V3] 新增操作記錄版面 -- 11/12/2020 
+		CustReferRID, MemberClubCode, CustRemark, ID, Nationality, ProvinceCode, CityCode, CountyCode, CustomerRemark, AdmissionID, IsNextShiftCheckIn, IsNextShiftCheckOut, 
+		PitDate, CheckoutPitDate, Contact, PitTranRollPitDate, WinLossOld, TableAmtOld, PitRemark
+		)
+		EXEC spq.GetPitTranForLog @pPitTranRID = @sPitTranRID -- bigint
 	END
-
+	-----------------------------------------------------------------------------------------------------------------------------------
 	-- Get Orginal CustName
-	SELECT @sOrgCustName = ptc.CustName
+	SELECT @sOrgCustName = ptc.CustName, @sOrgCustType = ptc.CustType, @sOrgPitTranCustReferRID = ptc.ReferRID
 	FROM dbo.PitTranCust AS ptc
 	WHERE ptc.PitTranRID = @sPitTranRID
 		  AND ptc.IsCust = 'Y';
@@ -871,6 +835,33 @@ BEGIN
 				BEGIN
 					SET @pErrCode = 3020;
 					SET @pErrMsg = N'證件重覆 '+ @sDuplicateIDType;
+					RAISERROR(@pErrMsg, 11, 1);
+				END
+
+				
+				IF (SELECT COUNT(1) FROM @vDataSet_SetCustomerID AS vdssci
+				INNER JOIN dbo.CustomerID AS ci
+				ON vdssci.IDNo = ci.IDNo
+				WHERE ci.RecStatus = 'A' 
+				-- 2020/11/30 轉返做全世界都要check 
+				--AND ci.IDType IN ('CNID', 'MOID', 'HKID', 'ID')
+				--AND vdssci.IDType IN ('CNID', 'MOID', 'HKID', 'ID')
+				) > 0 
+				BEGIN
+					SET @pErrCode = 3021;
+					SET @pErrMsg = N'證件號碼已被登記, 請通知主管處理';
+					RAISERROR(@pErrMsg, 11, 1);
+				END
+
+				-- CHECK 埋REQUEST 自己有冇大細楷DUPLICATE (e.g. upperID1, Upperid1), 暫時 FRONTEND 未HANDLE , 幫佢BLOCK 左先
+				IF (SELECT COUNT(1) FROM @vDataSet_SetCustomerID AS vdssci
+				INNER JOIN @vDataSet_SetCustomerID AS vdssci2
+					ON vdssci.IDNo = vdssci2.IDNo
+				WHERE vdssci.IDType <> vdssci2.IDType
+				) > 0 
+				BEGIN
+					SET @pErrCode = 3022;
+					SET @pErrMsg = N'保存失敗, 身份證類別的證件號碼重覆, 請檢查後重新提交';
 					RAISERROR(@pErrMsg, 11, 1);
 				END
 
@@ -1122,18 +1113,91 @@ BEGIN
 
 
 		-- data validation
+		IF @sIsSelfPlay = 'Y' --自賭 CASES
+		BEGIN
+		 --全授權人
+            ;
+            WITH
+			cust AS 
+				(	SELECT DISTINCT ReferRID 
+					FROM @vDataSet_SetPitTranCust 
+					WHERE CustType IN ( 'AUTH' ) AND ReferRID <> 0
+				),
+            cteAllAuth AS
+               (   SELECT         maaa.wAgentCodeIn
+                   FROM           RollsMary.dbo.mAgentAuthAccess maaa
+                       INNER JOIN cust c
+                                  ON maaa.wAgentCodeIn = CONVERT( VARCHAR(14), c.ReferRID )
+                       LEFT JOIN  RollsMary.dbo.mLookUp mlu
+                                  ON maaa.wAuTypeCode = mlu.wCode
+                   WHERE          mlu.wCode IN ( 'AU_COMM', 'AU_IOU', 'AU_STORE' ) --有**取佣,取存碼,簽貸款**權限之授權人為全授權
+                              AND maaa.wValue = 'Y'
+                   GROUP BY       maaa.wAgentCodeIn
+                   HAVING         COUNT( 1 ) = 3)
+            SELECT        @sIsValidCust
+                = CASE WHEN SUM( CASE WHEN pc.IsCust = 'Y' THEN 1 ELSE 0 END ) = 0 THEN 'Y'
+                       WHEN SUM(
+                                CASE WHEN pc.IsCust = 'Y'
+                                           AND pc.RecordState <> 'D' --not delete
+                                      AND NOT (pc.CustType IN ( 'OWNER', 'BOSS' )
+                                                OR (pc.CustType = 'AUTH'
+                                                     AND pc.ReferRID <> 0
+                                                     AND aa.wAgentCodeIn IS NOT NULL)) THEN 1 ELSE 0 END ) = 0 THEN 'Y' ELSE
+                                                                                                                            'N' END,
+                          @sIsValidPitAuth
+                              = CASE WHEN SUM( CASE WHEN pc.IsCust = 'N' THEN 1 ELSE 0 END ) = 0 THEN 'Y'
+                                     WHEN SUM(
+                                              CASE WHEN pc.IsCust = 'N'
+                                                         AND pc.RecordState <> 'D'
+                                                         AND ((@pPitAuthType = 'AUTH'
+                                                                AND NOT (pc.CustType = 'AUTH'
+                                                                          AND pc.ReferRID <> 0
+                                                                          AND aa.wAgentCodeIn IS NOT NULL))
+                                                               OR ((@pPitAuthType = 'OWNER' OR @pPitAuthType = 'BOSS')
+                                                                    AND NOT (pc.CustType IN ( 'OWNER', 'BOSS' )))) THEN 1 ELSE
+                                                                                                                              0 END ) = 0 THEN
+                                         'Y' ELSE 'N' END
+            FROM          @vDataSet_SetPitTranCust pc
+                LEFT JOIN cteAllAuth aa
+                          ON aa.wAgentCodeIn = CONVERT( VARCHAR(14), pc.ReferRID );
+			-- check 當選擇授權人+自賭時，右邊操作人只會顯示有全授權的授權人，客人版面顯示戶主+幕佬+全授權的授權人
+            IF (@pPitAuthType = 'AUTH') AND NOT (@sIsValidPitAuth = 'Y' AND @sIsValidCust = 'Y')
+            BEGIN
+                SET @pErrCode = 9004;
+                SELECT @pErrMsg = N'當選擇授權人+自賭時，操作人只能是全授權的授權人， 客人只能是戶主+幕佬+全授權的授權人';
+                RAISERROR( @pErrMsg, 11, 1 );
+            END;
+            ELSE
+            -- check 當選擇戶主/幕佬+自賭時，右邊操作人只會顯示有戶主+幕佬，客人版面顯示戶主+幕佬+全授權的授權人
+            IF (@pPitAuthType = 'AGENT' OR @pPitAuthType = 'BOSS')
+           AND NOT (@sIsValidPitAuth = 'Y' AND @sIsValidCust = 'Y')
+            BEGIN
+                SET @pErrCode = 9005;
+                SELECT @pErrMsg = N'當選擇戶主/幕佬+自賭時，操作人只能是戶主+幕佬，客人只能是戶主+幕佬+全授權的授權人';
+                RAISERROR( @pErrMsg, 11, 1 );
+            END;
+            ELSE
+            -- check 當選擇沒有操作人+自賭時，右邊操作人不顯示，客人版面顯示戶主+幕佬+全授權的授權人
+            IF (@pPitAuthType = 'NONE') AND (@sIsValidCust <> 'Y' OR (SELECT COUNT(1) FROM @vDataSet_SetPitTranCust WHERE IsCust = 'N' AND RecordState <> 'D') > 0 )
+            BEGIN
+                SET @pErrCode = 9006;
+                SELECT @pErrMsg = N'當選擇沒有操作人+自賭時，沒有操作人，客人只能是戶主+幕佬+全授權的授權人';
+                RAISERROR( @pErrMsg, 11, 1 );
+            END;
+		END
+
 		IF (
-			(  -- 自賭 CASES
-				@pAgentType = 'GAMBLERS' AND @pPitAuthType IN ('OWNER', 'BOSS')
-				AND
-				(SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType IN ('OWNER','BOSS') AND IsCust <> 'Y'  ) > 0
-			)
-			OR
+			--(  -- 自賭 CASES
+			--	@pAgentType = 'GAMBLERS' AND @pPitAuthType IN ('OWNER', 'BOSS')
+			--	AND
+			--	(SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType IN ('OWNER','BOSS') AND IsCust <> 'Y'  ) > 0
+			--)
+			--OR
 			(	
 				@pAgentType = 'GAMBLERS' AND @pPitAuthType = 'AUTH'
 				AND 
-				-- have auth and boss/owner in #sTmpPitTranCust
-				(SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType = 'AUTH' ) > 0 
+				-- 授權人+自賭 時, 不能有OWNER/BOSS 為操作人
+				(SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType = 'AUTH' AND IsCust  = 'N'  ) > 0 
 				AND 
 				(SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType IN ('OWNER','BOSS') AND IsCust <> 'Y' ) > 0
 			)
@@ -1146,7 +1210,7 @@ BEGIN
 		)
 		BEGIN
 			SET @pErrCode = 4001;
-            SET @pErrMsg = N'有幕老/戶主 API資料輸入錯誤, 不能更改操作人及客人';
+            SET @pErrMsg = N'有幕老/戶主/授權人 API資料輸入錯誤, 不能更改操作人及客人';
             RAISERROR(@pErrMsg, 11, 1);
 		END
 
@@ -1162,32 +1226,31 @@ BEGIN
 		END
 
 		IF (
-			@pAgentType = 'AGENT'
-			AND
-			(SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType IN ('CUST', 'WALKIN', 'TELBCUST') ) = 0
+			(SELECT COUNT(*) FROM #sTmpPitTranCust WHERE IsCust = 'Y' ) = 0
 		)
 		BEGIN
 			SET @pErrCode = 4003;
-            SET @pErrMsg = N'更改場面數類型為代理時,不能沒有實名客人/街客';
+            SET @pErrMsg = N'任何情況下, 不能沒有客人';
             RAISERROR(@pErrMsg, 11, 1);
 		END
 
 
-		IF (
-			@pAgentType = 'GAMBLERS' AND @pPitAuthType IN ('OWNER', 'BOSS')
-			AND
-			(SELECT COUNT(*) FROM #sTmpPitTranCust ) > 1
-		)
-		BEGIN
-			SET @pErrCode = 4004;
-            SET @pErrMsg = N'更改場面數為幕老/戶主自賭 時, 不能有其他操作人/客人';
-            RAISERROR(@pErrMsg, 11, 1);
-		END
+		-- OP# 44318 新FLOW 後REMOVE CHECKING
+		--IF (
+		--	@pAgentType = 'GAMBLERS' AND @pPitAuthType IN ('OWNER', 'BOSS')
+		--	AND
+		--	(SELECT COUNT(*) FROM #sTmpPitTranCust ) > 1
+		--)
+		--BEGIN
+		--	SET @pErrCode = 4004;
+  --          SET @pErrMsg = N'更改場面數為幕老/戶主自賭 時, 不能有其他操作人/客人';
+  --          RAISERROR(@pErrMsg, 11, 1);
+		--END
 
 		IF (
 			@pAgentType = 'AGENT' AND @pPitAuthType IN ('OWNER', 'BOSS')
 			AND
-            (SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType IN ('OWNER', 'BOSS') ) > 1
+            (SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType IN ('OWNER', 'BOSS') AND IsCust = 'N' ) > 1
 		)
 		BEGIN
 			SET @pErrCode = 4005;
@@ -1196,21 +1259,11 @@ BEGIN
 		END
 
 		IF (
-			(
-				@pAgentType = 'AGENT' AND @pPitAuthType = 'AUTH'
-				AND
-				(SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType <> 'AUTH'  ) > 1
-			)
-			OR
-			(
-				@pAgentType = 'AGENT' AND @pPitAuthType IN ('OWNER', 'BOSS')
-				AND
-                (SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType NOT IN ('OWNER', 'BOSS') ) > 1
-			)
+			(SELECT COUNT(*) FROM #sTmpPitTranCust WHERE IsCust = 'Y' ) > 1
 		)
 		BEGIN
 			SET @pErrCode = 4006;
-            SET @pErrMsg = N'伙記或幕老/戶主帶客時, 客人不能多於一個人';
+            SET @pErrMsg = N'任何情況下, 客人不能多於一個人';
             RAISERROR(@pErrMsg, 11, 1);
 		END
 
@@ -1301,6 +1354,7 @@ BEGIN
                             scm.RecStatus,
                             scm.UpdBy,
                             @sUpdDT AS UpdDT,
+							scm.Remark,
                             CASE WHEN cmc.MemberCodeID IS NULL THEN 'I' ELSE 'U' END AS RecordState
                         FROM #sCustomerMemberClub scm
 						LEFT JOIN dbo.CustomerMemberClub cmc
@@ -1446,6 +1500,7 @@ BEGIN
                     );
 
 				EXEC spa.SetCustomerExt @pXML = @sXML_CustomerExt ,                 -- xml
+										@pPitTranRID = @sPitTranRID, -- added on 21/01/2021
 										@pMainCompNo = @pMainCompNo,   -- int
 										@pTestMode = @pTestMode,       --int
 										@pNonceToken = '',             -- varchar(64)
@@ -1494,7 +1549,12 @@ BEGIN
 				@sUpdBy AS UpdBy,
 				@sUpdDT AS UpdDT,
 				spt.IsEnableContact,
-				spt.ContactType
+				spt.ContactType,
+				spt.MemberClubCode, -- 由佢先, 暫時係編輯客人 自己手動入會籍
+				spt.MemberCodeID, -- 由佢先, 暫時係編輯客人 自己手動入會籍
+				spt.PitRemark
+				--@pMemberClubCode AS MemberClubCode,
+				--@pMemberCodeID AS MemberCodeID
 			FROM dbo.PitTran AS spt
 			WHERE 
 				spt.RowID = @sPitTranRID
@@ -1522,7 +1582,7 @@ BEGIN
 		END
 
 		-- Get New CustName
-		SELECT @sNewCustName = ptc.CustName
+		SELECT @sNewCustName = ptc.CustName, @sNewCustType = ptc.CustType, @sNewPitTranCustReferRID = ptc.ReferRID
 		FROM dbo.PitTranCust AS ptc
 		WHERE ptc.PitTranRID = @sPitTranRID
 			  AND ptc.IsCust = 'Y';
@@ -1580,7 +1640,12 @@ BEGIN
 					  OR pts.CheckOutSMS = 'Y'
 					  OR pts.AddCapitalSMS = 'Y'
 				  )
-				  AND @sOrgCustName <> @sNewCustName
+				  AND
+				  (
+					  @sOrgCustName <> @sNewCustName
+					  OR @sOrgCustType <> @sNewCustType
+					  OR @sOrgPitTranCustReferRID <> @sNewPitTranCustReferRID
+				  )
 		)
 		BEGIN
 			SET @sIsSendSMS = 'Y';
@@ -1630,7 +1695,7 @@ BEGIN
 					  OR pts.AddCapitalSMS = 'Y'
 				  )
 			ORDER BY pts.UpdDT DESC;
-		END
+		END;
 		ELSE
 		BEGIN
 		    INSERT INTO #sPitTranSMS
@@ -1762,211 +1827,113 @@ BEGIN
 
 
 
-		--寫log
-		
+		--log--------------------------------------------------------------------------------------------------------------------------
 		IF @sEnablePitLog = 'Y' BEGIN
+			SELECT @sSPName = OBJECT_NAME(@@PROCID)
 
-			SELECT 
-			@sCustName_Log = ISNULL(ptc.CustName,N''),
-			@sCustNickName_Log = ISNULL(ptc.NickName, N''),
-			@sCustBirthDate_Log = c.BirthDate,
-			@sCustType_Log = ptc.CustType
-
-			FROM dbo.PitTranCust AS ptc
-			LEFT JOIN dbo.Customer c
-				ON c.RowID = ptc.ReferRID
+			SELECT @sCustIDs_Log = STRING_AGG(ci.IDType + N':' + ci.IDNo , N'、' )		
+			FROM dbo.PitTranCust AS ptc		
+			LEFT JOIN dbo.CustomerID AS ci
+			ON ci.CustomerRID = ptc.ReferRID AND ci.RecStatus = 'A'
 			WHERE
-			ptc.PitTranRID = @sPitTranRID
-			and
-			ptc.IsCust = 'Y'
+			ptc.PitTranRID = @sPitTranRID AND
+			ptc.IsCust = 'Y' AND 
+			ptc.CustType = 'CUST'
 
+			
 			SELECT 
-			@sAuthName_Log = STRING_AGG(ptc.CustName, N'、 ')
+			@sAuthName_Log = STRING_AGG(ptc.CustName + CASE WHEN ptc.NickName <> '' THEN ' (' + ptc.NickName + ')' ELSE '' END, N'、 ')
 			FROM dbo.PitTranCust AS ptc
 			WHere
-			ptc.PitTranRID = @sPitTranRID
+			ptc.PitTranRID = @sPitTranRID AND
+			ptc.IsCust = 'N'
+
+
+			SELECT
+			@sContact_Log = STRING_AGG(ce.ExtType + N':' + ce.ExtValue , N'、' ) WITHIN GROUP (ORDER BY ce.CrtTimestamp)
+			FROM dbo.PitTranCust AS ptc 
+			INNER JOIN dbo.CustomerExt AS ce
+				ON ptc.ReferRID = ce.CustomerRID
+			WHERE
+			ptc.PitTranRID = @sPitTranRID 
 			AND
-			ptc.CustType = 'AUTH'
-
-
+			ptc.IsCust = 'Y'
+			AND
+			ptc.CustType = 'CUST'
+			AND
+			ce.ExtValue <> N''
+			
 
 			INSERT INTO @sNewPitTranLog
-			(	RowID,		 
-			    PitTranRID,
-			    CompNo,
-			    CageCodeIn,
-			    AgentCodeIn,
-			    UUID,
-			    PitAuthType,
-			    AgentType,
-			    TableRID,
-			    SeatType,
-			    SeatID,
-				SeatStatus,
-			    CapitalRemark,
-			    LeaveRemark,
-			    CurrCode,
-			    WinLoss,
-			    RollingAmt,
-			    TableAmt,
-			    TmpTableAmt,
-			    TableUpAmt,
-			    AuthName,
-			    CustName,
-				FromFollowBy,
-				ToFollowBy,
-			    OperateType,
-				Remark,
-				SMSRemark,
-			    FollowBy,
-			    UpdBy,
-			    UpdDT,
-			    StartDT,
-			    EndDT,
-				PitStatus,
-				CustNickName,
-				CapitalAmt, -- added on 18/02/2020
-				ChangeSeatType, -- added on 18/02/2020
-				CustBirthDate, -- added on 29/06/2020
-				CustType -- added on 29/06/2020
+			(
+			RowID, PitTranRID, CompNo, CageCodeIn, AgentCodeIn, UUID, PitAuthType, AgentType, TableRID, SeatType, SeatID, SeatStatus, CapitalRemark, LeaveRemark, CurrCode, 
+			WinLoss, RollingAmt, TableAmt, TmpTableAmt, TableUpAmt, AuthName, CustName, FromFollowBy, ToFollowBy, OperateType, Remark, SMSRemark, FollowBy, UpdBy, UpdDT,
+			StartDT, EndDT, PitStatus, CustNickName, CapitalAmt, -- added on 18/02/2020 
+			ChangeSeatType, CustBirthDate, CustType, -- OP # 27099 [場面V3] 新增操作記錄版面 -- 11/12/2020 
+			CustReferRID, MemberClubCode, CustRemark, ID, Nationality, ProvinceCode, CityCode, CountyCode, CustomerRemark, AdmissionID, IsNextShiftCheckIn, IsNextShiftCheckOut, 
+			PitDate, CheckoutPitDate, Contact, SPName, InputType, PitTranRollPitDate, WinLossOld, TableAmtOld, PitRemark
 			)
-			SELECT RowID,
-                   PitTranRID,
-                   CompNo,
-                   CageCodeIn,
-                   AgentCodeIn,
-                   @sUUID AS UUID,
-                   PitAuthType,
-                   AgentType,
-                   TableRID,
-                   SeatType,
-                   SeatID,
-				   SeatStatus,
-                   CapitalRemark,
-                   LeaveRemark,
-                   CurrCode,
-                   WinLoss,
-                   RollingAmt,
-                   TableAmt,
-                   TmpTableAmt,
-                   TableUpAmt,
-                   AuthName,
-                   CustName,
-				   FromFollowBy,
-				   ToFollowBy,
-                   OperateType,
-				   Remark,
-				   SMSRemark,
-                   FollowBy,
-                   UpdBy,
-                   UpdDT,
-                   StartDT,
-                   EndDT,
-				   PitStatus,
-				   CustNickName,
-				   CapitalAmt, -- added on 18/02/2020
-				   ChangeSeatType, -- added on 18/02/2020
-				   CustBirthDate, -- added on 29/06/2020
-				   CustType -- added on 29/06/2020
-				   FROM @sOrgPitTranLog
+			SELECT RowID, PitTranRID, CompNo, CageCodeIn, AgentCodeIn, @sUUID, PitAuthType, AgentType, TableRID, SeatType, SeatID, SeatStatus, CapitalRemark, LeaveRemark, CurrCode,
+			WinLoss, RollingAmt, TableAmt, TmpTableAmt, TableUpAmt, AuthName, CustName, FromFollowBy, ToFollowBy, OperateType, Remark, SMSRemark, FollowBy, UpdBy, UpdDT, StartDT, 
+			EndDT, PitStatus, CustNickName, CapitalAmt, ChangeSeatType, CustBirthDate, CustType, CustReferRID, MemberClubCode, CustRemark, ID, Nationality, ProvinceCode, CityCode,
+			CountyCode, CustomerRemark, AdmissionID, IsNextShiftCheckIn, IsNextShiftCheckOut, PitDate, CheckoutPitDate, N'' AS Contact, @sSPName AS SPName,
+			'MARY' AS InputType, PitTranRollPitDate, WinLossOld, TableAmtOld, PitRemark
+			FROM @sOrgPitTranLog
+		
 
+			UPDATE swptl SET
+			swptl.UpdBy = @sUpdBy,
+			swptl.UpdDT = @sUpdDT,
+			swptl.PitAuthType = @pPitAuthType,
+			swptl.AgentType = @pAgentType,
+			swptl.AuthName = ISNULL(@sAuthName_Log, N'')
+			FROM @sNewPitTranLog swptl
 
-				
+			UPDATE swptl SET
+			swptl.CustName = ptc.CustName,
+			swptl.CustNickName = ptc.NickName,
+			swptl.CustBirthDate = c.BirthDate,
+			swptl.CustType = ptc.CustType,
+			swptl.CustReferRID = ptc.ReferRID,
+			swptl.CustRemark = CASE WHEN ptc.CustType = 'CUST' THEN ISNULL(c.CustRemark, '')
+			WHEN ptc.CustType = 'WALKIN' THEN ptc.CustRemark
+			ELSE ISNULL(swptl.CustRemark, N'') END,
+			swptl.ID = ISNULL(@sCustIDs_Log, N''),
+			swptl.Nationality = ISNULL(c.Nationality, ''),
+			swptl.ProvinceCode = ISNULL(c.ProvinceCode, ''),
+			swptl.CityCode = ISNULL(c.CityCode, ''),
+			swptl.CountyCode = ISNULL(c.CountyCode, ''),
+			swptl.CustomerRemark = ISNULL(c.Remark, ''),
+			swptl.Contact = ISNULL(@sContact_Log, N'')
+			FROM @sNewPitTranLog swptl
+			INNER JOIN dbo.PitTranCust AS ptc
+			ON swptl.PitTranRID = ptc.PitTranRID
+			LEFT JOIN dbo.customer c
+			ON c.RowID = ptc.ReferRID AND ptc.CustType = 'CUST'						
+			WHERE ptc.IsCust = 'Y' 
 
-					UPDATE swptl SET
-					swptl.UpdBy = @sUpdBy,
-					swptl.UpdDT = @sUpdDT,
-					swptl.PitAuthType = @pPitAuthType,
-					swptl.AgentType = @pAgentType,
-					swptl.AuthName = @sAuthName_Log,
-					swptl.CustName = @sCustName_Log,
-					swptl.CustNickName = @sCustNickName_Log,
-					swptl.CustBirthDate = @sCustBirthDate_Log,
-					swptl.CustType = @sCustType_Log
-					FROM @sNewPitTranLog swptl
+			SET @sOrgXMLStr = (
+			SELECT tempXML.RowID, tempXML.PitTranRID, tempXML.CompNo, tempXML.CageCodeIn, tempXML.AgentCodeIn, tempXML.UUID, tempXML.PitAuthType, tempXML.AgentType, tempXML.TableRID,
+			tempXML.SeatType, tempXML.SeatID, tempXML.SeatStatus, tempXML.CapitalRemark, tempXML.LeaveRemark, tempXML.CurrCode, tempXML.WinLoss, tempXML.RollingAmt, tempXML.TableAmt,
+			tempXML.TmpTableAmt, tempXML.TableUpAmt, tempXML.AuthName, tempXML.CustName, tempXML.FromFollowBy, tempXML.ToFollowBy, tempXML.OperateType, tempXML.Remark, tempXML.SMSRemark, 
+			tempXML.FollowBy, tempXML.UpdBy, tempXML.UpdDT, tempXML.StartDT, tempXML.EndDT, tempXML.PitStatus, tempXML.CustNickName, tempXML.CapitalAmt, tempXML.ChangeSeatType,
+			tempXML.CustBirthDate, tempXML.CustType, tempXML.CustReferRID, tempXML.MemberClubCode, tempXML.CustRemark, tempXML.ID, tempXML.Nationality, tempXML.ProvinceCode,
+			tempXML.CityCode, tempXML.CountyCode, tempXML.CustomerRemark, tempXML.AdmissionID, tempXML.IsNextShiftCheckIn, tempXML.IsNextShiftCheckOut, tempXML.PitDate,
+			tempXML.CheckoutPitDate, tempXML.Contact, '' AS SPName, '' AS InputType, tempXML.PitTranRollPitDate, tempXML.WinLossOld, tempXML.TableAmtOld, tempXML.PitRemark
+			FROM @sOrgPitTranLog AS tempXML FOR XML RAW('Record'),ROOT('DataSet')
+			);
 
-				
-				
-
-			SET @sOrgXMLStr = (SELECT tempXML.RowID,
-									  tempXML.PitTranRID,
-									  tempXML.CompNo,
-									  tempXML.CageCodeIn,
-									  tempXML.AgentCodeIn,
-									  tempXML.UUID,
-									  tempXML.PitAuthType,
-									  tempXML.AgentType,
-									  tempXML.TableRID,
-									  tempXML.SeatType,
-									  tempXML.SeatID,
-									  tempXML.SeatStatus,
-									  tempXML.CapitalRemark,
-									  tempXML.LeaveRemark,
-									  tempXML.CurrCode,
-									  tempXML.WinLoss,
-									  tempXML.RollingAmt,
-									  tempXML.TableAmt,
-									  tempXML.TmpTableAmt,
-									  tempXML.TableUpAmt,
-									  tempXML.AuthName,
-									  tempXML.CustName,
-									  tempXML.FromFollowBy,
-									  tempXML.ToFollowBy,
-									  tempXML.OperateType,
-									  tempXML.Remark,
-									  tempXML.SMSRemark,
-									  tempXML.FollowBy,
-									  tempXML.UpdBy,
-									  tempXML.UpdDT,
-									  tempXML.StartDT,
-									  tempXML.EndDT,
-									  tempXML.PitStatus,
-									  tempXML.CustNickName,
-									  tempXML.CapitalAmt, -- added on 18/02/2020
-									  tempXML.ChangeSeatType, -- added on 18/02/2020
-									  tempXML.CustBirthDate, -- added on 29/06/2020
-									  tempXML.CustType -- added on 29/06/2020
-									  FROM @sOrgPitTranLog AS tempXML	FOR XML RAW('Record'),ROOT('DataSet'));			
-
-			SET @sLogXMLStr = (SELECT tempXML.RowID,
-									  tempXML.PitTranRID,
-                                      tempXML.CompNo,
-                                      tempXML.CageCodeIn,
-                                      tempXML.AgentCodeIn,
-                                      tempXML.UUID,
-                                      tempXML.PitAuthType,
-                                      tempXML.AgentType,
-                                      tempXML.TableRID,
-                                      tempXML.SeatType,
-                                      tempXML.SeatID,
-									  tempXML.SeatStatus,
-                                      tempXML.CapitalRemark,
-                                      tempXML.LeaveRemark,
-                                      tempXML.CurrCode,
-                                      tempXML.WinLoss,
-                                      tempXML.RollingAmt,
-                                      tempXML.TableAmt,
-                                      tempXML.TmpTableAmt,
-                                      tempXML.TableUpAmt,
-                                      tempXML.AuthName,
-                                      tempXML.CustName,
-									  tempXML.FromFollowBy,
-									  tempXML.ToFollowBy,
-                                      tempXML.OperateType,
-									  tempXML.Remark,
-									  tempXML.SMSRemark,
-                                      tempXML.FollowBy,
-                                      tempXML.UpdBy,
-                                      tempXML.UpdDT,
-                                      tempXML.StartDT,
-                                      tempXML.EndDT,
-									  tempXML.PitStatus,
-									  tempXML.CustNickName,
-									  tempXML.CapitalAmt, -- added on 18/02/2020
-									  tempXML.ChangeSeatType, -- added on 18/02/2020
-									  tempXML.CustBirthDate, -- added on 29/06/2020
-									  tempXML.CustType -- added on 29/06/2020
-									  FROM @sNewPitTranLog AS tempXML	FOR XML RAW('Record'),ROOT('DataSet'));			
+			SET @sLogXMLStr = (
+			SELECT tempXML.RowID, tempXML.PitTranRID, tempXML.CompNo, tempXML.CageCodeIn, tempXML.AgentCodeIn, tempXML.UUID, tempXML.PitAuthType, tempXML.AgentType,
+			tempXML.TableRID, tempXML.SeatType, tempXML.SeatID, tempXML.SeatStatus, tempXML.CapitalRemark, tempXML.LeaveRemark, tempXML.CurrCode, tempXML.WinLoss,
+			tempXML.RollingAmt, tempXML.TableAmt, tempXML.TmpTableAmt, tempXML.TableUpAmt, tempXML.AuthName, tempXML.CustName, tempXML.FromFollowBy, tempXML.ToFollowBy, 
+			tempXML.OperateType, tempXML.Remark, tempXML.SMSRemark, tempXML.FollowBy, tempXML.UpdBy, tempXML.UpdDT, tempXML.StartDT, tempXML.EndDT, tempXML.PitStatus,
+			tempXML.CustNickName, tempXML.CapitalAmt, tempXML.ChangeSeatType, tempXML.CustBirthDate, tempXML.CustType, tempXML.CustReferRID, tempXML.MemberClubCode,
+			tempXML.CustRemark, tempXML.ID, tempXML.Nationality, tempXML.ProvinceCode, tempXML.CityCode, tempXML.CountyCode, tempXML.CustomerRemark, tempXML.AdmissionID, 
+			tempXML.IsNextShiftCheckIn, tempXML.IsNextShiftCheckOut, tempXML.PitDate, tempXML.CheckoutPitDate, tempXML.Contact, tempXML.SPName, tempXML.InputType,
+			tempXML.PitTranRollPitDate, tempXML.WinLossOld, tempXML.TableAmtOld, tempXML.PitRemark
+			FROM @sNewPitTranLog AS tempXML FOR XML RAW('Record'),ROOT('DataSet')
+			);
 
 
 
@@ -2048,6 +2015,46 @@ BEGIN
 						0                               AS RowID,
 						@sCompNo						AS CompNo,
 						'PITTRAN_RELATED_AGENT'         AS SMSType,
+						@sPitTranRID                    AS ReferRID,
+						@sUUID                          AS UUID,
+						@sJsonRelatedAgentSMSQueRequest AS JsonRequest,
+						''                              AS JsonContent,
+						'O'                             AS RecStatus,
+						GETDATE()                       AS CrtDT,
+						@sUpdBy							AS CrtBy,
+						GETDATE()                       AS UpdDT,
+						@sUpdBy							AS UpdBy,
+						''                              AS Response,
+						5                               AS Priority,
+						GETDATE()                       AS ActionDT
+					FOR XML RAW('Record'), ROOT('DataSet')
+				);
+
+				EXEC spa.SetSMSQueProcs @pXML = @sXML_RelatedAgentSMSQue,
+										@pActionType = 'I',
+										@pMainCompNo = @pMainCompNo,
+										@pTestMode = 0,
+										@pIsReturnRID = 'N',
+										@pNonceToken = '',
+										@pErrCode = @pErrCode OUTPUT,
+										@pErrMsg = @pErrMsg OUTPUT;
+				IF @pErrCode > 0
+				BEGIN
+					RAISERROR(@pErrMsg, 16, 1);
+				END;
+
+				-- OP#44317, 關聯欠M訊息條件優化, duplicate sent v2
+				SET @sJsonRelatedAgentSMSQueRequest
+					= N'{"pSMSType":"PITTRAN_RELATED_AGENT_V2","pAgentCodeIn":"' + @sAgentCodeIn + N'","pRowID":' + @sVarPitTranRID + N',"pUUID":"' + @sUUID
+					  + N'","pRefNoBPlay":null,"pCageCName":null,"pCageEName":null,"pCompNo":' + @sVarCompNo + N',"pCageCodeIn":"' + @sCageCodeIn + N'","pUpdBy":'
+					  + @sVarUpdBy + N'}';
+
+				SET @sXML_RelatedAgentSMSQue =
+				(
+					SELECT --TOP 1
+						0                               AS RowID,
+						@sCompNo						AS CompNo,
+						'PITTRAN_RELATED_AGENT_V2'         AS SMSType,
 						@sPitTranRID                    AS ReferRID,
 						@sUUID                          AS UUID,
 						@sJsonRelatedAgentSMSQueRequest AS JsonRequest,

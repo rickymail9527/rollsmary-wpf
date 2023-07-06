@@ -28,7 +28,8 @@ SELECT
       ,ect.wCashChip,ect.wNNChip,ect.wCashChip_ToNew,ect.wNNChip_ToNew,ect.wStoreType,ect.wType,ect.wSysRemark,ect.wRemark,ect.wStatus,ect.wLastSettleDate,ect.wTotSetAmt_Cash
       ,ect.wTotSetAmt_NN,ect.wPeriodCodeIn,ISNULL(ect.wPrtPage,1) as wPrtPage,ect.wPrtRow,ect.wLinkRefNo,ect.wGuid,ect.wUpdBy,ect.wUpdDt,ect.wGrpTotAmt_Cash,ect.wIsInternal,ect.wIsInterest
       ,ect.wInterestYearMth,ect.wAuthBy,ect.wIOURefNo,ect.wGuidType,ect.wCustomerRid,ect.wSettleInstantTranNo,ect.wCurrCode,ect.wFxRate,ect.wMonthlyRowID,ect.wToken
-      ,ect.wIsTransfer,ect.wLocGrpTotAmt_Cash, CAST(ISNULL(ctAll.wTotalCashChip,0) AS NUMERIC(18,4)) AS wTotalCashChip,a.wCName AS wAgentCName,a.wAgentCode, a.wAgentCode_Display, cu.wCName AS wCurrCName , mclg.wLineGrpCompCName AS wCompCName
+      ,ect.wIsTransfer,ect.wLocGrpTotAmt_Cash, CAST(ISNULL(ctAll.wTotalCashChip,0) AS NUMERIC(18,4)) AS wTotalCashChip,a.wCName AS wAgentCName,a.wAgentCode_Old AS wAgentCode, 
+	  a.wAgentCode_Display, cu.wCName AS wCurrCName , mclg.wLineGrpCompCName AS wCompCName
 	 FROM cteAllChipTran ect
 	 LEFT JOIN
 	mCompany m WITH (NOLOCK) ON m.wCompNo = ect.wCompNo
@@ -46,4 +47,5 @@ SELECT
 	LEFT JOIN mCompanyLineGrp mclg on mclg.wCompNo = ect.wCompNo and mclg.wCageCodeIn = ect.wCageCodeIn and mclg.wExpireYearMth = '' AND mclg.wLineGrp = ''
 	WHERE ect.RowID = @pRowID;
 END
+
 GO

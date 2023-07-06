@@ -150,5 +150,3 @@ END
 
 
 GO
-GRANT EXECUTE ON  [apiGet].[UO_GetBorrowerSpecialIouRecord] TO [ITUserSU]
-GO

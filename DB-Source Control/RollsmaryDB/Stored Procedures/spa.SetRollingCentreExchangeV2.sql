@@ -86,17 +86,18 @@ As
 	*/
 	
 --DECLARE
---	@pMainCompNo			INT = 25,
---	@pMainCageCodeIn		VARCHAR(14) = '2500000001', 
+--	@pMainCompNo			INT = 10,
+--	@pMainCageCodeIn		VARCHAR(14) = '1000000001', 
 --	@pMainCounter			VARCHAR(2) = '1',
---	@pRollingXML			XML = convert(xml,N'<DataSet><Record wBatchGuid="20210216101204065_2500_CRL" wCompNo="25" wCageCodeIn="2500000001" wCounter="1" wRollTranNo="25000000010077" wAgentCodeIn="1000048718" wUpdBy="1000002503" wAuthBy="0" wOutDateTime="2021-02-16 10:15:48.158953" wCurrCode="HKD" wPreTableCheckOutAmt="0" wTableCheckOutAmt="200000" wTips="0" wCashOut="0" wWinLoss="50000.0000" wChip="0" wCashChip="200000" wPokerChip="0" wDepositor="陳蛋" wCustomerRid="100000010020" wIDNo="12345675r43" wRtnType="RTN_LOCATION"/></DataSet>'),
---	@pTransferXML			XML = convert(xml,N'<DataSet><Record wRunID="0" wAgentCodeIn="1000048718" wType="CHIP_B" wAmount="200000" wPenalty="0" wCurrCode="HKD" wRefNo="" wRefRID="0" wRemark=""/></DataSet>'),
+--	@pRollingXML			XML = convert(xml,N'<DataSet><Record wBatchGuid="20210728103612512_7000_CRL" wCompNo="70" wCageCodeIn="7000000001" wCounter="1" wRollTranNo="70000000010080" wAgentCodeIn="1000048722" wUpdBy="1000002503" wAuthBy="0" wOutDateTime="2021-07-28 10:41:06.623751" wCurrCode="HKD" wPreTableCheckOutAmt="0" wTableCheckOutAmt="200000" wTips="0" 
+--wCashOut="0" wWinLoss="100000.0000" wChip="0" wCashChip="200000" wPokerChip="0" wDepositor="陳蛋" wCustomerRid="26000000010001" wIDNo="ASD123456" wRtnType="RTN_LOCATION"/></DataSet>'),
+--	@pTransferXML			XML = convert(xml,N'<DataSet><Record wRunID="0" wAgentCodeIn="1000048722" wType="CHIP_B" wAmount="100000" wPenalty="0" wCurrCode="HKD" wRefNo="" wRefRID="0" wRemark=""/><Record wRunID="0" wAgentCodeIn="1000048722" wType="IOU" wAmount="100000" wPenalty="0.0000" wCurrCode="HKD" wRefNo="E143926" wRefRID="70000000010022" wRemark=""/></DataSet>'),
 --	@pTransferResultXML		XML = '',
 --	@pRCExchangeResultXML	XML = '',
 --	@pNonceToken			VARCHAR(64), 
 --	@pTryRun				CHAR(1) = 'Y',
 --	@pRtnTable				CHAR(1) = 'Y',
---	@pGUID					VARCHAR(30) = '20210216101548493_2500_RCO',
+--	@pGUID					VARCHAR(30) = '20210728104106667_7000_RCO',
 --	@pErrCode				INT = 0,
 --	@pErrMsg				NVARCHAR(1000)
 
@@ -408,7 +409,9 @@ BEGIN
 		@sSubLoopAmt				NUMERIC(22,6),
 		@sDepositor					NVARCHAR(50),
 		@sCustomerRid				BIGINT,
-		@sCustomerIDNo				VARCHAR(30) 
+		@sCustomerIDNo				VARCHAR(30),
+		@sIsOneToOneProgram			CHAR(1),
+		@sProgramName				NVARCHAR(100) = ''
 	
 	SET @sBeginTranCount = @@trancount;
 
@@ -654,28 +657,7 @@ BEGIN
 		SELECT *, CAST(0 AS BIGINT) wSettleRid 
 		INTO #sRollingCentreDtl_IOU
 		FROM #sRollingCentreDtl
-
-		DECLARE @sReturnSourceSeq TABLE (
-			wSeqNo INT,
-			wSourceType VARCHAR(10)
-		)
-
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (0,'CASH')
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (1,'CASH_CHIP')
-
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (2,'WIN_N')
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (3,'WIN_C_N')
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (4,'WIN_R_N')
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (5,'STORE_CH_N')
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (6,'STORE_CC_N')
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (7,'STORE_C_N')
-
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (8,'WIN')
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (9,'WIN_C')
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (10,'WIN_R')
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (11,'STORE_CH')
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (12,'STORE_CC')
-		INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (13,'STORE_C')
+		
 	END
 	
 	INSERT into #sCurrList (wCurr,wCName,wEName,wFxRate,wFxRateDivide,wFxRate_Mth,wFxRateDivide_Mth,wToCurr,wCurrCodeAvailable)
@@ -713,9 +695,75 @@ BEGIN
 		@sChipI_Suspend = wSuspend
 	FROM #sDataSet_RollingCentreCheckOut
 
-	SELECT @sRefNo = wRefNo
+	SELECT @sRefNo = wRefNo,
+	@sIsOneToOneProgram = erc.wIsOneToOneProgram
 	FROM dbo.eRollingCentre erc
 	WHERE erc.wBatchGuid = @sBatchGuid
+
+	--GetProgramName
+	IF @sIsOneToOneProgram = 'Y'
+	BEGIN
+		SELECT @sProgramName = CONCAT(N'Program名稱 : ', pc.RefNo, '-', p.ProgramName) 
+		FROM dbo.eRollTran ert 
+		LEFT JOIN SUNERP.dbo.ProgramCentre pc
+		ON ert.wProgramCentreRID = pc.RowID
+		LEFT JOIN SUNERP.dbo.Program p
+		ON pc.ProgramRID = p.RowID
+		WHERE ert.wTranNo = @sRollTranTranNo
+	END
+
+	--還原次序
+	BEGIN
+		DECLARE @sReturnSourceSeq TABLE (
+			wSeqNo INT,
+			wSourceType VARCHAR(10)
+		)
+
+		--如果一配一還原舊錢先
+		IF	@sIsOneToOneProgram = 'Y'
+		BEGIN
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (0,'CHIP_DIS')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (1,'WIN_R')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (2,'STORE_CH')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (3,'STORE_CC')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (4,'STORE_C')
+
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (5,'WIN')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (6,'WIN_C')
+			
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (7,'WIN_R_N')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (8,'STORE_CH_N')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (9,'STORE_CC_N')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (10,'STORE_C_N')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (11,'WIN_N')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (12,'WIN_C_N')
+			
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (13,'CASH_CHIP')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (14,'CASH')
+		END 
+		ELSE
+		BEGIN	
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (0,'CHIP_DIS')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (1,'WIN_N')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (2,'WIN_C_N')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (3,'WIN_R_N')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (4,'STORE_CH_N')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (5,'STORE_CC_N')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (6,'STORE_C_N')
+
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (7,'WIN')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (8,'WIN_C')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (9,'WIN_R')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (10,'STORE_CH')
+
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (11,'STORE_CC')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (12,'CASH_CHIP')
+
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (13,'STORE_C')
+			INSERT INTO @sReturnSourceSeq (wSeqNo, wSourceType) VALUES (14,'CASH')
+		END
+    END
+
 
 	--離場交易後再交易
 	SELECT @sReExchange = 'Y' FROM dbo.eRollingCentreDtl WHERE wBatchGuid = @sBatchGuid AND wType = 'CHECKOUT' AND wRefNo = @sRollTranTranNo AND wStatus = 'O' 
@@ -1333,7 +1381,7 @@ BEGIN
 						wRtnAmt_NotStore,
 						wRtnAmt_NotStore_Org
 					)
-					SELECT ROW_NUMBER() OVER(PARTITION BY wType ORDER BY rs.wSeqNo, ercd.wCurDateTime) * CASE WHEN stcm.wCompNo = @sCompNo THEN 100 ELSE 1 END AS wRunID
+					SELECT ROW_NUMBER() OVER(PARTITION BY wType ORDER BY rs.wSeqNo, ercd.wCurDateTime) * CASE WHEN stcm.wCompNo = @sCompNo AND @sIsOneToOneProgram = 'N' THEN 100 ELSE 1 END AS wRunID
 					,ercd.RowID
 					,ercd.wCompNo
 					,ercd.wCageCodeIn
@@ -1534,30 +1582,7 @@ BEGIN
 							SET @sSubLoopStart = 1
 							SET @sSubLoopCount = 0
 							SELECT @sSubLoopCount = COUNT(*) FROM #sRollingCentreDtl
-							WHILE (@sSubLoopStart <= @sSubLoopCount)
-							BEGIN
 
-								IF (SELECT COUNT(1) FROM #sRollingCentreDtl WHERE wType = 'CASH' AND wRunID = @sSubLoopStart AND wStatus = 'C' AND wTotSetAmt < wAmount AND wAmount - wTotSetAmt - wRtnAmt > 0) > 0
-								BEGIN
-									SET @sSubLoopAmt = 0
-
-									UPDATE rcd SET 							
-									@sSubLoopAmt = CASE WHEN @sReturnAmt > wAmount - wTotSetAmt - wRtnAmt THEN  wAmount - wTotSetAmt - wRtnAmt ELSE @sReturnAmt END,
-									--水錢/K錢 唔落存卡---如果係水錢/K錢先要計落wRtnAmt_NotStore 最後存卡減返走
-									--rcd.wRtnAmt_NotStore = CASE WHEN @sReturnAmt > wAmount - wTotSetAmt - wRtnAmt THEN  wAmount - wTotSetAmt - wRtnAmt ELSE @sReturnAmt END * CASE WHEN @sLoopType IN ('TIPS','CASH') THEN 1 ELSE 0 END + wRtnAmt_NotStore,
-									--rcd.wRtnAmt_NotStore_Org = (CASE WHEN @sReturnAmt > wAmount - wTotSetAmt - wRtnAmt THEN  wAmount - wTotSetAmt - wRtnAmt ELSE @sReturnAmt END * CASE WHEN @sLoopType IN ('TIPS','CASH') THEN 1 ELSE 0 END + wRtnAmt_NotStore) * 1/rcd.wFxRate, 
-									rcd.wRtnAmt = CASE WHEN @sReturnAmt > wAmount - wTotSetAmt - wRtnAmt THEN  wAmount - wTotSetAmt - wRtnAmt ELSE @sReturnAmt END + wRtnAmt,
-									rcd.wRtnAmt_Org = (CASE WHEN @sReturnAmt > wAmount - wTotSetAmt - wRtnAmt THEN  wAmount - wTotSetAmt - wRtnAmt ELSE @sReturnAmt END + wRtnAmt) * 1/rcd.wFxRate 
-									FROM #sRollingCentreDtl rcd WHERE wType = 'CASH' AND wRunID = @sSubLoopStart AND wAmount - wTotSetAmt - wRtnAmt > 0
-
-									SELECT @sReturnAmt = @sReturnAmt - @sSubLoopAmt	
-
-								END					
-						
-								SET @sSubLoopStart = @sSubLoopStart + 1 						
-							END
-
-							SET @sSubLoopStart = 1
 							WHILE (@sSubLoopStart <= @sSubLoopCount)
 							BEGIN
 
@@ -1584,11 +1609,28 @@ BEGIN
 
 									SELECT @sReturnAmt = @sReturnAmt - @sSubLoopAmt								
 
-								END					
+								END												
+									
+								IF (SELECT COUNT(1) FROM #sRollingCentreDtl WHERE wType = 'CASH' AND wRunID = @sSubLoopStart AND wStatus = 'C' AND wTotSetAmt < wAmount AND wAmount - wTotSetAmt - wRtnAmt > 0) > 0
+								BEGIN
+									SET @sSubLoopAmt = 0
+
+									UPDATE rcd SET 							
+									@sSubLoopAmt = CASE WHEN @sReturnAmt > wAmount - wTotSetAmt - wRtnAmt THEN  wAmount - wTotSetAmt - wRtnAmt ELSE @sReturnAmt END,
+									--水錢/K錢 唔落存卡---如果係水錢/K錢先要計落wRtnAmt_NotStore 最後存卡減返走
+									--rcd.wRtnAmt_NotStore = CASE WHEN @sReturnAmt > wAmount - wTotSetAmt - wRtnAmt THEN  wAmount - wTotSetAmt - wRtnAmt ELSE @sReturnAmt END * CASE WHEN @sLoopType IN ('TIPS','CASH') THEN 1 ELSE 0 END + wRtnAmt_NotStore,
+									--rcd.wRtnAmt_NotStore_Org = (CASE WHEN @sReturnAmt > wAmount - wTotSetAmt - wRtnAmt THEN  wAmount - wTotSetAmt - wRtnAmt ELSE @sReturnAmt END * CASE WHEN @sLoopType IN ('TIPS','CASH') THEN 1 ELSE 0 END + wRtnAmt_NotStore) * 1/rcd.wFxRate, 
+									rcd.wRtnAmt = CASE WHEN @sReturnAmt > wAmount - wTotSetAmt - wRtnAmt THEN  wAmount - wTotSetAmt - wRtnAmt ELSE @sReturnAmt END + wRtnAmt,
+									rcd.wRtnAmt_Org = (CASE WHEN @sReturnAmt > wAmount - wTotSetAmt - wRtnAmt THEN  wAmount - wTotSetAmt - wRtnAmt ELSE @sReturnAmt END + wRtnAmt) * 1/rcd.wFxRate 
+									FROM #sRollingCentreDtl rcd WHERE wType = 'CASH' AND wRunID = @sSubLoopStart AND wAmount - wTotSetAmt - wRtnAmt > 0
+
+									SELECT @sReturnAmt = @sReturnAmt - @sSubLoopAmt	
+
+								END				
 						
 								SET @sSubLoopStart = @sSubLoopStart + 1 						
 							END
-											
+								
 						END
 
 						SET @sLoopStart = @sLoopStart + 1
@@ -1713,7 +1755,7 @@ BEGIN
 						,wFxRateToHKD = 1
 						,wRefNo = rct.wRefNo
 						,wRemark = N''
-						,wSysRemark = @sRefNo + N' 離場提單 ' + rct.wRefNo + ' ' + CAST(CONVERT(real,rct.wAmount/@sTenkBase,128) AS VARCHAR(50)) + N'萬 '
+						,wSysRemark = IIF(@sIsOneToOneProgram='Y',N'配碼開工 ','') + @sRefNo + N' 離場提單 ' + rct.wRefNo + ' ' + CAST(CONVERT(real,rct.wAmount/@sTenkBase,128) AS VARCHAR(50)) + N'萬 ' + @sProgramName
 						,wLocationGrp = ''
 						,wChipStoreType = ''
 
@@ -2080,8 +2122,10 @@ BEGIN
 						--		WHEN rcd.wSourceType = 'WIN_C' THEN N'佣金'
 						--		WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
 						--	END
-						,wSysRemark = @sRefNo + N' ' + @sRtnString + N'存入' + CAST(CONVERT(real,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬 '
+						,wSysRemark = IIF(@sIsOneToOneProgram='Y',N'配碼開工 ','') + @sRefNo + N' ' + @sRtnString + N'存入' + CAST(CONVERT(real,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬 '
 						+ CASE 
+								WHEN rcd.wSourceType = 'CHIP_DIS' THEN N'交易碼'
+
 								WHEN rcd.wSourceType IN ('STORE_C') THEN N'現金'
 								WHEN rcd.wSourceType IN ('STORE_CC') THEN N'現金碼'
 								WHEN rcd.wSourceType = 'STORE_CH' THEN N'本票'
@@ -2095,7 +2139,7 @@ BEGIN
 								WHEN rcd.wSourceType = 'WIN_N' THEN N'新贏錢'
 								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
 								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
-							END 
+							END + ' ' + @sProgramName
 						,wLocationGrp = ''
 						,wChipStoreType = ''
 
@@ -2161,8 +2205,10 @@ BEGIN
 						--		WHEN rcd.wSourceType = 'WIN_C' THEN N'佣金'
 						--		WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
 						--	END
-						,wSysRemark = @sRefNo + N' ' + @sRtnString + N'存入' + CAST(CONVERT(real,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬 ' 
+						,wSysRemark = IIF(@sIsOneToOneProgram='Y',N'配碼開工 ','') + @sRefNo + N' ' + @sRtnString + N'存入' + CAST(CONVERT(real,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬 ' 
 						+ CASE 
+								WHEN rcd.wSourceType = 'CHIP_DIS' THEN N'交易碼'
+
 								WHEN rcd.wSourceType IN ('STORE_C') THEN N'現金'
 								WHEN rcd.wSourceType IN ('STORE_CC') THEN N'現金碼'
 								WHEN rcd.wSourceType = 'STORE_CH' THEN N'本票'
@@ -2176,7 +2222,7 @@ BEGIN
 								WHEN rcd.wSourceType = 'WIN_N' THEN N'新贏錢'
 								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
 								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
-							END 
+							END + ' ' + @sProgramName
 						,wLocationGrp = ''
 						,wChipStoreType = ''
 
@@ -2319,9 +2365,11 @@ BEGIN
 							,wFxRateToHKD = cl.wFxRate
 							,wRefNo = ''
 							,wRemark = N''							
-							,wSysRemark = @sRefNo + N' 資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(real,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
+							,wSysRemark = IIF(@sIsOneToOneProgram='Y',N'配碼開工 ','') + @sRefNo + N' 資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(real,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
 							+ N' 還原到 ' + rcd.wCName_To + ' ' + rcd.wCurrCode_Org + ' ' + CAST(CONVERT(real, CASE WHEN rcd.wRtnAmt_Org > 0 THEN (rcd.wRtnAmt_Org - rcd.wRtnAmt_NotStore_Org) ELSE (rcd.wRtnAmt - rcd.wRtnAmt_NotStore) END /@sTenkBase,128) AS VARCHAR(50)) + N'萬 ' 
 							+ CASE 
+								WHEN rcd.wSourceType = 'CHIP_DIS' THEN N'交易碼'
+
 								WHEN rcd.wSourceType = 'STORE_C' THEN N'現金'
 								WHEN rcd.wSourceType = 'STORE_CC' THEN N'現金碼'
 								WHEN rcd.wSourceType = 'STORE_CH' THEN N'本票'
@@ -2336,7 +2384,7 @@ BEGIN
 								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
 								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
 							END
-							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END 
+							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END + ' ' + @sProgramName
 							,wLocationGrp = ''
 							,wChipStoreType = ''
 
@@ -2395,9 +2443,11 @@ BEGIN
 							,wFxRateToHKD = cl.wFxRate
 							,wRefNo = ''
 							,wRemark = ''
-							,wSysRemark = @sRefNo + N' 資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(REAL,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
+							,wSysRemark = IIF(@sIsOneToOneProgram='Y',N'配碼開工 ','') + @sRefNo + N' 資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(REAL,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
 							+ N' 還原到 ' + rcd.wCName_To + ' ' + rcd.wCurrCode_Org + ' ' + CAST(CONVERT(real, CASE WHEN rcd.wRtnAmt_Org > 0 THEN (rcd.wRtnAmt_Org - rcd.wRtnAmt_NotStore_Org) ELSE (rcd.wRtnAmt - rcd.wRtnAmt_NotStore) END /@sTenkBase,128) AS VARCHAR(50)) + N'萬 '
 							+ CASE 
+								WHEN rcd.wSourceType = 'CHIP_DIS' THEN N'交易碼'
+
 								WHEN rcd.wSourceType = 'STORE_C' THEN N'現金'
 								WHEN rcd.wSourceType = 'STORE_CC' THEN N'現金碼'
 								WHEN rcd.wSourceType = 'STORE_CH' THEN N'本票'
@@ -2412,7 +2462,7 @@ BEGIN
 								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
 								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
 							END
-							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END 
+							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END + ' ' + @sProgramName
 							,wLocationGrp = ''
 							,wChipStoreType = ''
 							,'N'
@@ -2472,9 +2522,11 @@ BEGIN
 							,wFxRateToHKD = cl.wFxRate
 							,wRefNo = ''
 							,wRemark = N''
-							,wSysRemark = @sRefNo + N' 資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(real,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
+							,wSysRemark = IIF(@sIsOneToOneProgram='Y',N'配碼開工 ','') + @sRefNo + N' 資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(real,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
 							+ N' 還原到 ' + rcd.wCName_To + ' ' + rcd.wCurrCode_Org + ' ' + CAST(CONVERT(real, CASE WHEN rcd.wRtnAmt_Org > 0 THEN (rcd.wRtnAmt_Org - rcd.wRtnAmt_NotStore_Org) ELSE (rcd.wRtnAmt - rcd.wRtnAmt_NotStore) END /@sTenkBase,128) AS VARCHAR(50)) + N'萬 '
 							+ CASE 
+								WHEN rcd.wSourceType = 'CHIP_DIS' THEN N'交易碼'
+
 								WHEN rcd.wSourceType = 'STORE_C' THEN N'現金'
 								WHEN rcd.wSourceType = 'STORE_CC' THEN N'現金碼'
 								WHEN rcd.wSourceType = 'STORE_CH' THEN N'本票'
@@ -2489,7 +2541,7 @@ BEGIN
 								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
 								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
 							END
-							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END 
+							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END + ' ' + @sProgramName
 							,wLocationGrp = ''
 							,wChipStoreType = ''
 							,'N'
@@ -2548,9 +2600,11 @@ BEGIN
 							,wFxRateToHKD = cl.wFxRate
 							,wRefNo = ''
 							,wRemark = N''
-							,wSysRemark = @sRefNo + N' 資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(real,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
+							,wSysRemark = IIF(@sIsOneToOneProgram='Y',N'配碼開工 ','') + @sRefNo + N' 資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(real,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
 							+ N' 還原到 ' + rcd.wCName_To + ' ' + rcd.wCurrCode_Org + ' ' + CAST(CONVERT(real, CASE WHEN rcd.wRtnAmt_Org > 0 THEN (rcd.wRtnAmt_Org - rcd.wRtnAmt_NotStore_Org) ELSE (rcd.wRtnAmt - rcd.wRtnAmt_NotStore) END /@sTenkBase,128) AS VARCHAR(50)) + N'萬 '
 							+ CASE 
+								WHEN rcd.wSourceType = 'CHIP_DIS' THEN N'交易碼'
+
 								WHEN rcd.wSourceType = 'STORE_C' THEN N'現金'
 								WHEN rcd.wSourceType = 'STORE_CC' THEN N'現金碼'
 								WHEN rcd.wSourceType = 'STORE_CH' THEN N'本票'
@@ -2565,7 +2619,7 @@ BEGIN
 								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
 								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
 							END
-							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END 
+							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END + ' ' + @sProgramName
 							,wLocationGrp = ''
 							,wChipStoreType = ''
 							,'Y'
@@ -2743,9 +2797,11 @@ BEGIN
 							--	WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
 							--END
 							--+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END
-							,wSysRemark = @sRefNo + N' 資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(real,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
+							,wSysRemark = IIF(@sIsOneToOneProgram='Y',N'配碼開工 ','') + @sRefNo + N' 資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(real,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
 							+ N' 還原到 ' + rcd.wCName_To + ' ' + rcd.wCurrCode_Org + ' ' + CAST(CONVERT(real, CASE WHEN rcd.wRtnAmt_Org > 0 THEN (rcd.wRtnAmt_Org - rcd.wRtnAmt_NotStore_Org) ELSE (rcd.wRtnAmt - rcd.wRtnAmt_NotStore) END /@sTenkBase,128) AS VARCHAR(50)) + N'萬 ' 
 							+ CASE 
+								WHEN rcd.wSourceType = 'CHIP_DIS' THEN N'交易碼'
+
 								WHEN rcd.wSourceType = 'STORE_C' THEN N'現金'
 								WHEN rcd.wSourceType = 'STORE_CC' THEN N'現金碼'
 								WHEN rcd.wSourceType = 'STORE_CH' THEN N'本票'
@@ -2760,7 +2816,7 @@ BEGIN
 								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
 								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
 							END
-							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END 
+							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END + ' ' + @sProgramName
 							,wLocationGrp = ''
 							,wChipStoreType = ''
 
@@ -2828,9 +2884,11 @@ BEGIN
 							--	WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
 							--END
 							--+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END
-							,wSysRemark = @sRefNo + N' 資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(REAL,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
+							,wSysRemark = IIF(@sIsOneToOneProgram='Y',N'配碼開工 ','') + @sRefNo + N' 資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(REAL,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
 							+ N' 還原到 ' + rcd.wCName_To + ' ' + rcd.wCurrCode_Org + ' ' + CAST(CONVERT(real, CASE WHEN rcd.wRtnAmt_Org > 0 THEN (rcd.wRtnAmt_Org - rcd.wRtnAmt_NotStore_Org) ELSE (rcd.wRtnAmt - rcd.wRtnAmt_NotStore) END /@sTenkBase,128) AS VARCHAR(50)) + N'萬 '
 							+ CASE 
+								WHEN rcd.wSourceType = 'CHIP_DIS' THEN N'交易碼'
+
 								WHEN rcd.wSourceType = 'STORE_C' THEN N'現金'
 								WHEN rcd.wSourceType = 'STORE_CC' THEN N'現金碼'
 								WHEN rcd.wSourceType = 'STORE_CH' THEN N'本票'
@@ -2845,7 +2903,7 @@ BEGIN
 								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
 								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
 							END
-							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END 
+							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END + ' ' + @sProgramName
 							,wLocationGrp = ''
 							,wChipStoreType = ''
 
@@ -2917,7 +2975,7 @@ BEGIN
 							--	WHEN rcd.wSourceType = 'WIN_R' THEN N'匯款'
 							--END
 							--+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END
-							,wSysRemark = @sRefNo + N' 資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(real,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
+							,wSysRemark = IIF(@sIsOneToOneProgram='Y',N'配碼開工 ','') + @sRefNo + N' 資金還原 由 ' + rcd.wCName_Fm + ' ' + rcd.wCurrCode + ' ' + CAST(CONVERT(real,(rcd.wRtnAmt - rcd.wRtnAmt_NotStore)/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
 							+ N' 還原到 ' + rcd.wCName_To + ' ' + rcd.wCurrCode_Org + ' ' + CAST(CONVERT(real, CASE WHEN rcd.wRtnAmt_Org > 0 THEN (rcd.wRtnAmt_Org - rcd.wRtnAmt_NotStore_Org) ELSE (rcd.wRtnAmt - rcd.wRtnAmt_NotStore) END /@sTenkBase,128) AS VARCHAR(50)) + N'萬 '
 							+ CASE 
 								WHEN rcd.wSourceType = 'STORE_C' THEN N'現金'
@@ -2934,7 +2992,7 @@ BEGIN
 								WHEN rcd.wSourceType = 'WIN_C_N' THEN N'新佣金'
 								WHEN rcd.wSourceType = 'WIN_R_N' THEN N'新匯款'
 							END
-							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END 
+							+ CASE WHEN rcd.wCurrCode <> rcd.wCurrCode_Org THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(rcd.wFxRate,6))) AS VARCHAR(50)) ELSE '' END + ' ' + @sProgramName
 							,wLocationGrp = ''
 							,wChipStoreType = ''
 							,'N'
@@ -3112,10 +3170,10 @@ BEGIN
 					--+ N' 還原到 ' + mc2.wCName + ' ' + @sReturnCurrCode + ' ' + CAST(CONVERT(real, FLOOR(@sReturnAmt / @sReturnFxRate) /@sTenkBase) AS VARCHAR(50)) + N'萬 ' 
 					--+ N'贏錢'
 					--+ CASE WHEN @sCurrCode <> @sReturnCurrCode THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(@sReturnFxRate,6))) AS VARCHAR(50)) ELSE '' END
-					,wSysRemark = @sRefNo + N' 資金還原 羸錢 由 ' + mc.wCName + ' ' + @sCurrCode + ' ' + CAST(CONVERT(real,@sReturnAmt/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
+					,wSysRemark = IIF(@sIsOneToOneProgram='Y',N'配碼開工 ','') + @sRefNo + N' 資金還原 羸錢 由 ' + mc.wCName + ' ' + @sCurrCode + ' ' + CAST(CONVERT(real,@sReturnAmt/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
 					+ N' 還原到 ' + mc2.wCName + ' ' + @sReturnCurrCode + ' ' + CAST(CONVERT(real, FLOOR(@sReturnAmt / @sReturnFxRate) /@sTenkBase,128) AS VARCHAR(50)) + N'萬 ' 
 					+ N'贏錢'
-					+ CASE WHEN @sCurrCode <> @sReturnCurrCode THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(@sReturnFxRate,6))) AS VARCHAR(50)) ELSE '' END 
+					+ CASE WHEN @sCurrCode <> @sReturnCurrCode THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(@sReturnFxRate,6))) AS VARCHAR(50)) ELSE '' END + ' ' + @sProgramName
 					,wLocationGrp = ''
 					,wChipStoreType = 'WIN_N'
 					,'Y'
@@ -3172,10 +3230,10 @@ BEGIN
 					--+ N' 還原到 ' + mc2.wCName + ' ' + @sReturnCurrCode + ' ' + CAST(CONVERT(real, FLOOR(@sReturnAmt / @sReturnFxRate) /@sTenkBase) AS VARCHAR(50)) + N'萬 ' 
 					--+ N'贏錢'
 					--+ CASE WHEN @sCurrCode <> @sReturnCurrCode THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(@sReturnFxRate,6))) AS VARCHAR(50)) ELSE '' END
-					,wSysRemark = @sRefNo + N' 資金還原 羸錢 由 ' + mc.wCName + ' ' + @sCurrCode + ' ' + CAST(CONVERT(real,@sReturnAmt/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
+					,wSysRemark = IIF(@sIsOneToOneProgram='Y',N'配碼開工 ','') + @sRefNo + N' 資金還原 羸錢 由 ' + mc.wCName + ' ' + @sCurrCode + ' ' + CAST(CONVERT(real,@sReturnAmt/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
 					+ N' 還原到 ' + mc2.wCName + ' ' + @sReturnCurrCode + ' ' + CAST(CONVERT(real, FLOOR(@sReturnAmt / @sReturnFxRate) /@sTenkBase,128) AS VARCHAR(50)) + N'萬 ' 
 					+ N'贏錢'
-					+ CASE WHEN @sCurrCode <> @sReturnCurrCode THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(@sReturnFxRate,6))) AS VARCHAR(50)) ELSE '' END 
+					+ CASE WHEN @sCurrCode <> @sReturnCurrCode THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(@sReturnFxRate,6))) AS VARCHAR(50)) ELSE '' END + ' ' + @sProgramName
 					,wLocationGrp = ''
 					,wChipStoreType = 'WIN_N'
 					,'Y'
@@ -3234,10 +3292,10 @@ BEGIN
 						--+ N' 還原到 ' + mc2.wCName + ' ' + @sReturnCurrCode + ' ' + CAST(CONVERT(real, FLOOR(@sReturnAmt / @sReturnFxRate) /@sTenkBase) AS VARCHAR(50)) + N'萬 ' 
 						--+ N'贏錢'
 						--+ CASE WHEN @sCurrCode <> @sReturnCurrCode THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(@sReturnFxRate,6))) AS VARCHAR(50)) ELSE '' END
-						,wSysRemark = @sRefNo + N' 資金還原 羸錢 由 ' + mc.wCName + ' ' + @sCurrCode + ' ' + CAST(CONVERT(real,@sReturnAmt/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
+						,wSysRemark = IIF(@sIsOneToOneProgram='Y',N'配碼開工 ','') + @sRefNo + N' 資金還原 羸錢 由 ' + mc.wCName + ' ' + @sCurrCode + ' ' + CAST(CONVERT(real,@sReturnAmt/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
 						+ N' 還原到 ' + mc2.wCName + ' ' + @sReturnCurrCode + ' ' + CAST(CONVERT(real, FLOOR(@sReturnAmt / @sReturnFxRate) /@sTenkBase,128) AS VARCHAR(50)) + N'萬 ' 
 						+ N'贏錢'
-						+ CASE WHEN @sCurrCode <> @sReturnCurrCode THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(@sReturnFxRate,6))) AS VARCHAR(50)) ELSE '' END 
+						+ CASE WHEN @sCurrCode <> @sReturnCurrCode THEN ' @' + CAST(CONVERT(DOUBLE PRECISION,(ROUND(@sReturnFxRate,6))) AS VARCHAR(50)) ELSE '' END + ' ' + @sProgramName
 						,wLocationGrp = ''
 						,wChipStoreType = 'WIN_N'
 						,'N'
@@ -3376,9 +3434,9 @@ BEGIN
 						,RowID = 0
 						,wAgentCodeIn = @sAgentCodeIn
 						,wType = 'B'
-						,wCompNo = '0'
-						,wCageCodeIn = ''
-						,wCounter = ''
+						,wCompNo = @sCompNo
+						,wCageCodeIn = @sCageCodeIn
+						,wCounter = '1'
 						,wAmount = rct.wAmount + rct.wPenalty
 						,wPenalty = 0
 						,wCurrCode = rct.wCurrCode  
@@ -3387,8 +3445,8 @@ BEGIN
 						,wRefNo = rct.wRefNo
 						,wRemark = N''
 						--@sRtnString +N'提卡回M ' + rct.wRefNo + ' ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wAmount/@sTenkBase) AS VARCHAR(50)) + N'萬'
-						,wSysRemark = @sRefNo + N' ' + @sRtnString + N'提卡回M ' + rct.wRefNo + ' ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wAmount/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
-						 + CASE WHEN rct.wPenalty > 0 THEN N' 回M息 ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wPenalty/@sTenkBase,128) AS VARCHAR(50)) + N'萬' ELSE '' END 
+						,wSysRemark = IIF(@sIsOneToOneProgram='Y',N'配碼開工 ','') + @sRefNo + N' ' + @sRtnString + N'提卡回M ' + rct.wRefNo + ' ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wAmount/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
+						 + CASE WHEN rct.wPenalty > 0 THEN N' 回M息 ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wPenalty/@sTenkBase,128) AS VARCHAR(50)) + N'萬' ELSE '' END + ' ' + @sProgramName
 						,wLocationGrp = ''
 						,wChipStoreType = ''
 
@@ -3439,8 +3497,8 @@ BEGIN
 						,wRefNo = rct.wRefNo
 						,wRemark = N''
 						--@sRtnString +N'提卡回M ' + rct.wRefNo + ' ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wAmount/@sTenkBase) AS VARCHAR(50)) + N'萬' 
-						,wSysRemark = @sRefNo + N' ' + @sRtnString +N'提卡回M ' + rct.wRefNo + ' ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wAmount/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
-						+ CASE WHEN rct.wPenalty > 0 THEN N' 回M息 ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wPenalty/@sTenkBase,128) AS VARCHAR(50)) + N'萬' ELSE '' END  
+						,wSysRemark = IIF(@sIsOneToOneProgram='Y',N'配碼開工 ','') + @sRefNo + N' ' + @sRtnString +N'提卡回M ' + rct.wRefNo + ' ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wAmount/@sTenkBase,128) AS VARCHAR(50)) + N'萬'
+						+ CASE WHEN rct.wPenalty > 0 THEN N' 回M息 ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wPenalty/@sTenkBase,128) AS VARCHAR(50)) + N'萬' ELSE '' END  + ' ' + @sProgramName
 						,wLocationGrp = ''
 						,wChipStoreType = ''
 
@@ -3592,7 +3650,7 @@ BEGIN
 						,wRefNo = rct.wRefNo
 						,wRemark = N''
 						--N'離場提取現金 ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wAmount/@sTenkBase) AS VARCHAR(50)) + N'萬'
-						,wSysRemark = @sRefNo + N' 離場提取現金 ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wAmount/@sTenkBase,128) AS VARCHAR(50)) + N'萬' 
+						,wSysRemark = IIF(@sIsOneToOneProgram='Y',N'配碼開工 ','') + @sRefNo + N' 離場提取現金 ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wAmount/@sTenkBase,128) AS VARCHAR(50)) + N'萬' + ' ' + @sProgramName
 						,wLocationGrp = ''
 						,wChipStoreType = ''
 
@@ -3643,7 +3701,7 @@ BEGIN
 						,wRefNo = ''
 						,wRemark = N''
 						--N'離場提取現金 ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wAmount/@sTenkBase) AS VARCHAR(50)) + N'萬'
-						,wSysRemark = @sRefNo + N' 離場提取現金 ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wAmount/@sTenkBase,128) AS VARCHAR(50)) + N'萬' 
+						,wSysRemark = IIF(@sIsOneToOneProgram='Y',N'配碼開工 ','') + @sRefNo + N' 離場提取現金 ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wAmount/@sTenkBase,128) AS VARCHAR(50)) + N'萬' + ' ' + @sProgramName
 						,wLocationGrp = ''
 						,wChipStoreType = ''
 
@@ -3772,7 +3830,7 @@ BEGIN
 						,wFxRateToHKD = 1
 						,wRefNo = rct.wRefNo
 						,wRemark = N''
-						,wSysRemark = @sRefNo + N' 存單 ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wAmount/@sTenkBase,128) AS VARCHAR(50)) + N'萬' 
+						,wSysRemark = IIF(@sIsOneToOneProgram='Y',N'配碼開工 ','') + @sRefNo + N' 存單 ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wAmount/@sTenkBase,128) AS VARCHAR(50)) + N'萬' + ' ' + @sProgramName
 						,wLocationGrp = ''
 						,wChipStoreType = ''
 
@@ -3822,7 +3880,7 @@ BEGIN
 						,wFxRateToHKD = 1
 						,wRefNo = ''
 						,wRemark = N''
-						,wSysRemark = @sRefNo + N' 存單 ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wAmount/@sTenkBase,128) AS VARCHAR(50)) + N'萬' 
+						,wSysRemark = IIF(@sIsOneToOneProgram='Y',N'配碼開工 ','') + @sRefNo + N' 存單 ' + rct.wCurrCode + ' ' + CAST(CONVERT(real,rct.wAmount/@sTenkBase,128) AS VARCHAR(50)) + N'萬' + ' ' + @sProgramName
 						,wLocationGrp = ''
 						,wChipStoreType = ''
 
@@ -5167,7 +5225,12 @@ BEGIN
 				@pRtnTable = 'N',
 				@pErrCode = @pErrCode OUTPUT,
 				@pErrMsg = @pErrMsg OUTPUT;
-
+			
+			-- OP#44245, [Mary] 加入連續3場現金下水Marker - 快速批核借貸單提示
+			--IF (@sReExchange = 'N')
+			--BEGIN
+			--    EXEC spa.SetQueProcsSMSQuickIOUNotice @pAgentCodeIn = @sAgentCodeIn;			    
+			--END
 		END;		
 
 	END TRY

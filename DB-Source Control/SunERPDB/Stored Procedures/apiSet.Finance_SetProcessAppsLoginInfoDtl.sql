@@ -11,6 +11,7 @@ CREATE PROCEDURE [apiSet].[Finance_SetProcessAppsLoginInfoDtl]
 	@pBaseJson NVARCHAR(MAX),--TestMode,NonceToken & LastUpdDT
     @pJson NVARCHAR(MAX) ,    
 	@pMainCompNo INT,  	  
+	@pAppType VARCHAR(20),  --2021 Add AppType -kim 
     @pErrCode INT = 0 OUTPUT ,
     @pErrMsg NVARCHAR(200) OUTPUT
 )
@@ -198,7 +199,9 @@ BEGIN
 		       'U' AS RecordState
 		FROM dbo.FinAppLoginStatus als
 		INNER JOIN #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds ON ds.DialCode = als.DialCode AND ds.Tel = als.Tel 
+		where als.AppType = @pAppType --2021 Add AppType -kim 
 
+		
 		--AppsLoginStatus不存在記錄，需要Insert一條
 		IF NOT EXISTS(SELECT 1 FROM #sTmpAppsLoginStatus)
 		BEGIN
@@ -292,7 +295,8 @@ BEGIN
 				ApiName, 
 				ApiRequestStr,
 				ErrCode,
-				ErrMsg
+				ErrMsg,
+				AppType --2021 Add AppType -kim 
 			)
 			SELECT @sNow AS CrtTimestamp,
 				   ds.AppsId, 
@@ -303,7 +307,8 @@ BEGIN
 				   ds.ApiName, 
 				   ds.ApiRequestStr,
 				   @pErrCode AS ErrCode,
-				   @pErrMsg AS ErrMsg
+				   @pErrMsg AS ErrMsg,
+				   @pAppType --2021 Add AppType -kim 
 			FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds
 		END
 		ELSE
@@ -318,7 +323,8 @@ BEGIN
 				ApiName, 
 				ApiRequestStr,
 				ErrCode,
-				ErrMsg
+				ErrMsg,
+				AppType --2021 Add AppType -kim 
 			)
 			SELECT @sNow AS CrtTimestamp,
 				   ds.AppsId, 
@@ -329,7 +335,8 @@ BEGIN
 				   ds.ApiName, 
 				   ds.ApiRequestStr,
 				   ds.ErrCode,
-				   ds.ErrMsg
+				   ds.ErrMsg,
+				   @pAppType --2021 Add AppType -kim 
 			FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds
 
 			DECLARE @sAppsLoginContinueFailCnt INT = 0,
@@ -378,7 +385,8 @@ BEGIN
 							ApiName, 
 							ApiRequestStr,
 							ErrCode,
-							ErrMsg
+							ErrMsg,
+							AppType --2021 Add AppType -kim 
 						)
 						SELECT @sNow AS CrtTimestamp,
 							   ds.AppsId, 
@@ -389,7 +397,8 @@ BEGIN
 							   ds.ApiName, 
 							   ds.ApiRequestStr,
 							   0 AS ErrCode,
-							   '' AS ErrMsg
+							   '' AS ErrMsg,
+							   @pAppType --2021 Add AppType -kim 
 						FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds
 						SET @sLockTime = CASE WHEN @sAppsLoginContinueFailCnt = 5  THEN 15
 								              WHEN @sAppsLoginContinueFailCnt = 8  THEN 30
@@ -422,6 +431,7 @@ BEGIN
 				EXEC spa.SetFinAppLoginStatus @pBaseJson = @pBaseJson,      -- nvarchar(max)
 										      @pJson = @sSetAppsLoginStatusJson,   -- nvarchar(max)
 										      @pMainCompNo = @pMainCompNo,             -- int
+											  @pAppType = @pAppType, --2021 Add AppType -kim 
 										      @pErrCode = @sExecErrcode OUTPUT, -- int
 										      @pErrMsg = @sExecErrMsg OUTPUT    -- nvarchar(200) 
 
@@ -457,6 +467,7 @@ BEGIN
 				EXEC spa.SetFinAppLoginStatus @pBaseJson = @pBaseJson,      -- nvarchar(max)
 										      @pJson = @sSetAppsLoginStatusJson,   -- nvarchar(max)
 										      @pMainCompNo = @pMainCompNo,             -- int
+											  @pAppType = @pAppType, --2021 Add AppType -kim 
 										      @pErrCode = @sExecErrcode OUTPUT, -- int
 										      @pErrMsg = @sExecErrMsg OUTPUT    -- nvarchar(200) 
 

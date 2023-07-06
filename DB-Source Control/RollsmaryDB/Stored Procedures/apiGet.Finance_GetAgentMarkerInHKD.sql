@@ -11,16 +11,17 @@ CREATE PROCEDURE  [apiGet].[Finance_GetAgentMarkerInHKD]
 
 		exec [apiGet].[Finance_GetAgentMarkerInHKD] '10000000015857'
 		exec [apiGet].[Finance_GetAgentMarkerInHKD] '1000010180',''
-		exec [apiGet].[Finance_GetAgentMarkerInHKD] '1000010180','201609'	
+		exec [apiGet].[Finance_GetAgentMarkerInHKD] '1000010180','201609',''	
 	*/
 	@pAgentCodeIn varchar(14),
-	@pYearMth varchar(6)=''
+	@pYearMth varchar(6)='',
+	@pAppType VARCHAR(20)=''
 )
 AS
 BEGIN
 
 	SET NOCOUNT ON
-
+    
 	--FOR DBML
 	
 	--declare  @sRtnLst as TABLE

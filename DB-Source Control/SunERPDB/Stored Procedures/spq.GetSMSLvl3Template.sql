@@ -15,6 +15,18 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
+	/*
+	BEGIN -- For Testing ONLY
+	    EXEC spq.GetSMSLvl3Template_Test @pTemplateType = @pTemplateType,
+	                                     @pRecipientType = @pRecipientType,
+	                                     @pLang = @pLang,
+	                                     @pPageSize = @pPageSize,
+	                                     @pPageNum = @pPageNum
+
+		RETURN;
+	END;
+	*/
+
     /*
     DECLARE @sRtn TABLE
     (

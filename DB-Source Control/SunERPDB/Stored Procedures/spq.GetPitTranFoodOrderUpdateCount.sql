@@ -27,12 +27,14 @@ BEGIN
 		cptfo.CompNo,
         cptfo.CageCodeIn,
         COUNT(cptfo.FoodOrderRID) AS RecCount,
-		'FOOD' AS RefreshType
+		'FOOD' AS RefreshType,
+		MAX(cptfo.UpdDT) AS UpdDT
 	FROM ctePitTranFoodOrder cptfo
 	GROUP BY 
 		cptfo.CompNo,
         cptfo.CageCodeIn
 
 END;
+
 
 GO

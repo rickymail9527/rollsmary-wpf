@@ -30,7 +30,8 @@ BEGIN
 		RecStatus		CHAR(1), 
 		MemberClub      NVARCHAR(50),
 		UpdBy			BIGINT, 
-		UpdDT			DATETIME2(7),		
+		UpdDT			DATETIME2(7),	
+		Remark			NVARCHAR(2000),
 		RecordCount		INT
 	)
 	--*/
@@ -44,7 +45,8 @@ BEGIN
         cmc.RecStatus,
 		mlu.wTitle AS MemberClub,
         cmc.UpdBy,
-        cmc.UpdDT
+        cmc.UpdDT,
+		cmc.Remark
 	FROM dbo.CustomerMemberClub cmc
 	INNER JOIN dbo.Customer c
 		ON c.RowID = cmc.CustomerRID

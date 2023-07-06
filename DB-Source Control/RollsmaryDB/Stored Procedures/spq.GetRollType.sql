@@ -19,4 +19,5 @@ BEGIN
 		Left Join mUsr p WITH (NOLOCK) ON p.RowId = r.wUpdBy
 	WHERE (@pCompNo = 0 OR r.wCompNo = @pCompNo)
 END
+
 GO

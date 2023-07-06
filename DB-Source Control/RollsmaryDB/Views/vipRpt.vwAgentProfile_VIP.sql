@@ -6,6 +6,7 @@ GO
 
 
 
+
 CREATE VIEW [vipRpt].[vwAgentProfile_VIP] AS 
 
 WITH cteAgentBal AS (
@@ -35,7 +36,7 @@ ma.wLineGrp,
 ISNULL(mc.wCName,'') AS wCountry, --ma.wCountry,
 ISNULL(mcd1.wCName + ISNULL(mcd1.wCSuffix, ''), mae.wProvinceCode) AS wProvince,--ma.wProvince,
 ISNULL(mcd2.wCName + ISNULL(mcd2.wCSuffix, ''), mae.wCityCode) AS wCity,--ma.wCity,
-ISNULL(mcd3.wCName + ISNULL(mcd3.wCSuffix, ''), mae.wCountyCode) AS wCounty,--ma.wCounty,
+--ISNULL(mcd3.wCName + ISNULL(mcd3.wCSuffix, ''), mae.wCountyCode) AS wCounty,--ma.wCounty,
 ISNULL(mlu.wTitle,ma.wLang1) AS wLang, -- ma.wLang1
 ma.wUpdDt,
 MAX(ed.wUpdDt) AS wPhotoUpdDt

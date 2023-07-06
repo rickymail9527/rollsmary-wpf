@@ -198,7 +198,7 @@ BEGIN
 			WHERE				
 				iou.wMType IN ('IOU','CH')
 			AND
-				wTranType IN ('SO','IO','CIO')
+				wTranType IN ('SO','IO','CIO','PO')
 			AND
 				(@pCurrCode = '' OR iou.wCurrCode = @pCurrCode)
 			AND
@@ -723,6 +723,7 @@ exitsp:
 	IF OBJECT_ID('tempdb..#sLocalCommRtnList') IS NOT NULL 			
 		DROP TABLE #sLocalCommRtnList
 END
+
 
 
 

@@ -38,5 +38,3 @@ WHERE   a.wType = 'AGENT'
 
 END
 GO
-GRANT EXECUTE ON  [cel].[SearchAgentForSunApp] TO [ITUserSU]
-GO

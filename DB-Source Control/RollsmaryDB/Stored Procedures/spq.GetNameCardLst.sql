@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [spq].[GetNameCardLst]
     @pRefTable VARCHAR(50) ,
     @pRefRid BIGINT ,

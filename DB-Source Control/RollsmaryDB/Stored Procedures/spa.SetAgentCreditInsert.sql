@@ -26,6 +26,7 @@ BEGIN
 	   @sRowID		BIGINT	  = 0,
 	   @sCompNo					BIGINT,
 	   @sCreditAppRid				BIGINT,
+	   @sCreditAppDeptRemark	NVARCHAR(MAX),
 	   @sUpdBy						BIGINT,
 	   @sDocHandle		INT,
 	   @sLoopStart					INT,
@@ -126,7 +127,8 @@ BEGIN
 			  wPokerPropsCreditAmt numeric(18, 4),
 			  wPokerProsCreditAmtDiff numeric(18, 4),
 			  wPokerPropsUnlimit CHAR(1),
-			  wCreditAppRid BIGINT -- For update CreditApplication
+			  wCreditAppRid BIGINT, -- For update CreditApplication
+			  wCreditAppDeptRemark NVARCHAR(MAX)
 		   );
 
     --SELECT TOP 1
@@ -274,6 +276,7 @@ BEGIN
 				@sRowID = RowID,
 				@sCompNo = wCompNo,
 				@sCreditAppRid = wCreditAppRid,
+				@sCreditAppDeptRemark = wCreditAppDeptRemark,
 				@sUpdBy = CASE WHEN wUpdBy IS NULL OR wUpdBy <= 0 THEN wCentralCreditUpdBy ELSE wUpdBy END
 			FROM
 				#sDataSetProcess 
@@ -289,7 +292,7 @@ BEGIN
 				IF @sRowID <= 0 OR @sRowID IS NULL
 					SET @sRowID = @rtnRowId
 				DECLARE @sAgARowID BIGINT
-				SELECT @sAgARowID = RowID FROM SUNERP.dbo.AgentApplication WHERE AppRID = @sCreditAppRid
+				SELECT @sAgARowID = RowID FROM SUNERP.dbo.AgentApplication WHERE AppRID = @sCreditAppRid AND RecType = 'CREDIT_APP'
 				DECLARE @sIndividualJson NVARCHAR(3000)
 				SET @sIndividualJson = (SELECT 
 						@sRowID AS CreditTranRID
@@ -303,7 +306,7 @@ BEGIN
 				                                                 @pAgARecStatus = 'M',          -- char(1)
 				                                                 @pAgAAppliedReason = NULL,     -- nvarchar(max)
 				                                                 @pAgAExaminedReason = NULL,    -- nvarchar(max)
-				                                                 @pAgADeptRemark = NULL,        -- nvarchar(max)
+				                                                 @pAgADeptRemark = @sCreditAppDeptRemark,        -- nvarchar(max)
 				                                                 @pActionType = 'U',            -- char(1)
 				                                                 @pIsExamined = 0,          -- bit
 				                                                 @pMainCompNo = @sCompNo,             -- int
@@ -383,5 +386,4 @@ BEGIN
     -- Return RowID affected  
     SELECT wAgentCodeIn, wIouContractNo FROM @sReturnAgent;
 END;
-
 GO

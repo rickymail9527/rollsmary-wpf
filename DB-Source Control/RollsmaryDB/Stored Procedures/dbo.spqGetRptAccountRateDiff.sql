@@ -33,20 +33,21 @@ AS
 			AND (@pAgentCodeIn = '' OR er.wAgentCodeIn = @pAgentCodeIn)
 	),
     cteTranInfo AS ( 
-		SELECT erd.wTranNo,cteIOU.RowID AS wIOURowID,wIOUDateTime,erd.wIOURefNo,er.wRefNoBPlay,er.wChipCode,cteIOU.wTranType,cteIOU.wAmount,cteIOU.wTotSetAmt,
+		SELECT ertdi.wTranNo,cteIOU.RowID AS wIOURowID,wIOUDateTime,ertdi.wIOURefNo,er.wRefNoBPlay,er.wChipCode,cteIOU.wTranType,cteIOU.wAmount,cteIOU.wTotSetAmt,
 				cteIOU.wFxRate,cteIOU.wAmountHKD,cteIOU.wTotSetAmtHKD
-		FROM dbo.eRollTranDtl erd
+		FROM dbo.eRollTranDtl erd  			
              INNER JOIN cteCustWinLoss tcw ON erd.wTranNo = wRollTranNo
+			  left JOIN dbo.eRollTranDtlIOU ertdi	 ON ertdi.wReferRID=erd.RowID 
              LEFT JOIN 
 			 (
 			 SELECT e.RowID,ISNULL(e.wCheckOutDateTime,wCurDateTime) AS wIOUDateTime,e.wRefNo,e.wTranType,e.wAmount,e.wTotSetAmt,e.wFxRate,wAmountHKD,e.wTotSetAmtHKD
 			 FROM dbo.eIOUTran e
 			 WHERE    ISNULL(wIsVoid, 'N') != 'Y'
 			 )
-			  cteIOU ON  cteIOU.wRefNo = erd.wIOURefNo 
-             INNER JOIN dbo.eRollTran er ON  erd.wTranNo = er.wTranNo 
+			  cteIOU ON  cteIOU.wRefNo = ertdi.wIOURefNo 
+             INNER JOIN dbo.eRollTran er ON  ertdi.wTranNo = er.wTranNo 
 		WHERE erd.wSetType = 'KEY'
-		GROUP BY erd.wTranNo,cteIOU.RowID,wIOUDateTime,erd.wIOURefNo,er.wRefNoBPlay,er.wChipCode,cteIOU.wTranType,cteIOU.wAmount,cteIOU.wTotSetAmt,
+		GROUP BY ertdi.wTranNo,cteIOU.RowID,wIOUDateTime,ertdi.wIOURefNo,er.wRefNoBPlay,er.wChipCode,cteIOU.wTranType,cteIOU.wAmount,cteIOU.wTotSetAmt,
 				cteIOU.wFxRate,cteIOU.wAmountHKD,cteIOU.wTotSetAmtHKD
 	),
 	cteTranInfoRollHdr AS ( 
@@ -76,6 +77,8 @@ AS
 		cteTranInfoRollHdr  cteRoll ON  cteRoll.wTranNo = cte.wRollTranNo 
 			--WHERE wWinLoss = -580000 AND wRollTranNo = '1000276820'
 END
+
+
 
 
 GO

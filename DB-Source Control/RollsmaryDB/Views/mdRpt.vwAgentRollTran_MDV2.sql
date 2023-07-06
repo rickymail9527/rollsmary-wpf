@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE VIEW [mdRpt].[vwAgentRollTran_MDV2]
 --2019-05-28  有從 eTelebetTranInfo_EasyBet讀取EASTBET 的WINLOSS 跟ROLLING 的SP/View都要加上E城數據(TelebetTranDailySnapshot) 
 AS
@@ -51,17 +52,29 @@ AS
 				ISNULL(ertd.wSettleInstantTranNo, '') = '' --AND 
 				--ISNULL(ert.wTelbSessionID,'') = '' AND
 				--ert.wShowType NOT IN ('E','BE')
+				AND (ISNULL(ert.wInDateTime,GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)) OR ISNULL((CASE WHEN ert.wOutDateTime IS NULL AND ert.wStatus = 'C' THEN ert.wUpdDt ELSE ert.wOutDateTime END),GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)))
+
 			GROUP BY
 				ertd.wTranNo,ertd.wAgentCodeIn,ertd.wCompNo,ertd.wCurrCode,ert.wShowType,ert.wInDateTime,ert.wOutDateTime
 		),
+		ctePitTranCapital AS (
+			SELECT ptc.PitTranRID,
+				   SUM(IIF(ptc.RecType = 'LEAVE', ptc.Amt, 0)) - SUM(IIF(ptc.RecType = 'CAPITAL', ptc.Amt, 0)) AS wWinLoss
+			FROM SUNERP.dbo.PitTranCapital AS ptc
+			WHERE ptc.RecStatus = 'A'
+			GROUP BY ptc.PitTranRID
+		),
 		cteWinLoss AS (
 			SELECT 
-				ecwlt.wRollTranNo AS wTranNo,
-				SUM(ecwlt.wWinLoss) AS wWinLoss ,
-				SUM(ecwlt.wWinLoss * ecwlt.wFxRate) AS wWinLoss_HKD 
-			FROM dbo.eCustWinLossTran ecwlt
+				ecwlt.RollTranNo AS wTranNo,
+				SUM(ptc.wWinLoss) AS wWinLoss ,
+				SUM(ptc.wWinLoss * ecwlt.FxRate) AS wWinLoss_HKD 
+			FROM SUNERP.dbo.PitTran AS ecwlt
+			INNER JOIN ctePitTranCapital AS ptc ON ptc.PitTranRID = ecwlt.RowID
+			LEFT JOIN SUNERP.dbo.TelebetTran AS tt ON tt.AdmissionID = ecwlt.AdmissionID
+			WHERE tt.RowID IS NULL AND ecwlt.RecStatus <> 'D'
 			GROUP BY
-				ecwlt.wRollTranNo
+				ecwlt.RollTranNo
 		),
 		--TelB
 		--cteRollDa AS (
@@ -115,26 +128,27 @@ AS
             GROUP BY ettieb.wCompNo, 
 					ettieb.wSessionID ,					
                     ettieb.wYearMth
-		),  
-		--2019-05-28 E城數據 
-		cteWinLossSCMv3Snapshot AS (
-	        SELECT ttds.CompNo AS wCompNo,
-				   ttds.AdmissionID AS wSessionID,
-				   ttds.PitYear + ttds.PitMonth AS wYearMth,
-				   SUM(ISNULL(ttds.WinLoss, 0)) AS wWinLoss,
-				   SUM(ISNULL(ttds.WinLoss, 0) * curr.wFxRate) AS wWinLoss_HKD
-			FROM SUNERP.dbo.TelebetTranDailySnapshot ttds
-				INNER JOIN SUNERP.dbo.TelebetTran tt
-					ON tt.AdmissionID = ttds.AdmissionID
-				LEFT JOIN cteMonthRate curr
-					ON tt.CurrCode = curr.wCurrCode
-					   AND curr.wYearMth = tt.PitYear + tt.PitMonth
-			WHERE tt.AgentCodeIn != '9500027293'
-			GROUP BY ttds.CompNo,
-					 ttds.AdmissionID,
-					 ttds.PitYear + ttds.PitMonth
-		 ),
-
+		), 
+	cteWinLossECity AS
+	(
+		SELECT 
+			ttds.CompNo AS wCompNo,
+			 ttds.AdmissionID AS wSessionID,
+			ttds.PitYear+ttds.PitMonth AS wYearMth,
+			SUM(ISNULL(ttds.WinLoss,0)) AS wWinLoss,
+				SUM(ISNULL(ttds.WinLoss,0) * curr.wFxRate) AS wWinLoss_HKD
+		FROM SUNERP.dbo.TelebetTranDailySnapshot ttds
+		INNER JOIN SUNERP.dbo.TelebetTran tt
+			ON tt.AdmissionID = ttds.AdmissionID
+		LEFT JOIN cteMonthRate curr
+			ON tt.CurrCode = curr.wCurrCode
+				AND curr.wYearMth = tt.PitYear+tt.PitMonth
+		WHERE  tt.AgentCodeIn != '9500027293'
+		GROUP BY 
+			ttds.CompNo,
+			 ttds.AdmissionID,
+			ttds.PitYear+ttds.PitMonth
+		),
 		cteRollTranEasyBet AS (
 				SELECT  ewl.wCompNo, 
 					ewl.wSessionID ,
@@ -147,24 +161,18 @@ AS
 					ewl.wSessionID ,					
                     ewl.wYearMth			
 		), 
-	    --2019-05-28 E城數據
-	    cteRollTranSCMv3Snapshot  AS (
-		    SELECT ewle.wCompNo,
-				   ewle.wSessionID,
-				   ewle.wYearMth,
-				   MAX(ert.RowID) AS wRollRowID
-			FROM cteWinLossSCMv3Snapshot ewle
-				INNER JOIN dbo.mSettlePeriod sp WITH (NOLOCK)
-					ON sp.wCompNo = ewle.wCompNo
-					   AND ewle.wYearMth = sp.wYear + sp.wMonth
-				INNER JOIN dbo.eRollTran ert WITH (NOLOCK)
-					ON ert.wPeriodCodeIn = sp.wPeriodCodeIn
-					   AND ert.wCompNo = ewle.wCompNo
-					   AND ewle.wSessionID = ert.wTelbSessionID
+		cteRollTranECity AS (
+		   SELECT  ewle.wCompNo, 
+					ewle.wSessionID ,
+					ewle.wYearMth,					                                       
+					MAX(ert.RowID) AS wRollRowID
+			FROM cteWinLossECity ewle
+			INNER JOIN dbo.mSettlePeriod sp  WITH (NOLOCK) ON sp.wCompNo = ewle.wCompNo AND ewle.wYearMth=sp.wYear+sp.wMonth
+			INNER JOIN dbo.eRollTran ert WITH (NOLOCK) ON ert.wPeriodCodeIn = sp.wPeriodCodeIn AND ert.wCompNo = ewle.wCompNo AND  ewle.wSessionID = ert.wTelbSessionID
 			GROUP BY ewle.wCompNo,
-					 ewle.wSessionID,
-					 ewle.wYearMth),
-		--EasyBet 
+					ewle.wSessionID ,					
+                    ewle.wYearMth		
+		),
 		cteRollingWinLossEasyBet AS (
 			SELECT  ert.wRollRowID,
 					--ettieb.wCompNo,  
@@ -175,34 +183,30 @@ AS
 					FROM cteWinLossEasyBet ettieb
 					INNER JOIN cteRollTranEasyBet ert ON ert.wCompNo=ettieb.wCompNo AND ert.wSessionID= ettieb.wSessionID AND ert.wYearMth=ettieb.wYearMth
 		),
-		     --2019-05-28 E城數據
-     cteRollingWinLossSCMv3Snapshot
-AS (SELECT ert.wRollRowID,
-           ewle.wWinLoss,
-           ewle.wWinLoss_HKD
-    FROM cteWinLossSCMv3Snapshot ewle
-        INNER JOIN cteRollTranSCMv3Snapshot ert
-            ON ert.wCompNo = ewle.wCompNo
-               AND ert.wSessionID = ewle.wSessionID
-               AND ert.wYearMth = ewle.wYearMth),
-     --2019-05-28  合併了 EASTBET & E城數據
-     cteRollingWinLossAll
-		AS (SELECT g.wRollRowID,
-				   SUM(ISNULL(g.wWinLoss, 0)) AS wWinLoss,
-				   SUM(ISNULL(g.wWinLoss_HKD, 0)) AS wWinLoss_HKD
-			FROM
-			(
-				SELECT rweb.wRollRowID,
-					   rweb.wWinLoss,
-					   rweb.wWinLoss_HKD
-				FROM cteRollingWinLossEasyBet rweb
+		cteRollingWinLossECity AS (
+			SELECT  ert.wRollRowID,
+					ettieb.wWinLoss,
+					ettieb.wWinLoss_HKD
+					FROM cteWinLossECity ettieb
+					INNER JOIN cteRollTranECity ert ON ert.wCompNo=ettieb.wCompNo AND ert.wSessionID= ettieb.wSessionID AND ert.wYearMth=ettieb.wYearMth
+		),
+		cteRollingWinLossAll AS (
+			SELECT g.wRollRowID,SUM(ISNULL(g.wWinLoss,0)) AS wWinLoss, SUM(ISNULL(g.wWinLoss_HKD,0)) AS wWinLoss_HKD  FROM 
+				(
+				SELECT rwe.wRollRowID,
+					   rwe.wWinLoss,
+					   rwe.wWinLoss_HKD FROM 
+				cteRollingWinLossEasyBet rwe
 				UNION ALL
 				SELECT rwe.wRollRowID,
 					   rwe.wWinLoss,
-					   rwe.wWinLoss_HKD
-				FROM cteRollingWinLossSCMv3Snapshot rwe
+					   rwe.wWinLoss_HKD	
+					FROM cteRollingWinLossECity rwe
 			) AS g
-			GROUP BY g.wRollRowID),
+			GROUP BY g.wRollRowID
+			
+		),
+	
 		cteRollResult AS (
 		SELECT crt.wTranNo, crt.wAgentCodeIn, crt.wCompNo, crt.wInDateTime, 
 		(CASE WHEN crt.wOutDateTime IS NULL AND ert.wStatus = 'C' THEN ert.wUpdDt ELSE crt.wOutDateTime END) AS wOutDateTime, crt.wCurrCode,
@@ -238,7 +242,7 @@ AS (SELECT ert.wRollRowID,
         LEFT JOIN cteRollingWinLossAll wlEasy
             ON wlEasy.wRollRowID = ert.RowID --2019-05-28  cteRollingWinLossAll 合併了 EASTBET & E城數據 
         --未合併前的 LEFT JOIN cteRollingWinLossEasyBet wlEasy ON wlEasy.wRollRowID=ert.RowID
-
+		WHERE (ISNULL(crt.wInDateTime,GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)) OR ISNULL((CASE WHEN crt.wOutDateTime IS NULL AND ert.wStatus = 'C' THEN ert.wUpdDt ELSE crt.wOutDateTime END),GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)))
 		UNION
 		SELECT cfd.wRefNo, cfd.wAgentCodeIn, cfd.wCompNo, cfd.wStartDate AS wInDateTime, cfd.wEndDate AS wOutDateTime, cfd.wCustCurrCode,
 			ISNULL(mcp.wFxRateDivide,1) AS wFxRate, 'F' AS wType,
@@ -260,6 +264,7 @@ AS (SELECT ert.wRollRowID,
 		FROM cteForeignData cfd
 		--LEFT JOIN cteMonthRate cmr ON cfd.wYearMth = cmr.wYearMth AND cmr.wCurrCode = cfd.wCapitalCurrCode
 		LEFT JOIN dbo.mCurrencyPeriod mcp ON mcp.wCurrCode = 'HKD' AND mcp.wToCurrCode = cfd.wCapitalCurrCode AND mcp.wDate = cfd.wDate
+		WHERE (ISNULL(cfd.wStartDate,GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)) OR ISNULL(cfd.wEndDate,GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)))
 		UNION 
 		SELECT cod.wRefNo, cod.wAgentCodeIn, cod.wCompNo, cod.wStartDate AS wInDateTime,cod.wEndDate AS wOutDateTime, cod.wCapitalCurrCode,
 			ISNULL(cmr.wFxRate,1) AS wFxRate, 'Y' AS wType,
@@ -280,16 +285,10 @@ AS (SELECT ert.wRollRowID,
 			ISNULL(cod.wWinLoss,0), ISNULL(cod.wWinLoss,0) * ISNULL(cmr.wFxRate,1) AS wWinLoss_HKD
 		FROM cteOperateData cod
 		LEFT JOIN cteMonthRate cmr ON cod.wYearMth = cmr.wYearMth AND cmr.wCurrCode = cod.wCapitalCurrCode
+		WHERE (ISNULL(cod.wStartDate,GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)) OR ISNULL(cod.wEndDate,GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)))
 		)
 		SELECT crr.* FROM cteRollResult crr
 		INNER JOIN dbo.mAgent ma ON crr.wAgentCodeIn = ma.wAgentCodeIn
-		AND ma.wLineGrp <> 'V'
-
-
-
-
-
-
-
+		AND ma.wLineGrp <> 'V' AND (ISNULL(crr.wInDateTime,GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)) OR ISNULL(crr.wOutDateTime,GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)))
 
 GO

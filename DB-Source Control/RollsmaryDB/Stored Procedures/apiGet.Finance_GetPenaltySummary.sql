@@ -12,7 +12,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetPenaltySummary]
 	*/
 	@pAgentCodeIn	varchar(14),
 	@pCurrCode		varchar(3)='',
-	@pShowType		varchar(1)=''		-- 'A'= All, 'P'=Personal, 'S'=Sub-Agent
+	@pShowType		varchar(1)='',		-- 'A'= All, 'P'=Personal, 'S'=Sub-Agent
+	@pAppType VARCHAR(20)=''
 )
 AS
 BEGIN
@@ -77,6 +78,22 @@ BEGIN
 	--匯率
 	INSERT INTO #tmpCurrRate        
 	SELECT * FROM Rollsmary.[dbo].[fnGetCurrList_All]('HKD', '', NULL, '')
+	
+	---------------------------------------------------------------------------------------------------------------------
+	-- AppType Handle
+	DECLARE @sCompList TABLE
+    (
+		wCompNo INT
+	)
+
+	INSERT INTO @sCompList
+	(
+	    wCompNo
+	)
+	SELECT mc.wCompNo 
+	FROM Rollsmary.dbo.mCompany mc
+	WHERE (@pAppType = 'MACAU' OR mc.wLocation <> 'macau' OR @pAppType = '') 
+		AND (@pAppType = 'INTERNATIONAL' OR mc.wLocation = 'macau' OR @pAppType = '')
 
 	---------------------------------------------------------------------------------------------------------------------
 
@@ -222,14 +239,24 @@ BEGIN
 
 	--Get IOU ---------------------------------------------------
 	INSERT INTO #sIOUTran
-	SELECT RowID, iou.wAgentCodeIn, wTranType, wCurDateTime, wStatus, wLastSettleDate, wRefNo, wCurrCode, wAmount, wCustomerRid
+	SELECT RowID, iou.wAgentCodeIn, wTranType, wCurDateTime, wStatus, wLastSettleDate, wRefNo, 
+	IIF(@pAppType = 'MACAU', 'HKD', iou.wCurrCode), 
+	IIF(@pAppType = 'MACAU', iou.wAmount * (1 / tcr.wFxRate), iou.wAmount), 
+	wCustomerRid
 	FROM eIOUTran iou WITH (INDEX (eIOUTran_idx))
+	INNER JOIN @sCompList scl ON scl.wCompNo = iou.wCompNo
+	INNER JOIN #tmpCurrRate tcr ON tcr.wToCurrCode = iou.wCurrCode
 	INNER JOIN #subAgentCodeIn ag 
 	ON iou.wAgentCodeIn = ag.wAgentCodeIn
 		
 	INSERT INTO #sSPIOUTran
-	SELECT RowID, iou.wAgentCodeIn,wTranType,wCurDateTime,wCheckOutDateTime,wStatus,wLastSettleDate, wRefNo, wCurrCode, wAmount, wCustomerRid
+	SELECT RowID, iou.wAgentCodeIn,wTranType,wCurDateTime,wCheckOutDateTime,wStatus,wLastSettleDate, wRefNo, 
+	IIF(@pAppType = 'MACAU', 'HKD', iou.wCurrCode), 
+	IIF(@pAppType = 'MACAU', iou.wAmount * (1 / tcr.wFxRate), iou.wAmount), 
+	wCustomerRid
 	FROM dbo.eSpecialIOUTran iou 
+	INNER JOIN @sCompList scl ON scl.wCompNo = iou.wCompNo
+	INNER JOIN #tmpCurrRate tcr ON tcr.wToCurrCode = iou.wCurrCode
 	INNER JOIN #subAgentCodeIn ag 
 	ON iou.wAgentCodeIn = ag.wAgentCodeIn 
 	
@@ -245,6 +272,7 @@ BEGIN
 	INSERT INTO #sIOUPenalty
 	SELECT RowID, ioup.wAgentCodeIn,wStatus,wPeriodCodeIn, wActionType, wMType, wDisable_Current, wIOURid, wRefNo, wDisable_Permanent,wCurrCode
 	FROM dbo.eIOUPenalty ioup 
+	INNER JOIN @sCompList scl ON scl.wCompNo = ioup.wCompNo
 	INNER JOIN #subAgentCodeIn ag 
 	ON ioup.wAgentCodeIn = ag.wAgentCodeIn 
 
@@ -675,5 +703,6 @@ BEGIN
 	
 
 END
+
 
 GO

@@ -18,6 +18,7 @@ CREATE PROCEDURE [spa].[SetRolling]
 	/*
 		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
 				#2 - 2018-06-04 - spa.SetSettleItemSetGenerate 搬入去eQueProcs
+				--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 ----------------------------------------------------------------------
 -- !!! ONLY 1 RECORD IS ALLOWED --------------------------------------
@@ -79,7 +80,7 @@ SET NOCOUNT ON
 		wTableCheckOutAmt NUMERIC(22,4), wTips NUMERIC(22,4), wWinLoss NUMERIC(22,4), wShowType VARCHAR(3), wPassShowTypeCheck CHAR(1), 
 		
 		wIsTelebetV2RollingProcess CHAR(1), wSendSMS CHAR(1), wSettleCurrCode VARCHAR(3), wSettleInstantRefNo VARCHAR(20), wPlaceUpdBy BIGINT,
-		wIsTelebetV3RollingProcess CHAR(1)
+		wIsTelebetV3RollingProcess CHAR(1), wIsCheckOutSettle VARCHAR(1)
 	)
 
 	INSERT INTO #sDataSet_SetRolling
@@ -107,7 +108,7 @@ SET NOCOUNT ON
 		wTableCheckOutAmt NUMERIC(22,4), wTips NUMERIC(22,4), wWinLoss NUMERIC(22,4), wShowType VARCHAR(3), wPassShowTypeCheck CHAR(1), 
 		
 		wIsTelebetV2RollingProcess CHAR(1), wSendSMS CHAR(1), wSettleCurrCode VARCHAR(3), wSettleInstantRefNo VARCHAR(20), wPlaceUpdBy BIGINT,
-		wIsTelebetV3RollingProcess CHAR(1)
+		wIsTelebetV3RollingProcess CHAR(1), wIsCheckOutSettle VARCHAR(1)
 	)
 	
 	SELECT RowID, wReferRID, wSourceTypeCode, wRollInput, wRollRatio, wRatio, wUpdBy, wUpdDt INTO #sSetRollTranDtlSourceRatio FROM eRollTranDtlSourceRatio WHERE 1 = 0
@@ -129,7 +130,9 @@ SET NOCOUNT ON
 			ds.wCapitalAmt = ISNULL(wCapitalAmt,0),
 			ds.wIOUAmt = ISNULL(wIOUAmt,0),
 			ds.wCIOUAmt = ISNULL(wCIOUAmt,0),
-			ds.wMIOUAmt = ISNULL(wMIOUAmt,0)
+			ds.wMIOUAmt = ISNULL(wMIOUAmt,0),
+
+			ds.wIsCheckOutSettle = ISNULL(wIsCheckOutSettle, 'N')
 		FROM #sDataSet_SetRolling ds
 
 		DECLARE @sIsNewTran	CHAR(1) = 'Y', --Y = New , N = Edit
@@ -959,7 +962,8 @@ SET NOCOUNT ON
 					wTips,
 					wWinLoss,
 					wIsSkipNation = 'N',
-					wSettleCurrCode
+					wSettleCurrCode,
+					ds.wIsCheckOutSettle
 				FROM #sDataSet_SetRolling ds
 
 				FOR XML RAW('Record'), ROOT('DataSet'))
@@ -1561,11 +1565,11 @@ SET NOCOUNT ON
 
 			IF (ISNULL(@sIsExternalLineGrp,'N') = 'N' AND ISNULL(@sIsExternalShareGrp,'N') = 'N')
 			BEGIN
-				SELECT @sCurrSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSet esis 
+				SELECT @sCurrSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSetV2 esis 
 				WHERE 
 					esis.wAgentCodeIn = @sAgentCodeIn 
-					AND ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
-					AND esis.wChipCode = @CheckChipCode
+					--AND ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
+					--AND esis.wChipCode = @CheckChipCode
 					AND esis.wCurrCode = @sCurrCode
 					AND esis.wCompNo = @sCompNo
 					AND esis.wCageCodeIn = @sCageCodeIn
@@ -1575,11 +1579,12 @@ SET NOCOUNT ON
 			END
 			ELSE
 			BEGIN
-				SELECT @sCurrLineGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSet esis 
+				SELECT @sCurrLineGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSetV2 esis 
 				WHERE 
-					ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
-					AND esis.wChipCode = @CheckChipCode
-					AND esis.wCurrCode = @sCurrCode
+					--ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
+					--AND esis.wChipCode = @CheckChipCode
+					--AND 
+					esis.wCurrCode = @sCurrCode
 					AND esis.wCompNo = @sCompNo
 					AND esis.wCageCodeIn = @sCageCodeIn
 					AND esis.wType = 'OD' 
@@ -1587,11 +1592,12 @@ SET NOCOUNT ON
 					AND (wExpireYearMth='' or wExpireYearMth>= @sYearMth)
 					AND esis.wLineGrp = @sLineGrp
 
-				SELECT @sCurrShareGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSet esis 
+				SELECT @sCurrShareGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSetV2 esis 
 				WHERE 
-					ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
-					AND esis.wChipCode = @CheckChipCode
-					AND esis.wCurrCode = @sCurrCode
+					--ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
+					--AND esis.wChipCode = @CheckChipCode
+					--AND 
+					esis.wCurrCode = @sCurrCode
 					AND esis.wCompNo = @sCompNo
 					AND esis.wCageCodeIn = @sCageCodeIn
 					AND esis.wType = 'OD' 
@@ -1895,6 +1901,8 @@ SET NOCOUNT ON
 	IF object_id('tempdb..#sSetRollTranDtlSourceRatio') IS NOT NULL
 		DROP TABLE #sSetRollTranDtlSourceRatio
 END
+
+
 
 
 

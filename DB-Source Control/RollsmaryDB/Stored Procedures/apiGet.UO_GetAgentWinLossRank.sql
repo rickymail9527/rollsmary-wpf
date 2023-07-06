@@ -162,5 +162,3 @@ BEGIN
 		DROP TABLE #sUoAgentWinLossRankResult
 END
 GO
-GRANT EXECUTE ON  [apiGet].[UO_GetAgentWinLossRank] TO [ITUserSU]
-GO

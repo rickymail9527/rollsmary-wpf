@@ -25,8 +25,3 @@ ALTER TABLE [dbo].[mCompanyLineGrp] ADD CONSTRAINT [PK__mCompanyLineGrp] PRIMARY
 GO
 CREATE NONCLUSTERED INDEX [PI_mCompanyLineGrp01] ON [dbo].[mCompanyLineGrp] ([wLineGrp], [wCompNo], [wCageCodeIn]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'[1] - Have Counter, 
-[-1] - No Counter but need to login and check agent info, 
-[0] - No Counter And no need to login [use to copy 佣金設定Setting],
-[-2] - No Counter but belong to other line group', 'SCHEMA', N'dbo', 'TABLE', N'mCompanyLineGrp', 'COLUMN', N'wHaveCounter'
-GO

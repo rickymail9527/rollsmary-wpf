@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROC [apiGet].[SUN_GetPenaltyApplication]
 (   
 	  @pRowID BIGINT,
@@ -47,6 +48,7 @@ SET NOCOUNT ON
 	DECLARE @sIsReviewer BIT = 0,
 			@sIsApprover BIT = 0,
 			@sIsReadonly BIT = 0,
+			@sIsReadCreator BIT = 0,
 			@sOneDayInMilli BIGINT,
 			@sNow DATETIME2
 	IF @pUserID IS NOT NULL
@@ -56,7 +58,8 @@ SET NOCOUNT ON
 		SELECT 
 			@sIsReviewer = CASE WHEN @sIsReviewer = 1 OR ApproverType = 'REVIEWER' THEN 1 ELSE 0 END,
 			@sIsApprover = CASE WHEN @sIsApprover = 1 OR ApproverType = 'APPROVER' THEN 1 ELSE 0 END,
-			@sIsReadonly = CASE WHEN @sIsReadonly = 1 OR ApproverType = 'READONLY' THEN 1 ELSE 0 END
+			@sIsReadonly = CASE WHEN @sIsReadonly = 1 OR ApproverType = 'READONLY' THEN 1 ELSE 0 END,
+			@sIsReadCreator = CASE WHEN @sIsReadCreator = 1 OR ApproverType = 'READCREATOR' THEN 1 ELSE 0 END
 		FROM 
 			Approver 
 		WHERE 
@@ -66,7 +69,7 @@ SET NOCOUNT ON
 		AND 
 			UserID = @pUserID
 		AND
-			ApproverType IN ('REVIEWER', 'APPROVER', 'READONLY')
+			ApproverType IN ('REVIEWER', 'APPROVER', 'READONLY', 'READCREATOR')
 	END
 
 	SELECT
@@ -80,12 +83,23 @@ SET NOCOUNT ON
 		RefNo,
 		aga.CreatedBy,
 		creator.wUsrId AS CreatedByUsrID,
-		creator.wCName AS CreatedByName,
+		MAX(CONCAT(
+                     md.wCName,
+                     ' - ',
+                     creator.wCName,
+                     IIF(
+                         (
+                             ISNULL(creator.wPrivateTelCountryCode, '') = ''
+                             OR ISNULL(creator.wPrivateTel, '') = ''
+                         ),
+                         '',
+                         CONCAT(' (', '+', creator.wPrivateTelCountryCode, '-', creator.wPrivateTel, ')'))
+                 ))                       AS CreatedByName,
 		aga.AgentCodeIn,
 		wAgentCode_Display AS AgentCode_Display,
 		a.wCName AS AgentCName,
 		a.wEName AS AgentEName,
-		a.wNickName AS AgentNickName,
+		ISNULL(a.wNickName, '') AS AgentNickName,
 		aga.RecStatus,
 		string_agg(pad.RowID, '|') AS DtlRIDList,
 		string_agg(ISNULL(CAST(pad.CreditControlExtRID AS VARCHAR), ''), '|') AS DtlTranRIDList,
@@ -109,7 +123,8 @@ SET NOCOUNT ON
 		appliedBy.wUsrId AS AppliedByUsrID,
 		appliedBy.wCName AS AppliedByName,
 		AppliedDt,
-		NoticeGrp
+		NoticeGrp,
+		agid.wTitle AS AgentIdentityStr
 	FROM
 		[dbo].[AgentApplication] aga
 	INNER JOIN
@@ -124,6 +139,9 @@ SET NOCOUNT ON
 	LEFT JOIN
 		[RollsMary].[dbo].[mUsr] creator
 	ON aga.CreatedBy = creator.RowID
+	LEFT JOIN 
+		RollsMary.dbo.mDepartment AS md
+	ON md.wCode = creator.wDept AND md.wUserLineGrp = ''
 	LEFT JOIN
 		[RollsMary].[dbo].[mUsr] examiner
 	ON aga.ExaminedBy = examiner.RowID
@@ -136,6 +154,10 @@ SET NOCOUNT ON
 	LEFT JOIN
 		[RollsMary].[dbo].[mUsr] dept
 	ON aga.DeptBy = dept.RowID
+	CROSS APPLY RollsMary.dbo.fnGetAgentIdentity(aga.AgentCodeIn) AS fgai
+	LEFT JOIN 
+		RollsMary.dbo.mLookUp AS agid 
+	ON agid.wType = 'AGENTIDENTITY' AND agid.wCode = fgai.wAgentIdentity
 	WHERE
 		aga.RowID = @pRowID
 	AND
@@ -149,6 +171,8 @@ SET NOCOUNT ON
 			@sIsReviewer = 1
 		OR 
 			@sIsReadonly = 1
+		OR 
+			@sIsReadCreator = 1
 		OR
 			(aga.RecStatus IN ('M', 'T') AND (@sIsApprover = 1))
 		)
@@ -183,6 +207,7 @@ SET NOCOUNT ON
 		appliedBy.wUsrId,
 		appliedBy.wCName,
 		AppliedDt,
-		NoticeGrp
+		NoticeGrp,
+		agid.wTitle
 END
 GO

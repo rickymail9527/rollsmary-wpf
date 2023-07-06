@@ -11,7 +11,7 @@ CREATE PROCEDURE [apiGet].[SUN_GetAgentProfileCommSetList]
 	2019-06-21 Create
 	2019-06-27 21:30 CommRateCurrMonth NUMERIC(18,4)
 	2019-08-01 17:47  加上DefaultCommRate
-
+	2020-06-28 OP#29498, eSettleItemSet 改為用 eSettleItemSetV2， 去掉wChipCode
     
    --BaseLevel = 1
    exec [apiGet].[SUN_GetAgentProfileCommSetList] '1000010180', 'I'
@@ -124,8 +124,8 @@ BEGIN
 							WHEN (esis.wRollTypeCode = 'C') THEN 'CASH' 
 							END, 
 			DefaultCommRate = Min((ISNULL(esis.wCommRate02,0) + ISNULL(esis.wCommRate10,0)) * 10)
-		FROM RollsMary.dbo.eSettleItemSet esis
-			INNER JOIN RollsMary.dbo.mChip mc2 ON mc2.wChipCode = esis.wChipCode AND mc2.wCompNo = esis.wCompNo
+		FROM RollsMary.dbo.eSettleItemSetV2 esis
+			INNER JOIN RollsMary.dbo.mChip mc2 ON mc2.wCompNo = esis.wCompNo --AND mc2.wChipCode = esis.wChipCode  --2020-06-28, OP#29498, eSettleItemSet 改為用 eSettleItemSetV2， 去掉wChipCode
 			INNER JOIN RollsMary.dbo.mCompany mc ON mc.wCompNo = esis.wCompNo
 		WHERE esis.wExpireYearMth = ''
 			AND mc.wNotForRolling = 0

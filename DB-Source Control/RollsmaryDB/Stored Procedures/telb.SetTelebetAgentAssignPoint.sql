@@ -41,9 +41,6 @@ BEGIN
 
 	SELECT * FROM @sRtn sr
 	--*/
-	SET @pErrCode = 999
-	SET @pErrMsg = 'Maintenance time'
-	RETURN;
 
 	IF (SELECT patindex('%.%',reverse(replace(rtrim(replace(convert(varchar(100),@pAmount),'0',' ')),' ','0')))-1) > 0
 	BEGIN
@@ -448,4 +445,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sTmpTelbCustRatio') IS NOT NULL
 		DROP TABLE #sTmpTelbCustRatio
 END
+
 GO

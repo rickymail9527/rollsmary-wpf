@@ -10,6 +10,8 @@ CREATE PROCEDURE [spq].[GetSettleInstantRollingV3]
 		版面:即出V3 - 轉碼數List
 		--------------------------------------------------------
 		2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
+		2020-09-15, OP#40651, 越南會安場館B數即出功能封鎖
+		2020-02-10, OP#42775, B數即出加本金類型"卡錢" (CC)
 
 		Sample:	
 		
@@ -742,7 +744,7 @@ BEGIN
 		AND ISNULL(bps.wSettleInstantTranNo,'') = ''
 		AND bps.wType = 'MTHCOMM_EB'
 		AND (ebpt.wAgentCodeIn = @pAgentCodeIn)
-		AND (@pSettleType = 'MI' OR ISNULL(ebptd.wCapitalType,'') IN ('C','CM'))
+		AND (@pSettleType = 'MI' OR ISNULL(ebptd.wCapitalType,'') IN ('C','CM', 'CC'))
 
 	INSERT INTO #sRollList
 			( wCompNo, wAgentCodeIn, wRollTypeCode, wRefNo, wChipCode, wCurr, wSettleCurrCode, wCardCode,
@@ -799,7 +801,7 @@ BEGIN
 		AND ISNULL(bps.wSettleInstantTranNo,'') = ''
 		AND bps.wType = 'MTHCOMM'
 		AND (ebpt.wAgentCodeIn = @pAgentCodeIn)
-		AND (@pSettleType = 'MI' OR ebptd.wCapitalType IN ('C','CM'))
+		AND (@pSettleType = 'MI' OR ebptd.wCapitalType IN ('C','CM', 'CC'))
 		AND ttpti.AdmissionID NOT IN (		
 			3151759,
 			3154833,
@@ -943,6 +945,8 @@ BEGIN
 			0 AS wCommRate, 0 AS wComm, t.wShowType, ISNULL(t.wPlayType, '') AS wPlayType,
 			MAX(rd.wFxRateChip) AS wFxRateChip
 		FROM dbo.eRollTranDtl rd WITH (NOLOCK)
+		INNER JOIN dbo.eRollTran ert
+			ON ert.wTranNo = rd.wTranNo
 		INNER JOIN #sLocCompList c 
 			ON c.wCompNo = rd.wCompNo
 		LEFT JOIN dbo.eRollTran t WITH (NOLOCK) 
@@ -962,6 +966,7 @@ BEGIN
 			AND rd.wCompNo IN (SELECT wCompNo FROM #sLocCompList)
 			AND (ISNULL(t.wTelbSessionID, 0) = 0 OR sitl.AdmissionID IS NOT NULL)
 			AND ISNULL(t.wProgramCentreRID, 0) = 0
+			AND ert.wIsCheckOutSettle = 'N'
 		GROUP BY 
 			rd.wCompNo, rd.wYear, rd.wMonth, t.wAgentCodeIn, rr.wRollTypeCode, t.wCurrCode, rd.wSettleCurrCode,
 			t.wCardCode, t.wChipCode, t.wPlayType, t.wShowType
@@ -1055,7 +1060,7 @@ BEGIN
 	WHERE 
 		mc.wLocationGrp IN ('mac01', 'kor01', 'camb01', 'viet01') -- 澳門, 韓國, 柬埔寨
 		AND mbps.wExpireDate IS NULL
-		AND (@pSettleType = 'MI' OR mbps.wCapitalType IN ('C', 'CM'))
+		AND (@pSettleType = 'MI' OR mbps.wCapitalType IN ('C', 'CM', 'CC'))
 		AND mbps.wCommRate > 0
 		AND mbps.wYearMth = @pYearMth;  --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 
@@ -1076,7 +1081,7 @@ BEGIN
 	WHERE 
 		mc.wLocationGrp = 'aust01' -- 澳洲
 		AND mbps.wExpireDate IS NULL
-		AND (@pSettleType = 'MI' OR mbps.wCapitalType IN ('C', 'CM'))
+		AND (@pSettleType = 'MI' OR mbps.wCapitalType IN ('C', 'CM', 'CC'))
 		AND mbps.wCommRate > 0
 		AND mbps.wYearMth = @pYearMth;  --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 
@@ -1098,7 +1103,7 @@ BEGIN
 	WHERE 
 		mc.wLocationGrp IN ('philip01', 'philip02') -- 澳門, 韓國, 柬埔寨
 		AND mbps.wExpireDate IS NULL
-		AND (@pSettleType = 'MI' OR mbps.wCapitalType IN ('C', 'CM'))
+		AND (@pSettleType = 'MI' OR mbps.wCapitalType IN ('C', 'CM', 'CC'))
 		AND mbps.wCommRate > 0
 		AND mbps.wYearMth = @pYearMth;  --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 	
@@ -1152,7 +1157,7 @@ BEGIN
 			AND bps.wType = 'MTHCOMM'
 			AND ((ISNULL(rt.wShowType,'') IN ('B') AND bps.wSettleCommission<>0) OR ISNULL(rt.wShowType,'') = 'BX')
 			AND ( bps.wBPlayAgentCodeIn = @pAgentCodeIn)
-			AND (@pSettleType = 'MI' OR ISNULL(bpd.wCapitalType,'') IN ('C','CM'))
+			AND (@pSettleType = 'MI' OR ISNULL(bpd.wCapitalType,'') IN ('C','CM', 'CC'))
 			AND sebbpl.wRefNo IS NULL
 			AND ISNULL(rt.wProgramCentreRID, 0) = 0
 		GROUP BY 
@@ -1176,6 +1181,7 @@ BEGIN
 	WHERE
 		(@pSettleType = 'MI' OR ertr.wRollTypeCode IN ('C', 'MI'))
 		AND ertr.wRollRatio != 0
+		AND ((bpc.wShowType = 'BX' AND bpc.wCompNo = 55) OR bpc.wCompNo != 55) -- OP#40651 越南會安場館B數即出功能封鎖
 	GROUP BY 
 		bpc.wCompNo, bpc.wAgentCodeIn, ertr.wRollTypeCode, bpc.wRefNo, wPlayType, wChipCode, bpc.wCurr, bpc.wSettleCurrCode, bpc.wCardCode,
 		bpc.wCommRate, bpc.wComm, bpc.wShowType
@@ -1624,4 +1630,7 @@ BEGIN
 		DROP TABLE #sBplayExcludeAgentList
 END
 SET ANSI_NULLS ON
+
+
+
 GO

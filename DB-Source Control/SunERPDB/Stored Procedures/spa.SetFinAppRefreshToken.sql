@@ -49,6 +49,7 @@ BEGIN
 		IsPrivateMode		VARCHAR(1),
 		ExpireReasonCd		VARCHAR(10),
         ExpireDateTime      DATETIME2(7),
+		AppType				VARCHAR(20),
 		RecordState			VARCHAR(1)
 	);
 
@@ -94,6 +95,7 @@ BEGIN
 		IsPrivateMode,
 		ExpireReasonCd,
         ExpireDateTime,
+		AppType, --2021 Add AppType
 	    RecordState
 	)
 	SELECT
@@ -111,6 +113,7 @@ BEGIN
 		IsPrivateMode,
 		ExpireReasonCd,
         ExpireDateTime,
+		AppType, --2021 Add AppType
 	    RecordState		
 	FROM OPENJSON(@pJson) WITH (
 		RowID			BIGINT        '$.RowID',
@@ -126,7 +129,8 @@ BEGIN
 		UpdDt			DATETIME2(7)  '$.UpdDt',
 		IsPrivateMode   varchar(1)  '$.IsPrivateMode',
 		ExpireReasonCd	varchar(10)  '$.ExpireReasonCd',
-        ExpireDateTime DATETIME2(7) '$.ExpireDateTime',
+        ExpireDateTime  DATETIME2(7) '$.ExpireDateTime',
+		AppType			VARCHAR(20) '$.AppType',
 		RecordState		VARCHAR(1)    '$.RecordState'
 	)
 
@@ -168,7 +172,8 @@ BEGIN
 						IsPrivateMode,
                         ExpireDateTime,
 						ExpireReasonCd,
-					    UpdDT
+					    UpdDT,
+						AppType --2021 Add AppType -kim 
 					)
 					SELECT
 						--RowID,,
@@ -184,7 +189,9 @@ BEGIN
 						IsPrivateMode,
                         ExpireDateTime,
 						ExpireReasonCd,
-					    UpdDT
+					    UpdDT,
+						AppType --2021 Add AppType -kim 
+
 					FROM
 						@vDataSet_SetFinAppRefreshToken
 					WHERE 
@@ -215,7 +222,7 @@ BEGIN
 					INNER JOIN @vDataSet_SetFinAppRefreshToken tmp 
 						ON tmp.wRowNum = @sLoopStart 
 						AND tmp.RowID = fart.RowID
-
+						AND fart.AppType = tmp.AppType		--2021 Add AppType -kim 	
 				END
 				ELSE IF (SELECT RecordState FROM @vDataSet_SetFinAppRefreshToken where wRowNum = @sLoopStart) = 'D' BEGIN
 
@@ -224,6 +231,7 @@ BEGIN
 					INNER JOIN @vDataSet_SetFinAppRefreshToken tmp
 					ON tmp.wRowNum = @sLoopStart 
 						AND tmp.RowID = fart.RowID
+						AND fart.AppType = tmp.AppType		--2021 Add AppType -kim 	
 
 				END
 

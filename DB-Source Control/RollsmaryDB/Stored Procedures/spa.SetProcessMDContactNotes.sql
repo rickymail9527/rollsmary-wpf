@@ -95,7 +95,7 @@ BEGIN
 	WITH (
 			RowID bigint, wMDContactRID BIGINT, wAgentType varchar (15) ,wTranNo VARCHAR(14),wTripTitle NVARCHAR(30), wTripRemark NVARCHAR(200),wContactRemark nvarchar (3800) ,
 			wOnSiteRemark NVARCHAR(3800),wFieldIdentity VARCHAR(15), wAuthIdentity VARCHAR(15), wOnSiteContactBy bigint, wMDFollowBy bigint, wMDFollowDt DATETIME2,
-			wMDUpdBy bigint, wMDUpdDt DATETIME2, wIsValid CHAR(1), wMDAgentType varchar(15),
+			wMDUpdBy bigint, wMDUpdDt DATETIME2, wIsValid CHAR(1), wMDAgentType varchar(15), wRefRID BIGINT, wRefTable VARCHAR(50), wIsAbsent CHAR(1), wAbsentRemark NVARCHAR(3800),
 			RecordState VARCHAR(1)
 	)
 
@@ -163,7 +163,7 @@ BEGIN
 		IF @pActionType = 'I' BEGIN 
 			SELECT @sMDContactRid = emn.RowID  
 				FROM #sDS_ProcessMDContactNotes ds
-				LEFT JOIN dbo.eMDContactNotes emn ON ds.wTranNo = emn.wRollTranNo
+				LEFT JOIN dbo.eMDContactNotes emn ON ((ds.wTranNo = emn.wRollTranNo AND emn.wRollTranNo<>'') OR(ds.wRefRID = emn.wRefRID AND ds.wRefTable = emn.wRefTable AND ISNULL(ds.wRefRID,0)<>0))
 			
 			IF ISNULL(@sMDContactRid,0) > 0 BEGIN
 				set @pErrCode = 9999
@@ -171,6 +171,9 @@ BEGIN
 				RAISERROR (@pErrMsg, 11, 1)
 			END
 		END
+
+        
+
 
 		DECLARE @sContext_info varbinary(128)
 		SET @sContext_info = cast('SetProcessMDContactNotes' as varbinary(128))
@@ -198,6 +201,10 @@ BEGIN
 							IIF((@pIsEditbyMDFollow='Y' AND ISNULL(wMDFollowBy,0)<>0),'RollsMary', '') AS wFollowInputType,
 						    IIF((@pIsEditbyMDFollow='N' AND ISNULL(wOnSiteContactBy,0)<>0),'RollsMary','') AS wOnSiteContactInputType,
 							'' AS wIsValidGPS,
+							wRefRID,
+							wRefTable,
+							wIsAbsent,
+							wAbsentRemark,
 							'I' AS  RecordState
 						FROM #sDS_ProcessMDContactNotes			
 							ORDER BY RowID DESC
@@ -248,6 +255,11 @@ BEGIN
 			wMDAgentType,
 			IIF((@pIsEditbyMDFollow='Y' AND ISNULL(wMDFollowBy,0)<>0),'RollsMary', '') AS wFollowInputType,
 			IIF((@pIsEditbyMDFollow='N' AND ISNULL(wOnSiteContactBy,0)<>0),'RollsMary', '') AS wOnSiteContactInputType,
+			'' AS wIsValidGPS,
+			wRefRID,
+			wRefTable,
+			wIsAbsent,
+			wAbsentRemark,
 			'I' AS  RecordState
 		FROM #sDS_ProcessMDContactNotes			
 		ORDER BY RowID DESC FOR XML RAW('Record'),ROOT('DataSet'));
@@ -300,7 +312,9 @@ BEGIN
 			   AND ISNULL(o.wOnSiteRemark,'') = ISNULL(n.wOnSiteRemark,'')
                AND ISNULL(o.wOnSiteContactBy, 0) = ISNULL(n.wOnSiteContactBy, 0)
 			   AND ISNULL(o.wFollowBy, 0) = ISNULL(n.wMDFollowBy, 0)
-               AND ISNULL(o.wMDAgentType,'') =ISNULL( n.wMDAgentType,'')) 
+               AND ISNULL(o.wMDAgentType,'') =ISNULL( n.wMDAgentType,'') 
+			   AND ISNULL(o.wIsAbsent,'N') =ISNULL( n.wIsAbsent,'N') 
+			   AND ISNULL(o.wAbsentRemark,'') =ISNULL( n.wAbsentRemark,'')) 
 			   AND NOT EXISTS ( SELECT 1 FROM #sDsDtl_ProcessMDContactNotes n 
 			     INNER JOIN [dbo].[eMDContactNotesDtl] o 
 				  ON n.RowID = o.RowID
@@ -325,7 +339,7 @@ BEGIN
 					ds.wAuthIdentity,
 					ISNULL(ds.wContactRemark,'') AS wContactRemark,
 					ISNULL(ds.wOnSiteRemark,'') AS wOnSiteRemark,
-					ds.wOnSiteContactBy ,
+					ds.wOnSiteContactBy,
 					ds.wMDFollowBy AS wFollowBy,
 					ds.wMDFollowDt AS wFollowDt,
 					ds.wMDUpdBy AS wUpdBy ,
@@ -334,7 +348,12 @@ BEGIN
 					ds.wMDAgentType,
 					IIF((@pIsEditbyMDFollow='Y' AND ISNULL(ds.wMDFollowBy,0)<>0),'RollsMary', md.wFollowInputType) AS wFollowInputType,
 		            IIF((@pIsEditbyMDFollow='N' AND ISNULL(ds.wOnSiteContactBy,0)<>0),'RollsMary',md.wOnSiteContactInputType) AS wOnSiteContactInputType,
-					@sOrgwIsValidGPS AS wIsValidGPS,
+					IIF((@pIsEditbyMDFollow='N' AND md.wFollowInputType='SunPeople'),@sOrgwIsValidGPS, '') AS wIsValidGPS,
+					--@sOrgwIsValidGPS AS wIsValidGPS,
+					ds.wRefRID,
+					ds.wRefTable,
+					ds.wIsAbsent,
+					ds.wAbsentRemark,
 					'U' AS  RecordState
 				FROM #sDS_ProcessMDContactNotes AS ds
 				    INNER JOIN eMDContactNotes AS md ON ds.wMDContactRID = md.RowID	
@@ -375,8 +394,8 @@ BEGIN
 						ds.wAuthIdentity,
 						ISNULL(ds.wContactRemark,'') AS wContactRemark,
 						ISNULL(ds.wOnSiteRemark,'') AS wOnSiteRemark,
-						ds.wOnSiteContactBy ,
-						ds.wMDFollowBy AS wFollowBy,
+						ds.wOnSiteContactBy,
+					    ds.wMDFollowBy AS wFollowBy,
 						ds.wMDFollowDt AS wFollowDt,
 						ds.wMDUpdBy AS wUpdBy ,
 						ds.wMDUpdDt AS wUpdDt,
@@ -384,7 +403,12 @@ BEGIN
 						ds.wMDAgentType,
 						IIF((@pIsEditbyMDFollow='Y' AND ISNULL(ds.wMDFollowBy,0)<>0), 'RollsMary',md.wFollowInputType) AS wFollowInputType,
 		                IIF((@pIsEditbyMDFollow='N' AND ISNULL(ds.wOnSiteContactBy,0)<>0),'RollsMary',md.wOnSiteContactInputType) AS wOnSiteContactInputType,
-						@sOrgwIsValidGPS AS wIsValidGPS,
+						IIF((@pIsEditbyMDFollow='N' AND md.wFollowInputType='SunPeople'),@sOrgwIsValidGPS, '') AS wIsValidGPS,
+						--@sOrgwIsValidGPS AS wIsValidGPS,
+						ds.wRefRID,
+					    ds.wRefTable,
+						ds.wIsAbsent,
+						ds.wAbsentRemark,
 						'I' AS  RecordState
 				FROM #sDS_ProcessMDContactNotes ds
 				INNER JOIN eMDContactNotes AS md ON ds.wMDContactRID = md.RowID	

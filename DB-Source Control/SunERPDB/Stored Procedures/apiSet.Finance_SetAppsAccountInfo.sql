@@ -5,7 +5,7 @@ GO
 CREATE PROCEDURE [apiSet].[Finance_SetAppsAccountInfo]
 (
 	/*
-		exec [apiSet].[Finance_SetAppsAccountInfo] '853', '123456789','99000000010048',  'PW_AUTH', 'F', 'ANDROID', 'ACS iPhone', 0,'0' , 0
+		exec [apiSet].[Finance_SetAppsAccountInfo] '853', '123456789','99000000010048',  'PW_AUTH', 'F', 'MACAU', 0,'0' , 0
 
 	*/
 	@pDialCode		VARCHAR(50) = '',
@@ -13,7 +13,7 @@ CREATE PROCEDURE [apiSet].[Finance_SetAppsAccountInfo]
 	@pAgentCodeIn	VARCHAR(50) = '',
 	@pActionType	NVARCHAR(50) = '',
 	@pActionStatus	NVARCHAR(1) = '',
-
+	@pAppType		VARCHAR(20), --2021 Add AppType -kim 
 	@pErrCode		INT = 0	OUTPUT,
 	@pErrMsg		NVARCHAR(1000) = '' OUTPUT,
 	@pReturnRID		BIGINT = 0 OUTPUT
@@ -37,7 +37,8 @@ BEGIN
 			wAgentCodeIn = @pAgentCodeIn,
 			wActionType =  @pActionType,
 			wActionStatus = @pActionStatus,
-			wRefRid = 0
+			wRefRid = 0,
+			wAppType = @pAppType	--2021 Add AppType	
 		FOR JSON PATH
 	);
 	
@@ -46,7 +47,7 @@ BEGIN
 		    @sXML_RelatedAgentSMSQue XML;
 
 	SET @sJsonSMSQueRequest
-		= N'{"pSMSType":"AGENT_LOGIN","pAgentCodeIn":"'+@pAgentCodeIn+'","pDialCode":"'+@pDialCode+'","pTel":"'+@pTel+'","pUpdDT":"' + CAST(GETDATE() AS VARCHAR(50)) + N'"}';
+		= N'{"pSMSType":"AGENT_LOGIN","pCompNo":95,"pAgentCodeIn":"'+@pAgentCodeIn+'","pDialCode":"'+@pDialCode+'","pTel":"'+@pTel+'","pUpdDT":"' + CAST(@sNow AS VARCHAR(50)) + N'"}';
 		
 	SET @sXML_RelatedAgentSMSQue =
 	(
@@ -59,13 +60,13 @@ BEGIN
 			@sJsonSMSQueRequest				AS JsonRequest,
 			''								AS JsonContent,
 			'O'								AS RecStatus,
-			GETDATE()						AS CrtDT,
+			@sNow						AS CrtDT,
 			0								AS CrtBy,
-			GETDATE()						AS UpdDT,
+			@sNow						AS UpdDT,
 			0								AS UpdBy,
 			''								AS Response,
 			5								AS Priority,
-			GETDATE()						AS ActionDT
+			@sNow						AS ActionDT
 		FOR XML RAW('Record'), ROOT('DataSet')
 	);
 		
@@ -84,6 +85,7 @@ BEGIN
 
 	EXEC spa.SetProcessFinanceAppsAccountInfo @pActionType = 'SET_ACC_ACTION_HIST',               -- char(30)
 											  @pJsonData = @sTransInfoJsonData,                -- nvarchar(max)
+											 -- @pAppType = @pAppType, --2021 Add AppType -kim 
 											  @pErrCode = @pErrCode OUTPUT,    -- int
 											  @pErrMsg = @pErrMsg OUTPUT,      -- nvarchar(200)
 											  @pReturnRID = @pReturnRID OUTPUT-- bigint

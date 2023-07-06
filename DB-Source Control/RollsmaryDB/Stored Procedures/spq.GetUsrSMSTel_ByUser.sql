@@ -22,7 +22,7 @@ BEGIN
 		SELECT RowID, wAgentCodeIn, wCustomerRid, wType, wUserLineGrp, wDialCode, wTel, wSMSGrp, wManageLvlAgentCodeIn, eust.wSeq, wCountryCode , eust.wSunBinding,
 		eust.wUpdBy,eust.wUpdDt,eust.wStatus--, eust.wReferrerProfileRID
 		FROM dbo.eUsrSMSTel AS eust WITH (nolock)
-		WHERE eust.wStatus <> 'T'
+		WHERE eust.wStatus <> 'T'	AND eust.wSMSGrp<>'SMS_GRP_MTB'
 		-- UNION ALL
 		-- SELECT RowID, wAgentCodeIn, wCustomerRid, wType, wUserLineGrp, wDialCode, wTel, wSMSGrp, wManageLvlAgentCodeIn, wSeq, wCountryCode 
 		-- FROM arch.vwUsrSMSTel AS vust WITH (nolock)

@@ -7,7 +7,7 @@ CREATE PROCEDURE [spq].[GetRptExpTranByFilter]
 	/*
 	EXEC	[spq].[GetRptExpTranByFilter] @pCompNo = 0, 	@pCageCodeIn = N' ',@pAgentCodeIn = N'4000029818',  @pExpTypeCode = N'',
 					@pFDate = '2016-01-01',	@pTDate = '2016-03-31',	@pPrtGrp = N'',@pVoucherNo = N'',	@pStartWithRoomNo = N'',	@pExpGroup = N'',
-					@pExpSite = N'',	@pLineGrp = N'',	@pLocationGrp = N'',	@pCurrCode = N''
+					@pExpSite = N'',	@pLineGrp = N'',	@pLocationGrp = N'',	@pCurrCode = N'' , @pLang = 'zh-TW'
 	*/	
 	@pCompNo		int,
 	@pCageCodeIn	varchar(14),

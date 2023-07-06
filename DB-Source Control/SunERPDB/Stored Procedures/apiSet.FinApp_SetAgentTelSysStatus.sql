@@ -19,7 +19,6 @@ CREATE PROCEDURE [apiSet].[FinApp_SetAgentTelSysStatus]
 	@pTel				VARCHAR(20),
 	@pSysStatus			VARCHAR(1),
 	@pUpdBy				BIGINT,
-
 	@pErrCode			INT				OUTPUT,
     @pErrMsg			NVARCHAR(200)	OUTPUT
 )
@@ -152,6 +151,7 @@ BEGIN
 						   fart.TokenUID,
 						   UpdDT = @sLastUpdDT,
 						   RecStatus = 'T',
+						   AppType,
 						   RecordState = 'U'
 					FROM dbo.FinAppRefreshToken fart 
 					WHERE DialCode = @pDialCode 

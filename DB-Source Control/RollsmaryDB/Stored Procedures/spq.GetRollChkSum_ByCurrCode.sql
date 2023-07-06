@@ -19,74 +19,69 @@ CREATE PROCEDURE [spq].[GetRollChkSum_ByCurrCode]
 	@pCurrCode  as VARCHAR(3) = '',
 	@pCompNo as int,
 	@pCageCodeIn VARCHAR(14),
-	@pSort VARCHAR(20),
+	@pWithHiddenPlay CHAR(1),
 	@pPageNum INT,
 	@pPageSize INT
 )
 AS
 BEGIN
 	SET NOCOUNT ON;
+	/*
+	DECLARE @sResult TABLE
+	(
+		[wAgentCodeIn] VARCHAR(14),
+		[wAgentCode_Display] NVARCHAR(30),
+		[wAgentCName] NVARCHAR(50),
+		[wCompNo] INT,
+		[wCompName] NVARCHAR(30),
+		[wCageCodeIn] VARCHAR(14),
+		[wCageCName] NVARCHAR(30),
+		[wChipCode] VARCHAR(10),
+		[wCurDateTime] DATETIME2(7),
+		[wTotRollAmt] DECIMAL(22, 4),
+		[wCurrCode] VARCHAR(3),
+		[wCashRollS] DECIMAL(38, 4),
+		[wCashRollC] DECIMAL(38, 4),
+		[wIOURoll] DECIMAL(38, 4),
+		[wCIOURoll] DECIMAL(38, 4),
+		[wMIOURoll] DECIMAL(38, 4),
+		[wDailyBal] DECIMAL(22, 4),
+		[wMthBal] DECIMAL(22, 4),
+		[wCageDailyBal] DECIMAL(22, 4),
+		[wCageMthBal] DECIMAL(22, 4),
+		[wUpdByCName] NVARCHAR(30),
+		[wRecordCount] INT
+	);
 
-	declare @taResult table (
-		wRollTranDtlRowID BIGINT,
-		wCashRollS NUMERIC(22,4),
-		wCashRollC NUMERIC(22,4),
-		wIOURoll NUMERIC(22,4),
-		wCIOURoll NUMERIC(22,4),
-		wMIOURoll NUMERIC(22,4)      
-    );
-
-	DECLARE @dFirstRow AS INT,
-		@dLastRow AS INT;
+	SELECT * FROM @sResult
+	RETURN
+	--*/
 
 	SET @pPageSize = ISNULL(@pPageSize, 0);
 	SET @pPageNum = ISNULL(@pPageNum, 1);
 	SET @pCageCodeIn = ISNULL(@pCageCodeIn, '');
+	SET @pWithHiddenPlay = ISNULL(@pWithHiddenPlay,'N');
 
 	IF @pPageSize <= 0
-		SET @pPageSize = 0;
-
-	SELECT @dFirstRow = (@pPageNum - 1) * @pPageSize + 1,
-		@dLastRow = @pPageNum * @pPageSize;
-
-	-- SHR_MODE ----------------------------------------------------------------
- 	--Create table #sTmpLevelList (		
-	--	wAgentCodeIn varchar(14)
-	--);
-
-	--Declare @sSHRInterfaceOn VARCHAR(1) = 'N'
-	--IF dbo.fnSHRInterfaceOn(@pAgentCodeIn)  = 'Y' BEGIN
-	--	SET @sSHRInterfaceOn = 'Y';
-	--	Insert into #sTmpLevelList
-	--		Select wAgentCodeIn	
-	--		From dbo.fnGetLevelListWithFilter(null, @pYear+@pMonth, 'N', 'Y','',@pAgentCodeIn, '0','Y')
-	--END
-	--ELSE BEGIN
-	--	Insert into #sTmpLevelList Select @pAgentCodeIn	
-	--END
-    ----------------------------------------------------------------------------
-
-	----------------------------------------------------------------------------
-
-	--DECLARE @sUseArch VARCHAR(1)
-	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
-
-			DECLARE @sTable VARCHAR(50),
-				@sDateTime VARCHAR(20),
-				@sUseArchRollTran VARCHAR(1);
+		SET @pPageSize = 20;
 
 
-		SET @sTable = 'eRollTran';
-		SET @sDateTime = CONCAT(@pYear, @pMonth, '01');
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                            @pDateTime = @sDateTime, -- varchar(20)
-									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+	DECLARE @sTable VARCHAR(50),
+		@sDateTime VARCHAR(20),
+		@sUseArchRollTran VARCHAR(1);
+
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = CONCAT(@pYear, @pMonth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                        @pDateTime = @sDateTime, -- varchar(20)
+								@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;With cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wShowType, wChipCode from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
+		Select RowID, wTranNo, wShowType, wChipCode, ISNULL(wProgramCentreRID, 0) AS wProgramCentreRID, wIsHiddenPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
-		Select RowID, wTranNo, wShowType, wChipCode from dbo.eRollTran WITH (nolock)
+		Select RowID, wTranNo, wShowType, wChipCode, ISNULL(wProgramCentreRID, 0) AS wProgramCentreRID, wIsHiddenPlay from dbo.eRollTran WITH (nolock)
 	)
 	, 
 	cteAllRollTranDtl
@@ -121,6 +116,8 @@ BEGIN
         	cteAllRollTranDtlRatio rr on rd.RowID = rr.wReferRid
 		inner Join 
         	cteAllRollTran rt (NOLOCK) on rt.wTranNo = rd.wTranNo
+		LEFT JOIN SUNERP.dbo.ProgramCentre pc
+			ON pc.RowID = rt.wProgramCentreRID
 		WHERE
         	rd.wAgentCodeIn = @pAgentCodeIn
         AND
@@ -133,6 +130,10 @@ BEGIN
         	(@pCompNo = 0 OR rd.wCompNo = @pCompNo)
 		AND 
 			(@pCageCodeIn = '' OR rd.wCageCodeIn = @pCageCodeIn)
+		AND 
+			ISNULL(pc.RecStatus, 'P') != 'C'
+		AND 
+			(@pWithHiddenPlay = 'Y' OR rt.wIsHiddenPlay = 'N')			
 		Group by rd.RowID, rt.wChipCode
     )
 	,
@@ -172,9 +173,9 @@ BEGIN
 	ORDER BY cd.wCurDateTime DESC OFFSET @pPageSize * (@pPageNum - 1) ROWS
 
 	FETCH NEXT @pPageSize ROWS ONLY
-		OPTION (RECOMPILE)
+		OPTION (RECOMPILE);
 
 	--IF OBJECT_ID('tempdb..#sTmpLevelList') IS NOT NULL
 	--	DROP TABLE #sTmpLevelList
-END
+END;
 GO

@@ -20,7 +20,8 @@ RollsCRM 的 : 送禮/特批
 */
 CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentMeetUpV2]
 	/*
-		EXEC [apiGet].[SUNCRM_GetAgentMeetUpV2] '1000031235'
+		EXEC [apiGet].[SUNCRM_GetAgentMeetUpV2] '1000049328' 
+		-- 1000031235
 	*/
 	--DECLARE
     @pAgentCodeIn VARCHAR(14) --= '1000010290'
@@ -48,7 +49,8 @@ AS
         --      wStatus CHAR(1) ,
         --      wMDContactCategory VARCHAR(30) ,
         --      wMDContactOptionName NVARCHAR(50) ,
-        --      wMDContactValue VARCHAR(30)
+        --      wMDContactValue VARCHAR(30),
+		--		wAbsentRemarkDisplay NVARCHAR(3800) -- added on 20/10/2020
         --    );
         --SELECT  *
         --FROM    @tmpRtn;
@@ -72,7 +74,8 @@ AS
               wStatus CHAR(1) ,
               wMDContactCategory VARCHAR(30) ,
               wMDContactOptionName NVARCHAR(50) ,
-              wMDContactValue VARCHAR(30)
+              wMDContactValue VARCHAR(30),
+			  wAbsentRemarkDisplay NVARCHAR(3900)  -- added on 20/10/2020
             );
 
 	   -- “COLD_CALL” = [電話推銷]
@@ -92,7 +95,8 @@ AS
                   wStatus ,
                   wMDContactCategory ,
                   wMDContactOptionName ,
-                  wMDContactValue
+                  wMDContactValue,
+				  wAbsentRemarkDisplay  -- added on 20/10/2020
                 )
                 SELECT  eac.RowID ,
                         'COLD_CALL' AS wType ,
@@ -109,7 +113,8 @@ AS
                         eac.wStatus ,
                         '' AS wMDContactCategory ,
                         '' AS wMDContactOptionName ,
-                        ' ' AS wMDContactValue
+                        ' ' AS wMDContactValue,
+						N'' AS wAbsentRemarkDisplay  -- added on 20/10/2020
                 FROM    dbo.eAgentContact AS eac
                         LEFT JOIN dbo.mLookUp AS cat ON cat.wCode = eac.wContactCategory
                                                         AND cat.wType = 'AG_CON_CAT'
@@ -133,7 +138,8 @@ AS
                   wStatus ,
                   wMDContactCategory ,
                   wMDContactOptionName ,
-                  wMDContactValue
+                  wMDContactValue,
+				  wAbsentRemarkDisplay -- added on 20/10/2020
                 )
                 SELECT  g.RowID ,
                         'COMP' AS wType ,
@@ -150,7 +156,8 @@ AS
                         g.wStatus ,
                         '' AS wMDContactCategory ,
                         '' AS wMDContactOptionName ,
-                        ' ' AS wMDContactValue
+                        ' ' AS wMDContactValue,
+						N'' AS wAbsentRemarkDisplay  -- added on 20/10/2020
                 FROM    CRM.dbo.eGift g
                         LEFT JOIN CRM.dbo.mLookUp AS mc ON mc.wCode = g.wType
                                                            AND mc.wType = 'GIFT_TYPE'
@@ -189,7 +196,8 @@ AS
                       wStatus ,
                       wMDContactCategory ,
                       wMDContactOptionName ,
-                      wMDContactValue
+                      wMDContactValue,
+					  wAbsentRemarkDisplay  -- added on 20/10/2020
                     )
                     SELECT  rt.RowID ,
                             'MD_CONTACT' AS wType ,
@@ -206,7 +214,12 @@ AS
                             ' ' AS wStatus ,
                             mdcnd.wCategory AS wMDContactCategory ,
                             mo.wTitle AS wMDContactOptionName ,
-                            mdcnd.wValue AS wMDContactValue
+                            mdcnd.wValue AS wMDContactValue,
+							CASE WHEN mdcn.wAbsentRemark <> '' THEN
+								mdcn.wAbsentRemark
+							ELSE
+								N''
+							END AS wAbsentRemarkDisplay  -- added on 20/10/2020
                     FROM    cteAllRollTran AS rt
                             INNER JOIN dbo.eMDContactNotes AS mdcn ON rt.wTranNo = mdcn.wRollTranNo
                             LEFT JOIN dbo.mUsr AS uOnSite ON uOnSite.RowID = mdcn.wOnSiteContactBy
@@ -243,7 +256,8 @@ AS
                       wStatus ,
                       wMDContactCategory ,
                       wMDContactOptionName ,
-                      wMDContactValue
+                      wMDContactValue,
+					  wAbsentRemarkDisplay  -- added on 20/10/2020
                     )
                     SELECT  rt.RowID ,
                             'MD_CONTACT' AS wType ,
@@ -260,7 +274,12 @@ AS
                             ' ' AS wStatus ,
                             'MD_IDENTITY' AS wMDContactCategory ,
                             mo.wTitle AS wMDContactOptionName ,
-                            mdcn.wAuthIdentity AS wMDContactValue
+                            mdcn.wAuthIdentity AS wMDContactValue,
+							CASE WHEN mdcn.wAbsentRemark <> '' THEN
+								mdcn.wAbsentRemark
+							ELSE
+								N''
+							END AS wAbsentRemarkDisplay  -- added on 20/10/2020
                     FROM    cteAllRollTran AS rt
                             INNER JOIN dbo.eMDContactNotes AS mdcn ON rt.wTranNo = mdcn.wRollTranNo
                             LEFT JOIN dbo.mUsr AS uOnSite ON uOnSite.RowID = mdcn.wOnSiteContactBy

@@ -6,21 +6,40 @@ CREATE PROCEDURE [apiGet].[Finance_GetAgentSummaryInHKD]
 (	
 	/*
 		Finance App
-		2.1 Get Agent Summary In HKD 戶口概況 [折算成HKD]
+		7.1 Get Agent Summary In HKD 戶口概況 [折算成HKD]
 
 		 exec [apiGet].[Finance_GetAgentSummaryInHKD] '1000010180'
-		 exec [apiGet].[Finance_GetAgentSummaryInHKD] '1000010180','201510','B'	
+		 exec [apiGet].[Finance_GetAgentSummaryInHKD] '1000010110','202008','B','MACAU'	
+		 exec [apiGet].[Finance_GetAgentSummaryInHKD] '1000010180','202010','B','INTERNATIONAL'	
 	*/
 	@pAgentCodeIn varchar(14),
 	@pYearMth varchar(6)='',
-	@pType    VARCHAR(3)=''               --2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
+	@pType    VARCHAR(3)='',
+	@pAppType VARCHAR(20)=''
+
+	--2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
 	--2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)
 )
 AS
 BEGIN
 
 	SET NOCOUNT ON
+	--DECLARE @sThisTableName TABLE ( [wAgentCodeIn] varchar(14), [wCurrCode] varchar(3), [wSumCapital] decimal(18,4), [wSumChip] decimal(18,4), [wSumRoll] decimal(22,4), [wSumWinLoss] decimal(22,4), [wExpense] decimal(18,4), [wType] varchar(3) )
+	--SELECT * FROM @sThisTableName
+	--return
 
+	--2021 Add AppType -kim
+	CREATE TABLE #AllLocComp
+	(
+		wCompNo INT
+	)
+		
+	IF UPPER(@pAppType) = 'MACAU' 
+		INSERT INTO #AllLocComp SELECT DISTINCT wCompNo FROM mcompany WHERE wlocation = 'MACAU'
+	ELSE
+		INSERT INTO #AllLocComp SELECT DISTINCT wCompNo FROM mcompany WHERE wlocation <> 'MACAU'
+	
+	
 	--FOR DBML
 	
 	--declare  @sRtnLst as TABLE
@@ -82,10 +101,14 @@ BEGIN
 
 	DECLARE @sAgentCode nvarchar(20) ,
 			@sType VARCHAR(10)
+
+	
 	 SELECT @sAgentCode =  ma.wAgentCode,@sType = ma.wType FROM dbo.mAgent ma WITH (NOLOCK) WHERE ma.wAgentCodeIn = @pAgentCodeIn
+	
+
 	 IF (@sType != 'AGENT') BEGIN
 		SELECT @sAgentCodeIn = wAgentCodeIn FROM dbo.mAgent ma WITH (NOLOCK)  WHERE ma.wAgentCode = @sAgentCode AND ma.wType = 'AGENT' AND ma.wStatus = 'A'
-	 END
+     END
 
 	if isnull(@sAgentCode,'')=''		-- Return No Record
 	begin
@@ -114,15 +137,18 @@ BEGIN
 	---------------------------------------------------------------------------------------------------------------------
     -- 下線戶口 (不包直接授信)--------------------------------------------------------------------------------------------------------------------
     --SELECT * INTO #subAgentCodeInRolling FROM dbo.fnGetDirectCreditAccAgentList(@sAgentCodeIn,'N')
-		DECLARE @sAgentShareLevelUse INT
-    SET @sAgentShareLevelUse = (SELECT wShareLevel FROM mAgent WHERE wAgentCodeIn = @sAgentCodeIn)
+	DECLARE @sAgentShareLevelUse INT
 
+    SET @sAgentShareLevelUse = (SELECT wShareLevel FROM mAgent WHERE wAgentCodeIn = @sAgentCodeIn)
+	
+	
 	SELECT v.wAgentCodeIn, v.wLvlAgentCodeIn, a.wShareLevel 
 	INTO #subAgentCodeInRolling
 	FROM 
 		mAgentLevel v
 	INNER join 
 		magent a ON a.wAgentCodeIn=v.wAgentCodeIn
+
 	WHERE (v.wEffectYearMth <= @sYearMth And (v.wExpireYearMth='' OR v.wExpireYearMth>= @sYearMth))
 		AND v.wLvlAgentCodeIn=@sAgentCodeIn And a.wShareLevel=@sAgentShareLevelUse
 	--------------------------------------------------------------------------------------------------------------------------------
@@ -147,7 +173,8 @@ BEGIN
 		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wCurrCode, wRolling, wTranNo, wYear, wMonth, wSettleInstantTranNo 
-		from dbo.eRollTranDtl WITH (nolock)
+		from dbo.eRollTranDtl a WITH (nolock) 
+		INNER JOIN #AllLocComp alc WITH (NOLOCK) ON a.wCompNo = alc.wCompNo --2021 Add AppType -kim
 	)
 	SELECT rtd.* INTO #sAllRollTranDtl
 	FROM cteAllRollTranDtl rtd WITH (nolock)
@@ -158,7 +185,8 @@ BEGIN
 	(
 		Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
-		Select RowID, wAgentCodeIn, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
+		Select RowID, wAgentCodeIn, wTranNo, wShowType from dbo.eRollTran a WITH (nolock)
+		INNER JOIN #AllLocComp alc WITH (NOLOCK) ON a.wCompNo = alc.wCompNo --2021 Add AppType -kim
 	)
 	SELECT Distinct rt.* INTO #sAllRollTran
 	FROM cteAllRollTran rt WITH (nolock)
@@ -168,7 +196,8 @@ BEGIN
 	(
 		Select RowID, wAgentCodeIn, wTranNo, wPeriodCodeIn, wStatus, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
-		Select RowID, wAgentCodeIn, wTranNo, wPeriodCodeIn, wStatus, wShowType from dbo.eRollTran WITH (nolock)
+		Select RowID, wAgentCodeIn, wTranNo, wPeriodCodeIn, wStatus, wShowType from dbo.eRollTran a WITH (nolock)
+		INNER JOIN #AllLocComp alc WITH (NOLOCK) ON a.wCompNo = alc.wCompNo --2021 Add AppType -kim
 	)
 	SELECT wl.* INTO #sAllWinLossTran
 	FROM cteAllWinLossTran wl WITH (nolock)
@@ -176,6 +205,7 @@ BEGIN
         	#subAgentCodeInRolling al WITH (nolock) ON wl.wAgentCodeIn = al.wAgentCodeIn
 	INNER JOIN 
 			dbo.mSettlePeriod m with (index(PK_Period), nolock) ON m.wPeriodCodeIn = wl.wPeriodCodeIn 
+	INNER JOIN #AllLocComp alc WITH (NOLOCK) ON m.wCompNo = alc.wCompNo --2021 Add AppType -kim
 	WHERE ISNULL(wl.wShowType,'') in ('','BX','B','BG','E','BE') 
 			AND 				
 				m.wYear +m.wMonth = @sYearMth 
@@ -213,6 +243,7 @@ BEGIN
 			wCapitalAmtHKD = SUM((ISNULL(wCapitalAmt, 0) + ISNULL(wForeignCapitalAmt, 0)) * ISNULL(curr.wFxRate,0)) 
 		FROM 
 			dbo.mAgent a
+		--INNER JOIN #AllLocComp alc WITH (NOLOCK) ON a.wCompNo = alc.wCompNo   --2021 Add AppType -kim 
 		LEFT JOIN			
 			dbo.mAgentBal ab 
 		ON a.wAgentCodeIn = ab.wAgentCodeIn
@@ -225,6 +256,7 @@ BEGIN
 		GROUP BY 
 			a.wAgentCodeIn 			 
 
+	
 	--總轉碼
 	------------------------------------------------------------------------
 	insert into #sRolling (wAgentCodeIn, wRoll,wRollA,wRollB,wType)
@@ -274,6 +306,7 @@ BEGIN
 	       SUM(IIF(curr.wFxRate_Mth IS NULL,abrm.wWinLossAPlayHKD,abrm.wWinLossAPlay * curr.wFxRate_Mth)),    -- 2018-05-28 OP#19300  
 		   SUM(IIF(curr.wFxRate_Mth IS NULL,abrm.wWinLossBPlayHKD,abrm.wWinLossBPlayHKD * curr.wFxRate_Mth))  -- 2018-05-28 OP#19300 
 	FROM dbo.mAgentBalRollingMonth abrm WITH(NOLOCK)
+	INNER JOIN #AllLocComp alc WITH (NOLOCK) ON abrm.wCompNo = alc.wCompNo  --2021 Add AppType -kim
 	INNER JOIN #subAgentCodeInRolling al ON abrm.wAgentCodeIn = al.wAgentCodeIn
 	LEFT JOIN #tmpCurrRate curr ON abrm.wCurrCode = curr.wCurrCode	
 	WHERE abrm.wYearMth = @sYearMth
@@ -290,6 +323,7 @@ BEGIN
 				eExpTran e with (nolock) 
 			INNER JOIN 
 				mSettlePeriod m with (nolock) on m.wPeriodCodeIn=e.wPeriodCodeIn
+			INNER JOIN #AllLocComp alc WITH (NOLOCK) ON e.wCompNo = alc.wCompNo --2021 Add AppType -kim
 			INNER JOIN
 				#tmpCurrRate curr with (nolock) on e.wCurCode = curr.wCurrCode
 			WHERE 
@@ -299,7 +333,6 @@ BEGIN
 
 	--Return Result Table
 	------------------------------------------------------------------------------
-
 	insert into  @sRtnList
 				(wAgentCodeIn,wCurrCode,wSumCapital,wSumChip,wSumRoll,wSumWinLoss,wExpense,wType)
 		SELECT c.wAgentCodeIn,
@@ -329,7 +362,8 @@ BEGIN
 		LEFT JOIN #sRolling as r ON  c.wAgentCodeIn = r.wAgentCodeIn
 		LEFT JOIN #sWinLoss AS wl ON c.wAgentCodeIn = wl.wAgentCodeIn 
 		LEFT JOIN #sExpense AS e ON c.wAgentCodeIn = e.wAgentCodeIn
-		WHERE (ISNULL(@pType,'') = 'A' OR (@pType IS NOT NULL AND @pType = '')) AND r.wType = 'A' --2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)
+		WHERE (ISNULL(@pType,'') = 'A' OR (@pType IS NOT NULL AND @pType = '')) AND (r.wType = 'A'  --2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)
+		OR r.wType is null) --2021 Add AppType -kim
 		UNION ALL  -- 2018-05-28 OP#19300 
 		SELECT c.wAgentCodeIn,
 				'HKD' AS wCurrCode,
@@ -343,7 +377,8 @@ BEGIN
 		LEFT JOIN #sRolling as r ON  c.wAgentCodeIn = r.wAgentCodeIn
 		LEFT JOIN #sWinLoss AS wl ON c.wAgentCodeIn = wl.wAgentCodeIn 
 		LEFT JOIN #sExpense AS e ON c.wAgentCodeIn = e.wAgentCodeIn
-		WHERE (ISNULL(@pType,'') = 'B' OR (@pType IS NOT NULL AND @pType = '')) AND r.wType = 'B' --2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)
+		WHERE (ISNULL(@pType,'') = 'B' OR (@pType IS NOT NULL AND @pType = '')) AND (r.wType = 'B' --2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)
+		OR r.wType is null) --2021 Add AppType -kim
 	-- Return
 	Select 
 		wAgentCodeIn,wCurrCode,wSumCapital,wSumChip,wSumRoll,wSumWinLoss,wExpense,wType
@@ -379,6 +414,10 @@ BEGIN
 		DROP TABLE #sAllRollTranDtl
 	IF OBJECT_ID('tempdb..#sAllWinLossTran') IS NOT NULL
 		DROP TABLE #sAllWinLossTran
+	IF OBJECT_ID('tempdb..#AllLocComp') IS NOT NULL
+		DROP TABLE #AllLocComp
+
+		
 END
 
 

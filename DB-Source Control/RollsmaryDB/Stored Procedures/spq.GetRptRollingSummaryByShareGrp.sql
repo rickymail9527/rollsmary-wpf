@@ -18,13 +18,15 @@ CREATE PROC [spq].[GetRptRollingSummaryByShareGrp]
 	  @pYearMth VARCHAR(6),
 	  @pShareGrpStr NVARCHAR(30),
 	  @pIncludeInactiveAccount AS			VARCHAR(1),
-	  @pIncludeProgramRolling AS VARCHAR(1) = 'N' --OP#36774,介面&報表加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+	  @pIncludeProgramRolling AS VARCHAR(1) = 'N', --OP#36774,介面&報表加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+	  @pWithHiddenPlay AS VARCHAR(1) = 'N'		--OP#44929,保密玩
 	)
 	AS
 	SET NOCOUNT ON
 
 	--dbml
-	/*declare @sRtnList table (
+	/*
+	declare @sRtnList table (
 		wCompNo				    int,
 		wCompName		        nvarchar(10),	
 		wShareGrp			    nvarchar(10) ,
@@ -122,6 +124,7 @@ CREATE PROC [spq].[GetRptRollingSummaryByShareGrp]
 			INNER JOIN cteAgentlist a ON rd.wAgentCodeIn=a.wAgentCodeIn AND rd.wCompNo=a.wCompNo 
 		WHERE rd.wYear+rd.wMonth = @pYearMth
 		AND ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(r.wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(r.wProgramCentreRID,0)<>0))  --OP#36774,介面&報表加入Program數Section顯示
+		AND (r.wIsHiddenPlay = 'N' OR @pWithHiddenPlay = 'Y')--OP#44929,保密玩
 		GROUP BY a.wAgentCodeIn, a.wAgentCode_Display, a.wAgentCode_Old, a.wCName, a.wShareGrp, a.wCompNo, a.wCompName, a.wSort1, a.wSort2, a.wSort3, rd.wCurrCode,
 				(CASE WHEN ISNULL(r.wShowType,'') IN ('', 'E') THEN 'A' ELSE 'B' END)
 	)

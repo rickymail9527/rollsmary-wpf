@@ -1128,6 +1128,7 @@ BEGIN
 				@pDepositor='',
 				@pIDNo='',
 				@pIsOneToOneProgram='N',
+				@pIsHiddenPlay='N',
 				@pErrCode = @pErrCode OUTPUT,
 				@pErrMsg = @pErrMsg OUTPUT
 

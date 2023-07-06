@@ -4,7 +4,8 @@ SET ANSI_NULLS ON
 GO
 
 
-CREATE View [dbo].[vwSettleTranDtl] 
+
+CREATE VIEW [dbo].[vwSettleTranDtl] 
 AS
 SELECT
 	st.RowID, st.wCompNo, st.wCageCodeIn, st.wSettleTranNo, st.wYearMth, st.wDate, st.wCurDateTime, st.wShift, 
@@ -29,12 +30,16 @@ LEFT JOIN
 	(
     SELECT
     	wAgentCodeIn,
-        SUM(CASE WHEN wTranType IN ('IO','SO','CIO') THEN 1 ELSE -1 END * wAmount) AS wIOUAmt
+        SUM(CASE WHEN wTranType IN ('IO','SO','CIO','PO') THEN 1 ELSE -1 END * wAmount) AS wIOUAmt
     FROM
     	eIOUTran
     GROUP BY
     	wAgentCodeIn
     ) AS iou ON iou.wAgentCodeIn = st.wAgentCodeIn
+
+
+
+
 
 
 

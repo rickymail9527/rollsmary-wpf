@@ -46,6 +46,7 @@ BEGIN
 		,ExchangeCageCodeIn	VARCHAR(14)	
 		,CanExchange		VARCHAR(1)
 		,IsDiffAmt			VARCHAR(1)
+		,CrossStoreCardFxRate NUMERIC(12,6)
 	
 				
 	)
@@ -89,6 +90,7 @@ BEGIN
 			,ExchangeCageCodeIn
 			,CanExchange
 			,IsDiffAmt
+			,CrossStoreCardFxRate
 		)
 		SELECT RowID
 			,RefNo
@@ -125,6 +127,7 @@ BEGIN
 			,ExchangeCageCodeIn
 			,CanExchange
 			,IsDiffAmt
+			,CrossStoreCardFxRate
 		FROM OPENJSON (@pInJson) 
 		WITH (
 			RowID				BIGINT				'$.RowID',
@@ -161,7 +164,8 @@ BEGIN
 			AuthBy				bigint				'$.AuthBy',
 			ExchangeCageCodeIn	VARCHAR(14)			'$.ExchangeCageCodeIn',
 			CanExchange			varchar(1)			'$.CanExchange',
-			IsDiffAmt			VARCHAR(1)			'$.IsDiffAmt'		
+			IsDiffAmt			VARCHAR(1)			'$.IsDiffAmt',
+			CrossStoreCardFxRate NUMERIC(12,6)      '$.CrossStoreCardFxRate'
 
 		) 
 	END
@@ -202,6 +206,7 @@ BEGIN
 			   rt.ExchangeCageCodeIn,
 			   rt.CanExchange,
 			   rt.IsDiffAmt,
+			   rt.CrossStoreCardFxRate,
 			   			   
 			   ma.wAgentCode_Display AS AgentCode_Display,
 			   ma.wCName AS CName,
@@ -264,6 +269,7 @@ BEGIN
            rs.AuthByCName,
            rs.AgentType,
 		   rs.CancelRemark,
+		   rs.CrossStoreCardFxRate,
 		   al.LabelTitle AS AgentTypeTitle,
 		   al.FontColor AS AgentTypeFontColor,
 		   al.BackgroundColor AS AgentTypeBackgroundColor,

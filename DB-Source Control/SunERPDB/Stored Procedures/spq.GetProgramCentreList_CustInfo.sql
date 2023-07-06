@@ -33,22 +33,30 @@ BEGIN
 		IDType VARCHAR(10),
 		IDNo VARCHAR(30),
 		Photo VARBINARY(MAX),
-		CustomerRID		BIGINT
+		CustomerRID		BIGINT,
+		BirthDate	date
 	)
 	*/
-
 	SELECT
-	pc.CustName,
-	pc.NickName AS NickName,
-	pc.CustType,
-	pc.CustRemark,
-	'' AS MemberCodeID,
-	pc.IDType,
-	pc.IDNo,
-	NULL AS Photo,
-	pc.CustomerRID
+		TOP 1
+		CASE WHEN pc.CustomerRID <> 0 THEN ISNULL(c.CustName, '') ELSE pc.CustName END AS CustName, 
+		CASE WHEN pc.CustomerRID <> 0 THEN ISNULL(c.NickName, '') ELSE pc.NickName END AS NickName,
+		pc.CustType,
+		pc.CustRemark,
+		'' AS MemberCodeID,
+		ISNULL(ci.IDType, pc.IDType) AS IDType, 
+		ISNULL(ci.IDNo, pc.IDNo) AS IDNo, 
+		NULL AS Photo,
+		pc.CustomerRID,
+		pc.BirthDate
 	FROM dbo.ProgramCentre pc
-	WHERE pc.RowID = @sProgramCentreRID
+	LEFT JOIN dbo.Customer AS c
+		ON c.RowID = pc.CustomerRID
+	LEFT JOIN dbo.CustomerID AS ci
+		ON ci.CustomerRID = pc.CustomerRID
+		AND pc.IDType = ci.IDType
+	WHERE 
+		pc.RowID = @sProgramCentreRID
 
 
 END

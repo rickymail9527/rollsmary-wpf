@@ -4,19 +4,23 @@ SET ANSI_NULLS ON
 GO
 --ref pRtRowId, pRt.pTelebetTranDtlRID, pRt.pCapitalType, pRt.pAmountChipB, pRt.pAmountMarker, pRt.pUpdDt,
 CREATE  PROCEDURE [spa].[SetTelebetTranDtlExt] (
-	@pRtRowId       BIGINT,
-	@pTelebetTranDtlRID       BIGINT,
-	@pCapitalType       VARCHAR(15),
-	@pAmountChipB      DECIMAL(18, 4),
-	@pAmountMarker      DECIMAL(18, 4),
-	@pUpdBy         BIGINT,
-    @pActionType	CHAR(1), -- I/U/D
-    @pMainCompNo	INT,
-	@pTestMode INT = 0,	-- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
-	@pReturnResultSet CHAR(1) = 'N',
-    @pErrCode		INT = 0 OUTPUT,
-    @pErrMsg		NVARCHAR(200) OUTPUT,
-	@pReturnRID BIGINT OUTPUT
+/*
+	2019-07-17 現在E城的SP, 預設COMPNO 如果不是30的成30  例如說拿ROWID 的
+*/
+	@pRtRowId				BIGINT,
+	@pTelebetTranDtlRID     BIGINT,
+	@pCapitalType			VARCHAR(15),
+	@pRatio					DECIMAL(18, 4),
+	@pAmountChipB			DECIMAL(18, 4),
+	@pAmountMarker			DECIMAL(18, 4),
+	@pUpdBy					BIGINT,
+    @pActionType			CHAR(1), -- I/U/D
+    @pMainCompNo			INT,
+	@pTestMode				INT = 0,	-- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
+	@pReturnResultSet		CHAR(1) = 'N',
+    @pErrCode				INT = 0 OUTPUT,
+    @pErrMsg				NVARCHAR(200) OUTPUT,
+	@pReturnRID				BIGINT OUTPUT
 	/* 
 	exec [spa].[SetTelebetTranDtlExt] '<DataSet>
 	  <Record RowID="10305" TelebetTranDtlRID="34000000010390" CrtTimestamp="2019-05-09T16:25:21.7695400" CapitalType="CHIPB_MARKER" AmountChipB="100000.0000" AmountMarker="50000.0000" UpdBy="1" UpdDT="2019-05-09T16:25:21.7695400" />
@@ -40,7 +44,49 @@ BEGIN
         @sRuningIndex			INT = 1,
         @sRowID					BIGINT = 0,
 		@sUpdDt					DATETIME2(7) = dbo.fnUTC8Now(),
-		@sCount                 INT = 0 --check 
+		@sCount                 INT = 0, --check 
+		@sCustomerRID			BIGINT=0,
+		@sRatio                 NUMERIC(18,4)=0
+
+	SELECT @sCustomerRID= tt.CustomerRID,@sRatio=tt.Ratio FROM dbo.TelebetTranDtl ttd 
+	INNER JOIN dbo.TelebetTran tt ON tt.AdmissionID=ttd.AdmissionID
+	WHERE ttd.RowID=@pTelebetTranDtlRID
+
+	IF (SELECT COUNT(1) FROM dbo.TelebetTran tt WHERE tt.CustomerRID = @sCustomerRID AND tt.SysStatus = 'O' AND tt.SysStage = '303') > 0
+	BEGIN
+		DECLARE @sCurRatio NUMERIC = 0
+		SELECT @sCurRatio = tt.Ratio FROM dbo.TelebetTran tt WHERE tt.CustomerRID = @sCustomerRID AND tt.SysStatus = 'O' AND tt.SysStage = '303' ORDER BY tt.CrtTimestamp
+	
+		IF (@sCurRatio != ISNULL(@sRatio, 0))
+		BEGIN
+			SET @pErrCode = 7013
+			SET @pErrMsg = N'佔成比例不正確'
+			RETURN;
+		END
+	END
+
+	-- Update TelebetTran.Ratio
+	IF (SELECT COUNT(1) 
+		FROM dbo.TelebetTranDtl ttd 
+		INNER JOIN dbo.TelebetTran tt 
+			ON tt.AdmissionID=ttd.AdmissionID
+		WHERE ttd.RowID=@pTelebetTranDtlRID 
+			AND tt.SysStage = '301'
+			AND tt.TelbTranVer = 1
+			AND tt.Ratio <> @pRatio
+		) > 0
+	BEGIN
+		UPDATE tt
+		SET tt.Ratio = @pRatio
+		FROM dbo.TelebetTranDtl ttd 
+		INNER JOIN dbo.TelebetTran tt 
+			ON tt.AdmissionID=ttd.AdmissionID
+		WHERE ttd.RowID=@pTelebetTranDtlRID 
+			AND tt.SysStage = '301'
+			AND tt.TelbTranVer = 1
+			AND tt.Ratio <> @pRatio
+	END
+	
 	DECLARE @vDataSet_SetTelebetTranDtlExt TABLE(
         wRowNum   BIGINT IDENTITY(1, 1) PRIMARY KEY,
 		RowID BIGINT,
@@ -55,6 +101,8 @@ BEGIN
 
 	SET @sBeginTranCount = @@trancount;
     SELECT @pErrCode = 0, @pErrMsg = '';
+	--2019-07-17 現在E城的SP, 預設COMPNO 如果不是30的成30  例如說拿ROWID 的
+	SET @pMainCompNo = 30;
 
 	--check 是否存在TelebetTranDtlRID 
 	SELECT @sCount=COUNT(RowID) FROM TelebetTranDtlExt WHERE TelebetTranDtlRID=@pTelebetTranDtlRID
@@ -210,6 +258,7 @@ BEGIN
 		   
 
 END
+
 
 
 GO

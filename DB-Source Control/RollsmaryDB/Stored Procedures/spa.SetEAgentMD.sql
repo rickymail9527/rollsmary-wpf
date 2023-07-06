@@ -16,7 +16,7 @@ GO
 	BEGIN
 		SET NOCOUNT ON;
 		DECLARE
-	        @sThisTableName			VARCHAR(50) = 'eAgentMD', -- For RowID
+	        @sThisTableName			VARCHAR(50) = 'AgentMD', -- For RowID
 	    	@sBeginTranCount		INT = 0,
 	        @sRecCount				INT = 0,
 	        @sRuningIndex			INT = 1,
@@ -95,14 +95,14 @@ GO
 					FROM
 						#sDataSet_SetEAgentMD tmp
 					INNER JOIN
-						[dbo].[eAgentMD] md
-					ON tmp.wAgentCodeIn = md.wAgentCodeIn
+						[SUNERP].[dbo].[AgentMD] md
+					ON tmp.wAgentCodeIn = md.AgentCodeIn
 					WHERE
 						wRowNum = @sRuningIndex
 					AND
-						md.wStatus = 'C'))
+						md.RecStatus = 'C'))
 					BEGIN
-						EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT			
+						EXEC SUNERP.spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT			
 						UPDATE 
 							 tmp
 						SET 
@@ -116,22 +116,22 @@ GO
 				END 
 				-- MAIN Logic here, example here is inserting dataset to mCurrency
 				INSERT INTO 
-					[dbo].[eAgentMD](
+					[SUNERP].[dbo].[AgentMD](
 						RowID,
-						wRefNo,
-						wAgentCodeIn,
-						wDeptRid,
-						wTeamRid,
-						wFollowBy,
-						wCurDateTime,
-						wStatus,
-						wUpdBy,
-						wUpdDt,
-						wAuthBy,
-						wAuthDt,
-						wEditCount,
-						wFollowDt,
-						wIDNo)
+						RefNo,
+						AgentCodeIn,
+						DeptRid,
+						TeamRid,
+						FollowBy,
+						CurDateTime,
+						RecStatus,
+						UpdBy,
+						UpdDt,
+						AuthBy,
+						AuthDt,
+						EditCount,
+						FollowDt,
+						IDNo)
 				SELECT
 	            		RowID,
 						(CASE WHEN ISNULL(wRefNo,'') = '' THEN CAST(RowID AS varchar(20)) + '-1' ELSE wRefNo END),
@@ -156,33 +156,33 @@ GO
 					SELECT
 						1
 					FROM
-						[dbo].[eAgentMD] md WITH (HOLDLOCK)
+						[SUNERP].[dbo].[AgentMD] md WITH (HOLDLOCK)
 					WHERE
-						wStatus = 'C'
+						RecStatus = 'C'
 					AND
-						md.wAgentCodeIn = am.wAgentCodeIn
+						md.AgentCodeIn = am.wAgentCodeIn
 				)
 
 				UPDATE 
 					am
 	            SET
-						wAgentCodeIn = tmp.wAgentCodeIn,
-						wDeptRid = am.wDeptRid,
-						wTeamRid = tmp.wTeamRid,
-						wFollowBy = tmp.wFollowBy,
-						wCurDateTime = tmp.wCurDateTime,
-						wStatus = tmp.wStatus,
-						wUpdBy = tmp.wUpdBy,
-						wUpdDt = tmp.wUpdDt,
-						wAuthBy = tmp.wAuthBy,
-						wAuthDt = tmp.wAuthDt,
-						wEditCount = am.wEditCount + 1,
-						wFollowDt = tmp.wFollowDt,
-						wIDNo = tmp.wIDNo
+						AgentCodeIn = tmp.wAgentCodeIn,
+						DeptRid = am.DeptRid,
+						TeamRid = tmp.wTeamRid,
+						FollowBy = tmp.wFollowBy,
+						CurDateTime = tmp.wCurDateTime,
+						RecStatus = tmp.wStatus,
+						UpdBy = tmp.wUpdBy,
+						UpdDt = tmp.wUpdDt,
+						AuthBy = tmp.wAuthBy,
+						AuthDt = tmp.wAuthDt,
+						EditCount = am.EditCount + 1,
+						FollowDt = tmp.wFollowDt,
+						IDNo = tmp.wIDNo
 	            FROM
-	            	[dbo].[eAgentMD] am
+	            	[SUNERP].[dbo].[AgentMD] am
 	            INNER JOIN
-	            	#sDataSet_SetEAgentMD tmp ON am.wAgentCodeIn = tmp.wAgentCodeIn
+	            	#sDataSet_SetEAgentMD tmp ON am.AgentCodeIn = tmp.wAgentCodeIn
 				WHERE
 					tmp.RowID = 0
 	        END
@@ -194,21 +194,21 @@ GO
 	            SET
 	            	-- Can use dbo.fnGetAllFieldNameInTable('mCurrency','','N','N','Y','tmp') to get below string
 						--wRefNo = tmp.wRefNo,
-						wAgentCodeIn = tmp.wAgentCodeIn,
-						wDeptRid = am.wDeptRid,
-						wTeamRid = tmp.wTeamRid,
-						wFollowBy = tmp.wFollowBy,
-						wCurDateTime = tmp.wCurDateTime,
-						wStatus = tmp.wStatus,
-						wUpdBy = tmp.wUpdBy,
-						wUpdDt = tmp.wUpdDt,
-						wAuthBy = tmp.wAuthBy,
-						wAuthDt = tmp.wAuthDt,
-						wEditCount = am.wEditCount + 1,
-						wFollowDt = tmp.wFollowDt,
-						wIDNo = tmp.wIDNo
+						AgentCodeIn = tmp.wAgentCodeIn,
+						DeptRid = am.DeptRid,
+						TeamRid = tmp.wTeamRid,
+						FollowBy = tmp.wFollowBy,
+						CurDateTime = tmp.wCurDateTime,
+						RecStatus = tmp.wStatus,
+						UpdBy = tmp.wUpdBy,
+						UpdDt = tmp.wUpdDt,
+						AuthBy = tmp.wAuthBy,
+						AuthDt = tmp.wAuthDt,
+						EditCount = am.EditCount + 1,
+						FollowDt = tmp.wFollowDt,
+						IDNo = tmp.wIDNo
 	            FROM
-	            	[dbo].[eAgentMD] am
+	            	[SUNERP].[dbo].[AgentMD] am
 	            INNER JOIN
 	            	#sDataSet_SetEAgentMD tmp ON am.RowID = tmp.RowID
 	        END
@@ -221,11 +221,11 @@ GO
 				UPDATE 
 					am
 				 SET
-	            	    wStatus = 'D',
-				    wUpdBy = tmp.wUpdBy,
-				    wUpdDt = tmp.wUpdDt
+	            	RecStatus = 'D',
+				    UpdBy = tmp.wUpdBy,
+				    UpdDt = tmp.wUpdDt
 				 FROM
-	            	    [dbo].[eAgentMD] am
+	            	    [SUNERP].[dbo].[AgentMD] am
 				 INNER JOIN
 	            	    #sDataSet_SetEAgentMD tmp ON am.RowID = tmp.RowID;
 	        END

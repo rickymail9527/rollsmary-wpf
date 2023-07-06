@@ -84,10 +84,14 @@ BEGIN
 		(case e.wStoreType
 			when 'STORE_C' then 'STORE_C' 
 			when 'WIN'	   then 'WIN'
+			when 'STORE_C_N' then 'STORE_C' 
+			when 'WIN_N'	   then 'WIN'
 			else N'OTHER' end ) as wStoreTypeCode,	-- Store Cash/Win/Other
 		(case e.wStoreType
 			when 'STORE_C' then N'存C' 
 			when 'WIN'	   then N'嬴錢'
+			when 'STORE_C_N' then N'存C' 
+			when 'WIN_N'	   then N'嬴錢'
 			else N'其他' end ) as wStoreDesc,	-- 存C/嬴錢/其他'
 		e.wCashChip,							--  存入金額
 		--wTotSetAmt_Cash,						--  結餘

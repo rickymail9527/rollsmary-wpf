@@ -16,7 +16,7 @@ BEGIN
 
     IF (@pSMSType IN ( 'PITTRAN', 'PITTRAN_TRIP' ))
     BEGIN
-        SELECT @IsHold = CAST((CASE WHEN ISNULL(emn.RowID, 0) = 0 THEN 'Y' ELSE 'N' END) AS CHAR(1))
+        SELECT @IsHold = CAST((CASE WHEN (ISNULL(emn.wOnSiteContactBy, 0) = 0 AND ISNULL(emn.wIsAbsent, 'Y') = 'Y') THEN 'Y' ELSE 'N' END) AS CHAR(1))
         FROM dbo.PitTran                        AS ecwlt
         INNER JOIN RollsMary.dbo.eRollTran      AS ert
             ON ert.wTranNo = ecwlt.RollTranNo

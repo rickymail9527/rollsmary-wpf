@@ -111,8 +111,8 @@ BEGIN
 			 wCustomer NVARCHAR(50),
 			 wPrtPage INT
 			);
-	
-	DECLARE @sThisTableName VARCHAR(50) = 'eTelebetWalletTran', -- For RowID
+
+	DECLARE 
 		@sBeginTranCount INT = 0,
 		@sRunIndex INT = 1,
 		@sRunCnt INT = 0,
@@ -122,13 +122,14 @@ BEGIN
 
 	DECLARE 
 		@sAgentCodeIn VARCHAR(14),
-		@sAmount NUMERIC(18, 4),
+		@sRealAmount NUMERIC(18, 4) = 0,
+		@sRealAmountCash NUMERIC(18, 4) = 0,
+		@sRealAmountMarker NUMERIC(18, 4) = 0,
+		@sRealAmountWin NUMERIC(18, 4) = 0,
 		@sCurrCode varchar(3),
 		@sRemark NVARCHAR(2000),
 		@sCustomerRID BIGINT,
 		@sCustomerCName NVARCHAR(50),
-		@sTotalCapitalAmt NUMERIC(18, 4),
-		@sTotalWinAmt NUMERIC(18, 4),
 		@sAgentCodeIn_A VARCHAR(14),
 		@sAgentCodeIn_B VARCHAR(14),
 		@sRatio NUMERIC(18,4) = 0,
@@ -137,14 +138,26 @@ BEGIN
 		@sAgentCode_Display NVARCHAR(30),
 		@sEasyBetStoreCardAgent_Display NVARCHAR(30),
 
-		@sTotalWalletAmt NUMERIC(18, 4)
+		@sTotalWalletAmt NUMERIC(18, 4),
+		@sTotalWalletAmtMarker NUMERIC(18, 4),
+		@sTotalWalletAmtWin NUMERIC(18, 4),
+		@sTotalWalletAmtC NUMERIC(18, 4),
+		@sTotalWalletAmtS NUMERIC(18, 4),
+		@sTotalWalletAmtI NUMERIC(18, 4),
+		@sTotalWalletAmtCI NUMERIC(18, 4),
+		@sTotalWalletAmtMI NUMERIC(18, 4),
+		@sXMLStr_ChipTranMTBFundInSource NVARCHAR(MAX)			--ChipTranMTBFundInSource XML
 
 	DECLARE @vDataSet_SetTelebetWalletCashout TABLE(
         AgentCodeIn VARCHAR(14),
 		Amount NUMERIC(18, 4),
 		CurrCode VARCHAR(3),
 		Remark NVARCHAR(1500),
-		Ratio NUMERIC(18, 4)
+		Ratio NUMERIC(18, 4),
+		
+		AmountCash NUMERIC(18, 4),
+		AmountMarker NUMERIC(18, 4),
+		AmountWin NUMERIC(18, 4)
     );
 
 	SET @sBeginTranCount = @@trancount;
@@ -156,14 +169,20 @@ BEGIN
 		Amount,
 		CurrCode,
 		Remark,
-		Ratio
+		Ratio,
+		AmountCash,
+		AmountMarker,
+		AmountWin
 	)
 	SELECT
 		AgentCodeIn = T.tmp.value('@AgentCodeIn', 'VARCHAR(14)'),
 		Amount = T.tmp.value('@Amount', 'NUMERIC(18,4)'),
 		CurrCode = T.tmp.value('@CurrCode', 'VARCHAR(3)'),
 		Remark = T.tmp.value('@Remark', 'NVARCHAR(1500)'),
-		Ratio = T.tmp.value('@Ratio', 'NUMERIC(18,4)')
+		Ratio = T.tmp.value('@Ratio', 'NUMERIC(18,4)'),
+		AmountCash = T.tmp.value('@AmountCash', 'NUMERIC(18,4)'),
+		AmountMarker = T.tmp.value('@AmountMarker', 'NUMERIC(18,4)'),
+		AmountWin = T.tmp.value('@AmountWin', 'NUMERIC(18,4)')
     FROM @pXML.nodes('/DataSet/Record') T (tmp)
 
     SELECT @pErrCode = 0, @pErrMsg = '';
@@ -171,38 +190,86 @@ BEGIN
     --SELECT * FROM @vDataSet_SetTelebetWalletCashout vdsstwc
 	BEGIN TRY
 		SELECT @sAgentCodeIn = AgentCodeIn ,
-			   @sAmount = Amount ,
+			   @sRealAmount = Amount ,
 			   @sCurrCode = CurrCode ,
 			   @sRemark = Remark,
 			   @sRatio = Ratio,
+			   @sRealAmountCash = AmountCash,
+			   @sRealAmountMarker = AmountMarker,
+			   @sRealAmountWin = AmountWin,
 			   @sCalRatio = (1 - (Ratio/ 100))
 		FROM @vDataSet_SetTelebetWalletCashout
+		
+		IF (@sRatio != 0)
+		BEGIN
+			SET @pErrCode = 002
+			SET @pErrMsg = N'佔成錯誤'
+			RETURN;
+		END
 
-		SELECT @sTotalWalletAmt = SUM(twb.Amount) 
+		SELECT 
+			@sTotalWalletAmt = SUM(twb.Amount),
+			@sTotalWalletAmtMarker = SUM(twb.AmountS + twb.AmountI + twb.AmountCI + twb.AmountMI),
+			@sTotalWalletAmtWin = SUM(IIF(twb.StoreType = 'WIN', twb.AmountC, 0)),
+			@sTotalWalletAmtC = SUM(twb.AmountC),
+			@sTotalWalletAmtS = SUM(twb.AmountS),
+			@sTotalWalletAmtI = SUM(twb.AmountI),
+			@sTotalWalletAmtCI = SUM(twb.AmountCI),
+			@sTotalWalletAmtMI = SUM(twb.AmountMI)
 		FROM dbo.TelebetWalletBal twb
 		WHERE twb.AgentCodeIn = @sAgentCodeIn
 			AND twb.CurrCode = @sCurrCode
 			AND twb.Ratio = @sRatio
 
-		--IF (
-		--		@sAgentCodeIn IN (
-		--			'1000026478', '1000031502', '1000070619', '2100050759', '2500038049', '2800027702', 
-		--			'2800027760', '2900026386', '3300023414', '5000038624', '8600022348', '9000031869', 
-		--			'9000035001', '9500028925', '9500030895', '9500030907', '9700020851'
-		--			)
-		--		)
-		--BEGIN
-		--	SET @pErrCode = 2
-		--	SET @pErrMsg = N'System maintenance'
-		--	RETURN;
-		--END
 
-		IF ( ISNULL(@sTotalWalletAmt, 0) < @sAmount) 
+		IF ( ISNULL(@sTotalWalletAmt, 0) < @sRealAmount) OR (ISNULL(@sTotalWalletAmtC, 0) < @sRealAmountCash) OR ((ISNULL(@sTotalWalletAmtMarker, 0)) < @sRealAmountMarker) OR ((ISNULL(@sTotalWalletAmtWin, 0)) < @sRealAmountWin)
 		BEGIN
 			SET @pErrCode = 001
 			SET @pErrMsg = N'錢包餘額不足'
 			RETURN;
 		END
+
+		IF (@sRealAmount != (@sRealAmountCash+@sRealAmountMarker+@sRealAmountWin)) 
+		BEGIN
+			SET @pErrCode = 003
+			SET @pErrMsg = N'提點數目有誤'
+			RETURN;
+		END
+
+		-------------------------------------------------------------------------------
+		CREATE TABLE #sChipTranMTBFundInSource ( 
+			[wRunID] BIGINT,
+			[RowID] bigint, 
+			[wCompNo] int, 
+			[wCageCodeIn] varchar(14), 
+			[wCurDateTime] datetime2(7), 
+			[wAgentCodeIn] varchar(14), 
+			[wBatchGuid] varchar(30), 
+			[wGuid] varchar(30), 
+			[wRefRid] bigint, 
+			[wRefNo] varchar(50), 
+			[wType] varchar(20), 
+			[wTranType] varchar(5), 
+			[wCurrCode] varchar(3), 
+			[wRatio] decimal(18,4), 
+			[wAmount] decimal(18,4), 
+			[wTotSetAmt] decimal(18,4), 
+			[wSourceType] varchar(15), 
+			[wStatus] char(1), 
+			[wRemark] nvarchar(200), 
+			[wCurrCode_Org] varchar(3), 
+			[wFxRate] decimal(12,6), 
+			[wCompNo_Org] int, 
+			[wCageCodeIn_Org] varchar(14), 
+			[wAgentCodeIn_Org] varchar(14), 
+			[wAmount_Org] decimal(18,4), 
+			[wSettleRid] bigint, 
+			[wTotSetAmt_Org] decimal(18,4),
+
+			[wRtnAmt] decimal(18,4), 
+			[wRtnAmt_Org] decimal(18,4),
+			[wRollType] VARCHAR(5)
+		)
 
 		-------------------------------------------------------------------------------
 		Create table #sCurrList
@@ -218,20 +285,34 @@ BEGIN
 		Insert into #sCurrList (wCurr, wCName, wEName, wFxRate, wFxRateDivide, wToCurr)
 		EXEC RollsMary.dbo.spqGetCurrList '', 'HKD', '', '';	
 
-		CREATE TABLE #sTeleBetTranData (
-			RunID BIGINT IDENTITY(1,1),
-			CompNo INT,
-			CageCodeIn VARCHAR(14),
-			CounterCd VARCHAR(2),
-			AgentCodeIn VARCHAR(14),
-			TranAgentCodeIn VARCHAR(14),
-			CurrCode VARCHAR(3),
-			FundOutCapitalAmt NUMERIC(18, 4),
-			FundOutWinAmt NUMERIC(18, 4)
-		)
 		-------------------------------------------------------------------------------
+		-- Group by Location
+		;WITH cteDefaultCage AS (
+			SELECT * FROM RollsMary.dbo.mSysTable WHERE wItemCode LIKE '%DEFAULT_TRANSFER_%'
+		)
+		SELECT mc.wCompNo AS wCompNo_Fm,
+		mc.wCName AS wCName_Fm,
+		mc.wLocation,
+		0 AS wCompNo ,
+		CONVERT(NVARCHAR(30),'') AS wCName,
+		dc.wValue AS wCageCodeIn
+		INTO #sTranferCompMap
+		FROM RollsMary.dbo.mCompany mc 
+		INNER JOIN cteDefaultCage dc
+		ON dc.wItemCode = 'DEFAULT_TRANSFER_' + UPPER(mc.wLocationGrp)
+	
+		UPDATE tcm SET
+		tcm.wCompNo = mc.wCompNo,
+		tcm.wCName = mc2.wCName
+		FROM #sTranferCompMap tcm
+		INNER JOIN RollsMary.dbo.mCage mc
+		ON mc.wCageCodeIn = tcm.wCageCodeIn
+		INNER JOIN RollsMary.dbo.mCompany mc2
+		ON mc.wCompNo = mc2.wCompNo 	
+		-------------------------------------------------------------------------------
+		---
 		SELECT @sAgentCodeIn_A = mst.wValue FROM RollsMary.dbo.mSysTable mst WHERE mst.wItemCode = 'EASYBET_STORE_CARD'
-		SELECT @sAgentCodeIn_B = mst.wValue FROM RollsMary.dbo.mSysTable mst WHERE mst.wItemCode = 'EASYBET_B_STORE_CARD'
+		--SELECT @sAgentCodeIn_B = mst.wValue FROM RollsMary.dbo.mSysTable mst WHERE mst.wItemCode = 'EASYBET_B_STORE_CARD'
 		
 		SELECT TOP 1
 			@sCustomerRID = mc.RowID,
@@ -241,14 +322,7 @@ BEGIN
 			AND mc.wStatus = 'A'
 		ORDER BY mc.wCreateDateTime      
 
-		IF (@sCalRatio = 1) --0佔
-		BEGIN
-			SET @sEasyBetStoreCardAgentCodeIn = @sAgentCodeIn_A
-		END
-		ELSE --有佔成
-		BEGIN
-			SET @sEasyBetStoreCardAgentCodeIn = @sAgentCodeIn_B
-		END
+		SET @sEasyBetStoreCardAgentCodeIn = @sAgentCodeIn_A
 
 		SELECT @sAgentCode_Display = CASE WHEN (ma.wAgentCode_Old <> '') THEN ma.wAgentCode_Old ELSE ma.wAgentCode END FROM RollsMary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @sAgentCodeIn
 		SELECT @sEasyBetStoreCardAgent_Display = CASE WHEN (ma.wAgentCode_Old <> '') THEN ma.wAgentCode_Old ELSE ma.wAgentCode END FROM RollsMary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @sEasyBetStoreCardAgentCodeIn
@@ -278,157 +352,7 @@ BEGIN
 			AND iou.wCurrCode = @sCurrCode
 			AND twt.Ratio = @sRatio
 
-		--Cash out Amount
-		SELECT ROW_NUMBER() OVER (
-				ORDER BY twb.CageCodeIn
-				) AS RunID,
-			twb.CompNo,
-			twb.CageCodeIn,
-			twb.StoreType,
-			SUM(twb.Amount * @sCalRatio) AS wTotAmount --真錢金額
-		INTO #sTmpTelebetWalletData
-		FROM dbo.TelebetWalletBal twb
-		WHERE twb.AgentCodeIn = @sAgentCodeIn
-			AND twb.CurrCode = @sCurrCode
-			AND twb.Ratio = @sRatio
-		GROUP BY twb.CompNo,
-			twb.CageCodeIn,
-			twb.StoreType,
-			twb.CurrCode
-		HAVING FLOOR(SUM(twb.Amount * @sCalRatio)) <> 0
-		ORDER BY twb.CompNo DESC 
-
-		IF	(SELECT COUNT(*) FROM #sTmpTelebetWalletData md) > 0
-		BEGIN
-			SELECT @sRunIndex = 1 , @sRunCnt = COUNT(*) FROM #sTmpTelebetWalletData 
-				
-			DECLARE @sRemainCashoutAmt DECIMAL(18,4) = (@sAmount * @sCalRatio)--真錢金額
-			WHILE @sRunIndex <= @sRunCnt 
-			BEGIN
-				DECLARE @sCompNo INT, @sCageCodeIn VARCHAR(14), @sTotalAmount NUMERIC(18, 4)
-				--Loop WIN Amount
-				SELECT @sCompNo = CompNo, @sCageCodeIn = CageCodeIn, @sTotalAmount = (CASE WHEN (StoreType = 'WIN') THEN wTotAmount ELSE 0 END) FROM #sTmpTelebetWalletData WHERE RunID = @sRunIndex
-
-				IF (@sTotalAmount > 0 AND @sRemainCashoutAmt > 0)
-				BEGIN
-					IF (@sTotalAmount > @sRemainCashoutAmt)
-					BEGIN
-						INSERT INTO #sTeleBetTranData
-							( CompNo ,
-							  CageCodeIn ,
-							  CounterCd ,
-							  AgentCodeIn ,
-							  TranAgentCodeIn ,
-							  CurrCode ,
-							  FundOutCapitalAmt ,
-							  FundOutWinAmt
-							)
-						VALUES  ( @sCompNo , -- CompNo - int
-								  @sCageCodeIn , -- CageCodeIn - varchar(14)
-								  '1' , -- CounterCd - varchar(2)
-								  @sAgentCodeIn , -- AgentCodeIn - varchar(14)
-								  @sEasyBetStoreCardAgentCodeIn , -- TranAgentCodeIn - varchar(14)
-								  @sCurrCode , -- CurrCode - varchar(3)
-								  0 , -- FundOutCapitalAmt - numeric
-								  FLOOR(@sRemainCashoutAmt)  -- FundOutWinAmt - numeric
-								)
-						SET @sRemainCashoutAmt = 0
-					END
-					ELSE 
-					BEGIN
-						INSERT INTO #sTeleBetTranData
-							( CompNo ,
-							  CageCodeIn ,
-							  CounterCd ,
-							  AgentCodeIn ,
-							  TranAgentCodeIn ,
-							  CurrCode ,
-							  FundOutCapitalAmt ,
-							  FundOutWinAmt
-							)
-						VALUES  ( @sCompNo , -- CompNo - int
-								  @sCageCodeIn , -- CageCodeIn - varchar(14)
-								  '1' , -- CounterCd - varchar(2)
-								  @sAgentCodeIn , -- AgentCodeIn - varchar(14)
-								  @sEasyBetStoreCardAgentCodeIn , -- TranAgentCodeIn - varchar(14)
-								  @sCurrCode , -- CurrCode - varchar(3)
-								  0 , -- FundOutCapitalAmt - numeric
-								  FLOOR(@sTotalAmount)  -- FundOutWinAmt - numeric
-								)
-						SET @sRemainCashoutAmt = @sRemainCashoutAmt - @sTotalAmount
-					END
-				END
-				SET @sRunIndex = @sRunIndex + 1
-			END
-			--SET @sRunIndex = @sRunIndex + 1
-
-			-------------------------------------------------------------------------------------------------------
-			SELECT @sRunIndex = 1 , @sRunCnt = COUNT(*) FROM #sTmpTelebetWalletData 
-			WHILE @sRunIndex <= @sRunCnt 
-			BEGIN
-				--Loop CAPITAL Amount
-				SELECT @sCompNo = CompNo, @sCageCodeIn = CageCodeIn, @sTotalAmount = (CASE WHEN (StoreType = 'CAPITAL') THEN wTotAmount ELSE 0 END) FROM #sTmpTelebetWalletData WHERE RunID = @sRunIndex
-				
-				IF (@sTotalAmount > 0 AND @sRemainCashoutAmt > 0)
-				BEGIN
-					IF (@sTotalAmount > @sRemainCashoutAmt)
-					BEGIN
-						INSERT INTO #sTeleBetTranData
-							( CompNo ,
-								CageCodeIn ,
-								CounterCd ,
-								AgentCodeIn ,
-								TranAgentCodeIn ,
-								CurrCode ,
-								FundOutCapitalAmt ,
-								FundOutWinAmt
-							)
-						VALUES  ( @sCompNo , -- CompNo - int
-									@sCageCodeIn , -- CageCodeIn - varchar(14)
-									'1' , -- CounterCd - varchar(2)
-									@sAgentCodeIn , -- AgentCodeIn - varchar(14)
-									@sEasyBetStoreCardAgentCodeIn , -- TranAgentCodeIn - varchar(14)
-									@sCurrCode , -- CurrCode - varchar(3)
-									FLOOR(@sRemainCashoutAmt) , -- FundOutCapitalAmt - numeric
-									0 -- FundOutWinAmt - numeric
-								)
-						SET @sRemainCashoutAmt = 0
-					END
-					ELSE 
-					BEGIN
-						INSERT INTO #sTeleBetTranData
-							( CompNo ,
-								CageCodeIn ,
-								CounterCd ,
-								AgentCodeIn ,
-								TranAgentCodeIn ,
-								CurrCode ,
-								FundOutCapitalAmt ,
-								FundOutWinAmt
-							)
-						VALUES  ( @sCompNo , -- CompNo - int
-									@sCageCodeIn , -- CageCodeIn - varchar(14)
-									'1' , -- CounterCd - varchar(2)
-									@sAgentCodeIn , -- AgentCodeIn - varchar(14)
-									@sEasyBetStoreCardAgentCodeIn , -- TranAgentCodeIn - varchar(14)
-									@sCurrCode , -- CurrCode - varchar(3)
-									FLOOR(@sTotalAmount) , -- FundOutCapitalAmt - numeric
-									0  -- FundOutWinAmt - numeric
-								)
-						SET @sRemainCashoutAmt = @sRemainCashoutAmt - @sTotalAmount
-					END
-				END
-
-				SET @sRunIndex = @sRunIndex + 1
-			END
-			--SET @sRunIndex = @sRunIndex + 1
-		END
-
-		-- Filter 走 0 蚊
-		DELETE d
-		FROM #sTeleBetTranData d
-		WHERE FundOutCapitalAmt + FundOutWinAmt = 0
-
+		
 		--Update Marker Rtn Amount
 		CREATE TABLE #sTeleBetRtnMarkerData (
 			RunID INT IDENTITY,
@@ -441,15 +365,362 @@ BEGIN
 			StoreType VARCHAR(10)
 		)
 
-		IF	(SELECT COUNT(*) FROM #sTeleBetMarkerData md) > 0
+		-- Cal eChipTranMTBFundInSourceDtl
 		BEGIN
-			SELECT @sRunIndex = 1 , @sRunCnt = COUNT(*) FROM #sTeleBetTranData 
+			BEGIN
+				-- 計算錢包本金比例是否正常
+				-- Marker跟比例FLOW 
+				DECLARE
+					@sRealAmountC			NUMERIC(18,4) = 0,
+					@sRealAmountS			NUMERIC(18,4) = 0,
+					@sRealAmountI			NUMERIC(18,4) = 0,
+					@sRealAmountCI			NUMERIC(18,4) = 0,
+					@sRealAmountMI			NUMERIC(18,4) = 0,
+					@sRealAmountDiff		NUMERIC(18,4) = 0
+					
+				SET @sRealAmountC  = @sRealAmountCash
+				IF(@sTotalWalletAmtMarker > 0)
+				BEGIN
+					SET @sRealAmountS  = ROUND(@sRealAmountMarker * @sTotalWalletAmtS  / @sTotalWalletAmtMarker, 0)
+					SET @sRealAmountI  = ROUND(@sRealAmountMarker * @sTotalWalletAmtI  / @sTotalWalletAmtMarker, 0)
+					SET @sRealAmountCI = ROUND(@sRealAmountMarker * @sTotalWalletAmtCI / @sTotalWalletAmtMarker, 0)
+					SET @sRealAmountMI = ROUND(@sRealAmountMarker * @sTotalWalletAmtMI / @sTotalWalletAmtMarker, 0)
+				END 
+					
+				SET @sRealAmountDiff  = @sRealAmountMarker - (@sRealAmountS + @sRealAmountI + @sRealAmountCI + @sRealAmountMI);
+				
+				--處理小數點
+				IF (@sRealAmountDiff <> 0)
+				BEGIN
+					IF (@sRealAmountS > 0) SET @sRealAmountS = @sRealAmountS + @sRealAmountDiff;
+					ELSE IF (@sRealAmountMI > 0) SET @sRealAmountMI = @sRealAmountMI + @sRealAmountDiff;
+					ELSE IF (@sRealAmountI > 0) SET @sRealAmountI = @sRealAmountI + @sRealAmountDiff;
+					ELSE IF (@sRealAmountCI > 0) SET @sRealAmountCI = @sRealAmountCI + @sRealAmountDiff;
+				END
+
+				IF (
+					@sRealAmountC  < 0 OR
+					@sRealAmountS  < 0 OR
+					@sRealAmountI  < 0 OR
+					@sRealAmountCI < 0 OR
+					@sRealAmountMI < 0 
+				)
+				BEGIN
+					SET @pErrCode = 999
+					SET @pErrMsg = 'System Error'
+					RETURN;
+				END
+	
+				-- 計算後比例金額與MARKER提點不相等
+				IF (@sRealAmountMarker != (@sRealAmountS+@sRealAmountI+@sRealAmountCI+@sRealAmountMI))
+				BEGIN
+					SET @pErrCode = 7008
+					SET @pErrMsg = N'ERR_AMOUNT_RATIO_NOT_MATCH'
+					RETURN;
+				END
+				-----------------------------------------------------------------------------------------
+				DECLARE @sReturnSourceSeq TABLE (
+					wSeqNo INT,
+					wType VARCHAR(20),
+					wSourceType VARCHAR(10)
+				)
+				---
+				-- CHIP STORETYPE SEQ	
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (11, 'ECHIP_B', 'WIN_N')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (12, 'ECHIP_B', 'WIN_C_N')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (13, 'ECHIP_B', 'WIN_R_N')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (14, 'ECHIP_B', 'STORE_CH_N')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (15, 'ECHIP_B', 'STORE_CC_N')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (16, 'ECHIP_B', 'STORE_C_N')
+
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (17, 'ECHIP_B', 'WIN')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (18, 'ECHIP_B', 'WIN_C')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (19, 'ECHIP_B', 'WIN_R')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (20, 'ECHIP_B', 'STORE_CH')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (21, 'ECHIP_B', 'STORE_CC')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (22, 'ECHIP_B', 'STORE_C')
+
+				---
+				-- WIN SEQ		
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (30, 'WIN_C', 'WIN_N')
+				---
+				-- MARKER 跟Ratio
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (40, 'EIOU'		,'CIO')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (40, 'MARKER_CHIP','CIO')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (41, 'EIOU'		,'IOU')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (41, 'MARKER_CHIP','IOU')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (42, 'EIOU'		,'CREDIT')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (42, 'MARKER_CHIP','CREDIT')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (43, 'EIOU'		,'MASTER')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (43, 'MARKER_CHIP','MASTER')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (44, 'EIOU'		,'HOLD_COMM')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (44, 'MARKER_CHIP','HOLD_COMM')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (45, 'EIOU'		,'MTHINT_M')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (45, 'MARKER_CHIP','MTHINT_M')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (46, 'EIOU'		,'CAPITAL_M')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (46, 'MARKER_CHIP','CAPITAL_M')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (47, 'EIOU'		,'MTHINT')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (47, 'MARKER_CHIP','MTHINT')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (48, 'EIOU'		,'CAPITAL')
+				INSERT INTO @sReturnSourceSeq (wSeqNo, wType, wSourceType) VALUES (48, 'MARKER_CHIP','CAPITAL')
+
+				--SELECT * FROM @sReturnSourceSeq
+			END
+			-- 勾點類型及實際金額
+			BEGIN
+				DECLARE @sReturnRollTypeAndAmountSeq TABLE (
+					wRunID INT IDENTITY(1,1),
+					wRollType VARCHAR(5),
+					wAmount NUMERIC(18,4),
+					wTotAmount NUMERIC(18,4)
+				)
+				INSERT INTO @sReturnRollTypeAndAmountSeq (wRollType, wAmount, wTotAmount) VALUES ('WIN' , @sRealAmountWin , 0)
+				INSERT INTO @sReturnRollTypeAndAmountSeq (wRollType, wAmount, wTotAmount) VALUES ('C' , @sRealAmountC , 0)
+				INSERT INTO @sReturnRollTypeAndAmountSeq (wRollType, wAmount, wTotAmount) VALUES ('S' , @sRealAmountS , 0)
+				INSERT INTO @sReturnRollTypeAndAmountSeq (wRollType, wAmount, wTotAmount) VALUES ('I' , @sRealAmountI , 0)
+				INSERT INTO @sReturnRollTypeAndAmountSeq (wRollType, wAmount, wTotAmount) VALUES ('CI', @sRealAmountCI, 0)
+				INSERT INTO @sReturnRollTypeAndAmountSeq (wRollType, wAmount, wTotAmount) VALUES ('MI', @sRealAmountMI, 0)
+
+			END
+	
+			INSERT INTO #sChipTranMTBFundInSource
+			(
+				wRunID,
+				RowID,
+				wCompNo,
+				wCageCodeIn,
+				wCurDateTime,
+				wAgentCodeIn,
+				wBatchGuid,
+				wGuid,
+				wRefRid,
+				wRefNo,
+				wType,
+				wTranType,
+				wCurrCode,
+				wRatio,
+				wAmount,
+				wTotSetAmt,
+				wSourceType,
+				wStatus,
+				wRemark,
+				wCurrCode_Org,
+				wFxRate,
+				wCompNo_Org,
+				wCageCodeIn_Org,
+				wAgentCodeIn_Org,
+				wAmount_Org,
+				wSettleRid,
+				wTotSetAmt_Org,
+				wRtnAmt,
+				wRtnAmt_Org,
+				wRollType
+			)
+			SELECT ROW_NUMBER() OVER(PARTITION BY CASE WHEN (ectmfis.wType IN ('WIN_C')) THEN 'WIN'
+														WHEN (ectmfis.wType IN ('ECHIP_B')) THEN 'C'
+														WHEN (ectmfis.wType IN ('EIOU','MARKER_CHIP') AND ectmfis.wSourceType IN ('CAPITAL','CAPITAL_M','MTHINT_M','MASTER','CREDIT','HOLD_COMM')) THEN 'S'
+ 														WHEN (ectmfis.wType IN ('EIOU','MARKER_CHIP') AND ectmfis.wSourceType = 'IOU') THEN 'I'
+														WHEN (ectmfis.wType IN ('EIOU','MARKER_CHIP') AND ectmfis.wSourceType IN ('CIO','HOLD_MAXIOU','POKER')) THEN 'CI'
+														WHEN (ectmfis.wType IN ('EIOU','MARKER_CHIP') AND ectmfis.wSourceType = 'MTHINT') THEN 'MI'
+												   END 
+									 ORDER BY rs.wSeqNo, ectmfis.wCurDateTime),
+				   ectmfis.RowID,
+				   ectmfis.wCompNo,
+				   ectmfis.wCageCodeIn,
+				   ectmfis.wCurDateTime,
+				   ectmfis.wAgentCodeIn,
+				   ectmfis.wBatchGuid,
+				   ectmfis.wGuid,
+				   ectmfis.wRefRid,
+				   ectmfis.wRefNo,
+				   ectmfis.wType,
+				   ectmfis.wTranType,
+				   ectmfis.wCurrCode,
+				   ectmfis.wRatio,
+				   ectmfis.wAmount,
+				   ectmfis.wTotSetAmt,
+				   ectmfis.wSourceType,
+				   ectmfis.wStatus,
+				   ectmfis.wRemark,
+				   ectmfis.wCurrCode_Org,
+				   ectmfis.wFxRate,
+				   ectmfis.wCompNo_Org,
+				   ectmfis.wCageCodeIn_Org,
+				   ectmfis.wAgentCodeIn_Org,
+				   ectmfis.wAmount_Org,
+				   ectmfis.wSettleRid,
+				   ectmfis.wTotSetAmt_Org ,
+				   0,
+				   0,
+				   CASE WHEN (ectmfis.wType IN ('WIN_C')) THEN 'WIN'
+						WHEN (ectmfis.wType IN ('ECHIP_B')) THEN 'C'
+						WHEN (ectmfis.wType IN ('EIOU','MARKER_CHIP') AND ectmfis.wSourceType IN ('CAPITAL','CAPITAL_M','MTHINT_M','MASTER','CREDIT','HOLD_COMM')) THEN 'S'
+ 						WHEN (ectmfis.wType IN ('EIOU','MARKER_CHIP') AND ectmfis.wSourceType = 'IOU') THEN 'I'
+						WHEN (ectmfis.wType IN ('EIOU','MARKER_CHIP') AND ectmfis.wSourceType IN ('CIO','HOLD_MAXIOU','POKER')) THEN 'CI'
+						WHEN (ectmfis.wType IN ('EIOU','MARKER_CHIP') AND ectmfis.wSourceType = 'MTHINT') THEN 'MI'
+				   END
+			FROM RollsMary.dbo.eChipTranMTBFundInSource ectmfis
+			INNER JOIN @sReturnSourceSeq rs
+				ON rs.wSourceType = ectmfis.wSourceType
+				AND rs.wType = ectmfis.wType
+			WHERE ectmfis.wStatus = 'O'
+				AND ectmfis.wAmount - ectmfis.wTotSetAmt > 0
+				AND ectmfis.wAgentCodeIn = @sAgentCodeIn
+				AND ectmfis.wCurrCode = @sCurrCode
+				AND ectmfis.wRatio = @sRatio
+
+			-- Start Calculate 
+			DECLARE @sLoopTargetAmtRemain NUMERIC(18,4) = 0,
+					@sLoopRollType varchar(5)
+
+			DECLARE @sLoopStart INT,
+					@sLoopCount INT
+
+			DECLARE @sSubLoopStart INT,
+					@sSubLoopCount INT,
+					@sSubLoopAmt NUMERIC(18,4) = 0
+			
+			BEGIN
+				SET @sLoopStart = 1
+				SET @sLoopCount = 0
+				SELECT @sLoopCount = COUNT(*) FROM @sReturnRollTypeAndAmountSeq 
+
+				WHILE (@sLoopStart <= @sLoopCount)
+				BEGIN
+					IF (SELECT COUNT(1) 
+						FROM @sReturnRollTypeAndAmountSeq 
+						WHERE wRunID = @sLoopStart 
+							AND wAmount > 0 
+					) > 0
+					BEGIN
+						UPDATE srrtaas
+						SET @sLoopTargetAmtRemain = srrtaas.wAmount,
+							@sLoopRollType = srrtaas.wRollType
+						FROM @sReturnRollTypeAndAmountSeq srrtaas 
+						WHERE wRunID = @sLoopStart
+
+						SET @sSubLoopStart = 1
+						SET @sSubLoopCount = 0
+						SELECT @sSubLoopCount = COUNT(*) FROM #sChipTranMTBFundInSource WHERE wRollType = @sLoopRollType
+
+						WHILE (@sSubLoopStart <= @sSubLoopCount AND @sLoopTargetAmtRemain > 0)
+						BEGIN
+							IF (SELECT COUNT(1) 
+								FROM #sChipTranMTBFundInSource 
+								WHERE wRollType = @sLoopRollType
+									AND wRunID = @sSubLoopStart 
+									AND wTotSetAmt < wAmount 
+									AND wAmount - wTotSetAmt - wRtnAmt > 0 
+							) > 0
+							BEGIN
+								SET @sSubLoopAmt = 0
+
+								UPDATE sctmfis
+								SET @sSubLoopAmt = CASE WHEN @sLoopTargetAmtRemain > wAmount - wTotSetAmt - wRtnAmt THEN  wAmount - wTotSetAmt - wRtnAmt ELSE @sLoopTargetAmtRemain END,
+									sctmfis.wRtnAmt = CASE WHEN @sLoopTargetAmtRemain > wAmount - wTotSetAmt - wRtnAmt THEN  wAmount - wTotSetAmt - wRtnAmt ELSE @sLoopTargetAmtRemain END,
+									sctmfis.wRtnAmt_Org = (CASE WHEN @sLoopTargetAmtRemain > wAmount - wTotSetAmt - wRtnAmt THEN  wAmount - wTotSetAmt - wRtnAmt ELSE @sLoopTargetAmtRemain END + wRtnAmt) * 1/sctmfis.wFxRate
+								FROM #sChipTranMTBFundInSource sctmfis
+								WHERE wRollType = @sLoopRollType
+									AND wRunID = @sSubLoopStart 
+									AND wTotSetAmt < wAmount
+									AND wAmount - wTotSetAmt - wRtnAmt > 0
+
+								SET @sLoopTargetAmtRemain = @sLoopTargetAmtRemain - @sSubLoopAmt
+
+								UPDATE srrtaas
+								SET srrtaas.wTotAmount = srrtaas.wTotAmount + @sSubLoopAmt
+								--SELECT * 
+								FROM @sReturnRollTypeAndAmountSeq srrtaas
+								WHERE srrtaas.wRollType = @sLoopRollType
+							END					
+							SET @sSubLoopStart = @sSubLoopStart + 1 						
+						END
+					END
+					SET @sLoopStart = @sLoopStart + 1
+				END
+			END
+			
+			IF (SELECT COUNT(1) 
+				FROM @sReturnRollTypeAndAmountSeq swtd 
+				WHERE swtd.wAmount <> swtd.wTotAmount
+			) > 0
+			BEGIN
+				SET @pErrCode = 004
+				SET @pErrMsg = N'錢包餘額不足'
+				RETURN;
+			END
+		END
+		---
+		SELECT 
+			ROW_NUMBER() OVER(PARTITION BY sctmfis.wAgentCodeIn_Org ORDER BY tcto.wCompNo) AS wRunID,
+			sctmfis.wAgentCodeIn_Org,
+			@pMainCompNo AS wCompNo_Fm,
+			@pMainCageCodeIn AS wCageCodeIn_Fm,
+			tcto.wCompNo AS wTransferCompNo,
+			tcto.wCageCodeIn AS wTransferCageCodeIn,
+			sctmfis.wRollType AS wRollType,
+			IIF(sctmfis.wType IN ('EIOU','MARKER_CHIP'), 'STORE_CC', sctmfis.wSourceType) AS wSourceType,
+			sctmfis.wCurrCode,
+			sctmfis.wFxRate,
+			sctmfis.wCurrCode_Org,
+			SUM(sctmfis.wRtnAmt) AS wRtnAmt,
+			SUM(sctmfis.wRtnAmt_Org) AS wRtnAmt_Org
+		INTO #sChipTranMTBFundInSource_Grp
+		FROM #sChipTranMTBFundInSource sctmfis
+		INNER JOIN #sTranferCompMap tcto
+			ON tcto.wCompNo_Fm = ISNULL(sctmfis.wCompNo_Org,sctmfis.wCompNo)
+		WHERE sctmfis.wRtnAmt > 0
+		GROUP BY sctmfis.wAgentCodeIn_Org,
+				 sctmfis.wType,
+				 sctmfis.wRollType,
+				 sctmfis.wSourceType,
+				 sctmfis.wFxRate,
+				 sctmfis.wCurrCode,
+				 sctmfis.wCurrCode_Org,
+				 tcto.wCompNo,
+				 tcto.wCageCodeIn
+		---
+		--Wallet Amount
+		SELECT sctmfisg.wCompNo_Fm,
+			sctmfisg.wCageCodeIn_Fm,
+			sctmfisg.wAgentCodeIn_Org,
+			sctmfisg.wCurrCode,
+			sctmfisg.wRollType,
+			SUM(sctmfisg.wRtnAmt) AS wAmount,
+			IIF(sctmfisg.wRollType = 'WIN', @sRealAmountWin, @sRealAmountC) AS wAmountC,
+			@sRealAmountS AS wAmountS,
+			@sRealAmountI AS wAmountI,
+			@sRealAmountCI AS wAmountCI,
+			@sRealAmountMI AS wAmountMI
+		INTO #sWalletTranData
+		FROM #sChipTranMTBFundInSource_Grp sctmfisg
+		GROUP BY sctmfisg.wCompNo_Fm,
+			sctmfisg.wCageCodeIn_Fm,
+			sctmfisg.wAgentCodeIn_Org,
+			sctmfisg.wCurrCode,
+			sctmfisg.wRollType
+
+		IF (SELECT COUNT(1) 
+			FROM #sWalletTranData swtd 
+			WHERE swtd.wAmount <> (wAmountC+wAmountS+wAmountI+wAmountCI+wAmountMI)
+		) > 0
+		BEGIN
+			SET @pErrCode = 7008
+			SET @pErrMsg = N'ERR_AMOUNT_RATIO_NOT_MATCH'
+			RETURN;
+		END
+		---
+		--贏錢要先回m, 本金係卡錢果d 可以直接提, 回m 要先排到期日, 早到期的先回, 同時間開的要回對公司有風險果d 先
+		---
+		IF	(SELECT COUNT(*) FROM #sTeleBetMarkerData md) > 0 AND (SELECT COUNT(*) FROM #sChipTranMTBFundInSource_Grp WHERE wRollType IN ('WIN', 'S', 'I', 'CI', 'MI')) > 0
+		BEGIN
+			SELECT @sRunIndex = 1 , @sRunCnt = COUNT(*) FROM #sChipTranMTBFundInSource_Grp 
 				
 			WHILE @sRunIndex <= @sRunCnt 
 			BEGIN
 				DECLARE @sCanRtnAmt DECIMAL(18,4) = 0, @sIOUAmt DECIMAL(18,4)  = 0, @sIOURefNo VARCHAR(20) = '',
 				@sRuniouIndex INT = 1, @sRuniouCnt INT = 0
-				SELECT @sCanRtnAmt = (FundOutCapitalAmt + FundOutWinAmt) FROM #sTeleBetTranData WHERE RunID = @sRunIndex
+				SELECT @sCanRtnAmt = (wRtnAmt) FROM #sChipTranMTBFundInSource_Grp WHERE wRollType IN ('WIN', 'S', 'I', 'CI', 'MI') AND wRunID = @sRunIndex
 					
 				IF @sCanRtnAmt > 0
 				BEGIN
@@ -473,8 +744,8 @@ BEGIN
 									        RtnAmt,
 											StoreType
 									    )
-								SELECT @sRuniouIndex,CompNo,CageCodeIn,CounterCd,@sIOURefNo,@sIOUAmt, CASE WHEN (FundOutCapitalAmt > 0) THEN 'STORE_C' WHEN (FundOutWinAmt > 0) THEN 'WIN' ELSE '' END
-								FROM #sTeleBetTranData WHERE RunID = @sRunIndex
+								SELECT @sRuniouIndex,wCompNo_Fm,wCageCodeIn_Fm,'1',@sIOURefNo,@sIOUAmt, CASE WHEN (wSourceType = 'WIN_C') THEN 'WIN' ELSE 'STORE_C' END
+								FROM #sChipTranMTBFundInSource_Grp WHERE wRunID = @sRunIndex
 
 								UPDATE md SET md.RtnAmt = md.RtnAmt + @sIOUAmt FROM #sTeleBetMarkerData md WHERE RunID = @sRuniouIndex
 
@@ -491,8 +762,8 @@ BEGIN
 									        RtnAmt,
 											StoreType
 									    )
-								SELECT @sRuniouIndex,CompNo,CageCodeIn,CounterCd,@sIOURefNo,@sCanRtnAmt, CASE WHEN (FundOutCapitalAmt > 0) THEN 'STORE_C' WHEN (FundOutWinAmt > 0) THEN 'WIN' ELSE '' END
-								FROM #sTeleBetTranData WHERE RunID = @sRunIndex
+								SELECT @sRuniouIndex,wCompNo_Fm,wCageCodeIn_Fm,'1',@sIOURefNo,@sCanRtnAmt, CASE WHEN (wSourceType = 'WIN_C') THEN 'WIN' ELSE 'STORE_C' END
+								FROM #sChipTranMTBFundInSource_Grp WHERE wRunID = @sRunIndex
 
 								UPDATE md SET md.RtnAmt = md.RtnAmt + @sCanRtnAmt FROM #sTeleBetMarkerData md WHERE RunID = @sRuniouIndex
 
@@ -523,9 +794,17 @@ BEGIN
 				SET @sRunIndex = @sRunIndex + 1
 			END
 		END  
-
-		--SELECT * FROM #sTeleBetTranData stbtd
-
+		
+		-------------------------------------------------------------------------------
+		--Check temptable result
+		--SELECT '#sChipTranMTBFundInSource',* FROM #sChipTranMTBFundInSource sctmfis
+		--SELECT '#sChipTranMTBFundInSource_Grp',* FROM #sChipTranMTBFundInSource_Grp stbtd
+		--SELECT '#sWalletTranData',* FROM #sWalletTranData swtd
+		--SELECT '#sTeleBetMarkerData',* FROM #sTeleBetMarkerData stbtd
+		--SELECT '#sTeleBetRtnMarkerData',* FROM #sTeleBetRtnMarkerData stbrmd
+		--RETURN;
+		---
+		
 		IF @sBeginTranCount = 0 BEGIN
         	BEGIN TRAN
 		END
@@ -533,187 +812,109 @@ BEGIN
 		IF	@pTryRun = 'N'
 		BEGIN
 			BEGIN --存回AGENT
-				SELECT @sRunIndex = 1 , @sRunCnt = COUNT(*) FROM #sTeleBetTranData stbtd 
-			
+				SELECT @sRunIndex = 1 , @sRunCnt = COUNT(*) FROM #sChipTranMTBFundInSource_Grp stbtd 
 				WHILE @sRunIndex <= @sRunCnt 
 				BEGIN
-
-					IF	(SELECT COUNT(*) FROM #sTeleBetTranData it WHERE it.RunID = @sRunIndex AND (it.FundOutCapitalAmt + it.FundOutWinAmt) > 0 )  > 0
-					BEGIN
-						SET @sXMLStr = '';
+					SET @sXMLStr = '';
 																																																																											
-						SET @sXMLStr = (SELECT																																																																											 
-						(SELECT 
-						wMainCompNo	= @pMainCompNo
-						,wMainCageCodeIn = @pMainCageCodeIn
-						,wMainCounter = @pMainCounter
-						,wCompNo = CompNo
-						,wCageCodeIn = it.CageCodeIn
-						,wCounter = CounterCd
-						,wUpdBy	= @pUpdBy	
-						,wAuthBy = @pAuthBy
-						,wDepositor	= @sCustomerCName
-						,wCustomerRid = @sCustomerRid
-						,wIDNo = ''
-						,wFuncCd = 'spa.SetTelebetFundOut'	
-						,wAgentCodeIn = @sEasyBetStoreCardAgentCodeIn
-						FROM #sTeleBetTranData it WHERE it.RunID = @sRunIndex
-						FOR XML RAW('TransferModel'), TYPE) ,
+					SET @sXMLStr = (SELECT																																																																											 
+					(SELECT 
+					wMainCompNo	= @pMainCompNo
+					,wMainCageCodeIn = @pMainCageCodeIn
+					,wMainCounter = @pMainCounter
+					,wCompNo = it.wCompNo_Fm
+					,wCageCodeIn = it.wCageCodeIn_Fm
+					,wCounter = '1'
+					,wUpdBy	= @pUpdBy	
+					,wAuthBy = @pAuthBy
+					,wDepositor	= @sCustomerCName
+					,wCustomerRid = @sCustomerRid
+					,wIDNo = ''
+					,wFuncCd = 'spa.SetTelebetFundOut'	
+					,wAgentCodeIn = @sEasyBetStoreCardAgentCodeIn
+					FROM #sChipTranMTBFundInSource_Grp it WHERE it.wRunID = @sRunIndex
+					FOR XML RAW('TransferModel'), TYPE) ,
 				
-						(SELECT 
-						RunData = 'Y'					
-						,TranID = 1
-						,DtlID = 1
-						,wTranSeq = '1'
-						,RowID = 0
-						,wAgentCodeIn = @sEasyBetStoreCardAgentCodeIn
-						,wTransferTranType = 'FROM'
-						,wTransferType = 'CHIP'
-						,wType = 'B'
-						,wCompNo = it.CompNo 
-						,wCageCodeIn = it.CageCodeIn 
-						,wCounter = it.CounterCd
-						,wAmount = it.FundOutCapitalAmt
-						,wCurrCode = it.CurrCode
-						,wFxRate = 1
-						,wFxRateToHKD = cl.wFxRate
-						,wRefNo = ''
-						,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.FundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.CurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
-						,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.FundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.CurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
-						FROM #sTeleBetTranData it 
-						INNER JOIN #sCurrList cl
-						ON it.CurrCode = cl.wCurr
-						INNER JOIN RollsMary.dbo.mAgent ma
-						ON ma.wAgentCodeIn = @sEasyBetStoreCardAgentCodeIn
-						WHERE it.RunID = @sRunIndex AND it.FundOutCapitalAmt >0
-						FOR XML RAW('TransferModelDtl'), TYPE), 
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = 1
+					,DtlID = 1
+					,wTranSeq = '1'
+					,RowID = 0
+					,wAgentCodeIn = @sEasyBetStoreCardAgentCodeIn
+					,wTransferTranType = 'FROM'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = it.wCompNo_Fm 
+					,wCageCodeIn = it.wCageCodeIn_Fm 
+					,wCounter = '1'
+					,wAmount = it.wRtnAmt
+					,wCurrCode = it.wCurrCode
+					,wFxRate = 1
+					,wFxRateToHKD = cl.wFxRate
+					,wRefNo = ''
+					,wRemark = N'轉帳 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wRtnAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
+					,wSysRemark = N'轉帳 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wRtnAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
+					FROM #sChipTranMTBFundInSource_Grp it 
+					INNER JOIN #sCurrList cl
+					ON it.wCurrCode = cl.wCurr
+					INNER JOIN RollsMary.dbo.mAgent ma
+					ON ma.wAgentCodeIn = @sEasyBetStoreCardAgentCodeIn
+					WHERE it.wRunID = @sRunIndex 
+					FOR XML RAW('TransferModelDtl'), TYPE), 
 
-						(SELECT 
-						DtlID = '1'
-						,wStoreType = 'STORE_C'  
-						FROM #sTeleBetTranData it 
-						WHERE it.RunID = @sRunIndex AND it.FundOutCapitalAmt >0 FOR XML RAW('ChipTranDtl'), TYPE), 
+					(SELECT 
+					DtlID = '1'
+					,wStoreType = it.wSourceType
+					FROM #sChipTranMTBFundInSource_Grp it 
+					WHERE it.wRunID = @sRunIndex FOR XML RAW('ChipTranDtl'), TYPE), 
 
-						(SELECT 
-						RunData = 'Y'					
-						,TranID = 1
-						,DtlID = 2
-						,wTranSeq = '2'
-						,RowID = 0
-						,wAgentCodeIn = it.AgentCodeIn
-						,wTransferTranType = 'TO'
-						,wTransferType = 'CHIP'
-						,wType = 'B'
-						,wCompNo = it.CompNo  
-						,wCageCodeIn = it.CageCodeIn 
-						,wCounter = it.CounterCd
-						,wAmount = it.FundOutCapitalAmt 
-						,wCurrCode = it.CurrCode			
-						,wFxRate = 1
-						,wFxRateToHKD = cl.wFxRate
-						,wRefNo = ''
-						,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.FundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.CurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
-						,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.FundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.CurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = 1
+					,DtlID = 2
+					,wTranSeq = '2'
+					,RowID = 0
+					,wAgentCodeIn = it.wAgentCodeIn_Org
+					,wTransferTranType = 'TO'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = it.wTransferCompNo  
+					,wCageCodeIn = it.wTransferCageCodeIn 
+					,wCounter = '1'
+					,wAmount = it.wRtnAmt
+					,wCurrCode = it.wCurrCode			
+					,wFxRate = 1
+					,wFxRateToHKD = cl.wFxRate
+					,wRefNo = ''
+					,wRemark = N'轉帳 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wRtnAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
+					,wSysRemark = N'轉帳 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wRtnAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
+					
+					FROM #sChipTranMTBFundInSource_Grp it 
+					INNER JOIN #sCurrList cl
+					ON it.wCurrCode = cl.wCurr
+					INNER JOIN RollsMary.dbo.mAgent ma
+					ON ma.wAgentCodeIn = it.wAgentCodeIn_Org
+					WHERE it.wRunID = @sRunIndex
+					FOR XML RAW('TransferModelDtl'), TYPE),
 
-						FROM #sTeleBetTranData it 
-						INNER JOIN #sCurrList cl
-						ON it.CurrCode = cl.wCurr
-						INNER JOIN RollsMary.dbo.mAgent ma
-						ON ma.wAgentCodeIn = it.AgentCodeIn
-						WHERE it.RunID = @sRunIndex AND it.FundOutCapitalAmt > 0
-						FOR XML RAW('TransferModelDtl'), TYPE),
-
-						(SELECT 
-						DtlID = '2'
-						,wStoreType = 'STORE_C'  
-						FROM #sTeleBetTranData it 
-						WHERE it.RunID = @sRunIndex AND it.FundOutCapitalAmt > 0 FOR XML RAW('ChipTranDtl'), TYPE) ,
-
-						(SELECT 
-						RunData = 'Y'					
-						,TranID = 1
-						,DtlID = 3
-						,wTranSeq = '3'
-						,RowID = 0
-						,wAgentCodeIn = @sEasyBetStoreCardAgentCodeIn
-						,wTransferTranType = 'FROM'
-						,wTransferType = 'CHIP'
-						,wType = 'B'
-						,wCompNo = it.CompNo 
-						,wCageCodeIn = it.CageCodeIn 
-						,wCounter = it.CounterCd
-						,wAmount = it.FundOutWinAmt
-						,wCurrCode = it.CurrCode
-						,wFxRate = 1
-						,wFxRateToHKD = cl.wFxRate
-						,wRefNo = ''
-						,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.FundOutWinAmt) / 10000 AS numeric(18,4)))) + N'萬' + it.CurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
-						,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.FundOutWinAmt) / 10000 AS numeric(18,4)))) + N'萬' + it.CurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
-						FROM #sTeleBetTranData it 
-						INNER JOIN #sCurrList cl
-						ON it.CurrCode = cl.wCurr
-						INNER JOIN RollsMary.dbo.mAgent ma
-						ON ma.wAgentCodeIn = @sEasyBetStoreCardAgentCodeIn
-						WHERE it.RunID = @sRunIndex
-						AND it.FundOutWinAmt > 0
-						FOR XML RAW('TransferModelDtl'), TYPE), 
-
-						(SELECT 
-						DtlID = '3'
-						,wStoreType = 'WIN'  
-						FROM #sTeleBetTranData it 
-						WHERE it.RunID = @sRunIndex AND it.FundOutWinAmt > 0 FOR XML RAW('ChipTranDtl'), TYPE), 
-
-						(SELECT 
-						RunData = 'Y'					
-						,TranID = 2
-						,DtlID = 4
-						,wTranSeq = '4'
-						,RowID = 0
-						,wAgentCodeIn = it.AgentCodeIn
-						,wTransferTranType = 'TO'
-						,wTransferType = 'CHIP'
-						,wType = 'B'
-						,wCompNo= it.CompNo 
-						,wCageCodeIn = it.CageCodeIn 
-						,wCounter = it.CounterCd
-						,wAmount = it.FundOutWinAmt
-						,wCurrCode = it.CurrCode				
-						,wFxRate = 1
-						,wFxRateToHKD = cl.wFxRate
-						,wRefNo = ''
-						,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.FundOutWinAmt) / 10000 AS numeric(18,4)))) + N'萬' + it.CurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
-						,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.FundOutWinAmt) / 10000  AS numeric(18,4)))) + N'萬' + it.CurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
-
-						FROM #sTeleBetTranData it 
-						INNER JOIN #sCurrList cl
-						ON it.CurrCode = cl.wCurr
-						INNER JOIN RollsMary.dbo.mAgent ma
-						ON ma.wAgentCodeIn = it.AgentCodeIn
-						WHERE it.RunID = @sRunIndex
-						AND it.FundOutWinAmt > 0
-						FOR XML RAW('TransferModelDtl'), TYPE),
-
-						(SELECT 
-						DtlID = '4'
-						,wStoreType = 'WIN'  
-						FROM #sTeleBetTranData it 
-						WHERE it.RunID = @sRunIndex AND it.FundOutWinAmt > 0 FOR XML RAW('ChipTranDtl'), TYPE) 
-
-						FOR XML PATH('DataSet'))
-				
-						--SELECT @sXMLStr
-						--SELECT '#1'
-						INSERT INTO @Result
-						exec [RollsMary].[spa].[SetTransferCentre] @sXMLStr, @pTryRun, '', 'Y', @sUUID output,@pErrCode output,@pErrMsg OUTPUT
-  --SELECT '#3'
+					(SELECT 
+					DtlID = '2'
+					,wStoreType = it.wSourceType
+					FROM #sChipTranMTBFundInSource_Grp it 
+					WHERE it.wRunID = @sRunIndex  FOR XML RAW('ChipTranDtl'), TYPE) 
+					
+					FOR XML PATH('DataSet'))
+					
+					--SELECT @sXMLStr
+					--SELECT '#1'
+					INSERT INTO @Result
+					EXEC [RollsMary].[spa].[SetTransferCentre] @sXMLStr, @pTryRun, '', 'Y', @sUUID output,@pErrCode output,@pErrMsg OUTPUT
+						--SELECT '#3'
   
-						IF @pErrCode > 0 BEGIN
-							RAISERROR (@pErrMsg, 16, 1);
-						END 
-					END
 					SET @sRunIndex = @sRunIndex + 1
 				END
+
 			END
 
 			--SELECT '#1', * FROM @Result
@@ -849,34 +1050,31 @@ BEGIN
 					SET @sRunIndex = @sRunIndex + 1
 				END
 			END
-		
-			IF @pErrCode > 0 BEGIN
-				RAISERROR (@pErrMsg, 16, 1);
-			END 
+
 			--SELECT '#6', * FROM @Result r ROLLBACK;
 			SET @sXMLStr = '';
 					
 			SELECT @sXMLStr = (
 						SELECT 0 AS RowID,
-							s.CompNo AS CompNo,
-							s.CageCodeIn AS CageCodeIn,
+							s.wCompNo_Fm AS CompNo,
+							s.wCageCodeIn_Fm AS CageCodeIn,
 							ecs.wDate AS CageDate,
 							ecs.wShift AS CageShift,
 						    ps.PitDate,
 							dbo.fnUTC8Now() AS CrtTimestamp,
-							s.AgentCodeIn AS AgentCodeIn,
+							s.wAgentCodeIn_Org AS AgentCodeIn,
 							'CR' AS TranType,
 							'CASH_OUT' AS ActionType,
-							CASE WHEN (s.FundOutCapitalAmt > 0) THEN 'CAPITAL' WHEN (s.FundOutWinAmt > 0) THEN 'WIN' END AS StoreType,
+							IIF(s.wRollType = 'WIN', 'WIN', 'CAPITAL') AS StoreType,
 							'' AS CapitalType,
-							s.CurrCode AS CurrCode,
+							s.wCurrCode AS CurrCode,
 							@sRatio AS Ratio,
-							CASE WHEN (s.FundOutCapitalAmt > 0) THEN ROUND(s.FundOutCapitalAmt / @sCalRatio, 0) WHEN (s.FundOutWinAmt > 0) THEN ROUND(s.FundOutWinAmt / @sCalRatio, 0) END AS Amount, -- 點數
-							0 AS AmountC,
-							0 AS AmountS,
-							0 AS AmountI,
-							0 AS AmountCI,
-							0 AS AmountMI,
+							s.wAmount AS Amount, -- 點數
+							s.wAmountC AS AmountC,
+							s.wAmountS AS AmountS,
+							s.wAmountI AS AmountI,
+							s.wAmountCI AS AmountCI,
+							s.wAmountMI AS AmountMI,
 							N'' AS Remark,
 							@sUUID AS UUID,	
 							'' AS UUIDChipB,
@@ -885,21 +1083,21 @@ BEGIN
 							@pAuthBy AS AuthBy,
 							'C' AS SysStatus,
 							'I' AS RecordState
-						FROM #sTeleBetTranData s
+						FROM #sWalletTranData s
 						INNER JOIN RollsMary.dbo.eCompShift ecs
-							ON ecs.wCompNo = s.CompNo
-							AND ecs.wCageCodeIn = s.CageCodeIn
+							ON ecs.wCompNo = s.wCompNo_Fm
+							AND ecs.wCageCodeIn = s.wCageCodeIn_Fm
 							AND ecs.wComplete = 0
 						LEFT JOIN dbo.PitShift ps  --2019-02-01 SCM V3 (OP#23489, [SCM V3] 報表) -> 加多一個Column系TelebetWalletTran入面，想加一個叫場面日期PitDate（根據PitShift入場）
-							ON ps.CompNo = s.CompNo
-									AND ps.CageCodeIn = s.CageCodeIn
-									AND ps.EndDT = '2099-12-31 00:00:00'
+							ON ps.CompNo = s.wCompNo_Fm
+								AND ps.CageCodeIn = s.wCageCodeIn_Fm
+								AND ps.EndDT = '2099-12-31 00:00:00'
 						FOR XML RAW('Record'),
 							ROOT('DataSet')
 						)
 			EXEC [spa].[SetTelebetWalletTran] 
 				@pXML = @sXMLStr, -- xml
-			    @pMainCompNo = 34, -- int
+			    @pMainCompNo = 33, -- int
 			    @pTestMode = 0, -- int
 			    @pNonceToken = '', -- varchar(64)
 			    @pReturnResultSet = 'N', -- char(1)
@@ -909,16 +1107,104 @@ BEGIN
 			IF @pErrCode > 0 BEGIN
 				RAISERROR (@pErrMsg, 16, 1);
 			END 
+			
+			BEGIN --Wallet Source
+				
+				;WITH ctexml (xmlstr) AS (
+					select  (SELECT * FROM ( 
+					--UPDATE DATA
+					SELECT 
+						RowID,
+						wCompNo,
+						wCageCodeIn,
+						wCurDateTime,
+						wAgentCodeIn,
+						wBatchGuid,
+						wGuid,
+						wRefRid,
+						wRefNo,
+						wType,
+						wTranType,
+						wCurrCode,
+						wRatio,
+						wAmount,
+						wRtnAmt AS wTotSetAmt,
+						wSourceType,
+						IIF(wAmount = wRtnAmt, 'C', wStatus) AS wStatus,
+						wRemark,
+						wCurrCode_Org,
+						wFxRate,
+						wCompNo_Org,
+						wCageCodeIn_Org,
+						wAgentCodeIn_Org,
+						wAmount_Org,
+						wSettleRid,
+						wTotSetAmt_Org,
+						RecordStage = 'U'
+					FROM #sChipTranMTBFundInSource
+					WHERE wRtnAmt > 0
+					UNION ALL
+					--NEW DATA
+					SELECT 
+						RowID = -1
+						,wCompNo = wCompNo
+						,wCageCodeIn = wCageCodeIn
+						,wCurDateTime = dbo.fnUTC8Now()
+						,wAgentCodeIn = wAgentCodeIn
+						,wBatchGuid = @sUUID
+						,wGuid = ''
+						,wRefRid = 0
+						,wRefNo = ''
+						,wType = wType
+						,wTranType = 'CR'
+						,wCurrCode = wCurrCode
+						,wRatio = @sRatio
+						,wAmount = wRtnAmt  
+						,wTotSetAmt = 0
+						,wSourceType = wSourceType
+						,wStatus = 'C'
+						,wRemark = ''
+						,wCurrCode_Org = wCurrCode_Org
+						,wFxRate = wFxRate 
+						,wCompNo_Org = wCompNo_Org
+						,wCageCodeIn_Org = wCageCodeIn_Org
+						,wAgentCodeIn_Org = wAgentCodeIn_Org
+						,wAmount_Org = wRtnAmt_Org
+						,wSettleRid = RowID
+						,wTotSetAmt_Org = NULL
+						,RecordStage = 'I'
+					FROM #sChipTranMTBFundInSource
+					WHERE wRtnAmt > 0
+					) AS a
+					FOR XML RAW('Record'), TYPE)
+					FOR XML PATH('DataSet') 
+				)
+				SELECT @sXMLStr_ChipTranMTBFundInSource = ctexml.xmlstr FROM ctexml
+
+				--Wallet Source
+				--SELECT * FROM dbo.eChipTranMTBFundInSource ectmfis
+				EXEC RollsMary.spa.SetChipTranMTBFundInSource @pXML = @sXMLStr_ChipTranMTBFundInSource,                 -- xml
+													@pMainCompNo = @pMainCompNo,             -- int
+													@pNonceToken = '',            -- varchar(64)
+													@pErrCode = @pErrCode OUTPUT, -- int
+													@pErrMsg = @pErrMsg OUTPUT,   -- nvarchar(200)
+													@pRtnTable = 'N'               -- char(1)
+				IF @pErrCode > 0 BEGIN
+					RAISERROR (@pErrMsg, 16, 1);
+				END
+			END
 		END
 		ELSE
         BEGIN
+			DECLARE @sDtlID INT = 1
 			BEGIN --存回AGENT
-				SELECT @sRunIndex = 1 , @sRunCnt = COUNT(*) FROM #sTeleBetTranData stbtd 
+				SELECT @sRunIndex = 1 , @sRunCnt = COUNT(*) FROM #sChipTranMTBFundInSource_Grp stbtd 
 			
 				WHILE @sRunIndex <= @sRunCnt 
 				BEGIN
-					IF	(SELECT COUNT(*) FROM #sTeleBetTranData it WHERE it.RunID = @sRunIndex AND (it.FundOutCapitalAmt + it.FundOutWinAmt) > 0 )  > 0
+					IF	(SELECT COUNT(*) FROM #sChipTranMTBFundInSource_Grp it WHERE it.wRunID = @sRunIndex)  > 0
 					BEGIN
+						SET @sDtlID = @sDtlID + 1
 						BEGIN -- 本金
 							-- 本金 from 
 							INSERT INTO @Result
@@ -962,9 +1248,9 @@ BEGIN
 							)
 							SELECT 
 							TranID = 1
-							,DtlID = 2
-							,wTranSeq = 2
-							,wTranSubSeq = 2
+							,DtlID = @sDtlID
+							,wTranSeq = @sDtlID
+							,wTranSubSeq = @sDtlID
 							,wTransferTranType = 'FROM'
 							,wTranType = 'CR'					
 							,wTransferType = 'CHIP'
@@ -977,38 +1263,39 @@ BEGIN
 							,wTranAgentCode_Display = ma.wAgentCode_Display
 							,wRelateAgentCodeIn = ''
 							,wRelateAgentCode = ''
-							,wCompNo = it.CompNo
+							,wCompNo = it.wCompNo_Fm
 							,wCompCName = mc.wCName
 							,wLocationGrp = mc.wLocationGrp
-							,wCageCodeIn = it.CageCodeIn
+							,wCageCodeIn = it.wCageCodeIn_Fm
 							,wCageCName = mca.wCName
 							,wCounter = 1
-							,wCurrCode = it.CurrCode
+							,wCurrCode = it.wCurrCode
 							,wCurDateTime = dbo.fnUTC8Now()
-							,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.FundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.CurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
-							,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.FundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.CurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
+							,wRemark = N'轉帳 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wRtnAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
+							,wSysRemark = N'轉帳 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wRtnAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
 							,wIsInternalTran = 'N'
-							,wAmount = it.FundOutCapitalAmt 
-							,wAmountHKD = it.FundOutCapitalAmt  * wFxRate
-							,wFxRate = wFxRate
-							,wFxRateToHKD = wFxRate
+							,wAmount = it.wRtnAmt 
+							,wAmountHKD = it.wRtnAmt * cl.wFxRate
+							,wFxRate = cl.wFxRate
+							,wFxRateToHKD = cl.wFxRate
 							,wPenalty = 0
 							,wPenaltyHKD = 0
 							,wAction = 'A'
 							,wCustomerRID = 0 
 							,wCustomer = ''
 							,wPrtPage = ''
-							FROM #sTeleBetTranData it 
+							FROM #sChipTranMTBFundInSource_Grp it 
 							INNER JOIN #sCurrList cl
-							ON it.CurrCode = cl.wCurr
+							ON it.wCurrCode = cl.wCurr
 							INNER JOIN RollsMary.dbo.mAgent ma
 							ON ma.wAgentCodeIn = @sEasyBetStoreCardAgentCodeIn
 							INNER JOIN RollsMary.dbo.mCompany mc
-							ON it.CompNo = mc.wCompNo
+							ON it.wCompNo_Fm = mc.wCompNo
 							INNER JOIN RollsMary.dbo.mCage mca
-							ON it.CageCodeIn = mca.wCageCodeIn
-							WHERE it.RunID = @sRunIndex AND it.FundOutCapitalAmt >0
+							ON it.wCageCodeIn_Fm = mca.wCageCodeIn
+							WHERE it.wRunID = @sRunIndex 
 
+							SET @sDtlID = @sDtlID + 1
 							-- 本金 To
 							INSERT INTO @Result
 							( TranID ,
@@ -1051,9 +1338,9 @@ BEGIN
 							)
 							SELECT 
 							TranID = 1
-							,DtlID = 3
-							,wTranSeq = 3
-							,wTranSubSeq = 3
+							,DtlID = @sDtlID 
+							,wTranSeq = @sDtlID
+							,wTranSubSeq = @sDtlID
 							,wTransferTranType = 'TO'
 							,wTranType = 'CS'					
 							,wTransferType = 'CHIP'
@@ -1061,225 +1348,44 @@ BEGIN
 							,wStoreType = ''
 							,wRefNo = ''
 							,RowID = 0
-							,wTranAgentCodeIn = it.AgentCodeIn
+							,wTranAgentCodeIn = it.wAgentCodeIn_Org
 							,wTranAgentCode = ma.wAgentCode
 							,wTranAgentCode_Display = ma.wAgentCode_Display
 							,wRelateAgentCodeIn = ''
 							,wRelateAgentCode = ''
-							,wCompNo = it.CompNo
+							,wCompNo = it.wTransferCompNo
 							,wCompCName = mc.wCName
 							,wLocationGrp = mc.wLocationGrp
-							,wCageCodeIn = it.CageCodeIn
+							,wCageCodeIn = it.wTransferCageCodeIn
 							,wCageCName = mca.wCName
 							,wCounter = 1
-							,wCurrCode = it.CurrCode
+							,wCurrCode = it.wCurrCode
 							,wCurDateTime = dbo.fnUTC8Now()
-							,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.FundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.CurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
-							,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.FundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.CurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
+							,wRemark = N'轉帳 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wRtnAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
+							,wSysRemark = N'轉帳 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wRtnAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
 							,wIsInternalTran = 'N'
-							,wAmount = it.FundOutCapitalAmt 
-							,wAmountHKD = it.FundOutCapitalAmt  * wFxRate
-							,wFxRate = wFxRate
-							,wFxRateToHKD = wFxRate
+							,wAmount = it.wRtnAmt 
+							,wAmountHKD = it.wRtnAmt * cl.wFxRate
+							,wFxRate = cl.wFxRate
+							,wFxRateToHKD = cl.wFxRate
 							,wPenalty = 0
 							,wPenaltyHKD = 0
 							,wAction = 'A'
 							,wCustomerRID = 0 
 							,wCustomer = ''
 							,wPrtPage = ''
-							FROM #sTeleBetTranData it 
+							FROM #sChipTranMTBFundInSource_Grp it 
 							INNER JOIN #sCurrList cl
-							ON it.CurrCode = cl.wCurr
+							ON it.wCurrCode = cl.wCurr
 							INNER JOIN RollsMary.dbo.mAgent ma
-							ON ma.wAgentCodeIn = it.AgentCodeIn
+							ON ma.wAgentCodeIn = it.wAgentCodeIn_Org
 							INNER JOIN RollsMary.dbo.mCompany mc
-							ON it.CompNo = mc.wCompNo
+							ON it.wTransferCompNo = mc.wCompNo
 							INNER JOIN RollsMary.dbo.mCage mca
-							ON it.CageCodeIn = mca.wCageCodeIn
-							WHERE it.RunID = @sRunIndex AND it.FundOutCapitalAmt > 0
+							ON it.wTransferCageCodeIn = mca.wCageCodeIn
+							WHERE it.wRunID = @sRunIndex
 						END
 
-						BEGIN --羸錢
-							-- 羸錢 from 
-							INSERT INTO @Result
-							( TranID ,
-								DtlID ,
-								wTranSeq ,
-								wTranSubSeq ,
-								wTransferTranType ,
-								wTranType ,
-								wTransferType ,
-								wType ,
-								wStoreType ,
-								wRefNo ,
-								RowID ,
-								wTranAgentCodeIn ,
-								wTranAgentCode ,
-								wTranAgentCode_Display ,
-								wRelateAgentCodeIn ,
-								wRelateAgentCode ,
-								wCompNo ,
-								wCompCName ,
-								wLocationGrp ,
-								wCageCodeIn ,
-								wCageCName ,
-								wCounter ,
-								wCurrCode ,
-								wCurDateTime ,
-								wRemark ,
-								wSysRemark ,
-								wIsInternalTran ,
-								wAmount ,
-								wAmountHKD ,
-								wFxRate ,
-								wFxRateToHKD ,
-								wPenalty ,
-								wPenaltyHKD ,
-								wAction ,
-								wCustomerRID ,
-								wCustomer ,
-								wPrtPage
-							)
-							SELECT 
-							TranID = 1
-							,DtlID = 4
-							,wTranSeq = 4
-							,wTranSubSeq = 4
-							,wTransferTranType = 'FROM'
-							,wTranType = 'CR'					
-							,wTransferType = 'CHIP'
-							,wType = 'B'
-							,wStoreType = ''
-							,wRefNo = ''
-							,RowID = 0
-							,wTranAgentCodeIn = @sEasyBetStoreCardAgentCodeIn
-							,wTranAgentCode = ma.wAgentCode
-							,wTranAgentCode_Display = ma.wAgentCode_Display
-							,wRelateAgentCodeIn = ''
-							,wRelateAgentCode = ''
-							,wCompNo = it.CompNo
-							,wCompCName = mc.wCName
-							,wLocationGrp = mc.wLocationGrp
-							,wCageCodeIn = it.CageCodeIn
-							,wCageCName = mca.wCName
-							,wCounter = 1
-							,wCurrCode = it.CurrCode
-							,wCurDateTime = dbo.fnUTC8Now()
-							,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.FundOutWinAmt) / 10000 AS numeric(18,4)))) + N'萬' + it.CurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
-							,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.FundOutWinAmt) / 10000 AS numeric(18,4)))) + N'萬' + it.CurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
-							,wIsInternalTran = 'N'
-							,wAmount = it.FundOutWinAmt
-							,wAmountHKD = it.FundOutWinAmt  * wFxRate
-							,wFxRate = wFxRate
-							,wFxRateToHKD = wFxRate
-							,wPenalty = 0
-							,wPenaltyHKD = 0
-							,wAction = 'A'
-							,wCustomerRID = 0 
-							,wCustomer = ''
-							,wPrtPage = ''
-							FROM #sTeleBetTranData it 
-							INNER JOIN #sCurrList cl
-							ON it.CurrCode = cl.wCurr
-							INNER JOIN RollsMary.dbo.mAgent ma
-							ON ma.wAgentCodeIn = @sEasyBetStoreCardAgentCodeIn
-							INNER JOIN RollsMary.dbo.mCompany mc
-							ON it.CompNo = mc.wCompNo
-							INNER JOIN RollsMary.dbo.mCage mca
-							ON it.CageCodeIn = mca.wCageCodeIn
-							WHERE it.RunID = @sRunIndex
-							AND it.FundOutWinAmt > 0
-
-							-- 本金 To
-							INSERT INTO @Result
-							( TranID ,
-								DtlID ,
-								wTranSeq ,
-								wTranSubSeq ,
-								wTransferTranType ,
-								wTranType ,
-								wTransferType ,
-								wType ,
-								wStoreType ,
-								wRefNo ,
-								RowID ,
-								wTranAgentCodeIn ,
-								wTranAgentCode ,
-								wTranAgentCode_Display ,
-								wRelateAgentCodeIn ,
-								wRelateAgentCode ,
-								wCompNo ,
-								wCompCName ,
-								wLocationGrp ,
-								wCageCodeIn ,
-								wCageCName ,
-								wCounter ,
-								wCurrCode ,
-								wCurDateTime ,
-								wRemark ,
-								wSysRemark ,
-								wIsInternalTran ,
-								wAmount ,
-								wAmountHKD ,
-								wFxRate ,
-								wFxRateToHKD ,
-								wPenalty ,
-								wPenaltyHKD ,
-								wAction ,
-								wCustomerRID ,
-								wCustomer ,
-								wPrtPage
-							)
-							SELECT 
-							TranID = 1
-							,DtlID = 5
-							,wTranSeq = 5
-							,wTranSubSeq = 5
-							,wTransferTranType = 'TO'
-							,wTranType = 'CS'					
-							,wTransferType = 'CHIP'
-							,wType = 'B'
-							,wStoreType = ''
-							,wRefNo = ''
-							,RowID = 0
-							,wTranAgentCodeIn = it.AgentCodeIn
-							,wTranAgentCode = ma.wAgentCode
-							,wTranAgentCode_Display = ma.wAgentCode_Display
-							,wRelateAgentCodeIn = ''
-							,wRelateAgentCode = ''
-							,wCompNo = it.CompNo
-							,wCompCName = mc.wCName
-							,wLocationGrp = mc.wLocationGrp
-							,wCageCodeIn = it.CageCodeIn
-							,wCageCName = mca.wCName
-							,wCounter = 1
-							,wCurrCode = it.CurrCode
-							,wCurDateTime = dbo.fnUTC8Now()
-							,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.FundOutWinAmt) / 10000 AS numeric(18,4)))) + N'萬' + it.CurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
-							,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.FundOutWinAmt) / 10000  AS numeric(18,4)))) + N'萬' + it.CurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
-							,wIsInternalTran = 'N'
-							,wAmount = it.FundOutWinAmt 
-							,wAmountHKD = it.FundOutWinAmt * wFxRate
-							,wFxRate = wFxRate
-							,wFxRateToHKD = wFxRate
-							,wPenalty = 0
-							,wPenaltyHKD = 0
-							,wAction = 'A'
-							,wCustomerRID = 0 
-							,wCustomer = ''
-							,wPrtPage = ''
-							FROM #sTeleBetTranData it 
-							INNER JOIN #sCurrList cl
-							ON it.CurrCode = cl.wCurr
-							INNER JOIN RollsMary.dbo.mAgent ma
-							ON ma.wAgentCodeIn = it.AgentCodeIn
-							INNER JOIN RollsMary.dbo.mCompany mc
-							ON it.CompNo = mc.wCompNo
-							INNER JOIN RollsMary.dbo.mCage mca
-							ON it.CageCodeIn = mca.wCageCodeIn
-							WHERE it.RunID = @sRunIndex
-							AND it.FundOutWinAmt > 0
-						END
 					END
 
 					SET @sRunIndex = @sRunIndex + 1
@@ -1294,6 +1400,7 @@ BEGIN
 				BEGIN
 					IF (SELECT RtnAmt FROM #sTeleBetMarkerData WHERE RunID = @sRunIndex) > 0
 					BEGIN
+						SET @sDtlID = @sDtlID + 1
 						INSERT INTO @Result
 						( TranID ,
 							DtlID ,
@@ -1335,9 +1442,9 @@ BEGIN
 						)
 						SELECT 
 						TranID = 1
-						,DtlID = 7
-						,wTranSeq = 7
-						,wTranSubSeq = 7
+						,DtlID = @sDtlID
+						,wTranSeq = @sDtlID
+						,wTranSubSeq = @sDtlID
 						,wTransferTranType = 'FROM'
 						,wTranType = 'CR'					
 						,wTransferType = 'CHIP'
@@ -1390,11 +1497,10 @@ BEGIN
 				END
 			END
 		END
-
 		IF @pErrCode > 0 BEGIN
 			RAISERROR ('', 16, 1);
 		END	
-
+		
 		IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN			
         	COMMIT
 		END
@@ -1472,5 +1578,30 @@ BEGIN
 		ELSE
 				THROW
     END CATCH
+	
+	IF OBJECT_ID('tempdb..#sTranferCompMap') IS NOT NULL
+	DROP TABLE #sTranferCompMap
+	IF OBJECT_ID('tempdb..#sChipTranMTBFundInSource') IS NOT NULL
+	DROP TABLE #sChipTranMTBFundInSource
+	IF OBJECT_ID('tempdb..#sChipTranMTBFundInSource_Grp') IS NOT NULL
+	DROP TABLE #sChipTranMTBFundInSource_Grp;
+	IF OBJECT_ID('tempdb..#sWalletTranData') IS NOT NULL
+	DROP TABLE #sWalletTranData;
 END
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 GO

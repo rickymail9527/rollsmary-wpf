@@ -114,7 +114,7 @@ BEGIN
 		  
 	-- 總貸款
 	SELECT
-		@wMarkerTotal = SUM(wAmount * (CASE WHEN wTranType IN ('SO','IO','CIO') THEN 1 ELSE -1 END))/@sBase
+		@wMarkerTotal = SUM(wAmount * (CASE WHEN wTranType IN ('SO','IO','CIO','PO') THEN 1 ELSE -1 END))/@sBase
 	FROM eIOUTran iou
 		Left Join mAgent m on m.wAgentCodeIn = iou.wAgentCodeIn
 		Left Join #sCounterExcludeLineGrp g on g.wCompNo = iou.wCompNo And g.wLineGrp = m.wLineGrp
@@ -267,6 +267,7 @@ BEGIN
 		DROP TABLE #sCounterExcludeLineGrp
 
 END
+
 
 
 

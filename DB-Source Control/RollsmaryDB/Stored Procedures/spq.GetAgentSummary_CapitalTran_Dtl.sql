@@ -33,6 +33,105 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
+	--DECLARE @sRtnTable AS TABLE
+	--(
+	--	[wRowNum] BIGINT,
+	--	[RowID] BIGINT,
+	--	[wCompLocation] VARCHAR(50),
+	--	[wCompLocationGrp] VARCHAR(15),
+	--	[wCompNo] INT,
+	--	[wCageCodeIn] VARCHAR(14),
+	--	[wDate] DATE,
+	--	[wCurDateTime] DATETIME2(7),
+	--	[wShift] CHAR(1),
+	--	[wOrgDate] DATETIME2(7),
+	--	[wTranType] CHAR(2),
+	--	[wAgentCodeIn] VARCHAR(14),
+	--	[wDepositor] NVARCHAR(30),
+	--	[wRefNo] VARCHAR(15),
+	--	[wChipCode] VARCHAR(10),
+	--	[wCurrCode] VARCHAR(3),
+	--	[wCurrCName] NVARCHAR(20),
+	--	[wFxRate] DECIMAL(12, 6),
+	--	[wAmount] DECIMAL(18, 6),
+	--	[wAmount_ToNew] DECIMAL(18, 6),
+	--	[wTotSetAmt] DECIMAL(18, 6),
+	--	[wCashPendingAmount] DECIMAL(18, 6),
+	--	[wAmountHKD] DECIMAL(18, 6),
+	--	[wAmount_ToNewHKD] DECIMAL(18, 6),
+	--	[wTotSetAmtHKD] DECIMAL(18, 6),
+	--	[wCashPendingAmountHKD] DECIMAL(18, 6),
+	--	[wType] CHAR(1),
+	--	[wMType] VARCHAR(10),
+	--	[wRemark] NVARCHAR(1500),
+	--	[wSysRemark] NVARCHAR(1500),
+	--	[wStatus] CHAR(1),
+	--	[wLastSettleDate] DATE,
+	--	[wGrpTotAmt] DECIMAL(18, 6),
+	--	[wPeriodCodeIn] VARCHAR(14),
+	--	[wPrtPage] INT,
+	--	[wPrtRow] INT,
+	--	[wLinkRefNo] VARCHAR(15),
+	--	[wGuid] VARCHAR(30),
+	--	[wUpdBy] BIGINT,
+	--	[wUpdByCName] NVARCHAR(30),
+	--	[wUpdDt] DATETIME2(7),
+	--	[wIsInternal] CHAR(1),
+	--	[wInterestYearMth] VARCHAR(6),
+	--	[wIsInterest] CHAR(1),
+	--	[wAuthBy] BIGINT,
+	--	[wIOURid] BIGINT,
+	--	[wIOUType] VARCHAR(10),
+	--	[wIOURefNo] VARCHAR(15),
+	--	[wCompCName] NVARCHAR(30),
+	--	[wAgentCode] NVARCHAR(20),
+	--	[wAgentCName] NVARCHAR(50),
+	--	[wAgentEName] NVARCHAR(40),
+	--	[wUpLvlAgentCodeIn] VARCHAR(14),
+	--	[wAllLevelAgentCodeIn] VARCHAR(200),
+	--	[wLineGrp] NVARCHAR(10),
+	--	[wTel] NVARCHAR(150),
+	--	[wAgentCode_Old] NVARCHAR(20),
+	--	[wAgentCode_Src] NVARCHAR(20),
+	--	[wIsIncludeCredit] CHAR(1),
+	--	[wRate] DECIMAL(7, 4),
+	--	[wIsVoid] CHAR(1),
+	--	[wVoidRid] BIGINT,
+	--	[wOperateRefNo] VARCHAR(20),
+	--	[wForeignTourNo] VARCHAR(20),
+	--	[wBPlayRefNo] VARCHAR(20),
+	--	[wToken] VARCHAR(40),
+	--	[wUserName] NVARCHAR(30),
+	--	[wDayIssueInterest] SMALLINT,
+	--	[wAgentCode_Display] NVARCHAR(30),
+	--	[wMthInterestAmt] DECIMAL(18, 4),
+	--	[wMthInterestAmtGroup] DECIMAL(18, 4),
+	--	[wCapitalAmt] DECIMAL(18, 4),
+	--	[wCapitalAmtGroup] DECIMAL(18, 4),
+	--	[wFreezeAmt] DECIMAL(18, 4),
+	--	[wFreezeAmtGroup] DECIMAL(18, 4),
+	--	[wYellowAmt] DECIMAL(18, 4),
+	--	[wYellowAmtGroup] DECIMAL(18, 4),
+	--	[wHoldChipAmt] DECIMAL(18, 4),
+	--	[wHoldChipAmtGroup] DECIMAL(18, 4),
+	--	[wOperateAmt] DECIMAL(18, 4),
+	--	[wOperateAmtGroup] DECIMAL(18, 4),
+	--	[wTotalPendingAmount] DECIMAL(20, 6),
+	--	[wNewRefNo] VARCHAR(10),
+	--	[wAuthCName] NVARCHAR(30),
+	--	[wCustomerRowID] BIGINT,
+	--	[wFBPlayRefNo] VARCHAR(20),
+	--	[wIOUTranType] VARCHAR(50),
+	--	[wCageCName] NVARCHAR(30),
+	--	[wDept] NVARCHAR(50),
+	--	[wRecordCount] INT
+	--);
+
+	--SELECT * FROM @sRtnTable srt
+	--RETURN
+
+
+
 	SET @pSort = ISNULL(@pSort, 'DEFAULT');
 	SET @pPageSize = ISNULL(@pPageSize, 0);
 	SET @pPageNum = ISNULL(@pPageNum, 1);
@@ -101,12 +200,19 @@ BEGIN
                          (CASE WHEN ct.wType = 'O' THEN CAST(ctAmt.wOperateAmt AS NUMERIC(18, 4)) ELSE 0 END) AS wOperateAmt, 
                          (CASE WHEN ct.wType = 'O' THEN CAST(ctAmtGroup.wOperateAmtGroup AS NUMERIC(18, 4)) ELSE 0 END) AS wOperateAmtGroup, CASE WHEN (ct.wType = 'M' OR
                          ct.wType = 'H') AND ct.wTranType = 'CR' THEN 0 ELSE (ct.wAmount - ct.wAmount_ToNew - ct.wTotSetAmt) END AS wTotalPendingAmount, CAST(NULL 
-                         AS VARCHAR(10)) AS wNewRefNo, uu.wCName AS wAuthCName, ct.wCustomerRid AS wCustomerRowID, ct.wFBPlayRefNo,tn.wIOUType AS wIOUTranType, cg.wCName AS wCageCName
+                         AS VARCHAR(10)) AS wNewRefNo, uu.wCName AS wAuthCName, ct.wCustomerRid AS wCustomerRowID, ct.wFBPlayRefNo,tn.wIOUType AS wIOUTranType, cg.wCName AS wCageCName,
+						 mlu.wTitle AS wDept
 				FROM     cteAllCapitalTran AS ct WITH (NOLOCK) LEFT OUTER JOIN
                          dbo.mCompany AS m WITH (NOLOCK) ON m.wCompNo = ct.wCompNo LEFT OUTER JOIN
 						 dbo.mCage AS cg WITH (NOLOCK) ON cg.wCageCodeIn = ct.wCageCodeIn LEFT OUTER JOIN
                          dbo.mAgent AS a WITH (NOLOCK) ON ct.wAgentCodeIn = a.wAgentCodeIn LEFT OUTER JOIN
                          dbo.mUsr AS u WITH (NOLOCK) ON ct.wUpdBy = u.RowID LEFT OUTER JOIN
+
+						 dbo.mLookUp mlu ON
+						 mlu.wType = 'DEPT'
+						 AND mlu.wUserLineGrp = ''
+						 AND u.wDept = mlu.wCode LEFT OUTER JOIN
+
                          dbo.mUsr AS uu WITH (NOLOCK) ON ct.wAuthBy = uu.RowID LEFT OUTER JOIN
                              (SELECT wAgentCodeIn, wCompNo, wCageCodeIn, wCurrCode, SUM(wMthInterestAmt) AS wMthInterestAmt, SUM(wCapitalAmt) AS wCapitalAmt, SUM(wFreezeAmt) --mod by Ivan Tsang 2017/02/21 +wCageCodeIn
                                AS wFreezeAmt, SUM(wYellowAmt) AS wYellowAmt, SUM(wHoldChipAmt) AS wHoldChipAmt, SUM(wOperateAmt) AS wOperateAmt

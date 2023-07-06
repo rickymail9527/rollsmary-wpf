@@ -8,6 +8,7 @@ GO
 
 CREATE PROCEDURE [spq].[GetRptChipTran2]
 (
+--2020-04-17,fix bug 查報錯
 	@pType			AS  VARCHAR(10),
 	@pCompNo		AS	INT,
 	@pFAgentCode	AS  NVARCHAR(20),
@@ -259,15 +260,15 @@ SET NOCOUNT ON
 	 rCompCName,wCurrCode   FROM #TmpSumChipTot a WHERE rAgentCodeIn NOT IN (SELECT wAgentCodeIn FROM #TmpChipTran)
 		
 	UPDATE #TmpChipTran
-	SET rChipBefore  = ISNULL((SELECT b.rChipBefore FROM #TmpChipBefore b WHERE #TmpChipTran.wAgentCodeIn = b.rAgentCodeIn),0)
+	SET rChipBefore  = ISNULL((SELECT b.rChipBefore FROM #TmpChipBefore b WHERE #TmpChipTran.wAgentCodeIn = b.rAgentCodeIn and #TmpChipTran.wCurrCode = b.wCurrCode),0)
 
 	UPDATE #TmpChipTran
-	SET rSumChipTot  = ISNULL((SELECT b.rSumChipTot FROM #TmpSumChipTot b WHERE #TmpChipTran.wAgentCodeIn = b.rAgentCodeIn),0)
+	SET rSumChipTot  = ISNULL((SELECT b.rSumChipTot FROM #TmpSumChipTot b WHERE #TmpChipTran.wAgentCodeIn = b.rAgentCodeIn and #TmpChipTran.wCurrCode = b.wCurrCode),0)
 
 	IF @pType = 'SUM'
 	BEGIN
 		UPDATE #TmpChipTran
-		SET wCashChip  = ISNULL((SELECT b.rSumChipTot FROM #TmpSumChipTot b WHERE #TmpChipTran.wAgentCodeIn = b.rAgentCodeIn),0)
+		SET wCashChip  = ISNULL((SELECT b.rSumChipTot FROM #TmpSumChipTot b WHERE #TmpChipTran.wAgentCodeIn = b.rAgentCodeIn and #TmpChipTran.wCurrCode = b.wCurrCode),0)
 	END
 		
 	

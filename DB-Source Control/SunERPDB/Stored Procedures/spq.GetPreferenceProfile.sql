@@ -5,13 +5,29 @@ GO
 
 CREATE PROCEDURE [spq].[GetPreferenceProfile]
 (	
-		@pDeptCode  VARCHAR(20)='CAGE',
-		@pSysPage VARCHAR(30)='PitPad_CheckIn',
-		@pRefRID BIGINT='99000000113621',
+		@pDeptCode  VARCHAR(20)='',
+		@pSysPage VARCHAR(30)='',
+		@pRefRID BIGINT='1000049437',
 		@pRefTable   VARCHAR(50)   ='mAgent'
 )
 AS 
    BEGIN	  
+		
+	-----handle 關聯戶口
+	SET @pRefRID =ISNULL((SELECT DISTINCT r.PreferenceRefRid FROM SUNERP.dbo.RelationDtl AS rd 
+		INNER JOIN SUNERP.dbo.Relation AS r ON rd.RelationRid = r.RowID AND r.Relation = 'SELF'
+		INNER JOIN SUNERP.dbo.RelationDtl AS rd2 ON rd2.RelationRid = r.RowID
+		WHERE rd.RefTable like @pRefTable AND rd.RefRid = @pRefRID),@pRefRID)
+
+		
+		
+		
+	SET @pRefTable =ISNULL((SELECT DISTINCT r.PreferenceRefTable FROM SUNERP.dbo.RelationDtl AS rd 
+		INNER JOIN SUNERP.dbo.Relation AS r ON rd.RelationRid = r.RowID AND r.Relation = 'SELF'
+		INNER JOIN SUNERP.dbo.RelationDtl AS rd2 ON rd2.RelationRid = r.RowID
+		WHERE rd.RefTable like @pRefTable AND rd.RefRid = @pRefRID),@pRefTable)
+
+
 
 		CREATE TABLE #sPreferenceCombineName(
 			RowID BIGINT,
@@ -143,6 +159,8 @@ AS
 		
 
 
+
+		
 		;WITH ctePreferenceSceneTranGroupParentLst  AS (
 			  SELECT DISTINCT parent.RowID AS PreferenceSettingRID
 			 FROM dbo.PreferenceTran pt 
@@ -211,7 +229,37 @@ AS
      	 LEFT JOIN #sPreferenceCombineName pcn ON pcn.PreferenceCd=ps.ParentCd		
 		 LEFT JOIN #sPreferenceCombineName pcn2 ON pcn2.RowID=cteiml.PreferenceSettingRID	
 		 WHERE pt.RowID IS NULL
-	-- WHERE ps.PreferenceType='CUSTOM' 		 
+		 UNION ALL 
+		 --handle System data wType是Agent		 
+		 SELECT pt.PreferenceRID AS PreferenceSettingRID,
+			   pt.RowID AS PreferenceTranRID,		
+			   pt.RefTable,
+               auth.wAgentCodeIn  AS RefRid,		
+			   pcn2.HeaderPreferenceRID AS HeaderPreferenceRID,
+			   pcn2.HeaderPreferenceCName,
+			   pcn2.HeaderPreferenceType,
+			   CASE WHEN   pt.IsOther ='Y' THEN pcn2.CNameWithoutHeaderName else  pcn.CNameWithoutHeaderName END    AS  ParentPreferenceName,			
+			   CASE WHEN   pt.IsOther ='Y' THEN pt.RecValue ELSE CASE WHEN ps.PreferenceType ='SYSTEM' THEN   ps.CName + ' '+pt.RecValue  ELSE  ps.CName END END + CASE WHEN ISNULL(pt.Remark,'')!='' THEN ' ('+pt.Remark+')' ELSE '' END AS PreferenceName,
+               ps.PreferenceType,
+               CASE WHEN  ps.PreferenceType ='SYSTEM' THEN '' ELSE pt.IsLike END IsLike,		
+               pt.IsOther,
+               pt.Remark,
+               pt.SysPage,
+			   'N' IsMust,
+			   ps.PreferenceCd,
+			   CASE WHEN   pt.IsOther ='Y' THEN pt.PreferenceRID else   pcn.RowID  END  AS ParentSettingRID,
+			   CASE WHEN   pt.IsOther ='Y' THEN ps.PreferenceCd else   ps.ParentCd  END     ParentCd,
+               pt.UpdBy,
+               pt.UpdDT
+		FROM 	RollsMary.dbo.mAgent auth 			
+		INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn=auth.wUpLvlAgentCodeIn		
+		INNER JOIN dbo.PreferenceTran pt ON ma.wAgentCodeIn=pt.RefRid AND pt.RefTable='mAgent'  AND pt.PreferenceType='SYSTEM'
+		LEFT JOIN dbo.PreferenceSetting ps ON ps.RowID=pt.PreferenceRID AND ps.RecStatus='A'
+		LEFT JOIN #sPreferenceCombineName pcn ON pcn.PreferenceCd=ps.ParentCd		
+     	LEFT JOIN #sPreferenceCombineName pcn2 ON pcn2.RowID=pt.PreferenceRID		
+		WHERE pt.RecStatus='A' and auth.wAgentCodeIn=@pRefRID AND pcn2.HeaderPreferenceCName<>N'個人資料' AND  auth.wType='Auth'	
+
+
 	) 
 	SELECT cteResult.PreferenceSettingRID,
            cteResult.PreferenceTranRID,

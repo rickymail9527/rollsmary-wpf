@@ -418,5 +418,3 @@ BEGIN
 
 END
 GO
-GRANT EXECUTE ON  [apiGet].[SC_GetFloorPlan] TO [ITUserSU]
-GO

@@ -151,7 +151,8 @@ BEGIN
 	FROM #sTmpResult st
 	LEFT JOIN #sJsonList sjl
 	ON st.RowID = sjl.PitInfoRID
-	
+	ORDER BY st.UpdDT DESC
+    
 	IF OBJECT_ID('tempdb..#sTmpResult') IS NOT NULL
         DROP TABLE #sTmpResult;	
 

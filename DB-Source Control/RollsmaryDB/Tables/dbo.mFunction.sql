@@ -93,5 +93,3 @@ END
 GO
 ALTER TABLE [dbo].[mFunction] ADD CONSTRAINT [PK_mFunction] PRIMARY KEY CLUSTERED  ([wFunctionCd], [wActionType]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'INSERT/UPDATE/DELETE/PRINT/PREVIEW/UPDATEPRINT', 'SCHEMA', N'dbo', 'TABLE', N'mFunction', 'COLUMN', N'wActionType'
-GO

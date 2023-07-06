@@ -67,7 +67,7 @@ BEGIN
 			  (@pCreditEndDateFm IS  NULL OR wCreditEndDate >= @pCreditEndDateFm) AND
 			  (@pCreditEndDateTo IS NULL OR wCreditEndDate <= @pCreditEndDateTo) AND 
 			  (@pLineGrp = '' OR a.wLineGrp = @pLineGrp OR a.wViewGrp = @pLineGrp) AND	--20170516 R#30577 加上wLineGrp處理
-			  (a.wStatus='A' OR @pIncludeInactiveAccount='Y')
+			  (a.wStatus='A' OR (@pIncludeInactiveAccount='Y' AND a.wStatus <> 'T'))
 
 END
 

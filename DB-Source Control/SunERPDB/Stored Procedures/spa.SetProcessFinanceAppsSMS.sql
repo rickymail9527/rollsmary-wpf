@@ -44,6 +44,7 @@ CREATE PROCEDURE [spa].[SetProcessFinanceAppsSMS]
 */
 	@pActionType			CHAR(30), --
 	@pJsonData				NVARCHAR(MAX),
+	@pAppType				VARCHAR(20),
 	@pErrCode				INT = 0 OUTPUT,
 	@pErrMsg				NVARCHAR(200) OUTPUT,
 	@pReturnRID				BIGINT OUTPUT
@@ -119,6 +120,7 @@ BEGIN
 			BEGIN
 				EXEC SUNERP.spa.SetFinanceAppsSMS @pActionType = 'I',               -- char(1)
 													  @pJsonData = @pJsonData,                -- nvarchar(max)
+													  @pAppType = @pAppType,
 													  @pErrCode = @pErrCode OUTPUT,    -- int
 													  @pErrMsg = @pErrMsg OUTPUT,      -- nvarchar(200)
 													  @pReturnRID = @pReturnRID OUTPUT -- bigint
@@ -133,7 +135,8 @@ BEGIN
 
 			EXEC SUNERP.spa.SetFinanceAppsSMS @pActionType = 'U',               -- char(1)
 			                                  @pJsonData = @pJsonData,                -- nvarchar(max)
-			                                  @pErrCode = @pErrCode OUTPUT,    -- int
+			                                  @pAppType = @pAppType,
+											  @pErrCode = @pErrCode OUTPUT,    -- int
 			                                  @pErrMsg = @pErrMsg OUTPUT,      -- nvarchar(200)
 			                                  @pReturnRID = @pReturnRID OUTPUT -- bigint
 		END
@@ -150,7 +153,8 @@ BEGIN
 			
 			EXEC SUNERP.spa.SetFinanceAppsSMS @pActionType = 'R',               -- char(1)
 			                                  @pJsonData = @pJsonData,                -- nvarchar(max)
-			                                  @pErrCode = @pErrCode OUTPUT,    -- int
+			                                  @pAppType = @pAppType,
+											  @pErrCode = @pErrCode OUTPUT,    -- int
 			                                  @pErrMsg = @pErrMsg OUTPUT,      -- nvarchar(200)
 			                                  @pReturnRID = @pReturnRID OUTPUT -- bigint
 		END
@@ -166,7 +170,8 @@ BEGIN
 
 			EXEC SUNERP.spa.SetFinanceAppsSMS @pActionType = 'R',               -- char(1)
 			                                  @pJsonData = @pJsonData,                -- nvarchar(max)
-			                                  @pErrCode = @pErrCode OUTPUT,    -- int
+			                                  @pAppType = @pAppType,
+											  @pErrCode = @pErrCode OUTPUT,    -- int
 			                                  @pErrMsg = @pErrMsg OUTPUT,      -- nvarchar(200)
 			                                  @pReturnRID = @pReturnRID OUTPUT -- bigint
 		END

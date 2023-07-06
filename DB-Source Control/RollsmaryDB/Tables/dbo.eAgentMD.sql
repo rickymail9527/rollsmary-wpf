@@ -14,8 +14,8 @@ CREATE TABLE [dbo].[eAgentMD]
 [wAuthDt] [datetime2] NOT NULL,
 [wEditCount] [int] NOT NULL,
 [wFollowDt] [date] NOT NULL,
-[wIDNo] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentMD_wIDNo] DEFAULT ('')
-) ON [OLTP_DFG]
+[wIDNo] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF_eAgentMD_wIDNo] DEFAULT ('')
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -90,5 +90,5 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eAgentMD] ADD CONSTRAINT [PK_eAgentMD] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[eAgentMD] ADD CONSTRAINT [PK_eAgentMD] PRIMARY KEY CLUSTERED ([RowID])
 GO

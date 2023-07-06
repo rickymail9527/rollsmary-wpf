@@ -65,12 +65,13 @@ BEGIN
 		ma.wType,
 		ma.wAuthIdentity
 	FROM Rollsmary.dbo.eUsrSMSTel eust
-	INNER JOIN RollsMary.dbo.mAgent ma ON eust.wAgentCodeIn = ma.wAgentCodeIn AND ma.wStatus = 'A'
+	INNER JOIN RollsMary.dbo.mAgent ma ON eust.wAgentCodeIn = ma.wAgentCodeIn AND ma.wStatus IN ('A', 'I')
 	INNER JOIN SUNERP.dbo.FinAppLoginInfo ali ON ali.DialCode = eust.wDialCode AND ali.Tel = eust.wTel AND ali.IsActive = 'Y'
 	WHERE eust.wDialCode = @pDialCode
 	AND eust.wTel = @pTel
 	AND eust.wSMSGrp = 'TEL_GRP_APP' 
 	AND eust.wStatus <> 'T'
+	
 	
 	---------------------------------------------
 
@@ -84,14 +85,14 @@ BEGIN
 		FROM RollsMary.dbo.mAgent ma 
 		WHERE ma.wAgentCodeIn IN (
 			SELECT wUpLvlAgentCodeIn AS wAgentCodeIn FROM @sTempTable_RelatedAgent WHERE wType = 'AUTH'
-		) AND ma.wStatus = 'A'
+		) AND ma.wStatus IN ('A', 'I')
 		UNION
 		SELECT 
 			ma.wAgentCodeIn  AS wAgentCodeIn
 		FROM RollsMary.dbo.mAgent ma 
 		WHERE ma.wUpLvlAgentCodeIn IN (
 			SELECT wAgentCodeIn FROM @sTempTable_RelatedAgent WHERE wType = 'AGENT'
-		) AND ma.wStatus = 'A'
+		) AND ma.wStatus IN ('A', 'I')
 	)
 	INSERT INTO @sTempTable_RelatedAgentPhoneNo (
 		wDialCode,
@@ -107,7 +108,6 @@ BEGIN
 	INNER JOIN cteTempAgentCodeIn cta ON cta.wAgentCodeIn = eust.wAgentCodeIn
 	WHERE eust.wSMSGrp = 'TEL_GRP_APP' 
 	AND eust.wStatus <> 'T'
-
 	---------------------------------------------
 
 	;WITH cteTtrapn_d AS (
@@ -146,7 +146,7 @@ BEGIN
 					AND CASE WHEN wCode = 'AGENT' THEN wCode ELSE 'AUTH' END = ma2.wType AND CASE WHEN wCode = 'AGENT' THEN '' ELSE wCode END = ISNULL(ma2.wAuthIdentity, '')
 				)
 			FROM @sTempTable_RelatedAgentPhoneNo ttrapn
-			INNER JOIN Rollsmary.dbo.mAgent ma2 ON ma2.wAgentCodeIn = ttrapn.wAgentCodeIn AND ma2.wStatus = 'A'
+			INNER JOIN Rollsmary.dbo.mAgent ma2 ON ma2.wAgentCodeIn = ttrapn.wAgentCodeIn AND ma2.wStatus IN ('A', 'I')
 			WHERE ttrapn.wDialCode = ttrapn_d.wDialCode AND ttrapn.wTel = ttrapn_d.wTel
 			FOR XML PATH('')
 		), 1, 1, '') AS wAgentCode,
@@ -154,7 +154,7 @@ BEGIN
 			SELECT DISTINCT
 				',' + ma2.wAgentCode_Old
 			FROM @sTempTable_RelatedAgentPhoneNo ttrapn
-			INNER JOIN Rollsmary.dbo.mAgent ma2 ON ma2.wAgentCodeIn = ttrapn.wAgentCodeIn AND ma2.wStatus = 'A'
+			INNER JOIN Rollsmary.dbo.mAgent ma2 ON ma2.wAgentCodeIn = ttrapn.wAgentCodeIn AND ma2.wStatus IN ('A', 'I')
 			WHERE ttrapn.wDialCode = ttrapn_d.wDialCode AND ttrapn.wTel = ttrapn_d.wTel
 			FOR XML PATH('')
 		), 1, 1, '') AS wAgentCode_Old,
@@ -169,7 +169,7 @@ BEGIN
 		'AGENT' AS wType,
 		'' AS wADAccount
 	FROM cteTtrapn_d ttrapn_d 
-	INNER JOIN Rollsmary.dbo.mAgent ma ON ttrapn_d.wAgentCodeInForCName = ma.wAgentCodeIn AND ma.wStatus = 'A'
+	INNER JOIN Rollsmary.dbo.mAgent ma ON ttrapn_d.wAgentCodeInForCName = ma.wAgentCodeIn AND ma.wStatus IN ('A', 'I')
 	WHERE NOT (ttrapn_d.wDialCode = @pDialCode AND ttrapn_d.wTel = @pTel)
 
 	---------------------------------------------

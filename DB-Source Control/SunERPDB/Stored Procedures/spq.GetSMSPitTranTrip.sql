@@ -42,103 +42,115 @@ BEGIN
     
     --PRINT dbo.fnUTC8Now();
 
-    DECLARE @sRtn TABLE
-    (
-        RowID                    BIGINT,
-        TripRid                  BIGINT,
-        TripTitle                NVARCHAR(30),
-        TripStartDateTime        DATETIME2(7),
-        TripEndDateTime          DATETIME2(7),
-        TripPlayType             NVARCHAR(10),
-        TripType                 VARCHAR(10),
-        TripRemark               NVARCHAR(200),
-        TripStatus               CHAR(1),
-        LastTripRid              BIGINT,
-        AgentCodeIn              VARCHAR(14),
-        AgentCode                NVARCHAR(20),
-        AgentCode_Display        NVARCHAR(30),
-        AgentName                NVARCHAR(50),
-        AgentNickName            NVARCHAR(40),
-        AgentWrittenLang         VARCHAR(50),
-        CustName                 NVARCHAR(50),
-        RollCount                INT,
+	DECLARE @sRtn TABLE
+	(
+		RowID                    BIGINT,
+		TripRid                  BIGINT,
+		TripTitle                NVARCHAR(30),
+		TripStartDateTime        DATETIME2(7),
+		TripEndDateTime          DATETIME2(7),
+		TripPlayType             NVARCHAR(10),
+		TripType                 VARCHAR(10),
+		TripRemark               NVARCHAR(200),
+		TripStatus               CHAR(1),
+		LastTripRid              BIGINT,
+		AgentCodeIn              VARCHAR(14),
+		AgentCode                NVARCHAR(20),
+		AgentCode_Display        NVARCHAR(30),
+		AgentName                NVARCHAR(50),
+		AgentNickName            NVARCHAR(40),
+		AgentWrittenLang         VARCHAR(50),
+		CustName                 NVARCHAR(50),
+		RollCount                INT,
 		IsCageFirst              VARCHAR(1),
-        IsGrpFirst               VARCHAR(1),
-        Capital                  NUMERIC(18, 4),
-        CurrCode                 VARCHAR(3),
-        CustWinLoss              NUMERIC(18, 4),
-        CustWinLossHKD         NUMERIC(18, 4),
-        RecStatus                VARCHAR(1),
-        StartTime                DATETIME2(7),
-        EndTime                  DATETIME2(7),
-        RealStartTime            DATETIME2(7),
-        RealEndTime              DATETIME2(7),
-        ThisWinLoss              NUMERIC(18, 4),
-        WinLoss                  NUMERIC(18, 4),
-        Rolling                  NUMERIC(18, 4),
-        DaysAfterLastCheckIn     INT,
-        DaysAfterLastCheckInComp NVARCHAR(30),
-        DaysAfterLastCheckInDate DATETIME2(7),
-        PlayType                 VARCHAR(10),
-        DaysAfterAgentCreated    INT,
-        Country                  NVARCHAR(100),
-        Province                 NVARCHAR(20),
-        City                     NVARCHAR(20),
-        County                   NVARCHAR(20),
-        Street                   NVARCHAR(20),
-        CRMAgentIdentity         VARCHAR(20),
-        FinishAdviceComplaint    INT,
-        TotalAdviceComplaint     INT,
-        TotalRolling             NUMERIC(18, 4),
-        TotalWinLoss             NUMERIC(18, 4),
-        MaxRollingKey            NUMERIC(18, 4),
-		LastTripStartDateTime	 DATETIME2,
-		LastTripEndDateTime		 DATETIME2,
-        LastTripCapital          NUMERIC(18, 4),
-        LastTripWinLoss          NUMERIC(18, 4),
-        LastTripRolling          NUMERIC(22, 4),
-        GiftAmount               NUMERIC(18, 4),
-        LastGiftAmount           NUMERIC(18, 4),
-        AdviceComplaintType      VARCHAR(30),
-        AdviceComplaintRowID     BIGINT,
-        GiftRid                  BIGINT,
-        LastGiftRid              BIGINT,
-        ContactRemark            NVARCHAR(4000),
-        OnSiteRemark             NVARCHAR(4000),
-        CustRemark               NVARCHAR(500),
-        OnSiteContactDatetime    DATETIME2(7),
-        OnSiteUsrCName           NVARCHAR(30),
-        OnSiteUsrId              VARCHAR(15),
-        FollowContactDatetime    DATETIME2(7),
-        FollowUsrCName           NVARCHAR(30),
-        FollowUsrId              VARCHAR(15),
-        BPlayRefNo               VARCHAR(15),
-        BPlayAgentPortionStr     NVARCHAR(300),
-        ThisRolling              NUMERIC(18, 4),
-        OperateType              VARCHAR(5),
-        SuggestCompAmt           NUMERIC(18, 4),
-        InputType                VARCHAR(10),
-        CheckInSMS               CHAR(1),
-        CheckOutSMS              CHAR(1),
-        EditSMS                  CHAR(1),
-        AddCapitalSMS            CHAR(1),
-        PotentialSMS             CHAR(1),
-        FollowSMS                CHAR(1),
-        ThisCompNo               INT,
-        ThisCageCodeIn           VARCHAR(14),
-		IsHighValued			 VARCHAR(1),
-		IsStar					 VARCHAR(1),
-		IsCredit				 VARCHAR(1),
-		SourceType	             NVARCHAR(30),
-		SourceLocation	         NVARCHAR(50),
+		IsGrpFirst               VARCHAR(1),
+		Capital                  NUMERIC(18, 4),
+		CurrCode                 VARCHAR(3),
+		CustWinLoss              NUMERIC(18, 4),
+		CustWinLossHKD           NUMERIC(18, 4),
+		RecStatus                VARCHAR(1),
+		StartTime                DATETIME2(7),
+		EndTime                  DATETIME2(7),
+		RealStartTime            DATETIME2(7),
+		RealEndTime              DATETIME2(7),
+		ThisWinLoss              NUMERIC(18, 4),
+		WinLoss                  NUMERIC(18, 4),
+		Rolling                  NUMERIC(18, 4),
+		DailyClientCount         INT,
+        DailyTtlClientCount      INT,
+        TtlAgentCount            INT,
+        VIPCount                 INT,
+        VVIPCount                INT,
+        ShareCount               INT,
+        OtherCount               INT,
+		DaysAfterLastCheckIn     INT,
+		DaysAfterLastCheckInComp NVARCHAR(30),
+		DaysAfterLastCheckInDate DATETIME2(7),
+		PlayType                 VARCHAR(10),
+		DaysAfterAgentCreated    INT,
+		Country                  NVARCHAR(100),
+		Province                 NVARCHAR(20),
+		City                     NVARCHAR(20),
+		County                   NVARCHAR(20),
+		Street                   NVARCHAR(20),
+		CRMAgentIdentity         VARCHAR(20),
+		FinishAdviceComplaint    INT,
+		TotalAdviceComplaint     INT,
+		TotalRolling             NUMERIC(18, 4),
+		TotalWinLoss             NUMERIC(18, 4),
+		MaxRollingKey            NUMERIC(18, 4),
+		LastTripStartDateTime    DATETIME2,
+		LastTripEndDateTime      DATETIME2,
+		LastTripCapital          NUMERIC(18, 4),
+		LastTripWinLoss          NUMERIC(18, 4),
+		LastTripRolling          NUMERIC(22, 4),
+		GiftAmount               NUMERIC(18, 4),
+		LastGiftAmount           NUMERIC(18, 4),
+		AdviceComplaintType      VARCHAR(30),
+		AdviceComplaintRowID     BIGINT,
+		GiftRid                  BIGINT,
+		LastGiftRid              BIGINT,
+		ContactRemark            NVARCHAR(4000),
+		OnSiteRemark             NVARCHAR(4000),
+		CustRemark               NVARCHAR(500),
+		OnSiteContactDatetime    DATETIME2(7),
+		OnSiteUsrCName           NVARCHAR(30),
+		OnSiteUsrId              VARCHAR(15),
+		FollowContactDatetime    DATETIME2(7),
+		FollowUsrCName           NVARCHAR(30),
+		FollowUsrId              VARCHAR(15),
+		FollowTeam               NVARCHAR(30),
+		IsAbsent                 CHAR(1),
+		AbsentRemark             NVARCHAR(3800),
+		BPlayRefNo               VARCHAR(15),
+		BPlayAgentPortionStr     NVARCHAR(300),
+		ThisRolling              NUMERIC(18, 4),
+		OperateType              VARCHAR(5),
+		SuggestCompAmt           NUMERIC(18, 4),
+		InputType                VARCHAR(10),
+		CheckInSMS               CHAR(1),
+		CheckOutSMS              CHAR(1),
+		EditSMS                  CHAR(1),
+		AddCapitalSMS            CHAR(1),
+		PotentialSMS             CHAR(1),
+		FollowSMS                CHAR(1),
+		ThisCompNo               INT,
+		ThisCageCodeIn           VARCHAR(14),
+		IsHighValued             VARCHAR(1),
+		IsStar                   VARCHAR(1),
+		IsCredit                 VARCHAR(1),
+		SourceType               NVARCHAR(30),
+		SourceLocation           NVARCHAR(50),
 		AccountType              VARCHAR(15),
 		LevelType                NVARCHAR(15),
-		CompNo					 INT,
-		LineGrpCompCName		 NVARCHAR(40),
-		CustAgentType			 VARCHAR(15),
-		PitAuthType				 VARCHAR(10),
-		CustType				 VARCHAR(10)
-    );
+		CompNo                   INT,
+		LineGrpCompCName         NVARCHAR(40),
+		CustAgentType            VARCHAR(15),
+		PitAuthType              VARCHAR(10),
+		CustType                 VARCHAR(10),
+		RollTranNo               VARCHAR(14),
+		IsHiddenPlay			 CHAR(1)
+	);
     --SELECT * FROM @sRtn sr;
     --RETURN;
 
@@ -168,6 +180,13 @@ BEGIN
             @sThisWinLoss NUMERIC(18, 4),
             @sWinLoss NUMERIC(18, 4),
             @sRolling NUMERIC(18, 4),
+			@sDailyClientCount INT,
+            @sDailyTtlClientCount INT,
+			@sTtlAgentCount INT,
+            @sVVIPCount INT,
+            @sVIPCount INT,
+            @sShareCount INT,
+            @sOtherCount INT,
             @sTotalWinLoss NUMERIC(18, 4),
             @sTotalRolling NUMERIC(18, 4),
             @sMaxRollingKey NUMERIC(18, 4),
@@ -206,6 +225,8 @@ BEGIN
             @sFollowUsrCName NVARCHAR(30),
             @sFollowContactDatetime DATETIME2(7),
             @sFollowTeam NVARCHAR(30),
+			@sIsAbsent CHAR(1),
+			@sAbsentRemark NVARCHAR(3800),
             @sBPlayRefNo VARCHAR(15) = '',
             @sBPlayRowID AS BIGINT,
             @sBPlayDtlRowID AS BIGINT,
@@ -277,12 +298,14 @@ BEGIN
 
     DECLARE @sTmpPitTranCapital TABLE
     (
-        SeqNo       INT,
-        RecType     VARCHAR(10),
-        LeaveAction NVARCHAR(50),
-        Amt         NUMERIC(18, 4),
-        DisplayType NVARCHAR(50),
-        RecCat      VARCHAR(3)
+		SeqNo           INT,
+		RecType         VARCHAR(10),
+		LeaveActionCode VARCHAR(10),
+		LeaveAction     NVARCHAR(50),
+		Amt             NUMERIC(18, 4),
+		DisplayTypeCode VARCHAR(10),
+		DisplayType     NVARCHAR(50),
+		RecCat          VARCHAR(3)
     );
 
 	DECLARE @sAllCurrList TABLE
@@ -844,7 +867,8 @@ BEGIN
 			   AND etd.wStatus <> 'T'
         WHERE ecwlt.CheckInDT < @sTripStartDateTime
               AND ert.wAgentCodeIn = @sAgentCodeIn
-			  AND ecwlt.RecStatus <> 'D' AND etd.wTripRid IS NOT NULL
+			  AND ecwlt.RecStatus <> 'D' 
+			  --AND etd.wTripRid IS NOT NULL
         ORDER BY ecwlt.CheckInDT DESC;
 
         --SELECT @sLastTripRid = ISNULL(slt.wTripRid, IIF(ISNULL(slt.RowID, 0) = 0, 0, -1))
@@ -1724,11 +1748,37 @@ BEGIN
     END;
 
     -- 本月轉碼場數, 本月轉碼數
-    SELECT @sRollCount      = COUNT(DISTINCT wTranNo),
+    SELECT /*@sRollCount      = COUNT(DISTINCT wTranNo),*/
            @sThisMthRolling = SUM(wRolling * wFxRate)
     FROM #sAllRollTranByAgentCodeIn WITH (NOLOCK)
     WHERE wAgentCodeIn = @sAgentCodeIn
           AND wPeriodCodeIn LIKE '%' + @sYearMth + '%';
+
+	-- OP#40848, Trip SMS 前行程資訊 - 本月入場第x場 Logic優化, 2020-09-30
+	--DECLARE @sThisPitDate DATE;
+	--SELECT @sThisPitDate = pt.PitDate FROM dbo.PitTran AS pt
+	--WHERE pt.RowID = @pRowID;
+
+	--SELECT @sRollCount = COUNT(DISTINCT pt.RowID)
+	--FROM dbo.PitTran        AS pt
+	--INNER JOIN dbo.PitShift AS ps
+	--	ON pt.CompNo = ps.CompNo
+	--	   AND ps.CageCodeIn = pt.CageCodeIn
+	--	   AND ps.PitYear = pt.PitYear
+	--	   AND ps.PitMonth = pt.PitMonth
+	--	   AND ps.PitDate = @sThisPitDate
+	--WHERE pt.RecStatus <> 'D'
+	--	  AND pt.AgentCodeIn = @sAgentCodeIn;
+
+	SELECT @sRollCount = COUNT(DISTINCT pt2.RowID)
+	FROM dbo.PitTran       AS pt
+	INNER JOIN dbo.PitTran AS pt2
+		ON pt2.PitYear = pt.PitYear
+		   AND pt2.PitMonth = pt.PitMonth
+		   AND pt2.AgentCodeIn = pt.AgentCodeIn
+		   AND pt2.CheckInDT <= pt.CheckInDT
+	WHERE pt.RowID = @pRowID
+		  AND pt2.RecStatus <> 'D';
 
     WITH cteAdviceAndComplaint AS
     (
@@ -1864,7 +1914,9 @@ BEGIN
            @sFollowUsrCName        = ISNULL(mu2.wCName, ''),
            @sFollowContactDatetime = emn.wFollowDt,
            @sFollowUsrId           = ISNULL(mu2.wUsrId, ''),
-           @sFollowTeam            = ISNULL(mt.wName, '')
+           @sFollowTeam            = ISNULL(mt.wName, ''),
+		   @sIsAbsent			   = emn.wIsAbsent,
+		   @sAbsentRemark		   = emn.wAbsentRemark
     FROM dbo.PitTran                         AS ecwlt
     INNER JOIN Rollsmary.dbo.eMDContactNotes AS emn
         ON ecwlt.RollTranNo = emn.wRollTranNo
@@ -1951,7 +2003,159 @@ BEGIN
 							   )
 	FROM cteData AS d;
 
-    WITH ctePitTranSMS AS
+	--OP#43915 [Sunpeople MSG] 在場人數
+	BEGIN
+		DECLARE @sDate DATE, @sCompNo INT, @sCageCodeIn VARCHAR(14)
+
+		SELECT @sDate = ps.PitDate
+		,@sCompNo = ps.CompNo
+		,@sCageCodeIn = ps.CageCodeIn
+		FROM dbo.PitTran AS ps 
+		WHERE ps.RowID = @pRowID;
+
+		WITH cteAllRollTran AS
+		(
+			SELECT RowID,
+				   wTranNo,
+				   wAgentCodeIn,
+				   wCageCodeIn,
+				   wAgentStaffName,
+				   wCompNo,
+				   wStatus,
+				   wStatus_Place,
+				   wShowType
+			FROM Rollsmary.arch.vwRollTran WITH (NOLOCK)
+			UNION ALL
+			SELECT RowID,
+				   wTranNo,
+				   wAgentCodeIn,
+				   wCageCodeIn,
+				   wAgentStaffName,
+				   wCompNo,
+				   wStatus,
+				   wStatus_Place,
+				   wShowType
+			FROM Rollsmary.dbo.eRollTran WITH (NOLOCK)
+		)
+		SELECT DISTINCT
+			   rt.RowID,
+			   rt.wTranNo,
+			   rt.wAgentCodeIn,
+			   rt.wCageCodeIn,
+			   rt.wAgentStaffName,
+			   rt.wCompNo,
+			   rt.wStatus,
+			   rt.wStatus_Place,
+			   rt.wShowType
+		INTO #sAllRollTranByCompNo
+		FROM cteAllRollTran AS rt
+		WHERE (
+				  rt.wCompNo = @sCompNo
+				  AND rt.wCageCodeIn = @sCageCodeIn
+			  )
+			  AND NOT (
+						  rt.wStatus = 'C'
+						  AND rt.wStatus_Place = 'C'
+					  )
+		
+		-- 在場戶口人數
+		SELECT @sTtlAgentCount = COUNT(DISTINCT rt.wAgentCodeIn)
+		FROM #sAllRollTranByCompNo AS rt WITH (NOLOCK)
+		WHERE rt.wCompNo = @sCompNo
+			  AND rt.wCageCodeIn = @sCageCodeIn
+			  AND NOT (
+						  rt.wStatus = 'C'
+						  AND rt.wStatus_Place = 'C'
+					  )
+			  AND ISNULL(rt.wShowType, '') IN ( '', 'BX', 'E' )
+
+		;WITH cteAllCustWinLossTran AS
+		(
+			SELECT pt.RecStatus,
+				   pt.CompNo,
+				   pt.CageCodeIn,
+				   pt.PitDate
+			FROM dbo.PitTran AS pt
+		)
+		SELECT @sDailyClientCount    = SUM(   CASE
+												  WHEN cwt.RecStatus = 'A'
+													   AND cwt.CompNo = @sCompNo
+													   AND cwt.CageCodeIn = @sCageCodeIn THEN 1
+												  ELSE 0
+											  END
+										  ),
+			   @sDailyTtlClientCount = SUM(CASE WHEN cwt.CompNo = @sCompNo AND cwt.CageCodeIn = @sCageCodeIn THEN 1 ELSE 0 END)
+		FROM cteAllCustWinLossTran AS cwt WITH (NOLOCK)
+		WHERE cwt.PitDate = @sDate
+
+		--VIP,VVIP 股東人數
+		;WITH cteAgent AS
+		(
+			SELECT DISTINCT
+				   rt.wAgentCodeIn
+			FROM #sAllRollTranByCompNo AS rt WITH (NOLOCK)
+			WHERE rt.wCompNo = @sCompNo
+				  AND rt.wCageCodeIn = @sCageCodeIn
+				  AND NOT (
+							  rt.wStatus = 'C'
+							  AND rt.wStatus_Place = 'C'
+						  )
+		),cteAgentCredit AS
+		(
+			SELECT SUM(CASE WHEN ISNULL(ac.wCapitalAmt, 0) > 0 THEN 1 ELSE 0 END) AS wShareCount
+			FROM Rollsmary.dbo.vwAgentCredit AS ac WITH (NOLOCK)
+			INNER JOIN cteAgent              AS a
+				ON ac.wAgentCodeIn = a.wAgentCodeIn
+			WHERE ac.wStatus = 'O'
+		)
+		SELECT @sVIPCount   = SUM(CASE WHEN ma.wAccountType = 'VIP' THEN 1 ELSE 0 END),
+			   @sVVIPCount  = SUM(CASE WHEN ma.wAccountType = 'VVIP' THEN 1 ELSE 0 END),
+			   @sShareCount =
+			(
+				SELECT cteAgentCredit.wShareCount FROM cteAgentCredit
+			)
+		FROM cteAgent                   AS ca
+		INNER JOIN Rollsmary.dbo.mAgent AS ma
+			ON ca.wAgentCodeIn = ma.wAgentCodeIn
+
+		--其他人數
+		;
+
+		WITH cteAgent AS
+		(
+			SELECT DISTINCT
+				   rt.wAgentCodeIn
+			FROM #sAllRollTranByCompNo AS rt WITH (NOLOCK)
+			WHERE rt.wCompNo = @sCompNo
+				  AND rt.wCageCodeIn = @sCageCodeIn
+				  AND NOT (
+							  rt.wStatus = 'C'
+							  AND rt.wStatus_Place = 'C'
+						  )
+		),cteAgentNotCredit AS
+		(
+			SELECT a.wAgentCodeIn
+			FROM cteAgent                         AS a
+			LEFT JOIN Rollsmary.dbo.vwAgentCredit AS ac WITH (NOLOCK)
+				ON ac.wAgentCodeIn = a.wAgentCodeIn
+				   AND ac.wStatus = 'O'
+				   AND ISNULL(ac.wCapitalAmt, 0) > 0
+			WHERE ac.wAgentCodeIn IS NULL
+		)
+		SELECT @sOtherCount = COUNT(*)
+		FROM cteAgentNotCredit         AS ca
+		LEFT JOIN Rollsmary.dbo.mAgent AS ma
+			ON ca.wAgentCodeIn = ma.wAgentCodeIn
+			   AND
+			   (
+				   ma.wAccountType = 'VIP'
+				   OR ma.wAccountType = 'VVIP'
+			   )
+		WHERE ma.wAgentCodeIn IS NULL;
+	END
+
+
+    ;WITH ctePitTranSMS AS
     (
         SELECT ROW_NUMBER() OVER (PARTITION BY cwt.RowID ORDER BY pts.UUID DESC) AS RN,
                cwt.RowID,
@@ -2005,6 +2209,13 @@ BEGIN
 		   ISNULL(@sThisWinLoss, 0)                                                                                   AS ThisWinLoss,
 		   ISNULL(@sWinLoss, 0)                                                                                       AS WinLoss,
 		   ISNULL(@sRolling, 0)                                                                                       AS Rolling,
+		   @sDailyClientCount																						  AS DailyClientCount,
+           @sDailyTtlClientCount																					  AS DailyTtlClientCount,
+           @sTtlAgentCount																							  AS TtlAgentCount,
+           @sVIPCount																								  AS VIPCount,
+           @sVVIPCount																								  AS VVIPCount,
+           @sShareCount																								  AS ShareCount,
+           @sOtherCount																								  AS OtherCount,
 		   ISNULL(@sDaysAfterLastCheckIn, 0)                                                                          AS DaysAfterLastCheckIn,
 		   ISNULL(@sDaysAfterLastCheckInComp, '')                                                                     AS DaysAfterLastCheckInComp,
 		   @sDaysAfterLastCheckInDate                                                                                 AS DaysAfterLastCheckInDate,
@@ -2041,6 +2252,9 @@ BEGIN
 		   @sFollowContactDatetime                                                                                    AS FollowContactDatetime,
 		   @sFollowUsrCName                                                                                           AS FollowUsrCName,
 		   @sFollowUsrId                                                                                              AS FollowUsrId,
+		   @sFollowTeam																								  AS FollowTeam,
+		   @sIsAbsent																								  AS IsAbsent,
+		   @sAbsentRemark																							  AS AbsentRemark,
 		   @sBPlayRefNo                                                                                               AS BPlayRefNo,
 		   @sAgentPortionStr                                                                                          AS BPlayAgentPortionStr,
 		   ISNULL(@sThisRolling, 0)                                                                                   AS ThisRolling,
@@ -2066,7 +2280,9 @@ BEGIN
 		   mclg.wLineGrpCompCName                                                                                     AS LineGrpCompCName,
 		   cwt.AgentType                                                                                              AS CustAgentType,
 		   cwt.PitAuthType                                                                                            AS PitAuthType,
-		   ptc.CustType																								  AS CustType
+		   ptc.CustType																								  AS CustType,
+		   cwt.RollTranNo																							  AS RollTranNo,
+		   ert.wIsHiddenPlay																						  AS IsHiddenPlay
     FROM #sCustWinLossTran            AS cwt
     INNER JOIN ctePitTranSMS          AS pts
         ON pts.RowID = cwt.RowID
@@ -2125,6 +2341,9 @@ BEGIN
     --    DROP TABLE #sTmpPitTranCapital;
     --IF OBJECT_ID('tempdb..#tmpAgentCustWinLoss') IS NOT NULL
     --    DROP TABLE #tmpAgentCustWinLoss;
+	IF OBJECT_ID('tempdb..#sAllRollTranByCompNo') IS NOT NULL
+        DROP TABLE #sAllRollTranByCompNo;
+	
 END;
 
 

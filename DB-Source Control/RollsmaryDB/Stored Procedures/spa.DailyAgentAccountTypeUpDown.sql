@@ -1204,7 +1204,8 @@ AS
 					ma.wRelativeDepartment, ma.wAgentCreateAmt, ma.wOperateBidPwd, ma.wPercentAgent, ma.wPercentPlayer,
 					ma.wIsDirectCreditAcc, ma.wNoIVR, ma.wImportRid, ma.wFormNumber, ma.wViewGrp, ma.wWeChat, ma.wIDExpireDate,
 					ma.wExpTerminate, ma.wExpAutoTransfer, ma.wSMS_Remark, ma.wWhatsapp, ma.wLine, ma.wExpireDatetime,
-					ma.wEliteMember, ma.wOthersIDType, ma.wTelebetCurrCode, ma.wIsSysTelbPw, ma.wTelbCashType,
+					ma.wEliteMember, ma.wOthersIDType,
+					ma.wTelebetCurrCode, ma.wIsSysTelbPw, ma.wTelbCashType,
 					ma.wLvl2CreditContractNo 
 			FROM dbo.mAgent ma
 			INNER JOIN eAgentAccountTypeTran att
@@ -1213,7 +1214,7 @@ AS
 				 att.wBatchNo = @sBatchNo
 				 AND ma.wAccountType != att.wAccountTypeTo
 		FOR XML RAW('Record'), ROOT('DataSet'));
-    
+
 		INSERT INTO #sAgentSet 
 		EXEC spa.SetAgent @pXML = @dAgentDataXml, -- xml
 			@pActionType = 'U', -- char(1)
@@ -1773,5 +1774,6 @@ AS
 		  DROP TABLE #sAgentSoleRolling;  
     
     END;
+
 
 GO

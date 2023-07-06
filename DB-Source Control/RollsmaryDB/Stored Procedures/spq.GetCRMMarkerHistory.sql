@@ -67,7 +67,7 @@ BEGIN
 		And
 			wAgentCodeIn = @pAgentCodeIn
 		And
-			wTranType IN ('CIR','IR','SR')
+			wTranType IN ('CIR','IR','SR','PR')
 		And
 			ISNULL(wIsVoid,'')!='Y'
 		And 
@@ -97,6 +97,7 @@ BEGIN
 	)
 	SELECT ROW_NUMBER() OVER(ORDER BY wRefNo ) as RowID,* FROM cteMarker
 END
+
 
 
 

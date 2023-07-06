@@ -1045,7 +1045,7 @@ BEGIN
 	          @sHasSpecialApprovedCredit , -- wHasSpecialApprovedCredit - char(1)
 	          @sHasCreditExpired , -- wHasCreditExpired - char(1)
 	          @sIsSeniorAccount , -- wIsSeniorAccount - char(1)
-	          @sActivePeriodInDays , -- wActivePeriodInDays - int
+	          ISNULL(@sActivePeriodInDays, 0) , -- wActivePeriodInDays - int
 	          @sHasMacau , -- wHasMacau - char(1)
 	          @sHasAustralia , -- wHasAustralia - char(1)
 	          @sHasManila , -- wHasManila - char(1)

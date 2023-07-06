@@ -83,7 +83,7 @@ BEGIN
 		AND
          	iou.wStatus = 'O'
 		AND
-         	iou.wTranType IN ('SO','IO','CIO')
+         	iou.wTranType IN ('SO','IO','CIO','PO')
 		GROUP BY
 			iou.wCompNo, c.wCName, a.wCName, a.wAgentCode, iou.wAgentCodeIn, a.wSort1 ,a.wSort2, a.wSort3
 		ORDER BY
@@ -104,7 +104,7 @@ BEGIN
             AND
             	wCurDateTime <= @pDateTime
 			AND
-    	     	iou.wTranType IN ('SO','IO','CIO')
+    	     	iou.wTranType IN ('SO','IO','CIO','PO')
             AND
             	(
             		iou.wStatus = 'O'
@@ -115,7 +115,7 @@ BEGIN
             	iou.wAgentCodeIn, iou.wRefNo
         ), cteBackDayTotSetAmt AS (
 			SELECT
-				iou.wCompNo, iou.wAgentCodeIn, SUM(CASE WHEN wTranType IN ('SO','IO','CIO') THEN 1 ELSE -1 END * wAmountHKD) AS wAmount
+				iou.wCompNo, iou.wAgentCodeIn, SUM(CASE WHEN wTranType IN ('SO','IO','CIO','PO') THEN 1 ELSE -1 END * wAmountHKD) AS wAmount
 		    FROM
     			eIOUTran iou WITH (NOLOCK)
 	        INNER JOIN
@@ -129,7 +129,7 @@ BEGIN
             GROUP BY
             	iou.wCompNo, iou.wAgentCodeIn
             HAVING
-            	SUM(CASE WHEN wTranType IN ('SO','IO','CIO') THEN 1 ELSE -1 END * wAmountHKD) > 0
+            	SUM(CASE WHEN wTranType IN ('SO','IO','CIO','PO') THEN 1 ELSE -1 END * wAmountHKD) > 0
         )
 
 		

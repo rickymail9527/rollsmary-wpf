@@ -55,7 +55,12 @@ BEGIN
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
 		IsEnableContact		CHAR(1),
-		ContactType			VARCHAR(50)
+		ContactType			VARCHAR(50),
+		IsAnonymous			CHAR(1),
+		AnonymousName		VARCHAR(5),
+		MemberClubCode			VARCHAR(30), -- added on 02/11/2020
+		MemberCodeID			VARCHAR(50), -- added on 02/11/2020
+		PitRemark				NVARCHAR(500) -- added on 05/11/2021
     );
 
 	SET @sBeginTranCount = @@trancount;
@@ -93,7 +98,12 @@ BEGIN
 	    UpdBy,
 	    UpdDT,
 		IsEnableContact,
-		ContactType
+		ContactType,
+		IsAnonymous,
+		AnonymousName,
+		MemberClubCode, -- added on 02/11/2020
+		MemberCodeID, -- added on 02/11/2020
+		PitRemark  -- added on 05/11/2021
 	)
 	 SELECT
 		RowID				= T.tmp.value('@RowID',					'BIGINT'), 
@@ -125,7 +135,12 @@ BEGIN
 		UpdBy				= T.tmp.value('@UpdBy',					'BIGINT'), 
 		UpdDT				= T.tmp.value('@UpdDT',					'DATETIME2(7)'),
 		IsEnableContact		= T.tmp.value('@IsEnableContact',		'CHAR(1)'),
-		ContactType			= T.tmp.value('@ContactType',			'VARCHAR(50)')
+		ContactType			= T.tmp.value('@ContactType',			'VARCHAR(50)'),
+		IsAnonymous			= T.tmp.value('@IsAnonymous',			'CHAR(1)'),
+		AnonymousName		= T.tmp.value('@AnonymousName',			'VARCHAR(5)'),
+		MemberClubCode		= T.tmp.value('@MemberClubCode',		'VARCHAR(30)'),
+		MemberCodeID		= T.tmp.value('@MemberCodeID',			'VARCHAR(50)'),
+		PitRemark			= T.tmp.value('@PitRemark',			    'NVARCHAR(500)')-- added on 05/11/2021
     FROM @pXML.nodes('/DataSet/Record') T (tmp)
     WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL
 
@@ -222,7 +237,13 @@ BEGIN
 			    UpdBy,
 			    UpdDT,
 				IsEnableContact,
-				ContactType
+				ContactType,
+				IsAnonymous,
+				AnonymousName,
+				MemberClubCode, -- added on 02/11/2020
+				MemberCodeID, -- added on 02/11/2020
+				PitRemark  -- added on 05/11/2021
+
 			)
 			SELECT
                 vdsspt.RowID,
@@ -257,7 +278,12 @@ BEGIN
                 vdsspt.UpdBy,
                 @sUpdDt,
 				ISNULL(vdsspt.IsEnableContact, 'N'),
-				ISNULL(vdsspt.ContactType, '')
+				ISNULL(vdsspt.ContactType, ''),
+				ISNULL(vdsspt.IsAnonymous, 'N'),
+				ISNULL(vdsspt.AnonymousName, ''),
+				ISNULL(vdsspt.MemberClubCode,''), -- added on 02/11/2020
+				ISNULL(vdsspt.MemberCodeID, ''), -- added on 02/11/2020
+				vdsspt.PitRemark  -- added on 05/11/2021
 			FROM
 				@vDataSet_SetPitTran vdsspt
 				INNER JOIN #sPitShift sps ON sps.CageCodeIn = vdsspt.CageCodeIn
@@ -300,7 +326,12 @@ BEGIN
 				UpdBy = tmp.UpdBy, 
 				UpdDT = tmp.UpdDT,
 				IsEnableContact = ISNULL(tmp.IsEnableContact, pt.IsEnableContact),
-				ContactType = ISNULL(tmp.ContactType, pt.ContactType)
+				ContactType = ISNULL(tmp.ContactType, pt.ContactType),
+				IsAnonymous = ISNULL(tmp.IsAnonymous, pt.IsAnonymous),
+				AnonymousName = ISNULL(tmp.AnonymousName, pt.AnonymousName),
+				MemberClubCode = ISNULL(tmp.MemberClubCode, pt.MemberClubCode),
+				MemberCodeID = ISNULL(tmp.MemberCodeID, pt.MemberCodeID),
+				PitRemark = tmp.PitRemark
             FROM
             	dbo.PitTran pt
             INNER JOIN

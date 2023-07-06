@@ -67,6 +67,10 @@ CREATE PROCEDURE [spa].[SetSettleInstantV3]
 			-- B Play / BX 偷食 Commission
 			-- 上線偷食下線BX Commission
 		#13 Check B Play Instant Card
+		#13.5 
+			1. OP#43512 如即出佣金需要睇即出轉碼, 有$1新錢 (包括存卡新存款/開工帶黎新錢), 該條即出佣金當作新佣金 
+			2. B數如果現金/現金碼入場 都係新佣金
+		#14.0 放返最raw既rolling數去做紀錄
 		#14 Set Comm Detail
 		#15 地區扣減
 			Step 01		-> negative Card Expense Clear positive card Expense
@@ -1550,7 +1554,8 @@ BEGIN
 		@sAgentCodeIn_JK840				VARCHAR(14),
 		@sAgentCodeIn_JK844				VARCHAR(14),
 		@sAgentCodeIn_AA844				VARCHAR(14);
-
+		
+	DECLARE @sStoreType VARCHAR(10) = 'WIN_C'
 	
 	SET @sLogProcessKey = CAST(newid() AS NVARCHAR(128));
 	SET @sBeginTranCount = @@TRANCOUNT;
@@ -1581,6 +1586,22 @@ BEGIN
 	WHERE 
 		wAgentCodeIn = @pAgentCodeIn 
 		AND wType='AGENT'
+
+	IF(
+		SELECT COUNT(1) FROM dbo.mAgentIdentity mai
+		WHERE mai.wType IN (
+			'CF_NON_STANDARD','CF_INACTIVE'
+		)
+		AND mai.wValue = 'Y'
+		AND mai.wAgentCodeIn = @pAgentCodeIn 
+	) > 0
+	BEGIN
+		SET @sStoreType = 'WIN_C'
+	END
+	ELSE 
+	BEGIN
+		SET @sStoreType = 'WIN_C_N'
+	END
 
 	-- Get Comp List
 	INSERT INTO #sLocCompList ( wCompNo, wCageCodeIn, wCName, wCageCName, wCurr, wDrinkGrp, wSortSeq, wStatus, wMain, wNotForRolling, wLocationGrp, wLocationSet )
@@ -1751,11 +1772,11 @@ BEGIN
 		@sBFExpCardCName				NVARCHAR(100),
 		@sBFExpCardCustRid				BIGINT,
 		
-		@sEasyBetCodeIn					VARCHAR(14),
-		@sEasyBetCardCode				NVARCHAR(20),
-		@sEasyBetCardCName				NVARCHAR(100),
-		@sEasyBetCardLineGrp			NVARCHAR(10),
-		@sEasyBetCustRid				BIGINT,
+		@sEasyBetCodeIn					VARCHAR(14) = '',
+		@sEasyBetCardCode				NVARCHAR(20) = '',
+		@sEasyBetCardCName				NVARCHAR(100) = '',
+		@sEasyBetCardLineGrp			NVARCHAR(10) = '',
+		@sEasyBetCustRid				BIGINT = 0,
 
 		@sBPlayCardCodeIn				VARCHAR(14),		
 		@sBPlayCardCName				NVARCHAR(100),
@@ -1804,10 +1825,10 @@ BEGIN
 	WHERE scs.wType = 'BPLAY_CARD'
 
 	SELECT 
-		@sEasyBetCodeIn = scs.wInstantCodeIn,
-		@sEasyBetCardCode = scs.wInstantAgentName,
-		@sEasyBetCardCName = scs.wInstantAgentName,
-		@sEasyBetCustRid = scs.wCustomerRID
+		@sEasyBetCodeIn = ISNULL(scs.wInstantCodeIn, ''),
+		@sEasyBetCardCode = ISNULL(scs.wInstantAgentName, ''),
+		@sEasyBetCardCName = ISNULL(scs.wInstantAgentName, ''),
+		@sEasyBetCustRid = ISNULL(scs.wCustomerRID, 0)
 	FROM #sCardSet scs
 	WHERE scs.wType = 'EASYBET_CARD'
 
@@ -2139,6 +2160,100 @@ BEGIN
 			AND r.wIsLocalCapital = s.wIsLocalCapital
 			AND r.wSettleCurrCode = s.wSettleCurrCode
 
+
+		INSERT INTO @sCompCardCodeLst (
+			wSeqNo,
+			wAgentCodeIn,
+			wCompNo,
+			wChipCode,
+			wCurrCode,
+			wShowType,
+			wCardCode
+			)
+		SELECT ROW_NUMBER() OVER (
+				PARTITION BY ds.wAgentCodeIn, ds.wCompNo ORDER BY ds.wChipCode
+				),
+			ds.wAgentCodeIn,
+			ds.wCompNo,
+			ds.wChipCode,
+			ds.wCurrCode,
+			ds.wShowType,
+			''
+		FROM #sRollTranDtl ds
+		WHERE ds.wTranNo = ''
+		GROUP BY ds.wAgentCodeIn,
+			ds.wCompNo,
+			ds.wChipCode,
+			ds.wCurrCode,
+			ds.wShowType
+
+		DECLARE @voidmerge_cursor CURSOR
+		SET @voidmerge_cursor = CURSOR FAST_FORWARD FOR SELECT wAgentCodeIn, wCompNo, wShowType, wCurrCode, COUNT(1) AS wCount FROM @sCompCardCodeLst GROUP BY wAgentCodeIn, wCompNo, wShowType, wCurrCode
+				
+		OPEN @voidmerge_cursor
+				
+		FETCH NEXT FROM @voidmerge_cursor INTO @curAgentCodeIn, @curCompNo, @curShowType, @curCurCode, @sCount
+				
+		WHILE @@FETCH_STATUS = 0
+		BEGIN
+
+			IF @curShowType NOT IN ('B', 'BE', 'BX')
+			BEGIN
+				SET @curCardType = 'APLAY' + CASE WHEN @curCurCode = 'CNY' THEN '_CNY' ELSE '' END
+
+				INSERT INTO #tmpCardCodeLst ( wCardCode, wIsNewCode )
+				EXEC spq.GetCardCodeV2
+					@pCompNo = @curCompNo, -- int
+					@pAgentCodeIn = @curAgentCodeIn, -- varchar(14)
+					@pType = @curCardType, -- varchar(10)
+					@pRefNo = '', -- varchar(20)
+					@pUsingCardCodeXML = NULL -- xml
+			END
+			ELSE
+			BEGIN
+				SET @curCardType = 'BPLAY' + CASE WHEN @curCurCode = 'CNY' THEN '_CNY' ELSE '' END
+
+				INSERT INTO #tmpCardCodeLst ( wCardCode, wIsNewCode )
+				EXEC spq.GetCardCodeV2 
+					@pCompNo = @curCompNo, -- int
+					@pAgentCodeIn = @curAgentCodeIn, -- varchar(14)
+					@pType = @curCardType, -- varchar(10)
+					@pRefNo = '', -- varchar(20)
+					@pUsingCardCodeXML = NULL -- xml
+			END
+
+			UPDATE scccl
+			SET scccl.wCardCode = c.wCardCode
+			FROM @sCompCardCodeLst scccl
+			INNER JOIN #tmpCardCodeLst c
+				ON c.RowID = scccl.wSeqNo
+			WHERE scccl.wCompNo = @curCompNo
+				AND scccl.wAgentCodeIn = @curAgentCodeIn
+				AND scccl.wShowType = @curShowType
+
+			TRUNCATE TABLE #tmpCardCodeLst
+
+			FETCH NEXT FROM @voidmerge_cursor INTO @curAgentCodeIn, @curCompNo, @curShowType, @curCurCode, @sCount
+		END
+				
+		CLOSE @voidmerge_cursor 
+		DEALLOCATE @voidmerge_cursor 
+
+		
+		UPDATE sdsrd
+		SET sdsrd.wCardCode = scccl.wCardCode
+		--SELECT * 
+		FROM #sRollTranDtl sdsrd
+		LEFT JOIN @sCompCardCodeLst scccl
+			ON scccl.wCompNo = sdsrd.wCompNo
+				AND scccl.wChipCode = sdsrd.wChipCode
+				AND scccl.wShowType = sdsrd.wShowType
+				AND scccl.wAgentCodeIn = sdsrd.wAgentCodeIn
+		WHERE sdsrd.wTranNo = ''
+
+		DELETE FROM @sCompCardCodeLst
+
+
 		UPDATE #sRollTranDtl 
 		SET wXML =	N'<DataSet><Record' +
 					' RowID="0"' +
@@ -2148,7 +2263,7 @@ BEGIN
 					' wSeqNo="1"' +
 					' wDate=' + dbo.fnDq(CONVERT(VARCHAR(10), @sVoidSettleDate, 121)) +
 					' wShift=' + dbo.fnDq(@sShift) +
-					' wRollDateTime=' + dbo.fnDq(CONVERT(VARCHAR(10), @sVoidCurDateTime, 121)) +
+					' wRollDateTime=' + dbo.fnDq(CONVERT(VARCHAR(27), @sVoidCurDateTime, 121)) +
 					' wCashType="N"' +
 					' wChipCode=' + dbo.fnDq(wChipCode) +
 					' wRolling=' + dbo.fnDq(wRolling) +
@@ -2157,7 +2272,7 @@ BEGIN
 					' wRemark=' + dbo.fnDq(wRemark) +
 					' wSetType=' + dbo.fnDq(wSetType) +
 					' wUpdBy=' + dbo.fnDq(@pUpdBy) +
-					' wUpdDt=' + dbo.fnDq(CONVERT(VARCHAR(10), @sVoidCurDateTime, 121)) +
+					' wUpdDt=' + dbo.fnDq(CONVERT(VARCHAR(27), @sVoidCurDateTime, 121)) +
 					' wPrtPage="1"' +
 					' wPrtRow="1"' +
 					' wPeriodCodeIn=' + dbo.fnDq(wPeriodCodeIn) +
@@ -2284,8 +2399,8 @@ BEGIN
 				SET @sRollDtlXML = CONVERT(xml, replace(@cuXML,'wGuid=""', 'wGuid="' + dbo.fnGetGuid(@sCompNoMain,'INS') + '"' ))
 				--PRINT @cuXML;
 				INSERT INTO #sRtnRollTranDtl ( wRollTranDtlRid )
-				EXEC spa.SetRolling @sCompNoMain, @sRollDtlXML, NULL, @sRollDtlRtnCode OUTPUT, @sRollDtlErrMsg OUTPUT, @sRollTranDtlRID OUTPUT, @sRollTranRID OUTPUT
-				
+				EXEC spa.SetRolling @sCompNoMain, @sRollDtlXML, NULL, @sRollDtlRtnCode OUTPUT, @sRollDtlErrMsg OUTPUT, @sRollTranRID OUTPUT, @sRollTranDtlRID OUTPUT
+
 				IF (@sRollDtlErrMsg <> 'OK' AND @sRollDtlErrMsg <> '') BEGIN
 					--ROLLBACK TRAN
 					SET @sRtnStatus='Fail in Insert eRollTranDtl (Void):'+ @sRollDtlErrMsg
@@ -2293,10 +2408,40 @@ BEGIN
 					GOTO ErrorHandle
 				END
 
+				-- 加入Close Tmp List
+				IF (SELECT COUNT(*) FROM #sTmpCloseRollList stcrl WHERE stcrl.RollTranRID = @sRollTranRID) = 0 
+				BEGIN
+					INSERT INTO #sTmpCloseRollList ( RollTranRID )
+					SELECT @sRollTranRID
+				END 
+
 				FETCH NEXT FROM cuTran INTO @sVoidAgentCodeIn, @cuXML, @sVoidIsLocalCapital
 			END
 			CLOSE cuTran
 			DEALLOCATE cuTran
+
+			-- Dtl只有即出數就Close
+			;WITH cteNoneCloseList AS (
+				SELECT DISTINCT ert.RowID
+				FROM dbo.eRollTran ert
+				INNER JOIN dbo.eRollTranDtl ertd
+					ON ertd.wTranNo = ert.wTranNo
+				INNER JOIN #sTmpCloseRollList stcrl
+					ON ert.RowID = stcrl.RollTranRID
+				WHERE 
+					ISNULL(ertd.wSettleInstantTranNo, '') = ''
+			)
+			DELETE stcrl
+			FROM #sTmpCloseRollList stcrl
+			INNER JOIN cteNoneCloseList cncl
+				ON cncl.RowID = stcrl.RollTranRID
+
+			UPDATE ert SET ert.wStatus = 'C', ert.wStatus_Place = 'C', ert.wStatus_SMS = 'C', ert.wOutDateTime = dbo.fnUTC8Now()
+			FROM dbo.eRollTran ert
+			INNER JOIN #sTmpCloseRollList stcrl
+				ON ert.RowID = stcrl.RollTranRID
+
+			TRUNCATE TABLE #sTmpCloseRollList
 
 			------------------------------------------------
 			-- *** Expense Trans.===> eExpTran (Void Action) ***
@@ -2375,7 +2520,7 @@ BEGIN
 
 				IF (ISNULL(@sVoidGuid,'') != '')
 				BEGIN
-					EXEC spa.SetTransferCentreRollBack @sCompNoMain, @sCageCodeInMain, @pCounter, 'INSTANT', @sVoidRemark, @sVoidGuid, 'N','Y', @pUpdBy, 0,'','N', @sVoidErrCode OUTPUT, @sVoidErrMsg OUTPUT
+					EXEC spa.SetTransferCentreRollBack @sCompNoMain, @sCageCodeInMain, @pCounter, 'INSTANT', @sVoidRemark, @sVoidGuid, 'N','Y', @pUpdBy, @pAuthBy,'','N', @sVoidErrCode OUTPUT, @sVoidErrMsg OUTPUT
 				END
 				IF @sVoidErrCode > 0
 				BEGIN
@@ -2793,10 +2938,10 @@ VoidErrorHandle:
 		e.wAgentCodeIn,  
 		e.wCurrCode, 
 		e.wFxRate, 
-		(e.wInAmt - ISNULL(e.wTotSetAmt,0)), 
+		IIF(@pDeductExpOpt = 9, 0, (e.wInAmt - ISNULL(e.wTotSetAmt,0))), 
 		0 AS wBFExpSettle, 
-		(CASE WHEN lc.wDrinkGrp = 0 THEN (e.wInAmt - ISNULL(e.wTotSetAmt,0)) ELSE 0 END) AS wBFExpShare,
-		(CASE WHEN lc.wDrinkGrp = 1 THEN (e.wInAmt - ISNULL(e.wTotSetAmt,0)) ELSE 0 END) AS wBFExpNonShare,
+		(CASE WHEN lc.wDrinkGrp = 0 AND @pDeductExpOpt IN (0,3) THEN (e.wInAmt - ISNULL(e.wTotSetAmt,0)) ELSE 0 END) AS wBFExpShare,
+		(CASE WHEN lc.wDrinkGrp = 1 AND @pDeductExpOpt IN (1,3) THEN (e.wInAmt - ISNULL(e.wTotSetAmt,0)) ELSE 0 END) AS wBFExpNonShare,
 		0 AS wBFExpShareSettle, 
 		0 AS wBFExpNonShareSettle,
 		0 AS wSettleRID, 
@@ -3132,7 +3277,7 @@ VoidErrorHandle:
 		AND ISNULL(bps.wSettleInstantTranNo,'') = ''
 		AND bps.wType = 'MTHCOMM_EB'
 		AND ebpt.wAgentCodeIn = @pAgentCodeIn
-		AND ((@pSettleType = 'I' AND ISNULL(ebptd.wCapitalType,'') IN ('C','CM')) OR @pSettleType = 'MI')
+		AND ((@pSettleType = 'I' AND ISNULL(ebptd.wCapitalType,'') IN ('C','CM', 'CC')) OR @pSettleType = 'MI')
 		AND bps.wSettleCommission > 0
 
 	-- Get E城 新Flow (**** 唔可以跟大B單拎轉碼數, 因為拎唔到其他場既數)
@@ -3156,7 +3301,7 @@ VoidErrorHandle:
 		AND ISNULL(bps.wSettleInstantTranNo,'') = ''
 		AND bps.wType = 'MTHCOMM'
 		AND ebpt.wAgentCodeIn = @pAgentCodeIn
-		AND ((@pSettleType = 'I' AND ISNULL(ebptd.wCapitalType,'') IN ('C','CM')) OR @pSettleType = 'MI')
+		AND ((@pSettleType = 'I' AND ISNULL(ebptd.wCapitalType,'') IN ('C','CM', 'CC')) OR @pSettleType = 'MI')
 		AND bps.wSettleCommission > 0
 
 
@@ -3194,7 +3339,7 @@ VoidErrorHandle:
 		AND bps.wType IN ('MTHCOMM', 'POINTPAY')
 		AND ebpt.wAgentCodeIn = @pAgentCodeIn
 		AND sebbpl.wRefNo IS NULL
-		AND ((@pSettleType = 'I' AND ISNULL(ebptd.wCapitalType,'') IN ('C','CM')) OR @pSettleType = 'MI')
+		AND ((@pSettleType = 'I' AND ISNULL(ebptd.wCapitalType,'') IN ('C','CM', 'CC')) OR @pSettleType = 'MI')
 		AND bps.wSettleCommission <> 0
 
 
@@ -3242,7 +3387,7 @@ VoidErrorHandle:
 	WHERE 
 		bps.wRollTranYearMth = @sYear + @sMonth
 		AND sebbpl.wRefNo IS NULL
-		AND ((@pSettleType = 'I' AND ISNULL(ebptd.wCapitalType,'') IN ('C','CM')) OR @pSettleType = 'MI')
+		AND ((@pSettleType = 'I' AND ISNULL(ebptd.wCapitalType,'') IN ('C','CM', 'CC')) OR @pSettleType = 'MI')
 		AND bps.wSettleCommission <> 0
 		AND 
 			((bps.wType = 'MTHCOMM' AND ISNULL(bps.wSettleInstantTranNo,'') <> '') OR
@@ -3394,6 +3539,7 @@ VoidErrorHandle:
 		AND scl.wShowType = rt.wShowType
 		AND scl.wSettleCurrCode = rt.wSettleCurrCode
 		AND scl.wRefNo = ''
+		AND rt.wIsCheckOutSettle = 'N'
 	WHERE 
 		rd.wYear = @sYear 
 		AND rd.wMonth = @sMonth
@@ -4809,6 +4955,106 @@ VoidErrorHandle:
 		SET @sRtnStatus = 'Missing  B Play Instant Card'
 		GOTO ErrorHandle
 	END
+
+	/*
+		#13.5 
+		1. OP#43512 如即出佣金需要睇即出轉碼, 有$1新錢 (包括存卡新存款/開工帶黎新錢), 該條即出佣金當作新佣金 
+		2. B數如果現金/現金碼入場 都係新佣金 
+	*/
+	IF @sStoreType = 'WIN_C'
+	BEGIN
+
+		DECLARE @sCashCount INT = 0
+		;WITH cteBatchGuid AS (
+			SELECT DISTINCT ercd.wBatchGuid 
+			FROM #sRollList rt
+			INNER JOIN dbo.eRollingCentreDtl ercd 
+			ON rt.wTranNo = ercd.wRefNo
+			AND ercd.wType = 'ROLLING' 
+			AND ercd.wStatus <> 'L'
+		)
+
+		SELECT @sCashCount = COUNT(1) 
+		FROM dbo.eRollingCentreDtl ercd 
+		INNER JOIN cteBatchGuid erc
+		ON erc.wBatchGuid = ercd.wBatchGuid
+		WHERE ercd.wType IN ('CASH','ECHIP_B')
+		AND ((wSourceType IN ('CASH','CASH_CHIP') AND ercd.wTranType = 'CS')
+		OR (wSourceType IN ('STORE_C_N','STORE_CC_N','STORE_CH_N','WIN_R_N','WIN_C_N','WIN_N') AND ercd.wTranType = 'CR'))
+
+		IF @sCashCount > 0 
+		BEGIN
+			SET @sStoreType = 'WIN_C_N'
+		END
+		ELSE IF EXISTS(
+			SELECT 1 FROM dbo.eBPlayTran ebpt
+			INNER JOIN dbo.eBPlayTranDtl ebptd
+				ON ebptd.wBPlayTranRID = ebpt.RowID
+			INNER JOIN #sRollList srl
+				ON srl.wRefNoBPlay = ebpt.wRefNo
+			WHERE ebptd.wCapitalType = 'C'
+		)
+		BEGIN
+			SET @sStoreType = 'WIN_C_N'
+		END
+	END
+
+	-- #14.0 放返最raw既rolling數去做紀錄
+	INSERT INTO #sCommListDtlSum
+			( wAgentCodeIn, wTranType, wSettleCompNo, wSettleCageCodeIn, wRollType, wPlayType, wChipCode, wCurrCode,
+				wCardCode, wShowType, wRolling, wComm, wCommCutOff, wCommDiff, wExpDeduct, wBFExpDeduct, wReferRID,
+				wIsMthInterestRoll, wIsLocalCapital, wFxRateRoll, wRefNoBPlay, wCommOrg, wGuid, wCommDtlOrg, wCommRate,
+				wDrinkRate, wFxRateChip, wTelbSessionID, wSettleCurrCode, wSettleFxRate )
+	SELECT 
+		srl.wAgentCodeIn,
+		'RD' AS wTranType,
+		srl.wCompNo,
+		srl.wCageCodeIn,
+		srl.wRollTypeCode,
+		srl.wPlayType,
+		srl.wChipCode,
+		cu.wCurr, 
+		srl.wCardCode,
+		srl.wShowType,
+		srl.wRolling,
+		ROUND(
+			CASE WHEN srl.wShowType IN ('', 'E') THEN 
+				srl.wRolling * srl.wCommRate * srl.wFxRateChip -- A數
+			ELSE 
+				CASE WHEN srl.wShowType IN ('B', 'BE', 'BX') THEN
+					srl.wComm -- B數 / BX數
+				ELSE
+					0
+				END
+			END 
+			/ ISNULL(cu.wFxRateDivideDaily, 1), 0) AS wComm,
+		0 AS wCommCutOff,
+		0 AS wCommDiff,
+		0 AS wExpDeduct,
+		0 AS wBFExpDeduct,
+		CAST(srl.wTranNo AS BIGINT) AS wReferRID,
+		srl.wIsMthInterestRoll,
+		srl.wIsLocalCapital,
+		cu.wFxRate,
+		srl.wRefNoBPlay,
+		0,
+		'',
+		0,
+		srl.wCommRate,
+		srl.wDrinkRate,
+		srl.wFxRateChip,
+		srl.wTelbSessionID,
+		srl.wSettleCurrCode,
+		0 AS wSettleFxRate
+	FROM #sRollList srl
+	LEFT JOIN #sCurrList cu 
+		ON cu.wCurr = srl.wCurrCode 
+		AND cu.wToCurr = srl.wSettleCurrCode
+
+	-- update wCommOrg, wCommDtlOrg, round wComm
+	UPDATE sclds SET sclds.wCommOrg = wComm, sclds.wCommDtlOrg = wComm, sclds.wComm = ROUND(sclds.wComm, 0)
+	FROM #sCommListDtlSum sclds
+	WHERE sclds.wTranType = 'RD'
 
 	-- #14 Set Comm Detail List
 	;WITH cteBPlayMinCage AS (
@@ -9056,6 +9302,7 @@ VoidErrorHandle:
 				AND e.wFxRateRoll = @sGD_FxRateRoll
 				AND e.wRefNoBPlay = @sGD_RefNoBPlay
 				AND e.wSettleCurrCode = @sGD_SettleCurr
+				AND e.wTranType = 'D'
 			ORDER BY
 				e.wShowType
 
@@ -9136,6 +9383,7 @@ VoidErrorHandle:
 				AND e.wFxRateRoll = @sGD_FxRateRoll
 				AND e.wRefNoBPlay = @sGD_RefNoBPlay
 				AND e.wSettleCurrCode = @sGD_SettleCurr
+				AND e.wTranType = 'D'
 			ORDER BY
 				e.wShowType
 
@@ -9181,6 +9429,7 @@ VoidErrorHandle:
 			wCommDiff = wCommDtlOrg - wComm - wExpDeduct - wBFExpDeduct
 		WHERE
 			wExpDeduct > 0 OR wBFExpDeduct > 0
+			AND wTranType = 'D'
 
 		SET @sIsDeductExpByComm='Y'
 	END
@@ -12332,7 +12581,7 @@ VoidErrorHandle:
 						,wCageCodeIn = CASE WHEN @cuChip_CompNo = @pCompNo THEN @pCageCodeIn ELSE @cuChip_CageCodeIn END
 						,wCounter = '1'
 						,wUpdBy	= @pUpdBy
-						,wAuthBy = 0
+						,wAuthBy = @pAuthBy
 						,wDepositor = ''
 						,wWithStore = 'Y'
 						,wSearchOverSea = 'Y'
@@ -12368,7 +12617,7 @@ VoidErrorHandle:
 						(
 						SELECT
 							DtlID = RID
-							,wStoreType = 'WIN'
+							,wStoreType = CASE WHEN wTransferTranType = 'FROM' THEN 'WIN' ELSE @sStoreType END
 							,wSettleInstantTranNo =@cuChip_InstantTranNo
 						FROM #sChipTranFromToGrp
 						WHERE
@@ -13513,6 +13762,9 @@ ResultHandle:
 	IF OBJECT_ID('tempdb..#sExpTranInsertList') IS NOT NULL
 		DROP TABLE #sExpTranInsertList
 END
+
+
+
 
 
 GO

@@ -7,6 +7,8 @@ CREATE PROCEDURE [util].[spaRemoveDupCustomerPhoto]
 (
 	/*
 		exec [util].[spaRemoveDupCustomerPhoto] 0
+
+		--2020-07-09,JIRA#SUNERP-1516  Rollex舊版去掉mAgentPhoto & mCustomerPhoto 改爲Rollsmary_Doc.dbo.eDocument 
 	*/
     @rtn AS				BIGINT OUTPUT
 )
@@ -61,40 +63,87 @@ BEGIN
 		From test.mCustomerPhotoDup
 		group by wRefRid
 
+	--2020-07-09,JIRA#SUNERP-1516  Rollex舊版去掉mAgentPhoto & mCustomerPhoto 改爲Rollsmary_Doc.dbo.eDocument 
+	SELECT DISTINCT wRefRID AS  CustomerID
+		INTO #sCustomerList
+		FROM  RollsMary_Doc.dbo.eDocument ed
+		WHERE ed.wRefTable = 'mCustomer' 
+				AND ed.wType IN('PHOTO','ID','PASSPORT', 'APPLICATION') 
+				AND ed.wStatus = 'A'
+
+	;WITH cteDocList AS (
+		SELECT ed.RowID, mc.RowID AS CustomerID, ed.wRefRID,ed.wType, ed.wFileData,ed.wUpdDt,ed.wUpdBy,
+			RANK() OVER(PARTITION BY mc.RowID , ed.wType, ed.wSizeType  ORDER BY ed.wUpdDt DESC,ed.RowID) AS DocRank 
+		FROM #sCustomerList AS sal
+		INNER JOIN RollsMary.dbo.mCustomer AS mc ON mc.RowID = sal.CustomerID
+		INNER JOIN RollsMary_Doc.dbo.eDocument AS ed ON ed.wRefRID = mc.RowID
+		WHERE ed.wRefTable = 'mCustomer' 
+				AND ed.wType IN('PHOTO','ID','PASSPORT', 'APPLICATION') AND ed.wSizeType = 'M'
+				AND ed.wStatus = 'A'
+		)	
+	    SELECT RowID,CustomerID, wRefRID, wType, wFileData, wUpdDt,wUpdBy
+		INTO #sDocument
+		FROM cteDocList d
+		WHERE d.DocRank = 1;--取最新的一條出來
+
+	;WITH cteUpd AS ( --取Customer所有類型最新的日期
+			SELECT ed.RowID, ed.CustomerID, ed.wUpdDt, ed.wUpdBy, RANK() OVER(PARTITION BY ed.CustomerID  ORDER BY ed.wUpdDt DESC,ed.RowID) AS UpdRank 
+				FROM #sDocument ed
+			
+		),cteLastUpd AS (
+			SELECT u.RowID, u.CustomerID, u.wUpdDt, u.wUpdBy
+			FROM cteUpd u
+			WHERE u.UpdRank = 1 --取Customer所有類型最新的日期
+		),
+		cteDocList AS (
+			SELECT ISNULL(u.RowID, mc.RowID) AS RowID,u.CustomerID, cp.wFileData AS wPhoto, id.wFileData AS wIDCopy, pp.wFileData  AS wPassport, af.wFileData AS wAppForm, 
+				cp.wUpdDt AS wPhotoDt, id.wUpdDt AS wIDCopyDt, pp.wUpdDt AS wPassportDt, af.wUpdDt AS wAppFormDt, u.wUpdDt, u.wUpdBy
+				FROM #sCustomerList sal
+				INNER JOIN dbo.mCustomer AS mc  ON mc.RowID = sal.CustomerID
+				LEFT JOIN #sDocument cp ON cp.wType = 'PHOTO' AND cp.CustomerID = sal.CustomerID --上面查詢#sDocument已經保證一個Agent一個wType 只取最新的一條出來
+				LEFT JOIN #sDocument id ON id.wType = 'ID' AND  id.CustomerID = sal.CustomerID
+				LEFT JOIN #sDocument pp ON pp.wType = 'PASSPORT' AND  pp.CustomerID = sal.CustomerID
+				LEFT JOIN #sDocument af ON af.wType = 'APPLICATION' AND  af.CustomerID = sal.CustomerID
+				LEFT JOIN cteLastUpd u ON u.CustomerID = sal.CustomerID
+		)
+		SELECT d.RowID, d.CustomerID AS wRefRid, d.wPhoto, d.wIDCopy, d.wPassport, d.wAppForm,d.wUpdBy, d.wUpdDt,d.wPhotoDt, d.wIDCopyDt,d. wPassportDt, d.wAppFormDt, NULL AS wImportRid
+		INTO #sCustomerPhoto
+		FROM  cteDocList d;
+
 	-- list of duplicate customers
 	INSERT INTO #sDupCustomerPhoto (wIsNew, wRid, wRefRid, wPhoto, wIDCopy, wPassport, wAppForm, wPhotoDt, wIDCopyDt, wPassportDt, wAppFormDt, wUpdBy, wUpdDt)
 		SELECT 'N', c.RowID, c.wRefRid, c.wPhoto, c.wIDCopy, c.wPassport, c.wAppForm, c.wPhotoDt, c.wIDCopyDt, c.wPassportDt, c.wAppFormDt, c.wUpdBy, c.wUpdDt
-		FROM mCustomerPhoto c 
+		FROM #sCustomerPhoto c 
 		INNER JOIN #sRealCustomerPhoto r ON c.wRefRid = r.wRefRid
 	
 	UPDATE #sRealCustomerPhoto SET wIDCopy = cp.wIDCopy,
 									wIDCopyDt = cp.wIDCopyDt
 						FROM 
-							(SELECT  wRefRid, wIDCopy, wIDCopyDt, ROW_NUMBER() OVER (PARTITION BY wRefRid ORDER BY wIDCopyDt DESC) RN FROM mCustomerPhoto) cp 
+							(SELECT  wRefRid, wIDCopy, wIDCopyDt, ROW_NUMBER() OVER (PARTITION BY wRefRid ORDER BY wIDCopyDt DESC) RN FROM #sCustomerPhoto) cp 
 							WHERE #sRealCustomerPhoto.wRefRid = cp.wRefRid AND RN = 1
 
 	UPDATE #sRealCustomerPhoto SET wPhoto = cp.wPhoto,
 									wPhotoDt = cp.wPhotoDt
 						FROM 
-							(SELECT wRefRid, wPhoto, wPhotoDt, ROW_NUMBER() OVER (PARTITION BY wRefRid ORDER BY wPhotoDt DESC) RN FROM mCustomerPhoto) cp 
+							(SELECT wRefRid, wPhoto, wPhotoDt, ROW_NUMBER() OVER (PARTITION BY wRefRid ORDER BY wPhotoDt DESC) RN FROM #sCustomerPhoto) cp 
 							WHERE #sRealCustomerPhoto.wRefRid = cp.wRefRid AND RN = 1
 
 	UPDATE #sRealCustomerPhoto SET wPassport = cp.wPassport,
 									wPassportDt = cp.wPassportDt
 						FROM 
-							(SELECT wRefRid, wPassport, wPassportDt, ROW_NUMBER() OVER (PARTITION BY wRefRid ORDER BY wPassportDt DESC) RN FROM mCustomerPhoto) cp 
+							(SELECT wRefRid, wPassport, wPassportDt, ROW_NUMBER() OVER (PARTITION BY wRefRid ORDER BY wPassportDt DESC) RN FROM #sCustomerPhoto) cp 
 							WHERE #sRealCustomerPhoto.wRefRid = cp.wRefRid AND RN = 1
 
 	UPDATE #sRealCustomerPhoto SET wAppForm = cp.wAppForm,
 									wAppFormDt = cp.wAppFormDt
 						FROM 
-							(SELECT wRefRid, wAppForm, wAppFormDt, ROW_NUMBER() OVER (PARTITION BY wRefRid ORDER BY wAppFormDt DESC) RN FROM mCustomerPhoto) cp 
+							(SELECT wRefRid, wAppForm, wAppFormDt, ROW_NUMBER() OVER (PARTITION BY wRefRid ORDER BY wAppFormDt DESC) RN FROM #sCustomerPhoto) cp 
 							WHERE #sRealCustomerPhoto.wRefRid = cp.wRefRid AND RN = 1
 
 	UPDATE #sRealCustomerPhoto SET wUpdBy = cp.wUpdBy,
 									wUpdDt = cp.wUpdDt
 						FROM 
-							(SELECT wRefRid, wUpdBy, wUpdDt, ROW_NUMBER() OVER (PARTITION BY wRefRid ORDER BY wUpdDt DESC) RN FROM mCustomerPhoto) cp 
+							(SELECT wRefRid, wUpdBy, wUpdDt, ROW_NUMBER() OVER (PARTITION BY wRefRid ORDER BY wUpdDt DESC) RN FROM #sCustomerPhoto) cp 
 							WHERE #sRealCustomerPhoto.wRefRid = cp.wRefRid AND RN = 1
 
 	-----------------------------------
@@ -110,7 +159,13 @@ BEGIN
 			Select wRid, wRefRid, wPhoto, wIDCopy, wPassport, wAppForm, wUpdBy, wUpdDt, wPhotoDt, wIDCopyDt, wPassportDt, wAppFormDt, null, 'Y'
 				FROM #sRealCustomerPhoto
 	END
-			
+
+	IF OBJECT_ID('tempdb..#sCustomerList') IS NOT NULL
+		DROP TABLE #sCustomerList
+	IF OBJECT_ID('tempdb..#sCustomerPhoto') IS NOT NULL
+		DROP TABLE #sCustomerPhoto
+	IF OBJECT_ID('tempdb..#sDocument') IS NOT NULL
+		DROP TABLE #sDocument			
 	/*
 		----------------------------------------------------------------
 		CREATE TABLE [test].[mCustomerPhotoDupCount](
@@ -214,6 +269,7 @@ BEGIN
 		
 	*/
 END
+
 
 
 

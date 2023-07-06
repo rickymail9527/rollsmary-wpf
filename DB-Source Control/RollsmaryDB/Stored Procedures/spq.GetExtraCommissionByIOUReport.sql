@@ -327,7 +327,7 @@ AS
                                         t.wTotIOURateDiffHKD ,
                                         CAST('NONEXPIRED' AS VARCHAR(30)) AS wRptStatus
                                FROM     cteTotal AS t
-                                        INNER JOIN dbo.mAgent a ON t.wAgentCodeIn = a.wAgentCodeIn   AND (a.wStatus='A' OR @pIncludeInactiveAccount='Y')
+                                        INNER JOIN dbo.mAgent a ON t.wAgentCodeIn = a.wAgentCodeIn   AND (a.wStatus='A' OR (@pIncludeInactiveAccount='Y' AND a.wStatus <> 'T'))
                        --WHERE    --1=1			-- For Test
                                
                                 -- a.wLineGrp NOT IN ( 'C', 'G', 'M', 'K' )
@@ -737,7 +737,7 @@ AS
                                         t.wTotIOURateDiffHKD ,
                                         CAST('NONEXPIRED' AS VARCHAR(30)) AS wRptStatus
                                FROM     cteTotal AS t
-                                        INNER JOIN dbo.mAgent a ON t.wAgentCodeIn = a.wAgentCodeIn AND (a.wStatus='A' OR @pIncludeInactiveAccount='Y')
+                                        INNER JOIN dbo.mAgent a ON t.wAgentCodeIn = a.wAgentCodeIn AND (a.wStatus='A' OR (@pIncludeInactiveAccount='Y' AND a.wStatus <> 'T'))
                                WHERE    --1=1			-- For Test
                                         t.wTotIOURateDiff > 0
                                         AND a.wLineGrp NOT IN ( 'C', 'G', 'M', 'K' )

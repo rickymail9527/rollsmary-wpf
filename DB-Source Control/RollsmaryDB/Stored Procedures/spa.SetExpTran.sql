@@ -8,6 +8,7 @@ GO
 	   /*
 	   版面：消費-卡消費管理-記錄保存
 	    2019-08-16 OP#29647,wShopName字段長度由NVARCHAR(30)改為NVARCHAR(100)
+		2020-08-06 OP#39220, 新會籍SunPos消費
 	   */
 	  
 	    @pXML		    XML,
@@ -55,7 +56,7 @@ GO
 	    FROM OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (
 			RowID bigint,wCompNo int,wCageCodeIn varchar(14),wTranNo varchar(14),wDate date,
-	                    wCurDateTime datetime2(7),wShift char(1),wAgentCodeIn varchar(14),wCardCodeIn varchar(14),wCustName nvarchar(200),
+	                    wCurDateTime datetime2(7),wShift char(1),wAgentCodeIn varchar(14),wAgentCodeIn_Auth varchar(14),wCardCodeIn varchar(14),wCustName nvarchar(200),
 	                    wShopName nvarchar(100),wExpTypeCode varchar(30),wExpTargetCode varchar(30),wExpCode varchar(30),wExpSubCode1 varchar(30),
 	                    wCurCode varchar(3),wRoomNo nvarchar(200),wRoomCfmCode nvarchar(20),wRoomBookDt datetime2(7),wRoomCheckInDt datetime2(7),
 	                    wRoomDeptDt datetime2(7),wNight int,wUnit int,wPrice numeric(18, 4),wRoomExpAmt numeric(18, 4),
@@ -84,6 +85,7 @@ GO
 	        END
 	        
 	        IF @pActionType = 'I' BEGIN
+
 				-- Set RowID by Sequence
 				UPDATE #sDataSetExpTran SET RowID = 0;
 				SELECT @sRecCount = COUNT(*) FROM #sDataSetExpTran
@@ -93,11 +95,12 @@ GO
 					UPDATE #sDataSetExpTran SET RowID = @sRowID WHERE wRowNum = @sRuningIndex
 	                SET @sRuningIndex = @sRuningIndex + 1;
 				END    		        
-				
+	
+
 				-- MAIN Logic here, example here is inserting dataset to eExpTran
 				INSERT INTO 
 					[dbo].[eExpTran](RowID,wCompNo,wCageCodeIn,wTranNo,wDate,
-	                    wCurDateTime,wShift,wAgentCodeIn,wCardCodeIn,wCustName,
+	                    wCurDateTime,wShift,wAgentCodeIn,wAgentCodeIn_Auth,wCardCodeIn,wCustName,
 	                    wShopName,wExpTypeCode,wExpTargetCode,wExpCode,wExpSubCode1,
 	                    wCurCode,wRoomNo,wRoomCfmCode,wRoomBookDt,wRoomCheckInDt,
 	                    wRoomDeptDt,wNight,wUnit,wPrice,wRoomExpAmt,
@@ -114,7 +117,7 @@ GO
 				SELECT
 	            	-- Can use dbo.fnGetAllFieldNameInTable('eExpTran','','N','N','N','') to get below string
 					RowID,wCompNo,wCageCodeIn,CONVERT(VARCHAR(14),RowID),wDate,
-	                    wCurDateTime,wShift,wAgentCodeIn,wCardCodeIn,wCustName, 
+	                    wCurDateTime,wShift,wAgentCodeIn,ISNULL(wAgentCodeIn_Auth,''),wCardCodeIn,wCustName, 
 	                    wShopName,wExpTypeCode,wExpTargetCode,wExpCode,wExpSubCode1,
 	                    wCurCode,wRoomNo,wRoomCfmCode,wRoomBookDt,wRoomCheckInDt,
 	                    wRoomDeptDt,wNight,wUnit,wPrice,wRoomExpAmt,
@@ -136,7 +139,7 @@ GO
 				--Get Orig Data for TranLog
 
 				SELECT @sExpTranXmlOrg = 
-				 (SELECT c.RowID, c.wCompNo, c.wCageCodeIn, c.wTranNo, dbo.fnFormatDateTime(c.wDate) AS wDate, dbo.fnFormatDateTime(c.wCurDateTime) AS wCurDateTime, c.wShift, c.wAgentCodeIn, 
+				 (SELECT c.RowID, c.wCompNo, c.wCageCodeIn, c.wTranNo, dbo.fnFormatDateTime(c.wDate) AS wDate, dbo.fnFormatDateTime(c.wCurDateTime) AS wCurDateTime, c.wShift, c.wAgentCodeIn, c.wAgentCodeIn_Auth,
 						c.wCardCodeIn, c.wCustName, c.wShopName, c.wExpTypeCode, c.wExpTargetCode, c.wExpCode, c.wExpSubCode1, 
 						c.wCurCode, c.wRoomNo, c.wRoomCfmCode, c.wRoomBookDt, c.wRoomCheckInDt, c.wRoomDeptDt, c.wNight, c.wUnit, c.wPrice, 
 						c.wRoomExpAmt, c.wAmount, c.wExpLocation, c.wVoucherNo, c.wVoucherDt, c.wRemark, c.wPeriodCodeIn, c.wExpType, c.wExpGroup,
@@ -155,7 +158,8 @@ GO
 	            SET
 	            	-- Can use dbo.fnGetAllFieldNameInTable('eExpTran','','N','N','Y','tmp') to get below string
 					wCompNo = tmp.wCompNo,wCageCodeIn = tmp.wCageCodeIn,wTranNo = tmp.wTranNo,wDate = tmp.wDate,wCurDateTime = tmp.wCurDateTime,
-	                wShift = tmp.wShift,wAgentCodeIn = tmp.wAgentCodeIn,wCardCodeIn = tmp.wCardCodeIn,wCustName = tmp.wCustName, wShopName = tmp.wShopName,
+	                wShift = tmp.wShift,wAgentCodeIn = tmp.wAgentCodeIn, wAgentCodeIn_Auth = ISNULL(tmp.wAgentCodeIn_Auth,ct.wAgentCodeIn_Auth),
+					wCardCodeIn = tmp.wCardCodeIn,wCustName = tmp.wCustName, wShopName = tmp.wShopName,
 	                wExpTypeCode = tmp.wExpTypeCode,wExpTargetCode = tmp.wExpTargetCode,wExpCode = tmp.wExpCode,wExpSubCode1 = tmp.wExpSubCode1,wCurCode = tmp.wCurCode,
 	                wRoomNo = tmp.wRoomNo,wRoomCfmCode = tmp.wRoomCfmCode,wRoomBookDt = tmp.wRoomBookDt,wRoomCheckInDt = tmp.wRoomCheckInDt,wRoomDeptDt = tmp.wRoomDeptDt,
 	                wNight = tmp.wNight,wUnit = tmp.wUnit,wPrice = tmp.wPrice,wRoomExpAmt = tmp.wRoomExpAmt,wAmount = tmp.wAmount,
@@ -188,7 +192,7 @@ GO
 			IF @pActionType IN('I','U','D') BEGIN
 				--Tran Log
 				SELECT @sExpTranXmlNew =
-					(SELECT c.RowID, c.wCompNo, c.wCageCodeIn,  dbo.fnFormatDateTime(c.wDate) AS wDate, dbo.fnFormatDateTime(c.wCurDateTime) AS wCurDateTime, c.wShift, c.wAgentCodeIn, 
+					(SELECT c.RowID, c.wCompNo, c.wCageCodeIn,  dbo.fnFormatDateTime(c.wDate) AS wDate, dbo.fnFormatDateTime(c.wCurDateTime) AS wCurDateTime, c.wShift, c.wAgentCodeIn, c.wAgentCodeIn_Auth,
 							c.wCardCodeIn, c.wCustName, c.wShopName, c.wExpTypeCode, c.wExpTargetCode, c.wExpCode, c.wExpSubCode1, 
 							c.wCurCode, c.wRoomNo, c.wRoomCfmCode, c.wRoomBookDt, c.wRoomCheckInDt, c.wRoomDeptDt, c.wNight, c.wUnit, c.wPrice, 
 							c.wRoomExpAmt, c.wAmount, c.wExpLocation, c.wVoucherNo, c.wVoucherDt, c.wRemark, c.wPeriodCodeIn, c.wExpType, c.wExpGroup,
@@ -317,4 +321,7 @@ GO
 	
 	    EXEC sp_xml_removedocument @sDocHandle
 	END
+
+
+	--SELECT @sCatchErrorMessage, @pErrMsg
 GO

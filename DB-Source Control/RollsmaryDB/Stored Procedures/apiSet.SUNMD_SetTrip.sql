@@ -3,7 +3,6 @@ GO
 SET ANSI_NULLS ON
 GO
 
-
 CREATE PROCEDURE [apiSet].[SUNMD_SetTrip] (
     /*
 		SUN MD 1.4 SetTrip

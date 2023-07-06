@@ -133,6 +133,7 @@ CREATE PROCEDURE [spa].[SetSettleTranPaid]
 
 		DECLARE @sYearMth varchar(6)
 		DECLARE @sAgentCodeIn varchar(14)
+		DECLARE @sStoreType VARCHAR(10) = 'WIN_C'
 		Declare @sIsEnableMthPaidSettleExp varchar(1)
 		Declare @sDate datetime2(7), @sShift int
 		declare @sCurDateTime datetime2(7)
@@ -250,9 +251,80 @@ CREATE PROCEDURE [spa].[SetSettleTranPaid]
 		------------------------------------------------
 		--- 找本月消費
 		--------------------------------------------------
+		select Top 1 @sAgentCodeIn=e.wOrgAgentCodeIn from #sSettleTran e
+
+		IF(
+			SELECT COUNT(1) FROM dbo.mAgentIdentity mai
+			WHERE mai.wType IN (
+				'CF_NON_STANDARD','CF_INACTIVE'
+			)
+			AND mai.wValue = 'Y'
+			AND mai.wAgentCodeIn = @sAgentCodeIn 
+		) > 0
+		BEGIN
+			SET @sStoreType = 'WIN_C'
+		END
+		ELSE 
+		BEGIN
+			SET @sStoreType = 'WIN_C_N'
+		END
+
+
+		--OP#43512 [Cage] 出新舊佣金判斷 
+		--1. 如當月有$1新錢 (包括存卡新存款/開工帶黎新錢), 當月月結佣金出新佣金
+		--2. B數如果現金/現金碼入場 都係新佣金
+		IF @sStoreType = 'WIN_C'
+		BEGIN
+
+			SELECT * 
+			INTO #sTmpSettlePeriod
+			FROM  dbo.mSettlePeriod msp
+			WHERE msp.wCompNo = 95
+			AND msp.wYear + msp.wMonth = @pSettleMth
+
+			--IF EXISTS (SELECT 1 
+			--	FROM dbo.eChipTran ect 
+			--	INNER JOIN #sTmpSettlePeriod msp
+			--	ON ect.wCurDateTime BETWEEN msp.wStartDate AND msp.wEndDate
+			--	AND msp.wCompNo = 95			
+			--	WHERE ect.wAgentCodeIn = @sAgentCodeIn 
+			--	AND ect.wStoreType = 'STORE_C_N' 
+			--	AND ect.wTranType = 'CS' )
+			--BEGIN
+			--	SET @sStoreType = 'WIN_C_N'
+			--END
+			--ELSE 
+			IF EXISTS(SELECT 1 
+				FROM dbo.eRollingCentre erc
+				INNER JOIN dbo.eRollingCentreDtl ercd 
+				ON erc.wBatchGuid = ercd.wBatchGuid
+				INNER JOIN #sTmpSettlePeriod msp
+				ON ercd.wCurDateTime BETWEEN msp.wStartDateTime AND msp.wEndDateTime
+				WHERE erc.wAgentCodeIn = @sAgentCodeIn
+				AND ercd.wType IN ('CASH','ECHIP_B')
+				AND ((wSourceType IN ('CASH','CASH_CHIP') AND ercd.wTranType = 'CS')
+				OR (wSourceType IN ('STORE_C_N','STORE_CC_N','STORE_CH_N','WIN_R_N','WIN_C_N','WIN_N') AND ercd.wTranType = 'CR')) )
+			BEGIN 
+				SET @sStoreType = 'WIN_C_N'
+			END 
+			ELSE IF EXISTS(
+				SELECT 1 FROM dbo.eBPlayTran ebpt
+				INNER JOIN dbo.eBPlayTranDtl ebptd
+				ON ebptd.wBPlayTranRID = ebpt.RowID
+				INNER JOIN #sTmpSettlePeriod msp
+				ON ebpt.wCurDateTime BETWEEN msp.wStartDateTime AND msp.wEndDateTime
+				WHERE ebpt.wAgentCodeIn = @sAgentCodeIn
+				AND ebptd.wCapitalType = 'C'
+			)
+			BEGIN
+				SET @sStoreType = 'WIN_C_N'
+			END
+
+		END
+
+
 		if @sIsEnableMthPaidSettleExp='Y' and isnull(@pIsSettleCurExp,'N')='Y'
-		begin
-			select Top 1 @sAgentCodeIn=e.wOrgAgentCodeIn from #sSettleTran e
+		BEGIN
 
 			insert into #sCommList (wRowNum, wAgentCodeIn, wOrgAgentCodeIn, wLocationGrp, wCompNo, wCageCodeIn, wCurrCode, wAmount, wToLocationGrp, wToCompNo, wToCageCodeIn, wToCurrCode, wRateType, wSettleAmount)
 				Select wRowNum, wAgentCodeIn, wOrgAgentCodeIn, wLocationGrp, wCompNo, wCageCodeIn, wCurrCode, wAmount, wToLocationGrp, wToCompNo, wToCageCodeIn, wToCurrCode, wRateType, 0 
@@ -948,14 +1020,14 @@ CREATE PROCEDURE [spa].[SetSettleTranPaid]
 
 							(SELECT 
 							DtlID = 1
-							,wStoreType = 'WIN'
+							,wStoreType = 'WIN_C_N'
 							FROM #sSettleTran st
 							WHERE wRowNum = @sLoopStart
 							FOR XML RAW('ChipTranDtl'), TYPE), 
 
 							(SELECT 
 							DtlID = 2
-							,wStoreType = 'WIN'
+							,wStoreType = @sStoreType
 							FROM #sSettleTran st
 							WHERE wRowNum = @sLoopStart
 							FOR XML RAW('ChipTranDtl'), TYPE)
@@ -1118,14 +1190,14 @@ CREATE PROCEDURE [spa].[SetSettleTranPaid]
 
 							(SELECT 
 							DtlID = 1
-							,wStoreType = 'WIN'
+							,wStoreType = 'WIN_C_N'
 							FROM #sSettleTran st
 							WHERE wRowNum = @sLoopStart
 							FOR XML RAW('ChipTranDtl'), TYPE), 
 
 							(SELECT 
 							DtlID = 2
-							,wStoreType = 'WIN'
+							,wStoreType = @sStoreType
 							FROM #sSettleTran st
 							WHERE wRowNum = @sLoopStart
 							FOR XML RAW('ChipTranDtl'), TYPE)
@@ -1426,5 +1498,8 @@ CREATE PROCEDURE [spa].[SetSettleTranPaid]
 			DROP TABLE #sSetExpRtn
 		IF object_id('tempdb..#sExpList') IS NOT NULL
 			DROP TABLE #sExpList	
+		IF object_id('tempdb..#sTmpSettlePeriod') IS NOT NULL
+			DROP TABLE #sTmpSettlePeriod
 	END
+
 GO

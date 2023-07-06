@@ -108,12 +108,12 @@ BEGIN
 	END
 
 	-- 特別檢查, 巿場部不能使用查數易查 V 線 ----------------------------------------------
-	IF EXISTS(SELECT 1 FROM RollsMary.dbo.mUsr u WHERE wDept = 'DEVELOP' AND wLineGrp = '' AND RowID = @sUserRid) BEGIN
-		IF EXISTS(SELECT 1 FROM RollsMary.dbo.mAgent a WHERE wAgentCodeIn = @sAgentCodeIn AND wLineGrp = 'V') BEGIN
-			THROW 60000, N'沒有權限, 如有疑問, 請找資訊科技部協助', 1
-			RETURN;
-		END
-	END
+	--IF EXISTS(SELECT 1 FROM RollsMary.dbo.mUsr u WHERE wDept = 'DEVELOP' AND wLineGrp = '' AND RowID = @sUserRid) BEGIN
+	--	IF EXISTS(SELECT 1 FROM RollsMary.dbo.mAgent a WHERE wAgentCodeIn = @sAgentCodeIn AND wLineGrp = 'V') BEGIN
+	--		THROW 60000, N'沒有權限, 如有疑問, 請找資訊科技部協助', 1
+	--		RETURN;
+	--	END
+	--END
 	------------------------------------------------------------------------------------
 
 	DECLARE
@@ -236,8 +236,8 @@ BEGIN
         ON cc.wLineGrp = a.wShareGrp
     WHERE a.wType = 'AGENT'
     AND a.wStatus IN ('A','I')
-    AND c.wLineGrp IS NULL
-    AND cc.wLineGrp IS NULL
+    --AND c.wLineGrp IS NULL
+    --AND cc.wLineGrp IS NULL
     AND a.wAgentLevel >= 3 
 	AND a.wAgentCodeIn = @sAgentCodeIn
 

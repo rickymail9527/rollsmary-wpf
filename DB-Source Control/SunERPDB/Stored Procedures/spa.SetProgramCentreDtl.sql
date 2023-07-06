@@ -261,7 +261,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#baseInputDatatable') IS NOT NULL
         DROP TABLE #baseInputDatatable;
 
-	IF OBJECT_ID('tempdb..#sDataSet_SetCreditControlContact') IS NOT NULL
-        DROP TABLE #sDataSet_SetCreditControlContact;
+	IF OBJECT_ID('tempdb..#sDataSet_SetProgramCentreDtl') IS NOT NULL
+        DROP TABLE #sDataSet_SetProgramCentreDtl;
 END
 GO

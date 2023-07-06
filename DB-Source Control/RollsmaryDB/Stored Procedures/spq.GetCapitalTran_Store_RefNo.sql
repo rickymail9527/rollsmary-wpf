@@ -74,7 +74,8 @@ BEGIN
 			wLineGrp,
 			wTelebetRid,
 			wTelebetSessionID,
-			wMIType      --Add 新月息 
+			wMIType,      --Add 新月息 
+			wEstUnHoldDate -- added on 25/02/2021
 		FROM dbo.eCapitalTran AS ect WITH (nolock)
 		UNION ALL
 		SELECT RowID,
@@ -136,7 +137,8 @@ BEGIN
 			wLineGrp,
 			wTelebetRid,
 			wTelebetSessionID ,
-			'' AS wMIType        --Add 新月息 
+			'' AS wMIType,        --Add 新月息 
+			NULL AS wEstUnHoldDate -- added on 25/02/2021
 		FROM arch.vwCapitalTran AS vct WITH (nolock)
 	)
 	SELECT
@@ -208,7 +210,8 @@ BEGIN
 		cu.wCName AS wCurrCName,
 		mc.wIDNo,
 		p.ProgramName,
-		pc.RefNo AS ProgramRefNo
+		pc.RefNo AS ProgramRefNo,
+		ect.wEstUnHoldDate   -- added on 25/02/2021
 	FROM cteAllCapitalTran ect
 	LEFT JOIN mAgent AS a
 		ON ect.wAgentCodeIn = a.wAgentCodeIn

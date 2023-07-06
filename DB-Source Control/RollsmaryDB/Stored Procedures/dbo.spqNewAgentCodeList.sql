@@ -21,12 +21,6 @@ AS
 BEGIN
 	SET NOCOUNT ON
 
-	DECLARE @sAgentCode NVARCHAR(20) = @pAgentCode,
-			@sFromNum INT = @pFromNum,
-			@sToNum INT = @pToNum
-
-	--SET @sToNum = @pFromNum + 5000
-
 	CREATE TABLE #taAgent (
 		wAgentCode_Src NVARCHAR(20) PRIMARY KEY
 		,wAgentCode NVARCHAR(20)
@@ -49,7 +43,7 @@ BEGIN
 			FROM mAgent
 			WHERE wStatus != 'T'
 				AND wType = 'AGENT'
-				AND wAgentCode_Src = @sAgentCode
+				AND wAgentCode_Src = @pAgentCode
 				AND wAgentCode_Src = wAgentCode_Old
 			) = 1
 	BEGIN
@@ -58,7 +52,7 @@ BEGIN
 				FROM mAgent
 				WHERE wStatus != 'T'
 					AND wType = 'AGENT'
-					AND wAgentCode_Old = @sAgentCode
+					AND wAgentCode_Old = @pAgentCode
 				) != 0
 		BEGIN
 			SET @IsUseAgentCodeOld = 'Y';
@@ -67,7 +61,7 @@ BEGIN
 			FROM mAgent
 			WHERE wStatus != 'T'
 				AND wType = 'AGENT'
-				AND wAgentCode_Old = @sAgentCode
+				AND wAgentCode_Old = @pAgentCode
 		END
 	END
 	ELSE
@@ -77,7 +71,7 @@ BEGIN
 		FROM mAgent
 		WHERE wStatus != 'T'
 			AND wType = 'AGENT'
-			AND wAgentCode_Src = @sAgentCode
+			AND wAgentCode_Src = @pAgentCode
 	END
 
 	--- Get UserLineGrp
@@ -111,11 +105,11 @@ BEGIN
 	----
 	DECLARE @sGroupNoLen INT = 3
 
-	SET @sStartNo = @sFromNum
+	SET @sStartNo = @pFromNum
 
-	WHILE @sStartNo <= @sToNum
+	WHILE @sStartNo <= @pToNum
 	BEGIN
-		IF (@sAgentCode = '')
+		IF (@pAgentCode = '')
 		BEGIN
 			INSERT INTO #taAgent (
 				wAgentCode_Src
@@ -139,8 +133,8 @@ BEGIN
 				,wSeqNo
 				)
 			VALUES (
-				@sAgentCode + CAST(@sStartNo AS NVARCHAR(5))
-				,REPLACE(REPLACE(@sAgentCode_DisplayFormat, '<wGroupNo>', @sAgentCode), '<wAgentNo>', CAST(@sStartNo AS NVARCHAR(5)))
+				@pAgentCode + CAST(@sStartNo AS NVARCHAR(5))
+				,REPLACE(REPLACE(@sAgentCode_DisplayFormat, '<wGroupNo>', @pAgentCode), '<wAgentNo>', CAST(@sStartNo AS NVARCHAR(5)))
 				,CAST(@sStartNo AS VARCHAR(5))
 				,@sStartNo
 				)
@@ -151,7 +145,7 @@ BEGIN
 
 	--select * from #taAgent;return;
 	------------------------------------------------------------------------------
-	IF (@sAgentCode = '')
+	IF (@pAgentCode = '')
 	BEGIN
 			;
 

@@ -472,13 +472,15 @@ GO
 					ae.wLabelIsFreeMargin,
 					ae.wIsFamous,
 					ae.wSunAppTransferLimit,
+					ae.wIsSunAppTransfer,
 					ae.wIsSpecApprovedCredit,
 					ae.wProvinceCode,
 					ae.wCityCode,
 					ae.wCountyCode,
 					ae.wStreetCode,
 					ae.wIsCompRelate,
-					ae.wAgentCodeIn_CompRelate
+					ae.wAgentCodeIn_CompRelate,
+					ae.wIsCFTransfer
 				FROM
     				@sAgentLastContact lc
 				INNER JOIN
@@ -495,7 +497,7 @@ GO
                            
 			IF	(ISNULL(@sXMLmAgentExt,'')!='')
 			BEGIN                           
-				EXEC spa.SetAgentExt @sXMLmAgentExt, 'U', @pMainCompNo, 'Y', @pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT
+				EXEC spa.SetAgentExt @sXMLmAgentExt, 'U', @pMainCompNo, 'Y', @pNonceToken, NULL, @pErrCode OUTPUT, @pErrMsg OUTPUT
 	 
 				IF @pErrCode > 0 BEGIN
 				RAISERROR ('UPDATE SetAgent Ext ERROR', 16, 1);

@@ -18,6 +18,7 @@ BEGIN
 	DECLARE @sBeginTranCount INT = 0,
 			@vXMLInsertExp NVARCHAR(MAX) = '' ,
 			@vNow DATETIME2 = dbo.fnUTC8Now() ,
+            @vExpCategory NVARCHAR(20) = '', -- 如果确认佐消费，再修改消费类型、副类型，会导致个消费管理中“消费项目”唔啱
 			@vRemark nvarchar(500) = '',			
 			@vExpDesc nvarchar(200), --- wExpDesc 要填入payment method 名稱 (中文)
 			@vVoucherNo nvarchar(400) = '', --- 單號..
@@ -276,9 +277,17 @@ BEGIN
 						@zRoomBookingId = NULL, @m_sAsstBooker = '', @m_sAsstBookerPhoneNo = '',@zOriCheckInDate = NULL, @zOriCheckOutDate = NULL;
 		-- 其他消費
 		IF @sBookingType = 'ADDITIONALEXPENSES'
-		BEGIN			
+		BEGIN
 			SELECT	@zExpType = ISNULL(et.wName, ''), @zExpSubType = ISNULL(es.wName, ''), @sCashReceiptNo = ISNULL(ae.wReceiptNo, ''),	@zRestaurant = ISNULL(r.wName, ''), @zSPA = ISNULL(s.wName, ''),
-					@vVoucherNo = ae.wOrderNo
+					@vVoucherNo = ae.wOrderNo,
+                    @vExpCategory = CASE WHEN ISNULL(es.wExpCat, et.wExpCat) IN ('FB','DINE') THEN 'DINE'
+                                         WHEN ISNULL(es.wExpCat, et.wExpCat) = 'HO' THEN 'STAY'
+                                         WHEN ISNULL(es.wExpCat, et.wExpCat) = 'TR' THEN 'TRAVEL'
+                                         WHEN ISNULL(es.wExpCat, et.wExpCat) = 'SH' THEN 'SHOPPING'
+                                         WHEN ISNULL(es.wExpCat, et.wExpCat) = 'EN' THEN 'ENTERTAINMENT'
+                                         WHEN ISNULL(es.wExpCat, et.wExpCat) IN ('UN','OTHER') THEN 'OTHER'
+                                         ELSE ''
+                                    END
 				FROM	dbo.eAdditionalExpense ae
 						INNER JOIN dbo.mExpenseType et ON ae.wExpenseType = et.RowID
 						LEFT JOIN dbo.mExpenseSubtype es ON ae.wExpenseSubtype = es.RowID
@@ -745,7 +754,7 @@ BEGIN
 			wCardNo_CRM = ISNULL(wCardNo_CRM, ''),
 			wAuthorizer_CRM = ISNULL(wAuthorizer_CRM, ''),
 			wRequestAgentCodeIn = ISNULL(wRequestAgentCodeIn, ''),
-			wExpCategory = ISNULL(wExpCategory, ''),
+			wExpCategory = ISNULL(NULLIF(@vExpCategory, ''), ISNULL(wExpCategory, '')), -- 其他消费，订单完成之后，update remark，消费项目要跟住一齐update
 			wGuid = ISNULL(wGuid, ''),
 			wIsDeposit = ISNULL(wIsDeposit, 'N'),
 			wIsDepositDone = ISNULL(wIsDepositDone, 'N'),

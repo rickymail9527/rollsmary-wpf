@@ -128,5 +128,3 @@ BEGIN
 END
 
 GO
-GRANT EXECUTE ON  [apiGet].[UO_GetAgentSMSByPhoneNo] TO [ITUserSU]
-GO

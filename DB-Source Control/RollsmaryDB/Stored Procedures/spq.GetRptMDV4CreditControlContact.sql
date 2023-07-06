@@ -513,38 +513,39 @@ BEGIN
 
 		
 
-    ;WITH cteAllIOUPenalty AS
-    (
-        SELECT eip.RowID,
-               eip.wCurPenalty,
-               eip.wTotSettleAmt,
-               eip.wCurPenaltyHKD,
-               eip.wTotSettleAmtHKD,
-               eip.wAgentCodeIn,
-               eip.wActionType,
-               eip.wDisable_Current,
-               eip.wDisable_Permanent,
-               eip.wStatus,
-			   eip.wInAmt,
-			   eip.wMType,
-			   eip.wRefNo
-        FROM dbo.eIOUPenalty AS eip WITH (NOLOCK)
-        UNION ALL
-        SELECT vip.RowID,
-               vip.wCurPenalty,
-               vip.wTotSettleAmt,
-               vip.wCurPenaltyHKD,
-               vip.wTotSettleAmtHKD,
-               vip.wAgentCodeIn,
-               vip.wActionType,
-               vip.wDisable_Current,
-               vip.wDisable_Permanent,
-               vip.wStatus,
-			   vip.wInAmt,
-			   vip.wMType,
-			   vip.wRefNo
-        FROM arch.vwIOUPenalty AS vip WITH (NOLOCK)
-    ),
+    ;WITH 
+	--cteAllIOUPenalty AS
+ --   (
+ --       SELECT eip.RowID,
+ --              eip.wCurPenalty,
+ --              eip.wTotSettleAmt,
+ --              eip.wCurPenaltyHKD,
+ --              eip.wTotSettleAmtHKD,
+ --              eip.wAgentCodeIn,
+ --              eip.wActionType,
+ --              eip.wDisable_Current,
+ --              eip.wDisable_Permanent,
+ --              eip.wStatus,
+	--		   eip.wInAmt,
+	--		   eip.wMType,
+	--		   eip.wRefNo
+ --       FROM dbo.eIOUPenalty AS eip WITH (NOLOCK)
+ --       UNION ALL
+ --       SELECT vip.RowID,
+ --              vip.wCurPenalty,
+ --              vip.wTotSettleAmt,
+ --              vip.wCurPenaltyHKD,
+ --              vip.wTotSettleAmtHKD,
+ --              vip.wAgentCodeIn,
+ --              vip.wActionType,
+ --              vip.wDisable_Current,
+ --              vip.wDisable_Permanent,
+ --              vip.wStatus,
+	--		   vip.wInAmt,
+	--		   vip.wMType,
+	--		   vip.wRefNo
+ --       FROM arch.vwIOUPenalty AS vip WITH (NOLOCK)
+ --   ),
           cteAgentGrouping AS
     (     --此處過濾重複的股東單號
 
@@ -556,25 +557,25 @@ BEGIN
           cteIOUPenaltyALL AS
     (
         SELECT fil.wLvlAgentCodeIn AS wAgentCodeIn,
-               SUM(ISNULL(ip.wInAmt, 0) - ISNULL(ip.wTotSettleAmt, 0)) AS wIOUPenalty,
-               SUM((ISNULL(ip.wInAmt, 0) - ISNULL(ip.wTotSettleAmt, 0))* CASE WHEN ISNULL(iou.wRateType,'D') = 'D' THEN (1 / curr.wFxRate) ELSE (iou.wSourceFxRate * (1 / currSrc.wFxRate))END) AS wIOUPenaltyHKD,
-			   ISNULL(ip.wMType,'IOU') AS wMType,
+               SUM(ISNULL(eip.wInAmt, 0) - ISNULL(eip.wTotSettleAmt, 0)) AS wIOUPenalty,
+               SUM((ISNULL(eip.wInAmt, 0) - ISNULL(eip.wTotSettleAmt, 0))* CASE WHEN ISNULL(iou.wRateType,'D') = 'D' THEN (1 / curr.wFxRate) ELSE (iou.wSourceFxRate * (1 / currSrc.wFxRate))END) AS wIOUPenaltyHKD,
+			   ISNULL(eip.wMType,'IOU') AS wMType,
 		       ISNULL(iou.wIOUType, 'IOU') AS wIOUType
-        FROM cteAllIOUPenalty AS ip
+        FROM eIOUPenalty AS eip
         INNER JOIN cteAgentGrouping AS fil
-            ON ip.wAgentCodeIn = fil.wAgentCodeIn
+            ON eip.wAgentCodeIn = fil.wAgentCodeIn
 	    LEFT JOIN dbo.eIOUTran iou
 			ON RIGHT(iou.wTranType, 1) = 'O'
-			AND iou.wRefNo = ip.wRefNo
+			AND iou.wRefNo = eip.wRefNo
 	    LEFT JOIN #tmpCurrRate AS curr
 		    ON curr.wCurrCode = 'HKD' AND curr.wToCurrCode = iou.wCurrCode
 		LEFT JOIN #tmpCurrRate AS currSrc
 		    ON currSrc.wCurrCode = 'HKD' AND currSrc.wToCurrCode = iou.wSourceCurrCode
-        WHERE ip.wActionType = ''
-              AND ip.wDisable_Current != 1
-              AND ip.wDisable_Permanent != 1
-              AND ip.wStatus = 'O'
-        GROUP BY fil.wLvlAgentCodeIn,ISNULL(ip.wMType,'IOU'), ISNULL(iou.wIOUType, 'IOU'))
+        WHERE eip.wActionType = ''
+              AND eip.wDisable_Current != 1
+              AND eip.wDisable_Permanent != 1
+              AND eip.wStatus = 'O'
+        GROUP BY fil.wLvlAgentCodeIn,ISNULL(eip.wMType,'IOU'), ISNULL(iou.wIOUType, 'IOU'))
     INSERT INTO #sResult_Penalty
     (
         wAgentCodeIn,
@@ -643,28 +644,28 @@ BEGIN
         SELECT DISTINCT
                fil.wAgentCodeIn,
                fil.wAgentCodeIn AS wLvlAgentCodeIn
-        FROM #sAgentGrouping AS fil
+        FROM #sAgentGrouping AS fil WHERE fil.wAgentCodeIn = @pAgentCodeIn
     ),
 	  cteAgentFreezeData_OD AS (     
 	   SELECT SUM(ISNULL(ectfd.wFreezeAmt - ectfd.wSettleAmt,0) * IIF(miou.wRateType = 'D', 1/currList.wFxRate, miou.wSourceFxRate * (1 / srcurrList.wFxRate))) AS wSumFreezeAmtHKD_OD,
 			  miou.wAgentCodeIn
 	   FROM dbo.eCapitalTranFreezeDtl AS ectfd 
-	   INNER JOIN mAgentIOU miou ON ectfd.wIOUAgentCodeIn = miou.wAgentCodeIn AND ectfd.wIOURefNo = miou.wRefNo
+	   INNER JOIN mAgentIOU miou ON ectfd.wIOUAgentCodeIn = miou.wAgentCodeIn AND ectfd.wIOURefNo = miou.wRefNo --AND miou.wAgentCodeIn = @pAgentCodeIn
 	   INNER JOIN #tmpCurrRate currList ON miou.wCurrCode = currList.wToCurrCode AND currList.wCurrCode = 'HKD'
 	   INNER JOIN #tmpCurrRate srcurrList ON miou.wSourceCurrCode = srcurrList.wToCurrCode AND srcurrList.wCurrCode = 'HKD'
-	   WHERE  /*ectfd.wAgentCodeIn = @pAgentCodeIn AND */ectfd.wIOUAgentCodeIn=@pAgentCodeIn AND  miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'Y'
+	   WHERE  /*ectfd.wAgentCodeIn = @pAgentCodeIn AND */ectfd.wIOUAgentCodeIn=@pAgentCodeIn AND  miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE', 'TIMELY' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'Y'
 	   GROUP BY miou.wAgentCodeIn
 	 ),ctelvlAgentFreezeData_OD AS (
 
 		  SELECT  SUM(ISNULL(ectfd.wFreezeAmt - ectfd.wSettleAmt,0) * IIF(miou.wRateType = 'D', 1/currList.wFxRate, miou.wSourceFxRate * (1 / srcurrList.wFxRate))) AS wLvAgentSumFreezeAmtHKD_OD,
 				  tala.wLvlAgentCodeIn  AS wAgentCodeIn  
 		   FROM dbo.eCapitalTranFreezeDtl AS ectfd 
-		   INNER JOIN mAgentIOU miou ON ectfd.wIOUAgentCodeIn = miou.wAgentCodeIn AND ectfd.wIOURefNo = miou.wRefNo AND ectfd.wAgentCodeIn = @pAgentCodeIn
+		   INNER JOIN mAgentIOU miou ON ectfd.wIOUAgentCodeIn = miou.wAgentCodeIn AND ectfd.wIOURefNo = miou.wRefNo 
 		   INNER JOIN #tmpCurrRate currList ON miou.wCurrCode = currList.wToCurrCode AND currList.wCurrCode = 'HKD'
 		   INNER JOIN #tmpCurrRate srcurrList ON miou.wSourceCurrCode = srcurrList.wToCurrCode AND srcurrList.wCurrCode = 'HKD'
 		   INNER JOIN cteAgentGrouping AS tala
 			ON miou.wAgentCodeIn = tala.wAgentCodeIn
-			WHERE  tala.wLvlAgentCodeIn  = @pAgentCodeIn AND miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'Y'
+			WHERE  tala.wLvlAgentCodeIn  = @pAgentCodeIn AND miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE', 'TIMELY' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'Y' AND ectfd.wAgentCodeIn = @pAgentCodeIn
 			GROUP BY   tala.wLvlAgentCodeIn	 
 	 ),
 	  cteAgentFreezeData_N AS (
@@ -674,7 +675,7 @@ BEGIN
 	   INNER JOIN mAgentIOU miou ON ectfd.wIOUAgentCodeIn = miou.wAgentCodeIn AND ectfd.wIOURefNo = miou.wRefNo
 	   INNER JOIN #tmpCurrRate currList ON miou.wCurrCode = currList.wToCurrCode AND currList.wCurrCode = 'HKD'
 	   INNER JOIN #tmpCurrRate srcurrList ON miou.wSourceCurrCode = srcurrList.wToCurrCode AND srcurrList.wCurrCode = 'HKD'
-	   WHERE /*ectfd.wAgentCodeIn = @pAgentCodeIn AND */ectfd.wIOUAgentCodeIn=@pAgentCodeIn AND  miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'N'
+	   WHERE /*ectfd.wAgentCodeIn = @pAgentCodeIn AND */ectfd.wIOUAgentCodeIn=@pAgentCodeIn AND  miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE', 'TIMELY' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'N'
 	   GROUP BY miou.wAgentCodeIn
 	),
 	  ctelvlAgentFreezeData_N AS (
@@ -686,7 +687,7 @@ BEGIN
 	   INNER JOIN #tmpCurrRate srcurrList ON miou.wSourceCurrCode = srcurrList.wToCurrCode AND srcurrList.wCurrCode = 'HKD'
 	   INNER JOIN cteAgentGrouping AS tala
         ON miou.wAgentCodeIn = tala.wAgentCodeIn
-        WHERE  tala.wLvlAgentCodeIn  = @pAgentCodeIn AND miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'N'
+        WHERE  tala.wLvlAgentCodeIn  = @pAgentCodeIn AND miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE', 'TIMELY' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'N'
 		GROUP BY  tala.wLvlAgentCodeIn  
 	   ),
          cteBadDebtAgent AS
@@ -703,6 +704,7 @@ BEGIN
 			   SUM(ISNULL(ectfd.wFreezeAmtHKD - ectfd.wSettleAmtHKD,0) ) wFreezeAmtHKD,
 			   SUM(ISNULL(ectfd.wFreezeAmt - ectfd.wSettleAmt,0) ) wFreezeAmt
 		FROM eCapitalTranFreezeDtl ectfd
+		WHERE ectfd.wAgentCodeIn = @pAgentCodeIn
 		 GROUP BY ectfd.wAgentCodeIn,ectfd.wIOUAgentCodeIn,ectfd.wIOURefNo
 
 	 ), cteIOUData AS
@@ -720,7 +722,7 @@ BEGIN
             ON mai.wAgentCodeIn = fil.wAgentCodeIn
      --   INNER JOIN #sLvAgentLst AS tala  ON mai.wAgentCodeIn = tala.wAgentCodeIn		
 		left JOIN  cteCapitalTranFreezeDtl AS ectfd ON ectfd.wAgentCodeIn = mai.wAgentCodeIn AND  ectfd.wIOUAgentCodeIn = mai.wAgentCodeIn AND  ectfd.wIOURefNo=mai.wRefNo AND mai.wOutstanding=ectfd.wFreezeAmt
-        WHERE mai.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND mai.wOutstandingHKD > 0 AND mai.wOverdue = 'Y'
+        WHERE mai.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE', 'TIMELY' ) AND mai.wOutstandingHKD > 0 AND mai.wOverdue = 'Y'
 		AND (ectfd.wIOURefNo IS NULL  )
     ),
 	cteIOUList AS
@@ -741,13 +743,13 @@ BEGIN
 		    ISNULL(miou.wOutstandingHKD,0) AS wOutstandingHKD,
 			ISNULL(miou.wOverdue,'N') AS wOverdue
         FROM dbo.mAgent AS ma
-        LEFT JOIN dbo.mAgentIOU AS miou  ON miou.wAgentCodeIn = ma.wAgentCodeIn
         INNER JOIN cteAgentGrouping AS fil  ON ma.wAgentCodeIn = fil.wAgentCodeIn
+		        LEFT JOIN dbo.mAgentIOU AS miou  ON miou.wAgentCodeIn = ma.wAgentCodeIn
      --  	INNER JOIN #tmpCurrRate currList ON miou.wCurrCode = currList.wToCurrCode AND currList.wCurrCode = 'HKD'
 	 	--	INNER JOIN dbo.fnGetCurrList_All('', 'HKD', '','') currList ON miou.wCurrCode=currList.wCurrCode
 	   LEFT JOIN #sCurrRate AS scr ON miou.wCurrCode = scr.wCurrCode
         LEFT JOIN cteBadDebtAgent AS bd  ON ma.wAgentCodeIn = bd.wAgentCodeIn
-		WHERE miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' )
+		WHERE miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE', 'TIMELY' )
     ), cteMaxDayPassed AS (
 	   SELECT cil.wAgentCodeIn, MAX(cil.wDayPassed) AS wDayPassed
 	   FROM cteIOUData cil 

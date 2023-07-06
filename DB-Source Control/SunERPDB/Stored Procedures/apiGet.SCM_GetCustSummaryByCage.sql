@@ -3,6 +3,10 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [apiGet].[SCM_GetCustSummaryByCage](
+	/*
+	2023-03-10 add @pAgentCode param by Osborn 
+	*/
+	@pAgentCode NVARCHAR(30)='',
 	@pSearchStr NVARCHAR(100),
 	@pStatus VARCHAR(1),
 	@pPlatform VARCHAR(20),
@@ -50,11 +54,12 @@ BEGIN
 		Remark NVARCHAR(200) NULL,
 		IsTelbPremiumAcc CHAR(1),
 		UpLvlCustomerRid BIGINT,
-		UpLvlCustomerID VARCHAR(30)
+		UpLvlCustomerID VARCHAR(30)	,
+		CurrentActiveRatio NUMERIC(18,4)
 	)
 	SELECT * FROM @rtn r
-    RETURN;
-	--*/
+	RETURN;
+	*/	
 
 	CREATE TABLE #sCustomer (
 		[RowID] [BIGINT] NOT NULL,
@@ -127,7 +132,7 @@ BEGIN
 			)
 		AND mc.wIsTelbet = 'Y'
 		AND (mc.wPlatform = @pPlatform OR @pPlatform = '')
-
+		AND mc.wCreateDateTime > '2022-01-01'
 		
 	SELECT @sTotRecCnt = COUNT(1) FROM #sCustomer
 
@@ -167,8 +172,19 @@ BEGIN
 		SELECT eust.wCustomerRid, MAX(eust.RowID) RowID -- Get last one SMS Number
 		FROM #sCustomer mc
 		INNER JOIN RollsMary.dbo.eUsrSMSTel eust
-			ON eust.wCustomerRid = mc.RowID AND eust.wStatus <> 'T'
+			ON eust.wCustomerRid = mc.RowID 
+		WHERE eust.wStatus = 'A'
 		GROUP BY eust.wCustomerRid
+	),cteGrpCustomerRatio AS(
+		SELECT ROW_NUMBER() OVER(PARTITION BY tt.CustomerRID ORDER BY tt.CrtTimestamp ASC) AS RowNum, 
+			tt.CustomerRID, 
+			tt.Ratio
+		FROM dbo.TelebetTran tt
+		INNER JOIN dbo.TelebetTranDtl ttd
+			ON ttd.AdmissionID = tt.AdmissionID
+		WHERE tt.SysStatus = 'O' 
+			AND ttd.ActionType IN ('FUND_IN_REQUEST', 'FUND_IN')
+			AND ttd.SysStatus = 'C'		
 	)
 	SELECT mc.RowID,
 		@sTotRecCnt AS TotRec,
@@ -196,21 +212,23 @@ BEGIN
 		ISNULL(mc.wRemark, '') AS Remark,
 		mc.wIsTelbPremiumAcc AS IsTelbPremiumAcc,
 		ISNULL(mc.wUpLvlCustomerRid, '') AS UpLvlCustomerRid,
-		ISNULL(mc2.wTelbCustomerID, '') AS UpLvlCustomerID
+		ISNULL(mc2.wTelbCustomerID, '') AS UpLvlCustomerID,
+		ctegcr.Ratio CurrentActiveRatio
 	FROM #sCustomer mc
 	INNER JOIN RollsMary.dbo.mAgent ma
 		ON ma.wAgentCodeIn = mc.wAgentCodeIn
 	LEFT JOIN cteCustTelbSMS ccts
 		ON ccts.wCustomerRid = mc.RowID
 	LEFT JOIN RollsMary.dbo.eUsrSMSTel eust
-		ON eust.RowID = ccts.RowID AND eust.wStatus <> 'T'
+		ON eust.RowID = ccts.RowID
 	LEFT JOIN RollsMary.dbo.mCustomer mc2
 		ON mc.wUpLvlCustomerRid = mc2.RowID
 	LEFT JOIN ctePoint cp
 		ON mc.wAgentCodeIn = cp.AgentCodeIn
 			AND mc.RowID = cp.CustomerRID
 	LEFT JOIN cteCurAdmissionInfo ccai
-		ON ccai.CustomerRID = mc.RowID
+		ON ccai.CustomerRID = mc.RowID	   		
+	LEFT JOIN  cteGrpCustomerRatio ctegcr ON ctegcr.CustomerRID=mc.RowID AND ctegcr.RowNum=1	
 	ORDER BY ISNULL(mc.wCreateDateTime, ma.wCreateDate) DESC OFFSET (@pPageNumber - 1) * @pPageSize ROWS
 	FETCH NEXT @pPageSize ROWS ONLY
 
@@ -218,4 +236,8 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sCustomer') IS NOT NULL
 		DROP TABLE #sCustomer
 END
+
+
+
+
 GO

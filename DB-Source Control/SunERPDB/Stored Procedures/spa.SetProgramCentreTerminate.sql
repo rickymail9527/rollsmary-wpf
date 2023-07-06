@@ -146,7 +146,7 @@ BEGIN
                StartDate ,
                EndDate ,
                ExpFreeAmt ,
-               Remark ,
+               Remark,
                @pUpdBy ,
                @sUpdDt,
 			   'U' 
@@ -182,13 +182,48 @@ BEGIN
 				  FOR JSON PATH, INCLUDE_NULL_VALUES)
 
 
-				EXEC spa.SetProgramCentre @pBaseJson = @pBaseJson ,             -- nvarchar(max)
-				                          @pJson = @sJson ,                 -- nvarchar(max)
-				                          @pMainCompNo = @pMainCompNo ,             -- int
-				                          @pIsReturnRID = 'N' ,           -- char(1)
-				                          @pErrCode = @pErrCode OUTPUT , -- int
-				                          @pErrMsg = @pErrMsg OUTPUT     -- nvarchar(200)
-				
+		EXEC spa.SetProgramCentre @pBaseJson = @pBaseJson ,             -- nvarchar(max)
+				                    @pJson = @sJson ,                 -- nvarchar(max)
+				                    @pMainCompNo = @pMainCompNo ,             -- int
+				                    @pIsReturnRID = 'N' ,           -- char(1)
+				                    @pErrCode = @pErrCode OUTPUT , -- int
+				                    @pErrMsg = @pErrMsg OUTPUT     -- nvarchar(200)
+		
+		IF @pErrCode > 0
+		BEGIN
+			RAISERROR(@pErrMsg, 16, 1);
+		END;
+
+		-- OP# 42692 
+		-- call [spa].[SetProcessTerminateRollingApplication]
+		-- 當Program客人記錄狀態轉為「取消」」，自動將賬房Token狀態轉為「中止」
+		SELECT @sJson =
+		(
+			SELECT
+			rad.RowID AS RollingApplicationDtlRID,
+			@pUpdBy AS UpdBy,
+			@sUpdDt AS UpdDt
+			FROM dbo.RollingApplication AS ra
+			INNER JOIN dbo.RollingApplicationDtl AS rad ON  rad.RefRID = ra.RowID	AND rad.MainType='ONETOONE_CH_PROGRAM'
+			INNER JOIN dbo.AgentApplication AS aa ON ra.RowID = aa.AppRID AND aa.RecType = 'ROLLING_APP'
+			WHERE ra.ProgramCentreRID = @pProgramCentreRID 
+			FOR JSON PATH
+		)
+
+
+		EXEC spa.SetProcessTerminateRollingApplication @pBaseJson = @pBaseJson,             -- nvarchar(max)
+		                                               @pJson = @sJson,                 -- nvarchar(max)
+		                                               @pMainCompNo = @pMainCompNo,             -- int
+		                                               @pIsReturnRID = 'N',           -- char(1)
+		                                               @pErrCode = @pErrCode OUTPUT, -- int
+		                                               @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+		
+		IF @pErrCode > 0
+        BEGIN
+            RAISERROR(@pErrMsg, 16, 1);
+        END;
+
+
 
 		IF (@pIsReturnRID = 'Y') BEGIN
 			SELECT RowID FROM #sSetProgramCentre

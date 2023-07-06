@@ -134,7 +134,8 @@ AS
 		wCanWithdraw varchar(1) not null,
 		wRelatedRefNo VarChar(50),
 		wBatchGuid			VARCHAR(30),
-		wPlayType	VarChar(15)
+		wPlayType	VarChar(15),
+		wDept Nvarchar(50)
     )
 
 	SELECT * FROM @result					
@@ -363,6 +364,7 @@ AS
 								AND ( @pIsInternal = 'Y' 
 								      OR ct.wIsInternal = @pIsInternal
 									)	
+								AND ct.wIsInterest = 'N'
 								----2020-03-30_18:30:02 Hidden特別Case：最近我們將R, 跟外OW線搬入,太陽城我們搬之前有自己2020-03-26做了一埋平數的TRANSACTION 他們帳房想EXCLUDE 掉,不想看到, 主要是eChipTran eIOUTran
 								--AND ct.RowID NOT IN(2900097939,2900097940,2900097942,2900097945,2900097946,2900097923,2900097924,2900097925,2900097926,2900097927,2900097928,2900097929,2900097930,2900097931,2900097932,2900097933,2900097934,2900097935,2900097936,2900097937,2900097938,2900097941,2900097943,2900097944,2900097947,2900097948,2900097949,86000001428898,86000001428899,86000001428900,86000001428901,86000001428902,86000001428903,86000001428904,86000001428905,86000001428906,86000001428907,86000001428908,86000001428909,86000001428910,86000001428911,86000001428912,86000001428913,86000001428914,86000001428915,86000001428916,86000001428917,86000001428918,86000001428919,86000001428920,86000001428921,86000001428922,86000001428923,86000001428924,86000001428925,86000001428926,86000001428927,86000001428928,86000001428929,86000001428930,86000001428931,86000001428932,86000001428933,86000001428934,86000001428935,86000001428936)
 								----2020-04-30_15:23 Hidden特別Case：最近我們將R, 跟外OW線搬入,太陽城我們搬之前有自己2020-03-26做了一埋平數的TRANSACTION 他們帳房想EXCLUDE 掉,不想看到, 主要是eChipTran eIOUTran
@@ -478,8 +480,10 @@ AS
 									ELSE null
 								END ) AS wRelatedRefNo,		
 								ISNULL(table_erc.wBatchGuid, '') AS wBatchGuid,
-								ISNULL(SUBSTRING(table_erc.wRefNo, 1, 1)
-										, SUBSTRING(temp_ectm.wRefNo, 1, 1)) AS wPlayType
+								ISNULL(SUBSTRING(table_erc.wRefNo, 1, 1),
+								SUBSTRING(temp_ectm.wRefNo, 1, 1)) AS wPlayType,
+								mlu.wTitle AS wDept
+
                        FROM     cteChipTranMapping ct
                                 INNER JOIN cteAgent a ( NOLOCK ) ON ct.wAgentCodeIn = a.wAgentCodeIn
 								LEFT OUTER JOIN cteForeignGrp AS f ON ct.wCompNo = f.wCompNo AND f.wCageCodeIn = ct.wCageCodeIn AND a.wLineGrp = f.wLineGrp
@@ -493,6 +497,11 @@ AS
 										ON table_erc.wBatchGuid = temp_ercd.wBatchGuid
 								LEFT JOIN  cte_temp_eChipTranMapping_BPlayFilter as temp_ectm
 										ON temp_ectm.wChipTranRid =  ct.RowID 
+
+								LEFT JOIN dbo.mLookUp mlu ON
+									mlu.wType = 'DEPT'
+									AND mlu.wUserLineGrp = ''
+									AND u.wDept = mlu.wCode
 
                        WHERE    (@pDepositor = '' OR mc.wCustCName LIKE '%' + @pDepositor + '%')
 								AND ((@pLineGrp <> '' AND f.wLineGrp = @pLineGrp AND f.wCompNo IS NOT NULL)  OR  -- 2017-4-24 R#30577 加上LineGrp處理 ->加上@pLineGrp <>  '' ，因為登入的@pLineGrp為外線時，如果不加上這一句，會查不到記錄.

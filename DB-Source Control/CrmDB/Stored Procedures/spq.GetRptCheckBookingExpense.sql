@@ -4,6 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetRptCheckBookingExpense]
     @pAgentCodeIn   VARCHAR(14),
+	@pReqAgentCodeIn VARCHAR(14),
     @pDebitCounter  NVARCHAR(4000),
     @pBookingType   NVARCHAR(4000),
     @pFromDt        DATETIME2(7),
@@ -78,6 +79,7 @@ BEGIN
     -- 空字符串判断（@pAgentCodeIn IS NULL）影响性能
     -- 推荐用@pAgentCodeIn IS NULL
     SET @pAgentCodeIn   = NULLIF(@pAgentCodeIn,   '');
+	SET @pReqAgentCodeIn   = NULLIF(@pReqAgentCodeIn,   '');
     SET @pDebitCounter  = NULLIF(@pDebitCounter,  '');
     SET @pBookingType   = NULLIF(@pBookingType,   '');
     SET @pLangCd        = ISNULL(NULLIF(@pLangCd, ''),      'zh-TW');
@@ -345,6 +347,7 @@ BEGIN
         LEFT JOIN #vFerryURLType AS furl ON furl.wCode = ferry.wURLType
         LEFT JOIN @vDebitCounter AS dc ON dc.RowID = eb.wDebitCounterRid
         WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = eb.wDebitAgentCodeIn)
+			AND (@pReqAgentCodeIn IS NULL OR @pReqAgentCodeIn = eb.wReqAgentCodeIn)
             AND (@pDebitCounter IS NULL OR dc.RowID IS NOT NULL)
             AND ((ferry.wBookingStatus IN ('C', 'RF') AND ((eb.wDebitDt BETWEEN @pFromDt AND @pToDt) OR (eb.wCancelDebitDt BETWEEN @pFromDt AND @pToDt))) --只有完成、退款狀態才有射數
               OR (eb.wHasDeposit = 'Y' AND eb.wUpdDt > @pFromDt AND eb.wCrtDt < @pToDt)
@@ -553,6 +556,7 @@ BEGIN
         LEFT JOIN @vBookingStatus AS ps ON heli.wIsCharteredFlight = 'Y' AND ps.wBookingStatus = heli.wBookingStatus -- 包機，Join大單消費，不Join小單（非包機Join小單）
         LEFT JOIN @vDebitCounter AS dc ON dc.RowID = eb.wDebitCounterRid
         WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = eb.wDebitAgentCodeIn)
+			AND (@pReqAgentCodeIn IS NULL OR @pReqAgentCodeIn = eb.wReqAgentCodeIn)
             AND (@pDebitCounter IS NULL OR dc.RowID IS NOT NULL)
             AND ((heli.wBookingStatus IN ('C', 'RF') 
                     AND ((ps.wMapBookingStatus = 'C' OR pd.wPassengerBookingStatus = 'C') AND eb.wDebitDt BETWEEN @pFromDt AND @pToDt)
@@ -787,6 +791,7 @@ BEGIN
         LEFT JOIN tAirPassenger AS pd ON pd.wBookingRid = air.wBookingRid
         LEFT JOIN @vDebitCounter AS dc ON dc.RowID = eb.wDebitCounterRid 
         WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = eb.wDebitAgentCodeIn)
+			AND (@pReqAgentCodeIn IS NULL OR @pReqAgentCodeIn = eb.wReqAgentCodeIn)
             AND (@pDebitCounter IS NULL OR dc.RowID IS NOT NULL)
             AND ((pd.wPassengerBookingStatus = 'C' AND eb.wDebitDt BETWEEN @pFromDt AND @pToDt)
               OR (pd.wPassengerBookingStatus = 'RF' AND ISNULL(pd.wCancelDebitDt, eb.wCancelDebitDt) BETWEEN @pFromDt AND @pToDt)
@@ -1112,6 +1117,7 @@ BEGIN
         LEFT JOIN @vDebitCounter AS brdc ON brdc.RowID = eb.wDebitCounterRid -- 房間
         LEFT JOIN @vDebitCounter AS hcdc ON hcdc.RowID = hceb.wDebitCounterRid -- 更改入住日期
         WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = eb.wDebitAgentCodeIn OR @pAgentCodeIn = hceb.wDebitAgentCodeIn)
+			AND (@pReqAgentCodeIn IS NULL OR @pReqAgentCodeIn = eb.wReqAgentCodeIn OR @pReqAgentCodeIn = hceb.wReqCounterRid)
             AND (@pDebitCounter IS NULL OR brdc.RowID IS NOT NULL OR hcdc.RowID IS NOT NULL)
             AND (((br.wBookingStatus IN ('C', 'CI', 'CO', 'RF') AND ((hceb.wDebitDt BETWEEN @pFromDt AND @pToDt) OR (ISNULL(eb.wCancelDebitDt, @sStartDate) BETWEEN @pFromDt AND @pToDt))))
                  OR (eb.wHasDeposit = 'Y' AND eb.wUpdDt > @pFromDt AND eb.wCrtDt < @pToDt))
@@ -1303,6 +1309,7 @@ BEGIN
         LEFT JOIN #vLeadingRegion AS region ON region.wCode = lead.wRegion
         LEFT JOIN @vDebitCounter AS dc ON dc.RowID = eb.wDebitCounterRid
         WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = eb.wDebitAgentCodeIn)
+			AND (@pReqAgentCodeIn IS NULL OR @pReqAgentCodeIn = eb.wReqAgentCodeIn)
             AND (@pDebitCounter IS NULL OR dc.RowID IS NOT NULL)
             AND ((lead.wBookingStatus IN ('C', 'RF') AND ((eb.wDebitDt BETWEEN @pFromDt AND @pToDt) OR (ISNULL(eb.wCancelDebitDt, @sStartDate) BETWEEN @pFromDt AND @pToDt)))    --只有完成、退款狀態才有射數
                 OR (eb.wHasDeposit = 'Y' AND eb.wUpdDt > @pFromDt AND eb.wCrtDt < @pToDt))
@@ -1431,6 +1438,7 @@ BEGIN
         LEFT JOIN #vIssuePlace AS place ON place.wCode = visa.wPlaceOfIssue
         LEFT JOIN @vDebitCounter AS dc ON dc.RowID = eb.wDebitCounterRid
         WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = eb.wDebitAgentCodeIn)
+			AND (@pReqAgentCodeIn IS NULL OR @pReqAgentCodeIn = eb.wReqAgentCodeIn)
             AND (@pDebitCounter IS NULL OR dc.RowID IS NOT NULL)
             AND ((visa.wBookingStatus IN ('C', 'RF') AND ((eb.wDebitDt BETWEEN @pFromDt AND @pToDt) OR (ISNULL(eb.wCancelDebitDt, @sStartDate) BETWEEN @pFromDt AND @pToDt)))
                 OR (eb.wHasDeposit = 'Y' AND eb.wUpdDt > @pFromDt AND eb.wCrtDt < @pToDt))
@@ -1588,6 +1596,7 @@ BEGIN
         LEFT JOIN dbo.mAirport AS aa ON aa.RowID = ci.wDestination
         LEFT JOIN @vDebitCounter AS dc ON dc.RowID = eb.wDebitCounterRid
         WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = eb.wDebitAgentCodeIn)
+			AND (@pReqAgentCodeIn IS NULL OR @pReqAgentCodeIn = eb.wReqAgentCodeIn)
             AND (@pDebitCounter IS NULL OR dc.RowID IS NOT NULL)
             AND ((ci.wBookingStatus IN ('C', 'RF') AND ((eb.wDebitDt BETWEEN @pFromDt AND @pToDt) OR (ISNULL(eb.wCancelDebitDt, @sStartDate) BETWEEN @pFromDt AND @pToDt))) --只有完成、退款狀態才有射數
                 OR (eb.wHasDeposit = 'Y' AND eb.wUpdDt > @pFromDt AND eb.wCrtDt < @pToDt))
@@ -1733,6 +1742,7 @@ BEGIN
         LEFT JOIN dbo.mAirport AS aa ON aa.RowID = pickup.wDestination
         LEFT JOIN @vDebitCounter AS dc ON dc.RowID = eb.wDebitCounterRid
         WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = eb.wDebitAgentCodeIn)
+			AND (@pReqAgentCodeIn IS NULL OR @pReqAgentCodeIn = eb.wReqAgentCodeIn)
             AND (@pDebitCounter IS NULL OR dc.RowID IS NOT NULL)
             AND ((pickup.wBookingStatus IN ('C', 'RF') AND ((eb.wDebitDt BETWEEN @pFromDt AND @pToDt) OR (ISNULL(eb.wCancelDebitDt, @sStartDate) BETWEEN @pFromDt AND @pToDt)))
                 OR (eb.wHasDeposit = 'Y' AND eb.wUpdDt > @pFromDt AND eb.wCrtDt < @pToDt))
@@ -1883,6 +1893,7 @@ BEGIN
         LEFT JOIN dbo.mTravelAgency AS ta ON ta.RowID = ae.wTravelAgencyRid
         LEFT JOIN @vDebitCounter AS dc ON dc.RowID = eb.wDebitCounterRid
         WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = eb.wDebitAgentCodeIn)
+			AND (@pReqAgentCodeIn IS NULL OR @pReqAgentCodeIn = eb.wReqAgentCodeIn)
             AND (@pDebitCounter IS NULL OR dc.RowID IS NOT NULL)
             AND ((ae.wBookingStatus IN ('C', 'RF') AND ((eb.wDebitDt BETWEEN @pFromDt AND @pToDt) OR (ISNULL(eb.wCancelDebitDt, @sStartDate) BETWEEN @pFromDt AND @pToDt)))
                 OR (eb.wHasDeposit = 'Y' AND eb.wUpdDt > @pFromDt AND eb.wCrtDt < @pToDt))
@@ -2025,6 +2036,7 @@ BEGIN
         LEFT JOIN dbo.mShow AS ms ON ms.RowID = show.wShowRid
         LEFT JOIN @vDebitCounter AS dc ON dc.RowID = eb.wDebitCounterRid
         WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = eb.wDebitAgentCodeIn)
+			AND (@pReqAgentCodeIn IS NULL OR @pReqAgentCodeIn = eb.wReqAgentCodeIn)
             AND (@pDebitCounter IS NULL OR dc.RowID IS NOT NULL)
             AND ((show.wBookingStatus IN ('C', 'RF') AND ((eb.wDebitDt BETWEEN @pFromDt AND @pToDt) OR (ISNULL(eb.wCancelDebitDt, @sStartDate) BETWEEN @pFromDt AND @pToDt)))
                 OR (eb.wHasDeposit = 'Y' AND eb.wUpdDt > @pFromDt AND eb.wCrtDt < @pToDt))
@@ -2180,6 +2192,7 @@ BEGIN
         LEFT JOIN #vPkgCity AS dest ON dest.wCode = pkg.wDestCd
         LEFT JOIN @vDebitCounter AS dc ON dc.RowID = eb.wDebitCounterRid
         WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = eb.wDebitAgentCodeIn)
+			AND (@pReqAgentCodeIn IS NULL OR @pReqAgentCodeIn = eb.wReqAgentCodeIn)
             AND (@pDebitCounter IS NULL OR dc.RowID IS NOT NULL)
             AND ((pkg.wBookingStatus IN ('C', 'CI', 'CO', 'RF') AND ((eb.wDebitDt BETWEEN @pFromDt AND @pToDt) OR (ISNULL(eb.wCancelDebitDt, @sStartDate) BETWEEN @pFromDt AND @pToDt)))
                 OR (eb.wHasDeposit = 'Y' AND eb.wUpdDt > @pFromDt AND eb.wCrtDt < @pToDt))
@@ -2351,6 +2364,7 @@ BEGIN
         LEFT JOIN #vPPTicketType AS ticketType ON  ticketType.wCode = pp.wBookingType
         LEFT JOIN @vDebitCounter AS dc ON dc.RowID = eb.wDebitCounterRid
         WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = eb.wDebitAgentCodeIn)
+			AND (@pReqAgentCodeIn IS NULL OR @pReqAgentCodeIn = eb.wReqAgentCodeIn)
             AND (@pDebitCounter IS NULL OR dc.RowID IS NOT NULL)
             AND ((pp.wBookingStatus IN ('C', 'RF') AND ((eb.wDebitDt BETWEEN @pFromDt AND @pToDt) OR (ISNULL(eb.wCancelDebitDt, @sStartDate) BETWEEN @pFromDt AND @pToDt)))
                 OR (eb.wHasDeposit = 'Y' AND eb.wUpdDt > @pFromDt AND eb.wCrtDt < @pToDt))
@@ -2534,6 +2548,7 @@ BEGIN
         LEFT JOIN #vTourLang AS lang ON lang.wCode = tour.wLang
         LEFT JOIN @vDebitCounter AS dc ON dc.RowID = eb.wDebitCounterRid
         WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = eb.wDebitAgentCodeIn)
+			AND (@pReqAgentCodeIn IS NULL OR @pReqAgentCodeIn = eb.wReqAgentCodeIn)
             AND (@pDebitCounter IS NULL OR dc.RowID IS NOT NULL)
             AND ((tour.wBookingStatus IN ('C', 'RF') AND ((eb.wDebitDt BETWEEN @pFromDt AND @pToDt) OR (ISNULL(eb.wCancelDebitDt, @sStartDate) BETWEEN @pFromDt AND @pToDt)))
                 OR (eb.wHasDeposit = 'Y' AND eb.wUpdDt > @pFromDt AND eb.wCrtDt < @pToDt))

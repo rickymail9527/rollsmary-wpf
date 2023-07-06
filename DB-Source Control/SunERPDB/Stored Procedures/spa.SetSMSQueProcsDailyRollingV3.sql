@@ -152,7 +152,8 @@ BEGIN
 					UpdDt = @sNow,
 					Response = '',
 					[Priority] = 5,
-					ActionDT = @sNow
+					ActionDT = @sNow,
+					FailCount = 0
 					FROM #sAgentSMSLst asl WHERE wRowNum = @sRuningIndex
 			FOR XML RAW('Record'), ROOT('DataSet'))
 

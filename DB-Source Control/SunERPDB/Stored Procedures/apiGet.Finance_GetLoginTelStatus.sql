@@ -69,7 +69,7 @@ BEGIN
 		eust.wDialCode = @pDialCode AND
 		eust.wTel = @pTel AND
 		eust.wType IN ('AGENT','AUTH') AND
-		ma.wStatus = 'A' AND
+		ma.wStatus IN ('A', 'I') AND
 		ma.wType IN ('AGENT','AUTH') AND
 		eust.wStatus <>'T'
 
@@ -119,6 +119,8 @@ BEGIN
 									FROM dbo.FinanceAppsLoginInfo fali 
 									WHERE fali.Tel = @pTel AND fali.DialCode = @pDialCode AND fali.IsActive = 'Y'),'N')
 	
+	SELECT @sTempPWDTimeout = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = 'TEMP_PWD_TIMEOUT'
+
 	---------- IsAppsForgetPW ----------
 	SELECT TOP (1) @sRecStatus = aaat.RecStatus, @sAgentCodeIn = AgentCodeIn, @sTempRequestId = RowID  FROM SUNERP.dbo.FinanceAppsApiAuthTran aaat WHERE aaat.RecType = 'PBX_API' AND aaat.ProcessType = 'APPS_FORGOT_PASSWORD' AND aaat.DialCode = @pDialCode AND aaat.Tel = @pTel AND aaat.CrtTimestamp > DATEADD(SECOND, -1 * @sTempPWDTimeout, @sNow) ORDER BY aaat.CrtTimestamp DESC
 	IF @@ROWCOUNT = 0  OR @sRecStatus <> 'O' BEGIN
@@ -131,8 +133,6 @@ BEGIN
 	END
 
 	---------- IsResetPW ----------
-	SELECT @sTempPWDTimeout = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = 'TEMP_PWD_TIMEOUT'
-
 	SELECT TOP (1) @sRecStatus = aaat.RecStatus, @sAgentCodeIn = AgentCodeIn, @sTempRequestId = RowID FROM SUNERP.dbo.FinanceAppsApiAuthTran aaat WHERE aaat.RecType = 'SFAPPS' AND aaat.ProcessType = 'BO_RESET_AGENT_PW' AND aaat.DialCode = @pDialCode AND aaat.Tel = @pTel AND aaat.CrtTimestamp > DATEADD(SECOND, -1 * @sTempPWDTimeout, @sNow) ORDER BY aaat.CrtTimestamp DESC
 	IF @@ROWCOUNT = 0 OR @sRecStatus <> 'O' BEGIN
 		SET @sIsResetPW = 'N'

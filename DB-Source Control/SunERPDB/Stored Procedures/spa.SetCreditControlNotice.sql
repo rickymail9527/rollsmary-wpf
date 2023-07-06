@@ -450,7 +450,8 @@ BEGIN
 
 			SELECT * 
 			INTO #sApprover
-			FROM cteAppover
+			FROM cteAppover c
+			WHERE c.wADAccount <> ''
 			
 			IF EXISTS(SELECT COUNT(1) FROM #sApprover)
 			BEGIN
@@ -462,6 +463,39 @@ BEGIN
 				--		'"affectedUsers":', CONCAT('[', STUFF((SELECT CONCAT(',', '{', '"adAccount":"', wADAccount , '","function":"', 'EXAMINE', '","value":', CONVERT(VARCHAR, @sPendingCnt), '}') FROM #sApprover FOR XML PATH('')), 1, 1, N''), ']'), 
 				--	'}'
 				--);
+				BEGIN -- Insert Into dbo.eAssistantMonitorSummary
+					DECLARE @sFunction VARCHAR(50) = 'EXAMINE';
+
+					BEGIN -- Update existing records
+						UPDATE eams
+						SET eams.wCount = sd.PendingCnt,
+							eams.wUpdDT = @pTimeStamp
+						FROM Rollsmary.dbo.eAssistantMonitorSummary         AS eams
+						INNER JOIN #sApprover AS sd
+							ON sd.wADAccount = eams.wADAccount
+							   AND @sFunction = eams.wFunction;
+					END
+
+					BEGIN -- Insert new record
+						INSERT INTO Rollsmary.dbo.eAssistantMonitorSummary
+						(
+							wADAccount,
+							wFunction,
+							wCount
+						)
+						SELECT sd.wADAccount,
+							   @sFunction,
+							   sd.PendingCnt
+						FROM #sApprover AS sd
+						WHERE NOT EXISTS
+						(
+							SELECT 1
+							FROM Rollsmary.dbo.eAssistantMonitorSummary AS eams
+							WHERE eams.wADAccount = sd.wADAccount
+								  AND eams.wFunction = @sFunction
+						);
+					END					
+				END
 				
 				SELECT  @sPostData = CONCAT(
 					'{', 
@@ -471,7 +505,7 @@ BEGIN
 					'}'
 				);
 				
-				EXEC RollsMary.spa.WriteApiLog @pCompNo = 95, @pApiName = 'SYNC_CREDIT_NOTICE', @pQueryStr = @sURL, @pPostData = @sPostData, @pTranType = 'O', @pSrc = 'RollsMary', @pResponse = N'', @pFailCnt = 0, @pReferRID = 0, @pStatus = 'O', @pActionDt = NULL, @pType = '', @pRtnCode = @sAPILogRtnCode OUTPUT, @pErrMsg = @sAPILogErrMsg OUTPUT;
+				EXEC RollsMary.spa.WriteApiLog @pCompNo = 95, @pApiName = 'CRM_Api_SunPeopleAssistantMonitorSummary', @pQueryStr = @sURL, @pPostData = @sPostData, @pTranType = 'O', @pSrc = 'MARY', @pResponse = N'', @pFailCnt = 0, @pReferRID = 0, @pStatus = 'O', @pActionDt = NULL, @pType = 'SYNC', @pRtnCode = @sAPILogRtnCode OUTPUT, @pErrMsg = @sAPILogErrMsg OUTPUT;
 			END
          			
 		END	

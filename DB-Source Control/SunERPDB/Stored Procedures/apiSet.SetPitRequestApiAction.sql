@@ -48,13 +48,16 @@ BEGIN
 		@sXML_TableTran			XML,
 		@sRtnTableTranRID		BIGINT
 	
-	/*
-	DECLARE @sResult TABLE
-	(
-		RowID  BIGINT,
-		UUID   VARCHAR(30)
-	)
-	*/
+	
+	--DECLARE @sResult TABLE
+	--(
+	--	RowID  BIGINT,
+	--	UUID   VARCHAR(30)
+	--)
+	--SELECT * FROM @sResult
+	--RETURN 
+	
+	
 
 
 	DECLARE @BaseJsonDataTable TABLE(

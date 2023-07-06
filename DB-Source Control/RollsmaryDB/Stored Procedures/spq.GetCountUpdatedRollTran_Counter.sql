@@ -31,6 +31,7 @@ BEGIN
         FROM dbo.eRollTran WITH (NOLOCK))
     SELECT COUNT(*),
            ert.wCompNo,
+		   MAX(ert.wUpdDt) AS wUpdDt,
            '' AS wUpdByName
     --MAX(u.wCName) AS wUpdByName
     FROM cteAllRollTran ert WITH (NOLOCK, INDEX(PI_eRollTran07))
@@ -39,4 +40,6 @@ BEGIN
     --AND ert.wStatus = 'O'
     GROUP BY ert.wCompNo;
 END;
+
+
 GO

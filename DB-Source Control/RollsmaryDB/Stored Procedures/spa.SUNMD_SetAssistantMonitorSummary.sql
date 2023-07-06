@@ -10,9 +10,10 @@ AS
     BEGIN
         SET NOCOUNT ON;
 
-        DECLARE @sURL         NVARCHAR(1000),
-                @sApiName     NVARCHAR(100),
-                @sMainCompNo  INT = 10;
+        DECLARE @sBeginTranCount		INT				= 0,
+				@sURL					NVARCHAR(1000),
+                @sApiName				NVARCHAR(100),
+                @sMainCompNo			INT = 10;
 
         SET @pTimeStamp = ISNULL(@pTimeStamp, GETDATE());
 
@@ -30,37 +31,123 @@ AS
                 wFunction   NVARCHAR(100), 
                 wCount      INT NOT NULL,
                 PRIMARY KEY(wADAccount, wFunction)
-            );
+            );            
 
-            EXEC spq.SUNMD_GetAssistantMonitorSummaryV2 @pUserXML, @pFigureXML, @vResultXML OUTPUT;
+			SET @sBeginTranCount = @@trancount;
 
-            INSERT INTO #vAssistantMonitorSummarResult (
-                wADAccount,
-                wFunction,
-                wCount
-            )
-            SELECT  wADAccount  = T.tmp.value('@wADAccount',    'VARCHAR(40)'),
-                    wFunction   = T.tmp.value('@wFunction',     'NVARCHAR(100)'),
-                    wCount      = T.tmp.value('@wCount',        'INT')
-            FROM @vResultXML.nodes('DataSet/Record') T(tmp)
-            
-            IF EXISTS (SELECT 1 FROM #vAssistantMonitorSummarResult)
-            BEGIN
-                DECLARE @sPostData NVARCHAR(MAX);
+			BEGIN TRY
+				-- Try to make the transaction scope as small as possible to reduce locking
+
+				IF @sBeginTranCount = 0
+				BEGIN
+					BEGIN TRAN;
+				END;
+
+				EXEC spq.SUNMD_GetAssistantMonitorSummaryV2 @pUserXML, @pFigureXML, @vResultXML OUTPUT;
+
+				INSERT INTO #vAssistantMonitorSummarResult (
+					wADAccount,
+					wFunction,
+					wCount
+				)
+				SELECT  wADAccount  = T.tmp.value('@wADAccount',    'VARCHAR(40)'),
+						wFunction   = T.tmp.value('@wFunction',     'NVARCHAR(100)'),
+						wCount      = T.tmp.value('@wCount',        'INT')
+				FROM @vResultXML.nodes('DataSet/Record') T(tmp)
+
+				BEGIN -- Insert Into dbo.eAssistantMonitorSummary
+					BEGIN -- Update existing records
+						UPDATE eams
+						SET eams.wCount = sd.wCount,
+							eams.wUpdDT = @pTimeStamp
+						FROM dbo.eAssistantMonitorSummary         AS eams
+						INNER JOIN #vAssistantMonitorSummarResult AS sd
+							ON sd.wADAccount = eams.wADAccount
+							   AND sd.wFunction = eams.wFunction;
+					END
+
+					BEGIN -- Insert new record
+						INSERT INTO dbo.eAssistantMonitorSummary
+						(
+							wADAccount,
+							wFunction,
+							wCount
+						)
+						SELECT sd.wADAccount,
+							   sd.wFunction,
+							   sd.wCount
+						FROM #vAssistantMonitorSummarResult AS sd
+						WHERE NOT EXISTS
+						(
+							SELECT 1
+							FROM dbo.eAssistantMonitorSummary AS eams
+							WHERE eams.wADAccount = sd.wADAccount
+								  AND eams.wFunction = sd.wFunction
+						);
+					END					
+				END
+
+				IF EXISTS (SELECT 1 FROM #vAssistantMonitorSummarResult)
+				BEGIN
+					DECLARE @sPostData NVARCHAR(MAX);
                 
-                DECLARE @sAPILogRtnCode INT,
-                        @sAPILogErrMsg NVARCHAR(200);
+					DECLARE @sAPILogRtnCode INT,
+							@sAPILogErrMsg NVARCHAR(200);
 
-                SET @sPostData = CONCAT(
-                    '{', 
-                        '"token":"4f022cc8c8b0cb221f4082b7cb2d750a",',
-                        '"timestamp":"', FORMAT(DATEADD(HOUR, DATEDIFF(HOUR, GETDATE(), GETUTCDATE()), @pTimeStamp), 'yyyy-MM-dd HH:mm:ss.fffffff'), '",', -- utc
-                        '"affectedUsers":', CONCAT('[', STUFF((SELECT CONCAT(',', '{', '"adAccount":"', wADAccount , '","function":"', wFunction, '","value":', CONVERT(VARCHAR, wCount), '}') FROM #vAssistantMonitorSummarResult FOR XML PATH('')), 1, 1, N''), ']'), 
-                    '}'
-                );
+					SET @sPostData = CONCAT(
+						'{', 
+							'"token":"4f022cc8c8b0cb221f4082b7cb2d750a",',
+							'"timestamp":"', FORMAT(DATEADD(HOUR, DATEDIFF(HOUR, GETDATE(), GETUTCDATE()), @pTimeStamp), 'yyyy-MM-dd HH:mm:ss.fffffff'), '",', -- utc
+							'"affectedUsers":', CONCAT('[', STUFF((SELECT CONCAT(',', '{', '"adAccount":"', wADAccount , '","function":"', wFunction, '","value":', CONVERT(VARCHAR, wCount), '}') FROM #vAssistantMonitorSummarResult FOR XML PATH('')), 1, 1, N''), ']'), 
+						'}'
+					);
 
-                EXEC spa.WriteApiLog @pCompNo = @sMainCompNo, @pApiName = @sApiName, @pQueryStr = @sURL, @pPostData = @sPostData, @pTranType = 'O', @pSrc = 'MARY', @pResponse = N'', @pFailCnt = 0, @pReferRID = 0, @pStatus = 'O', @pActionDt = NULL, @pType = 'SYNC', @pRtnCode = @sAPILogRtnCode OUTPUT, @pErrMsg = @sAPILogErrMsg OUTPUT;
-            END
+					EXEC spa.WriteApiLog @pCompNo = @sMainCompNo, @pApiName = @sApiName, @pQueryStr = @sURL, @pPostData = @sPostData, @pTranType = 'O', @pSrc = 'MARY', @pResponse = N'', @pFailCnt = 0, @pReferRID = 0, @pStatus = 'O', @pActionDt = NULL, @pType = 'SYNC', @pRtnCode = @sAPILogRtnCode OUTPUT, @pErrMsg = @sAPILogErrMsg OUTPUT;
+				END
+
+				IF @sBeginTranCount = 0
+				   AND @@trancount > 0
+				BEGIN
+					COMMIT;
+				END;
+
+			END TRY
+			BEGIN CATCH
+				DECLARE @sErrorNum          INT,
+						@sCatchErrorMessage NVARCHAR(4000),
+						@xstate             INT,
+						@sProcedureName     VARCHAR(100),
+						@sRtnCodeLog        INT,
+						@sErrMessageLog     NVARCHAR(4000),
+						@sErrMsg			NVARCHAR(200);
+
+				SELECT @sErrorNum          = ERROR_NUMBER(),
+					   @sCatchErrorMessage = ERROR_MESSAGE(),
+					   @xstate             = XACT_STATE(),
+					   @sProcedureName     = OBJECT_NAME(@@PROCID);
+
+				SET @sErrMsg = CONCAT(@sErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+
+				IF @sBeginTranCount = 0
+				   AND
+				   (
+					   @xstate = 1
+					   OR @xstate = -1
+				   )
+				BEGIN
+					-- transaction created within this sp
+					ROLLBACK;
+				END;
+
+				-- Write Log
+				EXEC spa.WriteErrorLog 99,
+									   99,
+									   @sProcedureName,
+									   @sErrMsg,
+									   @sRtnCodeLog OUTPUT,
+									   @sErrMessageLog OUTPUT;
+			END CATCH;
+			
         END
 
         IF OBJECT_ID('tempdb..#vResult') IS NOT NULL

@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 /* 營運每日SMS */
 CREATE PROCEDURE [dbo].[spaGenOperateDailySMS]
 (

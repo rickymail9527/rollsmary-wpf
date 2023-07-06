@@ -258,7 +258,7 @@ BEGIN
 					FROM #sDataList
 					FOR JSON AUTO, INCLUDE_NULL_VALUES
 					);
-
+					
 	INSERT INTO #sAgentLabelSnapshotRtnList
 	(
 	    AgentCodeIn,
@@ -278,6 +278,22 @@ BEGIN
 									        @pLineGrp = N'',  -- nvarchar(10)
 									        @pLang = '',       -- varchar(5)
 											@pCompNo = @sCompNo
+
+
+	-- OP# 44543 場面系統新增現金客標籤
+	INSERT INTO #sAgentLabelSnapshotRtnList
+	(
+	    AgentCodeIn,
+	    LabelCode,
+	    LabelTitle,
+	    BackgroundColor,
+	    FontColor,
+	    DeptCode,
+	    LineGrp,
+	    LabelType,
+		Lang
+	)
+	EXEC spq.GetCashCustLabelList @pJson = @sAgentJson -- nvarchar(max)
 					   
 	SELECT DISTINCT
 		salsrl.AgentCodeIn,

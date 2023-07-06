@@ -9,6 +9,7 @@ CREATE PROCEDURE [spq].[GetCounterRollInfoV2] (
     2018-08-13 OP#20985 好E投櫃數表  1. A,B櫃 的籌碼 不用FILTER 走E, BE 的SHOWTYPE  2.好E投 EB 籌碼 一定要包 E+BE 的SHOWTYPE(Save到eCounterBal.wShowType='BE')
 	2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
 	2019-11-21 OP#33389,利澳AB櫃數 Share用同一籌碼
+	2021-11-08 OP#45443 [Cage] 越南會安場館美金碼籌碼代號更新 USB AB 共用
 	*/
 	@pCompNo			INT,
 	@pCageCodeIn		VARCHAR(14),
@@ -101,6 +102,7 @@ BEGIN
 	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  52, 'HKDCNYT'		-- 柬埔寨櫃數表電AB數合併，B數櫃不會出電B
 	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  53, ''				-- 悉尼星城
 	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  26, ''	            -- 2019-11-21 OP#33389,利澳AB櫃數 Share用同一籌碼
+	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  55, 'USD'	        -- 2021-11-08 OP#45443 [Cage] 越南會安場館美金碼籌碼代號更新 USB AB 共用
 
 	SELECT @sGroupCount = COUNT(*) FROM #TmpGroupCompSet tgcs
 	WHERE 

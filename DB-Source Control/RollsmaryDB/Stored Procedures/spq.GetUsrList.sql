@@ -17,6 +17,7 @@ CREATE PROCEDURE [spq].[GetUsrList] (
 	@pPageNum AS INT,
 	@pPageSize AS INT,
 	@pRowID AS BIGINT,
+	@pStatus  AS VARCHAR(10),
 	@pMsg AS VARCHAR(100) OUTPUT
 	)
 AS
@@ -30,6 +31,9 @@ BEGIN TRY
 	SET @pCName = ISNULL(@pCName, '');
 	SET @pRoleCd = ISNULL(@pRoleCd, '');
 	SET @pDept = ISNULL(@pDept, '');
+	SET @pStatus = ISNULL(@pStatus, '');---
+
+
 
 	--default sorting
     IF ISNULL(@pSort, '') = ''
@@ -75,7 +79,13 @@ BEGIN TRY
 			p.wName AS wUpdEName,
 			r.wCardActCodeCrtDt,
 			r.wStaffCardActionCode,
-			r.wTelExt
+			r.wTelExt,
+			---------------------------------------------------------------------------------
+			r.wADAccount,
+			r.wCheckActionMode,
+			r.wPrivateTelCountryCode,
+			r.wPrivateTel,
+			r.wIsLDAP
 		FROM mUsr r
 		LEFT JOIN mCompany c
 			ON c.wCompNo = r.wCompNo
@@ -126,7 +136,12 @@ BEGIN TRY
 			wUpdEName,
 			wCardActCodeCrtDt,
 			wStaffCardActionCode,
-			wTelExt
+			wTelExt,
+			wADAccount,-----
+			wCheckActionMode,
+			wPrivateTelCountryCode,-----
+			wPrivateTel,-----
+			wIsLDAP----
 		FROM cteView cv WITH (NOLOCK)
 		WHERE (
 				wLineGrp = @pLineGrp
@@ -144,7 +159,9 @@ BEGIN TRY
 				wCName LIKE '%' + @pCName + '%'
 				OR @pCName = ''
 				)
-			AND (wStatus <> 'DELETED')
+			AND (wStatus = @pStatus-----
+				OR @pStatus =''-----
+				)
 			AND (
 				wRoleCd = @pRoleCd
 				OR @pRoleCd = ''
@@ -197,7 +214,13 @@ BEGIN TRY
 		wRecordCount,
 		wCardActCodeCrtDt,
 		wStaffCardActionCode,
-		wTelExt
+		wTelExt,
+		wADAccount,-----
+		wCheckActionMode,
+		wPrivateTelCountryCode,-----
+		wPrivateTel,-----
+		wIsLDAP----
+
 	FROM tResult,
 		tCount
 	--WHERE wRowNum BETWEEN @dFirstRow AND (CASE WHEN @dLastRow = 0 THEN tCount.wRecordCount ELSE @dLastRow END)
@@ -244,6 +267,42 @@ BEGIN TRY
     END DESC,
 	CASE WHEN CHARINDEX('|wTerminationDate|',@pSort) = 1
 	THEN wTerminationDate
+	END,
+	------------------------------------------------------------------------
+	CASE WHEN CHARINDEX('|wADAccount_DESC|',@pSort) = 1
+	THEN wADAccount
+    END DESC,
+	CASE WHEN CHARINDEX('|wADAccount|',@pSort) = 1
+	THEN wADAccount
+	END,
+
+	CASE WHEN CHARINDEX('|wCheckActionMode_DESC|',@pSort) = 1
+	THEN wCheckActionMode
+    END DESC,
+	CASE WHEN CHARINDEX('|wCheckActionMode|',@pSort) = 1
+	THEN wCheckActionMode
+	END,
+
+	CASE WHEN CHARINDEX('|wPrivateTelCountryCode_DESC|',@pSort) = 1
+	THEN wPrivateTelCountryCode
+    END DESC,
+	CASE WHEN CHARINDEX('|wPrivateTelCountryCode|',@pSort) = 1
+	THEN wPrivateTelCountryCode
+	END,
+
+	CASE WHEN CHARINDEX('|wPrivateTel_DESC|',@pSort) = 1
+	THEN wPrivateTel
+    END DESC,
+	CASE WHEN CHARINDEX('|wPrivateTel|',@pSort) = 1
+	THEN wPrivateTel
+	END,
+
+	CASE WHEN CHARINDEX('|wwIsLDAP_DESC|',@pSort) = 1
+	THEN wIsLDAP
+    END DESC,
+	CASE WHEN CHARINDEX('|wwIsLDAP|',@pSort) = 1
+	THEN wIsLDAP
+	-------------------------------------------------------------------
 	END,--More than one
 	CASE WHEN CHARINDEX('|wUsrId_DESC|',@pSort) > 1
 	THEN wUsrId
@@ -286,7 +345,45 @@ BEGIN TRY
     END DESC,
 	CASE WHEN CHARINDEX('|wTerminationDate|',@pSort) > 1
 	THEN wTerminationDate
-	END 
+	END ,
+	---------------------------------------------------------------------------------------------------
+	
+	CASE WHEN CHARINDEX('|wADAccount_DESC|',@pSort) > 1
+	THEN wADAccount
+    END DESC,
+	CASE WHEN CHARINDEX('|wADAccount|',@pSort) > 1
+	THEN wADAccount
+	END,
+
+	CASE WHEN CHARINDEX('|wCheckActionMode_DESC|',@pSort) > 1
+	THEN wCheckActionMode
+    END DESC,
+	CASE WHEN CHARINDEX('|wCheckActionMode|',@pSort) > 1
+	THEN wCheckActionMode
+	END,
+
+	CASE WHEN CHARINDEX('|wPrivateTelCountryCode_DESC|',@pSort) > 1
+	THEN wPrivateTelCountryCode
+    END DESC,
+	CASE WHEN CHARINDEX('|wPrivateTelCountryCode|',@pSort) > 1
+	THEN wPrivateTelCountryCode
+	END,
+
+	CASE WHEN CHARINDEX('|wPrivateTel_DESC|',@pSort) > 1
+	THEN wPrivateTel
+    END DESC,
+	CASE WHEN CHARINDEX('|wPrivateTel|',@pSort) > 1
+	THEN wPrivateTel
+	END,
+
+	CASE WHEN CHARINDEX('|wwIsLDAP_DESC|',@pSort) > 1
+	THEN wIsLDAP
+    END DESC,
+	CASE WHEN CHARINDEX('|wwIsLDAP|',@pSort) > 1
+	THEN wIsLDAP
+	END
+
+
 	OFFSET(@pPageNum - 1) * @pPageSize ROWS
 
 	FETCH NEXT @pPageSize ROWS ONLY;

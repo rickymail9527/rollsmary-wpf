@@ -189,7 +189,7 @@ BEGIN TRY
 			 BEGIN
 				SET @sAgentCode_SrcFormat = '<wGroupNo><wAgentNo>'
 			 END
-		  SET @wAgentCode_Src = REPLACE(REPLACE(@sAgentCode_SrcFormat, '<wGroupNo>', @wGroupNo), '<wAgentNo>', @wAgentNo);
+		  SET @wAgentCode_Src = REPLACE(REPLACE(REPLACE(@sAgentCode_SrcFormat, '<wGroupNo>', @wGroupNo), '<wAgentNo>', @wAgentNo),'<wShareGrp>', ISNULL(@wShareGrp, ''));
 	   END
 
     -- **** For wAgentCode_Display [(<wShareGrp>) <wAgentCode>] *****	
@@ -617,44 +617,44 @@ BEGIN TRY
     
 	/************************************************/
 	-- send Email when create agent
-	DECLARE @sRecipients VARCHAR(MAX)
-	DECLARE @sSubject NVARCHAR(100)
-	DECLARE @sMessage NVARCHAR(200)
-	BEGIN TRY
-		SELECT
-			@sRecipients = wValue
-		FROM mSysTable
-		WHERE wItemCode = 'NOTIFY_AG_CHG'
-		AND wType = 'EMAIL'
-		IF @sRecipients != ''
-			AND ISNULL(@wAuthIdentity, '') != 'ASSISTANT'
-			AND ISNULL(@wAuthIdentity, '') != 'BOSS'
-			AND ISNULL(@wAuthIdentity, '') != 'MDBOSS'
-			AND (@vOrgAgentCode <> @wAgentCode
-				OR @vOrgAgentCName <> @wCName
-				OR @vOrgAgentEName <> @wEName)
-		BEGIN
-			SET @sSubject = N'戶口更改 ' + @vOrgAgentCode
-			SET @sMessage = (CASE WHEN @vOrgAgentCode <> @wAgentCode THEN N'戶口編號 : ' + @vOrgAgentCode + N' -> ' + @wAgentCode + CHAR(13) + CHAR(10) ELSE '' END) + (CASE WHEN @vOrgAgentCName <> @wCName THEN N'中文名稱 : ' + @vOrgAgentCName + N' -> ' + @wCName + CHAR(13) + CHAR(10) ELSE '' END) + (CASE WHEN @vOrgAgentEName <> @wEName THEN N'英文名稱 : ' + @vOrgAgentEName + N' -> ' + @wEName ELSE '' END)
-			EXEC msdb.dbo.sp_send_dbmail 'SUNCITY', @recipients = @sRecipients,
-			@subject = @sSubject,
-			@body = @sMessage,
-			@body_format = 'TEXT';
-		END
-	END TRY
-	BEGIN CATCH
-	END CATCH
+	--DECLARE @sRecipients VARCHAR(MAX)
+	--DECLARE @sSubject NVARCHAR(100)
+	--DECLARE @sMessage NVARCHAR(200)
+	--BEGIN TRY
+	--	SELECT
+	--		@sRecipients = wValue
+	--	FROM mSysTable
+	--	WHERE wItemCode = 'NOTIFY_AG_CHG'
+	--	AND wType = 'EMAIL'
+	--	IF @sRecipients != ''
+	--		AND ISNULL(@wAuthIdentity, '') != 'ASSISTANT'
+	--		AND ISNULL(@wAuthIdentity, '') != 'BOSS'
+	--		AND ISNULL(@wAuthIdentity, '') != 'MDBOSS'
+	--		AND (@vOrgAgentCode <> @wAgentCode
+	--			OR @vOrgAgentCName <> @wCName
+	--			OR @vOrgAgentEName <> @wEName)
+	--	BEGIN
+	--		SET @sSubject = N'戶口更改 ' + @vOrgAgentCode
+	--		SET @sMessage = (CASE WHEN @vOrgAgentCode <> @wAgentCode THEN N'戶口編號 : ' + @vOrgAgentCode + N' -> ' + @wAgentCode + CHAR(13) + CHAR(10) ELSE '' END) + (CASE WHEN @vOrgAgentCName <> @wCName THEN N'中文名稱 : ' + @vOrgAgentCName + N' -> ' + @wCName + CHAR(13) + CHAR(10) ELSE '' END) + (CASE WHEN @vOrgAgentEName <> @wEName THEN N'英文名稱 : ' + @vOrgAgentEName + N' -> ' + @wEName ELSE '' END)
+	--		EXEC msdb.dbo.sp_send_dbmail 'SUNCITY', @recipients = @sRecipients,
+	--		@subject = @sSubject,
+	--		@body = @sMessage,
+	--		@body_format = 'TEXT';
+	--	END
+	--END TRY
+	--BEGIN CATCH
+	--END CATCH
 
 	/*************************************************/
 	-- Process Sync Api
-	EXEC [spa].[SynRecToOtherParties]
-		@pCompMainNo = @pRowCompNo,
-		@pActionName = N'AGENT',
-		@pSyncRefRowID = @RowID,
-		@pSyncData = NULL,
-		@pActionType = N'U',
-		@pErrCode = @vSync_ErrCode OUTPUT,
-		@pErrMsg = @vSync_ErrMsg OUTPUT	
+	--EXEC [spa].[SynRecToOtherParties]
+	--	@pCompMainNo = @pRowCompNo,
+	--	@pActionName = N'AGENT',
+	--	@pSyncRefRowID = @RowID,
+	--	@pSyncData = NULL,
+	--	@pActionType = N'U',
+	--	@pErrCode = @vSync_ErrCode OUTPUT,
+	--	@pErrMsg = @vSync_ErrMsg OUTPUT	
 
 	/* Move to sp [spa].[SynRecToOtherParties] 
 	/*************************************************/
@@ -759,4 +759,6 @@ begin CATCH
 
 END CATCH
 --ENDREGION
+
+
 GO

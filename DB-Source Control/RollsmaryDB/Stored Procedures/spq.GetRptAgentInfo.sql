@@ -74,6 +74,10 @@ AS
 	RETURN
 	--*/
 
+	IF DATEDIFF(MONTH, ISNULL(@pFCreateDate, '19900101'), dbo.fnUTC8Now()) >= 6 BEGIN
+		; THROW 99999, 'Date range must be within 6 months', 1;
+	END
+
 
          --DECLARE @sTmpShareLevelList TABLE (
          CREATE TABLE #sTmpShareLevelList
@@ -282,7 +286,7 @@ AS
 					AND (@pStoreNegative = ''
 							OR m.wStoreNegative = @pStoreNegative)
 					AND (@pLineGrp = '' or  m.wLineGrp = @pLineGrp or m.wViewGrp = @pLineGrp) --20170504  R#30577 加上wLineGrp處理
-					AND (ms.wStatus='A' OR @pIncludeInactiveAccount='Y')
+					AND (ms.wStatus='A' OR (@pIncludeInactiveAccount='Y' AND m.wStatus <> 'T'))
               ORDER BY s.wSort1,
                        s.wSort2,
                        s.wSort3,

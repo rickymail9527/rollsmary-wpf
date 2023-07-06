@@ -159,6 +159,25 @@ GO
 					SET @pErrCode = 1;
 					RAISERROR (N'戶口編號不能重用, 請使用其他戶口編號 ', 16, 1);
 				END
+
+				--special agent not allow update status
+				IF ((SELECT TOP 1 IIF(mt.wStatus=tmp.wStatus,'Y','N') 
+				FROM dbo.mAgent mt 
+				INNER join #sDataSet tmp 
+				ON mt.RowID = tmp.RowID 
+				WHERE mt.wAgentCode_Old IN (
+					'XX5922'
+					,'ZZ28180'
+					,'ZZ16184'
+					,'XX21737'
+					,'XX27175'
+					,'JJ40670'
+					)			
+				)='N')
+				BEGIN
+					SET @pErrCode = 1;
+					RAISERROR (N'戶口已鎖定', 16, 1);	
+				END
 	        END
 					
 	        IF @pActionType = 'I' BEGIN				
@@ -266,6 +285,45 @@ GO
 	                    wExpireDatetime,wEliteMember, wLvl2CreditContractNo, wLineGrp_CompCName, ISNULL(wGroupID, '')
 				FROM
 					#sDataSet
+
+				------------------NEW AUTH SMS-------------------------------------------------------------------------------
+				--DECLARE @sJsonSMSQueRequest NVARCHAR(4000), 
+				--		@sXML_RelatedAgentSMSQue XML,
+				--		@sSMSAgentCodeIn VARCHAR(14);
+		
+				--SET @sXML_RelatedAgentSMSQue =
+				--(
+				--	SELECT --TOP 1
+				--		ROW_NUMBER() OVER(ORDER BY ds.wAgentCodeIn ASC) AS RowID,
+				--		95								AS CompNo,
+				--		'AGENT_NEW_AUTH'				AS SMSType,
+				--		ds.wAgentCodeIn					AS ReferRID,
+				--		''								AS UUID,
+				--		N'{"pSMSType":"AGENT_NEW_AUTH","pAgentCodeIn":"'+ds.wAgentCodeIn+'","pUpdDT":"' + CAST(GETDATE() AS VARCHAR(50)) + N'","pAuthBy":"'+ds.wAuthBy+'","pUpdBy":"'+ds.wUpdBy+'"}'							AS JsonRequest,
+				--		''								AS JsonContent,
+				--		'O'								AS RecStatus,
+				--		GETDATE()						AS CrtDT,
+				--		0								AS CrtBy,
+				--		GETDATE()						AS UpdDT,
+				--		0								AS UpdBy,
+				--		''								AS Response,
+				--		5								AS Priority,
+				--		GETDATE()						AS ActionDT
+				--	FROM #sDataSet ds
+				--	WHERE ds.wType = 'AUTH'
+				--	FOR XML RAW('Record'), ROOT('DataSet')
+				--);
+		
+				--EXEC SUNERP.spa.SetSMSQueProcs
+				--	@pXML = @sXML_RelatedAgentSMSQue,
+				--	@pActionType = 'I',
+				--	@pMainCompNo = 99,
+				--	@pTestMode = 0,
+				--	@pIsReturnRID = 'N',
+				--	@pNonceToken = '',
+				--	@pErrCode = 0,
+				--	@pErrMsg = '';
+				------------------NEW AUTH SMS-------------------------------------------------------------------------------
 	        END
 	        ELSE IF @pActionType = 'U' BEGIN
 	        	-- Comment field(s) not allow to update

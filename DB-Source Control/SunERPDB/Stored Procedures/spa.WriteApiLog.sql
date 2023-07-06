@@ -144,12 +144,23 @@ BEGIN
 		SET @sQueryType = 'SMS_SUNPEOPLE'
 	ELSE IF @pApiName = 'OpTeleBetMonitoringSMSToOpsMan'
 		SET @sQueryType = 'SMS_SUNPEOPLE'
+	ELSE IF @pApiName = 'SFAPPS_API_AgentMessage' --2020-09-15, SFApps Push notification
+		SET @sQueryType = 'SMS_SFAPPS'
 	ELSE IF @pApiName = 'SMS_SC' BEGIN
 		SET @sQueryType = 'SMS_SC';
 		--SET @sQueryType = 'SMS_UO';
 		SELECT TOP 1 @pQueryStr = wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_SCSMS_URL'; 
 		SET @sPriority = 1;
 	END
+	ELSE IF @pApiName = 'SMS_SS_AWS' --2021-0609 SunSupreme OTP
+	BEGIN
+		SET @sQueryType = 'SMS_SS_AWS'
+		SET @sPriority = 1;
+	END
+	ELSE IF @pApiName = 'sms_Vonage'
+		SET @sQueryType = 'SMS_VONAGE'
+	ELSE IF @pApiName = 'sms_access_you'
+		SET @sQueryType = 'SMS_ACCESS_YOU'
 	ELSE
 		SET @sQueryType = 'OTHER'
     
@@ -171,7 +182,7 @@ BEGIN
 		END 
 
     	SET @sSql = 
-   			'INSERT INTO ' + @sDbName + '_SyncLog.dbo.' + @sTableName + ' (ApiName, CurDateTime, FailCnt, PostData, QueryStr, ReferRID, Response, Src, RecStatus, TranType, Type, ActionDT, QueueType, Priority, UpdDT) 
+   			'INSERT INTO ' + 'SUNERP' + '_SyncLog.dbo.' + @sTableName + ' (ApiName, CurDateTime, FailCnt, PostData, QueryStr, ReferRID, Response, Src, RecStatus, TranType, Type, ActionDT, QueueType, Priority, UpdDT) 
 	   		VALUES (' + 
    	    	    'N''' + REPLACE(ISNULL(@pApiName,''), '''', '''''') + ''', ' +
        	    	'SYSDATETIME(), ' + 
@@ -197,7 +208,7 @@ BEGIN
 --    	EXEC spaGetRowID @pCompNo, 'eApiLog', 1, @sRowID OUTPUT
         EXEC spa.GetRowID @pCompNo, @sTableName, @sRowID OUTPUT
     	SET @sSql = 
-   			'INSERT INTO ' + @sDbName + '_SyncLog.dbo.' + @sTableName + ' (RowID, ApiName, CurDateTime, FailCnt, PostData, QueryStr, ReferRID, Response, Src, RecStatus, TranType, Type, ActionDT, QueueType, Priority, UpdDT) 
+   			'INSERT INTO ' + 'SUNERP' + '_SyncLog.dbo.' + @sTableName + ' (RowID, ApiName, CurDateTime, FailCnt, PostData, QueryStr, ReferRID, Response, Src, RecStatus, TranType, Type, ActionDT, QueueType, Priority, UpdDT) 
 	   		VALUES (' + 
     	    	CAST (@sRowID AS VARCHAR(100)) + ', ' +
    	    	    'N''' + REPLACE(ISNULL(@pApiName,''), '''', '''''') + ''', ' +
@@ -244,6 +255,10 @@ Begin Catch
 End Catch
 ExitWrite:
 END
+
+
+
+
 
 
 

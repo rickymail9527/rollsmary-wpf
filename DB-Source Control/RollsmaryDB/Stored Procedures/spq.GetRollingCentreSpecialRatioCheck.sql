@@ -19,7 +19,10 @@ BEGIN
 		
 
 	SET NOCOUNT ON;
-
+	-- Remark setting
+	SELECT 0 AS wCount
+	RETURN
+	/*
 	--OP#30783 SKIP AGENT
 	IF ((SELECT COUNT(*) FROM dbo.mAgent ma WHERE ma.wAgentCodeIn = @pAgentCodeIn
 	AND ma.wAgentCode IN ('KK255')) > 0)
@@ -77,9 +80,10 @@ BEGIN
 	END
 	
 	SELECT @sResult AS wCount
-
+	*/
 
 END
+
 
 
 

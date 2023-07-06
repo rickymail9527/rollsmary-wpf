@@ -38,7 +38,11 @@ BEGIN
 		StartDate			DATE,
 		EndDate				DATE,
 		Postpone			INT, -- 方案延期
-		SolutionStatusTitle	NVARCHAR(20)
+		SolutionStatusTitle	NVARCHAR(20),
+		ReturnType			varchar(15), --單次/分期
+		TotalRtnAmt			NUMERIC(18, 4),
+		CurrPeriod			INT, --總期數
+		TotalPeriod			INT --期數
 	)
 	SELECT * FROM @sResult RETURN
 	RETURN
@@ -52,19 +56,23 @@ BEGIN
 
 
 	CREATE TABLE #sAllSolution (
-		SolutionDate	DATE, -- 日期
-		Solution		NVARCHAR(1000), -- 方案內容
-		SolutionStatus	VARCHAR(15),
-		TargetRtnAmt		NUMERIC(18, 4), -- 方案回本金額
-		TargetPenaltyRtnAmt NUMERIC(18, 4), -- 方案回息金額
-		OverdueAmt          NUMERIC(18, 4), -- 方案定立時總借貸
-		RealRtnAmt			NUMERIC(18, 4), -- 已回本金額
-		RealPenaltyRtnAmt	NUMERIC(18, 4), -- 已回息金額
-		CrtTimestamp	DATETIME2(7),
-		StartDate			DATE,
-		EndDate				DATE,
-		Postpone			INT,
-		SolutionStatusTitle	NVARCHAR(20)
+		SolutionDate			DATE, -- 日期
+		Solution				NVARCHAR(1000), -- 方案內容
+		SolutionStatus			VARCHAR(15),
+		TargetRtnAmt			NUMERIC(18, 4), -- 方案回本金額
+		TargetPenaltyRtnAmt		NUMERIC(18, 4), -- 方案回息金額
+		OverdueAmt				NUMERIC(18, 4), -- 方案定立時總借貸
+		RealRtnAmt				NUMERIC(18, 4), -- 已回本金額
+		RealPenaltyRtnAmt		NUMERIC(18, 4), -- 已回息金額
+		CrtTimestamp			DATETIME2(7),
+		StartDate				DATE,
+		EndDate					DATE,
+		Postpone				INT,
+		SolutionStatusTitle		NVARCHAR(20),
+		ReturnType				varchar(15), --單次/分期
+		TotalRtnAmt				NUMERIC(18, 4),
+		CurrPeriod				INT, --總期數
+		TotalPeriod				INT --期數
 	)
 
 	-- get latest ContactDate
@@ -93,7 +101,11 @@ BEGIN
 		StartDate,
 		EndDate,
 		Postpone,
-		SolutionStatusTitle	
+		SolutionStatusTitle	,
+		ReturnType,
+		TotalRtnAmt,
+		CurrPeriod,
+		TotalPeriod
 	)
 	SELECT
 	ccs.SolutionExpDate AS SolutionDate,
@@ -108,7 +120,11 @@ BEGIN
 	ccs.StartDate,
 	ccs.EndDate,
 	ccs.Postpone,
-	lui.Title
+	lui.Title,
+	ccs.ReturnType,
+	ccs.TotalRtnAmt,
+	ccs.CurrPeriod,
+	ccs.TotalPeriod
 	FROM dbo.CreditControlSolution ccs
 	INNER JOIN dbo.LookUpItem lui 
 	ON ccs.SolutionStatus = lui.RecCode
@@ -140,7 +156,11 @@ BEGIN
 				sas.StartDate,
 				sas.EndDate,
 				sas.Postpone,
-				sas.SolutionStatusTitle
+				sas.SolutionStatusTitle,
+				sas.ReturnType,
+				sas.TotalRtnAmt,
+				sas.CurrPeriod,
+				sas.TotalPeriod
 				FROM #sAllSolution sas
 		)
 		
@@ -157,7 +177,11 @@ BEGIN
 		StartDate,
 		EndDate,
 		Postpone,
-		SolutionStatusTitle
+		SolutionStatusTitle,
+		ReturnType,
+		TotalRtnAmt,
+		CurrPeriod,
+		TotalPeriod
 		FROM cteAllSolution cas
 		ORDER BY cas.RowNum DESC
 
@@ -181,7 +205,11 @@ BEGIN
 				sas.StartDate,
 				sas.EndDate,
 				sas.Postpone,
-				sas.SolutionStatusTitle
+				sas.SolutionStatusTitle,
+				sas.ReturnType,
+				sas.TotalRtnAmt,
+				sas.CurrPeriod,
+				sas.TotalPeriod
 				FROM #sAllSolution sas
 		)
 		SELECT TOP 6
@@ -197,7 +225,11 @@ BEGIN
 		StartDate,
 		EndDate,
 		Postpone,
-		SolutionStatusTitle
+		SolutionStatusTitle,
+		ReturnType,
+		TotalRtnAmt,
+		CurrPeriod,
+		TotalPeriod
 		FROM cteAllSolution cas
 		ORDER BY cas.RowNum DESC
 

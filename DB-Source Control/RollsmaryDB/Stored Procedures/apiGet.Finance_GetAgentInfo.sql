@@ -12,7 +12,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetAgentInfo]
 	/*
 		exec [apiGet].[Finance_GetAgentInfo] '1000010180'
 	*/
-	@pAgentCodeIn		VARCHAR(14)
+	@pAgentCodeIn		VARCHAR(14),
+	@pAppType VARCHAR(20)=''
 )
 AS
 BEGIN

@@ -29,18 +29,17 @@ CREATE TABLE [dbo].[eAgentMDCompInfo]
 [wUpdBy] [bigint] NULL,
 [wUpdDt] [datetime2] NULL,
 [wDialCode] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wTel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wTel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wCountryCode] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRegisteredFund] [numeric] (18, 4) NULL CONSTRAINT [DF_SomeName] DEFAULT ((0)),
 [wRemark] [nvarchar] (4000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eAgentMDCompInfo_wRemark] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE TRIGGER [dbo].[treAgentMDCompInfoLog] ON [dbo].[eAgentMDCompInfo]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -109,7 +108,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eAgentMDCompInfo] ADD CONSTRAINT [PK_eAgentMDCompInfo] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[eAgentMDCompInfo] ADD CONSTRAINT [PK_eAgentMDCompInfo] PRIMARY KEY CLUSTERED ([RowID])
 GO
 DENY SELECT ([wProvinceCode]) ON [dbo].[eAgentMDCompInfo] TO [ITUser]
 GO

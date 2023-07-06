@@ -9,18 +9,20 @@ CREATE TABLE [dbo].[eRoveIdentity]
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wMembershipNo] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wCName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wEName] [nvarchar] (60) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wELastName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wEFirstName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wCName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL,
+[wEName] [nvarchar] (60) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL,
+[wELastName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL,
+[wEFirstName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL,
 [wGender] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wIDType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wOtherIDType] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRoveIdentity_wOtherIDType] DEFAULT (''),
 [wIDIssuePlace] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wIDExpiryDate] [date] NULL,
-[wIDNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wIDNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wNationality] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wOccupation] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wProfessionType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wOtherProfessionType] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRoveIdentity_wOtherProfessionType] DEFAULT (''),
 [wCountry] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wProvince] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wCity] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
@@ -34,10 +36,8 @@ CREATE TABLE [dbo].[eRoveIdentity]
 [wDocRowIdID] [bigint] NULL,
 [wDocRowIdPassport] [bigint] NULL,
 [wIsBlacklist] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wDate] [date] NULL,
-[wOtherIDType] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRoveIdentity_wOtherIDType] DEFAULT (''),
-[wOtherProfessionType] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRoveIdentity_wOtherProfessionType] DEFAULT ('')
-) ON [OLTP_DFG]
+[wDate] [date] NULL
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -110,9 +110,9 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eRoveIdentity] ADD CONSTRAINT [PK_eRoveIdentity] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[eRoveIdentity] ADD CONSTRAINT [PK_eRoveIdentity] PRIMARY KEY CLUSTERED ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eRoveIdentity_02] ON [dbo].[eRoveIdentity] ([wAgentCodeIn], [wStatus]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eRoveIdentity_02] ON [dbo].[eRoveIdentity] ([wAgentCodeIn], [wStatus])
 GO
-CREATE NONCLUSTERED INDEX [PI_eRoveIdentity_01] ON [dbo].[eRoveIdentity] ([wType], [wAgentCodeIn], [wCustomerRid], [wIDNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eRoveIdentity_01] ON [dbo].[eRoveIdentity] ([wType], [wAgentCodeIn], [wCustomerRid], [wIDNo])
 GO

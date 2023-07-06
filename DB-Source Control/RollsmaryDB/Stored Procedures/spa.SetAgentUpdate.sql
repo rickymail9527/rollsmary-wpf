@@ -30,8 +30,9 @@ CREATE PROCEDURE [spa].[SetAgentUpdate]
 --@mAgentTT [dbo].mAgent_TT readonly
 AS 
 SET NOCOUNT ON 
---SET XACT_ABORT ON  
-	
+--SET XACT_ABORT ON
+	--	 return 0;
+
 BEGIN TRY
 
 	DECLARE
@@ -41,7 +42,7 @@ BEGIN TRY
 
 	SET @sBeginTranCount = @@trancount;
 
-	--return 0;
+	-- return 0;
 
     DECLARE @vProc NVARCHAR(50) = 'spa.SetAgentUpdate'
     DECLARE @vKey BIGINT, @vCheck INT
@@ -219,7 +220,7 @@ BEGIN TRY
 			 BEGIN
 				SET @sAgentCode_SrcFormat = '<wGroupNo><wAgentNo>'
 			 END
-		  SET @wAgentCode_Src = REPLACE(REPLACE(@sAgentCode_SrcFormat, '<wGroupNo>', @wGroupNo), '<wAgentNo>', @wAgentNo);
+		  SET @wAgentCode_Src = REPLACE(REPLACE(REPLACE(@sAgentCode_SrcFormat, '<wGroupNo>', @wGroupNo), '<wAgentNo>', @wAgentNo), '<wShareGrp>', ISNULL(@wShareGrp, ''));
 	   END
 
     -- **** For wAgentCode_Display [(<wShareGrp>) <wAgentCode>] *****	
@@ -370,6 +371,49 @@ BEGIN TRY
 				RAISERROR (N'[幕佬 - MD提供]不能多於一個', 16, 1);		
 			END
 
+			--special agent not allow update status
+			IF ((SELECT TOP 1 IIF(mt.wStatus=tmp.wStatus,'Y','N') 
+			FROM dbo.mAgent mt 
+			INNER join #DataSet_agent tmp 
+			ON mt.RowID = tmp.RowID 
+			WHERE mt.wAgentCode_Old IN (
+				'XX5922'
+				,'ZZ28180'
+				,'ZZ16184'
+				,'XX21737'
+				,'XX27175'
+				,'JJ40670'
+				)			
+			)='N')
+			BEGIN
+				SET @pRtnCode = 1;
+				RAISERROR (N'戶口已鎖定', 16, 1);	
+			END
+			
+			----------------------------------------------------------------------------------------------
+			-- 2020-12-09 JJ4951 cant set to Active
+			IF (@wAgentCodeIn = '3400031211' AND @wStatus = 'A') BEGIN
+				SET @pRtnCode = 1
+				SET @pErrMessage = N'不能設定為活躍'
+				RAISERROR (@pErrMessage, 11, 1)
+			END
+			
+			--Check CF_INACTIVE Label
+			IF (SELECT COUNT(1) FROM dbo.mAgentIdentity mai WHERE mai.wAgentCodeIn = @wAgentCodeIn AND mai.wType = 'CF_INACTIVE' AND mai.wValue = 'Y') > 0
+			BEGIN
+				SET @pRtnCode = 1;
+				RAISERROR (N'合資不活躍不能修改', 16, 1);		
+			END
+
+			IF (@wType = 'AUTH')
+			BEGIN
+				IF (SELECT COUNT(1) FROM dbo.mAgentIdentity mai WHERE mai.wAgentCodeIn = @wUpLvlAgentCodeIn AND mai.wType = 'CF_INACTIVE' AND mai.wValue = 'Y') > 0
+				 OR (SELECT COUNT(1) FROM dbo.mAgent ma WHERE ma.wAgentCodeIn = @wUpLvlAgentCodeIn AND ma.wStatus <> 'A') > 0
+				BEGIN
+					SET @pRtnCode = 1;
+					RAISERROR (N'戶口合資不活躍不能修改', 16, 1);		
+				END
+			END
 
 	    END
 	
@@ -787,76 +831,76 @@ BEGIN TRY
 
 	/************************************************/
 	-- send Email when agent info change
-	DECLARE @sRecipients VARCHAR(MAX)
-	DECLARE @sSubject NVARCHAR(100)
-	DECLARE @sMessage NVARCHAR(200)
-	BEGIN TRY			 
-		-----------------------------------------------------------------------------
-		-- agent code, name changed
-		SELECT
-			@sRecipients = wValue
-		FROM mSysTable
-		WHERE wItemCode = 'NOTIFY_AG_CHG' AND wType = 'EMAIL'
+	--DECLARE @sRecipients VARCHAR(MAX)
+	--DECLARE @sSubject NVARCHAR(100)
+	--DECLARE @sMessage NVARCHAR(200)
+	--BEGIN TRY			 
+	--	-----------------------------------------------------------------------------
+	--	-- agent code, name changed
+	--	SELECT
+	--		@sRecipients = wValue
+	--	FROM mSysTable
+	--	WHERE wItemCode = 'NOTIFY_AG_CHG' AND wType = 'EMAIL'
 			 
-		IF @sRecipients != ''
-			AND ISNULL(@wAuthIdentity, '') != 'ASSISTANT'
-			AND ISNULL(@wAuthIdentity, '') != 'BOSS'
-			AND ISNULL(@wAuthIdentity, '') != 'MDBOSS'
-			AND (@vOrgAgentCode <> @wAgentCode
-					OR @vOrgAgentCName <> @wCName
-					OR @vOrgAgentEName <> @wEName)
-		BEGIN
-		SET @sSubject = N'戶口更改 ' + @vOrgAgentCode
-		SET @sMessage = (CASE WHEN @vOrgAgentCode <> @wAgentCode THEN N'戶口編號 : ' + @vOrgAgentCode + N' -> ' + @wAgentCode + CHAR(13) + CHAR(10) ELSE '' END) + 
-						(CASE WHEN @vOrgAgentCName <> @wCName THEN N'中文名稱 : ' + @vOrgAgentCName + N' -> ' + @wCName + CHAR(13) + CHAR(10) ELSE '' END) + 
-						(CASE WHEN @vOrgAgentEName <> @wEName THEN N'英文名稱 : ' + @vOrgAgentEName + N' -> ' + @wEName ELSE '' END) 			
-		--
-		EXEC msdb.dbo.sp_send_dbmail 'SUNCITY', @recipients = @sRecipients,
-			@subject = @sSubject,
-			@body = @sMessage,
-			@body_format = 'TEXT';
-		END
+	--	IF @sRecipients != ''
+	--		AND ISNULL(@wAuthIdentity, '') != 'ASSISTANT'
+	--		AND ISNULL(@wAuthIdentity, '') != 'BOSS'
+	--		AND ISNULL(@wAuthIdentity, '') != 'MDBOSS'
+	--		AND (@vOrgAgentCode <> @wAgentCode
+	--				OR @vOrgAgentCName <> @wCName
+	--				OR @vOrgAgentEName <> @wEName)
+	--	BEGIN
+	--	SET @sSubject = N'戶口更改 ' + @vOrgAgentCode
+	--	SET @sMessage = (CASE WHEN @vOrgAgentCode <> @wAgentCode THEN N'戶口編號 : ' + @vOrgAgentCode + N' -> ' + @wAgentCode + CHAR(13) + CHAR(10) ELSE '' END) + 
+	--					(CASE WHEN @vOrgAgentCName <> @wCName THEN N'中文名稱 : ' + @vOrgAgentCName + N' -> ' + @wCName + CHAR(13) + CHAR(10) ELSE '' END) + 
+	--					(CASE WHEN @vOrgAgentEName <> @wEName THEN N'英文名稱 : ' + @vOrgAgentEName + N' -> ' + @wEName ELSE '' END) 			
+	--	--
+	--	EXEC msdb.dbo.sp_send_dbmail 'SUNCITY', @recipients = @sRecipients,
+	--		@subject = @sSubject,
+	--		@body = @sMessage,
+	--		@body_format = 'TEXT';
+	--	END
 
-		-----------------------------------------------------------------------------
-		-- agent code, name changed
-		SELECT
-			@sRecipients = wValue
-		FROM mSysTable
-		WHERE wItemCode = 'NOTIFY_AG_CR_CHG' AND wType = 'EMAIL'
+	--	-----------------------------------------------------------------------------
+	--	-- agent code, name changed
+	--	SELECT
+	--		@sRecipients = wValue
+	--	FROM mSysTable
+	--	WHERE wItemCode = 'NOTIFY_AG_CR_CHG' AND wType = 'EMAIL'
 			 
-		IF @sRecipients != ''
-			AND ISNULL(@wAuthIdentity, '') != 'ASSISTANT'
-			AND ISNULL(@wAuthIdentity, '') != 'BOSS'
-			AND ISNULL(@wAuthIdentity, '') != 'MDBOSS'
-			AND (@vOrgStoreNegativeAmt <> ISNULL(@wStoreNegativeAmt,0))
-		BEGIN
-		SET @sSubject = N'戶口可負數更改'
-		SET @sMessage = N'戶口編號 : ' + @wAgentCode + CHAR(13) + CHAR(10) +
-						N'戶口名稱 : ' + @wCName + CHAR(13) + CHAR(10) +
-						N'可負數額 : ' + dbo.FormatNumber(@vOrgStoreNegativeAmt, default, default) + 
-										N' -> ' + dbo.FormatNumber(ISNULL(@wStoreNegativeAmt,0), default, default) + CHAR(13) + CHAR(10) +
-						N'經手人 : ' + isnull((select top 1 isnull(wCName,'') + ' (' + wUsrID + ')' from mUsr Where RowID= @wUpdBy),'') + CHAR(13) + CHAR(10) +
-						N'授權人 : ' + isnull((select top 1 isnull(wCName,'') + ' (' + wUsrID + ')' from mUsr Where RowID= @wAuthBy),'')			
-		--
-		EXEC msdb.dbo.sp_send_dbmail 'SUNCITY', @recipients = @sRecipients,
-			@subject = @sSubject,
-			@body = @sMessage,
-			@body_format = 'TEXT';
-		END
-	END TRY
-	BEGIN CATCH
-	END CATCH
+	--	IF @sRecipients != ''
+	--		AND ISNULL(@wAuthIdentity, '') != 'ASSISTANT'
+	--		AND ISNULL(@wAuthIdentity, '') != 'BOSS'
+	--		AND ISNULL(@wAuthIdentity, '') != 'MDBOSS'
+	--		AND (@vOrgStoreNegativeAmt <> ISNULL(@wStoreNegativeAmt,0))
+	--	BEGIN
+	--	SET @sSubject = N'戶口可負數更改'
+	--	SET @sMessage = N'戶口編號 : ' + @wAgentCode + CHAR(13) + CHAR(10) +
+	--					N'戶口名稱 : ' + @wCName + CHAR(13) + CHAR(10) +
+	--					N'可負數額 : ' + dbo.FormatNumber(@vOrgStoreNegativeAmt, default, default) + 
+	--									N' -> ' + dbo.FormatNumber(ISNULL(@wStoreNegativeAmt,0), default, default) + CHAR(13) + CHAR(10) +
+	--					N'經手人 : ' + isnull((select top 1 isnull(wCName,'') + ' (' + wUsrID + ')' from mUsr Where RowID= @wUpdBy),'') + CHAR(13) + CHAR(10) +
+	--					N'授權人 : ' + isnull((select top 1 isnull(wCName,'') + ' (' + wUsrID + ')' from mUsr Where RowID= @wAuthBy),'')			
+	--	--
+	--	EXEC msdb.dbo.sp_send_dbmail 'SUNCITY', @recipients = @sRecipients,
+	--		@subject = @sSubject,
+	--		@body = @sMessage,
+	--		@body_format = 'TEXT';
+	--	END
+	--END TRY
+	--BEGIN CATCH
+	--END CATCH
 	
 	/*************************************************/
 	-- Process Sync Api
-	EXEC [spa].[SynRecToOtherParties]
-			@pCompMainNo = @pRowCompNo,
-			@pActionName = N'AGENT',
-			@pSyncRefRowID = @RowID,
-			@pSyncData = NULL,
-			@pActionType = N'U',
-			@pErrCode = @vSync_ErrCode OUTPUT,
-			@pErrMsg = @vSync_ErrMsg OUTPUT	
+	--EXEC [spa].[SynRecToOtherParties]
+	--		@pCompMainNo = @pRowCompNo,
+	--		@pActionName = N'AGENT',
+	--		@pSyncRefRowID = @RowID,
+	--		@pSyncData = NULL,
+	--		@pActionType = N'U',
+	--		@pErrCode = @vSync_ErrCode OUTPUT,
+	--		@pErrMsg = @vSync_ErrMsg OUTPUT	
 
 	/* Move to sp [spa].[SynRecToOtherParties] 
 	/*************************************************/
@@ -1002,5 +1046,7 @@ END CATCH
     DROP TABLE #DataSet_Agent;
 	IF OBJECT_ID('tempdb..#SetAgentUpdate_AgentProfileConditionSetTemp') IS NOT NULL
 		DROP TABLE #SetAgentUpdate_AgentProfileConditionSetTemp
+
+
 
 GO

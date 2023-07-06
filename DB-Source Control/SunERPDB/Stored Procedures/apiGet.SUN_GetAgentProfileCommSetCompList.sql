@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [apiGet].[SUN_GetAgentProfileCommSetCompList]
 (
 /*
@@ -10,6 +11,7 @@ CREATE PROCEDURE [apiGet].[SUN_GetAgentProfileCommSetCompList]
 	2019-06-21 Create
 	2019-06-27 21:30 CommRateCurrMonth NUMERIC(18,4)
     2019-08-01 17:47  加上DefaultCommRate
+	2020-06-28, OP#29498, eSettleItemSet 改為用 eSettleItemSetV2， 去掉wChipCode
 
    --BaseLevel 3
    exec [apiGet].[SUN_GetAgentProfileCommSetCompList] '1000010180', 'I', 'CAPTITAL', 'mac01'
@@ -132,10 +134,10 @@ BEGIN
 			CompNo = esis.wCompNo,
 			CageCodeIn = esis.wCageCodeIn,
 			DefaultCommRate = Min((ISNULL(esis.wCommRate02,0) + ISNULL(esis.wCommRate10,0)) * 10)
-			FROM RollsMary.dbo.eSettleItemSet esis
+			FROM RollsMary.dbo.eSettleItemSetV2 esis
 			INNER JOIN RollsMary.dbo.mChip mc2
-			ON mc2.wChipCode = esis.wChipCode
-			AND mc2.wCompNo = esis.wCompNo
+			ON --mc2.wChipCode = esis.wChipCode AND   --2020-06-28, OP#29498, eSettleItemSet 改為用 eSettleItemSetV2， 去掉wChipCode
+			   mc2.wCompNo = esis.wCompNo
 			INNER JOIN RollsMary.dbo.mCompany mc
 			ON mc.wCompNo = esis.wCompNo
 			WHERE esis.wExpireYearMth = ''

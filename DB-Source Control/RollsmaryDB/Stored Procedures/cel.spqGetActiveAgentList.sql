@@ -48,5 +48,3 @@ END
 
 
 GO
-GRANT EXECUTE ON  [cel].[spqGetActiveAgentList] TO [ITUserSU]
-GO

@@ -11,6 +11,7 @@ CREATE PROCEDURE [apiGet].[SUN_GetAgentProfileCommSetLocationList]
 	2019-06-27 21:30 CommRateCurrMonth NUMERIC(18,4)
     2019-06-28 11:30  HavePoint 加上Default value
 	2019-08-01 17:47  加上DefaultCommRate
+	2020-06-28 OP#29498, eSettleItemSet 改為用 eSettleItemSetV2， 去掉wChipCode
 
    --BaseLevel 2
    exec [apiGet].[SUN_GetAgentProfileCommSetLocationList] '1000010180', 'I', 'CAPTITAL'
@@ -126,10 +127,10 @@ BEGIN
 			END, 
 			LocationGrp = mc.wLocationGrp,
 			DefaultCommRate = Min((ISNULL(esis.wCommRate02,0) + ISNULL(esis.wCommRate10,0)) * 10)
-			FROM RollsMary.dbo.eSettleItemSet esis
+			FROM RollsMary.dbo.eSettleItemSetV2 esis
 			INNER JOIN RollsMary.dbo.mChip mc2
-			ON mc2.wChipCode = esis.wChipCode
-			AND mc2.wCompNo = esis.wCompNo
+			ON --mc2.wChipCode = esis.wChipCode AND  --2020-06-28, OP#29498, eSettleItemSet 改為用 eSettleItemSetV2， 去掉wChipCode
+			 mc2.wCompNo = esis.wCompNo
 			INNER JOIN RollsMary.dbo.mCompany mc
 			ON mc.wCompNo = esis.wCompNo
 			WHERE esis.wExpireYearMth = ''

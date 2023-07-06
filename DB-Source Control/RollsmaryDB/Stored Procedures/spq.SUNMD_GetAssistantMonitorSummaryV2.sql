@@ -427,23 +427,6 @@ AS
                 ---------------------------------------------------------------
                 DELETE FROM #tmpResult;
                 DELETE FROM #tmpReadActionLogResult;
-                DECLARE @sPermittedUser TABLE(wADAccount VARCHAR(40), ApproverType VARCHAR(20))
-                INSERT INTO 
-                    @sPermittedUser
-                SELECT 
-                    wADAccount, a.ApproverType
-                FROM 
-                    SUNERP.dbo.Approver a
-                INNER JOIN mUsr mu
-                ON a.UserID = mu.RowID
-                WHERE 
-                    GroupType = 'CREDITAPPLICATION' 
-                AND 
-                    RecStatus = 'A'
-                AND 
-                    mu.wStatus <> 'DELETED'
-                AND 
-                    NULLIF(mu.wADAccount, '') IS NOT NULL
 
                 -- 跟進戶口相關的Agent Application記錄
                 INSERT INTO #tmpResult( wADAccount, RowID ) -- eComplaint.RowID
@@ -454,23 +437,25 @@ AS
 				ON 
 					va.wUserRID = c.CreatedBy
 				WHERE
-					RecStatus = 'W'
+					c.RecStatus = 'W'
 				UNION
-                SELECT reviewer.wADAccount, c.RowID
+                SELECT mu.wADAccount, c.RowID
                 FROM 
-                    (SELECT RowID FROM SUNERP.dbo.AgentApplication WHERE RecStatus = 'W') c
-                CROSS APPLY 
-					@sPermittedUser reviewer 
+                    SUNERP.dbo.AgentApplication c
+                INNER JOIN
+					SUNERP.dbo.LookUpItem map
+				ON
+					c.RecType = map.ParentCode AND map.RecStatus = 'A'
+				INNER JOIN
+					SUNERP.dbo.Approver a
+				ON
+					a.GroupType = map.RecCode AND a.RecStatus = 'A'
+                INNER JOIN dbo.mUsr mu
+					ON a.UserID = mu.RowID AND mu.wStatus <> 'DELETED' AND NULLIF(mu.wADAccount, '') IS NOT NULL
 				WHERE
-					reviewer.ApproverType = 'REVIEWER'
-                UNION
-                SELECT nonReviewer.wADAccount, c.RowID
-                FROM 
-                    (SELECT RowID FROM SUNERP.dbo.AgentApplication WHERE RecStatus = 'P') c
-                CROSS APPLY 
-					@sPermittedUser nonReviewer 
-				WHERE
-					nonReviewer.ApproverType IN ('APPROVER', 'READONLY');
+					(c.RecStatus = 'W' AND a.ApproverType = 'REVIEWER')
+				OR
+					(c.RecStatus = 'P' AND a.ApproverType IN ('APPROVER', 'READONLY'))
 
                 -- 最近瀏覽歷史
                 INSERT INTO #tmpReadActionLogResult (

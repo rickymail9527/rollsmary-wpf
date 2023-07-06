@@ -2,6 +2,8 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
+
 CREATE PROC [spa].[SUN_SetSpecificCommissionApplication]
 (   
 	  @pRowID BIGINT,
@@ -11,6 +13,7 @@ CREATE PROC [spa].[SUN_SetSpecificCommissionApplication]
 	  @pMainCompNo INT,
 	  @pDtlJson NVARCHAR(MAX),
 	  @pExecutedBy BIGINT,
+	  @pRollSourceTypeList NVARCHAR(MAX),
 	  @pTestMode INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
 	  --@pNonceToken VARCHAR(64) ,
 	  @pUpdatedRowID BIGINT OUTPUT,
@@ -31,16 +34,22 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
 		 DECLARE  @sThisTableName	VARCHAR(50) = 'SpecificCommissionApplication', -- For RowID
 			@sThisDtlTableName	VARCHAR(50) = 'SpecificCommissionApplicationDtl',
+			@sRollSourceTypeTableName VARCHAR(50) = 'SpecificCommissionApplicationRollSource',
 			@sRowID BIGINT,
 			@sDtlRowID BIGINT,
+			@sRollSourceRowID BIGINT,
 			@sMainType VARCHAR(30),
+			@sSubType VARCHAR(30),
 			@sAppliedAmt NUMERIC(18, 4),
 			@sCurrCode VARCHAR(3),
 			@sExtraPoint NUMERIC(18, 4),
 			@sDtlRecordState CHAR(1),
+			@sRollSourceType VARCHAR(10),
+			@sRollSourceRecordState CHAR(1),
 			@sLoopStart INT = 1,
             @sBeginTranCount	INT = 0,
 			@sTotalPendingUpdatedRecords INT,
+			@sTotalRollSourceType INT,
 			@sNow				DATETIME2 = dbo.fnUTC8Now()
 		
         SET @sBeginTranCount = @@trancount;
@@ -57,6 +66,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 			RowNum INT,
 			RowID BIGINT,
 			MainType VARCHAR(30),
+			SubType VARCHAR(30),
 			AppliedAmt NUMERIC(18, 4),
 			CurrCode VARCHAR(3),
 			ExtraPoint NUMERIC(18, 4),
@@ -68,6 +78,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 			RowNum = ROW_NUMBER() OVER ( ORDER BY RowID ),
 			RowID,
 			MainType,
+			SubType,
 			AppliedAmt,
 			CurrCode,
 			ExtraPoint,
@@ -75,11 +86,31 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 		FROM OPENJSON(@pDtlJson) WITH (
 		RowID BIGINT '$.RowID', 
 		MainType VARCHAR(30) '$.MainType',
+		SubType VARCHAR(30) '$.SubType',
 		AppliedAmt NUMERIC(18, 4) '$.AppliedAmt',
 		CurrCode VARCHAR(3) '$.CurrCode',
 		ExtraPoint NUMERIC(18, 4) '$.ExtraPoint',
 		RecordState CHAR(1) '$.RecordState')
 	SELECT @sTotalPendingUpdatedRecords = COUNT(1) FROM @sDtlTable
+
+	DECLARE @sRollSourceTypeTable TABLE(
+		RowNum INT,
+		RowID BIGINT,
+		RollSourceType VARCHAR(10),
+		RecordState CHAR(1)
+	)
+	INSERT INTO
+		@sRollSourceTypeTable
+	SELECT
+		RowNum = ROW_NUMBER() OVER (ORDER BY RollSourceType),
+		RowID,
+		RollSourceType,
+		RecordState
+	FROM OPENJSON(@pRollSourceTypeList) WITH (
+		RowID BIGINT '$.RowID',
+		RollSourceType VARCHAR(10) '$.RollSourceType',
+		RecordState CHAR(1) '$.RecordState')
+	SELECT @sTotalRollSourceType = COUNT(1) FROM @sRollSourceTypeTable
     BEGIN TRY
         -- Try to make the transaction scope as small as possible to reduce locking
 
@@ -101,6 +132,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 				BEGIN
 					SELECT
 						@sMainType = MainType,
+						@sSubType = SubType,
 						@sAppliedAmt = AppliedAmt,
 						@sCurrCode = CurrCode,
 						@sExtraPoint = ExtraPoint
@@ -115,6 +147,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 						RowID,
 						RefRID,
 						MainType,
+						SubType,
 						AppliedAmt,
 						CurrCode,
 						ExtraPoint,
@@ -128,9 +161,43 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 						@sDtlRowID, 
 						@sRowID,
 						@sMainType,
+						@sSubType,
 						@sAppliedAmt,
 						@sCurrCode,
 						@sExtraPoint,
+						'A',
+						@sNow,
+						@pExecutedBy,
+						@sNow,
+						@pExecutedBy		
+					Set @sLoopStart = @sLoopStart + 1
+				END
+			SET @sLoopStart = 1
+			WHILE (@sLoopStart <= @sTotalRollSourceType)
+				BEGIN
+					SELECT
+						@sRollSourceType = RollSourceType
+					FROM
+						@sRollSourceTypeTable 
+					WHERE 
+						RowNum = @sLoopStart
+					EXEC spa.GetRowID @pMainCompNo, @sRollSourceTypeTableName, @sRollSourceRowID OUTPUT;
+					INSERT INTO 
+						dbo.SpecificCommissionApplicationRollSource
+					(
+						RowID,
+						RefRID,
+						RollSourceType,
+						RecStatus,
+						CrtTimestamp,
+						CreatedBy,
+						UpdDt,
+						UpdBy
+					)
+					SELECT
+						@sRollSourceRowID, 
+						@sRowID,
+						@sRollSourceType,
 						'A',
 						@sNow,
 						@pExecutedBy,
@@ -153,6 +220,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 						SELECT
 							@sDtlRowID = RowID,
 							@sMainType = MainType,
+							@sSubType = SubType,
 							@sAppliedAmt = AppliedAmt,
 							@sCurrCode = CurrCode,
 							@sExtraPoint = ExtraPoint,
@@ -170,6 +238,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 								RowID,
 								RefRID,
 								MainType,
+								SubType,
 								AppliedAmt,
 								CurrCode,
 								ExtraPoint,
@@ -183,6 +252,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 								@sDtlRowID, 
 								@sRowID,
 								@sMainType,
+								@sSubType,
 								@sAppliedAmt,
 								@sCurrCode,
 								@sExtraPoint,
@@ -196,6 +266,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 							UPDATE 
 								pad
 							SET
+								SubType = ISNULL(@sSubType, SubType),
 								AppliedAmt = ISNULL(@sAppliedAmt, AppliedAmt),
 								CurrCode = ISNULL(@sCurrCode, CurrCode),
 								ExtraPoint = ISNULL(@sExtraPoint, ExtraPoint),
@@ -225,6 +296,68 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 				--BEGIN
 
 				--END
+				SET @sLoopStart = 1
+				WHILE (@sLoopStart <= @sTotalRollSourceType)
+				BEGIN
+					SELECT
+						@sRollSourceRowID = RowID,
+						@sRollSourceType = RollSourceType,
+						@sRollSourceRecordState = RecordState
+					FROM
+						@sRollSourceTypeTable 
+					WHERE 
+						RowNum = @sLoopStart
+					
+					IF @sRollSourceRecordState = 'I' BEGIN
+					EXEC spa.GetRowID @pMainCompNo, @sRollSourceTypeTableName, @sRollSourceRowID OUTPUT;
+					INSERT INTO 
+						dbo.SpecificCommissionApplicationRollSource
+					(
+						RowID,
+						RefRID,
+						RollSourceType,
+						RecStatus,
+						CrtTimestamp,
+						CreatedBy,
+						UpdDt,
+						UpdBy
+					)
+					SELECT
+						@sRollSourceRowID, 
+						@sRowID,
+						@sRollSourceType,
+						'A',
+						@sNow,
+						@pExecutedBy,
+						@sNow,
+						@pExecutedBy
+					END
+					ELSE IF @sRollSourceRecordState = 'U' BEGIN
+						UPDATE 
+							scars
+						SET
+							RollSourceType = ISNULL(@sRollSourceType, RollSourceType),
+							UpdBy = @pExecutedBy,
+							UpdDT = @sNow
+						FROM 
+							dbo.SpecificCommissionApplicationRollSource scars
+						WHERE 
+							scars.RowID = @sRollSourceRowID
+					END
+					ELSE IF @sRollSourceRecordState = 'D' BEGIN			
+						UPDATE 
+							scars
+						SET
+							RecStatus = 'T',
+							UpdBy = @pExecutedBy,
+							UpdDT = @sNow
+						FROM 
+							dbo.SpecificCommissionApplicationRollSource scars
+						WHERE 
+							scars.RowID = @sRollSourceRowID
+					END
+					Set @sLoopStart = @sLoopStart + 1
+				END
 			END
 			ELSE IF @pActionType = 'D'
 			BEGIN
@@ -238,6 +371,17 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 					dbo.SpecificCommissionApplicationDtl scad
 				WHERE 
 					scad.RefRID = @sRowID
+
+				UPDATE 
+					scars
+				SET
+					RecStatus = 'T',
+					UpdBy = @pExecutedBy,
+					UpdDT = @sNow
+				FROM 
+					dbo.SpecificCommissionApplicationRollSource scars
+				WHERE 
+					scars.RefRID = @sRowID
 			END
 		END
 		IF @pErrCode > 0

@@ -20,5 +20,3 @@ CREATE TABLE [dbo].[eCreditControlBookmark]
 GO
 ALTER TABLE [dbo].[eCreditControlBookmark] ADD CONSTRAINT [PK__eCreditC__FFEE745130B4E623] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'AGENT/IOU', 'SCHEMA', N'dbo', 'TABLE', N'eCreditControlBookmark', 'COLUMN', N'wType'
-GO

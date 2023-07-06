@@ -181,7 +181,8 @@ BEGIN
 					And (isnull(e.wInAmt,0)- isnull(s.wTotSetAmt,0))<>0
 					And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
 					And (@pLocation='' Or m.wLocation=@pLocation)
-					And (@pLocationGrp='' Or m.wLocationGrp=@pLocationGrp);
+					And (@pLocationGrp='' Or m.wLocationGrp=@pLocationGrp)
+					AND (ag.wStatus='A' OR (@pIncludeInactiveAccount='Y' AND ag.wStatus <> 'T'));
 		END
 		ELSE
 		BEGIN
@@ -224,7 +225,8 @@ BEGIN
 					And (isnull(e.wInAmt,0)- isnull(s.wTotSetAmt,0))<>0
 					And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
 					And (@pLocation='' Or m.wLocation=@pLocation)
-					And (@pLocationGrp='' Or m.wLocationGrp=@pLocationGrp);
+					And (@pLocationGrp='' Or m.wLocationGrp=@pLocationGrp)
+					AND (ag.wStatus='A' OR (@pIncludeInactiveAccount='Y' AND ag.wStatus <> 'T'));
 		END		
 	END
 	ELSE
@@ -270,7 +272,8 @@ BEGIN
 				And isnull(e.wInAmt,0) <> 0
 				And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
 				And (@pLocation='' Or m.wLocation=@pLocation)
-				And (@pLocationGrp='' Or m.wLocationGrp=@pLocationGrp);
+				And (@pLocationGrp='' Or m.wLocationGrp=@pLocationGrp)
+				AND (ag.wStatus='A' OR (@pIncludeInactiveAccount='Y' AND ag.wStatus <> 'T'));
 		-- Get Settle
 		with Company as (select wCompNo, wCName,wLocation,wLocationGrp from dbo.mCompany),
 		cteAllBFTran AS (
@@ -305,7 +308,7 @@ BEGIN
 				  And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
 				  And (@pLocation='' Or m.wLocation=@pLocation)
 				  And (@pLocationGrp='' Or m.wLocationGrp=@pLocationGrp)
-				  AND (ag.wStatus='A' OR @pIncludeInactiveAccount='Y');			  
+				  AND (ag.wStatus='A' OR (@pIncludeInactiveAccount='Y' AND ag.wStatus <> 'T'));				  
 		---- bFTran
 			--with Company2 as (select wCompNo, wCName from mCompany)
 			--Insert into @sBFList	

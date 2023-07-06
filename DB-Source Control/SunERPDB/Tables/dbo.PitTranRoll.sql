@@ -93,9 +93,3 @@ ALTER TABLE [dbo].[PitTranRoll] ADD CONSTRAINT [PK_PitTranRoll] PRIMARY KEY CLUS
 GO
 CREATE NONCLUSTERED INDEX [PitTranRoll_idx01] ON [dbo].[PitTranRoll] ([PitTranRID], [PitDate], [CrtTimestamp], [RecStatus], [IsShiftSum])
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'是否截更時的數據', 'SCHEMA', N'dbo', 'TABLE', N'PitTranRoll', 'COLUMN', N'IsShiftSum'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'圍數用的枱面數', 'SCHEMA', N'dbo', 'TABLE', N'PitTranRoll', 'COLUMN', N'TableAmt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'轉枱時用的臨時枱面數', 'SCHEMA', N'dbo', 'TABLE', N'PitTranRoll', 'COLUMN', N'TmpTableAmt'
-GO

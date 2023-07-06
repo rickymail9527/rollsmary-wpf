@@ -50,196 +50,155 @@ BEGIN
 
 	DECLARE @sGetAgentSummaryCredit_UpLvlResult TABLE
 	(
-		wAgentCodeIn VARCHAR(14)
-		,wAgentCode NVARCHAR(40)
-		,wAgentCode_Display NVARCHAR(60)
-		,wCName NVARCHAR(60)
-		,wAgentLevel INT
-		,wIsDirectCreditAcc CHAR(1)
-		
-		,wUpLvlAgentCodeIn VARCHAR(14)
-		,wUpLvlAgentCode_Display NVARCHAR(60)
-		,wUpLvlCName NVARCHAR(60)
-
-		,wURemark VARCHAR(20)
-		,wPokerPropsUnlimit CHAR(1)		
-	
-		,wCreditAmt NUMERIC(18,4)					NOT NULL
-		,wCapitalAmt NUMERIC(18,4)					NOT NULL
-		,wMthInterestAmt NUMERIC(18,4)				NOT NULL
-		,wCreditCapitalAmt NUMERIC(18,4)			NOT NULL
-		,wCashLoanAmt NUMERIC(18,4)					NOT NULL
-		,wMasterCasinoCreditAmt NUMERIC(18,4)		NOT NULL
-		,wEXPCreditAmt NUMERIC(18,4)				NOT NULL
-		,wTTLEXPCreditAmt NUMERIC(18,4)				NOT NULL
-		,wCreditAmtYellow NUMERIC(18,4)				NOT NULL
-		,wCreditAmtForeign NUMERIC(18,4)			NOT NULL
-		,wPokerCreditAmt NUMERIC(18,4)				NOT NULL
-    	,wPokerPropsCreditAmt NUMERIC(18,4)		    NOT NULL
-		
-
-		,wFreezeAmt NUMERIC(18,4)					NOT NULL
-		,wTTLFreezeAmt NUMERIC(18,4)				NOT NULL
-
-		--凍M(自己)
-		,wIOUFreezeAmt NUMERIC(18,4)				NOT NULL
-		,wIOUFreezeAmt_OD NUMERIC(18,4)				NOT NULL
-		
-		--凍M(下線)
-		,wTTLIOUFreezeAmt NUMERIC(18,4)				NOT NULL
-		,wTTLIOUFreezeAmt_OD NUMERIC(18,4)			NOT NULL
-
-		--個人 未扣凍M 借貸
-		,wOutstanding_CAP NUMERIC(18,4)				NOT NULL
-		,wOutstanding_MTH NUMERIC(18,4)				NOT NULL
-		,wOutstanding_MASTER NUMERIC(18,4)			NOT NULL
-		,wOutstanding_CREDIT NUMERIC(18,4)			NOT NULL
-		,wOutstanding_IOU NUMERIC(18,4)				NOT NULL
-		,wOutstanding_CIO NUMERIC(18,4)				NOT NULL
-		,wOutstanding_CH NUMERIC(18,4)				NOT NULL
-		,wOutstanding_Y NUMERIC(18,4)				NOT NULL
-		,wOutstanding_Y_loan NUMERIC(18,4)			NOT NULL
-		,wOutstanding_Y_Store NUMERIC(18,4)			NOT NULL
-		,wOutstanding_Y_NSettle NUMERIC(18,4)		NOT NULL
-		,wOutstanding_F NUMERIC(18,4)				NOT NULL
-		,wOutstanding_F_loan NUMERIC(18,4)			NOT NULL
-		,wOutstanding_F_Store NUMERIC(18,4)			NOT NULL
-		,wOutstanding_F_NSettle NUMERIC(18,4)		NOT NULL
-		,wOutstanding_POKER NUMERIC(18,4)			NOT NULL
-
-		--個人 未扣凍M 借貸 -- 未過期
-		,wOutstanding_CAP_N NUMERIC(18,4)			NOT NULL
-		,wOutstanding_MTH_N NUMERIC(18,4)			NOT NULL
-		,wOutstanding_MASTER_N NUMERIC(18,4)		NOT NULL
-		,wOutstanding_CREDIT_N NUMERIC(18,4)		NOT NULL
-		,wOutstanding_IOU_N NUMERIC(18,4)			NOT NULL
-		,wOutstanding_CIO_N NUMERIC(18,4)			NOT NULL
-		,wOutstanding_CH_N NUMERIC(18,4)			NOT NULL
-		,wOutstanding_Y_N NUMERIC(18,4)				NOT NULL
-		,wOutstanding_Y_N_loan NUMERIC(18,4)		NOT NULL
-		,wOutstanding_F_N NUMERIC(18,4)				NOT NULL
-		,wOutstanding_F_N_loan NUMERIC(18,4)		NOT NULL
-		,wOutstanding_POKER_N NUMERIC(18,4)			NOT NULL
-
-		--個人 未扣凍M 借貸 -- 已過期
-		,wOutstanding_CAP_OD NUMERIC(18,4)			NOT NULL
-		,wOutstanding_MTH_OD NUMERIC(18,4)			NOT NULL
-		,wOutstanding_MASTER_OD NUMERIC(18,4)		NOT NULL
-		,wOutstanding_CREDIT_OD NUMERIC(18,4)		NOT NULL
-		,wOutstanding_IOU_OD NUMERIC(18,4)			NOT NULL
-		,wOutstanding_CIO_OD NUMERIC(18,4)			NOT NULL
-		,wOutstanding_CH_OD NUMERIC(18,4)			NOT NULL
-		,wOutstanding_Y_OD NUMERIC(18,4)			NOT NULL
-		,wOutstanding_Y_OD_loan NUMERIC(18,4)		NOT NULL
-		,wOutstanding_F_OD NUMERIC(18,4)			NOT NULL
-		,wOutstanding_F_OD_loan NUMERIC(18,4)		NOT NULL
-		,wOutstanding_POKER_OD NUMERIC(18,4)		NOT NULL
-
-	--------------------------------------------	--------------------------
-
-		--連下線 總 借貸
-		,wTTLOutstanding_CAP NUMERIC(18,4)			NOT NULL
-		,wTTLOutstanding_MTH NUMERIC(18,4)			NOT NULL
-		,wTTLOutstanding_MASTER NUMERIC(18,4)		NOT NULL
-		,wTTLOutstanding_CREDIT NUMERIC(18,4)		NOT NULL
-		,wTTLOutstanding_IOU NUMERIC(18,4)			NOT NULL
-		,wTTLOutstanding_CIO NUMERIC(18,4)			NOT NULL
-		,wTTLOutstanding_CH NUMERIC(18,4)			NOT NULL
-		,wTTLOutstanding_Y NUMERIC(18,4)			NOT NULL
-		,wTTLOutstanding_Y_loan NUMERIC(18,4)		NOT NULL
-		,wTTLOutstanding_Y_Store NUMERIC(18,4)		NOT NULL
-		,wTTLOutstanding_Y_NSettle NUMERIC(18,4)	NOT NULL
-		,wTTLOutstanding_F NUMERIC(18,4)			NOT NULL
-		,wTTLOutstanding_F_loan NUMERIC(18,4)		NOT NULL
-		,wTTLOutstanding_F_Store NUMERIC(18,4)		NOT NULL
-		,wTTLOutstanding_F_NSettle NUMERIC(18,4)	NOT NULL
-		,wTTLOutstanding_POKER NUMERIC(18,4)		NOT NULL
-	
-		--連下線 總 借貸 -- 未過期
-		,wTTLOutstanding_CAP_N NUMERIC(18,4)		NOT NULL
-		,wTTLOutstanding_MTH_N NUMERIC(18,4)		NOT NULL
-		,wTTLOutstanding_MASTER_N NUMERIC(18,4)		NOT NULL
-		,wTTLOutstanding_CREDIT_N NUMERIC(18,4)		NOT NULL
-		,wTTLOutstanding_IOU_N NUMERIC(18,4)		NOT NULL
-		,wTTLOutstanding_CIO_N NUMERIC(18,4)		NOT NULL
-		,wTTLOutstanding_CH_N NUMERIC(18,4)			NOT NULL
-		,wTTLOutstanding_Y_N NUMERIC(18,4)			NOT NULL
-		,wTTLOutstanding_Y_N_loan NUMERIC(18,4)		NOT NULL
-		,wTTLOutstanding_F_N NUMERIC(18,4)			NOT NULL
-		,wTTLOutstanding_F_N_loan NUMERIC(18,4)		NOT NULL
-		,wTTLOutstanding_POKER_N NUMERIC(18,4)		NOT NULL
-
-		--連下線 總 借貸 -- 已過期
-		,wTTLOutstanding_CAP_OD NUMERIC(18,4)		NOT NULL
-		,wTTLOutstanding_MTH_OD NUMERIC(18,4)		NOT NULL
-		,wTTLOutstanding_MASTER_OD NUMERIC(18,4)	NOT NULL
-		,wTTLOutstanding_CREDIT_OD NUMERIC(18,4)	NOT NULL
-		,wTTLOutstanding_IOU_OD NUMERIC(18,4)		NOT NULL
-		,wTTLOutstanding_CIO_OD NUMERIC(18,4)		NOT NULL
-		,wTTLOutstanding_CH_OD NUMERIC(18,4)		NOT NULL
-		,wTTLOutstanding_Y_OD NUMERIC(18,4)			NOT NULL
-		,wTTLOutstanding_Y_OD_loan NUMERIC(18,4)	NOT NULL
-		,wTTLOutstanding_F_OD NUMERIC(18,4)			NOT NULL
-		,wTTLOutstanding_F_OD_loan NUMERIC(18,4)	NOT NULL
-		,wTTLOutstanding_POKER_OD NUMERIC(18,4)		NOT NULL
-
-	----------------------------------------------------------------------
-
-		--連下線 已扣凍M 借貸
-		,wRealOutstanding_CAP NUMERIC(18,4)			NOT NULL
-		,wRealOutstanding_MTH NUMERIC(18,4)			NOT NULL
-		,wRealOutstanding_MASTER NUMERIC(18,4)		NOT NULL
-		,wRealOutstanding_CREDIT NUMERIC(18,4)		NOT NULL
-		,wRealOutstanding_IOU NUMERIC(18,4)			NOT NULL
-		,wRealOutstanding_CIO NUMERIC(18,4)			NOT NULL
-		,wRealOutstanding_CH NUMERIC(18,4)			NOT NULL
-		,wRealOutstanding_Y NUMERIC(18,4)			NOT NULL
-		,wRealOutstanding_F NUMERIC(18,4)			NOT NULL
-		,wRealOutstanding_POKER NUMERIC(18,4)		NOT NULL
-	
-		--連下線 已扣凍M 借貸 -- 未過期
-		,wRealOutstanding_CAP_N NUMERIC(18,4)		NOT NULL
-		,wRealOutstanding_MTH_N NUMERIC(18,4)		NOT NULL
-		,wRealOutstanding_MASTER_N NUMERIC(18,4)	NOT NULL
-		,wRealOutstanding_CREDIT_N NUMERIC(18,4)	NOT NULL
-		,wRealOutstanding_IOU_N NUMERIC(18,4)		NOT NULL
-		,wRealOutstanding_CIO_N NUMERIC(18,4)		NOT NULL
-		,wRealOutstanding_CH_N NUMERIC(18,4)		NOT NULL
-		,wRealOutstanding_Y_N NUMERIC(18,4)			NOT NULL
-		,wRealOutstanding_F_N NUMERIC(18,4)			NOT NULL
-		,wRealOutstanding_POKER_N NUMERIC(18,4)		NOT NULL
-
-		--連下線 已扣凍M 借貸 -- 已過期
-		,wRealOutstanding_CAP_OD NUMERIC(18,4)		NOT NULL
-		,wRealOutstanding_MTH_OD NUMERIC(18,4)		NOT NULL
-		,wRealOutstanding_MASTER_OD NUMERIC(18,4)	NOT NULL
-		,wRealOutstanding_CREDIT_OD NUMERIC(18,4)	NOT NULL
-		,wRealOutstanding_IOU_OD NUMERIC(18,4)		NOT NULL
-		,wRealOutstanding_CIO_OD NUMERIC(18,4)		NOT NULL
-		,wRealOutstanding_CH_OD NUMERIC(18,4)		NOT NULL
-		,wRealOutstanding_Y_OD NUMERIC(18,4)		NOT NULL
-		,wRealOutstanding_F_OD NUMERIC(18,4)		NOT NULL
-		,wRealOutstanding_POKER_OD NUMERIC(18,4)	NOT NULL
-
-	--------------------------------------------------------------------
-
-		--罰息
-		,wIOUPenalty NUMERIC(18,4)					NOT NULL
-		,wIOUPenalty_Y NUMERIC(18,4)				NOT NULL
-		,wIOUPenalty_F NUMERIC(18,4)				NOT NULL
-													
-		,wTTLIOUPenalty NUMERIC(18,4)				NOT NULL
-		,wTTLIOUPenalty_Y NUMERIC(18,4)				NOT NULL
-		,wTTLIOUPenalty_F NUMERIC(18,4)				NOT NULL
-
-	　　,wIOUPenalty_CH NUMERIC(18,4)
-	　　,wTTLIOUPenalty_CH NUMERIC(18,4)
-	　　,wIOUPenalty_CH_ExpiryDate DATE
-
-		,wDnLvlAgentCodeIn VARCHAR(14)
-
+		wAgentCodeIn               VARCHAR(14),
+		wAgentCode                 NVARCHAR(40),
+		wAgentCode_Display         NVARCHAR(60),
+		wCName                     NVARCHAR(60),
+		wAgentLevel                INT,
+		wIsDirectCreditAcc         CHAR(1),
+		wUpLvlAgentCodeIn          VARCHAR(14),
+		wUpLvlAgentCode_Display    NVARCHAR(60),
+		wUpLvlCName                NVARCHAR(60),
+		wURemark                   VARCHAR(20),
+		wCreditAmt                 DECIMAL(18, 4),
+		wCapitalAmt                DECIMAL(18, 4),
+		wMthInterestAmt            DECIMAL(18, 4),
+		wCreditCapitalAmt          DECIMAL(18, 4),
+		wCashLoanAmt               DECIMAL(18, 4),
+		wMasterCasinoCreditAmt     DECIMAL(18, 4),
+		wEXPCreditAmt              DECIMAL(18, 4),
+		wTTLEXPCreditAmt           DECIMAL(18, 4),
+		wCreditAmtYellow           DECIMAL(18, 4),
+		wCreditAmtForeign          DECIMAL(18, 4),
+		wPokerCreditAmt            DECIMAL(18, 4),
+		wFreezeAmt                 DECIMAL(18, 4),
+		wTTLFreezeAmt              DECIMAL(18, 4),
+		wIOUFreezeAmt              DECIMAL(18, 4),
+		wIOUFreezeAmt_OD           DECIMAL(18, 4),
+		wTTLIOUFreezeAmt           DECIMAL(18, 4),
+		wTTLIOUFreezeAmt_OD        DECIMAL(18, 4),
+		wOutstanding_CAP           DECIMAL(18, 4),
+		wOutstanding_MTH           DECIMAL(18, 4),
+		wOutstanding_MASTER        DECIMAL(18, 4),
+		wOutstanding_CREDIT        DECIMAL(18, 4),
+		wOutstanding_IOU           DECIMAL(18, 4),
+		wOutstanding_CIO           DECIMAL(18, 4),
+		wOutstanding_CH            DECIMAL(18, 4),
+		wOutstanding_Y             DECIMAL(18, 4),
+		wOutstanding_Y_loan        DECIMAL(18, 4),
+		wOutstanding_Y_Store       DECIMAL(18, 4),
+		wOutstanding_Y_NSettle     DECIMAL(18, 4),
+		wOutstanding_F             DECIMAL(18, 4),
+		wOutstanding_F_loan        DECIMAL(18, 4),
+		wOutstanding_F_Store       DECIMAL(18, 4),
+		wOutstanding_F_NSettle     DECIMAL(18, 4),
+		wOutstanding_POKER         DECIMAL(18, 4),
+		wOutstanding_CAP_N         DECIMAL(18, 4),
+		wOutstanding_MTH_N         DECIMAL(18, 4),
+		wOutstanding_MASTER_N      DECIMAL(18, 4),
+		wOutstanding_CREDIT_N      DECIMAL(18, 4),
+		wOutstanding_IOU_N         DECIMAL(18, 4),
+		wOutstanding_CIO_N         DECIMAL(18, 4),
+		wOutstanding_CH_N          DECIMAL(18, 4),
+		wOutstanding_Y_N           DECIMAL(18, 4),
+		wOutstanding_Y_N_loan      DECIMAL(18, 4),
+		wOutstanding_F_N           DECIMAL(18, 4),
+		wOutstanding_F_N_loan      DECIMAL(18, 4),
+		wOutstanding_POKER_N       DECIMAL(18, 4),
+		wOutstanding_CAP_OD        DECIMAL(18, 4),
+		wOutstanding_MTH_OD        DECIMAL(18, 4),
+		wOutstanding_MASTER_OD     DECIMAL(18, 4),
+		wOutstanding_CREDIT_OD     DECIMAL(18, 4),
+		wOutstanding_IOU_OD        DECIMAL(18, 4),
+		wOutstanding_CIO_OD        DECIMAL(18, 4),
+		wOutstanding_CH_OD         DECIMAL(18, 4),
+		wOutstanding_Y_OD          DECIMAL(18, 4),
+		wOutstanding_Y_OD_loan     DECIMAL(18, 4),
+		wOutstanding_F_OD          DECIMAL(18, 4),
+		wOutstanding_F_OD_loan     DECIMAL(18, 4),
+		wOutstanding_POKER_OD      DECIMAL(18, 4),
+		wTTLOutstanding_CAP        DECIMAL(18, 4),
+		wTTLOutstanding_MTH        DECIMAL(18, 4),
+		wTTLOutstanding_MASTER     DECIMAL(18, 4),
+		wTTLOutstanding_CREDIT     DECIMAL(18, 4),
+		wTTLOutstanding_IOU        DECIMAL(18, 4),
+		wTTLOutstanding_CIO        DECIMAL(18, 4),
+		wTTLOutstanding_CH         DECIMAL(18, 4),
+		wTTLOutstanding_Y          DECIMAL(18, 4),
+		wTTLOutstanding_Y_loan     DECIMAL(18, 4),
+		wTTLOutstanding_Y_Store    DECIMAL(18, 4),
+		wTTLOutstanding_Y_NSettle  DECIMAL(18, 4),
+		wTTLOutstanding_F          DECIMAL(18, 4),
+		wTTLOutstanding_F_loan     DECIMAL(18, 4),
+		wTTLOutstanding_F_Store    DECIMAL(18, 4),
+		wTTLOutstanding_F_NSettle  DECIMAL(18, 4),
+		wTTLOutstanding_POKER      DECIMAL(18, 4),
+		wTTLOutstanding_CAP_N      DECIMAL(18, 4),
+		wTTLOutstanding_MTH_N      DECIMAL(18, 4),
+		wTTLOutstanding_MASTER_N   DECIMAL(18, 4),
+		wTTLOutstanding_CREDIT_N   DECIMAL(18, 4),
+		wTTLOutstanding_IOU_N      DECIMAL(18, 4),
+		wTTLOutstanding_CIO_N      DECIMAL(18, 4),
+		wTTLOutstanding_CH_N       DECIMAL(18, 4),
+		wTTLOutstanding_Y_N        DECIMAL(18, 4),
+		wTTLOutstanding_Y_N_loan   DECIMAL(18, 4),
+		wTTLOutstanding_F_N        DECIMAL(18, 4),
+		wTTLOutstanding_F_N_loan   DECIMAL(18, 4),
+		wTTLOutstanding_POKER_N    DECIMAL(18, 4),
+		wTTLOutstanding_CAP_OD     DECIMAL(18, 4),
+		wTTLOutstanding_MTH_OD     DECIMAL(18, 4),
+		wTTLOutstanding_MASTER_OD  DECIMAL(18, 4),
+		wTTLOutstanding_CREDIT_OD  DECIMAL(18, 4),
+		wTTLOutstanding_IOU_OD     DECIMAL(18, 4),
+		wTTLOutstanding_CIO_OD     DECIMAL(18, 4),
+		wTTLOutstanding_CH_OD      DECIMAL(18, 4),
+		wTTLOutstanding_Y_OD       DECIMAL(18, 4),
+		wTTLOutstanding_Y_OD_loan  DECIMAL(18, 4),
+		wTTLOutstanding_F_OD       DECIMAL(18, 4),
+		wTTLOutstanding_F_OD_loan  DECIMAL(18, 4),
+		wTTLOutstanding_POKER_OD   DECIMAL(18, 4),
+		wRealOutstanding_CAP       DECIMAL(18, 4),
+		wRealOutstanding_MTH       DECIMAL(18, 4),
+		wRealOutstanding_MASTER    DECIMAL(18, 4),
+		wRealOutstanding_CREDIT    DECIMAL(18, 4),
+		wRealOutstanding_IOU       DECIMAL(18, 4),
+		wRealOutstanding_CIO       DECIMAL(18, 4),
+		wRealOutstanding_CH        DECIMAL(18, 4),
+		wRealOutstanding_Y         DECIMAL(18, 4),
+		wRealOutstanding_F         DECIMAL(18, 4),
+		wRealOutstanding_POKER     DECIMAL(18, 4),
+		wRealOutstanding_CAP_N     DECIMAL(18, 4),
+		wRealOutstanding_MTH_N     DECIMAL(18, 4),
+		wRealOutstanding_MASTER_N  DECIMAL(18, 4),
+		wRealOutstanding_CREDIT_N  DECIMAL(18, 4),
+		wRealOutstanding_IOU_N     DECIMAL(18, 4),
+		wRealOutstanding_CIO_N     DECIMAL(18, 4),
+		wRealOutstanding_CH_N      DECIMAL(18, 4),
+		wRealOutstanding_Y_N       DECIMAL(18, 4),
+		wRealOutstanding_F_N       DECIMAL(18, 4),
+		wRealOutstanding_POKER_N   DECIMAL(18, 4),
+		wRealOutstanding_CAP_OD    DECIMAL(18, 4),
+		wRealOutstanding_MTH_OD    DECIMAL(18, 4),
+		wRealOutstanding_MASTER_OD DECIMAL(18, 4),
+		wRealOutstanding_CREDIT_OD DECIMAL(18, 4),
+		wRealOutstanding_IOU_OD    DECIMAL(18, 4),
+		wRealOutstanding_CIO_OD    DECIMAL(18, 4),
+		wRealOutstanding_CH_OD     DECIMAL(18, 4),
+		wRealOutstanding_Y_OD      DECIMAL(18, 4),
+		wRealOutstanding_F_OD      DECIMAL(18, 4),
+		wRealOutstanding_POKER_OD  DECIMAL(18, 4),
+		wIOUPenalty                DECIMAL(18, 4),
+		wIOUPenalty_Y              DECIMAL(18, 4),
+		wIOUPenalty_F              DECIMAL(18, 4),
+		wTTLIOUPenalty             DECIMAL(18, 4),
+		wTTLIOUPenalty_Y           DECIMAL(18, 4),
+		wTTLIOUPenalty_F           DECIMAL(18, 4),
+		wIOUPenalty_CH             DECIMAL(18, 4),
+		wTTLIOUPenalty_CH          DECIMAL(18, 4),
+		wIOUPenalty_CH_ExpiryDate  DATE,
+		wDnLvlAgentCodeIn          VARCHAR(14)
 	)
-	SELECT @sAgentCodeIn
+	--SELECT @sAgentCodeIn
     INSERT INTO @sGetAgentSummaryCredit_UpLvlResult
         EXEC RollsMary.spq.GetAgentSummaryCredit_UpLvl_V3 @sAgentCodeIn,
                                                           'N',
@@ -306,7 +265,8 @@ BEGIN
 											@sUpdBy				 AS UpdBy,
 											''                   AS Response,
 											5                    AS Priority,
-											@sNow           AS ActionDT
+											@sNow           AS ActionDT,
+											0				AS FailCount
 										FOR XML RAW('Record'), ROOT('DataSet')
 									);
 									EXEC SUNERP.spa.SetSMSQueProcs @pXML = @sIOUOverOutstandingHalfXML_SMSQue,

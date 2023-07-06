@@ -98,5 +98,16 @@ AS
                                         @pErrCode   = @pErrCode OUTPUT,
                                         @pErrMsg    = @pErrMsg OUTPUT;
         END
+
+		-- Recal
+		DECLARE @vUserXML   XML, @vFigureXML XML , @sNow DATETIME2 = GETDATE()
+		SET @vUserXML = ( SELECT wADAccount = @pADAccount FOR XML RAW('Record'), ROOT('DataSet') );
+		SET @vFigureXML = ( SELECT wType AS wFunction FROM @vAssistantMonitorReadLog_DataSet FOR XML RAW('Record'), ROOT('DataSet') )
+
+		EXEC spa.SUNMD_SetAssistantMonitorSummary @pUserXML = @vUserXML,                   -- xml
+		                                          @pFigureXML = @vFigureXML,                 -- xml
+		                                          @pTimeStamp = @sNow -- datetime2(7)
+						
+
     END
 GO

@@ -10,7 +10,7 @@ GO
 
 CREATE PROCEDURE [spq].[GetCreditControl_AgentAuth] (
 	--Exec [spq].[GetCreditControl_AgentAuth] '1000010180','AUTH',1,2
-
+	--exec [spq].[GetCreditControl_AgentAuth] '4000029818','',1,10
 	@pAgentCodeIn VARCHAR(14),
 	@pType VARCHAR(10) = '',
 	@pPageNum INT,
@@ -34,7 +34,8 @@ BEGIN
     	RowID		BIGINT,
 		CName		nvarchar(50), -- 授權人
 		EName		nvarchar(40) ,
-		Tel			varchar(20), -- 電話
+		Tel			varchar(20), -- 電話 (from RollsMary.dbo.eUsrSMSTel)
+		AgentTel    NVARCHAR(150), -- 電話 (from RollsMary.dbo.mAgent-> wTel) -- added on 07/09/2020
 		Lang1		varchar(50),
 		AuComm		char(1), -- 取佣
 		AuStore		char(1), -- 取存碼
@@ -53,7 +54,20 @@ BEGIN
 		SET @sType = '';
 
 	;WITH cteMAgentList AS (
-	SELECT RowID, wAgentCodeIn, wtype, wCName, wEName, wLang1, wAuthIdentity, wIVRPwd, wStatus, wAuStoreBook, wUpLvlAgentCodeIn FROM RollsMary.dbo.mAgent
+	SELECT 
+	RowID, 
+	wAgentCodeIn, 
+	wType, 
+	wCName, 
+	wEName, 
+	wLang1, 
+	wAuthIdentity, 
+	wIVRPwd, 
+	wStatus, 
+	wAuStoreBook, 
+	wUpLvlAgentCodeIn,
+	wTel
+	FROM RollsMary.dbo.mAgent
 	WHERE wType = 'AUTH'
 		AND wStatus = 'A'
 		AND wUpLvlAgentCodeIn = @sAgentCodeIn
@@ -88,6 +102,7 @@ BEGIN
 		ISNULL(a.wCName, '') AS CName,
 		ISNULL(a.wEName, '') AS EName,
 		ISNULL(eusmst.wTel, '') AS Tel,
+		ISNULL(a.wTel, '') AS AgentTel,
 		ISNULL(a.wLang1, '') AS Lang1,
 		ISNULL(caa.wAuComm, 'N') AS AuComm,
 		ISNULL(caa.wAuStore, 'N') AS AuStore,
@@ -131,6 +146,7 @@ BEGIN
         tr.CName,
         tr.EName,
         tr.Tel,
+		tr.AgentTel,
         tr.Lang1,
         tr.AuComm,
         tr.AuStore,

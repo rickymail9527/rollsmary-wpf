@@ -15,6 +15,18 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
+	/*
+	BEGIN -- For Testing ONLY
+	    EXEC spq.GetSMSLvl1Template_Test @pTemplateType = @pTemplateType,
+	                                     @pRecipientType = @pRecipientType,
+	                                     @pLang = @pLang,
+	                                     @pPageSize = @pPageSize,
+	                                     @pPageNum = @pPageNum
+
+		RETURN;
+	END;
+	*/
+
     WITH cteData AS
     (
         SELECT d.RowID,
@@ -72,7 +84,9 @@ BEGIN
     FROM cteExtraData AS ed
     ORDER BY cd.wTemplateType,
              cd.wRecipientType,
-             cd.wLang OFFSET @pPageSize * (@pPageNum - 1) ROWS FETCH NEXT @pPageSize ROWS ONLY;
+             cd.wLang 
+	OFFSET @pPageSize * (@pPageNum - 1) ROWS
+	FETCH NEXT @pPageSize ROWS ONLY;
 END;
 
 GO

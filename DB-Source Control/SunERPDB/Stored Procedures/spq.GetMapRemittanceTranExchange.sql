@@ -43,6 +43,7 @@ BEGIN
 		 ,UpdDT datetime2(7)
 		 ,AuthBy BIGINT
          ,IsCrossStoreCard CHAR(1)
+		 ,CrossStoreCardFxRate NUMERIC(12,6)
 		 ,BatchUUID varchar(30)
 		 ,RefundBatchUUID VARCHAR(30)
 		 
@@ -95,6 +96,7 @@ BEGIN
 			UpdDT,
 			AuthBy,
 			IsCrossStoreCard,
+			CrossStoreCardFxRate,
 			BatchUUID,
 			RefundBatchUUID,
 				
@@ -141,6 +143,7 @@ BEGIN
 			UpdDT,
 			AuthBy,
 			IsCrossStoreCard,
+			CrossStoreCardFxRate,
 			BatchUUID,
 			RefundBatchUUID,
 			
@@ -189,6 +192,7 @@ BEGIN
 			,UpdDT datetime2(7)					'$.UpdDT'
 			,AuthBy bigint						'$.AuthBy'
 			,IsCrossStoreCard CHAR(1)			'$.IsCrossStoreCard'
+			,CrossStoreCardFxRate NUMERIC(12,6)	'$.CrossStoreCardFxRate'
 			,BatchUUID varchar(30)				'$.BatchUUID'
 			,RefundBatchUUID varchar(30)		'$.RefundBatchUUID'
 			
@@ -233,10 +237,19 @@ BEGIN
 		re.Remark,
 		re.DtlRemark,
 		
-		ToCageRemark = CAST(FLOOR(re.Amt / 10000) AS VARCHAR(10)) + N'萬由' 
-		+ CASE WHEN re.TranType = 'CS' THEN ma2.wAgentCode_Display ELSE ma.wAgentCode_Display END + N'轉帳到' 
-		+ CASE WHEN re.TranType = 'CS' THEN ma.wAgentCode_Display ELSE ma2.wAgentCode_Display END + CHAR(13)+CHAR(10)
-		+ re.ToCageRemark,
+		ToCageRemark = 
+		
+		CASE WHEN RecStatus = 3 THEN 
+			CAST(CONVERT(REAL, (re.Amt / 10000)) AS VARCHAR(20)) + N'萬由' 
+			+ CASE WHEN re.TranType = 'CS' THEN ma2.wAgentCode_Display ELSE ma.wAgentCode_Display END + N'轉帳到' 
+			+ CASE WHEN re.TranType = 'CS' THEN ma.wAgentCode_Display ELSE ma2.wAgentCode_Display END + CHAR(13)+CHAR(10)
+			+ re.ToCageRemark
+		ELSE 
+			CAST(CONVERT(REAL, (re.RefundedAmt / 10000)) AS VARCHAR(20)) + N'萬由' 
+			+ CASE WHEN re.TranType = 'CS' THEN ma.wAgentCode_Display ELSE ma2.wAgentCode_Display END + N'轉帳到' 
+			+ CASE WHEN re.TranType = 'CS' THEN ma2.wAgentCode_Display ELSE ma.wAgentCode_Display END + CHAR(13)+CHAR(10)
+			+ re.ToCageRemark
+		END,
 
 		re.Store,
 		re.IsPriority,
@@ -245,6 +258,7 @@ BEGIN
 		re.UpdDT,
 		re.AuthBy,
 		re.IsCrossStoreCard,
+		re.CrossStoreCardFxRate,
 		re.BatchUUID,
 		re.RefundBatchUUID,
 
@@ -269,12 +283,12 @@ BEGIN
 		ISNULL(muAex.wCName,'') AS AuthByExchangeCName,
 		ISNULL(muRex.wCName,'') AS ReservedByCName,
 
-		FmAgentCodeIn = CASE WHEN re.TranType = 'CS' THEN ma2.wAgentCodeIn ELSE ma.wAgentCodeIn END,
-		FmAgentCode_Display = CASE WHEN re.TranType = 'CS' THEN ma2.wAgentCode_Display ELSE ma.wAgentCode_Display END,
-		FmCName = CASE WHEN re.TranType = 'CS' THEN ma2.wCName ELSE ma.wCName END,
-		ToAgentCodeIn = CASE WHEN re.TranType = 'CS' THEN ma.wAgentCodeIn ELSE ma2.wAgentCodeIn END,
-		ToAgentCode_Display = CASE WHEN re.TranType = 'CS' THEN ma.wAgentCode_Display ELSE ma2.wAgentCode_Display END,
-		ToCName = CASE WHEN re.TranType = 'CS' THEN ma.wCName ELSE ma2.wCName END,
+		FmAgentCodeIn = CASE WHEN (re.TranType = 'CS' AND re.RecStatus = 3) OR (re.TranType = 'CR' AND re.RecStatus = 7) THEN ma2.wAgentCodeIn ELSE ma.wAgentCodeIn END,
+		FmAgentCode_Display = CASE WHEN (re.TranType = 'CS' AND re.RecStatus = 3) OR (re.TranType = 'CR' AND re.RecStatus = 7) THEN ma2.wAgentCode_Display ELSE ma.wAgentCode_Display END,
+		FmCName = CASE WHEN (re.TranType = 'CS' AND re.RecStatus = 3) OR (re.TranType = 'CR' AND re.RecStatus = 7) THEN ma2.wCName ELSE ma.wCName END,
+		ToAgentCodeIn = CASE WHEN (re.TranType = 'CS' AND re.RecStatus = 3) OR (re.TranType = 'CR' AND re.RecStatus = 7) THEN ma.wAgentCodeIn ELSE ma2.wAgentCodeIn END,
+		ToAgentCode_Display = CASE WHEN (re.TranType = 'CS' AND re.RecStatus = 3) OR (re.TranType = 'CR' AND re.RecStatus = 7) THEN ma.wAgentCode_Display ELSE ma2.wAgentCode_Display END,
+		ToCName = CASE WHEN (re.TranType = 'CS' AND re.RecStatus = 3) OR (re.TranType = 'CR' AND re.RecStatus = 7) THEN ma.wCName ELSE ma2.wCName END,
 
 		RecordCount
 

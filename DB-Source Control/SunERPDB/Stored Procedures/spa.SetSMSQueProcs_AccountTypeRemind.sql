@@ -242,7 +242,8 @@ BEGIN
 									1000000000						AS UpdBy,
 									''								AS Response,
 									5								AS Priority,
-									@sCurrDateTime					AS ActionDT
+									@sCurrDateTime					AS ActionDT,
+									0								AS FailCount
 					FOR XML RAW('Record'), ROOT('DataSet')
 				)
 

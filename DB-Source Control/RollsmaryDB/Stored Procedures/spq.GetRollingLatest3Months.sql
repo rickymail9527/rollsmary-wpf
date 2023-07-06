@@ -286,7 +286,7 @@ BEGIN
 				dbo.mSettlePeriod sp ON iou.wPeriodCodeIn = sp.wPeriodCodeIn
 			WHERE
 				iou.wIOUType = 'IOU'
-				AND iou.wTranType IN ('SR','IR','CIR')
+				AND iou.wTranType IN ('SR','IR','CIR','PR')
 			GROUP BY 
         		sp.wYear, sp.wMonth
 

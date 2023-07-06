@@ -112,7 +112,8 @@ GO
             BEGIN
                 SELECT RowID FROM #sDataSet_SetEvent
             END;
-				
+
+
 	        IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
 	        	COMMIT
 	        END

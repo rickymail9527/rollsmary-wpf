@@ -71,5 +71,3 @@ BEGIN
 
 END
 GO
-GRANT EXECUTE ON  [spq].[GetAgentTypeRatio] TO [ITUserSU]
-GO

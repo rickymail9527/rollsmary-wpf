@@ -123,7 +123,8 @@ CREATE PROCEDURE [spq].[GetRptRollingSumDaily]
 	@pIsIncludeSecLine	AS  VARCHAR(1) = 'N', --2018-10-19 OP#20931,優化轉碼報表連下線條件， 加CHECKBOX包下線連二線
 	@pIncludeInactiveAccount AS			VARCHAR(1) ='N',
 	@pIsExcludePropsChipAcctRolling AS VARCHAR(1) = 'N', --2019-04-10 R#57369,OP#56821,轉碼報表 5 份,加上一個CHECKBOX 叫 "不包括柴戶口轉碼",意思不顯示JJ88889, JJ88888 的轉碼數
-	@pIncludeProgramRolling AS VARCHAR(1) = 'N' --OP#36774,介面&報表加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+	@pIncludeProgramRolling AS VARCHAR(1) = 'N', --OP#36774,介面&報表加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+	@pWithHiddenPlay AS VARCHAR(1) = 'N' --OP#44929,保密玩
 )
 AS
 BEGIN
@@ -478,12 +479,12 @@ BEGIN
 
 	;WITH cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode, wCageCodeIn, wPlayType, wChipCode, wCustType
+		Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode, wCageCodeIn, wPlayType, wChipCode, wCustType,wIsHiddenPlay
 		, wCompNo, wCardCode, wRefNoForeign, wTelbSessionID
 		from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		AND ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#36774,介面&報表加入Program數Section顯示
 		UNION ALL
-		Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode, wCageCodeIn, wPlayType, wChipCode, wCustType
+		Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode, wCageCodeIn, wPlayType, wChipCode, wCustType,wIsHiddenPlay
 		, wCompNo, wCardCode, wRefNoForeign, wTelbSessionID
 		from dbo.eRollTran WITH (nolock)
 		WHERE ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#36774,介面&報表加入Program數Section顯示
@@ -538,7 +539,8 @@ BEGIN
 			(@pLineGrp = '' AND fil.wCompNo IS NULL)
 		OR
 			(@pLineGrp != '' AND (a.wLineGrp = @pLineGrp OR a.wViewGrp = @pLineGrp))
-		)   	 
+		)
+	AND (rt.wIsHiddenPlay = 'N' OR @pWithHiddenPlay = 'Y')--OP#44929,保密玩
 
 	;WITH cteAllRollTranDtl AS
 	(

@@ -239,7 +239,6 @@ BEGIN
 			SET @sAgentCode_GroupFormat = '<wGroupNo><wAgentNo>'
 		END
 	END
-
 	----------------------------------
 	-- Add Master Agent 
 	IF (@pIsExcludeCurrent = 'N') BEGIN
@@ -247,9 +246,9 @@ BEGIN
 			Select a.wGroupNo as wOldGroupNo, a.wAgentNo as wOldAgentNo, a.wAgentCode as wOldAgentCode, 0 as wOldAgentDuplicate, up.wAgentCode_Display,
 					(CASE WHEN @sIsChangeToLineGrpOld_And_RenameGroupNo = 'Y' THEN REPLACE(a.wGroupNo, @pPrefixOld, @pPrefixNew) ELSE @sNewAgentCodeUpper_GroupNo END) as wNewGroupNo, 
 					(CASE WHEN @sIsChangeToLineGrpOld_And_RenameGroupNo = 'Y' THEN a.wAgentNo ELSE REPLACE(a.wAgentNo, @pPrefixOld, @pPrefixNew) END) as wNewAgentNo, 
-					REPLACE(REPLACE(@sAgentCode_GroupFormat, '<wGroupNo>', (CASE WHEN @sIsChangeToLineGrpOld_And_RenameGroupNo = 'Y' THEN REPLACE(a.wGroupNo, @pPrefixOld, @pPrefixNew) ELSE @sNewAgentCodeUpper_GroupNo END)), 
+					REPLACE(REPLACE(REPLACE(@sAgentCode_GroupFormat, '<wGroupNo>', (CASE WHEN @sIsChangeToLineGrpOld_And_RenameGroupNo = 'Y' THEN REPLACE(a.wGroupNo, @pPrefixOld, @pPrefixNew) ELSE @sNewAgentCodeUpper_GroupNo END)), 
 							'<wAgentNo>', (CASE WHEN @sIsChangeToLineGrpOld_And_RenameGroupNo = 'Y' THEN a.wAgentNo ELSE REPLACE(a.wAgentNo, @pPrefixOld, @pPrefixNew) END)
-						) as wNewAgentCode, 
+						), '<wShareGrp>',  IIF(@pPrefixNew = '', up.wShareGrp, @pPrefixNew)) as wNewAgentCode, 
 					0 as wNewAgentCount,
 					@sNewAgentCodeUpper as wNewAgentCodeUpper, @sNewAgentCodeUpper_ShareLevel, 
 					(a.wAgentLevel - @sCurAgentUpperCode_AgentLevel +@sNewAgentCodeUpper_AgentLevel) as wNewAgentLevel,
@@ -264,17 +263,17 @@ BEGIN
 		Select a.wGroupNo as wOldGroupNo, a.wAgentNo as wOldAgentNo, a.wAgentCode as wOldAgentCode, 0 as wOldAgentDuplicate, up.wAgentCode_Display,
 				(CASE WHEN @sIsChangeToLineGrpOld_And_RenameGroupNo = 'Y' THEN REPLACE(a.wGroupNo, @pPrefixOld, @pPrefixNew) ELSE @sNewAgentCodeUpper_GroupNo END) as wNewGroupNo, 
 				(CASE WHEN @sIsChangeToLineGrpOld_And_RenameGroupNo = 'Y' THEN a.wAgentNo ELSE REPLACE(a.wAgentNo, @pPrefixOld, @pPrefixNew) END) as wNewAgentNo, 
-				REPLACE(REPLACE(@sAgentCode_GroupFormat, '<wGroupNo>', (CASE WHEN @sIsChangeToLineGrpOld_And_RenameGroupNo = 'Y' THEN REPLACE(a.wGroupNo, @pPrefixOld, @pPrefixNew) ELSE @sNewAgentCodeUpper_GroupNo END)), 
+				REPLACE(REPLACE(REPLACE(@sAgentCode_GroupFormat, '<wGroupNo>', (CASE WHEN @sIsChangeToLineGrpOld_And_RenameGroupNo = 'Y' THEN REPLACE(a.wGroupNo, @pPrefixOld, @pPrefixNew) ELSE @sNewAgentCodeUpper_GroupNo END)), 
 							'<wAgentNo>', (CASE WHEN @sIsChangeToLineGrpOld_And_RenameGroupNo = 'Y' THEN a.wAgentNo ELSE REPLACE(a.wAgentNo, @pPrefixOld, @pPrefixNew) END)
-						) as wNewAgentCode, 
+						), '<wShareGrp>',  IIF(@pPrefixNew = '', up.wShareGrp, @pPrefixNew)) as wNewAgentCode, 
 				0 as wNewAgentCount,
-				(CASE WHEN @pIsExcludeCurrent='Y' AND up.wAgentCodeIn=@sCurAgentCodeIn THEN				
+				REPLACE((CASE WHEN @pIsExcludeCurrent='Y' AND up.wAgentCodeIn=@sCurAgentCodeIn THEN				
 						@sNewAgentCodeUpper
 				ELSE
 						REPLACE(REPLACE(@sAgentCode_GroupFormat, '<wGroupNo>', (CASE WHEN @sIsChangeToLineGrpOld_And_RenameGroupNo = 'Y' THEN REPLACE(a.wGroupNo, @pPrefixOld, @pPrefixNew) ELSE @sNewAgentCodeUpper_GroupNo END)), 
 							'<wAgentNo>', (CASE WHEN @sIsChangeToLineGrpOld_And_RenameGroupNo = 'Y' THEN up.wAgentNo ELSE REPLACE(up.wAgentNo, @pPrefixOld, @pPrefixNew) END)
 						)
-				END) as wAgentCodeUpper,
+				END), '<wShareGrp>',  IIF(@pPrefixNew = '', up.wShareGrp, @pPrefixNew)) as wAgentCodeUpper,
 				@sNewAgentCodeUpper_ShareLevel, (a.wAgentLevel - @sCurAgentUpperCode_AgentLevel +@sNewAgentCodeUpper_AgentLevel) as wNewAgentLevel,
 				@pEffYearMth, a.wAgentCodeIn, up.wAgentCodeIn, a.wStatus
 		From mAgentLevel v
@@ -324,7 +323,7 @@ BEGIN
 		Select wOldAgentCode, wOldAgentDuplicate, wNewAgentCode, wNewAgentCodeUpper, wNewAgentDuplicate, wEffYearMth, wNewAgentLevel From #sAgentList;goto spExit		
 		--raiserror (@pErrMessage, 11, 1);goto spExit;				
 	end
-
+	
 RunProcess:	
 	-- Process
 	------------
@@ -541,6 +540,8 @@ END
 	Select 4,* from eSettleItemSet Where wAgentCodeIn=@sCurAgentCodeIn And wExpireYearMth='' 
 
 */
+
+
 
 
 

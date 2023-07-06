@@ -10,8 +10,8 @@ CREATE TABLE [dbo].[eHotelRequest]
 [wDebitCustomerRid] [bigint] NULL,
 [wReqDepartment] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wReqUserRid] [bigint] NULL,
-[wAsstBooker] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wAssBookerTel] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wAsstBooker] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
+[wAssBookerTel] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wApprovalAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRegion] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wNumberOfRoom] [int] NOT NULL,
@@ -31,11 +31,11 @@ CREATE TABLE [dbo].[eHotelRequest]
 [wCounterRid] [bigint] NOT NULL,
 [wTravePkgRid] [bigint] NOT NULL DEFAULT ((-1)),
 [wEventCodeRid] [bigint] NOT NULL CONSTRAINT [DF_eHotelRequest_wEventCodeRid] DEFAULT ((-1)),
-[wAsstBookerEmail] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eHotelRequest_wAsstBookerEmail] DEFAULT (''),
+[wAsstBookerEmail] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [DF_eHotelRequest_wAsstBookerEmail] DEFAULT (''),
 [wDeptFollwedCd] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eHotelRequest_wDeptFollwedCd] DEFAULT (''),
 [wStaffFollwedRid] [bigint] NOT NULL CONSTRAINT [DF_eHotelRequest_wStaffFollwedRid] DEFAULT ((-1)),
-[wStaffTelephone] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eHotelRequest_wStaffTelephone] DEFAULT (''),
-[wOwnerAuthTelephone] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eHotelRequest_wOwnerAuthTelephone] DEFAULT (''),
+[wStaffTelephone] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF_eHotelRequest_wStaffTelephone] DEFAULT (''),
+[wOwnerAuthTelephone] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF_eHotelRequest_wOwnerAuthTelephone] DEFAULT (''),
 [wCancelReasonCd] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wOtherReason] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL DEFAULT (NULL),
 [wCancelDt] [datetime2] NULL,
@@ -48,5 +48,5 @@ CREATE TABLE [dbo].[eHotelRequest]
 [wHotelRidSVC] [varchar] (2000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eHotelReq__wHote__7F0E49A3] DEFAULT ('')
 )
 GO
-ALTER TABLE [dbo].[eHotelRequest] ADD CONSTRAINT [PK_eHotelRequest] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[eHotelRequest] ADD CONSTRAINT [PK_eHotelRequest] PRIMARY KEY CLUSTERED ([RowID])
 GO

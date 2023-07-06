@@ -5,8 +5,8 @@ CREATE TABLE [dbo].[eIOUNewCreditDayUpdateHistory]
 [wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wDate] [date] NOT NULL,
 [wCustomerRid] [bigint] NOT NULL,
-[wCustomerCName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wCustomerIDNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wCustomerCName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL,
+[wCustomerIDNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wCustomerIDType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wRollTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wOutDateTime] [datetime2] NOT NULL,
@@ -20,7 +20,7 @@ CREATE TABLE [dbo].[eIOUNewCreditDayUpdateHistory]
 [wIsCertification] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eIOUNewCreditDayUpdateHistory_wIsCertification] DEFAULT ('N'),
 [wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF_eIOUNewCreditDayUpdateHistory_wUpdDt] DEFAULT ([dbo].[fnUTC8Now]()),
 [wUpdBy] [bigint] NOT NULL CONSTRAINT [DF_eIOUNewCreditDayUpdateHistory_wUpdBy] DEFAULT ((1000000000))
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[eIOUNewCreditDayUpdateHistory] ADD CONSTRAINT [PK_eIOUNewCreditDayUpdateHistory] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[eIOUNewCreditDayUpdateHistory] ADD CONSTRAINT [PK_eIOUNewCreditDayUpdateHistory] PRIMARY KEY CLUSTERED ([RowID])
 GO

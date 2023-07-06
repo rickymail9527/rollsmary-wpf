@@ -88,3 +88,4 @@ BEGIN
 	
 	SET @pReturnRID = CONCAT(@sCompNo, FORMAT(@sNextValue, '0000000000'));
 END
+GO

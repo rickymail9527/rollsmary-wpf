@@ -2,10 +2,10 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 --exec [spq].[GetRollTranForUpdateByCage] 30,'3000000001','','\0','',null,'2017-03-09','2019-07-10','','','|wInDateTime|',1,100
 --exec [spq].[GetRollTranForUpdateByCage] 10,'1000000001','','\0','',null,'2017-03-09','2017-07-10','','','|wAgentCode_Display_DESC|',3,10
 CREATE PROCEDURE [spq].[GetRollTranForUpdateByCage]
+--2020-04-17, Fix 排序BUG
 	@mainCompNo	int,
 	@pCageCodeIn varchar(14), 
 	@pLineGrp nvarchar(10),
@@ -132,48 +132,48 @@ BEGIN
             SET @pSort = '|wInDateTime|'
         END
 
-	SET @sSort = 
-	CASE WHEN CHARINDEX('|wAgentCode_Display_DESC|', @pSort) = 1
-			THEN 'ORDER BY wAgentCode_Display DESC'
-		 WHEN CHARINDEX('|wCName_DESC|', @pSort) = 1
-			THEN 'ORDER BY wCName DESC' 
-		 WHEN CHARINDEX('|wInDateTime_DESC|', @pSort) = 1
-			THEN 'ORDER BY wInDateTime DESC'
-		 WHEN CHARINDEX('|wChipCode_DESC|', @pSort) = 1
-			THEN 'ORDER BY wChipCode DESC'
-		 WHEN CHARINDEX('|wCurrCode_DESC|', @pSort) = 1
-			THEN 'ORDER BY wCurrCode DESC'
-		 WHEN CHARINDEX('|wCustWinLoss_DESC|', @pSort) = 1
-			THEN 'ORDER BY wCustWinLoss DESC'
-		 WHEN CHARINDEX('|wShowType_DESC|', @pSort) = 1
-			THEN 'ORDER BY wShowType DESC'
-		 WHEN CHARINDEX('|wRank|', @pSort) = 1
-			THEN 'ORDER BY wRank'	
-		WHEN CHARINDEX('|wAgentCode_Display|', @pSort) = 1
-			THEN 'ORDER BY wAgentCode_Display'		
-		WHEN CHARINDEX('|wCName|', @pSort) = 1
-			THEN 'ORDER BY wCName'		
-		WHEN CHARINDEX('|wInDateTime|', @pSort) = 1
-			THEN 'ORDER BY wInDateTime'		
-		WHEN CHARINDEX('|wChipCode|', @pSort) = 1
-			THEN 'ORDER BY wChipCode'		
-		WHEN CHARINDEX('|wCurrCode|', @pSort) = 1
-			THEN 'ORDER BY wCurrCode'		
-		WHEN CHARINDEX('|wCustWinLoss|', @pSort) = 1
-			THEN 'ORDER BY wCustWinLoss'		
-		WHEN CHARINDEX('|wShowType|', @pSort) = 1
-			THEN 'ORDER BY wShowType'
-		WHEN CHARINDEX('|wRefNo|', @pSort) = 1
-			THEN 'ORDER BY (CASE WHEN ISNULL(wRefNoOperate, '''') = '''' THEN '''' ELSE wRefNoOperate + '','' END + 
-        				 CASE WHEN ISNULL(wRefNoForeign, '''') = '''' THEN '''' ELSE wRefNoForeign + '','' END + 
-						 ISNULL(wRefNoBPlay, ''''))'
-		WHEN CHARINDEX('|wRefNo_DESC|', @pSort) = 1
-			THEN 'ORDER BY (CASE WHEN ISNULL(wRefNoOperate, '''') = '''' THEN '''' ELSE wRefNoOperate + '','' END + 
-        				 CASE WHEN ISNULL(wRefNoForeign, '''') = '''' THEN '''' ELSE wRefNoForeign + '','' END + 
-						 ISNULL(wRefNoBPlay, '''')) DESC'
+	--SET @sSort = 
+	--CASE WHEN CHARINDEX('|wAgentCode_Display_DESC|', @pSort) = 1
+	--		THEN 'ORDER BY wAgentCode_Display DESC'
+	--	 WHEN CHARINDEX('|wCName_DESC|', @pSort) = 1
+	--		THEN 'ORDER BY wCName DESC' 
+	--	 WHEN CHARINDEX('|wInDateTime_DESC|', @pSort) = 1
+	--		THEN 'ORDER BY wInDateTime DESC'
+	--	 WHEN CHARINDEX('|wChipCode_DESC|', @pSort) = 1
+	--		THEN 'ORDER BY wChipCode DESC'
+	--	 WHEN CHARINDEX('|wCurrCode_DESC|', @pSort) = 1
+	--		THEN 'ORDER BY wCurrCode DESC'
+	--	 WHEN CHARINDEX('|wCustWinLoss_DESC|', @pSort) = 1
+	--		THEN 'ORDER BY wCustWinLoss DESC'
+	--	 WHEN CHARINDEX('|wShowType_DESC|', @pSort) = 1
+	--		THEN 'ORDER BY wShowType DESC'
+	--	 WHEN CHARINDEX('|wRank|', @pSort) = 1
+	--		THEN 'ORDER BY wRank'	
+	--	WHEN CHARINDEX('|wAgentCode_Display|', @pSort) = 1
+	--		THEN 'ORDER BY wAgentCode_Display'		
+	--	WHEN CHARINDEX('|wCName|', @pSort) = 1
+	--		THEN 'ORDER BY wCName'		
+	--	WHEN CHARINDEX('|wInDateTime|', @pSort) = 1
+	--		THEN 'ORDER BY wInDateTime'		
+	--	WHEN CHARINDEX('|wChipCode|', @pSort) = 1
+	--		THEN 'ORDER BY wChipCode'		
+	--	WHEN CHARINDEX('|wCurrCode|', @pSort) = 1
+	--		THEN 'ORDER BY wCurrCode'		
+	--	WHEN CHARINDEX('|wCustWinLoss|', @pSort) = 1
+	--		THEN 'ORDER BY wCustWinLoss'		
+	--	WHEN CHARINDEX('|wShowType|', @pSort) = 1
+	--		THEN 'ORDER BY wShowType'
+	--	WHEN CHARINDEX('|wRefNo|', @pSort) = 1
+	--		THEN 'ORDER BY (CASE WHEN ISNULL(wRefNoOperate, '''') = '''' THEN '''' ELSE wRefNoOperate + '','' END + 
+ --       				 CASE WHEN ISNULL(wRefNoForeign, '''') = '''' THEN '''' ELSE wRefNoForeign + '','' END + 
+	--					 ISNULL(wRefNoBPlay, ''''))'
+	--	WHEN CHARINDEX('|wRefNo_DESC|', @pSort) = 1
+	--		THEN 'ORDER BY (CASE WHEN ISNULL(wRefNoOperate, '''') = '''' THEN '''' ELSE wRefNoOperate + '','' END + 
+ --       				 CASE WHEN ISNULL(wRefNoForeign, '''') = '''' THEN '''' ELSE wRefNoForeign + '','' END + 
+	--					 ISNULL(wRefNoBPlay, '''')) DESC'
 
 			
-	END
+	--END
 
 	------------------------------------------------------------------------------------------------
 
@@ -184,9 +184,10 @@ BEGIN
 	+ ' UNION SELECT rt.RowID FROM [arch].[vwRollTran] AS rt' + @sJoin + ' WHERE' + @sWhere +') AS rt'  ;
 	EXEC sp_executesql @sSql, N'@sCount AS INT OUTPUT', @sCount = @sCount OUTPUT;
 
-	SELECT @sSql = 'Select RowID From (SELECT rt.* FROM [dbo].[eRollTran] AS rt '+ @sJoin + ' WHERE' + @sWhere + 'UNION ' +
-					'SELECT rt.* FROM [arch].[vwRollTran] AS rt '+ @sJoin + ' WHERE' + @sWhere + ') AS rt ' +					
-					@sSort + ' OFFSET @sOffSetNum ROWS' +
+	SELECT @sSql = 'Select RowID From (SELECT rt.* FROM [dbo].[eRollTran] AS rt '+ @sJoin + ' WHERE' + @sWhere 
+					--+ 'UNION ' +
+					--'SELECT rt.* FROM [arch].[vwRollTran] AS rt '+ @sJoin + ' WHERE' + @sWhere 
+					+ ') AS rt ORDER BY RowID OFFSET @sOffSetNum ROWS' +
 					' FETCH NEXT @pPageSize ROWS ONLY';
 					PRINT(@sSql);
 
@@ -309,6 +310,44 @@ BEGIN
 					ON temp_erc.wBatchGuid = temp_ercd.wBatchGuid
 			WHERE 
 				((@pLineGrp = '' AND NOT EXISTS (SELECT 1 FROM #sExAgentList WHERE wAgentCodeIn=a.wAgentCodeIn)) OR a.wLineGrp = @pLineGrp OR a.wViewGrp = @pLineGrp)
+			ORDER BY CASE WHEN CHARINDEX('|wAgentCode_Display_DESC|', @pSort) = 1
+						THEN wAgentCode_Display END DESC,
+					 CASE WHEN CHARINDEX('|wCName_DESC|', @pSort) = 1
+						THEN wCName END DESC, 
+					 CASE WHEN CHARINDEX('|wInDateTime_DESC|', @pSort) = 1
+						THEN wInDateTime END DESC,
+					 CASE WHEN CHARINDEX('|wChipCode_DESC|', @pSort) = 1
+						THEN rt.wChipCode END DESC,
+					 CASE WHEN CHARINDEX('|wCurrCode_DESC|', @pSort) = 1
+						THEN rt.wCurrCode END DESC,
+					 CASE WHEN CHARINDEX('|wCustWinLoss_DESC|', @pSort) = 1
+						THEN wCustWinLoss END DESC,
+					 CASE WHEN CHARINDEX('|wShowType_DESC|', @pSort) = 1
+						THEN wShowType END DESC,
+					 CASE WHEN CHARINDEX('|wRank|', @pSort) = 1
+						THEN wRank END DESC,
+					CASE WHEN CHARINDEX('|wAgentCode_Display|', @pSort) = 1
+						THEN wAgentCode_Display END,		
+					CASE WHEN CHARINDEX('|wCName|', @pSort) = 1
+						THEN wCName END,	
+					CASE WHEN CHARINDEX('|wInDateTime|', @pSort) = 1
+						THEN  wInDateTime END ,		
+					CASE WHEN CHARINDEX('|wChipCode|', @pSort) = 1
+						THEN rt.wChipCode END,
+					CASE WHEN CHARINDEX('|wCurrCode|', @pSort) = 1
+						THEN rt.wCurrCode END,	
+					CASE WHEN CHARINDEX('|wCustWinLoss|', @pSort) = 1
+						THEN wCustWinLoss END,		
+					CASE WHEN CHARINDEX('|wShowType|', @pSort) = 1
+						THEN wShowType END,
+					CASE WHEN CHARINDEX('|wRefNo|', @pSort) = 1
+						THEN (CASE WHEN ISNULL(wRefNoOperate, '') = '' THEN '' ELSE wRefNoOperate + ',' END + 
+        							 CASE WHEN ISNULL(wRefNoForeign, '') = '' THEN '' ELSE wRefNoForeign + ',' END + 
+									 ISNULL(wRefNoBPlay, '')) END,
+					CASE WHEN CHARINDEX('|wRefNo_DESC|', @pSort) = 1
+						THEN (CASE WHEN ISNULL(wRefNoOperate, '') = '' THEN '' ELSE wRefNoOperate + ',' END + 
+        							 CASE WHEN ISNULL(wRefNoForeign, '') = '' THEN '' ELSE wRefNoForeign + ',' END + 
+									 ISNULL(wRefNoBPlay, '')) END DESC
 			
 	IF OBJECT_ID('tempdb..#sExAgentList') IS NOT NULL
 		DROP TABLE #sExAgentList

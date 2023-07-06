@@ -13,12 +13,14 @@ CREATE TABLE [dbo].[eLimoOrder]
 [wStatus] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wCreateDateTime] [datetime2] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
-[wUpdBy] [bigint] NOT NULL
-) ON [OLTP_DFG]
+[wUpdBy] [bigint] NOT NULL,
+[wTripNo] [int] NOT NULL CONSTRAINT [DF_eLimoOrder_wTripNo] DEFAULT ('0'),
+[wManualTripNo] [int] NOT NULL CONSTRAINT [DF_eLimoOrder_wManualTripNo] DEFAULT ('0')
+)
 GO
-ALTER TABLE [dbo].[eLimoOrder] ADD CONSTRAINT [PK_eLimoOrder] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[eLimoOrder] ADD CONSTRAINT [PK_eLimoOrder] PRIMARY KEY CLUSTERED ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eLimoOrder_02] ON [dbo].[eLimoOrder] ([wAgentCodeIn]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eLimoOrder_02] ON [dbo].[eLimoOrder] ([wAgentCodeIn])
 GO
-CREATE NONCLUSTERED INDEX [PI_eLimoOrder_01] ON [dbo].[eLimoOrder] ([wServiceTime], [wStatus]) INCLUDE ([RowID], [wAgentCodeIn]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eLimoOrder_01] ON [dbo].[eLimoOrder] ([wServiceTime], [wStatus]) INCLUDE ([RowID], [wAgentCodeIn])
 GO

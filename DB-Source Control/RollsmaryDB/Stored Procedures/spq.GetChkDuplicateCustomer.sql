@@ -7,6 +7,14 @@ CREATE PROCEDURE [spq].[GetChkDuplicateCustomer](
 	@pCustCName       AS nvarchar(30),
 	@pStatus          AS varchar(2),
 	@pTelbCustomerID  AS varchar(30)
+
+	/*
+		EXEC [spq].[GetChkDuplicateCustomer]  @pAgentCodeIn = '1000050316' ,  --varchar(14)
+											   @pCustCName = '', --nvarchar(30)
+											   @pStatus = 'A', --varchar(2)
+											   @pTelbCustomerID = '' --varchar(30)
+	*/
+	-- 2020-06-30,JIRA#SUNERP-1516  Rollex舊版去掉mAgentPhoto & mCustomerPhoto 改爲Rollsmary_Doc.dbo.eDocument 
 )
 AS
 BEGIN
@@ -31,8 +39,8 @@ BEGIN
 		GROUP BY mcb.wCustomerRID
 		) a
 		ON mc.RowID = a.wCustomerRID
-	LEFT OUTER JOIN dbo.mCustomerPhoto AS mcp
-		ON mc.RowID = mcp.wRefRid
+	--LEFT OUTER JOIN dbo.mCustomerPhoto AS mcp
+	--	ON mc.RowID = mcp.wRefRid
 	LEFT OUTER JOIN dbo.mAgent AS ma
 		ON mc.wAgentCodeIn = ma.wAgentCodeIn
 	LEFT OUTER JOIN dbo.mUsr AS mu

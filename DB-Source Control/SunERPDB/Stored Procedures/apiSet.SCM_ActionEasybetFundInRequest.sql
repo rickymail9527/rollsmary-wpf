@@ -5,6 +5,8 @@ GO
 CREATE PROCEDURE [apiSet].[SCM_ActionEasybetFundInRequest]
 /*
 	版面: API
+	2019-07-19 14:59:15 新DB沒有中央,  原本的OP#25964由97中央確認的改爲33  ***s***
+	2019-07-26 18:58:33  改回來97中央確認
 */
 (
 	@pZoneCD							VARCHAR(5),
@@ -58,6 +60,7 @@ BEGIN
 	END
 	ELSE 
 	BEGIN 
+		--改回中央帳房確認
 		IF EXISTS(SELECT 1 FROM dbo.TelebetCompSet WHERE CompNo = 97 AND CageCodeIn = 9700000001) --R#56462,OP#25964,如果揀左由電投信貸額轉左買好e投點都一樣由中央去做
 		BEGIN
 			SELECT @pZoneCD = tcs.ZoneCD, @sCompNo = tcs.CompNo, @sCageCodeIn = tcs.CageCodeIn
@@ -67,7 +70,7 @@ BEGIN
 		END
 		ELSE 
 		BEGIN
-			SELECT @sCompNo = tcs.CompNo, @sCageCodeIn = tcs.CageCodeIn FROM dbo.TelebetCompSet tcs WHERE tcs.ZoneCD = @pZoneCD
+			SELECT @sCompNo = tcs.CompNo, @sCageCodeIn = tcs.CageCodeIn FROM dbo.TelebetCompSet tcs WHERE tcs.ZoneCD = @pZoneCD 
 		END
 	END
 
@@ -138,7 +141,7 @@ BEGIN
 	DECLARE
 		@sXMLStr				XML,
 		@sBeginTranCount		INT = 0,
-		@sUUID					VARCHAR(30) = RollsMary.dbo.fnGetGuid(34,'TBW'),
+		@sUUID					VARCHAR(30) = RollsMary.dbo.fnGetGuid(33,'TBW'),
 		@sSysUsrRID				BIGINT = 1000000000;
 		
 	/* 分流

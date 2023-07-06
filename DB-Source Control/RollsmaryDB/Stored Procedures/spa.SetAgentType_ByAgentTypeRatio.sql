@@ -243,7 +243,7 @@ BEGIN
 								mae.wIsManualAgentType, mae.wIsPatron, mae.wIsMDCount, mae.wMDAdjust, mae.wIsNewsSubscripted,
 								mae.wIsIntroSunChat, mae.wIsOnDontDisturbList, (N'系統'+@pEndYear+@pEndMonth+N'計算後修改') AS wAgentTypeRemark,
 								mae.wExtGrpProfitRate,mae.wIsExtGrp,mae.wLabelCashSecretPlay,mae.wLabelCreditSecretPlay,mae.wLabelIsFreeMargin,
-								mae.wIsFamous, mae.wSunAppTransferLimit, mae.wIsSpecApprovedCredit, mae.wProvinceCode, mae.wCityCode, mae.wCountyCode, mae.wStreetCode, mae.wIsCompRelate, mae.wAgentCodeIn_CompRelate
+								mae.wIsFamous, mae.wSunAppTransferLimit, mae.wIsSunAppTransfer, mae.wIsSpecApprovedCredit, mae.wProvinceCode, mae.wCityCode, mae.wCountyCode, mae.wStreetCode, mae.wIsCompRelate, mae.wAgentCodeIn_CompRelate, mae.wIsCFTransfer
 							FROM #tmpAgentTypeResult tatr
 							INNER JOIN dbo.mAgent ma ON tatr.wAgentCodeIn = ma.wAgentCodeIn
 							INNER JOIN dbo.mAgentExt mae ON mae.wAgentCodeIn = ma.wAgentCodeIn
@@ -261,7 +261,7 @@ BEGIN
 
 	EXEC spa.SetAgent @sAgentXml,'U',@pMainCompNo,'',@pErrCode output,@pErrMsg OUTPUT
 
-	EXEC spa.SetAgentExt @sAgentExtXml,'U',@pMainCompNo, 'Y','',@pErrCode output,@pErrMsg OUTPUT
+	EXEC spa.SetAgentExt @sAgentExtXml,'U',@pMainCompNo, 'Y','',NULL,@pErrCode output,@pErrMsg OUTPUT
 	
 	--EXEC spa.SetTranLog @sTranLogXml,'I',@pMainCompNo,'',@pErrCode output,@pErrMsg OUTPUT
 	

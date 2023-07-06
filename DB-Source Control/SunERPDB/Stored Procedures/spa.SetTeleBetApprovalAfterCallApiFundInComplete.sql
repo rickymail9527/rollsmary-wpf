@@ -9,7 +9,7 @@ CREATE PROCEDURE [spa].[SetTeleBetApprovalAfterCallApiFundInComplete](
 	DECLARE @pErrCode INT,
 			@pErrMsg NVARCHAR(200);
 
-	EXEC spa.SetTeleBetApprovalAfterCallApiFundInComplete @pTelebetTranDtlRID = 34000000010038,      -- bigint
+	EXEC spa.SetTeleBetApprovalAfterCallApiFundInComplete @pTelebetTranDtlRID = 34000000010544,      -- bigint
 												@pIsApproval = 'Y',
 												@pIsApiSuccess = 'Y',
 												@pIsUpdateSysStatus = 'N',
@@ -69,7 +69,7 @@ BEGIN
 						  FROM dbo.TelebetTranDtl ttd
 						  INNER JOIN dbo.TelebetTranDtl ttdo ON ttdo.AdmissionID = ttd.AdmissionID
 						  WHERE ttd.RowID = @pTelebetTranDtlRID AND
-								ttdo.ActionType = 'FUND_IN_REQUEST' AND
+								ttdo.ActionType IN ('FUND_IN_REQUEST', 'TRANSFER_FUND_IN') AND
 								ttdo.SysStatus = 'C' AND
 								ttdo.ResponseStatus = 'S')
 				BEGIN
@@ -82,6 +82,110 @@ BEGIN
 					WHERE ttd.RowID = @pTelebetTranDtlRID
 				END
 			END
+			ELSE IF(@pIsApiSuccess = 'Y' AND @pIsApproval = 'Y')
+			BEGIN
+				UPDATE tt
+				SET tt.SysStage = '303',
+					tt.UpdBy = @pUpdBy,
+					tt.UpdDT = @sUpdDt
+				FROM dbo.TelebetTran tt
+				INNER JOIN dbo.TelebetTranDtl ttd ON ttd.AdmissionID = tt.AdmissionID
+				WHERE ttd.RowID = @pTelebetTranDtlRID
+			END
+			
+		END
+
+		--SMS
+		IF(@pIsApiSuccess = 'Y' AND @pIsApproval = 'Y') BEGIN
+			DECLARE @sJsonSMSQueRequest NVARCHAR(4000), 
+				@sXML_SMSQue XML;
+
+			DECLARE @sRowID BIGINT, @sAgentCodeIn VARCHAR(14), @sCompNo int, @sCageCodeIn VARCHAR(14),  @sVarUpdBy VARCHAR(14) = CAST(@pUpdBy AS VARCHAR(14)), @sUUID VARCHAR(30)
+
+			SELECT @sAgentCodeIn = tt.AgentCodeIn, @sCompNo = ttd.CompNo, @sCageCodeIn = ttd.CageCodeIn, @sRowID = twt.RowID, @sUUID = ttd.UUID 
+			FROM dbo.TelebetTranDtl AS ttd
+			INNER JOIN dbo.TelebetTran AS tt ON ttd.AdmissionID = tt.AdmissionID
+			INNER JOIN dbo.TelebetWalletTran AS twt ON twt.UUID = ttd.UUID
+			WHERE ttd.RowID = @pTelebetTranDtlRID
+
+			SET @sJsonSMSQueRequest
+				= N'{"pSMSType":"MTB_TELB_WALLET_AGENT_ASSIGN_POINT","pAgentCodeIn":"' + @sAgentCodeIn + N'","pRowID":' + CAST(@sRowID AS VARCHAR(20)) + N',"pUUID":"' + CAST(ISNULL(@sUUID,'') AS VARCHAR(30)) + N'","pCageCName":null,"pCageEName":null,"pCompNo":'
+					+ CAST(@sCompNo AS VARCHAR(10)) + N',"pCageCodeIn":"' + @sCageCodeIn + N'","pUpdBy":' + @sVarUpdBy + N'}';
+			
+			SET @sXML_SMSQue =
+			(
+				SELECT --TOP 1
+					0								AS RowID,
+					@sCompNo						AS CompNo,
+					'MTB_TELB_WALLET_AGENT_ASSIGN_POINT'				AS SMSType,
+					@sRowID							AS ReferRID,
+					ISNULL(@sUUID,'')				AS UUID,
+					@sJsonSMSQueRequest				AS JsonRequest,
+					''								AS JsonContent,
+					'O'								AS RecStatus,
+					GETDATE()						AS CrtDT,
+					@pUpdBy							AS CrtBy,
+					GETDATE()						AS UpdDT,
+					@pUpdBy							AS UpdBy,
+					''								AS Response,
+					5								AS Priority,
+					GETDATE()						AS ActionDT
+				FOR XML RAW('Record'), ROOT('DataSet')
+			);
+			
+			EXEC SUNERP.spa.SetSMSQueProcs
+				@pXML = @sXML_SMSQue,
+				@pActionType = 'I',
+				@pMainCompNo = @sCompNo,
+				@pTestMode = 0,
+				@pIsReturnRID = 'N',
+				@pNonceToken = '',
+				@pErrCode = @pErrCode OUTPUT,
+				@pErrMsg = @pErrMsg OUTPUT;
+			IF @pErrCode > 0
+			BEGIN
+				RAISERROR(@pErrMsg, 16, 1);
+			END;
+
+			SET @sJsonSMSQueRequest
+				= N'{"pSMSType":"MTB_SUNPEOPLE_EASYBET_ASSIGN_POINT","pAgentCodeIn":"' + @sAgentCodeIn + N'","pRowID":' + CAST(@sRowID AS VARCHAR(20)) + N',"pUUID":"' + CAST(ISNULL(@sUUID,'') AS VARCHAR(30)) + N'","pCageCName":null,"pCageEName":null,"pCompNo":'
+					+ CAST(@sCompNo AS VARCHAR(10)) + N',"pCageCodeIn":"' + @sCageCodeIn + N'","pUpdBy":' + @sVarUpdBy + N'}';
+			
+			SET @sXML_SMSQue =
+			(
+				SELECT --TOP 1
+					0								AS RowID,
+					@sCompNo						AS CompNo,
+					'MTB_SUNPEOPLE_EASYBET_ASSIGN_POINT'				AS SMSType,
+					@sRowID							AS ReferRID,
+					ISNULL(@sUUID,'')							AS UUID,
+					@sJsonSMSQueRequest				AS JsonRequest,
+					''								AS JsonContent,
+					'O'								AS RecStatus,
+					GETDATE()						AS CrtDT,
+					@pUpdBy							AS CrtBy,
+					GETDATE()						AS UpdDT,
+					@pUpdBy							AS UpdBy,
+					''								AS Response,
+					5								AS Priority,
+					GETDATE()						AS ActionDT
+				FOR XML RAW('Record'), ROOT('DataSet')
+			);
+			
+			EXEC SUNERP.spa.SetSMSQueProcs
+				@pXML = @sXML_SMSQue,
+				@pActionType = 'I',
+				@pMainCompNo = @sCompNo,
+				@pTestMode = 0,
+				@pIsReturnRID = 'N',
+				@pNonceToken = '',
+				@pErrCode = @pErrCode OUTPUT,
+				@pErrMsg = @pErrMsg OUTPUT;
+			IF @pErrCode > 0
+			BEGIN
+				RAISERROR(@pErrMsg, 16, 1);
+			END;
+			--end sms
 		END
 
         IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
@@ -125,6 +229,8 @@ BEGIN
 		   
 
 END
+
+
 
 
 GO

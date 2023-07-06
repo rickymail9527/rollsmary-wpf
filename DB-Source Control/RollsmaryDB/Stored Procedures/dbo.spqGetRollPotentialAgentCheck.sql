@@ -274,7 +274,7 @@ BEGIN
 						INNER JOIN 
 							eCustWinLossTran ec on er.wTranNo = ec.wRollTranNo
 						WHERE 
-							wAgentCodeIn = @sAgentCodeIn
+							er.wAgentCodeIn = @sAgentCodeIn
 							AND ISNULL(er.wShowType,'') in ('','BX','E')
 			
 					INSERT INTO #sCurrList
@@ -290,7 +290,7 @@ BEGIN
 						LEFT JOIN 
 							#sCurrList AS cu ON ma.wCurrCode = cu.wCurr
 						WHERE	
-							wAgentCodeIn = @sAgentCodeIn
+							ma.wAgentCodeIn = @sAgentCodeIn
 						GROUP BY 
 							ma.wAgentCodeIn
 					
@@ -400,6 +400,7 @@ ErrorHandle:
 	IF OBJECT_ID('tempdb..#sRtnLst') IS NOT NULL
 		DROP TABLE #sRtnLst
 END
+
 
 
 

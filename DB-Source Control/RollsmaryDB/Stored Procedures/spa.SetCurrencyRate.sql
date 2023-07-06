@@ -150,6 +150,8 @@ BEGIN
 				,sds.wType -- wType -varchar
 			    ,sds.wDate -- wDate -date
 			FROM #sDataSet sds
+
+			
 		END
 
 		DECLARE @sCurrCode VARCHAR(3)

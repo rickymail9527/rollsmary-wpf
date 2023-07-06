@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetAgentSummaryCredit_UpLvl_V4] (
 
-	--EXEC [spq].[GetAgentSummaryCredit_UpLvl_V3] '1000010180','Y'
+	--EXEC [spq].[GetAgentSummaryCredit_UpLvl_V4] '1000010180','Y'
 	/*
 		版面: 查數易,綜合借貸,信貸監控,SMS
 	*/

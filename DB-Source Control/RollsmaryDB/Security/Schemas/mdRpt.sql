@@ -1,5 +1,5 @@
 CREATE SCHEMA [mdRpt]
-AUTHORIZATION [dbo]
+AUTHORIZATION [RollsMaryUser]
 GO
 GRANT EXECUTE ON SCHEMA:: [mdRpt] TO [MDReportViewer]
 GO

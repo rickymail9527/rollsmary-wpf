@@ -5,7 +5,9 @@ GO
 CREATE PROCEDURE [apiGet].[Finance_GetAgentSummaryList]
 (
     @pAgentCodeIn VARCHAR(14),
-	@pType        VARCHAR(20)    --類型(ROLLING(轉碼數)/WINLOSS(上下數))
+	@pType        VARCHAR(20),    --類型(ROLLING(轉碼數)/WINLOSS(上下數))
+	@pAppType VARCHAR(20)=''
+
 	/*
         Finance App
 		2.3 Get Agent Summary List 戶口概況-戶口轉碼/戶口上下數
@@ -13,7 +15,7 @@ CREATE PROCEDURE [apiGet].[Finance_GetAgentSummaryList]
 		Finance App V2
 		7.3 Get Agent Summary List 戶口概況-戶口轉碼/戶口上下數
 
-	   EXEC [apiGet].[Finance_GetAgentSummaryList] '3300010001', 'ROLLING'
+	   EXEC [apiGet].[Finance_GetAgentSummaryList] '10000000015824', 'ROLLING',''
 	*/
 )
 AS
@@ -43,6 +45,7 @@ BEGIN
 		SubAmountBPlayLastMth  NUMERIC(18,4) NOT NULL    -- B數下線上月金額                        
 	);
 
+	
 	--匯率
 	CREATE TABLE #tmpCurrRate
 	(

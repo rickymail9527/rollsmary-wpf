@@ -325,6 +325,106 @@ GO
 						INNER JOIN
 	            			#sDataSet_SetUsrSMSTel tmp ON tmp.wRowNum = @sLoopStart AND ct.RowID = tmp.RowID
 
+						-- Tel, DialCode
+						DECLARE
+							@sSyncUrl nvarchar(3000),
+							@sApiName varchar(50) = '',
+							@sDataStr nvarchar(max) = '',
+							@sSyncRefRowID BIGINT = 0
+
+						SET @sApiName = 'RemoveAgentFollow'	
+						SET @sSyncUrl = dbo.fnTrim(ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SunFinance_RemoveAgentFollow_URL'), ''));
+
+						DECLARE @cAgentCodeIn VARCHAR(14), @sUsrRidStr VARCHAR(MAX), @cSyncRefRowID BIGINT, @cDailCode VARCHAR(5), @cTel VARCHAR(20)
+						--DECLARE curUsrSMSTel CURSOR	FOR
+						SELECT @cDailCode = ust.wDialCode, @cTel = ust.wTel, @cAgentCodeIn = ust.wAgentCodeIn
+						FROM
+	            			[dbo].[eUsrSMSTel] ust 
+						INNER JOIN
+	            			#sDataSet_SetUsrSMSTel tmp ON tmp.wRowNum = @sLoopStart AND ust.RowID = tmp.RowID 
+						WHERE ust.wType IN ('AGENT','AUTH') AND ust.wSMSGrp = 'TEL_GRP_APP'
+						ORDER BY ust.wDialCode, ust.wTel
+
+						--OPEN curUsrSMSTel
+						--FETCH NEXT FROM curUsrSMSTel INTO @cDailCode, @cTel, @cAgentCodeIn
+						
+						--WHILE @@FETCH_STATUS = 0 BEGIN			
+							SET @sUsrRidStr = ''
+							--Check Tel not in other agent with this Follow User
+							IF (SELECT COUNT(1) 
+								FROM dbo.eUsrSMSTel AS eust 
+								INNER JOIN dbo.mAgent AS mauth ON eust.wAgentCodeIn = mauth.wAgentCodeIn AND ((mauth.wType = 'AGENT' AND mauth.wAgentCodeIn <> @cAgentCodeIn) OR (mauth.wType = 'AUTH' AND mauth.wUpLvlAgentCodeIn <> @cAgentCodeIn))
+								--INNER JOIN dbo.mAgent AS ma ON ((mauth.wAgentCodeIn = ma.wAgentCodeIn AND mauth.wType = 'AGENT') OR (mauth.wUpLvlAgentCodeIn = ma.wAgentCodeIn AND mauth.wType = 'AUTH'))
+								WHERE eust.wTel = @cTel AND eust.wDialCode = @cDailCode 
+								AND eust.wSMSGrp = 'TEL_GRP_APP' AND eust.wStatus = 'A' AND eust.wType IN ('AGENT','AUTH')) > 0 BEGIN
+								
+								;WITH cteOtherAgentFollow AS (
+									SELECT mafd.wUsrRid
+									FROM dbo.eUsrSMSTel AS eust 
+									INNER JOIN dbo.mAgent AS mauth ON eust.wAgentCodeIn = mauth.wAgentCodeIn AND mauth.wType IN ('AGENT','AUTH') AND ((mauth.wType = 'AGENT' AND mauth.wAgentCodeIn <> @cAgentCodeIn) OR (mauth.wType = 'AUTH' AND mauth.wUpLvlAgentCodeIn <> @cAgentCodeIn))
+									INNER JOIN dbo.mAgent AS ma ON ma.wAgentCodeIn = IIF(mauth.wType = 'AGENT', mauth.wAgentCodeIn, mauth.wUpLvlAgentCodeIn)
+									INNER JOIN dbo.mAgentFollow AS maf ON ma.wAgentCodeIn = maf.wAgentCodeIn AND maf.wYearMth = '' AND maf.wStatus = 'A'
+									INNER JOIN dbo.mAgentFollowDtl AS mafd ON mafd.wAgentFollowRid = maf.wOrgRID AND mafd.wYearMth = maf.wYearMth AND mafd.wStatus = maf.wStatus
+									WHERE eust.wTel = @cTel AND eust.wDialCode = @cDailCode 
+									AND eust.wSMSGrp = 'TEL_GRP_APP' AND eust.wStatus = 'A' AND eust.wType IN ('AGENT','AUTH')
+									GROUP BY mafd.wUsrRid
+								), cteTermAgentFollow AS (
+									SELECT mafd.wUsrRid, maf.RowID
+									FROM dbo.mAgent AS mauth 
+									INNER JOIN dbo.mAgent AS ma ON ma.wAgentCodeIn = IIF(mauth.wType = 'AGENT', mauth.wAgentCodeIn, mauth.wUpLvlAgentCodeIn)
+									INNER JOIN dbo.mAgentFollow AS maf ON ma.wAgentCodeIn = maf.wAgentCodeIn AND maf.wYearMth = '' AND maf.wStatus = 'A'
+									INNER JOIN dbo.mAgentFollowDtl AS mafd ON mafd.wAgentFollowRid = maf.wOrgRID AND mafd.wYearMth = maf.wYearMth AND mafd.wStatus = maf.wStatus
+									WHERE mauth.wAgentCodeIn = @cAgentCodeIn
+									GROUP BY mafd.wUsrRid, maf.RowID
+								)
+								SELECT @sUsrRidStr = CONCAT('"', STRING_AGG(sd.wUsrRid, '","') WITHIN GROUP (ORDER BY sd.wUsrRid) ,'"')
+								FROM cteTermAgentFollow sd 
+								LEFT JOIN cteOtherAgentFollow caf ON caf.wUsrRid = sd.wUsrRid
+								WHERE caf.wUsrRid IS NULL
+								GROUP BY sd.RowID
+
+							END ELSE BEGIN
+
+								;WITH cteTermAgentFollow AS (
+									SELECT mafd.wUsrRid, maf.RowID
+									FROM dbo.mAgent AS mauth 
+									INNER JOIN dbo.mAgent AS ma ON ma.wAgentCodeIn = IIF(mauth.wType = 'AGENT', mauth.wAgentCodeIn, mauth.wUpLvlAgentCodeIn)
+									INNER JOIN dbo.mAgentFollow AS maf ON ma.wAgentCodeIn = maf.wAgentCodeIn AND maf.wYearMth = '' AND maf.wStatus = 'A'
+									INNER JOIN dbo.mAgentFollowDtl AS mafd ON mafd.wAgentFollowRid = maf.wOrgRID AND mafd.wYearMth = maf.wYearMth AND mafd.wStatus = maf.wStatus
+									WHERE mauth.wAgentCodeIn = @cAgentCodeIn
+									GROUP BY mafd.wUsrRid, maf.RowID
+								)
+								SELECT @sUsrRidStr = CONCAT('"', STRING_AGG(sd.wUsrRid, '","') WITHIN GROUP (ORDER BY sd.wUsrRid) ,'"')
+								FROM cteTermAgentFollow sd 
+								GROUP BY sd.RowID
+							END 
+								
+							IF ISNULL(@sUsrRidStr, '') <> '' BEGIN
+								SET @sDataStr = '{"countryDialingCd": "' + ISNULL(@cDailCode,'') + '","phoneNo": "' + ISNULL(@cTel,'') + '","agentFollows": [' + ISNULL(@sUsrRidStr,'') + ']}';
+								--SET @sDataStr = '{"agentExternalId": "'+ ISNULL(@cAgentCodeIn,'') + '","agentFollows": [' + ISNULL(@sUsrRidStr,'') + ']}';
+
+								EXEC [spa].[WriteApiLog] 
+									@pCompNo = @pMainCompNo,
+									@pApiName = @sApiName,
+									@pQueryStr = @sSyncUrl,
+									@pPostData = @sDataStr,
+									@pTranType = 'O',
+									@pSrc = 'RollsMary',
+									@pResponse = '',
+									@pFailCnt = 0,
+									@pReferRID = @cSyncRefRowID,
+									@pStatus = 'O',
+									@pActionDt = NULL,
+									@pType = '',
+									@pRtnCode = @pErrCode OUTPUT,
+									@pErrMsg = @pErrMsg OUTPUT   
+							END       
+									
+						--	FETCH NEXT FROM curUsrSMSTel INTO @cDailCode, @cTel, @cAgentCodeIn
+						--END 
+						--CLOSE curUsrSMSTel
+						--DEALLOCATE curUsrSMSTel
+
 
 					END
 
@@ -344,6 +444,7 @@ GO
 
 	        IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
 	        	COMMIT
+				--ROLLBACK
 	        END
 			
 	    END TRY

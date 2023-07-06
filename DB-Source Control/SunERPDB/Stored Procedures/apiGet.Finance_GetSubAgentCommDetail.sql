@@ -6,7 +6,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetSubAgentCommDetail]
 (
     @pAgentCodeIn VARCHAR(14),
 	@pCurrCode VARCHAR(3) = '', 
-	@pIncludeDown VARCHAR(3) = 'S'  -- 包下線類型(S(自己)/D(只是下線)
+	@pIncludeDown VARCHAR(3) = 'S',  -- 包下線類型(S(自己)/D(只是下線)
+	@pAppType VARCHAR(20)=''       
 	/*
       Finance App
 		4.9 Get Sub Agent Comm Detail 下線管理-下線收益(詳情)

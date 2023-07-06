@@ -52,7 +52,8 @@ BEGIN
 	
 	declare @sYearMth varchar(6), @sDefaltMainCompNo int, @sDefaltMainCageCodeIn varchar(14)
 	declare @sCurrentShiftDate datetime
-	
+	BEGIN TRY
+    
 	-- Get AgentLevel List
 	SET @sDefaltMainCompNo=(SELECT wCompNo FROM mCompany WHERE wMain=1)
 	SET @sDefaltMainCageCodeIn=(SELECT wCageCodeIn FROM mCage WHERE wCageCode='001' and wCompNo = @sDefaltMainCompNo)
@@ -74,7 +75,26 @@ BEGIN
 
  	SELECT ROW_NUMBER() OVER(ORDER BY wAgentLevel) AS RowID, wAgentCodeIn,wLvlAgentCodeIn,wAgentLevel,wAgentIOUContractNo,wAgentCode_Display,wAgentCName,wGroupNo,wAgentNo
 	from #UpperLineCreditIOUContractNo  order by wAgentLevel
-	
+	END TRY
+	BEGIN CATCH
+		--DB查詢用
+                    SELECT
+                        ERROR_NUMBER()    AS ErrorNumber
+                      , ERROR_MESSAGE()   AS ErrorMessage
+                      , ERROR_LINE()      AS ErrorLine
+                      , ERROR_PROCEDURE() AS ErrorProcedure
+                      , ERROR_SEVERITY()  AS ErrorSeverity
+                      , ERROR_STATE()     AS ErrorState;
+
+                    --系統拋回訊息用
+                    DECLARE @ErrorMessage AS NVARCHAR(1000)
+                        = CHAR( 10 ) + N'錯誤代碼：' + CAST(ERROR_NUMBER() AS VARCHAR) + CHAR( 10 ) + N'錯誤訊息：'
+                          + ERROR_MESSAGE() + CHAR( 10 ) + N'錯誤行號：' + CAST(ERROR_LINE() AS VARCHAR) + CHAR( 10 )
+                          + N'錯誤程序名稱：' + ISNULL( ERROR_PROCEDURE(), '' );
+                    DECLARE @ErrorSeverity AS NUMERIC = ERROR_SEVERITY();
+                    DECLARE @ErrorState AS NUMERIC = ERROR_STATE();
+                    RAISERROR( @ErrorMessage, @ErrorSeverity, @ErrorState ); --回傳錯誤資訊
+	END CATCH
 
 	 IF OBJECT_ID('tempdb..#UpperLineCreditIOUContractNo') IS NOT NULL
 		DROP TABLE #UpperLineCreditIOUContractNo

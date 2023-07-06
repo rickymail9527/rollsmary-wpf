@@ -31,11 +31,8 @@ BEGIN
 		mUSG.wSMSType, mUSG.wSMSGrp
 	INTO #sDataSet_FilterSMSType
 	FROM RollsMary.dbo.mUsrSMSGroup mUSG WITH (NOLOCK) 
+	INNER JOIN RollsMary.dbo.mLookUp mLU ON mUSG.wSMSGrp = mLU.wCode AND mLU.wType = 'ACCT_SMSTELTYPE'
 	WHERE mUSG.wSMSGrp <> 'SMS_GRP_TELEBET'  -- NOT Display TELEBET @20200112
-	--mUSG.wDesc NOT LIKE '%?%'
-	AND mUSG.wSMSGrp IN (
-		SELECT wCode FROM RollsMary.dbo.mLookUp mLU WHERE mLU.wType = 'ACCT_SMSTELTYPE'
-	)
 	AND mUSG.wType = 'AGENT'
 
 	-------------------------------------------------------
@@ -75,8 +72,6 @@ BEGIN
 
 	--SELECT * FROM @sAgentOrAuthTelList
 	--------------------------------------------------------------------------------------------------------------------------------
-	--DECLARE @sUseArch VARCHAR(1)
-	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFromDate, '1900-01-01'))
 
 	DECLARE @sTable VARCHAR(50),
 			@sDateTime VARCHAR(20),
@@ -92,15 +87,18 @@ BEGIN
 
 	;With cteAllSMS AS
 	(
-		Select RowID, wType, wCompNo, wSendType, 'ROLLSMARY' AS wDB from RollsMary.dbo.eSMS WITH (nolock)
+		Select RowID, wType, wCompNo, wSendType, 'ROLLSMARY' AS wDB 
+		FROM RollsMary.dbo.eSMS WITH (nolock)
 		WHERE --wLineGrp = '' AND 
 		wType <> 'SMS_ONETIME_PW' 
 		UNION ALL
-		Select RowID, wType, wCompNo, wSendType, 'ROLLSMARY' AS wDB from RollsMary.arch.vwSMS WITH (nolock)
+		Select RowID, wType, wCompNo, wSendType, 'ROLLSMARY' AS wDB 
+		FROM RollsMary.arch.vwSMS WITH (nolock)
 		WHERE @sUseArchSMS = 'Y' --AND wLineGrp = ''
 		AND wType <> 'SMS_ONETIME_PW'
 		UNION ALL
-		SELECT RowID, s.[Type] AS wType, s.CompNo AS wCompNo, s.SendType AS wSendType, 'SUNERP' AS wDB FROM SUNERP.dbo.SMS AS s WITH (nolock)
+		SELECT RowID, s.[Type] AS wType, s.CompNo AS wCompNo, s.SendType AS wSendType, 'SUNERP' AS wDB 
+		FROM SUNERP.dbo.SMS AS s WITH (nolock)
 		WHERE --s.LineGrp = '' AND 
 		s.[Type] <> 'SMS_ONETIME_PW'
 	),
@@ -196,7 +194,6 @@ BEGIN
 		LEFT JOIN dbo.FinanceAppsSMS fas ON es.wMessageId = fas.MessageId AND es.wSMSType = fas.SMSType AND (('+' + fas.DialCode + '-' + fas.Tel) = es.wTel) --AND fas.DialCode = @pDialCode AND fas.Tel = @pTel
 		LEFT JOIN cteUsrSMSGroup cusg ON cusg.wSMSType = es.wSMSType
 		WHERE (es.wCompNo = @pCompNo OR ISNULL(@pCompNo, 0) = 0)
-		---AND (@pAgentCodeIns = '' OR es.wAgentCodeIn IN (SELECT VALUE FROM OPENJSON (@pAgentCodeIns))) 
 
 	),cteFirstUnreadMsg AS (
 		SELECT TOP 1 * FROM cteAllMsgResult ctamr 

@@ -9,12 +9,14 @@ CREATE PROCEDURE [apiGet].[Finance_GetAgentSummaryDetail]
 	@pMthType     VARCHAR(10),     -- 月份類型(CURMTH(本月)/LASTMTH(上月)) 
 	@pPlayType    VARCHAR(3),      -- 金額類型(A(A數)/B(B數))  
 	@pCurrCode    VARCHAR(3),      -- 貨幣
-	@pIncludeDown VARCHAR(1)      -- 類型(S(自己)/D(只是下線))
+	@pIncludeDown VARCHAR(1),      -- 類型(S(自己)/D(只是下線))
+	@pAppType VARCHAR(20)=''
+
 	/*
         Finance App
 		2.5 Get Agent Summary Detail 戶口概況-戶口轉碼/戶口上下數(詳情)
 
-	   EXEC [apiGet].[Finance_GetAgentSummaryDetail] '3300010001', 'ROLLING','LASTMTH','B','HKD','D'
+	   EXEC [apiGet].[Finance_GetAgentSummaryDetail] '3300010001', 'ROLLING','LASTMTH','B','HKD','D','MACAU'
 	*/
 )
 AS
@@ -31,6 +33,7 @@ BEGIN
 		Date               DATE,			         -- 日期 
 		Amount             NUMERIC(18,4) NOT NULL	 -- 金額                      
 	);
+
 
 	--FOR DBML 
 	

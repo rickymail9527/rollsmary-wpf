@@ -25,7 +25,7 @@ BEGIN
 	SELECT @sRollSourceType=STRING_AGG(CASE WHEN scars.RollSourceType='CASH' THEN N'現金' ELSE scars.RollSourceType END , ',')  FROM dbo.AgentApplication	aa
 	INNER JOIN  sunerp.dbo.SpecificCommissionApplication sca	 ON    aa.AppRID=sca.RowID
 	INNER JOIN sunerp.dbo.SpecificCommissionApplicationDtl scad ON scad.RefRID=sca.RowID
-	INNER JOIN dbo.SpecificCommissionApplicationRollSource scars ON scars.RefRID=scad.RowID
+	INNER JOIN dbo.SpecificCommissionApplicationRollSource scars ON scars.RefRID=sca.RowID
 	WHERE aa.RecType='SPECIFICCOMM_APP'	  AND aa.RowID=@pAppRID AND scars.RecStatus='A'
 				    
    

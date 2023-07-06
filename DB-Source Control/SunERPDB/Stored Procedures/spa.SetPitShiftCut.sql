@@ -571,84 +571,84 @@ BEGIN
 		END
 
 		--找到E城電投部分截更時還沒離場的場面記錄
-		INSERT INTO #sSetPitShiftCut_TelebetUpdatePitTranRollWinLoss
-		(
-		    PitTranRID,
-		    PitDate,
-		    AdmissionID
-		)
-		SELECT ptr.PitTranRID,
-			   ptr.PitDate,
-			   tt.AdmissionID
-		FROM #sPitTranRoll ptr
-		INNER JOIN dbo.PitTran pt ON pt.RowID = ptr.PitTranRID
-		INNER JOIN RollsMary.dbo.eRollTran ert ON ert.wTranNo = pt.RollTranNo
-		INNER JOIN dbo.TelebetTran tt ON tt.AdmissionID = ert.wTelbSessionID
-		WHERE ptr.RecStatus = 'A' AND
-			ptr.IsShiftSum = 'Y' AND
-			ptr.RecordState = 'I' AND
-			tt.TelbTranVer = 1
+		--INSERT INTO #sSetPitShiftCut_TelebetUpdatePitTranRollWinLoss
+		--(
+		--    PitTranRID,
+		--    PitDate,
+		--    AdmissionID
+		--)
+		--SELECT ptr.PitTranRID,
+		--	   ptr.PitDate,
+		--	   tt.AdmissionID
+		--FROM #sPitTranRoll ptr
+		--INNER JOIN dbo.PitTran pt ON pt.RowID = ptr.PitTranRID
+		--INNER JOIN RollsMary.dbo.eRollTran ert ON ert.wTranNo = pt.RollTranNo
+		--INNER JOIN dbo.TelebetTran tt ON tt.AdmissionID = ert.wTelbSessionID
+		--WHERE ptr.RecStatus = 'A' AND
+		--	ptr.IsShiftSum = 'Y' AND
+		--	ptr.RecordState = 'I' AND
+		--	tt.TelbTranVer = 1
 
-		IF EXISTS(SELECT 1 FROM #sSetPitShiftCut_TelebetUpdatePitTranRollWinLoss)
-		BEGIN
-			--Update E城電投部分截更時每日的上下數,因為PitTran的上下數是分日計算的
-			;WITH cteMaxSwitchZoneCount AS(
-				SELECT tuptrw.PitTranRID, tuptrw.PitDate, tuptrw.AdmissionID, COUNT(tcz.RowID) AS MaxSwitchZoneCount --獲取每個入場編號此刻最後的場館
-				FROM #sSetPitShiftCut_TelebetUpdatePitTranRollWinLoss tuptrw
-				LEFT JOIN dbo.TelebetChangeZone tcz ON tcz.AdmissionID = tuptrw.AdmissionID
-				GROUP BY tuptrw.PitTranRID, tuptrw.PitDate, tuptrw.AdmissionID
-			),cteTelebetGameHisWinLoss AS(
-				SELECT cmszc.PitTranRID, cmszc.PitDate, cmszc.AdmissionID, ISNULL(SUM(tgh.WinlossAmt),0) AS WinLoss --獲取最後一個場館當天的上下數
-				FROM cteMaxSwitchZoneCount cmszc
-				LEFT JOIN dbo.TelebetGameHist tgh ON tgh.AdmissionID = cmszc.AdmissionID AND tgh.SwitchZoneCount = cmszc.MaxSwitchZoneCount AND tgh.PitDate = cmszc.PitDate
-				WHERE tgh.RecStatus = 'A' AND
-					  tgh.TranTypeCd = 'BH'
-				GROUP BY cmszc.PitTranRID, cmszc.PitDate, cmszc.AdmissionID
-				HAVING ISNULL(SUM(tgh.WinlossAmt),0) <> 0 --不為0的才update
-			)
-			UPDATE ptr
-			SET ptr.WinLoss = ctghw.WinLoss
-			FROM dbo.PitTranRoll ptr
-			INNER JOIN cteTelebetGameHisWinLoss ctghw ON ctghw.PitTranRID = ptr.PitTranRID AND ctghw.PitDate = ptr.PitDate AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'Y'
-		END
+		--IF EXISTS(SELECT 1 FROM #sSetPitShiftCut_TelebetUpdatePitTranRollWinLoss)
+		--BEGIN
+		--	--Update E城電投部分截更時每日的上下數,因為PitTran的上下數是分日計算的
+		--	;WITH cteMaxSwitchZoneCount AS(
+		--		SELECT tuptrw.PitTranRID, tuptrw.PitDate, tuptrw.AdmissionID, COUNT(tcz.RowID) AS MaxSwitchZoneCount --獲取每個入場編號此刻最後的場館
+		--		FROM #sSetPitShiftCut_TelebetUpdatePitTranRollWinLoss tuptrw
+		--		LEFT JOIN dbo.TelebetChangeZone tcz ON tcz.AdmissionID = tuptrw.AdmissionID
+		--		GROUP BY tuptrw.PitTranRID, tuptrw.PitDate, tuptrw.AdmissionID
+		--	),cteTelebetGameHisWinLoss AS(
+		--		SELECT cmszc.PitTranRID, cmszc.PitDate, cmszc.AdmissionID, ISNULL(SUM(tgh.WinlossAmt),0) AS WinLoss --獲取最後一個場館當天的上下數
+		--		FROM cteMaxSwitchZoneCount cmszc
+		--		LEFT JOIN dbo.TelebetGameHist tgh ON tgh.AdmissionID = cmszc.AdmissionID AND tgh.SwitchZoneCount = cmszc.MaxSwitchZoneCount AND tgh.PitDate = cmszc.PitDate
+		--		WHERE tgh.RecStatus = 'A' AND
+		--			  tgh.TranTypeCd = 'BH'
+		--		GROUP BY cmszc.PitTranRID, cmszc.PitDate, cmszc.AdmissionID
+		--		HAVING ISNULL(SUM(tgh.WinlossAmt),0) <> 0 --不為0的才update
+		--	)
+		--	UPDATE ptr
+		--	SET ptr.WinLoss = ctghw.WinLoss
+		--	FROM dbo.PitTranRoll ptr
+		--	INNER JOIN cteTelebetGameHisWinLoss ctghw ON ctghw.PitTranRID = ptr.PitTranRID AND ctghw.PitDate = ptr.PitDate AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'Y'
+		--END
 
-		IF EXISTS(SELECT 1 
-				  FROM #sShiftList sl
-				  INNER JOIN dbo.TelebetCompSet tcs ON tcs.CompNo = sl.CompNo AND tcs.CageCodeIn = sl.CageCodeIn --因為TelebetGameHis也是用TelebetCompSet的CageCodeIn
-				  WHERE sl.RecordState = 'I') AND--R#56862,OP#26103,PitShift場面截更要call api:api/v3/common/zoneDayCutOff,通知SCM
-			EXISTS(SELECT 1 FROM Rollsmary.dbo.mSysTable WHERE wItemCode = 'ON_TELB' AND wValue = 'Y') --UE才需要
-		BEGIN
-			DECLARE @sXMLZoneDayCutOff XML	
+		--IF EXISTS(SELECT 1 
+		--		  FROM #sShiftList sl
+		--		  INNER JOIN dbo.TelebetCompSet tcs ON tcs.CompNo = sl.CompNo AND tcs.CageCodeIn = sl.CageCodeIn --因為TelebetGameHis也是用TelebetCompSet的CageCodeIn
+		--		  WHERE sl.RecordState = 'I') AND--R#56862,OP#26103,PitShift場面截更要call api:api/v3/common/zoneDayCutOff,通知SCM
+		--	EXISTS(SELECT 1 FROM Rollsmary.dbo.mSysTable WHERE wItemCode = 'ON_TELB' AND wValue = 'Y') --UE才需要
+		--BEGIN
+		--	DECLARE @sXMLZoneDayCutOff XML	
 
-			SET @sXMLZoneDayCutOff = (
-				SELECT tcs.ZoneCD AS ZoneCd,
-					   (CAST(YEAR(DATEADD(DAY, 1, sl.PitDate)) AS VARCHAR(4)) + RIGHT('00' + CAST(MONTH(DATEADD(DAY, 1, sl.PitDate)) AS VARCHAR(2)), 2)) AS SettleMonth, --參考SetPitShift的sp,要用截更月份，例如：20190630要傳201907
-					   CONVERT(VARCHAR(8),sl.PitDate,112) AS SettleDay,
-					   CONVERT(VARCHAR(50),sl.StartDT) AS CageStartTime
-				FROM #sShiftList sl
-				INNER JOIN dbo.TelebetCompSet tcs ON tcs.CompNo = sl.CompNo AND tcs.CageCodeIn = sl.CageCodeIn --因為TelebetGameHis也是用TelebetCompSet的CageCodeIn
-				WHERE sl.RecordState = 'I'
-				GROUP BY tcs.ZoneCD,sl.PitDate,sl.StartDT
-				FOR XML RAW ('Record'), ROOT ('DataSet')
-			);
+		--	SET @sXMLZoneDayCutOff = (
+		--		SELECT tcs.ZoneCD AS ZoneCd,
+		--			   (CAST(YEAR(DATEADD(DAY, 1, sl.PitDate)) AS VARCHAR(4)) + RIGHT('00' + CAST(MONTH(DATEADD(DAY, 1, sl.PitDate)) AS VARCHAR(2)), 2)) AS SettleMonth, --參考SetPitShift的sp,要用截更月份，例如：20190630要傳201907
+		--			   CONVERT(VARCHAR(8),sl.PitDate,112) AS SettleDay,
+		--			   CONVERT(VARCHAR(50),sl.StartDT) AS CageStartTime
+		--		FROM #sShiftList sl
+		--		INNER JOIN dbo.TelebetCompSet tcs ON tcs.CompNo = sl.CompNo AND tcs.CageCodeIn = sl.CageCodeIn --因為TelebetGameHis也是用TelebetCompSet的CageCodeIn
+		--		WHERE sl.RecordState = 'I'
+		--		GROUP BY tcs.ZoneCD,sl.PitDate,sl.StartDT
+		--		FOR XML RAW ('Record'), ROOT ('DataSet')
+		--	);
 
-			EXEC RollsMary.spa.SetQueProcs @pProcsType = 'ZONEDAYCUTOFF',             -- varchar(50)
-			                               @pSpParamXML = @sXMLZoneDayCutOff,          -- xml
-			                               @pErrCode = @pErrCode OUTPUT, -- int
-			                               @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+		--	EXEC RollsMary.spa.SetQueProcs @pProcsType = 'ZONEDAYCUTOFF',             -- varchar(50)
+		--	                               @pSpParamXML = @sXMLZoneDayCutOff,          -- xml
+		--	                               @pErrCode = @pErrCode OUTPUT, -- int
+		--	                               @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 
-			IF @pErrCode > 0 BEGIN
-				RAISERROR (@pErrMsg, 16, 1);
-			END
-		END
+		--	IF @pErrCode > 0 BEGIN
+		--		RAISERROR (@pErrMsg, 16, 1);
+		--	END
+		--END
 
-		--2019-03-28 電投的場館 加上場面截更
-		--2019-04-01 因為加注改注減注 影響轉碼數 暫時唔做
-		--2019-04-30 9:00上Live 重新加上
-		--2019-06-16 E城好E投部分離場的時候由於還沒生成轉碼卡，所以改為在截更的時候生成昨天離場的場面記錄
-		IF EXISTS(SELECT 1
-				FROM dbo.TelebetCompSet tcs WHERE tcs.CompNo = @pCompNo
-		)
+		----2019-03-28 電投的場館 加上場面截更
+		----2019-04-01 因為加注改注減注 影響轉碼數 暫時唔做
+		----2019-04-30 9:00上Live 重新加上
+		----2019-06-16 E城好E投部分離場的時候由於還沒生成轉碼卡，所以改為在截更的時候生成昨天離場的場面記錄
+		--IF EXISTS(SELECT 1
+		--		FROM dbo.TelebetCompSet tcs WHERE tcs.CompNo = @pCompNo
+		--)
 		BEGIN
 			DECLARE @sXMLSCMv3ActionShiftCut XML;
 
@@ -657,16 +657,16 @@ BEGIN
 				FROM dbo.TelebetTran tt 
 				WHERE tt.SysStatus = 'O'
 
-				UNION
+				--UNION
 
-				--2019-06-16E城好E投部分離場的時候由於還沒生成轉碼卡，所以改為在截更的時候生成昨天離場的場面記錄
-				SELECT tt.AdmissionID
-				FROM dbo.TelebetTran tt
-				INNER JOIN dbo.TelebetGameHist tgh ON tgh.AdmissionID = tt.AdmissionID
-				WHERE tt.TelbTranVer = 2 AND
-					  tt.SysStatus = 'C' AND
-					  tgh.PitDate = @sSCMv3ShiftCutPitDate AND
-					  tgh.TranTypeCd = 'MEX'
+				----2019-06-16E城好E投部分離場的時候由於還沒生成轉碼卡，所以改為在截更的時候生成昨天離場的場面記錄
+				--SELECT tt.AdmissionID
+				--FROM dbo.TelebetTran tt
+				--INNER JOIN dbo.TelebetGameHist tgh ON tgh.AdmissionID = tt.AdmissionID
+				--WHERE tt.TelbTranVer = 2 AND
+				--	  tt.SysStatus = 'C' AND
+				--	  tgh.PitDate = @sSCMv3ShiftCutPitDate AND
+				--	  tgh.TranTypeCd = 'MEX'
 
 			)
 			INSERT INTO #sSetPitShiftCut_SCMv3ActionShiftCutProcess
@@ -701,25 +701,25 @@ BEGIN
 
 		--- Poker Shift Cut
 		
-		IF (SELECT COUNT(1) FROM dbo.PokerTran pt  WHERE pt.CompNo = @pCompNo	AND pt.GameType='open_area' AND pt.RecStatus='A') > 0	
-		BEGIN
-				DECLARE @sXMLPokerActionShiftCut XML;
+		--IF (SELECT COUNT(1) FROM dbo.PokerTran pt  WHERE pt.CompNo = @pCompNo	AND pt.GameType='open_area' AND pt.RecStatus='A') > 0	
+		--BEGIN
+		--		DECLARE @sXMLPokerActionShiftCut XML;
 				
 
-				SELECT @sXMLPokerActionShiftCut = (
-					SELECT @sCurrPitDate AS  PokerShiftDate, @pCompNo AS MainCompNo, @pCageCodeIn AS CageCodeIn		
-					FOR XML RAW ('Record'), ROOT ('DataSet'));
+		--		SELECT @sXMLPokerActionShiftCut = (
+		--			SELECT @sCurrPitDate AS  PokerShiftDate, @pCompNo AS MainCompNo, @pCageCodeIn AS CageCodeIn		
+		--			FOR XML RAW ('Record'), ROOT ('DataSet'));
 								
-				EXEC RollsMary.spa.SetQueProcs @pProcsType = 'POKER_ACTIONSHIFTCUT_PROCESS',     -- varchar(50)
-											   @pSpParamXML = @sXMLPokerActionShiftCut,          -- xml
-											   @pErrCode = @pErrCode OUTPUT, -- int
-											   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+		--		EXEC RollsMary.spa.SetQueProcs @pProcsType = 'POKER_ACTIONSHIFTCUT_PROCESS',     -- varchar(50)
+		--									   @pSpParamXML = @sXMLPokerActionShiftCut,          -- xml
+		--									   @pErrCode = @pErrCode OUTPUT, -- int
+		--									   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 
-				IF @pErrCode > 0 BEGIN
-					RAISERROR (@pErrMsg, 16, 1);
-				END
+		--		IF @pErrCode > 0 BEGIN
+		--			RAISERROR (@pErrMsg, 16, 1);
+		--		END
 		
-		END
+		--END
 
 
 
@@ -793,6 +793,7 @@ BEGIN
 
 		
 END
+
 
 
 

@@ -541,7 +541,7 @@ BEGIN
 				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'IO' THEN 'IOU'
 				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'CIO' THEN 'CIO'
 			END
-			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL' 
+			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE','TIMELY') THEN 'CAPITAL' 
 			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
 			ELSE ISNULL(iou.wRollSource,spiou.wRollSource) END AS wRollSource
 
@@ -597,7 +597,7 @@ BEGIN
 				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'IO' THEN 'IOU'
 				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'CIO' THEN 'CIO'
 			END
-			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL' 
+			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE','TIMELY') THEN 'CAPITAL' 
 			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
 			ELSE ISNULL(iou.wRollSource,spiou.wRollSource) END AS wRollSource
 
@@ -912,13 +912,13 @@ BEGIN
 			WHEN iou.wTranType = 'IO' THEN 'IOU'
 			WHEN iou.wTranType = 'CIO' THEN 'CIO'
 		 END
-		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL' 
+		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE','TIMELY') THEN 'CAPITAL' 
 		 WHEN iou.wRollSource IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
 		 ELSE iou.wRollSource END AS wRollSource
 		,iou.wRateType 
 		,CASE WHEN iou.wCheckOutDateTime IS NULL THEN 'N' ELSE 'Y' END AS wIsSettle
 		FROM  #tmpmAgentIOU iou
-		WHERE iou.wRollSource NOT IN ('HOLD_COMM','HOLD_STORE')
+		WHERE iou.wRollSource NOT IN ('HOLD_COMM','HOLD_STORE','TIMELY')
 		AND iou.wMaxIOUHoldAmt = 0
 
 		UNION
@@ -962,7 +962,7 @@ BEGIN
 			WHEN iou.wTranType = 'IO' THEN 'IOU'
 			WHEN iou.wTranType = 'CIO' THEN 'CIO'
 		 END
-		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL' 
+		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE','TIMELY') THEN 'CAPITAL' 
 		 WHEN iou.wRollSource IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
 		 ELSE iou.wRollSource END AS wRollSource
 		,iou.wRateType 
@@ -1006,7 +1006,7 @@ BEGIN
 			WHEN iou.wTranType = 'IO' THEN 'IOU'
 			WHEN iou.wTranType = 'CIO' THEN 'CIO'
 		 END
-		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','CREDIT','HOLD_COMM','HOLD_STORE','MTHINT','MTHINT_M') THEN 'CAPITAL' 
+		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','CREDIT','HOLD_COMM','HOLD_STORE','MTHINT','MTHINT_M','TIMELY') THEN 'CAPITAL' 
 		 ELSE iou.wRollSource END AS wRollSource
 		,iou.wRateType 
 		,CASE WHEN iou.wCheckOutDateTime IS NULL THEN 'N' ELSE 'Y' END AS wIsSettle
@@ -3891,4 +3891,6 @@ BEGIN
 	IF object_id('tempdb..#tmpMaxIOUHold') IS NOT NULL
 		DROP TABLE #tmpMaxIOUHold
 END
+
+
 GO

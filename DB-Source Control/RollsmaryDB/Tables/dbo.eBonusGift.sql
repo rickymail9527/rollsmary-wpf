@@ -16,5 +16,3 @@ CREATE TABLE [dbo].[eBonusGift]
 GO
 ALTER TABLE [dbo].[eBonusGift] ADD CONSTRAINT [PK_eBonisGift] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'POINTS/ROOM/AIRTICKET/MONTHROOM', 'SCHEMA', N'dbo', 'TABLE', N'eBonusGift', 'COLUMN', N'wType'
-GO

@@ -80,10 +80,39 @@ BEGIN
               )
           );
 
-    SELECT DISTINCT
-           wAgentCodeIn
-    INTO #AgentList
-    FROM dbo.fnGetMDKPI_AgentFollow(@pUsrRid, @pYearMth, '', @Role, @sIsCurrent, '');
+    --SELECT DISTINCT
+    --       wAgentCodeIn
+    --INTO #AgentList
+    --FROM dbo.fnGetMDKPI_AgentFollow(@pUsrRid, @pYearMth, '', @Role, @sIsCurrent, '');
+
+	DECLARE @pJsonOutput NVARCHAR(MAX);
+	EXEC spq.GetMDKPI_AgentFollow @pUsrRid = @pUsrRid,                       
+								  @pYearMth = @pYearMth,               
+								  @pLineGrp = '',                    
+								  @pRole = @Role,                  
+								  @pIsCurrent = @sIsCurrent,                  
+								  @pTeamList = '',                    
+								  @pJsonOutput = @pJsonOutput OUTPUT;
+
+		SELECT DISTINCT
+		       wAgentCodeIn
+		INTO #AgentList
+		--FROM dbo.fnGetMDKPI_AgentFollow(@pUsrRid, @pYearMth, '', @Role, @sIsCurrent, '')
+		FROM
+		OPENJSON(@pJsonOutput)
+		WITH
+		(
+			wTeamRID BIGINT '$.wTeamRID',
+			wGroupID NVARCHAR(100) '$.wGroupID',
+			wUsrRiD BIGINT '$.wUsrRiD',
+			wRole VARCHAR(10) '$.wRole',
+			wLvlAgentCodeIn VARCHAR(14) '$.wLvlAgentCodeIn',
+			wAgentCodeIn VARCHAR(14) '$.wAgentCodeIn',
+			wIsFollow VARCHAR(1) '$.wIsFollow', -- 'Y' = Follow Agent    
+			wKPIDevelopmentRateType VARCHAR(10) '$.wKPIDevelopmentRateType',
+			wIncludeCreditRatioTarget VARCHAR(1) '$.wIncludeCreditRatioTarget',
+			wIsBossSpecial VARCHAR(1) '$.wIsBossSpecial'
+		) AS faf
 
     SELECT *
     INTO #SettlePeriod
@@ -124,7 +153,7 @@ BEGIN
                AND ISNULL(et.wCheckOutDateTime, et.wCurDateTime) <= sp.wEndDateTime
         LEFT JOIN #sCurrRate AS scr
             ON et.wCurrCode = scr.wToCurrCode
-        WHERE et.wTranType IN ( 'CIR', 'IR', 'SR' )
+        WHERE et.wTranType IN ( 'CIR', 'IR', 'SR','PR' )
         GROUP BY et.wAgentCodeIn,
                  et.wRefNo,
                  et.wCurrCode,
@@ -158,7 +187,7 @@ BEGIN
                AND ISNULL(et.wCheckOutDateTime, et.wCurDateTime) <= sp.wEndDateTime
         LEFT JOIN #sCurrRate AS scr
             ON et.wCurrCode = scr.wToCurrCode
-        WHERE et.wTranType IN ( 'CIR', 'IR', 'SR' )
+        WHERE et.wTranType IN ( 'CIR', 'IR', 'SR')
         GROUP BY et.wAgentCodeIn,
                  et.wRefNo,
                  et.wCurrCode,
@@ -203,7 +232,7 @@ BEGIN
                AND ISNULL(et.wCheckOutDateTime, et.wCurDateTime) <= sp.wEndDateTime
         LEFT JOIN #sCurrRate AS scr
             ON et.wCurrCode = scr.wToCurrCode
-        WHERE et.wTranType IN ( 'SO', 'IO', 'CIO' )
+        WHERE et.wTranType IN ( 'SO', 'IO', 'CIO','PO' )
         UNION
         SELECT et.wAgentCodeIn,
                et.wRefNo,
@@ -236,7 +265,7 @@ BEGIN
         --       AND ISNULL(et.wCheckOutDateTime, et.wCurDateTime) <= sp.wEndDateTime
         LEFT JOIN #sCurrRate AS scr
             ON et.wCurrCode = scr.wToCurrCode
-        WHERE et.wTranType IN ( 'SO', 'IO', 'CIO' )
+        WHERE et.wTranType IN ( 'SO', 'IO', 'CIO','PO' )
         UNION
         SELECT et.wAgentCodeIn,
                et.wRefNo,
@@ -310,7 +339,7 @@ BEGIN
         FROM cteIOU AS iou
         INNER JOIN dbo.eIOUTran AS et
             ON iou.wRefNo = et.wRefNo
-        WHERE et.wTranType IN ( 'CIR', 'IR', 'SR' )
+        WHERE et.wTranType IN ( 'CIR', 'IR', 'SR','PR' )
         GROUP BY et.wRefNo
 		UNION
 		SELECT et.wRefNo,
@@ -380,6 +409,8 @@ BEGIN
 
 
 END;
+
+
 
 
 

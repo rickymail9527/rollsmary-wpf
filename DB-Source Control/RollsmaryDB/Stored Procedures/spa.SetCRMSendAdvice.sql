@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [spa].[SetCRMSendAdvice]
 	/*
 	exec RollsMary.[spa].[SetCRMSendAdvice] 2400

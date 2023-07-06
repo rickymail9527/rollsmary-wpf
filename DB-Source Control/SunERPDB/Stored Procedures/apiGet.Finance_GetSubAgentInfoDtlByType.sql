@@ -17,7 +17,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetSubAgentInfoDtlByType]
 	*/
     @pAgentCodeIn VARCHAR(14),
 	@pShowType VARCHAR(10), --類型(MARKER(下線貸款)/ROLLING(下線轉碼),COMM(下線收益))
-	@pCurrCode VARCHAR(3)
+	@pCurrCode VARCHAR(3),
+	@pAppType VARCHAR(20)=''  
 )
 AS
 BEGIN

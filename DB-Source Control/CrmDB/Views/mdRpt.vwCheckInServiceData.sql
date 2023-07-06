@@ -5,6 +5,7 @@ GO
 
 
 
+
 CREATE VIEW [mdRpt].[vwCheckInServiceData]
 AS
     WITH tDepartment AS (
@@ -46,7 +47,7 @@ AS
         FollowedStaff = followUsr.wCName,
         VIPRoom = IIF( ecis.wVIPRoom = 'Y',  N'√',  ''),
         TotalAmt = ecis.wTotalAmt,
-        Client = bm.wValue,
+        --Client = bm.wValue,
         TicCollPointByName = mtc.wName,
         DepositAmt = eb.wDepositAmt,
         TravelAgencyRidByName = ta.wName ,

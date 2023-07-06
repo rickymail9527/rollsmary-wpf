@@ -231,7 +231,7 @@ BEGIN
                vdssccn.Notice ,
                vdssccn.NoticeDate ,
                vdssccn.ApprovalRemark ,
-			   'P',
+			   ccn.ApprovalStatus,
                vdssccn.ApprovedBy ,
                vdssccn.UpdBy ,
                vdssccn.UpdDT ,
@@ -244,6 +244,15 @@ BEGIN
                vdssccn.RecordState FROM @vDataSet_SUN_SetCreditControlNotice vdssccn
 			   INNER JOIN dbo.CreditControlNotice AS ccn
 			   ON vdssccn.RowID = ccn.RowID
+
+
+		--OP 41630: ATTTOPRESSOLUTIONFOLLOWUP 不需要輸入審批內容，可直接按審批。
+		UPDATE #sCreditControlNotice
+		SET PresidentSuggestion = N'沒有內容'
+		WHERE NoticeTitle = 'ATTTOPRESSOLUTIONFOLLOWUP'
+		AND ApprovalStatus = 'C' -- 待總裁審批
+		AND SupervisorStatus = 'A' -- 審批
+		AND PresidentSuggestion = ''
 
 		UPDATE #sCreditControlNotice  --noticeflow1
 		SET ApprovalStatus = SupervisorStatus
@@ -264,7 +273,7 @@ BEGIN
 			,'CASHLOANSOLUTIONFOLLOWUPACC'
 		)
 
-	
+
 		--待審批/ 已拒絕  直出approvalStatus --noticeflow2
 		UPDATE ccn 
 		SET ccn.ApprovalStatus = 

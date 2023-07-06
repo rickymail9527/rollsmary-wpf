@@ -111,7 +111,7 @@ BEGIN
 										dbo.mAgent auth with (nolock) on auth.wUpLvlAgentCodeIn=ag.wAgentCodeIn
 									where 
 										ag.wAgentCodeIn=@pAgentCodeIn 
-										and ag.wType='AGENT' and ag.wStatus='A'
+										and ag.wType='AGENT' and ag.wStatus IN ('A','I')
 										and auth.wAgentCodeIn=@pAgentCodeIn_Auth 
 										and auth.wType='AUTH' and auth.wStatus='A')
 								and @pProcessType!='SETIVR')

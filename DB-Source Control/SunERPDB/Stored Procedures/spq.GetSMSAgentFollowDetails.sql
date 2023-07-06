@@ -11,7 +11,9 @@ BEGIN
 	DECLARE 
 		@sLevel3AgentCodeIn VARCHAR(14),
 		@sLevel3AgentType VARCHAR(15),
-		@sIsLevel3 BIT
+		@sIsLevel3 BIT,
+		@sLocation VARCHAR(50)
+
 	SELECT  @sLevel3AgentCodeIn = wAgentCodeIn, @sLevel3AgentType = wAgentType FROM [RollsMary].[dbo].[mAgent] WHERE wAgentCodeIn = @pAgentCodeIn AND wAgentLevel = 3
 	IF @sLevel3AgentCodeIn IS NULL
 	BEGIN
@@ -39,9 +41,9 @@ BEGIN
 	
 	SELECT
 		DISTINCT
-			@sIsLevel3 AS IsLevel3,
-			@sLevel3AgentType AS Level3AgentType,
-			t.wLocation AS TeamLocation
+			--@sIsLevel3 AS IsLevel3,
+			--@sLevel3AgentType AS Level3AgentType,
+			@sLocation = t.wLocation
 	FROM
 		[RollsMary].[dbo].[mAgentFollow] af
 	LEFT JOIN
@@ -65,7 +67,11 @@ BEGIN
 	AND
 		t.wGroupID = 'AGENT'
 	AND
-		d.wCode = 'DEVELOP'
+		d.wCode = 'DEVELOP';
+
+	SELECT @sIsLevel3        AS IsLevel3,
+		   @sLevel3AgentType AS Level3AgentType,
+		   @sLocation        AS TeamLocation;
 END
  
 GO

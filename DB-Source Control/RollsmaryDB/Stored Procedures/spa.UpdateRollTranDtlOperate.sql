@@ -267,7 +267,7 @@ BEGIN
 					INSERT INTO 
 						dbo.eRollTranDtlOperate (wTranNo, wReferRID, wOperateTranRefNo, wOperateTranDtlRID, wUpdBy, wUpdDt)
 					SELECT 
-						@pRollTranTranNo, @pRollTranDtlRID , otd.wRefNo, otd.RowID, @pUpdBy, GETDATE()
+						@pRollTranTranNo, @pRollTranDtlRID , otd.wRefNo, otd.RowID, @pUpdBy, dbo.fnUTC8Now()
 					FROM 
 						@OperateTranDtl otd
 
@@ -327,7 +327,7 @@ BEGIN
 					INSERT INTO 
 						dbo.eRollTranDtlForeign(wTranNo, wReferRID, wForeignTranRefNo,wForeignTourNo, wForeignTranDtlRID, wUpdBy, wUpdDt)
 					SELECT 
-						@pRollTranTranNo, @pRollTranDtlRID , ot.wRefNo,wForeignTourNo, otd.RowID, @pUpdBy, GETDATE()
+						@pRollTranTranNo, @pRollTranDtlRID , ot.wRefNo,wForeignTourNo, otd.RowID, @pUpdBy, dbo.fnUTC8Now()
 					FROM 
 						eForeignTran ot
 					INNER JOIN
@@ -392,7 +392,7 @@ BEGIN
 					INSERT INTO 
 						dbo.eRollTranDtlBPlay (wTranNo, wReferRID, wBPlayTranRefNo, wBPlayTranDtlRID, wUpdBy, wUpdDt)
 					SELECT 
-						@pRollTranTranNo, @pRollTranDtlRID, ot.wRefNo, otd.RowID, @pUpdBy, GETDATE()
+						@pRollTranTranNo, @pRollTranDtlRID, ot.wRefNo, otd.RowID, @pUpdBy, dbo.fnUTC8Now()
 					FROM 
 						eBPlayTran ot
 					INNER JOIN

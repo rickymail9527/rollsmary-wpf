@@ -2,11 +2,11 @@ CREATE TABLE [dbo].[TelebetRequestAccount]
 (
 [RowID] [bigint] NOT NULL,
 [CrtTimestamp] [datetime2] NOT NULL,
-[LastName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[FirstName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[TelbDisplayName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[LastName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL,
+[FirstName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL,
+[TelbDisplayName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [TelbDialCode] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[TelbTel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[TelbTel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [Ratio] [numeric] (18, 4) NOT NULL,
 [CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [CreditAmount] [numeric] (18, 4) NOT NULL,
@@ -95,5 +95,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetRequestAccount] ADD CONSTRAINT [PK_TelebetRequestAccount] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[TelebetRequestAccount] ADD CONSTRAINT [PK_TelebetRequestAccount] PRIMARY KEY CLUSTERED ([RowID])
 GO

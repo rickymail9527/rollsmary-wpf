@@ -147,7 +147,8 @@ BEGIN
 	)
 	
 
-	
+	SET @sBeginTranCount = @@trancount;
+	SELECT @pErrCode = 0, @pErrMsg = '';
 
     BEGIN TRY
 	  IF @sBeginTranCount = 0 BEGIN

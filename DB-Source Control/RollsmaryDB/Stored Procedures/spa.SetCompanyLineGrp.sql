@@ -43,7 +43,7 @@ GO
 			RowID int,wCompNo int,wLineGrp nvarchar(10),wEffectYearMth varchar(6),wExpireYearMth varchar(6),
 	                    wSettleExcludeLineGrp nvarchar(10),wSettleSetCopyTo varchar(40),wInstantComm numeric(18, 4),wHaveCounter smallint,wCounterExcludeLineGrp nvarchar(10),
 	                    wSwitchSiteTo varchar(40),wLineGrpCompCName nvarchar(40),wPlaceExcludeLineGrp nvarchar(10),wLineGrpCompEName nvarchar(50),
-						wIsTelbSite char(1)
+						wIsTelbSite char(1), wIsExternalLineGrp CHAR(1)
 	    )
 	    
 	    -- better don't put everything within try, for example
@@ -72,12 +72,12 @@ GO
 				INSERT INTO 
 					[dbo].[mCompanyLineGrp](RowID,wCompNo,wLineGrp,wEffectYearMth,wExpireYearMth,
 	                    wSettleExcludeLineGrp,wSettleSetCopyTo,wInstantComm,wHaveCounter,wCounterExcludeLineGrp,
-	                    wSwitchSiteTo,wLineGrpCompCName,wPlaceExcludeLineGrp,wLineGrpCompEName,wIsTelbSite)
+	                    wSwitchSiteTo,wLineGrpCompCName,wPlaceExcludeLineGrp,wLineGrpCompEName,wIsTelbSite, wIsExternalLineGrp)
 				SELECT
 	            	-- Can use dbo.fnGetAllFieldNameInTable('mCompanyLineGrp','','N','N','N','') to get below string
 					RowID,wCompNo,wLineGrp,wEffectYearMth,wExpireYearMth,
 	                    wSettleExcludeLineGrp,wSettleSetCopyTo,wInstantComm,wHaveCounter,wCounterExcludeLineGrp,
-	                    wSwitchSiteTo,wLineGrpCompCName,wPlaceExcludeLineGrp,wLineGrpCompEName,wIsTelbSite
+	                    wSwitchSiteTo,wLineGrpCompCName,wPlaceExcludeLineGrp,wLineGrpCompEName,wIsTelbSite, wIsExternalLineGrp
 				FROM
 					#sDataSet
 	        END
@@ -90,7 +90,8 @@ GO
 	            	-- Can use dbo.fnGetAllFieldNameInTable('mCompanyLineGrp','','N','N','Y','tmp') to get below string
 	wCompNo = tmp.wCompNo,wLineGrp = tmp.wLineGrp,wEffectYearMth = tmp.wEffectYearMth,wExpireYearMth = tmp.wExpireYearMth,wSettleExcludeLineGrp = tmp.wSettleExcludeLineGrp,
 	                    wSettleSetCopyTo = tmp.wSettleSetCopyTo,wInstantComm = tmp.wInstantComm,wHaveCounter = tmp.wHaveCounter,wCounterExcludeLineGrp = tmp.wCounterExcludeLineGrp,wSwitchSiteTo = tmp.wSwitchSiteTo,
-	                    wLineGrpCompCName = tmp.wLineGrpCompCName,wPlaceExcludeLineGrp = tmp.wPlaceExcludeLineGrp,wLineGrpCompEName = tmp.wLineGrpCompEName,wIsTelbSite=tmp.wIsTelbSite
+	                    wLineGrpCompCName = tmp.wLineGrpCompCName,wPlaceExcludeLineGrp = tmp.wPlaceExcludeLineGrp,wLineGrpCompEName = tmp.wLineGrpCompEName,wIsTelbSite=tmp.wIsTelbSite,
+						wIsExternalLineGrp = tmp.wIsExternalLineGrp
 	            FROM
 	            	[dbo].[mCompanyLineGrp] ct 
 	            INNER JOIN

@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [spq].[GetAgentTypeRatio_bak]
 (
 	@pAgentCodeIn varchar(14),
@@ -33,6 +32,7 @@ BEGIN
 	DECLARE @sYear int, @sMonth int, @sNumOfMonth int
 	DECLARE @sMonthDigits INT = 2
 	DECLARE @sYearDigits INT = 4
+
 	SET @sYear = CONVERT(INT, @pEndYear);
 	SET @sMonth = CONVERT(INT, @pEndMonth);
 	SET @sNumOfMonth = @pNumOfMonth
@@ -115,6 +115,7 @@ BEGIN
 
 	RETURN;
 	*/
+
 	;With cteAllRollTran AS
 	(
 		Select RowID, wTranNo, wAgentCodeIn, wCurrCode, wFxRate, wPeriodCodeIn from arch.vwRollTran WITH (nolock)

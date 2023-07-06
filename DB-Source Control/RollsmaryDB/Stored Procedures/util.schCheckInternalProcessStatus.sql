@@ -113,19 +113,19 @@ BEGIN
 	END
 
 	IF (SELECT COUNT(1) FROM Rollsmary.sys.dm_broker_queue_monitors qm JOIN 
-		Rollsmary.sys.service_queues qs ON qm.queue_id = qs.object_id) > 3 
+		Rollsmary.sys.service_queues qs ON qm.queue_id = qs.object_id) > 4
 	BEGIN
-		SET @vEmailContent = CONCAT(@vEmailContent, N'<h3>Service Broker in Rollsmary DB 多於 2 個</h3><p />');
+		SET @vEmailContent = CONCAT(@vEmailContent, N'<h3>Service Broker in Rollsmary DB 多於 4 個</h3><p />');
 	END
 
 	IF (SELECT COUNT(1) FROM CRM.sys.dm_broker_queue_monitors qm JOIN 
-		CRM.sys.service_queues qs ON qm.queue_id = qs.object_id) > 2 BEGIN
-		SET @vEmailContent = CONCAT(@vEmailContent, N'<h3>Service Broker in CRM DB 多於 2 個</h3><p />');
+		CRM.sys.service_queues qs ON qm.queue_id = qs.object_id) > 3 BEGIN
+		SET @vEmailContent = CONCAT(@vEmailContent, N'<h3>Service Broker in CRM DB 多於 3 個</h3><p />');
 	END
 
 	IF (SELECT COUNT(1) FROM SUNERP.sys.dm_broker_queue_monitors qm JOIN 
-		SUNERP.sys.service_queues qs ON qm.queue_id = qs.object_id) > 3 BEGIN
-		SET @vEmailContent = CONCAT(@vEmailContent, N'<h3>Service Broker in SUNERP DB 多於 3 個</h3><p />');
+		SUNERP.sys.service_queues qs ON qm.queue_id = qs.object_id) > 5 BEGIN
+		SET @vEmailContent = CONCAT(@vEmailContent, N'<h3>Service Broker in SUNERP DB 多於 5 個</h3><p />');
 	END
 
 	IF @vEmailContent <> '' 

@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [apiSet].[UO_SetSMSNotifySetting]
 	(
 	    @pAgentCodeIn	VARCHAR(14),
@@ -160,4 +161,5 @@ ErrorHandle:
 		Select @sRtnStatus as wStatus			
 	    EXEC sp_xml_removedocument @sDocHandle
 	END
+
 GO

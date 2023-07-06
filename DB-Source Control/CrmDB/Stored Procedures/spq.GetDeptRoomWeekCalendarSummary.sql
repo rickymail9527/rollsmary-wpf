@@ -165,8 +165,8 @@ AS
             CROSS JOIN #vHotelRoom hr
             INNER JOIN dbo.eAllotmentHotelDaily ad WITH(NOLOCK) ON ad.wRoomRid = hr.wHotelRoomRid AND ad.wDate = d.wDate AND ad.wStatus = 'A'
             INNER JOIN dbo.mAllotmentGroup ag WITH(NOLOCK) ON ag.RowID = ad.wAllotmentGroupRid AND ag.wDept = @pDeptCd -- AND ag.wStatus = 'A' -- 歷史記錄，原來是有效的，用完后中止，此處不需要Check狀態
-            GROUP BY d.wDate, hr.wHotelRid, hr.wHotelRoomRid;
-            
+            GROUP BY d.wDate, hr.wHotelRid, hr.wHotelRoomRid;	      
+
             -- 待覆數量（需求狀態=處理中，部門狀態=CS確認，CS更正）
             SELECT d.wDate, 
                    hr.wHotelRid, 
@@ -178,7 +178,7 @@ AS
             INNER JOIN dbo.eDeptRespRoom dr WITH(NOLOCK) ON dr.wDeptReqRoomRid = r.RowID
             INNER JOIN #vHotelRoom hr ON hr.wHotelRid = dr.wHotelRid AND hr.wHotelRoomRid = dr.wRoomRid
             WHERE r.wStatus = 'A' AND dr.wStatus = 'A' AND dr.wRepStatus = 'P' 
-                AND dr.wDeptStatus IN ('CS_RC', 'CS_RU', 'CS_RA', 'CS_AH', 'RC', 'CB')
+                AND dr.wDeptStatus IN ('CS_RC', 'CS_RU', 'CS_RA', 'CS_AH', 'RC', 'CB','RA')
                 AND (dr.wStartDate <= d.wDate AND d.wDate < dr.wEndDate)
                 AND (@pEventRid IS NULL OR @pEventRid = r.wEventRid) -- Filter特別事件，只計算特別事件當天的完成總數
                 AND (@pDeptCd IS NULL OR @pDeptCd = r.wRequestDepartment)
@@ -218,7 +218,7 @@ AS
                    wSeqNo           = hr.wRoomSeqNo
             FROM #vHotelRoom hr
             LEFT JOIN #vResult r ON r.RowID = hr.wHotelRoomRid AND r.wType = 'HotelRoom'
-            GROUP BY hr.wHotelRoomRid, hr.wRoomCd, hr.wRoomName, hr.wRoomSeqNo;
+            GROUP BY hr.wHotelRoomRid, hr.wRoomCd, hr.wRoomName, hr.wRoomSeqNo ;
 
             -- 刪除沒有房間配額的房間類型
             DELETE FROM #vResult WHERE wDate = '0001-01-01' AND wAllotmentQty = 0 AND wType = 'HotelRoom';
@@ -281,7 +281,7 @@ AS
 
             SELECT d.wDate, 
                    h.wHotelRid,
-                   wPendingQty = SUM(IIF(dr.wDeptStatus IN ('CS_RC', 'CS_RU', 'CS_RA', 'CS_AH', 'RC', 'CB'), dr.wBigBedQty + dr.wTwinBedQty + dr.wSuiteRoom1Qty + dr.wSuiteRoom2Qty + dr.wSuiteRoom3Qty, 0)),
+                   wPendingQty = SUM(IIF(dr.wDeptStatus IN ('CS_RC', 'CS_RU', 'CS_RA', 'CS_AH', 'RC', 'CB','RA'), dr.wBigBedQty + dr.wTwinBedQty + dr.wSuiteRoom1Qty + dr.wSuiteRoom2Qty + dr.wSuiteRoom3Qty, 0)),
                    wUnCompletedQty = SUM(dr.wBigBedQty + dr.wTwinBedQty + dr.wSuiteRoom1Qty + dr.wSuiteRoom2Qty + dr.wSuiteRoom3Qty)
             INTO #vRequestHotel
             FROM @vDay d

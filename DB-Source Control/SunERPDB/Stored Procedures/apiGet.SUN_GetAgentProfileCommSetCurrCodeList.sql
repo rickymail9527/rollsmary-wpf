@@ -11,6 +11,7 @@ CREATE PROCEDURE [apiGet].[SUN_GetAgentProfileCommSetCurrCodeList]
 	2019-06-27 21:30 CommRateCurrMonth NUMERIC(18,4)
 	2019-08-01 17:47  加上DefaultCommRate
 	2019-08-06 00:35:53  韓國, 澳洲DEFAULT HKD
+	2020-07-27, OP#29498, eSettleItemSet 改為用 eSettleItemSetV2， 去掉wChipCode
 
    --BaseLevel 4
    exec [apiGet].[SUN_GetAgentProfileCommSetCurrCodeList] '1000010180', 'I', 'CAPTITAL', '10','1000000001'
@@ -135,16 +136,16 @@ BEGIN
 			CageCodeIn = esis.wCageCodeIn,
 			CurrCode = esis.wCurrCode,
 			DefaultCommRate = (ISNULL(esis.wCommRate02,0) + ISNULL(esis.wCommRate10,0)) * 10
-			FROM RollsMary.dbo.eSettleItemSet esis
-			INNER JOIN RollsMary.dbo.mChip mc2
-			ON mc2.wChipCode = esis.wChipCode
-			AND mc2.wCompNo = esis.wCompNo
+			FROM RollsMary.dbo.eSettleItemSetV2 esis
+			--INNER JOIN RollsMary.dbo.mChip mc2 --2020-06-28, OP#29498, eSettleItemSet 改為用 eSettleItemSetV2， 去掉wChipCode
+			--ON mc2.wChipCode = esis.wChipCode AND   
+			 --mc2.wCompNo = esis.wCompNo
 			INNER JOIN RollsMary.dbo.mCompany mc
 			ON mc.wCompNo = esis.wCompNo
 			WHERE esis.wExpireYearMth = ''
 			AND mc.wNotForRolling = 0
 			AND esis.wType = 'D'
-			AND mc2.wChipType IN ('A','AB')
+			AND esis.wCompNo IN (SELECT wCompNo FROM RollsMary.dbo.mChip WHERE wChipType IN ('A','AB')) --mc2.wChipType IN ('A','AB')
 			AND esis.wRollTypeCode IN ('CI', 'C', 'S')
 			AND esis.wLineGrp = ''
 			AND (ISNULL(esis.wCommRate02,0) + ISNULL(esis.wCommRate10,0)) * 10 > 0

@@ -302,7 +302,8 @@ BEGIN
 		wBPlayIsSecretPlay CHAR(1),
 		wRemark NVARCHAR(500),
 		wBPlayRatio numeric(18,4),
-		wIsSameLineGrp VARCHAR(1)
+		wIsSameLineGrp VARCHAR(1),
+		wCFLabelOrg VARCHAR(30)-- OP#45202[SMS]合資不活躍/合資不達標label of orginal trigger person
 		)
 
 	CREATE TABLE #sBPlayShareTelList (

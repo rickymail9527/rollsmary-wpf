@@ -17,4 +17,5 @@ BEGIN
       ,[wUpdDt]
 	FROM [dbo].[mAgentLang]
 END
+
 GO

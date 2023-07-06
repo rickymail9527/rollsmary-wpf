@@ -206,7 +206,7 @@ BEGIN
 	LEFT JOIN 
 		mCage cg ON iou.wCageCodeIn = cg.wCageCodeIn
     WHERE
-    	iou.wTranType IN ('SO','IO','CIO') 
+    	iou.wTranType IN ('SO','IO','CIO','PO') 
 	AND (
 			(
 				fil.wLineGrp = 'Q'

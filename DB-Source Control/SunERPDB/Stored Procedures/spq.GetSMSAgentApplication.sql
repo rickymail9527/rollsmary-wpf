@@ -11,7 +11,7 @@ BEGIN
 
   --  DECLARE @sRtn TABLE
   --  (
-  --      AgentApplicationRid BIGINT,
+  --      AgentApplicationRid  BIGINT,
   --      CreditTranRID        BIGINT,
   --      RefNo                VARCHAR(30),
   --      AgentCodeIn          VARCHAR(14),
@@ -43,7 +43,9 @@ BEGIN
   --      LoyaltyRatingTitle   NVARCHAR(50),
   --      ColorCode            VARCHAR(20),
   --      StatusStr            NVARCHAR(5),
-  --      TtlRolling           NUMERIC(18, 4)
+  --      TtlRolling           NUMERIC(18, 4),
+		--MDBossName			 NVARCHAR(50),
+		--MDBossNickName		 NVARCHAR(30)
   --  );
   --  SELECT *
   --  FROM @sRtn AS sr;
@@ -55,7 +57,9 @@ BEGIN
             @sTtlRolling        NUMERIC(18, 4) = 0,
             @sAgentIdentity     VARCHAR(20)    = '', 
 			@sUUID				VARCHAR(30) = ISNULL(@pUUID, ''),
-			@sIsCreditApp	    BIT = 0;
+			@sIsCreditApp	    BIT = 0,
+			@sMDBossName		NVARCHAR(50) = '',
+			@sMDBossNickName	NVARCHAR(30) = '';
 
     DECLARE @sCurYearMth  VARCHAR(6),
             @sCount       INT       = 0,
@@ -314,6 +318,10 @@ BEGIN
 		@sAgentCodeIn = AgentCodeIn
 		FROM @tmpAgentApplicationResult;
 
+	SELECT @sMDBossName = ma.wCName, @sMDBossNickName = ma.wNickName 
+	FROM RollsMary.dbo.mAgent AS ma
+	WHERE ma.wUpLvlAgentCodeIn = @sAgentCodeIn AND ma.wType = 'AUTH' AND ma.wStatus = 'A' AND ma.wAuthIdentity = 'MDBoss'
+
     INSERT INTO @sStausColorLst
     (
         RecStatus,
@@ -329,6 +337,14 @@ BEGIN
 	('F', '#E59393', N'部門跟進'),
     ('M', '#55B85D', N'部門完成'),
     ('T', '#9B9B9B', N'部門取消');
+
+	-- Modify ColorCode for Specific Appl
+	IF EXISTS (SELECT 1 FROM @tmpAgentApplicationResult AS taar WHERE taar.RecType IN ('INSREBATE_APP'))
+	BEGIN
+	    UPDATE sscl SET sscl.ColorCode = '#E59393'
+		FROM @sStausColorLst AS sscl
+		WHERE RecStatus = 'A'
+	END
 
 	IF @sIsCreditApp = 1
 	BEGIN
@@ -749,7 +765,9 @@ BEGIN
            ISNULL(eami.LoyaltyRatingTitle, '') AS LoyaltyRatingTitle,
            sscl.ColorCode,
            sscl.Title                     AS StatusStr,
-           @sTtlRolling                   AS TtlRolling
+           @sTtlRolling                   AS TtlRolling,
+		   @sMDBossName					  AS MDBossName,
+		   @sMDBossNickName				  AS MDBossNickName
     FROM @tmpAgentApplicationResult   AS ca
     INNER JOIN @sStausColorLst   AS sscl
         ON sscl.RecStatus = ca.RecStatus

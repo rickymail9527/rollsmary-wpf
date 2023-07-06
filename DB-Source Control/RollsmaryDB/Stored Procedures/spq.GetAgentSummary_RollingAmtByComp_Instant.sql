@@ -142,9 +142,9 @@ BEGIN
 
 	;WITH cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wShowType, wAgentCodeIn from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
+		Select RowID, wTranNo, wShowType, wAgentCodeIn, ISNULL(wProgramCentreRID, 0) AS wProgramCentreRID from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
-		Select RowID, wTranNo, wShowType, wAgentCodeIn from dbo.eRollTran WITH (nolock)
+		Select RowID, wTranNo, wShowType, wAgentCodeIn, ISNULL(wProgramCentreRID, 0) AS wProgramCentreRID from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
 		Select RowID, wCompNo, wCageCodeIn, wCurrCode, wRolling, wFxRateChip, wPeriodCodeIn, wTranNo, wSettleInstantTranNo from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
@@ -240,7 +240,26 @@ BEGIN
 					AND inst.wType='NORMAL'
 					AND inst.wYearMth=@sYear +@sMonth
 					AND inst.wAgentCodeIn=@pAgentCodeIn
+				GROUP BY rd.wCompNo, rd.wCageCodeIn,rd.wCurrCode
 
+				UNION ALL 
+
+				SELECT rd.wCompNo, rd.wCageCodeIn
+					, rd.wCurrCode AS wCurrCode
+					,sum(rd.wRolling) AS wAmount
+				FROM mSettlePeriod s with (nolock)
+				INNER JOIN cteAllRollTranDtl rd with (nolock)
+					ON rd.wPeriodCodeIn = s.wPeriodCodeIn
+				INNER JOIN cteAllRollTran t with (nolock)
+					ON t.wTranNo = rd.wTranNo
+				INNER JOIN SUNERP.dbo.ProgramCentre pc
+					ON pc.RowID = t.wProgramCentreRID
+				WHERE 
+					t.wAgentCodeIn = @pAgentCodeIn
+					AND s.wYear = @sYear
+					AND s.wMonth = @sMonth
+					AND ISNULL(t.wShowType, '') IN ('', 'BX', 'E')
+					AND pc.RecStatus = 'C'
 				GROUP BY rd.wCompNo, rd.wCageCodeIn,rd.wCurrCode
 				) tmp
 			GROUP BY wCompNo, wCageCodeIn,  wCurrCode

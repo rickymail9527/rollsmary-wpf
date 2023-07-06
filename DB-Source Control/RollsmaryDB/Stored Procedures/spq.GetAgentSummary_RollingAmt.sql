@@ -14,7 +14,8 @@ CREATE PROCEDURE [spq].[GetAgentSummary_RollingAmt] (
 	@pLocationGrp VARCHAR(15),
 	@pPlayMethod VARCHAR(15),
 	@pShowSubLevel	VARCHAR(1)	= 'N',	-- 單一:N,  B包下線: Y	-- OP#17347 [查數易]轉碼概況加入包下線選項20180322 
-	@pIncludeProgramRolling AS VARCHAR(1) = 'N' --OP#41370, 轉碼概況加入Filter : 加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+	@pIncludeProgramRolling AS VARCHAR(1) = 'N', --OP#41370, 轉碼概況加入Filter : 加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+	@pWithHiddenPlay CHAR(1) = 'N'--OP#44927, 保密玩
 	)
 AS
 BEGIN
@@ -31,11 +32,12 @@ BEGIN
 		wChipCName NVARCHAR(10),
 		wRolling NUMERIC(18, 4),
 		wRollingCurrAmt NUMERIC(18, 4),
-		wRollingHKD NUMERIC(18, 4)
+		wRollingHKD NUMERIC(18, 4),
+		wIsHiddenPlay CHAR(1)--OP#44927, 保密玩
 		)
 
 	--for dbml 
-	--SELECT * FROM @rtn RETURN;
+	 --SELECT * FROM @rtn RETURN;
 	
 
 	--OP#17347 [查數易]轉碼概況加入包下線選項20180322 
@@ -91,10 +93,14 @@ BEGIN
 	;
 	;With cteAllRollTran AS
 	(
-		Select RowID, wShowType, wCurrCode, wChipCode, wTranNo, wAgentCodeIn, wTelbSessionID from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
+		Select RowID, wShowType, wCurrCode, wChipCode, wTranNo, wAgentCodeIn, wTelbSessionID,
+		ISNULL(wIsHiddenPlay, 'N') AS wIsHiddenPlay--OP#44927, 保密玩
+		FROM arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		AND ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#41370, 轉碼概況加入Filter : 加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
 		UNION ALL
-		Select RowID, wShowType, wCurrCode, wChipCode, wTranNo, wAgentCodeIn, wTelbSessionID from dbo.eRollTran WITH (nolock)
+		Select RowID, wShowType, wCurrCode, wChipCode, wTranNo, wAgentCodeIn, wTelbSessionID,
+		ISNULL(wIsHiddenPlay,'N') AS wIsHiddenPlay --OP#44927, 保密玩
+		FROM dbo.eRollTran WITH (nolock)
 		WHERE ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#41370, 轉碼概況加入Filter : 加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
 	), cteAllRollTranDtl AS
 	(
@@ -112,7 +118,8 @@ BEGIN
 			mc.wCName AS wChipCName,
 			SUM(isnull(ertd.wRolling, 0)) AS wRolling,
 			SUM(isnull((ertd.wRolling), 0) * ertd.wFxRateChip) AS wRollingCurrAmt,
-			SUM(isnull(ertd.wRollingHKD, 0)) AS wRollingHKD
+			SUM(isnull(ertd.wRollingHKD, 0)) AS wRollingHKD,
+			ert.wIsHiddenPlay--OP#44927, 保密玩
 		FROM cteAllRollTran ert WITH (nolock)
 		LEFT JOIN cteAllRollTranDtl ertd WITH (nolock)
 			ON ert.wTranNo = ertd.wTranNo
@@ -145,11 +152,13 @@ BEGIN
 				OR (@pPlayMethod = 'LIVE' and isnull(ert.wTelbSessionID, 0) = 0)
 				OR (@pPlayMethod = 'SCM' and isnull(ert.wTelbSessionID, 0) <> 0) 
 				)
+			AND (ert.wIsHiddenPlay = 'N' OR @pWithHiddenPlay = 'Y')--OP#44927, 保密玩 default hidden
 		GROUP BY ISNULL(ert.wShowType, ''),
 			ert.wCurrCode,
 			ert.wChipCode,
 			mc.wCName,
-			mcc.wCName
+			mcc.wCName,
+			ert.wIsHiddenPlay
 		)
 	INSERT INTO @rtn (
 		wType,
@@ -160,7 +169,8 @@ BEGIN
 		wChipCName,
 		wRolling,
 		wRollingCurrAmt,
-		wRollingHKD
+		wRollingHKD,
+		wIsHiddenPlay
 		)
 	SELECT 'Chip', 
 		wCounter,
@@ -170,13 +180,15 @@ BEGIN
 		ertd.wChipCName,
 		SUM(isnull(ertd.wRolling, 0)) AS wRolling,
 		SUM(isnull((ertd.wRollingCurrAmt), 0)) AS wRollingCurrAmt,
-		SUM(isnull(ertd.wRollingHKD, 0)) AS wRollingHKD
+		SUM(isnull(ertd.wRollingHKD, 0)) AS wRollingHKD,
+		ertd.wIsHiddenPlay --OP#44927, 保密玩
 	FROM cteRollingAmtDtl ertd
 	GROUP BY wCounter,
 		ertd.wCurrCode,
 		ertd.wCurrCName,
 		ertd.wChipCode,
-		ertd.wChipCName
+		ertd.wChipCName,
+		ertd.wIsHiddenPlay
 	
 	/* Group by curr code */	
 	;

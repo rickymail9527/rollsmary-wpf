@@ -400,7 +400,7 @@ AS
                                                                       ELSE 0
                                                                  END ,
                                                         wRoomExpAmt = 0 ,
-                                                        wAmount = CASE WHEN tmp.wPaymentMethod IN ( 'DA', 'GC', 'ST-CASH', 'ST-AP', 'ST-BT', 'ST-CC', 'ST-WC', 'PR' ) THEN CASE WHEN tmp.wAction = 'C' THEN tmp.wTotalAmount
+                                                        wAmount = CASE WHEN tmp.wPaymentMethod IN ( 'DA', 'GC', 'PR' ) THEN CASE WHEN tmp.wAction = 'C' THEN tmp.wTotalAmount
                                                                                                                           ELSE ISNULL(tmp.wAmountChange, 0)
                                                                                                                      END
                                                                        ELSE 0

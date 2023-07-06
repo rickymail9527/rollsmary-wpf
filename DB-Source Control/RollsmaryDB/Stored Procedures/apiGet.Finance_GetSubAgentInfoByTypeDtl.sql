@@ -18,7 +18,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetSubAgentInfoByTypeDtl]
       @pCompNo INT = 0 ,				--  0 for All companies
       @pSelectType VARCHAR(1) = 'A' ,	--	All / Subsidiary / Peronal (A/S/P)
       @pCurrCode VARCHAR(3) = '' ,		--	不輸入顯示所有    
-      @pLocationGrp VARCHAR(15) = ''
+      @pLocationGrp VARCHAR(15) = '',
+	  @pAppType VARCHAR(20)=''
     )
 AS
     BEGIN

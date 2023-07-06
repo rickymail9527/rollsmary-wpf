@@ -4,6 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [util].[SetSettleItemSetGenerateMissing] (
     -- exec [util].[SetSettleItemSetGenerateMissing]
+	--2020-06-24, OP#29498, eSettleItemSet 改為用 eSettleItemSetV2， 去掉wChipCode，wPlayType
     @sAgentCodeIn VARCHAR(14) = '',
     @sYearMth	   VARCHAR(6),
     @sShowType	   VARCHAR(3),
@@ -24,8 +25,8 @@ BEGIN
 	   wYearMth	 VARCHAR(6),
 	   wCurrCode	 VARCHAR(3),
 	   wFxRate	 NUMERIC(12, 6),
-	   wChipCode	 VARCHAR(10),
-	   wPlayType	 VARCHAR(10),
+	   --wChipCode	 VARCHAR(10),
+	   --wPlayType	 VARCHAR(10),
 	   wShowType	 VARCHAR(3),
 	   wLocationGrp VARCHAR(15)
     );
@@ -38,8 +39,8 @@ BEGIN
 	   wYearMth	 VARCHAR(6),
 	   wCurrCode	 VARCHAR(3),
 	   wFxRate	 NUMERIC(12, 6),
-	   wChipCode	 VARCHAR(10),
-	   wPlayType	 VARCHAR(10),
+	   --wChipCode	 VARCHAR(10),
+	   --wPlayType	 VARCHAR(10),
 	   wShowType	 VARCHAR(3)
     );
 
@@ -71,8 +72,8 @@ BEGIN
 						    wYearMth,
 						    wCurrCode,
 						    wFxRate,
-						    wChipCode,
-						    wPlayType,
+						    --wChipCode,
+						    --wPlayType,
 						    wShowType,
 						    wLocationGrp
 						)
@@ -83,8 +84,8 @@ BEGIN
 	   ertd.wYear + ertd.wMonth AS wYearMth,
 	   ert.wCurrCode,
 	   ertd.wFxRate,
-	   ert.wChipCode,
-	   ISNULL(ert.wPlayType, ''),
+	   --ert.wChipCode,
+	   --ISNULL(ert.wPlayType, ''),
 	   ert.wShowType,
 	   mc.wLocationGrp
     FROM cteAllRollTran ert
@@ -116,10 +117,10 @@ BEGIN
 			跟RollCombo
 		*/
 
-    UPDATE strd
-    SET strd.wChipCode = CASE WHEN strd.wLocationGrp IN ('mac01', 'kor01', 'aust01') THEN 'HKD' ELSE strd.wChipCode END
-    FROM #sTmpRollData strd
-    WHERE strd.wShowType != 'BX';
+    --UPDATE strd
+    --SET strd.wChipCode = CASE WHEN strd.wLocationGrp IN ('mac01', 'kor01', 'aust01') THEN 'HKD' ELSE strd.wChipCode END
+    --FROM #sTmpRollData strd
+    --WHERE strd.wShowType != 'BX';
 
 
     UPDATE strd
@@ -127,26 +128,26 @@ BEGIN
     FROM #sTmpRollData strd;
 
     -- Update BX to A Chip
- --   UPDATE strd
- --   SET
-	--   strd.wChipCode = mc.wSecretPlayGrpChip,
-	--   strd.wShowType = ''
- --   FROM #sTmpRollData strd
-	--INNER JOIN dbo.mChip mc
-	--	ON mc.wCompNo = strd.wCompNo
-	--	AND mc.wCageCodeIn = strd.wCageCodeIn
-	--	AND mc.wChipCode = strd.wChipCode    
- --   WHERE strd.wShowType = 'BX';
+    UPDATE strd
+    SET
+	   --strd.wChipCode = mc.wSecretPlayGrpChip,
+	   strd.wShowType = ''
+    FROM #sTmpRollData strd
+	INNER JOIN dbo.mChip mc
+		ON mc.wCompNo = strd.wCompNo
+		AND mc.wCageCodeIn = strd.wCageCodeIn
+		--AND mc.wChipCode = strd.wChipCode    
+    WHERE strd.wShowType = 'BX';
     WITH cteCurrSettleItemList AS
     (
 	   SELECT DISTINCT
 		  wCompNo,
 		  esis.wCageCodeIn,
 		  esis.wAgentCodeIn,
-		  esis.wCurrCode,
-		  esis.wChipCode,
-		  ISNULL(esis.wPlayType, '') AS wPlayType
-	   FROM dbo.eSettleItemSet esis
+		  esis.wCurrCode
+		  --esis.wChipCode,
+		  --ISNULL(esis.wPlayType, '') AS wPlayType
+	   FROM dbo.eSettleItemSetV2 esis
 	   WHERE esis.wType = 'I'
 		    AND esis.wExpireYearMth = ''
     )
@@ -157,8 +158,8 @@ BEGIN
 						   wYearMth,
 						   wCurrCode,
 						   wFxRate,
-						   wChipCode,
-						   wPlayType,
+						   --wChipCode,
+						   --wPlayType,
 						   wShowType
 					    )
     SELECT
@@ -169,16 +170,16 @@ BEGIN
 	   tr.wYearMth,
 	   tr.wCurrCode,
 	   tr.wFxRate,
-	   tr.wChipCode,
-	   tr.wPlayType,
+	   --tr.wChipCode,
+	   --tr.wPlayType,
 	   tr.wShowType
     FROM #sTmpRollData tr
     LEFT JOIN cteCurrSettleItemList esis ON esis.wCompNo = tr.wCompNo
 								    AND esis.wCageCodeIn = tr.wCageCodeIn
 								    AND esis.wAgentCodeIn = tr.wAgentCodeIn
 								    AND esis.wCurrCode = tr.wCurrCode
-								    AND esis.wChipCode = tr.wChipCode
-								    AND esis.wPlayType = tr.wPlayType
+								    --AND esis.wChipCode = tr.wChipCode
+								    --AND esis.wPlayType = tr.wPlayType
     WHERE esis.wCompNo IS NULL;
 
 
@@ -193,8 +194,8 @@ BEGIN
 		  @cYearMth	 VARCHAR(6),
 		  @cCurrCode	 VARCHAR(3),
 		  @cFxRate	 NUMERIC(12, 6),
-		  @cChipCode	 VARCHAR(10),
-		  @cPlayType	 VARCHAR(10),
+		  --@cChipCode	 VARCHAR(10),
+		  --@cPlayType	 VARCHAR(10),
 		  @cShowType	 VARCHAR(3);
 
 	   WHILE (@sLoopStart < @sLoopCount)
@@ -206,21 +207,21 @@ BEGIN
 			 @cYearMth = wYearMth,
 			 @cCurrCode = wCurrCode,
 			 @cFxRate = wFxRate,
-			 @cChipCode = wChipCode,
-			 @cPlayType = wPlayType,
+			 --@cChipCode = wChipCode,
+			 --@cPlayType = wPlayType,
 			 @cShowType = wShowType
 		  FROM #sUpdateList
 		  WHERE RowID = @sLoopStart + 1;
 
-		  EXEC spa.SetSettleItemSetGenerate
+		  EXEC spa.SetSettleItemSetV2Generate
 			 @pCompNo = @cCompNo,
 			 @pCageCodeIn = @cCageCodeIn,
 			 @pAgentCodeIn = @cAgentCodeIn,
 			 @pYearMth = @cYearMth,
 			 @pCurrCode = @cCurrCode,
 			 @pFxRate = @cFxRate,
-			 @pChipCode = @cChipCode,
-			 @pPlayType = @cPlayType,
+			 --@pChipCode = @cChipCode,
+			 --@pPlayType = @cPlayType,
 			 @pShowType = @cShowType,
 			 @pUpdBy = 0,
 			 @pUpdDt = @sNow;
@@ -237,8 +238,8 @@ BEGIN
 		  sul.wYearMth,
 		  sul.wCurrCode,
 		  sul.wFxRate,
-		  sul.wChipCode,
-		  sul.wPlayType,
+		  --sul.wChipCode,
+		  --sul.wPlayType,
 		  sul.wShowType
 	   FROM #sUpdateList sul;
     END;

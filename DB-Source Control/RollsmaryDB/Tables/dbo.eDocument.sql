@@ -17,9 +17,3 @@ CREATE TABLE [dbo].[eDocument]
 GO
 ALTER TABLE [dbo].[eDocument] ADD CONSTRAINT [PK__eDocumen__FFEE7451959B49DB] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'PHOTO/DOC', 'SCHEMA', N'dbo', 'TABLE', N'eDocument', 'COLUMN', N'wCategory'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'mAgent/mCustomer/eOperateTranDtl/eBPlayDtl', 'SCHEMA', N'dbo', 'TABLE', N'eDocument', 'COLUMN', N'wRefTable'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'VISA/PASSPORT/SIGNATURE/APPFORM/DOC', 'SCHEMA', N'dbo', 'TABLE', N'eDocument', 'COLUMN', N'wType'
-GO

@@ -43,29 +43,35 @@ BEGIN
 
 
 	SELECT 
-	pc.RowID AS ProgramCentreRID,
-	pc.CompNo,
-	pc.CageCodeIn,
-	pc.CrtTimestamp,
-	pc.ProgramGroupRID,
-	pc.ProgramRID,
-	p.ProgramName,
-	pc.RefNo,
-	pc.CustomerRID,
-	pc.NickName,
-	pc.CurrCode,
-	pc.CapitalAmt,
-    pc.StartDate ,
-    pc.EndDate ,
-	CASE WHEN pc.ExpFreeAmt = 0 THEN 'N'
-        ELSE 'Y'
-    END AS IsExpFree,
-    pc.ExpFreeAmt ,      
-    pc.Remark ,
-	pc.RecStatus
-FROM   dbo.ProgramCentre pc
-       INNER JOIN dbo.Program p ON pc.ProgramRID = p.RowID
-	   WHERE pc.RowID = @sProgramCentreRID
+		pc.RowID AS ProgramCentreRID,
+		pc.CompNo,
+		pc.CageCodeIn,
+		pc.CrtTimestamp,
+		pc.ProgramGroupRID,
+		pc.ProgramRID,
+		p.ProgramName,
+		pc.RefNo,
+		pc.CustomerRID,
+		pc.NickName,
+		pc.CurrCode,
+		pc.CapitalAmt,
+		pc.StartDate ,
+		pc.EndDate ,
+		CASE WHEN pc.ExpFreeAmt = 0 THEN 'N'
+		    ELSE 'Y'
+		END AS IsExpFree,
+		pc.ExpFreeAmt ,      
+		pc.Remark,
+		CASE WHEN pc.ReferrerRID = 0 THEN 'N'
+			ELSE 'Y'
+		END AS HaveReferrer,
+		pc.ReferrerRID,
+		pc.ReferrerRecStatus,
+		pc.RecStatus
+	FROM dbo.ProgramCentre pc
+    INNER JOIN dbo.Program p 
+		ON pc.ProgramRID = p.RowID
+	WHERE pc.RowID = @sProgramCentreRID
 	
 
 END

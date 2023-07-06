@@ -284,7 +284,7 @@ BEGIN
 	WHERE
 		--(wDate > @pDate or (wDate = @pDate and wShift > @pShift))
 		Convert(DATE, e.wCurDateTime) > @pDate
-		AND e.wTranType IN ('SR', 'IR', 'CIR')
+		AND e.wTranType IN ('SR', 'IR', 'CIR','PR')
 		AND (
 			@pAgentCodeIn = ''
 			OR v.wLvlAgentCodeIn = @pAgentCodeIn
@@ -364,7 +364,7 @@ BEGIN
 			AND mgl.wAgentLevel = @sGrpAgentLvl
 	INNER JOIN mAgent agg
 		ON agg.wAgentCodeIn = mgl.wLvlAgentCodeIn
-	WHERE (iou.wTranType IN ('IO', 'CIO', 'SO'))
+	WHERE (iou.wTranType IN ('IO', 'CIO', 'SO','PO'))
 		AND Convert(DATE, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)) <= @pDate
 		AND (
 			(
@@ -885,6 +885,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sTmpLevelList') IS NOT NULL
 		DROP TABLE #sTmpLevelList
 END
+
 
 
 

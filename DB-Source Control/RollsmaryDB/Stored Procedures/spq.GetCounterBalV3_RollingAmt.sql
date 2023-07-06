@@ -7,6 +7,8 @@ CREATE PROCEDURE [spq].[GetCounterBalV3_RollingAmt] (
 	2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
 	2019-11-21 OP#33389,利澳AB櫃數 Share用同一籌碼
 		exec spq.GetCounterBalV3_RollingAmt 10,'1000010180', '2018-01-12 00:00:00', '3', N'','B','HKDB','MONTH'
+	2021-11-08 OP#45443 [Cage] 越南會安場館美金碼籌碼代號更新
+
 	*/
 	@pCompNo			INT,
 	@pCageCodeIn		VARCHAR(14),
@@ -135,6 +137,8 @@ BEGIN
 	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  52, 'HKDCNYT'		-- 柬埔寨櫃數表電AB數合併，B數櫃不會出電B
 	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  53, ''				-- 悉尼星城
 	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  26, ''	            -- 2019-11-21 OP#33389,利澳AB櫃數 Share用同一籌碼
+	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  55, 'USD'	        -- 2021-11-08 OP#45443 [Cage] 越南會安場館美金碼籌碼代號更新
+
 
 	SELECT @sGroupCount = COUNT(*) FROM #TmpGroupCompSet tgcs
 	WHERE 

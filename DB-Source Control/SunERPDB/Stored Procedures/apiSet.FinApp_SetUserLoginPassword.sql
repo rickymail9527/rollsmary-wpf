@@ -12,8 +12,8 @@ CREATE PROCEDURE [apiSet].[FinApp_SetUserLoginPassword]
 		DECLARE @pErrCode int =0 ,
 				@pErrMsg NVARCHAR(2000) ='';
 		DECLARE @sNow DATETIME2 = dbo.fnUTC8Now();
-		exec [apiSet].[Finance_SetAgentLoginPassword] '1000032330', '86 ',
-		'13530000000','JnQRHMbqNJ6Ipfofq5V4',
+		exec [apiSet].[FinApp_SetUserLoginPassword] '1000032330', 
+		'13530000000','JnQRHMbqNJ6Ipfofq5V4','MACAU',
 		@pErrCode output ,@pErrMsg output;
 		select @pErrCode As pErrCode, @pErrMsg AS ErrMsg
 		SELECT  * FROM dbo.FinanceAppsLoginInfo WHERE AppsLastLoginSuccess >=@sNow ORDER BY AppsLastLoginSuccess DESC
@@ -22,6 +22,7 @@ CREATE PROCEDURE [apiSet].[FinApp_SetUserLoginPassword]
 	@pDialCode VARCHAR(5),
 	@pTel varchar(20),
 	@pNewAppsPassword VARCHAR(100),
+	@pAppType VARCHAR(20),  --2021 Add AppType -kim 
 	@pErrCode INT = 0 OUTPUT ,
 	@pErrMsg NVARCHAR(200) OUTPUT
 )
@@ -70,7 +71,7 @@ BEGIN
 							 eust.wDialCode = @pDialCode AND
 							 eust.wTel = @pTel AND
 							 eust.wType IN ('AGENT','AUTH') AND
-							 ma.wStatus = 'A' AND
+							 ma.wStatus IN ('A', 'I') AND
 							 ma.wType IN ('AGENT','AUTH') AND
 							 eust.wStatus <> 'T')
 		BEGIN
@@ -83,7 +84,7 @@ BEGIN
 				ali.SysStatus
 			FROM  dbo.FinAppLoginInfo ali   
 			WHERE ali.DialCode = @pDialCode 
-			AND   ali.Tel = @pTel) = 'T' 
+			AND   ali.Tel = @pTel ) = 'T' --AND ali.AppType = @pAppType
         BEGIN
 			SET @pErrCode = 8014;
 			SET @pErrMsg = N'ERR_AGENT_IS_TERMINATE';
@@ -117,6 +118,7 @@ BEGIN
 				FROM dbo.FinAppLoginInfo ali 
 				WHERE ali.DialCode = @pDialCode 
 					  AND ali.Tel = @pTel 
+					  --AND ali.AppType = @pAppType
 					  --AND ali.AgentCodeIn = @pAgentCodeIn          
 				FOR JSON PATH
 				)

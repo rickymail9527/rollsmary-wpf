@@ -16,7 +16,8 @@ BEGIN
 		pn.CompNo, 
 		pn.CageCodeIn, 
 		pn.FollowBy, 
-		COUNT(pn.RowID) AS RecCount 
+		COUNT(pn.RowID) AS RecCount,
+		MAX(pn.UpdDT) AS UpdDT
 	FROM dbo.PitNotification pn
 	WHERE 
 		pn.UpdDT > @sLatestUpdateTime 
@@ -28,6 +29,7 @@ BEGIN
         pn.FollowBy
 
 END;
+
 
 
 

@@ -597,14 +597,14 @@ BEGIN
 												END
 										END
 
-										DECLARE @sUsrSMS_UOStatus varchar(1) = 'A'
-										DECLARE @sUsrAPP_UOStatus varchar(1) = 'A'
+										DECLARE @sUsrSMS_UOStatus varchar(1) = 'T'
+										DECLARE @sUsrAPP_UOStatus varchar(1) = 'T'
 										DECLARE @sUsrSMS_SCStatus VARCHAR(1) = 'T'
 
-										DECLARE @sIntAPP_SCStatus varchar(1) = 'A'
-										DECLARE @sSunPeople_Status varchar(1) = 'A'
-										DECLARE @sUsrSMS_SAStatus varchar(1) = 'A'
-										DECLARE @sSunPeopleID_Status varchar(1) = 'A'
+										DECLARE @sIntAPP_SCStatus varchar(1) = 'T'
+										DECLARE @sSunPeople_Status varchar(1) = 'T'
+										DECLARE @sUsrSMS_SAStatus varchar(1) = 'T'
+										DECLARE @sSunPeopleID_Status varchar(1) = 'T'
 
 										IF ISNULL(@pAgentLevel, 0) <> 99 or @pSendType = 'CUST' BEGIN
 
@@ -612,7 +612,7 @@ BEGIN
 
 											--- @sUsrSMS_UOStatus='Y' - Send SMS
 											SELECT 
-												@sUsrSMS_UOStatus = (CASE WHEN count(*) > 0 THEN euss.wStatus ELSE 'A' END)
+												@sUsrSMS_UOStatus = (CASE WHEN count(*) > 0 THEN euss.wStatus ELSE 'T' END)
 											FROM 
 												dbo.eUsrSMSGroupSet euss INNER JOIN dbo.mUsrSMSGroup mus ON mus.wSMSGrp = euss.wSMSGrp
 											WHERE 
@@ -622,6 +622,7 @@ BEGIN
 												AND mus.wSMSType = @pType
 											GROUP BY euss.wStatus
 
+											/*
 											--- @sUsrAPP_UOStatus='Y' - Send UO APP
 											SELECT 
 												@sUsrAPP_UOStatus = (CASE WHEN count(*) > 0 THEN euss.wStatus ELSE 'A' END)
@@ -644,6 +645,7 @@ BEGIN
 												AND euss.wOutputType = 'SMS_SC'
 												AND mus.wSMSType = @pType
 											GROUP BY euss.wStatus
+											*/
 
 											IF @sUsrSMS_SCStatus = 'A' AND @cSMSDtlItem like '%+86%' BEGIN
 												SET @sUsrSMS_UOStatus = 'T'
@@ -653,6 +655,7 @@ BEGIN
 											IF @sUsrSMS_UOStatus != 'A' And @sUsrAPP_UOStatus != 'A' AND @pSendType = 'AGENT'
 												SET @sdSendSMS = 'N';
 
+											/*
 											-- Special for this 華哥Tel No not recevice Rolling Cash SMS (20151219 marco)
 											IF @cSMSDtlItem like N'%852-96963300%' And @pType In ('SMS_ROLLING_CASH','SMS_ROLLING_CASH_RTN') BEGIN																							
 												SET @sdSendSMS = 'N';
@@ -665,7 +668,7 @@ BEGIN
 													SET @sUsrAPP_UOStatus = 'A';
 												END
 											END
-
+											*/
 											IF @pStatus = 'R' BEGIN
 												SET @sdSendSMS = 'N';
 											END
@@ -690,6 +693,45 @@ BEGIN
 												END
 
 												SET @sSMSUOSend = CASE WHEN @cSMSDtlItem like '%+86%' AND @pType <> 'SMS_ONETIME_PW' THEN 'N' ELSE @sSMSUOSend END
+
+												--Handle Manual SMS
+												IF @pType = 'SMS_MANUAL'
+												BEGIN
+													set @sSMSUOSend = 'Y'
+												END
+
+												--OP#44930 [SMS][Sunpeople MSG] 加入新訊息類型"保密玩"
+												--'SMS_TRANSFER_CENTRE','SMS_CHIPI','SMS_ROLLING_CASH','SMS_ROLLING_CASH_RTN','SMS_IOU','SMS_IOURTN'
+												IF @sSMSUOSend = 'Y' AND @pType IN ('SMS_TRANSFER_CENTRE','SMS_CHIPI')
+												BEGIN								
+													SELECT TOP 1 @sSMSUOSend = CASE WHEN erc.wIsHiddenPlay = 'Y' THEN 'N' ELSE @sSMSUOSend END 
+													FROM dbo.eChipTran ect 
+													INNER JOIN dbo.eRollingCentreDtl ercd
+													ON ect.wGuid = ercd.wGuid
+													INNER JOIN dbo.eRollingCentre erc
+													ON ercd.wBatchGuid = erc.wBatchGuid
+													WHERE ect.RowID = @pReferRid
+												END
+
+												IF @sSMSUOSend = 'Y' AND @pType IN ('SMS_IOU','SMS_IOURTN')
+												BEGIN								
+													SELECT TOP 1 @sSMSUOSend = CASE WHEN erc.wIsHiddenPlay = 'Y' THEN 'N' ELSE @sSMSUOSend END 
+													FROM dbo.eIOUTran ect 
+													INNER JOIN dbo.eRollingCentreDtl ercd
+													ON ect.wGuid = ercd.wGuid
+													INNER JOIN dbo.eRollingCentre erc
+													ON ercd.wBatchGuid = erc.wBatchGuid
+													WHERE ect.RowID = @pReferRid
+												END
+
+												IF @sSMSUOSend = 'Y' AND @pType IN ('SMS_ROLLING_CASH','SMS_ROLLING_CASH_RTN')
+												BEGIN
+													SELECT TOP 1 @sSMSUOSend = CASE WHEN ert.wIsHiddenPlay = 'Y' THEN 'N' ELSE @sSMSUOSend END 
+													FROM dbo.eRollTranDtl ertd 
+													INNER JOIN dbo.eRollTran ert
+													ON ert.wTranNo = ertd.wTranNo
+													WHERE ertd.RowID = @pReferRid
+                                                END 
 
 												EXEC [spa].[SetSMSDtl]
 								--(
@@ -716,6 +758,7 @@ BEGIN
 												@pErrMsg		  = @pErrMsg OUTPUT;
 														--);
 
+											/*
 											--OP#5763 20161207
 											IF @sUsrAPP_UOStatus = 'A' AND @pSendType <> 'CUST' AND @pSendType <> 'MANUAL' AND (@pType NOT LIKE 'SMS_CRM_%') BEGIN
 												SET @sdSMSProvider = 'SUNSMS'
@@ -771,6 +814,7 @@ BEGIN
 												@pErrCode		  = @pErrCode OUTPUT,
 												@pErrMsg		  = @pErrMsg OUTPUT;
 											END
+											*/
 										END
 										ELSE BEGIN
 											--- @sUsrSMS_UOStatus='Y' - Send SMS
@@ -827,11 +871,12 @@ BEGIN
 											IF @sUsrSMS_UOStatus != 'A' And @sUsrAPP_UOStatus != 'A'
 												SET @sdSendSMS = 'N';
 
+											/*
 											-- Special for this 華哥Tel No not recevice Rolling Cash SMS (20151219 marco)
 											IF @cSMSDtlItem like N'%852-96963300%' And @pType In ('SMS_ROLLING_CASH','SMS_ROLLING_CASH_RTN') BEGIN																							
 												SET @sdSendSMS = 'N';
 											END
-
+											*/
 											IF @pStatus = 'R' BEGIN
 												SET @sdSendSMS = 'N';
 											END
@@ -847,6 +892,7 @@ BEGIN
 																 ELSE '2' END)
 
 											------------------------
+											/*
 											IF (ISNULL(@sSunPeople_Status,'') <> 'A' AND ISNULL(@sSunPeopleID_Status,'') <> 'A')
 											BEGIN
 												SET @sSMSUOSend = CASE WHEN @cSMSDtlItem like '%+86%' THEN 'N' ELSE @sdSendSMS END
@@ -875,6 +921,7 @@ BEGIN
 													@pErrCode		  = @pErrCode OUTPUT,
 													@pErrMsg		  = @pErrMsg OUTPUT;
 											END
+											*/
 														--);
 
 								--			IF @sIntAPP_SCStatus = 'A' BEGIN
@@ -904,6 +951,7 @@ BEGIN
 								--				@pErrCode		  = @pErrCode OUTPUT,
 								--				@pErrMsg		  = @pErrMsg OUTPUT;
 								--			END
+											/*
 											IF @sSunPeople_Status = 'A' BEGIN
 												SET @sdSMSProvider = 'SUNPPL'
 												SET @sdSendSMS = 'Y';
@@ -987,6 +1035,7 @@ BEGIN
 												--@pErrCode		  = @pErrCode OUTPUT,
 												--@pErrMsg		  = @pErrMsg OUTPUT;
 											END
+											*/
 										END
 										
     									FETCH NEXT FROM cuTelDtl INTO @cSMSDtlItem
@@ -998,7 +1047,7 @@ BEGIN
 							END
 							
 						END
-
+						/*
 						DECLARE curSuncity CURSOR FOR 
 						SELECT wRefRowID, wAgentCodeIn, wTel, wSendDateTime, wStatus, wLang, wAppsID, wAppsStatus, wAppReadStatus, wSendSMS, wSMSProvider, wOutputFlag FROM @dSunTbl
 						OPEN curSuncity 
@@ -1034,7 +1083,7 @@ BEGIN
 						END 
 						CLOSE curSuncity
 						DEALLOCATE curSuncity
-
+						*/
 					END
     				FETCH NEXT FROM curSend INTO @cRecipient, @cRowId
 				END 
@@ -1088,5 +1137,7 @@ BEGIN
 	EXEC sp_xml_removedocument @sDocMsgHandle;
 	EXEC sp_xml_removedocument @sDocSmsTelDtlHandle;
 END
+
+
 
 GO

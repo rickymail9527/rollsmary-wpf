@@ -109,5 +109,3 @@ BEGIN
 END
 
 GO
-GRANT EXECUTE ON  [apiGet].[SC_GetAgentWinLossByMonths] TO [ITUserSU]
-GO

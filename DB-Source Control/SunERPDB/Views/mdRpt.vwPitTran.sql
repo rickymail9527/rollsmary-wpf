@@ -3,7 +3,6 @@ GO
 SET ANSI_NULLS ON
 GO
 
-
 CREATE VIEW [mdRpt].[vwPitTran]
 AS
 	SELECT pt.AdmissionID,
@@ -34,4 +33,5 @@ AS
            pt.UpdBy,
            pt.UpdDT 
      FROM dbo.PitTran AS pt
+	 WHERE pt.PitDate >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0))
 GO

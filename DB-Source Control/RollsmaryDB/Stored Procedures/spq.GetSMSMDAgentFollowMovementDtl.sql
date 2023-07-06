@@ -30,11 +30,12 @@ BEGIN
     FROM dbo.eAgentFollowMovementDtl AS eafmd WITH (NOLOCK)
     LEFT JOIN dbo.mTeam AS newt ON newt.RowID = eafmd.wTeamRid
 							AND newt.wStatus = 'A'
-    LEFT JOIN dbo.mUsr AS newu ON newu.RowID = eafmd.wUsrRid
+    LEFT JOIN dbo.mUsr AS newu ON newu.RowID = eafmd.wUsrRid --AND newu.wDept!='HOUSEKEEPER'
     LEFT JOIN dbo.mTeam AS oldt ON oldt.RowID = eafmd.wTeamRid_org
 							AND oldt.wStatus = 'A'
-    LEFT JOIN dbo.mUsr AS oldu ON oldu.RowID = eafmd.wUsrRid_org
+    LEFT JOIN dbo.mUsr AS oldu ON oldu.RowID = eafmd.wUsrRid_org --AND oldu.wDept!='HOUSEKEEPER'
     WHERE eafmd.RowID = @pRowID;
 END;
+
 
 GO

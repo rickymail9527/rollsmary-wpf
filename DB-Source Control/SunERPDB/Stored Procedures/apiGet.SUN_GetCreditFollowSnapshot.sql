@@ -32,9 +32,9 @@ BEGIN
 	SET NOCOUNT ON;
 
 	--DECLARE 	
-	--@pRecDate	DATE = '',
-	--@pUsrID		BIGINT = 0,
-	--@pDashBoard	CHAR(1) = 'Y';
+	--@pRecDate	DATE = '2020-09-10 00:00:00 +00:00',
+	--@pUsrID		BIGINT = 10000000011115,
+	--@pDashBoard	CHAR(1) = 'N';
 	
 	DECLARE 	
 	@sRecDate	DATE = @pRecDate,
@@ -368,10 +368,18 @@ BEGIN
 	    RecType,
 	    RecStatus,
 	    TeamRID,
-		IsSolutionFail
+	    IsSolutionFail
 	)
 	SELECT DISTINCT AgentCodeIn, RecType, RecStatus, TeamRID, IsSolutionFail FROM #sCreditFollowSnapshotTotal
 	
+	;WITH cteFollowSnapshotForStatusCount AS ( --唔計IsSolutionFail
+		SELECT DISTINCT 
+		AgentCodeIn,
+	    RecType,
+	    RecStatus,
+	    TeamRID
+		FROM #sCreditFollowSnapshotByAgentCodeIn
+	)
 	INSERT INTO #sStatusCount
 	(	
 		RecType,
@@ -379,7 +387,7 @@ BEGIN
 		TeamRID,
 	    RecCount
 	)
-	SELECT DISTINCT RecType, RecStatus, TeamRID, COUNT(RecStatus) FROM #sCreditFollowSnapshotByAgentCodeIn
+	SELECT DISTINCT RecType, RecStatus, TeamRID, COUNT(RecStatus) FROM cteFollowSnapshotForStatusCount
 	GROUP BY RecStatus, RecType, TeamRID
 	
 	;WITH cteGroupStatusCount AS (
@@ -405,9 +413,9 @@ BEGIN
 	SELECT 
 	RecType,
 	 CAST(COUNT(1) AS DECIMAL)AS FailSolutionCount
-	FROM #sCreditFollowSnapshotByAgentCodeIn
-	WHERE IsSolutionFail = 'Y'
-	GROUP BY RecType
+	FROM #sCreditFollowSnapshotByAgentCodeIn AS scfsbaci
+	WHERE scfsbaci.IsSolutionFail = 'Y'
+	GROUP BY scfsbaci.RecType
 	),
 	ctePropOfOverdueAgent AS (
 	SELECT DISTINCT

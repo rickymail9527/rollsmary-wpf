@@ -41,10 +41,14 @@ BEGIN
 		(CASE e.wStoreType
 			WHEN 'STORE_C' THEN 'STORE_C' 
 			WHEN 'WIN'	   THEN 'WIN'
+			WHEN 'STORE_C_N' THEN 'STORE_C' 
+			WHEN 'WIN_N'  THEN 'WIN'
 			ELSE N'OTHER' END ) AS wStoreTypeCode,	-- Store Cash/Win/Other
 		(CASE e.wStoreType
 			WHEN 'STORE_C' THEN N'存C' 
 			WHEN 'WIN'	   THEN N'嬴錢'
+			WHEN 'STORE_C_N' THEN N'存C' 
+			WHEN 'WIN_N'	   THEN N'嬴錢'
 			ELSE N'其他' END) AS wStoreDesc,	-- 存C/嬴錢/其他'
 		e.wCashChip,							--  存取金額
 		--wTotSetAmt_Cash,						--  結餘
@@ -72,7 +76,7 @@ BEGIN
 		c.wGrpTotAmt_Cash AS Balance,				-- 結餘
 		comp.wCompNo AS CompNo,					-- 公司No.
 		comp.wCName AS CompCName,		-- 公司
-		c.wUpdBy  AS  UpdBy,
+		c.wUpdBy AS  UpdBy,
 		u.wCName AS UpdByCName,		-- 經手人
 		c.wRemark AS Remark  --備註  2019-07-03
 	FROM 

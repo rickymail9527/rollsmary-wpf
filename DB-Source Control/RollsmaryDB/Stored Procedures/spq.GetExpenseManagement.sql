@@ -40,4 +40,5 @@ BEGIN
 	 --                                                         || ((q.wType == "EXPITEM" && q.wLevel == 2) || q.wExpCode == "*" || q.wExpCode == "")
 	 --                                                         || ((q.wType == "EXPITEM" && q.wLevel == 3) || q.wExpCode == "*" || q.wExpCode == ""));
 END
+
 GO

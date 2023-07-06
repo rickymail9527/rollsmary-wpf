@@ -116,5 +116,3 @@ BEGIN
 			wDrinkGrp
 END
 GO
-GRANT EXECUTE ON  [apiGet].[UO_GetAgentPointDtlByMth] TO [ITUserSU]
-GO

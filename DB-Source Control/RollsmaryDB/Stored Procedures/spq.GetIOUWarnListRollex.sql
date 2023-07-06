@@ -749,7 +749,7 @@ BEGIN
 		Declare @cDnAgentCode nvarchar(20), @cDnAgentCName nvarchar(30), @cDnIOUDateStr varchar(10), @cDnIOUAmt NUMERIC(18,4), @cDnOutstandAmt NUMERIC(18,4), @cDnOverDueAmt NUMERIC(18,4),
 				@cMaxDnOverdueDay int, @cDnPenalty NUMERIC(18,4)
 		Declare @cCompName nvarchar(30), @cRefNo varchar(15), @cOutStandAmt NUMERIC(18,4), @cOverDueDay int, @cPenalty NUMERIC(18,4)	
-		Declare @cCageCName nvarchar(30)
+		Declare @cCageCName nvarchar(30), @cPreCageName nvarchar(30)
 		Declare @sCompanyGrpName nvarchar(30), @sCompanyGrpId varchar(30), @sPenaltyDecPls int
 		Declare @sAcctPhoneNo_LineA varchar(50), @sAcctPhoneNo_LineOther varchar(50), @sDeptmentName nvarchar(40)
 		Select @sCompanyGrpName = wValue from mSysTable Where wItemCode ='COMPANY_GROUP'
@@ -775,16 +775,16 @@ BEGIN
 				Set @sTemplate_Hdr = N'您好,截到<wWarnDate>閣下' +
 									 (CASE WHEN @pOverDueDays = 0 THEN N'今天到期' ELSE N'<wOverDueDays>天後到期' END) + N'簽賬提示: ' + char(13) + 
 									 N'<wAgentCode> 簽賬共 <wTotOutstandAmt> 萬' + char(13) +
-									 N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-									 N'辦公時間: 早上11:00至晚上7:00'
+									 N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+									 N'辦公時間: 11:00至19:00'
 			end
 			else begin
 				Set @sTemplate_Hdr = N'您好,截到<wWarnDate>' + N'您的下線' + 
 									 (CASE WHEN @pOverDueDays = 0 THEN N'今天到期' ELSE N'<wOverDueDays>天後到期' END) + N'簽賬提示: ' + char(13) + 
 								     N'<SMS_DETAIL>' +
 									 (CASE WHEN @pOverDueDays = 0 THEN N'' ELSE N'於<wDueDate>到期' + char(13) END) +
-									 N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-									 N'辦公時間: 早上11:00至晚上7:00'
+									 N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+									 N'辦公時間: 11:00至19:00'
 				Set @sTemplate_Dtl = N'<wDnAgentCode> <wDnAgentCName> 簽賬共 <wDnOutstandAmt> 萬,'
 			end
 			-- Generate
@@ -860,10 +860,10 @@ BEGIN
 		/******* 過期簽賬 (戶口) *********/
 		else if (@pShowOverDue = 'Y' And @pShowSubLevel = 'N') begin	
 			Set @sTemplate_Hdr = N'您好,截到<wCutOffDate> 閣下<wAgentCode>逾期簽賬共 <wTotOverDueAmt> 萬,費用共 <wTotPenalty> 萬' + char(13) + 
-								 N'<SMS_DETAIL>' + N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-								 N'辦公時間: 早上11:00至晚上7:00'
+								 N'<SMS_DETAIL>' + N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+								 N'辦公時間: 11:00至19:00'
 			--Set @sTemplate_Dtl = N'<wCompName>-單號 <wRefNo>, <wOutStandAmt> 萬, 逾期 <wOverDueDay> 天,費用 <wPenalty> 萬,'
-			Set @sTemplate_Dtl = N'<wCageCName>-單號 <wRefNo>, <wOutStandAmt> 萬, 逾期 <wOverDueDay> 天,費用 <wPenalty> 萬,'
+			Set @sTemplate_Dtl = N'<wCageCName>單號 <wRefNo>, <wOutStandAmt> 萬, 逾期 <wOverDueDay> 天,費用 <wPenalty> 萬,'
 			-- Generate
 			DECLARE smscursor CURSOR FOR		
 				-- 只顯示本月有罰息之IOU
@@ -890,6 +890,7 @@ BEGIN
 				Set @sSMS = REPLACE(@sSMS, '<wAcctDeptPhoneNo>', (CASE WHEN @cLineGrp = 'A' THEN @sAcctPhoneNo_LineA ELSE @sAcctPhoneNo_LineOther END))
 				------------------------------------------------------------------------------------------------------------
 				Set @sSMS_Dtl = '';
+				SET @cPreCageName = NULL;
 				DECLARE smsdtlcursor CURSOR FOR				
 					--Select s.wCompName, s.wRefNo, s.wOutstandAmt, s.wOverdueDay, s.wPenalty
 					Select s.wCageCName, s.wRefNo, s.wOutstandAmt, s.wOverdueDay, s.wPenalty
@@ -902,7 +903,15 @@ BEGIN
 				WHILE @@FETCH_STATUS = 0
 				BEGIN
 					--Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCompName>', isnull(@cCompName, ''))
-					Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', isnull(@cCageCName, ''))
+					IF @cPreCageName IS NULL OR @cPreCageName <> @cCageCName
+					BEGIN
+						SET @cPreCageName = ISNULL(@cCageCName, '')
+						SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', CONCAT(@cPreCageName, '-'))
+					END
+					ELSE
+					BEGIN
+						SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', '')
+					END
 					Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wRefNo>', isnull(@cRefNo, ''))
 					Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wOutStandAmt>', dbo.FormatNumber(@cOutStandAmt, default, default))
 					Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wOverDueDay>', isnull(convert(varchar(5), @cOverDueDay),''))
@@ -931,15 +940,14 @@ BEGIN
 		else if (@pShowOverDue = 'Y' And @pShowSubLevel IN ('Y', 'D')) begin	
 			Set @sTemplate_Hdr = N'您好,截到<wCutOffDate> 您的下線' + char(13) + N'<SMS_DETAIL>' + 
 								 N'<wShareGrp> 線本日逾期費用明細如下:' + char(13) + 
-								 N'總簽賬: <wTotOutstandAmt> 萬' + char(13) + N'長期壞賬: <wBadDebtAmt> 萬' + char(13) +
+								 N'總簽賬: <wTotOutstandAmt> 萬' + char(13) + 
 								 N'逾期簽賬: <wTotOverDueAmt> 萬' + char(13) + N'凍結數: <wFreezeAmt> 萬' + char(13) +
-								 N'CREDIT: <wMasterCasinoCreditAmt> 萬' + char(13) +								 
 								 N'全線本日逾期費用 <wCurDatePenalty> 萬,' + char(13) +
 								 N'本月應收費用共 <wCurMthPenalty> 萬,' + char(13) +
 								 N'月息存款: <wMthInterestAmt> 萬' + char(13) +
 								 -- N'累積費用合共: <wTotPenalty> 萬, ' + char(13) +
-								 N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-								 N'辦公時間: 早上11:00至晚上7:00'
+								 N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+								 N'辦公時間: 11:00至19:00'
 			Set @sTemplate_Dtl = N'<wDnAgentCode> <wDnAgentCName> 連下線簽賬共 <wDnOutstandAmt> 萬, 逾期 <wDnOverDueAmt> 萬(最長 <wMaxDnOverdueDay> 天), ' +
 								 N'費用 <wDnPenalty> 萬'
 
@@ -974,10 +982,8 @@ BEGIN
 																			cast(cast(substring(@cCutOffDateStr,7,2) as int) as varchar)+N'日',''))
 				Set @sSMS = REPLACE(@sSMS, '<wShareGrp>', isnull(@cShareGrp,''))
 				Set @sSMS = REPLACE(@sSMS, '<wTotOutstandAmt>', dbo.FormatNumber(@cOutStandAmt, default, default))
-				Set @sSMS = REPLACE(@sSMS, '<wBadDebtAmt>', dbo.FormatNumber(@cBadDebtAmt, default, default))
 				Set @sSMS = REPLACE(@sSMS, '<wTotOverDueAmt>', dbo.FormatNumber(@cOverDueAmt, default, default))
 				Set @sSMS = REPLACE(@sSMS, '<wFreezeAmt>', dbo.FormatNumber(@cFreezeAmt, default, default))
-				Set @sSMS = REPLACE(@sSMS, '<wMasterCasinoCreditAmt>', dbo.FormatNumber(@cMasterCasinoCreditAmt, default, default))
 				Set @sSMS = REPLACE(@sSMS, '<wMthInterestAmt>', dbo.FormatNumber(@cMthInterestAmt, default, default))
 				Set @sSMS = REPLACE(@sSMS, '<wCurDatePenalty>', dbo.FormatNumber(@cCurDatePenalty, default, default))
 				Set @sSMS = REPLACE(@sSMS, '<wCurMthPenalty>', dbo.FormatNumber(@cCurMthPenalty, default, default))
@@ -1024,10 +1030,10 @@ BEGIN
 		/******* 只有利息 *********/
 		else if (@pShowOverDue = 'I') begin	
 			Set @sTemplate_Hdr = N'您好,截到<wCutOffDate> 閣下<wAgentCode> 逾期費用共 <wTotPenalty> 萬' + char(13) + 
-								 N'<SMS_DETAIL>' + N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-								 N'辦公時間: 早上11:00至晚上7:00'
+								 N'<SMS_DETAIL>' + N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+								 N'辦公時間: 11:00至19:00'
 			--Set @sTemplate_Dtl = N'<wCompName>-單號 <wRefNo>, 逾期 <wOverDueDay> 天,費用 <wPenalty> 萬,'
-			Set @sTemplate_Dtl = N'<wCageCName>-單號 <wRefNo>, 逾期 <wOverDueDay> 天,費用 <wPenalty> 萬,'
+			Set @sTemplate_Dtl = N'<wCageCName>單號 <wRefNo>, 逾期 <wOverDueDay> 天,費用 <wPenalty> 萬,'
 			-- Generate
 			DECLARE smscursor CURSOR FOR		
 				-- 只顯示本月有罰息之IOU
@@ -1052,6 +1058,7 @@ BEGIN
 				Set @sSMS = REPLACE(@sSMS, '<wAcctDeptPhoneNo>', (CASE WHEN @cLineGrp = 'A' THEN @sAcctPhoneNo_LineA ELSE @sAcctPhoneNo_LineOther END))
 				------------------------------------------------------------------------------------------------------------
 				Set @sSMS_Dtl = '';
+				SET @cPreCageName = NULL;
 				DECLARE smsdtlcursor CURSOR FOR				
 					--Select s.wCompName, s.wRefNo, s.wPenalty, s.wOverdueDay
 					Select s.wCageCName, s.wRefNo, s.wPenalty, s.wOverdueDay
@@ -1064,7 +1071,15 @@ BEGIN
 				WHILE @@FETCH_STATUS = 0
 				BEGIN
 					--Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCompName>', isnull(@cCompName, ''))
-					Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', isnull(@cCageCName, ''))
+					IF @cPreCageName IS NULL OR @cPreCageName <> @cCageCName
+					BEGIN
+						SET @cPreCageName = ISNULL(@cCageCName, '')
+						SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', CONCAT(@cPreCageName, '-'))
+					END
+					ELSE
+					BEGIN
+						SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', '')
+					END
 					Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wRefNo>', isnull(@cRefNo, ''))
 					Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wPenalty>', dbo.FormatNumber(@cIOUAmt, default, default))
 					Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wOverDueDay>', isnull(convert(varchar(5), @cOverDueDay),''))

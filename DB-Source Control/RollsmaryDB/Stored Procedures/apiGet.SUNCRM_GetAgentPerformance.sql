@@ -489,7 +489,7 @@ BEGIN
 	   ISNULL(MAX(cr.wRollingHKD), 0) AS wHighestRollgHKD,
 	   ISNULL(SUM(cr.wRollingHKD) / @sMthCount, 0) AS wAvgRollingHKD,
 	   CASE WHEN ISNULL(@sTtlOutStanding, 0) = 0 THEN 0 ELSE ISNULL(((SUM(cr.wRollingHKD) / @sMthCount) / @sTtlOutStanding) * 100, 0)END AS wCreditRollingRatio,
-	   @sActivePeriodInDays AS wActivePeriodInDays,
+	   ISNULL(@sActivePeriodInDays, 0) AS wActivePeriodInDays,
 	   @sWinLossRatio AS wWinLossRatio,
 	   @sWinLossRatio_LastMth AS wWinLossRatioLastMth,
 	   @sIsHighDepositCredit AS wIsHighDepositCredit,

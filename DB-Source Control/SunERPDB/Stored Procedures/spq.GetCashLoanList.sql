@@ -24,19 +24,16 @@ CREATE PROCEDURE [spq].[GetCashLoanList]
 			"LastReturnDateFm": null,
 			"LastReturnDateTo": null
 		}',
-		@pAgentJson = N'[{"AgentCodeIn":"1000010099"},{"AgentCodeIn":"1000010106"},{"AgentCodeIn":"1000010180"},{"AgentCodeIn":"1000010317"},{"AgentCodeIn":"1000031235"},{"AgentCodeIn":"2100031812"},{"AgentCodeIn":"2800020003"}]',
-		@pRefNoJson = N'[{"RefNo":"97798"},{"RefNo":"a06331"},{"RefNo":"A33164"}]',
 		@pIsShowPhoto = 'N'
 	*/
 	@pFilterJson					NVARCHAR(MAX)	= '',					-- 普通Filter Json
-	@pAgentJson						NVARCHAR(MAX)	= '',					-- 資產相關Agent
-	@pRefNoJson						NVARCHAR(MAX)	= '',					-- 資產相關IOU單
 	@pIsShowPhoto					VARCHAR(1)		= 'N'					
 )
 AS
 BEGIN 
 	SET NOCOUNT ON;
 
+	
 	/*
 		DECLARE @RtnResult TABLE  (
 			AgentCodeIn				VARCHAR(14),
@@ -170,10 +167,6 @@ BEGIN
 		FileData				VARBINARY(MAX)
 	)
 
-	CREATE TABLE #sAssetAgentList (
-		AgentCodeIn			VARCHAR(14)
-	)
-
 	CREATE TABLE #sAssetIOUList (
 		RefNo			VARCHAR(15)
 	)
@@ -185,8 +178,6 @@ BEGIN
 
 	DECLARE
 		@sFilterJson					NVARCHAR(MAX)	= ISNULL(@pFilterJson, ''),		-- Filter
-		@sAgentJson						NVARCHAR(MAX)	= ISNULL(@pAgentJson, ''),		-- 要拎走既Agent
-		@sRefNoJson						NVARCHAR(MAX)	= ISNULL(@pRefNoJson, ''),		-- 要拎走既IOU
 		@sIsShowPhoto					VARCHAR(1)		= ISNULL(@pIsShowPhoto, 'N'),
 		@sCurrDate						DATE			= dbo.fnUTC8Now(),
 
@@ -244,32 +235,6 @@ BEGIN
 		);
 	END
 
-	IF (@sAgentJson <> '') BEGIN
-		INSERT INTO #sAssetAgentList
-		(
-		    AgentCodeIn
-		)
-		SELECT 
-			AgentCodeIn
-		FROM OPENJSON(@sAgentJson) 
-		WITH (
-			AgentCodeIn				VARCHAR(14)		'$.AgentCodeIn'
-		);
-	END
-
-	IF (@sRefNoJson <> '') BEGIN
-		INSERT INTO #sAssetIOUList
-		(
-		    RefNo
-		)
-		SELECT 
-			RefNo
-		FROM OPENJSON(@sRefNoJson) 
-		WITH (
-			RefNo				VARCHAR(15)		'$.RefNo'
-		);
-	END
-
 	--IOU相關用既CurrList
 	INSERT INTO #sCurrRate_IOU
 	(
@@ -285,22 +250,35 @@ BEGIN
 		'D' AS wRateType
 	FROM RollsMary.dbo.fnGetCurrListByDate('HKD', '', @sCurrDate)
 
+	INSERT INTO #sAssetIOUList
+	(
+	    RefNo
+	)
+	SELECT 
+		DISTINCT 
+		apts.IOURefNo 
+	FROM dbo.AssetProjectTranSection apts
+	WHERE apts.IOURefNo != ''
+
 	-- Get 資產相關Agent個人借貸單
 	INSERT INTO #sAssetIOUList
 	(
-		RefNo
+	    RefNo
 	)
 	SELECT 
-		eit.wRefNo
-	FROM #sAssetAgentList saal
+		DISTINCT
+		eit.wRefNo 
+	FROM dbo.AssetProjectTranSection apts
 	INNER JOIN RollsMary.dbo.eIOUTran eit
-		ON eit.wAgentCodeIn = saal.AgentCodeIn
+		ON eit.wAgentCodeIn = apts.LoanAgentCodeIn
 	LEFT JOIN #sAssetIOUList sail
 		ON eit.wRefNo = sail.RefNo
 	WHERE 
 		eit.wIOUType = 'CH'
 		AND RIGHT(eit.wTranType, 1) = 'O'
+		AND apts.IOURefNo = ''
 		AND sail.RefNo IS NULL
+	
 
 	;WITH cteTmpIOUList AS (
 		SELECT
@@ -400,7 +378,7 @@ BEGIN
 			ON eip.wRefNo = stil.RefNo
 		WHERE 
 			eip.wActionType = '' 
-			AND eip.wStatus = 'O'
+			--AND eip.wStatus = 'O'
 			AND eip.wDisable_Current != 1 
 			AND eip.wDisable_Permanent != 1			
 	),
@@ -619,7 +597,7 @@ BEGIN
 			ON aboss.AgentCodeIn = strl.AgentCodeIn
 			AND aboss.RowNum = 1
 		LEFT JOIN #sAssetIOUList sail
-			ON sail.RefNo = spl.RefNo
+			ON sail.RefNo = strl.RefNo
 		LEFT JOIN #sCreditStageList scsl
 			ON scsl.RefNo = strl.RefNo
 	)
@@ -771,8 +749,6 @@ BEGIN
 		DROP TABLE #sCurrRate_IOU
 	IF OBJECT_ID('tempdb..#sAgentPhotoList') IS NOT NULL
 		DROP TABLE #sAgentPhotoList
-	IF OBJECT_ID('tempdb..#sAssetAgentList') IS NOT NULL
-		DROP TABLE #sAssetAgentList
 	IF OBJECT_ID('tempdb..#sAssetIOUList') IS NOT NULL
 		DROP TABLE #sAssetIOUList
 	IF OBJECT_ID('tempdb..#sCreditStageList') IS NOT NULL

@@ -23,6 +23,8 @@ CREATE PROCEDURE [telb].[SCMv3_ActionShiftCutProcess] (
 	                                            @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 	
 	SELECT @pErrCode, @pErrMsg
+
+	--2019-11-12 因為好運來需要生成每日的場面數，為了保證和TelebetTranDailySnapshot同時有數，需要Recal一次，如果好運來場面數直接從TelebetGameHis拿的話，就會出現場面數和TelebetTranDailySnapshot在同一時間不一致的情況
 	*/
 	)
 AS
@@ -54,91 +56,92 @@ BEGIN
 				RAISERROR(@pErrMsg, 11, 1);
 			END
 
-			--EXEC SUNERP.spa.RecalTelebetTranDailySnapshot @pPitDate, @pCageCodeIn, @pAdmissionID, @pMainCompNo, 0, @pNonceToken, @pErrCode, @pErrMsg
-			--IF ISNULL(@pErrMsg,'') <> ''
-			--BEGIN
-			--	RAISERROR(@pErrMsg, 11, 1);
-			--END
-		END
-
-		BEGIN --轉碼交收, 生成轉碼
-			EXEC telb.SCMv3_ActionSetTelebetRolling @pMainCompNo = @pMainCompNo,              -- int
-			                                        @pAdmissionID = @pAdmissionID,             -- bigint
-			                                        @pPitDate = @pPitDate,      -- date
-			                                        @pRtnTable = 'N',               -- char(1)
-			                                        @pNonceToken = '',             -- varchar(64)
-			                                        @pRollTranRid = @sRollTranRid OUTPUT,             -- bigint
-			                                        @pErrCode = @pErrCode OUTPUT, -- int
-			                                        @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+			--2019-11-12 因為好運來需要生成每日的場面數，為了保證和TelebetTranDailySnapshot同時有數，需要Recal一次，如果好運來場面數直接從TelebetGameHis拿的話，就會出現場面數和TelebetTranDailySnapshot在同一時間不一致的情況
+			EXEC SUNERP.spa.RecalTelebetTranDailySnapshot @pPitDate, @pCageCodeIn, @pAdmissionID, @pMainCompNo, 0, @pNonceToken, @pErrCode, @pErrMsg
 			IF ISNULL(@pErrMsg,'') <> ''
 			BEGIN
 				RAISERROR(@pErrMsg, 11, 1);
 			END
 		END
 
-		BEGIN -- 
-			IF (
-				ISNULL(@sRollTranRid,0) = 0
-				AND 
-				EXISTS (
-					SELECT 1
-					FROM SUNERP.dbo.TelebetGameHist tgh
-					WHERE tgh.AdmissionID = @pAdmissionID
-						AND tgh.PitDate = @pPitDate
-						AND tgh.CompNo = @pMainCompNo
-						AND tgh.CageCodeIn = @pCageCodeIn
-						AND tgh.TranTypeCd = 'BH'
-					)
-				)
-			BEGIN
-				EXEC telb.SCMv3_ActionGenRollTranForPit @pMainCompNo = @pMainCompNo,                     -- int
-														@pAdmissionID = @pAdmissionID,                    -- bigint
-														@pPitDate = @pPitDate,             -- date
-														@pNonceToken = '',                    -- varchar(64)
-														@pRollTranRid = @sRollTranRid OUTPUT, -- bigint
-														@pErrCode = @pErrCode OUTPUT,         -- int
-														@pErrMsg = @pErrMsg OUTPUT            -- nvarchar(200)
-			END
-		END
+		--BEGIN --轉碼交收, 生成轉碼
+		--	EXEC telb.SCMv3_ActionSetTelebetRolling @pMainCompNo = @pMainCompNo,              -- int
+		--	                                        @pAdmissionID = @pAdmissionID,             -- bigint
+		--	                                        @pPitDate = @pPitDate,      -- date
+		--	                                        @pRtnTable = 'N',               -- char(1)
+		--	                                        @pNonceToken = '',             -- varchar(64)
+		--	                                        @pRollTranRid = @sRollTranRid OUTPUT,             -- bigint
+		--	                                        @pErrCode = @pErrCode OUTPUT, -- int
+		--	                                        @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+		--	IF ISNULL(@pErrMsg,'') <> ''
+		--	BEGIN
+		--		RAISERROR(@pErrMsg, 11, 1);
+		--	END
+		--END
 
-		BEGIN --好E投 生成場面記錄
-			IF (@sTelbTranVer = 2 AND ISNULL(@sRollTranRid,0) <> 0)
-			BEGIN
-				EXEC telb.SCMv3_ActionSetPitTran @pMainCompNo = @pMainCompNo,             -- int
-												 @pCageCodeIn = @pCageCodeIn,             -- int
-												 @pAdmissionID = @pAdmissionID,            -- bigint
-												 @pRollTranRID = @sRollTranRid,            -- bigint
-												 @pPitDate = @pPitDate,     -- date
-												 @pNonceToken = '',            -- varchar(64)
-												 @pErrCode = @pErrCode OUTPUT, -- int
-												 @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+		--BEGIN -- 
+		--	IF (
+		--		ISNULL(@sRollTranRid,0) = 0
+		--		AND 
+		--		EXISTS (
+		--			SELECT 1
+		--			FROM SUNERP.dbo.TelebetGameHist tgh
+		--			WHERE tgh.AdmissionID = @pAdmissionID
+		--				AND tgh.PitDate = @pPitDate
+		--				AND tgh.CompNo = @pMainCompNo
+		--				AND tgh.CageCodeIn = @pCageCodeIn
+		--				AND tgh.TranTypeCd = 'BH'
+		--			)
+		--		)
+		--	BEGIN
+		--		EXEC telb.SCMv3_ActionGenRollTranForPit @pMainCompNo = @pMainCompNo,                     -- int
+		--												@pAdmissionID = @pAdmissionID,                    -- bigint
+		--												@pPitDate = @pPitDate,             -- date
+		--												@pNonceToken = '',                    -- varchar(64)
+		--												@pRollTranRid = @sRollTranRid OUTPUT, -- bigint
+		--												@pErrCode = @pErrCode OUTPUT,         -- int
+		--												@pErrMsg = @pErrMsg OUTPUT            -- nvarchar(200)
+		--	END
+		--END
 
-				IF ISNULL(@pErrMsg,'') <> ''
-				BEGIN
-					RAISERROR(@pErrMsg, 11, 1);
-				END
-			END
+		--BEGIN --好E投 生成場面記錄
+		--	IF (@sTelbTranVer = 2 AND ISNULL(@sRollTranRid,0) <> 0)
+		--	BEGIN
+		--		EXEC telb.SCMv3_ActionSetPitTran @pMainCompNo = @pMainCompNo,             -- int
+		--										 @pCageCodeIn = @pCageCodeIn,             -- int
+		--										 @pAdmissionID = @pAdmissionID,            -- bigint
+		--										 @pRollTranRID = @sRollTranRid,            -- bigint
+		--										 @pPitDate = @pPitDate,     -- date
+		--										 @pNonceToken = '',            -- varchar(64)
+		--										 @pErrCode = @pErrCode OUTPUT, -- int
+		--										 @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+
+		--		IF ISNULL(@pErrMsg,'') <> ''
+		--		BEGIN
+		--			RAISERROR(@pErrMsg, 11, 1);
+		--		END
+		--	END
 			
-		END
+		--END
 
-		BEGIN --好E投 如果跳了帳房月份的話, 需要做TelebetTranSettle, eg. 201904 跳 201905
-			SELECT @pYearMth = IIF(EOMONTH(@pPitDate) = DATEADD(DAY, 1, @pPitDate), CAST(YEAR(DATEADD(DAY, 1, @pPitDate)) AS VARCHAR(4)) + RIGHT('00' + CAST(MONTH(DATEADD(DAY, 1, @pPitDate)) AS VARCHAR(2)), 2), '')
-			IF (@sTelbTranVer = 2 AND @sRatio > 0 AND @pYearMth <> '')
-			BEGIN 
-				EXEC [SUNERP].[apiSet].[SCM_ActionTelebetTranSettle] @pCompNo = @pMainCompNo,                 -- int
-				                                                     @pAdmissionID = @pAdmissionID,            -- bigint
-				                                                     @pYearMth = @pYearMth,               -- varchar(6)
-				                                                     @pRecType = 'MTHCOMM_SETTLE',               -- varchar(30)
-				                                                     @pErrCode = @pErrCode OUTPUT, -- int
-				                                                     @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+		--BEGIN --好E投 如果跳了帳房月份的話, 需要做TelebetTranSettle, eg. 201904 跳 201905
+		--	SELECT @pYearMth = IIF(EOMONTH(@pPitDate) = DATEADD(DAY, 1, @pPitDate), CAST(YEAR(DATEADD(DAY, 1, @pPitDate)) AS VARCHAR(4)) + RIGHT('00' + CAST(MONTH(DATEADD(DAY, 1, @pPitDate)) AS VARCHAR(2)), 2), '')
+		--	IF (@sTelbTranVer = 2 AND @sRatio > 0 AND @pYearMth <> '')
+		--	BEGIN 
+		--		EXEC [SUNERP].[apiSet].[SCM_ActionTelebetTranSettle] @pCompNo = @pMainCompNo,                 -- int
+		--		                                                     @pAdmissionID = @pAdmissionID,            -- bigint
+		--		                                                     @pYearMth = @pYearMth,               -- varchar(6)
+		--		                                                     @pRecType = 'MTHCOMM_SETTLE',               -- varchar(30)
+		--		                                                     @pErrCode = @pErrCode OUTPUT, -- int
+		--		                                                     @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 
-				IF ISNULL(@pErrMsg,'') <> ''
-				BEGIN
-					RAISERROR(@pErrMsg, 11, 1);
-				END
+		--		IF ISNULL(@pErrMsg,'') <> ''
+		--		BEGIN
+		--			RAISERROR(@pErrMsg, 11, 1);
+		--		END
 
-			END
-		END
+		--	END
+		--END
 
 		IF @sBeginTranCount = 0
 			AND @@trancount > 0
@@ -194,5 +197,6 @@ BEGIN
 	END CATCH
 
 END
+
 
 GO

@@ -26,4 +26,5 @@ BEGIN
 
 	SELECT * FROM @sRtnList
 END
+
 GO

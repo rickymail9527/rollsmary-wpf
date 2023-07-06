@@ -397,6 +397,11 @@ BEGIN
 			--END
 	      		COMMIT
 		END
+
+		IF @pTestModel IN(20,5)
+		BEGIN
+				SELECT '#sRtnList_ManualChange',* FROM #sRtnList_ManualChange
+		END
 			
 		--SELECT * FROM #sRtnList_ManualChange
 		

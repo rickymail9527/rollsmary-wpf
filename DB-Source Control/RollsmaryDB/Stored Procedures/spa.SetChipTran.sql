@@ -127,15 +127,24 @@ GO
 
 				-----------------------------------------------------------------------------------------              
 
-				-- Check insert Agent 
-				IF (SELECT COUNT(1)
-					FROM #sDataSet_SetChipTran ds
-					INNER JOIN dbo.mAgent ma
-					ON ds.wAgentCodeIn = ma.wAgentCodeIn
-					WHERE ma.wStatus = 'I') > 0
+				DECLARE @sChipGuid VARCHAR(30)
+				SELECT @sChipGuid = ds.wGuid FROM #sDataSet_SetChipTran ds
+
+				--CTC - CRM 消貴 BYPASS
+				--RCO - 一條龍交易 
+				--BPE - B數交易
+				IF RIGHT(ISNULL(@sChipGuid,''),3) NOT IN ('CTC','RCO','BPE')
 				BEGIN
-					SET @pErrCode = 10001009;
-					RAISERROR (N'不活躍戶口,不能交收', 16, 1);
+					-- Check insert Agent 
+					IF (SELECT COUNT(1)
+						FROM #sDataSet_SetChipTran ds
+						INNER JOIN dbo.mAgent ma
+						ON ds.wAgentCodeIn = ma.wAgentCodeIn
+						WHERE ma.wStatus = 'I' AND ds.wTranType = 'CR') > 0
+					BEGIN
+						SET @pErrCode = 10001009;
+						RAISERROR (N'不活躍戶口,不能交收', 16, 1);
+					END
 				END
 
 				-----------------------------------------------------------------------------------------              
@@ -150,11 +159,23 @@ GO
 
 				IF (SELECT COUNT(1)
 					FROM #sDataSet_SetChipTran 
-					WHERE wType = 'B' AND ISNULL(wStoreType,'') NOT in ('STORE_C','STORE_CC','STORE_CH','WIN_R','WIN_C','WIN')) > 0
+					WHERE wType = 'B' AND ISNULL(wStoreType,'') NOT in ('STORE_C','STORE_CC','STORE_CH','WIN_R','WIN_C','WIN','STORE_C_N','STORE_CC_N','STORE_CH_N','WIN_R_N','WIN_C_N','WIN_N','CHIP_DIS')) > 0
 				BEGIN
 					SET @pErrCode = 10001002;
 					--RAISERROR ('Store Type invalid to insert', 16, 1);
 					RAISERROR (N'存款類型錯誤', 16, 1);
+				END
+
+				
+				IF (SELECT COUNT(1)
+					FROM #sDataSet_SetChipTran ds
+					INNER JOIN dbo.mCompany mc
+					ON ds.wCompNo = mc.wCompNo
+					WHERE mc.wLocationGrp != 'philip02' AND wType = 'B' AND ISNULL(wStoreType,'') in ('CHIP_DIS')) > 0
+				BEGIN
+					SET @pErrCode = 10001002;
+					--RAISERROR ('Store Type invalid to insert', 16, 1);
+					RAISERROR (N'存款類型錯誤-菲律賓以外不能交收交易碼', 16, 1);
 				END
 
 				-----------------------------------------------------------------------------------------
@@ -236,15 +257,23 @@ GO
 					                
 					SELECT @sWithDrawal = 
 					CASE 
+					WHEN ds.wStoreType = 'WIN_N' THEN ISNULL(ab.wChip_W_Win_New,0) 
+					WHEN ds.wStoreType = 'WIN_C_N' THEN ISNULL(ab.wChip_W_Comm_New,0) 
+					WHEN ds.wStoreType = 'WIN_R_N' THEN ISNULL(ab.wChip_W_Remittance_New,0) 
+					WHEN ds.wStoreType = 'STORE_CH_N' THEN ISNULL(ab.wChip_S_Cheque_New,0) 
+					WHEN ds.wStoreType = 'STORE_CC_N' THEN ISNULL(ab.wChip_S_CashChip_New,0) 
+					WHEN ds.wStoreType = 'STORE_C_N' THEN ISNULL(ab.wChip_S_Cash_New,0) 
+
 					WHEN ds.wStoreType = 'WIN' THEN ISNULL(ab.wChip_W_Win,0) 
 					WHEN ds.wStoreType = 'WIN_C' THEN ISNULL(ab.wChip_W_Comm,0) 
 					WHEN ds.wStoreType = 'WIN_R' THEN ISNULL(ab.wChip_W_Remittance,0) 
 					WHEN ds.wStoreType = 'STORE_CH' THEN ISNULL(ab.wChip_S_Cheque,0) 
-					WHEN ds.wStoreType = 'STORE_CC' THEN ISNULL(ab.wChip_S_CashChip,0) 					
+					WHEN ds.wStoreType = 'STORE_CC' THEN ISNULL(ab.wChip_S_CashChip,0) 		
+					WHEN ds.wStoreType = 'CHIP_DIS' THEN ISNULL(ab.wChip_Discount,0)			
 					ELSE ISNULL(ab.wChip_S_Cash,0) END 					
 					
 					+ (ds.wCashChip * CASE WHEN ds.wTranType = 'CS' THEN 1 ELSE -1 END)
-					, @sTllWithDrawal = ISNULL(ab.wStoreCashChip,0) + (ds.wCashChip * CASE WHEN ds.wTranType = 'CS' THEN 1 ELSE -1 END)					
+					, @sTllWithDrawal = ISNULL(ab.wStoreCashChip,0) + ISNULL(ab.wChip_Discount,0) + (ds.wCashChip * CASE WHEN ds.wTranType = 'CS' THEN 1 ELSE -1 END)					
 					FROM #sDataSet_SetChipTran ds
 					LEFT JOIN dbo.mAgentBal ab 
 					ON ds.wAgentCodeIn = ab.wAgentCodeIn
@@ -295,23 +324,43 @@ GO
 					, N'戶口: ', ag.wAgentCode_DisPlay ,CHAR(10)
 					, N'場館: ', mc.wCName ,CHAR(10)
 					, N'貨幣: ', ds.wCurrCode ,CHAR(10)
-					, N'提款類型: ', CASE WHEN ds.wStoreType = 'WIN' THEN N'贏錢'
-										WHEN  ds.wStoreType = 'WIN_C' THEN N'佣金'
-										WHEN  ds.wStoreType = 'WIN_R' THEN N'匯款'
-										WHEN  ds.wStoreType = 'STORE_CH' THEN N'本票'
-										WHEN  ds.wStoreType = 'STORE_CC' THEN N'現金碼'
-										 ELSE N'現金' END ,CHAR(10)
+					, N'提款類型: ', CASE 
+										WHEN ds.wStoreType = 'WIN_N' THEN N'贏錢'
+										WHEN ds.wStoreType = 'WIN_C_N' THEN N'佣金'
+										WHEN ds.wStoreType = 'WIN_R_N' THEN N'匯款'
+										WHEN ds.wStoreType = 'STORE_CH_N' THEN N'本票'
+										WHEN ds.wStoreType = 'STORE_CC_N' THEN N'現金碼'
+										WHEN ds.wStoreType = 'STORE_C_N' THEN N'現金碼'
+
+										WHEN ds.wStoreType = 'WIN' THEN N'舊贏錢'
+										WHEN ds.wStoreType = 'WIN_C' THEN N'舊佣金'
+										WHEN ds.wStoreType = 'WIN_R' THEN N'舊匯款'
+										WHEN ds.wStoreType = 'STORE_CH' THEN N'舊本票'
+										WHEN ds.wStoreType = 'STORE_CC' THEN N'舊現金碼'
+										WHEN ds.wStoreType = 'CHIP_DIS' THEN N'舊交易碼'
+										ELSE N'現金' END ,CHAR(10)
 					, N'提款金額: ', FORMAT(ds.wCashChip,'##,##0.##') ,CHAR(10),CHAR(10)
-					, N'該館當前 活用 結存: ', FORMAT(ISNULL(ab.wChip_Win,0),'##,##0.##') ,CHAR(10)   
-					, N'該館當前 不活用 結存: ', FORMAT(ISNULL(ab.wChip_Store,0),'##,##0.##') ,CHAR(10),CHAR(10)
+					--, N'該館當前 活用 結存: ', FORMAT(ISNULL(ab.wChip_Win,0),'##,##0.##') ,CHAR(10)   
+					--, N'該館當前 不活用 結存: ', FORMAT(ISNULL(ab.wChip_Store,0),'##,##0.##') ,CHAR(10),CHAR(10)
 
-					, N'該館當前 贏錢 結存: ', FORMAT(ISNULL(ab.wChip_W_Win,0),'##,##0.##') ,CHAR(10)   
-					, N'該館當前 佣金 結存: ', FORMAT(ISNULL(ab.wChip_W_Comm,0),'##,##0.##') ,CHAR(10),CHAR(10)
+					, N'該館當前 贏錢 結存: ', FORMAT(ISNULL(ab.wChip_W_Win_New,0),'##,##0.##') ,CHAR(10)   
+					, N'該館當前 佣金 結存: ', FORMAT(ISNULL(ab.wChip_W_Comm_New,0),'##,##0.##') ,CHAR(10),CHAR(10)
 
-					, N'該館當前 匯款 結存: ', FORMAT(ISNULL(ab.wChip_W_Remittance,0),'##,##0.##') ,CHAR(10)   
-					, N'該館當前 本票 結存: ', FORMAT(ISNULL(ab.wChip_S_Cheque,0),'##,##0.##') ,CHAR(10) 
-					, N'該館當前 現金碼 結存: ', FORMAT(ISNULL(ab.wChip_S_CashChip,0),'##,##0.##') ,CHAR(10)   
-					, N'該館當前 現金 結存: ', FORMAT(ISNULL(ab.wChip_S_Cash,0),'##,##0.##') ,CHAR(10),CHAR(10)
+					, N'該館當前 匯款 結存: ', FORMAT(ISNULL(ab.wChip_W_Remittance_New,0),'##,##0.##') ,CHAR(10)   
+					, N'該館當前 本票 結存: ', FORMAT(ISNULL(ab.wChip_S_Cheque_New,0),'##,##0.##') ,CHAR(10) 
+					, N'該館當前 現金碼 結存: ', FORMAT(ISNULL(ab.wChip_S_CashChip_New,0),'##,##0.##') ,CHAR(10)   
+					, N'該館當前 現金 結存: ', FORMAT(ISNULL(ab.wChip_S_Cash_New,0),'##,##0.##') ,CHAR(10),CHAR(10)
+
+
+					, N'該館當前 舊贏錢 結存: ', FORMAT(ISNULL(ab.wChip_W_Win,0),'##,##0.##') ,CHAR(10)   
+					, N'該館當前 舊佣金 結存: ', FORMAT(ISNULL(ab.wChip_W_Comm,0),'##,##0.##') ,CHAR(10),CHAR(10)
+
+					, N'該館當前 舊匯款 結存: ', FORMAT(ISNULL(ab.wChip_W_Remittance,0),'##,##0.##') ,CHAR(10)   
+					, N'該館當前 舊本票 結存: ', FORMAT(ISNULL(ab.wChip_S_Cheque,0),'##,##0.##') ,CHAR(10) 
+					, N'該館當前 舊現金碼 結存: ', FORMAT(ISNULL(ab.wChip_S_CashChip,0),'##,##0.##') ,CHAR(10)   
+					, N'該館當前 舊現金 結存: ', FORMAT(ISNULL(ab.wChip_S_Cash,0),'##,##0.##') ,CHAR(10),CHAR(10)
+
+					--, N'該館當前 交易碼 結存: ', FORMAT(ISNULL(ab.wChip_Discount,0),'##,##0.##') ,CHAR(10),CHAR(10)
 
 					, N'該館當前總結存: ', FORMAT(ISNULL(ab.wStoreCashChip,0),'##,##0.##') ,CHAR(10)              
 					)			
@@ -803,6 +852,7 @@ GO
 		IF object_id('tempdb..#sDataSet_SetChipTran') IS NOT NULL
 			DROP TABLE #sDataSet_SetChipTran
 	END
+
 
 
 

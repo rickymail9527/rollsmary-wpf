@@ -6,7 +6,7 @@ CREATE TABLE [dbo].[eUsrSMSTel]
 [wType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wUserLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wDialCode] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wTel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wTel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wSMSGrp] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wManageLvlAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wSeq] [int] NOT NULL CONSTRAINT [DF_eUsrSMSTel_wSeq] DEFAULT ((0)),
@@ -14,11 +14,10 @@ CREATE TABLE [dbo].[eUsrSMSTel]
 [wSunBinding] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eUsrSMSTel_wAppBinding] DEFAULT ('N'),
 [wUpdBy] [bigint] NULL,
 [wUpdDt] [datetime2] NULL,
-[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eUsrSMSTel_wStatus] DEFAULT ('A'),
-[wReferrerRid] [bigint] NULL
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eUsrSMSTel_wStatus] DEFAULT ('A')
 )
 GO
-ALTER TABLE [dbo].[eUsrSMSTel] ADD CONSTRAINT [PK__eUsrSMST__FFEE7451160D4585] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[eUsrSMSTel] ADD CONSTRAINT [PK__eUsrSMST__FFEE7451160D4585] PRIMARY KEY CLUSTERED ([RowID])
 GO
 CREATE NONCLUSTERED INDEX [PI_eUsrSMSTel01] ON [dbo].[eUsrSMSTel] ([wAgentCodeIn])
 GO
@@ -27,8 +26,4 @@ GO
 CREATE NONCLUSTERED INDEX [PI_eUsrSMSTel_04] ON [dbo].[eUsrSMSTel] ([wDialCode], [wTel], [wSMSGrp])
 GO
 CREATE NONCLUSTERED INDEX [PI_eUsrSMSTel03] ON [dbo].[eUsrSMSTel] ([wType]) INCLUDE ([wDialCode], [wSMSGrp], [wTel])
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'AGENT | 
-USER | 
-MANAGE', 'SCHEMA', N'dbo', 'TABLE', N'eUsrSMSTel', 'COLUMN', N'wType'
 GO

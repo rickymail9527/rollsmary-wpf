@@ -393,7 +393,7 @@ AS
 							wADAccount = ISNULL(tmp.wADAccount,u.wADAccount),
 							u.wNickname  =	ISNULL(tmp.wNickname,''),
 							wDeskTel	= tmp.wDeskTel
-							, u.wIsLDAP = tmp.wIsLDAP
+							, u.wIsLDAP = ISNULL(tmp.wIsLDAP,u.wIsLDAP)
 						FROM
 							[dbo].[mUsr] u
 							INNER JOIN #sDataSet tmp

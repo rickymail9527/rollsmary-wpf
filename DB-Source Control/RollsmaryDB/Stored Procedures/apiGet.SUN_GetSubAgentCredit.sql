@@ -73,7 +73,7 @@ BEGIN
 				#sAgentLst a on a.wAgentCodeIn=iou.wAgentCodeIn
             WHERE 
             	--RIGHT(wTranType, 1) = 'O' 
-				wTranType in ('CIO','IO','SIO','SO')
+				wTranType in ('CIO','IO','SIO','SO','PO')
 				AND wStatus = 'O'
 			--AND
 			--	iou.wAgentCodeIn = @pAgentCodeIn

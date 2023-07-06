@@ -5,6 +5,7 @@ GO
 
 CREATE PROCEDURE [cel].[spqGetRoleList]
 (
+    --2019-12-12,OP#35774,權限加停用,加wStatus字段
 	-- exec cel.spqGetRoleList ''
 	@pLineGrp		as nvarchar(10)
 )
@@ -17,12 +18,11 @@ BEGIN
 	From mRole r
 	inner join mRoleProg rp on rp.wRoleRid=r.RowID
 	inner join mProg p on p.wProgCd=rp.wProgCd
-	Where r.wLineGrp ='' And p.wInRoleDef='Y'
+	Where r.wLineGrp ='' And p.wInRoleDef='Y' AND r.wStatus = 'A'
 	Order by r.wLineGrp, r.wRoleCd, p.wSort
 
 END
 
 
-GO
-GRANT EXECUTE ON  [cel].[spqGetRoleList] TO [ITUserSU]
+
 GO

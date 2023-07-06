@@ -27,6 +27,7 @@ BEGIN
 		RefNoOperate			VARCHAR(200),
 		Ratio					NUMERIC(18,4),
 		RollTranStatus			CHAR(1),
+		MemberClubCode			VARCHAR(30), -- added on 02/11/2020
 		MemberCodeID			VARCHAR(50),
 		CustRemark              nvarchar(500),
 		PitAuthType				VARCHAR(10),
@@ -48,8 +49,9 @@ BEGIN
 		CheckOutPitDate			DATE, -- null, added on 28/05/2019
 		AgentTypeDisplay		NVARCHAR(50)  代 / 玩
 		BirthDate				DATE,
+		IsAnonymous				CHAR(1),
+		AnonymousName			VARCHAR(5),
 		CustomerIDJson			NVARCHAR(MAX)
-
 	)
 	--*/
 
@@ -79,7 +81,7 @@ BEGIN
 
 	CREATE TABLE #sCustomerDetail(
 		PitTranRID				BIGINT,
-		MemberCodeID			VARCHAR(50),
+		-- MemberCodeID			VARCHAR(50),
 		BirthDate				DATE
 		-- CustRemark              nvarchar(500) -- unused with effect from 14/05/2019 as #sCustTypeList is used for getting CustRemark
 	);
@@ -251,35 +253,29 @@ BEGIN
 		AND ptc.CustType = 'CUST'
 
 
-		SET @sCustomerID = (
-			SELECT
-			cid.RowID AS rowID,
-			cid.IDType AS iDType,
-			cid.IDNo AS iDNo
-			FROM dbo.Customer c
-			INNER JOIN dbo.CustomerID cid 
-				ON c.RowID = cid.CustomerRID
-			WHERE c.RowID = @sCustomerRID
-			AND c.RecStatus = 'A'
-			AND cid.RecStatus = 'A'
-			FOR JSON AUTO, INCLUDE_NULL_VALUES
-		);
-
-	
+	SET @sCustomerID = (
+		SELECT
+		cid.RowID AS rowID,
+		cid.IDType AS iDType,
+		cid.IDNo AS iDNo
+		FROM dbo.Customer c
+		INNER JOIN dbo.CustomerID cid 
+			ON c.RowID = cid.CustomerRID
+		WHERE c.RowID = @sCustomerRID
+		AND c.RecStatus = 'A'
+		AND cid.RecStatus = 'A'
+		FOR JSON AUTO, INCLUDE_NULL_VALUES
+	);
 	
 	INSERT INTO #sCustomerDetail
 	(	PitTranRID,
-	    MemberCodeID,
 		BirthDate
 	)
 	SELECT 
 		@pPitTranRID,
-		ISNULL(cmc.MemberCodeID, ''),
 		c.BirthDate
 
 	FROM dbo.Customer c
-	LEFT JOIN dbo.CustomerMemberClub cmc 
-		ON c.RowID = cmc.CustomerRID
 	WHERE 
 		c.RowID = @sCustomerRID
 
@@ -413,8 +409,9 @@ BEGIN
 		ISNULL(srtd.RefNoOperate, '') AS RefNoOperate,
 		ISNULL(srtd.Ratio, 0) AS Ratio,
 		ISNULL(srtd.RollTranStatus, '') AS RollTranStatus, 
-		ISNULL(scd.MemberCodeID, '') AS MemberCodeID,
-	  	@sCustRemark AS CustRemark,
+		pt.MemberClubCode, -- added on 02/11/2020
+		pt.MemberCodeID,
+	  	ISNULL(@sCustRemark, '') AS CustRemark,
 		ISNULL(srtd.PitAuthType, '') AS PitAuthType,
 		ISNULL(cipadd.PitPadStaffCName, '') AS PitPadStaffCName,
 		ISNULL(cipadd.MachineName, '') AS MachineName,
@@ -435,6 +432,8 @@ BEGIN
 		pt.CheckOutPitDate,
 		ISNULL(mlu.wTitle, N'') AS AgentTypeDisplay,
 		scd.BirthDate,
+		pt.IsAnonymous,
+		pt.AnonymousName,
 		ISNULL(@sCustomerID, N'') AS CustomerIDJson
 	FROM dbo.PitTran pt
 	LEFT JOIN #sRollTranDetail srtd ON pt.RowID = srtd.PitTranRID

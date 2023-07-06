@@ -8,7 +8,7 @@ GO
 -- Description:	<Description,,>
 -- =============================================
 CREATE PROCEDURE [spq].[GetProgramByGroup]
-    @pGroupName    NVARCHAR(20)='',
+    @pGroupName    NVARCHAR(200)='',
 	@pRefNo	       VARCHAR(14)='',
 	@pProgramName  NVARCHAR(20)='',
 	@pCurrCode     VARCHAR(3) = '', 
@@ -28,7 +28,7 @@ BEGIN
 	SET NOCOUNT ON;
 
 	
-DECLARE @sGroupName    NVARCHAR(20)= @pGroupName,
+DECLARE @sGroupName    NVARCHAR(200)= @pGroupName,
         @sRefNo        VARCHAR(14) = @pRefNo,
 		@sProgramName  NVARCHAR(20)= @pProgramName,
 		@sCurrCode     VARCHAR(3)= @pCurrCode,
@@ -54,7 +54,7 @@ DECLARE @sGroupName    NVARCHAR(20)= @pGroupName,
 		ShowType            VARCHAR(5),
 		CapitalType         VARCHAR(10),
 		CapitalAmt          NUMERIC(18,4),
-	    GroupName           NVARCHAR(20),
+	    GroupName           NVARCHAR(200),
 		StartDate           DATE,
 	    EndDate             DATE
 	)

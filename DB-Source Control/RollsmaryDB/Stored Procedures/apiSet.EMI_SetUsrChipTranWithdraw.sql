@@ -419,7 +419,7 @@ AS
 										(
 										  SELECT
 											DtlID = '2',
-											wStoreType = 'WIN'
+											wStoreType = 'WIN_N'
 										FOR
 										  XML RAW('ChipTranDtl'),
 											  TYPE

@@ -88,6 +88,7 @@ BEGIN
 				wCurrCode,
 				wSettleTranNo,
 				wInAmt,
+				wTotSetAmt,
 				wPointType
 			 FROM dbo.eBFTran AS ebt
 			 UNION ALL
@@ -106,6 +107,7 @@ BEGIN
 				wCurrCode,
 				wSettleTranNo,
 				wInAmt,
+				wTotSetAmt,
 				wPointType
 			 FROM arch.vwBFTran AS vbt
 		),
@@ -130,6 +132,7 @@ BEGIN
 				ON p.wPeriodCodeIn = ebt.wPeriodCodeIn_Process
 			WHERE ebt.wActionType = 'ADJ'
 				AND ebt.wItemGrp = 'DRINK'
+				AND ebt.wPointType = 'TRIP_POINT'
 				AND p.wYear + p.wMonth <= @pYear + @pMonth
 				AND ebts.wBFRID IN (
 					SELECT ebt.RowID
@@ -140,6 +143,7 @@ BEGIN
 						ON msp3.wCompNo = ebt.wCompNo AND msp3.wCageCodeIn = ebt.wCageCodeIn
 							AND msp3.wYear + msp3.wMonth = @pYear + @pMonth
 					WHERE ebt.wItemGrp = 'DRINK'
+					AND ebt.wPointType = 'TRIP_POINT'
 						AND ebt.wActionType = ''
 						AND ebt.wAgentCodeIn = @pAgentCodeIn
 						AND ebt.wExpirePeriod >= @pYear + @pMonth
@@ -174,13 +178,13 @@ BEGIN
 		
 			--OP#25787,[尊華會]糧單layout修改
 
-			SUM((CASE WHEN ebt.wCurrCode = 'HKD' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wHKD_TripPoint, 
-			SUM((CASE WHEN ebt.wCurrCode = 'CNY' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wCNY_TripPoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'PHP' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wPHP_TripPoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'AUD' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wAUD_TripPoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'TWD' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wTWD_TripPoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'USD' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wUSD_TripPoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'KRW' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wKRW_TripPoint
+			SUM((CASE WHEN ebt.wCurrCode = 'HKD' THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wHKD_TripPoint, 
+			SUM((CASE WHEN ebt.wCurrCode = 'CNY' THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wCNY_TripPoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'PHP' THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wPHP_TripPoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'AUD' THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wAUD_TripPoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'TWD' THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wTWD_TripPoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'USD' THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wUSD_TripPoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'KRW' THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wKRW_TripPoint
 
 		FROM cteAllBFTran ebt
 		--INNER JOIN dbo.mCompany mc
@@ -197,6 +201,7 @@ BEGIN
 		LEFT JOIN cteBFPointSettle csp
 			ON csp.wBFRID = ebt.RowID
 		WHERE ebt.wItemGrp = 'DRINK'
+			AND ebt.wPointType = 'TRIP_POINT'
 			AND ebt.wActionType = ''
 			AND ebt.wAgentCodeIn = @pAgentCodeIn
 			AND msp2.wYear + msp2.wMonth <= @pYear + @pMonth
@@ -212,49 +217,6 @@ BEGIN
 		GROUP BY ebt.wAgentCodeIn,
 				(msp.wYear + msp.wMonth),
 				ebt.wExpirePeriod
-
-		UNION ALL 
-		-- Current month point
-		SELECT ebt.wAgentCodeIn,
-			(msp.wYear + msp.wMonth) AS wYearMth,
-			ebt.wExpirePeriod,
-			---- Share
-			--SUM((CASE WHEN ebt.wCurrCode = 'HKD' AND ebt.wPointType NOT IN('TRIP_POINT') THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wHKD_SharePoint, --OP#25787,[尊華會]糧單layout修改
-			--SUM((CASE WHEN ebt.wCurrCode = 'CNY' AND ebt.wPointType NOT IN('TRIP_POINT') THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wCNY_SharePoint,
-			--SUM((CASE WHEN ebt.wCurrCode = 'PHP' AND ebt.wPointType NOT IN('TRIP_POINT') THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wPHP_SharePoint,
-			--SUM((CASE WHEN ebt.wCurrCode = 'AUD' AND ebt.wPointType NOT IN('TRIP_POINT') THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wAUD_SharePoint,
-			--SUM((CASE WHEN ebt.wCurrCode = 'TWD' AND ebt.wPointType NOT IN('TRIP_POINT') THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wTWD_SharePoint,
-			--SUM((CASE WHEN ebt.wCurrCode = 'USD' AND ebt.wPointType NOT IN('TRIP_POINT') THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wUSD_SharePoint,
-			---- NonShare
-			--SUM((CASE WHEN ebt.wCurrCode = 'HKD' AND ebt.wPointType IN('TRIP_POINT') THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wHKD_NonSharePoint,
-			--SUM((CASE WHEN ebt.wCurrCode = 'CNY' AND ebt.wPointType IN('TRIP_POINT') THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wCNY_NonSharePoint
-			-- Share
-
-			--OP#25787,[尊華會]糧單layout修改
-			SUM((CASE WHEN ebt.wCurrCode = 'HKD' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wHKD_TripPoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'CNY' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wCNY_TripPoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'PHP' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wPHP_TripPoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'AUD' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wAUD_TripPoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'TWD' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wTWD_TripPoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'USD' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wUSD_TripPoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'KRW' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wKRW_TripPoint
-		FROM cteAllBFTran ebt
-		--INNER JOIN dbo.mCompany mc
-		--		ON mc.wCompNo = ebt.wCompNo
-		INNER JOIN dbo.mSettlePeriod msp
-				ON msp.wPeriodCodeIn = ebt.wPeriodCodeIn
-		INNER JOIN cteAllSettleTran est
-			ON est.wSettleTranNo = ebt.wSettleTranNo
-				AND est.wAgentCodeIn = ebt.wAgentCodeIn
-		WHERE ebt.wItemGrp = 'DRINK'
-			AND ebt.wActionType = ''
-			AND ebt.wAgentCodeIn = @pAgentCodeIn
-			AND est.wYearMth = @pYear + @pMonth
-			AND ebt.wExpirePeriod > @pYear + @pMonth
-		GROUP BY ebt.wAgentCodeIn,
-				(msp.wYear + msp.wMonth),
-				ebt.wExpirePeriod
-
 		ORDER BY (msp.wYear + msp.wMonth)
 	
     

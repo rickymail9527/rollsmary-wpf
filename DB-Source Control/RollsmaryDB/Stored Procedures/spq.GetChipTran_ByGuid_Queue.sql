@@ -183,7 +183,7 @@ AS
 		WHERE
 			ect.wGuid = @pGuid
 			AND ISNULL(ect.wGuid, '') <> ''
-			AND ect.wStoreType IN ( 'STORE_C', 'WIN' )
+			AND ect.wStoreType IN ( 'STORE_C', 'WIN', 'STORE_C_N', 'WIN_N' )
 			AND ect.wTranType = 'CS'
 			AND ect.wIsInternal = 'N';  --不需要算內部數的
 	END;

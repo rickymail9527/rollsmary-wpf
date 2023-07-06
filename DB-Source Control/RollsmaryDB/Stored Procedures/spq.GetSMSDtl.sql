@@ -13,17 +13,48 @@ BEGIN
 
 	WITH cteAllSMSDtl AS
 	(
-		Select RowID, wRefRowID, wAgentCodeIn, wTel, wSendDateTime, wStatus, wSendSMS, wTranID, wReportDateTime, wDoneDateTime,
-		wLang, wSeqNo, wAppsID, wAppsStatus, wAppReadStatus, wSMSProvider,wSource='RollsMary'
-		from eSMSDtl WITH (nolock)
+		SELECT sd.RowID,
+			   sd.wRefRowID,
+			   sd.wAgentCodeIn,
+			   sd.wTel,
+			   sd.wSendDateTime,
+			   sd.wStatus,
+			   sd.wSendSMS,
+			   sd.wTranID,
+			   sd.wReportDateTime,
+			   sd.wDoneDateTime,
+			   sd.wLang,
+			   sd.wSeqNo,
+			   sd.wAppsID,
+			   sd.wAppsStatus,
+			   sd.wAppReadStatus,
+			   sd.wSMSProvider,
+			   wSource = 'RollsMary',
+			   wSender = ''
+		FROM dbo.eSMSDtl sd WITH (NOLOCK)
 		UNION ALL
-		Select RowID, wRefRowID, wAgentCodeIn, wTel, wSendDateTime, wStatus, wSendSMS, wTranID, wReportDateTime, wDoneDateTime,
-		wLang, wSeqNo, wAppsID, wAppsStatus, wAppReadStatus, wSMSProvider,wSource='RollsMary'
-		from arch.vwSMSDtl WITH (nolock)
-		UNION ALL
-	    Select RowID, RefRowID AS wRefRowID, AgentCodeIn AS wAgentCodeIn, Tel AS wTel, SendDateTime AS wSendDateTime, RecStatus AS wStatus, SendSMS AS wSendSMS, TranID AS wTranID, ReportDateTime AS wReportDateTime, DoneDateTime AS wDoneDateTime,
-		Lang AS wLang, SeqNo AS wSeqNo, AppsID AS wAppsID, AppsStatus  AS wAppsStatus, AppReadStatus AS wAppReadStatus, SMSProvider AS wSMSProvide,wSource='SUNERP'
-		from SUNERP.dbo.SMSDtl WITH (nolock)	
+	    SELECT 
+		   ssd.RowID,
+		   ssd.RefRowID AS wRefRowID,
+		   ssd.AgentCodeIn AS wAgentCodeIn,
+		   ssd.Tel AS wTel,
+		   ssd.SendDateTime AS wSendDateTime,
+		   ssd.RecStatus AS wStatus,
+		   ssd.SendSMS AS wSendSMS,
+		   ssd.TranID AS wTranID,
+		   ssd.ReportDateTime AS wReportDateTime,
+		   ssd.DoneDateTime AS wDoneDateTime,
+		   ssd.Lang AS wLang,
+		   ssd.SeqNo AS wSeqNo,
+		   ssd.AppsID AS wAppsID,
+		   ssd.AppsStatus AS wAppsStatus,
+		   ssd.AppReadStatus AS wAppReadStatus,
+		   ssd.SMSProvider AS wSMSProvide,
+		   wSource = 'SUNERP',
+		   ses.Sender AS wSender
+		FROM SUNERP.dbo.SMSDtl ssd WITH (NOLOCK)
+		INNER JOIN SUNERP.dbo.SMS ses WITH (NOLOCK)
+		ON ses.RowID = ssd.RefRowID
 	),
 	cteData AS
 	(
@@ -44,13 +75,16 @@ BEGIN
 			  ,[wSendSMS]
 			  ,[wSMSProvider] 
 			  ,[wSource]
+			  ,[wSender]
 		FROM cteAllSMSDtl AS el
-		WHERE ISNULL(el.wAppsID,'') = '' AND
-			  (el.wRefRowID = @pRefRowID) AND(el.wSource = @pSource OR @pSource='')
+		WHERE ISNULL(el.wAppsID,'') = '' 
+			AND (el.wRefRowID = @pRefRowID) 
+			AND (el.wSource = @pSource OR @pSource='')		
 		),cteCnt as(
-			SELECT COUNT(*) AS wRecordCount FROM cteData
+			SELECT COUNT(*) AS wRecordCount FROM cteData 
 			)
 	SELECT * FROM cteData,cteCnt
+	ORDER BY wSendDateTime;
 END
 
 GO

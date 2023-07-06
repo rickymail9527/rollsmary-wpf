@@ -6,7 +6,7 @@ GO
 CREATE PROCEDURE [spq].[GetFoodDrinkBalSummary] (
 	/*	
 		exec spq.GetFoodDrinkBalSummary '201404', '1000010276', ''
-		exec spq.GetFoodDrinkBalSummary '201405', '1000010180', ''
+		exec spq.GetFoodDrinkBalSummary '202010', '1000010180', ''
 	*/
 	@pYearMth VARCHAR(6),
 	@pAgentCodeIn VARCHAR(14),

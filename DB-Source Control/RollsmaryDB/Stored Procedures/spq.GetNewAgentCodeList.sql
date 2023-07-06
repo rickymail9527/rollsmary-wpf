@@ -81,9 +81,14 @@ BEGIN
 		---- Find LineGrp of AgentCode Parameter
 		SELECT @sLineGrp = wLineGrp
 		FROM mAgent
-		WHERE wStatus != 'T'
-			AND wType = 'AGENT'
-			AND wAgentCode_Src = @pAgentCode
+		WHERE 
+		wStatus != 'T'
+		AND wType = 'AGENT'
+		AND 
+		(wAgentCode_Src = @pAgentCode 
+		OR
+		wLineGrp = 'V' AND wAgentCode_Src LIKE @pAgentCode+'%'
+		)
 	END
 
 	--- Get UserLineGrp
@@ -100,6 +105,12 @@ BEGIN
 		SET @sUserLineGrp = @sLineGrp;
 	END
 
+	-- OP#42939  [Rolipad] 於開戶IPAD加回V線開戶隨機20個戶口號碼選擇 ,  V 線任何情況都要用番 mSysTable 個 VALUE, 唔再睇mCompanyLineGrp
+	IF @sLineGrp = 'V' 
+	BEGIN
+		SET @sUserLineGrp = @sLineGrp;
+	END
+	
 	---- Get AgentCode Display Format
 	SELECT @sAgentCode_DisplayFormat = wValue
 	FROM mSysTable

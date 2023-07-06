@@ -47,6 +47,7 @@ AS
             AS ( SELECT   a.wAgentCodeIn,
                         a.wAgentCode,
                         a.wAgentCode_Display,
+						a.wAgentCode_Old,
                         a.wCName,
                         a.wType,
                         a.wTel,
@@ -71,6 +72,7 @@ AS
                 a.wAgentCodeIn ,
                 a.wAgentCode ,
                 a.wAgentCode_Display ,
+				a.wAgentCode_Old,
                 a.wCName ,
                 a.wType ,
                 a.wIVRPwd ,
@@ -84,7 +86,7 @@ AS
                 '+' + ust.wDialCode + '-' + ust.wTel AS wTel,
 				ust.wAppCode,
 				ust.wSIPNumber,
-				a.wUpLvlAgentCodeIn
+				a.wUpLvlAgentCodeIn		 				
         FROM    cteAgent a
 		LEFT JOIN cteAuthAccess caa
 			ON caa.wAgentCodeIn = a.wAgentCodeIn

@@ -93,7 +93,8 @@ SELECT
 	eit.wRoveUpdBy,
 	eit.wRoveUpdDt,
 	eit.wSourceCurrCode,
-	eit.wSourceFxRate
+	eit.wSourceFxRate,
+	eit.wHoldYearMth
 FROM [RollsMary].[dbo].eIOUTran AS eit
 WHERE 1 = 0;
 

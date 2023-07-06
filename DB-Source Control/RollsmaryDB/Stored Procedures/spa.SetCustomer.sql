@@ -42,6 +42,8 @@ BEGIN
 			@sTelbCustomerID		varchar(25),
 			@sTelbCustomerNumID		varchar(25),
 			@sTelbShadowLoginID		VARCHAR(30),
+			@sRandomCustLoginID		VARCHAR(25),
+			@sTelebetUsedID			VARCHAR(1) = 'Y',
 			@sAgentRowId			bigint,
 			@sAgentXMLStr			nvarchar(max)
 
@@ -93,12 +95,20 @@ BEGIN
 	--  SetUsrSMSGroupSet
 	SELECT
 		wRowNum = ROW_NUMBER() OVER(ORDER BY RowID), 
-		*
+		RowID,
+        wSMSGrp,
+        wAgentCodeIn,
+        wCustomerRid,
+        wOutputType,
+        wStatus,
+		wUpdBy = 1000000000,
+		wUpdDt = dbo.fnUTC8Now(),
+        RecordState
 	INTO
 		#sDataSet_SetUsrSMSGroupSet_Tmp
 	FROM OPENXML (@sDocHandle, 'DataSet/DataSet/UsrSMSGroupSetRecord', 1)
 	WITH (
-		RowID BIGINT, wSMSGrp VARCHAR(50), wAgentCodeIn VARCHAR(14), wCustomerRid BIGINT, wOutputType VARCHAR(10), wStatus CHAR(1), RecordState VARCHAR(1)
+		RowID BIGINT, wSMSGrp VARCHAR(50), wAgentCodeIn VARCHAR(14), wCustomerRid BIGINT, wOutputType VARCHAR(10), wStatus CHAR(1), wUpdBy BIGINT,wUpdDt DATETIME2(7), RecordState VARCHAR(1)
 	)
 
 
@@ -110,7 +120,7 @@ BEGIN
 		#sDataSet_SetUsrSMSTel_Tmp
 	FROM OPENXML (@sDocHandle, 'DataSet/DataSet/UsrSMSTelRecord', 1)
 	WITH (
-		RowID BIGINT, wAgentCodeIn VARCHAR(14), wCustomerRid VARCHAR(14), wType VARCHAR(10), wUserLineGrp NVARCHAR(10), wDialCode VARCHAR(5), wTel VARCHAR(20), wSMSGrp VARCHAR(50), wCountryCode CHAR(3), RecordState VARCHAR(1)
+		RowID BIGINT, wAgentCodeIn VARCHAR(14), wCustomerRid VARCHAR(14), wType VARCHAR(10), wUserLineGrp NVARCHAR(10), wDialCode VARCHAR(5), wTel VARCHAR(20), wSMSGrp VARCHAR(50), wCountryCode CHAR(3),wSunBinding char(1),wUpdBy BIGINT,wUpdDt DATETIME2(7),wStatus CHAR(1), RecordState VARCHAR(1)
 	)
 
 	IF EXISTS (SELECT 1 FROM #sDataSet_SetCustomer AS sdssc WHERE sdssc.wIsCertification = 'Y' AND (ISNULL(sdssc.wIDNo, '') = '' OR ISNULL(sdssc.wIDType, '') = ''))
@@ -121,7 +131,6 @@ BEGIN
 			RAISERROR (@pErrMsg, 11, 1)
 		END
 	END
-
 	BEGIN TRY
 		-- Try to make the transaction scope as small as possible to reduce locking	
 	    IF @sBeginTranCount = 0 BEGIN
@@ -141,7 +150,79 @@ BEGIN
 			FROM #sDataSet_SetCustomer WHERE wRowNum = @sRuningIndex;
 
 			SELECT TOP 1 @sAgentCode_Old = wAgentCode_Old, @sAgentCode = wAgentCode, @sAgentCode_Src = wAgentCode_Src  FROM [dbo].[mAgent] WHERE wAgentCodeIn = @pAgentCodeIn;
+/*
+			--op#45027 開戶/使用限制
+			IF(@pIsSetCustomerID = 'Y')
+			BEGIN
+				CREATE TABLE #sAgentShareList (
+					wAgentCodeIn VARCHAR(14)
+				)
 
+				INSERT INTO #sAgentShareList
+				(
+				    wAgentCodeIn
+				)
+				EXEC spq.GetAgentShareList @pShowDirectDownLine = 'Y', -- varchar(14)
+				                           @pShowAllDownLine = 'Y'     -- varchar(14)
+
+				IF(
+					SELECT COUNT(1)
+					FROM #sAgentShareList
+					WHERE wAgentCodeIn = @pAgentCodeIn
+				) = 0
+				AND
+				(
+					SELECT COUNT(1) 
+					FROM dbo.mAgent ma
+					WHERE ma.wAgentCodeIn = @pAgentCodeIn
+						AND ma.wShareGrp = 'JJE'
+				) = 0
+				BEGIN
+					SET @pErrCode = 4011
+					SET @pErrMsg = N'戶口身份限制'
+					RAISERROR(@pErrMsg, 11, 1)
+				END
+
+				IF(
+					SELECT COUNT(1) 
+					FROM dbo.mAgent ma
+					WHERE ma.wAgentCode = @sAgentCode
+						AND ma.wStatus <> 'T'
+						AND ma.wIDType IN ('ID', 'PERMIT', 'HKID', 'MOID','CNID')
+				) > 0
+				BEGIN
+					SET @pErrCode = 4011
+					SET @pErrMsg = N'戶口身份限制'
+					RAISERROR(@pErrMsg, 11, 1)
+				END
+
+				IF(
+					SELECT COUNT(1) 
+					FROM dbo.mAgent ma
+					INNER JOIN dbo.eUsrSMSTel eust
+						ON eust.wAgentCodeIn = ma.wAgentCodeIn
+					WHERE ma.wAgentCode = @sAgentCode
+						AND ma.wStatus <> 'T'
+						AND eust.wDialCode IN ('86')
+				) > 0
+				BEGIN
+					SET @pErrCode = 4012
+					SET @pErrMsg = N'戶口電話限制'
+					RAISERROR(@pErrMsg, 11, 1)
+				END
+
+				IF(
+					SELECT COUNT(1) 
+					FROM #sDataSet_SetUsrSMSTel_Tmp sdssustt
+					WHERE sdssustt.wDialCode IN ('86')
+				) > 0
+				BEGIN
+					SET @pErrCode = 4012
+					SET @pErrMsg = N'戶口電話限制'
+					RAISERROR(@pErrMsg, 11, 1)
+				END
+			END
+*/          
 			--Update wTelbCustomerID(電投客戶);
 			---- Create the variables for the random number generation for shadow id
 			DECLARE @Random INT;
@@ -178,6 +259,23 @@ BEGIN
 
 			IF @pIsSetCustomerID = 'Y' AND ISNULL(@pAgentCodeIn,'') <> '' AND ISNULL(@pTelbCustomerID,'') = ''
 			BEGIN
+				WHILE (@sTelebetUsedID = 'Y')
+				BEGIN 
+					SET @sRandomCustLoginID = RIGHT('000000' + Cast(CEILING(RAND()*999999) AS VARCHAR), 6)  
+
+					IF (SELECT COUNT(1) 
+						FROM dbo.mCustomer mc
+						WHERE mc.wIsTelbet = 'Y'
+							AND (mc.wTelbCustomerID = @sRandomCustLoginID OR mc.wTelbCustomerNumID = @sRandomCustLoginID )
+						) = 0
+					BEGIN
+						SET @sTelebetUsedID = 'N'
+						SET @sTelbCustomerID = @sRandomCustLoginID
+						SET @sTelbCustomerNumID = @sRandomCustLoginID
+					END
+				END
+                
+				/*
 				--EXEC dbo.spaGetCustomerLoginSeqNo @pAgentCodeIn, @sTelbCustNextRowId OUTPUT;
 				EXEC spa.GetCustomerLoginSeqNo @pAgentCodeIn, @sUpLvlCustomerRid, @sTelbAcctVer, @sTelbCustNextRowId OUTPUT;
 				IF (ISNULL(@sUpLvlCustomerRid, 0) = 0)
@@ -192,13 +290,14 @@ BEGIN
 
 					SET @sTelbCustomerID = @sUpLvlCustomerID + '-' + CASE WHEN (@sTelbCustNextRowId > 999) THEN CAST(@sTelbCustNextRowId AS VARCHAR(10)) ELSE [dbo].[fnFillZero] (@sTelbCustNextRowId, 3) END + (CASE WHEN (@sPlatform = 'SCDN') THEN '-V' WHEN (@sPlatform = 'SCPP') THEN '-C' ELSE '' END);	
 					SET @sTelbCustomerNumID = @sUpLvlCustomerNumID + CASE WHEN (@sTelbCustNextRowId > 999) THEN CAST(@sTelbCustNextRowId AS VARCHAR(10)) ELSE [dbo].[fnFillZero] (@sTelbCustNextRowId, 3) END + (CASE WHEN (@sPlatform = 'SCDN') THEN 'V' WHEN (@sPlatform = 'SCPP') THEN 'C' ELSE '' END);
-				END
-                				
+				END	
+					
 				IF ((SELECT COUNT(1) FROM dbo.mTelebetComp mtc WHERE mtc.wAgentCodeIn = @pAgentCodeIn) = 1)
 				BEGIN
 					SELECT TOP 1 @sGameOpUserIdPreFix = wGameOpUserIdPreFix FROM dbo.mTelebetComp mtc WHERE mtc.wAgentCodeIn = @pAgentCodeIn
 					SET @sGameOpUserId = @sGameOpUserIdPreFix + CASE WHEN (@sTelbCustNextRowId > 9999) THEN CAST(@sTelbCustNextRowId AS VARCHAR(10)) ELSE [dbo].[fnFillZero] (@sTelbCustNextRowId, 4) END + (CASE WHEN (@sPlatform = 'SCDN') THEN '-V' WHEN (@sPlatform = 'SCPP') THEN '-C' ELSE '' END);
 				END 
+                */	
 
 				UPDATE #sDataSet_SetCustomer 
 				SET wTelbCustomerID = @sTelbCustomerID, 
@@ -579,7 +678,14 @@ BEGIN
 		DROP TABLE #sAgent
 	IF object_id('tempdb..#sRoveCust') IS NOT NULL
 		DROP TABLE #sRoveCust
+	IF object_id('tempdb..#sAgentShareList') IS NOT NULL
+		DROP TABLE #sAgentShareList
+		
 	
 END
+
+
+
+
 
 GO

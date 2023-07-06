@@ -809,7 +809,7 @@ BEGIN
 			sis.wAgentLevel01, sis.wAgentLevel02, sis.wAgentLevel03, sis.wAgentLevel04, 
 			sis.wAgentLevel05, sis.wAgentLevel06, sis.wAgentLevel07,
 			sis.wAgentLevel08, sis.wAgentLevel09, sis.wAgentLevel10,
-			sis.wLineGrp, sd.wAgentCode_Display,sis.wCurrCode,sis.wFxRate, isnull(sis.wSettleCurrCode,''), u.wCName as wUpdCName, sis.wRemark
+			sis.wLineGrp, sd.wAgentCode_Display,sis.wCurrCode,sis.wFxRate, isnull(sis.wSettleCurrCode,''), ISNULL(u.wCName,'') as wUpdCName, sis.wRemark
 			, sis.wItemSetCodeIn, sis.wSettleType, sis.wUpdBy, sis.wUpdDt, sis.wUpdBy_Drink, sis.wUpdDt_Drink,  
 			sis.wRewardsCodeIn01, sd.wRewardsCode01 AS wRewardsAgentCode01, sis.wRewardsCommRate01, sis.wRewardsDrinkRate01
 		From #sSettleItemSetDtlTemp sd 

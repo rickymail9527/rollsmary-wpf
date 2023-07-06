@@ -27,7 +27,8 @@ CREATE PROCEDURE [spa].[SetProcessAgentProfileCommSet]
 	2019-08-08 10:00:14 因爲Sync Data有問題, 暫去掉DefaultCommRate Check ***s***
 	2019-08-09 12:04:05 修改AgentProfileCommSet 本次操作未執行前已經有數據重複時的提示 ***s***
 	2019-08-31 11:47:25 Mary 佣金設定每月最後一天也可以改佣金UpdDataSource= MARY_UPDATE_COMMISSION_SETTING [spa].[SetSettleItemSet]-->[spa].[SetProcessUpdateCommissionSettingToAgentProfileCommSet] ***s***
-	 
+	2020-07-27 OP#29498, eSettleItemSet 改為用 eSettleItemSetV2， 去掉wChipCode
+
 	*/
 	  @pBaseJson NVARCHAR(MAX),--TestMode,NonceToken & LastUpdDT
       @pJson NVARCHAR(MAX) ,    
@@ -363,11 +364,12 @@ AS
 						CageCodeIn = esis.wCageCodeIn,
 						CurrCode = esis.wCurrCode,
 						DefaultCommRate = (ISNULL(esis.wCommRate02,0) + ISNULL(esis.wCommRate10,0)) * 10
-					FROM RollsMary.dbo.eSettleItemSet esis
-						INNER JOIN RollsMary.dbo.mChip mc2 ON mc2.wChipCode = esis.wChipCode AND mc2.wCompNo = esis.wCompNo
+					FROM RollsMary.dbo.eSettleItemSetV2 esis
+						--INNER JOIN RollsMary.dbo.mChip mc2 ON mc2.wCompNo = esis.wCompNo AND  mc2.wChipCode = esis.wChipCode  --2020-06-28, OP#29498, eSettleItemSet 改為用 eSettleItemSetV2， 去掉wChipCode
 						INNER JOIN RollsMary.dbo.mCompany mc ON mc.wCompNo = esis.wCompNo
 					WHERE esis.wExpireYearMth = '' AND mc.wNotForRolling = 0 AND esis.wType = 'D'
-						AND mc2.wChipType IN ('A','AB') AND esis.wRollTypeCode IN ('CI', 'C', 'S') AND esis.wLineGrp = '' AND (ISNULL(esis.wCommRate02,0) + ISNULL(esis.wCommRate10,0)) * 10 > 0
+					    AND esis.wRollTypeCode IN ('CI', 'C', 'S') AND esis.wLineGrp = '' AND (ISNULL(esis.wCommRate02,0) + ISNULL(esis.wCommRate10,0)) * 10 > 0
+						AND esis.wCompNo IN (SELECT wCompNo FROM RollsMary.dbo.mChip WHERE wChipType IN ('A','AB'))  --AND mc2.wChipType IN ('A','AB')
 					GROUP BY mc.wLocationGrp, esis.wCompNo, esis.wCageCodeIn, esis.wCurrCode, esis.wRollTypeCode, esis.wCommRate02, esis.wCommRate10 ,esis.wAgentCodeIn
 					ORDER BY mc.wLocationGrp, esis.wCompNo, esis.wCageCodeIn, esis.wCurrCode, esis.wRollTypeCode, esis.wCommRate02, esis.wCommRate10, esis.wAgentCodeIn;
 
@@ -391,7 +393,7 @@ AS
 						@sThisMonthEndDate DATE;				
 				SELECT @sThisMonthEndDate = msp.wEndDateTime FROM RollsMary.dbo.mSettlePeriod msp WITH(NOLOCK)
 				WHERE msp.wCompNo = 95 AND @sNowDate BETWEEN msp.wStartDateTime AND msp.wEndDateTime;
-				IF ISNULL(@sUpdDataSource,'') <> 'MARY_UPDATE_COMMISSION_SETTING' AND  @sThisMonthEndDate = @sNowDate
+				IF ISNULL(@sUpdDataSource,'')  <> 'MARY_UPDATE_COMMISSION_SETTING' AND  @sThisMonthEndDate = @sNowDate
 				BEGIN
 					SET @pErrMsg = N'每月最後一天為月結日,,不能修改下月佣金設定'
 					SET @pErrCode = 100301 
@@ -1709,29 +1711,4 @@ AS
 			DROP TABLE #sDefaultCommRateCurrCode_SetProcessAgentProfileCommSet;
 
     END;
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'佣金設定Table', 'SCHEMA', N'spa', 'PROCEDURE', N'SetProcessAgentProfileCommSet', NULL, NULL
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'
-{
-
-       "RowID": 0,
-       "CrtTimestamp": "2019-06-20 11:33:23.467",
-       "AgentCodeIn": "1000010180",
-        "ProfileTranType": "I",
-       "BaseLevel": 1,
-       "UseAdvanced": "Y",
-       "LocationGrp": "all",
-       "CompNo": 0,
-       "CageCodeIn": "",
-       "CageYear": "2019",
-       "CageMonth": "06",
-       "CurrCode": "",
-       "RollTypeGroup": "CAPTITAL",
-       "CommRate": 0,
-       "HavePoint": "Y",
-       "RecStatus": "A",
-       "UpdBy": 0,
-       "UpdDT": "2019-06-20 11:33:23.467",
-      "RecordState":"I"}', 'SCHEMA', N'spa', 'PROCEDURE', N'SetProcessAgentProfileCommSet', 'PARAMETER', N'@pJson'
 GO

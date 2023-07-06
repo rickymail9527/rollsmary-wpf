@@ -102,7 +102,7 @@ BEGIN
 			  FOR XML RAW('Record'), ROOT('DataSet'));
 
 			
-			EXEC [spa].[SetAgentExt] @dExtDataXml, 'U', @sRowCompNo, 'Y', '', @pRtnCode, @pErrMessage;
+			EXEC [spa].[SetAgentExt] @dExtDataXml, 'U', @sRowCompNo, 'Y', '',NULL, @pRtnCode, @pErrMessage;
 	END
 	ELSE
 	BEGIN
@@ -113,7 +113,7 @@ BEGIN
 			   @pUpdBy AS wUpdBy, 
 			   dbo.fnUTC8Now() AS wUpdDt
 			   FOR XML RAW('Record'), ROOT('DataSet'));
-		EXEC [spa].[SetAgentExt] @dExtDataXml, 'I', @sRowCompNo, 'Y', '', @pRtnCode, @pErrMessage
+		EXEC [spa].[SetAgentExt] @dExtDataXml, 'I', @sRowCompNo, 'Y', '',NULL, @pRtnCode, @pErrMessage
 
 	END
   

@@ -3,14 +3,6 @@ GO
 SET ANSI_NULLS ON
 GO
 
-
-
-
-
-
-
-
-
 CREATE VIEW [vipRpt].[vwAgentRollTran_VIP]
 --2019-05-27 eTelebetTranInfo_EasyBet 是給他們同來拿EASTBET 的WINLOSS 跟ROLLING 需要加上E城數據
 AS
@@ -50,7 +42,7 @@ AS
 				SUM(CASE WHEN ertd.wSetType = 'KEY' THEN ertdr.wRollRatio ELSE 0 END) AS wRoll_Key_Total,
 				SUM(CASE WHEN ertd.wSetType = 'KEY' THEN ertdr.wRollRatio * ertd.wFxRate * ertd.wFxRateChip ELSE 0 END) AS wRoll_Key_Total_HKD,
 				--
-				MAX(ertd.wYear) + MAX(ertd.wMonth) AS wYearMth,
+				MAX(ertd.wYear + ertd.wMonth) AS wYearMth,
 				ert.wShowType
 			FROM dbo.eRollTranDtl ertd
 			INNER JOIN dbo.eRollTranDtlRatio ertdr
@@ -60,6 +52,8 @@ AS
 				ISNULL(ertd.wSettleInstantTranNo, '') = '' --AND 
 				--ISNULL(ert.wTelbSessionID,'') = '' AND
 				--ert.wShowType NOT IN ('E','BE')
+				AND (ISNULL(ert.wInDateTime,GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)) OR ISNULL((CASE WHEN ert.wOutDateTime IS NULL AND ert.wStatus = 'C' THEN ert.wUpdDt ELSE ert.wOutDateTime END),GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)))
+
 			GROUP BY
 				ertd.wTranNo,ertd.wAgentCodeIn,ertd.wCompNo,ertd.wCurrCode,ert.wShowType,ert.wInDateTime,ert.wOutDateTime
 		),
@@ -94,7 +88,7 @@ AS
 			SELECT eods.wAgentCodeIn, eods.wCompNo, MIN(eods.wDate) AS wStartDate,MAX(eods.wDate) AS wEndDate, eods.wCapitalCurrCode, eods.wRefNo, 
 				SUM(eods.wCapital * ( eods.wMutiplyPercentage / 100 )) AS wCapital, SUM(eods.wRolling * ( eods.wMutiplyPercentage / 100 )) AS wRolling, 
 				SUM(eods.wWinLoss * ( eods.wMutiplyPercentage / 100 )) AS wWinLoss,
-				MAX(sp.wYear) + MAX(sp.wMonth) AS wYearMth
+				MAX(sp.wYear + sp.wMonth) AS wYearMth
 			FROM opt.eOPTranDtlSection eods
 			LEFT JOIN dbo.mSettlePeriod sp ON sp.wPeriodCodeIn = eods.wPeriodCodeIn
 			GROUP BY eods.wAgentCodeIn, eods.wCompNo, eods.wCapitalCurrCode, eods.wRefNo
@@ -104,7 +98,7 @@ AS
 			SELECT eftd.wAgentCodeIn, eftd.wCompNo, eft.wStartDate, eft.wUpdDt AS wEndDate, eftd.wCapitalCurrCode, eft.wRefNo,
 				SUM(eftd.wCapital) AS wCapital, SUM(eftd.wRolling) AS wRolling,
 				SUM(eftd.wWinLoss) AS wWinLoss,
-				MAX(sp.wYear) + MAX(sp.wMonth) AS wYearMth
+				MAX(sp.wYear + sp.wMonth) AS wYearMth
 			FROM dbo.eForeignTranDtl eftd
 			INNER JOIN dbo.eForeignTran eft ON eft.RowID = eftd.wForeignTranRID
 			LEFT JOIN dbo.mSettlePeriod sp ON sp.wPeriodCodeIn = eftd.wPeriodCodeIn
@@ -249,7 +243,11 @@ AS
 		--2019-05-27 eTelebetTranInfo_EasyBet 是給他們同來拿EASTBET 的WINLOSS 跟ROLLING 需要加上E城數據
 		LEFT JOIN cteRollingWinLossAll wlEasy ON wlEasy.wRollRowID=ert.RowID
 		--LEFT JOIN cteRollingWinLossEasyBet wlEasy ON wlEasy.wRollRowID=ert.RowID
-		
+		WHERE (
+				ISNULL(crt.wInDateTime,GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0))
+			OR 
+				ISNULL((CASE WHEN crt.wOutDateTime IS NULL AND ert.wStatus = 'C' THEN ert.wUpdDt ELSE crt.wOutDateTime END),GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0))
+		)
 		UNION
 		SELECT cfd.wRefNo, cfd.wAgentCodeIn, cfd.wCompNo, cfd.wStartDate AS wInDateTime, cfd.wEndDate AS wOutDateTime, cfd.wCapitalCurrCode,
 			ISNULL(cmr.wFxRate,1) AS wFxRate, 'F' AS wType,
@@ -270,6 +268,7 @@ AS
 			ISNULL(cfd.wWinLoss,0), ISNULL(cfd.wWinLoss,0) * ISNULL(cmr.wFxRate,1) AS wWinLoss_HKD
 		FROM cteForeignData cfd
 		LEFT JOIN cteMonthRate cmr ON cfd.wYearMth = cmr.wYearMth AND cmr.wCurrCode = cfd.wCapitalCurrCode
+		WHERE (ISNULL(cfd.wStartDate,GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)) OR ISNULL(cfd.wEndDate,GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)))
 		UNION 
 		SELECT cod.wRefNo, cod.wAgentCodeIn, cod.wCompNo, cod.wStartDate AS wInDateTime,cod.wEndDate AS wOutDateTime, cod.wCapitalCurrCode,
 			ISNULL(cmr.wFxRate,1) AS wFxRate, 'Y' AS wType,
@@ -290,11 +289,9 @@ AS
 			ISNULL(cod.wWinLoss,0), ISNULL(cod.wWinLoss,0) * ISNULL(cmr.wFxRate,1) AS wWinLoss_HKD
 		FROM cteOperateData cod
 		LEFT JOIN cteMonthRate cmr ON cod.wYearMth = cmr.wYearMth AND cmr.wCurrCode = cod.wCapitalCurrCode
+		WHERE (ISNULL(cod.wStartDate,GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)) OR ISNULL(cod.wEndDate,GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)))
 		)
-		SELECT * FROM cteRollResult crr
-
-
-
+		SELECT * FROM cteRollResult crr WHERE (ISNULL(crr.wInDateTime,GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)) OR ISNULL(crr.wOutDateTime,GETDATE()) >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0)))
 
 
 GO

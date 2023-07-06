@@ -44,7 +44,7 @@ BEGIN TRY
 	--SELECT * FROM  @dbml
 	--RETURN 
 	declare @vProc nvarchar(50) = 'spa.eRollTranRecordInsertXML'
-    declare @vKey bigint, @vCheck int, @vNow datetime2 = getdate()
+    declare @vKey bigint, @vCheck int, @vNow datetime2 = dbo.fnUTC8Now()
     declare @vAllowCreate int, @vAllowRead int, @vAllowUpdate int, @vAllowDelete int
 	declare @vToken varchar(50), @vServerId varchar(50), @vSessionUserId int, @vSessionTime datetime2, @vSessionCulture varchar(10)	
     declare @key int, @vCount int
@@ -135,7 +135,18 @@ BEGIN TRY
     declare @sCurrCode varchar(3), @sPlayType varchar(10), @sChipCode varchar(10), @sSettleCurrCode VARCHAR(3)
 
     DECLARE @sIsOperateTran		VARCHAR(1) = 'N'
+	DECLARE @sPropsChipAgentCodeIn VARCHAR(14),
+			@sPropsChipSCMv3AgentCodeIn VARCHAR(14)
     DECLARE @sIsSendToSunPeople	VARCHAR(1) = 'N'
+
+	SELECT @sPropsChipAgentCodeIn = mst.wValue 
+	FROM dbo.mSysTable mst
+	WHERE mst.wItemCode = 'PROPS_CHIP_ACCT'
+
+	--PROPS_CHIP_ACCT_SCMV3
+	SELECT @sPropsChipSCMv3AgentCodeIn = mst.wValue 
+	FROM dbo.mSysTable mst
+	WHERE mst.wItemCode = 'PROPS_CHIP_ACCT_SCMV3'
 
 	set @pErrMessage = '(INCOMPLETE)'
     
@@ -295,6 +306,23 @@ BEGIN TRY
 							 ELSE '' END
 		END
 	END
+	--2019-03-31 因柴戶口(JJ88889:9500031230)在賬房轉碼時會報Error，說轉碼組合不存在，原因是因爲改了ShowType  
+	 ---So作出以下修改：Save時Check到是柴戶口，並且ChipCode爲'TB'或'NEB'，'EC'時，ShowType變改爲E
+	IF (@wAgentCodeIn IN(@sPropsChipAgentCodeIn,@sPropsChipSCMv3AgentCodeIn))
+	BEGIN
+		IF @wChipCode IN('TB','NEB','EC') AND @pShowType NOT IN('E','BE')
+		BEGIN
+			SET @pShowType = 'E';
+		END
+
+		---2019-04-01 Save時Check到是柴戶口， 加上越南場館(51)的籌碼需要使用HKDCNYB，ShowType變改爲E
+		IF @wCompNo = 51 AND @wChipCode = 'HKDCNYB' AND @pShowType NOT IN('E','BE')
+		BEGIN
+			SET @pShowType = 'BE';
+		END
+
+	END
+	--End 2019-03-31 修改
 	SET @pChipType = CASE WHEN ISNULL(@pShowType,'') IN ('','BX') THEN 'A' ELSE 'B' END
 	--------------------------------------------------------------------
 
@@ -426,7 +454,7 @@ BEGIN TRY
 	set @pErrMessage = N'(BPlay Check)'
 	-- END BPlay Checking ----------------------------------------------------------------------------------------
 	
-	set @wUpdDt = getdate()
+	set @wUpdDt = dbo.fnUTC8Now()
 	set @wRollDateTime = @wUpdDt 
 
 	set @wCashAmt = isnull(@wCashAmt,0)
@@ -1308,7 +1336,7 @@ BEGIN TRY
             wYear = dbo.fnGetPeriodCodeInYearMth(@sPeriodCodeIn, 'Y', 'N'), wMonth = dbo.fnGetPeriodCodeInYearMth(@sPeriodCodeIn, 'N', 'Y'), 
             wSettleInstantTranNo = @wSettleInstantTranNo, wCurrCode = @wCurrCode, wFxRate = @wFxRate, wIsMthInterestRoll = @wIsMthInterestRoll,
             wIsLocalCapital = @wIsLocalCapital, wFxRateChip = @wFxRateChip, wRollingHKD = @wRollingHKD, wTelbSessionID= '', wRollSource = ISNULL(@wRollSource,''), wGuid = ISNULL(@wGuid,''),
-			wSettleCurrCode = @wSettleCurrCode, wSettleInstantRefNo = @wSettleInstantRefNo, wPlaceUpdBy = @wPlaceUpdBy
+			wSettleCurrCode = @wSettleCurrCode, wSettleInstantRefNo = @wSettleInstantRefNo, wPlaceUpdBy = @wPlaceUpdBy, wSection = @sSection
 		FOR XML RAW('Record'), ROOT('DataSet'))
        -- PRINT CAST ( @sRollTranDtlXML AS NVARCHAR(MAX)) + 'ABC'
         PRINT @wRollDateTime
@@ -2030,6 +2058,7 @@ IF OBJECT_ID('tempdb..#sMDAgentLst') IS NOT NULL
 	DROP TABLE #sMDAgentLst	
 
 /*ENDREGION*/
+
 
 
 

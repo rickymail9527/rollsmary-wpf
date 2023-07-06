@@ -75,7 +75,7 @@ BEGIN
 			AND 
 				e.wDate BETWEEN @sFromDate AND @sToDate 
 			AND
-        		wTranType IN ('SO','IO','CIO')
+        		wTranType IN ('SO','IO','CIO','PO')
 			AND
         		e.wStatus = 'O'
 			UNION ALL
@@ -116,6 +116,4 @@ BEGIN
 	IF OBJECT_ID('tempdb..#subAgentCodeInRolling') IS NOT NULL
 		DROP TABLE #subAgentCodeInRolling
 END
-GO
-GRANT EXECUTE ON  [apiGet].[UO_GetAgentMarkerRank] TO [ITUserSU]
 GO

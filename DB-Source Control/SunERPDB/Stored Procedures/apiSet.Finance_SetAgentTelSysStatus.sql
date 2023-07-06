@@ -81,6 +81,12 @@ BEGIN
 			RAISERROR (@pErrMsg, 16, 1);
 		END
 
+		IF NOT EXISTS( SELECT 1 FROM Rollsmary.dbo.eUsrSMSTel WHERE wAgentCodeIn = @pAgentCodeIn AND wDialCode = @pDialCode AND wTel = @pTel AND wSMSGrp = 'TEL_GRP_APP' AND wStatus <> 'T') BEGIN
+			SET @pErrCode = 8020
+			SET @pErrMsg = 'ERR_RECORDS_NOT_EXISTS'
+			RAISERROR (@pErrMsg, 16, 1);
+		END
+
 		IF @pSysStatus = 'T' AND NOT EXISTS( SELECT 1 FROM SUNERP.dbo.FinanceAppsLoginInfo WHERE AgentCodeIn = @pAgentCodeIn AND DialCode = @pDialCode AND Tel = @pTel AND SysStatus IN ('A', 'I') AND IsActive = 'Y') BEGIN
 			SET @pErrCode = 8014
 			SET @pErrMsg = 'ERR_AGENT_IS_TERMINATE'

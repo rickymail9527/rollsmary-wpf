@@ -5,6 +5,7 @@ CREATE TABLE [dbo].[TelebetWalletTran]
 [CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [CageDate] [date] NOT NULL,
 [CageShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[PitDate] [date] NOT NULL CONSTRAINT [DF_TelebetWalletTran_PitDate] DEFAULT ([dbo].[fnUTC8Now]()),
 [CrtTimestamp] [datetime2] NOT NULL,
 [AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [TranType] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
@@ -27,7 +28,7 @@ CREATE TABLE [dbo].[TelebetWalletTran]
 [UpdBy] [bigint] NOT NULL,
 [AuthBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL,
-[PitDate] [date] NOT NULL CONSTRAINT [DF_TelebetWalletTran_PitDate] DEFAULT ([dbo].[fnUTC8Now]())
+[GrpTotAmount] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetWalletTran_GrpTotAmount] DEFAULT ((0))
 )
 GO
 SET QUOTED_IDENTIFIER ON
@@ -102,5 +103,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetWalletTran] ADD CONSTRAINT [PK_TelebetWalletTran] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[TelebetWalletTran] ADD CONSTRAINT [PK_TelebetWalletTran] PRIMARY KEY CLUSTERED ([RowID])
 GO

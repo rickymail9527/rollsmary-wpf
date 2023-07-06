@@ -21,12 +21,14 @@ BEGIN
 		cp.CompNo,
         cp.CageCodeIn,
         COUNT(cp.PitTranRID) AS RecCount,
-		'PIT' AS RefreshType
+		'PIT' AS RefreshType,
+		MAX(cp.UpdDT) AS UpdDT
 	FROM ctePit cp
 	GROUP BY 
 		cp.CompNo,
         cp.CageCodeIn
 
 END;
+
 
 GO

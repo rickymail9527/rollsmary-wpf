@@ -85,7 +85,7 @@ BEGIN
                eust.wTel AS Tel,
                eust.wSMSGrp AS SMSGrp
 		FROM RollsMary.dbo.eUsrSMSTel AS eust WITH (NOLOCK)
-		WHERE eust.wStatus <> 'T'
+		WHERE eust.wStatus = 'A'
     -- UNION ALL
     -- SELECT RowID, wAgentCodeIn, wCustomerRid, wUserLineGrp, wDialCode, wTel, wSMSGrp, wType FROM arch.vwUsrSMSTel AS vust WITH (nolock)
     ),
@@ -129,7 +129,7 @@ BEGIN
         ON eus.AgentCodeIn = ta.wAgentCodeIn
            AND @pType = 'AGENT'
     LEFT JOIN cteAllUsrSMSGroupSet AS euss1
-        ON euss1.SMSGrp = mus.SMSGrp
+        ON euss1.SMSGrp = IIF(mus.SMSGrp = 'SMS_GRP_MTB','SMS_GRP_TELEBET', mus.SMSGrp)
            AND euss1.OutputType = 'APP_SC'
            AND
            (
@@ -150,7 +150,7 @@ BEGIN
                )
            )
     LEFT JOIN cteAllUsrSMSGroupSet AS euss2
-        ON euss2.SMSGrp = mus.SMSGrp
+        ON euss2.SMSGrp = IIF(mus.SMSGrp = 'SMS_GRP_MTB','SMS_GRP_TELEBET', mus.SMSGrp)
            AND euss2.OutputType = 'APP_UO'
            AND
            (
@@ -163,7 +163,7 @@ BEGIN
            )
            AND
            (
-               euss1.CustomerRID = @pCustomerRid
+               euss2.CustomerRID = @pCustomerRid
                OR
                (
                    @pCustomerRid = 0
@@ -171,7 +171,7 @@ BEGIN
                )
            )
     LEFT JOIN cteAllUsrSMSGroupSet AS euss3
-        ON euss3.SMSGrp = mus.SMSGrp
+        ON euss3.SMSGrp = IIF(mus.SMSGrp = 'SMS_GRP_MTB','SMS_GRP_TELEBET', mus.SMSGrp)
            AND euss3.OutputType = 'SMS_UO'
            AND
            (
@@ -184,7 +184,7 @@ BEGIN
            )
            AND
            (
-               euss1.CustomerRID = @pCustomerRid
+               euss3.CustomerRID = @pCustomerRid
                OR
                (
                    @pCustomerRid = 0
@@ -192,7 +192,7 @@ BEGIN
                )
            )
     LEFT JOIN cteAllUsrSMSGroupSet AS euss4
-        ON euss4.SMSGrp = mus.SMSGrp
+        ON euss4.SMSGrp = IIF(mus.SMSGrp = 'SMS_GRP_MTB','SMS_GRP_TELEBET', mus.SMSGrp)
            AND euss4.OutputType = 'SUNPEOPLE'
            AND
            (
@@ -205,7 +205,7 @@ BEGIN
            )
            AND
            (
-               euss1.CustomerRID = @pCustomerRid
+               euss4.CustomerRID = @pCustomerRid
                OR
                (
                    @pCustomerRid = 0
@@ -213,7 +213,7 @@ BEGIN
                )
            )
     LEFT JOIN cteAllUsrSMSGroupSet AS euss5
-        ON euss5.SMSGrp = mus.SMSGrp
+        ON euss5.SMSGrp = IIF(mus.SMSGrp = 'SMS_GRP_MTB','SMS_GRP_TELEBET', mus.SMSGrp)
            AND euss5.OutputType = 'SUNPPL_ID'
            AND
            (
@@ -226,7 +226,7 @@ BEGIN
            )
            AND
            (
-               euss1.CustomerRID = @pCustomerRid
+               euss5.CustomerRID = @pCustomerRid
                OR
                (
                    @pCustomerRid = 0
@@ -279,6 +279,9 @@ BEGIN
         DROP TABLE #tmpAgent;
 
 END;
+
+
+
 
 
 

@@ -19,7 +19,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetFreezeMarkerDtl]
 
 	@pAgentCodeIn VARCHAR(14),
 	@pCurrCode VARCHAR(3),
-	@pIncludeDown VARCHAR(1) --包下線類型(S(自己)/D(只是下線)/A(自己+下線)
+	@pIncludeDown VARCHAR(1), --包下線類型(S(自己)/D(只是下線)/A(自己+下線)
+	@pAppType VARCHAR(20)=''
 )
 AS
 BEGIN
@@ -91,6 +92,42 @@ BEGIN
             (@pIncludeDown = 'A')
 		  )
 
+	---------------------------------------------------------------------------------------------------
+    --匯率
+	CREATE TABLE #tmpCurrRate
+	(
+		wCurrCode VARCHAR(3),
+		wCName NVARCHAR(30),
+		wEName VARCHAR(30),
+		wFxRate DECIMAL(18,6),
+		wFxRateDivide DECIMAL(18,6),
+		wFxRate_Mth DECIMAL(18,6),
+		wFxRateDivide_Mth DECIMAL(18,6),
+		wToCurrCode VARCHAR(3),
+		wCurrCodeAvailable CHAR(1)
+	)	
+
+	---------------------------------------------------------------------------------------------------------------------
+	--匯率
+	INSERT INTO #tmpCurrRate        
+	SELECT * FROM Rollsmary.[dbo].[fnGetCurrList_All]('HKD', '', NULL, '')
+	
+	---------------------------------------------------------------------------------------------------------------------
+	-- AppType Handle
+	DECLARE @sCompList TABLE
+    (
+		wCompNo INT
+	)
+
+	INSERT INTO @sCompList
+	(
+	    wCompNo
+	)
+	SELECT mc.wCompNo 
+	FROM Rollsmary.dbo.mCompany mc
+	WHERE (@pAppType = 'MACAU' OR mc.wLocation <> 'macau' OR @pAppType = '') 
+		AND (@pAppType = 'INTERNATIONAL' OR mc.wLocation = 'macau' OR @pAppType = '')
+
 	--------------------------------------------------------------------------------------------------------------------
 
 	;WITH cteData AS(
@@ -101,24 +138,26 @@ BEGIN
 				ect.wTranType,
 				ect.wIOURefNo,
 				ect.wIOUType,
-				ect.wAmount,
+				IIF(@pAppType = 'MACAU', ect.wAmount * (1 / tcr.wFxRate), ect.wAmount) AS wAmount,
 				ect.wRemark		
 		FROM  Rollsmary.dbo.eCapitalTran ect
+		INNER JOIN #tmpCurrRate tcr ON tcr.wToCurrCode = ect.wCurrCode
+		INNER JOIN @sCompList scl ON scl.wCompNo = ect.wCompNo
 		INNER JOIN #sSubAgentCodeIn al ON al.wAgentCodeIn = ect.wAgentCodeIn 
 		WHERE ect.wType = 'F' AND
-			  (ect.wCurrCode = @pCurrCode OR ISNULL(@pCurrCode,'') = '')
+			  (ect.wCurrCode = @pCurrCode OR ISNULL(@pCurrCode,'') = '' OR @pAppType = 'MACAU')
 	), cteIOU AS(
 		SELECT e.wRefNo,
 			   MAX(cd.wIOUType) AS wIOUType,
 			   MAX(e.wAgentCodeIn) AS wAgentCodeIn,
 			   MAX(e.wTranType) AS wTranType	
         FROM Rollsmary.dbo.eIOUTran e
+		INNER JOIN @sCompList scl ON scl.wCompNo = e.wCompNo
 		INNER JOIN cteData cd ON cd.wIOURefNo = e.wRefNo
 		WHERE cd.wIOUType = 'IOU' AND
 		      e.wTranType IN ('SO','IO','CIO')
 		GROUP BY e.wRefNo
 		
-
 		UNION ALL
 
 		SELECT 
@@ -127,6 +166,7 @@ BEGIN
 			MAX(e.wAgentCodeIn) AS wAgentCodeIn,
 			MAX(e.wTranType) AS wTranType	
         FROM Rollsmary.dbo.eSpecialIOUTran e
+		INNER JOIN @sCompList scl ON scl.wCompNo = e.wCompNo
 		INNER JOIN cteData cd ON cd.wIOURefNo = e.wRefNo AND cd.wIOUType = e.wType
 		WHERE cd.wIOUType IN ('F','Y') AND
 		      e.wTranType IN ('SO','IO','CIO')

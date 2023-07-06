@@ -32,13 +32,34 @@ BEGIN
 			@sIVRFailFristLockTime  INT = 60,   --IVR密碼連續錯誤輸入3次後, 鎖住的時間(分鐘)
 		    @sIVRFailSecondLockTime INT = 120, --IVR密碼連續錯誤輸入6次後, 鎖住的時間(分鐘)
 		    @sIVRFailOtherLockTime  INT = 1440 --IVR密碼連續錯誤輸入6次以上及為3的倍數後, 鎖住的時間(分鐘)
-
+	--SELECT 
+	--CONVERT(VARCHAR(50), '44668822') AS Tel,
+	--CONVERT(VARCHAR(50), '853') AS DialCode,
+	--CONVERT(NVARCHAR(30), '+85344668822') AS TelStr, --OP#41838
+	--CONVERT(VARCHAR(20), 'MACAU') AS AppType, --OP#41838, add AppType
+	--CONVERT(VARCHAR(14), '1000049257') AS AgentCodeIn,
+	--CONVERT(VARCHAR(10), 'MDBOSS') AS wAuthIdentity, --OP#41838
+	--CONVERT(NVARCHAR(50), N'001組 9999') AS wAgentCode,
+	--CONVERT(NVARCHAR(50), N'(AA) 001組 9999') AS wAgentCode_Display,
+	--CONVERT(NVARCHAR(50), 'AA9999') AS wAgentCode_Old,
+	--CONVERT(NVARCHAR(50), '0019999') AS wAgentCode_Src,
+	--CONVERT(NVARCHAR(50), N'陳姓口') AS wCName,
+	--CONVERT(NVARCHAR(50), 'AUTH') AS wType,
+	--CONVERT(NVARCHAR(50), '1000031235') AS wUpLvlAgentCodeIn,
+	--CONVERT(VARCHAR(50), 'LOGIN') AS ProcessType,
+	--CONVERT(VARCHAR(50), 'ACCOUNT_LOCK') AS ProcessID,
+	--@sNow AS StartDateTime,
+	--CONVERT(INT, '1') AS wRecordCount
+	--RETURN
 	--DBML
 	IF 1 = 0 BEGIN
 		SELECT 
 			CONVERT(VARCHAR(50), '') AS Tel,
 			CONVERT(VARCHAR(50), '') AS DialCode,
+			CONVERT(NVARCHAR(30), '') AS TelStr, --OP#41838
+			CONVERT(VARCHAR(20), '') AS AppType, --OP#41838, add AppType
 			CONVERT(VARCHAR(14), '') AS AgentCodeIn,
+			CONVERT(VARCHAR(10), '') AS wAuthIdentity, --OP#41838
 			CONVERT(NVARCHAR(50), '') AS wAgentCode,
 			CONVERT(NVARCHAR(50), '') AS wAgentCode_Display,
 			CONVERT(NVARCHAR(50), '') AS wAgentCode_Old,
@@ -75,11 +96,14 @@ BEGIN
 	;WITH ctePreData AS 
 	(
 		-- select last active record of each kind of lock
-		SELECT otpl.Tel, otpl.DialCode , otpl.AgentCodeIn , otpl.wAgentCode, otpl.wAgentCode_Display, otpl.wAgentCode_Old, otpl.wAgentCode_Src, otpl.wCName, otpl.wType, otpl.wUpLvlAgentCodeIn, otpl.ProcessType, otpl.ProcessID, otpl.StartDateTime FROM (
+		SELECT otpl.Tel, otpl.DialCode, otpl.TelStr, otpl.AppType, otpl.AgentCodeIn, otpl.wAuthIdentity, otpl.wAgentCode, otpl.wAgentCode_Display, otpl.wAgentCode_Old, otpl.wAgentCode_Src, otpl.wCName, otpl.wType, otpl.wUpLvlAgentCodeIn, otpl.ProcessType, otpl.ProcessID, otpl.StartDateTime FROM (
 			SELECT
 				aat.Tel,
 				aat.DialCode,
+				('+' + aat.Tel + aat.DialCode ) AS TelStr,--OP#41838
+				aat.AppType, --OP#41838, add AppType
 				aat.AgentCodeIn,
+				ma.wAuthIdentity, --OP#41838
 				ma.wAgentCode,
 				ma.wAgentCode_Display,
 				ma.wAgentCode_Old,
@@ -113,7 +137,10 @@ BEGIN
 		SELECT 
 			als.Tel,
 			als.DialCode,
-			als.AgentCodeIn,
+			('+' + aat.Tel + aat.DialCode ) AS TelStr,--OP#41838
+			als.AppType, --OP#41838, add AppType
+			ma.wAgentCodeIn AS AgentCodeIn,
+			ma.wAuthIdentity, --OP#41838
 			ma.wAgentCode,
 			ma.wAgentCode_Display,
 			ma.wAgentCode_Old,
@@ -125,7 +152,8 @@ BEGIN
 			'ACCOUNT_LOCK' AS ProcessID,
 			als.AppsLastLock AS StartDateTime
 		FROM @sAgentTable agt
-		INNER JOIN [dbo].[FinanceAppsLoginStatus] als ON als.AgentCodeIn = agt.wAgentCodeIn
+		INNER JOIN [dbo].[FinanceAppsApiAuthTran] aat ON aat.AgentCodeIn = agt.wAgentCodeIn
+		INNER JOIN [dbo].FinAppLoginStatus als ON als.AppType = aat.AppType AND als.DialCode = aat.DialCode AND als.Tel = aat.Tel  --OP#41838, use FinAppLoginStatus replace FinanceAppsLoginStatus
 		LEFT JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = agt.wAgentCodeIn
 		WHERE   (als.AppsLastLock >= als.AppsLastFreeLock OR als.AppsLastFreeLock IS NULL) AND (
 				  (als.AppsLastLock >= DATEADD(MINUTE, -15, @sNow) AND als.AppsLastLockContinueFailCnt = 5) OR  --鎖15分鐘，

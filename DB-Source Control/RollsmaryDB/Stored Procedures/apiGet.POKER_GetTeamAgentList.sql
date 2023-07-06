@@ -40,11 +40,12 @@ BEGIN
 	       ma.wAgentCodeIn,
 	       ma.wCName,
 	       ma.wEName,
-	       mae.wPokerNickName,
+	       pa.PokerNickName,
 		   ma.wAgentLevel
 	FROM dbo.mAgent ma
 	INNER JOIN cteTeamAgentIn ctai WITH(NOLOCK) ON ma.wAgentCodeIn = ctai.wAgentCodeIn
-	INNER JOIN dbo.mAgentExt mae WITH(NOLOCK) ON mae.wAgentCodeIn = ma.wAgentCodeIn
-	WHERE ma.wStatus='A' AND mae.wIsActivatePoker='Y';
+	INNER JOIN SUNERP.dbo.PokerAgent pa WITH(NOLOCK) ON pa.AgentCodeIn = ma.wAgentCodeIn
+	WHERE ma.wStatus='A' AND pa.IsActivatePoker='Y';
 END;
+
 GO

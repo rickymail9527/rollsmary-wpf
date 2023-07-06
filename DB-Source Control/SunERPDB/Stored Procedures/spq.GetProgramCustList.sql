@@ -13,10 +13,16 @@ CREATE PROCEDURE [spq].[GetProgramCustList]
 	
 	Example Execution:
 	******************
-	exec [spq].[GetProgramCustList] '1000010180'
+	exec [spq].[GetProgramCustList] '1000010180', 'CUST'
+	exec [spq].[GetProgramCustList] '1000010180', 'OWNER'
+	exec [spq].[GetProgramCustList] '1000010180', 'BOSS'
+	exec [spq].[GetProgramCustList] '1000010317', 'OWNER'
+	exec [spq].[GetProgramCustList] '1000010317', 'BOSS'
+	exec [spq].[GetProgramCustList] '1000010317', ''
 
 	*/
-	@pAgentCodeIn		VARCHAR(14) = ''
+	@pAgentCodeIn		VARCHAR(14) = '',
+	@pCustType			VARCHAR(20) = ''
 AS
 BEGIN
     -- SET NOCOUNT ON added to prevent extra result sets from
@@ -37,6 +43,7 @@ BEGIN
 		CustType		VARCHAR(20),
 		HaveIVR			CHAR(1),
 		Photo			VARBINARY(MAX), -- null
+		Remark			NVARCHAR(500),
 		CustomerIDJson	NVARCHAR(MAX)
 	)
 
@@ -44,7 +51,8 @@ BEGIN
 	--*/
 
 	DECLARE 
-	@sAgentCodeIn		VARCHAR(14) = @pAgentCodeIn;
+	@sAgentCodeIn		VARCHAR(14) = @pAgentCodeIn,
+	@sCustType			VARCHAR(20) = @pCustType;
 	
 	CREATE TABLE #sCustList (
 		ReferRID		BIGINT,
@@ -58,11 +66,14 @@ BEGIN
 		LangCName		NVARCHAR(20),
 		CustType		VARCHAR(20),
 		HaveIVR			CHAR(1),
+		BirthDate		DATE,
 		Photo			VARBINARY(MAX),
+		Remark			NVARCHAR(500),
 		CustomerIDJson	NVARCHAR(MAX)
 	)
 
-
+	IF (@sCustType = 'CUST' OR @sCustType = '')
+	BEGIN
 	INSERT INTO #sCustList
 	(
 		ReferRID,
@@ -76,7 +87,9 @@ BEGIN
 		LangCName,
 		CustType,
 		HaveIVR,
+		BirthDate,
 		Photo,
+		Remark,
 		CustomerIDJson
 	)
 	SELECT 
@@ -91,7 +104,9 @@ BEGIN
 		ISNULL(mal.wCName, '') AS LangCName,
 		'CUST',
 		'N',
+		c.BirthDate,
 		NULL,
+		c.Remark,
 		'' AS CustomerIDJson
 	FROM dbo.CustomerRelate cr
 	INNER JOIN dbo.Customer c
@@ -101,7 +116,8 @@ BEGIN
 	WHERE 
 		cr.RecStatus = 'A'
 		AND cr.AgentCodeIn = @pAgentCodeIn
-		
+	
+	
 	
 
 
@@ -127,6 +143,63 @@ BEGIN
 		FROM #sCustList AS scl
 		INNER JOIN cteCustomer cc
 			ON cc.CustomerRID = scl.ReferRID
+	END
+
+
+	IF (@sCustType IN ('BOSS','OWNER'))
+	BEGIN
+		INSERT INTO #sCustList
+		(
+			ReferRID,
+			CustomerID,
+			CName,
+			NickName,
+			NameDisplay,
+			CustRemark,
+			MemberClubNo,
+			Lang,
+			LangCName,
+			CustType,
+			HaveIVR,
+			BirthDate,
+			Photo,
+			Remark,
+			CustomerIDJson
+		)
+		SELECT 
+		ma.RowID,
+		'' AS CustomerID,
+		ma.wCName AS CName,
+		ma.wNickName AS NickName,
+		ma.wCName + CASE WHEN ma.wNickName <> '' THEN ' (' + ma.wNickName + ')' ELSE ''END,
+		'' AS CustRemark, -- NO CustRemark for Agents
+		'' AS MemberClubNo,
+		ISNULL(ma.wLang1, '') AS Lang,
+		ISNULL(mal.wCName, '') AS LangCName,
+		ma.wAuthIdentity,
+		CASE WHEN ISNULL(ma.wIVRPwd, '') = '' THEN 'N' ELSE 'Y' END,
+		NULL,
+		NULL AS Photo, -- ed.wFileData, -- 審批 冇要求 出null
+		'' AS Remark,
+		'' AS CustomerIDJson
+		FROM RollsMary.dbo.mAgent ma
+		LEFT JOIN RollsMary.dbo.mAgentLang mal
+			ON mal.wLangCode = ma.wLang1
+		--LEFT JOIN RollsMary_Doc.dbo.eDocument ed
+		--	ON ma.RowID = ed.wRefRID
+		--	AND ed.wRefTable = 'mAgent'
+		--	AND ed.wType = 'PHOTO'
+		--	AND ed.wCategory = 'AGENT'
+		--	AND ed.wStatus = 'A'
+		--	AND ed.wSizeType = 'S'
+		WHERE 
+			ma.wUpLvlAgentCodeIn = @sAgentCodeIn
+			AND ma.wType = 'AUTH'
+			AND ma.wStatus = 'A'
+			AND 
+			ma.wAuthIdentity = @sCustType 
+
+	END
 
 
 	SELECT 
@@ -141,6 +214,7 @@ BEGIN
         scl.LangCName,
         scl.CustType,
         scl.HaveIVR,
+		scl.BirthDate,
         scl.Photo,
 		ISNULL(scl.CustomerIDJson , N'') AS CustomerIDJson
 	FROM #sCustList scl

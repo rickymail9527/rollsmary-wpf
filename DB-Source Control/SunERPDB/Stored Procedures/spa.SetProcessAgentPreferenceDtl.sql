@@ -4,18 +4,20 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetProcessAgentPreferenceDtl]
 (
-	        @pAgentCodeIn				VARCHAR(14)='1000010180',
-			@pProcessCode				VARCHAR(50)='AgentAccPreference',--'agentInfo',	--'Purchase'  --'agentPreference',--'CagePreference' , --'AgentAccPreference'
-			@pErrCode					INT = 0 OUTPUT,
-			@pErrMsg					NVARCHAR(200) OUTPUT					
+	    @pAgentCodeIn				VARCHAR(14)='1000010180',
+		@pProcessCode				VARCHAR(50)='eGift',
+		@pErrCode					INT = 0  OUTPUT,
+		@pErrMsg					NVARCHAR(200)  OUTPUT
 )
 AS
+
 BEGIN
 	SET NOCOUNT ON;
 	DECLARE
     	@sBeginTranCount		INT = 0,
 		@sNow DATETIME2(7) = dbo.fnUTC8Now()
 		
+
 	DECLARE 
 		@sRowID BIGINT,
 		@sCrtTimestamp DATETIME2(7),
@@ -25,7 +27,7 @@ BEGIN
 		@sPreferenceRID BIGINT,
 		@sAgentPreferenceDtlJson NVARCHAR(MAX),
 		@sPreferenceTranJson NVARCHAR(MAX),
-		@sBaseJson NVARCHAR(MAX)= N'[{"TestMode":0,"NonceToken":""}]';
+		@sBaseJson NVARCHAR(MAX)= N'[{"TestMode":1,"NonceToken":""}]';
  
 	IF OBJECT_ID('tempdb..#tmpCurrRate') IS NOT NULL
         DROP TABLE #tmpCurrRate;
@@ -194,9 +196,166 @@ BEGIN
 			
 			BEGIN --消費模式
 			 
-					BEGIN 	--太陽行程交易次數/金額
-					 PRINT N'太陽行程交易次數/金額'
-					END
+			BEGIN 	--太陽行程交易次數/金額
+			PRINT N'太陽行程交易次數/金額'
+
+
+
+
+
+		   IF @pProcessCode='eBooking' BEGIN
+			
+
+			DECLARE @SunTripPreferenceRID BIGINT = (SELECT TOP 1 RowID FROM dbo.PreferenceSetting WHERE RecStatus='A' AND CName=N'太陽行程交易次數/金額')
+
+
+			;WITH cteBookingDetail AS(
+				SELECT  eb.wBookingType,
+						eb.wReqAgentCodeIn,
+						br.wTotalAmount,
+						br.wCurrCode
+				FROM CRM.dbo.eBookingRoom AS br
+				INNER JOIN CRM.dbo.eBooking AS eb ON eb.RowID = br.wBookingRid AND br.wStatus = 'A'
+				INNER JOIN crm.dbo.mLookUp ml ON br.wPaymentMethod =ml.wType AND ml.wType ='PAYMENT_TYPE' AND ml.wCode IN ('ST-AP','ST-BT','ST-CASH','ST-CC','ST-WC')
+				WHERE eb.wReqAgentCodeIn=@pAgentCodeIn
+				UNION ALL                
+				SELECT  eb.wBookingType,
+						eb.wReqAgentCodeIn,
+						ebs.wTotalAmt  AS wTotalAmount,
+						ebs.wCurrCode
+				FROM crm.dbo.eBookingShow ebs
+				INNER JOIN crm.dbo.eBooking eb ON eb.RowID=ebs.wBookingRid
+				INNER JOIN crm.dbo.mLookUp ml ON ebs.wPaymentMethod =ml.wType AND ml.wType ='PAYMENT_TYPE' AND ml.wCode IN ('ST-AP','ST-BT','ST-CASH','ST-CC','ST-WC')
+				WHERE eb.wReqAgentCodeIn=@pAgentCodeIn
+				UNION ALL                
+				SELECT  eb.wBookingType,
+						eb.wReqAgentCodeIn,
+						ebhi.wTotalAmt  AS wTotalAmount,
+						ebhi.wCurrCode
+				FROM  crm.dbo.eBookingHeli ebhi
+					INNER JOIN crm.dbo.eBooking eb ON eb.RowID=ebhi.wBookingRid
+				INNER JOIN crm.dbo.mLookUp ml ON ebhi.wPaymentMethod =ml.wType AND ml.wType ='PAYMENT_TYPE' AND ml.wCode IN ('ST-AP','ST-BT','ST-CASH','ST-CC','ST-WC')
+				WHERE eb.wReqAgentCodeIn=@pAgentCodeIn
+				UNION ALL                
+				SELECT  eb.wBookingType,
+						eb.wReqAgentCodeIn,
+						bat.wTotalAmt  AS wTotalAmount,
+						bat.wCurrCode
+				FROM CRM.dbo.eBookingAirTicket  bat
+				 INNER JOIN CRM.dbo.eBooking eb ON eb.RowID=bat.wBookingRid
+				INNER JOIN crm.dbo.mLookUp ml ON bat.wPaymentMethod =ml.wType AND ml.wType ='PAYMENT_TYPE' AND ml.wCode IN ('ST-AP','ST-BT','ST-CASH','ST-CC','ST-WC')
+				WHERE eb.wReqAgentCodeIn=@pAgentCodeIn
+				UNION ALL                
+				SELECT  eb.wBookingType,
+						eb.wReqAgentCodeIn,
+						ebf.wTotalAmt  AS wTotalAmount,
+						ebf.wCurrCode
+				FROM  CRM.dbo.eBookingFerry ebf
+				INNER JOIN  CRM.dbo.eBooking eb ON eb.RowID=ebf.wBookingRid
+				INNER JOIN crm.dbo.mLookUp ml ON ebf.wPaymentMethod =ml.wType AND ml.wType ='PAYMENT_TYPE' AND ml.wCode IN ('ST-AP','ST-BT','ST-CASH','ST-CC','ST-WC')
+				WHERE eb.wReqAgentCodeIn=@pAgentCodeIn
+				UNION ALL                
+				SELECT  eb.wBookingType,
+						eb.wReqAgentCodeIn,
+						ebpp.wTotalAmt  AS wTotalAmount,
+						ebpp.wCurrCode
+				FROM  CRM.dbo.eBookingPrivatePlane ebpp
+				INNER JOIN  CRM.dbo.eBooking eb ON eb.RowID=ebpp.wBookingRid				
+				INNER JOIN crm.dbo.mLookUp ml ON ebpp.wPaymentMethod =ml.wType AND ml.wType ='PAYMENT_TYPE' AND ml.wCode IN ('ST-AP','ST-BT','ST-CASH','ST-CC','ST-WC')
+				WHERE eb.wReqAgentCodeIn=@pAgentCodeIn
+				UNION ALL                
+				SELECT  eb.wBookingType,
+						eb.wReqAgentCodeIn,
+						ebl.wTotalAmt  AS wTotalAmount,
+						ebl.wCurrCode
+				FROM  crm.dbo.eBookingLeading ebl
+				INNER JOIN crm.dbo.eBooking eb ON eb .RowID=ebl.wBookingRid			
+				INNER JOIN crm.dbo.mLookUp ml ON ebl.wPaymentMethod =ml.wType AND ml.wType ='PAYMENT_TYPE' AND ml.wCode IN ('ST-AP','ST-BT','ST-CASH','ST-CC','ST-WC')
+				WHERE eb.wReqAgentCodeIn=@pAgentCodeIn
+				UNION ALL                
+				SELECT  eb.wBookingType,
+						eb.wReqAgentCodeIn,
+						ebcs.wTotalAmt  AS wTotalAmount,
+						ebcs.wCurrCode
+				FROM  crm.dbo.eBookingCheckInService ebcs
+				INNER JOIN crm.dbo.eBooking eb ON eb .RowID=ebcs.wBookingRid	
+				INNER JOIN crm.dbo.mLookUp ml ON ebcs.wPaymentMethod =ml.wType AND ml.wType ='PAYMENT_TYPE' AND ml.wCode IN ('ST-AP','ST-BT','ST-CASH','ST-CC','ST-WC')
+				WHERE eb.wReqAgentCodeIn=@pAgentCodeIn
+				UNION ALL                
+				SELECT  eb.wBookingType,
+						eb.wReqAgentCodeIn,
+						ebps.wTotalAmt  AS wTotalAmount,
+						ebps.wCurrCode						
+				FROM  crm.dbo.eBookingPickUpService ebps
+				INNER JOIN crm.dbo.eBooking eb ON eb .RowID=ebps.wBookingRid
+				INNER JOIN crm.dbo.mLookUp ml ON ebps.wPaymentMethod =ml.wType AND ml.wType ='PAYMENT_TYPE' AND ml.wCode IN ('ST-AP','ST-BT','ST-CASH','ST-CC','ST-WC')
+				WHERE eb.wReqAgentCodeIn=@pAgentCodeIn
+				UNION ALL                
+				SELECT  eb.wBookingType,
+						eb.wReqAgentCodeIn,
+						ebtg.wTotalAmt  AS wTotalAmount,
+						ebtg.wCurrCode
+				FROM  crm.dbo.eBookingTourGuide ebtg
+				INNER JOIN crm.dbo.eBooking eb ON eb .RowID=ebtg.wBookingRid
+				INNER JOIN crm.dbo.mLookUp ml ON ebtg.wPaymentMethod =ml.wType AND ml.wType ='PAYMENT_TYPE' AND ml.wCode IN ('ST-AP','ST-BT','ST-CASH','ST-CC','ST-WC')
+				WHERE eb.wReqAgentCodeIn=@pAgentCodeIn
+				UNION ALL     
+				SELECT 'LIMO' AS wBookingType,
+						elo.wAgentCodeIn AS wReqAgentCodeIn,
+						od.actualPaidTotal  AS wTotalAmount,
+						od.fxCd AS wCurrCode			
+				FROM RollsMary.dbo.eLimoOrder elo
+				INNER JOIN limoDb.limo.[Order] AS od ON elo.wOrderID=od.orderId
+				INNER JOIN crm.dbo.mLookUp ml ON od.paymentMethod =ml.wType AND ml.wType ='PAYMENT_TYPE' AND ml.wCode IN ('ST-AP','ST-BT','ST-CASH','ST-CC','ST-WC')
+			    WHERE elo.wAgentCodeIn=@pAgentCodeIn
+				)
+
+				INSERT INTO #DataSet_SetPreferenceTran
+								(
+									RowID,
+									RefTable,
+									RefRid,
+									PreferenceRID,
+									PreferenceType,
+									IsLike,
+									IsOther,
+									RecValue,
+									RecValueNum,
+									Remark,
+									RecStatus,
+									SysPage,
+									UpdBy,
+									UpdDT,
+									UUID,
+									DeptCode,
+									RecordState
+								)				   
+								SELECT 
+									0  AS RowID,
+									'mAgent' RefTable,
+									@pAgentCodeIn RefRid,
+									@SunTripPreferenceRID AS PreferenceRID,
+									'SYSTEM' PreferenceType,
+									'' AS IsLike,
+									'Y' IsOther,
+									CAST(COUNT(1) AS NVARCHAR(20))+N'次，'+CAST(CAST (SUM(cte.wTotalAmount/10000 * cr.wFxRate)AS NUMERIC(18,1))AS NVARCHAR(25))+N'萬HKD' AS RecValue,
+									0 AS RecValueNum,
+									'' Remark,
+									'A' RecStatus,
+									'' SysPage,
+									0 AS UpdBy,
+									@sNow UpdDT,
+									'' AS UUID,
+									''DeptCode,
+									'I' AS RecordState
+				FROM cteBookingDetail cte 
+				INNER JOIN #tmpCurrRate AS cr ON cr.wCurrCode = cte.wCurrCode
+				GROUP BY cte.wReqAgentCodeIn
+								
+
+			 END
+                     
+			 END
 
 					BEGIN 	--尊華殿消費次數/金額
 						IF @pProcessCode='ePurchase' BEGIN
@@ -252,13 +411,71 @@ BEGIN
 					END
 
 					BEGIN 	--BTM消費次數/金額
-					 PRINT N'BTM消費次數/金額'
 
+					 IF @pProcessCode='eExpTran' BEGIN
 
+						 DECLARE @sBTMPreferenceSettingRID BIGINT =0;
 
-
+						SET  @sBTMPreferenceSettingRID =( SELECT RowID FROM dbo.PreferenceSetting WHERE CName=N'BTM消費次數/金額' AND RecStatus='A')
+						 --SELECT * FROM RollsMary.dbo.mAgentCard WHERE wCardGroup='BNU'
+						;WITH    cteCurrCodeLst
+							  AS ( SELECT   *
+								   FROM     RollsMary.dbo.fnGetCurrList_All('', 'HKD', '', '') AS fgcla
+						), cteExpCount AS (					
+							 SELECT  @pAgentCodeIn AS AgentCodeIn,COUNT(1) AS expCount FROM RollsMary.dbo.eExpTran et
+							 INNER JOIN RollsMary.dbo.mAgentCard mac  ON mac.wCardCodeIn=et.wCardCodeIn 
+							 WHERE mac.wAgentCodeIn=@pAgentCodeIn AND mac.wCardGroup='BNU'--@pAgentCodeIn 
+						)
+							INSERT INTO #DataSet_SetPreferenceTran
+									(
+										RowID,
+										RefTable,
+										RefRid,
+										PreferenceRID,
+										PreferenceType,
+										IsLike,
+										IsOther,
+										RecValue,
+										RecValueNum,
+										Remark,
+										RecStatus,
+										SysPage,
+										UpdBy,
+										UpdDT,
+										UUID,
+										DeptCode,
+										RecordState
+									)				   
+									SELECT 
+										0  AS RowID,
+										'mAgent' RefTable,
+										@pAgentCodeIn RefRid,
+										@sBTMPreferenceSettingRID AS PreferenceRID,
+										'SYSTEM' PreferenceType,
+										'' AS IsLike,
+										'Y' IsOther,
+										CAST(cteec.expCount AS NVARCHAR(10))+N'次，'+CAST(CAST(SUM(ISNULL(et.wAmount, 0)/10000 * ccl.wFxRate)AS NUMERIC(18,2)) AS NVARCHAR(25))+N'萬HKD'  RecValue,
+										0 AS RecValueNum,
+										'' Remark,
+										'A' RecStatus,
+										'' SysPage,
+										0 AS UpdBy,
+										@sNow UpdDT,
+										'' AS UUID,
+										''DeptCode,
+										'I' AS RecordState
+						 FROM RollsMary.dbo.eExpTran et
+						 INNER JOIN RollsMary.dbo.mAgentCard mac  ON mac.wCardCodeIn=et.wCardCodeIn 
+						 LEFT JOIN cteCurrCodeLst ccl ON ccl.wCurrCode = et.wCurCode
+						 INNER JOIN cteExpCount cteec ON cteec.AgentCodeIn=mac.wAgentCodeIn
+						WHERE mac.wAgentCodeIn=@pAgentCodeIn AND  mac.wCardGroup='BNU'--@pAgentCodeIn 
+						GROUP BY mac.wAgentCodeIn ,cteec.expCount
 
 					END
+                 
+					END
+
+
 
 					BEGIN 	--食
 					
@@ -714,7 +931,8 @@ BEGIN
 								RecRemark,
 								UpdDt,
 								RecordState
-							)				
+							)	
+										
 							SELECT 0 AS RowID,
 									@pAgentCodeIn AS RefRID,
 									'mAgent' AS RefTable,
@@ -749,7 +967,7 @@ BEGIN
 									@pAgentCodeIn AS RefRID,
 									'mAgent' AS RefTable,
 									'A',
-									'TotalAmountHKD_tran' AS RecSystemType,
+									'TotalAmountHKD' AS RecSystemType,
 									'tran'AS RecCode,
 									'RecNumeric' RecDataType,
 									'' AS RecString,
@@ -759,8 +977,7 @@ BEGIN
 									@sNow AS UpdDt,
 									'I' AS RecordState
 								 FROM cteResult		
-								 UNION ALL
-						 	
+								 UNION ALL						 	
 								 SELECT 0 AS RowID,
 									@pAgentCodeIn AS RefRID,
 									'mAgent' AS RefTable,
@@ -780,7 +997,7 @@ BEGIN
 									@pAgentCodeIn AS RefRID,
 									'mAgent' AS RefTable,
 									'A',
-									'TotalAmountHKD_entertain' AS SystemType,
+									'TotalAmountHKD' AS SystemType,
 									'entertain' AS RecCode,
 									'RecNumeric' RecDataType,
 									'' AS RecString,
@@ -790,6 +1007,100 @@ BEGIN
 									@sNow AS UpdDt,
 									'I' AS RecordState
 								 FROM cteResult		
+
+
+				DECLARE @PreferenceSettingRID_eat bigint =(
+				SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+				 INNER JOIN dbo.PreferenceSetting ps2 ON ps.PreferenceCd=ps2.ParentCd AND ps2.CName=N'食'
+				 WHERE ps.CName=N'消費 - 按金額比例')
+
+				 
+				 DECLARE @PreferenceSettingRID_stay bigint =(
+				SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+				 INNER JOIN dbo.PreferenceSetting ps2 ON ps.PreferenceCd=ps2.ParentCd AND ps2.CName=N'住'
+				 WHERE ps.CName=N'消費 - 按金額比例')
+
+				 DECLARE @PreferenceSettingRID_tran bigint =(
+				SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+				 INNER JOIN dbo.PreferenceSetting ps2 ON ps.PreferenceCd=ps2.ParentCd AND ps2.CName=N'行'
+				 WHERE ps.CName=N'消費 - 按金額比例')
+
+				 DECLARE @PreferenceSettingRID_shop bigint =(
+				SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+				 INNER JOIN dbo.PreferenceSetting ps2 ON ps.PreferenceCd=ps2.ParentCd AND ps2.CName=N'購'
+				 WHERE ps.CName=N'消費 - 按金額比例')
+
+				 DECLARE @PreferenceSettingRID_entertain bigint =(
+				SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+				 INNER JOIN dbo.PreferenceSetting ps2 ON ps.PreferenceCd=ps2.ParentCd AND ps2.CName=N'樂'
+				 WHERE ps.CName=N'消費 - 按金額比例')
+
+
+				;WITH cteTotalAmt AS (
+					SELECT SUM(tmpsapd.RecNumeric)  AS totalAmt
+					FROM #tmpSetAgentPreferenceDtl tmpsapd 
+					WHERE tmpsapd.RecSystemType='TotalAmountHKD'
+				),cteTotatlAmtType AS (
+					SELECT @PreferenceSettingRID_eat preferenceRID, CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue
+					FROM  #tmpSetAgentPreferenceDtl tmpsapd ,cteTotalAmt cteta
+					WHERE tmpsapd.RecSystemType='TotalAmountHKD' AND tmpsapd.RecCode='eat' 
+					UNION
+					SELECT @PreferenceSettingRID_stay preferenceRID, CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue
+					FROM  #tmpSetAgentPreferenceDtl tmpsapd ,cteTotalAmt cteta
+					WHERE tmpsapd.RecSystemType='TotalAmountHKD' AND tmpsapd.RecCode='stay' 
+					UNION ALL
+					SELECT @PreferenceSettingRID_tran preferenceRID, CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue
+					FROM  #tmpSetAgentPreferenceDtl tmpsapd ,cteTotalAmt cteta
+					WHERE tmpsapd.RecSystemType='TotalAmountHKD' AND tmpsapd.RecCode='tran' 
+					UNION ALL
+					SELECT @PreferenceSettingRID_shop preferenceRID, CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue
+					FROM  #tmpSetAgentPreferenceDtl tmpsapd ,cteTotalAmt cteta
+					WHERE tmpsapd.RecSystemType='TotalAmountHKD' AND tmpsapd.RecCode='shop' 
+					UNION ALL
+					SELECT @PreferenceSettingRID_entertain preferenceRID, CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue
+					FROM  #tmpSetAgentPreferenceDtl tmpsapd ,cteTotalAmt cteta
+					WHERE tmpsapd.RecSystemType='TotalAmountHKD' AND tmpsapd.RecCode='entertain' 
+				)
+				INSERT INTO #DataSet_SetPreferenceTran
+										(
+											RowID,
+											RefTable,
+											RefRid,
+											PreferenceRID,
+											PreferenceType,
+											IsLike,
+											IsOther,
+											RecValue,
+											RecValueNum,
+											Remark,
+											RecStatus,
+											SysPage,
+											UpdBy,
+											UpdDT,
+											UUID,
+											DeptCode,
+											RecordState
+										)		
+										 SELECT 	
+				  							0  AS RowID,
+											'mAgent' RefTable,
+											@pAgentCodeIn RefRid,
+											preferenceRID AS PreferenceRID,
+											'SYSTEM' PreferenceType,
+											'' AS IsLike,
+											'Y' IsOther,
+											cte.RecValue  AS RecValue,
+											0 AS RecValueNum,
+											'' Remark,
+											'A' RecStatus,
+											'' SysPage,
+											0 AS UpdBy,
+											@sNow UpdDT,
+											'' AS UUID,
+											''DeptCode,
+											'I' AS RecordState
+										FROM cteTotatlAmtType cte
+
 					END                    
 
 			END			
@@ -931,8 +1242,7 @@ BEGIN
 											 AND g.wReqAgentCodeIn = @pAgentCodeIn
 									 GROUP BY  g.wReqAgentCodeIn 
 
-									 UNION ALL
-                     
+									 UNION ALL                     
 									 SELECT 0 AS RowID,
 											@pAgentCodeIn AS RefRID,
 											'mAgent' AS RefTable,
@@ -965,6 +1275,62 @@ BEGIN
 											 AND g.wReqAgentCodeIn = @pAgentCodeIn
 									 GROUP BY  g.wReqAgentCodeIn 
 
+					DECLARE @GiftHistoryRID_GiftCnt BIGINT=( SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+						 INNER JOIN dbo.PreferenceSetting ps2 ON ps.PreferenceCd=ps2.ParentCd AND ps2.CName=N'次數'
+						 WHERE ps.CName=N'禮遇歷史')
+						DECLARE @GiftHistoryRID_TotalAmount BIGINT=(  SELECT ps2.RowID  FROM dbo.PreferenceSetting ps
+						 INNER JOIN dbo.PreferenceSetting ps2 ON ps.PreferenceCd=ps2.ParentCd AND ps2.CName=N'金額'
+						 WHERE ps.CName=N'禮遇歷史')
+
+
+						;WITH cteGiftHistory AS (
+							SELECT @GiftHistoryRID_GiftCnt preferenceRID, CAST(cast ( tmpsapd.RecNumeric AS int) AS nvarchar(30)) RecValue
+							FROM  #tmpSetAgentPreferenceDtl tmpsapd 
+							WHERE tmpsapd.RecSystemType='GiftHistory' AND tmpsapd.RecCode='GiftCnt' 
+							UNION
+							SELECT @GiftHistoryRID_TotalAmount preferenceRID, CAST(cast (  tmpsapd.RecNumeric /10000  AS NUMERIC(18,1)) AS nvarchar(30))+N'萬' RecValue
+							FROM  #tmpSetAgentPreferenceDtl tmpsapd 
+							WHERE tmpsapd.RecSystemType='GiftHistory' AND tmpsapd.RecCode='TotalAmount' 							
+						)
+							INSERT INTO #DataSet_SetPreferenceTran
+										(
+											RowID,
+											RefTable,
+											RefRid,
+											PreferenceRID,
+											PreferenceType,
+											IsLike,
+											IsOther,
+											RecValue,
+											RecValueNum,
+											Remark,
+											RecStatus,
+											SysPage,
+											UpdBy,
+											UpdDT,
+											UUID,
+											DeptCode,
+											RecordState
+										)		
+										 SELECT 	
+				  							0  AS RowID,
+											'mAgent' RefTable,
+											@pAgentCodeIn RefRid,
+											preferenceRID AS PreferenceRID,
+											'SYSTEM' PreferenceType,
+											'' AS IsLike,
+											'Y' IsOther,
+											cte.RecValue  AS RecValue,
+											0 AS RecValueNum,
+											'' Remark,
+											'A' RecStatus,
+											'' SysPage,
+											0 AS UpdBy,
+											@sNow UpdDT,
+											'' AS UUID,
+											''DeptCode,
+											'I' AS RecordState
+										FROM cteGiftHistory cte
 
 
 							END
@@ -973,6 +1339,7 @@ BEGIN
 			    
 						BEGIN --申請免息
 							IF @pProcessCode='CreditControlExt' BEGIN
+
 								INSERT INTO #tmpSetAgentPreferenceDtl
 								(
 									RowID,
@@ -1027,6 +1394,64 @@ BEGIN
 									AND cce.RecStatus = 'A' AND cce.AgentCodeIn = @pAgentCodeIn
 									GROUP BY cce.AgentCodeIn,cce.RecType
 				
+						DECLARE @sInterestFreeRID_cnt bigint=(	SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+							INNER JOIN dbo.PreferenceSetting ps2 ON ps2.ParentCd =ps.PreferenceCd AND ps2.CName=N'場次'
+							WHERE ps.CName=N'申請免息')
+							
+						DECLARE @sInterestFreeRID_amt bigint=(	SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+							INNER JOIN dbo.PreferenceSetting ps2 ON ps2.ParentCd =ps.PreferenceCd AND ps2.CName=N'金額'
+							WHERE ps.CName=N'申請免息')
+
+					;WITH cteInterestFree AS (
+							SELECT @sInterestFreeRID_cnt preferenceRID, CAST(cast ( tmpsapd.RecNumeric AS int) AS nvarchar(30)) RecValue
+							FROM  #tmpSetAgentPreferenceDtl tmpsapd 
+							WHERE tmpsapd.RecSystemType='InterestFree' AND tmpsapd.RecCode='InterestFreeCnt' 
+							UNION
+							SELECT @sInterestFreeRID_amt preferenceRID, CAST(cast (  tmpsapd.RecNumeric /10000  AS NUMERIC(18,1)) AS nvarchar(30))+N'萬' RecValue
+							FROM  #tmpSetAgentPreferenceDtl tmpsapd 
+							WHERE tmpsapd.RecSystemType='InterestFree' AND tmpsapd.RecCode='TotalAmount' 							
+						)
+							INSERT INTO #DataSet_SetPreferenceTran
+										(
+											RowID,
+											RefTable,
+											RefRid,
+											PreferenceRID,
+											PreferenceType,
+											IsLike,
+											IsOther,
+											RecValue,
+											RecValueNum,
+											Remark,
+											RecStatus,
+											SysPage,
+											UpdBy,
+											UpdDT,
+											UUID,
+											DeptCode,
+											RecordState
+										)		
+										 SELECT 	
+				  							0  AS RowID,
+											'mAgent' RefTable,
+											@pAgentCodeIn RefRid,
+											cte.preferenceRID AS PreferenceRID,
+											'SYSTEM' PreferenceType,
+											'' AS IsLike,
+											'Y' IsOther,
+											cte.RecValue  AS RecValue,
+											0 AS RecValueNum,
+											'' Remark,
+											'A' RecStatus,
+											'' SysPage,
+											0 AS UpdBy,
+											@sNow UpdDT,
+											'' AS UUID,
+											''DeptCode,
+											'I' AS RecordState
+										FROM cteInterestFree cte
+
+
 
 							END
                             				
@@ -1107,7 +1532,56 @@ BEGIN
 											@sNow AS UpdDt,
 											'I' AS RecordState		
 											 FROM cteIOUList
-                         
+											 
+				DECLARE @sAgentInfoRID_IOUMaxAmount BIGINT =(	 SELECT RowID FROM dbo.PreferenceSetting WHERE CName=N'最高借貸金額 - HKD萬')
+					
+					;WITH cteAgentInfo AS (
+							
+							SELECT @sAgentInfoRID_IOUMaxAmount preferenceRID, CAST(cast (  tmpsapd.RecNumeric /10000  AS NUMERIC(18,1)) AS nvarchar(30))+N'萬' RecValue
+							FROM  #tmpSetAgentPreferenceDtl tmpsapd 
+							WHERE tmpsapd.RecSystemType='AgentInfo' AND tmpsapd.RecCode='IOUMaxAmount' 							
+						)
+						INSERT INTO #DataSet_SetPreferenceTran
+										(
+											RowID,
+											RefTable,
+											RefRid,
+											PreferenceRID,
+											PreferenceType,
+											IsLike,
+											IsOther,
+											RecValue,
+											RecValueNum,
+											Remark,
+											RecStatus,
+											SysPage,
+											UpdBy,
+											UpdDT,
+											UUID,
+											DeptCode,
+											RecordState
+										)		
+										 SELECT 	
+				  							0  AS RowID,
+											'mAgent' RefTable,
+											@pAgentCodeIn RefRid,
+											cte.preferenceRID AS PreferenceRID,
+											'SYSTEM' PreferenceType,
+											'' AS IsLike,
+											'Y' IsOther,
+											cte.RecValue  AS RecValue,
+											0 AS RecValueNum,
+											'' Remark,
+											'A' RecStatus,
+											'' SysPage,
+											0 AS UpdBy,
+											@sNow UpdDT,
+											'' AS UUID,
+											''DeptCode,
+											'I' AS RecordState
+										FROM cteAgentInfo cte
+
+
 							END
                             
 						 
@@ -1158,6 +1632,55 @@ BEGIN
 									'I' AS RecordState									
 								FROM cteData AS d
 
+					 DECLARE @sAgentInfoRID_CreditPresetAmtIncreaseCnt BIGINT=	(SELECT RowID FROM dbo.PreferenceSetting WHERE CName=N'加臨時額次數')
+					 					
+					;WITH cteAgentInfo AS (
+							
+							SELECT @sAgentInfoRID_CreditPresetAmtIncreaseCnt preferenceRID, CAST(cast (  tmpsapd.RecNumeric  AS int) AS nvarchar(30))+N'次' RecValue
+							FROM  #tmpSetAgentPreferenceDtl tmpsapd 
+							WHERE tmpsapd.RecSystemType='AgentInfo' AND tmpsapd.RecCode='CreditPresetAmtIncreaseCnt' 							
+						)
+							INSERT INTO #DataSet_SetPreferenceTran
+										(
+											RowID,
+											RefTable,
+											RefRid,
+											PreferenceRID,
+											PreferenceType,
+											IsLike,
+											IsOther,
+											RecValue,
+											RecValueNum,
+											Remark,
+											RecStatus,
+											SysPage,
+											UpdBy,
+											UpdDT,
+											UUID,
+											DeptCode,
+											RecordState
+										)		
+										 SELECT 	
+				  							0  AS RowID,
+											'mAgent' RefTable,
+											@pAgentCodeIn RefRid,
+											cte.preferenceRID AS PreferenceRID,
+											'SYSTEM' PreferenceType,
+											'' AS IsLike,
+											'Y' IsOther,
+											cte.RecValue  AS RecValue,
+											0 AS RecValueNum,
+											'' Remark,
+											'A' RecStatus,
+											'' SysPage,
+											0 AS UpdBy,
+											@sNow UpdDT,
+											'' AS UUID,
+											''DeptCode,
+											'I' AS RecordState
+										FROM cteAgentInfo cte
+
+
 
 							END
                             
@@ -1207,6 +1730,57 @@ BEGIN
 									'I' AS RecordState		
 									FROM cteData AS d    
 									
+
+					DECLARE @sAgentInfoRID_CreditIncreaseCnt BIGINT=(SELECT RowID FROM dbo.PreferenceSetting WHERE CName=N'加額次數');
+					 					
+					;WITH cteAgentInfo AS (
+							
+							SELECT @sAgentInfoRID_CreditIncreaseCnt preferenceRID, CAST(cast (  tmpsapd.RecNumeric  AS int) AS nvarchar(30))+N'次' RecValue
+							FROM  #tmpSetAgentPreferenceDtl tmpsapd 
+							WHERE tmpsapd.RecSystemType='AgentInfo' AND tmpsapd.RecCode='CreditIncreaseCnt' 							
+						)
+							INSERT INTO #DataSet_SetPreferenceTran
+										(
+											RowID,
+											RefTable,
+											RefRid,
+											PreferenceRID,
+											PreferenceType,
+											IsLike,
+											IsOther,
+											RecValue,
+											RecValueNum,
+											Remark,
+											RecStatus,
+											SysPage,
+											UpdBy,
+											UpdDT,
+											UUID,
+											DeptCode,
+											RecordState
+										)		
+										 SELECT 	
+				  							0  AS RowID,
+											'mAgent' RefTable,
+											@pAgentCodeIn RefRid,
+											cte.preferenceRID AS PreferenceRID,
+											'SYSTEM' PreferenceType,
+											'' AS IsLike,
+											'Y' IsOther,
+											cte.RecValue  AS RecValue,
+											0 AS RecValueNum,
+											'' Remark,
+											'A' RecStatus,
+											'' SysPage,
+											0 AS UpdBy,
+											@sNow UpdDT,
+											'' AS UUID,
+											''DeptCode,
+											'I' AS RecordState
+										FROM cteAgentInfo cte
+
+
+
 
 							END
                             
@@ -1398,6 +1972,86 @@ BEGIN
 								WHERE wAgentCodeIn='1000010180'
 								AND wTranType='CR'   AND wIsInternal = 'N'  AND ect.wType = 'B'
 								GROUP BY wChipCode
+								
+							
+							DECLARE @sMainCrAmountByCurr_USD BIGINT =	(SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+								INNER JOIN dbo.PreferenceSetting ps2 ON ps2.ParentCd =ps.PreferenceCd AND [ps2].[CName]=N'美金'
+								WHERE ps.CName=N'主要取現金幣值')
+								
+							DECLARE @sMainCrAmountByCurr_PHP BIGINT=(SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+								INNER JOIN dbo.PreferenceSetting ps2 ON ps2.ParentCd =ps.PreferenceCd AND [ps2].[CName]=N'披索'
+								WHERE ps.CName=N'主要取現金幣值')
+															
+							DECLARE @sMainCrAmountByCurr_HKD BIGINT=	(SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+								INNER JOIN dbo.PreferenceSetting ps2 ON ps2.ParentCd =ps.PreferenceCd AND [ps2].[CName]=N'港幣'
+								WHERE ps.CName=N'主要取現金幣值')
+							
+							DECLARE @sMainCrAmountByCurr_Other BIGINT=	(SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+								INNER JOIN dbo.PreferenceSetting ps2 ON ps2.ParentCd =ps.PreferenceCd AND [ps2].[CName]=N'沒有特定'
+								WHERE ps.CName=N'主要取現金幣值')
+							
+
+							;WITH cteTotal AS (
+								SELECT SUM(RecNumeric) AS totalAmt FROM #tmpSetAgentPreferenceDtl WHERE RecSystemType='AgentInfo_MainCrAmountByCurr'							
+							),cteAgentInfo AS (
+								SELECT  @sMainCrAmountByCurr_HKD preferenceRID,CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal cteta
+								WHERE RecSystemType='AgentInfo_MainCrAmountByCurr' AND RecCode='HKD'
+								UNION ALL
+                                SELECT  @sMainCrAmountByCurr_USD preferenceRID,CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue 
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal  cteta
+								WHERE RecSystemType='AgentInfo_MainCrAmountByCurr' AND RecCode='USD'
+								UNION ALL
+                                SELECT @sMainCrAmountByCurr_PHP preferenceRID, CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue 
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal cteta 
+								WHERE RecSystemType='AgentInfo_MainCrAmountByCurr' AND RecCode='PHP'								
+								UNION ALL
+                                SELECT @sMainCrAmountByCurr_Other preferenceRID,CAST( CAST( SUM(tmpsapd.RecNumeric)/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue 
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal cteta
+								WHERE RecSystemType='AgentInfo_MainCrAmountByCurr' AND RecCode NOT IN ('HKD','USD','PHP')
+								GROUP BY cteta.totalAmt
+							)
+							INSERT INTO #DataSet_SetPreferenceTran
+										(
+											RowID,
+											RefTable,
+											RefRid,
+											PreferenceRID,
+											PreferenceType,
+											IsLike,
+											IsOther,
+											RecValue,
+											RecValueNum,
+											Remark,
+											RecStatus,
+											SysPage,
+											UpdBy,
+											UpdDT,
+											UUID,
+											DeptCode,
+											RecordState
+										)		
+										 SELECT 	
+				  							0  AS RowID,
+											'mAgent' RefTable,
+											@pAgentCodeIn RefRid,
+											cte.preferenceRID AS PreferenceRID,
+											'SYSTEM' PreferenceType,
+											'' AS IsLike,
+											'Y' IsOther,
+											cte.RecValue  AS RecValue,
+											0 AS RecValueNum,
+											'' Remark,
+											'A' RecStatus,
+											'' SysPage,
+											0 AS UpdBy,
+											@sNow UpdDT,
+											'' AS UUID,
+											''DeptCode,
+											'I' AS RecordState
+										FROM cteAgentInfo cte
+						
+
 
 						END
 
@@ -1405,6 +2059,87 @@ BEGIN
 						
 					BEGIN --取款種類
 						PRINT N'取款種類'
+						 IF @pProcessCode='eChipTran'BEGIN
+
+						DECLARE @sCashChipPreferenceSettingRID bigint=(SELECT TOP 1 ps2.RowID FROM dbo.PreferenceSetting  ps
+																	  INNER JOIN dbo.PreferenceSetting ps2 ON ps2.ParentCd=ps.PreferenceCd AND ps2.CName=N'現金碼'							
+																		WHERE ps.CName=N'取款種類');
+
+
+						DECLARE @sChipPreferenceSettingRID bigint=(SELECT TOP 1 ps2.RowID FROM dbo.PreferenceSetting  ps
+																	  INNER JOIN dbo.PreferenceSetting ps2 ON ps2.ParentCd=ps.PreferenceCd AND ps2.CName=N'現金'							
+																		WHERE ps.CName=N'取款種類');
+
+						WITH cteTotalCashChip AS (
+						SELECT  SUM( CASE WHEN ISNULL(erc.RowID,0)=0 THEN 0 else ect.wCashChip * cr.wFxRate END )  wCashChip,
+								SUM( ect.wCashChip   * cr.wFxRate )  AS totalCashChip						 
+						FROM RollsMary.dbo.eChipTran ect
+						left JOIN RollsMary.dbo.eRollingCentreDtl  erc ON erc.wGuid=ect.wGuid
+						left JOIN #tmpCurrRate  cr ON cr.wCurrCode = ect.wCurrCode 								
+						WHERE ect.wAgentCodeIn=@pAgentCodeIn
+						)
+						INSERT INTO #DataSet_SetPreferenceTran
+								(
+									RowID,
+									RefTable,
+									RefRid,
+									PreferenceRID,
+									PreferenceType,
+									IsLike,
+									IsOther,
+									RecValue,
+									RecValueNum,
+									Remark,
+									RecStatus,
+									SysPage,
+									UpdBy,
+									UpdDT,
+									UUID,
+									DeptCode,
+									RecordState
+								)		
+									SELECT 
+										0  AS RowID,
+										'mAgent' RefTable,
+										@pAgentCodeIn RefRid,
+										@sCashChipPreferenceSettingRID AS PreferenceRID,
+										'SYSTEM' PreferenceType,
+										'' AS IsLike,
+										'N' IsOther,									
+										cast ( cast (wCashChip/totalCashChip *100 AS NUMERIC(18,2)) AS  NVARCHAR(30)) +'%' AS RecValue,	
+										0 AS RecValueNum,
+										'' Remark,
+										'A' RecStatus,
+										'' SysPage,
+										0 AS UpdBy,
+										@sNow UpdDT,
+										'' AS UUID,
+										''DeptCode,
+										'I' AS RecordState	
+						 FROM cteTotalCashChip
+						UNION ALL   
+							SELECT 
+										0  AS RowID,
+										'mAgent' RefTable,
+										@pAgentCodeIn RefRid,
+										@sChipPreferenceSettingRID AS PreferenceRID,
+										'SYSTEM' PreferenceType,
+										'' AS IsLike,
+										'N' IsOther,									
+										cast ( cast ( (totalCashChip-wCashChip)/totalCashChip *100  AS NUMERIC(18,2))AS  NVARCHAR(30)) +'%' AS RecValue,	
+										0 AS RecValueNum,
+										'' Remark,
+										'A' RecStatus,
+										'' SysPage,
+										0 AS UpdBy,
+										@sNow UpdDT,
+										'' AS UUID,
+										''DeptCode,
+										'I' AS RecordState	
+							 FROM cteTotalCashChip
+
+					END                    
+
 					END
 
 					BEGIN --存現金金額(HKD)
@@ -1524,6 +2259,86 @@ BEGIN
 								GROUP BY wChipCode
 
 
+					
+							DECLARE @sMainCsAmountByCurr_USD BIGINT =	(SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+								INNER JOIN dbo.PreferenceSetting ps2 ON ps2.ParentCd =ps.PreferenceCd AND [ps2].[CName]=N'美金'
+								WHERE ps.CName=N'主要存現金貨幣類型')
+								
+							DECLARE @sMainCsAmountByCurr_PHP BIGINT=(SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+								INNER JOIN dbo.PreferenceSetting ps2 ON ps2.ParentCd =ps.PreferenceCd AND [ps2].[CName]=N'披索'
+								WHERE ps.CName=N'主要存現金貨幣類型')
+															
+							DECLARE @sMainCsAmountByCurr_HKD BIGINT=	(SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+								INNER JOIN dbo.PreferenceSetting ps2 ON ps2.ParentCd =ps.PreferenceCd AND [ps2].[CName]=N'港幣'
+								WHERE ps.CName=N'主要存現金貨幣類型')
+							
+							DECLARE @sMainCsAmountByCurr_Other BIGINT=	(SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+								INNER JOIN dbo.PreferenceSetting ps2 ON ps2.ParentCd =ps.PreferenceCd AND [ps2].[CName]=N'沒有特定'
+								WHERE ps.CName=N'主要存現金貨幣類型')
+
+
+							;WITH cteTotal AS (
+								SELECT SUM(RecNumeric) AS totalAmt FROM #tmpSetAgentPreferenceDtl WHERE RecSystemType='AgentInfo_MainCsAmountByCurr'							
+							),cteAgentInfo AS (
+								SELECT  @sMainCsAmountByCurr_HKD preferenceRID,CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal cteta
+								WHERE RecSystemType='AgentInfo_MainCsAmountByCurr' AND RecCode='HKD'
+								UNION ALL
+                                SELECT  @sMainCsAmountByCurr_USD preferenceRID,CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue 
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal  cteta
+								WHERE RecSystemType='AgentInfo_MainCsAmountByCurr' AND RecCode='USD'
+								UNION ALL
+                                SELECT @sMainCsAmountByCurr_PHP preferenceRID, CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue 
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal cteta 
+								WHERE RecSystemType='AgentInfo_MainCsAmountByCurr' AND RecCode='PHP'								
+								UNION ALL
+                                SELECT @sMainCsAmountByCurr_Other preferenceRID,CAST( CAST( SUM(tmpsapd.RecNumeric)/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue 
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal cteta
+								WHERE RecSystemType='AgentInfo_MainCsAmountByCurr' AND RecCode NOT IN ('HKD','USD','PHP')
+								GROUP BY cteta.totalAmt
+							)
+							INSERT INTO #DataSet_SetPreferenceTran
+										(
+											RowID,
+											RefTable,
+											RefRid,
+											PreferenceRID,
+											PreferenceType,
+											IsLike,
+											IsOther,
+											RecValue,
+											RecValueNum,
+											Remark,
+											RecStatus,
+											SysPage,
+											UpdBy,
+											UpdDT,
+											UUID,
+											DeptCode,
+											RecordState
+										)		
+										 SELECT 	
+				  							0  AS RowID,
+											'mAgent' RefTable,
+											@pAgentCodeIn RefRid,
+											cte.preferenceRID AS PreferenceRID,
+											'SYSTEM' PreferenceType,
+											'' AS IsLike,
+											'Y' IsOther,
+											cte.RecValue  AS RecValue,
+											0 AS RecValueNum,
+											'' Remark,
+											'A' RecStatus,
+											'' SysPage,
+											0 AS UpdBy,
+											@sNow UpdDT,
+											'' AS UUID,
+											''DeptCode,
+											'I' AS RecordState
+										FROM cteAgentInfo cte
+						
+
+
 						END
                         
 					END
@@ -1531,13 +2346,16 @@ BEGIN
 					BEGIN --存款種類
 						PRINT N'存款種類'
 						 IF @pProcessCode='eChipTran' BEGIN
-							  ;WITH cteResult AS (
-							
+
+
+
+							  ;WITH cteResult AS (							
 										SELECT wStoreType,
 											   SUM(wCashChip * wFxRate) RecNumeric
 										FROM RollsMary.dbo.eChipTran  
 										WHERE wAgentCodeIn=@pAgentCodeIn 
-										AND wTranType='CS' AND wIsInternal = 'N'  AND wType = 'B'
+										AND wTranType='CS' AND wIsInternal = 'N'  AND wType = 'B' 
+										AND wStoreType IN ('WIN','STORE_C','STORE_CH')
 										GROUP BY wStoreType
 								)
 								INSERT INTO #tmpSetAgentPreferenceDtl
@@ -1571,6 +2389,80 @@ BEGIN
 										'I' AS RecordState		
 								FROM cteResult cter
 
+
+
+									
+							DECLARE @sCsAmountByStoreType_STORE_C BIGINT=	(SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+								INNER JOIN dbo.PreferenceSetting ps2 ON ps2.ParentCd =ps.PreferenceCd AND [ps2].[CName]=N'現金'
+								WHERE ps.CName=N'存款種類')
+
+							DECLARE @sCsAmountByStoreType_WIN BIGINT=	(SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+								INNER JOIN dbo.PreferenceSetting ps2 ON ps2.ParentCd =ps.PreferenceCd AND [ps2].[CName]=N'籌碼'
+								WHERE ps.CName=N'存款種類')
+
+							DECLARE @sCsAmountByStoreType_STORE_CH BIGINT=	(SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+								INNER JOIN dbo.PreferenceSetting ps2 ON ps2.ParentCd =ps.PreferenceCd AND [ps2].[CName]=N'本票'
+								WHERE ps.CName=N'存款種類')
+
+
+
+							;WITH cteTotal AS (
+								SELECT SUM(RecNumeric) AS totalAmt FROM #tmpSetAgentPreferenceDtl WHERE RecSystemType='agentPreference_CsAmountByStoreType'							
+							),cteAgentInfo AS (
+								SELECT  @sCsAmountByStoreType_STORE_C preferenceRID,CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal cteta
+								WHERE RecSystemType='agentPreference_CsAmountByStoreType' AND RecCode='STORE_C'
+								UNION ALL
+                                SELECT  @sCsAmountByStoreType_STORE_CH preferenceRID,CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue 
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal  cteta
+								WHERE RecSystemType='agentPreference_CsAmountByStoreType' AND RecCode='STORE_CH'
+								UNION ALL
+                                SELECT @sCsAmountByStoreType_WIN preferenceRID, CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue 
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal cteta 
+								WHERE RecSystemType='agentPreference_CsAmountByStoreType' AND RecCode='WIN'							
+							
+							)
+							INSERT INTO #DataSet_SetPreferenceTran
+										(
+											RowID,
+											RefTable,
+											RefRid,
+											PreferenceRID,
+											PreferenceType,
+											IsLike,
+											IsOther,
+											RecValue,
+											RecValueNum,
+											Remark,
+											RecStatus,
+											SysPage,
+											UpdBy,
+											UpdDT,
+											UUID,
+											DeptCode,
+											RecordState
+										)		
+										 SELECT 	
+				  							0  AS RowID,
+											'mAgent' RefTable,
+											@pAgentCodeIn RefRid,
+											cte.preferenceRID AS PreferenceRID,
+											'SYSTEM' PreferenceType,
+											'' AS IsLike,
+											'Y' IsOther,
+											cte.RecValue  AS RecValue,
+											0 AS RecValueNum,
+											'' Remark,
+											'A' RecStatus,
+											'' SysPage,
+											0 AS UpdBy,
+											@sNow UpdDT,
+											'' AS UUID,
+											''DeptCode,
+											'I' AS RecordState
+										FROM cteAgentInfo cte
+						
+
 						  END                          
 						  							
 					END
@@ -1578,10 +2470,13 @@ BEGIN
 					BEGIN --戶口交易操作人
 							PRINT N'戶口交易操作人'
 							
+
+
 					END
 
 					BEGIN --澳門去過之場館 - 按場次比例
 						IF @pProcessCode='eRollTran' BEGIN
+
 								SELECT @sPreferenceRID=ps.RowID  FROM  dbo.PreferenceSetting  ps
 								INNER JOIN dbo.PreferenceSetting parent ON parent.PreferenceCd=ps.ParentCd AND parent.RecStatus='A'
 								WHERE ps.CName=N'澳門去過之場館 - 按場次比例' AND ps.RecStatus='A' AND parent.CName=N'戶口操作個性'	
@@ -1597,6 +2492,7 @@ BEGIN
 										WHERE wAgentCodeIn=@pAgentCodeIn AND W.wShift<=3
 										GROUP BY W.wCageCodeIn,mc.wCName
 								)
+								/*
 								INSERT INTO #DataSet_SetPreferenceTran
 								(
 									RowID,
@@ -1616,7 +2512,7 @@ BEGIN
 									UUID,
 									DeptCode,
 									RecordState
-								)				   
+								)			*/	   
 								SELECT 
 										0  AS RowID,
 										'mAgent' RefTable,
@@ -1637,6 +2533,10 @@ BEGIN
 										'I' AS RecordState		
 								FROM cteResult cter,cteTotal ctet
 					
+
+					SELECT * FROM dbo.PreferenceSetting WHERE RowID='96'
+
+					SELECT * FROM dbo.PreferenceSetting WHERE PreferenceCd LIKE '5_96%'
 						END                       
 						
 				    END  
@@ -1821,6 +2721,8 @@ BEGIN
 										'I' AS RecordState		
 								FROM cteResult cter,cteTotal ctet		
 								WHERE cnt>0
+
+
 						  END
 							
 					END
@@ -1886,9 +2788,16 @@ BEGIN
 
 					BEGIN --開工地區
 						IF @pProcessCode='eRollTran' BEGIN
+
 							SELECT @sPreferenceRID=ps.RowID  FROM  dbo.PreferenceSetting  ps
 							INNER JOIN dbo.PreferenceSetting parent ON parent.PreferenceCd=ps.ParentCd AND parent.RecStatus='A'
 							WHERE ps.CName=N'開工地區' AND ps.RecStatus='A' AND parent.CName=N'開工個性'	
+
+						
+							
+							SELECT ps.CName,ps2.* FROM dbo.PreferenceSetting ps
+							INNER JOIN dbo.PreferenceSetting ps2 ON ps.PreferenceCd=ps2.ParentCd AND ps2.PreferenceType='SYSTEM'
+							WHERE ps.PreferenceType='SYSTEM'
 
 							;WITH cteTotal AS (
 									SELECT  COUNT(1) totalCnt FROM RollsMary.dbo.eRollTran W
@@ -1948,6 +2857,7 @@ BEGIN
 
 					BEGIN --開工貨幣 - 按轉碼比例
 						  IF @pProcessCode='eOPTranDtlSection' or @pProcessCode='mAgentBalRollingDay' OR @pProcessCode='mAgentBalRollingMonth'
+									
 									SELECT @sPreferenceRID=ps.RowID  FROM  dbo.PreferenceSetting  ps
 									INNER JOIN dbo.PreferenceSetting parent ON parent.PreferenceCd=ps.ParentCd AND parent.RecStatus='A'
 									WHERE ps.CName=N'開工貨幣 - 按轉碼比例' AND ps.RecStatus='A' AND parent.CName=N'開工個性'		
@@ -2020,7 +2930,7 @@ BEGIN
 											@pAgentCodeIn AS RefRID,
 											'mAgent' AS RefTable,
 											'A',
-											'AgentInfo_CreditIncreaseCnt' AS SystemType,
+											'AgentInfo_CreditIncreaseRollingAmt' AS SystemType,
 											trbc.wCurrCode RecCode,
 											'RecNumeric' RecDataType,
 											'' AS RecString,
@@ -2031,7 +2941,86 @@ BEGIN
 											'I' AS RecordState
 										FROM totalRollingByCurrency trbc
 
+																											
+							DECLARE @sCreditIncreaseRollingAmt_HKD BIGINT =	(SELECT ps2.RowID FROM  sunerp.dbo.PreferenceSetting ps
+							INNER JOIN sunerp.dbo.PreferenceSetting ps2 ON ps2.ParentCd=ps.PreferenceCd AND ps2.CName=N'港幣'
+							WHERE ps.CName=N'開工貨幣 - 按轉碼比例' 	)
+								
+							DECLARE @sCreditIncreaseRollingAmt_CNY BIGINT =(SELECT ps2.RowID FROM  sunerp.dbo.PreferenceSetting ps
+							INNER JOIN sunerp.dbo.PreferenceSetting ps2 ON ps2.ParentCd=ps.PreferenceCd AND ps2.CName=N'人民幣'
+							WHERE ps.CName=N'開工貨幣 - 按轉碼比例' 	)
 
+							DECLARE @sCreditIncreaseRollingAmt_PHP BIGINT =(SELECT ps2.RowID FROM  sunerp.dbo.PreferenceSetting ps
+							INNER JOIN sunerp.dbo.PreferenceSetting ps2 ON ps2.ParentCd=ps.PreferenceCd AND ps2.CName=N'披索'
+							WHERE ps.CName=N'開工貨幣 - 按轉碼比例' 	)
+
+							DECLARE @sCreditIncreaseRollingAmt_USD BIGINT =(SELECT  ps2.RowID FROM  sunerp.dbo.PreferenceSetting ps
+							INNER JOIN sunerp.dbo.PreferenceSetting ps2 ON ps2.ParentCd=ps.PreferenceCd AND ps2.CName=N'美金'
+							WHERE ps.CName=N'開工貨幣 - 按轉碼比例' 	)
+								
+								
+							;WITH cteTotal AS (
+								SELECT SUM(RecNumeric) AS totalAmt FROM #tmpSetAgentPreferenceDtl 
+								WHERE RecSystemType='AgentInfo_CreditIncreaseRollingAmt'
+								AND RecCode IN('HKD','PHP','USD','CNY')
+							),cteAgentInfo AS (
+								SELECT  @sCreditIncreaseRollingAmt_HKD preferenceRID,CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal cteta
+								WHERE RecSystemType='AgentInfo_CreditIncreaseRollingAmt' AND RecCode='HKD'
+								UNION ALL
+                                SELECT  @sCreditIncreaseRollingAmt_USD preferenceRID,CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue 
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal  cteta
+								WHERE RecSystemType='AgentInfo_CreditIncreaseRollingAmt' AND RecCode='USD'
+								UNION ALL
+                                SELECT @sCreditIncreaseRollingAmt_CNY preferenceRID, CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue 
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal cteta 
+								WHERE RecSystemType='AgentInfo_CreditIncreaseRollingAmt' AND RecCode='CNY'						
+								UNION ALL
+                                SELECT @sCreditIncreaseRollingAmt_PHP preferenceRID, CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue 
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal cteta 
+								WHERE RecSystemType='AgentInfo_CreditIncreaseRollingAmt' AND RecCode='PHP'	
+							)
+							INSERT INTO #DataSet_SetPreferenceTran
+										(
+											RowID,
+											RefTable,
+											RefRid,
+											PreferenceRID,
+											PreferenceType,
+											IsLike,
+											IsOther,
+											RecValue,
+											RecValueNum,
+											Remark,
+											RecStatus,
+											SysPage,
+											UpdBy,
+											UpdDT,
+											UUID,
+											DeptCode,
+											RecordState
+										)		
+										 SELECT 	
+				  							0  AS RowID,
+											'mAgent' RefTable,
+											@pAgentCodeIn RefRid,
+											cte.preferenceRID AS PreferenceRID,
+											'SYSTEM' PreferenceType,
+											'' AS IsLike,
+											'Y' IsOther,
+											cte.RecValue  AS RecValue,
+											0 AS RecValueNum,
+											'' Remark,
+											'A' RecStatus,
+											'' SysPage,
+											0 AS UpdBy,
+											@sNow UpdDT,
+											'' AS UUID,
+											''DeptCode,
+											'I' AS RecordState
+										FROM cteAgentInfo cte
+						
+						
 						  END                          			
 
 					BEGIN --開B操作
@@ -2101,7 +3090,7 @@ BEGIN
 										DeptCode,
 										RecordState
 									)			   
-									SELECT
+									SELECT  
 											0  AS RowID,
 											'mAgent' RefTable,
 											@pAgentCodeIn RefRid,
@@ -2245,6 +3234,94 @@ BEGIN
 										@sNow AS UpdDt,
 										'I' AS RecordState		
 							FROM cteResult
+							
+							
+
+
+							DECLARE @sRollingAmtByCurr_A BIGINT =(SELECT  ps2.RowID FROM  sunerp.dbo.PreferenceSetting ps
+							INNER JOIN sunerp.dbo.PreferenceSetting ps2 ON ps2.ParentCd=ps.PreferenceCd AND ps2.CName=N'A數'
+							WHERE ps.CName=N'開工類型 - 按轉碼比例' 	)
+
+							DECLARE @sRollingAmtByCurr_B BIGINT =(SELECT  ps2.RowID FROM  sunerp.dbo.PreferenceSetting ps
+							INNER JOIN sunerp.dbo.PreferenceSetting ps2 ON ps2.ParentCd=ps.PreferenceCd AND ps2.CName=N'B數'
+							WHERE ps.CName=N'開工類型 - 按轉碼比例' 	)
+
+							DECLARE @sRollingAmtByCurr_Y BIGINT =(SELECT  ps2.RowID FROM  sunerp.dbo.PreferenceSetting ps
+							INNER JOIN sunerp.dbo.PreferenceSetting ps2 ON ps2.ParentCd=ps.PreferenceCd AND ps2.CName=N'營運'
+							WHERE ps.CName=N'開工類型 - 按轉碼比例' 	)
+
+							DECLARE @sRollingAmtByCurr_F BIGINT =(SELECT  ps2.RowID FROM  sunerp.dbo.PreferenceSetting ps
+							INNER JOIN sunerp.dbo.PreferenceSetting ps2 ON ps2.ParentCd=ps.PreferenceCd AND ps2.CName=N'海外'
+							WHERE ps.CName=N'開工類型 - 按轉碼比例' 	)
+
+							DECLARE @sRollingAmtByCurr_CNY BIGINT =(SELECT  ps2.RowID FROM  sunerp.dbo.PreferenceSetting ps
+							INNER JOIN sunerp.dbo.PreferenceSetting ps2 ON ps2.ParentCd=ps.PreferenceCd AND ps2.CName=N'人民幣'
+							WHERE ps.CName=N'開工類型 - 按轉碼比例' 	)
+
+							;WITH cteTotal AS (
+								SELECT SUM(RecNumeric) AS totalAmt FROM #tmpSetAgentPreferenceDtl 
+								WHERE RecSystemType='AgentAcc_RollingAmtByCurr'
+							),cteAgentInfo AS (
+								SELECT  @sRollingAmtByCurr_A preferenceRID,CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal cteta
+								WHERE RecSystemType='AgentAcc_RollingAmtByCurr' AND RecCode='A'
+								UNION ALL
+                                SELECT  @sRollingAmtByCurr_B preferenceRID,CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue 
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal  cteta
+								WHERE RecSystemType='AgentAcc_RollingAmtByCurr' AND RecCode='B'
+								UNION ALL
+                                SELECT @sRollingAmtByCurr_F preferenceRID, CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue 
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal cteta 
+								WHERE RecSystemType='AgentAcc_RollingAmtByCurr' AND RecCode='F'						
+								UNION ALL
+                                SELECT @sRollingAmtByCurr_Y preferenceRID, CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue 
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal cteta 
+								WHERE RecSystemType='AgentAcc_RollingAmtByCurr' AND RecCode='Y'	
+								UNION ALL
+                                SELECT @sRollingAmtByCurr_CNY preferenceRID, CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue 
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal cteta 
+								WHERE RecSystemType='AgentAcc_RollingAmtByCurr' AND RecCode='CNY'	
+							)
+							INSERT INTO #DataSet_SetPreferenceTran
+										(
+											RowID,
+											RefTable,
+											RefRid,
+											PreferenceRID,
+											PreferenceType,
+											IsLike,
+											IsOther,
+											RecValue,
+											RecValueNum,
+											Remark,
+											RecStatus,
+											SysPage,
+											UpdBy,
+											UpdDT,
+											UUID,
+											DeptCode,
+											RecordState
+										)		
+										 SELECT 	
+				  							0  AS RowID,
+											'mAgent' RefTable,
+											@pAgentCodeIn RefRid,
+											cte.preferenceRID AS PreferenceRID,
+											'SYSTEM' PreferenceType,
+											'' AS IsLike,
+											'Y' IsOther,
+											cte.RecValue  AS RecValue,
+											0 AS RecValueNum,
+											'' Remark,
+											'A' RecStatus,
+											'' SysPage,
+											0 AS UpdBy,
+											@sNow UpdDT,
+											'' AS UUID,
+											''DeptCode,
+											'I' AS RecordState
+										FROM cteAgentInfo cte
+						
 
 
 
@@ -2254,6 +3331,7 @@ BEGIN
 
 					BEGIN --開工本金 - 按本金比例
 						IF @pProcessCode='eRollTranDtl' BEGIN
+
 							INSERT INTO #tmpSetAgentPreferenceDtl
 							(
 								RowID,
@@ -2288,6 +3366,74 @@ BEGIN
 								WHERE  wAgentCodeIn=@pAgentCodeIn AND wSetType='KEY'  AND ertdr.RowID IS NOT NULL
 								GROUP BY ertdr.wRollTypeCode
 						
+							
+						
+							DECLARE @stotalRollingKey_CASH BIGINT =(SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+									INNER JOIN dbo.PreferenceSetting ps2 ON ps2.ParentCd=ps.PreferenceCd AND ps2.CName=N'現金或存卡'
+									WHERE ps.CName=N'開工本金 - 按本金比例' 	)
+							DECLARE @stotalRollingKey_M BIGINT =(SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+									INNER JOIN dbo.PreferenceSetting ps2 ON ps2.ParentCd=ps.PreferenceCd AND ps2.CName=N'M'
+									WHERE ps.CName=N'開工本金 - 按本金比例' 	)
+							DECLARE @stotalRollingKey_CH BIGINT =(SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+									INNER JOIN dbo.PreferenceSetting ps2 ON ps2.ParentCd=ps.PreferenceCd AND ps2.CName=N'本票'
+									WHERE ps.CName=N'開工本金 - 按本金比例' 	)
+
+
+
+							;WITH cteTotal AS (
+								SELECT SUM(RecNumeric) AS totalAmt FROM #tmpSetAgentPreferenceDtl 
+								WHERE RecSystemType='AgentAcc_totalRollingKey'
+							),cteAgentInfo AS (
+								SELECT  @stotalRollingKey_CASH preferenceRID,CAST( CAST( tmpsapd.RecNumeric/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal cteta
+								WHERE RecSystemType='AgentAcc_totalRollingKey' AND RecCode='C'
+								UNION ALL
+                                SELECT  @stotalRollingKey_M preferenceRID,CAST( CAST( SUM(tmpsapd.RecNumeric)/cteta.totalAmt *100 AS NUMERIC(18,2) ) AS nvarchar(30))+'%' RecValue 
+								FROM #tmpSetAgentPreferenceDtl tmpsapd,cteTotal  cteta
+								WHERE RecSystemType='AgentAcc_totalRollingKey' AND RecCode IN ('CI','I','MI','S')	
+								GROUP BY cteta.totalAmt							
+							)
+							INSERT INTO #DataSet_SetPreferenceTran
+										(
+											RowID,
+											RefTable,
+											RefRid,
+											PreferenceRID,
+											PreferenceType,
+											IsLike,
+											IsOther,
+											RecValue,
+											RecValueNum,
+											Remark,
+											RecStatus,
+											SysPage,
+											UpdBy,
+											UpdDT,
+											UUID,
+											DeptCode,
+											RecordState
+										)		
+										 SELECT 	
+				  							0  AS RowID,
+											'mAgent' RefTable,
+											@pAgentCodeIn RefRid,
+											cte.preferenceRID AS PreferenceRID,
+											'SYSTEM' PreferenceType,
+											'' AS IsLike,
+											'Y' IsOther,
+											cte.RecValue  AS RecValue,
+											0 AS RecValueNum,
+											'' Remark,
+											'A' RecStatus,
+											'' SysPage,
+											0 AS UpdBy,
+											@sNow UpdDT,
+											'' AS UUID,
+											''DeptCode,
+											'I' AS RecordState
+										FROM cteAgentInfo cte
+						
+				
 						END
                         						
 					END		
@@ -2700,7 +3846,7 @@ BEGIN
 			BEGIN
 			   		
 
-						;WITH cteResult AS (
+		;WITH cteResult AS (
 			
 				SELECT 
                       pt.RowID,               

@@ -8,32 +8,32 @@ BEGIN
     SET NOCOUNT ON;
 
     -- for dbml
-    --DECLARE @sRtn TABLE (
-	   --wStep			INT,
-	   --wAgentCode_Display NVARCHAR(30),
-	   --wCName			NVARCHAR(50),
-	   --wAccountType		VARCHAR(10),
-	   --wDealCName		NVARCHAR(50),
-	   --wPlayRatio		DECIMAL(18, 4),
-	   --wCustName		NVARCHAR(50),
-	   --wCapitalRemark	NVARCHAR(1000),
-	   --wLeaveRemark		NVARCHAR(200),
-	   --wCustRemark		NVARCHAR(200),
-	   --wLikeRemark		NVARCHAR(200),
-	   --wRealStartTime	DATETIME2(7),
-	   --wRealEndTime		DATETIME2(7),
-	   --wCurrCode		VARCHAR(3),
-	   --wWinLossAmt		DECIMAL(18, 4),
-	   --wRollingAmt		DECIMAL(18, 4),
-	   --wPlayType		VARCHAR(10),
-	   --wRefNoBPlay		VARCHAR(200),
-	   --wTopAmt			DECIMAL(18, 4),
-	   --wUpdByCName		NVARCHAR(30),
-	   --wUpdDt			DATETIME2(7)
-    --);
+    DECLARE @sRtn TABLE (
+	   wStep			INT,
+	   wAgentCode_Display NVARCHAR(30),
+	   wCName			NVARCHAR(50),
+	   wAccountType		VARCHAR(10),
+	   wDealCName		NVARCHAR(50),
+	   wPlayRatio		numeric(18, 4),
+	   wCustName		NVARCHAR(50),
+	   wCapitalRemark	NVARCHAR(1000),
+	   wLeaveRemark		NVARCHAR(200),
+	   wCustRemark		NVARCHAR(200),
+	   wLikeRemark		NVARCHAR(200),
+	   wRealStartTime	DATETIME2(7),
+	   wRealEndTime		DATETIME2(7),
+	   wCurrCode		VARCHAR(3),
+	   wWinLossAmt		numeric(18, 4),
+	   wRollingAmt		numeric(18, 4),
+	   wPlayType		VARCHAR(10),
+	   wRefNoBPlay		VARCHAR(200),
+	   wTopAmt			numeric(18, 4),
+	   wUpdByCName		NVARCHAR(30),
+	   wUpdDt			DATETIME2(7)
+    );
 
-    --SELECT * FROM @sRtn AS sr;
-    --RETURN;
+    SELECT * FROM @sRtn AS sr;
+    RETURN;
 
     SELECT
 	   cwl.wStep,

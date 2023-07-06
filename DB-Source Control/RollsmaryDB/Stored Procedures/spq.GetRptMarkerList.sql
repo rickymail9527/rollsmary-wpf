@@ -411,6 +411,7 @@ BEGIN
 				wCurDateTime, wRefNo, wRollSource, wOutstanding, wParentAgent, wTranType, wTranTypeDesc, wRemark, wPassDays,
 				wCreditDay, wOverDueDays, wSort1, wSort2, wSort3, wCurrCode, wRealCustName, wHoldYearMth  )		
     SELECT
+		DISTINCT
         iou.wCompNo,
 		iou.wCageCodeIn,
         '' as wShareCode,
@@ -513,6 +514,7 @@ BEGIN
 					wCurDateTime, wRefNo, wRollSource, wOutstanding, wParentAgent, wTranType, wTranTypeDesc, wRemark, wPassDays,
 					wCreditDay, wOverDueDays, wSort1, wSort2, wSort3, wCurrCode, wRealCustName )
 		SELECT
+			DISTINCT
 			iou.wCompNo,
 			iou.wCageCodeIn,
 			'' as wShareCode,

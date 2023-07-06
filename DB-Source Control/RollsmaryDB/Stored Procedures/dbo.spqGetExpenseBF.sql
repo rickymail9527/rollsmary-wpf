@@ -273,7 +273,3 @@ SET ANSI_NULLS ON
 
 
 GO
-GRANT EXECUTE ON  [dbo].[spqGetExpenseBF] TO [acssupport]
-GO
-GRANT VIEW DEFINITION ON  [dbo].[spqGetExpenseBF] TO [acssupport]
-GO

@@ -26,14 +26,26 @@ CREATE PROCEDURE [apiSet].[Finance_SetVerifyAllPass]
 				@pErrMsg NVARCHAR(200);
 		EXEC [apiSet].[Finance_SetVerifyAllPass]
 		N'{"TestMode":0,"NonceToken":"","LastUpdDT":"2020-11-12T03:48:42.3277201Z"}',
-		N'{"LicenseKey":"2AF5A105-84B9-4669-BD5E-8961DD623586","RecType":"SFAPPS","ProcessType":"APPS_TEL_FIRST_LOGIN","AppsId":"30DAEE0D-9176-4FFD-8054-1ABD3EE50046","DialCode":"853","Tel":"62352001","AgentCodeIn":null,"AgentCodeIn_Auth":null,"RequestID":99000000011088,"OneTimePassword":"123456","IVRPassword":"","QueryStr":"{\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\"sysSource\":\"SFAPPS\",\"sysFunction\":\"APPS_TEL_FIRST_LOGIN\",\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\"dialCode\":\"853\",\"tel\":\"62352001\",\"agentCodeIn\":null,\"agentCodeInAuth\":null,\"requestId\":99000000011088,\"appsPassword\":\"12321\",\"oneTimePassword\":\"123456\",\"ivrPassword\":null,\"newIvrPassword\":null,\"appsPrivatePassword\":null,\"newAppsPrivatePassword\":null,\"deviceName\":null,\"deviceType\":null,\"actionType\":null,\"oldAppsPassword\":null,\"newAppsPassword\":null}',
-		99, @pErrCode OUTPUT, @pErrMsg OUTPUT
+		N'{"LicenseKey":"2AF5A105-84B9-4669-BD5E-8961DD623586",
+		   "RecType":"SFAPPS",
+		   "ProcessType":"APPS_TEL_FIRST_LOGIN",
+		   "AppsId":"30DAEE0D-9176-4FFD-8054-1ABD3EE50046",
+		   "DialCode":"853",
+		   "Tel":"62352001",
+		   "AgentCodeIn":null,
+		   "AgentCodeIn_Auth":null,
+		   "RequestID":99000000011088,
+		   "OneTimePassword":"123456",
+		   "IVRPassword":"",
+		   "QueryStr":"{\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\"sysSource\":\"SFAPPS\",\"sysFunction\":\"APPS_TEL_FIRST_LOGIN\",\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\"dialCode\":\"853\",\"tel\":\"62352001\",\"agentCodeIn\":null,\"agentCodeInAuth\":null,\"requestId\":99000000011088,\"appsPassword\":\"12321\",\"oneTimePassword\":\"123456\",\"ivrPassword\":null,\"newIvrPassword\":null,\"appsPrivatePassword\":null,\"newAppsPrivatePassword\":null,\"deviceName\":null,\"deviceType\":null,\"actionType\":null,\"oldAppsPassword\":null,\"newAppsPassword\":null}',
+		99,'MACAU', @pErrCode OUTPUT, @pErrMsg OUTPUT
 		SELECT @pErrCode AS pErrCode, @pErrMsg AS ErrMsg 
 
 	*/
 	  @pBaseJson   NVARCHAR(MAX), --TestMode, NonceToken & LastUpdDT
       @pJson       NVARCHAR(MAX) ,    
-	  @pMainCompNo INT,  	  
+	  @pMainCompNo INT,  
+	  @pAppType    VARCHAR(20),  --2021 Add AppType -kim 
       @pErrCode    INT = 0 OUTPUT ,
       @pErrMsg     NVARCHAR(200) OUTPUT
 )
@@ -179,7 +191,7 @@ BEGIN
 			RAISERROR (@pErrMsg, 16, 1);				
 		END
 
-		IF NOT EXISTS(SELECT 1 FROM Rollsmary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @sAgentCodeIn AND ma.wStatus = 'A')  AND ISNULL(@sAgentCodeIn,'') <> '' 
+		IF NOT EXISTS(SELECT 1 FROM Rollsmary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @sAgentCodeIn AND ma.wStatus IN ('A', 'I'))  AND ISNULL(@sAgentCodeIn,'') <> '' 
 		BEGIN
 			SET @pErrCode = 6000;
 			SET @pErrMsg = 'ERR_ACCOUNT_NOT_FOUND';
@@ -187,8 +199,9 @@ BEGIN
 		END
 
 		-- select related records into temp table 
-		SELECT * INTO #sApiAuthTran FROM dbo.FinanceAppsApiAuthTran WHERE RowID = @sRequestID
+		SELECT * INTO #sApiAuthTran FROM dbo.FinanceAppsApiAuthTran WHERE RowID = @sRequestID 
 		SELECT * INTO #sApiAuthTranDtl FROM dbo.FinanceAppsApiAuthTranDtl WHERE RefRowID = @sRequestID
+																		   
 
 		SELECT @sCheckIVR = IIF(RecType = 'SFAPPS' AND ProcessType IN (SELECT ProcessType FROM @sIVRProcessType), 'Y', 'N'),
 			   @sTimeOut_LimitKey = CASE WHEN ProcessType IN ('BO_TEMP_AGENT_PW', 'BO_RESET_AGENT_PW') THEN 'TEMP_PWD_TIMEOUT' --臨時密碼的有效時間為24h
@@ -293,6 +306,7 @@ BEGIN
 				      	(aat.AgentCodeIn_Auth = @sAgentCodeIn_Auth AND ISNULL(@sAgentCodeIn_Auth,'') <> '') OR
 						(aatd.ProcessID = 'OTP_LOCK' OR aatd.ProcessID = 'OTP_RESET_LOCK') --IVR才check AgentCodeIn
 				  ) AND 
+				  aat.AppType = @pAppType AND --2021 Add AppType -kim 
 				  (aat.DialCode = @sDialCode AND aat.Tel = @sTel AND ISNULL(@sDialCode,'') <> '' AND ISNULL(@sTel,'') <> '') AND 
 				  aatd.ProcessID LIKE '%LOCK%' AND aatd.ProcessID NOT LIKE 'FREE_%_LOCK' AND 
 				  unlockinfo.StartDateTime IS NULL AND (
@@ -380,7 +394,9 @@ BEGIN
 					SELECT TOP (6) aatd.ProcessID
 					FROM dbo.FinanceAppsApiAuthTranDtl aatd
 					INNER JOIN dbo.FinanceAppsApiAuthTran aat ON aat.RowID = aatd.RefRowID
-					WHERE aatd.StartDateTime >= DATEADD(MINUTE, @sOTPFailInTime * -1,@sNow) AND
+					WHERE 
+						  aat.AppType = @pAppType AND --2021 Add AppType -kim 
+						  aatd.StartDateTime >= DATEADD(MINUTE, @sOTPFailInTime * -1,@sNow) AND
 						  aatd.ProcessID IN ('RESPONSE_FAIL', 'RESPONSE_CHECKING_PASS', 'FREE_OTP_LOCK') AND
 						  aat.RecType = 'SFAPPS' AND 
 						  (aat.DialCode = @sDialCode AND aat.Tel = @sTel AND ISNULL(@sDialCode,'') <> '' AND ISNULL(@sTel,'') <> '')
@@ -419,6 +435,9 @@ BEGIN
 						(aatd.StartDateTime < DATEADD(MINUTE, @sIVRFailSecondLockTime * -1, @sNow) AND aatd.ProcessID = 'IVR_LOCK_6') OR
 						(aatd.StartDateTime < DATEADD(MINUTE, @sIVRFailOtherLockTime * -1, @sNow) AND aatd.ProcessID LIKE 'IVR_LOCK_%' AND aatd.ProcessID NOT IN ('IVR_LOCK_3', 'IVR_LOCK_6')))
 				      ) AND
+
+					  aat.AppType = @pAppType AND--2021 Add AppType -kim 
+
 					  --只係CHECK IVR 相關的 DATA
 					  IIF(aat.RecType = 'SFAPPS' AND aat.ProcessType IN (SELECT ProcessType FROM @sIVRProcessType), 'Y', 'N') = 'Y' AND 
 					  (
@@ -435,6 +454,7 @@ BEGIN
 				FROM dbo.FinanceAppsApiAuthTranDtl aatd
 				INNER JOIN dbo.FinanceAppsApiAuthTran aat ON aat.RowID = aatd.RefRowID
 				WHERE aatd.StartDateTime >= @sLastSuccess AND
+					  aat.AppType = @pAppType AND --2021 Add AppType -kim 
 					  aatd.ProcessID = 'RESPONSE_FAIL_IVR' AND
 					  (
 					  	  --戶口，授權人，中其中一個記錄算一次， 電話特別處理(AgentCodeIn為空的時候才需要判斷)(注意：@sAgentCodeIn_Auth 如果為空的話事會用AgentCodeIn的，前面已經處理)
@@ -549,6 +569,7 @@ BEGIN
 					   SysFailCnt = CASE WHEN @pErrCode <> 0 AND @sFailOrError = 'E' THEN @sSysFailCnt_ByRequest + 1 ELSE saat.SysFailCnt END,
 					   saat.ResetOTPCnt,
 					   IVRFailCnt = CASE WHEN @pErrCode <> 0 AND @sFailOrError = 'IF' THEN @sIVRFailCnt_ByRequest + 1 ELSE saat.IVRFailCnt END ,
+					   saat.AppType, --2021 Add AppType
 					   RecordState = 'U'
 				FROM #sApiAuthTran saat
 				FOR JSON PATH
@@ -558,6 +579,7 @@ BEGIN
 			                                   @pJson = @sApiAuthTran_Json,         -- nvarchar(max)
 			                                   @pMainCompNo = @pMainCompNo,         -- int
 			                                   @pReturnResultSet = 'N',             -- char(1)
+											  -- @pAppType = @pAppType, --2021 Add AppType -kim 
 			                                   @pErrCode = @sExecErrCode OUTPUT,    -- int
 			                                   @pErrMsg = @sExecErrMsg OUTPUT       -- nvarchar(200)
 			IF (@sExecErrCode <> 0)	BEGIN

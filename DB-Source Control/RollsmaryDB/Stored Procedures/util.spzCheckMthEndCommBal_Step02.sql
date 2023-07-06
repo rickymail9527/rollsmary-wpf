@@ -2,13 +2,13 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [util].[spzCheckMthEndCommBal_Step02]
 (
 	/*		
 		-- Preview
 		exec util.spzCheckMthEndCommBal 0, '201605', '', 'philip02', 'N', 'Y'
 		
+		2020-07-30, OP#29498, eSettleItemSet 改為用 eSettleItemSetV2， 去掉wChipCode，wPlayType
 	*/
 	@pCompNo INT,
 	@pYearMth VARCHAR(6),
@@ -84,8 +84,8 @@ BEGIN
 	CREATE TABLE #sRateCheckList (
 		wItem NVARCHAR(50),
 		wCompNo INT,
-		wPlayType varchar(10),
-		wChipCode varchar(10),
+		--wPlayType varchar(10),
+		--wChipCode varchar(10),
 		wCurr varchar(3),
 		wCheckCommRate NUMERIC(18, 4) DEFAULT 0
 		);
@@ -122,8 +122,8 @@ BEGIN
 
 	CREATE TABLE #sDefCommRate (
 		wCompNo INT,
-		wPlayType varchar(10),
-		wChipCode varchar(10),
+		--wPlayType varchar(10),
+		--wChipCode varchar(10),
 		wCurr varchar(3),
 		wRollTypeCode VARCHAR(10),
 		wDefCommRate NUMERIC(18, 4) DEFAULT 0,
@@ -132,8 +132,8 @@ BEGIN
 
 	CREATE TABLE #sDefCommRate_Comp (
 		wCompNo INT,
-		wPlayType varchar(10),
-		wChipCode varchar(10),
+		--wPlayType varchar(10),
+		--wChipCode varchar(10),
 		wCurr varchar(3),
 		wCommRateC NUMERIC(18, 4) DEFAULT 0,
 		wCommRateS NUMERIC(18, 4) DEFAULT 0,
@@ -264,8 +264,42 @@ BEGIN
 
 	SET @sBase = 10000;
 	SET @sDefaultMainCompNo = dbo.fnGetMainCompNo(NULL, @pLocationGrp)
-	SET @sYear = left(@pYearMth, 4);
-	SET @sMonth = substring(@pYearMth, 5, 2);
+	SET @sYear = LEFT(@pYearMth, 4);
+	SET @sMonth = RIGHT(@pYearMth, 2);
+
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleItemSet VARCHAR(1),
+				@sUseArchSettleTran_TryRun VARCHAR(1),
+				@sUseArchSettleTran VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eSettleItemSetV2';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleItemSet OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleTran_TryRun';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTran_TryRun OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	---- IF 卡卡灣, exclude all PHP Rolling
 	IF (@pLocationGrp = 'philip02')
@@ -274,30 +308,38 @@ BEGIN
 			Select 30,'PHP'
 	END
 
-	;WITH vwTemp
+	;WITH cteAllSettleItemSet AS (
+			 SELECT RowID, wLineGrp, wEffectYearMth, wExpireYearMth, wCurrCode, wCommRate01, wCommRate02,--, wChipCode, wPlayType
+			 wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, wIntroCommRate01, wIntroCommRate02,
+			 wCompNo, wType, wRollTypeCode FROM dbo.eSettleItemSetV2 AS esis
+			 UNION ALL
+			 SELECT RowID, wLineGrp, wEffectYearMth, wExpireYearMth, wCurrCode, wCommRate01, wCommRate02,--, wChipCode, wPlayType
+			 wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, wIntroCommRate01, wIntroCommRate02,
+			 wCompNo, wType, wRollTypeCode FROM arch.vwSettleItemSetV2 AS vsis
+		), vwTemp
 		AS(
 		SELECT  s.RowID,  c.wLocationGrp, s.wLineGrp, c.wDrinkGrp, c.wCName as wCompCName, c.wShortName as wCompShortName, s.wEffectYearMth, s.wExpireYearMth,
-				(CASE WHEN ISNULL(s.wChipCode,'') != '' THEN  s.wChipCode ELSE '' END + 
-				CASE WHEN ISNULL(s.wCurrCode,'')!='' THEN ',' +  s.wCurrCode ELSE '' END + 
-				CASE WHEN ISNULL(s.wPlayType,'') != '' THEN ',' + ml.wTitle ELSE ''END )AS wDisplayType,
-				s.wChipCode,
+				--(CASE WHEN ISNULL(s.wChipCode,'') != '' THEN  s.wChipCode ELSE '' END + 
+				--CASE WHEN ISNULL(s.wCurrCode,'')!='' THEN ',' +  s.wCurrCode ELSE '' END + 
+				--CASE WHEN ISNULL(s.wPlayType,'') != '' THEN ',' + ml.wTitle ELSE ''END )AS wDisplayType,
+				--s.wChipCode,
 				s.wCurrCode,
-				ISNULL(s.wPlayType, '') AS wPlayType,
+				--ISNULL(s.wPlayType, '') AS wPlayType,
                 CAST(ISNULL(s.wCommRate01,0) + isnull(s.wCommRate02,0) + isnull(s.wCommRate03,0) + isnull(s.wCommRate04,0) + isnull(s.wCommRate05,0) + 
 				 isnull(s.wCommRate06,0) + isnull(s.wCommRate07,0) + isnull(s.wCommRate08,0) + isnull(s.wCommRate09,0) + isnull(s.wCommRate10,0) + 
 				 isnull(s.wIntroCommRate01,0) + isnull(s.wIntroCommRate02,0) AS INT) AS wCommRate, c.wCompNo, c.wSortSeq
-		FROM   dbo.eSettleItemSet AS s 
-			INNER JOIN dbo.mCompany AS c ON C.wCompNo = S.wCompNo
-			LEFT JOIN mLookup AS ml ON ml.wCode  = s.wPlayType AND ml.wType = 'PLAYTYPE'
+		FROM   cteAllSettleItemSet AS s 
+			INNER JOIN dbo.mCompany AS c ON c.wCompNo = s.wCompNo
+			--LEFT JOIN dbo.mLookUp AS ml ON ml.wCode  = s.wPlayType AND ml.wType = 'PLAYTYPE'
 		WHERE  s.wType = 'D' AND s.wRollTypeCode = 'C'
 		)
-	SELECT @pRateCheckList = COALESCE(@pRateCheckList, '') + vwTemp.wCompCName + '|' + vwTemp.wChipCode + '|' + vwTemp.wCurrCode + '|' + vwTemp.wPlayType + '|' + CAST(vwTemp.wCommRate AS VARCHAR(20)) + ';' 
+	SELECT @pRateCheckList = COALESCE(@pRateCheckList, '') + vwTemp.wCompCName + '|' + vwTemp.wCurrCode + '|' + CAST(vwTemp.wCommRate AS VARCHAR(20)) + ';' 
 	FROM vwTemp 
 	WHERE 
-		(wLineGrp = @pLineGrp) 
-		AND (@pLocationGrp = '' OR wLocationGrp = @pLocationGrp) 
-		AND ((wEffectYearMth <= @pYearMth) 
-		AND (wExpireYearMth = '' OR wExpireYearMth >= @pYearMth ))
+		(vwTemp.wLineGrp = @pLineGrp) 
+		AND (@pLocationGrp = '' OR vwTemp.wLocationGrp = @pLocationGrp) 
+		AND ((vwTemp.wEffectYearMth <= @pYearMth) 
+		AND (vwTemp.wExpireYearMth = '' OR vwTemp.wExpireYearMth >= @pYearMth ))
 
 	IF LEN(ISNULL(@pRateCheckList, '')) > 0 BEGIN
 		SET @pRateCheckList = SUBSTRING(@pRateCheckList, 0, LEN(@pRateCheckList)-1);
@@ -314,16 +356,16 @@ BEGIN
 		UPDATE #sRateCheckList
 		SET wCompNo = c.wCompNo
 		FROM #sRateCheckList rc
-		LEFT JOIN mCompany c
-			ON c.wShortName = substring(wItem, 1, (
-						SELECT PATINDEX('%|%', wItem)
+		LEFT JOIN dbo.mCompany c
+			ON c.wShortName = substring(rc.wItem, 1, (
+						SELECT PATINDEX('%|%', rc.wItem)
 						) - 1)
-		WHERE witem IS NOT NULL
+		WHERE rc.wItem IS NOT NULL
 
 		DECLARE @sCompNo INT
 		DECLARE @sItem NVARCHAR(MAX)
-		DECLARE @sPlayType varchar(10)
-		DECLARE @sChipCode VARCHAR(10)
+		--DECLARE @sPlayType varchar(10)
+		--DECLARE @sChipCode VARCHAR(10)
 		DECLARE @sCurr VARCHAR(3)
 		DECLARE @sCheckCommRate NUMERIC(18, 4)
 
@@ -351,25 +393,25 @@ BEGIN
 				FROM dbo.fnSplit(@sItem, '|')
 				)
 			SELECT 
-				@sChipCode = [2],
-				@sCurr = [3],
-				@sPlayType = [4],
-				@sCheckCommRate = [5]
+				--@sChipCode = PivotTable.[2],
+				@sCurr = PivotTable.[2],
+				--@sPlayType = PivotTable.[4],
+				@sCheckCommRate = PivotTable.[3]
 			FROM (
-				SELECT item,
-					wRecNum
+				SELECT ci.item,
+					ci.wRecNum
 				FROM cteItem ci
 				) AS SourceTable
-			PIVOT(MAX(item) FOR wRecNum IN ([1], [2], [3], [4], [5])) AS PivotTable
+			PIVOT(MAX(item) FOR wRecNum IN ([1], [2], [3])) AS PivotTable
 
 			UPDATE rcl
-			SET wChipCode = @sChipCode,
-				wCurr = @sCurr,
-				wPlayType = @sPlayType,
-				wCheckCommRate = @sCheckCommRate
+			SET --rcl.wChipCode = @sChipCode,
+				rcl.wCurr = @sCurr,
+				--rcl.wPlayType = @sPlayType,
+				rcl.wCheckCommRate = @sCheckCommRate
 			FROM #sRateCheckList rcl
-			WHERE wCompNo = @sCompNo
-				AND wItem = @sItem
+			WHERE rcl.wCompNo = @sCompNo
+				AND rcl.wItem = @sItem
 
 			FETCH NEXT
 			FROM LoopComp
@@ -383,11 +425,11 @@ BEGIN
 	END
 
 	UPDATE fn SET 
-	wPlayType = '',
-	wChipCode = '',
-	wCurr = CASE WHEN wLocationGrp = 'mac01' THEN fn.wCurr ELSE '' END
+	--fn.wPlayType = '',
+	--fn.wChipCode = '',
+	fn.wCurr = CASE WHEN wLocationGrp = 'mac01' THEN fn.wCurr ELSE '' END
 	FROM #sRateCheckList fn INNER JOIN dbo.mCompany mc ON fn.wCompNo = mc.wCompNo
-	WHERE wLocationGrp NOT IN ('philip01','philip02')
+	WHERE mc.wLocationGrp NOT IN ('philip01','philip02')
  --select * from #sRateCheckList;return;
 	-----------------------------------------------------------------------------------	
 	--- Get Currency FxRate (default Setting & Period Setting)
@@ -395,7 +437,7 @@ BEGIN
 
 	SET @sDefaultCurr = isnull((
 				SELECT TOP 1 wCurrCode
-				FROM mCompany
+				FROM dbo.mCompany
 				WHERE wCompNo = @sDefaultMainCompNo
 				), '')
 
@@ -409,37 +451,49 @@ BEGIN
 	-- Find Agent Rolling (A數)
 	;WITH cteAllRollTran AS (
 		  SELECT
-			 wTranNo,
-			 wCompNo,
-			 wAgentCodeIn,
-			 wPlayType,
-			 wChipCode,
-			 wCurrCode,
-			 wShowType,
-			 wCustType
+			 ert.wTranNo,
+			 ert.wCompNo,
+			 ert.wAgentCodeIn,
+			 ert.wPlayType,
+			 ert.wChipCode,
+			 ert.wCurrCode,
+			 ert.wShowType,
+			 ert.wCustType
 		  FROM dbo.eRollTran AS ert
 		  WHERE (	@pCompNo = 0
-				  OR wCompNo = @pCompNo
-			   ) AND ISNULL(wShowType, '') = ''
+				  OR ert.wCompNo = @pCompNo
+			   ) AND ISNULL(ert.wShowType, '') = ''
 		  UNION
 		  SELECT
-			 wTranNo,
-			 wCompNo,
-			 wAgentCodeIn,
-			 wPlayType,
-			 wChipCode,
-			 wCurrCode,
-			 wShowType,
-			 wCustType
+			 vrt.wTranNo,
+			 vrt.wCompNo,
+			 vrt.wAgentCodeIn,
+			 vrt.wPlayType,
+			 vrt.wChipCode,
+			 vrt.wCurrCode,
+			 vrt.wShowType,
+			 vrt.wCustType
 		  FROM arch.vwRollTran AS vrt
-		  WHERE (	@pCompNo = 0
-				  OR wCompNo = @pCompNo
-			   ) AND ISNULL(wShowType, '') = ''
+		   WHERE @sUseArchRollTran = 'Y'
+			  AND (	@pCompNo = 0
+				  OR vrt.wCompNo = @pCompNo
+			   ) AND ISNULL(vrt.wShowType, '') = ''
 		),
 		cteAllRollTranDtl AS (
-		  SELECT * FROM dbo.eRollTranDtl AS ertd WHERE ertd.wYear + ertd.wMonth = @pYearMth
+		  SELECT ertd.RowID, wCompNo, wCageCodeIn, ertd.wTranNo, wSeqNo, wDate, wShift, wPeriodCodeIn, wRollDateTime, wCashType, wRolling, wDailyBal, wMthBal
+		  , wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wRollTranBal, ertd.wIOURefNo, wSettleInstantTranNo, wYear, wMonth, wAgentCodeIn, wCageDailyBal, wCageMthBal, wCurrCode, wFxRate, wIsMthInterestRoll, wIsLocalCapital, wAuthBy, wFxRateChip, wRollingHKD, wTelbSessionID, wRollSource, wGuid
+		  FROM dbo.eRollTranDtl AS ertd 
+		--  LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ertd.RowID WHERE ertd.wYear = @sYear AND ertd.wMonth = @sMonth		  
 		  UNION
-		  SELECT * FROM arch.vwRollTranDtl AS vrtd WHERE vrtd.wYear + vrtd.wMonth = @pYearMth
+		  SELECT vrtd.RowID, wCompNo, wCageCodeIn,vrtd.wTranNo, wSeqNo, wDate, wShift, wPeriodCodeIn, wRollDateTime, wCashType, wRolling, wDailyBal, wMthBal, wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wRollTranBal, vrtd.wIOURefNo, wSettleInstantTranNo, wYear, wMonth, wAgentCodeIn, wCageDailyBal, wCageMthBal, wCurrCode, wFxRate, wIsMthInterestRoll, wIsLocalCapital, wAuthBy, wFxRateChip, wRollingHKD, wTelbSessionID, wRollSource, wGuid
+		  FROM arch.vwRollTranDtl AS vrtd  
+		--  LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=vrtd.RowID
+		  WHERE @sUseArchRollTran = 'Y' AND vrtd.wYear = @sYear AND vrtd.wMonth = @sMonth
+	),
+	cteAllRollTranDtlRatio AS (
+	   SELECT wRollTypeCode, wRollRatio, wReferRID FROM dbo.eRollTranDtlRatio AS ertdr
+	   UNION ALL
+	   SELECT wRollTypeCode, wRollRatio, wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 	)
 	INSERT INTO #sAgentRoll 
 	(
@@ -467,20 +521,21 @@ BEGIN
 		NULL AS wComm,
 		isnull(t.wShowType, '') AS wShowType,
 		ISNULL(t.wCustType,'N') AS wCustType
-	FROM eRollTranDtl rd
-	INNER JOIN eRollTran t
+	FROM cteAllRollTranDtl rd
+	INNER JOIN cteAllRollTran t
 		ON t.wTranNo = rd.wTranNo
-	INNER JOIN eRollTranDtlRatio rr
+	INNER JOIN cteAllRollTranDtlRatio rr
 		ON rr.wReferRID = rd.RowID
-	INNER JOIN mAgent m
+	INNER JOIN dbo.mAgent m
 		ON m.wAgentCodeIn = t.wAgentCodeIn
-	INNER JOIN mCompany c
+	INNER JOIN dbo.mCompany c
 		ON c.wCompNo = t.wCompNo
 			AND ( c.wLocationGrp = @pLocationGrp or (@pLocationGrp = 'philip02'  and (c.wLocationGrp = 'philip02' or c.wLocationGrp = 'philip01')))
 	LEFT JOIN #sExcludeRollingCurr er 
 		ON t.wCompNo = er.wCompNo AND er.wCurrCode = t.wCurrCode
 	WHERE 
-		rd.wYear + rd.wMonth = @pYearMth
+		rd.wYear = @sYear
+		AND rd.wMonth = @sMonth
 		AND (
 			(
 				@pLineGrp = ''
@@ -546,11 +601,11 @@ BEGIN
 		s1.wCurr,
 		s1.wShowType,
 		c.wSortSeq,
-		max(isnull([C], 0)) AS wRoll_C,
-		max(isnull([S], 0)) AS wRoll_S,
-		max(isnull([I], 0)) AS wRoll_I,
-		max(isnull([CI], 0)) AS wRoll_CI,
-		max(isnull([MI], 0)) AS wRoll_MI,
+		max(isnull(s1.C, 0)) AS wRoll_C,
+		max(isnull(s1.S, 0)) AS wRoll_S,
+		max(isnull(s1.I, 0)) AS wRoll_I,
+		max(isnull(s1.CI, 0)) AS wRoll_CI,
+		max(isnull(s1.MI, 0)) AS wRoll_MI,
 		s1.wCustType
 	FROM (
 		SELECT rr.wCompNo,
@@ -571,7 +626,7 @@ BEGIN
 			rr.wCustType
 		) AS p
 	pivot(max(wRolling) FOR wRollTypeCode IN ([C], [S], [I], [CI], [MI])) AS s1
-	LEFT JOIN mCompany c
+	LEFT JOIN dbo.mCompany c
 		ON c.wCompNo = s1.wCompNo
 	GROUP BY s1.wCompNo,
 		c.wDrinkGrp,
@@ -584,25 +639,38 @@ BEGIN
 
 	-----------------------------------------------------------------------------------
 	-- Find Default Commission Rate
+	;WITH cteAllSettleItemSet AS (
+		 SELECT RowID, wLineGrp, wEffectYearMth, wExpireYearMth, wCurrCode, wCommRate01, wCommRate02,--, wChipCode, wPlayType
+		 wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, wIntroCommRate01, wIntroCommRate02,
+		 wCompNo, wType, wRollTypeCode, wCompCommRate, wCompDrinkRate, wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, 
+		 wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01, wIntroDrinkRate02
+		 FROM dbo.eSettleItemSetV2 AS esis
+		 UNION ALL
+		 SELECT RowID, wLineGrp, wEffectYearMth, wExpireYearMth, wCurrCode, wCommRate01, wCommRate02,--, wChipCode, wPlayType
+		 wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, wIntroCommRate01, wIntroCommRate02,
+		 wCompNo, wType, wRollTypeCode, wCompCommRate, wCompDrinkRate, wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, 
+		 wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01, wIntroDrinkRate02
+		 FROM arch.vwSettleItemSetV2 AS vsis WHERE @sUseArchSettleItemSet = 'Y'
+	)
 	INSERT INTO #sDefCommRate 
 	(
 		wCompNo,
-		wPlayType,
-		wChipCode,
+		--wPlayType,
+		--wChipCode,
 		wCurr,
 		wRollTypeCode,
 		wDefCommRate,
 		wDefDrinkRate
 	)
 	SELECT 
-		wCompNo,
-		wPlayType ,
-		wChipCode ,
-		wCurrCode ,
-		wRollTypeCode,
-		(wCompCommRate + wCommRate01 + wCommRate02 + wCommRate03 + wCommRate04 + wCommRate05 + wCommRate06 + wCommRate07 + wCommRate08 + wCommRate09 + wCommRate10 + wIntroCommRate01 + wIntroCommRate02) AS wDefCommRate,
-		(wCompDrinkRate + wDrinkRate01 + wDrinkRate02 + wDrinkRate03 + wDrinkRate04 + wDrinkRate05 + wDrinkRate06 + wDrinkRate07 + wDrinkRate08 + wDrinkRate09 + wDrinkRate10 + wIntroDrinkRate01 + wIntroDrinkRate02) AS wDefDrinkRate
-	FROM eSettleItemSet s
+		s.wCompNo,
+		--s.wPlayType ,
+		--s.wChipCode ,
+		s.wCurrCode ,
+		s.wRollTypeCode,
+		(s.wCompCommRate + s.wCommRate01 + s.wCommRate02 + s.wCommRate03 + s.wCommRate04 + s.wCommRate05 + s.wCommRate06 + s.wCommRate07 + s.wCommRate08 + s.wCommRate09 + s.wCommRate10 + s.wIntroCommRate01 + s.wIntroCommRate02) AS wDefCommRate,
+		(s.wCompDrinkRate + s.wDrinkRate01 + s.wDrinkRate02 + s.wDrinkRate03 + s.wDrinkRate04 + s.wDrinkRate05 + s.wDrinkRate06 + s.wDrinkRate07 + s.wDrinkRate08 + s.wDrinkRate09 + s.wDrinkRate10 + s.wIntroDrinkRate01 + s.wIntroDrinkRate02) AS wDefDrinkRate
+	FROM cteAllSettleItemSet s
 	WHERE s.wType = 'D'
 		AND s.wLineGrp = @pLineGrp
 		AND (
@@ -620,28 +688,28 @@ BEGIN
 	-- Replace default commission rate with CheckList
 
 	UPDATE fn SET 
-	wPlayType = '',
-	wChipCode = '',
-	wCurr = CASE WHEN wLocationGrp = 'mac01' THEN fn.wCurr ELSE '' END
+	--fn.wPlayType = '',
+	--fn.wChipCode = '',
+	fn.wCurr = CASE WHEN wLocationGrp = 'mac01' THEN fn.wCurr ELSE '' END
 	FROM #sDefCommRate fn INNER JOIN dbo.mCompany mc ON fn.wCompNo = mc.wCompNo
-	WHERE wLocationGrp NOT IN ('philip01','philip02')
+	WHERE mc.wLocationGrp NOT IN ('philip01','philip02')
 
 	UPDATE dc
-	SET wDefCommRate = rc.wCheckCommRate
+	SET dc.wDefCommRate = rc.wCheckCommRate
 	FROM #sDefCommRate dc
 	INNER JOIN #sRateCheckList rc
 		ON rc.wCompNo = dc.wCompNo
 
-		AND ( dc.wPlayType = rc.wPlayType)
-		AND (dc.wChipCode = rc.wChipCode ) 
+		--AND ( dc.wPlayType = rc.wPlayType)
+		--AND (dc.wChipCode = rc.wChipCode ) 
 		AND ( dc.wCurr = rc.wCurr)
 
 	-- Default Commission base on Company
 	INSERT INTO #sDefCommRate_Comp 
 	(
 		wCompNo,
-		wPlayType,
-		wChipCode, 
+		--wPlayType,
+		--wChipCode, 
 		wCurr, 
 		wCommRateC, 
 		wCommRateS, 
@@ -655,24 +723,24 @@ BEGIN
 		wDrinkRateMI
 	)
 	SELECT 
-		wCompNo,
-		wPlayType,
-		wChipCode,
-		wCurr,
+		s2.wCompNo,
+		--s2.wPlayType,
+		--s2.wChipCode,
+		s2.wCurr,
 		max(isnull([C], 0)) AS wCommRateC,
 		max(isnull([S], 0)) AS wCommRateS,
 		max(isnull([I], 0)) AS wCommRateI,
 		max(isnull([CI], 0)) AS wCommRateCI,
 		max(isnull([MI], 0)) AS wCommRateMI,
-		max(isnull([C_D], 0)) AS wDrinkRateC,
-		max(isnull([S_D], 0)) AS wDrinkRateS,
-		max(isnull([I_D], 0)) AS wDrinkRateI,
-		max(isnull([CI_D], 0)) AS wDrinkRateCI,
-		max(isnull([MI_D], 0)) AS wDrinkRateMI
+		max(isnull(s2.C_D, 0)) AS wDrinkRateC,
+		max(isnull(s2.S_D, 0)) AS wDrinkRateS,
+		max(isnull(s2.I_D, 0)) AS wDrinkRateI,
+		max(isnull(s2.CI_D, 0)) AS wDrinkRateCI,
+		max(isnull(s2.MI_D, 0)) AS wDrinkRateMI
 	FROM (
 		SELECT wCompNo,
-			wPlayType,
-			wChipCode,
+			--wPlayType,
+			--wChipCode,
 			wCurr,
 			wRollTypeCode,
 			(wRollTypeCode + '_D') AS wRollTypeCode_D,
@@ -682,16 +750,29 @@ BEGIN
 		) AS p
 	pivot(max(wCommRate) FOR wRollTypeCode IN ([C], [S], [I], [CI], [MI])) AS s1
 	pivot(max(wDrinkRate) FOR wRollTypeCode_D IN ([C_D], [S_D], [I_D], [CI_D], [MI_D])) AS s2
-	GROUP BY wCompNo,wPlayType,wChipCode,wCurr
+	GROUP BY s2.wCompNo,s2.wCurr--,s2.wPlayType,s2.wChipCode
 
 	UPDATE fn SET 
-	wPlayType = '',
-	wChipCode = '',
-	wCurr = CASE WHEN wLocationGrp = 'mac01' THEN fn.wCurr ELSE '' END
+	--fn.wPlayType = '',
+	--fn.wChipCode = '',
+	fn.wCurr = CASE WHEN wLocationGrp = 'mac01' THEN fn.wCurr ELSE '' END
 	FROM #sDefCommRate_Comp fn INNER JOIN dbo.mCompany mc ON fn.wCompNo = mc.wCompNo
-	WHERE wLocationGrp NOT IN ('philip01','philip02')
+	WHERE mc.wLocationGrp NOT IN ('philip01','philip02')
 	-----------------------------------------------------------------------------------
 	-- Agent Commission Rate List
+	;WITH cteAllSettleItemSet AS (
+		 SELECT RowID, wLineGrp, wEffectYearMth, wExpireYearMth, wCurrCode, wCommRate01, wCommRate02,--, wChipCode, wPlayType
+		 wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, wIntroCommRate01, wIntroCommRate02,
+		 wCompNo, wType, wRollTypeCode, wCompCommRate, wCompDrinkRate, wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, 
+		 wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01, wIntroDrinkRate02, wAgentCodeIn, wStatus
+		 FROM dbo.eSettleItemSetV2 AS esis
+		 UNION ALL
+		 SELECT RowID, wLineGrp, wEffectYearMth, wExpireYearMth, wCurrCode, wCommRate01, wCommRate02,--, wChipCode, wPlayType
+		 wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, wIntroCommRate01, wIntroCommRate02,
+		 wCompNo, wType, wRollTypeCode, wCompCommRate, wCompDrinkRate, wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, 
+		 wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01, wIntroDrinkRate02, wAgentCodeIn, wStatus
+		 FROM arch.vwSettleItemSetV2 AS vsis WHERE @sUseArchSettleItemSet = 'Y'
+	)
 	INSERT INTO #sAgentCommRate
 	(
 		wCompNo,
@@ -716,13 +797,13 @@ BEGIN
 		r.wCurr,
 		r.wShowType,
 		r.wRolling,
-		(CASE WHEN r.wShowType = '' THEN isnull((wCompCommRate + wCommRate01 + wCommRate02 + wCommRate03 + wCommRate04 + wCommRate05 + wCommRate06 + wCommRate07 + wCommRate08 + wCommRate09 + wCommRate10 + wIntroCommRate01 + wIntroCommRate02), 0) ELSE r.wCommRate END) AS wCommRate,
-		(CASE WHEN r.wShowType = '' THEN isnull((wCompDrinkRate + wDrinkRate01 + wDrinkRate02 + wDrinkRate03 + wDrinkRate04 + wDrinkRate05 + wDrinkRate06 + wDrinkRate07 + wDrinkRate08 + wDrinkRate09 + wDrinkRate10 + wIntroDrinkRate01 + wIntroDrinkRate02), 0) ELSE 0 END) AS wDrinkRate,
-		(CASE WHEN r.wShowType = '' THEN r.wRolling * (isnull((wCompCommRate + wCommRate01 + wCommRate02 + wCommRate03 + wCommRate04 + wCommRate05 + wCommRate06 + wCommRate07 + wCommRate08 + wCommRate09 + wCommRate10 + wIntroCommRate01 + wIntroCommRate02), 0) / @sBase) ELSE r.wComm END) AS wComm,
-		(CASE WHEN r.wShowType = '' THEN r.wRolling * (isnull((wCompDrinkRate + wDrinkRate01 + wDrinkRate02 + wDrinkRate03 + wDrinkRate04 + wDrinkRate05 + wDrinkRate06 + wDrinkRate07 + wDrinkRate08 + wDrinkRate09 + wDrinkRate10 + wIntroDrinkRate01 + wIntroDrinkRate02), 0) / @sBase) ELSE 0 END) AS wDrink,
+		(CASE WHEN r.wShowType = '' THEN isnull((s.wCompCommRate + s.wCommRate01 + s.wCommRate02 + s.wCommRate03 + s.wCommRate04 + s.wCommRate05 + s.wCommRate06 + s.wCommRate07 + s.wCommRate08 + s.wCommRate09 + s.wCommRate10 + s.wIntroCommRate01 + s.wIntroCommRate02), 0) ELSE r.wCommRate END) AS wCommRate,
+		(CASE WHEN r.wShowType = '' THEN isnull((s.wCompDrinkRate + s.wDrinkRate01 + s.wDrinkRate02 + s.wDrinkRate03 + s.wDrinkRate04 + s.wDrinkRate05 + s.wDrinkRate06 + s.wDrinkRate07 + s.wDrinkRate08 + s.wDrinkRate09 + s.wDrinkRate10 + s.wIntroDrinkRate01 + s.wIntroDrinkRate02), 0) ELSE 0 END) AS wDrinkRate,
+		(CASE WHEN r.wShowType = '' THEN r.wRolling * (isnull((s.wCompCommRate + s.wCommRate01 + s.wCommRate02 + s.wCommRate03 + s.wCommRate04 + s.wCommRate05 + s.wCommRate06 + s.wCommRate07 + s.wCommRate08 + s.wCommRate09 + s.wCommRate10 + s.wIntroCommRate01 + s.wIntroCommRate02), 0) / @sBase) ELSE r.wComm END) AS wComm,
+		(CASE WHEN r.wShowType = '' THEN r.wRolling * (isnull((s.wCompDrinkRate + s.wDrinkRate01 + s.wDrinkRate02 + s.wDrinkRate03 + s.wDrinkRate04 + s.wDrinkRate05 + s.wDrinkRate06 + s.wDrinkRate07 + s.wDrinkRate08 + s.wDrinkRate09 + s.wDrinkRate10 + s.wIntroDrinkRate01 + s.wIntroDrinkRate02), 0) / @sBase) ELSE 0 END) AS wDrink,
 		r.wCustType
 	FROM #sAgentRoll r
-	LEFT JOIN eSettleItemSet s
+	LEFT JOIN cteAllSettleItemSet s
 		ON r.wCompNo = s.wCompNo
 			AND r.wAgentCodeIn = s.wAgentCodeIn
 			AND r.wRollTypeCode = s.wRollTypeCode
@@ -738,21 +819,46 @@ BEGIN
 			((SELECT Count(*) FROM dbo.fnGetManilaLocationGrp() fgmlg WHERE fgmlg.wLocationGrp = @pLocationGrp ) = 0
 		
 			OR 
-				(ISNULL(r.wChipCode,'') = ISNULL(s.wChipCode,'') AND ISNULL(r.wCurr,'') = ISNULL(s.wCurrCode,'') And ISNULL(r.wPlayType,'') = ISNULL(s.wPlayType,''))
+				--(ISNULL(r.wChipCode,'') = ISNULL(s.wChipCode,'') AND 
+				ISNULL(r.wCurr,'') = ISNULL(s.wCurrCode,'') 
+				--And ISNULL(r.wPlayType,'') = ISNULL(s.wPlayType,''))
 			)
 			AND (@pLocationGrp != 'mac01' OR ISNULL(r.wCurr,'') = ISNULL(s.wCurrCode,''))
 			AND s.wStatus = 'C'
 
 	UPDATE fn SET 
-	wPlayType = '',
-	wChipCode = '',
-	wCurr = CASE WHEN wLocationGrp = 'mac01' THEN fn.wCurr ELSE '' END
+	fn.wPlayType = '',
+	fn.wChipCode = '',
+	fn.wCurr = CASE WHEN wLocationGrp = 'mac01' THEN fn.wCurr ELSE '' END
 	FROM #sAgentCommRate fn INNER JOIN dbo.mCompany mc ON fn.wCompNo = mc.wCompNo
-	WHERE wLocationGrp NOT IN ('philip01','philip02')
+	WHERE mc.wLocationGrp NOT IN ('philip01','philip02')
 
 	-----------------------------------------------------------------------------------
 	IF (@pIsTryRun = 'Y')
 	BEGIN
+		WITH cteAllSettleTranDtl_TryRun AS (
+		  SELECT
+			 RowID, wCompNo, wCageCodeIn, wSettleTranNo, wYearMth, wDate, wCurDateTime, wShift, wSettleType, wSettleCompNo, wAgentCodeIn, wDnAgentCodeIn, wCurrCode,
+			 wCurrCodeLocal, wFxRateCurrToLocal, wFxRateDivideCurrToLocal, wC_RollOrg, wC_CommRate, wC_DrinkRate, wC_Comm, wC_Drink, wS_RollOrg, wS_CommRate,
+			 wS_DrinkRate, wS_Comm, wS_Drink, wI_RollOrg, wI_CommRate, wI_DrinkRate, wI_Comm, wI_Drink, wCI_CommRate, wCI_DrinkRate, wCI_RollOrg, wCI_Comm, wCI_Drink,
+			 wMI_CommRate, wMI_DrinkRate, wMI_RollOrg, wMI_Comm, wMI_Drink, wBFDrink, wBFDrinkDeduct, wBFExp, wBFExpDeduct, wPenalty, wPenaltyDeduct, wCurTotComm,
+			 wCurTotDrink, wCurTotExp, wDrinkToNextMonth, wDrinkToCash, wDrinkRemain, wExpRemain, wCommission, wCommissionCutoff, wTranType, wStatus, wUpdBy, wUpdDt,
+			 wCurTotExp_Card, wDrinkGrp, wSettleLevel, wSettleLineGrp, wBonusType, wCondition, wCurTotDrinkRemain, wDrinkToCashRate, wLocationGrp, wCurTotExp_Org,
+			 wCurTotExp_CardOrg, wCurTotExpFxRate, wGlobalPointUse_InHKD, wGlobalPointUse_InForeignCurr, wGlobalPointFxRateToLocal, wFxRateCurrToHKD,
+			 wFxRateDivideCurrToHKD, wCommissionCutoffHKD, wPlayType, wChipCode, wShowType, wCustType
+		  FROM dbo.eSettleTranDtl_TryRun AS estdtr
+		  UNION ALL
+		  SELECT
+			 RowID, wCompNo, wCageCodeIn, wSettleTranNo, wYearMth, wDate, wCurDateTime, wShift, wSettleType, wSettleCompNo, wAgentCodeIn, wDnAgentCodeIn, wCurrCode,
+			 wCurrCodeLocal, wFxRateCurrToLocal, wFxRateDivideCurrToLocal, wC_RollOrg, wC_CommRate, wC_DrinkRate, wC_Comm, wC_Drink, wS_RollOrg, wS_CommRate,
+			 wS_DrinkRate, wS_Comm, wS_Drink, wI_RollOrg, wI_CommRate, wI_DrinkRate, wI_Comm, wI_Drink, wCI_CommRate, wCI_DrinkRate, wCI_RollOrg, wCI_Comm, wCI_Drink,
+			 wMI_CommRate, wMI_DrinkRate, wMI_RollOrg, wMI_Comm, wMI_Drink, wBFDrink, wBFDrinkDeduct, wBFExp, wBFExpDeduct, wPenalty, wPenaltyDeduct, wCurTotComm,
+			 wCurTotDrink, wCurTotExp, wDrinkToNextMonth, wDrinkToCash, wDrinkRemain, wExpRemain, wCommission, wCommissionCutoff, wTranType, wStatus, wUpdBy, wUpdDt,
+			 wCurTotExp_Card, wDrinkGrp, wSettleLevel, wSettleLineGrp, wBonusType, wCondition, wCurTotDrinkRemain, wDrinkToCashRate, wLocationGrp, wCurTotExp_Org,
+			 wCurTotExp_CardOrg, wCurTotExpFxRate, wGlobalPointUse_InHKD, wGlobalPointUse_InForeignCurr, wGlobalPointFxRateToLocal, wFxRateCurrToHKD,
+			 wFxRateDivideCurrToHKD, wCommissionCutoffHKD, wPlayType, wChipCode, wShowType, wCustType
+		  FROM arch.vwSettleTranDtl_TryRun AS vstdtr WHERE @sUseArchSettleTran_TryRun = 'Y'
+		)
 		INSERT INTO #sSettleTranDtl
 		SELECT RowID,
 			wCompNo,
@@ -836,12 +942,35 @@ BEGIN
 			wChipCode,
 			wShowType,
 			wCustType
-		FROM eSettleTranDtl_TryRun
+		FROM cteAllSettleTranDtl_TryRun
 		WHERE wYearMth = @pYearMth
 			AND wLocationGrp = @pLocationGrp
 	END
 	ELSE
 	BEGIN
+		WITH cteAllSettleTranDtl AS (
+		  SELECT
+			 RowID, wCompNo, wCageCodeIn, wSettleTranNo, wYearMth, wDate, wCurDateTime, wShift, wSettleType, wSettleCompNo, wAgentCodeIn, wDnAgentCodeIn, wCurrCode,
+			 wCurrCodeLocal, wFxRateCurrToLocal, wFxRateDivideCurrToLocal, wC_RollOrg, wC_CommRate, wC_DrinkRate, wC_Comm, wC_Drink, wS_RollOrg, wS_CommRate,
+			 wS_DrinkRate, wS_Comm, wS_Drink, wI_RollOrg, wI_CommRate, wI_DrinkRate, wI_Comm, wI_Drink, wCI_CommRate, wCI_DrinkRate, wCI_RollOrg, wCI_Comm, wCI_Drink,
+			 wMI_CommRate, wMI_DrinkRate, wMI_RollOrg, wMI_Comm, wMI_Drink, wBFDrink, wBFDrinkDeduct, wBFExp, wBFExpDeduct, wPenalty, wPenaltyDeduct, wCurTotComm,
+			 wCurTotDrink, wCurTotExp, wDrinkToNextMonth, wDrinkToCash, wDrinkRemain, wExpRemain, wCommission, wCommissionCutoff, wTranType, wStatus, wUpdBy, wUpdDt,
+			 wCurTotExp_Card, wDrinkGrp, wSettleLevel, wSettleLineGrp, wBonusType, wCondition, wCurTotDrinkRemain, wDrinkToCashRate, wLocationGrp, wCurTotExp_Org,
+			 wCurTotExp_CardOrg, wCurTotExpFxRate, wGlobalPointUse_InHKD, wGlobalPointUse_InForeignCurr, wGlobalPointFxRateToLocal, wFxRateCurrToHKD,
+			 wFxRateDivideCurrToHKD, wCommissionCutoffHKD, wPlayType, wChipCode, wShowType, wCustType
+		  FROM dbo.eSettleTranDtl AS estdtr
+		  UNION ALL
+		  SELECT
+			 RowID, wCompNo, wCageCodeIn, wSettleTranNo, wYearMth, wDate, wCurDateTime, wShift, wSettleType, wSettleCompNo, wAgentCodeIn, wDnAgentCodeIn, wCurrCode,
+			 wCurrCodeLocal, wFxRateCurrToLocal, wFxRateDivideCurrToLocal, wC_RollOrg, wC_CommRate, wC_DrinkRate, wC_Comm, wC_Drink, wS_RollOrg, wS_CommRate,
+			 wS_DrinkRate, wS_Comm, wS_Drink, wI_RollOrg, wI_CommRate, wI_DrinkRate, wI_Comm, wI_Drink, wCI_CommRate, wCI_DrinkRate, wCI_RollOrg, wCI_Comm, wCI_Drink,
+			 wMI_CommRate, wMI_DrinkRate, wMI_RollOrg, wMI_Comm, wMI_Drink, wBFDrink, wBFDrinkDeduct, wBFExp, wBFExpDeduct, wPenalty, wPenaltyDeduct, wCurTotComm,
+			 wCurTotDrink, wCurTotExp, wDrinkToNextMonth, wDrinkToCash, wDrinkRemain, wExpRemain, wCommission, wCommissionCutoff, wTranType, wStatus, wUpdBy, wUpdDt,
+			 wCurTotExp_Card, wDrinkGrp, wSettleLevel, wSettleLineGrp, wBonusType, wCondition, wCurTotDrinkRemain, wDrinkToCashRate, wLocationGrp, wCurTotExp_Org,
+			 wCurTotExp_CardOrg, wCurTotExpFxRate, wGlobalPointUse_InHKD, wGlobalPointUse_InForeignCurr, wGlobalPointFxRateToLocal, wFxRateCurrToHKD,
+			 wFxRateDivideCurrToHKD, wCommissionCutoffHKD, wPlayType, wChipCode, wShowType, wCustType
+		  FROM arch.vwSettleTranDtl AS vstdtr WHERE @sUseArchSettleTran = 'Y'
+		)
 		INSERT INTO #sSettleTranDtl
 		SELECT RowID,
 			wCompNo,
@@ -925,7 +1054,7 @@ BEGIN
 			wChipCode,
 			wShowType,
 			wCustType
-		FROM eSettleTranDtl
+		FROM dbo.eSettleTranDtl
 		WHERE wYearMth = @pYearMth
 			AND wLocationGrp = @pLocationGrp
 	END
@@ -957,7 +1086,7 @@ BEGIN
 		)
 	SELECT 'rRate_DiffList' AS wReportType,
 		c.wCName,
-		(CASE WHEN isnull(wAgentCode_Old, '') = '' THEN wAgentCode ELSE wAgentCode_Old END),
+		(CASE WHEN isnull(m.wAgentCode_Old, '') = '' THEN m.wAgentCode ELSE m.wAgentCode_Old END),
 		m.wAgentCode,
 		ac.wCompNo,
 		ac.wAgentCodeIn,
@@ -983,17 +1112,19 @@ BEGIN
 	LEFT JOIN #sDefCommRate dc
 		ON dc.wCompNo = ac.wCompNo
 			AND dc.wRollTypeCode = ac.wRollTypeCode
-			AND ( dc.wPlayType = ac.wPlayType)
-			AND (dc.wChipCode = ac.wChipCode ) AND ( dc.wCurr = ac.wCurr)
+			--AND ( dc.wPlayType = ac.wPlayType)
+			--AND (dc.wChipCode = ac.wChipCode ) 
+			AND ( dc.wCurr = ac.wCurr)
 			
-	LEFT JOIN mCompany c
+	LEFT JOIN dbo.mCompany c
 		ON c.wCompNo = ac.wCompNo
-	LEFT JOIN mAgent m
+	LEFT JOIN dbo.mAgent m
 		ON m.wAgentCodeIn = ac.wAgentCodeIn
 	LEFT JOIN #sRateCheckList cr
 		ON cr.wCompNo = ac.wCompNo
-		AND ( cr.wPlayType = ac.wPlayType)
-			AND (cr.wChipCode = ac.wChipCode ) AND ( cr.wCurr = ac.wCurr)
+		--AND ( cr.wPlayType = ac.wPlayType)
+		--	AND (cr.wChipCode = ac.wChipCode ) 
+		AND ( cr.wCurr = ac.wCurr)
 	WHERE (
 			@pRateCheckList != ''
 			AND cr.wCompNo IS NOT NULL
@@ -1056,8 +1187,9 @@ BEGIN
 		LEFT JOIN #sDefCommRate_Comp r
 			ON r.wCompNo = d.wSettleCompNo
 
-		AND (r.wPlayType = '' OR r.wPlayType = d.wPlayType)
-					AND (r.wChipCode = '' OR  r.wChipCode = d.wChipCode ) AND (r.wCurr = '' OR r.wCurr = d.wCurrCode)
+		--AND (r.wPlayType = '' OR r.wPlayType = d.wPlayType)
+		--			AND (r.wChipCode = '' OR  r.wChipCode = d.wChipCode ) 
+					AND (r.wCurr = '' OR r.wCurr = d.wCurrCode)
 		WHERE d.wYearMth = @pYearMth
 			AND d.wTranType = 'D'
 			AND d.wSettleLineGrp = ''
@@ -1066,7 +1198,7 @@ BEGIN
 				OR d.wSettleCompNo = @pCompNo
 				)
 			AND (d.wSettleLineGrp = @pLineGrp)
-		GROUP BY wSettleCompNo,
+		GROUP BY d.wSettleCompNo,
 			d.wDnAgentCodeIn,
 			d.wCurrCode,
 			d.wPlayType,
@@ -1135,9 +1267,9 @@ BEGIN
 			s.wShowType,
 			s.wCustType
 		FROM TmpSettle s
-		LEFT JOIN mCompany c
+		LEFT JOIN dbo.mCompany c
 			ON c.wCompNo = s.wSettleCompNo
-		LEFT JOIN mAgent m
+		LEFT JOIN dbo.mAgent m
 			ON m.wAgentCodeIn = s.wDnAgentCodeIn
 		WHERE (
 				(
@@ -1168,9 +1300,9 @@ BEGIN
 			s.wShowType,
 			s.wCustType
 		FROM TmpSettle s
-		LEFT JOIN mCompany c
+		LEFT JOIN dbo.mCompany c
 			ON c.wCompNo = s.wSettleCompNo
-		LEFT JOIN mAgent m
+		LEFT JOIN dbo.mAgent m
 			ON m.wAgentCodeIn = s.wDnAgentCodeIn
 		WHERE (
 				(
@@ -1201,9 +1333,9 @@ BEGIN
 			s.wShowType,
 			s.wCustType
 		FROM TmpSettle s
-		LEFT JOIN mCompany c
+		LEFT JOIN dbo.mCompany c
 			ON c.wCompNo = s.wSettleCompNo
-		LEFT JOIN mAgent m
+		LEFT JOIN dbo.mAgent m
 			ON m.wAgentCodeIn = s.wDnAgentCodeIn
 		WHERE (
 				(
@@ -1234,9 +1366,9 @@ BEGIN
 			s.wShowType,
 			s.wCustType
 		FROM TmpSettle s
-		LEFT JOIN mCompany c
+		LEFT JOIN dbo.mCompany c
 			ON c.wCompNo = s.wSettleCompNo
-		LEFT JOIN mAgent m
+		LEFT JOIN dbo.mAgent m
 			ON m.wAgentCodeIn = s.wDnAgentCodeIn
 		WHERE (
 				(
@@ -1267,9 +1399,9 @@ BEGIN
 			s.wShowType,
 			s.wCustType
 		FROM TmpSettle s
-		LEFT JOIN mCompany c
+		LEFT JOIN dbo.mCompany c
 			ON c.wCompNo = s.wSettleCompNo
-		LEFT JOIN mAgent m
+		LEFT JOIN dbo.mAgent m
 			ON m.wAgentCodeIn = s.wDnAgentCodeIn
 		WHERE (
 				(
@@ -1283,9 +1415,9 @@ BEGIN
 				OR s.wSettleCompNo = @pCompNo
 				)
 		) AS ts
-	LEFT JOIN mCompany c
+	LEFT JOIN dbo.mCompany c
 		ON c.wCompNo = ts.wCompNo
-	LEFT JOIN mAgent m
+	LEFT JOIN dbo.mAgent m
 		ON m.wAgentCodeIn = ts.wAgentCodeIn
 	LEFT JOIN #sDiffCommList cts
 		ON cts.wCompNo = ts.wCompNo
@@ -1306,10 +1438,10 @@ BEGIN
 	FROM #sDiffCommList
 	FROM #sDiffCommList rd
 	INNER JOIN (
-		SELECT wAgentCodeIn,
-			wCurr,wCompNo,wPlayType,wChipCode
+		SELECT c.wAgentCodeIn,
+			c.wCurr,c.wCompNo,c.wPlayType,c.wChipCode
 		FROM #sDiffCommList c
-		WHERE wReportType = 'rComm_DiffList'
+		WHERE c.wReportType = 'rComm_DiffList'
 		) cd
 		ON cd.wAgentCodeIn = rd.wAgentCodeIn
 			AND cd.wCurr = rd.wCurr AND cd.wCompNo =rd.wCompNo AND cd.wPlayType =rd.wPlayType AND cd.wChipCode= rd.wChipCode
@@ -1347,8 +1479,9 @@ BEGIN
 			ON u.wCurr =  s.wCurr 
 		INNER JOIN #sDefCommRate_Comp r
 			ON r.wCompNo = s.wCompNo  
-			AND (r.wPlayType = '' OR s.wPlayType = r.wPlayType)
-			AND (r.wChipCode = '' OR  r.wChipCode = s.wChipCode ) AND (r.wCurr = '' OR r.wCurr = s.wCurr)
+			--AND (r.wPlayType = '' OR s.wPlayType = r.wPlayType)
+			--AND (r.wChipCode = '' OR  r.wChipCode = s.wChipCode ) 
+			AND (r.wCurr = '' OR r.wCurr = s.wCurr)
 		),
 	TmpMthEndDefCommTotal
 	AS (
@@ -1384,12 +1517,12 @@ BEGIN
 			d.wCurrCode,
 			isnull(d.wShowType, '') AS wShowType,
 			ISNULL(d.wCustType,'N') AS wCustType,
-			sum(wC_Roll + wS_Roll + wI_Roll + wCI_Roll + wMI_Roll) / @sBase AS wTotRoll
+			sum(d.wC_Roll + d.wS_Roll + d.wI_Roll + d.wCI_Roll + d.wMI_Roll) / @sBase AS wTotRoll
 		FROM #sSettleTranDtl d
-		LEFT JOIN mAgent m
+		LEFT JOIN dbo.mAgent m
 			ON m.wAgentCodeIn = d.wAgentCodeIn
-		WHERE wYearMth = @pYearMth
-			AND wTranType = 'D'
+		WHERE d.wYearMth = @pYearMth
+			AND d.wTranType = 'D'
 			AND d.wAgentCodeIn = d.wDnAgentCodeIn
 			AND d.wBonusType != 'BONUS'
 			AND (
@@ -1493,32 +1626,32 @@ BEGIN
 		a.wShowType,
 		a.wCustType
 	FROM (
-		SELECT wSettleCompNo AS wCompNo,
+		SELECT s.wSettleCompNo AS wCompNo,
 			c.wCName,
 			c.wDrinkGrp,
 			c.wSortSeq,
 			s.wCurrCode,
 			ISNULL(s.wShowType,'') as wShowType,
 			ISNULL(s.wCustType,'N') AS wCustType,
-			SUM((wC_Comm + wS_Comm + wI_Comm + wCI_Comm + wMI_Comm)  * wFxRateDivideCurrToLocal / wFxRateCurrToLocal)  AS wTotComm,
-			SUM((wC_Drink + wS_Drink + wI_Drink + wCI_Drink + wMI_Drink)) AS wTotDrink,
+			SUM((s.wC_Comm + s.wS_Comm + s.wI_Comm + s.wCI_Comm + s.wMI_Comm)  * s.wFxRateDivideCurrToLocal / s.wFxRateCurrToLocal)  AS wTotComm,
+			SUM((s.wC_Drink + s.wS_Drink + s.wI_Drink + s.wCI_Drink + s.wMI_Drink)) AS wTotDrink,
 			SUM((CASE WHEN s.wBonusType = 'BONUS' THEN 0 ELSE s.wC_Roll END)) AS wC_Roll,
-			sum(s.wC_Comm  * wFxRateDivideCurrToLocal / wFxRateCurrToLocal) AS wC_Comm,
+			sum(s.wC_Comm  * s.wFxRateDivideCurrToLocal / s.wFxRateCurrToLocal) AS wC_Comm,
 			SUM((CASE WHEN  s.wBonusType = 'BONUS' THEN 0 ELSE s.wS_Roll END)) AS wS_Roll,
-			sum(s.wS_Comm  * wFxRateDivideCurrToLocal / wFxRateCurrToLocal) AS wS_Comm,
+			sum(s.wS_Comm  * s.wFxRateDivideCurrToLocal / s.wFxRateCurrToLocal) AS wS_Comm,
 			SUM((CASE WHEN s.wBonusType = 'BONUS' THEN 0 ELSE s.wI_Roll END)) AS wI_Roll,
-			sum(s.wI_Comm  * wFxRateDivideCurrToLocal / wFxRateCurrToLocal) AS wI_Comm,
+			sum(s.wI_Comm  * s.wFxRateDivideCurrToLocal / s.wFxRateCurrToLocal) AS wI_Comm,
 			SUM((CASE WHEN s.wBonusType = 'BONUS' THEN 0 ELSE s.wCI_Roll END)) AS wCI_Roll,
-			sum(s.wCI_Comm  * wFxRateDivideCurrToLocal / wFxRateCurrToLocal) AS wCI_Comm,
+			sum(s.wCI_Comm  * s.wFxRateDivideCurrToLocal / s.wFxRateCurrToLocal) AS wCI_Comm,
 			SUM((CASE WHEN s.wBonusType = 'BONUS' THEN 0 ELSE s.wMI_Roll END)) AS wMI_Roll,
-			sum(s.wMI_Comm  * wFxRateDivideCurrToLocal / wFxRateCurrToLocal) AS wMI_Comm,
+			sum(s.wMI_Comm  * s.wFxRateDivideCurrToLocal / s.wFxRateCurrToLocal) AS wMI_Comm,
 			s.wPlayType,
 			s.wChipCode
 			
 		FROM #sSettleTranDtl s
-		LEFT JOIN mCompany c
+		LEFT JOIN dbo.mCompany c
 			ON c.wCompNo = s.wSettleCompNo
-		LEFT JOIN mAgent m
+		LEFT JOIN dbo.mAgent m
 			ON m.wAgentCodeIn = s.wAgentCodeIn
 		LEFT JOIN #sCurrList u
 			ON u.wCurr = s.wCurrCode
@@ -1551,7 +1684,7 @@ BEGIN
 				OR c.wCompNo = @pCompNo)
 			AND ( c.wLocationGrp = @pLocationGrp or (@pLocationGrp = 'philip02'  and (c.wLocationGrp = 'philip02' or c.wLocationGrp = 'philip01')))
 
-		GROUP BY wSettleCompNo,
+		GROUP BY s.wSettleCompNo,
 			c.wCName,
 			c.wDrinkGrp,
 			c.wSortSeq,
@@ -1625,22 +1758,22 @@ BEGIN
 	),
 	cteComm_DiffList AS (
 		SELECT 
-		wReportType,
-		wPlayType,
-		wChipCode,
-		wCurr,
-		SUM(wRolling) / @sBase AS wRolling,			
-		SUM(wCommDiff) AS wCommDiff,
-		wCompNo		
+		sd.wReportType,
+		sd.wPlayType,
+		sd.wChipCode,
+		sd.wCurr,
+		SUM(sd.wRolling) / @sBase AS wRolling,			
+		SUM(sd.wCommDiff) AS wCommDiff,
+		sd.wCompNo		
 	FROM #sDiffCommList	sd		
 	WHERE 
-		wReportType = 'rComm_DiffList'
+		sd.wReportType = 'rComm_DiffList'
 	GROUP BY
-		wReportType,
+		sd.wReportType,
 		sd.wCompNo,
-		wCurr,
-		wPlayType,
-		wChipCode			
+		sd.wCurr,
+		sd.wPlayType,
+		sd.wChipCode			
 	)
 	SELECT 
 		dc.wCS_CompNo,

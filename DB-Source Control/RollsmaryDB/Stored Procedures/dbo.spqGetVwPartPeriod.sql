@@ -12,4 +12,5 @@ BEGIN
 	WHERE wCompNo = @pCompNo
 END
 
+
 GO

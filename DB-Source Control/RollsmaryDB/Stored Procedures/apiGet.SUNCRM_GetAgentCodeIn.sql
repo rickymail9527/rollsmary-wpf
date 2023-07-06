@@ -197,25 +197,64 @@ BEGIN
 	   WHERE maf.wStatus = 'A' AND ISNULL(maf.wYearMth, '') = ''
 	   AND mafd.wStatus = 'A' AND ISNULL(mafd.wYearMth, '') = ''
 	   AND mu.wUsrId = @pUsrId
+	), 
+	cteResult AS (
+		SELECT 
+			ma.wAgentCodeIn,
+			ma.wAgentCode_Display,
+			ma.wAgentCode_Old,
+			ma.wCName,
+			ISNULL(maa.wCName,'') AS wMDBOSS_CName,
+			ma.wLineGrp,
+			ma.wShareGrp,
+			@pUsrId AS wUsrId,
+			CASE WHEN caf.wAgentCodeIn IS NULL THEN 'N' ELSE 'Y' END AS wIsResponsibleAgent
+		FROM @sAgentLst al
+		INNER JOIN dbo.mAgent ma WITH (NOLOCK)
+			ON al.wAgentCodeIn = ma.wAgentCodeIn
+		LEFT JOIN mAgent maa WITH (NOLOCK)
+			ON maa.wType = 'AUTH'
+			AND maa.wAuthIdentity = 'MDBOSS'
+			AND ma.wAgentCodeIn = maa.wUpLvlAgentCodeIn
+			AND maa.wStatus = 'A'
+		LEFT JOIN cteAgentFollow AS caf
+			ON caf.wAgentCodeIn = al.wAgentCodeIn
+		WHERE 
+			ma.wAgentLevel > 2
+	), 
+	cteChecking AS (
+		SELECT DISTINCT
+			   cr.wAgentCodeIn,
+               cr.wAgentCode_Display,
+			   cr.wAgentCode_Old,
+               cr.wCName,
+               cr.wMDBOSS_CName,
+               cr.wIsResponsibleAgent,
+               CASE 
+			   WHEN cr.wAgentCodeIn IN ('1000010180') AND ISNULL(mrf.wFunctionCd,'') != 'SUNPPL_SPECIALAGENTVIEW' THEN 'N'
+			   WHEN cr.wAgentCodeIn IN ('1000010180') AND ISNULL(mrf.wFunctionCd,'') = 'SUNPPL_SPECIALAGENTVIEW' AND ISNULL(mrf.wStatus,'N') != 'A' THEN 'N'
+			   WHEN ISNULL(mu.wDept, '') = 'DEVELOP' AND cr.wLineGrp IN ('F', 'Q','V') AND ISNULL(mrf.wFunctionCd,'') != 'SUNPPL_MDVIEW' THEN 'N'
+			   WHEN ISNULL(mu.wDept, '') = 'DEVELOP' AND cr.wLineGrp IN ('F', 'Q','V') AND ISNULL(mrf.wFunctionCd,'') = 'SUNPPL_MDVIEW' AND ISNULL(mrf.wStatus,'N') != 'A' THEN 'N'
+			   WHEN ISNULL(mu.wDept, '') = 'DEVELOP' AND cr.wLineGrp = 'O' AND cr.wShareGrp = 'OJ' AND ISNULL(mrf.wFunctionCd,'') != 'SUNPPL_MDVIEW'  THEN 'N'
+			   WHEN ISNULL(mu.wDept, '') = 'DEVELOP' AND cr.wLineGrp = 'O' AND cr.wShareGrp = 'OJ' AND ISNULL(mrf.wFunctionCd,'') = 'SUNPPL_MDVIEW' AND ISNULL(mrf.wStatus,'N') != 'A' THEN 'N'
+			   ELSE 'Y' 
+			   END AS wHasRight
+		FROM cteResult cr
+		LEFT JOIN RollsMary.dbo.mUsr mu
+			ON cr.wUsrId = mu.wUsrId
+		LEFT JOIN RollsMary.dbo.mRoleFunction mrf
+			ON mu.wRoleCd = mrf.wRoleCd
+			AND mrf.wFunctionCd IN ('SUNPPL_MDVIEW','SUNPPL_SPECIALAGENTVIEW')
 	)
-	SELECT 
-		ma.wAgentCodeIn
-		,ma.wAgentCode_Display
-		,ma.wCName		
-		,ISNULL(maa.wCName,'') AS wMDBOSS_CName
-		,CASE WHEN caf.wAgentCodeIn IS NULL THEN 'N' ELSE 'Y' END AS wIsResponsibleAgent
-	FROM @sAgentLst al
-	INNER JOIN dbo.mAgent ma WITH (NOLOCK)
-	ON al.wAgentCodeIn = ma.wAgentCodeIn
-	LEFT JOIN mAgent maa WITH (NOLOCK)
-	ON maa.wType = 'AUTH'
-	AND maa.wAuthIdentity = 'MDBOSS'
-	AND ma.wAgentCodeIn = maa.wUpLvlAgentCodeIn
-	AND maa.wStatus = 'A'
-	LEFT JOIN cteAgentFollow AS caf
-	ON caf.wAgentCodeIn = al.wAgentCodeIn
-	WHERE ma.wAgentLevel > 2
-	ORDER BY ma.wAgentCode_Old
+	SELECT	
+		cc.wAgentCodeIn,
+        cc.wAgentCode_Display,
+        cc.wCName,
+        cc.wMDBOSS_CName,
+        cc.wIsResponsibleAgent
+	FROM cteChecking cc
+	WHERE cc.wHasRight = 'Y'
+	ORDER BY cc.wAgentCode_Old
 
 END
 

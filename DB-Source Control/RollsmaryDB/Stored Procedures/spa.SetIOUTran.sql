@@ -908,6 +908,74 @@ BEGIN
 				WHERE IOU.wTranType IN ('CIO', 'IO', 'SO','PO');
 			END
 
+			--TIMLY IOU SMS---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+			--IF EXISTS (SELECT 1 FROM #sDataSet_SetIOUTran WHERE wRollSource = 'TIMELY' AND wTranType = 'SO' AND wStatus = 'O')
+			--BEGIN
+			--	DECLARE @sJsonSMSQueRequest NVARCHAR(MAX),
+			--	@sXML_SMSQue        XML
+
+			--	SET @sJsonSMSQueRequest =
+			--	(
+			--		SELECT 'QUICK_IOU_INUSE'             AS pSMSType,
+			--				eit.wAgentCodeIn             AS pAgentCodeIn,
+			--				eit.RowID					 AS pRowID,
+			--				''                           AS pUUID,
+			--				mclg.wLineGrpCompCName		 AS pCageCName,
+			--				mclg.wLineGrpCompEName       AS pCageEName,
+			--				eit.wCompNo                  AS pCompNo,
+			--				eit.wUpdBy                   AS pUpdBy,
+			--				eit.wCurrCode				 AS pCurrCode,
+			--				eit.wAmount					 AS pAmount,
+			--				eit.wRefNo					 AS pRefNo,
+			--				eit.wBorrower				 AS pBorrower,
+			--				ISNULL(eit.wRemark,'')		 AS pRemark
+			--				FROM #sDataSet_SetIOUTran eit
+			--				INNER JOIN RollsMary.dbo.mCompanyLineGrp mclg
+			--				ON mclg.wExpireYearMth = ''
+			--				AND mclg.wCompNo = eit.wCompNo					   
+			--				AND mclg.wCageCodeIn = eit.wCageCodeIn
+			--				AND mclg.wLineGrp = ''
+			--				WHERE eit.wRollSource = 'TIMELY'
+			--		FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES
+			--	);
+
+			--	SET @sXML_SMSQue =
+			--	(
+			--		SELECT TOP 1 
+			--				0                             AS RowID,
+			--				99                            AS CompNo,
+			--				'QUICK_IOU_INUSE'             AS SMSType,
+			--				eit.RowID					  AS ReferRID,
+			--				''                            AS UUID,
+			--				@sJsonSMSQueRequest           AS JsonRequest,
+			--				''                            AS JsonContent,
+			--				'O'                           AS RecStatus,
+			--				@sNow                         AS CrtDT,
+			--				1000000000                    AS CrtBy,
+			--				@sNow                         AS UpdDT,
+			--				1000000000                    AS UpdBy,
+			--				''                            AS Response,
+			--				5                             AS Priority,
+			--				@sNow                         AS ActionDT
+			--				FROM #sDataSet_SetIOUTran eit
+			--		FOR XML RAW('Record'), ROOT('DataSet')
+			--	);
+
+			--	EXEC SUNERP.spa.SetSMSQueProcs @pXML = @sXML_SMSQue,
+			--							@pActionType = 'I',
+			--							@pMainCompNo = 99,
+			--							@pTestMode = 0,
+			--							@pIsReturnRID = 'N',
+			--							@pNonceToken = '',
+			--							@pErrCode = @pErrCode OUTPUT,
+			--							@pErrMsg = @pErrMsg OUTPUT;
+
+			--	IF (@pErrCode > 0)
+			--	BEGIN
+			--		RAISERROR(@pErrMsg, 16, 1);
+			--	END;
+			--END
+
 			--/*******************************************Cal Rove*********************************************/
 			--	SELECT @sGuid = sdssct.wGuid FROM #sDataSet_SetIOUTran AS sdssct;
 

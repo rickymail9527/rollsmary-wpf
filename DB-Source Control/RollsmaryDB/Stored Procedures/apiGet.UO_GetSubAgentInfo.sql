@@ -170,5 +170,3 @@ END
 
 
 GO
-GRANT EXECUTE ON  [apiGet].[UO_GetSubAgentInfo] TO [ITUserSU]
-GO

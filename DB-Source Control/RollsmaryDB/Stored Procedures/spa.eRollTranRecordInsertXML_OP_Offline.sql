@@ -10,6 +10,7 @@ CREATE PROCEDURE [spa].[eRollTranRecordInsertXML_OP_Offline]
 			  用現金確認 還是 用客戶接觸 用mSysTable裡面IS_ENABLE_PLACENOTIFYTRAN_MD控制,當wValue = 'Y'的時候用客戶接觸
 
 		--2019-12-25 R#67491,OP#35492 [新會籍] 客人入場提示會籍部SMS
+		--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 	@pSessionInfo			NVARCHAR(255),
     @pRtnCode				INT =-1 OUTPUT,
@@ -1438,11 +1439,11 @@ BEGIN TRY
 
 			IF (ISNULL(@sIsExternalLineGrp,'N') = 'N' AND ISNULL(@sIsExternalShareGrp,'N') = 'N')
 			BEGIN
-				SELECT @sCurrSettleItemSetCount = COUNT(*) FROM RollsMary.dbo.eSettleItemSet esis 
+				SELECT @sCurrSettleItemSetCount = COUNT(*) FROM RollsMary.dbo.eSettleItemSetV2 esis 
 				WHERE 
 					esis.wAgentCodeIn = @wAgentCodeIn 
-					AND ISNULL(esis.wPlayType,'') = ISNULL(@wPlayType,'') 
-					AND esis.wChipCode = @CheckChipCode
+					--AND ISNULL(esis.wPlayType,'') = ISNULL(@wPlayType,'') 
+					--AND esis.wChipCode = @CheckChipCode
 					AND esis.wCurrCode = @wCurrCode
 					AND esis.wCompNo = @wCompNo
 					AND esis.wCageCodeIn = @wCageCodeIn
@@ -1452,11 +1453,12 @@ BEGIN TRY
 			END
 			ELSE
 			BEGIN
-				SELECT @sCurrLineGrpSettleItemSetCount = COUNT(*) FROM RollsMary.dbo.eSettleItemSet esis 
+				SELECT @sCurrLineGrpSettleItemSetCount = COUNT(*) FROM RollsMary.dbo.eSettleItemSetV2 esis 
 				WHERE 
-					ISNULL(esis.wPlayType,'') = ISNULL(@wPlayType,'') 
-					AND esis.wChipCode = @CheckChipCode
-					AND esis.wCurrCode = @wCurrCode
+					--ISNULL(esis.wPlayType,'') = ISNULL(@wPlayType,'') 
+					--AND esis.wChipCode = @CheckChipCode
+					--AND 
+					esis.wCurrCode = @wCurrCode
 					AND esis.wCompNo = @wCompNo
 					AND esis.wCageCodeIn = @wCageCodeIn
 					AND esis.wType = 'OD' 
@@ -1464,11 +1466,12 @@ BEGIN TRY
 					AND (wExpireYearMth='' or wExpireYearMth>= @sYearMth)
 					AND esis.wLineGrp = @sLineGrp
 
-				SELECT @sCurrShareGrpSettleItemSetCount = COUNT(*) FROM RollsMary.dbo.eSettleItemSet esis 
+				SELECT @sCurrShareGrpSettleItemSetCount = COUNT(*) FROM RollsMary.dbo.eSettleItemSetV2 esis 
 				WHERE 
-					ISNULL(esis.wPlayType,'') = ISNULL(@wPlayType,'') 
-					AND esis.wChipCode = @CheckChipCode
-					AND esis.wCurrCode = @wCurrCode
+					--ISNULL(esis.wPlayType,'') = ISNULL(@wPlayType,'') 
+					--AND esis.wChipCode = @CheckChipCode
+					--AND 
+					esis.wCurrCode = @wCurrCode
 					AND esis.wCompNo = @wCompNo
 					AND esis.wCageCodeIn = @wCageCodeIn
 					AND esis.wType = 'OD' 
@@ -1503,8 +1506,8 @@ BEGIN TRY
 							@sYearMth AS pYearMth,
 							@wCurrCode AS pCurrCode,
 							@wFxRate AS pFxRate,
-							@wChipCode AS pChipCode,
-							@wPlayType AS pPlayType,
+							--@wChipCode AS pChipCode,
+							--@wPlayType AS pPlayType,
 							@pShowType AS pShowType,
 							@wUpdBy AS pUpdBy,
 							@wUpdDt AS pUpdDt

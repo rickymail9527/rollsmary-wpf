@@ -8,8 +8,115 @@ CREATE PROCEDURE [spq].[GetSMSSettleTranInstant] (
 AS
 BEGIN
 	SET NOCOUNT ON;
-
-	DECLARE @sStoreCashStr AS NVARCHAR(500),@sToStoreCashStr AS NVARCHAR(500),@sRollingStr AS NVARCHAR(500), @sAgentCodeIn varchar(14), @sToAgentCodeIn varchar(14), @sCurrCode varchar(3), @sCompNo AS int
+	----DBML
+	/*
+	DECLARE @tmpRtn TABLE
+	(
+		RowID                   BIGINT        NOT NULL,
+		wCompNo                 INT           NOT NULL,
+		wCageCodeIn             VARCHAR(14)   NOT NULL,
+		wSettleTranNo           VARCHAR(20),
+		wYearMth                VARCHAR(6),
+		wDate                   DATE,
+		wCurDateTime            DATETIME2,
+		wShift                  CHAR(1),
+		wSettleType             VARCHAR(2),
+		wAgentCodeIn            VARCHAR(14),
+		wCurrCode               VARCHAR(3),
+		wFxRate                 DECIMAL(12, 6),
+		wC_Roll                 DECIMAL(18, 4),
+		wC_Comm                 DECIMAL(18, 4),
+		wC_Drink                DECIMAL(18, 4),
+		wS_Roll                 DECIMAL(18, 4),
+		wS_Comm                 DECIMAL(18, 4),
+		wS_Drink                DECIMAL(18, 4),
+		wI_Roll                 DECIMAL(18, 4),
+		wI_Comm                 DECIMAL(18, 4),
+		wI_Drink                DECIMAL(18, 4),
+		wCI_Roll                DECIMAL(18, 4),
+		wCI_Comm                DECIMAL(18, 4),
+		wCI_Drink               DECIMAL(18, 4),
+		wBFDrink                DECIMAL(18, 4),
+		wBFDrinkDeduct          DECIMAL(18, 4),
+		wBFExp                  DECIMAL(18, 4),
+		wBFExpDeduct            DECIMAL(18, 4),
+		wPenalty                DECIMAL(18, 4),
+		wPenaltyDeduct          DECIMAL(18, 4),
+		wCurTotComm             DECIMAL(18, 4),
+		wCurTotDrink            DECIMAL(18, 4),
+		wCurTotExp              DECIMAL(18, 4),
+		wCurTotExp_Card         DECIMAL(18, 4),
+		wDrinkToNextMonth       DECIMAL(18, 4),
+		wDrinkToCash            DECIMAL(18, 4),
+		wDrinkRemain            DECIMAL(18, 4),
+		wExpRemain              DECIMAL(18, 4),
+		wCommission             DECIMAL(18, 4),
+		wCommissionCutoff       DECIMAL(18, 4),
+		wSettleCurrCode         VARCHAR(3),
+		wSettleFxRate           DECIMAL(12, 6),
+		wSettleCommissionCutoff DECIMAL(18, 4),
+		wPaidAtMacau            CHAR(1),
+		wStatus                 VARCHAR(1)    NOT NULL,
+		wPaidCompNo             INT,
+		wPaidDate               DATE,
+		wPaidShift              VARCHAR(50),
+		wPaidBy                 BIGINT,
+		wPaidDt                 DATETIME2,
+		wUpdBy                  BIGINT,
+		wUpdDt                  DATETIME2,
+		wSettleLineGrp          NVARCHAR(10),
+		wPaidByCName            NVARCHAR(30),
+		wPaidByUsrId            VARCHAR(15),
+		wPaidCompCName          NVARCHAR(30),
+		wAgentCode              NVARCHAR(20),
+		wAgentCName             NVARCHAR(50),
+		wLineGrp                NVARCHAR(10),
+		wViewGrp                NVARCHAR(10),
+		wIOUAmt                 DECIMAL(38, 4),
+		wAgentCode_Display      NVARCHAR(30),
+		wVoidCompNo             INT,
+		wVoidCompCName          NVARCHAR(30),
+		wVoidDate               DATE,
+		wVoidDateTime           DATETIME2,
+		wVoidShift              CHAR(10),
+		wVoidUpdBy              BIGINT,
+		wVoidByCName            NVARCHAR(30),
+		wVoidUpdDt              DATETIME2,
+		wType                   VARCHAR(50),
+		wRefSettleTranNo        VARCHAR(50),
+		wToAgentCodeIn          VARCHAR(14),
+		wToAgentCode            NVARCHAR(20),
+		wToAgentCName           NVARCHAR(50),
+		wIsRunMonthEnd          INT           NOT NULL,
+		wLastCompShiftYearMth   NVARCHAR(6),
+		wCompLocationGrp        VARCHAR(15),
+		wCustomerRid            BIGINT,
+		wRecByCName             NVARCHAR(30),
+		wRemark                 NVARCHAR(100),
+		wAgentEName             NVARCHAR(40),
+		wLocationName           NVARCHAR(50),
+		wLocationEName          VARCHAR(30),
+		wPaidByEName            NVARCHAR(40),
+		wPaidCompEName          NVARCHAR(40),
+		wRemarkCancel           NVARCHAR(100),
+		wCommissionCutoffHKD    DECIMAL(18, 4),
+		wEliteMember            VARCHAR(15)   NOT NULL,
+		wEliteMemberName        NVARCHAR(3),
+		wCommissionLst          NVARCHAR(MAX),
+		wAuthBy                 BIGINT,
+		wAuthByCName            NVARCHAR(30),
+		wAuthByUsrId            VARCHAR(15),
+		wStoreCashStr           NVARCHAR(500),
+		wToStoreCashStr         NVARCHAR(500),
+		wRollingStr             NVARCHAR(500),
+		wToAgentEName           NVARCHAR(40),
+		wToAgentCode_Display    NVARCHAR(30),
+		wIsCashCust             VARCHAR(1),
+		wCFLabel                VARCHAR(30)
+	);
+	SELECT * FROM @tmpRtn; RETURN
+	--*/
+	DECLARE @sStoreCashStr AS NVARCHAR(500),@sToStoreCashStr AS NVARCHAR(500),@sRollingStr AS NVARCHAR(500), @sAgentCodeIn varchar(14), @sToAgentCodeIn varchar(14), @sCurrCode varchar(3), @sCompNo AS INT, @sCFLabel VARCHAR(30)
 
 	;WITH cteAllSettleTranInstant AS (
 		SELECT RowID, wAgentCodeIn,esti.wToAgentCodeIn, wCompNo, wCurrCode, wSettleTranNo FROM dbo.eSettleTranInstant AS esti WITH (nolock)
@@ -22,39 +129,86 @@ BEGIN
 	WHERE 
 		st.wSettleTranNo = @pSettleTranNo
 
+	----------------------------------------------------------------------------------------------------------------------------------------------
+	--get cf label
+	SELECT @sCFLabel = mai.wType
+	FROM RollsMary.dbo.mAgentIdentity AS mai
+    WHERE mai.wValue = 'Y'
+          AND mai.wAgentCodeIn = @sAgentCodeIn
+          AND mai.wType IN ( 'CF_INACTIVE', 'CF_NON_STANDARD' )-- OP#45202[SMS]合資不活躍/合資不達標label結餘顯示
+	----------------------------------------------------------------------------------------------------------------------------------------------
+
 	DECLARE @results varchar(500)
-	SELECT @results = coalesce(@results + ',', '') +  wCurrCodeAvailable
+	SELECT DISTINCT @results = COALESCE(@results + ',', '') +   wCurrCodeAvailable
 	FROM mCompany GROUP BY wCurrCodeAvailable
+	SELECT @results
+	IF (@sCFLabel IS NULL)-- OP#45202[SMS]合資不活躍/合資不達標label結餘顯示, 折合港幣顯示
+	BEGIN
+		;WITH cteStore AS(
+			SELECT cur.item + ',' + CAST(ISNULL(SUM(mab.wStoreCashChip),0) AS NVARCHAR(30)) AS wAmt  , 
+				CASE WHEN wCurrCode = @sCurrCode THEN 0 ELSE 1 END AS wOrder 
+			FROM (SELECT DISTINCT item FROM dbo.fnSplit(@results,',')) cur
+			LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = @sAgentCodeIn
+			LEFT JOIN dbo.mCompanyLineGrp mclg ON ma.wLineGrp = mclg.wLineGrp AND @sCompNo = mclg.wCompNo AND mclg.wExpireYearMth = '' AND mclg.wHaveCounter = 1 
+			LEFT JOIN dbo.mAgentBal mab  WITH (NOLOCK)
+			ON cur.item = mab.wCurrCode AND mab.wAgentCodeIn = @sAgentCodeIn AND isnull(mab.wLineGrp,'') = isnull(mclg.wLineGrp,'')
+			GROUP BY cur.item,wCurrCode
+			HAVING ISNULL(SUM(mab.wStoreCashChip),0) <> 0
+		)
+		SELECT @sStoreCashStr = ISNULL((SELECT wAmt + '||' FROM (
+			SELECT * FROM cteStore cs --WHERE cs.wAmt <> 0
+			) mab 
+		GROUP BY wAmt,mab.wOrder ORDER BY mab.wOrder  FOR XML PATH('')), '')
 
-	;WITH cteStore AS(
-		SELECT cur.item + ',' + CAST(ISNULL(SUM(mab.wStoreCashChip),0) AS NVARCHAR(30)) AS wAmt  , 
-			CASE WHEN wCurrCode = @sCurrCode THEN 0 ELSE 1 END AS wOrder 
-		FROM (SELECT DISTINCT item FROM dbo.fnSplit(@results,',')) cur
-		LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = @sAgentCodeIn
-		LEFT JOIN dbo.mCompanyLineGrp mclg ON ma.wLineGrp = mclg.wLineGrp AND @sCompNo = mclg.wCompNo AND mclg.wExpireYearMth = '' AND mclg.wHaveCounter = 1 
-		LEFT JOIN dbo.mAgentBal mab  WITH (NOLOCK)
-		ON cur.item = mab.wCurrCode AND mab.wAgentCodeIn = @sAgentCodeIn AND isnull(mab.wLineGrp,'') = isnull(mclg.wLineGrp,'')
-		GROUP BY cur.item,wCurrCode
-	)
-	SELECT @sStoreCashStr = ISNULL((SELECT wAmt + '||' FROM (
-		SELECT * FROM cteStore 
-		) mab 
-	GROUP BY wAmt,mab.wOrder ORDER BY mab.wOrder  FOR XML PATH('')), '')
+		;WITH cteStore AS(
+			SELECT cur.item + ',' + CAST(ISNULL(SUM(mab.wStoreCashChip),0) AS NVARCHAR(30)) AS wAmt  , 
+				CASE WHEN wCurrCode = @sCurrCode THEN 0 ELSE 1 END AS wOrder 
+			FROM (SELECT DISTINCT item FROM dbo.fnSplit(@results,',')) cur
+			LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = @sToAgentCodeIn
+			LEFT JOIN dbo.mCompanyLineGrp mclg ON ma.wLineGrp = mclg.wLineGrp AND @sCompNo = mclg.wCompNo AND mclg.wExpireYearMth = '' AND mclg.wHaveCounter = 1 
+			LEFT JOIN dbo.mAgentBal mab  WITH (NOLOCK)
+			ON cur.item = mab.wCurrCode AND mab.wAgentCodeIn = @sToAgentCodeIn AND isnull(mab.wLineGrp,'') = isnull(mclg.wLineGrp,'')
+			GROUP BY cur.item,wCurrCode
+			HAVING ISNULL(SUM(mab.wStoreCashChip),0) <> 0
+		)
+		SELECT @sToStoreCashStr = ISNULL((SELECT wAmt + '||' FROM (
+			SELECT * FROM cteStore cs --WHERE cs.wAmt <> 0
+			) mab 
+		GROUP BY wAmt,mab.wOrder ORDER BY mab.wOrder  FOR XML PATH('')), '')
+	END
+	ELSE BEGIN
+		;WITH cteStore AS(
+			SELECT 'ALLSTORE' + ',' + CAST(ISNULL(SUM(mab.wStoreCashChip * ISNULL( ca.wFxRate, 1 )),0) AS NVARCHAR(30)) AS wAmt  , --折合港幣顯示(按日匯率)
+				 1 AS wOrder 
+			FROM (SELECT DISTINCT item FROM dbo.fnSplit(@results,',')) cur
+			LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = @sAgentCodeIn
+			LEFT JOIN dbo.mCompanyLineGrp mclg ON ma.wLineGrp = mclg.wLineGrp AND @sCompNo = mclg.wCompNo AND mclg.wExpireYearMth = '' AND mclg.wHaveCounter = 1 
+			LEFT JOIN dbo.mAgentBal mab  WITH (NOLOCK)
+				ON cur.item = mab.wCurrCode AND mab.wAgentCodeIn = @sAgentCodeIn AND isnull(mab.wLineGrp,'') = isnull(mclg.wLineGrp,'')
+			LEFT JOIN dbo.fnGetCurrList_All('', 'HKD', '', '') as ca ON mab.wCurrCode = ca.wCurrCode--折合港幣匯率
+			HAVING ISNULL(SUM(mab.wStoreCashChip* ISNULL( ca.wFxRate, 1 )),0) <> 0
+		)
+		SELECT @sStoreCashStr = ISNULL((SELECT wAmt + '||' FROM (
+			SELECT * FROM cteStore cs --WHERE cs.wAmt <> 0
+			) mab 
+		GROUP BY wAmt,mab.wOrder ORDER BY mab.wOrder  FOR XML PATH('')), '')
 
-	;WITH cteStore AS(
-		SELECT cur.item + ',' + CAST(ISNULL(SUM(mab.wStoreCashChip),0) AS NVARCHAR(30)) AS wAmt  , 
-			CASE WHEN wCurrCode = @sCurrCode THEN 0 ELSE 1 END AS wOrder 
-		FROM (SELECT DISTINCT item FROM dbo.fnSplit(@results,',')) cur
-		LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = @sToAgentCodeIn
-		LEFT JOIN dbo.mCompanyLineGrp mclg ON ma.wLineGrp = mclg.wLineGrp AND @sCompNo = mclg.wCompNo AND mclg.wExpireYearMth = '' AND mclg.wHaveCounter = 1 
-		LEFT JOIN dbo.mAgentBal mab  WITH (NOLOCK)
-		ON cur.item = mab.wCurrCode AND mab.wAgentCodeIn = @sToAgentCodeIn AND isnull(mab.wLineGrp,'') = isnull(mclg.wLineGrp,'')
-		GROUP BY cur.item,wCurrCode
-	)
-	SELECT @sToStoreCashStr = ISNULL((SELECT wAmt + '||' FROM (
-		SELECT * FROM cteStore 
-		) mab 
-	GROUP BY wAmt,mab.wOrder ORDER BY mab.wOrder  FOR XML PATH('')), '')
+		;WITH cteStore AS(
+			SELECT 'ALLSTORE' + ',' + CAST(ISNULL(SUM(mab.wStoreCashChip * ISNULL( ca.wFxRate, 1 )),0) AS NVARCHAR(30)) AS wAmt  , --折合港幣顯示(按日匯率)
+				 1 AS wOrder 
+			FROM (SELECT DISTINCT item FROM dbo.fnSplit(@results,',')) cur
+			LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = @sToAgentCodeIn
+			LEFT JOIN dbo.mCompanyLineGrp mclg ON ma.wLineGrp = mclg.wLineGrp AND @sCompNo = mclg.wCompNo AND mclg.wExpireYearMth = '' AND mclg.wHaveCounter = 1 
+			LEFT JOIN dbo.mAgentBal mab  WITH (NOLOCK)
+				ON cur.item = mab.wCurrCode AND mab.wAgentCodeIn = @sToAgentCodeIn AND isnull(mab.wLineGrp,'') = isnull(mclg.wLineGrp,'')
+			LEFT JOIN dbo.fnGetCurrList_All('', 'HKD', '', '') as ca ON mab.wCurrCode = ca.wCurrCode--折合港幣匯率
+			HAVING ISNULL(SUM(mab.wStoreCashChip* ISNULL( ca.wFxRate, 1 )),0) <> 0
+		)
+		SELECT @sToStoreCashStr = ISNULL((SELECT wAmt + '||' FROM (
+			SELECT * FROM cteStore cs --WHERE cs.wAmt <> 0
+			) mab 
+		GROUP BY wAmt,mab.wOrder ORDER BY mab.wOrder  FOR XML PATH('')), '')
+	END
 
 	;WITH cteAllRollTranDtl AS
 	(
@@ -179,7 +333,9 @@ BEGIN
 		,@sStoreCashStr AS wStoreCashStr
 		,@sToStoreCashStr AS wToStoreCashStr
 		,@sRollingStr AS wRollingStr,
-		b.wEName AS wToAgentEName, b.wAgentCode_Display AS wToAgentCode_Display
+		b.wEName AS wToAgentEName, b.wAgentCode_Display AS wToAgentCode_Display,
+		dbo.fnGetCashCustByAgent(st.wAgentCodeIn) AS wIsCashCust,
+		ISNULL(@sCFLabel,'') AS wCFLabel
 	FROM
 		cteAllSettleTranInstant st
 	LEFT JOIN

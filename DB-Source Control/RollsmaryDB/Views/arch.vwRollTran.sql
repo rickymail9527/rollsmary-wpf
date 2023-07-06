@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE VIEW [arch].[vwRollTran]
 --2020-02-05 OP#36675,加wProgramCentreRID字段
 AS
@@ -55,7 +56,9 @@ SELECT
 	arc.wArchive ,
 	arc.wIsSkipNation ,
 	arc.wSettleCurrCode,
-	arc.wProgramCentreRID
+	arc.wProgramCentreRID,
+	arc.wIsCheckOutSettle,
+	arc.wIsHiddenPlay
 FROM [RollsMary].[dbo].eRollTran AS arc
 WHERE 1 = 0;
 

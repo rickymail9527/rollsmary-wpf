@@ -17,7 +17,7 @@ BEGIN
 	
 	EXEC msdb.dbo.sp_update_job @job_name = 'LSBackup_CRM_Log', @enabled = @pIsEnable 
 	
-	EXEC msdb.dbo.sp_update_job @job_name = 'LSBackup_Rollex_Acct', @enabled = @pIsEnable 
+	EXEC msdb.dbo.sp_update_job @job_name = 'LSBackup_RollexAcct', @enabled = @pIsEnable 
 	
 	EXEC msdb.dbo.sp_update_job @job_name = 'LSBackup_RollsMary', @enabled = @pIsEnable
 	

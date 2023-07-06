@@ -268,7 +268,7 @@ BEGIN
 		FROM cteAllIOUTran e
 		INNER JOIN cteAllIOUTran ec
 			ON ec.wRefNo = e.wRefNo
-		WHERE e.wTranType IN ('CIR', 'IR', 'SR')
+		WHERE e.wTranType IN ('CIR', 'IR', 'SR','PR')
 			AND ISNULL(e.wIsVoid, '') != 'Y'
 			AND RIGHT(ec.wTranType, 1) = 'O'
 			AND ISNULL(ec.wIsVoid, '') != 'Y'
@@ -300,7 +300,7 @@ BEGIN
 		FROM cteAllIOUTran e
 		LEFT JOIN cteIOURtn ecr
 			ON e.wRefNo = ecr.wRefNo
-		WHERE e.wTranType IN ('CIR', 'IR', 'SR')
+		WHERE e.wTranType IN ('CIR', 'IR', 'SR','PR')
 			AND ISNULL(e.wIsVoid, '') != 'Y'
 			AND e.wAgentCodeIn = @pAgentCodeIn
 			AND ecr.wRefNo IS NOT NULL

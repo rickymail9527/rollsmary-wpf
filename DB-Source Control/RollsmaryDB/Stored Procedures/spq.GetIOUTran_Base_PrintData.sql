@@ -88,7 +88,7 @@ BEGIN
 		iou.wCashIOUContractNo,
 		l.wTitle,
 		CONVERT(VARCHAR(200), iou.wRefNo) AS wRefNo,
-		a.wAgentCode,
+		a.wAgentCode_Old AS wAgentCode,
 		a.wAgentCode_Display,
 		a.wCName AS wAgentCName,
 		iou.wAgentStaff,
@@ -122,7 +122,7 @@ BEGIN
 	UPDATE #temp SET wRefNo = ''
 	WHERE @pIsIOURefNo_AutoGen = 0 OR wSunCityline <> 'Y'
 
-	IF (SELECT COUNT(*) FROM #temp WHERE wTranType IN ('CIR','IR','SR')) > 0
+	IF (SELECT COUNT(*) FROM #temp WHERE wTranType IN ('CIR','IR','SR','PR')) > 0
 	BEGIN
 		DECLARE @pRefNo	 VARCHAR(15),
 				@pBorrower	NVARCHAR(30),
@@ -263,5 +263,6 @@ BEGIN
      IF object_id('tempdb..#sIOUTran') IS NOT NULL
 		DROP TABLE #sIOUTran
 END
+
 
 GO

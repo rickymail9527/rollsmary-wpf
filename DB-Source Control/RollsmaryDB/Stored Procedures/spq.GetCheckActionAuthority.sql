@@ -9,7 +9,7 @@ CREATE PROCEDURE [spq].[GetCheckActionAuthority]
     /*
 		版面: 二次授權Checking (for Client & API)
 
-		exec [spq].[GetCheckActionAuthority] 'MTHINTERWORKLST', 'xxxx', null, null, 'UPDATE', null, 1, '', 10, 'Y'
+		exec [spq].[GetCheckActionAuthority] 'MTHINTERWORKLST', 'xxxx', null, null, 'UPDATE', null, 1, '', 10, '1000000001', 'Y'
 	*/
     @pFunctionCd VARCHAR(40),
     @pActionCode VARCHAR(64),        -- ActionCode
@@ -36,6 +36,22 @@ Special pFunctionCd != 'PROFILE' Expiry Day - 14
 
     SET NOCOUNT ON;
 
+	DECLARE
+	@sFunctionCd VARCHAR(40) = @pFunctionCd,
+    @sActionCode VARCHAR(64) = @pActionCode,        -- ActionCode
+    @sCardActionCode VARCHAR(64) = @pCardActionCode,    -- ActionCode
+    @sUserDefActionCode VARCHAR(64) = @pUserDefActionCode, -- User def ActionCode
+    @sActionType VARCHAR(15) = @pActionType,        -- Action
+    @sUpd DATETIME2 = @pUpd,                 -- for check upd date relogin
+    @sShift CHAR(1) = @pShift,
+    @sLineGrp NVARCHAR(10) = @pLineGrp,          -- 二次授權時檢查LINEGRP
+    @sCompNo INT = @pCompNo,                    -- 二次授權時檢查COMPNO
+    @sCageCodeIn VARCHAR(14) = @pCageCodeIn,        -- 二次授權時檢查cage
+    @sAuth CHAR(1) = @pAuth,                  -- N 經手人 Y 二次授權
+    @sMachineName NVARCHAR(100) = @pMachineName,
+    @sActionAgentCodeIn VARCHAR(14) = @pActionAgentCodeIn,
+    @sLoginID VARCHAR(15) = @pLoginID
+
     ---- For dbml
     DECLARE @ResultSet AS TABLE
     (
@@ -54,33 +70,33 @@ Special pFunctionCd != 'PROFILE' Expiry Day - 14
 
 
     --Special Handle STOREOUTLIMIT
-    IF @pFunctionCd = 'STOREOUTLIMIT'
+    IF @sFunctionCd = 'STOREOUTLIMIT'
     BEGIN
-        SET @pAuth = 'N';
+        SET @sAuth = 'N';
     END;
 
 
-    SELECT @pFunctionCd AS wFunctionCd,
+    SELECT @sFunctionCd AS wFunctionCd,
            CASE
-               WHEN ISNULL(@pActionCode, 'NOPASSWORD') = '' THEN
+               WHEN ISNULL(@sActionCode, 'NOPASSWORD') = '' THEN
                    'NOPASSWORD'
                ELSE
-                   ISNULL(@pActionCode, 'NOPASSWORD')
+                   ISNULL(@sActionCode, 'NOPASSWORD')
            END AS wActionCode,
            CASE
-               WHEN ISNULL(@pCardActionCode, 'NOPASSWORD') = '' THEN
+               WHEN ISNULL(@sCardActionCode, 'NOPASSWORD') = '' THEN
                    'NOPASSWORD'
                ELSE
-                   ISNULL(@pCardActionCode, 'NOPASSWORD')
+                   ISNULL(@sCardActionCode, 'NOPASSWORD')
            END AS wCardActionCode,
-           @pUserDefActionCode AS wUserDefActionCode,
-           @pActionType AS wActionType,
-           @pUpd AS wUpd,
-           @pShift AS wShift,
-           @pLineGrp AS wLineGrp,
-           @pCompNo AS wCompNo,
-           @pCageCodeIn AS wCageCodeIn,
-           @pAuth AS wAuth
+           @sUserDefActionCode AS wUserDefActionCode,
+           @sActionType AS wActionType,
+           @sUpd AS wUpd,
+           @sShift AS wShift,
+           @sLineGrp AS wLineGrp,
+           @sCompNo AS wCompNo,
+           @sCageCodeIn AS wCageCodeIn,
+           @sAuth AS wAuth
     INTO #InputData;
 
 
@@ -156,7 +172,7 @@ Result
                usr.wStatus AS wUsrStatus,
                CASE
                    WHEN ISNULL(usr.wACExpiryDate, DATEADD(YEAR, 1, GETUTCDATE())) <= CASE
-                                                                                         WHEN @pFunctionCd = 'PROFILE' THEN
+                                                                                         WHEN @sFunctionCd = 'PROFILE' THEN
                                                                                              DATEADD(
                                                                                                         HOUR,
                                                                                                         8,
@@ -281,13 +297,13 @@ Result
            NULL AS wUpdateUserRid,
            NULL AS wUpdateUserId,
            NULL AS wUpdateUserDomain,
-           wCheckField,
+           wCheckField, 
            wOperator,
            wValue,
            wEventType
     FROM mFunctionEvent
-    WHERE wFunctionCd = @pFunctionCd
-          AND wActionType = @pActionType
+    WHERE wFunctionCd = @sFunctionCd
+          AND wActionType = @sActionType
           AND wStatus = 'A';
     --END
 
@@ -309,17 +325,17 @@ Result
             FROM dbo.mUsr mu
                 INNER JOIN dbo.mDepartment md
                     ON mu.wDept = md.wCode
-            WHERE mu.wUsrId = @pLoginID;
+            WHERE mu.wUsrId = @sLoginID;
 
-            SET @pMachineName = ISNULL(@pMachineName, '');
-            SET @pLoginID = ISNULL(@pLoginID, '');
+            SET @sMachineName = ISNULL(@sMachineName, '');
+            SET @sLoginID = ISNULL(@sLoginID, '');
             SET @sName = ISNULL(@sName, '');
             SET @sDepartment = ISNULL(@sDepartment, '');
             SET @sDateTime = dbo.fnUTC8Now();
-            SET @pActionType = ISNULL(@pActionType, '');
-            SET @pActionAgentCodeIn = ISNULL(@pActionAgentCodeIn, '');
-            SET @pActionCode = ISNULL(@pActionCode, '');
-            SET @pCardActionCode = ISNULL(@pCardActionCode, '');
+            SET @sActionType = ISNULL(@sActionType, '');
+            SET @sActionAgentCodeIn = ISNULL(@sActionAgentCodeIn, '');
+            SET @sActionCode = ISNULL(@sActionCode, '');
+            SET @sCardActionCode = ISNULL(@sCardActionCode, '');
             SELECT @sResultDesc = CAST(@sResult AS VARCHAR) + ' - ' + CASE @sResult
                                                                           WHEN 1 THEN
                                                                               'EMPTY USER'
@@ -336,7 +352,7 @@ Result
                                                                           WHEN 7 THEN
                                                                               'WRONG PASSWORD'
                                                                       END;
-            SET @pFunctionCd = ISNULL(@pFunctionCd, '');
+            SET @sFunctionCd = ISNULL(@sFunctionCd, '');
 
             IF EXISTS
             (
@@ -347,19 +363,19 @@ Result
             )
             BEGIN
                 EXEC [RMDB-RLM-DB01].[Rollsmary].[spa].[SetActionCheckFailLog] @pRowID = 0,
-                                                                                @pMachineName = @pMachineName,
-                                                                                @pLoginID = @pLoginID,
+                                                                                @pMachineName = @sMachineName,
+                                                                                @pLoginID = @sLoginID,
                                                                                 @pName = @sName,
                                                                                 @pDepartment = @sDepartment,
                                                                                 @pFailedActionCodeDateTime = @sDateTime,
-                                                                                @pMenuAction = @pActionType,
-                                                                                @pActionAgentCodeIn = @pActionAgentCodeIn,
-                                                                                @pActionCode = @pActionCode,
-                                                                                @pCardActionCode = @pCardActionCode,
+                                                                                @pMenuAction = @sActionType,
+                                                                                @pActionAgentCodeIn = @sActionAgentCodeIn,
+                                                                                @pActionCode = @sActionCode,
+                                                                                @pCardActionCode = @sCardActionCode,
                                                                                 @pReason = @sResultDesc,
-                                                                                @pFunctionCd = @pFunctionCd,
+                                                                                @pFunctionCd = @sFunctionCd,
                                                                                 @pRecordState = 'I',
-                                                                                @pMainCompNo = @pCompNo,
+                                                                                @pMainCompNo = @sCompNo,
                                                                                 @pTestMode = 0,
                                                                                 @pNonceToken = '',
                                                                                 @pReturnResultSet = 'N',
@@ -369,19 +385,19 @@ Result
             ELSE
             BEGIN
                 EXEC [spa].[SetActionCheckFailLog] @pRowID = 0,
-                                                   @pMachineName = @pMachineName,
-                                                   @pLoginID = @pLoginID,
+                                                   @pMachineName = @sMachineName,
+                                                   @pLoginID = @sLoginID,
                                                    @pName = @sName,
                                                    @pDepartment = @sDepartment,
                                                    @pFailedActionCodeDateTime = @sDateTime,
-                                                   @pMenuAction = @pActionType,
-                                                   @pActionAgentCodeIn = @pActionAgentCodeIn,
-                                                   @pActionCode = @pActionCode,
-                                                   @pCardActionCode = @pCardActionCode,
+                                                   @pMenuAction = @sActionType,
+                                                   @pActionAgentCodeIn = @sActionAgentCodeIn,
+                                                   @pActionCode = @sActionCode,
+                                                   @pCardActionCode = @sCardActionCode,
                                                    @pReason = @sResultDesc,
-                                                   @pFunctionCd = @pFunctionCd,
+                                                   @pFunctionCd = @sFunctionCd,
                                                    @pRecordState = 'I',
-                                                   @pMainCompNo = @pCompNo,
+                                                   @pMainCompNo = @sCompNo,
                                                    @pTestMode = 0,
                                                    @pNonceToken = '',
                                                    @pReturnResultSet = 'N',
@@ -408,6 +424,8 @@ Result
     IF OBJECT_ID('tempdb..#InputData') IS NOT NULL
         DROP TABLE #InputData;
 END;
+
+
 
 
 GO

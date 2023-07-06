@@ -63,7 +63,7 @@ BEGIN
 		SELECT
 			ae.wAgentCodeIn, ae.wOutsideCreditRemark, ae.wIntroducerCredit, ae.wStopM, ae.wStopMRecoverCount, ae.wStopSettleTran, ae.wCreditBlackList, ae.wLastSettleDt, ae.wLastOverdueSettleDt, ae.wExpCreditAmt, ae.wStopExp, ae.wExpAutoPay, ae.wMarketLevelType, ae.wAccAppFormData, ae.wAccAppFormSignRID, ae.wSmallAmount, ae.wRollSMSUnderAgent, ae.wDownloadSunCityApp, ae.wSubscribeSunCity, ae.wIntroSunChat, ae.wDoNotDistrubList, ae.wCardValidFrom, ae.wFirstChoiceMessage, ae.wMembershipClubRemark, ae.wInternalUse, ae.wPlaceOfIssue, ae.wBindingSunAppTel, ae.wUpdBy, ae.wUpdDt, ae.wIsSupremacy, ae.wStoreOutPeriodLimit, ae.wStoreOutPeriodLimitAmt, ae.wStoreOutOneTimeLimit, ae.wStoreOutOneTimeLimitAmt, ae.wIsManualAgentType, ae.wIsPatron, ae.wIsMDCount, ae.wMDAdjust, 
 			wIsNewsSubscripted = tmp.wIsNewsSubscripted, wIsIntroSunChat = tmp.wIsIntroSunChat, wIsOnDontDisturbList = tmp.wIsOnDontDisturbList, 
-			ae.wAgentTypeRemark, ae.wExtGrpProfitRate, ae.wIsExtGrp, ae.wLabelCashSecretPlay, ae.wLabelCreditSecretPlay, ae.wLabelIsFreeMargin, ae.wIsFamous , ae.wSunAppTransferLimit, ae.wIsSpecApprovedCredit , ae.wPlaceOfIssue, ae.wProvinceCode, ae.wCityCode, ae.wCountyCode, ae.wStreetCode, ae.wIsCompRelate, ae.wAgentCodeIn_CompRelate, ae.wIsAgentNameChanged
+			ae.wAgentTypeRemark, ae.wExtGrpProfitRate, ae.wIsExtGrp, ae.wLabelCashSecretPlay, ae.wLabelCreditSecretPlay, ae.wLabelIsFreeMargin, ae.wIsFamous , ae.wSunAppTransferLimit, ae.wIsSunAppTransfer, ae.wIsSpecApprovedCredit , ae.wPlaceOfIssue, ae.wProvinceCode, ae.wCityCode, ae.wCountyCode, ae.wStreetCode, ae.wIsCompRelate, ae.wAgentCodeIn_CompRelate, ae.wIsAgentNameChanged, ae.wIsCFTransfer
 		FROM
 			dbo.mAgentExt ae
 		INNER JOIN
@@ -77,6 +77,7 @@ BEGIN
 				@pMainCompNo = @pMainCompNo, -- int
 				@pRtnTable = 'Y',
 				@pNonceToken = @pNonceToken, -- varchar(64)
+				@pLogDetail = NULL,
 				@pErrCode = @pErrCode OUTPUT, -- int
 				@pErrMsg = @pErrMsg OUTPUT -- nvarchar(200)
 
@@ -114,7 +115,8 @@ BEGIN
 					ma.wRelativeDepartment, ma.wAgentCreateAmt, ma.wOperateBidPwd, ma.wPercentAgent, ma.wPercentPlayer,
 					ma.wIsDirectCreditAcc, ma.wNoIVR, ma.wImportRid, ma.wFormNumber, ma.wViewGrp, ma.wWeChat, ma.wIDExpireDate,
 					ma.wExpTerminate, ma.wExpAutoTransfer, ma.wSMS_Remark, ma.wWhatsapp, ma.wLine, ma.wExpireDatetime,
-					ma.wEliteMember, ma.wOthersIDType, ma.wTelebetCurrCode, ma.wIsSysTelbPw, ma.wTelbCashType,
+					ma.wEliteMember, ma.wOthersIDType, 
+					ma.wTelebetCurrCode, ma.wIsSysTelbPw, ma.wTelbCashType, 
 					ma.wLvl2CreditContractNo ,
 					ma.wGroupID
 			FROM dbo.mAgent ma

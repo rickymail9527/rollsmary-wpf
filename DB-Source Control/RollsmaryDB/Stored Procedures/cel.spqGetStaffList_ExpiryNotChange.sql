@@ -34,5 +34,3 @@ END
 
 
 GO
-GRANT EXECUTE ON  [cel].[spqGetStaffList_ExpiryNotChange] TO [ITUserSU]
-GO

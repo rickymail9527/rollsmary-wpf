@@ -35,25 +35,3 @@ ALTER TABLE [dbo].[eBookingHeli] ADD CONSTRAINT [PK_eBookingHeli] PRIMARY KEY CL
 GO
 CREATE NONCLUSTERED INDEX [PI_eBookingHeli_01] ON [dbo].[eBookingHeli] ([wBookingRid])
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'Additional expenses for services: e.g. Handling fee for correction of tickets ', 'SCHEMA', N'dbo', 'TABLE', N'eBookingHeli', 'COLUMN', N'wAdditionalExp'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Refer to LookUp.HELICOPTER_BOOKING_LOCATION', 'SCHEMA', N'dbo', 'TABLE', N'eBookingHeli', 'COLUMN', N'wBookingLocation'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'LookUp Table, (refer to CURRENCY)', 'SCHEMA', N'dbo', 'TABLE', N'eBookingHeli', 'COLUMN', N'wCurrCode'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Departure datetime', 'SCHEMA', N'dbo', 'TABLE', N'eBookingHeli', 'COLUMN', N'wDepartDt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Expenses Amount', 'SCHEMA', N'dbo', 'TABLE', N'eBookingHeli', 'COLUMN', N'wExpAmt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Refer to LookUp.PAYMENT_TYPE', 'SCHEMA', N'dbo', 'TABLE', N'eBookingHeli', 'COLUMN', N'wPaymentMethod'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'If choose debit card or bank transfer, then the receipt no. field will appear and should be filled in ', 'SCHEMA', N'dbo', 'TABLE', N'eBookingHeli', 'COLUMN', N'wReceiptNo'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'refer to mRoute.ID', 'SCHEMA', N'dbo', 'TABLE', N'eBookingHeli', 'COLUMN', N'wRouteRid'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Total price of the tickets ', 'SCHEMA', N'dbo', 'TABLE', N'eBookingHeli', 'COLUMN', N'wTotalAmt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'The price of every single ticket', 'SCHEMA', N'dbo', 'TABLE', N'eBookingHeli', 'COLUMN', N'wUnitAmt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Use Black Card? (Checkbox)', 'SCHEMA', N'dbo', 'TABLE', N'eBookingHeli', 'COLUMN', N'wUseBlackCardFlag'
-GO

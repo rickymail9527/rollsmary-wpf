@@ -40,7 +40,8 @@ BEGIN
 		 twt.AgentCodeIn, twt.TranType, twt.ActionType, twt.CurrCode, twt.Ratio, twt.Remark, twt.UpdBy
 	)
 	SELECT twt.CrtTimestamp,twt.PitDate, ma.wAgentCodeIn, ma.wAgentCode_Display, ma.wCName AS wAgentCName, twt.ActionType, twt.TranType, twt.CurrCode,
-		   twt.Ratio, twt.Amount, tt.AdmissionID,CASE tt.TelbTranVer WHEN 1 THEN N'電投' ELSE N'好E投' END AS TelbTranVerName, mc.wTelbCustomerID, SUM(IIF(twt.ActionType = 'ASSIGN_POINT' AND ttd.ActionType = 'FUND_IN',ttd.Amount,NULL)) AS wCapitalAmt, 
+		   ISNULL(tt.Ratio,0) Ratio, twt.Amount, tt.AdmissionID,CASE tt.TelbTranVer WHEN 1 THEN N'電投' ELSE N'好E投' END AS TelbTranVerName, mc.wTelbCustomerID, 
+		   SUM(IIF(twt.ActionType IN( 'ASSIGN_POINT','TB_ASSIGN_POINT') AND ttd.ActionType IN( 'FUND_IN','FUND_IN_REQUEST'),ttd.Amount,NULL)) AS wCapitalAmt, 
 		   SUM(IIF(twt.ActionType = 'FUND_OUT_SETTLE' AND ttd.ActionType = 'FUND_OUT_SUCCESS',(ttd.WithdrawalCapital + ttd.WithdrawalWin) * (-1),NULL)) AS wWithdrawalAmt,
 		   SUM(IIF(twt.ActionType = 'PLAY_EXIT_SETTLE' AND ttd.ActionType = 'EXCHANGE',ttco.WinLoss,NULL)) AS wWinLoss, 
 		   SUM(IIF(twt.ActionType = 'PLAY_EXIT_SETTLE',twt.Amount * -1,NULL)) AS PlayExitAmt, 
@@ -54,7 +55,7 @@ BEGIN
 	LEFT JOIN RollsMary.dbo.mUsr mu WITH(NOLOCK) ON mu.RowID = twt.UpdBy
 	WHERE (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ma.wViewGrp = @pLineGrp) AND (ISNULL(@pTelbTranVer,0) = 0 OR tt.TelbTranVer = @pTelbTranVer)
 	GROUP BY twt.CrtTimestamp,twt.PitDate, ma.wAgentCodeIn, ma.wAgentCode_Display, ma.wCName, twt.ActionType, twt.TranType, twt.CurrCode,
-		   twt.Ratio, twt.Amount, tt.AdmissionID,tt.TelbTranVer, mc.wTelbCustomerID, twt.Remark, mu.wCName
+		   tt.Ratio, twt.Amount, tt.AdmissionID,tt.TelbTranVer, mc.wTelbCustomerID, twt.Remark, mu.wCName
 	ORDER BY twt.CrtTimestamp
 
 END

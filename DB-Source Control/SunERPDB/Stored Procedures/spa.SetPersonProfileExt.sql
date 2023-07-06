@@ -155,6 +155,8 @@ BEGIN
 					UPDATE 
 						ppe
 					SET
+						ItemCode = tmp.ItemCode,
+						ExtValue = tmp.ExtValue,
 					    RecStatus = tmp.RecStatus,
 					    UpdDT = @sUpdDt,
 					    UpdBy = tmp.UpdBy

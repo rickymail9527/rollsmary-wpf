@@ -341,17 +341,17 @@ BEGIN
 					vdssctr.RowID,
 					vdssctr.CreditTranRID,
 					@sNow AS CrtTimestamp,
-					saiou.AmountHKD,
-					saiou.OutstandingHKD,
-					saiou.PenaltyHKD,
-					saiou.DayPassed,
+					ISNULL(saiou.AmountHKD,0) AS AmountHKD,
+					ISNULL(saiou.OutstandingHKD, 0) AS OutstandingHKD,
+					ISNULL(saiou.PenaltyHKD,0) AS PenaltyHKD,
+					ISNULL(saiou.DayPassed,0) AS DayPassed,
 					vdssctr.Remark,
 					vdssctr.IsSMS,
 					vdssctr.RecStatus,
 					@pUpdBy AS UpdBy,
 					@sNow AS UpdDT
 					FROM @vDataSet_SetCreditTranRemark AS vdssctr
-					INNER JOIN #sAgentIOU saiou
+					LEFT JOIN #sAgentIOU saiou
 						ON saiou.CreditTranRID = vdssctr.CreditTranRID
 					FOR JSON PATH, INCLUDE_NULL_VALUES
 				)

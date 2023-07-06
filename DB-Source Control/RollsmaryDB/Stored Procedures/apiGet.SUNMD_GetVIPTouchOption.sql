@@ -71,10 +71,10 @@ BEGIN
 	 AND wActive ='Y' ORDER BY wType, wSeqNo
 
 	 INSERT INTO #sResult(wType, wCode, wTitle, wSeqNo, wParentCode)
-	SELECT wType, wCode, wTitle, wSeqNo, ISNULL(wParentCode,'')
-	FROM dbo.mLookUp 
-	WHERE wType = 'ACCT_AUTHTYPE'AND wCode NOT IN ('FAMILY','PARTNER','PERSONAL')
-	 AND wActive ='Y' ORDER BY wType, wSeqNo
+	SELECT 'ACCT_AUTHTYPE', lui.RecCode, lui.Title, lui.SeqNo, ''
+	FROM SUNERP.dbo.LookUpItem AS lui
+	WHERE lui.RecType = 'VIPINTOUCH_AUTHTYPE' AND lui.RecCode NOT IN ('FAMILY','PERSONAL')
+	 AND lui.RecStatus ='A' ORDER BY RecType, lui.SeqNo
 
 	INSERT INTO #sResult(wType, wCode, wTitle, wSeqNo, wParentCode)
 	SELECT wType, wTitle, wDescr, wSeqNo, ISNULL(wParentCode,'')

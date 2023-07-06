@@ -6,7 +6,7 @@ CREATE TABLE [dbo].[UsrSMSTel]
 [FlowType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [UserLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [DialCode] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[Tel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[Tel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [SMSGrp] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [ManageLvlAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [Seq] [int] NOT NULL CONSTRAINT [DF_UsrSMSTel_Seq] DEFAULT ((0)),
@@ -19,5 +19,5 @@ CREATE TABLE [dbo].[UsrSMSTel]
 [IsHoldable] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_UsrSMSTel_IsHoldable] DEFAULT ('N')
 )
 GO
-ALTER TABLE [dbo].[UsrSMSTel] ADD PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[UsrSMSTel] ADD PRIMARY KEY CLUSTERED ([RowID])
 GO

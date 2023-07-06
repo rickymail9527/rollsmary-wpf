@@ -18,28 +18,8 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-	/*
-    SELECT
-	   mai.RowID,
-	   mai.wAgentCodeIn,
-	   mai.wDeptRid,
-	   md.wCode AS wDept,
-	   mai.wType,
-	   mai.wValue,
-	   mai.wCurDateTime,
-	   mai.wUpdBy,
-	   mu.wCName AS wUpdByCName,
-	   mai.wUpdDt,
-	   mai.wRemark
-    FROM dbo.mAgentIdentity AS mai
-    LEFT JOIN dbo.mUsr AS mu ON mu.RowID = mai.wUpdBy
-    LEFT JOIN dbo.mDepartment AS md ON md.RowID = mai.wDeptRid
-    WHERE (ISNULL(@pDeptRid , 0) = 0 OR mai.wDeptRid = @pDeptRid) AND mai.wAgentCodeIn = @pAgentCodeIn
-    AND mai.wValue <> 'N';
-	return
-	--*/
 
-	CREATE TABLE #sIdentityLst (
+	DECLARE @sIdentityLst AS TABLE (
 		RowID BIGINT NOT NULL ,
 		wAgentCodeIn VARCHAR(14) NOT NULL,
 		wDeptRid BIGINT NOT NULL,
@@ -50,10 +30,12 @@ BEGIN
 		wUpdBy BIGINT NOT NULL,
 		wUpdByCName NVARCHAR(30) NOT NULL,
 		wUpdDt DATETIME2 NOT NULL,
-		wRemark NVARCHAR(2000)  NULL
-		);
+		wRemark NVARCHAR(2000)  NULL,
+		wAuthBy BIGINT ,
+		wAuthByCName NVARCHAR(30) NOT NULL
+		)
 
-	INSERT INTO #sIdentityLst
+	INSERT INTO @sIdentityLst
     SELECT
 	   mai.RowID,
 	   mai.wAgentCodeIn,
@@ -65,18 +47,20 @@ BEGIN
 	   mai.wUpdBy,
 	   ISNULL(mu.wCName,'') AS wUpdByCName,
 	   mai.wUpdDt,
-	   mai.wRemark
+	   mai.wRemark,
+	   ISNULL(mai.wAuthBy,0) AS wAuthBy,
+	   ISNULL(ma.wCName,'') AS wAuthByCName
     FROM dbo.mAgentIdentity AS mai
     LEFT JOIN dbo.mUsr AS mu ON mu.RowID = mai.wUpdBy
     LEFT JOIN dbo.mDepartment AS md ON md.RowID = mai.wDeptRid
+	LEFT JOIN dbo.mUsr AS ma ON ma.RowID = mai.wAuthBy
     WHERE (ISNULL(@pDeptRid , 0) = 0 OR mai.wDeptRid = @pDeptRid OR mai.wType = 'HIGHLY_VALUED') AND mai.wAgentCodeIn = @pAgentCodeIn
     AND mai.wValue <> 'N'
 	AND mai.wType <> 'HEAD'
+	AND mai.wDeptRid <> 0
 
+	SELECT * FROM @sIdentityLst;
 
-	SELECT * FROM #sIdentityLst;
-		IF OBJECT_ID('tempdb..#sIdentityLst') IS NOT NULL
-		DROP TABLE #sIdentityLst
 
 
 END;

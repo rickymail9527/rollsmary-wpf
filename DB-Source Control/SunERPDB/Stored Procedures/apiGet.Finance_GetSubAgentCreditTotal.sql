@@ -11,7 +11,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetSubAgentCreditTotal]
 	   EXEC [apiGet].[Finance_GetSubAgentCreditTotal] '10000000015857'
 
 	*/
-    @pAgentCodeIn VARCHAR(14)
+    @pAgentCodeIn VARCHAR(14),
+	@pAppType VARCHAR(20)=''       
 )
 AS
 BEGIN

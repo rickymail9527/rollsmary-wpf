@@ -15,16 +15,16 @@ CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentCreditHistoryPreset]
 AS
 BEGIN
     --For dbml
-	--DECLARE @sTemp TABLE(
-	--	RowNum					INT,
-	--	wCurrCode				VARCHAR(3),
-	--	wCreditStartDate		DATETIME2(7),
-	--	wCreditEndDate			DATETIME2(7),
-	--	wRemark					NVARCHAR(50),
-	--	wCreditCapitalAmt		NUMERIC(18,4)
-	--)
-	--SELECT * FROM @sTemp
-	--RETURN;
+	DECLARE @sTemp TABLE(
+		RowNum					INT,
+		wCurrCode				VARCHAR(3),
+		wCreditStartDate		DATETIME2(7),
+		wCreditEndDate			DATETIME2(7),
+		wRemark					NVARCHAR(50),
+		wCreditCapitalAmt		NUMERIC(18,4)
+	)
+	SELECT * FROM @sTemp
+	RETURN;
 
 	SET NOCOUNT ON;
 

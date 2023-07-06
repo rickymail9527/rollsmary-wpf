@@ -16,7 +16,7 @@ CREATE TABLE [dbo].[PitTran]
 [MDAgentType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_MDAgentType] DEFAULT (''),
 [RollTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_RollTranNo] DEFAULT (''),
 [RollTranSection] [int] NOT NULL CONSTRAINT [DF_PitTran_RollTranSection] DEFAULT ((0)),
-[AgentStaffName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_AgentStaffName] DEFAULT (''),
+[AgentStaffName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [DF_PitTran_AgentStaffName] DEFAULT (''),
 [CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_CurrCode] DEFAULT (''),
 [ChipCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_ChipCode] DEFAULT (''),
 [PlayType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_PlayType] DEFAULT (''),
@@ -32,7 +32,12 @@ CREATE TABLE [dbo].[PitTran]
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitTran_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTran_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
 [IsEnableContact] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_IsEnableContact] DEFAULT ('N'),
-[ContactType] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_ContactType] DEFAULT ('')
+[ContactType] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_ContactType] DEFAULT (''),
+[IsAnonymous] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_IsAnonymous] DEFAULT ('N'),
+[AnonymousName] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_AnonymousName] DEFAULT (''),
+[MemberClubCode] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_MemberClubCode] DEFAULT (''),
+[MemberCodeID] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_MemberCodeID] DEFAULT (''),
+[PitRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL DEFAULT ('')
 )
 GO
 SET QUOTED_IDENTIFIER ON
@@ -123,22 +128,18 @@ BEGIN
 				@sRowID         BIGINT,
 				@sUpdBy         BIGINT = 0,
 				@sCompNo        VARCHAR(5) = '',
-				@sCageCodeIn    VARCHAR(14) = '',
 				@sSpParam	    VARCHAR(2000)
 
 		-- Insert statements for trigger here
 		SELECT 
 		@sAgentCodeIn = i.AgentCodeIn,
 		@sCompNo = CAST(i.CompNo AS VARCHAR(5)),
-		@sCageCodeIn = i.CageCodeIn,
 		@sUpdBy = i.UpdBy
 		FROM Inserted i		
 		
 
 		IF @sAgentCodeIn <> '' AND @sCompNo <> '' BEGIN
 			SET @sSpParam = '@pAgentCodeIn = '''+ @sAgentCodeIn +'''' +
-							',@pCompNo = '''+ @sCompNo +'''' +
-							',@pCageCodeIn = '''+ @sCageCodeIn +'''' +
 							',@pIsUpdate = ''Y''' +
 							',@pErrCode=@pErrCode OUTPUT' + 
 							',@pErrMsg=@pErrMsg OUTPUT' 
@@ -182,7 +183,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[PitTran] ADD CONSTRAINT [PK_PitTran] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[PitTran] ADD CONSTRAINT [PK_PitTran] PRIMARY KEY CLUSTERED ([RowID])
 GO
 CREATE NONCLUSTERED INDEX [PitTran_idx02] ON [dbo].[PitTran] ([AdmissionID])
 GO

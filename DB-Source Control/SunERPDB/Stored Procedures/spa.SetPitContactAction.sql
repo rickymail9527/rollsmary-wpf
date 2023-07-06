@@ -546,7 +546,7 @@ BEGIN
 			                          @pErrMsg = @pErrMsg OUTPUT      -- nvarchar(200)
 
 
-		--SUNERP.util.SetAgentLabel_COMPLAIN---------------------------------------------------------------------------------------------------------------------
+		--SUNERP.util.SetAgentLabel_COMPLAINT---------------------------------------------------------------------------------------------------------------------
 			DECLARE 
 			@sCompNo        INT,
 			@sSpParam	    VARCHAR(2000),
@@ -586,8 +586,8 @@ BEGIN
 		(   
 			@sRowID,             -- RowID - bigint
 			@sCompNo,             -- wCompNo - int
-			'SETAGENTLABEL_COMPLAIN',            -- wProcsType - varchar(50)
-			'SUNERP.util.SetAgentLabel_COMPLAIN',            -- wSpName - varchar(50)
+			'SETAGENTLABEL_COMPLAINT',            -- wProcsType - varchar(50)
+			'SUNERP.util.SetAgentLabel_COMPLAINT',            -- wSpName - varchar(50)
 			@sSpParam,           -- wSpParam - nvarchar(max)
 			'O',            -- wStatus - varchar(1)
 			SYSDATETIME(), -- wCrtDt - datetime2(7)

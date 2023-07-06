@@ -59,6 +59,18 @@ BEGIN
 			 LEFT OUTER JOIN dbo.mLookUpLang AS ll ON lup.wType = ll.wType and lup.wCode = ll.wCode
 		WHERE	lup.wActive = 'Y'
 
+	---- sunerp lookupItem
+	UNION
+	SELECT 
+           lui.RecType AS wType, lui.RecCode AS wCode, lui.SeqNo AS wSeqNo, lui.Title AS wTitle, 'CHN_T' AS wLang, lui.UserLineGrp AS wUserLineGrp, lui.RecDesc AS wDescr, lui.CanEdit AS wCanEdit, lui.CanSelect AS wCanSelect
+	FROM sunerp.dbo.LookUpItem lui
+	WHERE 
+		lui.RecType IN (
+		'ROLI_PROFESSION', -- Rolipad 職業
+		'ROLI_SOURCE_OF_FUND' -- Rolipad 資金來源
+		)
+		AND lui.RecStatus = 'A'
+
 	----Currcode
 	UNION SELECT 'CURRCODE' AS wType, wCurrCode AS wCode,ROW_NUMBER() OVER(ORDER BY wCurrCode) AS wSeqNo, wCName AS wTitle, 'CHN_T' AS wLang,CAST(NULL  AS varchar(10)) AS wUserLineGrp,CAST(NULL  AS varchar(10)) AS wDescr,CAST('N'  AS char(1)) AS wCanEdit ,CAST('Y'  AS char(1)) AS wCanSelect  FROM dbo.mCurrency
 	UNION SELECT 'CURRCODE' AS wType, wCurrCode AS wCode,ROW_NUMBER() OVER(ORDER BY wCurrCode) AS wSeqNo, wEName AS wTitle, 'ENG' AS wLang, CAST(NULL  AS varchar(10)) AS wUserLineGrp,CAST(NULL  AS varchar(10)) AS wDescr ,CAST('N'  AS char(1)) AS wCanEdit ,CAST('Y'  AS char(1)) AS wCanSelect FROM dbo.mCurrency

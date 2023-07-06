@@ -27,7 +27,11 @@ CREATE PROCEDURE  [spa].[SetRollingCentreResume]
 As
 BEGIN
 	SET NOCOUNT ON;
-
+	--DECLARE @dbml AS TABLE(
+	--		wResult VARCHAR(10)
+	--	)
+	--	SELECT * FROM  @dbml
+	--	RETURN 
 	SET	@pGUID = CASE WHEN ISNULL(@pGUID,'') = '' THEN dbo.fnGetGuid(@pMainCompNo,'RRR') ELSE @pGUID END
 
 	
@@ -229,6 +233,7 @@ BEGIN
 			@pDepositor='',
 			@pIDNo='',
 			@pIsOneToOneProgram='N',
+			@pIsHiddenPlay='N',
 			@pErrCode = @pErrCode output,
 			@pErrMsg = @pErrMsg OUTPUT
 

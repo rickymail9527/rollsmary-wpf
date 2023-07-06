@@ -20,7 +20,7 @@ CREATE PROCEDURE [spq].[GetAgentSummary_ChipTran_Dtl]
 	@pCurrCode CHAR(3),
 	@pFmDate DATETIME2,
 	@pToDate DATETIME2,
-	@pType CHAR(1),
+	@pType CHAR(1),			 --B = 存卡 I = 存單 D = 交易碼
 	@pTranType VARCHAR(2),
 	@pStatus CHAR(1),
 	@pIsInternal CHAR(1),
@@ -32,11 +32,94 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
+	--DECLARE @sRtnTable AS TABLE
+	--(
+	--	[RowID] BIGINT,
+	--	[wCompLocation] VARCHAR(50),
+	--	[wCompLocationGrp] VARCHAR(15),
+	--	[wCompNo] INT,
+	--	[wCageCodeIn] VARCHAR(14),
+	--	[wDate] DATE,
+	--	[wCurDateTime] DATETIME2(7),
+	--	[wShift] CHAR(1),
+	--	[wOrgDate] DATETIME2(7),
+	--	[wCounter] VARCHAR(2),
+	--	[wTranType] VARCHAR(2),
+	--	[wAgentCodeIn] VARCHAR(14),
+	--	[wDepositor] NVARCHAR(30),
+	--	[wRefNo] VARCHAR(15),
+	--	[wChipCode] VARCHAR(10),
+	--	[wCashChip] DECIMAL(18, 4),
+	--	[wNNChip] DECIMAL(18, 4),
+	--	[wCashChip_ToNew] DECIMAL(18, 4),
+	--	[wNNChip_ToNew] DECIMAL(18, 4),
+	--	[wStoreType] VARCHAR(10),
+	--	[wType] CHAR(1),
+	--	[wRemark] NVARCHAR(1500),
+	--	[wSysRemark] NVARCHAR(1500),
+	--	[wStatus] CHAR(1),
+	--	[wLastSettleDate] DATE,
+	--	[wTotSetAmt_Cash] DECIMAL(18, 4),
+	--	[wTotSetAmt_NN] DECIMAL(18, 4),
+	--	[wGrpTotAmt_Cash] DECIMAL(18, 4),
+	--	[wLocGrpTotAmt_Cash] DECIMAL(18, 4),
+	--	[wPeriodCodeIn] VARCHAR(14),
+	--	[wPrtPage] INT,
+	--	[wPrtRow] INT,
+	--	[wLinkRefNo] VARCHAR(15),
+	--	[wMonthlyRowID] BIGINT,
+	--	[wGuid] VARCHAR(30),
+	--	[wUpdBy] BIGINT,
+	--	[wUpdDt] DATETIME2(7),
+	--	[wIsInternal] CHAR(1),
+	--	[wIsTransfer] CHAR(1),
+	--	[wInterestYearMth] VARCHAR(6),
+	--	[wIsInterest] CHAR(1),
+	--	[wAuthBy] BIGINT,
+	--	[wCompCName] NVARCHAR(30),
+	--	[wCurrCode] VARCHAR(3),
+	--	[wCurrCName] NVARCHAR(20),
+	--	[wFxRate] DECIMAL(12, 6),
+	--	[wToken] VARCHAR(40),
+	--	[wIOURefNo] VARCHAR(15),
+	--	[wTotalAmount] DECIMAL(19, 4),
+	--	[wAgentCode] NVARCHAR(20),
+	--	[wAgentCode_Old] NVARCHAR(20),
+	--	[wAgentCode_Src] NVARCHAR(20),
+	--	[wAgentCName] NVARCHAR(50),
+	--	[wAgentEName] NVARCHAR(40),
+	--	[wUpLvlAgentCodeIn] VARCHAR(14),
+	--	[wAllLevelAgentCodeIn] VARCHAR(200),
+	--	[wLineGrp] NVARCHAR(10),
+	--	[wViewGrp] NVARCHAR(10),
+	--	[wTel] NVARCHAR(150),
+	--	[wUpdByCName] NVARCHAR(30),
+	--	[wCashPendingAmount] DECIMAL(19, 4),
+	--	[wNNPendingAmount] DECIMAL(19, 4),
+	--	[wAgentCode_Display] NVARCHAR(30),
+	--	[wTotalPendingAmount] DECIMAL(21, 4),
+	--	[wTotalSetAmt] DECIMAL(19, 4),
+	--	[wNewRefNo] VARCHAR(10),
+	--	[wAuthCName] NVARCHAR(30),
+	--	[wCustomerRowID] BIGINT,
+	--	[wCageCName] NVARCHAR(30),
+	--	[wIsSysTran] VARCHAR(1),
+	--	[wDept] NVARCHAR(50),
+	--	[wRecordCount] INT
+	--);
+
+	--SELECT * FROM @sRtnTable
+	--RETURN;
+
 	--DECLARE @sUseArch VARCHAR(1)
 	--SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
 	DECLARE @sTable VARCHAR(50),
 			@sDateTime VARCHAR(20),
+			@sIsShowChip_Discount VARCHAR(1) = 'N',
 			@sUseArcheChipTran VARCHAR(1);
+
+	SET @sIsShowChip_Discount = CASE WHEN @pType = 'D' THEN 'Y' ELSE 'N' END 
+	SET @pType = CASE WHEN @pType = 'D' THEN 'B' ELSE @pType END 
 
 	SET @sTable = 'eChipTran';
 	SET @sDateTime = @pFmDate;
@@ -129,14 +212,14 @@ BEGIN
 		wShift,wIsInternal,wIsTransfer,wOrgDate,wCounter,wTranType,wRefNo,wChipCode,wCashChip,wNNChip,
 		wCashChip_ToNew,wNNChip_ToNew,wStoreType,wType,wRemark,wStatus,wLastSettleDate,wTotSetAmt_Cash,
 		wTotSetAmt_NN,wGrpTotAmt_Cash,wLocGrpTotAmt_Cash,wPeriodCodeIn,wPrtPage,wPrtRow,wLinkRefNo,
-		wMonthlyRowID,wGuid,wUpdBy,wUpdDt,wInterestYearMth,wIsInterest,wFxRate,wToken, wSysRemark, wIOURefNo, wIsSysTran = CASE WHEN (CHARINDEX('STC', ect.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ect.wGuid) > 0) THEN 'N' ELSE 'Y' END 
+		wMonthlyRowID,wGuid,wUpdBy,wUpdDt,wInterestYearMth,wIsInterest,wFxRate,wToken, wSysRemark, wIOURefNo, wIsSysTran = CASE WHEN (CHARINDEX('STC', ect.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ect.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('DTC', ect.wGuid) > 0) THEN 'N' ELSE 'Y' END 
 		FROM dbo.eChipTran AS ect WITH (nolock) 
 		UNION ALL
 		SELECT RowID,wCompNo,wAgentCodeIn,wAuthBy,wCustomerRid,wCurrCode,wCageCodeIn,wDate,wCurDateTime,
 		wShift,wIsInternal,wIsTransfer,wOrgDate,wCounter,wTranType,wRefNo,wChipCode,wCashChip,wNNChip,
 		wCashChip_ToNew,wNNChip_ToNew,wStoreType,wType,wRemark,wStatus,wLastSettleDate,wTotSetAmt_Cash,
 		wTotSetAmt_NN,wGrpTotAmt_Cash,wLocGrpTotAmt_Cash,wPeriodCodeIn,wPrtPage,wPrtRow,wLinkRefNo,
-		wMonthlyRowID,wGuid,wUpdBy,wUpdDt,wInterestYearMth,wIsInterest,wFxRate,wToken, wSysRemark, wIOURefNo, wIsSysTran = CASE WHEN (CHARINDEX('STC', vct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vct.wGuid) > 0) THEN 'N' ELSE 'Y' END
+		wMonthlyRowID,wGuid,wUpdBy,wUpdDt,wInterestYearMth,wIsInterest,wFxRate,wToken, wSysRemark, wIOURefNo, wIsSysTran = CASE WHEN (CHARINDEX('STC', vct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('DTC', vct.wGuid) > 0) THEN 'N' ELSE 'Y' END
 		FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArcheChipTran = 'Y' 
 	),
 	cteChipTran
@@ -195,7 +278,10 @@ BEGIN
 			ON ct.wCompNo = c.wCompNo
 		INNER JOIN mCage cg
 			ON cg.wCageCodeIn = ct.wCageCodeIn
-		WHERE (
+		WHERE 
+			--交易碼獨立顯示
+			((@sIsShowChip_Discount = 'Y' AND wStoreType = 'CHIP_DIS') OR (@sIsShowChip_Discount = 'N' AND wStoreType != 'CHIP_DIS'))
+			AND (
 				@pCurrCode = ''
 				OR ct.wCurrCode = @pCurrCode
 				)
@@ -292,12 +378,17 @@ BEGIN
 			uu.wCName AS wAuthCName,
 			ct.wCustomerRid AS wCustomerRowID,
 			ct.wCageCName,
-			ct.wIsSysTran
+			ct.wIsSysTran,
+			mlu.wTitle AS wDept
 		FROM cteChipTran ct
 		INNER JOIN cteAgent a(NOLOCK)
 			ON ct.wAgentCodeIn = a.wAgentCodeIn
 		LEFT OUTER JOIN dbo.mUsr AS u WITH (NOLOCK)
 			ON ct.wUpdBy = u.RowID
+		LEFT JOIN dbo.mLookUp mlu ON
+			mlu.wType = 'DEPT'
+			AND mlu.wUserLineGrp = ''
+			AND u.wDept = mlu.wCode
 		LEFT OUTER JOIN dbo.mUsr AS uu WITH (NOLOCK)
 			ON ct.wAuthBy = uu.RowID
 		LEFT OUTER JOIN dbo.mCustomer AS mc
@@ -382,7 +473,8 @@ BEGIN
                cd.wAuthCName,
                cd.wCustomerRowID,
                cd.wCageCName,
-               cd.wIsSysTran
+               cd.wIsSysTran,
+			   cd.wDept
 		FROM cteDataSource cd		
 		INNER JOIN dbo.mAgent ma
 		ON cd.wAgentCodeIn = ma.wAgentCodeIn

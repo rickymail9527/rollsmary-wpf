@@ -31,13 +31,13 @@ BEGIN
 		ISNULL(ect.wCapitalAmt, 0) AS wCapitalAmt,
 		ISNULL(ect.wForeignCapitalAmt, 0) AS wForeignCapitalAmt,
 		@pCurrCode AS wToCurrCode,
-		cast ((ISNULL(wCapitalAmt, 0) * ISNULL(mcp.wFxRate, 1) + ISNULL(ect.wForeignCapitalAmt, 0) * ISNULL(mcp.wFxRate, 1)) as decimal(18,4)) AS wCapitalAmtRatedTo
+		cast ((ISNULL(wCapitalAmt, 0) * (1 / ISNULL(mcp.wFxRate, 1)) + ISNULL(ect.wForeignCapitalAmt, 0) * (1 / ISNULL(mcp.wFxRate, 1))) as decimal(18,4)) AS wCapitalAmtRatedTo
 	FROM cteAllCreditTran ect
 	LEFT JOIN (
 		SELECT *
-		FROM dbo.fnGetCurrListByDate('', @pCurrCode, dbo.fnUTC8Now())
+		FROM dbo.fnGetCurrListByDate(@pCurrCode, '', dbo.fnUTC8Now())
 		) mcp
-		ON ect.wCurrCode = mcp.wCurr
+		ON ect.wCurrCode = mcp.wToCurr
 	WHERE ect.wAgentCodeIn = @pAgentCodeIn
 		AND ect.wStatus = 'O'
 END

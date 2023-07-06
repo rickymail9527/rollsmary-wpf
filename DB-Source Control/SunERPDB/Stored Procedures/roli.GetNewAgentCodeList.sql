@@ -47,7 +47,8 @@ BEGIN
 	@sAgentCode_Old NVARCHAR(20) = '',
 	@sAgentCode NVARCHAR(20) = '',
 	@sStartValue INT = -1,
-
+	@sLineGrp NVARCHAR(10) = '', 
+	@sGroupNo NVARCHAR(15) = '',
 	@sFirstResultCount INT = 0,
 	@sCurrCount INT = 0,
 
@@ -87,59 +88,87 @@ BEGIN
 	)
 	
 	-- DATA RETRIEVAL with DATA VALIDATION
-	-- Get agent share level
-	SELECT TOP (1) 
-	@sLvlAgentShareLevel = ISNULL(al.wShareLevel, 0)
-	FROM RollsMary.dbo.mAgentLevel al
-	WHERE 
-	al.wAgentCodeIn = al.wLvlAgentCodeIn
-	AND
-	al.wAgentCodeIn = @sAgentCodeIn 
-	AND 
-	al.wExpireYearMth = ''
-	IF ( @sLvlAgentShareLevel = 0)
+
+
+	SELECT @sLineGrp = a.wLineGrp FROM RollsMary.dbo.mAgent a WHERE a.wAgentCodeIn = @sAgentCodeIn
+
+	IF @sLineGrp <> 'V'
 	BEGIN
-		SET @pErrMsg = N'找不到上層代理股東層';
-		RAISERROR (@pErrMsg, 16, 1);
+		-- Get agent share level
+		SELECT TOP (1) 
+		@sLvlAgentShareLevel = ISNULL(al.wShareLevel, 0)
+		FROM RollsMary.dbo.mAgentLevel al
+		WHERE 
+		al.wAgentCodeIn = al.wLvlAgentCodeIn
+		AND
+		al.wAgentCodeIn = @sAgentCodeIn 
+		AND 
+		al.wExpireYearMth = ''
+		IF ( @sLvlAgentShareLevel = 0)
+		BEGIN
+			SET @pErrMsg = N'找不到上層代理股東層';
+			RAISERROR (@pErrMsg, 16, 1);
+		END
+
+		-- Get share group wAgentCodeIn
+		SELECT TOP (1)
+		@sShareGrplvlAgentCodeIn = ISNULL(al.wLvlAgentCodeIn, '')
+		FROM RollsMary.dbo.mAgentLevel al
+		WHERE
+		al.wIsShareGrp = 'Y'
+		AND
+		al.wAgentCodeIn = @sAgentCodeIn
+		AND
+		al.wShareLevel = @sLvlAgentShareLevel
+		AND
+		al.wExpireYearMth = ''
+		IF ( @sShareGrplvlAgentCodeIn = '')
+		BEGIN
+			SET @pErrMsg = N'找不到上層代理戶口號碼';
+			RAISERROR (@pErrMsg, 16, 1);
+		END
+
+		-- GET share group string for SP using
+		SELECT TOP (1)
+		@sShareGrp = ISNULL(a.wShareGrp,'')
+		FROM RollsMary.dbo.mAgent a
+		WHERE
+		a.wAgentCodeIn = @sShareGrplvlAgentCodeIn
+
+
+		-- GET grp String
+		SELECT TOP (1)
+		@sGrpStr = ISNULL(a.wAgentCode_Src, '')
+		FROM RollsMary.dbo.mAgent a
+		WHERE
+		a.wAgentCodeIn = @sShareGrplvlAgentCodeIn
+
+
+		IF @sGrpStr = ''
+		BEGIN
+			SET @pErrMsg = N'找不到上層代理股東組';
+			RAISERROR (@pErrMsg, 16, 1);
+		END
+
+	END
+	ELSE
+	BEGIN
+		SELECT TOP (1)
+		@sGrpStr =  ISNULL(a.wGroupNo + LEFT(a.wAgentNo, 1) , ''),
+		@sGroupNo = a.wGroupNo
+		FROM RollsMary.dbo.mAgent a
+		WHERE
+		a.wAgentCodeIn = @sAgentCodeIn
+
+		IF @sGrpStr = ''
+		BEGIN
+			SET @pErrMsg = N'找不到V線上層代理';
+			RAISERROR (@pErrMsg, 16, 1);
+		END
 	END
 
-	-- Get share group wAgentCodeIn
-	SELECT TOP (1)
-	@sShareGrplvlAgentCodeIn = ISNULL(al.wLvlAgentCodeIn, '')
-	FROM RollsMary.dbo.mAgentLevel al
-	WHERE
-	al.wIsShareGrp = 'Y'
-	AND
-	al.wAgentCodeIn = @sAgentCodeIn
-	AND
-	al.wShareLevel = @sLvlAgentShareLevel
-	AND
-	al.wExpireYearMth = ''
-	IF ( @sShareGrplvlAgentCodeIn = '')
-	BEGIN
-		SET @pErrMsg = N'找不到上層代理戶口號碼';
-		RAISERROR (@pErrMsg, 16, 1);
-	END
-
-	-- GET share group string for SP using
-	SELECT TOP (1)
-	@sShareGrp = ISNULL(a.wShareGrp,'')
-	FROM RollsMary.dbo.mAgent a
-	WHERE
-	a.wAgentCodeIn = @sShareGrplvlAgentCodeIn
-
-
-	-- GET grp String
-	SELECT TOP (1)
-	@sGrpStr = ISNULL(a.wAgentCode_Src, '')
-	FROM RollsMary.dbo.mAgent a
-	WHERE
-	a.wAgentCodeIn = @sShareGrplvlAgentCodeIn
-	IF @sGrpStr = ''
-	BEGIN
-		SET @pErrMsg = N'找不到上層代理股東組';
-		RAISERROR (@pErrMsg, 16, 1);
-	END
+	
+	-- SELECT @sGrpStr AS GrpStr
 
 	-- Get the upper agent code
 	SELECT TOP (1)
@@ -147,7 +176,7 @@ BEGIN
 	FROM RollsMary.dbo.mAgent a
 	WHERE
 	a.wAgentCodeIn = @sAgentCodeIn
-
+	
 	SELECT TOP (1)
 	@sAgentCode = ISNULL(a.wAgentCode, '')
 	FROM RollsMary.dbo.mAgent a
@@ -159,6 +188,11 @@ BEGIN
 		SET @sAgentCode_Old = @sAgentCode;
 	END
 	-- EE, XX, ZZ line use level 3 agent start value
+
+
+	
+
+
 
 	IF ((
 	@sAgentCode_Old LIKE 'EE%'
@@ -202,6 +236,8 @@ BEGIN
 		END
 	END
 
+
+
 	-- if agentCodeOld is still empty
 	-- msg: 沒有記錄
 	IF @sAgentCode_Old = ''
@@ -230,9 +266,17 @@ BEGIN
 	AND 
 	STUFF( ac.wValue, PATINDEX( @sShareGrp +'%', ac.wValue) ,LEN(@sShareGrp),'') LIKE '[^A-Z]%'
 
-	-- SELECT * FROM #excludeList
+	--SELECT * FROM #excludeList
 			
 	-- call spq.GetNewAgentCode according to @sAgentCode_Old
+
+	-- handle V line  OP#42939  [Rolipad] 於開戶IPAD加回V線開戶隨機20個戶口號碼選擇
+	IF @sAgentCode_Old LIKE 'V%' 
+	BEGIN
+		SET @sFromNum = 1;
+		SET @sToNum = 9999;
+	END
+	ELSE
 	IF @sAgentCode_Old LIKE '%[0-9]%'
 	BEGIN
 		-- Control the start value 
@@ -269,8 +313,9 @@ BEGIN
 		BEGIN
 			-- 5 digit start
 			-- PRINT'case';
-			SET @sFromNum = 20000;
-			SET @sToNum = 28000;
+			-- OP# 43519 Rolipad 新增生成3字頭戶口
+			SET @sFromNum = 30000;
+			SET @sToNum = 38000;
 		END
 		ELSE
 		BEGIN -- (@sAgentCode_Old LIKE 'ZZ4' and OTHERS)
@@ -289,13 +334,15 @@ BEGIN
 		ELSE 
 		IF @sAgentCode_Old LIKE 'OP%'
 		BEGIN
+			-- OP# 43519 Rolipad 新增生成3字頭戶口
 			SET @sFromNum = 1000;
 			SET @sToNum = 9999;
 		END
 		ELSE 
 		BEGIN -- (@sAgentCode_Old LIKE 'EE%' or 'EO' or 'ZZ' or 'JJ' or 'XX' OR Others)
-			SET @sFromNum = 20000;
-			SET @sToNum = 28999;
+			-- OP# 43519 Rolipad 新增生成3字頭戶口
+			SET @sFromNum = 30000;
+			SET @sToNum = 38000;
 		END
 
 	END
@@ -316,33 +363,10 @@ BEGIN
 	EXEC RollsMary.spq.GetNewAgentCodeList @pAgentCode = @sGrpStr,
 											@pFromNum = @sFromNum,
 											@pToNum = @sToNum
-	-- Do not need to check with #excludeList
+	
 	-- added new logic , left join #AgentAcctFormTranList to filter out submitted agentcodeold in dbo.AgentAcctFormTran
-	IF (
-	@sAgentCode_Old LIKE 'EE%' OR @sAgentCode_Old LIKE 'EO%' 
-	OR @sAgentCode_Old LIKE 'ZZ%' OR @sAgentCode_Old LIKE 'JJ%' 
-	OR @sAgentCode_Old LIKE 'XX%')
-	BEGIN
+
 	INSERT INTO #rtnList
-	(
-		AgentCode,
-		AgentNo
-	)
-	SELECT TOP (20)
-		wAgentCode,
-		wAgentNo
-	FROM #resultList rl
-	LEFT JOIN #AgentAcctFormTranList aaft
-	ON aaft.AgentCode  = rl.wAgentCode
-	WHERE aaft.AgentCode IS Null
-	ORDER BY NEWID()
-	--WHERE (ABS(CAST(
-	--  (BINARY_CHECKSUM(*) *
-	--  RAND()) as int)) % 1000) < 20
-	END
-	ELSE
-	BEGIN -- (where not in excluded list)
-		INSERT INTO #rtnList
 	(
 		AgentCode,
 		AgentNo
@@ -358,7 +382,6 @@ BEGIN
 	WHERE aaft.AgentCode IS Null
 	AND el.wValue IS NULL
 	ORDER BY NEWID()
-	END
 
 
 	-----------------------------------------------------------------------------------------------------------------------
@@ -373,6 +396,13 @@ BEGIN
 		-- calculate @sCurrCount
 		SET @sCurrCount = 20 - @sFirstResultCount
 		-- no need to set @sStartValue
+		IF @sAgentCode_Old LIKE 'V%' 
+		BEGIN
+			-- OP# 43519 Rolipad 新增生成3字頭戶口
+			SET @sFromNum = 10000;
+			SET @sToNum = 15000;
+		END
+		ELSE
 		IF @sAgentCode_Old LIKE '%[0-9]%'
 		BEGIN
 			-- control the return from and to number
@@ -388,8 +418,9 @@ BEGIN
 				OR @sAgentCode_Old LIKE 'ZZ%' OR @sAgentCode_Old LIKE 'JJ%' 
 				OR @sAgentCode_Old LIKE 'XX%')
 			BEGIN
-				SET @sFromNum =  28000;
-				SET @sToNum =  29999;
+				-- OP# 43519 Rolipad 新增生成3字頭戶口
+				SET @sFromNum =  38000;
+				SET @sToNum =  39999;
 			END
 			ELSE
 			BEGIN -- (@sAgentCode_Old LIKE 'ZZ4%' OR OTHERS)
@@ -404,18 +435,21 @@ BEGIN
 			-- IF NOT with digits
 			IF (@sAgentCode_Old LIKE 'AAAAG%')
 			BEGIN
+				-- OP# 43519 Rolipad 新增生成3字頭戶口
 				SET @sFromNum =  10000;
 				SET @sToNum =  99999;
 			END
 			ELSE IF (@sAgentCode_Old LIKE 'OP%')
 			BEGIN
+				-- OP# 43519 Rolipad 新增生成3字頭戶口
 				SET @sFromNum =  1000;
 				SET @sToNum =  9999;
 			END
 			ELSE	
 			BEGIN -- (@sAgentCode_Old LIKE 'EE%'...  OR OTHERS)
-				SET @sFromNum =  28000;
-				SET @sToNum =  29999;
+				-- OP# 43519 Rolipad 新增生成3字頭戶口
+				SET @sFromNum =  38000;
+				SET @sToNum =  39999;
 			END
 
 		END -- end else
@@ -424,6 +458,7 @@ BEGIN
 
 	-- create #secondResultList
 	-- still use NEWID()??
+	
 	INSERT INTO #secondResultList
 	(
 	    wAgentCode,
@@ -432,28 +467,9 @@ BEGIN
 	EXEC RollsMary.spq.GetNewAgentCodeList @pAgentCode = @sGrpStr,
 											@pFromNum = @sFromNum,
 											@pToNum = @sToNum
-	IF (
-	@sAgentCode_Old LIKE 'EE%' OR @sAgentCode_Old LIKE 'EO%' 
-	OR @sAgentCode_Old LIKE 'ZZ%' OR @sAgentCode_Old LIKE 'JJ%' 
-	OR @sAgentCode_Old LIKE 'XX%')
-	BEGIN
+	
+
 	INSERT INTO #rtnList
-	(
-		AgentCode,
-		AgentNo
-	)
-	SELECT TOP (@sCurrCount)
-		wAgentCode,
-		wAgentNo
-	FROM #secondResultList rl
-	LEFT JOIN #AgentAcctFormTranList aaft
-	ON aaft.AgentCode  = rl.wAgentCode
-	WHERE aaft.AgentCode IS NULL
-    ORDER BY NEWID()
-	END
-	ELSE
-	BEGIN -- (where not in excluded list)
-		INSERT INTO #rtnList
 	(
 		AgentCode,
 		AgentNo
@@ -469,11 +485,17 @@ BEGIN
 	WHERE aaft.AgentCode IS Null
 	AND el.wValue IS NULL
 	ORDER BY NEWID()
-	END
-	
+
 	
 
 	-----------------------------------------------------------------------------------------------------------------------
+	-- V 
+	IF @sLineGrp = 'V'
+	BEGIN
+	UPDATE rl
+	SET rl.AgentNo = SUBSTRING(rl.AgentCode, LEN(@sGroupNo)+1, 1) + rl.AgentNo
+	FROM #rtnList rl
+	END
 
 	-- Last section
 	IF (SELECT COUNT(*) FROM #rtnList ) = 0

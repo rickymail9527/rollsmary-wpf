@@ -13,6 +13,25 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
+	--dbml
+	/*
+	DECLARE @sRtnLst TABLE
+    (
+			wDate Date,
+			wCompNo int,
+			wType VARCHAR(10),
+			wCounterType VARCHAR(1),
+			wCurrCode VARCHAR(3),
+			wCurrCName NVARCHAR(10),
+			wChipCode VARCHAR(10),
+			wChipCName NVARCHAR(10),
+			wRolling NUMERIC(18, 4),
+			wRollingCurrAmt NUMERIC(18, 4),
+			wRollingHKD NUMERIC(18, 4),
+			wRollingToCurrAmt NUMERIC(18, 4)
+   );
+	SELECT * from @sRtnLst; return --*/
+
 		CREATE TABLE #tmpRolling(
 			wDate Date,
 			wCompNo int,

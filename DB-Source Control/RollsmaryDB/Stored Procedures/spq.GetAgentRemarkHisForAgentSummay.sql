@@ -98,7 +98,7 @@ BEGIN
            vw.wCrtByCName,
            vw.wUpdByCName,
            vw.wUsrId,
-           vw.wLineGrp,
+           ISNULL(vw.wLineGrp, '') AS wLineGrp,
            vw.wAgentCode_Display,
            vw.wForFunction,
            vw.wDeptDesc,

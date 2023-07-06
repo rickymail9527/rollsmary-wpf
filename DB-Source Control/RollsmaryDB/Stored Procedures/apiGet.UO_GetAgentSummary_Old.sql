@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-create PROCEDURE  [apiGet].[UO_GetAgentSummary_Old]
+CREATE PROCEDURE  [apiGet].[UO_GetAgentSummary_Old]
 (	
 	/*
 	Uo Apps 2015, 
@@ -304,7 +304,7 @@ BEGIN
         WHERE
 			e.wAgentCodeIn = @sAgentCodeIn
         AND
-        	wTranType IN ('SO','IO','CIO')
+        	wTranType IN ('SO','IO','CIO','PO')
         AND Convert(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime)) <= @sCutOffDate
 		AND (
 			(

@@ -4,8 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetPotentialAgent]
 (
-
-	/*		
+	/*
 		exec [spq].[GetPotentialAgent] '1000010016', '2013', '02', '', 'Y'	-- A
 		exec [spq].[GetPotentialAgent] '','2012', '06', '2013-02-01 00:00:00','2013-02-07 00:00:00','','','A'
 		exec [spq].[GetPotentialAgent] '','2012', '07', '2013-02-01 00:00:00','2013-02-07 00:00:00','','','A'
@@ -29,7 +28,6 @@ CREATE PROCEDURE [spq].[GetPotentialAgent]
 @pAccountType	VARCHAR(10),
 @pType			VARCHAR(10)='', -- 'A' = 上月轉碼過億今月不過名單, 'B' = 批額超過1千萬轉碼不過億名單, 'C' = 無批額本週轉碼過億名單, 'D' = 無批額本月轉碼過億名單
 @pShowwDrink	VARCHAR(1)='N'	--Y = 顯示積分 N = 不顯示積分
-
 )
 AS
 BEGIN
@@ -90,75 +88,76 @@ BEGIN
 	END
 	SET @pLastMonth =RIGHT ('0'+convert(VARCHAR(2), @pLastMonth),2 )
 	SET @pLastYearMth  =@pLastYear+@pLastMonth
-	
-	--All Roll Tran
-	;WITH cteAllRollTranDtl AS
-	(
-		Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from arch.vwRollTranDtl WITH (nolock)
-		UNION ALL
-		Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from dbo.eRollTranDtl WITH (nolock)
-	)
-	Select rtd.* INTO #sALlRollTranDtl
-	FROM cteAllRollTranDtl rtd WITH (nolock)
-	WHERE ((rtd.wYear=@pYear And rtd.wMonth=@pMonth ) or (rtd.wYear=@pLastYear And rtd.wMonth=@pLastMonth )) or
-	(CONVERT(DATE,rtd.wDate)>= CONVERT(DATE,@pFmDate) 
-			and CONVERT(DATE,rtd.wDate)<=CONVERT(DATE,@pToDate))
 
-	;WITH cteAllRollTran AS
-	(
-		Select RowID, wTranNo, wShowType
-		from arch.vwRollTran WITH (nolock)
-		UNION ALL
-		Select RowID, wTranNo, wShowType
-		from dbo.eRollTran WITH (nolock)
-	)
-	SELECT DISTINCT rt.* INTO #sAllRollTran
-	FROM #sALlRollTranDtl rtd WITh (nolock)
-	INNER JOIN cteAllRollTran rt WITH (nolock) ON rt.wTranNo = rtd.wTranNo
-	WHERE ISNULL(rt.wShowType,'') in ('','BX','E')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
 
-	IF @pType = 'A' BEGIN 
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pFmDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+
+
+------------------------------------------------------------------------
+
+	IF @pType = 'A' BEGIN
 	--上月轉碼過億今月不過名單
 
-		;WITH cteAllCreditTran AS (
-			SELECT RowID, wAgentCodeIn, wCreditAmt, wCreditCapitalAmt, wStatus FROM dbo.eCreditTran AS ect WITH (nolock)
+		;WITH cteAllRollTran AS (
+		     Select RowID, wTranNo, wShowType
+		     from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
+		     UNION ALL
+		     Select RowID, wTranNo, wShowType
+		     from dbo.eRollTran WITH (nolock)
+	     ), cteAllRollTranDtl AS (
+			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
-			SELECT RowID, wAgentCodeIn, wCreditAmt, wCreditCapitalAmt, wStatus FROM arch.vwCreditTran AS vct WITH (nolock)
+			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from dbo.eRollTranDtl WITH (nolock)
+	     ), cteAllCreditTran AS (
+			SELECT ect.RowID, ect.wAgentCodeIn, ect.wCreditAmt, ect.wCreditCapitalAmt, ect.wStatus FROM dbo.eCreditTran AS ect WITH (nolock)
+			-- UNION ALL
+			-- SELECT vct.RowID, vct.wAgentCodeIn, vct.wCreditAmt, vct.wCreditCapitalAmt, vct.wStatus FROM arch.vwCreditTran AS vct WITH (nolock)
 		), cteCreditTran as(
 			Select 
-				 wAgentCodeIn ,SUM(wCreditAmt + wCreditCapitalAmt) as wCreditAmt
+				 cteAllCreditTran.wAgentCodeIn ,SUM(cteAllCreditTran.wCreditAmt + cteAllCreditTran.wCreditCapitalAmt) as wCreditAmt
 			From 
 				cteAllCreditTran
 			WHERE 
-				wStatus='O'
+				cteAllCreditTran.wStatus='O'
 			GROUP BY 
-				wAgentCodeIn
+				cteAllCreditTran.wAgentCodeIn
 		), cteAllCapitalTran AS (
-			SELECT RowID, wType, wStatus, wTranType, wAgentCodeIn, wAmount FROM dbo.eCapitalTran AS ect WITH (nolock)
+			SELECT ect.RowID, ect.wType, ect.wStatus, ect.wTranType, ect.wAgentCodeIn, ect.wAmount FROM dbo.eCapitalTran AS ect WITH (nolock)
 			UNION ALL
-			SELECT RowID, wType, wStatus, wTranType, wAgentCodeIn, wAmount FROM arch.vwCapitalTran AS vct WITH (nolock)
+			SELECT vct.RowID, vct.wType, vct.wStatus, vct.wTranType, vct.wAgentCodeIn, vct.wAmount FROM arch.vwCapitalTran AS vct WITH (nolock)
 		),
 		--月息
 		cteCapitalTran as (
 			SELECT 
-				wAgentCodeIn,SUM(wAmount) as wAmount
+				cteAllCapitalTran.wAgentCodeIn,SUM(cteAllCapitalTran.wAmount) as wAmount
 			FROM 
 				cteAllCapitalTran
 			WHERE
-				wType='M' 
+				cteAllCapitalTran.wType='M' 
 			and 
-				wStatus='O' 
+				cteAllCapitalTran.wStatus='O' 
 			and 
-				wTranType='CS' 
-			GROUP BY wAgentCodeIn
+				cteAllCapitalTran.wTranType='CS' 
+			GROUP BY cteAllCapitalTran.wAgentCodeIn
 		),
 		cteRollingSource as (
 			SELECT 
 				rd.wAgentCodeIn,rd.wCompNo,rd.wYear,rd.wMonth,SUM(rd.wRolling) as wRolling
 			FROM 
-				#sALlRollTranDtl rd
+				cteAllRollTranDtl rd
 			INNER JOIN
-				#sAllRollTran rt ON rt.wTranNo = rd.wTranNo
+				cteAllRollTran rt ON rt.wTranNo = rd.wTranNo
 			WHERE 
 				((rd.wYear=@pYear And rd.wMonth=@pMonth ) or (rd.wYear=@pLastYear And rd.wMonth=@pLastMonth ))
 				AND ISNULL(rt.wShowType,'') in ('','BX','E')
@@ -173,7 +172,7 @@ BEGIN
 				mal.wLvlAgentCodeIn as wAgentCodeIn
 
 			FROM 
-				mAgentLevel mal
+				dbo.mAgentLevel mal
 			inner join 
 				cteRollingSource  cter on mal.wAgentCodeIn=cter.wAgentCodeIn
 			WHERE 
@@ -195,17 +194,17 @@ BEGIN
 			FROM 
 				cteAgentList v
 			inner join 
-				mAgentLevel ml on v.wAgentCodeIn=ml.wLvlAgentCodeIn and (ml.wEffectYearMth <= @sYearMth And (ml.wExpireYearMth ='' Or ml.wExpireYearMth >= @sYearMth))
+				dbo.mAgentLevel ml on v.wAgentCodeIn=ml.wLvlAgentCodeIn and (ml.wEffectYearMth <= @sYearMth And (ml.wExpireYearMth ='' Or ml.wExpireYearMth >= @sYearMth))
 			inner join 
 				cteRollingSource rd on rd.wAgentCodeIn = ml.wAgentCodeIn
 			left join 
-				mCompany mcp on rd.wCompNo = mcp.wCompNo	
+				dbo.mCompany mcp on rd.wCompNo = mcp.wCompNo	
 			inner join
-				mCompanyLineGrp as mclg on mclg.wCompNo = rd.wCompNo and mclg.wLineGrp=@pLineGrp
+				dbo.mCompanyLineGrp as mclg on mclg.wCompNo = rd.wCompNo and mclg.wLineGrp=@pLineGrp
 			inner join
-				mCompanyLineGrp as mclgt on mclgt.wCompNo = rd.wCompNo and mclgt.wLineGrp=''	
+				dbo.mCompanyLineGrp as mclgt on mclgt.wCompNo = rd.wCompNo and mclgt.wLineGrp=''	
 			inner join
-				mAgent ag on ag.wAgentCodeIn = rd.wAgentCodeIn	
+				dbo.mAgent ag on ag.wAgentCodeIn = rd.wAgentCodeIn	
 			WHERE 
 				(mclg.wEffectYearMth <= @sYearMth And (mclg.wExpireYearMth='' or mclg.wExpireYearMth>=@sYearMth) ) 
 			and 
@@ -242,8 +241,8 @@ BEGIN
 			ma.wAgentCode_Display,
 			ma.wCName AS wAgentCName ,
 			ml.wTitle as wAccountTypeName,
-			SUM(wLastRollingAmt) as wLastRollingAmt,
-			SUM(wRollingAmt) as wRollingAmt,
+			SUM(cter.wLastRollingAmt) as wLastRollingAmt,
+			SUM(cter.wRollingAmt) as wRollingAmt,
 			Null as wWeekRollingAmt, 
 			ISNULL(MAX(ctec.wCreditAmt),0) as wCreditAmt, 
 			ISNULL(MAX(ctect.wAmount),0) as wMthInterestAmt, 
@@ -252,13 +251,13 @@ BEGIN
 		FROM 
 			cteRolling as cter 
 		inner join 
-			mAgent ma on cter.wAgentCodeIn=ma.wAgentCodeIn
+			dbo.mAgent ma on cter.wAgentCodeIn=ma.wAgentCodeIn
 		left join 
 			cteCreditTran ctec  on ctec.wAgentCodeIn=cter.wAgentCodeIn
 		left join 
 			cteCapitalTran ctect on ctect.wAgentCodeIn=cter.wAgentCodeIn
 		left join
-			mLookUp ml on ma.wAccountType=ml.wCode and ml.wType='AGENT_ACCT_TYPE'
+			dbo.mLookUp ml on ma.wAccountType=ml.wCode and ml.wType='AGENT_ACCT_TYPE'
 		WHERE 
 			(@pAccountType='' or ma.wAccountType =@pAccountType)
 		
@@ -286,29 +285,39 @@ BEGIN
 		--批額超過1千萬轉碼不過億名單
 
 		--批額過一千萬
-		;WITH cteAllCreditTran AS (
-			SELECT RowID, wAgentCodeIn, wCreditAmt, wCreditCapitalAmt, wStatus FROM dbo.eCreditTran AS ect WITH (nolock)
+		;WITH cteAllRollTran AS (
+		     Select RowID, wTranNo, wShowType
+		     from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
+		     UNION ALL
+		     Select RowID, wTranNo, wShowType
+		     from dbo.eRollTran WITH (nolock)
+	     ), cteAllRollTranDtl AS (
+			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
-			SELECT RowID, wAgentCodeIn, wCreditAmt, wCreditCapitalAmt, wStatus FROM arch.vwCreditTran AS vct WITH (nolock)
+			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from dbo.eRollTranDtl WITH (nolock)
+	     ), cteAllCreditTran AS (
+			SELECT ect.RowID, ect.wAgentCodeIn, ect.wCreditAmt, ect.wCreditCapitalAmt, ect.wStatus FROM dbo.eCreditTran AS ect WITH (nolock)
+			-- UNION ALL
+			-- SELECT vct.RowID, vct.wAgentCodeIn, vct.wCreditAmt, vct.wCreditCapitalAmt, vct.wStatus FROM arch.vwCreditTran AS vct WITH (nolock)
 		),  cteCreditTran as(
 			Select 
-				 wAgentCodeIn ,SUM(wCreditAmt + wCreditCapitalAmt) as wCreditAmt
+				 cteAllCreditTran.wAgentCodeIn ,SUM(cteAllCreditTran.wCreditAmt + cteAllCreditTran.wCreditCapitalAmt) as wCreditAmt
 			From 
 				cteAllCreditTran
 			WHERE 
-				wStatus='O'
+				cteAllCreditTran.wStatus='O'
 			GROUP BY 
-				wAgentCodeIn
+				cteAllCreditTran.wAgentCodeIn
 			HAVING	
-				SUM(wCreditAmt + wCreditCapitalAmt) >=10000000
+				SUM(wCreditAmt + cteAllCreditTran.wCreditCapitalAmt) >=10000000
 		),
 		cteRollingSource as (
 			SELECT 
 				rd.wAgentCodeIn,rd.wCompNo,rd.wYear,rd.wMonth,SUM(rd.wRolling) as wRolling
 			FROM 
-				#sALlRollTranDtl rd
+				cteAllRollTranDtl rd
 			INNER JOIN
-				#sAllRollTran rt ON rt.wTranNo = rd.wTranNo
+				cteAllRollTran rt ON rt.wTranNo = rd.wTranNo
 			WHERE 
 				((rd.wYear=@pYear And rd.wMonth=@pMonth ) or (rd.wYear=@pLastYear And rd.wMonth=@pLastMonth ))
 				AND ISNULL(rt.wShowType,'') in ('','BX','E')
@@ -322,7 +331,7 @@ BEGIN
 				--mal.wAgentCodeIn
 				mal.wLvlAgentCodeIn as wAgentCodeIn
 			FROM 
-				mAgentLevel mal
+				dbo.mAgentLevel mal
 			inner join 
 				cteCreditTran  ctec on mal.wAgentCodeIn=ctec.wAgentCodeIn
 			WHERE 
@@ -337,23 +346,23 @@ BEGIN
 				mal.wLvlAgentCodeIn
 		),
 		cteAllCapitalTran AS (
-			SELECT RowID, wType, wStatus, wTranType, wAgentCodeIn, wAmount FROM dbo.eCapitalTran AS ect WITH (nolock)
+			SELECT ect.RowID, ect.wType, ect.wStatus, ect.wTranType, ect.wAgentCodeIn, ect.wAmount FROM dbo.eCapitalTran AS ect WITH (nolock)
 			UNION ALL
-			SELECT RowID, wType, wStatus, wTranType, wAgentCodeIn, wAmount FROM arch.vwCapitalTran AS vct WITH (nolock)
+			SELECT vct.RowID, vct.wType, vct.wStatus, vct.wTranType, vct.wAgentCodeIn, vct.wAmount FROM arch.vwCapitalTran AS vct WITH (nolock)
 		),
 		--月息
 		cteCapitalTran as (
 			SELECT 
-				wAgentCodeIn,SUM(wAmount) as wAmount
+				cteAllCapitalTran.wAgentCodeIn,SUM(cteAllCapitalTran.wAmount) as wAmount
 			FROM 
 				cteAllCapitalTran
 			WHERE
-				wType='M' 
+				cteAllCapitalTran.wType='M' 
 			and 
-				wStatus='O' 
+				cteAllCapitalTran.wStatus='O' 
 			and 
-				wTranType='CS' 
-			GROUP BY wAgentCodeIn
+				cteAllCapitalTran.wTranType='CS' 
+			GROUP BY cteAllCapitalTran.wAgentCodeIn
 		),
 		--轉碼不過億
 		cteRolling as (
@@ -367,19 +376,19 @@ BEGIN
 			FROM 
 				cteAgentList v
 			inner join 
-				mAgentLevel ml on v.wAgentCodeIn=ml.wLvlAgentCodeIn and (ml.wEffectYearMth <= @sYearMth And (ml.wExpireYearMth ='' Or ml.wExpireYearMth >= @sYearMth))
+				dbo.mAgentLevel ml on v.wAgentCodeIn=ml.wLvlAgentCodeIn and (ml.wEffectYearMth <= @sYearMth And (ml.wExpireYearMth ='' Or ml.wExpireYearMth >= @sYearMth))
 			inner join 
 				cteCreditTran ctec on ctec.wAgentCodeIn=ml.wAgentCodeIn
 			inner Join 
 				cteRollingSource t on t.wAgentCodeIn=ctec.wAgentCodeIn
 			left join 
-				mCompany mcp on t.wCompNo = mcp.wCompNo	
+				dbo.mCompany mcp on t.wCompNo = mcp.wCompNo	
 			inner join
-				mCompanyLineGrp as mclg on mclg.wCompNo = t.wCompNo and mclg.wLineGrp=@pLineGrp
+				dbo.mCompanyLineGrp as mclg on mclg.wCompNo = t.wCompNo and mclg.wLineGrp=@pLineGrp
 			inner join
-				mCompanyLineGrp as mclgt on mclgt.wCompNo = t.wCompNo and mclgt.wLineGrp=''	
+				dbo.mCompanyLineGrp as mclgt on mclgt.wCompNo = t.wCompNo and mclgt.wLineGrp=''	
 			inner join
-				mAgent ag on ag.wAgentCodeIn = t.wAgentCodeIn	
+				dbo.mAgent ag on ag.wAgentCodeIn = t.wAgentCodeIn	
 			WHERE
 			
 				(mclg.wEffectYearMth <= @sYearMth And (mclg.wExpireYearMth='' or mclg.wExpireYearMth>=@sYearMth) ) 
@@ -414,21 +423,21 @@ BEGIN
 			ma.wAgentCode_Display,
 			ma.wCName AS wAgentCName ,
 			ml.wTitle as wAccountTypeName,
-			SUM(wLastRollingAmt) as wLastRollingAmt,
-			SUM(wRollingAmt) as wRollingAmt,
+			SUM(cter.wLastRollingAmt) as wLastRollingAmt,
+			SUM(cter.wRollingAmt) as wRollingAmt,
 			Null as wWeekRollingAmt, 
-			ISNULL(MAX(wCreditAmt),0) as wCreditAmt, 
+			ISNULL(MAX(cter.wCreditAmt),0) as wCreditAmt, 
 			ISNULL(MAX(ctect.wAmount),0) as wMthInterestAmt, 
 			Null as wDrinkShareAmount,
 			Null as wDrinkNonShareAmount
 		FROM 
 			cteRolling as cter 
 		inner join 
-			mAgent ma on cter.wAgentCodeIn=ma.wAgentCodeIn
+			dbo.mAgent ma on cter.wAgentCodeIn=ma.wAgentCodeIn
 		left join 
 			cteCapitalTran ctect on ctect.wAgentCodeIn=cter.wAgentCodeIn
 		left join
-			mLookUp ml on ma.wAccountType=ml.wCode and ml.wType='AGENT_ACCT_TYPE'
+			dbo.mLookUp ml on ma.wAccountType=ml.wCode and ml.wType='AGENT_ACCT_TYPE'
 		WHERE 
 			(@pAccountType='' or ma.wAccountType =@pAccountType)
 		
@@ -453,32 +462,42 @@ BEGIN
 		--Get 津貼
 		IF @pShowwDrink='Y' BEGIN
 			Insert into #CommList
-				EXEC spqGetAgentCommDrink 0, @sYearMth, '', '', 'N', 'N', '', '';
+				EXEC dbo.spqGetAgentCommDrink 0, @sYearMth, '', '', 'N', 'N', '', '';
 		END
 
-		;WITH cteAllCreditTran AS (
-			SELECT RowID, wAgentCodeIn, wCreditAmt, wCreditCapitalAmt, wStatus FROM dbo.eCreditTran AS ect WITH (nolock)
+		;WITH cteAllRollTran AS (
+		     Select RowID, wTranNo, wShowType
+		     from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
+		     UNION ALL
+		     Select RowID, wTranNo, wShowType
+		     from dbo.eRollTran WITH (nolock)
+	     ), cteAllRollTranDtl AS (
+			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
-			SELECT RowID, wAgentCodeIn, wCreditAmt, wCreditCapitalAmt, wStatus FROM arch.vwCreditTran AS vct WITH (nolock)
+			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from dbo.eRollTranDtl WITH (nolock)
+	     ), cteAllCreditTran AS (
+			SELECT ect.RowID, ect.wAgentCodeIn, ect.wCreditAmt, ect.wCreditCapitalAmt, ect.wStatus FROM dbo.eCreditTran AS ect WITH (nolock)
+			-- UNION ALL
+			-- SELECT vct.RowID, vct.wAgentCodeIn, vct.wCreditAmt, vct.wCreditCapitalAmt, vct.wStatus FROM arch.vwCreditTran AS vct WITH (nolock)
 		), cteCreditTran as(
 			Select 
-				 wAgentCodeIn ,SUM(wCreditAmt + wCreditCapitalAmt) as wCreditAmt
+				 cteAllCreditTran.wAgentCodeIn ,SUM(cteAllCreditTran.wCreditAmt + cteAllCreditTran.wCreditCapitalAmt) as wCreditAmt
 			From 
 				cteAllCreditTran
 			WHERE 
-				wStatus='O'
+				cteAllCreditTran.wStatus='O'
 			GROUP BY 
-				wAgentCodeIn
+				cteAllCreditTran.wAgentCodeIn
 			HAVING	
-				SUM(wCreditAmt + wCreditCapitalAmt) > 0
+				SUM(wCreditAmt + cteAllCreditTran.wCreditCapitalAmt) > 0
 		),
 		cteRollingSource as (
 		SELECT 
 			rd.wAgentCodeIn,rd.wCompNo,rd.wDate,rd.wYear,rd.wMonth,SUM(rd.wRolling) as wRolling
 		FROM 
-			#sALlRollTranDtl rd
+			cteAllRollTranDtl rd
 		INNER JOIN
-			#sAllRollTran rt ON rt.wTranNo = rd.wTranNo
+			cteAllRollTran rt ON rt.wTranNo = rd.wTranNo
 		WHERE 
 			CONVERT(DATE,rd.wDate)>= CONVERT(DATE,@pFmDate) 
 			and CONVERT(DATE,rd.wDate)<=CONVERT(DATE,@pToDate)
@@ -492,7 +511,7 @@ BEGIN
 				--mal.wAgentCodeIn
 				mal.wLvlAgentCodeIn as  wAgentCodeIn
 			FROM 
-				mAgentLevel mal
+				dbo.mAgentLevel mal
 			inner join 
 				cteRollingSource  cter on mal.wAgentCodeIn=cter.wAgentCodeIn
 			WHERE 
@@ -507,23 +526,23 @@ BEGIN
 				mal.wLvlAgentCodeIn
 		),
 		cteAllCapitalTran AS (
-			SELECT RowID, wType, wStatus, wTranType, wAgentCodeIn, wAmount FROM dbo.eCapitalTran AS ect WITH (nolock)
+			SELECT ect.RowID, ect.wType, ect.wStatus, ect.wTranType, ect.wAgentCodeIn, ect.wAmount FROM dbo.eCapitalTran AS ect WITH (nolock)
 			UNION ALL
-			SELECT RowID, wType, wStatus, wTranType, wAgentCodeIn, wAmount FROM arch.vwCapitalTran AS vct WITH (nolock)
+			SELECT vct.RowID, vct.wType, vct.wStatus, vct.wTranType, vct.wAgentCodeIn, vct.wAmount FROM arch.vwCapitalTran AS vct WITH (nolock)
 		),
 		--月息
 		cteCapitalTran as (
 			SELECT 
-				wAgentCodeIn,SUM(wAmount) as wAmount
+				cteAllCapitalTran.wAgentCodeIn,SUM(cteAllCapitalTran.wAmount) as wAmount
 			FROM 
 				cteAllCapitalTran
 			WHERE
-				wType='M' 
+				cteAllCapitalTran.wType='M' 
 			and 
-				wStatus='O' 
+				cteAllCapitalTran.wStatus='O' 
 			and 
-				wTranType='CS' 
-			GROUP BY wAgentCodeIn
+				cteAllCapitalTran.wTranType='CS' 
+			GROUP BY cteAllCapitalTran.wAgentCodeIn
 		),
 		--Get 過億轉碼(一周)
 		cteRolling as (
@@ -532,20 +551,20 @@ BEGIN
 			FROM 
 				cteAgentList v
 			inner join 
-				mAgentLevel ml on v.wAgentCodeIn=ml.wLvlAgentCodeIn and (ml.wEffectYearMth <= @sYearMth And (ml.wExpireYearMth ='' Or ml.wExpireYearMth >= @sYearMth))
+				dbo.mAgentLevel ml on v.wAgentCodeIn=ml.wLvlAgentCodeIn and (ml.wEffectYearMth <= @sYearMth And (ml.wExpireYearMth ='' Or ml.wExpireYearMth >= @sYearMth))
 			inner join 
 				cteRollingSource t on t.wAgentCodeIn=ml.wAgentCodeIn
 			left join 
-				mCompany mcp on t.wCompNo = mcp.wCompNo	
+				dbo.mCompany mcp on t.wCompNo = mcp.wCompNo	
 			inner join
-				mCompanyLineGrp as mclg on mclg.wCompNo = t.wCompNo and mclg.wLineGrp=@pLineGrp
+				dbo.mCompanyLineGrp as mclg on mclg.wCompNo = t.wCompNo and mclg.wLineGrp=@pLineGrp
 			inner join
-				mCompanyLineGrp as mclgt on mclgt.wCompNo = t.wCompNo and mclgt.wLineGrp=''	
+				dbo.mCompanyLineGrp as mclgt on mclgt.wCompNo = t.wCompNo and mclgt.wLineGrp=''	
 			inner join
-				mAgent ag on ag.wAgentCodeIn = t.wAgentCodeIn	
+				dbo.mAgent ag on ag.wAgentCodeIn = t.wAgentCodeIn	
 			WHERE 
 				--t.wAgentCodeIn not in (SELECT wAgentCodeIn FROM cteCreditTran)
-				v.wAgentCodeIn not in (SELECT wAgentCodeIn FROM cteCreditTran)
+				v.wAgentCodeIn not in (SELECT cteCreditTran.wAgentCodeIn FROM cteCreditTran)
 			and
 					(mclg.wEffectYearMth <= @sYearMth And (mclg.wExpireYearMth='' or mclg.wExpireYearMth>=@sYearMth) ) 
 			and 
@@ -592,7 +611,7 @@ BEGIN
 			ml.wTitle as wAccountTypeName,
 			Null as wLastRollingAmt,
 			Null as wRollingAmt,
-			wRolling as wWeekRollingAmt, 
+			cter.wRolling as wWeekRollingAmt, 
 			Null as wCreditAmt, 
 			ISNULL(ctect.wAmount,0) as wMthInterestAmt, 
 			ISNULL(ctec.wDrinkShare,0) as wDrinkShareAmount,
@@ -600,13 +619,13 @@ BEGIN
 		FROM 
 			cteRolling as cter 
 		inner join 
-			mAgent ma on cter.wAgentCodeIn=ma.wAgentCodeIn
+			dbo.mAgent ma on cter.wAgentCodeIn=ma.wAgentCodeIn
 		left join
 			cteCommList ctec on ctec.wAgentCodeIn=cter.wAgentCodeIn
 		left join 
 			cteCapitalTran ctect on ctect.wAgentCodeIn=cter.wAgentCodeIn
 		left join
-			mLookUp ml on ma.wAccountType=ml.wCode and ml.wType='AGENT_ACCT_TYPE'
+			dbo.mLookUp ml on ma.wAccountType=ml.wCode and ml.wType='AGENT_ACCT_TYPE'
 		WHERE 
 			(@pAccountType='' or ma.wAccountType =@pAccountType)
 		
@@ -619,32 +638,43 @@ BEGIN
 		--Get 津貼
 		IF @pShowwDrink='Y' BEGIN
 			Insert into #CommList
-				EXEC spqGetAgentCommDrink 0, @sYearMth, '', '', 'N', 'N', '', '';
+				EXEC dbo.spqGetAgentCommDrink 0, @sYearMth, '', '', 'N', 'N', '', '';
 
 		END
-		;WITH cteAllCreditTran AS (
-			SELECT RowID, wAgentCodeIn, wCreditAmt, wCreditCapitalAmt, wStatus FROM dbo.eCreditTran AS ect WITH (nolock)
+
+		;WITH cteAllRollTran AS (
+		     Select RowID, wTranNo, wShowType
+		     from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
+		     UNION ALL
+		     Select RowID, wTranNo, wShowType
+		     from dbo.eRollTran WITH (nolock)
+	     ), cteAllRollTranDtl AS (
+			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
-			SELECT RowID, wAgentCodeIn, wCreditAmt, wCreditCapitalAmt, wStatus FROM arch.vwCreditTran AS vct WITH (nolock)
+			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from dbo.eRollTranDtl WITH (nolock)
+	     ), cteAllCreditTran AS (
+			SELECT ect.RowID, ect.wAgentCodeIn, ect.wCreditAmt, ect.wCreditCapitalAmt, ect.wStatus FROM dbo.eCreditTran AS ect WITH (nolock)
+			-- UNION ALL
+			-- SELECT vct.RowID, vct.wAgentCodeIn, vct.wCreditAmt, vct.wCreditCapitalAmt, vct.wStatus FROM arch.vwCreditTran AS vct WITH (nolock)
 		), cteCreditTran as(
 			Select 
-				 wAgentCodeIn ,SUM(wCreditAmt + wCreditCapitalAmt) as wCreditAmt
+				 cteAllCreditTran.wAgentCodeIn ,SUM(cteAllCreditTran.wCreditAmt + cteAllCreditTran.wCreditCapitalAmt) as wCreditAmt
 			From 
 				cteAllCreditTran
 			WHERE 
-				wStatus='O'
+				cteAllCreditTran.wStatus='O'
 			GROUP BY 
-				wAgentCodeIn
+				cteAllCreditTran.wAgentCodeIn
 			HAVING	
-				SUM(wCreditAmt + wCreditCapitalAmt) > 0
+				SUM(wCreditAmt + cteAllCreditTran.wCreditCapitalAmt) > 0
 			),
 		cteRollingSource as (
 			SELECT 
 				rd.wAgentCodeIn,rd.wCompNo,rd.wDate,rd.wYear,rd.wMonth,SUM(rd.wRolling) as wRolling
 			FROM 
-				#sALlRollTranDtl rd
+				cteAllRollTranDtl rd
 			INNER JOIN
-				#sAllRollTran rt ON rt.wTranNo = rd.wTranNo
+				cteAllRollTran rt ON rt.wTranNo = rd.wTranNo
 			WHERE 
 				((rd.wYear=@pYear And rd.wMonth=@pMonth ) or (rd.wYear=@pLastYear And rd.wMonth=@pLastMonth ))
 				AND ISNULL(rt.wShowType,'') in ('','BX','E')
@@ -658,7 +688,7 @@ BEGIN
 				--mal.wAgentCodeIn
 				mal.wLvlAgentCodeIn as wAgentCodeIn
 			FROM 
-				mAgentLevel mal
+				dbo.mAgentLevel mal
 			inner join 
 				cteRollingSource  cter on mal.wAgentCodeIn=cter.wAgentCodeIn
 			WHERE 
@@ -673,23 +703,23 @@ BEGIN
 				mal.wLvlAgentCodeIn
 		),
 		cteAllCapitalTran AS (
-			SELECT RowID, wType, wStatus, wTranType, wAgentCodeIn, wAmount FROM dbo.eCapitalTran AS ect WITH (nolock)
+			SELECT ect.RowID, ect.wType, ect.wStatus, ect.wTranType, ect.wAgentCodeIn, ect.wAmount FROM dbo.eCapitalTran AS ect WITH (nolock)
 			UNION ALL
-			SELECT RowID, wType, wStatus, wTranType, wAgentCodeIn, wAmount FROM arch.vwCapitalTran AS vct WITH (nolock)
+			SELECT vct.RowID, vct.wType, vct.wStatus, vct.wTranType, vct.wAgentCodeIn, vct.wAmount FROM arch.vwCapitalTran AS vct WITH (nolock)
 		),
 		--月息
 		cteCapitalTran as (
 			SELECT 
-				wAgentCodeIn,SUM(wAmount) as wAmount
+				cteAllCapitalTran.wAgentCodeIn,SUM(cteAllCapitalTran.wAmount) as wAmount
 			FROM 
 				cteAllCapitalTran
 			WHERE
-				wType='M' 
+				cteAllCapitalTran.wType='M' 
 			and 
-				wStatus='O' 
+				cteAllCapitalTran.wStatus='O' 
 			and 
-				wTranType='CS' 
-			GROUP BY wAgentCodeIn
+				cteAllCapitalTran.wTranType='CS' 
+			GROUP BY cteAllCapitalTran.wAgentCodeIn
 		),
 			--Get 過億轉碼(一月)
 		cteRolling as (
@@ -700,20 +730,20 @@ BEGIN
 			FROM 
 				cteAgentList v
 			inner join 
-				mAgentLevel ml on v.wAgentCodeIn=ml.wLvlAgentCodeIn and (ml.wEffectYearMth <= @sYearMth And (ml.wExpireYearMth ='' Or ml.wExpireYearMth >= @sYearMth))
+				dbo.mAgentLevel ml on v.wAgentCodeIn=ml.wLvlAgentCodeIn and (ml.wEffectYearMth <= @sYearMth And (ml.wExpireYearMth ='' Or ml.wExpireYearMth >= @sYearMth))
 			inner join 
 				cteRollingSource rd on rd.wAgentCodeIn=ml.wAgentCodeIn
 			left join 
-				mCompany mcp on rd.wCompNo = mcp.wCompNo	
+				dbo.mCompany mcp on rd.wCompNo = mcp.wCompNo	
 			inner join
-				mCompanyLineGrp as mclg on mclg.wCompNo = rd.wCompNo and mclg.wLineGrp=@pLineGrp
+				dbo.mCompanyLineGrp as mclg on mclg.wCompNo = rd.wCompNo and mclg.wLineGrp=@pLineGrp
 			inner join
-				mCompanyLineGrp as mclgt on mclgt.wCompNo = rd.wCompNo and mclgt.wLineGrp=''	
+				dbo.mCompanyLineGrp as mclgt on mclgt.wCompNo = rd.wCompNo and mclgt.wLineGrp=''	
 			inner join
-				mAgent ag on ag.wAgentCodeIn = rd.wAgentCodeIn
+				dbo.mAgent ag on ag.wAgentCodeIn = rd.wAgentCodeIn
 			WHERE
 				--rd.wAgentCodeIn not in (SELECT wAgentCodeIn FROM cteCreditTran)
-				v.wAgentCodeIn not in (SELECT wAgentCodeIn FROM cteCreditTran)
+				v.wAgentCodeIn not in (SELECT cteCreditTran.wAgentCodeIn FROM cteCreditTran)
 			and
 				(mclg.wEffectYearMth <= @sYearMth And (mclg.wExpireYearMth='' or mclg.wExpireYearMth>=@sYearMth) ) 
 			and 
@@ -757,8 +787,8 @@ BEGIN
 			ma.wAgentCode_Display,
 			ma.wCName AS wAgentCName ,
 			ml.wTitle as wAccountTypeName,
-			SUM(wLastRollingAmt) as wLastRollingAmt,
-			SUM(wRollingAmt) as wRollingAmt,
+			SUM(cter.wLastRollingAmt) as wLastRollingAmt,
+			SUM(cter.wRollingAmt) as wRollingAmt,
 			Null as wWeekRollingAmt, 
 			Null as wCreditAmt, 
 			ISNULL(MAX(ctect.wAmount),0) as wMthInterestAmt, 
@@ -767,13 +797,13 @@ BEGIN
 		FROM 
 			cteRolling as cter 
 		inner join 
-			mAgent ma on cter.wAgentCodeIn=ma.wAgentCodeIn
+			dbo.mAgent ma on cter.wAgentCodeIn=ma.wAgentCodeIn
 		left join
 			cteCommList ctec on ctec.wAgentCodeIn=cter.wAgentCodeIn
 		left join 
 			cteCapitalTran ctect on ctect.wAgentCodeIn=cter.wAgentCodeIn
 		left join
-			mLookUp ml on ma.wAccountType=ml.wCode and ml.wType='AGENT_ACCT_TYPE'
+			dbo.mLookUp ml on ma.wAccountType=ml.wCode and ml.wType='AGENT_ACCT_TYPE'
 		WHERE 
 			(@pAccountType='' or ma.wAccountType =@pAccountType)
 		
@@ -798,13 +828,11 @@ BEGIN
 		DROP TABLE #CommList
 	IF OBJECT_ID('tempdb..#sAgentCodeIn') IS NOT NULL
 		DROP TABLE #sAgentCodeIn
-	IF OBJECT_ID('tempdb..#sAllRollTran') IS NOT NULL
-		DROP TABLE #sAllRollTran
-	IF OBJECT_ID('tempdb..#sAllRollTranDtl') IS NOT NULL
-		DROP TABLE #sAllRollTranDtl
-	IF OBJECT_ID('tempdb..#sAllCapitalTran') IS NOT NULL
-		DROP TABLE #sAllCapitalTran;
 END
+
+
+
+
 
 
 GO

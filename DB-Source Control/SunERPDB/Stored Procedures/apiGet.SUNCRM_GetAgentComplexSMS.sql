@@ -154,21 +154,39 @@ AS
                         AND wAgentCodeIn = @pAgentCodeIn; 		
 
        -- 戶口總上下數
-        WITH    cteWinLoss
+        WITH      
+		ctePitTranCapitalAmt AS (
+					SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
+					FROM  dbo.PitTranCapital  ptc 
+					WHERE ptc.RecType='Capital'
+					AND ptc.RecStatus = 'A'
+					GROUP BY ptc.PitTranRID
+				),
+	    ctePitTranLevelAmt AS (
+					SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
+					FROM  dbo.PitTranCapital  ptc 
+					WHERE ptc.RecType='Leave'
+					AND ptc.RecStatus = 'A'
+					GROUP BY ptc.PitTranRID
+				),
+		cteWinLoss
                   AS ( SELECT   ag.wAgentCodeIn ,
-                                SUM(pt.FxRate * ptr.WinLoss) AS wWinLoss ,
-                                SUM(CASE WHEN ptr.WinLoss > 0 THEN pt.FxRate * ptr.WinLoss
+                                SUM(pt.FxRate * (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0))) AS wWinLoss ,
+                                SUM(CASE WHEN (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0)) > 0 THEN pt.FxRate * (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0))
                                          ELSE 0
                                     END) AS wWin ,
-                                SUM(CASE WHEN ptr.WinLoss < 0 THEN pt.FxRate * ptr.WinLoss
+                                SUM(CASE WHEN (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0)) < 0 THEN pt.FxRate * (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0))
                                          ELSE 0
                                     END) AS wLoss
                        FROM     dbo.PitTran pt										
                                 INNER JOIN RollsMary.dbo.eRollTran rt ON rt.wTranNo = pt.RollTranNo
                                 INNER JOIN #sAgentList ag ON ag.wAgentCodeIn = rt.wAgentCodeIn
-								LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'		
+							--	LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
+							    LEFT JOIN  ctePitTranCapitalAmt ptc  ON ptc.PitTranRID = pt.RowID
+	                        LEFT JOIN  ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID					
                        WHERE    pt.PitDate  >= @sStartDate
                                 AND pt.PitDate  <= @sEndDate
+								AND pt.RecStatus <> 'D'
                        GROUP BY ag.wAgentCodeIn
                      )
             UPDATE  ag
@@ -230,7 +248,7 @@ AS
 
         WITH    cteChipTran
                   AS ( SELECT   ct.wAgentCodeIn ,
-                                SUM(CASE WHEN wStoreType = 'STORE_C'
+                                SUM(CASE WHEN wStoreType IN ('STORE_C','STORE_C_N')
                                               AND wType = 'B'
                                               AND wTranType = 'CS'
                                               AND RIGHT(wGuid, 3) != 'BPE'
@@ -252,7 +270,7 @@ AS
                                               AND ct.wIsInterest != 'Y' THEN wCashChip * wFxRate
                                          ELSE 0
                                     END) AS wIn_Chip ,		-- 存碼 
-                                SUM(CASE WHEN wStoreType = 'WIN'
+                                SUM(CASE WHEN wStoreType IN ('WIN','WIN_N')
                                               AND wType = 'B'
                                               AND wTranType = 'CS'
                                               AND RIGHT(wGuid, 3) != 'BPE'
@@ -274,7 +292,7 @@ AS
                                                   ) THEN wCashChip * wFxRate
                                          ELSE 0
                                     END) AS wIn_CommAndInterest ,	-- 佣金 + 日息+ 月息
-                                SUM(CASE WHEN wStoreType = 'STORE_C'
+                                SUM(CASE WHEN wStoreType IN ('STORE_C','STORE_C_N')
                                               AND wType = 'B'
                                               AND wTranType = 'CR'
                                               AND RIGHT(wGuid, 3) != 'BPE'
@@ -285,7 +303,7 @@ AS
                                               AND ct.wIsInterest != 'Y' THEN wCashChip * wFxRate
                                          ELSE 0
                                     END) AS wOut_Cash ,		-- 取C
-                                SUM(CASE WHEN wStoreType = 'STORE_C'
+                                SUM(CASE WHEN wStoreType IN ('STORE_C','STORE_C_N')
                                               AND wType = 'I'
                                               AND wTranType = 'CR'
                                               AND RIGHT(wGuid, 3) != 'BPE'

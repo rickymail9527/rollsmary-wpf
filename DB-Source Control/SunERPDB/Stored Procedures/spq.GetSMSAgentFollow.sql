@@ -28,15 +28,17 @@ BEGIN
 			IsMainInCharge			CHAR(1),
 			TeamSunPeopleID			VARCHAR(50)
 		)   
-	IF (SELECT TOP 1 wValue FROM RollsMary.dbo.mSysTable WHERE wItemCode = 'SMS_PROVIDER') = 'UO' AND 
-	   (SELECT TOP 1 wValue FROM RollsMary.dbo.mSysTable 
-		WHERE wItemCode = 'COMPANY_GROUP_ID') = 'SUNCITY' 
-		AND @pSmsType IN ('PITTRAN', 'PITTRAN_TRIP', 'MD_TRIP', 'POKERTRAN', 'PITTRAN_RELATED_AGENT')
+	IF (@pSmsType IN ('PITTRAN', 'PITTRAN_TRIP', 'MD_TRIP', 'POKERTRAN', 'PITTRAN_RELATED_AGENT','PITTRAN_RELATED_AGENT_V2','PITTRAN_CASHCUST_CHECKOUT','MTB_TELB_MANAGE'))
 	BEGIN
 		IF(@pSmsType = 'POKERTRAN') BEGIN
 			SELECT TOP 1 @sAgentCodeIn = ptar.AgentCodeIn
 			FROM dbo.PokerTranAgentRoll AS ptar
 			WHERE ptar.RowID = @pReferRid
+		END 
+		ELSE IF (@pSmsType = 'MTB_TELB_MANAGE') BEGIN
+			SELECT @sAgentCodeIn = tt.AgentCodeIn FROM dbo.TelebetTranDtl AS ttd    
+			INNER JOIN dbo.TelebetTran AS tt ON tt.AdmissionID = ttd.AdmissionID
+			WHERE ttd.RowID = @pReferRid                                         
 		END
 		ELSE BEGIN
 			;With cteAllRollTran AS
@@ -54,10 +56,16 @@ BEGIN
 					 INNER JOIN cteAllRollTran AS rt ON cwt.RollTranNo = rt.wTranNo 
 					 INNER JOIN RollsMary.dbo.mAgent AS a ON rt.wAgentCodeIn = a.wAgentCodeIn
 				WHERE cwt.RowID = @pReferRid;
+
+			IF ISNULL(@sAgentCodeIn, '') = '' AND ISNULL(@pAgentCodeIn, '') <> ''
+			BEGIN
+			    SET @sAgentCodeIn = @pAgentCodeIn
+			END
 		END
 		
 
-		IF @sAgentCodeIn IS NOT NULL BEGIN		
+		IF @sAgentCodeIn IS NOT NULL 
+		BEGIN
 			;WITH cteAllTeamMembers AS (
 				SELECT RowID, wUsrRID, wTeamRID, wStatus, wYearMth FROM RollsMary.dbo.eTeamMembers AS etm WITH (nolock)
 				UNION ALL
@@ -173,7 +181,7 @@ BEGIN
 				  (
 					  (
 						  mu.wDept IN ( 'DEVELOP', 'HOUSEKEEPER' )
-						  AND @pSmsType IN ( 'PITTRAN', 'POKERTRAN' )
+						  AND @pSmsType IN ( 'PITTRAN', 'POKERTRAN','PITTRAN_CASHCUST_CHECKOUT','MTB_TELB_MANAGE' )
 					  )
 					  OR
 					  (
@@ -183,7 +191,7 @@ BEGIN
 					  OR
 					  (
 						  mu.wDept IN ( 'DEVELOP', 'HOUSEKEEPER', 'CENTRALCREDIT' )
-						  AND @pSmsType IN ( 'PITTRAN_RELATED_AGENT' )
+						  AND @pSmsType IN ( 'PITTRAN_RELATED_AGENT', 'PITTRAN_RELATED_AGENT_V2' )
 					  )
 				  )
 				  AND maf.YearMth = ''
@@ -203,39 +211,41 @@ BEGIN
 					 mafd.IsMainInCharge,
 					 mt.wSunPeopleID
 
-		IF EXISTS(SELECT 1 FROM @sTeamList WHERE AgentCodeIn = @sAgentCodeIn AND DeptCode = 'CENTRALCREDIT')
-		BEGIN
-			SET @sHasFollower = 1
-		END
-		ELSE
-		BEGIN
-			SET @sHasFollower = 0
-		END
+			IF EXISTS(SELECT 1 FROM @sTeamList WHERE AgentCodeIn = @sAgentCodeIn AND DeptCode = 'CENTRALCREDIT')
+			BEGIN
+				SET @sHasFollower = 1
+			END
+			ELSE
+			BEGIN
+				SET @sHasFollower = 0
+			END
 
-		SELECT
-			UsrRid,
-			UsrId,
-			CName,
-			DeptCode,
-			DeptCName,
-			TeamName,
-			ADAccount,
-			IsMainInCharge,
-			TeamSunPeopleID
-		FROM
-			@sTeamList
-		WHERE
-			DeptCode <> 'CENTRALCREDIT'
-		OR
-			(@sHasFollower = 1 AND AgentCodeIn = @sAgentCodeIn)
-		OR
-			@sHasFollower = 0
-		ORDER BY DeptCode;
+			SELECT
+				UsrRid,
+				UsrId,
+				CName,
+				DeptCode,
+				DeptCName,
+				TeamName,
+				ADAccount,
+				IsMainInCharge,
+				TeamSunPeopleID
+			FROM
+				@sTeamList
+			WHERE
+				DeptCode <> 'CENTRALCREDIT'
+			OR
+				(@sHasFollower = 1 AND AgentCodeIn = @sAgentCodeIn)
+			OR
+				@sHasFollower = 0
+			ORDER BY DeptCode;
 		END
 	END
-	ELSE IF ISNULL(@pAgentCodeIn,'') <> '' BEGIN
+	ELSE IF ISNULL(@pAgentCodeIn,'') <> '' 
+	BEGIN
 		--IF @pSmsType IN ('SMS_IOU', 'SMS_IOURTN','SMS_IOURTN_FOREIGN','SMS_IOURTN_OPERATE','SMS_IOU_FOREIGN','SMS_IOU_OPERATE','SMS_ACCOUNTTYPE', 'SMS_ROLLING_CASH') BEGIN
-		IF @pSmsType IN ('SMS_ACCOUNTTYPE', 'SMS_ROLLING_CASH','SMS_ROLLTRAN_EXPIRED_HOLD') BEGIN
+		IF @pSmsType IN ('SMS_ACCOUNTTYPE', 'SMS_ROLLING_CASH','SMS_ROLLTRAN_EXPIRED_HOLD') 
+		BEGIN
 			;WITH cteAllTeamMembers AS (
 				SELECT RowID, wUsrRID, wTeamRID, wStatus, wYearMth FROM RollsMary.dbo.eTeamMembers AS etm WITH (nolock)
 				UNION ALL
@@ -264,7 +274,8 @@ BEGIN
 			AND maf.wYearMth = '' 
 			GROUP BY mafd.wUsrRid, mu.wUsrId, mu.wCName, mu.wDept, md.wCName, mt.wName, mu.wADAccount, mafd.wIsMainInCharge, mt.wSunPeopleID
 		END
-		ELSE BEGIN
+		ELSE 
+		BEGIN
 			;WITH cteCreditTeam AS (
 				SELECT 
 					ct.RowID AS TeamRid,

@@ -118,7 +118,7 @@ BEGIN
 	   OR a.wIsDirectCreditAcc = @pDirectCreditAcc )
 	AND ( @pChangedPromoDay = ''
 	   OR ich.wIsUpdate = @pChangedPromoDay )
-	AND (a.wStatus='A' OR @pIncludeInactiveAccount='Y')
+	AND (a.wStatus='A' OR (@pIncludeInactiveAccount='Y' AND a.wStatus <> 'T'))
 
 	IF OBJECT_ID('tempdb..#sCurrList') IS NOT NULL
 		DROP TABLE #sCurrList

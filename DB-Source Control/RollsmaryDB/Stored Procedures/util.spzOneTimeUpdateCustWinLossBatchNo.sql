@@ -6,11 +6,16 @@ CREATE PROCEDURE [util].[spzOneTimeUpdateCustWinLossBatchNo]
 AS
 BEGIN
 
-WITH cte AS (
+WITH cteAllCustWinLossTran AS (
+    SELECT rowID, wRollTranNo, wRealStartTime FROM dbo.eCustWinLossTran AS ecwlt
+    UNION ALL
+    SELECT rowID, wRollTranNo, wRealStartTime FROM arch.vwCustWinLossTran AS vcwlt
+), 
+cte AS (
 SELECT
 	wRollTranNo, wRealStartTime, MIN(rowID) AS wMinRID
 FROM
-	eCustWinLossTran
+	cteAllCustWinLossTran
 GROUP BY 
 	wRollTranNo, wRealStartTime
 HAVING 
@@ -22,11 +27,13 @@ UPDATE
 SET
 	cwt.wBatchNo = a.wMinRID
 FROM
-	eCustWinLossTran cwt
+	dbo.eCustWinLossTran cwt
 INNER JOIN
 	cte a ON cwt.wRollTranNo = a.wRollTranNo AND cwt.wRealStartTime = a.wRealStartTime
 
 END
+
+
 
 
 GO

@@ -28,6 +28,7 @@ BEGIN
 		@sRowID BIGINT = 0,
 		@sDocHandle INT,
 		@sUpdDt DATETIME2 = dbo.fnUTC8Now(), 
+		@sUsrRid BIGINT = 0,
 	    @pAgentCodeIn VARCHAR(14)='',
 		@pStatus_org CHAR(1)='',
 		@pStatus_new CHAR(1)='',
@@ -36,6 +37,12 @@ BEGIN
 		@pIsSyncToSUNPBX BIT =0;
 	
 	DECLARE @sReturnRowID TABLE (RowID BIGINT)
+
+	DECLARE
+		@sSyncUrl nvarchar(3000),
+		@sApiName varchar(50) = '',
+        @sDataStr nvarchar(max) = '',
+		@sSyncRefRowID BIGINT 
 
 	-- For dbml 
 	/*
@@ -114,6 +121,11 @@ BEGIN
         FOR XML RAW('User'), ROOT('AgentFollowUsers')
     );
     -------------------------------------------------------------------------------------------
+
+	/* Api info */
+	SET @sApiName = 'RemoveAgentFollow'	
+	SET @sSyncUrl = dbo.fnTrim(ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SunFinance_RemoveAgentFollow_URL'), ''));
+
 
 	-- better don't put everything within try, for example
 	-- getting mSysTable value
@@ -228,13 +240,13 @@ BEGIN
 				END
 				IF (SELECT sd.RecordState FROM #sDtlDataSet sd WHERE sd.wRowNum = @sRuningIndex)='D' BEGIN
 
-				 SELECT @pStatus_org=mafd.wStatus,@pIsNewComm_org=mafd.wIsMainInCharge
+				 SELECT @pStatus_org=mafd.wStatus,@pIsNewComm_org=mafd.wIsMainInCharge, @sUsrRid=mafd.wUsrRid
 					 FROM dbo.mAgentFollowDtl mafd INNER JOIN #sDtlDataSet sd ON sd.RowID=mafd.RowID
 					 WHERE sd.wRowNum=@sRuningIndex
 			
 					IF @pStatus_org<>'T' OR @pIsNewComm_org<>'N'
 					BEGIN
-						SELECT @pAgentCodeIn= maf.wAgentCodeIn
+						SELECT @pAgentCodeIn= maf.wAgentCodeIn, @sSyncRefRowID=maf.RowID
 						FROM dbo.mAgentFollow maf INNER JOIN #sDtlDataSet sd ON sd.wAgentFollowRid= maf.RowID 
 						WHERE sd.wRowNum=@sRuningIndex
 
@@ -377,7 +389,7 @@ BEGIN
 					
 			
 			---------------------------------------------------------
-			-- UPDATE Status
+			-- UPDATE Status . #Delete
 			UPDATE maf
 			SET maf.wStatus = 'T',				
 				maf.wUpdBy = @pUpdBy,
@@ -416,8 +428,104 @@ BEGIN
 			INNER JOIN dbo.mAgentFollow maf ON maf.RowID = tcl.RowID
 			WHERE tcl.wActiveCount < 1
 
+
+			---------------------------------------------------------------------
+			-- #ApiLog . Write
+			DECLARE @cAgentCodeIn VARCHAR(14), @sUsrRidStr VARCHAR(MAX), @cSyncRefRowID BIGINT, @cDailCode VARCHAR(5), @cTel VARCHAR(20)
 			
-			
+			DECLARE curDtlDataSet CURSOR FOR
+			SELECT maf.wAgentCodeIn, sd.wAgentFollowRid
+			FROM #sDtlDataSet sd
+			INNER JOIN dbo.mAgentFollow maf ON sd.wAgentFollowRid = maf.RowID WHERE sd.RecordState = 'D'
+			GROUP BY maf.wAgentCodeIn, sd.wAgentFollowRid
+
+			OPEN curDtlDataSet
+			FETCH NEXT FROM curDtlDataSet INTO @cAgentCodeIn, @cSyncRefRowID
+			WHILE @@FETCH_STATUS = 0 BEGIN
+				
+				-- UsrRidStr
+				--SELECT @sUsrRidStr = CONCAT('"', STRING_AGG(sd.wUsrRid, '","') WITHIN GROUP (ORDER BY sd.wUsrRid) ,'"')
+				--FROM #sDtlDataSet sd INNER JOIN RollsMary.dbo.mAgentFollow maf ON sd.wAgentFollowRid = maf.RowID  
+				--WHERE maf.wAgentCodeIn = @cAgentCodeIn AND sd.wAgentFollowRid = @cSyncRefRowID AND sd.RecordState = 'D'
+				--GROUP BY maf.wAgentCodeIn, sd.wAgentFollowRid
+
+				-- Tel, DialCode
+				DECLARE curUsrSMSTel CURSOR	FOR
+				SELECT ust.wDialCode, ust.wTel
+				FROM dbo.mAgent AS ma 
+				INNER JOIN dbo.mAgent AS mauth ON ((mauth.wAgentCodeIn = ma.wAgentCodeIn AND mauth.wType = 'AGENT') OR (mauth.wUpLvlAgentCodeIn = ma.wAgentCodeIn AND mauth.wType = 'AUTH'))
+				INNER JOIN dbo.eUsrSMSTel ust ON ust.wAgentCodeIn = mauth.wAgentCodeIn AND ust.wSMSGrp = 'TEL_GRP_APP' AND ust.wStatus='A'
+				WHERE ma.wAgentCodeIn = @cAgentCodeIn
+				ORDER BY ust.wDialCode, ust.wTel
+
+				OPEN curUsrSMSTel
+				FETCH NEXT FROM curUsrSMSTel INTO @cDailCode, @cTel
+				
+				WHILE @@FETCH_STATUS = 0 BEGIN			
+					SET @sUsrRidStr = ''
+					--Check Tel not in other agent with this Follow User
+					IF (SELECT COUNT(1) 
+						FROM dbo.eUsrSMSTel AS eust 
+						INNER JOIN dbo.mAgent AS mauth ON eust.wAgentCodeIn = mauth.wAgentCodeIn AND ((mauth.wType = 'AGENT' AND mauth.wAgentCodeIn <> @cAgentCodeIn) OR (mauth.wType = 'AUTH' AND mauth.wUpLvlAgentCodeIn <> @cAgentCodeIn))
+						--INNER JOIN dbo.mAgent AS ma ON ((mauth.wAgentCodeIn = ma.wAgentCodeIn AND mauth.wType = 'AGENT') OR (mauth.wUpLvlAgentCodeIn = ma.wAgentCodeIn AND mauth.wType = 'AUTH'))
+						WHERE eust.wTel = @cTel AND eust.wDialCode = @cDailCode 
+						AND eust.wSMSGrp = 'TEL_GRP_APP' AND eust.wStatus = 'A' AND eust.wType IN ('AGENT','AUTH')) > 0 BEGIN
+						
+						-- UsrRidStr
+						;WITH cteOtherAgentFollow AS (
+							SELECT mafd.wUsrRid
+							FROM dbo.eUsrSMSTel AS eust 
+							INNER JOIN dbo.mAgent AS mauth ON eust.wAgentCodeIn = mauth.wAgentCodeIn AND mauth.wType IN ('AGENT','AUTH') AND ((mauth.wType = 'AGENT' AND mauth.wAgentCodeIn <> @cAgentCodeIn) OR (mauth.wType = 'AUTH' AND mauth.wUpLvlAgentCodeIn <> @cAgentCodeIn))
+							INNER JOIN dbo.mAgent AS ma ON ma.wAgentCodeIn = IIF(mauth.wType = 'AGENT', mauth.wAgentCodeIn, mauth.wUpLvlAgentCodeIn)
+							INNER JOIN dbo.mAgentFollow AS maf ON ma.wAgentCodeIn = maf.wAgentCodeIn AND maf.wYearMth = '' AND maf.wStatus = 'A'
+							INNER JOIN dbo.mAgentFollowDtl AS mafd ON mafd.wAgentFollowRid = maf.wOrgRID AND mafd.wYearMth = maf.wYearMth AND mafd.wStatus = maf.wStatus
+							WHERE eust.wTel = @cTel AND eust.wDialCode = @cDailCode 
+							AND eust.wSMSGrp = 'TEL_GRP_APP' AND eust.wStatus = 'A' AND eust.wType IN ('AGENT','AUTH')
+							GROUP BY mafd.wUsrRid
+						)
+						SELECT @sUsrRidStr = CONCAT('"', STRING_AGG(sd.wUsrRid, '","') WITHIN GROUP (ORDER BY sd.wUsrRid) ,'"')
+						FROM #sDtlDataSet sd 
+						LEFT JOIN cteOtherAgentFollow caf ON caf.wUsrRid = sd.wUsrRid
+						WHERE sd.wAgentFollowRid = @cSyncRefRowID AND sd.RecordState = 'D' AND caf.wUsrRid IS NULL
+						GROUP BY sd.wAgentFollowRid, sd.wUsrRid
+
+					END ELSE BEGIN
+						SELECT @sUsrRidStr = CONCAT('"', STRING_AGG(sd.wUsrRid, '","') WITHIN GROUP (ORDER BY sd.wUsrRid) ,'"')
+						FROM #sDtlDataSet sd 
+						WHERE sd.wAgentFollowRid = @cSyncRefRowID AND sd.RecordState = 'D'
+						GROUP BY sd.wAgentFollowRid, sd.wUsrRid
+					END
+						
+					IF ISNULL(@sUsrRidStr, '') <> '' BEGIN
+						SET @sDataStr = '{"countryDialingCd": "' + ISNULL(@cDailCode,'') + '","phoneNo": "' + ISNULL(@cTel,'') + '","agentFollows": [' + ISNULL(@sUsrRidStr,'') + ']}';
+						--SET @sDataStr = '{"agentExternalId": "'+ ISNULL(@cAgentCodeIn,'') + '","agentFollows": [' + ISNULL(@sUsrRidStr,'') + ']}';
+
+						EXEC [spa].[WriteApiLog] 
+							@pCompNo = @pMainCompNo,
+							@pApiName = @sApiName,
+							@pQueryStr = @sSyncUrl,
+							@pPostData = @sDataStr,
+							@pTranType = 'O',
+							@pSrc = 'RollsMary',
+							@pResponse = '',
+							@pFailCnt = 0,
+							@pReferRID = @cSyncRefRowID,
+							@pStatus = 'O',
+							@pActionDt = NULL,
+							@pType = '',
+							@pRtnCode = @pErrCode OUTPUT,
+							@pErrMsg = @pErrMsg OUTPUT   
+					END       
+							
+					FETCH NEXT FROM curUsrSMSTel INTO @cDailCode, @cTel
+				END 
+				CLOSE curUsrSMSTel
+				DEALLOCATE curUsrSMSTel
+
+				FETCH NEXT FROM curDtlDataSet INTO @cAgentCodeIn, @cSyncRefRowID
+			END
+			CLOSE curDtlDataSet
+			DEALLOCATE curDtlDataSet
 
 		END
 

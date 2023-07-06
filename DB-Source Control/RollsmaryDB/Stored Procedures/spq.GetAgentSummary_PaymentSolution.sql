@@ -32,8 +32,6 @@ BEGIN
 	--	wRecordCount int
 	--)
 	--select * from @RESULT
-
-
 	 DECLARE 
     	@sNow		DATETIME2
     SET @sNow = dbo.fnUTC8Now();
@@ -59,17 +57,32 @@ BEGIN
 	INNER JOIN cteAgent ag
 	ON iou.wAgentCodeIn = ag.wAgentCodeIn
 	LEFT JOIN #sCurrRate scr ON iou.wCurrCode = scr.wToCurrCode AND scr.wCurrCode = 'HKD'
-	GROUP BY iou.wAgentCodeIn)
-
+	GROUP BY iou.wAgentCodeIn),
+	cteAllCreditControlContact AS (
+		SELECT RowID, wAgentCodeIn, wSeq, wResponse, wSolution, wDate FROM dbo.eCreditControlContact AS eccc WITH (nolock)
+		UNION ALL
+		SELECT RowID, wAgentCodeIn, wSeq, wResponse, wSolution, wDate FROM arch.vwCreditControlContact AS vccc WITH (nolock)
+	),
+	cteCreditControlSeq AS (
+		SELECT cc.wAgentCodeIn,MAX(wSeq) AS wSeq 
+		FROM cteAllCreditControlContact cc
+		INNER JOIN cteAgent ag  
+		ON cc.wAgentCodeIn = ag.wAgentCodeIn
+		GROUP BY cc.wAgentCodeIn
+	),
+	cteCreditControl AS (
+		SELECT ccc.* FROM cteAllCreditControlContact ccc INNER JOIN cteCreditControlSeq ccs
+		ON ccc.wseq = ccs.wSeq AND ccc.wAgentCodeIn = ccs.wAgentCodeIn
+	)
 	SELECT iou.*
-	,cccc.Response AS wRemark
-	,cccc.Solution AS wSolution
-	,cccc.ContactDate AS wDate 
+	,cc.wResponse AS wRemark
+	,cc.wSolution
+	,cc.wDate 
 	,ag.wAgentCode_Display AS wAgentCode_Display
 	,ag.wCName AS wAgentCName into #tmpPaymentMethod
 	FROM cteAgentIOU iou 
-	LEFT JOIN Sunerp.dbo.CreditControlContact  cccc
-	ON iou.wAgentCodeIn = cccc.AgentCodeIn AND cccc.RecStatus = 'A'
+	LEFT JOIN cteCreditControl cc 
+	ON iou.wAgentCodeIn = cc.wAgentCodeIn
 	INNER JOIN dbo.mAgent ag
 	ON iou.wAgentCodeIn = ag.wAgentCodeIn;
 
@@ -85,9 +98,5 @@ BEGIN
 
 	FETCH NEXT @pPageSize ROWS ONLY;
 
-	IF OBJECT_ID('tempdb..#sCurrRate') IS NOT NULL
-	DROP TABLE #sCurrRate
-	IF OBJECT_ID('tempdb..#tmpPaymentMethod') IS NOT NULL
-	DROP TABLE #tmpPaymentMethod
 END
 GO

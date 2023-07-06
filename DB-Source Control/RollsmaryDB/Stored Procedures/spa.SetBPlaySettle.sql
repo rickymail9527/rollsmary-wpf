@@ -566,6 +566,8 @@ BEGIN
 					)
 				SELECT TOP 1 @sCommRtnRate = ISNULL(bs.wCommRate, 0) - ISNULL(bs.wForeignCommRate,0)
 				FROM #sBPlayTranDtl dtl
+				INNER JOIN dbo.mBPlayCapitalTypeMap bm
+				ON dtl.wCapitalType = bm.wCapitalType
 				INNER JOIN mBPlaySet bs
 					ON dtl.wGameSite = bs.wCompNo
 						AND dtl.wTranDate BETWEEN bs.wEffectDate AND ISNULL(bs.wExpireDate, @sNow)
@@ -573,7 +575,7 @@ BEGIN
 							dtl.wPlayType = bs.wPlayType
 							OR ISNULL(bs.wPlayType,'ALL') = 'ALL'
 							)
-						AND dtl.wCapitalType = bs.wCapitalType
+						AND bm.wCapitalType_Comm = bs.wCapitalType
 						AND dtl.wCustType = bs.wCustType
 						AND (dtl.wCapitalCurrCode = bs.wCurrCode
 								OR ISNULL(bs.wCurrCode,'') = '')
@@ -620,7 +622,7 @@ BEGIN
 			--************************************************************************
 			--************禮遇金, Alfred 20180718**************************************
 			--************************************************************************
-			IF (@sIsSecretPlay = 'Y' AND @sSettleCompNo = 51) AND NOT EXISTS(SELECT 1 FROM dbo.eBPlayTranCommRateHistory ebptcrh WHERE ebptcrh.wRefNo = @pRefNo)
+			IF (@sIsSecretPlay = 'Y' AND @sSettleCompNo In (51,55)) AND NOT EXISTS(SELECT 1 FROM dbo.eBPlayTranCommRateHistory ebptcrh WHERE ebptcrh.wRefNo = @pRefNo)
 			BEGIN			
 
 				SELECT @sSettlePeriod = wYear + wMonth FROM dbo.mSettlePeriod msp WHERE @sSettleDate BETWEEN msp.wStartDate AND msp.wEndDate AND msp.wCompNo = @sSettleCompNo AND msp.wCageCodeIn = @sSettleCageCodeIn;
@@ -794,9 +796,9 @@ BEGIN
 						--偷食-月結
 						CASE WHEN fd.wAgentCodeIn = fa.wAgentCodeIn AND fa.wRatio + fa.wShareRatio = 0 THEN 0 ELSE 
 						--馬尼拉 佣金月結  + 越南 + 澳洲 + 柬埔寨
-						CASE WHEN fd.wAgentCodeIn = fa.wAgentCodeIn and fd.wGameSite in ('30','33','34','36','37','39','41','51','31','43','52','53','54') THEN 0 ELSE 
+						CASE WHEN fd.wAgentCodeIn = fa.wAgentCodeIn and fd.wGameSite in ('30','33','34','36','37','39','41','51','31','43','52','53','54','55') THEN 0 ELSE 
 						-- 馬尼拉公司 + 越南 + 澳洲 + 柬埔寨
-						CASE WHEN fa.wParticipantName = N'公司' and wAgnetTtlRatio = 0 and fd.wGameSite in ('30','33','34','36','37','39','41','51','31','43','52','53','54') THEN fd.wCompCommRate ELSE 
+						CASE WHEN fa.wParticipantName = N'公司' and wAgnetTtlRatio = 0 and fd.wGameSite in ('30','33','34','36','37','39','41','51','31','43','52','53','54','55') THEN fd.wCompCommRate ELSE 
 						-- 偷食 公司要回返比上線
 						CASE WHEN fa.wParticipantName = N'公司' and wAgnetTtlRatio > 0 and wCompDiffCompRatio = 0 then @sCommRtnRate ELSE
 						--Special for 雙重身份 另加如果營運/公司佔 
@@ -827,7 +829,7 @@ BEGIN
 							when fd.wAgentCodeIn = fa.wAgentCodeIn then 100 
 
 							-- 馬尼拉公司 + 越南 + 澳洲 + 柬埔寨
-							WHEN fa.wParticipantName = N'公司' and wAgnetTtlRatio = 0 and fd.wGameSite in ('30','33','34','36','37','39','41','51','31','43','52','53','54') then 100
+							WHEN fa.wParticipantName = N'公司' and wAgnetTtlRatio = 0 and fd.wGameSite in ('30','33','34','36','37','39','41','51','31','43','52','53','54','55') then 100
 
 							-- 偷食 公司要回返比上線
 							WHEN fa.wParticipantName = N'公司' and wAgnetTtlRatio > 0 and wCompDiffCompRatio = 0 then 100
@@ -913,7 +915,7 @@ BEGIN
 				) as cr on cr.wBPlayTranRID = fd.wBPlayTranRID
 				WHERE fd.wAgentCodeIn = fa.wAgentCodeIn and fa.wParticipantName = '' AND fd.wCompCommRate > 0 and 
 				--馬尼拉 / 偷食 + 越南 + 澳洲 + 柬埔寨
-				(fd.wGameSite in ('30','33','34','36','37','39','41','51','31','43','52','53','54') OR (fa.wRatio + fa.wShareRatio = 0))
+				(fd.wGameSite in ('30','33','34','36','37','39','41','51','31','43','52','53','54','55') OR (fa.wRatio + fa.wShareRatio = 0))
 				
 				--Special for 月結 ----------------------------------------------------------------------
 				-- OP#6089 股東偷食佣金特別設定
@@ -979,7 +981,7 @@ BEGIN
 				From #sBPlayTranDtl fd
 				LEFT JOIN eBPlayTranAgent fa on fa.wBPlayTranRID = fd.wBPlayTranRID
 				WHERE fd.wAgentCodeIn = fa.wAgentCodeIn and fa.wParticipantName = '' and fd.wRewardCommRate > 0
-				AND @sSettleCompNo = 51
+				AND @sSettleCompNo IN (51,55)
 
 			)
 
@@ -1601,6 +1603,8 @@ BEGIN
 
 
 END
+
+
 
 
 

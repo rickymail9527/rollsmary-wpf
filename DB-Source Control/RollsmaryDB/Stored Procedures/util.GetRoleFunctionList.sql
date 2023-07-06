@@ -306,7 +306,3 @@ BEGIN
 	
 END
 GO
-GRANT EXECUTE ON  [util].[GetRoleFunctionList] TO [ITUserSU]
-GO
-GRANT VIEW DEFINITION ON  [util].[GetRoleFunctionList] TO [ITUserSU]
-GO

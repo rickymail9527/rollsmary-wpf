@@ -12,6 +12,7 @@ CREATE PROCEDURE [spa].[SetFinAppLoginInfo]
 	@pBaseJson NVARCHAR(MAX),--TestMode,NonceToken & LastUpdDT
     @pJson NVARCHAR(MAX) ,    
 	@pMainCompNo INT,  	  
+	--@pAppType VARCHAR(20),  --2021 Add AppType -kim 
     @pErrCode INT = 0 OUTPUT ,
     @pErrMsg NVARCHAR(200) OUTPUT
 
@@ -183,7 +184,8 @@ BEGIN
 				 ali.NeedAuth = ISNULL(ds.NeedAuth, ali.NeedAuth)
             FROM dbo.FinAppLoginInfo ali
 			INNER JOIN #sDataSet_SetAppsLoginInfo ds ON ds.DialCode = ali.DialCode AND ds.Tel = ali.Tel
-			WHERE ds.RecordState = 'U'
+			WHERE ds.RecordState = 'U' 
+			--AND ali.AppType = @pAppType  --2021 Add AppType -kim 
 		END
 
 		IF EXISTS(SELECT 1

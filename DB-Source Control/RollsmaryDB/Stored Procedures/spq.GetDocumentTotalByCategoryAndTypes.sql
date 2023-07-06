@@ -29,9 +29,7 @@ BEGIN
 -- For DBML
 
  --  SELECT 
- --  		doc.RowID,doc.wCompNo,doc.wCageCodeIn,doc.wRefTable,doc.wRefRID,doc.wFileDataStreamID,doc.wFileData,doc.wDocName,
-	--	doc.wDocExt,doc.wType,doc.wCategory,doc.wDesc,doc.wStatus,doc.wUpdBy,doc.wUpdDt,doc.wSysRemark,doc.wGuid,doc.wSizeType, 
- --      wUpdByCName = s.wCName
+ --  		COUNT(1) AS Total
  --  FROM 
  --  	RollsMary_Doc.dbo.eDocument doc
  --  LEFT JOIN

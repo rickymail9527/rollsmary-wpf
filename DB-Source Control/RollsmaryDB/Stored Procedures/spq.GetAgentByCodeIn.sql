@@ -4,14 +4,22 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetAgentByCodeIn]
 (
-	-- exec [spq].[GetMAgentByCodeIn] '1000000003'
-	@pAgentCodeIn  AS VARCHAR(14)
+	-- exec [spq].[GetAgentByCodeIn] '1000000003',''
+	@pAgentCodeIn  AS VARCHAR(14),
+	@pAppType VARCHAR(20)=''
 )
 AS
 BEGIN
 	SET NOCOUNT ON	
     ----------------------------------------------------------------------------
 	----------------------------------------------------------------------------
+	--for dbml
+	--DECLARE @sRtnList AS  TABLE ( [RowID] bigint, [wCompNo] int, [wCageCodeIn] varchar(14), [wGroupNo] nvarchar(15), [wAgentNo] nvarchar(20), [wAgentCode_Old] nvarchar(20), [wAgentCode_Src] nvarchar(20), [wAgentCode_SrcStr] nvarchar(43), [wAgentCode_Display] nvarchar(30), [wAgentCode] nvarchar(20), [wSubCode] nvarchar(5), [wAgentCodeIn] varchar(14), [wCName] nvarchar(50), [wEName] nvarchar(40), [wNickName] nvarchar(40), [wSex] char(1), [wBirthDate] date, [wAddress] nvarchar(200), [wTel] nvarchar(150), [wTelSMS] varchar(200), [wTelSMS_Roll] varchar(200), [wTelSMS_IOU] varchar(200), [wIDType] varchar(50), [wIDNo] varchar(50), [wNationality] varchar(3), [wProvince] varchar(50), [wLang1] varchar(50), [wLang2] varchar(50), [wEmail] nvarchar(50), [wRemark] nvarchar(500), [wGroupRemark] nvarchar(2000), [wWebPassword] varchar(64), [wAgentLevel] int, [wUpLvlAgentCodeIn] varchar(14), [wIntroducerCodeIn] varchar(14), [wIntroducerCodeIn2] varchar(14), [wIntroducerRemark] nvarchar(200), [wAllLevelAgentCodeIn] varchar(200), [wMemberCardNo] varchar(50), [wAuComm] char(1), [wAuStore] char(1), [wAuIOU] char(1), [wAuRoom] char(1), [wAuTicket] char(1), [wAuExp] char(1), [wAuStoreBook] char(1), [wAuOther] char(1), [wAuOtherRemark] nvarchar(100), [wRelateAgentCodeIn] varchar(14), [wAccountType] varchar(10), [wAccountType1] varchar(10), [wCreateDate] datetime2(7), [wTerminateDate] datetime2(7), [wStatus] char(1), [wCurAgentCodeIn] varchar(14), [wCurAgentCode] nvarchar(20), [wType] varchar(50), [wLineGrp] nvarchar(10), [wUpdBy] bigint, [wUpdDt] datetime2(7), [wStoreLock] char(1), [wStoreNegative] char(1), [wSort1] nvarchar(20), [wSort2] nvarchar(20), [wSort3] nvarchar(20), [wShareJoinDate] datetime2(7), [wIsShareGrp] char(1), [wShareLevel] int, [wTelSMS_Exp] varchar(200), [wSmsSingleRoom] char(1), [wTelOther] nvarchar(200), [wIntroducerStaff] nvarchar(50), [wCity] nvarchar(20), [wAuthIdentity] varchar(10), [wShareGrp] nvarchar(10) )
+
+	-- SELECT  *
+ --    FROM    @sRtnList srl;
+ --    RETURN;
+
 	;WITH cteAuthAccess AS (
 		SELECT maaa.wAgentCodeIn,
 			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_COMM') THEN maaa.wValue END), 'N') AS wAuComm,

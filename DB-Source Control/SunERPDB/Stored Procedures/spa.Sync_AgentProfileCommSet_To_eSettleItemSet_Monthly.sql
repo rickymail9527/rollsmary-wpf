@@ -6,6 +6,7 @@ CREATE PROCEDURE [spa].[Sync_AgentProfileCommSet_To_eSettleItemSet_Monthly]
 (
 	/*
 		版面:R#60786,[SP]To Mary--> Two way update commission setting (AgentProfileCommSet To Mary),每個月同步個人化設定的值到佣金設定表
+		2020-06-28 OP#29498, eSettleItemSet 改為用 eSettleItemSetV2， 去掉wChipCode，wPlayType
 
 		DECLARE @pErrCode INT,
 				@pErrMsg NVARCHAR(200);
@@ -95,7 +96,7 @@ BEGIN
 		wItemSetCodeIn VARCHAR(14),
 		wCompNo INT,
 		wPeriodCodeIn VARCHAR(14),
-		wChipCode VARCHAR(10),
+		--wChipCode VARCHAR(10),
 		wSettleType VARCHAR(10),
 		wType VARCHAR(5),
 		wAgentCodeIn VARCHAR(14),
@@ -165,7 +166,7 @@ BEGIN
 		wFxRate NUMERIC(12, 6),
 		wSettleCurrCode VARCHAR(3),
 		wRemark NVARCHAR(100),
-		wPlayType VARCHAR(10),
+		--wPlayType VARCHAR(10),
 		wCageCodeIn VARCHAR(14),
 		wRewardsCodeIn01 VARCHAR(14),
 		wRewardsCommRate01 NUMERIC(18, 4),
@@ -176,7 +177,7 @@ BEGIN
 		wNewCommRate02 NUMERIC(18, 4),
 		wNewCommRate10 NUMERIC(18, 4)
 	)
-	CREATE INDEX index_all ON #sSync_eSettleItemSet(RowID,wAgentCodeIn,wCompNo,wCageCodeIn,wRollTypeCode,wCurrCode,wChipCode,wPlayType)
+	CREATE INDEX index_all ON #sSync_eSettleItemSet(RowID,wAgentCodeIn,wCompNo,wCageCodeIn,wRollTypeCode,wCurrCode)
 
 	CREATE TABLE #sSync_eSettleItemSetVersion(
 		wAgentCodeIn VARCHAR(14),
@@ -390,7 +391,7 @@ BEGIN
 		    wItemSetCodeIn,
 		    wCompNo,
 		    wPeriodCodeIn,
-		    wChipCode,
+		    --wChipCode,
 		    wSettleType,
 		    wType,
 		    wAgentCodeIn,
@@ -460,7 +461,7 @@ BEGIN
 		    wFxRate,
 		    wSettleCurrCode,
 		    wRemark,
-		    wPlayType,
+		    --wPlayType,
 		    wCageCodeIn,
 		    wRewardsCodeIn01,
 		    wRewardsCommRate01,
@@ -473,7 +474,7 @@ BEGIN
 			   esis.wItemSetCodeIn,
 			   esis.wCompNo,
 			   esis.wPeriodCodeIn,
-			   esis.wChipCode,
+			   --esis.wChipCode,
 			   esis.wSettleType,
 			   esis.wType,
 			   esis.wAgentCodeIn,
@@ -543,7 +544,7 @@ BEGIN
 			   esis.wFxRate,
 			   esis.wSettleCurrCode,
 			   esis.wRemark,
-			   esis.wPlayType,
+			   --esis.wPlayType,
 			   esis.wCageCodeIn,
 			   esis.wRewardsCodeIn01,
 			   esis.wRewardsCommRate01,
@@ -552,7 +553,7 @@ BEGIN
 			   IIF(sapcs.wAgentCodeIn IS NOT NULL,ISNULL(sapcs.wCommRate02,0),0),
 			   IIF(sapcs.wAgentCodeIn IS NOT NULL,ISNULL(esis.wCommRate10,0) - (ISNULL(sapcs.wCommRate02,0) - ISNULL(esis.wCommRate02,0)),0) --代理的佣金要相應的減少或者增加
 		FROM cteSyncAgentList csal
-		INNER JOIN Rollsmary.dbo.eSettleItemSet esis ON esis.wAgentCodeIn = csal.wAgentCodeIn
+		INNER JOIN Rollsmary.dbo.eSettleItemSetV2 esis ON esis.wAgentCodeIn = csal.wAgentCodeIn
 		LEFT JOIN #sSync_AgentProfileCommSet sapcs ON sapcs.wAgentCodeIn = esis.wAgentCodeIn AND 
 													  sapcs.wRollTypeCode = esis.wRollTypeCode AND
 													  sapcs.wCompNo = esis.wCompNo AND 
@@ -573,7 +574,7 @@ BEGIN
 		),cteVersion AS(
 			SELECT cal.wAgentCodeIn, (ISNULL(MAX(sisv.wVersion),0) + 1) AS wVersion
 			FROM cteAgentList cal
-			LEFT JOIN RollsMary.dbo.eSettleItemSetVersion sisv ON sisv.wAgentCodeIn = cal.wAgentCodeIn
+			LEFT JOIN RollsMary.dbo.eSettleItemSetV2Version sisv ON sisv.wAgentCodeIn = cal.wAgentCodeIn
 			GROUP BY cal.wAgentCodeIn
 		)
 		INSERT INTO #sSync_eSettleItemSetVersion
@@ -616,7 +617,7 @@ BEGIN
 			    esisv.RowID AS wSettleItemSetVersionRid,
 			    sesis.wCompNo,
 			    sesis.wPeriodCodeIn,
-			    sesis.wChipCode,
+			    --sesis.wChipCode,
 			    sesis.wSettleType,
 			    sesis.wType,
 			    sesis.wAgentCodeIn,
@@ -686,14 +687,14 @@ BEGIN
 			    sesis.wFxRate,
 			    sesis.wSettleCurrCode,
 			    sesis.wRemark,
-			    sesis.wPlayType,
+			    --sesis.wPlayType,
 			    sesis.wCageCodeIn,
 			    sesis.wRewardsCodeIn01,
 			    sesis.wRewardsCommRate01,
 			    sesis.wRewardsDrinkRate01,
 				'I' AS RecordState
 			FROM #sSync_eSettleItemSetVersion ssisv
-			INNER JOIN RollsMary.dbo.eSettleItemSetVersion esisv ON esisv.wAgentCodeIn = ssisv.wAgentCodeIn AND esisv.wVersion = ssisv.wVersion
+			INNER JOIN RollsMary.dbo.eSettleItemSetV2Version esisv ON esisv.wAgentCodeIn = ssisv.wAgentCodeIn AND esisv.wVersion = ssisv.wVersion
 			INNER JOIN #sSync_eSettleItemSet sesis ON sesis.wAgentCodeIn = ssisv.wAgentCodeIn
 			FOR XML RAW('Record'), ROOT('DataSet')); 
 
@@ -721,7 +722,7 @@ BEGIN
 			    esisl.wShareLevel,
 				'I' AS RecordState
 			FROM #sSync_eSettleItemSetVersion ssisv
-			INNER JOIN RollsMary.dbo.eSettleItemSetVersion esisv ON esisv.wAgentCodeIn = ssisv.wAgentCodeIn AND esisv.wVersion = ssisv.wVersion
+			INNER JOIN RollsMary.dbo.eSettleItemSetV2Version esisv ON esisv.wAgentCodeIn = ssisv.wAgentCodeIn AND esisv.wVersion = ssisv.wVersion
 			INNER JOIN RollsMary.dbo.eSettleItemSetLevel esisl ON esisl.wAgentCodeIn = ssisv.wAgentCodeIn
 			WHERE esisl.wExpireYearMth = ''		
 			FOR XML RAW('Record'), ROOT('DataSet')); 
@@ -738,16 +739,16 @@ BEGIN
 			RAISERROR (@pErrMsg, 16, 1);
 		END
 
-		ALTER TABLE [RollsMary].[dbo].[eSettleItemSet] DISABLE TRIGGER ALL
+		ALTER TABLE [RollsMary].[dbo].[eSettleItemSetV2] DISABLE TRIGGER ALL
 
 		--更新已经存在的組合，更新了股東的佣金的時候，需要相應地改代理的佣金
 		UPDATE esis 
 		SET esis.wCommRate10 = sesis.wNewCommRate10, esis.wCommRate02 = sesis.wNewCommRate02, esis.wStatus = 'C', esis.wUpdDt = @sNow, esis.wUpdBy = @sUpdBy
-		FROM RollsMary.dbo.eSettleItemSet esis
+		FROM RollsMary.dbo.eSettleItemSetV2 esis
 		INNER JOIN #sSync_eSettleItemSet sesis ON sesis.RowID = esis.RowID 
 		WHERE sesis.wIsNeedUpdate = 'Y'
 
-		ALTER TABLE [RollsMary].[dbo].[eSettleItemSet] ENABLE TRIGGER ALL
+		ALTER TABLE [RollsMary].[dbo].[eSettleItemSetV2] ENABLE TRIGGER ALL
 
 		--Log住進入當前月份的時候的AppsSetting
 		IF NOT EXISTS(SELECT 1 FROM dbo.AgentProfileSetMonth WHERE CageYear = @sCageYear AND CageMonth = @sCageMonth)

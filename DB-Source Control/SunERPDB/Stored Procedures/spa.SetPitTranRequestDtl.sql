@@ -37,6 +37,7 @@ BEGIN
 		SettleUUID			VARCHAR(30), 
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
+		IsEdited			VARCHAR(1),
 		RecordState			VARCHAR(1)
     );
 
@@ -58,6 +59,7 @@ BEGIN
 	    SettleUUID,
 	    UpdBy,
 	    UpdDT,
+		IsEdited,
 	    RecordState
 	)
 	SELECT
@@ -73,6 +75,7 @@ BEGIN
 		SettleUUID			= T.tmp.value('@SettleUUID',		'VARCHAR(30)'), 
 		UpdBy				= T.tmp.value('@UpdBy',				'BIGINT'), 
 		UpdDT				= T.tmp.value('@UpdDT',				'DATETIME2(7)'),
+		IsEdited            =  T.tmp.value('@IsEdited',			'varchar(1)'),
 		RecordState			= T.tmp.value('@RecordState',		'VARCHAR(1)')
     FROM @pXML.nodes('/DataSet/Record') T (tmp)
 	WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL
@@ -106,7 +109,8 @@ BEGIN
 						ToAgentCodeIn,
 					    SettleUUID,
 					    UpdBy,
-					    UpdDT
+					    UpdDT,
+						IsEdited
 					)
 					SELECT
                         @sRowID,
@@ -120,7 +124,8 @@ BEGIN
 						ToAgentCodeIn,
 						SettleUUID,
                         UpdBy,                        
-                        @sUpdDt
+                        @sUpdDt,
+						ISNULL(IsEdited,'N')
 					FROM
 						@vDataSet_SetPitTranRequestDtl 
 					WHERE 
@@ -143,7 +148,8 @@ BEGIN
 						ptr.ToAgentCodeIn = tmp.ToAgentCodeIn,
 						SettleUUID = tmp.SettleUUID,
 						UpdBy = tmp.UpdBy, 
-						UpdDt = @sUpdDt
+						UpdDt = @sUpdDt,
+						IsEdited=ISNULL(tmp.IsEdited,ptr.IsEdited)
 					FROM dbo.PitTranRequestDtl ptr
 					INNER JOIN @vDataSet_SetPitTranRequestDtl tmp 
 						ON tmp.wRowNum = @sLoopStart 

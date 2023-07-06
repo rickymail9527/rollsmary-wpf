@@ -11,6 +11,8 @@ CREATE PROCEDURE [util].[spzGenSettleItemSetLevel_ForCheck]
 		Select * from test.zSettleItemSetLevel t
 			Left Join eSettleItemSetLevel v on v.wAgentCodeIn=t.wAgentCodeIn And v.wLvlAgentCodeIn=t.wLvlAgentCodeIn
 		Where v.wExpireYearMth='' And v.RowID is null
+
+		2020-06-28, OP#29498, eSettleItemSet 改為用 eSettleItemSetV2
 	*/
 AS
 BEGIN
@@ -66,7 +68,7 @@ BEGIN
 	Insert into test.zSettleItemSetLevel
 		(wAgentCodeIn, wLvlAgentCodeIn, wAgentLevel, wType, wEffectYearMth, wExpireYearMth, wIsShareGrp, wShareLevel, wAdd, wLocation)	
 		select s.wAgentCodeIn, s.wAgentCodeIn01, s.wAgentLevel01, 'AGENT', s.wEffectYearMth, s.wExpireYearMth, '', null, 'Y', 1
-			From eSettleItemSet s 
+			From eSettleItemSetV2 s 
 				Left join test.zSettleItemSetLevel v on v.wAgentCodeIn=s.wAgentCodeIn And v.wLvlAgentCodeIn=s.wAgentCodeIn01
 			Where s.wType = 'I' And s.wAgentCodeIn01 !=''
 				And (@pAgentCodeIn ='' or s.wAgentCodeIn = @pAgentCodeIn) And s.wExpireYearMth=''	
@@ -77,7 +79,7 @@ BEGIN
 	Insert into test.zSettleItemSetLevel
 		(wAgentCodeIn, wLvlAgentCodeIn, wAgentLevel, wType, wEffectYearMth, wExpireYearMth, wIsShareGrp, wShareLevel, wAdd, wLocation)	
 		select s.wAgentCodeIn, s.wAgentCodeIn02, s.wAgentLevel02, 'AGENT', s.wEffectYearMth, s.wExpireYearMth, '', null, 'Y', 2
-			From eSettleItemSet s 
+			From eSettleItemSetV2 s 
 				Left join test.zSettleItemSetLevel v on v.wAgentCodeIn=s.wAgentCodeIn And v.wLvlAgentCodeIn=s.wAgentCodeIn02
 			Where s.wType = 'I' And s.wAgentCodeIn02 !=''
 				And (@pAgentCodeIn ='' or s.wAgentCodeIn = @pAgentCodeIn) And s.wExpireYearMth=''	
@@ -88,7 +90,7 @@ BEGIN
 	Insert into test.zSettleItemSetLevel
 		(wAgentCodeIn, wLvlAgentCodeIn, wAgentLevel, wType, wEffectYearMth, wExpireYearMth, wIsShareGrp, wShareLevel, wAdd, wLocation)	
 		select s.wAgentCodeIn, s.wAgentCodeIn03, s.wAgentLevel03, 'AGENT', s.wEffectYearMth, s.wExpireYearMth, '', null, 'Y', 3
-			From eSettleItemSet s 
+			From eSettleItemSetV2 s 
 				Left join test.zSettleItemSetLevel v on v.wAgentCodeIn=s.wAgentCodeIn And v.wLvlAgentCodeIn=s.wAgentCodeIn03
 			Where s.wType = 'I' And s.wAgentCodeIn03 !=''
 				And (@pAgentCodeIn ='' or s.wAgentCodeIn = @pAgentCodeIn) And s.wExpireYearMth=''	
@@ -99,7 +101,7 @@ BEGIN
 	Insert into test.zSettleItemSetLevel
 		(wAgentCodeIn, wLvlAgentCodeIn, wAgentLevel, wType, wEffectYearMth, wExpireYearMth, wIsShareGrp, wShareLevel, wAdd, wLocation)	
 		select s.wAgentCodeIn, s.wAgentCodeIn04, s.wAgentLevel04, 'AGENT', s.wEffectYearMth, s.wExpireYearMth, '', null, 'Y', 4
-			From eSettleItemSet s 
+			From eSettleItemSetV2 s 
 				Left join test.zSettleItemSetLevel v on v.wAgentCodeIn=s.wAgentCodeIn And v.wLvlAgentCodeIn=s.wAgentCodeIn04
 			Where s.wType = 'I' And s.wAgentCodeIn04 !=''
 				And (@pAgentCodeIn ='' or s.wAgentCodeIn = @pAgentCodeIn) And s.wExpireYearMth=''	
@@ -110,7 +112,7 @@ BEGIN
 	Insert into test.zSettleItemSetLevel
 		(wAgentCodeIn, wLvlAgentCodeIn, wAgentLevel, wType, wEffectYearMth, wExpireYearMth, wIsShareGrp, wShareLevel, wAdd, wLocation)	
 		select s.wAgentCodeIn, s.wAgentCodeIn05, s.wAgentLevel05, 'AGENT', s.wEffectYearMth, s.wExpireYearMth, '', null, 'Y', 5
-			From eSettleItemSet s 
+			From eSettleItemSetV2 s 
 				Left join test.zSettleItemSetLevel v on v.wAgentCodeIn=s.wAgentCodeIn And v.wLvlAgentCodeIn=s.wAgentCodeIn05
 			Where s.wType = 'I' And s.wAgentCodeIn05 !=''
 				And (@pAgentCodeIn ='' or s.wAgentCodeIn = @pAgentCodeIn) And s.wExpireYearMth=''	
@@ -121,7 +123,7 @@ BEGIN
 	Insert into test.zSettleItemSetLevel
 		(wAgentCodeIn, wLvlAgentCodeIn, wAgentLevel, wType, wEffectYearMth, wExpireYearMth, wIsShareGrp, wShareLevel, wAdd, wLocation)	
 		select s.wAgentCodeIn, s.wAgentCodeIn06, s.wAgentLevel06, 'AGENT', s.wEffectYearMth, s.wExpireYearMth, '', null, 'Y', 6
-			From eSettleItemSet s 
+			From eSettleItemSetV2 s 
 				Left join test.zSettleItemSetLevel v on v.wAgentCodeIn=s.wAgentCodeIn And v.wLvlAgentCodeIn=s.wAgentCodeIn06
 			Where s.wType = 'I' And s.wAgentCodeIn06 !=''
 				And (@pAgentCodeIn ='' or s.wAgentCodeIn = @pAgentCodeIn) And s.wExpireYearMth=''	
@@ -132,7 +134,7 @@ BEGIN
 	Insert into test.zSettleItemSetLevel
 		(wAgentCodeIn, wLvlAgentCodeIn, wAgentLevel, wType, wEffectYearMth, wExpireYearMth, wIsShareGrp, wShareLevel, wAdd, wLocation)	
 		select s.wAgentCodeIn, s.wAgentCodeIn07, s.wAgentLevel07, 'AGENT', s.wEffectYearMth, s.wExpireYearMth, '', null, 'Y', 7
-			From eSettleItemSet s 
+			From eSettleItemSetV2 s 
 				Left join test.zSettleItemSetLevel v on v.wAgentCodeIn=s.wAgentCodeIn And v.wLvlAgentCodeIn=s.wAgentCodeIn07
 			Where s.wType = 'I' And s.wAgentCodeIn07 !=''
 				And (@pAgentCodeIn ='' or s.wAgentCodeIn = @pAgentCodeIn) And s.wExpireYearMth=''	
@@ -143,7 +145,7 @@ BEGIN
 	Insert into test.zSettleItemSetLevel
 		(wAgentCodeIn, wLvlAgentCodeIn, wAgentLevel, wType, wEffectYearMth, wExpireYearMth, wIsShareGrp, wShareLevel, wAdd, wLocation)	
 		select s.wAgentCodeIn, s.wAgentCodeIn08, s.wAgentLevel08, 'AGENT', s.wEffectYearMth, s.wExpireYearMth, '', null, 'Y', 8
-			From eSettleItemSet s 
+			From eSettleItemSetV2 s 
 				Left join test.zSettleItemSetLevel v on v.wAgentCodeIn=s.wAgentCodeIn And v.wLvlAgentCodeIn=s.wAgentCodeIn08
 			Where s.wType = 'I' And s.wAgentCodeIn08 !=''
 				And (@pAgentCodeIn ='' or s.wAgentCodeIn = @pAgentCodeIn) And s.wExpireYearMth=''	
@@ -154,7 +156,7 @@ BEGIN
 	Insert into test.zSettleItemSetLevel
 		(wAgentCodeIn, wLvlAgentCodeIn, wAgentLevel, wType, wEffectYearMth, wExpireYearMth, wIsShareGrp, wShareLevel, wAdd, wLocation)	
 		select s.wAgentCodeIn, s.wAgentCodeIn09, s.wAgentLevel09, 'AGENT', s.wEffectYearMth, s.wExpireYearMth, '', null, 'Y', 9
-			From eSettleItemSet s 
+			From eSettleItemSetV2 s 
 				Left join test.zSettleItemSetLevel v on v.wAgentCodeIn=s.wAgentCodeIn And v.wLvlAgentCodeIn=s.wAgentCodeIn09
 			Where s.wType = 'I' And s.wAgentCodeIn09 !=''
 				And (@pAgentCodeIn ='' or s.wAgentCodeIn = @pAgentCodeIn) And s.wExpireYearMth=''	
@@ -165,7 +167,7 @@ BEGIN
 	Insert into test.zSettleItemSetLevel
 		(wAgentCodeIn, wLvlAgentCodeIn, wAgentLevel, wType, wEffectYearMth, wExpireYearMth, wIsShareGrp, wShareLevel, wAdd, wLocation)	
 		select s.wAgentCodeIn, s.wAgentCodeIn10, s.wAgentLevel10, 'AGENT', s.wEffectYearMth, s.wExpireYearMth, '', null, 'Y', 10
-			From eSettleItemSet s 
+			From eSettleItemSetV2 s 
 				Left join test.zSettleItemSetLevel v on v.wAgentCodeIn=s.wAgentCodeIn And v.wLvlAgentCodeIn=s.wAgentCodeIn10
 			Where s.wType = 'I' And s.wAgentCodeIn10 !=''
 				And (@pAgentCodeIn ='' or s.wAgentCodeIn = @pAgentCodeIn) And s.wExpireYearMth=''	
@@ -176,7 +178,7 @@ BEGIN
 	Insert into test.zSettleItemSetLevel
 		(wAgentCodeIn, wLvlAgentCodeIn, wAgentLevel, wType, wEffectYearMth, wExpireYearMth, wIsShareGrp, wShareLevel, wAdd, wLocation)	
 		select s.wAgentCodeIn, s.wIntroducerCodeIn01, 99, 'INTRO1', s.wEffectYearMth, s.wExpireYearMth, '', null, 'Y', 97
-			From eSettleItemSet s 
+			From eSettleItemSetV2 s 
 			Where s.wType = 'I' And s.wIntroducerCodeIn01 !='' 
 				And (@pAgentCodeIn ='' or s.wAgentCodeIn = @pAgentCodeIn) And s.wExpireYearMth=''	 
 			Group by s.wAgentCodeIn, s.wIntroducerCodeIn01, s.wEffectYearMth, s.wExpireYearMth
@@ -185,7 +187,7 @@ BEGIN
 	Insert into test.zSettleItemSetLevel
 		(wAgentCodeIn, wLvlAgentCodeIn, wAgentLevel, wType, wEffectYearMth, wExpireYearMth, wIsShareGrp, wShareLevel, wAdd, wLocation)	
 		select s.wAgentCodeIn, s.wIntroducerCodeIn02, 99, 'INTRO2', s.wEffectYearMth, s.wExpireYearMth, '', null, 'Y', 98
-			From eSettleItemSet s 
+			From eSettleItemSetV2 s 
 			where s.wType = 'I' And s.wIntroducerCodeIn02 !='' 
 				And (@pAgentCodeIn ='' or s.wAgentCodeIn = @pAgentCodeIn) And s.wExpireYearMth=''		
 			Group by s.wAgentCodeIn, s.wIntroducerCodeIn02, s.wEffectYearMth, s.wExpireYearMth;
@@ -194,7 +196,7 @@ BEGIN
 	Insert into test.zSettleItemSetLevel
 		(wAgentCodeIn, wLvlAgentCodeIn, wAgentLevel, wType, wEffectYearMth, wExpireYearMth, wIsShareGrp, wShareLevel, wAdd, wLocation)	
 		select s.wAgentCodeIn, s.wRewardsCodeIn01, 99, 'REWARD1', s.wEffectYearMth, s.wExpireYearMth, '', null, 'Y', 98
-			From eSettleItemSet s 
+			From eSettleItemSetV2 s 
 			where s.wType = 'I' And s.wRewardsCodeIn01 !='' 
 				And (@pAgentCodeIn ='' or s.wAgentCodeIn = @pAgentCodeIn) And s.wExpireYearMth=''		
 			Group by s.wAgentCodeIn, s.wRewardsCodeIn01, s.wEffectYearMth, s.wExpireYearMth;

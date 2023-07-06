@@ -433,6 +433,15 @@ BEGIN
 			LEFT JOIN cteAgentFollow caf ON maf.wAgentCodeIn = caf.wAgentCodeIn
 			WHERE maf.wStatus = 'A' AND maf.wYearMth = '' AND caf.wAgentCodeIn IS NULL
 
+			---OP#40963 下線戶口(第3層以下既戶口)copy去下個月既時候 唔會將業績歸屬變成Y
+			UPDATE mafd SET mafd.wIsComm = 'N'
+			FROM dbo.mAgentFollow maf 
+			INNER JOIN dbo.mAgentFollowDtl mafd ON maf.RowID = mafd.wAgentFollowRid AND mafd.wStatus = maf.wStatus AND mafd.wYearMth = maf.wYearMth 
+			INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = maf.wAgentCodeIn  AND ma.wAgentLevel>3
+			INNER JOIN dbo.mDepartment md ON md.wCode = 'DEVELOP' AND md.RowID = maf.wDeptRid
+			WHERE maf.wStatus = 'A' AND maf.wYearMth = ''
+
+
 		--SELECT * FROM #stmpTeam st
 		--SELECT * FROM #stmpTeamMembers stm
 		--SELECT * FROM #stmpAgentFollow saf

@@ -168,10 +168,14 @@ BEGIN
 		SET @sQueryType = 'SMS_SUNPEOPLE'
 	ELSE IF @pApiName LIKE 'SUNERP_API%'
 		SET @sQueryType = 'SUNERP_API'
-	ELSE IF @pApiName = 'SYNC_CREDIT_NOTICE'
+	ELSE IF @pApiName IN ('SYNC_CREDIT_NOTICE', 'SetPitShiftCut','RemoveAgentFollow')
 		SET @sQueryType = 'MARYOTHER'
+	ELSE IF @pApiName = 'CRM_Api_SunPeopleAssistantMonitorSummary'
+		SET @sQueryType = 'CRM'
 	ELSE IF @pApiName LIKE 'SunFace%'
 		SET @sQueryType = 'SUNFACE'
+	ELSE IF @pApiName = 'SFAPPS_API_AgentMessage' --2020-09-15, SFApps Push notification
+		SET @sQueryType = 'SMS_SFAPPS'
 	ELSE IF @pApiName = 'SMS_SC' BEGIN
 		SET @sQueryType = 'SMS_SC';
 		--SET @sQueryType = 'SMS_UO';
@@ -275,6 +279,7 @@ Begin Catch
 End Catch
 ExitWrite:
 END
+
 
 
 

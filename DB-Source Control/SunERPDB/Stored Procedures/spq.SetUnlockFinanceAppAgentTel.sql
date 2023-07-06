@@ -13,8 +13,6 @@ CREATE PROCEDURE [spq].[SetUnlockFinanceAppAgentTel]
 
 	EXEC [spq].[SetUnlockFinanceAppAgentTel] @pAgentCodeIn = '1000010856', @pDialCode = '853', @pTel = '66660000', @pLockType = 'ACCOUNT_LOCK', @pUpdBy = 0, @pErrCode = 0, @pErrMsg = ''
 
-
-
 	EXEC [spq].[SetUnlockFinanceAppAgentTel] @pAgentCodeIn = '1000010053', @pDialCode = '86', @pTel = '99999999', @pLockType = 'OTP_LOCK', @pUpdBy = 0, @pErrCode = 0, @pErrMsg = ''
 	EXEC [spq].[SetUnlockFinanceAppAgentTel] @pAgentCodeIn = '1000010053', @pDialCode = '86', @pTel = '99999999', @pLockType = 'IVR_LOCK', @pUpdBy = 0, @pErrCode = 0, @pErrMsg = ''
 */
@@ -23,6 +21,7 @@ CREATE PROCEDURE [spq].[SetUnlockFinanceAppAgentTel]
 	@pTel				VARCHAR(20),
 	@pLockType          VARCHAR(50), -- ACCOUNT_LOCK, IVR_LOCK, OTP_LOCK, OTP_RESET_LOCK
 	@pUpdBy             BIGINT,
+	@pAppType			VARCHAR(20), --2021 Add AppType,OP#41838
 
 	@pErrCode			INT				OUTPUT,
     @pErrMsg			NVARCHAR(200)	OUTPUT
@@ -94,9 +93,10 @@ BEGIN
 
 				SELECT TOP (1) *
 				INTO #sTmpAppsLoginStatus
-				FROM [dbo].[FinanceAppsLoginStatus] als
+				FROM [dbo].FinAppLoginStatus als --OP#41838, use FinAppLoginStatus replace [FinanceAppsLoginStatus]
 				WHERE DialCode = @pDialCode
 				AND Tel = @pTel
+				AND als.AppType = @pAppType --OP#41838, add AppType
 				--AND als.AgentCodeIn = '' 
 				AND (als.AppsLastLock >= als.AppsLastFreeLock OR als.AppsLastFreeLock IS NULL) 
 				AND (als.AppsLastLock >= DATEADD(MINUTE, -15, @sNow) AND als.AppsLastLockContinueFailCnt = 5) OR  --鎖15分鐘，
@@ -113,7 +113,7 @@ BEGIN
 				SET @sSetAppsLoginStatusJson = (
 					SELECT DialCode,
 						   Tel,
-						   AgentCodeIn,
+						   AppType,--AgentCodeIn, ----OP#41838, use AppType replace AgentCodeIn, ref: [apiSet].[FinApp_UnlockAgentTel]
 						   CrtTimestamp,
 						   AppsLoginContinueFailCnt = 0,
 						   AppsLastLoginSuccess,
@@ -131,7 +131,7 @@ BEGIN
 
 				SELECT DialCode,
 						   Tel,
-						   AgentCodeIn,
+						   AppType,--AgentCodeIn, ----OP#41838, use AppType replace AgentCodeIn
 						   CrtTimestamp,
 						   AppsLoginContinueFailCnt = 0,
 						   AppsLastLoginSuccess,
@@ -178,6 +178,7 @@ BEGIN
 				WHERE aat.AgentCodeIn = ISNULL(@pAgentCodeIn, '') AND
 					  aat.DialCode = ISNULL(@pDialCode, '') AND
 					  aat.Tel = ISNULL(@pTel, '') AND
+					  aat.AppType = ISNULL(@pAppType, '') AND --OP#41838, add AppType
 					  aatd.ProcessID LIKE @pLockType+'%' AND 
 					  unlockinfo.StartDateTime IS NULL AND (
 						  (aatd.StartDateTime >= DATEADD(MINUTE, @sFailLockTime * -1, @sNow) AND aatd.ProcessID = 'OTP_LOCK') OR
@@ -224,6 +225,7 @@ BEGIN
 					COMMIT;
 			END
 	    END
+
 	END TRY
 	BEGIN CATCH
 			DECLARE @sErrorNum			INT,
@@ -256,5 +258,4 @@ BEGIN
 	 IF OBJECT_ID('tempdb..#sTmpAppsLoginStatus') IS NOT NULL
         DROP TABLE #sTmpAppsLoginStatus
 END
-
 GO

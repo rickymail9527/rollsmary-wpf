@@ -68,7 +68,7 @@ BEGIN
 							 eust.wDialCode = @pDialCode AND
 							 eust.wTel = @pTel AND
 							 eust.wType IN ('AGENT','AUTH') AND
-							 ma.wStatus = 'A' AND
+							 ma.wStatus IN ('A', 'I') AND
 							 ma.wType IN ('AGENT','AUTH') AND
 							 eust.wStatus <> 'T')
 		BEGIN

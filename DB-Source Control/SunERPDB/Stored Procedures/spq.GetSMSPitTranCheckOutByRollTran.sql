@@ -35,7 +35,10 @@ BEGIN
            IIF(ISNULL(ptc.CustType, '') = 'TELBCUST' AND pt.PlayType NOT LIKE '%TEL%', 'TEL', pt.PlayType)                                 AS PlayType,
            pts.UUID,
            pt.AgentType                                                                                                                    AS CustAgentType,
-           pt.PitAuthType                                                                                                                  AS PitAuthType
+           pt.PitAuthType                                                                                                                  AS PitAuthType,
+		   pt.IsAnonymous,
+		   pt.AnonymousName,
+		   ert.wIsHiddenPlay AS IsHiddenPlay
     FROM dbo.PitTran                  AS pt WITH (NOLOCK)
     LEFT JOIN dbo.PitTranSMS          AS pts
         ON pts.PitTranRID = pt.RowID
@@ -67,6 +70,8 @@ BEGIN
         ON ma.RowID = ptc.ReferRID
     LEFT JOIN RollsMary.dbo.mCustomer AS mc WITH (NOLOCK)
         ON mc.RowID = ptc.ReferRID
+	LEFT JOIN RollsMary.dbo.eRollTran ert
+		ON pt.RollTranNo = ert.wTranNo
     WHERE pt.RollTranNo = @pRollTranNo
           AND pt.RecStatus <> 'D'
           AND

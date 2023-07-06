@@ -65,7 +65,7 @@ BEGIN
 	LEFT JOIN RollsMary.dbo.mAgent AS ma
 	ON ma.wAgentCodeIn = cga.AgentCodeIn
 	LEFT JOIN RollsMary.dbo.mUsr AS mu
-	ON mu.RowID = cg.UpdBy
+	ON mu.RowID = cga.UpdBy
 	WHERE cg.RecStatus = 'A'
 	
 	

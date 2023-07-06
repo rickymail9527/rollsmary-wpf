@@ -58,7 +58,7 @@ CREATE PROCEDURE [spa].[SetProcessBFTran]
 	                    wSettleInstantTranNo varchar(20),wFxRate numeric(12, 4),wInAmtHKD numeric(18, 4),wOutAmtHKD numeric(18, 4),wTotSetAmtHKD numeric(18, 4),
 	                    wExpGroup varchar(10),wGuid varchar(30),wPointType varchar(20),wMonthlyInterestRID bigint,wIsTransfer char(1), wYear varchar(4), wMonth varchar(2)
 	    )
-
+		
 		--OP#25788 Feature 積分累數記錄  
 		--永利才可以新增"永利通用/永利不通用"積分（mCompary - wDrinkGrp = 1）
 		IF(@pActionType = 'I' AND EXISTS(SELECT 1 FROM #sDataSetProcess ds INNER JOIN dbo.mCompany mc ON ds.wCompNo = mc.wCompNo WHERE mc.wDrinkGrp <> 1 AND ds.wPointType  IN('WYNN_POINT','WYNN_NONSHARE_POINT')))
@@ -77,7 +77,7 @@ CREATE PROCEDURE [spa].[SetProcessBFTran]
 			-- R# #33703
 			AND msp.wYear = ebt.wYear
 			AND msp.wMonth = ebt.wMonth
-
+		
 		--WHERE 
 			--SUBSTRING(msp.wPeriodCodeIn,0, 9) = SUBSTRING(ebt.wPeriodCodeIn,0, 9)
 			--AND msp.wPeriodCodeIn <> ebt.wPeriodCodeIn
@@ -99,7 +99,7 @@ CREATE PROCEDURE [spa].[SetProcessBFTran]
 			-- R# #33703
 			AND msp.wYear = ebt.wYear
 			AND msp.wMonth = ebt.wMonth
-
+			
 		--WHERE 
 		--	SUBSTRING(msp.wPeriodCodeIn,0, 9) = SUBSTRING(wPeriodCodeIn_Process,0, 9)
 		--	AND msp.wPeriodCodeIn <> wPeriodCodeIn_Process
@@ -108,7 +108,7 @@ CREATE PROCEDURE [spa].[SetProcessBFTran]
 		SELECT @pXML = (SELECT * FROM #sDataSetProcess FOR XML RAW('Record'), ROOT('DataSet'));
 		-- End
 
-
+		SELECT @pXML
 		DECLARE @rRowID bigint;
 	    IF @pActionType = 'R'
 		BEGIN
@@ -178,6 +178,7 @@ CREATE PROCEDURE [spa].[SetProcessBFTran]
 			FETCH NEXT FROM cur1 INTO @cRowID, @cOutAmt ,@cOutAmtHKD,@cDate,@cCompNo,@cAgentCodeIn,@cCurrCode,@cItemGrp,@cBFRID,@cUpdBy,@cCageCodeIn,@cUpdDt,@cFxRate,@cPeriodCodeIn_Process,@cPointType
 			WHILE @@FETCH_STATUS = 0
 			BEGIN
+				
 				IF @sIsSingleRtn = 1 --ioUpdateBfTranSingle
 				BEGIN
 					SET @setAmt = 0;

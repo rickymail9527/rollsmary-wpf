@@ -24,15 +24,16 @@ BEGIN
 	@sCompNo			INT = @pCompNo,
 	@sCageCodeIn		VARCHAR(14) = @pCageCodeIn,
 	@sFollowBy			BIGINT = @pFollowBy,
-	@sIsShiftCut		CHAR(1) = @pIsShiftCut		-- 'Y' - 圍數用, 'N' - 平時用
+	@sIsShiftCut		CHAR(1) = @pIsShiftCut,		-- 'Y' - 圍數用, 'N' - 平時用
+	@sAgentJson			NVARCHAR(MAX)
 
 	/*
 	DECLARE @sResult TABLE (
 		AgentCodeIn			VARCHAR(14),
-		LabelCode			VARCHAR(20),
-		LabelName			NVARCHAR(50),
-		TagColor			VARCHAR(15),
-		FontColor			VARCHAR(15),
+		LabelCode			VARCHAR(30),
+		LabelName			NVARCHAR(100),
+		TagColor			VARCHAR(10),
+		FontColor			VARCHAR(10),
 	)
 	--*/
 
@@ -44,6 +45,18 @@ BEGIN
 	CREATE TABLE #sDataList (	
 		AgentCodeIn			VARCHAR(14),		
 		TableRID			BIGINT		
+	)
+
+	CREATE TABLE #sAgentLabelSnapshotRtnList (	
+		AgentCodeIn  VARCHAR(14),
+		LabelCode	 varchar(30),
+		LabelTitle   nvarchar(100),
+		BackgroundColor	VARCHAR(10),
+		FontColor		VARCHAR(10),
+		DeptCode	 varchar(30),
+		LineGrp		 nvarchar(10),
+		LabelType	 varchar(50),
+		Lang		 varchar(5)
 	)
 
 	CREATE TABLE #sPitTranList (
@@ -60,21 +73,21 @@ BEGIN
 	)
 
 	-- new temp tables
-	CREATE TABLE #sGetAgentLabel(
-		AgentCodeIn			VARCHAR(14),
-		LabelCode			VARCHAR(20),
-		LabelName			NVARCHAR(50),
-		TagColor			VARCHAR(15),
-		FontColor			VARCHAR(15)
-	)
+	--CREATE TABLE #sGetAgentLabel(
+	--	AgentCodeIn			VARCHAR(14),
+	--	LabelCode			VARCHAR(20),
+	--	LabelName			NVARCHAR(50),
+	--	TagColor			VARCHAR(15),
+	--	FontColor			VARCHAR(15)
+	--)
 
-	CREATE TABLE #sGetPitAgentLabel(
-		AgentCodeIn			VARCHAR(14),
-		LabelCode			VARCHAR(20),
-		LabelName			NVARCHAR(50),
-		TagColor			VARCHAR(15),
-		FontColor			VARCHAR(15)
-	)
+	--CREATE TABLE #sGetPitAgentLabel(
+	--	AgentCodeIn			VARCHAR(14),
+	--	LabelCode			VARCHAR(20),
+	--	LabelName			NVARCHAR(50),
+	--	TagColor			VARCHAR(15),
+	--	FontColor			VARCHAR(15)
+	--)
 
 	-- added on 22/05/2019
 	-- this temp table stores all agentcodeins with NEWAGENT Label that are retrieved from spq.GetAgentLabel
@@ -209,84 +222,64 @@ BEGIN
 			sptl.PitTranRID IS NULL
 	END
 	
-	SET @sXML = (
-		SELECT 
-			DISTINCT sr.AgentCodeIn	 
-		FROM #sDataList sr
-		LEFT JOIN #sFollowList sfl
-			ON sfl.TableRID = sr.TableRID
-		WHERE
-			(@sIsShiftCut = 'N' OR 
-			(@sIsShiftCut = 'Y' AND sfl.TableRID IS NOT NULL))
-		 for xml raw('Record'),root('DataSet'))  
 
-		 
-	INSERT INTO #sGetAgentLabel
+	SET @sAgentJson = (
+					SELECT DISTINCT 
+						AgentCodeIn AS AgentCodeIn						
+					FROM #sDataList sr
+						LEFT JOIN #sFollowList sfl
+						ON sfl.TableRID = sr.TableRID
+					WHERE
+						(@sIsShiftCut = 'N' OR 
+						(@sIsShiftCut = 'Y' AND sfl.TableRID IS NOT NULL))
+					FOR JSON AUTO, INCLUDE_NULL_VALUES
+					);
+
+				
+
+	INSERT INTO #sAgentLabelSnapshotRtnList
 	(
 	    AgentCodeIn,
 	    LabelCode,
-	    LabelName,
-	    TagColor,
-	    FontColor
+	    LabelTitle,
+	    BackgroundColor,
+	    FontColor,
+	    DeptCode,
+	    LineGrp,
+	    LabelType,
+		Lang
 	)
-	EXEC spq.GetAgentLabel @pXML = @sXML -- xml
 
+	EXEC spq.GetAgentLabelSnapshotList @pJson = @sAgentJson,     -- nvarchar(max)
+									    @pLabelType = 'PIT', -- varchar(50)
+									    @pDeptCode = '',  -- varchar(30)
+									    @pLineGrp = N'',  -- nvarchar(10)
+									    @pLang = '',       -- varchar(5)
+										@pCompNo = @sCompNo
+
+	-- OP# 44543 場面系統新增現金客標籤
+	INSERT INTO #sAgentLabelSnapshotRtnList
+	(
+	    AgentCodeIn,
+	    LabelCode,
+	    LabelTitle,
+	    BackgroundColor,
+	    FontColor,
+	    DeptCode,
+	    LineGrp,
+	    LabelType,
+		Lang
+	)
+	EXEC spq.GetCashCustLabelList @pJson = @sAgentJson -- nvarchar(max)
 	
-	-- get a list of agents that doesn't not have NEWAGENT label in spq.GetAgentLabel
-	-- #sNewAgentFilterList
-	-- temp table for filtering out NEWAGENT
-	INSERT INTO #sNewAgentFilterList
-	(
-	    AgentCodeIn
-	)
-	SELECT
-		AgentCodeIn
-	FROM #sGetAgentLabel sgal
-	WHERE sgal.LabelCode = 'NEWAGENT'
 
-	-- prepare xml for spq.GetPitAgentLabel
-	SET @sPitAgentLabelXML = (
-		SELECT 
-			DISTINCT sr.AgentCodeIn	 
-		FROM #sDataList sr
-		LEFT JOIN #sFollowList sfl
-			ON sfl.TableRID = sr.TableRID
-		LEFT JOIN #sNewAgentFilterList snafl
-		ON snafl.AgentCodeIn = sr.AgentCodeIn
-		WHERE
-			(@sIsShiftCut = 'N' OR 
-			(@sIsShiftCut = 'Y' AND sfl.TableRID IS NOT NULL))
-			AND snafl.AgentCodeIn IS NULL -- this means only agents with no NEWAGENT label is selected
-		for xml raw('Record'),root('DataSet'))  
-		
-
-	INSERT INTO #sGetPitAgentLabel
-	(
-	    AgentCodeIn,
-	    LabelCode,
-	    LabelName,
-	    TagColor,
-	    FontColor
-	)
-	EXEC spq.GetPitAgentLabel @pXML = @sPitAgentLabelXML , @pCompNo = @sCompNo , @pCageCodeIn = @sCageCodeIn
-
-	SELECT
-		AgentCodeIn,
-		LabelCode,
-		LabelName,
-		TagColor,
-		FontColor 
-	FROM
-	#sGetPitAgentLabel
-	UNION ALL
-	SELECT
-		AgentCodeIn,
-		LabelCode,
-		LabelName,
-		TagColor,
-		FontColor 
-	FROM
-	#sGetAgentLabel
+	SELECT DISTINCT
+		salsrl.AgentCodeIn,
+		salsrl.LabelCode,
+		salsrl.LabelTitle AS LabelName,
+		salsrl.BackgroundColor AS TagColor,
+		salsrl.FontColor 
+	FROM #sAgentLabelSnapshotRtnList AS salsrl
 
 
 
@@ -302,10 +295,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sNewAgentFilterList') IS NOT NULL 
 		DROP TABLE #sNewAgentFilterList
 
-	IF OBJECT_ID('tempdb..#sGetAgentLabel') IS NOT NULL 
-		DROP TABLE #sGetAgentLabel
-	IF OBJECT_ID('tempdb..#sGetPitAgentLabel') IS NOT NULL 
-		DROP TABLE #sGetPitAgentLabel
+
 
 END
 

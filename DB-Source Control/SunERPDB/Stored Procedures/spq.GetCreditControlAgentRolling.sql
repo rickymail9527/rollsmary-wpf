@@ -6,6 +6,8 @@ CREATE PROCEDURE [spq].[GetCreditControlAgentRolling]
     (
 	/*
 	版面: 信貸 - 業績紀錄 - 轉碼
+	2020-06-28 OP#29498, eSettleItemSet 改為用 eSettleItemSetV2， 去掉wPlayType & join
+
 	EXEC spq.GetCreditControlAgentRolling '1000031235','201510','Y', 1, 20
 	EXEC spq.GetCreditControlAgentRolling '1000031235','201510','N', 1, 20
 	*/
@@ -188,7 +190,7 @@ AS
 				--2018-09-13 OP#21076->R#51786 佣金差LOGIC 修改
 				esis.wCommRate02+esis.wCommRate10 AS wShareCommRate,
 				esis.wCommRate10
-			FROM RollsMary.dbo.eSettleItemSet esis
+			FROM RollsMary.dbo.eSettleItemSetV2 esis
 			WHERE esis.wType = 'D'
 				AND esis.wExpireYearMth = ''
 				AND esis.wLineGrp = ''
@@ -206,7 +208,7 @@ AS
 					esis.wCageCodeIn,
 					esis.wCurrCode,
 					esis.wRollTypeCode,
-					esis.wPlayType,
+					--esis.wPlayType,
 					esis.wAgentCodeIn,
 					--2018-09-13 OP#21076->R#51786 佣金差LOGIC 修改
 					-- RollsMary.dbo.fnGetSettleItemSetBasicRate(esis.wAgentCodeIn,esis.wAgentCodeIn02,esis.wAgentCodeIn10,esis.wCommRate02,esis.wCommRate10,csis.wShareCommRate,csis.wCommRate10) AS wBasicRate,
@@ -217,7 +219,7 @@ AS
 				    RollsMary.dbo.fnGetSettleItemSetBasicRateV2(esis.wAgentCodeIn,esis.wAgentCodeIn02,esis.wAgentCodeIn03,esis.wAgentCodeIn10,hcpt.wAgentCodeInCapital,esis.wCommRate02,esis.wCommRate03,esis.wCommRate10,ISNULL(csis.wShareCommRate,0),ISNULL(csis.wCommRate10,0)) AS wBasicRate,
 					RollsMary.dbo.fnGetSettleItemSetIOURateDiffV2(esis.wAgentCodeIn,esis.wAgentCodeIn02,esis.wAgentCodeIn03,esis.wAgentCodeIn10,hcpt.wAgentCodeInCapital,esis.wCommRate02,esis.wCommRate03,esis.wCommRate10,ISNULL(csis.wShareCommRate,0),ISNULL(csis.wCommRate10,0)) AS wIOURateDiff
 				FROM cteSettleItemSet csis
-				INNER JOIN RollsMary.dbo.eSettleItemSet esis
+				INNER JOIN RollsMary.dbo.eSettleItemSetV2 esis
 					ON esis.wCompNo = csis.wCompNo
 						AND esis.wCageCodeIn = csis.wCageCodeIn
 						AND esis.wRollTypeCode = csis.wRollTypeCode
@@ -233,9 +235,9 @@ AS
 					AND esis.wStatus = 'C'
 				),
 			cteAllIOURateDiffGroup AS(  --2018-09-06 IOURateDiff加上Group by , 因為有重復
-				  SELECT  aird.wCompNo,aird.wCageCodeIn,aird.wAgentCodeIn,aird.wCurrCode,aird.wRollTypeCode,aird.wPlayType,MAX(aird.wBasicRate) AS wBasicRate,MAX(aird.wIOURateDiff) AS wIOURateDiff
+				  SELECT  aird.wCompNo,aird.wCageCodeIn,aird.wAgentCodeIn,aird.wCurrCode,aird.wRollTypeCode,MAX(aird.wBasicRate) AS wBasicRate,MAX(aird.wIOURateDiff) AS wIOURateDiff
 					FROM cteAllIOURateDiff aird
-					GROUP BY aird.wCompNo,aird.wCageCodeIn,aird.wAgentCodeIn,aird.wCurrCode,aird.wRollTypeCode,aird.wPlayType				
+					GROUP BY aird.wCompNo,aird.wCageCodeIn,aird.wAgentCodeIn,aird.wCurrCode,aird.wRollTypeCode--,aird.wPlayType				
 			),
 			cteIOURateDiffList AS(
 			SELECT 
@@ -257,7 +259,7 @@ AS
 					AND esis.wCurrCode = rtdir.wCurrCode
 					AND esis.wRollTypeCode = rtdir.wRollTypeCode
 					AND esis.wAgentCodeIn = rtdir.wAgentCodeIn
-					AND esis.wPlayType = rtdir.wPlayType	
+					--AND esis.wPlayType = rtdir.wPlayType	
 			),
 		  cteIOURateDiffAmt AS(
 			SELECT wTotBasicRateAmount = SUM(CASE WHEN  ird.wIsIOUOverdue = 'N' AND (@sIsDisableCheckStartDate = 'Y' OR ird.wCurDateTime >= @sShiftStartDateTime) THEN  IIF(ird.wIOURateDiff < 0, ird.wBasicRate - ird.wIOURateDiff,ird.wBasicRate) * ird.wAmount ELSE 0 END),
@@ -435,7 +437,7 @@ AS
 				--2018-09-13 OP#21076->R#51786 佣金差LOGIC 修改
 				esis.wCommRate02+esis.wCommRate10 AS wShareCommRate,
 				esis.wCommRate10
-			FROM RollsMary.dbo.eSettleItemSet esis
+			FROM RollsMary.dbo.eSettleItemSetV2 esis
 			WHERE esis.wType = 'D'
 				AND esis.wExpireYearMth = ''
 				AND esis.wLineGrp = ''
@@ -453,7 +455,7 @@ AS
 					esis.wCageCodeIn,
 					esis.wCurrCode,
 					esis.wRollTypeCode,
-					esis.wPlayType,
+					--esis.wPlayType,
 					esis.wAgentCodeIn,
 					--2018-09-13 OP#21076->R#51786 佣金差LOGIC 修改
 					-- dbo.fnGetSettleItemSetBasicRate(esis.wAgentCodeIn,esis.wAgentCodeIn02,esis.wAgentCodeIn10,esis.wCommRate02,esis.wCommRate10,csis.wShareCommRate,csis.wCommRate10) AS wBasicRate,
@@ -464,7 +466,7 @@ AS
 				    RollsMary.dbo.fnGetSettleItemSetBasicRateV2(esis.wAgentCodeIn,esis.wAgentCodeIn02,esis.wAgentCodeIn03,esis.wAgentCodeIn10,hcpt.wAgentCodeInCapital,esis.wCommRate02,esis.wCommRate03,esis.wCommRate10,ISNULL(csis.wShareCommRate,0),ISNULL(csis.wCommRate10,0)) AS wBasicRate,
 					RollsMary.dbo.fnGetSettleItemSetIOURateDiffV2(esis.wAgentCodeIn,esis.wAgentCodeIn02,esis.wAgentCodeIn03,esis.wAgentCodeIn10,hcpt.wAgentCodeInCapital,esis.wCommRate02,esis.wCommRate03,esis.wCommRate10,ISNULL(csis.wShareCommRate,0),ISNULL(csis.wCommRate10,0)) AS wIOURateDiff
 				FROM cteSettleItemSet csis
-				INNER JOIN RollsMary.dbo.eSettleItemSet esis
+				INNER JOIN RollsMary.dbo.eSettleItemSetV2 esis
 					ON esis.wCompNo = csis.wCompNo
 						AND esis.wCageCodeIn = csis.wCageCodeIn
 						AND esis.wRollTypeCode = csis.wRollTypeCode
@@ -480,9 +482,9 @@ AS
 					AND esis.wStatus = 'C'
 				),
 			cteAllIOURateDiffGroup AS(  --2018-09-06 IOURateDiff加上Group by , 因為有重復
-				  SELECT  aird.wCompNo,aird.wCageCodeIn,aird.wAgentCodeIn,aird.wCurrCode,aird.wRollTypeCode,aird.wPlayType,MAX(aird.wBasicRate) AS wBasicRate,MAX(aird.wIOURateDiff) AS wIOURateDiff
+				  SELECT  aird.wCompNo,aird.wCageCodeIn,aird.wAgentCodeIn,aird.wCurrCode,aird.wRollTypeCode,MAX(aird.wBasicRate) AS wBasicRate,MAX(aird.wIOURateDiff) AS wIOURateDiff
 					FROM cteAllIOURateDiff aird
-					GROUP BY aird.wCompNo,aird.wCageCodeIn,aird.wAgentCodeIn,aird.wCurrCode,aird.wRollTypeCode,aird.wPlayType				
+					GROUP BY aird.wCompNo,aird.wCageCodeIn,aird.wAgentCodeIn,aird.wCurrCode,aird.wRollTypeCode--,aird.wPlayType				
 			),
 			cteIOURateDiffList AS(
 			SELECT 
@@ -504,7 +506,7 @@ AS
 					AND esis.wCurrCode = rtdir.wCurrCode
 					AND esis.wRollTypeCode = rtdir.wRollTypeCode
 					AND esis.wAgentCodeIn = rtdir.wAgentCodeIn
-					AND esis.wPlayType = rtdir.wPlayType
+					--AND esis.wPlayType = rtdir.wPlayType  --2020-06-28 OP#29498, eSettleItemSet 改為用 eSettleItemSetV2， 去掉wPlayType
 			),
 		  cteIOURateDiffAmt AS(
 			SELECT wTotBasicRateAmount = SUM(CASE WHEN  ird.wIsIOUOverdue = 'N' AND (@sIsDisableCheckStartDate = 'Y' OR ird.wCurDateTime >= @sShiftStartDateTime) THEN  IIF(ird.wIOURateDiff < 0, ird.wBasicRate - ird.wIOURateDiff,ird.wBasicRate) * ird.wAmount ELSE 0 END),

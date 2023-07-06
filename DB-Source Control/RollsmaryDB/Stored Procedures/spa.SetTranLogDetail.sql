@@ -28,7 +28,7 @@ BEGIN
 	    RowID		BIGINT
 	)
 
-	--SELECT RowID FROM @sReturnRowID RETURN 
+--	SELECT RowID FROM @sReturnRowID RETURN 
 	        
 	SET @sBeginTranCount = @@trancount;
 	SELECT @pErrCode = 0, @pErrMsg = '';
@@ -40,7 +40,7 @@ BEGIN
 	    wRowNum = ROW_NUMBER() OVER(ORDER BY wCurDateTime), 
 	    *
 	INTO
-	    #sDataSet
+	    #sDataSet_TranLogDetail
 	FROM OPENXML (@sDocHandle, 'DataSet/Record', 1)
 	WITH (
 		RowID bigint,wType NVARCHAR(50), wObjectName NVARCHAR(50),wAction varchar(10),wOldValue nvarchar(max),
@@ -57,14 +57,14 @@ BEGIN
 	        
 	    IF @pActionType = 'I' BEGIN
 			-- Set RowID by Sequence
-			UPDATE #sDataSet SET RowID = 0;
-			SELECT @sRecCount = COUNT(*) FROM #sDataSet
+			UPDATE #sDataSet_TranLogDetail SET RowID = 0;
+			SELECT @sRecCount = COUNT(*) FROM #sDataSet_TranLogDetail
 			WHILE 
 				@sRuningIndex <= @sRecCount 
 			BEGIN
 				EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
 					
-				UPDATE #sDataSet SET RowID = @sRowID WHERE wRowNum = @sRuningIndex
+				UPDATE #sDataSet_TranLogDetail SET RowID = @sRowID WHERE wRowNum = @sRuningIndex
 
 				SET @sRuningIndex = @sRuningIndex + 1;
 			END    		        
@@ -76,7 +76,7 @@ BEGIN
 				RowID,wType, wObjectName,wAction,wOldValue,
 	                wNewValue,wStatus,wTranLogRowID,wCurDateTime,wUpdDT
 			FROM
-				#sDataSet
+				#sDataSet_TranLogDetail
 	    END
 	    ELSE IF @pActionType = 'U' BEGIN
 			UPDATE 
@@ -94,7 +94,7 @@ BEGIN
 	        FROM
 	            [dbo].eTranLogDetail ct 
 	        INNER JOIN
-	            #sDataSet tmp ON ct.RowID = tmp.RowID
+	            #sDataSet_TranLogDetail tmp ON ct.RowID = tmp.RowID
 	    END
 	    ELSE IF @pActionType = 'D' BEGIN
 	        -- Delete is not allowed for many transaction tables, if not sure, just follow Rollex.Web.Service.wcf*
@@ -106,7 +106,7 @@ BEGIN
 		SELECT
 	      	RowID = RowID
 	      FROM
-	      	#sDataSet
+	      	#sDataSet_TranLogDetail
 
 	    IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
 	        COMMIT

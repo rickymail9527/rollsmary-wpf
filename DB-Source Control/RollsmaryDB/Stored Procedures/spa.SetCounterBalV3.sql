@@ -10,6 +10,7 @@ CREATE PROCEDURE [spa].[SetCounterBalV3]
 	 2018-08-13 OP#20985 好E投櫃數表  1. A,B櫃 的籌碼 不用FILTER 走E, BE 的SHOWTYPE  2.好E投 EB 籌碼 一定要包 E+BE 的SHOWTYPE(Save到eCounterBal.wShowType='BE')
 	 2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
 	 2019-11-21 OP#33389,利澳AB櫃數 Share用同一籌碼
+	 2021-11-08 OP#45443 [Cage] 越南會安場館美金碼籌碼代號更新 USB AB 共用
 
 		exec SetCounterBalV3 'GET', 10, '1000000001', '2013/12/20', '2', '1', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '','','B', ''
 		exec SetCounterBalV3 'GET', 30, '1000000001', '2013/12/20', '2', '1', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '','','', ''
@@ -95,6 +96,7 @@ BEGIN
 	DECLARE @sMthRollingTot				NUMERIC (20,5) = 0 --本月轉碼數
 	DECLARE @sRollingShift				NUMERIC (20,5) = 0 --本更轉碼數
 	DECLARE @sRollingDaily				NUMERIC (20,5) = 0 --本日轉碼數
+	DECLARE @sEABRollingShift			NUMERIC (20,5) = 0 --好運來櫃數表的本更轉碼數，只參與計算轉碼對比，不顯示(好運來櫃數表的轉碼對比計算的時候KRW的轉碼數需要除以100再去計算轉碼對比，櫃數表才會平，原因是KRW現場的籌碼是1,轉碼數是100)
 	DECLARE @sCount						INT
 	DECLARE @sRowID						BIGINT
 	DECLARE @sTranNoRowID				BIGINT
@@ -214,7 +216,8 @@ BEGIN
 		RowID			INT identity(1,1) not null,
 		wDate			DATETIME,
 		wShift			VARCHAR(1),
-		wRolling		NUMERIC (20,5)
+		wRolling		NUMERIC (20,5),
+		wEABRolling	    NUMERIC (20,5) --2020-03-12 好運來櫃數表的本更轉碼數，只參與計算轉碼對比，不顯示(好運來櫃數表的轉碼對比計算的時候KRW的轉碼數需要除以100再去計算轉碼對比，櫃數表才會平，原因是KRW現場的籌碼是1,轉碼數是100)
 	)
 	
 	CREATE TABLE #TmpAgentLineGrp(
@@ -228,6 +231,9 @@ BEGIN
 	
 	SELECT @sStartDate= wStartDate,@sEndDate = wEndDate FROM mSettlePeriod 
 	WHERE wCompNo = @pCompNo AND wCageCodeIn = @pCageCodeIn AND @pDate BETWEEN wStartDate AND wEndDate
+
+	DECLARE @sCurYearMth VARCHAR(6)
+	SELECT @sCurYearMth = msp.wYear + msp.wMonth FROM dbo.mSettlePeriod AS msp WHERE wCompNo = @pCompNo AND wCageCodeIn = @pCageCodeIn AND GETDATE() BETWEEN wStartDate AND wEndDate 
 	
 	SET @sCounterExcludeLineGrp = ''
     SELECT 
@@ -391,6 +397,8 @@ BEGIN
 	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  52, 'HKDCNYT'		-- 柬埔寨櫃數表電AB數合併，B數櫃不會出電B
 	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  53, ''				-- 悉尼星城
 	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  26, ''	            -- 2019-11-20 OP#33389,利澳AB櫃數 Share用同一籌碼
+	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  55, 'USD'	        -- 2021-11-08 OP#45443 [Cage] 越南會安場館美金碼籌碼代號更新 USB AB 共用
+
 
 	SELECT @sGroupCount = COUNT(*) FROM #TmpGroupCompSet tgcs
 	WHERE 
@@ -407,8 +415,8 @@ BEGIN
 	BEGIN
 		IF @pShowType=''
 		BEGIN
-			INSERT INTO #tmpRollSum (wDate, wShift, wRolling)
-			SELECT rd.wDate, rd.wShift, SUM(rd.wRolling) /10000 
+			INSERT INTO #tmpRollSum (wDate, wShift, wRolling, wEABRolling)
+			SELECT rd.wDate, rd.wShift, SUM(rd.wRolling) /10000 , 0
 				FROM eRollTranDtl rd WITH (nolock)
 					INNER JOIN eRollTran rt WITH (nolock) on rd.wTranNo = rt.wTranNo 
 					INNER JOIN mAgent ag on rt.wAgentCodeIn = ag.wAgentCodeIn
@@ -430,13 +438,21 @@ BEGIN
 		END
 		ELSE IF (@pShowType = 'EAB' OR @pShowType = 'TAB' )	--	2018-08-13 OP#20985 拆分出了好E投櫃數表 'BE','E'
 		BEGIN
-		  INSERT INTO #tmpRollSum (wDate, wShift, wRolling)
-			SELECT rd.wDate, rd.wShift, SUM(rd.wRolling) /10000 
+		  INSERT INTO #tmpRollSum (wDate, wShift, wRolling, wEABRolling)
+			SELECT rd.wDate, rd.wShift, SUM(rd.wRolling) /10000 , SUM(IIF(ISNULL(tc.ChipCode,'') = '',rd.wRolling, rd.wRolling * tc.FxRateChip)) /10000 --2020-03-12 好運來櫃數表的本更轉碼數，只參與計算轉碼對比，不顯示(好運來櫃數表的轉碼對比計算的時候KRW的轉碼數需要除以100再去計算轉碼對比，櫃數表才會平，原因是KRW現場的籌碼是1,轉碼數是100)
 				FROM eRollTranDtl rd WITH (nolock)
 					INNER JOIN eRollTran rt WITH (nolock) on rd.wTranNo = rt.wTranNo 
 					INNER JOIN mAgent ag on rt.wAgentCodeIn = ag.wAgentCodeIn
 					INNER JOIN dbo.mCompany mcamp ON rt.wCompNo = mcamp.wCompNo
 					INNER JOIN #sRollCombo rc ON rc.wLocationGrp = mcamp.wLocationGrp AND rc.wChipCode = rt.wChipCode AND rc.wCurrCode = rt.wCurrCode AND rc.wShowType = ISNULL(rt.wShowType,'')
+					LEFT JOIN SUNERP.dbo.TelebetTran AS tt ON tt.AdmissionID = rt.wTelbSessionID
+					LEFT JOIN SUNERP.dbo.TelebetRollCombo AS tc ON tc.ChipCode = rt.wChipCode 
+						AND tc.CurrCode = rt.wCurrCode 
+						AND tc.ShowType = rt.wShowType 
+						AND tc.YearMth = IIF(rd.wYear + rd.wMonth = @sCurYearMth, '', rd.wYear + rd.wMonth)
+						AND tc.CompNo = rt.wCompNo 
+						AND tc.CageCodeIn = rt.wCageCodeIn
+						AND tc.TelbTranVer = tt.TelbTranVer
 				WHERE	((rd.wDate >= @sStartDate and rd.wDate < @pDate) or
 						(rd.wDate = @pDate and rd.wShift <= @pShift) )
 				AND		rt.wCompNo = @pCompNo
@@ -450,8 +466,8 @@ BEGIN
 		END	
 		ELSE 
 		BEGIN
-			INSERT INTO #tmpRollSum (wDate, wShift, wRolling)
-			SELECT rd.wDate, rd.wShift, SUM(rd.wRolling) /10000 
+			INSERT INTO #tmpRollSum (wDate, wShift, wRolling, wEABRolling)
+			SELECT rd.wDate, rd.wShift, SUM(rd.wRolling) /10000, 0  
 				FROM eRollTranDtl rd WITH (nolock)
 					INNER JOIN eRollTran rt WITH (nolock) on rd.wTranNo = rt.wTranNo 
 					INNER JOIN mAgent ag on rt.wAgentCodeIn = ag.wAgentCodeIn
@@ -479,6 +495,9 @@ BEGIN
 		
 		--本月轉碼 
 		SET @sMthRollingTot= ISNULL((SELECT SUM(rd.wRolling) FROM #tmpRollSum rd ),0)
+
+		--Special Handling for 好運來櫃數表的本更轉碼數，只參與計算轉碼對比，不顯示(好運來櫃數表的轉碼對比計算的時候KRW的轉碼數需要除以100再去計算轉碼對比，櫃數表才會平，原因是KRW現場的籌碼是1,轉碼數是100) 
+		SET @sEABRollingShift = ISNULL((SELECT SUM(rd.wEABRolling) FROM #tmpRollSum rd WHERE rd.wDate=@pDate and rd.wShift = @pShift ),0)
 
 		-- Special Handling for POKER
 		IF (@pCounterChipCode = 'POKER')
@@ -551,8 +570,8 @@ BEGIN
 	BEGIN
 		IF @pShowType =''
 		BEGIN
-			INSERT INTO #tmpRollSum (wDate, wShift, wRolling)
-			SELECT rd.wDate, rd.wShift, SUM(rd.wRolling) /10000 
+			INSERT INTO #tmpRollSum (wDate, wShift, wRolling, wEABRolling)
+			SELECT rd.wDate, rd.wShift, SUM(rd.wRolling) /10000, 0 
 				FROM dbo.eRollTranDtl rd WITH (nolock)
 					INNER JOIN dbo.eRollTran rt WITH (nolock) on rd.wTranNo = rt.wTranNo 
 					INNER JOIN dbo.mCompany mcamp ON rt.wCompNo = mcamp.wCompNo
@@ -574,13 +593,21 @@ BEGIN
 		END
 		ELSE IF (@pShowType = 'EAB' OR @pShowType = 'TAB') --	2018-08-13 OP#20985 拆分出了好E投櫃數表 'BE','E'
 		BEGIN
-		    INSERT INTO #tmpRollSum (wDate, wShift, wRolling)
-			SELECT rd.wDate, rd.wShift, SUM(rd.wRolling) /10000 
+		    INSERT INTO #tmpRollSum (wDate, wShift, wRolling, wEABRolling)
+			SELECT rd.wDate, rd.wShift, SUM(rd.wRolling) /10000 , SUM(IIF(ISNULL(tc.ChipCode,'') = '',rd.wRolling, rd.wRolling * tc.FxRateChip)) /10000 --2020-03-12 好E投櫃數表的KRW的轉碼數需要除以100再去計算櫃數，櫃數表才會平，原因是KRW現場的籌碼是1,轉碼數是100
 				FROM dbo.eRollTranDtl rd WITH (nolock)
 					INNER JOIN dbo.eRollTran rt WITH (nolock) on rd.wTranNo = rt.wTranNo 
 					INNER JOIN dbo.mCompany mcamp ON rt.wCompNo = mcamp.wCompNo
 					INNER JOIN #sRollCombo rc ON rc.wLocationGrp = mcamp.wLocationGrp AND rc.wChipCode = rt.wChipCode AND rc.wCurrCode = rt.wCurrCode AND rc.wShowType = ISNULL(rt.wShowType,'')
 					LEFT JOIN #TmpAgentLineGrp tal ON tal.rAgentCodeIn = rt.wAgentCodeIn
+					LEFT JOIN SUNERP.dbo.TelebetTran AS tt ON tt.AdmissionID = rt.wTelbSessionID
+					LEFT JOIN SUNERP.dbo.TelebetRollCombo AS tc ON tc.ChipCode = rt.wChipCode 
+						AND tc.CurrCode = rt.wCurrCode 
+						AND tc.ShowType = rt.wShowType 
+						AND tc.YearMth = IIF(rd.wYear + rd.wMonth = @sCurYearMth, '', rd.wYear + rd.wMonth)
+						AND tc.CompNo = rt.wCompNo 
+						AND tc.CageCodeIn = rt.wCageCodeIn
+						AND tc.TelbTranVer = tt.TelbTranVer
 				WHERE	((rd.wDate >= @sStartDate and rd.wDate < @pDate) or
 						(rd.wDate = @pDate and rd.wShift <= @pShift) )
 				and		rt.wCompNo = @pCompNo
@@ -595,8 +622,8 @@ BEGIN
 		END
 		ELSE
 		BEGIN
-			INSERT INTO #tmpRollSum (wDate, wShift, wRolling)
-			SELECT rd.wDate, rd.wShift, SUM(rd.wRolling) /10000 
+			INSERT INTO #tmpRollSum (wDate, wShift, wRolling, wEABRolling)
+			SELECT rd.wDate, rd.wShift, SUM(rd.wRolling) /10000, 0 
 				FROM dbo.eRollTranDtl rd WITH (nolock)
 					INNER JOIN dbo.eRollTran rt WITH (nolock) on rd.wTranNo = rt.wTranNo 
 					INNER JOIN dbo.mCompany mcamp ON rt.wCompNo = mcamp.wCompNo
@@ -624,6 +651,9 @@ BEGIN
 		
 		--本月轉碼 
 		SET @sMthRollingTot= ISNULL((SELECT SUM(rd.wRolling) FROM #tmpRollSum rd ),0)
+
+		--Special Handling for 好運來櫃數表的本更轉碼數，只參與計算轉碼對比，不顯示(好運來櫃數表的轉碼對比計算的時候KRW的轉碼數需要除以100再去計算轉碼對比，櫃數表才會平，原因是KRW現場的籌碼是1,轉碼數是100)
+		SET @sEABRollingShift = ISNULL((SELECT SUM(rd.wEABRolling) FROM #tmpRollSum rd WHERE rd.wDate=@pDate and rd.wShift = @pShift ),0)
 
 		-- Special Handling for POKER
 		IF (@pCounterChipCode = 'POKER')
@@ -749,7 +779,8 @@ BEGIN
 	--select ISNULL(@sNNChip_BF/10000,0) ,ISNULL(@sNNChip_Buy ,0) ,ISNULL(@sRollingShift,0) ,  ISNULL(@sNNChip_Cur/10000,0)
 	
 	--轉碼比對
-	SET @sRollingBalAmt = ( ISNULL(@sNNChip_BF/10000,0) + ISNULL(@sNNChip_Buy ,0) - ISNULL(@sRollingShift,0)) - ( ISNULL(@sNNChip_Cur/10000,0))
+	--Special handle:好運來櫃數表的轉碼對比計算的時候KRW的轉碼數需要除以100再去計算轉碼對比，櫃數表才會平，原因是KRW現場的籌碼是1,轉碼數是100
+	SET @sRollingBalAmt = ( ISNULL(@sNNChip_BF/10000,0) + ISNULL(@sNNChip_Buy ,0) - ISNULL(IIF(@pShowType = 'EAB' OR @pShowType = 'TAB',@sEABRollingShift,@sRollingShift),0)) - ( ISNULL(@sNNChip_Cur/10000,0))
 
 --select @sNNChip_BF,@sNNChip_Buy,@sRollingShift,@sNNChip_Cur 
 

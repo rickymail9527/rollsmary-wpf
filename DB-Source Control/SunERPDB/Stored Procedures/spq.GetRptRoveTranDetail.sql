@@ -125,7 +125,7 @@ BEGIN
 		SELECT pt.RowID AS PitTranRID, STRING_AGG(ci.IDNo,',') AS IDNo, MAX(ptc.ReferRID) AS ReferRID, 
 				STRING_AGG(IIF(ptc.CustType IN('OWNER'), '',ptc.CustName),'') AS CustName --OWNER爲戶主,不顯示
 			FROM  ctePitTran pt
-			LEFT JOIN SUNERP.dbo.PitTranCust AS ptc WITH (nolock) ON ptc.PitTranRID=pt.RowID 
+			LEFT JOIN SUNERP.dbo.PitTranCust AS ptc WITH (nolock) ON ptc.PitTranRID=pt.RowID AND ptc.IsCust = 'Y'
 			LEFT JOIN SUNERP.dbo.CustomerID ci ON ptc.ReferRID=ci.RowID AND ptc.CustType = 'CUST'
 			GROUP BY pt.RowID
 	),cteIOURefNo AS (

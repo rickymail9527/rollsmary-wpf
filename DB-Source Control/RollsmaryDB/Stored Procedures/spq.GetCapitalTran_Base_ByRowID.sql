@@ -58,10 +58,11 @@ SELECT  ect.RowID, ect.wCompNo, ect.wCageCodeIn, ect.wDate, ect.wCurDateTime,
         ect.wTotSetAmtHKD, ect.wGrpTotAmtHKD, ect.wToken, ect.wMType,
         ect.wBPlayRefNo, ect.wFBPlayRefNo, ect.wTelbSessionID, ect.wLineGrp,
         ect.wTelebetRid, ect.wTelebetSessionID, a.wCName AS wAgentCName,
-        a.wAgentCode, a.wAgentCode_Display, cu.wCName AS wCurrCName, mc.wIDNo
+        a.wAgentCode_Old AS wAgentCode, a.wAgentCode_Display, cu.wCName AS wCurrCName, mc.wIDNo
 	 FROM cteAllCapitalTran ect LEFT JOIN mAgent AS a ON ect.wAgentCodeIn = a.wAgentCodeIn
 	 LEFT OUTER JOIN dbo.mCurrency AS cu ON ect.wCurrCode = cu.wCurrCode 
 	 LEFT OUTER JOIN dbo.mCustomer AS mc ON ect.wCustomerRid = mc.RowID
 	WHERE ect.RowID = @pRowID;
 END
+
 GO

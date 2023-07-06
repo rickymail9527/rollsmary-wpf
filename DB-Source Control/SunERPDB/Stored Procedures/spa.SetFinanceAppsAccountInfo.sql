@@ -18,7 +18,7 @@ CREATE PROCEDURE [spa].[SetFinanceAppsAccountInfo]
 		"wActionType": "APPS_LOGIN",
 		"wActionStatus": "S",
 		"wRefRid": 0
-	}',
+	}', "MACAU",
 	0, "error",0
 
 
@@ -108,7 +108,8 @@ BEGIN
 				wAgentCodeIn	  VARCHAR(14),
 				wActionType		  VARCHAR(20),
 				wActionStatus	  CHAR(1),
-				wRefRid			  BIGINT
+				wRefRid			  BIGINT,
+				wAppType		  VARCHAR(20) 	--2021 Add AppType	
 		)
 
 		/* FinanceAppsAccountInfo - (Insert) */ 
@@ -122,7 +123,8 @@ BEGIN
 				AgentCodeIn,
 				ActionType,
 				ActionStatus,
-				RefRid
+				RefRid,
+				AppType
 			)
 			SELECT	@sNow AS CrtTimestamp,
 					sdsabl.wDialCode AS DialCode,
@@ -130,7 +132,8 @@ BEGIN
 					sdsabl.wAgentCodeIn AS AgentCodeIn,
 					sdsabl.wActionType AS ActionType,
 					sdsabl.wActionStatus AS ActionStatus,
-					sdsabl.wRefRid AS RefRid
+					sdsabl.wRefRid AS RefRid,
+					sdsabl.wAppType AS AppType
 			FROM #sDataSet_FinanceAppsAccountInfo sdsabl		
 
 			SET @pReturnRID = (SELECT SCOPE_IDENTITY() AS RowID);

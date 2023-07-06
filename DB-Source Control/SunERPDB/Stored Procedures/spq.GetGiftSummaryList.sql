@@ -87,6 +87,9 @@ BEGIN
         CategoryCodeDesc = ISNULL(categoryDesc.Title, ''),
         GiftTicketCode = gt.Code, -- Temp
 
+		-- Join by Usrid
+        MatchGiftTicketUserRole = ISNULL(usrRole.HasRights, 0),
+
         -- Deatil
         gs.RowID,
         GiftSummaryNo = gs.GiftSummaryNo,
@@ -145,6 +148,18 @@ BEGIN
         
    --     AND a.wAgentCodeIn = gs.AgentCodeIn
    -- ) a
+   OUTER APPLY (
+        SELECT TOP 1 HasRights = CONVERT(BIT, 1)
+        FROM dbo.GiftTicketUserRole gtur
+        WHERE gtur.GiftTicketRID = gs.GiftTicketRID
+        AND gtur.RecStatus = 'A'
+        AND gtur.UserRole = (
+            SELECT TOP 1 usr.wRoleCd
+            FROM RollsMary.dbo.mUsr usr
+            WHERE usr.wStatus = 'ACTIVE'
+            AND usr.RowID = @pUsrRid
+        )
+    ) usrRole
     OUTER APPLY(
         SELECT TOP 1 *
         FROM dbo.GiftFreezeLog

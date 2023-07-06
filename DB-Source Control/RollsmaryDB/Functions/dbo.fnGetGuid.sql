@@ -16,7 +16,10 @@ SetForeign -					'SFN'
 SetProcessMonthlyInterest -		'MTI'
 SetSettleTranPaid -				'STP'
 SetTransferCentre -				'STC'
+SetTransferCentre -	Rolling		'RTC'
+SetTransferCentre -	BPlay		'BTC'
 SetTransferCentre - CRM			'CTC'
+SetTransferCentre - 交易碼		'DTC'
 SetTransferCentreRollBack -		'TRB'
 SetTelebetExchange				'TBE'
 SetTelebetFundOut				'TBO'
@@ -56,12 +59,37 @@ Agent Type Import Batch No		'ATI'
 CreditApplication				'CA'
 
 PROGRAM 交易						'PCE'
+PROGRAM 交易	推薦人				'PER'
 SetCashTransferRefundExchange	'CTR'
 
 喜好 PreferenceTran				'PRE'
 
 QRCODE REQUEST					'QRR'
+集團資產項目管理					'APT'
+信貸V4							'CC'
+RolipadV2						'RLP'
+現金M							'CHL'
+實名客人管理						'CUM'
+PITSUPPORT					    'PST'
 
+推薦人轉帳						'REC'
+
+審批保留日息						'HCI'
+
+審批 提轉免批限額					'RAR'
+
+MTB - BH
+V1
+存卡買賣黑碼						'CTB'
+
+A數提卡開工						'TAC'
+B數提卡開工						'TBC'
+A數離場交易						'TAE'		
+B數離場交易						'TBE'
+		
+V2
+買點								'EBC'
+賣點								'ESC'
 */
 RETURNS varchar(30)
 AS
@@ -82,6 +110,8 @@ BEGIN
 	
 	RETURN @sGuid;
 END
+
+
 
 
 

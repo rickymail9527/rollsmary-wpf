@@ -10,7 +10,8 @@ CREATE PROCEDURE [spq].[GetRemittanceTranExchangePreview] (
 	@pToAgentCodeIn VARCHAR(14),
 	@pToCurrCode VARCHAR(3),
 	@pToAmt NUMERIC(18,4),
-	@pIsCrossStoreCard CHAR(1)
+	@pIsCrossStoreCard CHAR(1),
+	@pCrossStoreCardFxRate NUMERIC(12,6)
 	
 )
 AS
@@ -33,7 +34,8 @@ BEGIN
 			@sToAgentCodeIn VARCHAR(14) = @pToAgentCodeIn,
 			@sToCurrCode VARCHAR(3) = @pToCurrCode,
 			@sToAmt NUMERIC(18,4) = @pToAmt,
-			@sIsCrossStoreCard CHAR(1) = @pIsCrossStoreCard
+			@sIsCrossStoreCard CHAR(1) = @pIsCrossStoreCard,
+			@sCrossStoreCardFxRate NUMERIC(12,6) = @pCrossStoreCardFxRate
 	DECLARE @sCrossAgentCode NVARCHAR(20) = N'人3',
 			@sCrossAgentCodeIn VARCHAR(14) = '',
 			@sFxRate NUMERIC(18,4)
@@ -79,6 +81,9 @@ BEGIN
 	END
 	ELSE
 	BEGIN
+
+		--OP#39417
+		SET @sFxRate = @sCrossStoreCardFxRate
 
 		SET @sFmCurrCode = 'HKD'
 		SET @sFmAmt = @sToAmt * @sFxRate

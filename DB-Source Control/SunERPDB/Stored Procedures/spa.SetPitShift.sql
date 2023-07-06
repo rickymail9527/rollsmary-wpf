@@ -112,8 +112,8 @@ BEGIN
                 CompNo,
                 CageCodeIn,
                 PitDate,
-                CAST(YEAR(DATEADD(DAY, 1, PitDate)) AS VARCHAR(4)),
-				RIGHT('00' + CAST(MONTH(DATEADD(DAY, 1, PitDate)) AS VARCHAR(2)), 2),
+                CAST(YEAR(PitDate) AS VARCHAR(4)),
+				RIGHT('00' + CAST(MONTH(PitDate) AS VARCHAR(2)), 2),
 				dbo.fnUTC8Now(),
                 StartDT,
                 EndDT,
@@ -266,6 +266,7 @@ BEGIN
   
 
 END
+
 
 
 

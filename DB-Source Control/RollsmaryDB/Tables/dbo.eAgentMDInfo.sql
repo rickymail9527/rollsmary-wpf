@@ -10,16 +10,16 @@ CREATE TABLE [dbo].[eAgentMDInfo]
 [wAccountBookRemark] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wCharacter] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wAgentExperience] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wCName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eAgentMDInfo_wCName] DEFAULT (''),
-[wEName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentMDInfo_wEName] DEFAULT (''),
-[wNickName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentMDInfo_wNickName] DEFAULT (''),
+[wCName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF_eAgentMDInfo_wCName] DEFAULT (''),
+[wEName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [DF_eAgentMDInfo_wEName] DEFAULT (''),
+[wNickName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [DF_eAgentMDInfo_wNickName] DEFAULT (''),
 [wSex] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentMDInfo_wSex] DEFAULT (''),
 [wBirthDate] [date] NULL,
 [wAgentType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentMDInfo_wAgentType] DEFAULT (''),
 [wAccountType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentMDInfo_wAccountType] DEFAULT (''),
 [wNationality] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentMDInfo_wNationality] DEFAULT (''),
 [wIDType] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentMDInfo_wIDType] DEFAULT (''),
-[wIDNo] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentMDInfo_wIDNo] DEFAULT (''),
+[wIDNo] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF_eAgentMDInfo_wIDNo] DEFAULT (''),
 [wPassptExpiry] [date] NULL,
 [wLang1] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentMDInfo_wLang1] DEFAULT (''),
 [wEmail] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentMDInfo_wEmail] DEFAULT (''),
@@ -33,7 +33,7 @@ CREATE TABLE [dbo].[eAgentMDInfo]
 [wCountyCode] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentMDInfo_wCountyCode] DEFAULT (''),
 [wLoyaltyRating] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentMDInfo_wLoyaltyRating] DEFAULT (''),
 [wFundSourceRemark] [nvarchar] (4000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentMDInfo_wFundSourceRemark] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -108,7 +108,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eAgentMDInfo] ADD CONSTRAINT [PK_eAgentMDInfo] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[eAgentMDInfo] ADD CONSTRAINT [PK_eAgentMDInfo] PRIMARY KEY CLUSTERED ([RowID])
 GO
 GRANT SELECT ([wAddress]) ON [dbo].[eAgentMDInfo] TO [ITUser]
 GO

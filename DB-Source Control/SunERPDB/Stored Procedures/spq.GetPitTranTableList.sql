@@ -129,6 +129,8 @@ BEGIN
 		(mt.wCompNo = @sCompNo OR @sCompNo = 0)
 		AND (mt.wCageCodeIn = @sCageCodeIn OR @sCageCodeIn = '')
 		AND mt.wStatus = 'O'
+	ORDER BY
+		mt.wTableCName
 
 	IF OBJECT_ID('tempdb..#sFollowTable') IS NOT NULL 
 		DROP TABLE #sFollowTable

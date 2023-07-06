@@ -14,7 +14,8 @@ BEGIN
 	SELECT 
 		uail.UserRID,
 		uail.MacAddress,
-		COUNT(*) AS RecCount
+		COUNT(*) AS RecCount,
+		MAX(uail.UpdDT) AS UpdDT
 	FROM dbo.UserAppInfoLog uail
 	WHERE 
 		uail.RecStatus = 'A'
@@ -24,5 +25,6 @@ BEGIN
         uail.MacAddress
 
 END;
+
 
 GO

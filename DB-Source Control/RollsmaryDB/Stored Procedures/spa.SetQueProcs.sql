@@ -11,6 +11,8 @@ CREATE PROCEDURE [spa].[SetQueProcs]
  --2019-07-24 R#60557, OP#31878, 通知信息SMS,有新的批額要處理會發SunPeople訊息到信貸部的群組中和股東的MD/VIP跟進人
  --2019-07-31 R#60822,重設代理登入密碼（代理戶口）（E城）
  --2019-08-16 R#61423,OP#32467，股東下線設定 - 個人設天期 SMS
+ --2020-04-10 OP#29498, 佣金設定改用貨幣作設定不用按每個CHIPSET 設一次
+
 */
     @pProcsType VARCHAR(50) ,
     @pSpParamXML XML ,
@@ -48,6 +50,12 @@ AS
             DECLARE @sDate DATETIME;
 			DECLARE @sRefNo VARCHAR(15);
 			DECLARE @sCustomerRID BIGINT
+			DECLARE @sAccountInfoApplicationRid	BIGINT
+			DECLARE @sRebateApplicationRid	BIGINT
+			DECLARE @sDialCode	VARCHAR(5)
+			DECLARE @sTel	VARCHAR(20)
+			DECLARE @sAppType	VARCHAR(20)
+			DECLARE @sLang	VARCHAR(5)
 			----------------------------------------------------------------------------
 			-- Sync to Other Line Group
             IF @pProcsType = 'SYOTHGRP'
@@ -353,11 +361,11 @@ AS
 
                         OPEN vRecCursor;
                         FETCH NEXT FROM vRecCursor
-							INTO @gCompNo, @gCageCodeIn, @gAgentCodeIn, @gYearMth, @gCurrCode,
+							INTO @gCompNo, @gCageCodeIn, @gAgentCodeIn, @gYearMth, @gCurrCode, 
                             @gFxRate, @gChipCode, @gPlayType, @gShowType, @gUpdBy, @gUpdDt;
                         CLOSE vRecCursor;
                         DEALLOCATE vRecCursor;
-			
+			            --2020-04-10 OP#29498, 佣金設定改用貨幣作設定不用按每個CHIPSET 設一次
                         SET @pMainCompNo = @vCompNo;
                         SET @vSpName = 'spa.SetSettleItemSetGenerate';
                         SET @vSpParam = '@pCompNo=' + CONVERT(VARCHAR(4), @gCompNo)
@@ -370,7 +378,9 @@ AS
                             + ', @pPlayType=''' + @gPlayType + ''''
                             + ', @pShowType=''' + @gShowType + ''''
 							+ ', @pUpdBy=''' + CONVERT(VARCHAR(MAX), @gUpdBy) + ''''
-							+ ', @pUpdDt=''' + CONVERT(VARCHAR(20), @gUpdDt,20 ) + '''';
+							+ ', @pUpdDt=''' + CONVERT(VARCHAR(20), @gUpdDt,20 ) + ''''
+							+ ', @pErrCode=@pErrCode OUTPUT' 
+							+ ', @pErrMsg=@pErrMsg OUTPUT';;
 
                         EXEC spa.GetRowID @pMainCompNo, 'eQueProcs',
                             @sRowID OUTPUT;
@@ -3007,13 +3017,26 @@ AS
 					DECLARE @sPokerShiftDate DATE,
 							@sMainCompNo INT, 
 							@sCageCodeIn VARCHAR(14)		
+								
+				DECLARE @pRunPokerShiftCount INT=0;
 
+				;WITH cteGameType AS (
+					SELECT wSeqNo AS RowID,wTitle AS wCName,wCode AS wName,wActive AS wStatus,wUpdDt AS wCreateTime,wUpdDt,wUpdBy
+					FROM RollsMary.dbo.mLookUp WHERE wType = 'GameType' AND wActive = 'Y' AND wTitle='POKER' 
+				)
+				SELECT @pRunPokerShiftCount=COUNT(1)
+				FROM RollsMary.dbo.mTable mt
+				INNER JOIN cteGameType ctegt ON ctegt.RowID=mt.wGameRid
+			--	INNER JOIN dbo.PokerTran pt ON pt.TableRID=mt.RowID AND pt.GameType='open_area'
+				WHERE (mt.wCompNo=@pMainCompNo )
+				  AND (mt.wCageCodeIn=@pCageCodeIn)
 
-					
+					IF @pRunPokerShiftCount>0 BEGIN
 						EXEC sp_xml_preparedocument @vDocHandle OUTPUT, @pSpParamXML;
 						DECLARE vRecCursor CURSOR LOCAL FAST_FORWARD
 						FOR
 						SELECT PokerShiftDate, MainCompNo, CageCodeIn FROM OPENXML(@vDocHandle, 'DataSet/Record', 1)WITH (PokerShiftDate date,MainCompNo int,CageCodeIn VARCHAR(14));
+
 
 						OPEN vRecCursor;
 						FETCH NEXT FROM vRecCursor
@@ -3061,8 +3084,11 @@ AS
 				    END;
 
 				    CLOSE vRecCursor;
-				    DEALLOCATE vRecCursor;					
+				    DEALLOCATE vRecCursor;	
+					
+					END;				
 			    END;
+			
 			ELSE --R#60557, OP#31878, 通知信息SMS,有新的批額要處理會發SunPeople訊息到信貸部的群組中和股東的MD/VIP跟進人
 				IF @pProcsType = 'AGENTPROFILECREDITSET_SMS'
 				BEGIN
@@ -3179,6 +3205,359 @@ AS
 					CLOSE vRecCursor;
 					DEALLOCATE vRecCursor;
 			    END;
+			ELSE --PREFERENCE_AGENTPREFERENCEDTL_PROCESS
+				IF @pProcsType = 'PREFERENCE_AGENTPREFERENCEDTL_PROCESS'
+				BEGIN
+				DECLARE @sProcessCode VARCHAR(50)
+										
+
+						EXEC sp_xml_preparedocument @vDocHandle OUTPUT, @pSpParamXML;
+						DECLARE vRecCursor CURSOR LOCAL FAST_FORWARD
+						FOR
+
+						SELECT AgentCodeIn, ProcessCode FROM OPENXML(@vDocHandle, 'DataSet/Record', 1)
+						WITH (AgentCodeIn VARCHAR(14),ProcessCode VARCHAR(50));
+
+
+						OPEN vRecCursor;
+						FETCH NEXT FROM vRecCursor
+						INTO @sAgentCodeIn, @sProcessCode;
+						WHILE @@FETCH_STATUS = 0
+						BEGIN
+							--SELECT @sPokerShiftDate, @sMainCompNo, @sCageCodeIn
+						   SET @pMainCompNo = 10;
+						   SET @pCompMainNo =@pMainCompNo;
+						   SET @vSpName = 'SUNERP.spa.SetProcessAgentPreferenceDtl';
+						   SET @vSpParam = '@pAgentCodeIn=''' + @sAgentCodeIn    + '''' +
+											', @pProcessCode=''' + @sProcessCode + '''' +
+											',@pErrCode=@pErrCode OUTPUT' +
+										    ',@pErrMsg=@pErrMsg OUTPUT';
+											
+
+						   EXEC spa.GetRowID @pCompMainNo, 'eQueProcs', @sRowID OUTPUT;
+
+						   SET @sCurrDateTime = dbo.fnUTC8Now();
+
+						   INSERT INTO eQueProcs ( RowID,
+												wCompNo,
+												wProcsType,
+												wSpName,
+												wSpParam,
+												wStatus,
+												wCrtBy,
+												wCrtDt,
+												wUpdBy,
+												wUpdDt
+											)
+						   VALUES (
+									@sRowID,
+									@pCompMainNo,
+									@pProcsType,
+									@vSpName,
+									@vSpParam,
+									'O',
+									@vUserId,
+									@sCurrDateTime,
+									1000000000,
+									@sCurrDateTime
+								);
+
+						   FETCH NEXT FROM vRecCursor
+						   INTO @sAgentCodeIn, @sProcessCode;
+				    END;
+
+				    CLOSE vRecCursor;
+				    DEALLOCATE vRecCursor;	
+														
+			   END;
+		   ELSE
+				IF @pProcsType = 'CF_AGENT_UPDATE'
+                    BEGIN
+						EXEC sp_xml_preparedocument @vDocHandle OUTPUT, @pSpParamXML;
+						DECLARE vRecCursor CURSOR LOCAL FAST_FORWARD
+						FOR
+						SELECT AccountInfoApplicationRid FROM OPENXML(@vDocHandle, 'DataSet/Record', 1)WITH (AccountInfoApplicationRid BIGINT);
+
+						OPEN vRecCursor;
+						FETCH NEXT FROM vRecCursor
+						INTO @sAccountInfoApplicationRid;
+						WHILE @@FETCH_STATUS = 0
+						BEGIN
+						   SET @pMainCompNo = 10;
+						   SET @pCompMainNo = 10;
+						   SET @vSpName = '';
+						   SET @vSpParam = '@pAccountInfoApplicationRid=''' + CONVERT(VARCHAR(14), @sAccountInfoApplicationRid) + '''';
+
+						   EXEC spa.GetRowID @pCompMainNo, 'eQueProcs', @sRowID OUTPUT;
+
+						   SET @sCurrDateTime = dbo.fnUTC8Now();
+
+						   INSERT INTO eQueProcs (   RowID,
+												wCompNo,
+												wProcsType,
+												wSpName,
+												wSpParam,
+												wStatus,
+												wCrtBy,
+												wCrtDt,
+												wUpdBy,
+												wUpdDt
+											)
+						   VALUES (
+									@sRowID,
+									@pCompMainNo,
+									@pProcsType,
+									@vSpName,
+									@vSpParam,
+									'O',
+									@vUserId,
+									@sCurrDateTime,
+									1000000000,
+									@sCurrDateTime
+								);
+
+						   FETCH NEXT FROM vRecCursor
+						   INTO @sCustomerRID;
+				    END;
+
+				    CLOSE vRecCursor;
+				    DEALLOCATE vRecCursor;
+
+                    END;
+		   ELSE
+				IF @pProcsType = 'CF_AGENT_CHIPINT'
+                    BEGIN
+						EXEC sp_xml_preparedocument @vDocHandle OUTPUT, @pSpParamXML;
+						DECLARE vRecCursor CURSOR LOCAL FAST_FORWARD
+						FOR
+						SELECT RebateApplicationRid FROM OPENXML(@vDocHandle, 'DataSet/Record', 1)WITH (RebateApplicationRid BIGINT);
+
+						OPEN vRecCursor;
+						FETCH NEXT FROM vRecCursor
+						INTO @sRebateApplicationRid;
+						WHILE @@FETCH_STATUS = 0
+						BEGIN
+						   SET @pMainCompNo = 10;
+						   SET @pCompMainNo = 10;
+						   SET @vSpName = '';
+						   SET @vSpParam = '@pRebateApplicationRid=''' + CONVERT(VARCHAR(14), @sRebateApplicationRid) + '''';
+
+						   EXEC spa.GetRowID @pCompMainNo, 'eQueProcs', @sRowID OUTPUT;
+
+						   SET @sCurrDateTime = dbo.fnUTC8Now();
+
+						   INSERT INTO eQueProcs (   RowID,
+												wCompNo,
+												wProcsType,
+												wSpName,
+												wSpParam,
+												wStatus,
+												wCrtBy,
+												wCrtDt,
+												wUpdBy,
+												wUpdDt
+											)
+						   VALUES (
+									@sRowID,
+									@pCompMainNo,
+									@pProcsType,
+									@vSpName,
+									@vSpParam,
+									'O',
+									@vUserId,
+									@sCurrDateTime,
+									1000000000,
+									@sCurrDateTime
+								);
+
+						   FETCH NEXT FROM vRecCursor
+						   INTO @sCustomerRID;
+				    END;
+
+				    CLOSE vRecCursor;
+				    DEALLOCATE vRecCursor;
+
+                    END;
+			ELSE
+				IF @pProcsType = 'SF_LOGOUT'
+                    BEGIN
+						EXEC sp_xml_preparedocument @vDocHandle OUTPUT, @pSpParamXML;
+						DECLARE vRecCursor CURSOR LOCAL FAST_FORWARD
+						FOR
+						SELECT 
+							DialCode,
+							Tel,
+							AppType 
+						FROM OPENXML(@vDocHandle, 'DataSet/Record', 1)
+						WITH (
+							DialCode VARCHAR(5),
+							Tel VARCHAR(20),
+							AppType VARCHAR(20)
+						
+						);
+
+						OPEN vRecCursor;
+						FETCH NEXT FROM vRecCursor
+						INTO @sDialCode, @sTel, @sAppType;
+						WHILE @@FETCH_STATUS = 0
+						BEGIN
+						   SET @pMainCompNo = 10;
+						   SET @pCompMainNo = 10;
+						   SET @vSpName = '';
+						   SET @vSpParam = '@pDialCode=''' + @sDialCode    + '''' +
+											', @pTel=''' + @sTel + '''' +
+											', @pAppType=''' + @sAppType + '''' ;
+						   
+						   EXEC spa.GetRowID @pCompMainNo, 'eQueProcs', @sRowID OUTPUT;
+
+						   SET @sCurrDateTime = dbo.fnUTC8Now();
+
+						   INSERT INTO eQueProcs (   RowID,
+												wCompNo,
+												wProcsType,
+												wSpName,
+												wSpParam,
+												wStatus,
+												wCrtBy,
+												wCrtDt,
+												wUpdBy,
+												wUpdDt
+											)
+						   VALUES (
+									@sRowID,
+									@pCompMainNo,
+									@pProcsType,
+									@vSpName,
+									@vSpParam,
+									'O',
+									@vUserId,
+									@sCurrDateTime,
+									1000000000,
+									@sCurrDateTime
+								);
+
+						   FETCH NEXT FROM vRecCursor
+						   INTO @sDialCode, @sTel, @sAppType;
+				    END;
+
+				    CLOSE vRecCursor;
+				    DEALLOCATE vRecCursor;
+
+                    END;
+			ELSE
+				IF @pProcsType = 'LDAP_AD_CHECK'
+                    BEGIN
+						SET @pMainCompNo = 10;
+						SET @pCompMainNo = 10;
+						SET @vSpName = '';
+						SET @vSpParam = '';
+						
+						EXEC spa.GetRowID @pCompMainNo, 'eQueProcs', @sRowID OUTPUT;
+						
+						SET @sCurrDateTime = dbo.fnUTC8Now();
+						
+						INSERT INTO eQueProcs (   RowID,
+												wCompNo,
+												wProcsType,
+												wSpName,
+												wSpParam,
+												wStatus,
+												wCrtBy,
+												wCrtDt,
+												wUpdBy,
+												wUpdDt
+											)
+						 VALUES (
+									@sRowID,
+									@pCompMainNo,
+									@pProcsType,
+									@vSpName,
+									@vSpParam,
+									'O',
+									@vUserId,
+									@sCurrDateTime,
+									1000000000,
+									@sCurrDateTime
+								);
+
+                    END;
+			ELSE
+				IF @pProcsType = 'FCM'
+                    BEGIN
+						SET @pMainCompNo = 99;
+						SET @pCompMainNo = 99;
+						SET @vSpName = '';
+						SET @sCurrDateTime = dbo.fnUTC8Now();
+
+
+						EXEC sp_xml_preparedocument @vDocHandle OUTPUT,
+							@pSpParamXML;
+						DECLARE vRecCursor CURSOR LOCAL FAST_FORWARD
+						FOR
+							SELECT  *
+							FROM    OPENXML (@vDocHandle, 'DataSet/Record', 1)
+						WITH (
+							Tel				VARCHAR(20) '@Tel',
+							Lang			VARCHAR(5) '@Lang'
+							
+						);
+
+						OPEN vRecCursor;
+                        FETCH NEXT FROM vRecCursor
+						INTO @sTel, @sLang;
+						WHILE @@FETCH_STATUS = 0
+						BEGIN
+
+							SET @vSpParam = (SELECT TOP 1 @sLang AS [Lang],
+							JSON_QUERY((SELECT concat('[', string_agg(concat('"', FCMToken, '"'), ','), ']')
+							FROM SUNERP.dbo.AgentAppFCMToken AS fcmt
+							WHERE @sTel = CONCAT('+', DialCode ,'-', Tel)							
+							)) AS [Tokens]
+							FROM SUNERP.dbo.AgentAppFCMToken AS fcmt
+							WHERE @sTel = CONCAT('+', DialCode ,'-', Tel)
+							FOR JSON PATH, without_array_wrapper);
+						
+							EXEC spa.GetRowID @pCompMainNo, 'eQueProcs', @sRowID OUTPUT;
+						
+							
+							IF (ISNULL(@vSpParam, '') <> '')
+							BEGIN
+								INSERT INTO eQueProcs (   RowID,
+													wCompNo,
+													wProcsType,
+													wSpName,
+													wSpParam,
+													wStatus,
+													wCrtBy,
+													wCrtDt,
+													wUpdBy,
+													wUpdDt
+												)
+								 VALUES (
+											@sRowID,
+											@pCompMainNo,
+											@pProcsType,
+											@vSpName,
+											@vSpParam,
+											'O',
+											@vUserId,
+											@sCurrDateTime,
+											1000000000,
+											@sCurrDateTime
+										);
+							END
+							
+
+							FETCH NEXT FROM vRecCursor
+							INTO @sTel, @sLang;
+
+						END
+
+                        CLOSE vRecCursor;
+                        DEALLOCATE vRecCursor;
+						
+						
+                    END;
 		  -- Others 
             ELSE 
 				IF @pProcsType = 'HOLDSMS' BEGIN
@@ -3339,9 +3718,19 @@ AS
                 @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
         END CATCH;
 
+		IF @vDocHandle IS NOT NULL 
         EXEC sp_xml_removedocument @vDocHandle;
 
     END;
+
+
+
+
+
+
+
+
+
 
 
 

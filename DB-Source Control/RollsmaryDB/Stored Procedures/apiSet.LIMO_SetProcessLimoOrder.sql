@@ -33,7 +33,7 @@ BEGIN
 	    RowID		BIGINT
 	)
 
-	-- RETURN 0;
+--RETURN 0;
 
 	DECLARE @sChangeLimoOrder TABLE(
 		wAgentCodeIn VARCHAR(14),
@@ -66,6 +66,7 @@ BEGIN
 	WITH (
 		RowID BIGINT,wOrderID BIGINT,wAgentCodeIn VARCHAR(14),wServiceTime DATETIME2(7),wStartDate DATETIME2(7),wEndDate DATETIME2(7),wPlateNo NVARCHAR(30),
 		wDomainCd VARCHAR(10),wPassengerLst NVARCHAR(200), wNumPassengers INT,wStatus VARCHAR(10),wCreateDateTime DATETIME2(7),wUpdDt DATETIME2(7),wUpdBy BIGINT,
+		wTripNo INT, wManualTripNo INT, 
 		wRecordState VARCHAR(1)
 	)
 	    
@@ -119,11 +120,11 @@ BEGIN
 				---- MAIN Logic here, example here is inserting dataset to eLimoOrder
 				INSERT INTO 
 					[dbo].[eLimoOrder](RowID,wOrderID,wAgentCodeIn,wServiceTime,wStartDate,wEndDate,wPlateNo,wDomainCd,wPassengerLst,wNumPassengers,
-						wStatus,wCreateDateTime,wUpdDt,wUpdBy)
+						wStatus,wCreateDateTime,wUpdDt,wUpdBy,wTripNo,wManualTripNo)
 				SELECT
 					-- Can use dbo.fnGetAllFieldNameInTable('eLimoOrder','','N','N','N','') to get below string
 					RowID,wOrderID,wAgentCodeIn,wServiceTime,wStartDate,wEndDate,wPlateNo,wDomainCd,wPassengerLst,wNumPassengers,
-						wStatus,wCreateDateTime,wUpdDt,wUpdBy
+						wStatus,wCreateDateTime,wUpdDt,wUpdBy,wTripNo,wManualTripNo
 				FROM
 					#sDataSet
 				WHERE wRecordState = 'I'
@@ -172,7 +173,8 @@ BEGIN
 				SET
 					-- Can use dbo.fnGetAllFieldNameInTable('eLimoOrder','','N','N','Y','tmp') to get below string
 					lo.wOrderID = tmp.wOrderID,lo.wAgentCodeIn = tmp.wAgentCodeIn,lo.wServiceTime = tmp.wServiceTime,lo.wStartDate = tmp.wStartDate,lo.wEndDate = tmp.wEndDate,lo.wPlateNo = tmp.wPlateNo,
-					lo.wDomainCd = tmp.wDomainCd,lo.wPassengerLst = tmp.wPassengerLst,lo.wNumPassengers = tmp.wNumPassengers,lo.wStatus = tmp.wStatus,wCreateDateTime = tmp.wCreateDateTime,wUpdDt = tmp.wUpdDt,wUpdBy = tmp.wUpdBy
+					lo.wDomainCd = tmp.wDomainCd,lo.wPassengerLst = tmp.wPassengerLst,lo.wNumPassengers = tmp.wNumPassengers,lo.wStatus = tmp.wStatus,wCreateDateTime = tmp.wCreateDateTime,wUpdDt = tmp.wUpdDt,wUpdBy = tmp.wUpdBy,
+					lo.wTripNo = tmp.wTripNo, lo.wManualTripNo = tmp.wManualTripNo
 				FROM
 					[dbo].[eLimoOrder] lo 
 				INNER JOIN

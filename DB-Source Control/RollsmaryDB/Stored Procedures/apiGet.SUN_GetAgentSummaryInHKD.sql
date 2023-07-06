@@ -27,7 +27,7 @@ BEGIN
 	(
     	wAgentCodeIn			VARCHAR(14),						-- 戶口
 		wCurrCode				VARCHAR(3),							-- 貨幣
-		--- wCurrCode_TT			VARCHAR(50),						-- wCurrCode Translate Type
+		- wCurrCode_TT			VARCHAR(50),						-- wCurrCode Translate Type
 		wSumCapital				NUMERIC(18,4) default 0,			-- 總股本
 		wSumChip				NUMERIC(18,4) default 0,			-- 總存款
 		wSumRoll				NUMERIC(22,4) default 0,			-- 總轉碼 (連下線)

@@ -35,6 +35,7 @@ BEGIN
 			  ,[wAppReadStatus]
 			  ,[wSendSMS]
 			  ,[wSMSProvider] 
+			  ,wSource='RollsMary'
 		FROM cteAllSMSDtl AS el
 		WHERE (el.wAppsID IS NULL OR el.wAppsID='') AND
 			  (el.RowID = @pRowId)

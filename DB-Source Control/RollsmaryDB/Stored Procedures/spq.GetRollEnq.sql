@@ -21,6 +21,32 @@ CREATE PROCEDURE [spq].[GetRollEnq]
 		exec [spq].[GetRollEnq] '', '10,10,62,40,50,18,61,70,90,16,86,21,29,23,25,28,80,85,27,35,42,31,51,30,33,34,39,36,37,41,38,95,97,96,60,22,26,24,19,15',
 		'1000000001,1000000002,6200000001,4000000001,5000000001,1800000001,6100000001,7000000001,9000000001,1600000001,8600000001,2100000001,2900000001,2300000001,2500000001,2800000001,8000000001,8500000001,2700000001,3500000001,4200000001,3100000001,5100000001,3000000001,3300000001,3400000001,3900000001,3600000001,3700000001,4100000001,3800000001,9500000001,9700000001,9600000001,6000000001,2200000001,2600000001,2400000001,1900000001,1500000001',
 		null,null,'201206',0,'','','','','','','','','Y'
+
+		EXEC spq.GetRollEnq @pAgentCodeIn = '',                 -- varchar(14)
+                    @pCompNo = '10,10,62,40,50,18,61,70,90,16,86,21,29,23,25,28,80,85,27,35,42,31,51,30,33,34,39,36,37,41,38,95,97,96,60,22,26,24,19,15',                      -- varchar(500)
+                    @pCageCodeIn = '1000000001,1000000002,6200000001,4000000001,5000000001,1800000001,6100000001,7000000001,9000000001,1600000001,8600000001,2100000001,2900000001,2300000001,2500000001,2800000001,8000000001,8500000001,2700000001,9500000001,6000000001,2200000001,2600000001,2400000001,1900000001,1500000001',                 -- nvarchar(1000)
+                    @pFromDate = '', -- datetime
+                    @pToDate = '',   -- datetime
+                    @pYearMth = '202008',                     -- varchar(6)
+                    @pRollingAmt = 0,                -- numeric(22, 4)
+                    @pLineGrp = N'',                    -- nvarchar(10)
+                    @pRtnCur = '',                      -- varchar(3)
+                    @pLocationGrp = '',                 -- varchar(15)
+                    @pChipCode = '',                    -- varchar(10)
+                    @pCurrCode = 'HKD',                    -- varchar(3)
+                    @pPlayType = '',                    -- varchar(10)
+                    @pCustType = '',                    -- varchar(1)
+                    @pChipType = '',                    -- varchar(1)
+                    @pIncludeRollingInstant = 'N',       -- varchar(1)
+                    @pIncludeLineGrpType = 'N',          -- varchar(1)
+                    @pSettleCurrCode = '',              -- varchar(3)
+                    @pExcludePropsChipAcct = 'N',        -- varchar(1)
+                    @pIncludeDownAgent = 'N',            -- varchar(1)
+                    @pIncludeProgramRolling = 'N' ,       -- varchar(1)
+					@pIncludeIsCheckOutSettle = 'Y'        -- varchar(1)
+					@pWithHiddenPlay = 'N',
+					@pIsNormalEnq = 'Y'
+
 (
 
     2019-04-10 E城碼特別Handle BE A數 B數 包不包偷食,  
@@ -30,8 +56,8 @@ CREATE PROCEDURE [spq].[GetRollEnq]
 	2019-08-22 18:35:22 轉碼Join #sTmpAgentLevel時用wAgentCodeIn Join 有重複, 這個Temp Table加上mal.wLvlAgentCodeIn = mal.wAgentCodeIn去掉重複
 	*/
 	@pAgentCodeIn AS 	varchar(14) = '',	
-    @pCompNo	  AS	VARCHAR(200) = NULL,  
-	@pCageCodeIn		AS			NVARCHAR(500) = NULL,  
+    @pCompNo	  AS	VARCHAR(500) = NULL,  
+	@pCageCodeIn		AS			NVARCHAR(1000) = NULL,  
     @pFromDate	  AS	DATETIME = NULL,
 	@pToDate	  AS	DATETIME = NULL,
 	@pYearMth 	  AS 	varchar(6),
@@ -49,7 +75,10 @@ CREATE PROCEDURE [spq].[GetRollEnq]
 	@pSettleCurrCode AS VARCHAR(3) = '', --OP#25229，報表加入"結算貨幣"
 	@pExcludePropsChipAcct VARCHAR(1) = 'N', -- 2019-04-10 轉碼查詢 加上一個CHECKBOX 叫 "不包括柴戶口轉碼" Y : 不包括柴戶口,  N:包括柴戶口
 	@pIncludeDownAgent AS VARCHAR(1) = 'N',
-	@pIncludeProgramRolling AS VARCHAR(1) = 'N' --OP#36774,介面&報表加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+	@pIncludeProgramRolling AS VARCHAR(1)='N' , --OP#36774,介面&報表加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
+	@pIncludeIsCheckOutSettle AS VARCHAR(1)='N' , --OP#44579, 轉碼查詢加入現金客即出Filter  Y:包括現金客  N:不包括現金客  O:只顯示現金客
+	@pWithHiddenPlay  AS VARCHAR(1)='N' , --OP#44927, [Mary] 系統加入保密玩
+	@pIsNormalEnq AS VARCHAR(1)='N'--the name of option handling 保密玩, 現金客即出 and Program數 case
 )
 WITH RECOMPILE
 AS
@@ -181,9 +210,32 @@ BEGIN
 		FROM dbo.mAgentLevel AS mal
 		WHERE(@pAgentCodeIn = '' or mal.wLvlAgentCodeIn = @pAgentCodeIn) AND mal.wExpireYearMth = '';
 	
+	-- handle for enquiry of 保密玩, 現金客即出 and Program數  (simplify checkbox)
+		-- Y = Yes /no
+		-- N = only no
+		-- O = only yes
+	IF @pIsNormalEnq = 'N'  
+		BEGIN
+			IF @pIncludeProgramRolling ='Y'
+			SET @pIncludeProgramRolling ='O' 
+		 
+			IF @pIncludeIsCheckOutSettle ='Y'
+			SET @pIncludeIsCheckOutSettle = 'O' 
+
+			IF @pWithHiddenPlay ='Y'
+			SET @pWithHiddenPlay = 'O'
+		END
+
+	IF @pIsNormalEnq = 'N' AND @pIncludeProgramRolling ='N' AND @pIncludeIsCheckOutSettle ='N' AND @pIncludeIsCheckOutSettle ='N'
+	--to result display
+	BEGIN
+		GOTO Result
+	END
+
     -- Create Detail Record
 	if @pYearMth <> '' begin 
-		;With cteAgentInLineGroup AS(
+		;With 
+		cteAgentInLineGroup AS(
 		    SELECT ma2.wAgentCodeIn
 			    FROM dbo.mAgent AS ma
                    INNER JOIN dbo.mAgentLevel AS mal ON ma.wAgentCodeIn = mal.wLvlAgentCodeIn AND mal.wExpireYearMth = ''
@@ -228,11 +280,26 @@ BEGIN
 					And rr.wRollRatio <> 0
 					And (@pIncludeRollingInstant = 'N' 
 								Or (@pIncludeRollingInstant = 'Y' 
-									And ((ISNULL(rd.wSettleInstantTranNo, '') = '' And ISNULL(ae.wAgentCodeIn_CompRelate, '') <> '') OR
-									ISNULL(ae.wAgentCodeIn_CompRelate, '') = '')
+									--And ((ISNULL(rd.wSettleInstantTranNo, '') = '' And ISNULL(ae.wAgentCodeIn_CompRelate, '') <> '') OR ISNULL(ae.wAgentCodeIn_CompRelate, '') = '')
+									And ISNULL(rd.wSettleInstantTranNo, '') = '' -- OP#45459 當唔tick公司相關戶口時, 唔理公司相關戶口
 									))
-					And (@pSettleCurrCode = '' Or ISNULL(rd.wSettleCurrCode,'') = @pSettleCurrCode) --OP#25229，報表加入"結算貨幣"
-				    AND ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(rt.wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(rt.wProgramCentreRID,0)<>0))  --OP#36774,介面&報表加入Program數Section顯示
+					And (@pSettleCurrCode = '' Or ISNULL(rd.wSettleCurrCode,'') = @pSettleCurrCode) --OP#25229，報表加入"結算貨幣
+					AND (
+							(@pIncludeProgramRolling='Y') 
+							OR (@pIncludeProgramRolling='N' AND ISNULL(rt.wProgramCentreRID,0)=0) 
+							OR (@pIncludeProgramRolling='O' AND ISNULL(rt.wProgramCentreRID,0)<>0)
+						)  --OP#36774,介面&報表加入Program數Section顯示
+					AND (
+							(@pIncludeIsCheckOutSettle='Y') 
+							OR (@pIncludeIsCheckOutSettle='N' AND (rt.wIsCheckOutSettle = 'N' OR ISNULL(rt.wProgramCentreRID,0)<>0))
+							OR (@pIncludeIsCheckOutSettle='O' AND rt.wIsCheckOutSettle = 'Y' AND ISNULL(rt.wProgramCentreRID,0)=0)
+						) --OP#44579, 轉碼查詢加入現金客即出Filter
+					AND (
+							(@pWithHiddenPlay='Y') 
+							OR (@pWithHiddenPlay='N' AND (rt.wIsHiddenPlay = 'N'))
+							OR (@pWithHiddenPlay='O' AND (rt.wIsHiddenPlay = 'Y'))
+						)--OP#44927,  系統加入保密玩
+							
 			UNION ALL
 			Select rd.wAgentCodeIn, rd.wCompNo, rd.wCageCodeIn, rd.wDate, rd.wYear, rd.wMonth, rd.wFxRate, rd.wFxRateChip, rt.wChipCode, rt.wCurrCode, rt.wPlayType, rt.wCustType, 
 					rr.wRollRatio, rr.wRollTypeCode, mc.wLocationGrp, rd.wSettleCurrCode
@@ -270,12 +337,28 @@ BEGIN
 					And rr.wRollRatio <> 0
 					And (@pIncludeRollingInstant = 'N' 
 								Or (@pIncludeRollingInstant = 'Y' 
-									And ((ISNULL(rd.wSettleInstantTranNo, '') = '' And ISNULL(ae.wAgentCodeIn_CompRelate, '') <> '') OR
-									ISNULL(ae.wAgentCodeIn_CompRelate, '') = '')
+									--And ((ISNULL(rd.wSettleInstantTranNo, '') = '' And ISNULL(ae.wAgentCodeIn_CompRelate, '') <> '') OR ISNULL(ae.wAgentCodeIn_CompRelate, '') = '')
+									And ISNULL(rd.wSettleInstantTranNo, '') = '' -- OP#45459 當唔tick公司相關戶口時, 唔理公司相關戶口
 									))
-					And (@pSettleCurrCode = '' Or ISNULL(rd.wSettleCurrCode,'') = @pSettleCurrCode) --OP#25229，報表加入"結算貨幣"
-					AND ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(rt.wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(rt.wProgramCentreRID,0)<>0))  --OP#36774,介面&報表加入Program數Section顯示
-		)		
+					And (@pSettleCurrCode = '' Or ISNULL(rd.wSettleCurrCode,'') = @pSettleCurrCode) --OP#25229，報表加入"結算貨幣
+					AND (
+							(@pIncludeProgramRolling='Y') 
+							OR (@pIncludeProgramRolling='N' AND ISNULL(rt.wProgramCentreRID,0)=0) 
+							OR (@pIncludeProgramRolling='O' AND ISNULL(rt.wProgramCentreRID,0)<>0)
+						)  --OP#36774,介面&報表加入Program數Section顯示
+					AND (
+							(@pIncludeIsCheckOutSettle='Y') 
+							OR (@pIncludeIsCheckOutSettle='N' AND (rt.wIsCheckOutSettle = 'N' OR ISNULL(rt.wProgramCentreRID,0)<>0))
+							OR (@pIncludeIsCheckOutSettle='O' AND rt.wIsCheckOutSettle = 'Y' AND ISNULL(rt.wProgramCentreRID,0)=0)
+						) --OP#44579, 轉碼查詢加入現金客即出Filter
+					AND (
+							(@pWithHiddenPlay='Y') 
+							OR (@pWithHiddenPlay='N' AND (rt.wIsHiddenPlay = 'N'))
+							OR (@pWithHiddenPlay='O' AND (rt.wIsHiddenPlay = 'Y'))
+						)--OP#44927,  系統加入保密玩		
+		)
+
+
 		,RollSum as (
 			Select r.wAgentCodeIn, r.wCompNo, r.wCageCodeIn, r.wDate, r.wYear, r.wMonth, 
 				(CASE WHEN @pChipCode='' THEN '' ELSE  r.wChipCode END)  as wChipCode,	
@@ -311,7 +394,10 @@ BEGIN
 			--Where c.wCompNo is not null and rs.wYear = @sYear And rs.wMonth = @sMonth and
 			--  (@pAgentCodeIn = '' or rs.wAgentCodeIn = @pAgentCodeIn)
 			Group by rs.wAgentCodeIn, rs.wDate,rs.wCurrCode, rs.wSettleCurrCode,rs.wChipCode,rs.wCurrCode,rs.wPlayType,rs.wCustType
-	end
+	END
+    
+
+
 	else begin
 		;With cteAgentInLineGroup AS(
 		    SELECT ma2.wAgentCodeIn
@@ -358,10 +444,25 @@ BEGIN
 					And rr.wRollRatio <> 0
 					And (@pIncludeRollingInstant = 'N' 
 								Or (@pIncludeRollingInstant = 'Y' 
-									And ((ISNULL(rd.wSettleInstantTranNo, '') = '' And ISNULL(ae.wAgentCodeIn_CompRelate, '') <> '') OR
-									ISNULL(ae.wAgentCodeIn_CompRelate, '') = '')
+									--And ((ISNULL(rd.wSettleInstantTranNo, '') = '' And ISNULL(ae.wAgentCodeIn_CompRelate, '') <> '') OR ISNULL(ae.wAgentCodeIn_CompRelate, '') = '')
+									And ISNULL(rd.wSettleInstantTranNo, '') = '' -- OP#45459 當唔tick公司相關戶口時, 唔理公司相關戶口
 									))
-					And (@pSettleCurrCode = '' Or ISNULL(rd.wSettleCurrCode,'') = @pSettleCurrCode) --OP#25229，報表加入"結算貨幣"
+					And (@pSettleCurrCode = '' Or ISNULL(rd.wSettleCurrCode,'') = @pSettleCurrCode) --OP#25229，報表加入"結算貨幣
+					AND (
+							(@pIncludeProgramRolling='Y') 
+							OR (@pIncludeProgramRolling='N' AND ISNULL(rt.wProgramCentreRID,0)=0) 
+							OR (@pIncludeProgramRolling='O' AND ISNULL(rt.wProgramCentreRID,0)<>0)
+						)  --OP#36774,介面&報表加入Program數Section顯示
+					AND (
+							(@pIncludeIsCheckOutSettle='Y') 
+							OR (@pIncludeIsCheckOutSettle='N' AND (rt.wIsCheckOutSettle = 'N' OR ISNULL(rt.wProgramCentreRID,0)<>0))
+							OR (@pIncludeIsCheckOutSettle='O' AND rt.wIsCheckOutSettle = 'Y' AND ISNULL(rt.wProgramCentreRID,0)=0)
+						) --OP#44579, 轉碼查詢加入現金客即出Filter
+					AND (
+							(@pWithHiddenPlay='Y') 
+							OR (@pWithHiddenPlay='N' AND (rt.wIsHiddenPlay = 'N'))
+							OR (@pWithHiddenPlay='O' AND (rt.wIsHiddenPlay = 'Y'))
+						)--OP#44927,  系統加入保密玩
 			UNION ALL
 			Select rd.wAgentCodeIn, rd.wCompNo, rd.wCageCodeIn, rd.wDate, rd.wFxRate, rd.wFxRateChip, rt.wChipCode, rt.wCurrCode, rt.wPlayType, rt.wCustType, 
 					rr.wRollRatio, rr.wRollTypeCode, mc.wLocationGrp, rd.wSettleCurrCode
@@ -399,10 +500,25 @@ BEGIN
 					And rr.wRollRatio <> 0
 					And (@pIncludeRollingInstant = 'N' 
 								Or (@pIncludeRollingInstant = 'Y' 
-									And ((ISNULL(rd.wSettleInstantTranNo, '') = '' And ISNULL(ae.wAgentCodeIn_CompRelate, '') <> '') OR
-									ISNULL(ae.wAgentCodeIn_CompRelate, '') = '')
+									--And ((ISNULL(rd.wSettleInstantTranNo, '') = '' And ISNULL(ae.wAgentCodeIn_CompRelate, '') <> '') OR ISNULL(ae.wAgentCodeIn_CompRelate, '') = '')
+									And ISNULL(rd.wSettleInstantTranNo, '') = '' -- OP#45459 當唔tick公司相關戶口時, 唔理公司相關戶口
 									))
-					And (@pSettleCurrCode = '' Or ISNULL(rd.wSettleCurrCode,'') = @pSettleCurrCode) --OP#25229，報表加入"結算貨幣"
+					And (@pSettleCurrCode = '' Or ISNULL(rd.wSettleCurrCode,'') = @pSettleCurrCode) --OP#25229，報表加入"結算貨幣
+					AND (
+							(@pIncludeProgramRolling='Y') 
+							OR (@pIncludeProgramRolling='N' AND ISNULL(rt.wProgramCentreRID,0)=0) 
+							OR (@pIncludeProgramRolling='O' AND ISNULL(rt.wProgramCentreRID,0)<>0)
+						)  --OP#36774,介面&報表加入Program數Section顯示
+					AND (
+							(@pIncludeIsCheckOutSettle='Y') 
+							OR (@pIncludeIsCheckOutSettle='N' AND (rt.wIsCheckOutSettle = 'N' OR ISNULL(rt.wProgramCentreRID,0)<>0))
+							OR (@pIncludeIsCheckOutSettle='O' AND rt.wIsCheckOutSettle = 'Y' AND ISNULL(rt.wProgramCentreRID,0)=0)
+						) --OP#44579, 轉碼查詢加入現金客即出Filter
+					AND (
+							(@pWithHiddenPlay='Y') 
+							OR (@pWithHiddenPlay='N' AND (rt.wIsHiddenPlay = 'N'))
+							OR (@pWithHiddenPlay='O' AND (rt.wIsHiddenPlay = 'Y'))
+						)--OP#44927,  系統加入保密玩
 		)
 		,RollSum as (
 			Select r.wAgentCodeIn, r.wCompNo, r.wCageCodeIn, r.wDate,
@@ -442,6 +558,7 @@ BEGIN
 			Group by rs.wAgentCodeIn, rs.wDate,rs.wCurrCode,rs.wChipCode,rs.wCurrCode,rs.wSettleCurrCode,rs.wPlayType,rs.wCustType
 	end
 	-- Create Header Record
+Result:
 	Insert into #sRollList
 		Select wAgentCodeIn, '' as wAgentCode, '' as wAgentCName,  '' as wLineGrp, '', null, 
 			   wChipCode, wCurCode, wSettleCurrCode, wPlayType, wCustType, 
@@ -450,6 +567,7 @@ BEGIN
 		From #sRollList 
 		Group by wAgentCodeIn,wCurCode, wSettleCurrCode,wChipCode,wCurCode,wPlayType,wCustType
 
+
 	---------------------------------------------------------------------
 	Select r.wRowID, r.wAgentCodeIn, m.wAgentCode, m.wCName as wAgentCName, m.wLineGrp, r.wYearMth,
 			r.wDate, r.wCurCode, r.wSettleCurrCode,r.wTotRollAmt, r.wCashRollS, r.wCashRollC, r.wIOURoll, r.wCIOURoll,r.wMIOURoll, wRecType ,wAgentCode_Display
@@ -457,6 +575,8 @@ BEGIN
 		Left Join mAgent m  WITH (NOLOCK) on m.wAgentCodeIn = r.wAgentCodeIn
 		Where wRecType = 'D' Or (wRecType = 'H' And (@pRollingAmt = 0 or wTotRollAmt >= @pRollingAmt))
 		Order by m.wCurAgentCode, Cast(m.wCurAgentCodeIn as int), m.wAgentCode
+	
+
 
 	--drop table #sRollList 
 

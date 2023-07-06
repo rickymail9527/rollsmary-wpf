@@ -62,9 +62,13 @@ BEGIN
 		RowID BIGINT , PitTranRID BIGINT , CompNo INT, CageCodeIn VARCHAR(14), AgentCodeIn VARCHAR(14),OperationType varchar(400), UUID VARCHAR(30) , PitAuthType VARCHAR(10), 
 		AgentType VARCHAR(15), TableRID BIGINT, SeatType varchar(5), SeatID int , SeatStatus char(1), CapitalRemark nvarchar(1000), 
 		LeaveRemark nvarchar(400), CurrCode VARCHAR(3), WinLoss NUMERIC(18,4), RollingAmt NUMERIC(18,4), TableAmt NUMERIC(18,4),
-		TmpTableAmt NUMERIC(18,4),TableUpAmt NUMERIC(18,4), AuthName NVARCHAR(50),CustName NVARCHAR(50), FromFollowBy BIGINT, ToFollowBy BIGINT, 
+		TmpTableAmt NUMERIC(18,4),TableUpAmt NUMERIC(18,4), AuthName NVARCHAR(100),CustName NVARCHAR(50), FromFollowBy BIGINT, ToFollowBy BIGINT, 
 		OperateType VARCHAR(5), Remark NVARCHAR(500),  SMSRemark NVARCHAR(500), FollowBy BIGINT, UpdBy BIGINT, UpdDT DATETIME2, StartDT DATETIME2,
-		EndDT DATETIME2, PitStatus CHAR(1), CustNickName NVARCHAR(50), CapitalAmt NUMERIC(18,4), ChangeSeatType CHAR(1), CustBirthDate DATE, CustType VARCHAR(10)
+		EndDT DATETIME2, PitStatus CHAR(1), CustNickName NVARCHAR(50), CapitalAmt NUMERIC(18,4), ChangeSeatType CHAR(1), CustBirthDate DATE, CustType VARCHAR(10),
+		CustReferRID  bigint,MemberClubCode  nvarchar(200),CustRemark  nvarchar(500),ID nvarchar(100),Nationality  varchar(3),ProvinceCode  varchar(14),
+		CityCode  varchar(14), CountyCode  varchar(14), CustomerRemark  nvarchar(500), AdmissionID  bigint, IsNextShiftCheckIn  char(1), IsNextShiftCheckOut  char(1),
+		PitDate  date, CheckoutPitDate  date, Contact nvarchar(2000), SPName  varchar(100), InputType  varchar(10), PitTranRollPitDate DATE, WinLossOld NUMERIC(18,4), TableAmtOld NUMERIC(18,4),
+		PitRemark NVARCHAR(500)
 	)
 
 	EXEC sp_xml_preparedocument @sOldDocHandle OUTPUT, @pOldXML
@@ -80,9 +84,13 @@ BEGIN
 		RowID BIGINT , PitTranRID BIGINT , CompNo INT, CageCodeIn VARCHAR(14), AgentCodeIn VARCHAR(14), OperationType varchar(400), UUID VARCHAR(30) , PitAuthType VARCHAR(10), 
 		AgentType VARCHAR(15), TableRID BIGINT, SeatType varchar(5), SeatID int , SeatStatus char(1), CapitalRemark nvarchar(1000), 
 		LeaveRemark nvarchar(400), CurrCode VARCHAR(3), WinLoss NUMERIC(18,4), RollingAmt NUMERIC(18,4), TableAmt NUMERIC(18,4),
-		TmpTableAmt NUMERIC(18,4),TableUpAmt NUMERIC(18,4), AuthName NVARCHAR(50), CustName NVARCHAR(50), FromFollowBy BIGINT, ToFollowBy BIGINT, 
+		TmpTableAmt NUMERIC(18,4),TableUpAmt NUMERIC(18,4), AuthName NVARCHAR(100), CustName NVARCHAR(50), FromFollowBy BIGINT, ToFollowBy BIGINT, 
 	    OperateType VARCHAR(5), Remark NVARCHAR(500),  SMSRemark NVARCHAR(500), FollowBy BIGINT, UpdBy BIGINT, UpdDT DATETIME2, StartDT DATETIME2,
-		EndDT DATETIME2,PitStatus CHAR(1), CustNickName NVARCHAR(50), CapitalAmt NUMERIC(18,4), ChangeSeatType CHAR(1), CustBirthDate DATE, CustType VARCHAR(10)
+		EndDT DATETIME2,PitStatus CHAR(1), CustNickName NVARCHAR(50), CapitalAmt NUMERIC(18,4), ChangeSeatType CHAR(1), CustBirthDate DATE, CustType VARCHAR(10),
+		CustReferRID  bigint,MemberClubCode  nvarchar(200),CustRemark  nvarchar(500),ID nvarchar(100),Nationality  varchar(3),ProvinceCode  varchar(14),
+		CityCode  varchar(14), CountyCode  varchar(14), CustomerRemark  nvarchar(500), AdmissionID  bigint, IsNextShiftCheckIn  char(1), IsNextShiftCheckOut  char(1),
+		PitDate  date, CheckoutPitDate  date, Contact nvarchar(2000), SPName  varchar(100), InputType  varchar(10), PitTranRollPitDate DATE, WinLossOld NUMERIC(18,4), TableAmtOld NUMERIC(18,4),
+		PitRemark NVARCHAR(500)
 	)
 	    
 	-- better don't put everything within try, for example
@@ -114,71 +122,62 @@ BEGIN
 		--14  備註    Remark
 		--15  SMS備註 SMSRemark
 
-		-- added on 18/02/2020
-		new list as of 29/06/2020
-		1 更改座位 ChangeSeatType 
-		2 確認更改座位 ChangeSeatType 
-		3 拒絕/取消更改座位 ChangeSeatType 
+		new list as of 17/02/2021
+		1 更改座位 ChangeSeatType
+		2 確認更改座位 ChangeSeatType
+		3 拒絕/取消更改座位 ChangeSeatType
 		4 升紅 TableUpAmt
 		5 加彩/更改本金 CapitalRemark
 		6 枱面數  TableAmt
 		7 上下數 WinLoss
 		8 轉碼數  RollingAmt
-		9 新數入場  PitAuthType
+		9 新數入場  
 		10 離場  PitStatus
 		11 交接  FromFollowBy  ToFollowBy
-		12 重新入場  PitStatus
+		12 重新入場  (PitStatus = A, OrgVal = 'T')
 		13 離枱數 LeaveRemark 
 		14 備註 Remark
 		15 SMS備註 SMSRemark
-		16 客人名稱 CustNickName
+		16 實名客人名稱 CustNickName/ CustName + CustType = 'CUST'
 		17 實名客人出生日期 CustBirthDate
+		18 編輯操作人/客人 (CustReferRID/ AuthName) and spname = SetProcessPitTranCustEdit
+		19 刪除場面數記錄 (PitStatus = D)
+		20 恢復埸面數記錄 (PitStatus = A, OrgVal = 'D')
+		21 修改入埸更期 PitDate
+		22 聯絡方式 Contact		 
+		23 客人備註 CustomerRemark		
+		24 賭場會籍 MemberClubCode
+		25 實名客人特徵 CustRemark + CustType = 'CUST'
+		26 證件類型 ID
+		27 國藉 Nationality/ProvinceCode/CityCode/CountyCode
+		28 入場編號 AdmissionID
+		29 新增下更離場 IsNextShiftCheckOut
+		30 入埸時間 StartDT
+		31 離埸時間 EndDT
+		32 街客名稱 CustNickName/ CustName + CustType = 'WALKIN'
+		33 街客特徵 CustRemark + CustType = 'WALKIN'
+		34 修改前上下數  (修改上更/之前的上下數)
+		35 修改前枱面數	(修改上更/之前的枱面數)
+		36 營運類型 OperateType 
+		37 下更入場 IsNextShiftCheckIn
+		38 場面備註 PitRemark
+
 	*/
 	   	
-	    IF @pActionType = 'I' BEGIN											
+	    IF @pActionType = 'I' BEGIN		
 			IF ( SELECT COUNT(0) FROM dbo.PitTranLog WHERE PitTranRID IN (SELECT PitTranRID FROM #OrgPitTran)) > 0 
 			BEGIN			
 
-				SET @sLogXMLStr = (SELECT TOP 1 RowID,
-                                                PitTranRID,
-												CompNo,
-												CageCodeIn,
-												AgentCodeIn,
-                                                OperationType,
-                                                UUID,
-                                                PitAuthType,
-                                                AgentType,
-                                                TableRID,
-                                                SeatType,
-                                                SeatID,
-                                                SeatStatus,
-                                                CapitalRemark,
-                                                LeaveRemark,
-                                                CurrCode,
-                                                WinLoss,
-                                                RollingAmt,
-                                                TableAmt,
-                                                TmpTableAmt,
-                                                TableUpAmt,
-												AuthName,
-                                                CustName,
-                                                FromFollowBy,
-                                                ToFollowBy,                                          
-                                                OperateType,
-												Remark,
-												SMSRemark,
-												FollowBy,
-                                                UpdBy,
-                                                UpdDT,
-                                                StartDT,
-                                                EndDT,
-												PitStatus,
-												CustNickName,
-												CapitalAmt, -- added on 18/02/2020
-												ChangeSeatType, -- added on 18/02/2020
-												CustBirthDate, -- added on 29/06/2020
-												CustType -- added on 29/06/2020
-												FROM dbo.PitTranLog
+				SET @sLogXMLStr = (
+				SELECT TOP 1 
+				RowID, PitTranRID, CompNo, CageCodeIn, AgentCodeIn, OperationType, UUID, PitAuthType, 
+				AgentType, TableRID, SeatType, SeatID, SeatStatus, CapitalRemark, LeaveRemark, CurrCode, WinLoss, RollingAmt, 
+				TableAmt, TmpTableAmt, TableUpAmt, AuthName, CustName, FromFollowBy, ToFollowBy, OperateType, Remark, SMSRemark, 
+				FollowBy, UpdBy, UpdDT, StartDT, EndDT, PitStatus, CustNickName, CapitalAmt, ChangeSeatType, CustBirthDate, CustType, 
+				CustReferRID, MemberClubCode, CustRemark, ID, Nationality, ProvinceCode, CityCode, CountyCode, CustomerRemark, 
+				AdmissionID, IsNextShiftCheckIn, IsNextShiftCheckOut, PitDate, CheckoutPitDate, Contact, SPName, InputType, 
+				PitTranRollPitDate, WinLossOld, TableAmtOld, PitRemark
+				FROM dbo.PitTranLog
 					WHERE PitTranRID IN (SELECT PitTranRID FROM #OrgPitTran)
 					ORDER BY RowID DESC
 						FOR XML RAW('Record'),

@@ -13,14 +13,17 @@ CREATE PROCEDURE [roli].[CheckAgentCodeExist]
 
 	Example Execution:
 	******************
-	EXEC SUNERP.roli.SearchAgentByCode @pUpperAgentCodeIn ='1000010204',
-										@pAgentNum = '186',
-										@pGroupNo = '001',
-										@pAgentCode_Old = 'AA186',
-										@pActionType = 'A',
-										@pExists = 0,
-										@pErrCode = '',
-										@pErrMsg = ''
+	DECLARE @pExists INT,
+			@pErrCode INT,
+			@pErrMsg NVARCHAR(200);
+	EXEC SUNERP.roli.CheckAgentCodeExist @pUpperAgentCodeIn = '1000010130',      -- varchar(14)
+										    @pAgentNum = N'186',             -- nvarchar(20)
+										    @pGroupNo = N'001',              -- nvarchar(15)
+										    @pAgentCode_Old = 'AA186',         -- varchar(20)
+										    @pActionType = 'A',            -- char(1)
+										    @pExists = @pExists OUTPUT,   -- int
+										    @pErrCode = @pErrCode OUTPUT, -- int
+										    @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 	*/
 	@pUpperAgentCodeIn	VARCHAR(14) = NULL,
 	@pAgentNum			NVARCHAR(20) = NULL,
@@ -176,7 +179,19 @@ AS BEGIN
 				WHERE
 					a.wAgentCodeIn = @sUpperAgentCodeIn
 				
+				-- @sAgentNum 開頭的英文是 'V' 時, 需要拎走再砌 @aAgentCode_old_v, added on 04/03/2021
+				IF LEFT(@sAgentNum, 1) = 'V' 
+				BEGIN
+					SET @sAgentNum = STUFF(@sAgentNum,1,1,'')
+				end
+
 				SET @aAgentCode_old_v = @aCodeOldFirstPart_v + @sAgentNum; -- typo updated on 27/12/2019
+				-- for testing
+				--SELECT 
+				--@aAgentCode_src_v AS AgentCode_src_v,
+				--@aAgentCode_old_v AS AgentCode_old_v, @sAgentNum AS AgentNum
+
+
 				-- finally check if the agentNo exists.
 				IF (SELECT COUNT(*)
 				FROM RollsMary.dbo.mAgent a

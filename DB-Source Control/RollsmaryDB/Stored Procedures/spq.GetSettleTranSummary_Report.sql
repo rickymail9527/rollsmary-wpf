@@ -10,7 +10,7 @@ CREATE PROCEDURE [spq].[GetSettleTranSummary_Report] (
 		2019-09-05 10:08:31 UE糧單 轉碼用wCommSettleCurrCode  &  w?_RollOrg(最終決定改spq.GetMthEndRpt_V2下線收益跟第一部分) ***s***
 
 		exec [spq].[GetSettleTranSummary_Report] '201808', '2300029879','N'
-		exec [spq].[GetSettleTranSummary_Report] '201601', '4000029818'
+		exec [spq].[GetSettleTranSummary_Report] '201601', '4000029818','Y'
 	*/
 	@pYearMth VARCHAR(6),
 	@pAgentCodeIn VARCHAR(14),
@@ -139,6 +139,7 @@ BEGIN
 	WHERE emefr.wYearMth = @pYearMth
 		AND emefr.wLineGrp = ''
 		AND emefr.wType = 'MTH_END_SETTLE'
+		AND NOT EXISTS (SELECT 1 FROM dbo.eMthEndFxRate AS m WHERE m.wCurrCode = emefr.wCurrCode AND wFxRateDaily = 1 AND wFxRateDivideDaily = 1) -- 5-6-2023 David
 	GROUP BY emefr.wCurrCode
 
 	-------
@@ -442,7 +443,29 @@ BEGIN
 		FROM @sCurrCodeDedault cccd
 		LEFT JOIN cteDrinkRemain cpc ON cpc.wCurrCode = cccd.wCurrCode
 		LEFT JOIN @sMthEndFxRate smefr ON smefr.wCurrCode = cccd.wCurrCode AND smefr.wToCurrCode = 'HKD'
-
+		--------------------
+		--OP#42456, 月結加入額外支出
+		INSERT INTO @sRtn
+		( 
+			wDataType ,
+			wCurrCode ,
+			wFxRate ,
+			wAmount ,
+			wAmountHKD
+		)
+		SELECT 'ADDITIONALFEE', estds.wCurrCode, estds.wFxRate, SUM(ISNULL(estds.wExpense, 0)), SUM(ISNULL(estds.wExpense * estds.wFxRate, 0))
+		FROM dbo.eSettleTran_TryRun est
+		INNER JOIN dbo.eSettleTranDtlSum_TryRun estds
+			ON estds.wAgentCodeIn = est.wAgentCodeIn
+				AND estds.wSettleTranNo = est.wSettleTranNo
+				AND estds.wGuid = est.wGuid
+		WHERE est.wAgentCodeIn = @pAgentCodeIn
+			AND est.wYearMth = @pYearMth
+			AND est.wStatus <> 'X'
+			AND estds.wTranType = 'H_CommDeAddFee'
+			AND estds.wProcessType = 'ADDITIONAL_FEE'
+		GROUP BY estds.wCurrCode, estds.wFxRate
+		--------------------
 	END
 	ELSE
 	BEGIN
@@ -658,6 +681,29 @@ BEGIN
 		LEFT JOIN cteDrinkRemain cpc ON cpc.wCurrCode = cccd.wCurrCode
 		LEFT JOIN @sMthEndFxRate smefr ON smefr.wCurrCode = cccd.wCurrCode AND smefr.wToCurrCode = 'HKD'
 
+		--------------------
+		--OP#42456, 月結加入額外支出
+		INSERT INTO @sRtn
+		( 
+			wDataType ,
+			wCurrCode ,
+			wFxRate ,
+			wAmount ,
+			wAmountHKD
+		)
+		SELECT 'ADDITIONALFEE', estds.wCurrCode, estds.wFxRate, SUM(ISNULL(estds.wExpense, 0)), SUM(ISNULL(estds.wExpense * estds.wFxRate, 0))
+		FROM dbo.eSettleTran est
+		INNER JOIN dbo.eSettleTranDtlSum estds
+			ON estds.wAgentCodeIn = est.wAgentCodeIn
+				AND estds.wSettleTranNo = est.wSettleTranNo
+				AND estds.wGuid = est.wGuid
+		WHERE est.wAgentCodeIn = @pAgentCodeIn
+			AND est.wYearMth = @pYearMth
+			AND est.wStatus <> 'X'
+			AND estds.wTranType = 'H_CommDeAddFee'
+			AND estds.wProcessType = 'ADDITIONAL_FEE'
+		GROUP BY estds.wCurrCode, estds.wFxRate
+		--------------------
 	END
 
 	-----
@@ -1816,4 +1862,5 @@ BEGIN
 	DROP TABLE #sSettleTranDtlSumDeduct
 
 END
+
 GO

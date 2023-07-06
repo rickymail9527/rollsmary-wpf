@@ -15,6 +15,7 @@ CREATE PROCEDURE [spa].[SetBPlaySettle_Checking]
 		** 可用坡幣玩, 客收用人民幣結算, 食貨公司用港幣結算
 		---------------------------------------------------------
 		2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
+		2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 
 		Declare @sRtnCode int, @sErrMessage nvarchar(2000)
 		--exec spa.SetBPlaySettle 10, 'BTA00088', null, 'Y', 'N', 'Y', 0, @sRtnCode output , @sErrMessage output	-- Is Delete
@@ -556,6 +557,8 @@ BEGIN
 						)
 					SELECT TOP 1 @sCommRtnRate = ISNULL(bs.wCommRate, 0) - ISNULL(bs.wForeignCommRate,0)
 					FROM #sBPlayTranDtl dtl
+					INNER JOIN dbo.mBPlayCapitalTypeMap bm
+					ON dtl.wCapitalType = bm.wCapitalType
 					INNER JOIN mBPlaySet bs
 						ON dtl.wGameSite = bs.wCompNo
 							AND dtl.wTranDate BETWEEN bs.wEffectDate AND ISNULL(bs.wExpireDate, @sNow)
@@ -563,7 +566,7 @@ BEGIN
 								dtl.wPlayType = bs.wPlayType
 								OR ISNULL(bs.wPlayType,'ALL') = 'ALL'
 								)
-							AND dtl.wCapitalType = bs.wCapitalType
+							AND bm.wCapitalType_Comm = bs.wCapitalType
 							AND dtl.wCustType = bs.wCustType
 							AND (dtl.wCapitalCurrCode = bs.wCurrCode
 									OR ISNULL(bs.wCurrCode,'') = '')
@@ -614,7 +617,7 @@ BEGIN
 					INSERT INTO #tmpCommRateReWards
 					EXEC spq.GetCommRate_BPlay @sSettleCompNo, @sSettleCageCodeIn, @sSettlePeriod, @sAgentCodeIn, @sAgentCodeIn, '', 'Y', 'Y';
 
-					DELETE FROM #tmpCommRateReWards WHERE wIsRewards != 'Y' OR wCurrCode != @sCurrCode OR wCurrCode != @sCurrCode OR wRollTypeCode != @sRollTypeCode OR wChipCode != @sChipCode_A;
+					DELETE FROM #tmpCommRateReWards WHERE wIsRewards != 'Y' OR wCurrCode != @sCurrCode OR wRollTypeCode != @sRollTypeCode OR wChipCode != @sChipCode_A;
 
 					UPDATE #tmpCommRateReWards SET wCommrate = wCommRate * 100, wDrinkRate = wDrinkRate * 100;
 				END;

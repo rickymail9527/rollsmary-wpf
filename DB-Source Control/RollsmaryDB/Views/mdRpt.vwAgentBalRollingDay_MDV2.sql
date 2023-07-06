@@ -3,15 +3,6 @@ GO
 SET ANSI_NULLS ON
 GO
 
-
-
-
-
-
-
-
-
-
 CREATE VIEW [mdRpt].[vwAgentBalRollingDay_MDV2]
 AS
 	/*
@@ -395,16 +386,6 @@ AS
 		SELECT crr.* FROM cteRollResult crr
 		INNER JOIN dbo.mAgent ma
 			ON ma.wAgentCodeIn = crr.wAgentCodeIn
-		WHERE ma.wLineGrp <> 'V'
-
-
-
-
-
-
-
-
-
-
+		WHERE ma.wLineGrp <> 'V' AND crr.wDate >= CONVERT(DATE, DATEADD(MONTH, DATEDIFF(MONTH, 0, DATEADD(MONTH, -6, GETDATE())),0))
 
 GO

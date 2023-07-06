@@ -8,17 +8,32 @@ BEGIN
 	/*
 	EXEC [apiGet].[FinApp_GetAgentTypeList]
 	*/
-	SELECT 
-	   CASE WHEN wCode = 'AGENT' THEN wCode ELSE 'AUTH' END AS wType,
-	   CASE WHEN wCode = 'AGENT' THEN '' ELSE wCode END AS wAuthIdentity,
-        wTitle
-	FROM RollsMary.dbo.mLookUp pmlu 
-	WHERE pmlu.wType = 'AUTH_IDENT'
-	AND ISNULL(pmlu.wCode, '') <> ''
-	UNION
-	SELECT
-		'' AS wType,
-		'' AS wAuthIdentity,
-		N'全部' AS wTitle
+	DECLARE @sAuthIdentList TABLE(
+		wType VARCHAR(15),
+		wAuthIdentity VARCHAR(30),
+		wTitle NVARCHAR(50),
+		wSeqNo INT
+	)
+
+	INSERT INTO @sAuthIdentList
+		SELECT
+			CASE WHEN pmlu.wCode = 'AGENT' THEN pmlu.wCode ELSE 'AUTH' END AS wType,
+			CASE WHEN pmlu.wCode = 'AGENT' THEN '' ELSE pmlu.wCode END AS wAuthIdentity,
+			pmlu.wTitle,
+			pmlu.wSeqNo
+		FROM RollsMary.dbo.mLookUp pmlu 
+		WHERE pmlu.wType = 'AUTH_IDENT'
+		AND ISNULL(pmlu.wCode, '') <> ''
+		UNION
+		SELECT
+			'' AS wType,
+			'' AS wAuthIdentity,
+			N'全部' AS wTitle,
+			1 AS wSeqNo
+
+	SELECT wType, wAuthIdentity, wTitle
+	FROM @sAuthIdentList
+	ORDER BY wSeqNo
+
 END
 GO

@@ -376,7 +376,7 @@ BEGIN
 	AS (
 	SELECT 
 		sptr.wAgentCodeIn,
-		'' AS wLocationGrp,
+		case when sptr.wLocationGrp <> 'aust01' then '' else sptr.wLocationGrp end wLocationGrp,
 		case when sptr.wCurrCode = 'PHP' then '0' else CONVERT(char(1), sptr.wDrinkGrp) end as wDrinkGrp,
 		sptr.wCurrCode,
 		CASE WHEN (sptr.wDrinkGrp = 0) THEN
@@ -423,5 +423,4 @@ BEGIN
 		DROP TABLE #sAgentSMSLst
 
 END
-
 GO

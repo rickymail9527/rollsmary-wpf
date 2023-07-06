@@ -357,5 +357,3 @@ END
 
 
 GO
-GRANT EXECUTE ON  [apiGet].[UO_GetAgentCommByComp] TO [ITUserSU]
-GO

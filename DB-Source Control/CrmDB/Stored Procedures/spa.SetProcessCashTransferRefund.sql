@@ -55,6 +55,7 @@ BEGIN
             wCrtDt DATETIME2(7),
             wUpdBy BIGINT,
             wUpdDt DATETIME2(7),
+			wCancelReason NVARCHAR(200),
             RecordState VARCHAR(1)
         );
 

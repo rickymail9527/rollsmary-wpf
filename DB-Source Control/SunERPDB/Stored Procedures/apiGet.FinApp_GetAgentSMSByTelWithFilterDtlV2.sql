@@ -165,10 +165,8 @@ BEGIN
 		INNER JOIN @sAgentOrAuthTelList saoatl ON saoatl.wAgentCodeIn = eSD.wAgentCodeIn AND saoatl.wPhoneNum = eSD.wTel
 		LEFT JOIN dbo.FinanceAppsSMS FAS ON eS.RowID = FAS.MessageId AND eS.wType = FAS.SMSType AND fas.DialCode = saoatl.wDialCode AND fas.Tel = saoatl.wTel
 		WHERE 
-			--eSD.wTel = @sSMSTel 
 			(ISNULL(eSD.wSMSProvider, '') <> 'INT') 
 			AND eSD.wSendSMS = 'Y' 
-			--AND (@pAgentCodeIns = '' OR eSD.wAgentCodeIn IN (SELECT VALUE FROM OPENJSON (@pAgentCodeIns))) 
 			AND (eSD.wSendDateTime >= @pFromDate) 
 			AND (eSD.wSendDateTime < @pToDate)
 			AND eS.wType <> 'SMS_ONETIME_PW' --AND wLineGrp = '' 
@@ -196,10 +194,9 @@ BEGIN
 		INNER JOIN #sDataSet_FilterSMSType sFST WITH (NOLOCK) ON S.[Type] = sFST.wSMSType
 		INNER JOIN @sAgentOrAuthTelList saoatl ON saoatl.wAgentCodeIn = SD.AgentCodeIn AND saoatl.wPhoneNum = SD.Tel
 		LEFT JOIN dbo.FinanceAppsSMS FAS ON S.RowID = FAS.MessageId AND S.[Type] = FAS.SMSType AND fas.DialCode = saoatl.wDialCode AND fas.Tel = saoatl.wTel
-		WHERE --SD.Tel = @sSMSTel 
+		WHERE
 			(ISNULL(SD.SMSProvider, '') <> 'INT') 
 			AND SD.SendSMS = 'Y' 
-		    --AND (@pAgentCodeIns = '' OR SD.AgentCodeIn IN (SELECT VALUE FROM OPENJSON (@pAgentCodeIns)))
 			AND (SD.SendDateTime >= @pFromDate) 
 			AND (SD.SendDateTime < @pToDate)
 			AND S.[Type] <> 'SMS_ONETIME_PW' --AND wLineGrp = '' 
@@ -317,7 +314,6 @@ BEGIN
 	DROP TABLE IF EXISTS #sDataSet_FilterSMSType
 	DROP TABLE IF EXISTS #sDataSet_FilteredMsg
 	DROP TABLE IF EXISTS #sDataSet_FilterCompNo
-	
 
 END
 GO

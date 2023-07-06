@@ -23,5 +23,7 @@ CREATE TABLE [dbo].[AgentApplication]
 [NoticeGrp] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 )
 GO
-ALTER TABLE [dbo].[AgentApplication] ADD CONSTRAINT [PK__AgentApp__FFEE74513F1BD413] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[AgentApplication] ADD PRIMARY KEY CLUSTERED ([RowID])
+GO
+CREATE NONCLUSTERED INDEX [PI_AgentApplication_01] ON [dbo].[AgentApplication] ([AppRID], [RecType])
 GO

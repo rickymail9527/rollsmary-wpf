@@ -37,7 +37,12 @@ BEGIN
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
 
-
+	--DECLARE
+	
+	--@pAgentCodeIn	VARCHAR(14) = '',
+	--@pIsUpdate		CHAR(1) = 'N',
+	--@pErrCode		INT = 0 ,
+ --   @pErrMsg		NVARCHAR(200) = '' 
 
 	DECLARE
 		@sAgentCodeIn		VARCHAR(14),
@@ -131,7 +136,7 @@ BEGIN
 
 
 
-	-- 新開戶(埸面新開戶) --OP#36569 新開戶標籤更改為 只保留1日, 只會影響 場面V3的標籤, 不要更改查數易內的 "新開戶"標籤
+	-- 新開戶(埸面新開戶) --OP#36569 新開戶標籤更改為 只保留1日, 只會影響 場面V3的標籤, 不要更改查數易內的 "新開戶"標籤, updated by 2020/09/07
 
 		INSERT INTO #CurrLabelList
 		(
@@ -139,7 +144,7 @@ BEGIN
 		    LabelCode,
 			LabelCount
 		)
-		SELECT 
+		SELECT DISTINCT
 			ma.wAgentCodeIn,
 			'NEWAGENT_PIT',
 			-1
@@ -149,7 +154,7 @@ BEGIN
 		AND ma.wType IN ('AGENT', 'STORE')
 		AND ma.wStatus IN ('A', 'I')
 		AND (ma.wAgentCodeIn = @sAgentCodeIn OR @sAgentCodeIn = '')
-		AND DATEDIFF(DAY,ma.wCreateDate, dbo.fnUTC8Now()) < 2
+		AND DATEDIFF(DAY,ma.wCreateDate, dbo.fnUTC8Now()) = 0
 		
 
 	-- 批額本廳
@@ -336,13 +341,18 @@ BEGIN
 		ON csipsc.AgentCodeIn = cmcid.AgentCodeIn
 		LEFT JOIN cteRollTranCheckin crtc
 		ON cmcid.AgentCodeIn = crtc.AgentCodeIn
+		LEFT JOIN #sPitTranList AS sptl 
+		ON sptl.AgentCodeIn = cmcid.AgentCodeIn AND sptl.RecStatus = 'T'
 		WHERE 
 		cmcid.RowNum = 1
 		AND
 		(
 		csipsc.AgentCodeIn IS NOT NULL -- 只拎而家仲在場的AGENT而又有MAX CheckOutDT, 又冇是但1條分客離左場 
 		OR 
-		crtc.AgentCodeIn IS NOT NULL) -- 在場客人/ 轉碼卡入場客人
+		sptl.AgentCodeIn IS NOT NULL --已離埸客人
+		OR 
+		crtc.AgentCodeIn IS NOT NULL
+		) -- 開左轉碼卡但未入場客人
 	)
 	INSERT INTO #sAgentDaysSinceLastVisitLst (
 		AgentCodeIn,
@@ -361,7 +371,7 @@ BEGIN
 	    LabelCode,
 		LabelCount
 	)
-	SELECT 
+	SELECT DISTINCT
 	sadslvl.AgentCodeIn,
 	'NOCHECKINOVERMONTH' AS LabelCode,
 	sadslvl.DaysSinceLastVisit 
@@ -376,7 +386,7 @@ BEGIN
 		LabelCode,
 		LabelCount
 	)
-	SELECT 
+	SELECT DISTINCT
 	sptl.AgentCodeIn,
 	'BIRTHDAY',
 	-1
@@ -442,7 +452,7 @@ BEGIN
 	
 	IF @pIsUpdate = 'N'
 	BEGIN
-		SELECT * FROM #LabelList 
+		SELECT DISTINCT * FROM #LabelList 
 		ORDER BY LabelCode, AgentCodeIn
 	END
 	ELSE IF (SELECT COUNT(ll.AgentCodeIn) FROM #LabelList ll) > 0
@@ -452,7 +462,7 @@ BEGIN
         		BEGIN TRAN
 			END
 
-			SELECT @sJson = (SELECT * FROM #LabelList FOR JSON AUTO)
+			SELECT @sJson = (SELECT DISTINCT * FROM #LabelList FOR JSON AUTO)
 
 			EXEC spa.SetAgentLabelSnapshot 
 				@pJson = @sJson,      

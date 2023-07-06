@@ -252,7 +252,7 @@ SET NOCOUNT ON
 		END
 
 
-		SELECT 0
+		-- SELECT 0
 
 	IF OBJECT_ID('tempdb..#DataSet_Agent') IS NOT NULL
     DROP TABLE #DataSet_Agent;

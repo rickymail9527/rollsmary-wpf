@@ -91,7 +91,7 @@ BEGIN
 	LEFT JOIN 
 		cteLimoRouteUpdate elru ON elru.RowID=elo.RowID
 	INNER JOIN 
-		LSLimo.limoDb.limo.[Order] AS od ON elo.wOrderID=od.orderId
+		limoDb.limo.[Order] AS od ON elo.wOrderID=od.orderId
 	INNER JOIN 
 		#sAllCurrList currList 
 	ON 

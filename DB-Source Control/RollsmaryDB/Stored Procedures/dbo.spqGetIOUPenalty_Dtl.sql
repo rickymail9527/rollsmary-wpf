@@ -303,7 +303,7 @@ BEGIN
 	---------------------------------------------------------------------------------------------
 	--SET @pPreview = 'Y';
     ---------------------------------------------------------------------------------------------
-    Declare @sDefaultMainCompNo int, @sStartDate datetime, @sCutOffDate datetime, @sOtherLineGrp nvarchar(50), @sDefaultMainCageCodeIn VARCHAR(14)
+    Declare @sDefaultMainCompNo int, @sStartDate datetime, @sCutOffDate date, @sOtherLineGrp nvarchar(50), @sDefaultMainCageCodeIn VARCHAR(14)
 	Declare @sPeriodStartDate datetime, @sPeriodEndDate datetime, @sProcessStartDate datetime, @sProcessCutOffdate datetime
     Declare @sPenaltyCode varchar(15), @sRtnCount int, @sMaxRtnCount int
     Declare @sInclude smallint, @sExcludeLineGrp nvarchar(30), @sBase int, @sPenaltyBase int
@@ -1160,4 +1160,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#tmpAgentFreezeRate') IS NOT NULL
 		DROP TABLE #tmpAgentFreezeRate
 END
+
 GO

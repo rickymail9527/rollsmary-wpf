@@ -73,7 +73,7 @@ BEGIN
 		FROM RollsMary.dbo.eRollTran ert
 		WHERE wTranNo = @pRollTranNo
 
-		SELECT @sWinLoss AS WinLoss
+		SELECT ISNULL(@sWinLoss, 0) AS WinLoss
 
 		IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
         	IF @pTestMode = 1

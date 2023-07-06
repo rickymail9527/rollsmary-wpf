@@ -16,8 +16,9 @@ CREATE TABLE [dbo].[FinanceAppsApiAuthTran]
 [FailCnt] [int] NOT NULL CONSTRAINT [DF_FinanceAppsApiAuthTran_FailCnt] DEFAULT ((0)),
 [SysFailCnt] [int] NOT NULL CONSTRAINT [DF_FinanceAppsApiAuthTran_SysFailCnt] DEFAULT ((0)),
 [ResetOTPCnt] [int] NOT NULL CONSTRAINT [DF_FinanceAppsApiAuthTran_ResetOTPCnt] DEFAULT ((0)),
-[IVRFailCnt] [int] NOT NULL CONSTRAINT [DF_FinanceAppsApiAuthTran_IVRFailCnt] DEFAULT ((0))
+[IVRFailCnt] [int] NOT NULL CONSTRAINT [DF_FinanceAppsApiAuthTran_IVRFailCnt] DEFAULT ((0)),
+[AppType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_FinanceAppsApiAuthTran_AppType] DEFAULT ('MACAU')
 )
 GO
-ALTER TABLE [dbo].[FinanceAppsApiAuthTran] ADD CONSTRAINT [PK_FinanceAppsApiAuthTran] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[FinanceAppsApiAuthTran] ADD CONSTRAINT [PK_FinanceAppsApiAuthTran] PRIMARY KEY CLUSTERED ([RowID])
 GO

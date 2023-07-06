@@ -277,5 +277,3 @@ BEGIN
 END
 
 GO
-GRANT EXECUTE ON  [apiGet].[CRM_GetAgentInfo] TO [ITUserSU]
-GO

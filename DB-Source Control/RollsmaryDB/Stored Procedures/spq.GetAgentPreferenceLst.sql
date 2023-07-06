@@ -2,6 +2,8 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
+
 CREATE PROCEDURE [spq].[GetAgentPreferenceLst]
     @pStatus CHAR(1) ,
     @pLangCd VARCHAR(10) ,

@@ -7,7 +7,7 @@ CREATE TABLE [dbo].[mAgentLossRecover]
 [wLastRollDate] [date] NULL,
 [wDaysPassAfterLastRoll] [int] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF_mAgentLossRecover_wUpdDt] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -82,5 +82,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[mAgentLossRecover] ADD CONSTRAINT [PK_mAgentLossRecover] PRIMARY KEY CLUSTERED  ([wAgentCodeIn]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[mAgentLossRecover] ADD CONSTRAINT [PK_mAgentLossRecover] PRIMARY KEY CLUSTERED ([wAgentCodeIn])
+GO
+CREATE NONCLUSTERED INDEX [PI_mAgentLossRecover_01] ON [dbo].[mAgentLossRecover] ([wRecovery])
 GO

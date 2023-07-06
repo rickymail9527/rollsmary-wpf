@@ -82,6 +82,13 @@ BEGIN
 			,wChip_W_Remittance
 			,wChip_W_Comm
 			,wChip_W_Win
+			,wChip_S_Cash_New
+			,wChip_S_CashChip_New
+			,wChip_S_Cheque_New
+			,wChip_W_Remittance_New
+			,wChip_W_Comm_New
+			,wChip_W_Win_New
+			,wChip_Discount
 		FROM mAgentBal WITH (NOLOCK)
 		WHERE wAgentCodeIn = @pAgentCodeIn
 			AND wCurrCode = @pCurrCode
@@ -110,13 +117,17 @@ BEGIN
 		,ISNULL(ab.wChip_W_Comm, 0) AS wBAmount_W_Comm
 		,ISNULL(ab.wChip_W_Win, 0) AS wBAmount_W_Win
 
-		,wWithdrawAmt_Store = CAST(0 AS NUMERIC(18, 4))
-		,wWithdrawAmt_Store_CC = CAST(0 AS NUMERIC(18, 4))
-		,wWithdrawAmt_Store_CH = CAST(0 AS NUMERIC(18, 4))
-		,wWithdrawAmt_Win_R = CAST(0 AS NUMERIC(18, 4))
-		,wWithdrawAmt_Win_C = CAST(0 AS NUMERIC(18, 4))
-		,wWithdrawAmt_Win = CAST(0 AS NUMERIC(18, 4))
+		,ISNULL(ab.wChip_S_Cash_New, 0) AS wBAmount_S_Cash_New
+		,ISNULL(ab.wChip_S_CashChip_New, 0) AS wBAmount_S_CashChip_New
+		,ISNULL(ab.wChip_S_Cheque_New, 0) AS wBAmount_S_Cheque_New
+		,ISNULL(ab.wChip_W_Remittance_New, 0) AS wBAmount_W_Remittance_New
+		,ISNULL(ab.wChip_W_Comm_New, 0) AS wBAmount_W_Comm_New
+		,ISNULL(ab.wChip_W_Win_New, 0) AS wBAmount_W_Win_New
+
 		,ISNULL(ab.wCounter,1) AS wCounter
+		,CASE WHEN comp.wCompNo = 30 THEN 'philip02' ELSE comp.wLocationGrp END AS wLocationGrp
+
+		,ISNULL(ab.wChip_Discount,0) AS wChip_Discount
 	FROM mCage cage
 	INNER JOIN mCompany comp
 		ON comp.wCompNo = cage.wCompNo

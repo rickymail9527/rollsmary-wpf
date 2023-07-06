@@ -119,8 +119,8 @@ AS
 	*/
 
 	--NEW DBML FOR REPORT
-	/*
-	DECLARE @rtn TABLE
+	
+/*	DECLARE @rtn TABLE
 	(
 		wPhoto                     VARBINARY(MAX),
 		wPhotoGuid                 VARCHAR(30),
@@ -211,6 +211,8 @@ AS
 		wCurrTtlRolling_NonMac     NUMERIC(22, 4),
 		wRolling_OP                NUMERIC(22, 4),
 		wCurrTtlRolling_CNY        NUMERIC(22, 4),
+		wCurrTtlRollingProgram     NUMERIC(22, 4),
+        wCurrTtlWinLossProgram     NUMERIC(22, 4),
 		wCurrTtlRolling_M          NUMERIC(22, 4),
 		wCurrTtlRolling_C          NUMERIC(22, 4),
 		wCreditRollingRatio        NUMERIC(12, 6),
@@ -1032,7 +1034,7 @@ AS
                         LEFT JOIN dbo.mAgent md ON md.wUpLvlAgentCodeIn = ma.wAgentCodeIn
                                                    AND md.wAuthIdentity = 'MDBOSS'
                                                    AND md.wType = 'AUTH'
-                                                   AND md.wStatus = 'A'
+                                                   AND md.wStatus IN ('A', 'I')
                 WHERE   ( @cAgentCodeIn IS NULL
                           OR ( ma.wAgentCodeIn = @cAgentCodeIn
                                AND @cAgentCodeInCon = 'EQUAL'
@@ -1645,7 +1647,7 @@ AS
                                WHERE    ISNULL(a.wIsShareGrp, 'N') != 'Y'
                                         AND a.wAgentLevel > 2
                                         AND a.wType = 'AGENT'
-                                        AND a.wStatus = 'A'
+                                        AND a.wStatus IN ('A', 'I')
                              ),
                         cteDirectCreditLevel
                           AS ( SELECT   al.wAgentCodeIn ,
@@ -3237,6 +3239,4 @@ AS
 
 
 
-GO
-GRANT EXECUTE ON  [spq].[GetMDAgentList_MDD_V2] TO [ITUserSU]
 GO

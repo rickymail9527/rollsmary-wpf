@@ -11,8 +11,8 @@ AS
 
         DECLARE @sDeptRid BIGINT;
 
-        SET @pLangCd = ISNULL(NULLIF(@pLangCd, ''), 'zh-TW');
-        SET @sDeptRid = (SELECT TOP(1) RowID FROM RollsMary.dbo.mDepartment WHERE NULLIF(wUserLineGrp, '') IS NULL AND wIsRealDept = 'Y' AND wCode = @pDeptCode);
+        SET @pLangCd = 'zh-TW';
+        SET @sDeptRid = (SELECT TOP(1) RowID FROM RollsMary.dbo.mDepartment WHERE NULLIF(wUserLineGrp, '') IS NULL AND wIsRealDept = 'Y' AND wCode = 'IT');
 
         SELECT afm.RowID,
                CrtDate = afm.CrtDt,

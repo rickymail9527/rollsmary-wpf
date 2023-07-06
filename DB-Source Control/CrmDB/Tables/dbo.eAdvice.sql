@@ -18,10 +18,11 @@ CREATE TABLE [dbo].[eAdvice]
 [wIsHighPriority] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAdvice_wIsHighPirority] DEFAULT ('N'),
 [wRefNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAdvice_wRefNo] DEFAULT (''),
 [wDealDt] [datetime2] NOT NULL CONSTRAINT [DF__eAdvice__wDealDt__7D260131] DEFAULT (''),
-[wFollowBy] [bigint] NOT NULL CONSTRAINT [DF__eAdvice__wFollow__699409D0] DEFAULT ((0))
+[wFollowBy] [bigint] NOT NULL CONSTRAINT [DF__eAdvice__wFollow__699409D0] DEFAULT ((0)),
+[wClosedDt] [datetime2] NOT NULL DEFAULT ('')
 )
 GO
-ALTER TABLE [dbo].[eAdvice] ADD CONSTRAINT [PK_eAdvice] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[eAdvice] ADD CONSTRAINT [PK_eAdvice] PRIMARY KEY CLUSTERED ([RowID])
 GO
 CREATE NONCLUSTERED INDEX [PI_eAdvice_01] ON [dbo].[eAdvice] ([wAgentCodeIn])
 GO

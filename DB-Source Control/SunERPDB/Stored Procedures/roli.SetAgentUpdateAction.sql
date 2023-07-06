@@ -27,20 +27,26 @@ BEGIN
 
 	DECLARE @vDataSet_SetAgentUpdate TABLE(
 	wAgentCodeIn VARCHAR(14),
-	wOccupation  nvarchar(50),
-	wPost  nvarchar(50),
+	wOccupation  NVARCHAR(50),
+	wPost  NVARCHAR(50),
 	wAssetsReport NVARCHAR(100),
-	wAgentCreateAmt  nvarchar(20),
-	wCounty  nvarchar(50),
-	wCity nvarchar(20),
+	wAgentCreateAmt  NVARCHAR(20),
+	wCounty  NVARCHAR(50),
+	wCity NVARCHAR(20),
 	wIsNameCardProvided CHAR(1),
 	wExpAutoPay CHAR(1),
-	wIsNewsSubscripted char(1),
-	wIsIntroSunChat char(1),
-	wIsOnDontDisturbList char(1),
-	wRelation nvarchar(50),
-	wRelativeName nvarchar(30),
-	wRelativeDepartment nvarchar(50)
+	wIsNewsSubscripted CHAR(1),
+	wIsIntroSunChat CHAR(1),
+	wIsOnDontDisturbList CHAR(1),
+	wRelation NVARCHAR(50),
+	wRelativeName NVARCHAR(30),
+	wRelativeDepartment NVARCHAR(50),
+	wProfessionCode VARCHAR(30), -- added on 05/10/2020 (OP 40782)
+	wProfessionRemark NVARCHAR(1000), -- added on 05/10/2020 (OP 40782)
+	wProfessionPosition NVARCHAR(100), -- added on 05/10/2020 (OP 40782)
+	wSourceOfFundCode VARCHAR(30), -- added on 05/10/2020 (OP 40782)
+	wSourceOfFundRemark NVARCHAR(1000) -- added on 05/10/2020 (OP 40782)
+
 	);
 
 	SET @sBeginTranCount = @@trancount;
@@ -62,7 +68,12 @@ BEGIN
 		wIsOnDontDisturbList,
 		wRelation,
 		wRelativeName,
-		wRelativeDepartment
+		wRelativeDepartment,
+		wProfessionCode, -- added on 05/10/2020 (OP 40782)
+		wProfessionRemark, -- added on 05/10/2020 (OP 40782)
+		wProfessionPosition, -- added on 05/10/2020 (OP 40782)
+		wSourceOfFundCode, -- added on 05/10/2020 (OP 40782)
+		wSourceOfFundRemark -- added on 05/10/2020 (OP 40782)
 	)
 	SELECT  wAgentCodeIn = T.tmp.value('@wAgentCodeIn', 'VARCHAR(14)'),
 			wOccupation = T.tmp.value('@wOccupation', 'NVARCHAR(50)'),
@@ -78,7 +89,12 @@ BEGIN
 			wIsOnDontDisturbList = T.tmp.value('@wIsOnDontDisturbList', 'CHAR(1)'),
 			wRelation = T.tmp.value('@wRelation', 'NVARCHAR(50)'),
 			wRelativeName = T.tmp.value('@wRelativeName', 'nvarchar(30)'),
-			wRelativeDepartment = T.tmp.value('@wRelativeDepartment', 'nvarchar(50)')
+			wRelativeDepartment = T.tmp.value('@wRelativeDepartment', 'nvarchar(50)'),
+			wProfessionCode = T.tmp.value('@wProfessionCode', 'VARCHAR(30)'), -- added on 05/10/2020 (OP 40782)
+			wProfessionRemark = T.tmp.value('@wProfessionRemark', 'NVARCHAR(1000)'), -- added on 05/10/2020 (OP 40782)
+			wProfessionPosition = T.tmp.value('@wProfessionPosition', 'NVARCHAR(100)'), -- added on 05/10/2020 (OP 40782)
+			wSourceOfFundCode = T.tmp.value('@wSourceOfFundCode', 'VARCHAR(30)'), -- added on 05/10/2020 (OP 40782)
+			wSourceOfFundRemark = T.tmp.value('@wSourceOfFundRemark', 'NVARCHAR(1000)') -- added on 05/10/2020 (OP 40782)
 	FROM @pXML.nodes('/DataSet/Record') T(tmp)
 	WHERE T.tmp.value('@wAgentCodeIn', 'VARCHAR(14)') IS NOT NULL;
 
@@ -90,6 +106,19 @@ BEGIN
         IF @sBeginTranCount = 0 BEGIN
         	BEGIN TRAN
         END
+
+			-- 職業和資金來源選項 CHECKING 
+			IF (SELECT COUNT(1) FROM @vDataSet_SetAgentUpdate AS vdssau WHERE vdssau.wProfessionCode = 'OTHERS' AND vdssau.wProfessionRemark = '') > 0 BEGIN
+				SET @pErrCode = 1;
+				SET @pErrMsg = N'職業選其他時, 備註必選填寫'; 
+				RAISERROR(@pErrMsg, 11, 1);
+			END
+
+			IF (SELECT COUNT(1) FROM @vDataSet_SetAgentUpdate AS vdssau WHERE vdssau.wSourceOfFundCode = 'OTHERS' AND vdssau.wSourceOfFundRemark = '') > 0 BEGIN
+				SET @pErrCode = 2;
+				SET @pErrMsg = N'資金來源選其他時, 備註必選填寫'; 
+				RAISERROR(@pErrMsg, 11, 1);
+			END
 
 			SET @sXML_Agent = '';
 			SELECT @sXML_Agent = (
@@ -332,7 +361,12 @@ BEGIN
                 mae.wIsSpecialCreateQualified,
                 mae.wOtherLineGrpStoreNegative,
                 mae.wOtherLineGrpStoreNegativeAmt,
-				mae.wIsAgentNameChanged
+				mae.wIsAgentNameChanged,
+				vdssau.wProfessionCode AS wProfessionCode,
+				vdssau.wProfessionRemark AS wProfessionRemark,
+				vdssau.wProfessionPosition AS wProfessionPosition,
+				vdssau.wSourceOfFundCode AS wSourceOfFundCode,
+				vdssau.wSourceOfFundRemark AS wSourceOfFundRemark
 				FROM RollsMary.dbo.mAgentExt mae INNER JOIN @vDataSet_SetAgentUpdate vdssau ON vdssau.wAgentCodeIn = mae.wAgentCodeIn
 				FOR XML RAW('Record'), ROOT('DataSet')
 			);
@@ -354,6 +388,7 @@ BEGIN
 		                               @pMainCompNo = @pMainCompNo,             -- int
 		                               @pRtnTable = '',              -- char(1)
 		                               @pNonceToken = '',            -- varchar(64)
+									   @pLogDetail = NULL,
 		                               @pErrCode = @pErrCode OUTPUT, -- int
 		                               @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 		IF @pErrCode > 0
@@ -418,20 +453,4 @@ BEGIN
 
 
 END
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 GO

@@ -306,6 +306,7 @@ BEGIN
 						END
 
 						--2019-11-26 R#65941,OP#35317,[新會籍]Sunpeople會籍部升降級推送，新會籍客人升级提醒(場館)
+						/*
 						IF (
 								(LEFT(@sAccountTypeFm,1) = LEFT(@sAccountTypeTo,1) AND @sAccountTypeFm < @sAccountTypeTo) OR --同卡升級別
 								(@sAccountTypeFm = 'N01' AND @sAccountTypeTo <> 'N01')
@@ -361,8 +362,9 @@ BEGIN
 								RAISERROR(@pErrMsg, 16, 1);	
 							END	
 						END
-
+						*/
 						--2019-10-15 R#63634,OP#34381 會籍部需要發送SMS, SUNERP會籍已升級
+						/*
 						IF (
 								(LEFT(@sAccountTypeFm,1) = LEFT(@sAccountTypeTo,1) AND @sAccountTypeFm < @sAccountTypeTo) OR --同卡升級別
 								(@sAccountTypeFm = 'N01' AND @sAccountTypeTo <> 'N01') OR 
@@ -410,8 +412,48 @@ BEGIN
 								RAISERROR(@pErrMsg, 16, 1);	
 							END	
 						END
-
+						*/
 					END
+					
+					-- Gift Trigger 
+					DECLARE @sJson NVARCHAR(max)
+					SET @sJson = (
+									SELECT 
+										ds.RowID, 
+										ds.wDate, 
+										ds.wAgentCodeIn, 
+										ds.wAccountTypeFm, 
+										ds.wAccountTypeTo, 
+										CASE WHEN LEFT(ds.wAccountTypeFm, 1) <> LEFT(ds.wAccountTypeTo, 1) THEN
+											'-'
+										ELSE
+											CASE WHEN RIGHT(ds.wAccountTypeFm, 2) > RIGHT(ds.wAccountTypeTo, 2) THEN
+												'D'
+											ELSE 
+												CASE WHEN RIGHT(ds.wAccountTypeFm, 2) < RIGHT(ds.wAccountTypeTo, 2) THEN
+													'U'
+												ELSE
+													'E'
+												END
+											END
+										END AS wStatus, 
+										ds.wUpdBy, 
+										@sTranV2UpdDt AS wUpdDt
+									FROM #sDataSet_SetAgentAccountTypeTranV4 ds
+									WHERE wRowNum = @sRuningIndex
+									FOR JSON PATH, WITHOUT_ARRAY_WRAPPER 
+								  )
+
+					EXEC [SUNERP].[spa].[Action_GiftAccountTypeUpgradeIssuance] @pBaseJson = NULL,                 -- nvarchar(max)
+													   @pAgentAccountTypeTranJson = @sJson, -- nvarchar(max)
+													   @pReturnResultSet = 'N',           -- char(1)
+													   @pErrCode = @pErrCode OUTPUT,     -- int
+													   @pErrMsg = @pErrMsg OUTPUT        -- nvarchar(200)
+							
+					IF @pErrCode <> 0
+					BEGIN
+						RAISERROR(@pErrMsg, 16, 1);	
+					END	
 
 					SET @sRuningIndex = @sRuningIndex + 1;
 				END
@@ -504,6 +546,8 @@ BEGIN
 					wUpdCageCodeIn,
 					ds.wSpecApprovalType
 				FROM #sDataSet_SetAgentAccountTypeTranV4 ds
+
+
 			END
 			ELSE IF @pActionType = 'U' BEGIN
 				-- Update is not allowed for many transaction tables, if not sure, just follow Rollex.Web.Service.wcf*
@@ -564,6 +608,8 @@ BEGIN
 		IF OBJECT_ID('tempdb..#sDataSet_SetAgentAccountTypeTranV4') IS NOT NULL
 			DROP TABLE  #sDataSet_SetAgentAccountTypeTranV4;
 	END
+
+
 
 
 

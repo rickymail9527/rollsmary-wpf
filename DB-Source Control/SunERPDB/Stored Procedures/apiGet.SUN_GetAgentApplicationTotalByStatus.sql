@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROC [apiGet].[SUN_GetAgentApplicationTotalByStatus]
 (   
 	  @pUserID BIGINT,
@@ -89,7 +90,8 @@ SET NOCOUNT ON
 		GroupType VARCHAR(20),
 		IsReviewer INT,
 		IsApprover INT,
-		IsReadOnly INT
+		IsReadOnly INT,
+		IsReadCreator INT
 	)
 
 	INSERT INTO
@@ -98,7 +100,8 @@ SET NOCOUNT ON
 		a.GroupType,
 		SUM(CASE WHEN ApproverType = 'REVIEWER' THEN 1 ELSE 0 END) AS IsReviewer,
 		SUM(CASE WHEN ApproverType = 'APPROVER' THEN 1 ELSE 0 END) AS IsApprover,
-		SUM(CASE WHEN ApproverType = 'READONLY' THEN 1 ELSE 0 END) AS IsReadOnly
+		SUM(CASE WHEN ApproverType = 'READONLY' THEN 1 ELSE 0 END) AS IsReadOnly,
+		SUM(CASE WHEN ApproverType = 'READCREATOR' THEN 1 ELSE 0 END) AS IsReadCreator
 	FROM 
 		Approver a
 	WHERE 
@@ -108,7 +111,7 @@ SET NOCOUNT ON
 	AND 
 		UserID = @pUserID
 	AND
-		ApproverType IN ('REVIEWER', 'APPROVER', 'READONLY')
+		ApproverType IN ('REVIEWER', 'APPROVER', 'READONLY', 'READCREATOR')
 	GROUP BY
 		a.GroupType
 
@@ -120,6 +123,8 @@ SET NOCOUNT ON
 		IsReadOnly <= 0
 	AND
 		IsReviewer <= 0
+	AND 
+		IsReadCreator <= 0
 	AND 
 		IsApprover > 0
 
@@ -163,6 +168,8 @@ SET NOCOUNT ON
 			approver.IsReviewer > 0
 		OR 
 			approver.IsReadOnly > 0
+		OR 
+			approver.IsReadCreator > 0
 		OR
 			(aga.RecStatus IN ('M', 'T') AND (approver.IsApprover > 0))
 	)
@@ -188,11 +195,15 @@ SET NOCOUNT ON
 	(
 			aga.CreatedBy = @pUserID
 		OR
-			((approver.IsApprover > 0 OR approver.IsReadOnly > 0) AND (aga.RecStatus <> 'C' OR aga.AppliedBy IS NOT NULL) AND (approver.IsApprover IS NULL OR approver.IsApprover <= 0 OR aga.RecStatus <> 'W'))
+			((approver.IsApprover > 0) AND (aga.RecStatus <> 'C' OR aga.AppliedBy IS NOT NULL) AND (approver.IsApprover IS NULL OR approver.IsApprover <= 0 OR aga.RecStatus <> 'W'))
 		OR
 			approver.IsReviewer > 0
+		OR 
+			approver.IsReadOnly > 0
+		OR 
+			approver.IsReadCreator > 0
 		OR
-			(aga.RecStatus IN ('M', 'T') AND (approver.IsApprover > 0 OR approver.IsReadOnly > 0))
+			(aga.RecStatus IN ('M', 'T') AND (approver.IsApprover > 0))
 	)
 	GROUP BY
 		aga.RecStatus

@@ -118,7 +118,8 @@ BEGIN
 		mae.wSourceOfFundCode, 
 		mae.wSourceOfFundRemark,
 		mae.wReferrerProfileRID,
-		mae.wExcludeSMSNotice
+		mae.wExcludeSMSNotice,
+		mae.wIsCFTransfer
 	FROM dbo.mAgentExt mae
 	LEFT JOIN mAgentIdentity mi ON mae.wAgentCodeIn = mi.wAgentCodeIn AND mi.wType = 'STAR'
 	INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = mae.wAgentCodeIn

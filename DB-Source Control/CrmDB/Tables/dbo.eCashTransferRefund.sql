@@ -14,8 +14,10 @@ CREATE TABLE [dbo].[eCashTransferRefund]
 [wCrtBy] [bigint] NOT NULL,
 [wCrtDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL
+[wUpdDt] [datetime2] NOT NULL,
+[wCounterRid] [bigint] NOT NULL CONSTRAINT [DF_eCashTransferRefund_wCounterRid] DEFAULT ((0)),
+[wCancelReason] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCashTransferRefund_wCancelReason] DEFAULT ('')
 )
 GO
-ALTER TABLE [dbo].[eCashTransferRefund] ADD CONSTRAINT [PK_eCashTransferRefund] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[eCashTransferRefund] ADD CONSTRAINT [PK_eCashTransferRefund] PRIMARY KEY CLUSTERED ([RowID])
 GO

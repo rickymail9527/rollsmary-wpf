@@ -7,12 +7,6 @@ GO
 CREATE PROCEDURE [spq].[GetAgentFollowByIsComm] (
 	/*
 		版面: MD週期跟進管理
-
-		select * FROM mAgentFollow maf
-		select * from mDepartment
-		select * from mAgentFollowDtl
-		exec   [spq].[GetAgentFollowByIsComm] '201803' , 0,'','N', 'ACCOUNT'
-
 	*/	
 	@pYearMth varchar(6),
    	@pTeamRID BigInt ,
@@ -38,8 +32,7 @@ BEGIN
 			mafd.wIsComm,
 			mafd.wYearMth,			
 			mafd.wAgentFollowRid,
-			maf.wDeptRid,
-			DP.wCName
+			maf.wDeptRid
 			FROM mAgentFollow maf
 			INNER JOIN mDepartment dp
 			ON dp.RowID = maf.wDeptRid
@@ -47,12 +40,10 @@ BEGIN
 			INNER JOIN  mAgentFollowDtl mafd ON maf.wOrgRID = mafd.wAgentFollowRid AND maf.wYearMth = mafd.wYearMth
 			INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = maf.wAgentCodeIn
 			INNER JOIN dbo.mUsr mu ON mu.RowID = mafd.wUsrRid
-			--WHERE dp.wCode=@pDeptCode  
-			--AND (mafd.wStatus =  @pStatus OR @pStatus='') AND mafd.wYearMth = @pYearMth AND (mafd.wIsComm = @pIsComm OR @pIsComm='')AND (maf.wTeamRid=@pTeamRID OR @pTeamRID=0)
+			WHERE dp.wCode=@pDeptCode  and (mafd.wStatus =  @pStatus OR @pStatus='') AND mafd.wYearMth = @pYearMth AND (mafd.wIsComm = @pIsComm OR @pIsComm='')AND (maf.wTeamRid=@pTeamRID OR @pTeamRID=0)
 			)
 			SELECT RowID,wAgentFollowRid,wTeamRid,wTeamName,wUsrRid,wUsrId,wUsrName,wAgentCodeIn,wAgentCode_Display,wAgentName,wStatus,wIsComm,wYearMth,wDeptRid
-			FROM  Summary WHERE RowNo=1  
-			ORDER BY wAgentCodeIn 
+			FROM  Summary WHERE RowNo=1  ORDER BY wAgentCodeIn 
 			
 END
 

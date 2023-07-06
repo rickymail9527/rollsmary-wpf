@@ -28,11 +28,93 @@ BEGIN
 
 	SELECT @cnt = COUNT(1)
 	FROM RollsMary.dbo.mAgent ma
-	WHERE (ma.wAgentCode_Old = @pAgentCode_Old OR ma.wAgentCode = @pAgentCode_Old)
-		AND ma.wType = 'AGENT'
+	WHERE (ma.wAgentCode_Old = @pAgentCode_Old OR ma.wAgentCode = @pAgentCode_Old OR ma.wAgentCode_Src = @pAgentCode_Old)
 		AND ma.wStatus = 'A'
+		AND ma.wType = 'AGENT'
 	
 	IF (@cnt = 1)
+	BEGIN
+
+		--OP#45527 封不能login agent site
+		DECLARE @sAgentCodeIn NVARCHAR(14),
+				@sAgentCode NVARCHAR(20)
+/*
+		SELECT TOP 1 
+			@sAgentCode = ma.wAgentCode, 
+			@sAgentCodeIn = ma.wAgentCodeIn
+		FROM RollsMary.dbo.mAgent ma
+		LEFT JOIN RollsMary.dbo.mTelebetComp mtc
+			ON mtc.wAgentCodeIn = ma.wAgentCodeIn
+		WHERE (
+				ma.wAgentCode_Old = @pAgentCode_Old
+				OR ma.wAgentCode = @pAgentCode_Old
+				OR ma.wAgentCode_Src = @pAgentCode_Old
+				)
+			AND ma.wStatus = 'A'
+			AND ma.wType = 'AGENT'
+
+		CREATE TABLE #sAgentShareList (
+			wAgentCodeIn VARCHAR(14)
+		)
+
+		INSERT INTO #sAgentShareList
+		(
+			wAgentCodeIn
+		)
+		EXEC Rollsmary.spq.GetAgentShareList @pShowDirectDownLine = 'Y', -- varchar(14)
+									@pShowAllDownLine = 'Y'     -- varchar(14)
+		IF(
+			SELECT COUNT(1)
+			FROM #sAgentShareList
+			WHERE wAgentCodeIn = @sAgentCodeIn
+		) = 0
+		AND
+		(
+			SELECT COUNT(1) 
+			FROM RollsMary.dbo.mAgent ma
+			WHERE ma.wAgentCodeIn = @sAgentCodeIn
+				AND ma.wShareGrp = 'JJE'
+		) = 0
+		BEGIN
+			SET @pErrCode = 4011
+			SET @pErrMsg = N'戶口身份限制'
+		END
+
+		IF(
+			SELECT COUNT(1) 
+			FROM RollsMary.dbo.mAgent ma
+			WHERE ma.wAgentCode = @sAgentCode
+				AND ma.wStatus <> 'T'
+				AND ma.wIDType IN ('ID', 'PERMIT', 'HKID', 'MOID','CNID')
+		) > 0
+		BEGIN
+			SET @pErrCode = 4011
+			SET @pErrMsg = N'戶口身份限制'
+		END
+
+		IF(
+			SELECT COUNT(1) 
+			FROM RollsMary.dbo.mAgent ma
+			INNER JOIN RollsMary.dbo.eUsrSMSTel eust
+				ON eust.wAgentCodeIn = ma.wAgentCodeIn
+			WHERE ma.wAgentCode = @sAgentCode
+				AND ma.wStatus <> 'T'
+				AND eust.wDialCode IN ('86')
+		) > 0
+		BEGIN
+			SET @pErrCode = 4012
+			SET @pErrMsg = N'戶口電話限制'
+		END
+		
+	*/
+	END
+	ELSE 
+	BEGIN 
+	        SET @pErrCode = 4004
+			SET @pErrMsg = 'ERR_AGENT_NOT_FOUND'
+	END
+
+	IF (@pErrCode = 0)
 	BEGIN
 		INSERT INTO @vRtn (
 			AgentCodeIn,
@@ -48,13 +130,10 @@ BEGIN
 		WHERE (
 				ma.wAgentCode_Old = @pAgentCode_Old
 				OR ma.wAgentCode = @pAgentCode_Old
+				OR ma.wAgentCode_Src = @pAgentCode_Old
 				)
 			AND ma.wType = 'AGENT'
 			AND ma.wStatus = 'A'
-	END
-	ELSE BEGIN 
-	        SET @pErrCode = 4004
-			SET @pErrMsg = 'ERR_AGENT_NOT_FOUND'
 	END
 
 	SELECT vr.AgentCodeIn,
@@ -62,5 +141,10 @@ BEGIN
            vr.AgentName,
            vr.Nationality 
 	FROM @vRtn vr
+	
+	IF object_id('tempdb..#sAgentShareList') IS NOT NULL
+		DROP TABLE #sAgentShareList
 END
+
+
 GO

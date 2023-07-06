@@ -16,7 +16,7 @@ GO
 	BEGIN
 		SET NOCOUNT ON;
 		DECLARE
-	        @sThisTableName			VARCHAR(50) = 'eAgentMDOtherInfo', -- For RowID
+	        @sThisTableName			VARCHAR(50) = 'AgentMDOtherInfo', -- For RowID
 	    	@sBeginTranCount		INT = 0,
 	        @sRecCount				INT = 0,
 	        @sRuningIndex			INT = 1,
@@ -111,34 +111,34 @@ GO
 
 					IF (SELECT RecordState FROM #sDataSet_SetAgentMDOtherInfo WHERE wRowNum = @sLoopStart) = 'I' BEGIN
 					
-						EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT					
+						EXEC SUNERP.spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT					
 						
-						INSERT INTO [dbo].[eAgentMDOtherInfo](
+						INSERT INTO [SUNERP].[dbo].[AgentMDOtherInfo](
 							RowID,
-							wRefRID,
-							wCategory,
-							wSeq,
-							wStartDateTime,
-							wEndDateTime,
-							wOtherComp,
-							wOtherCasino,
-							wCapitalAmt,
-							wAgentCode,
-							wOperateTopAmt,
-							wOperateAvgAmt,
-							wCurrCode,
-							wRollingMonthAmt,
-							wDetailRemark,
-							wDetailValue,
-							wCreditAmt,
-							wOutstandingAmt,
-							wCreditDay,
-							wCreditDate,
-							wCreditItem,
-							wFollowBy,
-					        wUpdBy,
-                            wUpdDt,
-                            wRemark
+							RefRID,
+							Category,
+							Seq,
+							StartDateTime,
+							EndDateTime,
+							OtherComp,
+							OtherCasino,
+							CapitalAmt,
+							AgentCode,
+							OperateTopAmt,
+							OperateAvgAmt,
+							CurrCode,
+							RollingMonthAmt,
+							DetailRemark,
+							DetailValue,
+							CreditAmt,
+							OutstandingAmt,
+							CreditDay,
+							CreditDate,
+							CreditItem,
+							FollowBy,
+					        UpdBy,
+                            UpdDt,
+                            Remark
 							)
 						SELECT
 							@sRowID,
@@ -178,32 +178,32 @@ GO
 						UPDATE 
 							eami
 						SET
-							wRefRID = tmp.wRefRID,
-							wCategory = tmp.wCategory,
-							wSeq = tmp.wSeq,
-							wStartDateTime = tmp.wStartDateTime,
-							wEndDateTime = tmp.wEndDateTime,
-							wOtherComp = tmp.wOtherComp,
-							wOtherCasino = tmp.wOtherCasino,
-							wCapitalAmt = tmp.wCapitalAmt,
-							wAgentCode = tmp.wAgentCode,
-							wOperateTopAmt = tmp.wOperateTopAmt,
-							wOperateAvgAmt = tmp.wOperateAvgAmt,
-							wCurrCode = tmp.wCurrCode,
-							wRollingMonthAmt = tmp.wRollingMonthAmt,
-							wDetailRemark = tmp.wDetailRemark,
-							wDetailValue = tmp.wDetailValue,
-							wCreditAmt = tmp.wCreditAmt,
-							wOutstandingAmt = tmp.wOutstandingAmt,
-							wCreditDay = tmp.wCreditDay,
-							wCreditDate = tmp.wCreditDate,
-							wCreditItem = tmp.wCreditItem,
-							wFollowBy = tmp.wFollowBy,
-							wUpdBy =  tmp.wUpdBy,
-                            wUpdDt = tmp.wUpdDt,
-                            wRemark = tmp.wRemark
+							RefRID = tmp.wRefRID,
+							Category = tmp.wCategory,
+							Seq = tmp.wSeq,
+							StartDateTime = tmp.wStartDateTime,
+							EndDateTime = tmp.wEndDateTime,
+							OtherComp = tmp.wOtherComp,
+							OtherCasino = tmp.wOtherCasino,
+							CapitalAmt = tmp.wCapitalAmt,
+							AgentCode = tmp.wAgentCode,
+							OperateTopAmt = tmp.wOperateTopAmt,
+							OperateAvgAmt = tmp.wOperateAvgAmt,
+							CurrCode = tmp.wCurrCode,
+							RollingMonthAmt = tmp.wRollingMonthAmt,
+							DetailRemark = tmp.wDetailRemark,
+							DetailValue = tmp.wDetailValue,
+							CreditAmt = tmp.wCreditAmt,
+							OutstandingAmt = tmp.wOutstandingAmt,
+							CreditDay = tmp.wCreditDay,
+							CreditDate = tmp.wCreditDate,
+							CreditItem = tmp.wCreditItem,
+							FollowBy = tmp.wFollowBy,
+							UpdBy =  tmp.wUpdBy,
+                            UpdDt = tmp.wUpdDt,
+                            Remark = tmp.wRemark
 						FROM
-	            			[dbo].[eAgentMDOtherInfo] eami 
+	            			[SUNERP].[dbo].[AgentMDOtherInfo] eami 
 						INNER JOIN
 	            			#sDataSet_SetAgentMDOtherInfo tmp ON tmp.wRowNum = @sLoopStart AND eami.RowID = tmp.RowID
 
@@ -215,7 +215,7 @@ GO
 
 						DELETE eami
 						FROM 							
-	            			[dbo].[eAgentMDOtherInfo] eami 
+	            			[SUNERP].[dbo].[AgentMDOtherInfo] eami 
 						INNER JOIN
 	            			#sDataSet_SetAgentMDOtherInfo tmp ON tmp.wRowNum = @sLoopStart AND eami.RowID = tmp.RowID
 

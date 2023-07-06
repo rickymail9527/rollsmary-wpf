@@ -6,7 +6,10 @@ GO
 CREATE PROCEDURE [util].[spzCheckSettleItmSet]
 (
 	/*
-		exec util.spzCheckSettleItmSet 0, '201302', 'mac01', 'Y'
+		exec util.spzCheckSettleItmSet 0, '201302', 'mac01', 'Y',0
+
+		2020-06-29 OP#29498, eSettleItemSet 改為用 eSettleItemSetV2
+		2020-07-09 Fix failed varchar to data type int
 	*/
 	@pCompNo int,
 	@pYearMth varchar(6),
@@ -20,20 +23,20 @@ BEGIN
 	-- (*) Frequency Problem, (#) Need Check but not frequecy have problem
 	-----------------------------------------------------------------------------------
 	-- Check Reward 01 which have settting 
-		Select * from eSettleItemSet s Left Join eSettleItemSet s1 on s.wAgentCodeIn = s1.wAgentCodeIn
+		Select * from eSettleItemSetV2 s Left Join eSettleItemSetV2 s1 on s.wAgentCodeIn = s1.wAgentCodeIn
 			Where s.wRewardsCodeIn01 !='' And s.wRewardsCommRate01 =0 And s.wRewardsDrinkRate01=0 And
 				(s1.wRewardsCodeIn01 !='' And (s1.wRewardsCommRate01 <>0 or s1.wRewardsDrinkRate01<>0)) And s1.RowID is null
 			--Select * from eSettleItemSet Where wRewardsCodeIn01 !='' And (wRewardsCommRate01 <>0 or wRewardsDrinkRate01<>0)
 	-----------------------------------------------------------------------------------
 	-----------------------------------------------------------------------------------
 	-- Check Introducer 02 which have settting 
-		Select * from eSettleItemSet s Left Join eSettleItemSet s1 on s.wAgentCodeIn = s1.wAgentCodeIn
+		Select * from eSettleItemSetV2 s Left Join eSettleItemSetV2 s1 on s.wAgentCodeIn = s1.wAgentCodeIn
 			Where s.wIntroducerCodeIn02 !='' And s.wIntroCommRate02 =0 And s.wIntroDrinkRate02=0 And
 				(s1.wIntroducerCodeIn02 !='' And (s1.wIntroCommRate02 <>0 or s1.wIntroDrinkRate02<>0)) And s1.RowID is null
 			--Select * from eSettleItemSet Where wIntroducerCodeIn02 !='' And (wIntroCommRate02 <>0 or wIntroDrinkRate02<>0)
 	-----------------------------------------------------------------------------------
 	-- Check Introducer 01 which have settting 
-		Select * from eSettleItemSet s Left Join eSettleItemSet s1 on s.wAgentCodeIn = s1.wAgentCodeIn
+		Select * from eSettleItemSetV2 s Left Join eSettleItemSetV2 s1 on s.wAgentCodeIn = s1.wAgentCodeIn
 			Where s.wIntroducerCodeIn01 !='' And s.wIntroCommRate01 =0 And s.wIntroDrinkRate01=0 And
 				(s1.wIntroducerCodeIn01 !='' And (s1.wIntroCommRate01 <>0 or s1.wIntroDrinkRate01<>0)) And s1.RowID is null
 			--Select * from eSettleItemSet Where wIntroducerCodeIn01 !='' And (wIntroCommRate01 <>0 or wIntroDrinkRate01<>0)
@@ -55,7 +58,7 @@ BEGIN
 		*/
 	-----------------------------------------------------------------------------------
 	-- Find SettleItemSet Which have same agent but missing intro
-		Select s1.* from eSettleItemSet s1 inner join eSettleItemSet s2 on s1.wCompNo=s2.wCompNo 
+		Select s1.* from eSettleItemSetV2 s1 inner join eSettleItemSetV2 s2 on s1.wCompNo=s2.wCompNo 
 			And s1.wAgentCodeIn = s2.wAgentCodeIn And s1.wRollTypeCode=s2.wRollTypeCode 
 			And s1.wEffectYearMth=s2.wEffectYearMth
 		Where (s2.wIntroducerCodeIn01 !='' And (s2.wIntroCommRate01 <>0 or s2.wIntroDrinkRate01<>0))
@@ -71,8 +74,9 @@ BEGIN
 	-- (*) Find PeriodCodeIn not match with CompNo (PeriodCodeIn first 2 character not match with wCompNo)
 		Select m.wAgentCode, 
 			CONCAT(s.wCompNo, '_', REPLACE(s.wPeriodCodeIn, SUBSTRING(s.wPeriodCodeIn, 1, CHARINDEX('_', s.wPeriodCodeIn)), '')), s.* 
-			From eSettleItemSet s inner join mAgent m on m.wAgentCodeIn=s.wAgentCodeIn 
-			Where SUBSTRING(s.wPeriodCodeIn, 1, CHARINDEX('_', s.wPeriodCodeIn)) <> s.wCompNo
+			From eSettleItemSetV2 s inner join mAgent m on m.wAgentCodeIn=s.wAgentCodeIn 
+			--Where SUBSTRING(s.wPeriodCodeIn, 1, CHARINDEX('_', s.wPeriodCodeIn)) <> s.wCompNo
+			Where SUBSTRING(s.wPeriodCodeIn, 1, CHARINDEX('_', s.wPeriodCodeIn)-1) <> s.wCompNo  --2020-07-09 Fix failed varchar to data type int
 		/*
 			Update s set wPeriodCodeIn=CAST(wCompNo as nvarchar(2)) +SUBSTRING(wPeriodCodeIn,3,10)
 				From eSettleItemSet s Where LEFT(wPeriodCodeIn,2) <> CAST(wCompNo as nvarchar(2))
@@ -80,7 +84,7 @@ BEGIN
 	-----------------------------------------------------------------------------------
 	-- (*) check duplicate Setting at same period
 		Select wCompNo, wType, wRollTypeCode,wAgentCodeIn, wLineGrp
-				From eSettleItemSet s 
+				From eSettleItemSetV2 s 
 				Where s.wEffectYearMth <= '201305' And (s.wExpireYearMth='' or s.wExpireYearMth>= '201305' )
 			Group by wCompNo, wType, wRollTypeCode,wAgentCodeIn, wLineGrp having COUNT(*)>1
 			Order by wCompNo, wType, wRollTypeCode,wAgentCodeIn, wLineGrp
@@ -114,8 +118,8 @@ BEGIN
 			Where m.wAllLevelAgentCodeIn <> s.wAllLevelAgentCodeIn
 	-----------------------------------------------------------------------------------
 	-- (#) Find SettleItemSet Which have same agent but not same level setting
-		Select m.wAgentCode, s1.* from eSettleItemSet s1
-			inner join eSettleItemSet s2 on s1.wAgentCodeIn = s2.wAgentCodeIn And s1.wLineGrp=s2.wLineGrp And s1.wRollTypeCode = s2.wRollTypeCode
+		Select m.wAgentCode, s1.* from eSettleItemSetV2 s1
+			inner join eSettleItemSetV2 s2 on s1.wAgentCodeIn = s2.wAgentCodeIn And s1.wLineGrp=s2.wLineGrp And s1.wRollTypeCode = s2.wRollTypeCode
 			Left join mAgent m on m.wAgentCodeIn = s1.wAgentCodeIn
 		Where 
 			s1.wCompNo = 10 And s1.wRollTypeCode = 'C' And
@@ -131,8 +135,8 @@ BEGIN
 			 Order by s1.wAgentCodeIn
 	-----------------------------------------------------------------------------------
 	-- Find SettleItemSet Which have same agent but not same value at same copy group (Group P)
-		Select m.wAgentCode, s1.wAgentCodeIn, s1.wRollTypeCode, s1.wLineGrp, s1.wUpdDt, s1.wStatus From eSettleItemSet s1
-			inner join eSettleItemSet s2 on s1.wAgentCodeIn = s2.wAgentCodeIn And s1.wRollTypeCode=s2.wRollTypeCode 
+		Select m.wAgentCode, s1.wAgentCodeIn, s1.wRollTypeCode, s1.wLineGrp, s1.wUpdDt, s1.wStatus From eSettleItemSetV2 s1
+			inner join eSettleItemSetV2 s2 on s1.wAgentCodeIn = s2.wAgentCodeIn And s1.wRollTypeCode=s2.wRollTypeCode 
 					And s1.wLineGrp=s2.wLineGrp
 			inner join mAgent m on m.wAgentCodeIn=s1.wAgentCodeIn
 			Left join 
@@ -179,7 +183,7 @@ BEGIN
 			(CASE WHEN (s.wAgentCodeIn08 ='' And (s.wCommRate08<>0 or s.wDrinkRate08<>0)) THEN '8;' ELSE '' END) +
 			(CASE WHEN (s.wAgentCodeIn09 ='' And (s.wCommRate09<>0 or s.wDrinkRate09<>0)) THEN '9;' ELSE '' END) +
 			(CASE WHEN (s.wAgentCodeIn10 ='' And (s.wCommRate10<>0 or s.wDrinkRate10<>0)) THEN '10;' ELSE '' END),			
-			s.* from eSettleItemSet s 
+			s.* from eSettleItemSetV2 s 
 			inner Join mAgent m on m.wAgentCodeIn=s.wAgentCodeIn 			
 			Left Join mCompany c on c.wCompNo =s.wCompNo
 		Where 
@@ -251,46 +255,46 @@ BEGIN
 		*/
 	-----------------------------------------------------------------------------------
 	-- (#) Find Agent Code Which have wAgentCodeInXX duplicate with other wAgentCodeInXX field at eSettleItemSet
-		Select * from eSettleItemSet s
+		Select * from eSettleItemSetV2 s
 			Where (wAgentCodeIn01 In (wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, 
 					wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, wIntroducerCodeIn01, wIntroducerCodeIn02))
 			And wAgentCodeIn01 != '' And wEffectYearMth <= '201305' And (wExpireYearMth='' or wExpireYearMth>= '201305')
-		Select * from eSettleItemSet s
+		Select * from eSettleItemSetV2 s
 			Where (wAgentCodeIn02 In (wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10,
 					wIntroducerCodeIn01, wIntroducerCodeIn02))
 			And wAgentCodeIn02 != '' And wEffectYearMth <= '201305' And (wExpireYearMth='' or wExpireYearMth>= '201305')
-		Select * from eSettleItemSet s
+		Select * from eSettleItemSetV2 s
 			Where (wAgentCodeIn03 In (wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10,
 					wIntroducerCodeIn01, wIntroducerCodeIn02))	
 			And wAgentCodeIn03 != '' And wEffectYearMth <= '201305' And (wExpireYearMth='' or wExpireYearMth>= '201305')
-		Select * from eSettleItemSet s
+		Select * from eSettleItemSetV2 s
 			Where (wAgentCodeIn04 In (wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10,
 					wIntroducerCodeIn01, wIntroducerCodeIn02))	
 			And wAgentCodeIn04 != '' And wEffectYearMth <= '201305' And (wExpireYearMth='' or wExpireYearMth>= '201305')
-		Select * from eSettleItemSet s
+		Select * from eSettleItemSetV2 s
 			Where (wAgentCodeIn05 In (wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10,
 					wIntroducerCodeIn01, wIntroducerCodeIn02))	
 			And wAgentCodeIn05 != '' And wEffectYearMth <= '201305' And (wExpireYearMth='' or wExpireYearMth>= '201305')
-		Select * from eSettleItemSet s
+		Select * from eSettleItemSetV2 s
 			Where (wAgentCodeIn06 In (wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10,
 					wIntroducerCodeIn01, wIntroducerCodeIn02))	
 			And wAgentCodeIn06 != '' And wEffectYearMth <= '201305' And (wExpireYearMth='' or wExpireYearMth>= '201305')
-		Select * from eSettleItemSet s
+		Select * from eSettleItemSetV2 s
 			Where (wAgentCodeIn07 In (wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10,
 					wIntroducerCodeIn01, wIntroducerCodeIn02))	
 			And wAgentCodeIn07 != '' And wEffectYearMth <= '201305' And (wExpireYearMth='' or wExpireYearMth>= '201305')
-		Select * from eSettleItemSet s
+		Select * from eSettleItemSetV2 s
 			Where (wAgentCodeIn08 In (wAgentCodeIn09, wAgentCodeIn10,
 					wIntroducerCodeIn01, wIntroducerCodeIn02))	
 			And wAgentCodeIn08 != '' And wEffectYearMth <= '201305' And (wExpireYearMth='' or wExpireYearMth>= '201305')
-		Select * from eSettleItemSet s
+		Select * from eSettleItemSetV2 s
 			Where (wAgentCodeIn09 In (wAgentCodeIn10,
 					wIntroducerCodeIn01, wIntroducerCodeIn02))	
 			And wAgentCodeIn09 != '' And wEffectYearMth <= '201305' And (wExpireYearMth='' or wExpireYearMth>= '201305')
-		Select * from eSettleItemSet s
+		Select * from eSettleItemSetV2 s
 			Where (wAgentCodeIn10 In (wIntroducerCodeIn01, wIntroducerCodeIn02))	
 			And wAgentCodeIn10 != '' And wEffectYearMth <= '201305' And (wExpireYearMth='' or wExpireYearMth>= '201305')
-		Select * from eSettleItemSet s
+		Select * from eSettleItemSetV2 s
 			Where (wIntroducerCodeIn01 In (wIntroducerCodeIn02))	
 			And wIntroducerCodeIn01 != '' And wEffectYearMth <= '201305' And (wExpireYearMth='' or wExpireYearMth>= '201305')	
 	-----------------------------------------------------------------------------------
@@ -298,16 +302,16 @@ BEGIN
 		Select m.wAgentCode, s.wCompNo, wPeriodCodeIn, s.RowID, s.wType, s.wAgentCodeIn, wRollTypeCode, s.wStatus, wEffectYearMth, wExpireYearMth ,
 			wCommRate01,wCommRate02,wCommRate03,wCommRate04,wCommRate05,wCommRate06,wCommRate07,wCommRate08,wCommRate09,wCommRate10,
 			wDrinkRate01,wDrinkRate02,wDrinkRate03,wDrinkRate04,wDrinkRate05,wDrinkRate06,wDrinkRate07,wDrinkRate08,wDrinkRate09,wDrinkRate10
-			from eSettleItemSet s inner join mAgent  m on m.wAgentCodeIn=s.wAgentCodeIn 
+			from eSettleItemSetV2 s inner join mAgent  m on m.wAgentCodeIn=s.wAgentCodeIn 
 			Where wEffectYearMth > wExpireYearMth And wExpireYearMth !=''
 		Union all
 		Select m.wAgentCode, s.wCompNo, wPeriodCodeIn, s.RowID, s.wType, s.wAgentCodeIn, wRollTypeCode, s.wStatus, wEffectYearMth, wExpireYearMth ,
 			wCommRate01,wCommRate02,wCommRate03,wCommRate04,wCommRate05,wCommRate06,wCommRate07,wCommRate08,wCommRate09,wCommRate10,
 			wDrinkRate01,wDrinkRate02,wDrinkRate03,wDrinkRate04,wDrinkRate05,wDrinkRate06,wDrinkRate07,wDrinkRate08,wDrinkRate09,wDrinkRate10
-			from eSettleItemSet s  inner join mAgent  m on m.wAgentCodeIn=s.wAgentCodeIn Where 
+			from eSettleItemSetV2 s  inner join mAgent  m on m.wAgentCodeIn=s.wAgentCodeIn Where 
 			s.wPeriodCodeIn+s.wAgentCodeIn+s.wEffectYearMth+s.wRollTypeCode In
 			(Select wPeriodCodeIn+wAgentCodeIn+wEffectYearMth+wRollTypeCode 
-				from eSettleItemSet Where wEffectYearMth > wExpireYearMth And wExpireYearMth !='')
+				from eSettleItemSetV2 Where wEffectYearMth > wExpireYearMth And wExpireYearMth !='')
 			And wExpireYearMth=''
 		Order by wAgentCodeIn, wEffectYearMth, wExpireYearMth desc, wCompNo
 		/*
@@ -324,7 +328,7 @@ BEGIN
 				And c.wStatus='A'
 			)
 		Select p.wCName, * from TmpAgentComp c
-			Left Join eSettleItemSet s on s.wAgentCodeIn=c.wAgentCodeIn And s.wCompNo=c.wCompNo
+			Left Join eSettleItemSetV2 s on s.wAgentCodeIn=c.wAgentCodeIn And s.wCompNo=c.wCompNo
 			Left join mCompany p on p.wCompNo=c.wCompNo
 			Where s.RowID is null and p.wCompno <>95
 			Order by c.wAgentCodeIn, c.wCompNo
@@ -382,7 +386,7 @@ BEGIN
 		*/
 	-----------------------------------------------------------------------------------------
 	-- Check eSettleItemSet - wagentLevel07<>eSettleItemSetLevel
-		select s.*, sv.wAgentLevel from eSettleItemSet s
+		select s.*, sv.wAgentLevel from eSettleItemSetV2 s
 			--inner join eAgentLevel v on v.wAgentCodeIn=s.wAgentCodeIn And v.wLvlAgentCodeIn=s.wAgentCodeIn
 			--		And (v.wEffectYearMth <= s.wEffectYearMth And (v.wExpireYearMth = '' Or v.wExpireYearMth >= s.wEffectYearMth))
 			inner join eSettleItemSetLevel sv on sv.wAgentCodeIn=s.wAgentCodeIn And sv.wLvlAgentCodeIn=s.wAgentCodeIn
@@ -409,7 +413,7 @@ BEGIN
 				Where wEffectYearMth <= '201305' And (wExpireYearMth='' or wExpireYearMth>= '201305') 
 				Group by wAgentCodeIn) as b on b.wAgentCodeIn=m.wAgentCodeIn
 		Left Join 
-			(Select wAgentCodeIn, COUNT(*) as wSettleItemSetCount from eSettleItemSet 
+			(Select wAgentCodeIn, COUNT(*) as wSettleItemSetCount from eSettleItemSetV2 
 				Where wEffectYearMth <= '201305' And (wExpireYearMth='' or wExpireYearMth>= '201305') 
 				Group by wAgentCodeIn) as c on c.wAgentCodeIn=m.wAgentCodeIn
 		Where m.wType='AGENT' 

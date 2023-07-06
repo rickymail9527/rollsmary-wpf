@@ -175,7 +175,8 @@ BEGIN
 	);
 
 	CREATE table #sTmpAgentList_PaidInterestOnly (
-		wAgentCodeIn varchar(14)
+		wAgentCodeIn varchar(14),
+		wRate NUMERIC(18,4)
     );
 
 	CREATE TABLE #sTmpAgentLvlList (
@@ -206,18 +207,28 @@ BEGIN
 	--------------------------------------------------------------
 	-- 全利息Agent　LUIS 話ZOE 叫OFF 左先　2019-02-03
 	-- ZOE 叫ON, 一次性　2019-02-04
-	Insert into #sTmpAgentList_PaidInterestOnly (wAgentCodeIn)
-	SELECT wAgentCodeIn
-	FROM dbo.mAgent
-	WHERE wType IN ('AGENT', 'STORE')
-		AND (
-			wAgentCode_Old IN (
-					N'GG68B', N'AA2928', N'TT77', N'AAAAN2858', N'力1'
-				)
-			OR wAgentCode IN (
-					N'GG68B', N'AA2928', N'TT77', N'AAAAN2858', N'力1'
-				)
-			)
+	-- 2021-01-04 
+	Insert into #sTmpAgentList_PaidInterestOnly ( wAgentCodeIn, wRate )
+	VALUES 
+	('16000000010119', 0.5), --AA2928
+	('1000010528', 0.5),--TT77
+	('1000017976', 0.5),--GG68B
+	('1000033715', 0.5),--AA2928
+	('1000010471', 0.5),--MM8
+	('1000028298', 1),--力1
+	('1000010378', 1),--GG68
+	('2100040803', 1) --JW8
+	--SELECT wAgentCodeIn
+	--FROM dbo.mAgent
+	--WHERE wType IN ('AGENT', 'STORE')
+	--	AND (
+	--		wAgentCode_Old IN (
+	--				N'GG68B', N'AA2928', N'TT77', N'AAAAN2858', N'力1', 'GG68'
+	--			)
+	--		OR wAgentCode IN (
+	--				N'GG68B', N'AA2928', N'TT77', N'AAAAN2858', N'力1', 'GG68'
+	--			)
+	--		)
 
 	--------------------------------------------------------------
 	DECLARE @sDefaultMainCompNo INT
@@ -654,11 +665,11 @@ BEGIN
 								  0) - (wRollingSecretPlay / 2) --偷食轉碼 達唔達標都要減半
 				-- 直接計算息率
 				,ar.wMthIntRate = IIF(wMthIntAmt > 0,
-								  CASE WHEN (wRolling + wDnLvRolling) / wMthIntAmt >= 1 AND (wRolling + wDnLvRolling) / wMthIntAmt < 2 THEN CAST(0.2 as decimal(18,4))
-									   WHEN (wRolling + wDnLvRolling) / wMthIntAmt >= 2 AND (wRolling + wDnLvRolling) / wMthIntAmt < 3 THEN CAST(0.4 as decimal(18,4))
-									   WHEN (wRolling + wDnLvRolling) / wMthIntAmt >= 3 AND (wRolling + wDnLvRolling) / wMthIntAmt < 4 THEN CAST(0.6 as decimal(18,4))
-									   WHEN (wRolling + wDnLvRolling) / wMthIntAmt >= 4 AND (wRolling + wDnLvRolling) / wMthIntAmt < 5 THEN CAST(0.8 as decimal(18,4))
-									   WHEN (wRolling + wDnLvRolling) / wMthIntAmt >= 5 THEN CAST(1 as decimal(18,4))
+								  CASE WHEN (wRolling + wDnLvRolling - (wRollingSecretPlay / 2)) / wMthIntAmt >= 1 AND (wRolling + wDnLvRolling - (wRollingSecretPlay / 2)) / wMthIntAmt < 2 THEN CAST(0.2 as decimal(18,4))
+									   WHEN (wRolling + wDnLvRolling - (wRollingSecretPlay / 2)) / wMthIntAmt >= 2 AND (wRolling + wDnLvRolling - (wRollingSecretPlay / 2)) / wMthIntAmt < 3 THEN CAST(0.4 as decimal(18,4))
+									   WHEN (wRolling + wDnLvRolling - (wRollingSecretPlay / 2)) / wMthIntAmt >= 3 AND (wRolling + wDnLvRolling - (wRollingSecretPlay / 2)) / wMthIntAmt < 4 THEN CAST(0.6 as decimal(18,4))
+									   WHEN (wRolling + wDnLvRolling - (wRollingSecretPlay / 2)) / wMthIntAmt >= 4 AND (wRolling + wDnLvRolling - (wRollingSecretPlay / 2)) / wMthIntAmt < 5 THEN CAST(0.8 as decimal(18,4))
+									   WHEN (wRolling + wDnLvRolling - (wRollingSecretPlay / 2)) / wMthIntAmt >= 5 THEN CAST(1 as decimal(18,4))
 									   ELSE (@sDayInterestRate * 100)
 								  END,
 								  0)
@@ -817,22 +828,22 @@ BEGIN
 			wCapitalAmount = CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN Convert(NUMERIC(18, 4), ect.wAmount) ELSE emi.wCapitalAmount END,
 			wTtlCapitalAmount = CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN   ttlect.wTtlCapital ELSE emi.wTtlCapitalAmount END ,
 			wTtlRolling = CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN  ISNULL(strs.wRolling,0) ELSE emi.wTtlRolling END,
-			ISNULL(strs.wMthIntRate, (@sDayInterestRate * 100)),
+			IIF(pio.wAgentCodeIn IS NULL, ISNULL(strs.wMthIntRate, (@sDayInterestRate * 100)), pio.wRate),
 			--Convert(NUMERIC(18,4),isnull(ect.wAmount,0) * (isnull(ect.wRate,0)/100)) as wInterestAmount,
 			wInterestAmount = 
 			CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN 
 				CASE WHEN CAST(YEAR(ect.wOrgDate) as NVARCHAR(4)) + RIGHT ('0'+convert(VARCHAR(2), DATEPART(mm, ect.wOrgDate)),2 ) = @pYearMth THEN
-					ect.wAmount * (ISNULL(strs.wMthIntRate, (@sDayInterestRate * 100)) /100) / (DATEDIFF(DAY,@sFirstDate ,@sDate) + 1)  * (DATEDIFF(DAY,CONVERT(DATE,ect.wOrgDate),@sDate) + 1)  
+					ect.wAmount * (IIF(pio.wAgentCodeIn IS NULL, ISNULL(strs.wMthIntRate, (@sDayInterestRate * 100)), pio.wRate) /100) / (DATEDIFF(DAY,@sFirstDate ,@sDate) + 1)  * (DATEDIFF(DAY,CONVERT(DATE,ect.wOrgDate),@sDate) + 1)  
 				ELSE 
-					ect.wAmount * (ISNULL(strs.wMthIntRate, (@sDayInterestRate * 100)) /100 )
+					ect.wAmount * (IIF(pio.wAgentCodeIn IS NULL, ISNULL(strs.wMthIntRate, (@sDayInterestRate * 100)), pio.wRate) /100 )
 				END
 			ELSE emi.wInterestAmount END ,
 			wOrgInterestAmount = 
 			CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN 
 				CASE WHEN CAST(YEAR(ect.wOrgDate) as NVARCHAR(4)) + RIGHT ('0'+convert(VARCHAR(2), DATEPART(mm, ect.wOrgDate)),2 ) = @pYearMth THEN
-					ect.wAmount * (ISNULL(strs.wMthIntRate, (@sDayInterestRate * 100)) /100) / (DATEDIFF(DAY,@sFirstDate ,@sDate) + 1)  * (DATEDIFF(DAY,CONVERT(DATE,ect.wOrgDate),@sDate) + 1)  
+					ect.wAmount * (IIF(pio.wAgentCodeIn IS NULL, ISNULL(strs.wMthIntRate, (@sDayInterestRate * 100)), pio.wRate) /100) / (DATEDIFF(DAY,@sFirstDate ,@sDate) + 1)  * (DATEDIFF(DAY,CONVERT(DATE,ect.wOrgDate),@sDate) + 1)  
 				ELSE 
-					ect.wAmount * (ISNULL(strs.wMthIntRate, (@sDayInterestRate * 100)) /100 )
+					ect.wAmount * (IIF(pio.wAgentCodeIn IS NULL, ISNULL(strs.wMthIntRate, (@sDayInterestRate * 100)), pio.wRate) /100 )
 				END
 			ELSE emi.wOrgInterestAmount END ,
 			CASE WHEN emi.RowID IS null OR @pAction = 'Y' THEN Convert(NUMERIC(18, 4), isnull(tioupl.wPenalty, 0)) ELSE emi.wTtlPenalty END  AS wTtlPenalty,
@@ -955,7 +966,8 @@ BEGIN
 		--DELETE
 		--FROM #MonthlyInterestWorkList
 		--WHERE CAST(YEAR(wInterestDate) as NVARCHAR(4)) +  RIGHT ('0'+convert(NVARCHAR(2), DATEPART(mm, wInterestDate)),2 ) != @pYearMth
-
+		
+		/* 2020-01-04 handle partial 
 		UPDATE tmi
 		SET 
 		    tmi.wInterestDate = @sDate,
@@ -973,7 +985,7 @@ BEGIN
 		FROM #MonthlyInterestWorkList tmi
 		LEFT JOIN dbo.eMonthlyInterest AS emi
 			ON tmi.RowID = emi.wCapitalTranRid
-		WHERE tmi.wAgentCodeIn IN ('1000010528','1000017976','1000033715')
+		WHERE tmi.wAgentCodeIn IN ('1000010528','1000017976','1000033715', '1000010471')
 
 		
 		UPDATE tmi
@@ -993,8 +1005,8 @@ BEGIN
 		FROM #MonthlyInterestWorkList tmi
 		LEFT JOIN dbo.eMonthlyInterest AS emi
 			ON tmi.RowID = emi.wCapitalTranRid
-		WHERE tmi.wAgentCodeIn IN ('1000028298')
-
+		WHERE tmi.wAgentCodeIn IN ('1000028298', '1000010378')
+		*/
 		/*
 			UPDATE tmi
 		SET

@@ -32,14 +32,14 @@ WITH cteAllIOUTran AS (
 		  UNION ALL
 		  SELECT wAmount, wRefNo, wCurDateTime, wTranType FROM arch.vwIOUTran AS vit
 )
-SELECT @sTotSetAmt = ISNULL(SUM(wAmount), 0) FROM cteAllIOUTran WHERE wRefNo = @sRefNo AND wCurDateTime <= @sCurDateTime AND wTranType NOT IN ('IO','SO','CIO');
+SELECT @sTotSetAmt = ISNULL(SUM(wAmount), 0) FROM cteAllIOUTran WHERE wRefNo = @sRefNo AND wCurDateTime <= @sCurDateTime AND wTranType NOT IN ('IO','SO','CIO','PO');
 
 WITH cteAllIOUTran AS (
 		  SELECT wAmount, wRefNo, wTranType FROM dbo.eIOUTran AS eit
 		  UNION ALL
 		  SELECT wAmount, wRefNo, wTranType FROM arch.vwIOUTran AS vit
 )
-SELECT @sAmount = ISNULL(MIN(wAmount), 0) FROM cteAllIOUTran WHERE wRefNo = @sRefNo AND wTranType IN ('IO','SO','CIO');
+SELECT @sAmount = ISNULL(MIN(wAmount), 0) FROM cteAllIOUTran WHERE wRefNo = @sRefNo AND wTranType IN ('IO','SO','CIO','PO');
 
 WITH cteAllIOUTran AS (
 	   SELECT
@@ -79,7 +79,7 @@ FROM          cteAllIOUTran as IOU INNER JOIN
               mAgent as A ON IOU.wAgentCodeIn = A.wAgentCodeIn
 WHERE         (IOU.RowID = @pRowID)
 
-IF (SELECT COUNT(*) FROM #temp WHERE wTranType IN ('CIR','IR','SR')) > 0
+IF (SELECT COUNT(*) FROM #temp WHERE wTranType IN ('CIR','IR','SR','PR')) > 0
 BEGIN
 	DECLARE @pRefNo	 VARCHAR(15),
 				@pBorrower	NVARCHAR(30),

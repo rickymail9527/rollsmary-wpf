@@ -21,6 +21,7 @@ AS
 	Begin
 	SET NOCOUNT ON;
 
+		--退上月碼BTN 只會出現係每月頭2日
 		DECLARE @sRtnLastMthRollingOnOff CHAR(1)
 
 		SELECT @sRtnLastMthRollingOnOff = CASE WHEN DATEDIFF(DAY,sp.wStartDate, cs.wDate) <= 1 THEN 'Y' ELSE 'N' END
@@ -72,7 +73,9 @@ AS
 				   wExchangeGuid,
 				   ert.wRefNoBPlay,
 				   ert.wRefNoOperate,
-				   ert.wRefNoForeign
+				   ert.wRefNoForeign,
+				   ert.wIsCheckOutSettle,
+				   ert.wCompNo
 			FROM cteRollCent rc
 				INNER JOIN dbo.eRollTran ert
 					ON rc.wRefNo = ert.wTranNo
@@ -94,33 +97,74 @@ AS
 					 ert.wRefNoBPlay,
 					 ert.wRefNoOperate,
 					 ert.wRefNoForeign,
+					 ert.wIsCheckOutSettle,
 					 msp.wYear,
-					 msp.wMonth
+					 msp.wMonth,
+					 ert.wCompNo
+		), cteCheckOutSettle AS (
+			SELECT rt.wBatchGuid, rt.wRefRid, rt.wRefNo, COUNT(estids.RowID) AS wCnt
+			FROM cteRollTran rt
+			INNER JOIN dbo.eSettleTranInstantDtlSum estids
+				ON rt.wRefRid = estids.wReferRID
+			INNER JOIN dbo.eSettleTranInstant esti
+				ON estids.wSettleTranNo = esti.wSettleTranNo
+			WHERE 
+				esti.wType = 'NORMAL'
+				AND esti.wSettleType = 'RI'
+				AND estids.wTranType = 'D'
+			GROUP BY rt.wBatchGuid, rt.wRefRid, rt.wRefNo
 		),
 		 cteSuspend AS (
 			SELECT rcd.wRefNo, 'Y' AS wIsSuspend
 			FROM  cteRollTran rc 
 			INNER JOIN dbo.eRollingCentreDtl rcd
 			ON rcd.wRefNo = rc.wRefNo AND wType = 'R_SUSPEND' AND rc.wBatchGuid = rcd.wBatchGuid
-			--AND rc.wCardStatus = 'O' 
 			AND rcd.wStatus = 'O'
 		 )
-		 SELECT DISTINCT rc.wBatchGuid, '' AS wGuid, rc.wAgentCodeIn, rc.wCurrCode, rt.wRefRid, rt.wRefNo, rt.wRolling, rt.wRollingKey,
-			rt.wCardCode, rt.wInDateTime, rt.wOutDateTime, rt.wCardStatus, ISNULL(sp.wIsSuspend, 'N') AS wIsSuspend,
-			a.wAgentCode, a.wAgentCode_Display, a.wCName AS wAgentCName,rc.wCompNo, rc.wExchangeGuid, wCanReExchange, 
-			
-			CASE WHEN FORMAT(DATEADD(MONTH, 1 ,rt.wMaxYearMth + '01'),'yyyyMM')  >= rt.wCurYearMth AND rt.wMinYearMth < rt.wCurYearMth 
-			
-			THEN @sRtnLastMthRollingOnOff ELSE 'N' END AS wCanRtnLastMthRolling,
-			 wRefNoBPlay, wRefNoOperate, wRefNoForeign, rc.wProgramCentreRID, rc.ProgramName AS wProgramName
-		 FROM cteRollCent rc
-		 INNER JOIN cteRollTran rt	
-		 ON rc.wRefNo = rt.wRefNo
-		 LEFT JOIN cteSuspend sp
-		 ON sp.wRefNo = rc.wRefNo
-		 LEFT JOIN mAgent a		 	 	
-		ON a.wAgentCodeIn = rc.wAgentCodeIn
-		ORDER BY rt.wOutDateTime DESC , rt.wInDateTime desc
+		SELECT DISTINCT
+			rc.wBatchGuid,
+			'' AS wGuid,
+			rc.wAgentCodeIn,
+			rc.wCurrCode,
+			rt.wRefRid,
+			rt.wRefNo,
+			rt.wRolling,
+			rt.wRollingKey,
+			rt.wCardCode,
+			rt.wInDateTime,
+			rt.wOutDateTime,
+			rt.wCardStatus,
+			ISNULL(sp.wIsSuspend, 'N') AS wIsSuspend,
+			a.wAgentCode,
+			a.wAgentCode_Display,
+			a.wCName AS wAgentCName,
+			rc.wCompNo,
+			rc.wExchangeGuid,
+			wCanReExchange,
+			CASE
+				WHEN FORMAT(DATEADD(MONTH, 1, rt.wMaxYearMth + '01'), 'yyyyMM') >= rt.wCurYearMth
+					AND rt.wMinYearMth < rt.wCurYearMth THEN
+					@sRtnLastMthRollingOnOff
+				ELSE
+					'N'
+			END AS wCanRtnLastMthRolling,
+			wRefNoBPlay,
+			wRefNoOperate,
+			wRefNoForeign,
+			rc.wProgramCentreRID,
+			rc.ProgramName AS wProgramName,
+			CASE WHEN rt.wCardStatus = 'C' AND wCanReExchange = 'N' AND ISNULL(co.wCnt,0) = 0 THEN rt.wIsCheckOutSettle ELSE 'N' END AS wIsCheckOutSettle --已離場 及 已交易先可以即出....即出後不能再即出 
+	FROM cteRollCent rc
+		INNER JOIN cteRollTran rt
+			ON rc.wRefNo = rt.wRefNo
+		LEFT JOIN cteSuspend sp
+			ON sp.wRefNo = rc.wRefNo
+		LEFT JOIN cteCheckOutSettle co
+			ON rt.wRefNo = co.wRefNo
+		LEFT JOIN mAgent a
+			ON a.wAgentCodeIn = rc.wAgentCodeIn
+	ORDER BY rt.wOutDateTime DESC,
+				rt.wInDateTime DESC;
 		
 		
 	END

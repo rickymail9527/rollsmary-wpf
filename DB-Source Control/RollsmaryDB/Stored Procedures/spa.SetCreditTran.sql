@@ -352,6 +352,7 @@ BEGIN
 					,wLabelIsFreeMargin
 					,wIsFamous
 					,wSunAppTransferLimit
+					,wIsSunAppTransfer
 					,wIsSpecApprovedCredit
 					,wProvinceCode
 					,wCityCode
@@ -360,11 +361,12 @@ BEGIN
 					,wIsCompRelate
 					,wAgentCodeIn_CompRelate
 					,wIsAgentNameChanged
+					,wIsCFTransfer
 					FROM mAgentExt WHERE wAgentCodeIn = @cAgentCodeIn AND wStopM != @sStopM
 					FOR XML RAW('Record'), ROOT('DataSet'));
 
 				INSERT INTO #sAgentSet
-				EXEC [spa].[SetAgentExt] @dAuthExtDataXml, 'U', @pMainCompNo, 'Y', '', @pErrCode OUT, @pErrMsg OUT
+				EXEC [spa].[SetAgentExt] @dAuthExtDataXml, 'U', @pMainCompNo, 'Y', '',NULL, @pErrCode OUT, @pErrMsg OUT
 
 				IF (@pErrCode != 0)
 				begin

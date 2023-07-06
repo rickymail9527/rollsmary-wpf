@@ -5,6 +5,10 @@ GO
 CREATE PROCEDURE [apiGet].[SUNKPI_GetHistoricalMarkerSumbyAgentnYear](
 	@pUsrRid BIGINT,
 	@pYear VARCHAR(4) -- Should only return year < current year (Return current year result from [spa].[SetProcessMDKPIComm])
+
+	/*
+		EXEC apiGet.SUNKPI_GetHistoricalMarkerSumbyAgentnYear 0, '2015'
+	*/
 )
 AS
 --DECLARE @pUsrRid BIGINT = 1000003621,
@@ -501,6 +505,15 @@ BEGIN
 		  --SELECT * FROM #sAllTeamLeader AS satl;
 
 	--GetMDKPI_AgentFollow
+	DECLARE @pJsonOutput NVARCHAR(MAX);
+	EXEC spq.GetMDKPI_AgentFollow @pUsrRid = @pUsrRid,                       
+								  @pYearMth = @sCurYearMth,               
+								  @pLineGrp = @pLineGrp,                    
+								  @pRole = @pRole,                  
+								  @pIsCurrent = @sIsCurrent,                  
+								  @pTeamList = '',                    
+								  @pJsonOutput = @pJsonOutput OUTPUT;
+
 		INSERT INTO #sTmpAgentFollow
 		(
 		    wTeamRID,
@@ -524,7 +537,22 @@ BEGIN
 			   faf.wKPIDevelopmentRateType,
 			   faf.wIncludeCreditRatioTarget,
 			   faf.wIsBossSpecial
-		FROM dbo.fnGetMDKPI_AgentFollow(@pUsrRid, @sCurYearMth, @pLineGrp, @pRole, @sIsCurrent, '') as faf
+		--FROM dbo.fnGetMDKPI_AgentFollow(@pUsrRid, @sCurYearMth, @pLineGrp, @pRole, @sIsCurrent, '') as faf
+		FROM
+		OPENJSON(@pJsonOutput)
+		WITH
+		(
+			wTeamRID BIGINT '$.wTeamRID',
+			wGroupID NVARCHAR(100) '$.wGroupID',
+			wUsrRiD BIGINT '$.wUsrRiD',
+			wRole VARCHAR(10) '$.wRole',
+			wLvlAgentCodeIn VARCHAR(14) '$.wLvlAgentCodeIn',
+			wAgentCodeIn VARCHAR(14) '$.wAgentCodeIn',
+			wIsFollow VARCHAR(1) '$.wIsFollow', -- 'Y' = Follow Agent    
+			wKPIDevelopmentRateType VARCHAR(10) '$.wKPIDevelopmentRateType',
+			wIncludeCreditRatioTarget VARCHAR(1) '$.wIncludeCreditRatioTarget',
+			wIsBossSpecial VARCHAR(1) '$.wIsBossSpecial'
+		) AS faf
 		WHERE faf.wRole = 'MEMBER'
 		;
 
@@ -882,7 +910,6 @@ BEGIN
 		DROP TABLE #sTmpOptCNYRolling;
 
 END
-
 
 
 

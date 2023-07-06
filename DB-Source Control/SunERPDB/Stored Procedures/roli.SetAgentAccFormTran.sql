@@ -43,7 +43,9 @@ BEGIN
 		UsrSMSGroupSetXML NVARCHAR(MAX),
 		AuthAccessXML NVARCHAR(MAX),
 		SunAppsPermissionXML NVARCHAR(MAX), -- added on 26/11/2019 
-		TermsVer INT -- added on 19/07/2019
+		TermsVer INT, -- added on 19/07/2019
+		UsrSMSLog nvarchar(2000) -- added on 15/07/2021 OP#44509
+
 	);
 
 	SET @sBeginTranCount = @@trancount;
@@ -69,7 +71,8 @@ INSERT INTO #sSetAgentAccFormTran
     UsrSMSGroupSetXML,
     AuthAccessXML,
 	SunAppsPermissionXML,
-	TermsVer -- added on 19/07/2019
+	TermsVer, -- added on 19/07/2019
+	UsrSMSLog  -- added on 15/07/2021 OP#44509
 )
 SELECT RowID = T.tmp.value('@RowID', 'BIGINT'),
        CompNo = T.tmp.value('@CompNo', 'INT'),
@@ -88,7 +91,8 @@ SELECT RowID = T.tmp.value('@RowID', 'BIGINT'),
        UsrSMSGroupSetXML = T.tmp.value('@UsrSMSGroupSetXML', 'NVARCHAR(MAX)'),
        AuthAccessXML = T.tmp.value('@AuthAccessXML', 'NVARCHAR(MAX)'),
 	   SunAppsPermissionXML = T.tmp.value('@SunAppsPermissionXML', 'NVARCHAR(MAX)'),
-	   TermsVer = T.tmp.value('@TermsVer', 'INT') -- added on 19/07/2019
+	   TermsVer = T.tmp.value('@TermsVer', 'INT'), -- added on 19/07/2019
+	   UsrSMSLog = T.tmp.value('@UsrSMSLog', 'NVARCHAR(MAX)')  -- added on 15/07/2021 OP#44509
 	   
 FROM @pXML.nodes('/DataSet/Record') T(tmp)
 WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL;
@@ -128,7 +132,8 @@ WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL;
 					    UsrSMSGroupSetXML,
 					    AuthAccessXML,
 						SunAppsPermissionXML, -- added on 26/11/2019
-						TermsVer -- added on 19/07/2019
+						TermsVer, -- added on 19/07/2019
+						UsrSMSLog  -- added on 15/07/2021 OP#44509
 					)
 			        SELECT 
                            @sRowID,
@@ -148,7 +153,8 @@ WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL;
                            UsrSMSGroupSetXML,
                            AuthAccessXML,
 						   SunAppsPermissionXML, -- added on 26/11/2019
-						   TermsVer -- added on 19/07/2019
+						   TermsVer, -- added on 19/07/2019
+						   UsrSMSLog  -- added on 15/07/2021 OP#44509
 					FROM
 						#sSetAgentAccFormTran 
 					WHERE 
@@ -174,7 +180,8 @@ WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL;
 						UsrSMSGroupSetXML = tmp.UsrSMSGroupSetXML,
 						AuthAccessXML = tmp.AuthAccessXML,
 						SunAppsPermissionXML = tmp.SunAppsPermissionXML, -- added on 26/11/2019
-						TermsVer = tmp.TermsVer -- added on 19/07/2019
+						TermsVer = tmp.TermsVer, -- added on 19/07/2019
+						UsrSMSLog = tmp.UsrSMSLog -- added on 15/07/2021 OP#44509
 					FROM dbo.AgentAccFormTran aaft
 					INNER JOIN #sSetAgentAccFormTran tmp 
 						ON tmp.wRowNum = @sLoopStart 

@@ -16,9 +16,6 @@ CREATE PROCEDURE [util].[RecalSCMv3TelebetPitTran] (
 	2.delete PitTran的相關記錄，轉碼卡不動，因為做了轉碼交收，如果沒轉碼卡，補返，然後重新生成PitTran,
 		 記得考慮PitTranCapital的本金備註，離場備註，PitTranRoll的截更，補返之前IsShiftSum = 'Y'的和 RecStatus= 'A' AND IsShiftSum = 'N'的已經離場的上下數
 	3.TelebetGameHis的SwithZoneCount有問題的也不做處理，跳過先
-
-	2019-06-22 18:30 fixedE城電投未離場的PitTran
-	2019-06-22 19:23 fixedE城電投未離場的PitTran
 */
 	@pPitDate	DATE,	--這是離場的日期, TelebetGameHist裡面TranTypeCd為MEX的PitDate
 	@pAdmissionID BIGINT,	
@@ -196,14 +193,16 @@ BEGIN
 		CapitalAmt NUMERIC(18,4) DEFAULT 0,
 		CapitalCAmt NUMERIC(18,4) DEFAULT 0,
 		CapitalMAmt NUMERIC(18,4) DEFAULT 0,
-		CapitalWCAmt NUMERIC(18,4) DEFAULT 0
+		CapitalWCAmt NUMERIC(18,4) DEFAULT 0,
+		Tips NUMERIC(18,4) DEFAULT 0
 	)
 
 	CREATE TABLE #sGenSCMv3TelebetPitTran_CutCurTelebetGameHisAmt(
 		CapitalAmt NUMERIC(18,4) DEFAULT 0,
 		CapitalCAmt NUMERIC(18,4) DEFAULT 0,
 		CapitalMAmt NUMERIC(18,4) DEFAULT 0,
-		CapitalWCAmt NUMERIC(18,4) DEFAULT 0
+		CapitalWCAmt NUMERIC(18,4) DEFAULT 0,
+		Tips NUMERIC(18,4) DEFAULT 0
 	)
 
 	CREATE TABLE #sGenSCMv3TelebetPitTran_TmpCardCodeLst(
@@ -1960,7 +1959,8 @@ BEGIN
 						WinLossAmt = SUM(CASE WHEN tgh.TranTypeCd IN ('BH') THEN tgh.WinlossAmt ELSE 0 END),
 						FundInCAmt = SUM(CASE WHEN tgh.TranTypeCd IN ('MFI', 'TFI') THEN ttd.AmountC ELSE 0 END),
 						FundInMAmt = SUM(CASE WHEN tgh.TranTypeCd IN ('MFI', 'TFI') THEN ttd.Amount - ttd.AmountC ELSE 0 END),
-						FundOutAmt = -1 * SUM(CASE WHEN tgh.TranTypeCd IN ('MFO', 'TFO') THEN tgh.CashChipAmt + tgh.NNChipAmt ELSE 0 END)
+						FundOutAmt = -1 * SUM(CASE WHEN tgh.TranTypeCd IN ('MFO', 'TFO') THEN tgh.CashChipAmt + tgh.NNChipAmt ELSE 0 END),
+						Tips = -1 * ISNULL(SUM(CASE WHEN tgh.TranTypeCd = 'PT' THEN tgh.CashChipAmt + tgh.NNChipAmt ELSE 0 END), 0)
 					FROM #sGenSCMv3TelebetPitTran_TelebetGameHist tgh
 					LEFT JOIN #sGenSCMv3TelebetPitTran_TelebetTranDtl ttd ON tgh.FundInRID = ttd.RowID
 					WHERE tgh.AdmissionID = @sAdmissionID AND
@@ -1973,13 +1973,15 @@ BEGIN
 					CapitalAmt,
 					CapitalCAmt,
 					CapitalMAmt,
-					CapitalWCAmt
+					CapitalWCAmt,
+					Tips
 				)
 				SELECT
 					ISNULL(cltghs.FundInCAmt, 0) + ISNULL(cltghs.FundInMAmt, 0),
 					ISNULL(cltghs.FundInCAmt, 0),
 					ISNULL(cltghs.FundInMAmt, 0),
-					ISNULL(cltghs.WinLossAmt, 0) - ISNULL(cltghs.FundOutAmt, 0) --其實電投是不會有MFO和TFO的
+					ISNULL(cltghs.WinLossAmt, 0) - ISNULL(cltghs.FundOutAmt, 0) - ISNULL(cltghs.Tips,0), --其實電投是不會有MFO和TFO的
+					ISNULL(cltghs.Tips,0)
 				FROM cteLastTelebetGameHistSum cltghs
 
 				-- 如果 WinC 去到負數, 要調整致扣除本金(優先先扣上一場的WC,如果還不夠扣,需要根據C和M的比例去扣)
@@ -2240,6 +2242,8 @@ BEGIN
 									@pXMLCustomer = @sXMLCustomerStr,         -- xml
 									@pXMLPreference = @sXMLPreferenceStr,       -- xml
 									@pXMLAgent = @sXMLAgentStr,            -- xml
+									@pIsBlackList = 'N',
+									@pAuthBy = 0,
 									@pMainCompNo = @sMainCompNo,             -- int
 									@pTestMode = @pTestMode,               -- int
 									@pErrCode = @pErrCode OUTPUT, -- int
@@ -2270,7 +2274,8 @@ BEGIN
 							WinLossAmt = SUM(CASE WHEN tgh.TranTypeCd IN ('BH') THEN tgh.WinlossAmt ELSE 0 END),
 							FundInCAmt = SUM(CASE WHEN tgh.TranTypeCd IN ('MFI', 'TFI') THEN ttd.AmountC ELSE 0 END),
 							FundInMAmt = SUM(CASE WHEN tgh.TranTypeCd IN ('MFI', 'TFI') THEN ttd.Amount - ttd.AmountC ELSE 0 END),
-							FundOutAmt = -1 * SUM(CASE WHEN tgh.TranTypeCd IN ('MFO', 'TFO') THEN tgh.CashChipAmt + tgh.NNChipAmt ELSE 0 END)
+							FundOutAmt = -1 * SUM(CASE WHEN tgh.TranTypeCd IN ('MFO', 'TFO') THEN tgh.CashChipAmt + tgh.NNChipAmt ELSE 0 END),
+							Tips = -1 * ISNULL(SUM(CASE WHEN tgh.TranTypeCd = 'PT' THEN tgh.CashChipAmt + tgh.NNChipAmt ELSE 0 END), 0)
 						FROM #sGenSCMv3TelebetPitTran_TelebetGameHist tgh
 						LEFT JOIN #sGenSCMv3TelebetPitTran_TelebetTranDtl ttd ON tgh.FundInRID = ttd.RowID
 						WHERE tgh.AdmissionID = @sAdmissionID AND
@@ -2283,13 +2288,15 @@ BEGIN
 						CapitalAmt,
 						CapitalCAmt,
 						CapitalMAmt,
-						CapitalWCAmt
+						CapitalWCAmt,
+						Tips
 					)
 					SELECT
 						ISNULL(cltghs.FundInCAmt, 0) + ISNULL(cltghs.FundInMAmt, 0),
 						ISNULL(cltghs.FundInCAmt, 0),
 						ISNULL(cltghs.FundInMAmt, 0),
-						ISNULL(cltghs.WinLossAmt, 0) - ISNULL(cltghs.FundOutAmt, 0) --其實電投是不會有MFO和TFO的
+						ISNULL(cltghs.WinLossAmt, 0) - ISNULL(cltghs.FundOutAmt, 0) - ISNULL(cltghs.Tips, 0), --其實電投是不會有MFO和TFO的
+						ISNULL(cltghs.Tips, 0)
 					FROM cteLastTelebetGameHistSum cltghs
 
 					-- 如果 WinC 去到負數, 要調整致扣除本金(優先先扣上一場的WC,如果還不夠扣,需要根據C和M的比例去扣)
@@ -2336,7 +2343,18 @@ BEGIN
 							'WC' AS AmtType,
 							'N' AS IsAddCapital
 						FROM #sGenSCMv3TelebetPitTran_CutCurTelebetGameHisAmt cctgh
-						WHERE cctgh.CapitalWCAmt > 0   
+						WHERE cctgh.CapitalWCAmt > 0
+						UNION ALL
+						SELECT @sPitTranRid AS PitTranRID,
+							4 AS TempIndex,
+							@sCheckOutPitDate AS PitDate,
+							'LEAVE' AS RecType,
+							'TIP' AS LeaveAction, --小費
+							cctgh.Tips AS Amt,
+							'NIL' AS AmtType, --小費顯示NIL(空白)
+							'N' AS IsAddCapital
+						FROM #sGenSCMv3TelebetPitTran_CutCurTelebetGameHisAmt cctgh
+						WHERE cctgh.Tips > 0      
 					)
 					INSERT INTO #sGenSCMv3TelebetPitTran_PitTranCapitalLeave
 					(

@@ -171,12 +171,12 @@ BEGIN
     END;
 
 	-- 特別檢查, 巿場部不能使用查數易查 V 線 ----------------------------------------------
-	IF EXISTS(SELECT 1 FROM dbo.mUsr u WHERE wDept = 'DEVELOP' AND wLineGrp = '' AND RowID = @pUsrId) BEGIN
-		IF EXISTS(SELECT 1 FROM dbo.mAgent a WHERE wAgentCodeIn = @pAgentCodeIn AND wLineGrp = 'V') BEGIN
-			THROW 60000, N'沒有權限, 如有疑問, 請找資訊科技部協助', 1
-			RETURN;
-		END
-	END
+	--IF EXISTS(SELECT 1 FROM dbo.mUsr u WHERE wDept = 'DEVELOP' AND wLineGrp = '' AND RowID = @pUsrId) BEGIN
+	--	IF EXISTS(SELECT 1 FROM dbo.mAgent a WHERE wAgentCodeIn = @pAgentCodeIn AND wLineGrp = 'V') BEGIN
+	--		THROW 60000, N'沒有權限, 如有疑問, 請找資訊科技部協助', 1
+	--		RETURN;
+	--	END
+	--END
 	------------------------------------------------------------------------------------
 
     SET @sLocationGrp = (SELECT TOP 1 wLocationGrp FROM mCompany WHERE wLocation = @pLocation);

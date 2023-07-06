@@ -240,7 +240,7 @@ BEGIN
 			 #sRollTranDtl AS rtd WITH (NOLOCK) ON rtd.wTranNo = rt.wTranNo LEFT JOIN 
 			 #sRollTranDtlSectionStatus AS rtdss ON rtd.wSection = rtdss.wSection INNER JOIN
 			 --#sRollTranDtlRatioResult AS rtdr ON rtdr.wReferRID = rtd.RowID INNER JOIN
-             dbo.mAgent AS a ON rt.wAgentCodeIn = a.wAgentCodeIn AND a.wStatus = 'A' INNER JOIN
+             dbo.mAgent AS a ON rt.wAgentCodeIn = a.wAgentCodeIn AND a.wStatus <> 'T' INNER JOIN
              dbo.mUsr AS u WITH (NOLOCK) ON u.RowID = rtd.wUpdBy INNER JOIN
 			 dbo.mCage AS c ON rtd.wCageCodeIn = c.wCageCodeIn 
 		 WHERE rtd.wTranNo = @sTranNo ORDER BY wSeqNo Desc;

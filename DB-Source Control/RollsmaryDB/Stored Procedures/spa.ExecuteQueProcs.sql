@@ -45,7 +45,7 @@ BEGIN
 			IF @dProcsType = 'CHIPINTGRP' BEGIN
 				EXEC sp_executesql 
 				@vSqlStr,
-				N'@pRtnBatchNo AS NVARCHAR(17) OUTPUT, @pErrCode AS INT OUTPUT, @pErrMsg AS NVARCHAR(200) OUTPUT',
+				N'@pRtnBatchNo AS NVARCHAR(30) OUTPUT, @pErrCode AS INT OUTPUT, @pErrMsg AS NVARCHAR(200) OUTPUT',
 				@pRtnBatchNo = @pRtnBatchNo OUTPUT,
 				@pErrCode = @pErrCode OUTPUT,
 				@pErrMsg = @pErrMsg OUTPUT
@@ -77,6 +77,17 @@ BEGIN
 			END		
 			ELSE IF @dProcsType  = 'SCMV3_TELEBET_EXCHANGE' BEGIN 
 				--OP#19874, R#55392  ExchangeData加上Queue處理發SMS  2019-01-25 
+				SELECT @vSqlStr as v1sqlsTR;
+				EXEC sp_executesql 
+				@vSqlStr,
+				N'@pRtnGuid AS NVARCHAR(30) OUTPUT, @pErrCode AS INT OUTPUT, @pErrMsg AS NVARCHAR(200) OUTPUT',
+				@pRtnGuid = @pRtnGuid OUTPUT,
+				@pErrCode = @pErrCode OUTPUT,
+				@pErrMsg = @pErrMsg OUTPUT
+
+				SET @pRtnBatchNo = @pRtnGuid;
+			END
+			ELSE IF @dProcsType  = 'MTB_TELEBET_EXCHANGE' BEGIN 
 				SELECT @vSqlStr as v1sqlsTR;
 				EXEC sp_executesql 
 				@vSqlStr,
@@ -145,4 +156,5 @@ BEGIN
 		RAISERROR(@pErrMsg, 16 , 1)
 	END CATCH
 END
+
 GO

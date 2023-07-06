@@ -12,7 +12,7 @@ CREATE TABLE [dbo].[eSCMv3_BPlayTran]
 [wSPIOURefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wCustomerRID] [bigint] NULL,
-[wCustCName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eSCMv3_BPlayTran__wCust__4EA8A765] DEFAULT (''),
+[wCustCName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF__eSCMv3_BPlayTran__wCust__4EA8A765] DEFAULT (''),
 [wBPlayType] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eSCMv3_BPlayTran__wStat__6D904E94] DEFAULT ('O'),
 [wStatusSMS] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eSCMv3_BPlayTran__wStat__6E8472CD] DEFAULT (''),
@@ -56,13 +56,13 @@ wIsSecretPlay] DEFAULT ('N'),
 [wSourceCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eSCMv3_BPlayTran_wSourceCurrCode] DEFAULT ('HKD'),
 [wRewardCommRate] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSCMv3_BPlayTran_wRewardCommRate] DEFAULT ('0'),
 [wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eSCMv3_BPlayTran_wGuid] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[eSCMv3_BPlayTran] ADD CONSTRAINT [PK_eSCMv3_BPlayTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[eSCMv3_BPlayTran] ADD CONSTRAINT [PK_eSCMv3_BPlayTran] PRIMARY KEY CLUSTERED ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eSCMv3_BPlayTran02] ON [dbo].[eSCMv3_BPlayTran] ([wAgentCodeIn], [wRefNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eSCMv3_BPlayTran02] ON [dbo].[eSCMv3_BPlayTran] ([wAgentCodeIn], [wRefNo])
 GO
-CREATE NONCLUSTERED INDEX [PI_eSCMv3_BPlayTran03] ON [dbo].[eSCMv3_BPlayTran] ([wRefNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eSCMv3_BPlayTran03] ON [dbo].[eSCMv3_BPlayTran] ([wRefNo])
 GO
-CREATE NONCLUSTERED INDEX [PI_eSCMv3_BPlayTran01] ON [dbo].[eSCMv3_BPlayTran] ([wTelbSessionID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eSCMv3_BPlayTran01] ON [dbo].[eSCMv3_BPlayTran] ([wTelbSessionID])
 GO

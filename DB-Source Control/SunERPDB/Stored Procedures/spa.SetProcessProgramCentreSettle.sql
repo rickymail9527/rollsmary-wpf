@@ -174,7 +174,7 @@ BEGIN
 		DECLARE @sReferrerCommRate NUMERIC(12,6)
 		SELECT @sReferrerCommRate = rcsd.CommRate FROM dbo.ProgramCentre AS pc
 		INNER JOIN dbo.Referrer AS r ON r.RowID = pc.ReferrerRID
-		LEFT JOIN dbo.ReferrerCommSetDtl AS rcsd ON pc.ProgramGroupRID = rcsd.ProgramGroupRID AND DATEDIFF(DAY,r.StartDate,pc.StartDate) >= rcsd.RangeStart AND DATEDIFF(DAY,r.StartDate,pc.StartDate) < rcsd.RangeEnd
+		LEFT JOIN dbo.ReferrerCommSetDtl AS rcsd ON pc.ProgramGroupRID = rcsd.ProgramGroupRID AND (IIF(DATEDIFF(DAY,r.StartDate,pc.StartDate) < 0, 0,DATEDIFF(DAY,r.StartDate,pc.StartDate)) >= rcsd.RangeStart) AND DATEDIFF(DAY,r.StartDate,pc.StartDate) < rcsd.RangeEnd
 		WHERE pc.RowID = @pProgramCentreRID
 
 		INSERT INTO #tmpProgramCentreSettleDtl 
@@ -185,7 +185,7 @@ BEGIN
 		SELECT 0, @sNow, 0, pd.RowID, 'A',@sUUID, p.CurrCode,tr.CompNo, tr.CageCodeIn, tr.LocationGrp, SUM(tr.RollingAmt), 
 			ISNULL(pcomm.CommRate,0), ISNULL(pcomm.RewardsRate,0), SUM(ISNULL(tr.RollingAmt,0) * ISNULL(pcomm.CommRate,0)/100 * ISNULL(cr.wFxRate,1)), SUM(ISNULL(tr.RollingAmt,0) * ISNULL(pcomm.CommRate,0)/100 * ISNULL(cr.wFxRate,1) * ISNULL(cr2.wFxRate,1)), 
 			SUM(ISNULL(tr.RollingAmt,0) * ISNULL(pcomm.RewardsRate,0)/100 * ISNULL(cr.wFxRate,1)), SUM(ISNULL(tr.RollingAmt,0) * ISNULL(pcomm.RewardsRate,0)/100 * ISNULL(cr.wFxRate,1) * ISNULL(cr2.wFxRate,1)), ISNULL(cr2.wFxRate,1), @pUpdBy, @sNow, 'I'
-			,@sReferrerCommRate, SUM(ISNULL(tr.RollingAmt,0) * ISNULL(@sReferrerCommRate,0)/100 * ISNULL(cr.wFxRate,1)), 
+			,ISNULL(@sReferrerCommRate,0), SUM(ISNULL(tr.RollingAmt,0) * ISNULL(@sReferrerCommRate,0)/100 * ISNULL(cr.wFxRate,1)), 
 			SUM(ISNULL(tr.RollingAmt,0) * ISNULL(@sReferrerCommRate,0)/100 * ISNULL(cr.wFxRate,1)  * ISNULL(cr2.wFxRate,1))
 		FROM dbo.ProgramCentre AS pc
 		INNER JOIN #tmpRolling AS tr ON pc.RowID = tr.ProgramCentreRID
@@ -480,6 +480,7 @@ BEGIN
 				Remark,
 				@pUpdBy AS UpdBy,
 				@sNow AS UpdDT,
+				'S' AS ReferrerRecStatus,
 				'U' AS RecordState
 			FROM dbo.ProgramCentre AS pc WHERE pc.RowID = @pProgramCentreRID
 			FOR JSON PATH
@@ -491,6 +492,10 @@ BEGIN
 		                          @pIsReturnRID = 'N',           -- char(1)
 		                          @pErrCode = @pErrCode OUTPUT, -- int
 		                          @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+
+		IF @pErrCode > 0 BEGIN      
+			RAISERROR (@pErrMsg, 16, 1);
+		END
 
 		--SELECT * FROM #tmpProgramCentreSettle
 		--SELECT * FROM #tmpProgramCentreSettleDtl
@@ -533,6 +538,10 @@ BEGIN
 		                                @pErrCode = @pErrCode OUTPUT, -- int
 		                                @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 
+		IF @pErrCode > 0 BEGIN      
+			RAISERROR (@pErrMsg, 16, 1);
+		END
+
 		SET @sProgramCentreSettleDtlJson = (
 			SELECT 
 				RowID,
@@ -570,6 +579,10 @@ BEGIN
 		                                   @pErrCode = @pErrCode OUTPUT, -- int
 		                                   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 		--SELECT @sProgramCentreSettleJson,@sProgramCentreSettleDtlJson
+
+		IF @pErrCode > 0 BEGIN      
+			RAISERROR (@pErrMsg, 16, 1);
+		END
 
 		-- Set SMS Request
 		BEGIN

@@ -31,15 +31,3 @@ ALTER TABLE [dbo].[eBookingAirTicket] ADD CONSTRAINT [PK_eBookingAirTicket] PRIM
 GO
 CREATE NONCLUSTERED INDEX [PI_eBookingAirTicket_01] ON [dbo].[eBookingAirTicket] ([wBookingRid])
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'Additional expenses for services: e.g. Handling fee for correction of tickets ', 'SCHEMA', N'dbo', 'TABLE', N'eBookingAirTicket', 'COLUMN', N'wAdditionalExp'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'LookUp Table, (refer to AIR_TICKET_CHANGE_OPTION)', 'SCHEMA', N'dbo', 'TABLE', N'eBookingAirTicket', 'COLUMN', N'wChangeTicket'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'(refer to CURRENCY)', 'SCHEMA', N'dbo', 'TABLE', N'eBookingAirTicket', 'COLUMN', N'wCurrCode'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'LookUp Table, (refer to PAYMENT_TYPE)', 'SCHEMA', N'dbo', 'TABLE', N'eBookingAirTicket', 'COLUMN', N'wPaymentMethod'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'If choose debit card or bank transfer, then the receipt no. field will appear and should be filled in ', 'SCHEMA', N'dbo', 'TABLE', N'eBookingAirTicket', 'COLUMN', N'wReceiptNo'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'refer to mPerson ', 'SCHEMA', N'dbo', 'TABLE', N'eBookingAirTicket', 'COLUMN', N'wTravelAgencyRid'
-GO

@@ -184,17 +184,17 @@ BEGIN
 			Set @sLoopStart = @sLoopStart + 1
 		END
 
-		IF EXISTS(SELECT 1 FROM @sDataSet_SetApprover WHERE GroupType = 'CREDITAPPLICATION')
+		IF EXISTS(SELECT 1 FROM @sDataSet_SetApprover INNER JOIN dbo.LookUpItem AS lui ON lui.RecType = 'APPROVER_TYPE_AGA_GRP_TYPE' AND lui.RecCode = GroupType)
 		BEGIN
 			DECLARE @vTeamMembers TABLE(wADAccount VARCHAR(40) PRIMARY KEY);
 			DECLARE @vFigureXML     XML,
 					@vUserXML       XML
 
 			INSERT INTO @vTeamMembers( wADAccount )
-			SELECT mu.wADAccount
+			SELECT DISTINCT mu.wADAccount
 			FROM RollsMary.dbo.mUsr mu WITH(NOLOCK)
 			INNER JOIN @sDataSet_SetApprover dsa
-			ON mu.RowID = dsa.UserID AND GroupType = 'CREDITAPPLICATION'
+			ON mu.RowID = dsa.UserID /*AND GroupType = 'CREDITAPPLICATION'*/
 			WHERE mu.wStatus <> 'DELETED'
 			AND NULLIF(mu.wADAccount, '') IS NOT NULL;
 			IF EXISTS (SELECT 1 FROM @vTeamMembers)
