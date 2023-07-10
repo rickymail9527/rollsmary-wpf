@@ -7918,7 +7918,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="TELEBET_DRINK_0_CNY_viet01" />
+                                                    <Binding Source="TELEBET_DRINK_0_VND_viet01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -7996,7 +7996,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="NORMAL_DRINK__0_CNY_viet01" />
+                                                    <Binding Source="NORMAL_DRINK__0_VND_viet01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -8073,7 +8073,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="MTB_DRINK__0_CNY_viet01" />
+                                                    <Binding Source="MTB_DRINK__0_VND_viet01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -8149,7 +8149,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="MTHINT_DRINK__0_CNY_viet01" />
+                                                    <Binding Source="MTHINT_DRINK__0_VND_viet01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -8225,7 +8225,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopCurrMTHDrink" />
-                                                    <Binding Source="Y_0_CNY_viet01" />
+                                                    <Binding Source="Y_0_VND_viet01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -8302,7 +8302,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopCurrMTHDrink" />
-                                                    <Binding Source="Y_0_CNY_viet01" />
+                                                    <Binding Source="Y_0_VND_viet01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -8328,7 +8328,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopCurrMTHDrink" />
-                                                    <Binding Source="Y_0_HKD_viet01" />
+                                                    <Binding Source="Y_0_USD_viet01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -8378,7 +8378,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopCurrMTHDrink" />
-                                                    <Binding Source="N_0_CNY_viet01" />
+                                                    <Binding Source="N_0_VND_viet01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -8454,7 +8454,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="_BFEXP__0_CNY_viet01" />
+                                                    <Binding Source="_BFEXP__0_VND_viet01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -8530,7 +8530,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="__UO_0_CNY_viet01" />
+                                                    <Binding Source="__UO_0_VND_viet01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -8599,14 +8599,14 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_CUR_EXP_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_CUR_EXP_wVietnam_VND.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopEXPDrink" />
-                                                    <Binding Source="_0_CNY_viet01" />
+                                                    <Binding Source="_0_VND_viet01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -8643,7 +8643,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wVietnam_VND.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
 
@@ -8706,14 +8706,14 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_CUR_EXP_CARD_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_CUR_EXP_CARD_wVietnam_VND.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopEXPDrink" />
-                                                    <Binding Source="UO_0_CNY_viet01" />
+                                                    <Binding Source="UO_0_VND_viet01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -8730,7 +8730,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_EXP_REMAIN_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                                <TextBlock Text="{Binding FDBS_V2_EXP_REMAIN_wVietnam_USD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -8740,7 +8740,17 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_EXP_REMAIN_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                                <TextBlock Text="{Binding FDBS_V2_EXP_REMAIN_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="16"
+                            Grid.Column="2"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock Text="{Binding FDBS_V2_EXP_REMAIN_wVietnam_VND.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
 
@@ -8751,7 +8761,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_POINT_REMAIN_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                                <TextBlock Text="{Binding FDBS_V2_POINT_REMAIN_wVietnam_USD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -8761,7 +8771,17 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_POINT_REMAIN_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                                <TextBlock Text="{Binding FDBS_V2_POINT_REMAIN_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="17"
+                            Grid.Column="2"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock Text="{Binding FDBS_V2_POINT_REMAIN_wVietnam_VND.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                     </Grid>
