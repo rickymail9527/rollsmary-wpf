@@ -59,7 +59,7 @@
                                                     Header="{x:Static lang:Lang.global_txtCurrCode}"  b:GridViewSort.PropertyName="wCurrCode"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wCName}" 
                                                     Header="{x:Static lang:Lang.wName}" b:GridViewSort.PropertyName="wCName"/>
-                        <GridViewColumn DisplayMemberBinding="{Binding wDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wDate,Converter={converter:DateTimeConverter ToLocal=False}, StringFormat={x:Static const:ConstantString.STR_DATE}}" 
                                                     Header="{x:Static lang:Lang.txtDateOption}" b:GridViewSort.PropertyName="wDate"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wYearMth}" 
                                                     Header="{x:Static lang:Lang.global_txtYearMth}" />
