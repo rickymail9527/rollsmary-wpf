@@ -720,6 +720,7 @@
     <Content Include="ExcelTemplate\DeptRequestRoomRollingRpt.xlsx" />
     <Content Include="ExcelTemplate\DeptRequestRoomProgressRpt.xlsx" />
     <Content Include="ExcelTemplate\SUNCRM_DeptRoomSummaryRpt.xlsx" />
+    <Content Include="DBConfigForAll_LAB.config" />
     <None Include="packages.config" />
     <None Include="Properties\PublishProfiles\CRM WCF.pubxml" />
   </ItemGroup>
