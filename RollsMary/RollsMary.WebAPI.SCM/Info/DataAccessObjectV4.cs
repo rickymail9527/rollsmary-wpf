@@ -1616,6 +1616,8 @@ namespace RollsMary.WebAPI.SCM.Info {
                             TranDateTime = (_data.TranDateTime.Kind == DateTimeKind.Utc ? _data.TranDateTime : _data.TranDateTime.ToUniversalTime().AddHours(8)).ToString(Share.WebAPI.Global.Constants.ConstantString.STR_DATETIME_LONG),
                             AdmissionID = _data.AdmissionID,
                             TranTypeCd = _data.TranTypeCd,
+                            // 2023-07-21 Osborn add, 雙錢包需要的遊戲類型, e.g. BA, NN
+                            wGameType=_data.GameTypeCd,
                             BetAmt = _data.BetAmt,
                             BetResult = _data.BetResult,
                             WinlossAmt = _data.TranTypeCd == "BH" ? _data.CashChipAmt + _data.NNChipAmt : 0,

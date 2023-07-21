@@ -20,6 +20,9 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels.V4 {
 
         [JsonProperty(PropertyName = "tranTypeCd")]
         public string TranTypeCd { get; set; }
+        //2023-07-21 Osborn add, 雙錢包需要傳輸的遊戲類型, 如 BA、NN
+        [JsonProperty(PropertyName ="gameTypeCd")]
+        public string GameTypeCd { get; set; }
 
         [JsonProperty(PropertyName = "tranDateTime")]
         public DateTime TranDateTime { get; set; }
