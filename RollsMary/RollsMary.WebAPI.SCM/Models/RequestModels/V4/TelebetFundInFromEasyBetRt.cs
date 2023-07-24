@@ -19,5 +19,8 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels.V4 {
 
         [JsonProperty(PropertyName = "fundInOutRowId")]
         public long pRefRID { get; set; }
+        //2023-07-24 Osborn add, 雙錢包需要的遊戲類型
+        [JsonProperty(PropertyName="gameTypeCd")]
+        public string pGameType { get; set; }
     }
 }

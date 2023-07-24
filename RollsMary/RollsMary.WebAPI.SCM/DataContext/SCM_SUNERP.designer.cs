@@ -549,6 +549,16 @@ namespace RollsMary.WebAPI.SCM.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pSearchStr, pStatus, pPlatform, pPageNumber, pPageSize);
 			return ((ISingleResult<SCM_GetCustSummaryByAgentResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.MTB_ActionTelebetFundInFromEasyBet")]
+		public int MTB_ActionTelebetFundInFromEasyBet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAdmissionIDFrom, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAdmissionIDTo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pAmount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCustCurTableBalFrom, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCustCurTableBalTo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pGameType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pTelebetTranDtlRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAdmissionIDFrom, pAdmissionIDTo, pAmount, pCustCurTableBalFrom, pCustCurTableBalTo, pRefRID, pMainCompNo, pTestMode, pNonceToken, pGameType, pTelebetTranDtlRid, pErrCode, pErrMsg);
+			pTelebetTranDtlRid = ((System.Nullable<long>)(result.GetParameterValue(10)));
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(11)));
+			pErrMsg = ((string)(result.GetParameterValue(12)));
+			return ((int)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetTelebetGameHistResult
