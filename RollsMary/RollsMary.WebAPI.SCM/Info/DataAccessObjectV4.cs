@@ -1617,7 +1617,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                             AdmissionID = _data.AdmissionID,
                             TranTypeCd = _data.TranTypeCd,
                             // 2023-07-21 Osborn add, 雙錢包需要的遊戲類型, e.g. BA, NN
-                            wGameType=_data.GameTypeCd,
+                            wGameType = _data.GameTypeCd,
                             BetAmt = _data.BetAmt,
                             BetResult = _data.BetResult,
                             WinlossAmt = _data.TranTypeCd == "BH" ? _data.CashChipAmt + _data.NNChipAmt : 0,

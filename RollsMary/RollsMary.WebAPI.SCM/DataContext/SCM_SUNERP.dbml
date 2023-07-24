@@ -1,5 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" Class="SCM_SUNERPDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="WebSettings" ConnectionString="Data Source=139.99.72.28;Initial Catalog=SUNERP;User ID=dbuser" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="SUNERPConnectionString2" Provider="System.Data.SqlClient" />
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" ContextNamespace="RollsMary.WebAPI.SCM.DataContext" Class="SCM_SUNERPDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=10.100.100.190;Initial Catalog=SUNERP;Persist Security Info=True;User ID=dbuser" SettingsObjectName="RollsMary.WebAPI.SCM.Properties.Settings" SettingsPropertyName="SUNERPConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spa.SetTelebetGameHist" Method="SetTelebetGameHist">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
@@ -672,42 +672,6 @@
       <Column Name="IsSysTelbPW" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SCM_GetCustSummaryByAgent" Method="SCM_GetCustSummaryByAgent">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pSearchStr" Type="System.String" DbType="NVarChar(100)" />
-    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pPlatform" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pPageNumber" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <ElementType Name="SCM_GetCustSummaryByAgentResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="TotRec" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCode_Old" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
-      <Column Name="TelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="TelbCustomerNumID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="TelbCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="TelbSMS" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="CustCName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="SysStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="AmountPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="AmountWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="AmountGameOp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="TotAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="TelbCustWallet" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="CreateDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="TelbWrittenLang" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="TelbNotifyAgent" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="TelbCreditType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="TelbBPlayRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="GameOpUserId" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="Remark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="IsTelbPremiumAcc" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="UpLvlCustomerRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="UpLvlCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="CurrentActiveRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SCM_GetCustSummaryByUpLvlCust" Method="SCM_GetCustSummaryByUpLvlCust">
     <Parameter Name="pUpLvlCustomerRid" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pSearchStr" Type="System.String" DbType="NVarChar(100)" />
@@ -790,6 +754,43 @@
       <Column Name="UpLvlCustomerRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="UpLvlCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="CurrentActiveRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SCM_GetCustSummaryByAgent" Method="SCM_GetCustSummaryByAgent">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pSearchStr" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pPlatform" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pPageNumber" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="SCM_GetCustSummaryByAgentResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="TotRec" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCode_Old" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
+      <Column Name="TelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="TelbCustomerNumID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="TelbCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="TelbSMS" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="CustCName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="SysStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="AmountPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="AmountWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="AmountGameOp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="TotAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="TelbCustWallet" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="CreateDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="TelbWrittenLang" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="TelbNotifyAgent" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="TelbCreditType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="TelbBPlayRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="GameOpUserId" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="IsTelbPremiumAcc" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="UpLvlCustomerRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="UpLvlCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="CurrentActiveRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="GameTypeCd" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
