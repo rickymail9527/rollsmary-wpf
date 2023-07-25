@@ -571,21 +571,6 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
-  <Function Name="apiSet.MTB_ActionWalletAssignPoint" Method="MTB_ActionWalletAssignPoint">
-    <Parameter Name="pAdmissionID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCustomerRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pRatio" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pAmountCash" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pAmountMarker" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <Parameter Name="pTelebetTranDtlRID" Type="System.Int64" DbType="BigInt" Direction="InOut" />
-    <Return Type="System.Int32" />
-  </Function>
   <Function Name="apiSet.MTB_ActionTelebetFundInRequest" Method="MTB_ActionTelebetFundInRequest">
     <Parameter Name="pZoneCD" Type="System.String" DbType="VarChar(5)" />
     <Parameter Name="pAdmissionID" Type="System.Int64" DbType="BigInt" />
@@ -624,22 +609,6 @@
       <Column Name="WalletAmountCash" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
       <Column Name="WalletAmountMarker" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
     </ElementType>
-  </Function>
-  <Function Name="apiSet.MTB_ActionTelebetPremiumAssignPoint" Method="MTB_ActionTelebetPremiumAssignPoint">
-    <Parameter Name="pAdmissionIDFrom" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pAdmissionIDTo" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pCustomerRIDTo" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pAmount" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pCustCurTableBalFrom" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pCustCurTableBalTo" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
-    <Parameter Name="pTelebetTranDtlRid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <Return Type="System.Int32" />
   </Function>
   <Function Name="apiGet.SCM_ActionAgentLogin" Method="SCM_ActionAgentLogin">
     <Parameter Name="pLoginID" Type="System.String" DbType="VarChar(50)" />
@@ -792,6 +761,39 @@
     <Parameter Name="pTelebetTranDtlRid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
     <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiSet.MTB_ActionTelebetPremiumAssignPoint" Method="MTB_ActionTelebetPremiumAssignPoint">
+    <Parameter Name="pAdmissionIDFrom" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAdmissionIDTo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCustomerRIDTo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAmount" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pCustCurTableBalFrom" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pCustCurTableBalTo" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pGameType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pTelebetTranDtlRid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiSet.MTB_ActionWalletAssignPoint" Method="MTB_ActionWalletAssignPoint">
+    <Parameter Name="pAdmissionID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCustomerRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pRatio" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pAmountCash" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pAmountMarker" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pGameType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Parameter Name="pTelebetTranDtlRID" Type="System.Int64" DbType="BigInt" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
 </Database>
