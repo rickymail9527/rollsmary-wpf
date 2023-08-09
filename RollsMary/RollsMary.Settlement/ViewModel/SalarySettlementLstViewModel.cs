@@ -379,6 +379,7 @@ namespace RollsMary.Settlement.ViewModel {
         //flag用來區分是剛加載頁面還是重置頁面
         private void InitControl(bool flag) {
             _spvm.UcCompanyVM.SelectedLocation = _spvm.UcCompanyVM.LocationResult.Where(e => e.wLocation == LoginInfo.wLocation).FirstOrDefault();
+            _spvm.UcCompanyVM.wLocation = "";
             _spvm.UcAgentCodeVM.Reset();
             _spvm.wText1 = LoginInfo.wInputDate.Value.AddMonths(-1).ToString(ConstantString.STR_DATE_YEARMTH);
             IsConfirmChecked = false;
