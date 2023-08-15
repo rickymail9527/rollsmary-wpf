@@ -12,7 +12,7 @@ namespace RollsMary.WebAPI.SCM.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "15.9.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "16.10.0.0")]
     internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
         
         private static Settings defaultInstance = ((Settings)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Settings())));
@@ -27,7 +27,7 @@ namespace RollsMary.WebAPI.SCM.Properties {
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
         [global::System.Configuration.DefaultSettingValueAttribute("Data Source=10.100.100.190;Initial Catalog=RollsMary;Persist Security Info=True;U" +
-            "ser ID=dbUser;Password=1qaz@WSX")]
+            "ser ID=dbUser")]
         public string RollsMaryConnectionString {
             get {
                 return ((string)(this["RollsMaryConnectionString"]));
@@ -38,7 +38,7 @@ namespace RollsMary.WebAPI.SCM.Properties {
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
         [global::System.Configuration.DefaultSettingValueAttribute("Data Source=10.100.100.190;Initial Catalog=SUNERP;Persist Security Info=True;User" +
-            " ID=dbuser;Password=1qaz@WSX")]
+            " ID=dbUser")]
         public string SUNERPConnectionString {
             get {
                 return ((string)(this["SUNERPConnectionString"]));

@@ -14,6 +14,10 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels.V4 {
         [JsonProperty(PropertyName = "toDate")]
         public System.DateTime? pTDate { get; set; }
 
+        //2023-08-14 Osborn add, 雙錢包查詢條件增加遊戲類型
+        [JsonProperty(PropertyName="gameTypeCd")]
+        public string pGameType { get; set; }
+
         [JsonProperty(PropertyName = "pageNo")]
         public int pPageNumber { get; set; }
 
