@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SCM.DataContext
     #endregion
 		
 		public SCM_SUNERPDataContext() : 
-				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["SUNERPConnectionString1"].ConnectionString, mappingSource)
+				base(global::RollsMary.WebAPI.SCM.Properties.Settings.Default.SUNERPConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -4794,7 +4794,7 @@ namespace RollsMary.WebAPI.SCM.DataContext
 		
 		private System.Nullable<int> _RecordCount;
 		
-		private string _GameTypeCd;
+		private string _GameType;
 		
 		public SCM_GetTelebetWalletTranResult()
 		{
@@ -5088,18 +5088,18 @@ namespace RollsMary.WebAPI.SCM.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GameTypeCd", DbType="VarChar(10)")]
-		public string GameTypeCd
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GameType", DbType="VarChar(10)")]
+		public string GameType
 		{
 			get
 			{
-				return this._GameTypeCd;
+				return this._GameType;
 			}
 			set
 			{
-				if ((this._GameTypeCd != value))
+				if ((this._GameType != value))
 				{
-					this._GameTypeCd = value;
+					this._GameType = value;
 				}
 			}
 		}

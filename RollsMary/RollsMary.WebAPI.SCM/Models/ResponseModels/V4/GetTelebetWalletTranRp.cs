@@ -63,5 +63,8 @@ namespace RollsMary.WebAPI.SCM.Models.ResponseModels.V4 {
         [JsonProperty(PropertyName = "updByCName")]
         public string UpdByCName { get; set; }
 
+        [JsonProperty(PropertyName ="gameTypeCd")]
+        public string GameType { get; set; }
+
     }
 }
