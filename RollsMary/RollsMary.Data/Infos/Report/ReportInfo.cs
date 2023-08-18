@@ -2468,11 +2468,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<DataContext.SUNERP.ReportContext.GetRptTelebetResult> GetRptTelebet(string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, int? pTelbTranVe, string pAlreadyExit) {
+        public List<DataContext.SUNERP.ReportContext.GetRptTelebetResult> GetRptTelebet(string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, int? pTelbTranVe, string pAlreadyExit, string pGameType) {
             List<DataContext.SUNERP.ReportContext.GetRptTelebetResult> _lst = null;
             try {
                 using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
-                    _lst = _dc.GetRptTelebet(pAgentCodeIn, pFDate, pTDate, pTelbTranVe, pAlreadyExit).ToList();
+                    _lst = _dc.GetRptTelebet(pAgentCodeIn, pFDate, pTDate, pTelbTranVe, pAlreadyExit,pGameType).ToList();
                 }
                 return _lst;
             } catch (Exception e) {

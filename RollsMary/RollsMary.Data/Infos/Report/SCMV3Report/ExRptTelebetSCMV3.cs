@@ -19,13 +19,15 @@ namespace RollsMary.Data.Infos.Report {
         public byte[] ExportExcelReport() {
             string pAlreadyExit = "";
             int pTelbTranVer = 0;
-
+            string pGameType = "";
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pAgentCode"] is string) pAgentCode = __valCollect["pAgentCode"].ToString();
             if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());
             if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
             if (__valCollect["pAlreadyExit"] is string) pAlreadyExit = __valCollect["pAlreadyExit"].ToString();
             if (__valCollect["pTelbTranVer"] is string) int.TryParse(__valCollect["pTelbTranVer"], out pTelbTranVer);
+            // 2023-08-18 Osborn add
+            if (__valCollect["pGameType"] is string) pGameType = __valCollect["pGameType"].ToString();
             string sTelbTranVerName = Lang.txtAll;
             if (pTelbTranVer == 1) {
                 sTelbTranVerName = Lang.txtTelbTranVer_v1;
@@ -38,7 +40,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 ReportInfo rptInfo = new ReportInfo();
 
-                List<GetRptTelebetResult> _lst = rptInfo.GetRptTelebet(pAgentCodeIn, pFDate, pTDate, pTelbTranVer, pAlreadyExit);
+                List<GetRptTelebetResult> _lst = rptInfo.GetRptTelebet(pAgentCodeIn, pFDate, pTDate, pTelbTranVer, pAlreadyExit,pGameType);
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
@@ -85,16 +87,17 @@ namespace RollsMary.Data.Infos.Report {
 
                             _ws.Cells["R" + _StartRow].Value = item.SysStatus;
                             _ws.Cells["S" + _StartRow].Value = item.ExchangeStatus;
-
+                            // 2023-08-18 Osborn add, 雙錢包遊戲類型
+                            _ws.Cells["T" + _StartRow].Value = item.GameType;
                             _curSesstionID = item.AdmissionID;
 
-                            SetRowStyle(_ws, _StartRow, false, 18);
+                            SetRowStyle(_ws, _StartRow, false, 19);
 
                             _StartRow = _StartRow + SaveCageList.Where(x => x.AdmissionID.Equals(item.AdmissionID)).Count();
                         }
                     }
 
-                    SetRowStyle(_ws, _StartRow - 1, true, 18);
+                    SetRowStyle(_ws, _StartRow - 1, true, 19);
 
 
                     _StartRow = 4;
@@ -111,7 +114,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["O" + _StartRow].Value = FormatAmount(item.PartialWithdraw);
                         _ws.Cells["P" + _StartRow].Value = FormatAmount(item.Tips);
                         _ws.Cells["Q" + _StartRow].Value = FormatAmount(item.OutWithdraw);
-                        SetRowStyle(_ws, _StartRow, false, 18);
+                        SetRowStyle(_ws, _StartRow, false, 19);
 
                         _lastSaveCageSessionID = item.AdmissionID;
                     }
