@@ -100,34 +100,6 @@
       <Column Name="TipsSumBE" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptTelebetRolling" Method="GetRptTelebetRolling">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pTelbTranVer" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetRptTelebetRollingResult">
-      <Column Name="TelbTranVerType" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="AdmissionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="TelbTranVerName" Type="System.String" DbType="NVarChar(3)" CanBeNull="true" />
-      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="BPlayTranRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="BPlayRaito" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="TelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="CustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="CageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="WinLossSum" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="TipsSum" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="CashRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="CIOURoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="IOURoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="MCashRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="CapitalRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="MIRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="RollSum" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="SysStatus" Type="System.String" DbType="NVarChar(3)" CanBeNull="true" />
-      <Column Name="SettleCommission" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="SettleInstantAgentCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptTelebetWalletRemainAmount" Method="GetRptTelebetWalletRemainAmount">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
@@ -1032,6 +1004,35 @@
       <Column Name="SysStatus" Type="System.String" DbType="NVarChar(3)" CanBeNull="true" />
       <Column Name="ExchangeStatus" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
       <Column Name="GameType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptTelebetRolling" Method="GetRptTelebetRolling">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pTelbTranVer" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetRptTelebetRollingResult">
+      <Column Name="TelbTranVerType" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="AdmissionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="TelbTranVerName" Type="System.String" DbType="NVarChar(3)" CanBeNull="true" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="BPlayTranRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="BPlayRaito" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="TelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="CustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="WinLossSum" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="TipsSum" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="CashRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="CIOURoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="IOURoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="MCashRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="CapitalRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="MIRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RollSum" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="SysStatus" Type="System.String" DbType="NVarChar(3)" CanBeNull="true" />
+      <Column Name="SettleCommission" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="SettleInstantAgentCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="GameType" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

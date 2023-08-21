@@ -84,13 +84,6 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 			return ((ISingleResult<GetRptTelebetRollingSumByCageResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptTelebetRolling")]
-		public ISingleResult<GetRptTelebetRollingResult> GetRptTelebetRolling([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTelbTranVer)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMth, pTelbTranVer);
-			return ((ISingleResult<GetRptTelebetRollingResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptTelebetWalletRemainAmount")]
 		public ISingleResult<GetRptTelebetWalletRemainAmountResult> GetRptTelebetWalletRemainAmount([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pRatio, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp)
 		{
@@ -395,6 +388,13 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pFDate, pTDate, pTelbTranVer, pAlreadyExit, pGameType);
 			return ((ISingleResult<GetRptTelebetResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptTelebetRolling")]
+		public ISingleResult<GetRptTelebetRollingResult> GetRptTelebetRolling([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTelbTranVer)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMth, pTelbTranVer);
+			return ((ISingleResult<GetRptTelebetRollingResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -1667,392 +1667,6 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 				if ((this._TipsSumBE != value))
 				{
 					this._TipsSumBE = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetRptTelebetRollingResult
-	{
-		
-		private string _TelbTranVerType;
-		
-		private System.Nullable<long> _AdmissionID;
-		
-		private string _TelbTranVerName;
-		
-		private string _CurrCode;
-		
-		private string _BPlayTranRefNo;
-		
-		private System.Nullable<decimal> _BPlayRaito;
-		
-		private string _TelbCustomerID;
-		
-		private string _CustCName;
-		
-		private string _CageCName;
-		
-		private System.Nullable<decimal> _WinLossSum;
-		
-		private System.Nullable<decimal> _TipsSum;
-		
-		private System.Nullable<decimal> _CashRoll;
-		
-		private System.Nullable<decimal> _CIOURoll;
-		
-		private System.Nullable<decimal> _IOURoll;
-		
-		private System.Nullable<decimal> _MCashRoll;
-		
-		private System.Nullable<decimal> _CapitalRoll;
-		
-		private System.Nullable<decimal> _MIRoll;
-		
-		private System.Nullable<decimal> _RollSum;
-		
-		private string _SysStatus;
-		
-		private System.Nullable<decimal> _SettleCommission;
-		
-		private string _SettleInstantAgentCode;
-		
-		public GetRptTelebetRollingResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbTranVerType", DbType="NVarChar(10)")]
-		public string TelbTranVerType
-		{
-			get
-			{
-				return this._TelbTranVerType;
-			}
-			set
-			{
-				if ((this._TelbTranVerType != value))
-				{
-					this._TelbTranVerType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AdmissionID", DbType="BigInt")]
-		public System.Nullable<long> AdmissionID
-		{
-			get
-			{
-				return this._AdmissionID;
-			}
-			set
-			{
-				if ((this._AdmissionID != value))
-				{
-					this._AdmissionID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbTranVerName", DbType="NVarChar(3)")]
-		public string TelbTranVerName
-		{
-			get
-			{
-				return this._TelbTranVerName;
-			}
-			set
-			{
-				if ((this._TelbTranVerName != value))
-				{
-					this._TelbTranVerName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3)")]
-		public string CurrCode
-		{
-			get
-			{
-				return this._CurrCode;
-			}
-			set
-			{
-				if ((this._CurrCode != value))
-				{
-					this._CurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BPlayTranRefNo", DbType="VarChar(15)")]
-		public string BPlayTranRefNo
-		{
-			get
-			{
-				return this._BPlayTranRefNo;
-			}
-			set
-			{
-				if ((this._BPlayTranRefNo != value))
-				{
-					this._BPlayTranRefNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BPlayRaito", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> BPlayRaito
-		{
-			get
-			{
-				return this._BPlayRaito;
-			}
-			set
-			{
-				if ((this._BPlayRaito != value))
-				{
-					this._BPlayRaito = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustomerID", DbType="VarChar(30)")]
-		public string TelbCustomerID
-		{
-			get
-			{
-				return this._TelbCustomerID;
-			}
-			set
-			{
-				if ((this._TelbCustomerID != value))
-				{
-					this._TelbCustomerID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustCName", DbType="NVarChar(30)")]
-		public string CustCName
-		{
-			get
-			{
-				return this._CustCName;
-			}
-			set
-			{
-				if ((this._CustCName != value))
-				{
-					this._CustCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageCName", DbType="NVarChar(30)")]
-		public string CageCName
-		{
-			get
-			{
-				return this._CageCName;
-			}
-			set
-			{
-				if ((this._CageCName != value))
-				{
-					this._CageCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WinLossSum", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> WinLossSum
-		{
-			get
-			{
-				return this._WinLossSum;
-			}
-			set
-			{
-				if ((this._WinLossSum != value))
-				{
-					this._WinLossSum = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TipsSum", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> TipsSum
-		{
-			get
-			{
-				return this._TipsSum;
-			}
-			set
-			{
-				if ((this._TipsSum != value))
-				{
-					this._TipsSum = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CashRoll", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> CashRoll
-		{
-			get
-			{
-				return this._CashRoll;
-			}
-			set
-			{
-				if ((this._CashRoll != value))
-				{
-					this._CashRoll = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CIOURoll", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> CIOURoll
-		{
-			get
-			{
-				return this._CIOURoll;
-			}
-			set
-			{
-				if ((this._CIOURoll != value))
-				{
-					this._CIOURoll = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IOURoll", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> IOURoll
-		{
-			get
-			{
-				return this._IOURoll;
-			}
-			set
-			{
-				if ((this._IOURoll != value))
-				{
-					this._IOURoll = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MCashRoll", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> MCashRoll
-		{
-			get
-			{
-				return this._MCashRoll;
-			}
-			set
-			{
-				if ((this._MCashRoll != value))
-				{
-					this._MCashRoll = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CapitalRoll", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> CapitalRoll
-		{
-			get
-			{
-				return this._CapitalRoll;
-			}
-			set
-			{
-				if ((this._CapitalRoll != value))
-				{
-					this._CapitalRoll = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MIRoll", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> MIRoll
-		{
-			get
-			{
-				return this._MIRoll;
-			}
-			set
-			{
-				if ((this._MIRoll != value))
-				{
-					this._MIRoll = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollSum", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> RollSum
-		{
-			get
-			{
-				return this._RollSum;
-			}
-			set
-			{
-				if ((this._RollSum != value))
-				{
-					this._RollSum = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SysStatus", DbType="NVarChar(3)")]
-		public string SysStatus
-		{
-			get
-			{
-				return this._SysStatus;
-			}
-			set
-			{
-				if ((this._SysStatus != value))
-				{
-					this._SysStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SettleCommission", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> SettleCommission
-		{
-			get
-			{
-				return this._SettleCommission;
-			}
-			set
-			{
-				if ((this._SettleCommission != value))
-				{
-					this._SettleCommission = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SettleInstantAgentCode", DbType="NVarChar(30)")]
-		public string SettleInstantAgentCode
-		{
-			get
-			{
-				return this._SettleInstantAgentCode;
-			}
-			set
-			{
-				if ((this._SettleInstantAgentCode != value))
-				{
-					this._SettleInstantAgentCode = value;
 				}
 			}
 		}
@@ -12816,6 +12430,410 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GameType", DbType="VarChar(10)")]
+		public string GameType
+		{
+			get
+			{
+				return this._GameType;
+			}
+			set
+			{
+				if ((this._GameType != value))
+				{
+					this._GameType = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptTelebetRollingResult
+	{
+		
+		private string _TelbTranVerType;
+		
+		private System.Nullable<long> _AdmissionID;
+		
+		private string _TelbTranVerName;
+		
+		private string _CurrCode;
+		
+		private string _BPlayTranRefNo;
+		
+		private System.Nullable<decimal> _BPlayRaito;
+		
+		private string _TelbCustomerID;
+		
+		private string _CustCName;
+		
+		private string _CageCName;
+		
+		private System.Nullable<decimal> _WinLossSum;
+		
+		private System.Nullable<decimal> _TipsSum;
+		
+		private System.Nullable<decimal> _CashRoll;
+		
+		private System.Nullable<decimal> _CIOURoll;
+		
+		private System.Nullable<decimal> _IOURoll;
+		
+		private System.Nullable<decimal> _MCashRoll;
+		
+		private System.Nullable<decimal> _CapitalRoll;
+		
+		private System.Nullable<decimal> _MIRoll;
+		
+		private System.Nullable<decimal> _RollSum;
+		
+		private string _SysStatus;
+		
+		private System.Nullable<decimal> _SettleCommission;
+		
+		private string _SettleInstantAgentCode;
+		
+		private string _GameType;
+		
+		public GetRptTelebetRollingResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbTranVerType", DbType="NVarChar(10)")]
+		public string TelbTranVerType
+		{
+			get
+			{
+				return this._TelbTranVerType;
+			}
+			set
+			{
+				if ((this._TelbTranVerType != value))
+				{
+					this._TelbTranVerType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AdmissionID", DbType="BigInt")]
+		public System.Nullable<long> AdmissionID
+		{
+			get
+			{
+				return this._AdmissionID;
+			}
+			set
+			{
+				if ((this._AdmissionID != value))
+				{
+					this._AdmissionID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbTranVerName", DbType="NVarChar(3)")]
+		public string TelbTranVerName
+		{
+			get
+			{
+				return this._TelbTranVerName;
+			}
+			set
+			{
+				if ((this._TelbTranVerName != value))
+				{
+					this._TelbTranVerName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3)")]
+		public string CurrCode
+		{
+			get
+			{
+				return this._CurrCode;
+			}
+			set
+			{
+				if ((this._CurrCode != value))
+				{
+					this._CurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BPlayTranRefNo", DbType="VarChar(15)")]
+		public string BPlayTranRefNo
+		{
+			get
+			{
+				return this._BPlayTranRefNo;
+			}
+			set
+			{
+				if ((this._BPlayTranRefNo != value))
+				{
+					this._BPlayTranRefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BPlayRaito", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> BPlayRaito
+		{
+			get
+			{
+				return this._BPlayRaito;
+			}
+			set
+			{
+				if ((this._BPlayRaito != value))
+				{
+					this._BPlayRaito = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustomerID", DbType="VarChar(30)")]
+		public string TelbCustomerID
+		{
+			get
+			{
+				return this._TelbCustomerID;
+			}
+			set
+			{
+				if ((this._TelbCustomerID != value))
+				{
+					this._TelbCustomerID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustCName", DbType="NVarChar(30)")]
+		public string CustCName
+		{
+			get
+			{
+				return this._CustCName;
+			}
+			set
+			{
+				if ((this._CustCName != value))
+				{
+					this._CustCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageCName", DbType="NVarChar(30)")]
+		public string CageCName
+		{
+			get
+			{
+				return this._CageCName;
+			}
+			set
+			{
+				if ((this._CageCName != value))
+				{
+					this._CageCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WinLossSum", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> WinLossSum
+		{
+			get
+			{
+				return this._WinLossSum;
+			}
+			set
+			{
+				if ((this._WinLossSum != value))
+				{
+					this._WinLossSum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TipsSum", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> TipsSum
+		{
+			get
+			{
+				return this._TipsSum;
+			}
+			set
+			{
+				if ((this._TipsSum != value))
+				{
+					this._TipsSum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CashRoll", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> CashRoll
+		{
+			get
+			{
+				return this._CashRoll;
+			}
+			set
+			{
+				if ((this._CashRoll != value))
+				{
+					this._CashRoll = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CIOURoll", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> CIOURoll
+		{
+			get
+			{
+				return this._CIOURoll;
+			}
+			set
+			{
+				if ((this._CIOURoll != value))
+				{
+					this._CIOURoll = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IOURoll", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> IOURoll
+		{
+			get
+			{
+				return this._IOURoll;
+			}
+			set
+			{
+				if ((this._IOURoll != value))
+				{
+					this._IOURoll = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MCashRoll", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> MCashRoll
+		{
+			get
+			{
+				return this._MCashRoll;
+			}
+			set
+			{
+				if ((this._MCashRoll != value))
+				{
+					this._MCashRoll = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CapitalRoll", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> CapitalRoll
+		{
+			get
+			{
+				return this._CapitalRoll;
+			}
+			set
+			{
+				if ((this._CapitalRoll != value))
+				{
+					this._CapitalRoll = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MIRoll", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> MIRoll
+		{
+			get
+			{
+				return this._MIRoll;
+			}
+			set
+			{
+				if ((this._MIRoll != value))
+				{
+					this._MIRoll = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollSum", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> RollSum
+		{
+			get
+			{
+				return this._RollSum;
+			}
+			set
+			{
+				if ((this._RollSum != value))
+				{
+					this._RollSum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SysStatus", DbType="NVarChar(3)")]
+		public string SysStatus
+		{
+			get
+			{
+				return this._SysStatus;
+			}
+			set
+			{
+				if ((this._SysStatus != value))
+				{
+					this._SysStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SettleCommission", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> SettleCommission
+		{
+			get
+			{
+				return this._SettleCommission;
+			}
+			set
+			{
+				if ((this._SettleCommission != value))
+				{
+					this._SettleCommission = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SettleInstantAgentCode", DbType="NVarChar(30)")]
+		public string SettleInstantAgentCode
+		{
+			get
+			{
+				return this._SettleInstantAgentCode;
+			}
+			set
+			{
+				if ((this._SettleInstantAgentCode != value))
+				{
+					this._SettleInstantAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GameType", DbType="NVarChar(10)")]
 		public string GameType
 		{
 			get
