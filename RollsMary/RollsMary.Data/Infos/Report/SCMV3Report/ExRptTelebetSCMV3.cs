@@ -44,16 +44,16 @@ namespace RollsMary.Data.Infos.Report {
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
-
+                // 2023-09-13 Osborn fix
                 _ws.Cells["A1"].Value = pAlreadyExit == "O" ? Lang.txtTelebBet_O : Lang.txtTelebBet_C;
-                _ws.Cells["C2"].Value = pAgentCodeIn == "" ? Lang.txtAll : pAgentCode;
+                _ws.Cells["D2"].Value = pAgentCodeIn == "" ? Lang.txtAll : pAgentCode;
                 string _date = "";
                 if (pFDate != null) _date = Lang.txtFr + " " + pFDate.Value.ToString("yyyy/MM/dd");
                 if (pTDate != null) _date = _date + " " + Lang.txtTo + " " + pTDate.Value.ToString("yyyy/MM/dd");
-                _ws.Cells["C3"].Value = _date;
-                _ws.Cells["G3"].Value = sTelbTranVerName;
-                _ws.Cells["R2"].Value = __compMainName;
-                _ws.Cells["R3"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+                _ws.Cells["D3"].Value = _date;
+                _ws.Cells["H3"].Value = sTelbTranVerName;
+                _ws.Cells["S2"].Value = __compMainName;
+                _ws.Cells["S3"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
                 //_ws.Cells["U3"].Value = Lang.global_txtIsSystemProcess;
 
                 if (_lst.Count > 0) {
@@ -73,31 +73,32 @@ namespace RollsMary.Data.Infos.Report {
                             });
 
                             //int EmptyRow = 0;
+                            // 2023-09-13 Osborn fix, OP#663
+                            _ws.Cells["A" + _StartRow].Value = item.AgentCode;
+                            _ws.Cells["B" + _StartRow].Value = item.AdmissionID;
+                            _ws.Cells["C" + _StartRow].Value = item.TelbTranVerName;
+                            _ws.Cells["D" + _StartRow].Value = item.InDateTime.ToString();
+                            _ws.Cells["E" + _StartRow].Value = item.OutDateTime == Convert.ToDateTime("1900-01-01") ? "" : item.OutDateTime.ToString();
+                            _ws.Cells["F" + _StartRow].Value = item.CurrCode;
+                            _ws.Cells["G" + _StartRow].Value = item.BPlayTranRefNo;
+                            _ws.Cells["H" + _StartRow].Value = (item.BPlayRaito ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+                            _ws.Cells["I" + _StartRow].Value = item.TelbCustomerID;
+                            _ws.Cells["J" + _StartRow].Value = item.CustCName;
+                            _ws.Cells["K" + _StartRow].Value = item.OpenCageCName;
 
-                            _ws.Cells["A" + _StartRow].Value = item.AdmissionID;
-                            _ws.Cells["B" + _StartRow].Value = item.TelbTranVerName;
-                            _ws.Cells["C" + _StartRow].Value = item.InDateTime.ToString();
-                            _ws.Cells["D" + _StartRow].Value = item.OutDateTime == Convert.ToDateTime("1900-01-01") ? "" : item.OutDateTime.ToString();
-                            _ws.Cells["E" + _StartRow].Value = item.CurrCode;
-                            _ws.Cells["F" + _StartRow].Value = item.BPlayTranRefNo;
-                            _ws.Cells["G" + _StartRow].Value = (item.BPlayRaito ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
-                            _ws.Cells["H" + _StartRow].Value = item.TelbCustomerID;
-                            _ws.Cells["I" + _StartRow].Value = item.CustCName;
-                            _ws.Cells["J" + _StartRow].Value = item.OpenCageCName;
-
-                            _ws.Cells["R" + _StartRow].Value = item.SysStatus;
-                            _ws.Cells["S" + _StartRow].Value = item.ExchangeStatus;
+                            _ws.Cells["S" + _StartRow].Value = item.SysStatus;
+                            _ws.Cells["T" + _StartRow].Value = item.ExchangeStatus;
                             // 2023-08-18 Osborn add, 雙錢包遊戲類型
-                            _ws.Cells["T" + _StartRow].Value = item.GameType;
+                            _ws.Cells["U" + _StartRow].Value = item.GameType;
                             _curSesstionID = item.AdmissionID;
 
-                            SetRowStyle(_ws, _StartRow, false, 19);
+                            SetRowStyle(_ws, _StartRow, false, 20);
 
                             _StartRow = _StartRow + SaveCageList.Where(x => x.AdmissionID.Equals(item.AdmissionID)).Count();
                         }
                     }
 
-                    SetRowStyle(_ws, _StartRow - 1, true, 19);
+                    SetRowStyle(_ws, _StartRow - 1, true, 20);
 
 
                     _StartRow = 4;
@@ -107,14 +108,14 @@ namespace RollsMary.Data.Infos.Report {
                     foreach (var item in SaveCageList.OrderBy(x => x.AdmissionID)) {
                         if (_StartRow == 4) _lastSaveCageSessionID = item.AdmissionID;
                         _StartRow = _lastSaveCageSessionID == item.AdmissionID ? _StartRow + 1 : RowList.Where(x => x.wSessionID.Equals(item.AdmissionID)).Select(x => x.wStartRow).FirstOrDefault();
-                        _ws.Cells["K" + _StartRow].Value = item.SavingCageCName;
-                        _ws.Cells["L" + _StartRow].Value = FormatAmount(item.Capital);
-                        _ws.Cells["M" + _StartRow].Value = FormatAmount(item.Rolling);
-                        _ws.Cells["N" + _StartRow].Value = FormatAmount(item.WinLoss);
-                        _ws.Cells["O" + _StartRow].Value = FormatAmount(item.PartialWithdraw);
-                        _ws.Cells["P" + _StartRow].Value = FormatAmount(item.Tips);
-                        _ws.Cells["Q" + _StartRow].Value = FormatAmount(item.OutWithdraw);
-                        SetRowStyle(_ws, _StartRow, false, 19);
+                        _ws.Cells["L" + _StartRow].Value = item.SavingCageCName;
+                        _ws.Cells["M" + _StartRow].Value = FormatAmount(item.Capital);
+                        _ws.Cells["N" + _StartRow].Value = FormatAmount(item.Rolling);
+                        _ws.Cells["O" + _StartRow].Value = FormatAmount(item.WinLoss);
+                        _ws.Cells["P" + _StartRow].Value = FormatAmount(item.PartialWithdraw);
+                        _ws.Cells["Q" + _StartRow].Value = FormatAmount(item.Tips);
+                        _ws.Cells["R" + _StartRow].Value = FormatAmount(item.OutWithdraw);
+                        SetRowStyle(_ws, _StartRow, false, 20);
 
                         _lastSaveCageSessionID = item.AdmissionID;
                     }

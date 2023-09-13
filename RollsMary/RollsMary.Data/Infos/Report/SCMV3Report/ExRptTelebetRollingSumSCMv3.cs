@@ -38,10 +38,10 @@ namespace RollsMary.Data.Infos.Report {
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
-
-                _ws.Cells["D2"].Value = pAgentCodeIn == "" ? Lang.txtAll : pAgentCode;
-                _ws.Cells["D3"].Value = pYearMth;
-                _ws.Cells["G3"].Value = sTelbTranVerName;
+                // 2023-09-11 Osborn fix, OP#662
+                _ws.Cells["E2"].Value = pAgentCodeIn == "" ? Lang.txtAll : pAgentCode;
+                _ws.Cells["E3"].Value = pYearMth;
+                _ws.Cells["H3"].Value = sTelbTranVerName;
 
                 if (_lst.Count > 0) {
 
@@ -53,31 +53,33 @@ namespace RollsMary.Data.Infos.Report {
 
                         if (item.AdmissionID != _curSesstionID) {
                             _ws.Cells["A" + _StartRow].Value = item.TelbTranVerType;
-                            _ws.Cells["B" + _StartRow].Value = item.AdmissionID;
-                            _ws.Cells["C" + _StartRow].Value = item.TelbTranVerName;
-                            _ws.Cells["D" + _StartRow].Value = item.CurrCode;
-                            _ws.Cells["E" + _StartRow].Value = item.BPlayTranRefNo;
-                            _ws.Cells["F" + _StartRow].Value = (item.BPlayRaito ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
-                            _ws.Cells["G" + _StartRow].Value = item.TelbCustomerID;
-                            _ws.Cells["H" + _StartRow].Value = item.CustCName;
-                            _ws.Cells["R" + _StartRow].Value = item.SysStatus;
+                            // 2023-09-11 Osborn fix, OP#662
+                            _ws.Cells["B" + _StartRow].Value = item.AgentCode;
+                            _ws.Cells["C" + _StartRow].Value = item.AdmissionID;
+                            _ws.Cells["D" + _StartRow].Value = item.TelbTranVerName;
+                            _ws.Cells["E" + _StartRow].Value = item.CurrCode;
+                            _ws.Cells["F" + _StartRow].Value = item.BPlayTranRefNo;
+                            _ws.Cells["G" + _StartRow].Value = (item.BPlayRaito ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+                            _ws.Cells["H" + _StartRow].Value = item.TelbCustomerID;
+                            _ws.Cells["I" + _StartRow].Value = item.CustCName;
+                            _ws.Cells["J" + _StartRow].Value = item.SysStatus;
                         }
 
-                        _ws.Cells["I" + _StartRow].Value = item.CageCName;
-                        _ws.Cells["J" + _StartRow].Value = FormatAmount(item.WinLossSum);
-                        _ws.Cells["K" + _StartRow].Value = FormatAmount(item.TipsSum);
-                        _ws.Cells["L" + _StartRow].Value = FormatAmount(item.CashRoll);
-                        _ws.Cells["M" + _StartRow].Value = FormatAmount(item.CapitalRoll);
-                        _ws.Cells["N" + _StartRow].Value = FormatAmount(item.MIRoll);
-                        _ws.Cells["O" + _StartRow].Value = FormatAmount(item.MCashRoll);
-                        _ws.Cells["P" + _StartRow].Value = FormatAmount(item.IOURoll);
-                        _ws.Cells["Q" + _StartRow].Value = FormatAmount(item.CIOURoll);
-                        _ws.Cells["S" + _StartRow].Value = FormatAmount(item.RollSum);
-                        _ws.Cells["T" + _StartRow].Value = FormatAmount(item.SettleCommission);
-                        _ws.Cells["U" + _StartRow].Value = item.SettleInstantAgentCode;
+                        _ws.Cells["K" + _StartRow].Value = item.CageCName;
+                        _ws.Cells["L" + _StartRow].Value = FormatAmount(item.WinLossSum);
+                        _ws.Cells["M" + _StartRow].Value = FormatAmount(item.TipsSum);
+                        _ws.Cells["N" + _StartRow].Value = FormatAmount(item.CashRoll);
+                        _ws.Cells["O" + _StartRow].Value = FormatAmount(item.CapitalRoll);
+                        _ws.Cells["P" + _StartRow].Value = FormatAmount(item.MIRoll);
+                        _ws.Cells["Q" + _StartRow].Value = FormatAmount(item.MCashRoll);
+                        _ws.Cells["R" + _StartRow].Value = FormatAmount(item.IOURoll);
+                        _ws.Cells["S" + _StartRow].Value = FormatAmount(item.CIOURoll);
+                        _ws.Cells["T" + _StartRow].Value = FormatAmount(item.RollSum);
+                        _ws.Cells["U" + _StartRow].Value = FormatAmount(item.SettleCommission);
+                        _ws.Cells["V" + _StartRow].Value = item.SettleInstantAgentCode;
                         //2023-08-21 Osborn add, 雙錢包遊戲類型
-                        _ws.Cells["V" + _StartRow].Value = item.GameType;
-                        SetRowStyle(_ws, _StartRow, false, 21);
+                        _ws.Cells["W" + _StartRow].Value = item.GameType;
+                        SetRowStyle(_ws, _StartRow, false, 22);
 
                         _curSesstionID = item.AdmissionID;
 
@@ -85,14 +87,14 @@ namespace RollsMary.Data.Infos.Report {
 
                     }
 
-                    SetRowStyle(_ws, _StartRow - 1, true, 21);
+                    SetRowStyle(_ws, _StartRow - 1, true, 22);
                 }
 
                 _ws = __excel.Worksheets[1];
-
-                _ws.Cells["C2"].Value = pAgentCodeIn == "" ? Lang.txtAll : pAgentCode;
-                _ws.Cells["C3"].Value = pYearMth;
-                _ws.Cells["G3"].Value = sTelbTranVerName;
+                // 2023-09-11 Osborn fix, OP#663
+                _ws.Cells["D2"].Value = pAgentCodeIn == "" ? Lang.txtAll : pAgentCode;
+                _ws.Cells["D3"].Value = pYearMth;
+                _ws.Cells["H3"].Value = sTelbTranVerName;
 
                 List<GetRptTelebetRollingSumByCageResult> _slst = rptInfo.GetRptTelebetRollingSumByCage(pAgentCodeIn, pYearMth, pTelbTranVer);
 
@@ -104,17 +106,19 @@ namespace RollsMary.Data.Infos.Report {
 
                         _ws.Cells["A" + _StartRow].Value = item.CageCName;
                         _ws.Cells["B" + _StartRow].Value = item.CurrCode;
-                        _ws.Cells["C" + _StartRow].Value = FormatAmount(item.WinLossSum);
-                        _ws.Cells["D" + _StartRow].Value = FormatAmount(item.TipsSum);
-                        _ws.Cells["E" + _StartRow].Value = FormatAmount(item.CashRoll);
-                        _ws.Cells["F" + _StartRow].Value = FormatAmount(item.CapitalRoll);
-                        _ws.Cells["G" + _StartRow].Value = FormatAmount(item.MIRoll);
-                        _ws.Cells["H" + _StartRow].Value = FormatAmount(item.MCashRoll);
-                        _ws.Cells["I" + _StartRow].Value = FormatAmount(item.IOURoll);
-                        _ws.Cells["J" + _StartRow].Value = FormatAmount(item.CIOURoll);
-                        _ws.Cells["K" + _StartRow].Value = FormatAmount(item.RollSum);
+                        // 2023-09-13 Osborn fix, OP#663
+                        _ws.Cells["C" + _StartRow].Value = item.Ratio;
+                        _ws.Cells["D" + _StartRow].Value = FormatAmount(item.WinLossSum);
+                        _ws.Cells["E" + _StartRow].Value = FormatAmount(item.TipsSum);
+                        _ws.Cells["F" + _StartRow].Value = FormatAmount(item.CashRoll);
+                        _ws.Cells["G" + _StartRow].Value = FormatAmount(item.CapitalRoll);
+                        _ws.Cells["H" + _StartRow].Value = FormatAmount(item.MIRoll);
+                        _ws.Cells["I" + _StartRow].Value = FormatAmount(item.MCashRoll);
+                        _ws.Cells["J" + _StartRow].Value = FormatAmount(item.IOURoll);
+                        _ws.Cells["K" + _StartRow].Value = FormatAmount(item.CIOURoll);
+                        _ws.Cells["L" + _StartRow].Value = FormatAmount(item.RollSum);
 
-                        SetRowStyle(_ws, _StartRow, false, 10);
+                        SetRowStyle(_ws, _StartRow, false, 11);
 
                         _StartRow++;
 
@@ -124,22 +128,24 @@ namespace RollsMary.Data.Infos.Report {
 
                             _ws.Cells["A" + _StartRow].Value = item.CageCName + "BE";
                             _ws.Cells["B" + _StartRow].Value = item.CurrCode;
-                            _ws.Cells["C" + _StartRow].Value = FormatAmount(item.WinLossSumBE);
-                            _ws.Cells["D" + _StartRow].Value = FormatAmount(item.TipsSumBE);
-                            _ws.Cells["E" + _StartRow].Value = FormatAmount(item.CashRollBE);
-                            _ws.Cells["F" + _StartRow].Value = FormatAmount(item.CapitalRollBE);
-                            _ws.Cells["G" + _StartRow].Value = FormatAmount(item.MIRollBE);
-                            _ws.Cells["H" + _StartRow].Value = FormatAmount(item.MCashRollBE);
-                            _ws.Cells["I" + _StartRow].Value = FormatAmount(item.IOURollBE);
-                            _ws.Cells["J" + _StartRow].Value = FormatAmount(item.CIOURollBE);
-                            _ws.Cells["K" + _StartRow].Value = FormatAmount(item.RollSumBE);
+                            // 2023-09-13 Osborn fix, OP#663
+                            _ws.Cells["C" + _StartRow].Value = item.Ratio;
+                            _ws.Cells["D" + _StartRow].Value = FormatAmount(item.WinLossSumBE);
+                            _ws.Cells["E" + _StartRow].Value = FormatAmount(item.TipsSumBE);
+                            _ws.Cells["F" + _StartRow].Value = FormatAmount(item.CashRollBE);
+                            _ws.Cells["G" + _StartRow].Value = FormatAmount(item.CapitalRollBE);
+                            _ws.Cells["H" + _StartRow].Value = FormatAmount(item.MIRollBE);
+                            _ws.Cells["I" + _StartRow].Value = FormatAmount(item.MCashRollBE);
+                            _ws.Cells["J" + _StartRow].Value = FormatAmount(item.IOURollBE);
+                            _ws.Cells["K" + _StartRow].Value = FormatAmount(item.CIOURollBE);
+                            _ws.Cells["L" + _StartRow].Value = FormatAmount(item.RollSumBE);
 
                             _StartRow++;
                         }
 
                     }
 
-                    SetRowStyle(_ws, _StartRow - 1, true, 10);
+                    SetRowStyle(_ws, _StartRow - 1, true, 11);
                 }
 
                 return ExportExcelStream(__excel);
