@@ -1,0 +1,149 @@
+﻿1.insert and update mSMSLex1,mSMSLex2,mSMSLex3
+--開場訊息
+UPDATE dbo.mSMSLexL1
+SET wTemplateValue = N'<w2IsUpdate><w2IsNewAccount><w2WinLossStatus>：<wCompName><w2OperateType>
+[<wAgentCode_Display>](rollsmary://<wAgentCodeIn>)
+<wAgentCName><w2AgentNickName><w2AppliedBy><w2BPlayRefNo><w2BPlayAgentPortion><wAuthBoss><wStayArea><wAgentIdentity>
+<wSysIdentity>
+<wAccountType>
+客人名稱：<wCustCName><w2AgentIdentity><w2CustRemark><w2LikeRemark><w2PotentialDetail>
+入場資訊：<w2PlaceStatusNew><w2DaysAfterLastCheckIn> <w2PlaceCageStatusNew>
+投注方法：<wPlayType>
+<wClientDetail><w2Rolling><w2SMSRemark>
+
+開始時間：<wStartDateTime><w2EndDateTime><wStayTimeStr>
+在場人數：客人<wTtlClientCount>位, 代理<wTtlAgentCount>位 <wAgentCount>
+
+經手人：<wGlobalUpdBy><wSMSAgentFollowStr>
+<wCustWinLossDiffStr>'
+WHERE wTemplateType = 'SMS_CUSTWINLOSS_OPEN' AND
+	  wLang = 'zh-TW' AND
+	  wRecipientType = 5
+
+UPDATE dbo.mSMSLexL1
+SET wTemplateValue = N'<w2IsUpdate><w2IsNewAccount><w2WinLossStatus>：<wCompName><w2OperateType>
+[<wAgentCode_Display>](rollsmary://<wAgentCodeIn>)
+<wAgentCName><w2AgentNickName><w2AppliedBy><w2BPlayRefNo><w2BPlayAgentPortion><wAuthBoss><wStayArea><wAgentIdentity>
+<wSysIdentity>
+<wAccountType>
+客人名稱：<wCustCName><w2AgentIdentity><w2CustRemark><w2LikeRemark><w2PotentialDetail>
+入場資訊：<w2PlaceStatusNew><w2DaysAfterLastCheckIn> <w2PlaceCageStatusNew>
+投注方法：<wPlayType>
+<wClientDetail><w2Rolling><w2SMSRemark>
+
+開始時間：<wStartDateTime><w2EndDateTime><wStayTimeStr>
+在場人數：客人<wTtlClientCount>位, 代理<wTtlAgentCount>位 <wAgentCount>
+
+經手人：<wGlobalUpdBy><wSMSAgentFollowStr>
+<wCustWinLossDiffStr>'
+WHERE wTemplateType = 'SMS_CUSTWINLOSS_OPEN' AND
+	  wLang = 'zh-TW' AND
+	  wRecipientType = 6
+
+UPDATE dbo.mSMSLexL1
+SET wTemplateValue = N'<w2IsUpdate><w2IsNewAccount><w2WinLossStatus>：<wCompName><w2OperateType>
+[<wAgentCode_Display>](rollsmary://<wAgentCodeIn>)
+<wAgentCName><w2AgentNickName><w2AppliedBy><w2BPlayRefNo><w2BPlayAgentPortion><wAuthBoss><wStayArea><wAgentIdentity>
+<wSysIdentity>
+<wAccountType>
+客人名稱：<wCustCName><w2AgentIdentity><w2CustRemark><w2LikeRemark><w2PotentialDetail>
+入場資訊：<w2PlaceStatusNew><w2DaysAfterLastCheckIn> <w2PlaceCageStatusNew>
+投注方法：<wPlayType>
+<wClientDetail><w2Rolling><w2SMSRemark>
+
+開始時間：<wStartDateTime><w2EndDateTime><wStayTimeStr>
+在場人數：客人<wTtlClientCount>位, 代理<wTtlAgentCount>位 <wAgentCount>
+
+經手人：<wGlobalUpdBy><wSMSAgentFollowStr><w2IsShowContact>
+<wCustWinLossDiffStr>'
+WHERE wTemplateType = 'SMS_CUSTWINLOSS_OPEN' AND
+	  wLang = 'en-US' AND
+	  wRecipientType = 5
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL3 WHERE wTemplateType = 'SMS_CUSTWINLOSS_OPEN' AND wTemplateName = 'txtAccountTypeS01')
+BEGIN
+	INSERT INTO dbo.mSMSLexL3
+	(
+	    wSMSLex3Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateName,
+	    wTemplateDesc,
+	    wValue
+	)
+	VALUES
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_CUSTWINLOSS_OPEN',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    1,   -- wRecipientType - int
+	    N'txtAccountTypeS01', -- wTemplateName - nvarchar(40)
+	    N'尊皇-股東 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'尊皇-股東'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_CUSTWINLOSS_OPEN',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    1,   -- wRecipientType - int
+	    N'txtAccountTypeS02', -- wTemplateName - nvarchar(40)
+	    N'尊皇-非凡股東 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'尊皇-非凡股東'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_CUSTWINLOSS_OPEN',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    1,   -- wRecipientType - int
+	    N'txtAccountTypeA01', -- wTemplateName - nvarchar(40)
+	    N'尊盈-太陽 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'尊盈-太陽'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_CUSTWINLOSS_OPEN',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    1,   -- wRecipientType - int
+	    N'txtAccountTypeA02', -- wTemplateName - nvarchar(40)
+	    N'尊盈-卓越 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'尊盈-卓越'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_CUSTWINLOSS_OPEN',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    1,   -- wRecipientType - int
+	    N'txtAccountTypeA03', -- wTemplateName - nvarchar(40)
+	    N'尊盈-至尊 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'尊盈-至尊'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_CUSTWINLOSS_OPEN',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    1,   -- wRecipientType - int
+	    N'txtAccountTypeN01', -- wTemplateName - nvarchar(40)
+	    N'尊華-尊華會 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'尊華-尊華會'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_CUSTWINLOSS_OPEN',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    1,   -- wRecipientType - int
+	    N'txtAccountTypeG01', -- wTemplateName - nvarchar(40)
+	    N'尊悅-基本 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'尊悅-基本'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_CUSTWINLOSS_OPEN',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    1,   -- wRecipientType - int
+	    N'txtAccountTypeG02', -- wTemplateName - nvarchar(40)
+	    N'尊悅-星級 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'尊悅-星級'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_CUSTWINLOSS_OPEN',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    1,   -- wRecipientType - int
+	    N'txtAccountTypeG03', -- wTemplateName - nvarchar(40)
+	    N'尊悅-王者 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'尊悅-王者'  -- wValue - nvarchar(3000)
+	    )
+END
+

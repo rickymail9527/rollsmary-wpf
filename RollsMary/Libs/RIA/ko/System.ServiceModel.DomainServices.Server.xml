@@ -1,0 +1,1116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+	<assembly>
+		<name>System.ServiceModel.DomainServices.Server</name>
+	</assembly>
+	<members>
+		<member name="N:System.ComponentModel.DataAnnotations">
+			<summary>엔터티 클래스에 대한 메타데이터를 정의하는 데 사용되는 특성 클래스를 제공합니다.</summary>
+		</member>
+		<member name="T:System.ComponentModel.DataAnnotations.AuthorizationAttribute">
+			<summary>사용자 지정 메타데이터를 통해 권한 부여를 제어하는 데 사용되는 클래스의 기본 클래스 역할을 합니다.</summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationAttribute.#ctor">
+			<summary><see cref="T:System.ComponentModel.DataAnnotations.AuthorizationAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationAttribute.Authorize(System.Security.Principal.IPrincipal,System.ComponentModel.DataAnnotations.AuthorizationContext)">
+			<summary>지정된 보안 주체 개체가 지정된 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see>에서 설명하는 특정 작업을 수행할 수 있는 권한이 있는지 여부를 확인합니다.</summary>
+			<returns>작업이 허용 또는 거부되는지를 나타내는 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see> 개체입니다. 작업이 허용되는 경우 <see cref="F:System.ComponentModel.DataAnnotations.AuthorizationResult.Allowed"></see>를 반환합니다. 요청이 거부된 경우 null이 아닌 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see>를 반환합니다. <see cref="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage"></see> 속성에는 사용자에게 표시되는 오류 메시지가 포함됩니다. </returns>
+			<param name="authorizationContext">권한 부여가 요청된 컨텍스트를 설명하는 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see>입니다.</param>
+			<param name="principal">권한을 부여할 IPrincipal입니다.</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationAttribute.FormatErrorMessage(System.String)">
+			<summary>사용자에게 표시할 현재 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationAttribute"></see>에 대한 서식 있는 오류 메시지를 가져옵니다.</summary>
+			<returns>사용자에게 표시할 오류 메시지입니다.</returns>
+			<param name="operation">거부된 작업의 이름입니다.</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationAttribute.IsAuthorized(System.Security.Principal.IPrincipal,System.ComponentModel.DataAnnotations.AuthorizationContext)">
+			<summary>지정된 IPrincipal 개체가 지정된 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> 개체에서 설명하는 특정 작업을 수행할 수 있는 권한이 있는지 여부를 확인하는 구현별 메서드입니다.</summary>
+			<returns>작업이 허용 또는 거부되는지를 나타내는 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see> 개체입니다. 작업이 허용되는 경우 <see cref="F:System.ComponentModel.DataAnnotations.AuthorizationResult.Allowed"></see>를 반환합니다. 요청이 거부된 경우 null이 아닌 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see>를 반환합니다. <see cref="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage"></see> 속성에는 사용자에게 표시되는 오류 메시지가 포함됩니다.</returns>
+			<param name="authorizationContext">권한 부여가 요청된 컨텍스트를 설명하는 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see>입니다.</param>
+			<param name="principal">권한을 부여할 IPrincipal 개체입니다.</param>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage">
+			<summary><see cref="P:System.ComponentModel.DataAnnotations.AuthorizationResult.ErrorMessage"></see>에 반환하려는 리터럴 오류 메시지 또는 리소스 키를 가져오거나 설정합니다.</summary>
+			<returns>리터럴 문자열이나 리소스 키입니다.</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ResourceType">
+			<summary><see cref="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage"></see>에 대한 리소스 관리자로 사용할 Type을 가져오거나 설정합니다.</summary>
+			<returns>리소스 관리자로 사용할 Type이거나, <see cref="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage"></see>에 리터럴 값이 포함되어 있는 경우 null입니다.</returns>
+		</member>
+		<member name="T:System.ComponentModel.DataAnnotations.AuthorizationContext">
+			<summary>권한 부여가 수행되는 컨텍스트를 설명합니다.</summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.#ctor(System.IServiceProvider)">
+			<summary><see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> 클래스의 새 인스턴스를 템플릿으로 초기화합니다. </summary>
+			<param name="serviceProvider"><see cref="M:System.ComponentModel.DataAnnotations.AuthorizationContext.GetService(System.Type)"></see> 호출을 위임할 수 있는 부모 IServiceProvider입니다.</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.#ctor(System.Object,System.String,System.String,System.ComponentModel.DataAnnotations.AuthorizationContext)">
+			<summary>지정된 인스턴스, 작업, 작업 형식 및 권한 부여 컨텍스트를 사용하여 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="authorizationContext">템플릿으로 사용할 기존 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see>입니다.</param>
+			<param name="operationType">권한 부여가 필요한 작업 종류에 대한 설명입니다(예: "쿼리").</param>
+			<param name="operation">권한 부여가 필요한 작업의 이름입니다.</param>
+			<param name="instance">선택적 개체 인스턴스입니다.</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.#ctor(System.Object,System.String,System.String,System.IServiceProvider,System.Collections.Generic.IDictionary{System.Object,System.Object})">
+			<summary>지정된 인스턴스, 작업, 작업 형식, 서비스 공급자 및 항목을 사용하여 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="items"><see cref="P:System.ComponentModel.DataAnnotations.AuthorizationContext.Items"></see> 속성을 통해 소비자가 사용할 수 있도록 할 선택적 키/값 쌍의 집합입니다. null인 경우 빈 사전이 만들어집니다.  null이 아닌 경우 키/값 쌍의 집합이 새 사전에 복사되어 소비자가 원본 사전을 수정할 수 없도록 합니다.</param>
+			<param name="operationType">권한 부여가 필요한 작업 종류에 대한 설명입니다(예: "쿼리").</param>
+			<param name="operation">권한 부여가 필요한 작업의 이름입니다.</param>
+			<param name="serviceProvider"><see cref="M:System.ComponentModel.DataAnnotations.AuthorizationContext.GetService(System.Type)"></see>를 호출할 때 사용할 선택적 IServiceProvider입니다.</param>
+			<param name="instance">선택적 개체 인스턴스입니다.</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.Dispose">
+			<summary><see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> 클래스의 현재 인스턴스에서 사용하는 모든 리소스를 해제합니다.</summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.GetService(System.Type)">
+			<summary>지정된 서비스 형식의 서비스를 반환합니다.</summary>
+			<returns>해당 서비스의 인스턴스이거나, 서비스를 사용할 수 없는 경우 null입니다.</returns>
+			<param name="serviceType">필요한 서비스의 형식입니다.</param>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.Instance">
+			<summary>권한이 부여되는 개체 인스턴스를 가져옵니다.</summary>
+			<returns>권한이 부여되는 개체 인스턴스입니다.</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.Items">
+			<summary>이 컨텍스트와 연결된 키/값 쌍의 사전을 가져옵니다.</summary>
+			<returns>이 컨텍스트와 연결된 키/값 쌍의 사전입니다.</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.Operation">
+			<summary>권한이 부여되는 작업의 이름을 가져옵니다.</summary>
+			<returns>권한이 부여되는 작업의 이름입니다.</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.OperationType">
+			<summary>권한이 부여되는 작업의 형식을 설명하는 문자열 값을 가져옵니다.</summary>
+			<returns>권한이 부여되는 작업의 형식입니다.</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.ServiceContainer">
+			<summary>권한 부여에 사용되는 서비스를 추가, 제거 및 가져오는 데 사용할 수 있는 IServiceContainer를 가져옵니다. </summary>
+			<returns>권한 부여에 사용되는 서비스를 추가, 제거 및 가져오는 데 사용할 수 있는 IServiceContainer입니다.</returns>
+		</member>
+		<member name="T:System.ComponentModel.DataAnnotations.AuthorizationResult">
+			<summary>권한 부여 요청의 결과를 포함합니다.</summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationResult.#ctor(System.String)">
+			<summary><see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="errorMessage">사용자에게 표시되는 오류 메시지입니다.</param>
+		</member>
+		<member name="F:System.ComponentModel.DataAnnotations.AuthorizationResult.Allowed">
+			<summary>요청된 작업이 허용됨을 나타냅니다.</summary>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationResult.ErrorMessage">
+			<summary>권한 부여가 거부된 이유를 설명하는 오류 메시지를 가져옵니다.</summary>
+			<returns>권한 부여가 거부된 이유를 설명하는 오류 메시지입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ChangeOperation">
+			<summary>개체에 수행할 수 있는 변경 작업을 지정합니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Delete">
+			<summary>삭제 작업입니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Insert">
+			<summary>삽입 작업입니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.ChangeOperation.None">
+			<summary>수행할 수 있는 변경 작업이 없습니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Update">
+			<summary>업데이트 작업입니다.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ChangeSet">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>로 처리할 변경 집합을 나타냅니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.#ctor(System.Collections.Generic.IEnumerable{System.ServiceModel.DomainServices.Server.ChangeSetEntry})">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="changeSetEntries">이 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>가 나타내는 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> 개체의 컬렉션입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.Associate``2(``0,``1,System.Action{``0,``1})">
+			<summary>지정된 엔터티를 저장소 엔터티와 연결합니다.</summary>
+			<param name="clientEntity">클라이언트 엔터티입니다.</param>
+			<param name="storeToClientTransform">엔터티 변환입니다. 이 대리자는 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>가 성공적으로 전송된 후 호출되며 storeEntity 값을 다시 entity로 전달합니다.</param>
+			<param name="storeEntity">데이터 저장소 엔터티입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetAssociatedChanges``2(``0,System.Linq.Expressions.Expression{System.Func{``0,``1}})">
+			<summary>지정된 엔터티 및 식으로 표시된 연결의 자식 컬렉션을 가져옵니다.</summary>
+			<returns>지정된 연결의 자식 컬렉션입니다.</returns>
+			<param name="entity">부모 인스턴스입니다.</param>
+			<param name="expression">구성 연결 멤버를 나타내는 식입니다. 멤버는 <see cref="T:System.ComponentModel.DataAnnotations.CompositionAttribute"></see>로 표시되어야 합니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetAssociatedChanges``2(``0,System.Linq.Expressions.Expression{System.Func{``0,``1}},System.ServiceModel.DomainServices.Server.ChangeOperation)">
+			<summary>지정된 엔터티, 식 및 작업 형식으로 표시된 연결의 자식 컬렉션을 가져옵니다.</summary>
+			<returns>지정된 연결의 자식 컬렉션입니다.</returns>
+			<param name="operationType">변경 내용을 반환할 작업 형식입니다.</param>
+			<param name="entity">부모 인스턴스입니다.</param>
+			<param name="expression">구성 연결 멤버를 나타내는 식입니다. 멤버는 <see cref="T:System.ComponentModel.DataAnnotations.CompositionAttribute"></see>로 표시되어야 합니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetAssociatedEntities``2(``1)">
+			<summary>지정된 데이터 저장소 클라이언트 엔터티와 연결된 프레젠테이션 모델 엔터티의 컬렉션을 가져옵니다.</summary>
+			<returns>프레젠테이션 모델 엔터티의 컬렉션입니다.</returns>
+			<param name="storeEntity">데이터 저장소 엔터티입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetChangeOperation(System.Object)">
+			<summary>이 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>의 지정된 멤버에 대한 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeOperation"></see>을 가져옵니다. </summary>
+			<returns>지정된 개체에 대한 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeOperation"></see>입니다. <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>에 지정된 개체에 대한 작업이 포함되어 있지 않은 경우 <see cref="F:System.ServiceModel.DomainServices.Server.ChangeOperation.None"></see>이 반환됩니다.</returns>
+			<param name="entity">상태를 가져올 엔터티입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetOriginal``1(``0)">
+			<summary>지정된 엔터티의 수정되지 않은 원래 엔터티를 가져옵니다.</summary>
+			<returns>지정된 clientEntity의 수정되지 않은 원래 엔터티입니다.</returns>
+			<param name="clientEntity">수정된 클라이언트 엔터티입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.Replace``1(``0,``0)">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>에 포함된 모든 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> 개체에서 지정된 클라이언트 엔터티를 지정된 서버 엔터티로 바꿉니다.</summary>
+			<param name="clientEntity">수정된 클라이언트 엔터티입니다.</param>
+			<param name="returnedEntity">clientEntity를 바꾸는 수정된 서버 엔터티입니다.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSet.ChangeSetEntries">
+			<summary>이 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>가 나타내는 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> 개체의 컬렉션을 가져옵니다.</summary>
+			<returns>이 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>가 나타내는 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> 개체의 컬렉션입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSet.HasError">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> 개체에 오류가 있는지 여부를 나타내는 값을 가져옵니다.</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> 개체에 오류가 있으면 true이고, 그렇지 않으면 false입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry">
+			<summary>엔터티에 대해 수행할 도메인 작업을 나타냅니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSetEntry.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSetEntry.#ctor(System.Int32,System.Object,System.Object,System.ServiceModel.DomainServices.Server.DomainOperation)">
+			<summary>지정된 매개 변수를 사용하여 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="operation">수행할 작업입니다.</param>
+			<param name="originalEntity">원래 엔터티입니다. null일 수 있습니다.</param>
+			<param name="entity">엔터티입니다.</param>
+			<param name="id">엔터티의 클라이언트 ID입니다.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.Associations">
+			<summary>각 엔터티 연결에 대한 연결된 엔터티의 ID 컬렉션을 가져오거나 설정합니다.</summary>
+			<returns>각 엔터티 연결에 대한 연결된 엔터티의 ID 컬렉션입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.ConflictMembers">
+			<summary>충돌하는 멤버 컬렉션을 가져오거나 설정합니다.</summary>
+			<returns>충돌하는 멤버 컬렉션입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.Entity">
+			<summary>작업이 수행되는 엔터티를 가져오거나 설정합니다.</summary>
+			<returns>작업이 수행되는 엔터티입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.EntityActions">
+			<summary>엔터티에 대해 메서드 이름/매개 변수 집합 쌍으로 호출된 사용자 지정 메서드를 가져오거나 설정합니다.</summary>
+			<returns>엔터티에 대해 호출된 사용자 지정 메서드의 컬렉션입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.HasConflict">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see>에 충돌이 있는지 여부를 나타내는 값을 가져옵니다.</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see>에 충돌이 있으면 true이고, 그렇지 않으면 false입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.HasError">
+			<summary>작업을 처리하는 동안 오류가 발생했는지 여부를 나타내는 값을 가져옵니다.</summary>
+			<returns>속성을 처리하는 동안 오류가 발생했으면 true이고, 그렇지 않으면 false입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.HasMemberChanges">
+			<summary>이 작업의 엔터티에 속성 수정 내용이 있는지 여부를 나타내는 값을 가져오거나 설정합니다.</summary>
+			<returns>이 작업의 엔터티에 속성 수정 내용이 있으면 true이고, 그렇지 않으면 false입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.Id">
+			<summary>엔터티의 클라이언트 ID를 가져오거나 설정합니다.</summary>
+			<returns>엔터티의 클라이언트 ID입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.IsDeleteConflict">
+			<summary>충돌이 삭제 충돌인지 여부를 가져오거나 설정합니다. 이 경우 엔터티가 더 이상 저장소에 없습니다.</summary>
+			<returns>충돌이 삭제 충돌이면 true이고, 그렇지 않으면 false입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.Operation">
+			<summary>엔터티에 대해 수행할 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see>을 가져오거나 설정합니다.</summary>
+			<returns>엔터티에 대해 수행할 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see>입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.OriginalAssociations">
+			<summary>각 <see cref="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.OriginalEntity"></see> 연결에 대한 ID 컬렉션을 가져오거나 설정합니다.</summary>
+			<returns>각 <see cref="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.OriginalEntity"></see> 연결에 대한 ID 컬렉션입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.OriginalEntity">
+			<summary>작업이 수행되는 엔터티의 원래 상태를 가져오거나 설정합니다.</summary>
+			<returns>작업이 수행되는 엔터티의 원래 상태입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.StoreEntity">
+			<summary>데이터 저장소에 있는 엔터티의 상태를 가져오거나 설정합니다.</summary>
+			<returns>데이터 저장소에 있는 엔터티의 상태입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.ValidationErrors">
+			<summary>작업을 처리하는 동안 발생한 유효성 검사 오류를 가져오거나 설정합니다.</summary>
+			<returns>작업을 처리하는 동안 발생한 유효성 검사 오류입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.CodeProcessor">
+			<summary>모든 <see cref="T:System.ServiceModel.DomainServices.Server.CodeProcessor"></see> 구현을 위한 기본 클래스를 제공합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.CodeProcessor.#ctor(System.CodeDom.Compiler.CodeDomProvider)">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.CodeProcessor"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="codeDomProvider"><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 코드 생성 중에 사용되는 <see cref="P:System.ServiceModel.DomainServices.Server.CodeProcessor.CodeDomProvider"></see>입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.CodeProcessor.ProcessGeneratedCode(System.ServiceModel.DomainServices.Server.DomainServiceDescription,System.CodeDom.CodeCompileUnit,System.Collections.Generic.IDictionary{System.Type,System.CodeDom.CodeTypeDeclaration})">
+			<summary><see cref="T:System.CodeDom.CodeCompileUnit"></see>의 사후 처리를 위한 구현을 제공합니다.</summary>
+			<param name="domainServiceDescription">현재 검사 중인 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>를 설명하는 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>입니다.</param>
+			<param name="typeMapping"><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 및 관련 엔터티 형식을 해당 <see cref="T:System.CodeDom.CodeTypeDeclaration"></see>에 매핑하는 사전입니다.</param>
+			<param name="codeCompileUnit"><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 클라이언트 코드를 생성하는 대상 <see cref="T:System.CodeDom.CodeCompileUnit"></see>입니다.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.CodeProcessor.CodeDomProvider">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 코드 생성 중에 사용되는 <see cref="P:System.ServiceModel.DomainServices.Server.CodeProcessor.CodeDomProvider"></see>를 가져옵니다.</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 코드 생성 중에 사용되는 <see cref="P:System.ServiceModel.DomainServices.Server.CodeProcessor.CodeDomProvider"></see>입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DeleteAttribute">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 메서드가 삭제 메서드임을 지정합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DeleteAttribute.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DeleteAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainException">
+			<summary>도메인 작업을 실행하는 동안 복구할 수 없는 오류가 발생했음을 나타냅니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor">
+			<summary>오류를 설명하는 시스템 제공 메시지를 사용하여 <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> 클래스의 새 인스턴스를 초기화합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor(System.String)">
+			<summary>오류를 설명하는 지정된 메시지를 사용하여 <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> 클래스의 새 인스턴스를 초기화합니다.</summary>
+			<param name="message">지역화된 오류 메시지입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor(System.String,System.Exception)">
+			<summary>지정된 오류 메시지 및 이 예외의 원인이 되는 내부 예외에 대한 참조를 사용하여 <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> 클래스의 새 인스턴스를 초기화합니다.</summary>
+			<param name="message">지역화된 오류 메시지입니다.</param>
+			<param name="innerException">이 예외의 원인이 되는 내부 예외입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor(System.String,System.Int32)">
+			<summary>지정된 오류 메시지와 사용자 지정 오류 코드를 사용하여 <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="errorCode">예외에 대한 사용자 지정 오류 코드입니다.</param>
+			<param name="message">지역화된 오류 메시지입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor(System.String,System.Int32,System.Exception)">
+			<summary>지정된 오류 메시지, 사용자 지정 오류 코드 및 이 예외의 원인이 되는 내부 예외를 사용하여 <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="errorCode">예외에 대한 사용자 지정 오류 코드입니다.</param>
+			<param name="message">지역화된 오류 메시지입니다.</param>
+			<param name="innerException">이 예외의 원인이 되는 내부 예외입니다.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainException.ErrorCode">
+			<summary>이 예외에 대한 사용자 지정 오류 코드를 가져오거나 설정합니다.</summary>
+			<returns>이 예외에 대한 사용자 지정 오류 코드입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainOperation">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>가 수행할 수 있는 작업을 지정합니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Custom">
+			<summary>지연된 방식으로 실행되는 사용자 지정 도메인 작업을 나타냅니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Delete">
+			<summary>기존 데이터를 삭제하는 작업을 나타냅니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Insert">
+			<summary>새 데이터를 삽입하는 작업을 나타냅니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Invoke">
+			<summary>호출 시 즉시 실행되는 사용자 지정 도메인 작업을 나타냅니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.None">
+			<summary>작업이 수행되지 않음을 나타냅니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Query">
+			<summary>쿼리 작업을 나타냅니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Update">
+			<summary>기존 데이터를 업데이트하는 작업을 나타냅니다.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>의 도메인 작업 메서드를 나타냅니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationEntry.#ctor(System.Type,System.String,System.ServiceModel.DomainServices.Server.DomainOperation,System.Type,System.Collections.Generic.IEnumerable{System.ServiceModel.DomainServices.Server.DomainOperationParameter},System.ComponentModel.AttributeCollection)">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="attributes">이 작업의 메서드 수준 특성입니다.</param>
+			<param name="domainServiceType">이 작업이 멤버로 속한 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 형식입니다.</param>
+			<param name="operation">이 작업의 형식입니다.</param>
+			<param name="name">이 작업의 이름입니다.</param>
+			<param name="returnType">이 작업의 반환 형식입니다.</param>
+			<param name="parameters">이 작업에 대한 매개 변수 정의입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Invoke(System.ServiceModel.DomainServices.Server.DomainService,System.Object[])">
+			<summary>이 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>를 호출합니다.</summary>
+			<returns>호출된 메서드의 반환 값입니다.</returns>
+			<param name="domainService">작업을 호출할 대상 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 인스턴스입니다.</param>
+			<param name="parameters">메서드에 전달할 매개 변수입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationEntry.ToString">
+			<summary>작업의 문자열 표현을 반환합니다.</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>의 문자열 표현입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.AssociatedType">
+			<summary>이 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see>을 수행할 대상 연결 형식을 가져옵니다.</summary>
+			<returns>쿼리 메서드의 경우 singleton 반환 형식 또는 반환 형식의 요소 형식입니다. 다른 모든 메서드의 경우에는 첫 번째 메서드 매개 변수의 형식입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Attributes">
+			<summary>작업의 특성을 가져옵니다.</summary>
+			<returns>작업의 특성 컬렉션입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.DomainServiceType">
+			<summary>이 작업이 멤버로 속한 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 형식을 가져옵니다.</summary>
+			<returns>이 작업이 멤버로 속한 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 형식입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Name">
+			<summary>작업의 이름을 가져옵니다.</summary>
+			<returns>작업의 이름입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Operation">
+			<summary>메서드로 구현되는 도메인 작업의 형식을 가져옵니다.</summary>
+			<returns>메서드로 구현되는 도메인 작업의 형식입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.OperationAttribute">
+			<summary>작업에 대한 메타데이터를 포함하는 특성을 가져옵니다.</summary>
+			<returns>작업에 대한 메타데이터를 포함하는 특성입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Parameters">
+			<summary>작업의 매개 변수를 가져옵니다.</summary>
+			<returns>작업의 매개 변수입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.ReturnType">
+			<summary>작업의 반환 형식을 가져옵니다.</summary>
+			<returns>작업의 반환 형식입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainOperationParameter">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see>의 매개 변수를 나타냅니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationParameter.#ctor(System.String,System.Type,System.ComponentModel.AttributeCollection)">
+			<summary>지정된 이름, 매개 변수 형식 및 특성 컬렉션을 사용하여 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationParameter"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="parameterType">매개 변수의 형식입니다.</param>
+			<param name="name">매개 변수의 이름입니다.</param>
+			<param name="attributes">매개 변수의 특성 집합입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationParameter.#ctor(System.String,System.Type,System.ComponentModel.AttributeCollection,System.Boolean)">
+			<summary>지정된 이름, 매개 변수 형식 및 특성 컬렉션을 사용하여 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationParameter"></see> 클래스의 새 인스턴스를 초기화하며 매개 변수가 out 매개 변수인지 여부를 나타냅니다. </summary>
+			<param name="parameterType">매개 변수의 형식입니다.</param>
+			<param name="name">매개 변수의 이름입니다.</param>
+			<param name="attributes">매개 변수의 특성 컬렉션입니다.</param>
+			<param name="isOut">매개 변수가 out 매개 변수이면 true이고, 그렇지 않으면 false입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationParameter.ToString">
+			<summary>매개 변수의 문자열 표현을 반환합니다.</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationParameter"></see>의 문자열 표현입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationParameter.Attributes">
+			<summary>매개 변수의 특성 컬렉션을 가져옵니다.</summary>
+			<returns>매개 변수의 특성 컬렉션입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationParameter.IsOut">
+			<summary>매개 변수가 out 매개 변수인지 여부를 나타내는 값을 가져옵니다.</summary>
+			<returns>매개 변수가 out 매개 변수이면 true이고, 그렇지 않으면 false입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationParameter.Name">
+			<summary>매개 변수의 이름을 가져옵니다.</summary>
+			<returns>매개 변수의 이름입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationParameter.ParameterType">
+			<summary>매개 변수의 형식을 가져옵니다.</summary>
+			<returns>매개 변수의 형식입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainOperationType">
+			<summary>실행할 도메인 작업의 형식을 지정합니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperationType.Invoke">
+			<summary>호출 작업이 실행될 것임을 지정합니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperationType.Metadata">
+			<summary>메타데이터 분석 작업이 실행될 것임을 지정합니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperationType.Query">
+			<summary>쿼리 작업이 실행될 것임을 지정합니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperationType.Submit">
+			<summary>전송 작업이 실행될 것임을 지정합니다.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainService">
+			<summary>모든 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 구현을 위한 기본 클래스를 제공합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.AuthorizeChangeSet">
+			<summary>사용자에게 지정된 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>를 전송할 수 있는 권한이 있는지 여부를 나타내는 값을 반환합니다.</summary>
+			<returns>사용자에게 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>를 전송할 수 있는 권한이 있으면 true이고, 그렇지 않으면 false입니다.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Count``1(System.Linq.IQueryable{``0})">
+			<summary>IQueryable의 행 수를 반환합니다.</summary>
+			<returns>총 개수가 지원되면 총 행 수이고, 그렇지 않으면 -1입니다.</returns>
+			<param name="query">개수를 반환할 쿼리입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Dispose">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 클래스의 현재 인스턴스에서 사용하는 모든 리소스를 해제합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Dispose(System.Boolean)">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 클래스의 현재 인스턴스에서 사용하는 모든 리소스를 해제합니다.</summary>
+			<param name="disposing"><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>가 현재 해당 리소스를 삭제하고 있으면 true입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.ExecuteChangeSet">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>의 각 작업에 대해 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>를 호출합니다.</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>가 성공적으로 처리되었으면 true이고, 그렇지 않으면 false입니다.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Initialize(System.ServiceModel.DomainServices.Server.DomainServiceContext)">
+			<summary>이 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>를 초기화합니다.</summary>
+			<param name="context">이 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 인스턴스에 대한 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see>입니다. </param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Invoke(System.ServiceModel.DomainServices.Server.InvokeDescription,System.Collections.Generic.IEnumerable{System.ComponentModel.DataAnnotations.ValidationResult}@)">
+			<summary>지정된 작업을 호출합니다.</summary>
+			<returns>호출된 작업의 반환 값입니다.</returns>
+			<param name="validationErrors">유효성 검사 오류를 추가할 출력 매개 변수 컬렉션입니다. 유효성 검사 오류가 발생하지 않을 경우 이 매개 변수는 null로 설정됩니다.</param>
+			<param name="invokeDescription">수행할 호출 작업에 대한 설명입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.IsAuthorized(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object)">
+			<summary>지정된 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>에 대한 권한 부여를 요청합니다.</summary>
+			<returns>권한 부여의 결과입니다. <see cref="F:System.ComponentModel.DataAnnotations.AuthorizationResult.Allowed"></see>는 권한 부여 요청이 허용되었음을 나타냅니다.  다른 모든 값은 요청이 거부되었음을 나타냅니다.</returns>
+			<param name="domainOperationEntry">권한을 부여할 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>입니다.</param>
+			<param name="entity">권한을 부여할 선택적 엔터티 인스턴스입니다. 전송 이외의 컨텍스트에서 작업을 수행할 수 있는지 확인할 때나 쿼리에는 null이 허용됩니다.  그러나 전송 또는 호출 중에 엔터티 인스턴스를 사용할 수 있으면 이 값은 null이 되지 않습니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.OnError(System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo)">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 작업을 처리하는 동안 복구할 수 없는 오류가 발생할 때마다 호출됩니다.</summary>
+			<param name="errorInfo">발생한 오류에 대한 정보입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.PersistChangeSet">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>의 모든 작업이 호출된 후 변경을 종료합니다.</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>가 성공적으로 지속되었으면 true이고, 그렇지 않으면 false입니다.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Query(System.ServiceModel.DomainServices.Server.QueryDescription,System.Collections.Generic.IEnumerable{System.ComponentModel.DataAnnotations.ValidationResult}@,System.Int32@)">
+			<summary>지정된 <see cref="T:System.ServiceModel.DomainServices.Server.QueryDescription"></see>에 표시된 쿼리 작업을 수행합니다.</summary>
+			<returns>쿼리 결과 또는 null(쿼리 결과가 없는 경우)입니다.</returns>
+			<param name="validationErrors">이 메서드는 반환될 때 유효성 검사 오류의 컬렉션을 포함합니다. 유효성 검사 오류가 발생하지 않을 경우 이 매개 변수는 null이 됩니다.</param>
+			<param name="totalCount">이 메서드는 반환될 때 지정된 쿼리를 기준으로 하지만 페이징이 적용되지 않은 총 행 수를 포함합니다.</param>
+			<param name="queryDescription">수행할 쿼리에 대한 설명입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Submit(System.ServiceModel.DomainServices.Server.ChangeSet)">
+			<summary>지정된 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>에 표시된 작업을 각 해당 도메인 작업을 호출하여 수행합니다.</summary>
+			<returns>전송에 성공했으면 true이고, 그렇지 않으면 false입니다.</returns>
+			<param name="changeSet">전송할 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.ValidateChangeSet">
+			<summary><see cref="M:System.ServiceModel.DomainServices.Server.DomainService.ExecuteChangeSet"></see>를 호출하기 전에 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> 전체의 유효성을 검사합니다.</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>의 모든 작업이 유효성 검사를 통과하면 true이고, 그렇지 않으면 false입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.AuthorizationContext">
+			<summary><see cref="M:System.ServiceModel.DomainServices.Server.DomainService.IsAuthorized(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object)"></see>에 사용할 선택적 템플릿 <see cref="P:System.ServiceModel.DomainServices.Server.DomainService.AuthorizationContext"></see>를 가져오거나 설정합니다.</summary>
+			<returns><see cref="M:System.ServiceModel.DomainServices.Server.DomainService.IsAuthorized(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object)"></see>에 사용할 템플릿입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.ChangeSet">
+			<summary>현재 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>를 가져옵니다.</summary>
+			<returns>현재 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> 또는 null(변경 작업이 수행되지 않은 경우)입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.Factory">
+			<summary>새로운 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 인스턴스를 만드는 데 사용되는 <see cref="T:System.ServiceModel.DomainServices.Server.IDomainServiceFactory"></see>를 가져오거나 설정합니다.</summary>
+			<returns>새로운 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 인스턴스를 만드는 데 사용되는 <see cref="T:System.ServiceModel.DomainServices.Server.IDomainServiceFactory"></see>입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.ServiceContext">
+			<summary>이 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>에 대한 활성 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see>를 가져옵니다.</summary>
+			<returns>이 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>에 대한 활성 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see>입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.ServiceDescription">
+			<summary>이 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>에 대한 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>을 가져옵니다.</summary>
+			<returns>이 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>에 대한 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.ValidationContext">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>에서 호출된 모든 유효성 검사 작업에 사용할 선택적 <see cref="T:System.ComponentModel.DataAnnotations.ValidationContext"></see>를 가져오거나 설정합니다.</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>에서 호출된 모든 유효성 검사 작업에 사용할 <see cref="T:System.ComponentModel.DataAnnotations.ValidationContext"></see>입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceContext">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>에 의해 수행되는 작업의 실행 환경을 나타냅니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceContext.#ctor(System.IServiceProvider,System.ServiceModel.DomainServices.Server.DomainOperationType)">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="operationType">실행할 작업의 형식입니다.</param>
+			<param name="serviceProvider">서비스 공급자입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceContext.GetService(System.Type)">
+			<summary>지정된 형식의 서비스 개체를 가져옵니다.</summary>
+			<returns>serviceType 형식의 서비스 개체 또는 null(serviceType 형식의 서비스 개체가 없는 경우)입니다.</returns>
+			<param name="serviceType">필요한 서비스의 형식입니다.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceContext.Operation">
+			<summary>실행할 작업을 가져옵니다.</summary>
+			<returns>실행할 작업입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceContext.OperationType">
+			<summary>실행할 작업의 형식을 가져옵니다.</summary>
+			<returns>실행할 작업의 형식입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceContext.User">
+			<summary>이 컨텍스트 인스턴스의 사용자를 가져옵니다.</summary>
+			<returns>이 컨텍스트 인스턴스의 사용자입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>에 대한 정보를 나타냅니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.AddOperation(System.ServiceModel.DomainServices.Server.DomainOperationEntry)">
+			<summary>지정된 작업을 이 설명에 추가합니다.</summary>
+			<param name="operation">추가할 작업입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetCustomMethod(System.Type,System.String)">
+			<summary>지정된 엔터티 형식에 연결된 지정된 이름의 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 사용자 지정 메서드를 반환합니다.</summary>
+			<returns>사용자 지정 메서드에 대한 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> 또는 null(사용자 지정 메서드가 없는 경우)입니다.</returns>
+			<param name="entityType">사용자 지정 메서드가 연결된 엔터티 형식입니다.</param>
+			<param name="methodName">사용자 지정 메서드의 이름입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetCustomMethods(System.Type)">
+			<summary>해당 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>에서 지정된 엔터티 형식에 대해 정의된 사용자 지정 메서드의 컬렉션을 반환합니다.</summary>
+			<returns>지정된 엔터티 형식에 대해 정의된 사용자 지정 메서드의 컬렉션입니다.</returns>
+			<param name="entityType">사용자 지정 메서드에 연결된 검색할 엔터티 형식입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetDescription(System.Type)">
+			<summary>지정된 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 형식에 대한 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>을 반환합니다.</summary>
+			<returns>지정된 도메인 서비스 형식에 대한 설명입니다.</returns>
+			<param name="domainServiceType">설명을 가져올 도메인 서비스의 형식입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetEntityBaseType(System.Type)">
+			<summary>지정된 엔터티 형식의 기본 형식을 가져옵니다.</summary>
+			<returns>기본 형식 또는 null(지정된 entityType에 표시되는 기본 형식이 없는 경우)입니다.</returns>
+			<param name="entityType">필요한 기본 형식이 지정된 엔터티 형식입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetInvokeOperation(System.String)">
+			<summary>지정된 이름을 사용하여 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 호출 작업을 반환합니다.</summary>
+			<returns>지정된 작업 이름에 대한 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>입니다.</returns>
+			<param name="operationName">작업의 이름입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetParentAssociations(System.Type)">
+			<summary>지정된 형식을 구성하는 모든 구성 연결을 반환합니다.</summary>
+			<returns>각 부모 연결에 대한 <see cref="T:System.ComponentModel.PropertyDescriptor"></see> 인스턴스의 컬렉션입니다. 컬렉션은 비어 있을 수 있습니다.</returns>
+			<param name="entityType">확인할 형식입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetQueryMethod(System.String)">
+			<summary>지정된 이름을 사용하여 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 쿼리 메서드를 반환합니다.</summary>
+			<returns>지정된 쿼리 이름에 대한 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>입니다.</returns>
+			<param name="queryName">쿼리의 이름입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetRootEntityType(System.Type)">
+			<summary>지정된 엔터티 형식에 대한 루트 형식을 반환합니다.</summary>
+			<returns>루트 형식 또는 null(지정된 entityType에 기본 형식이 없는 경우)입니다.</returns>
+			<param name="entityType">필요한 루트가 지정된 엔터티 형식입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetSerializationType(System.Type)">
+			<summary>도메인 서비스가 노출하는 해당 형식을 반환합니다(상속 고려).</summary>
+			<returns>도메인 서비스가 노출하는 해당 형식 또는 null(지정된 형식이 엔터티 형식이 아닌 경우)입니다.</returns>
+			<param name="type">개체의 형식입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetSubmitMethod(System.Type,System.ServiceModel.DomainServices.Server.DomainOperation)">
+			<summary>지정된 엔터티 형식 및 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see>에 대한 전송 메서드를 반환합니다.</summary>
+			<returns>지정된 엔터티 형식 및 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see>에 대한 전송 메서드 또는 null(해당 메서드가 없는 경우)입니다.</returns>
+			<param name="entityType">엔터티 형식입니다.</param>
+			<param name="operation">메서드를 가져올 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see> 형식입니다. <see cref="F:System.ServiceModel.DomainServices.Server.DomainOperation.Insert"></see>, <see cref="F:System.ServiceModel.DomainServices.Server.DomainOperation.Update"></see> 또는 <see cref="F:System.ServiceModel.DomainServices.Server.DomainOperation.Delete"></see>여야 합니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.IsOperationSupported(System.Type,System.ServiceModel.DomainServices.Server.DomainOperation)">
+			<summary>지정된 변경 작업이 지정된 형식에 대해 지원되는지 여부를 나타내는 값을 반환합니다.</summary>
+			<returns>작업이 지원되면 true이고, 그렇지 않으면 false입니다.</returns>
+			<param name="entityType">확인할 엔터티 형식입니다.</param>
+			<param name="operationType">확인할 작업 형식입니다. <see cref="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Insert"></see>, <see cref="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Update"></see> 또는 <see cref="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Delete"></see>여야 합니다.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.Attributes">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 형식에 대한 특성 컬렉션을 가져오거나 설정합니다.</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 형식에 대한 특성 컬렉션입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.ComplexTypes">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>가 노출하는 복합 형식을 가져옵니다.</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>가 노출하는 복합 형식입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.DomainOperationEntries">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>에 대한 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> 인스턴스의 컬렉션을 가져옵니다.</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>에 대한 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> 인스턴스의 컬렉션입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.DomainServiceType">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>의 형식을 가져옵니다.</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>의 형식입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.EntityTypes">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>가 노출하는 엔터티 형식을 가져옵니다.</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>가 노출하는 엔터티 형식의 컬렉션입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.RootEntityTypes">
+			<summary>도메인 서비스가 노출하는 모든 루트 엔터티 형식을 가져옵니다.</summary>
+			<returns>도메인 서비스가 노출하는 루트 엔터티 형식의 컬렉션입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>에 대한 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>을 만듭니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.#ctor(System.Type,System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider)">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="domainServiceType">이 공급자가 설명을 만들 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 형식입니다.</param>
+			<param name="parent">기존 부모 설명 공급자입니다. 이 값은 null일 수 있습니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.CreateDescription">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>을 만듭니다.</summary>
+			<returns>새로운 빈 설명입니다.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.CreateDescription(System.ServiceModel.DomainServices.Server.DomainServiceDescription)">
+			<summary>지정된 설명을 기반으로 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>을 만듭니다.</summary>
+			<returns>지정된 설명을 기반으로 하는 새로운 설명입니다.</returns>
+			<param name="baseDescription">기본 설명입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.GetDescription">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 형식에 대한 설명을 반환합니다.</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 형식에 대한 설명입니다.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.GetOperationAttributes(System.ServiceModel.DomainServices.Server.DomainOperationEntry)">
+			<summary>지정된 작업의 특성 컬렉션을 가져옵니다.</summary>
+			<returns>지정된 작업의 특성 컬렉션입니다.</returns>
+			<param name="operation">특성을 반환할 작업입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.GetTypeDescriptor(System.Type,System.ComponentModel.ICustomTypeDescriptor)">
+			<summary>지정된 부모 설명자를 기본 항목으로 사용하여 지정 형식에 대한 TypeDescriptor를 가져옵니다.</summary>
+			<returns>지정된 형식에 대한 TypeDescriptor입니다.</returns>
+			<param name="type">설명자를 반환할 형식입니다.</param>
+			<param name="parent">부모 설명자입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.IsEntityType(System.Type)">
+			<summary>도메인 서비스에 대한 공급자 체인에 있는 모든 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see> 개체의 <see cref="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.LookupIsEntityType(System.Type)"></see> 메서드를 호출하여 지정 형식이 엔터티 형식인지 여부를 확인합니다.</summary>
+			<returns>형식이 엔터티이면 true이고, 그렇지 않으면 false입니다.</returns>
+			<param name="type">확인할 형식입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.LookupIsEntityType(System.Type)">
+			<summary>지정된 형식이 엔터티 형식인지 여부를 확인합니다.</summary>
+			<returns>형식이 엔터티로 간주되면 true이고, 그렇지 않으면 false입니다. 기본 구현은 false를 반환합니다.</returns>
+			<param name="type">확인할 형식입니다.</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 형식에 대한 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see>를 지정합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute.#ctor(System.Type)">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="domainServiceDescriptionProviderType"><see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see> 형식입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute.CreateProvider(System.Type,System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider)">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see> 클래스의 인스턴스를 만듭니다.</summary>
+			<returns>설명 공급자입니다.</returns>
+			<param name="domainServiceType">설명 공급자를 만들 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 형식입니다.</param>
+			<param name="parent">부모 공급자입니다. null일 수 있습니다.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute.DomainServiceDescriptionProviderType">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see> 형식을 가져옵니다.</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see> 형식입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute.TypeId">
+			<summary>이 특성에 대한 고유 식별자를 가져옵니다.</summary>
+			<returns>이 특성에 대한 고유 식별자입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 작업을 처리하는 동안 발생하는 복구할 수 없는 오류에 대한 정보를 제공합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo.#ctor(System.Exception)">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="exception">발생한 예외입니다.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo.Error">
+			<summary>발생한 예외를 가져오거나 설정합니다.</summary>
+			<returns>발생한 예외입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ExcludeAttribute">
+			<summary>엔터티 멤버가 엔터티의 코드 생성 클라이언트 뷰에 존재하지 않을 것이며 값을 클라이언트에 보내면 안 됨을 지정합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ExcludeAttribute.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.ExcludeAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.IDomainServiceFactory">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 팩터리 구현을 위한 인터페이스를 제공합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IDomainServiceFactory.CreateDomainService(System.Type,System.ServiceModel.DomainServices.Server.DomainServiceContext)">
+			<summary>새 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 인스턴스를 만듭니다.</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 인스턴스입니다.</returns>
+			<param name="domainServiceType">만들 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>의 형식입니다.</param>
+			<param name="context">현재 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see>입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IDomainServiceFactory.ReleaseDomainService(System.ServiceModel.DomainServices.Server.DomainService)">
+			<summary>기존 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 인스턴스를 해제합니다.</summary>
+			<param name="domainService">해제할 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 인스턴스입니다.</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.IgnoreAttribute">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>의 메서드가 도메인 작업이 아님을 지정합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IgnoreAttribute.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.IgnoreAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.IncludeAttribute">
+			<summary>연결이 코드 생성 클라이언트 엔터티에 포함되어야 함을 지정합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IncludeAttribute.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.IncludeAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IncludeAttribute.#ctor(System.String,System.String)">
+			<summary>지정된 멤버 프로젝션을 사용하여 <see cref="T:System.ServiceModel.DomainServices.Server.IncludeAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="memberName">프로젝션된 멤버에 대해 코드로 생성될 멤버 이름입니다.</param>
+			<param name="path">이 특성이 적용되는 멤버에서 프로젝션할 멤버까지의 탐색 경로를 지정하는 점선 경로입니다. 프로젝션된 멤버는 스칼라여야 합니다.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.IncludeAttribute.IsProjection">
+			<summary>이 특성이 멤버 프로젝션을 지정하는지 여부를 나타내는 값을 가져옵니다.</summary>
+			<returns>특성이 멤버 프로젝션을 지정하면 true이고, 그렇지 않으면 false입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.IncludeAttribute.MemberName">
+			<summary>프로젝션을 위한 대상 멤버의 이름을 가져옵니다.</summary>
+			<returns>프로젝션을 위한 대상 멤버의 이름입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.IncludeAttribute.Path">
+			<summary>멤버 프로젝션 경로를 가져옵니다.</summary>
+			<returns>멤버 프로젝션 경로입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.IncludeAttribute.TypeId">
+			<summary>이 특성에 대한 고유 식별자를 가져옵니다.</summary>
+			<returns>이 특성에 대한 고유 식별자입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.InsertAttribute">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 메서드가 삽입 메서드임을 지정합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.InsertAttribute.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.InsertAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.InvokeAttribute">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 메서드가 호출 작업임을 지정합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.InvokeAttribute.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.InvokeAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.InvokeAttribute.HasSideEffects">
+			<summary>호출 작업에 파생 작업이 있는지 여부를 나타내는 값을 가져오거나 설정합니다.</summary>
+			<returns>작업에 파생 작업이 있으면 true이고, 그렇지 않으면 false입니다. 기본값은 true입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.InvokeDescription">
+			<summary>도메인 서비스로 처리할 호출 작업을 나타냅니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.InvokeDescription.#ctor(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object[])">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.InvokeDescription"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="domainOperationEntry">처리할 호출 작업입니다.</param>
+			<param name="parameterValues">매개 변수가 필요한 경우 메서드의 매개 변수 값입니다.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.InvokeDescription.Method">
+			<summary>처리할 쿼리 작업을 가져옵니다.</summary>
+			<returns>처리할 쿼리 작업입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.InvokeDescription.ParameterValues">
+			<summary>매개 변수가 필요한 경우 메서드의 매개 변수 값을 가져옵니다.</summary>
+			<returns>메서드의 매개 변수 값입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.OutputCacheAttribute">
+			<summary>출력 캐싱을 사용하기 위한 선언적 방법을 제공합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.#ctor(System.ServiceModel.DomainServices.Server.OutputCacheLocation)">
+			<summary>지정된 <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheLocation"></see>을 사용하여 <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="location">캐싱을 적용할 수 있는 위치입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.#ctor(System.String)">
+			<summary>지정된 캐시 프로필을 사용하여 <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="cacheProfile">캐시 설정의 이름입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.#ctor(System.ServiceModel.DomainServices.Server.OutputCacheLocation,System.Int32)">
+			<summary>지정된 <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheLocation"></see> 및 기간을 사용하여 <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="location">캐싱을 적용할 수 있는 위치입니다.</param>
+			<param name="duration">응답이 캐시되어야 하는 기간(초)입니다.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.CacheProfile">
+			<summary>캐시 설정의 이름을 가져옵니다.</summary>
+			<returns>캐시 설정의 이름입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.Duration">
+			<summary>응답이 캐시되어야 하는 기간(초)을 가져옵니다.</summary>
+			<returns>응답이 캐시되어야 하는 기간(초)입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.Location">
+			<summary>캐싱을 적용할 수 있는 위치를 가져옵니다.</summary>
+			<returns>콘텐츠가 캐시된 위치입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.SqlCacheDependencies">
+			<summary>SQL 캐시 종속성을 가져오거나 설정합니다.</summary>
+			<returns>SQL 캐시 종속성입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.UseSlidingExpiration">
+			<summary>기간에 상대(sliding) 만료가 사용되는지, 아니면 절대 만료가 사용되는지를 나타내는 값을 가져오거나 설정합니다.</summary>
+			<returns>기간에 상대(sliding) 만료가 사용되면 true이고, 절대 만료가 사용되면 false입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.VaryByHeaders">
+			<summary>캐시된 응답의 기반이 되는 헤더를 가져오거나 설정합니다.</summary>
+			<returns>캐시된 응답의 기반이 되는 헤더입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.OutputCacheLocation">
+			<summary>리소스에 대한 출력 캐시된 HTTP 응답의 위치를 제어하는 데 사용할 값을 지정합니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.Any">
+			<summary>출력 캐시의 위치는 요청이 처음 시작된 브라우저 클라이언트, 요청에 참여한 프록시 서버나 기타 서버 또는 요청이 처리된 서버가 될 수 있습니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.Client">
+			<summary>출력 캐시가 요청이 처음 시작된 브라우저 클라이언트에 있습니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.Downstream">
+			<summary>원본 서버 대신 HTTP 1.1 캐시 가능 장치에 출력 캐시를 저장할 수 있습니다. 여기에는 요청한 프록시 서버와 클라이언트가 포함됩니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.None">
+			<summary>요청된 페이지에서는 출력 캐시를 사용할 수 없습니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.Server">
+			<summary>출력 캐시가 요청이 처리된 웹 서버에 있습니다.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.ServerAndClient">
+			<summary>출력 캐시는 원본 서버 또는 요청 클라이언트에만 저장할 수 있습니다. 프록시 서버는 응답을 캐시할 수 없습니다.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.QueryAttribute">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 메서드가 쿼리 메서드임을 지정합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.QueryAttribute.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.QueryAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryAttribute.HasSideEffects">
+			<summary>쿼리 메서드에 파생 작업이 있는지 여부를 나타내는 값을 가져오거나 설정합니다.</summary>
+			<returns>쿼리 메서드에 파생 작업이 있으면 true이고, 그렇지 않으면 false입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryAttribute.IsComposable">
+			<summary>쿼리 메서드가 쿼리 작성을 허용하는지 여부를 나타내는 값을 가져오거나 설정합니다.</summary>
+			<returns>쿼리 메서드가 쿼리 작성을 허용하면 true이고, 그렇지 않으면 false입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryAttribute.IsDefault">
+			<summary>여러 쿼리 메서드를 사용할 수 있을 때 해당 쿼리 메서드를 기본 쿼리로 처리해야 하는지 여부를 나타내는 값을 가져오거나 설정합니다.</summary>
+			<returns>해당 쿼리 메서드가 기본 쿼리이면 true이고, 그렇지 않으면 false입니다. 기본값은 false입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryAttribute.ResultLimit">
+			<summary>쿼리 작업에서 반환되어야 하는 최대 결과 수를 가져오거나 설정합니다.</summary>
+			<returns>쿼리 작업에서 반환되어야 하는 최대 결과 수입니다. 기본값은 0으로, 제한이 없음을 의미합니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.QueryDescription">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>로 처리할 쿼리 작업을 나타냅니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.QueryDescription.#ctor(System.ServiceModel.DomainServices.Server.DomainOperationEntry)">
+			<summary>지정된 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>를 사용하여 <see cref="T:System.ServiceModel.DomainServices.Server.QueryDescription"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="domainOperationEntry">처리할 쿼리 작업입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.QueryDescription.#ctor(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object[])">
+			<summary>지정된 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> 및 매개 변수 값을 사용하여 <see cref="T:System.ServiceModel.DomainServices.Server.QueryDescription"></see> 클래스의 새 인스턴스를 초기화합니다.</summary>
+			<param name="domainOperationEntry">처리할 쿼리 작업입니다.</param>
+			<param name="parameterValues">매개 변수가 필요한 경우 메서드의 매개 변수 값입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.QueryDescription.#ctor(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object[],System.Boolean,System.Linq.IQueryable)">
+			<summary>지정된 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>, 매개 변수 값, 총 엔터티 수를 계산하여 결과에 포함해야 하는지 여부를 나타내는 플래그 및 선택적 쿼리를 사용하여 <see cref="T:System.ServiceModel.DomainServices.Server.QueryDescription"></see> 클래스의 새 인스턴스를 초기화합니다.</summary>
+			<param name="includeTotalCount">총 엔터티 수가 필요함을 나타내려면 true이고, 그렇지 않으면 false입니다.</param>
+			<param name="domainOperationEntry">처리할 쿼리 작업입니다.</param>
+			<param name="query">결과에 대해 작성할 선택적 쿼리입니다.</param>
+			<param name="parameterValues">매개 변수가 필요한 경우 메서드의 매개 변수 값입니다.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryDescription.IncludeTotalCount">
+			<summary>총 엔터티 수를 자동으로 계산하여 결과에 포함해야 하는지 여부를 나타내는 값을 가져옵니다.</summary>
+			<returns>총 엔터티 수를 자동으로 계산하여 결과에 포함해야 하면 true이고, 그렇지 않으면 false입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryDescription.Method">
+			<summary>처리할 쿼리 작업을 가져옵니다.</summary>
+			<returns>처리할 쿼리 작업입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryDescription.ParameterValues">
+			<summary>메서드의 매개 변수 값을 가져옵니다.</summary>
+			<returns>메서드의 매개 변수 값 또는 빈 컬렉션(매개 변수가 필요하지 않은 경우)입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryDescription.Query">
+			<summary>결과에 대해 작성할 쿼리를 가져옵니다.</summary>
+			<returns>결과에 대해 작성할 쿼리입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.RequiresAuthenticationAttribute">
+			<summary>인증된 사용자만 도메인 작업을 호출할 수 있음을 지정합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.RequiresAuthenticationAttribute.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.RequiresAuthenticationAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>를 호출할 수 있는 역할 집합을 지정합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute.#ctor(System.String)">
+			<summary>지정된 역할이 포함된 <see cref="T:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="role">도메인 작업을 호출하기 위해 현재 사용자가 속해야 하는 역할입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute.#ctor(System.String[])">
+			<summary>지정된 역할 집합이 포함된 <see cref="T:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+			<param name="roles">도메인 작업을 호출할 수 있는 역할 집합입니다.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute.Roles">
+			<summary>해당 작업을 호출할 수 있는 역할을 가져옵니다.</summary>
+			<returns>해당 작업을 호출할 수 있는 역할입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute.TypeId">
+			<summary>이 특성에 대한 고유 식별자를 가져옵니다.</summary>
+			<returns>이 특성에 대한 고유 식별자입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.UpdateAttribute">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 메서드가 업데이트 메서드임을 지정합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.UpdateAttribute.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.UpdateAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.UpdateAttribute.UsingCustomMethod">
+			<summary>메서드가 사용자 지정 업데이트 작업인지 여부를 나타내는 값을 가져오거나 설정합니다.</summary>
+			<returns>메서드가 사용자 지정 업데이트 작업이면 true이고, 그렇지 않으면 false입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ValidationResultInfo">
+			<summary>서버에서 작업을 실행하는 동안 발생한 오류에 대한 정보를 포함합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ValidationResultInfo.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.ValidationResultInfo"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ValidationResultInfo.#ctor(System.String,System.Collections.Generic.IEnumerable{System.String})">
+			<summary>지역화된 오류 메시지와 오류가 발생한 멤버의 이름 컬렉션을 사용하여 <see cref="T:System.ServiceModel.DomainServices.Server.ValidationResultInfo"></see> 클래스의 새 인스턴스를 초기화합니다.</summary>
+			<param name="message">지역화된 오류 메시지입니다.</param>
+			<param name="sourceMemberNames">오류가 발생한 멤버의 이름입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ValidationResultInfo.#ctor(System.String,System.Int32,System.String,System.Collections.Generic.IEnumerable{System.String})">
+			<summary>지역화된 오류, 오류 코드, 스택 추적 및 오류가 발생한 멤버의 이름 컬렉션을 사용하여 <see cref="T:System.ServiceModel.DomainServices.Server.ValidationResultInfo"></see> 클래스의 새 인스턴스를 초기화합니다.</summary>
+			<param name="errorCode">사용자 지정 오류 코드입니다.</param>
+			<param name="stackTrace">오류 스택 추적입니다.</param>
+			<param name="message">지역화된 오류 메시지입니다.</param>
+			<param name="sourceMemberNames">오류가 발생한 멤버의 이름 컬렉션입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ValidationResultInfo.GetHashCode">
+			<summary>이 개체에 대한 해시 코드를 반환합니다.</summary>
+			<returns>이 개체의 해시 코드입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ValidationResultInfo.ErrorCode">
+			<summary>사용자 지정 오류 코드를 가져오거나 설정합니다.</summary>
+			<returns>사용자 지정 오류 코드입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ValidationResultInfo.Message">
+			<summary>오류 메시지를 가져오거나 설정합니다.</summary>
+			<returns>오류 메시지입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ValidationResultInfo.SourceMemberNames">
+			<summary>오류가 발생한 멤버의 이름을 가져오거나 설정합니다.</summary>
+			<returns>오류가 발생한 멤버의 이름입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ValidationResultInfo.StackTrace">
+			<summary>오류의 스택 추적을 가져오거나 설정합니다.</summary>
+			<returns>오류의 스택 추적입니다.</returns>
+		</member>
+		<member name="N:System.ServiceModel.DomainServices.Server.ApplicationServices">
+			<summary>인증, 역할 및 프로필을 도메인 서비스로 구현하기 위한 클래스를 제공합니다.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1">
+			<summary>인증 도메인을 캡슐화하는 기본 도메인 서비스를 제공합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.ClearAuthenticationToken">
+			<summary>발급된 인증 토큰을 지웁니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.CreateUser">
+			<summary>T의 새 인스턴스를 만들고 기본값을 사용하여 초기화합니다.</summary>
+			<returns>T의 새 인스턴스입니다.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.GetAnonymousUser">
+			<summary>익명 사용자를 가져옵니다.</summary>
+			<returns>익명 사용자입니다. 이 값은 null이 되지 않습니다.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.GetAuthenticatedUser(System.Security.Principal.IPrincipal)">
+			<summary>인증된 보안 주체의 사용자를 가져옵니다.</summary>
+			<returns>인증된 보안 주체의 사용자입니다. 이 값은 null이 되지 않습니다.</returns>
+			<param name="principal">사용자를 가져올 보안 주체입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.GetUser">
+			<summary>현재 사용자의 보안 주체와 프로필을 가져옵니다.</summary>
+			<returns>단일 사용자가 포함된 열거입니다.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.IssueAuthenticationToken(System.Security.Principal.IPrincipal,System.Boolean)">
+			<summary>인증된 보안 주체에 대한 토큰을 발급합니다.</summary>
+			<param name="principal">인증된 보안 주체입니다.</param>
+			<param name="isPersistent">세션 간에 토큰을 지속할지 여부를 나타내는 값입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.Login(System.String,System.String,System.Boolean,System.String)">
+			<summary>지정된 이름 및 암호를 사용하여 사용자를 인증하고 반환합니다.</summary>
+			<returns>단일 사용자이거나, 인증에 실패한 경우 null입니다.</returns>
+			<param name="customData">선택적 구현별 데이터입니다. 이 기본 클래스에서는 사용되지 않습니다.</param>
+			<param name="userName">인증할 사용자와 연결된 사용자 이름입니다.</param>
+			<param name="isPersistent">세션 간에 인증을 지속할지 여부를 나타내는 값입니다.</param>
+			<param name="password">인증할 사용자와 연결된 암호입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.Logout">
+			<summary>인증된 사용자를 로그아웃합니다.</summary>
+			<returns>단일 기본 사용자입니다.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.UpdateUser(`0)">
+			<summary>인증된 사용자의 프로필을 업데이트합니다.</summary>
+			<param name="user">업데이트된 사용자입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.UpdateUserCore(`0)">
+			<summary>인증된 ID의 사용자 데이터를 업데이트합니다.</summary>
+			<param name="user">업데이트된 사용자입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.ValidateUser(System.String,System.String)">
+			<summary>제공된 사용자 이름과 암호가 유효한지 확인합니다.</summary>
+			<returns>사용자가 올바르면 true이고, 그렇지 않으면 false입니다.</returns>
+			<param name="userName">유효성을 검사할 사용자의 이름입니다.</param>
+			<param name="password">지정된 사용자의 암호입니다.</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationServiceAttribute">
+			<summary>도메인 서비스를 인증 서비스로 지정합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationServiceAttribute.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationServiceAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1">
+			<summary>인증 도메인을 캡슐화하는 도메인 서비스 인스턴스에 대한 메서드를 정의합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1.GetUser">
+			<summary>현재 사용자의 보안 주체와 프로필을 검색합니다.</summary>
+			<returns>단일 사용자가 포함된 열거입니다. 사용자가 인증되지 않은 경우 익명 사용자가 반환됩니다.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1.Login(System.String,System.String,System.Boolean,System.String)">
+			<summary>지정된 이름 및 암호를 사용하여 사용자를 인증하고 반환합니다.</summary>
+			<returns>단일 사용자이거나, 인증에 실패한 경우 null입니다.</returns>
+			<param name="customData">선택적 구현별 데이터입니다.</param>
+			<param name="userName">인증할 사용자와 연결된 사용자 이름입니다.</param>
+			<param name="isPersistent">세션 간에 인증이 지속되면 true이고, 그렇지 않으면 false입니다.</param>
+			<param name="password">인증할 사용자와 연결된 암호입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1.Logout">
+			<summary>인증된 사용자를 로그아웃합니다.</summary>
+			<returns>단일 기본 사용자입니다.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1.UpdateUser(`0)">
+			<summary>인증된 사용자의 프로필을 업데이트합니다.</summary>
+			<param name="user">업데이트된 사용자입니다.</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.IUser">
+			<summary>보안 주체 값을 클라이언트에 전달하는 사용자 엔터티에 대한 메서드를 정의합니다.</summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.IUser.Name">
+			<summary>이름을 가져오거나 설정합니다.</summary>
+			<returns>사용자의 이름입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.IUser.Roles">
+			<summary>사용자 역할을 가져오거나 설정합니다.</summary>
+			<returns>사용자 역할입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute">
+			<summary>ASP.NET 프로필에서 속성이 지원되는 방법을 설명합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute.Alias">
+			<summary>ASP.NET 프로필의 속성을 지원하는 멤버의 이름을 가져오거나 설정합니다.</summary>
+			<returns>ASP.NET 프로필의 속성을 지원하는 멤버의 이름입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute.IsExcluded">
+			<summary>프로필 멤버가 속성을 지원하는지 여부를 나타내는 값을 가져오거나 설정합니다.</summary>
+			<returns>프로필 멤버가 속성을 지원하지 않으면 true이고, 그렇지 않으면 false입니다.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase">
+			<summary>보안 주체 값을 클라이언트에 전달하는 사용자 엔터티의 기본 클래스 역할을 합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase"></see> 클래스의 새 인스턴스를 초기화합니다. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.IsInRole(System.String)">
+			<summary>현재 사용자가 지정한 역할에 속하는지 여부를 확인합니다.</summary>
+			<returns>현재 사용자가 지정된 역할의 멤버이면 true이고, 그렇지 않으면 false입니다.</returns>
+			<param name="role">멤버 자격을 확인할 역할의 이름입니다.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.IsAuthenticated">
+			<summary>사용자가 인증되었는지 여부를 나타내는 값을 가져옵니다.</summary>
+			<returns><see cref="P:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.Name"></see>이 null이 아니거나 비어 있지 않으면 true이고, 그렇지 않으면 false입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.Name">
+			<summary>사용자 이름을 가져오거나 설정합니다.</summary>
+			<returns>사용자 이름입니다. 기본값은 null입니다.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.Roles">
+			<summary>사용자가 멤버로 속해 있는 역할을 가져오거나 설정합니다.</summary>
+			<returns>사용자가 멤버로 속해 있는 역할입니다. 기본값은 null입니다.</returns>
+		</member>
+	</members>
+</doc>

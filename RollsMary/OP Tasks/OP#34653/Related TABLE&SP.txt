@@ -1,0 +1,10 @@
+INSERT INTO dbo.mLookUp
+ ( wType, wCode,wSeqNo, wTitle, wDescr, wActive, wUpdBy,wUpdDt, wUserLineGrp, wParentCode,wCanEdit, wCanSelect )
+ VALUES
+ ( 'AGENTCREDITLBL', 'HOLDBENEFITSERVICE', 5,   N'ƒö½Y¶YÓö·þ„Õ', N'', 'Y', 1000000000,SYSDATETIME(), N'','','N',   'Y' )
+
+
+
+[spq].[GetAgentCreditLabel]
+[spq].[GetRptCreditControlLabel]
+

@@ -1,0 +1,31 @@
+﻿
+using GemBox.Spreadsheet;
+using System;
+using System.Collections.Specialized;
+
+namespace RollsMary.Data.Infos.Report.OtherReport {
+    public class ExAgentTypeImportDtl_Template : BaseExcelReport, IExcelReport {
+        public ExAgentTypeImportDtl_Template(NameValueCollection valCollect) {
+            __valCollect = valCollect;
+            base.InitParam();
+        }
+        public byte[] ExportExcelReport() {
+
+
+            string _templatePath = __currDirectory + "ExcelTemplate\\ExAGENTTYPEIMPORTDTL_Template.xlsx";
+            ReportInfo _info = new ReportInfo();
+            try {
+
+
+                __excel = ExcelFile.Load(_templatePath);
+                ExcelWorksheet _ws = __excel.Worksheets[0];
+
+                return ExportExcelStream(__excel);
+            } catch (Exception ex) {
+                AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);// SysUtil.WriteEvtLog("error", "ExcelExport-ExportAtRptChipTran excel", ex);
+            }
+            return __streamArr;
+
+        }
+    }
+}

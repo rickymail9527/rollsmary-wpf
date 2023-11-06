@@ -1,0 +1,387 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [util].[spaGetMonthlyInterestWorkList_GenPass]
+(
+	/*
+						
+		exec [spqGetMonthlyInterestWorkList] 0, '2014-02-04 00:00:00','I',''				
+		exec [spqGetMonthlyInterestWorkList] 0, '2014-03-01 00:00:00','I',''	
+		exec [spqGetMonthlyInterestWorkList] 0,'mac01',  '2014-02-09 00:00:00','I','V'	
+		exec [spqGetMonthlyInterestWorkList] 0, 'mac01', '2014-11-21 00:00:00','I',''	
+		exec [spqGetMonthlyInterestWorkList] 0,'mac01', '2014-03-09 00:00:00','A',''	
+	*/
+	
+	--@pShowInterestDay	NVARCHAR(1),--A= Show All Day 
+	
+	@pLineGrp nvarchar(10)
+
+)
+AS
+BEGIN
+	SET NOCOUNT ON;
+ DECLARE 
+	@pCompNo			INT = 0,
+	@pLocationGrp varchar(15) = 'mac01',
+	@pStatus			VARCHAR(1) = 'A',--A = 尚未派息   S = 已派息	T = 只顯示取消派息 I =只顯示尚未派息及已派息
+	@pAction VARCHAR(1) = 'N', -- Y = ReGen Use 當時 Recode   N = Use MonthlyInterest Record
+    @pDate				DATETIME2,
+	@sCompNo			INT = 0
+
+
+	IF (@pLineGrp = '') BEGIN
+		SET @sCompNo = 10
+
+	END
+
+	IF (@pLineGrp = 'V') BEGIN
+		SET @sCompNo = 16
+
+	END
+
+	IF (@pLineGrp = 'F') BEGIN
+		SET @sCompNo = 21
+
+	END
+
+	IF (@pLineGrp = 'I') BEGIN
+		SET @sCompNo = 21
+
+	END
+
+	IF (@pLineGrp = 'P') BEGIN
+		SET @sCompNo = 16
+
+	END
+
+	IF (@pLineGrp = 'U') BEGIN
+		SET @sCompNo = 26
+
+	END
+
+	IF (@pLineGrp = 'H') BEGIN
+		SET @sCompNo = 21
+
+	END
+
+	IF (@pLineGrp = 'R') BEGIN
+		SET @sCompNo = 19
+
+	END
+
+	IF (@pLineGrp = 'Q') BEGIN
+		SET @sCompNo = 24
+
+	END
+
+	IF (@pLineGrp = 'N') BEGIN
+		SET @sCompNo = 21
+
+	END
+
+ CREATE TABLE  #MonthlyInterestWorkList (
+			RowID					BIGINT,
+			wCapitalTranRID			BIGINT,
+			wAgentCodeIn varchar(14), 
+			wAgentCode				NVARCHAR(20) ,
+			wAgentCName				NVARCHAR(30) ,
+			wAgentCode_Display		NVARCHAR(40) , 
+			wCustomerRID			BIGINT,
+			wCurrCode varchar(3),
+			wCustCName				NVARCHAR(30) ,
+			wCompNo					INT,
+			wCompName				NVARCHAR(30),
+			--wMonthlyInterestDay		NVARCHAR(1),	--是否派息日
+			wRefNo varchar(15),
+			wOrgDate				DATETIME2,	     --存入日期
+			wInterestDate			DATETIME2,	     --派息日期
+			wCapitalAmount			NUMERIC(18, 4),  --本金
+			wRate					NUMERIC(7, 4),	 --息率
+			wInterestAmount			NUMERIC(18, 4),  --派息
+			wTtlPenalty				NUMERIC(18, 4),  --罸息
+			wChargePenalty			NUMERIC(18, 4),  --扣減罸息
+			wRealPenalty			NUMERIC(18, 4),  --尚餘罸息
+			wRealInterestAmount		NUMERIC(18, 4),	 --實出利息
+			wConfrimInterestAmount	NUMERIC(18, 4),	 --確認派息
+			wConfrimPenalty			NUMERIC(18, 4),	 --確認罸息
+			wPenaltyID				BIGINT,
+			wRemark					NVARCHAR(1000),
+			wStatus					NVARCHAR(1),
+			wUpdByCName				NVARCHAR(30)COLLATE Chinese_Taiwan_Stroke_CI_AS ,
+			wUpdDt					DATETIME2
+			
+			
+	);
+
+DECLARE @VarDate Datetime2 = '2014-01-30 00:00:00.0000000'
+
+WHILE @VarDate <= '2015-1-31 00:00:00.000'
+BEGIN
+
+	SET @pDate = @VarDate
+	DECLARE @sYearMth varchar(6), @sDefaultMainCompNo INT
+    -- 
+	IF @pCompNo=0 BEGIN
+		SET @sDefaultMainCompNo=dbo.fnGetMainCompNo(null, @pLocationGrp)
+	END
+	ELSE BEGIN
+			SET @sDefaultMainCompNo=@pCompNo
+	END
+	DECLARE @sDate	DATE
+	SET @sDate = CONVERT(DATE,@pDate)
+	SELECT @sYearMth=wYear+wMonth FROM mSettlePeriod WHERE wCompNo = @sDefaultMainCompNo And @sDate between wStartDate And wEndDate 
+	IF  @sYearMth is Null BEGIN
+		SET @sYearMth=CAST(YEAR(@pDate) as VARCHAR(4)) +  RIGHT ('0'+convert(VARCHAR(2), DATEPART(mm, @pDate)),2 )
+	END 
+	----
+	
+	IF (@pStatus = 'A' OR @pStatus='I') BEGIN
+		-- GET 尚餘罸息
+			SELECT 
+				ip.wAgentCodeIn, convert(NUMERIC(18,4),isnull(sum(ip.wCurPenalty),0) - isnull(sum(ip.wTotSettleAmt),0)) as wPenalty
+			INTO #sTmpIOUPenaltyList
+			FROM  
+				eIOUPenalty ip		
+			inner join 
+				mAgent ag on ag.wAgentCodeIn = ip.wAgentCodeIn
+			left join 
+				mCompany mc on ip.wCompNo = mc.wCompNo
+			WHERE 
+				ip.wActionType = '' 
+				and ip.wDisable_Current != 1 
+				and ip.wDisable_Permanent != 1
+				and (ip.wStatus = 'O' or ip.wLastSettleDate is null or ip.wLastSettleDate > @pDate)
+				and (@pCompNo=0 or ip.wCompNo=@pCompNo)
+				and (ip.wMType='IOU')
+				and (@pLineGrp = '' or (ag.wLineGrp = @pLineGrp or ag.wViewGrp = @pLineGrp))
+				and (@pLocationGrp = '' or mc.wLocationGrp = @pLocationGrp)
+			GROUP BY 
+				ip.wAgentCodeIn
+			HAVING 
+				(isnull(SUM(ip.wCurPenalty),0)- isnull(SUM(ip.wTotSettleAmt),0))<>0
+		
+			--GET 尚未派月息記錄
+			INSERT INTO #MonthlyInterestWorkList
+			SELECT 
+				isnull(emi.RowID,-1) as RowID,
+				ect.RowID as wCapitalTranRID,
+				ag.wAgentCodeIn,
+				ag.wAgentCode,
+				wAgentCode_Display,
+				ag.wCName as wAgentCName,
+				ect.wCustomerRid,
+				ect.wCurrCode,
+				mc.wCustCName,
+				ect.wCompNo,
+				mcp.wCName as wCompName,
+				--CASE WHEN 
+				--		CASE WHEN
+				--			DAY(ect.wOrgDate)>DAY(DATEADD(DD,-1,@pDate)) and DAY(@pDate)=1 and DATEADD (MM ,DATEDIFF(MONTH,Convert(Date,ect.wOrgDate),Convert(Date,DATEADD(DD,-1,@pDate))), Convert(Date,ect.wOrgDate)) = Convert(Date,DATEADD(DD,-1,@pDate))  
+				--		THEN
+				--			CONVERT(VARCHAR(25),DATEADD(dd,-(DAY(DATEADD (MM ,DATEDIFF(MONTH,Convert(Date,ect.wOrgDate),Convert(Date,@pDate)), Convert(Date,ect.wOrgDate)))-1),DATEADD (MM ,DATEDIFF(MONTH,Convert(Date,ect.wOrgDate),Convert(Date,@pDate)), Convert(Date,ect.wOrgDate))),101)
+				--		WHEN 
+				--			DAY(ect.wOrgDate)>DAY(@pDate)
+				--		THEN	
+				--			DATEADD(DD,1,DATEADD (MM ,DATEDIFF(MONTH,Convert(Date,ect.wOrgDate),Convert(Date,@pDate)), Convert(Date,ect.wOrgDate)))
+				--		ELSE
+				--			DATEADD (MM ,DATEDIFF(MONTH,Convert(Date,ect.wOrgDate),Convert(Date,@pDate)), Convert(Date,ect.wOrgDate))
+				--		END 
+				--		=Convert(Date,@pDate)  
+				--	THEN 
+				--		'Y'
+				--	ELSE 
+				--		'N' 
+				--	END  as wMonthlyInterestDay, -- 到派息日會顯示Y
+				ect.wRefNo,
+				ect.wOrgDate, 
+				CASE WHEN
+					--IF @sDate = 1 號 ,就拿番大過上一個月最後一天的月息單出來 example: 月息單日期是 31/1 二月份的月息 會於 1/3 顯示
+					DAY(@sDate)=1 and DAY(ect.wOrgDate)>DAY(DATEADD(DD,-1,@sDate)) and DATEADD (MM ,DATEDIFF(MONTH,Convert(Date,ect.wOrgDate),DATEADD(DD,-1,@sDate)), Convert(Date,ect.wOrgDate)) = DATEADD(DD,-1,@sDate)  
+				THEN
+					CONVERT(VARCHAR(25),DATEADD(dd,-(DAY(DATEADD (MM ,DATEDIFF(MONTH,Convert(Date,ect.wOrgDate),@sDate), Convert(Date,ect.wOrgDate)))-1),DATEADD (MM ,DATEDIFF(MONTH,Convert(Date,ect.wOrgDate),@sDate), Convert(Date,ect.wOrgDate))),101)
+				WHEN 
+					--If 該月只有28號, 就不顯示存款日期是29 以後的單出來 只顯示到28號
+					DAY(ect.wOrgDate)>DAY(@pDate)
+				THEN	
+					DATEADD(DD,1,DATEADD (MM ,DATEDIFF(MONTH,Convert(Date,ect.wOrgDate),@sDate), Convert(Date,ect.wOrgDate)))
+				ELSE
+					DATEADD (MM ,DATEDIFF(MONTH,Convert(Date,ect.wOrgDate),@sDate), Convert(Date,ect.wOrgDate))
+				END 
+				
+				 as wInterestDate,
+				wCapitalAmount = CASE WHEN isnull(emi.RowID, - 1) = - 1 OR @pAction = 'N' THEN Convert(NUMERIC(18, 4), ect.wAmount) ELSE emi.wCapitalAmount END,
+				ect.wRate, 
+				
+				wInterestAmount = 
+				CASE WHEN isnull(emi.RowID, - 1) = - 1 OR @pAction = 'Y' THEN 
+				Convert(NUMERIC(18,4),isnull(ect.wAmount,0) * (isnull(ect.wRate,0)/100)) 
+				ELSE  emi.wInterestAmount END,
+				wTtlPenalty = 
+				CASE WHEN isnull(emi.RowID, - 1) = - 1 OR @pAction = 'Y' THEN 
+				Convert(NUMERIC(18,4),isnull(wPenalty,0))  
+				ELSE emi.wTtlPenalty END,
+				CASE WHEN isnull(emi.RowID,-1) = -1 OR @pAction = 'Y' THEN  Convert(NUMERIC(18,4),0) ELSE emi.wChargePenalty END as wChargePenalty,
+				Convert(NUMERIC(18,4),0) as wRealPenalty,
+				Convert(NUMERIC(18,4),0) as wRealInterestAmount,
+				CASE WHEN isnull(emi.RowID,-1) = -1 OR @pAction = 'Y' THEN  Convert(NUMERIC(18,4),0) ELSE emi.wConfrimInterestAmount END as wConfrimInterestAmount,
+				CASE WHEN isnull(emi.RowID,-1) = -1 OR @pAction = 'Y' THEN  Convert(NUMERIC(18,4),0) ELSE emi.wConfrimPenalty END as wConfrimPenalty,
+				CASE WHEN isnull(emi.RowID,-1) = -1 OR @pAction = 'Y' THEN  0 ELSE emi.wPenaltyID END as wPenaltyID,
+				CASE WHEN isnull(emi.RowID,-1) = -1 OR @pAction = 'Y' THEN  '' ELSE emi.wRemark END as wRemark,
+				CASE WHEN isnull(emi.RowID,-1) = -1 OR @pAction = 'Y' THEN  'N' ELSE emi.wStatus END as wStatus,
+				CASE WHEN isnull(emi.RowID,-1) = -1 OR @pAction = 'Y' THEN  null ELSE uu.wCName END as wUpdByCName,
+				CASE WHEN isnull(emi.RowID,-1) = -1 OR @pAction = 'Y' THEN  null ELSE emi.wUpdDt END as wUpdDt
+			
+			FROM 
+				eCapitalTran ect 
+			left join
+				mCustomer mc on ect.wCustomerRid=mc.RowID
+			left join 
+				mCompany mcp on ect.wCompNo = mcp.wCompNo
+			inner join
+				mAgent ag on ag.wAgentCodeIn = ect.wAgentCodeIn
+			left join
+				#sTmpIOUPenaltyList tioupl on ect.wAgentCodeIn=tioupl.wAgentCodeIn
+			inner join
+				mCompanyLineGrp as mclg on mclg.wCompNo = ect.wCompNo and mclg.wLineGrp=@pLineGrp
+			inner join
+				mCompanyLineGrp as mclgt on mclgt.wCompNo = ect.wCompNo and mclgt.wLineGrp=''
+			left join 
+				eMonthlyInterest as emi on ect.RowID=emi.wCapitalTranRID and convert(date, emi.wInterestDate)=@sDate and emi.wStatus='A'
+			left outer join
+				dbo.mUsr AS uu ON emi.wUpdBy = uu.RowID
+			WHERE 
+				ect.wType='M' 
+			and 
+				(ect.wStatus='O' or  Convert(Date,ect.wLastSettleDate) >@sDate)
+			and 
+				ect.wTranType='CS' 
+			and 
+				(@pCompNo=0 or ect.wCompNo=@pCompNo)
+			and 
+				ect.RowID not in (SELECT wCapitalTranRID FROM eMonthlyInterest Where wStatus='S' and convert(date, wInterestDate)=@sDate)
+			and 
+				Convert(Date, DateAdd (MM ,1,ect.wOrgDate)) <= @sDate
+			and
+				(mclg.wEffectYearMth <= @sYearMth And (mclg.wExpireYearMth='' or mclg.wExpireYearMth>=@sYearMth) ) 
+			and 
+				(mclgt.wEffectYearMth <= @sYearMth And (mclgt.wExpireYearMth='' or mclgt.wExpireYearMth>=@sYearMth) ) 
+			and 
+				(
+						(@pLineGrp =''
+					and 
+						ISNULL(mclg.wCounterExcludeLineGrp, '') not like  '%' + ISNULL(ag.wLineGrp, 'X') +'%'
+					and
+						ISNULL(mclg.wCounterExcludeLineGrp, '') not like  '%' + ISNULL(ag.wViewGrp, 'X') +'%'
+					--and 
+					--	mclg.wLineGrp=''
+					)
+				or
+						(@pLineGrp !=''
+					and 
+						--Exclude Mix Counter LineGrp
+						(ISNULL(mclgt.wCounterExcludeLineGrp, '') like '%' + ISNULL(ag.wLineGrp, 'X') +'%'  Or
+						 ISNULL(mclgt.wCounterExcludeLineGrp, '') like '%' + ISNULL(ag.wViewGrp, 'X') +'%')
+					--and 
+					--	mclg.wLineGrp=@pLineGrp
+						)
+				)
+			and 
+					((@pLineGrp = '' ) 
+						Or (ag.wLineGrp = @pLineGrp Or ag.wViewGrp = @pLineGrp))
+			and 
+				(@pLocationGrp = '' or mcp.wLocationGrp = @pLocationGrp)
+			AND ISNULL(emi.wStatus,'') != 'A'
+			--SELECT * FROM #MonthlyInterestWorkList ORDER BY wRefNo
+			DELETE FROM #MonthlyInterestWorkList WHERE Convert(Date,wInterestDate)  != @sDate
+
+		--計萛每張月息單的實出月息及所扣罸息
+		DECLARE @stmpPenalty			as NUMERIC(18, 4),
+				@sCapitalTranRID		as BIGINT,
+				@sAgentCodeIn varchar(14), 
+				@sInterestAmount		as NUMERIC(18, 4),
+				--@sMonthlyInterestDay	as NVARCHAR(1),
+				--Update Field
+				@sRealInterestAmount	as NUMERIC(18, 4),
+				@sChargePenalty			as NUMERIC(18, 4),
+				@sRealPenalty			as NUMERIC(18, 4)
+
+		DECLARE cuCapitalTran CURSOR FORWARD_ONLY FOR
+				SELECT wCapitalTranRID,wAgentCodeIn,wInterestAmount FROM #MonthlyInterestWorkList ORDER BY wAgentCodeIn,wOrgDate
+
+			OPEN cuCapitalTran
+			FETCH NEXT FROM cuCapitalTran INTO @sCapitalTranRID,@sAgentCodeIn, @sInterestAmount
+			WHILE (@@FETCH_STATUS = 0) BEGIN
+				SET @stmpPenalty=0
+				SELECT @stmpPenalty =  wPenalty FROM #sTmpIOUPenaltyList WHERE wAgentCodeIn=@sAgentCodeIn
+
+				
+					SET @sRealInterestAmount =@sInterestAmount - @stmpPenalty 
+					IF @sRealInterestAmount <= 0 BEGIN
+						SET @sChargePenalty = @sInterestAmount
+						SET @sRealPenalty = @sRealInterestAmount * -1
+						SET @sRealInterestAmount = 0
+					END
+					ELSE BEGIN
+						SET @sChargePenalty = @stmpPenalty
+						SET @sRealPenalty = 0
+					END
+					UPDATE #sTmpIOUPenaltyList SET wPenalty = @sRealPenalty WHERE wAgentCodeIn = @sAgentCodeIn
+				
+
+				UPDATE #MonthlyInterestWorkList SET wChargePenalty = @sChargePenalty,wRealPenalty = @sRealPenalty , wRealInterestAmount = @sRealInterestAmount WHERE wCapitalTranRID = @sCapitalTranRID
+
+				FETCH NEXT FROM cuCapitalTran INTO @sCapitalTranRID,@sAgentCodeIn, @sInterestAmount
+		END
+			CLOSE cuCapitalTran
+			DEALLOCATE cuCapitalTran
+				--Update 實際罸息及實際月息 到
+				UPDATE #MonthlyInterestWorkList SET wConfrimInterestAmount = wRealInterestAmount, wConfrimPenalty = wChargePenalty, wStatus='A' WHERE wStatus='N'
+				
+		
+	END
+	
+	
+
+	INSERT INTO eMonthlyInterest
+	(
+	    --RowID - this column value is auto-generated
+	    wCompNo,wCageCodeIn, wShift,wAgentCodeIn,wCapitalTranRid,wCustomerRid,wRefNo,
+	    wDepositDateTime,wInterestDate,wCapitalAmount,wRate,wInterestAmount,
+	    wTtlPenalty,wChargePenalty,wRealPenalty,
+	    wRealInterestAmount,wConfrimInterestAmount, wConfrimPenalty,
+	    wPeriodCodeIn,wCurDateTime,wRemark,wStatus,wCrtBy,
+	    wUpdBy,wUpdDt,wPenaltyID,wCurrCode,wFxRate,wYearMth,
+	    wTtlRolling,wPoint,wTtlCapitalAmount,wIsPartialPoint
+	)
+	SELECT 
+			@sCompNo,CAST((@sCompNo * CAST(100000000 AS bigint))+1 AS bigint),1,wAgentCodeIn,wCapitalTranRid,wCustomerRid,wRefNo,
+			wOrgDate,wInterestDate,wCapitalAmount,wRate,wInterestAmount,
+			wTtlPenalty,wChargePenalty,wRealPenalty,
+			wRealInterestAmount,wConfrimInterestAmount,	wConfrimPenalty,
+			CAST (@sCompNo AS nvarchar(2)) + '_' +  convert(varchar(6), getdate(), 112)+ '_' + '00',GETDATE(),wRemark,wStatus,0,
+			0,GETDATE(),NULL,wCurrCode,1,'',
+			0,0,0,'N'
+		FROM #MonthlyInterestWorkList tct 
+		
+		
+
+	
+IF OBJECT_ID('tempdb..#sTmpIOUPenaltyList') IS NOT NULL
+		DROP TABLE #sTmpIOUPenaltyList
+	
+  
+  
+  SET @VarDate = DATEADD(DAY, 1, @VarDate)
+END 
+
+
+IF OBJECT_ID('tempdb..#MonthlyInterestWorkList') IS NOT NULL
+		DROP TABLE #MonthlyInterestWorkList	
+END
+
+
+
+
+
+GO

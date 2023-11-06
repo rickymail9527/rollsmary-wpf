@@ -1,0 +1,18 @@
+﻿1.[SUNERP].[spq].[GetRptTelebetTips]
+
+2.Insert data to table:
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd = 'RTELEBETTIPSSCMV3RPT')
+BEGIN
+	INSERT INTO dbo.mFunction(wFunctionCd,wParentCd,wNamespace,wActionType,wStatus,wDllName,wSort,wChkStaffCard,wChkActionCode,wChkAuthStaffCard,wChkAuthActionCode,wChkIVR,wIsKeepLog,wReqAgentLock,wDesc)
+	SELECT 'RTELEBETTIPSSCMV3RPT','SCMV3RPT','RollsMary.Report.View.ReportSummaryView','EXPORT','A','RollsMary.Report.dll',7,'Y','N','N','N','N','Y','N',N'' UNION ALL
+	SELECT 'RTELEBETTIPSSCMV3RPT','SCMV3RPT','RollsMary.Report.View.ReportSummaryView','REPORT','A','RollsMary.Report.dll',7,'N','N','N','N','N','Y','N',N'' 
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mParam WHERE wFunctionCd = 'RTELEBETTIPSSCMV3RPT')
+BEGIN
+	INSERT INTO dbo.mParam(wFunctionCd,wParamName,wLabelName,wParamType,wDesc,wSourceType,wSource,wInputValidation,wIsNull,wInternalRemark,wHasAllOption,wSort)
+	SELECT 'RTELEBETTIPSSCMV3RPT','pAgentCodeIn={0}&pAgentCode={1}','txtAgentCode','UC_AGENT',N'','NULL','NULL','NULL','Y',N'','N',1 UNION ALL
+	SELECT 'RTELEBETTIPSSCMV3RPT','pCurrCode={0}','wCurrCode','COMBOBOX',N'','APP','RollsMary.Report.Helpers.RptOptionLst.CurrCodeLst','NULL','Y',N'貨幣','N',2 UNION ALL
+	SELECT 'RTELEBETTIPSSCMV3RPT','pFDate={0}&pTDate={1}','global_txtInputDate','UC_DATE_PT',N'','NULL','NULL','NULL','Y',N'開始日期/至','N',3 
+END

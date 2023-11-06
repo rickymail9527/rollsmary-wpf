@@ -1,0 +1,5 @@
+﻿1.[RollsMary].[spa].[SetSMSDtl]
+2.update SUNERP.dbo.SMSFlowSet data
+UPDATE SUNERP.dbo.SMSFlowSet
+SET Sender = 'membership.sunpeople'
+WHERE SMSType = 'ROLLINGDAILY_V3' AND FlowType = 'MANAGE'

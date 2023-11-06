@@ -1,0 +1,7 @@
+CREATE TABLE [dbo].[Test_2]
+(
+[Val_B] [int] NOT NULL
+)
+GO
+ALTER TABLE [dbo].[Test_2] ADD CONSTRAINT [PK_Test_2] PRIMARY KEY CLUSTERED ([Val_B])
+GO

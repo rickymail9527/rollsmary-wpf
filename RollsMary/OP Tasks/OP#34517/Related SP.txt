@@ -1,0 +1,4 @@
+﻿OP#34517 FEATURE [新會籍] Limo API 更新
+
+1.[RollsMary].[apiGet].[LIMO_GetCustomerProfile]
+2.[RollsMary].[apiGet].[LIMO_GetCustomerProfileByAgentCodeIn]

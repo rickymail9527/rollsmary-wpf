@@ -1,0 +1,8 @@
+INSERT INTO dbo.mFunction values ('CURRENCY_RATE_LST_BATCH', 'SYSTEM', 'RollsMary.Master.View.CurrencyRateBatchLstView', 'EDIT', 'A', 'RollsMary.Master.dll', 3, 'N', 'N', 'N', 'N', 'N', 'N', 'N', NULL )
+INSERT INTO dbo.mFunction values ('CURRENCY_RATE_LST_BATCH', 'SYSTEM', 'RollsMary.Master.View.CurrencyRateBatchLstView', 'INSERT', 'A', 'RollsMary.Master.dll', 3, 'N', 'N', 'N', 'N', 'N', 'N', 'N', NULL )
+INSERT INTO dbo.mFunction values ('CURRENCY_RATE_LST_BATCH', 'SYSTEM', 'RollsMary.Master.View.CurrencyRateBatchLstView', 'MENU', 'A', 'RollsMary.Master.dll', 8, 'N', 'N', 'N', 'N', 'N', 'N', 'N', NULL )
+INSERT INTO dbo.mFunction values ('CURRENCY_RATE_LST_BATCH', 'SYSTEM', 'RollsMary.Master.View.CurrencyRateBatchLstView', 'SEARCH', 'A', 'RollsMary.Master.dll', 3, 'N', 'N', 'N', 'N', 'N', 'Y', 'N', NULL )
+
+
+
+[spa].[SetCurrencyPeriodBatch]

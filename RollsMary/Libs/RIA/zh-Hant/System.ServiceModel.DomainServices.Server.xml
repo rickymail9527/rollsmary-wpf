@@ -1,0 +1,1116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+	<assembly>
+		<name>System.ServiceModel.DomainServices.Server</name>
+	</assembly>
+	<members>
+		<member name="N:System.ComponentModel.DataAnnotations">
+			<summary>提供用於定義實體類別之中繼資料的屬性類別。</summary>
+		</member>
+		<member name="T:System.ComponentModel.DataAnnotations.AuthorizationAttribute">
+			<summary>當做類別的基底類別，這些類別是用來透過自訂中繼資料控制授權。</summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationAttribute.#ctor">
+			<summary>初始化 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationAttribute"></see> 類別的新執行個體。</summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationAttribute.Authorize(System.Security.Principal.IPrincipal,System.ComponentModel.DataAnnotations.AuthorizationContext)">
+			<summary>判斷是否授權給定主體物件執行給定 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> 所描述的特定作業。</summary>
+			<returns><see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see> 物件，指出允許還是拒絕此作業。允許此作業時傳回 <see cref="F:System.ComponentModel.DataAnnotations.AuthorizationResult.Allowed"></see>。已拒絕要求時傳回非 null 的 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see>。<see cref="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage"></see> 屬性包含顯示給使用者的錯誤訊息。</returns>
+			<param name="authorizationContext"><see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see>，可描述已經要求授權的內容。</param>
+			<param name="principal">要授權的 IPrincipal。</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationAttribute.FormatErrorMessage(System.String)">
+			<summary>針對目前的 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationAttribute"></see> 取得格式化錯誤訊息，以呈現給使用者。</summary>
+			<returns>要呈現給使用者的錯誤訊息。</returns>
+			<param name="operation">已拒絕的作業名稱。</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationAttribute.IsAuthorized(System.Security.Principal.IPrincipal,System.ComponentModel.DataAnnotations.AuthorizationContext)">
+			<summary>實作特有的方法，可判斷是否授權給定 IPrincipal 物件執行給定 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> 物件所描述的特定作業。</summary>
+			<returns><see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see> 物件，指出允許還是拒絕此作業。允許此作業時傳回 <see cref="F:System.ComponentModel.DataAnnotations.AuthorizationResult.Allowed"></see>。已拒絕要求時傳回非 null 的 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see>。<see cref="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage"></see> 屬性包含顯示給使用者的錯誤訊息。</returns>
+			<param name="authorizationContext"><see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see>，可描述已經要求授權的內容。</param>
+			<param name="principal">要授權的 IPrincipal 物件。</param>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage">
+			<summary>取得或設定預定要在 <see cref="P:System.ComponentModel.DataAnnotations.AuthorizationResult.ErrorMessage"></see> 中傳回的常值錯誤訊息或資源索引鍵。</summary>
+			<returns>常值字串或資源索引鍵。</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ResourceType">
+			<summary>取得或設定 Type 來當做 <see cref="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage"></see> 的資源管理員使用。</summary>
+			<returns>要當做資源管理員使用的 Type，如果 <see cref="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage"></see> 包含常值則為 null。</returns>
+		</member>
+		<member name="T:System.ComponentModel.DataAnnotations.AuthorizationContext">
+			<summary>描述正在執行授權的內容。</summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.#ctor(System.IServiceProvider)">
+			<summary>將 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> 類別的新執行個體初始化為範本。</summary>
+			<param name="serviceProvider">可以當做 <see cref="M:System.ComponentModel.DataAnnotations.AuthorizationContext.GetService(System.Type)"></see> 呼叫之委派對象的父項 IServiceProvider。</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.#ctor(System.Object,System.String,System.String,System.ComponentModel.DataAnnotations.AuthorizationContext)">
+			<summary>使用指定的執行個體、作業、作業類型和授權內容，初始化 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> 類別的新執行個體。</summary>
+			<param name="authorizationContext">做為範本使用的現有 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see>。</param>
+			<param name="operationType">需要授權之作業的種類描述，例如「查詢」。</param>
+			<param name="operation">需要授權的作業名稱。</param>
+			<param name="instance">選擇性物件執行個體。</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.#ctor(System.Object,System.String,System.String,System.IServiceProvider,System.Collections.Generic.IDictionary{System.Object,System.Object})">
+			<summary>使用指定的執行個體、作業、作業類型、服務提供者和項目，初始化 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> 類別的新執行個體。</summary>
+			<param name="items">透過 <see cref="P:System.ComponentModel.DataAnnotations.AuthorizationContext.Items"></see> 屬性提供給消費者的選擇性索引鍵/值組集合。如果為 null，將會建立空的字典。如果不是 null，索引鍵/值組的集合將會複製到新的字典中，避免消費者修改原始字典。</param>
+			<param name="operationType">需要授權之作業的種類描述，例如「查詢」。</param>
+			<param name="operation">需要授權的作業名稱。</param>
+			<param name="serviceProvider">呼叫 <see cref="M:System.ComponentModel.DataAnnotations.AuthorizationContext.GetService(System.Type)"></see> 時所要使用的選擇性 IServiceProvider。</param>
+			<param name="instance">選擇性物件執行個體。</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.Dispose">
+			<summary>將 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> 類別目前的執行個體所使用的資源全部釋出。</summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.GetService(System.Type)">
+			<summary>傳回指定之服務型別的服務。</summary>
+			<returns>該服務的執行個體，如果沒有執行個體則為 null。</returns>
+			<param name="serviceType">需要之服務的型別。</param>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.Instance">
+			<summary>取得正在授權的物件執行個體。</summary>
+			<returns>正在授權的物件執行個體。</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.Items">
+			<summary>取得與此內容相關聯之索引鍵/值組的字典。</summary>
+			<returns>與此內容相關聯之索引鍵/值組的字典。</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.Operation">
+			<summary>取得正在授權的作業名稱。</summary>
+			<returns>正在授權的作業名稱。</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.OperationType">
+			<summary>取得字串值，這個值會描述正在授權的作業類型。</summary>
+			<returns>正在授權的作業類型。</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.ServiceContainer">
+			<summary>取得可用於加入、移除及取得授權所使用之服務的 IServiceContainer。</summary>
+			<returns>可用於加入、移除及取得授權所使用之服務的 IServiceContainer。</returns>
+		</member>
+		<member name="T:System.ComponentModel.DataAnnotations.AuthorizationResult">
+			<summary>包含授權要求的結果。</summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationResult.#ctor(System.String)">
+			<summary>初始化 <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see> 類別的新執行個體。</summary>
+			<param name="errorMessage">使用者可見的錯誤訊息。</param>
+		</member>
+		<member name="F:System.ComponentModel.DataAnnotations.AuthorizationResult.Allowed">
+			<summary>表示允許要求的作業。</summary>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationResult.ErrorMessage">
+			<summary>取得可描述拒絕授權之原因的錯誤訊息。</summary>
+			<returns>可描述拒絕授權之原因的錯誤訊息。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ChangeOperation">
+			<summary>指定可以在物件上執行的變更作業。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Delete">
+			<summary>刪除作業。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Insert">
+			<summary>插入作業。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.ChangeOperation.None">
+			<summary>沒有要執行的變更作業。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Update">
+			<summary>更新作業。</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ChangeSet">
+			<summary>表示 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 要處理的一組變更。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.#ctor(System.Collections.Generic.IEnumerable{System.ServiceModel.DomainServices.Server.ChangeSetEntry})">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> 類別的新執行個體。</summary>
+			<param name="changeSetEntries">這個 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> 表示的 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> 物件集合。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.Associate``2(``0,``1,System.Action{``0,``1})">
+			<summary>將指定的實體與存放區實體產生關聯。</summary>
+			<param name="clientEntity">用戶端實體。</param>
+			<param name="storeToClientTransform">實體轉換。這個委派將在 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> 成功提交之後叫用，其用意在於將 storeEntity 值傳回 entity。</param>
+			<param name="storeEntity">資料存放區實體。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetAssociatedChanges``2(``0,System.Linq.Expressions.Expression{System.Func{``0,``1}})">
+			<summary>取得由指定的實體和運算式所指出之關聯的子系集合。</summary>
+			<returns>所指定之關聯的子系集合。</returns>
+			<param name="entity">父執行個體。</param>
+			<param name="expression">表示複合關聯成員的運算式。成員必須以 <see cref="T:System.ComponentModel.DataAnnotations.CompositionAttribute"></see> 加以標記。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetAssociatedChanges``2(``0,System.Linq.Expressions.Expression{System.Func{``0,``1}},System.ServiceModel.DomainServices.Server.ChangeOperation)">
+			<summary>取得由指定的實體、運算式和作業類型所指出之關聯的子系集合。</summary>
+			<returns>所指定之關聯的子系集合。</returns>
+			<param name="operationType">要傳回其變更的作業類型。</param>
+			<param name="entity">父執行個體。</param>
+			<param name="expression">表示複合關聯成員的運算式。成員必須以 <see cref="T:System.ComponentModel.DataAnnotations.CompositionAttribute"></see> 加以標記。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetAssociatedEntities``2(``1)">
+			<summary>取得展示模型實體的集合，這些實體與指定的資料存放區用戶端實體相關聯。</summary>
+			<returns>展示模型實體的集合。</returns>
+			<param name="storeEntity">資料存放區實體。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetChangeOperation(System.Object)">
+			<summary>取得這個 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> 之指定成員的 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeOperation"></see>。</summary>
+			<returns>指定物件的 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeOperation"></see>。如果 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> 未包含指定之物件的作業，則會傳回 <see cref="F:System.ServiceModel.DomainServices.Server.ChangeOperation.None"></see>。</returns>
+			<param name="entity">要取得其狀態的實體。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetOriginal``1(``0)">
+			<summary>取得指定之實體的原始未修改實體。</summary>
+			<returns>指定之 clientEntity 的原始未修改實體。</returns>
+			<param name="clientEntity">用戶端修改的實體。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.Replace``1(``0,``0)">
+			<summary>在 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> 中包含的所有 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> 物件中，以指定的伺服器實體取代指定的用戶端實體。</summary>
+			<param name="clientEntity">用戶端修改的實體。</param>
+			<param name="returnedEntity">取代 clientEntity 的伺服器修改實體。</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSet.ChangeSetEntries">
+			<summary>取得這個 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> 表示的 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> 物件集合。</summary>
+			<returns>這個 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> 表示的 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> 物件集合。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSet.HasError">
+			<summary>取得值，這個值會指出是否有任何 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> 物件發生錯誤。</summary>
+			<returns>如果有任何 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> 物件發生錯誤，則為 true，否則為 false。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry">
+			<summary>表示要在實體上執行的網域作業。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSetEntry.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> 類別的新執行個體。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSetEntry.#ctor(System.Int32,System.Object,System.Object,System.ServiceModel.DomainServices.Server.DomainOperation)">
+			<summary>使用指定的參數，初始化 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> 類別的新執行個體。</summary>
+			<param name="operation">要執行的作業。</param>
+			<param name="originalEntity">原始的實體。可以是 null。</param>
+			<param name="entity">實體。</param>
+			<param name="id">實體的用戶端 ID。</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.Associations">
+			<summary>針對實體的每一項關聯取得或設定相關實體的 ID 集合。</summary>
+			<returns>實體的每一項關聯之相關實體的 ID 集合。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.ConflictMembers">
+			<summary>取得或設定相衝突成員的集合。</summary>
+			<returns>相衝突成員的集合。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.Entity">
+			<summary>取得或設定正在操作的實體。</summary>
+			<returns>正在操作的實體。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.EntityActions">
+			<summary>取得或設定自訂方法，這些方法是在實體上做為一組方法名稱/參數集配對叫用。</summary>
+			<returns>實體上叫用的自訂方法集合。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.HasConflict">
+			<summary>取得值，這個值表示 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> 是否包含衝突。</summary>
+			<returns>如果 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> 包含衝突，則為 true，否則為 false。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.HasError">
+			<summary>取得值，這個值表示處理作業期間是否發生任何錯誤。</summary>
+			<returns>如果處理屬性期間發生錯誤，則為 true，否則為 false。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.HasMemberChanges">
+			<summary>取得或設定值，這個值表示這個作業的實體是否有屬性修改。</summary>
+			<returns>如果這個作業的實體有屬性修改，則為 true，否則為 false。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.Id">
+			<summary>取得或設定實體的用戶端 ID。</summary>
+			<returns>實體的用戶端 ID。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.IsDeleteConflict">
+			<summary>取得或設定衝突是否為刪除衝突，這表示實體已不存在於存放區中。</summary>
+			<returns>如果衝突是刪除衝突，則為 true，否則為 false。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.Operation">
+			<summary>取得或設定要在實體上執行的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see>。</summary>
+			<returns>要在實體上執行的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see>。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.OriginalAssociations">
+			<summary>取得或設定 <see cref="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.OriginalEntity"></see> 之每一項關聯的 ID 集合。</summary>
+			<returns><see cref="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.OriginalEntity"></see> 之每一項關聯的 ID 集合。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.OriginalEntity">
+			<summary>取得或設定操作中實體的原始狀態。</summary>
+			<returns>操作中實體的原始狀態。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.StoreEntity">
+			<summary>取得或設定資料存放區中的實體狀態。</summary>
+			<returns>資料存放區中的實體狀態。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.ValidationErrors">
+			<summary>取得或設定在處理作業期間發生的驗證錯誤。</summary>
+			<returns>在處理作業期間發生的驗證錯誤。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.CodeProcessor">
+			<summary>提供基底類別給所有 <see cref="T:System.ServiceModel.DomainServices.Server.CodeProcessor"></see> 實作。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.CodeProcessor.#ctor(System.CodeDom.Compiler.CodeDomProvider)">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.CodeProcessor"></see> 類別的新執行個體。</summary>
+			<param name="codeDomProvider">在 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 程式碼產生期間使用的 <see cref="P:System.ServiceModel.DomainServices.Server.CodeProcessor.CodeDomProvider"></see>。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.CodeProcessor.ProcessGeneratedCode(System.ServiceModel.DomainServices.Server.DomainServiceDescription,System.CodeDom.CodeCompileUnit,System.Collections.Generic.IDictionary{System.Type,System.CodeDom.CodeTypeDeclaration})">
+			<summary>提供後續處理 <see cref="T:System.CodeDom.CodeCompileUnit"></see> 的實作。</summary>
+			<param name="domainServiceDescription"><see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>，用來描述目前正在檢查的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>。</param>
+			<param name="typeMapping">字典，該字典會將 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 及其相關實體類型對應到其對應的 <see cref="T:System.CodeDom.CodeTypeDeclaration"></see>。</param>
+			<param name="codeCompileUnit">要在其中產生 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 用戶端程式碼的 <see cref="T:System.CodeDom.CodeCompileUnit"></see>。</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.CodeProcessor.CodeDomProvider">
+			<summary>取得在 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 程式碼產生期間使用的 <see cref="P:System.ServiceModel.DomainServices.Server.CodeProcessor.CodeDomProvider"></see>。</summary>
+			<returns>在 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 程式碼產生期間使用的 <see cref="P:System.ServiceModel.DomainServices.Server.CodeProcessor.CodeDomProvider"></see>。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DeleteAttribute">
+			<summary>指定 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 方法是刪除方法。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DeleteAttribute.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.DeleteAttribute"></see> 類別的新執行個體。</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainException">
+			<summary>指出網域作業執行期間發生無法復原的錯誤。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor">
+			<summary>以系統提供的錯誤說明訊息，初始化 <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> 類別的新執行個體。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor(System.String)">
+			<summary>使用指定的錯誤說明訊息，初始化 <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> 類別的新執行個體。</summary>
+			<param name="message">當地語系化的錯誤訊息。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor(System.String,System.Exception)">
+			<summary>使用指定的錯誤訊息和造成這個例外狀況的內部例外狀況參考，初始化 <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> 類別的新執行個體。</summary>
+			<param name="message">當地語系化的錯誤訊息。</param>
+			<param name="innerException">造成這個例外狀況的內部例外狀況。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor(System.String,System.Int32)">
+			<summary>初始化擁有指定的錯誤訊息和自訂錯誤碼之 <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> 類別的新執行個體。</summary>
+			<param name="errorCode">例外狀況的自訂錯誤碼。</param>
+			<param name="message">當地語系化的錯誤訊息。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor(System.String,System.Int32,System.Exception)">
+			<summary>初始化擁有指定之錯誤訊息、自訂錯誤碼以及造成這個例外狀況的內部例外狀況參考之 <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> 類別的新執行個體。</summary>
+			<param name="errorCode">例外狀況的自訂錯誤碼。</param>
+			<param name="message">當地語系化的錯誤訊息。</param>
+			<param name="innerException">造成這個例外狀況的內部例外狀況。</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainException.ErrorCode">
+			<summary>取得或設定這個例外狀況的自訂錯誤碼。</summary>
+			<returns>這個例外狀況的自訂錯誤碼。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainOperation">
+			<summary>指定 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 可以執行的作業。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Custom">
+			<summary>指出以延後方式執行的自訂網域作業。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Delete">
+			<summary>指出刪除現有資料的作業。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Insert">
+			<summary>指出插入新資料的作業。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Invoke">
+			<summary>指出叫用時立即執行的自訂網域作業。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.None">
+			<summary>指出沒有要執行的作業。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Query">
+			<summary>指出查詢作業。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Update">
+			<summary>指出更新現有資料的作業。</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry">
+			<summary>表示 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 中的網域作業方法。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationEntry.#ctor(System.Type,System.String,System.ServiceModel.DomainServices.Server.DomainOperation,System.Type,System.Collections.Generic.IEnumerable{System.ServiceModel.DomainServices.Server.DomainOperationParameter},System.ComponentModel.AttributeCollection)">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> 類別的新執行個體。</summary>
+			<param name="attributes">這項作業的方法層級屬性。</param>
+			<param name="domainServiceType">這項作業為其成員的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 類型。</param>
+			<param name="operation">這項作業的類型。</param>
+			<param name="name">這項作業的名稱。</param>
+			<param name="returnType">這項作業的傳回型別。</param>
+			<param name="parameters">這項作業的參數定義。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Invoke(System.ServiceModel.DomainServices.Server.DomainService,System.Object[])">
+			<summary>叫用這個 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>。</summary>
+			<returns>已叫用之方法的傳回值。</returns>
+			<param name="domainService">在其中叫用作業的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 執行個體。</param>
+			<param name="parameters">要傳遞至該方法的參數。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationEntry.ToString">
+			<summary>傳回作業的字串表示。</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> 的字串表示。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.AssociatedType">
+			<summary>取得這個 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see> 操作所在的相關型別。</summary>
+			<returns>若為查詢方法，則為傳回型別的項目型別或單一傳回型別。若為所有其他方法，則為第一個方法參數的型別。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Attributes">
+			<summary>取得作業的屬性。</summary>
+			<returns>作業的屬性集合。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.DomainServiceType">
+			<summary>取得這項作業為其成員的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 類型。</summary>
+			<returns>這項作業為其成員的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 類型。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Name">
+			<summary>取得作業的名稱。</summary>
+			<returns>作業的名稱。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Operation">
+			<summary>取得方法實作的網域作業類型。</summary>
+			<returns>方法實作的網域作業類型。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.OperationAttribute">
+			<summary>取得包含相關的作業中繼資料的屬性。</summary>
+			<returns>包含相關的作業中繼資料的屬性。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Parameters">
+			<summary>取得作業的參數。</summary>
+			<returns>作業的參數。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.ReturnType">
+			<summary>取得作業的傳回型別。</summary>
+			<returns>作業的傳回型別。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainOperationParameter">
+			<summary>表示 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see> 的參數。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationParameter.#ctor(System.String,System.Type,System.ComponentModel.AttributeCollection)">
+			<summary>使用指定的名稱、參數型別和屬性集合，初始化 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationParameter"></see> 類別的新執行個體。</summary>
+			<param name="parameterType">參數的型別。</param>
+			<param name="name">參數名稱。</param>
+			<param name="attributes">參數的屬性集。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationParameter.#ctor(System.String,System.Type,System.ComponentModel.AttributeCollection,System.Boolean)">
+			<summary>使用指定的名稱、參數型別和屬性集合，初始化 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationParameter"></see> 類別的新執行個體，並且指出參數是否為 out 參數。</summary>
+			<param name="parameterType">參數的型別。</param>
+			<param name="name">參數名稱。</param>
+			<param name="attributes">參數的屬性集合。</param>
+			<param name="isOut">如果參數是 out 參數，則為 true，否則為 false。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationParameter.ToString">
+			<summary>傳回參數的字串表示。</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationParameter"></see> 的字串表示。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationParameter.Attributes">
+			<summary>取得參數的屬性集合。</summary>
+			<returns>參數的屬性集合。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationParameter.IsOut">
+			<summary>取得值，這個值表示參數是否為 out 參數。</summary>
+			<returns>如果參數是 out 參數，則為 true，否則為 false。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationParameter.Name">
+			<summary>取得參數的名稱。</summary>
+			<returns>參數名稱。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationParameter.ParameterType">
+			<summary>取得參數的型別。</summary>
+			<returns>參數的型別。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainOperationType">
+			<summary>指定執行中的網域作業類型。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperationType.Invoke">
+			<summary>指定執行中的叫用作業。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperationType.Metadata">
+			<summary>指定執行中的中繼資料分析。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperationType.Query">
+			<summary>指定執行中的查詢作業。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperationType.Submit">
+			<summary>指定執行中的提交作業。</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainService">
+			<summary>提供基底類別給所有 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 實作。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 類別的新執行個體。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.AuthorizeChangeSet">
+			<summary>傳回值，這個值表示使用者是否經過授權可提交指定的 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>。</summary>
+			<returns>如果使用者經授權可提交 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> 則為 true，否則為 false。</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Count``1(System.Linq.IQueryable{``0})">
+			<summary>傳回 IQueryable 中的資料列數。</summary>
+			<returns>如果支援總計數，則為資料列的總數，否則為 -1。</returns>
+			<param name="query">傳回其計數的查詢。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Dispose">
+			<summary>將 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 類別目前的執行個體所使用的資源全部釋出。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Dispose(System.Boolean)">
+			<summary>將 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 類別目前的執行個體所使用的資源全部釋出。</summary>
+			<param name="disposing">如果 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 目前正在處置其資源，則為 true。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.ExecuteChangeSet">
+			<summary>針對 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> 中的每一項作業叫用 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>。</summary>
+			<returns>如果 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> 處理成功，則為 true，否則為 false。</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Initialize(System.ServiceModel.DomainServices.Server.DomainServiceContext)">
+			<summary>初始化這個 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>。</summary>
+			<param name="context">這個 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 執行個體的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see>。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Invoke(System.ServiceModel.DomainServices.Server.InvokeDescription,System.Collections.Generic.IEnumerable{System.ComponentModel.DataAnnotations.ValidationResult}@)">
+			<summary>叫用指定的作業。</summary>
+			<returns>已叫用作業的傳回值。</returns>
+			<param name="validationErrors">輸出參數集合，其中將會加入任何驗證錯誤。如果未發生驗證錯誤，則這個集合會設定為 null。</param>
+			<param name="invokeDescription">要執行之叫用作業的描述。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.IsAuthorized(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object)">
+			<summary>要求指定之 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> 的授權。</summary>
+			<returns>授權的結果。<see cref="F:System.ComponentModel.DataAnnotations.AuthorizationResult.Allowed"></see> 會指出已允許授權要求。任何其他值則表示要求遭拒。</returns>
+			<param name="domainOperationEntry">要授權的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>。</param>
+			<param name="entity">要授權的選用實體執行個體。查詢或判定作業是否可在提交內容外部執行時，可以接受 null。不過，在提交或叫用期間，如果實體執行個體可以使用，則這個值將不會是 null。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.OnError(System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo)">
+			<summary>只要在處理 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 作業期間發生無法復原的錯誤，就會呼叫。</summary>
+			<param name="errorInfo">有關所發生之錯誤的資訊。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.PersistChangeSet">
+			<summary>在叫用 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> 中的所有作業之後完成變更。</summary>
+			<returns>如果 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> 已成功保存則為 true，否則為 false。</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Query(System.ServiceModel.DomainServices.Server.QueryDescription,System.Collections.Generic.IEnumerable{System.ComponentModel.DataAnnotations.ValidationResult}@,System.Int32@)">
+			<summary>執行指定的 <see cref="T:System.ServiceModel.DomainServices.Server.QueryDescription"></see> 所指出的查詢作業。</summary>
+			<returns>查詢結果。如果沒有查詢結果，則為 null。</returns>
+			<param name="validationErrors">這個方法傳回時，會包含驗證錯誤的集合。如果未發生驗證錯誤，則這個參數會是 null。</param>
+			<param name="totalCount">這個方法傳回時，會包含依據指定之查詢的資料列總數，且該查詢不會套用任何分頁。</param>
+			<param name="queryDescription">要執行之查詢的描述。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Submit(System.ServiceModel.DomainServices.Server.ChangeSet)">
+			<summary>透過叫用每一個對應的網域作業，執行指定的 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> 所指出的作業。</summary>
+			<returns>如果提交成功則為 true，否則為 false。</returns>
+			<param name="changeSet">要提交的 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.ValidateChangeSet">
+			<summary>在呼叫 <see cref="M:System.ServiceModel.DomainServices.Server.DomainService.ExecuteChangeSet"></see> 之前先驗證整個 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>。</summary>
+			<returns>如果 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> 中的所有作業都通過驗證，則為 true，否則為 false。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.AuthorizationContext">
+			<summary>取得或設定選擇性的範本 <see cref="P:System.ServiceModel.DomainServices.Server.DomainService.AuthorizationContext"></see>，以便用於 <see cref="M:System.ServiceModel.DomainServices.Server.DomainService.IsAuthorized(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object)"></see>。</summary>
+			<returns>用於 <see cref="M:System.ServiceModel.DomainServices.Server.DomainService.IsAuthorized(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object)"></see> 的範本。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.ChangeSet">
+			<summary>取得目前的 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>。</summary>
+			<returns>目前的 <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>。如果未執行任何變更作業，則為 null。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.Factory">
+			<summary>取得或設定用來建立新 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 執行個體的 <see cref="T:System.ServiceModel.DomainServices.Server.IDomainServiceFactory"></see>。</summary>
+			<returns>用來建立新 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 執行個體的 <see cref="T:System.ServiceModel.DomainServices.Server.IDomainServiceFactory"></see>。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.ServiceContext">
+			<summary>取得這個 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 的作用中 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see>。</summary>
+			<returns>這個 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 的作用中 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see>。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.ServiceDescription">
+			<summary>取得這個 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>。</summary>
+			<returns>這個 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.ValidationContext">
+			<summary>取得或設定選擇性的 <see cref="T:System.ComponentModel.DataAnnotations.ValidationContext"></see>，以便用於 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 叫用的所有驗證作業。</summary>
+			<returns><see cref="T:System.ComponentModel.DataAnnotations.ValidationContext"></see>，用於 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 叫用的所有驗證作業。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceContext">
+			<summary>表示 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 執行之作業的執行環境。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceContext.#ctor(System.IServiceProvider,System.ServiceModel.DomainServices.Server.DomainOperationType)">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see> 類別的新執行個體。</summary>
+			<param name="operationType">正在執行的作業類型。</param>
+			<param name="serviceProvider">服務提供者。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceContext.GetService(System.Type)">
+			<summary>取得指定類型的服務物件。</summary>
+			<returns>serviceType 類型的服務物件；如果沒有 serviceType 類型的服務物件，則為 null。</returns>
+			<param name="serviceType">需要之服務的類型。</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceContext.Operation">
+			<summary>取得正在執行的作業。</summary>
+			<returns>正在執行的作業。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceContext.OperationType">
+			<summary>取得正在執行的作業類型。</summary>
+			<returns>正在執行的作業類型。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceContext.User">
+			<summary>取得這個內容執行個體的使用者。</summary>
+			<returns>這個內容執行個體的使用者。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription">
+			<summary>表示 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 的相關資訊。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.AddOperation(System.ServiceModel.DomainServices.Server.DomainOperationEntry)">
+			<summary>將指定的作業加入至這個描述。</summary>
+			<param name="operation">要加入的作業。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetCustomMethod(System.Type,System.String)">
+			<summary>傳回 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 自訂方法，其中包含與指定之實體類型相關聯的指定名稱。</summary>
+			<returns>自訂方法的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>。如果找不到，則為 null。</returns>
+			<param name="entityType">與自訂方法相關聯的實體類型。</param>
+			<param name="methodName">自訂方法的名稱。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetCustomMethods(System.Type)">
+			<summary>傳回在對應的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 上為指定的實體類型定義的自訂方法集合。</summary>
+			<returns>為指定的實體類型定義的自訂方法集合。</returns>
+			<param name="entityType">與要擷取之自訂方法相關聯的實體類型。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetDescription(System.Type)">
+			<summary>傳回指定之 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 型別的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>。</summary>
+			<returns>所指定網域服務類型的描述。</returns>
+			<param name="domainServiceType">要取得其描述的網域服務類型。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetEntityBaseType(System.Type)">
+			<summary>取得所指定實體類型的基底型別。</summary>
+			<returns>基底型別。如果指定的 entityType 沒有可見的基底型別，則為 null。</returns>
+			<param name="entityType">需要其基底型別的實體類型。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetInvokeOperation(System.String)">
+			<summary>傳回具有指定名稱的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 叫用作業。</summary>
+			<returns>所指定作業名稱的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>。</returns>
+			<param name="operationName">作業的名稱。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetParentAssociations(System.Type)">
+			<summary>傳回構成指定之型別的所有複合關聯。</summary>
+			<returns>每一個父關聯的 <see cref="T:System.ComponentModel.PropertyDescriptor"></see> 執行個體集合。集合可能是空的。</returns>
+			<param name="entityType">要檢查的型別。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetQueryMethod(System.String)">
+			<summary>傳回具有指定名稱的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 查詢方法。</summary>
+			<returns>所指定查詢名稱的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>。</returns>
+			<param name="queryName">查詢的名稱。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetRootEntityType(System.Type)">
+			<summary>傳回指定之實體類型的根類型。</summary>
+			<returns>根的類型；如果指定的 entityType 沒有基底型別，則為 null。</returns>
+			<param name="entityType">需要其根的實體類型。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetSerializationType(System.Type)">
+			<summary>傳回網域服務公開的對應類型 (考慮繼承的情況下)。</summary>
+			<returns>網域服務所公開的對應類型。如果指定的類型不是實體類型，則為 null。</returns>
+			<param name="type">物件的類型。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetSubmitMethod(System.Type,System.ServiceModel.DomainServices.Server.DomainOperation)">
+			<summary>傳回指定之實體類型和 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see> 的提交方法。</summary>
+			<returns>所指定實體類型和 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see> 的提交方法。如果找不到方法，則為 null。</returns>
+			<param name="entityType">實體類型。</param>
+			<param name="operation">要取得其方法的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see> 類型。必須是 <see cref="F:System.ServiceModel.DomainServices.Server.DomainOperation.Insert"></see>、<see cref="F:System.ServiceModel.DomainServices.Server.DomainOperation.Update"></see> 或 <see cref="F:System.ServiceModel.DomainServices.Server.DomainOperation.Delete"></see>。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.IsOperationSupported(System.Type,System.ServiceModel.DomainServices.Server.DomainOperation)">
+			<summary>傳回值，這個值表示是否支援指定之類型的指定變更作業。</summary>
+			<returns>如果支援該作業，則為 true，否則為 false。</returns>
+			<param name="entityType">要檢查的實體類型。</param>
+			<param name="operationType">要檢查的作業類型。必須是 <see cref="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Insert"></see>、<see cref="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Update"></see> 或 <see cref="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Delete"></see>。</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.Attributes">
+			<summary>取得或設定 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 類型上的屬性集合。</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 類型上的屬性集合。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.ComplexTypes">
+			<summary>取得 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 所公開的複雜型別。</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 所公開的複雜型別。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.DomainOperationEntries">
+			<summary>取得 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> 執行個體集合。</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> 執行個體集合。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.DomainServiceType">
+			<summary>取得 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 的類型。</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 的類型。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.EntityTypes">
+			<summary>取得 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 所公開之實體的類型。</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 所公開之實體的類型集合。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.RootEntityTypes">
+			<summary>取得網域服務所公開的所有根實體類型。</summary>
+			<returns>網域服務公開的根實體類型集合。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider">
+			<summary>為 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 建立 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.#ctor(System.Type,System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider)">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see> 類別的新執行個體。</summary>
+			<param name="domainServiceType">這個提供者將建立其描述的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 型別。</param>
+			<param name="parent">現有的父描述提供者。這個值可以是 null。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.CreateDescription">
+			<summary>建立 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>。</summary>
+			<returns>新的空描述。</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.CreateDescription(System.ServiceModel.DomainServices.Server.DomainServiceDescription)">
+			<summary>根據指定的描述建立 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>。</summary>
+			<returns>根據指定之描述的新描述。</returns>
+			<param name="baseDescription">基底描述。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.GetDescription">
+			<summary>傳回 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 型別的描述。</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 型別的描述。</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.GetOperationAttributes(System.ServiceModel.DomainServices.Server.DomainOperationEntry)">
+			<summary>取得所指定作業的屬性集合。</summary>
+			<returns>所指定作業的屬性集合。</returns>
+			<param name="operation">要傳回其屬性的作業。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.GetTypeDescriptor(System.Type,System.ComponentModel.ICustomTypeDescriptor)">
+			<summary>使用指定的父描述元做為基底，取得指定之型別的 TypeDescriptor。</summary>
+			<returns>指定之型別的 TypeDescriptor。</returns>
+			<param name="type">要傳回其描述元的型別。</param>
+			<param name="parent">父描述元。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.IsEntityType(System.Type)">
+			<summary>在網域服務的提供者鏈結中呼叫所有 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see> 物件的 <see cref="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.LookupIsEntityType(System.Type)"></see> 方法，藉此判斷指定的類型是否為實體類型。</summary>
+			<returns>如果類型是實體，則為 true，否則為 false。</returns>
+			<param name="type">要檢查的類型。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.LookupIsEntityType(System.Type)">
+			<summary>判斷指定的類型是否為實體類型。</summary>
+			<returns>如果類型視為實體，則為 true，否則為 false。基底實作會傳回 false。</returns>
+			<param name="type">要檢查的類型。</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute">
+			<summary>指定 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 型別的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see>。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute.#ctor(System.Type)">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute"></see> 類別的新執行個體。</summary>
+			<param name="domainServiceDescriptionProviderType"><see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see> 型別。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute.CreateProvider(System.Type,System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider)">
+			<summary>建立 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see> 類別的執行個體。</summary>
+			<returns>描述提供者。</returns>
+			<param name="domainServiceType">要建立其描述提供者的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 型別。</param>
+			<param name="parent">父提供者。可以是 null。</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute.DomainServiceDescriptionProviderType">
+			<summary>取得 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see> 型別。</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see> 型別。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute.TypeId">
+			<summary>取得這個屬性的唯一識別項。</summary>
+			<returns>這個屬性的唯一識別項。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo">
+			<summary>提供有關處理 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 作業期間所發生無法復原錯誤的資訊。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo.#ctor(System.Exception)">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo"></see> 類別的新執行個體。</summary>
+			<param name="exception">發生的例外狀況。</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo.Error">
+			<summary>取得或設定發生的例外狀況。</summary>
+			<returns>發生的例外狀況。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ExcludeAttribute">
+			<summary>指定實體成員將不會出現在該實體之程式碼產生的用戶端檢視中，而且該值永遠不應傳送至用戶端。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ExcludeAttribute.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.ExcludeAttribute"></see> 類別的新執行個體。</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.IDomainServiceFactory">
+			<summary>提供介面給 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> Factory 實作。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IDomainServiceFactory.CreateDomainService(System.Type,System.ServiceModel.DomainServices.Server.DomainServiceContext)">
+			<summary>建立新的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 執行個體。</summary>
+			<returns><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 執行個體。</returns>
+			<param name="domainServiceType">要建立的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 型別。</param>
+			<param name="context">目前的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see>。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IDomainServiceFactory.ReleaseDomainService(System.ServiceModel.DomainServices.Server.DomainService)">
+			<summary>釋放現有的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 執行個體。</summary>
+			<param name="domainService">要釋放的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 執行個體。</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.IgnoreAttribute">
+			<summary>指定 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 上的方法不是網域作業。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IgnoreAttribute.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.IgnoreAttribute"></see> 類別的新執行個體。</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.IncludeAttribute">
+			<summary>指定關聯應該是任何程式碼產生的用戶端實體的一部分。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IncludeAttribute.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.IncludeAttribute"></see> 類別的新執行個體。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IncludeAttribute.#ctor(System.String,System.String)">
+			<summary>使用指定的成員投射，初始化 <see cref="T:System.ServiceModel.DomainServices.Server.IncludeAttribute"></see> 類別的新執行個體。</summary>
+			<param name="memberName">將以程式碼為投射的成員產生的成員名稱。</param>
+			<param name="path">虛線路徑會指定從套用這個屬性的成員到所要投射之成員的巡覽路徑。投射的成員必須是純量。</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.IncludeAttribute.IsProjection">
+			<summary>取得值，這個值表示這個屬性是否會指定成員投射。</summary>
+			<returns>如果屬性指定成員投射，則為 true，否則為 false。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.IncludeAttribute.MemberName">
+			<summary>取得要投射之目的成員的名稱。</summary>
+			<returns>要投射之目的成員的名稱。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.IncludeAttribute.Path">
+			<summary>取得成員投射路徑。</summary>
+			<returns>成員投射路徑。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.IncludeAttribute.TypeId">
+			<summary>取得這個屬性的唯一識別項。</summary>
+			<returns>這個屬性的唯一識別項。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.InsertAttribute">
+			<summary>指定 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 方法是插入方法。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.InsertAttribute.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.InsertAttribute"></see> 類別的新執行個體。</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.InvokeAttribute">
+			<summary>指定 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 方法為叫用作業。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.InvokeAttribute.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.InvokeAttribute"></see> 類別的新執行個體。</summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.InvokeAttribute.HasSideEffects">
+			<summary>取得或設定值，這個值會指出叫用作業是否有副作用。</summary>
+			<returns>如果作業有副作用，則為 true，否則為 false。預設值為 true。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.InvokeDescription">
+			<summary>表示要由網域服務處理的叫用作業。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.InvokeDescription.#ctor(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object[])">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.InvokeDescription"></see> 類別的新執行個體。</summary>
+			<param name="domainOperationEntry">要處理的叫用作業。</param>
+			<param name="parameterValues">如果需要任何參數值，則為方法的參數值。</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.InvokeDescription.Method">
+			<summary>取得要處理的查詢作業。</summary>
+			<returns>要處理的查詢作業。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.InvokeDescription.ParameterValues">
+			<summary>如果需要任何參數值，則取得方法的參數值。</summary>
+			<returns>方法的參數值。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.OutputCacheAttribute">
+			<summary>提供宣告的方式來啟用輸出快取。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.#ctor(System.ServiceModel.DomainServices.Server.OutputCacheLocation)">
+			<summary>使用指定的 <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheLocation"></see>，初始化 <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheAttribute"></see> 類別的新執行個體。</summary>
+			<param name="location">可以套用快取的位置。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.#ctor(System.String)">
+			<summary>使用指定的快取設定檔，初始化 <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheAttribute"></see> 類別的新執行個體。</summary>
+			<param name="cacheProfile">快取設定的名稱。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.#ctor(System.ServiceModel.DomainServices.Server.OutputCacheLocation,System.Int32)">
+			<summary>使用指定的 <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheLocation"></see> 和持續期間，初始化 <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheAttribute"></see> 類別的新執行個體。</summary>
+			<param name="location">可以套用快取的位置。</param>
+			<param name="duration">應該快取回應的持續時間 (以秒為單位)。</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.CacheProfile">
+			<summary>取得快取設定的名稱。</summary>
+			<returns>快取設定的名稱。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.Duration">
+			<summary>取得應該快取回應的持續時間 (以秒為單位)。</summary>
+			<returns>應該快取回應的持續時間 (以秒為單位)。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.Location">
+			<summary>取得可以套用快取的位置。</summary>
+			<returns>快取內容的位置。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.SqlCacheDependencies">
+			<summary>取得或設定 SQL 快取相依性。</summary>
+			<returns>SQL 快取相依性。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.UseSlidingExpiration">
+			<summary>取得或設定值，這個值會指出持續時間使用的是滑動期限或絕對期限。</summary>
+			<returns>如果持續期間使用的是滑動期限，則為 true；如果使用絕對期限則為 false。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.VaryByHeaders">
+			<summary>取得或設定做為快取回應之依據的標頭。</summary>
+			<returns>做為快取回應之依據的標頭。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.OutputCacheLocation">
+			<summary>指定值，這些值用於控制資源之輸出快取 HTTP 回應的位置。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.Any">
+			<summary>輸出快取可以位在瀏覽器用戶端 (要求的來源)、參予要求的 Proxy 伺服器 (或任何其他的伺服器) 或要求已處理的所在伺服器上。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.Client">
+			<summary>輸出快取位在要求所來自的瀏覽器用戶端。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.Downstream">
+			<summary>輸出快取可以儲存在任何 HTTP 1.1 快取功能裝置中，而不可以儲存在來源伺服器中。這包含 Proxy 伺服器和提出要求的用戶端。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.None">
+			<summary>輸出快取會針對要求的頁面停用。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.Server">
+			<summary>輸出快取位在要求已處理的 Web 伺服器上。</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.ServerAndClient">
+			<summary>輸出快取只可以儲存在原始伺服器或提出要求的用戶端。Proxy 伺服器不能快取回應。</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.QueryAttribute">
+			<summary>指定 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 方法是查詢方法。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.QueryAttribute.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.QueryAttribute"></see> 類別的新執行個體。</summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryAttribute.HasSideEffects">
+			<summary>取得或設定值，這個值會指出查詢方法是否有副作用。</summary>
+			<returns>如果查詢方法有副作用，則為 true，否則為 false。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryAttribute.IsComposable">
+			<summary>取得或設定值，這個值會指出查詢方法是否允許查詢組合。</summary>
+			<returns>如果查詢方法允許查詢組合，則為 true，否則為 false。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryAttribute.IsDefault">
+			<summary>取得或設定值，這個值表示有多個查詢方法可使用時，此查詢方法是否應該視為預設查詢。</summary>
+			<returns>如果此查詢方法是預設查詢，則為 true，否則為 false。預設值為 false。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryAttribute.ResultLimit">
+			<summary>取得或設定查詢作業應傳回的最大結果數目。</summary>
+			<returns>查詢作業應傳回的最大結果數目。預設值為 0，表示沒有限制。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.QueryDescription">
+			<summary>表示 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 要處理的查詢作業。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.QueryDescription.#ctor(System.ServiceModel.DomainServices.Server.DomainOperationEntry)">
+			<summary>使用指定的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>，初始化 <see cref="T:System.ServiceModel.DomainServices.Server.QueryDescription"></see> 類別的新執行個體。</summary>
+			<param name="domainOperationEntry">要處理的查詢作業。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.QueryDescription.#ctor(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object[])">
+			<summary>使用指定的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> 和參數值，初始化 <see cref="T:System.ServiceModel.DomainServices.Server.QueryDescription"></see> 類別的新執行個體。</summary>
+			<param name="domainOperationEntry">要處理的查詢作業。</param>
+			<param name="parameterValues">如果方法需要任何參數值，則為其參數值。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.QueryDescription.#ctor(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object[],System.Boolean,System.Linq.IQueryable)">
+			<summary>使用指定的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>、參數、值、指出是否評估並於結果中包含實體總計數的旗標，以及選擇性的查詢，初始化 <see cref="T:System.ServiceModel.DomainServices.Server.QueryDescription"></see> 類別的新執行個體。</summary>
+			<param name="includeTotalCount">true 表示需要實體總計數，否則為 false。</param>
+			<param name="domainOperationEntry">要處理的查詢作業。</param>
+			<param name="query">根據結果撰寫的選擇性查詢。</param>
+			<param name="parameterValues">如果方法需要任何參數值，則為其參數值。</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryDescription.IncludeTotalCount">
+			<summary>取得值，這個值會指出是否須自動評估實體總計數並且包含在結果中。</summary>
+			<returns>如果須自動評估實體總計數並且包含在結果中，則為 true，否則為 false。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryDescription.Method">
+			<summary>取得要處理的查詢作業。</summary>
+			<returns>要處理的查詢作業。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryDescription.ParameterValues">
+			<summary>取得方法的參數值。</summary>
+			<returns>方法的參數值；如果不需要參數則為空集合。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryDescription.Query">
+			<summary>取得根據結果撰寫的查詢。</summary>
+			<returns>根據結果撰寫的查詢。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.RequiresAuthenticationAttribute">
+			<summary>指定網域作業只能由驗證的使用者叫用。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.RequiresAuthenticationAttribute.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.RequiresAuthenticationAttribute"></see> 類別的新執行個體。</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute">
+			<summary>指定一組允許叫用 <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> 的角色。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute.#ctor(System.String)">
+			<summary>初始化具有指定角色之 <see cref="T:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute"></see> 類別的新執行個體。</summary>
+			<param name="role">可叫用網域作業之前，目前使用者必須先屬於該角色。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute.#ctor(System.String[])">
+			<summary>初始化具有一組指定角色之 <see cref="T:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute"></see> 類別的新執行個體。</summary>
+			<param name="roles">允許叫用網域作業的一組角色。</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute.Roles">
+			<summary>取得允許叫用作業的角色。</summary>
+			<returns>允許叫用作業的角色。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute.TypeId">
+			<summary>取得這個屬性的唯一識別項。</summary>
+			<returns>這個屬性的唯一識別項。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.UpdateAttribute">
+			<summary>指定 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 方法是更新方法。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.UpdateAttribute.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.UpdateAttribute"></see> 類別的新執行個體。</summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.UpdateAttribute.UsingCustomMethod">
+			<summary>取得或設定值，這個值會指出方法是否為自訂更新作業。</summary>
+			<returns>如果方法是自訂更新作業，則為 true，否則為 false。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ValidationResultInfo">
+			<summary>包含在伺服器上執行作業時所發生錯誤的相關資訊。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ValidationResultInfo.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.ValidationResultInfo"></see> 類別的新執行個體。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ValidationResultInfo.#ctor(System.String,System.Collections.Generic.IEnumerable{System.String})">
+			<summary>使用當地語系化的錯誤訊息以及產生錯誤之成員的名稱集合，初始化 <see cref="T:System.ServiceModel.DomainServices.Server.ValidationResultInfo"></see> 類別的新執行個體。</summary>
+			<param name="message">當地語系化的錯誤訊息。</param>
+			<param name="sourceMemberNames">產生錯誤的成員名稱。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ValidationResultInfo.#ctor(System.String,System.Int32,System.String,System.Collections.Generic.IEnumerable{System.String})">
+			<summary>使用當地語系化的錯誤、錯誤碼、堆疊追蹤以及產生錯誤之成員的名稱集合，初始化 <see cref="T:System.ServiceModel.DomainServices.Server.ValidationResultInfo"></see> 類別的新執行個體。</summary>
+			<param name="errorCode">自訂錯誤碼。</param>
+			<param name="stackTrace">錯誤堆疊追蹤。</param>
+			<param name="message">當地語系化的錯誤訊息。</param>
+			<param name="sourceMemberNames">產生錯誤的成員名稱集合。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ValidationResultInfo.GetHashCode">
+			<summary>傳回這個物件的雜湊程式碼。</summary>
+			<returns>這個物件的雜湊程式碼。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ValidationResultInfo.ErrorCode">
+			<summary>取得或設定自訂錯誤碼。</summary>
+			<returns>自訂錯誤碼。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ValidationResultInfo.Message">
+			<summary>取得或設定錯誤訊息。</summary>
+			<returns>錯誤訊息。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ValidationResultInfo.SourceMemberNames">
+			<summary>取得或設定產生錯誤的成員名稱。</summary>
+			<returns>產生錯誤的成員名稱。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ValidationResultInfo.StackTrace">
+			<summary>取得或設定錯誤的堆疊追蹤。</summary>
+			<returns>錯誤的堆疊追蹤。</returns>
+		</member>
+		<member name="N:System.ServiceModel.DomainServices.Server.ApplicationServices">
+			<summary>提供將驗證、角色和設定檔實作為網域服務的類別。</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1">
+			<summary>提供封裝驗證網域的基底網域服務。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1"></see> 類別的新執行個體。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.ClearAuthenticationToken">
+			<summary>清除任何已發行的驗證權杖。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.CreateUser">
+			<summary>建立 T 的新執行個體，並且使用預設值將它初始化。</summary>
+			<returns>T 的新執行個體。</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.GetAnonymousUser">
+			<summary>取得匿名使用者。</summary>
+			<returns>匿名使用者。這個值絕不會是 null。</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.GetAuthenticatedUser(System.Security.Principal.IPrincipal)">
+			<summary>取得已驗證主體的使用者。</summary>
+			<returns>驗證原則的使用者。這個值絕不會是 null。</returns>
+			<param name="principal">要取得其使用者的主體。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.GetUser">
+			<summary>取得目前使用者的主體和設定檔。</summary>
+			<returns>可列舉的與單一使用者。</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.IssueAuthenticationToken(System.Security.Principal.IPrincipal,System.Boolean)">
+			<summary>針對已驗證主體發行權杖。</summary>
+			<param name="principal">已驗證主體。</param>
+			<param name="isPersistent">表示是否應該在工作階段之間保留權仗的值。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.Login(System.String,System.String,System.Boolean,System.String)">
+			<summary>使用指定的名稱和密碼驗證並傳回使用者。</summary>
+			<returns>單一使用者；如果驗證失敗，則為 null。</returns>
+			<param name="customData">選擇性的實作特定資料。這個基底類別並未使用這項資料。</param>
+			<param name="userName">與要驗證之使用者相關聯的使用者名稱。</param>
+			<param name="isPersistent">表示是否應該在工作階段之間保留驗證的值。</param>
+			<param name="password">與要驗證之使用者相關聯的密碼。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.Logout">
+			<summary>登出驗證的使用者。</summary>
+			<returns>單一預設使用者。</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.UpdateUser(`0)">
+			<summary>更新已驗證使用者的設定檔。</summary>
+			<param name="user">更新的使用者。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.UpdateUserCore(`0)">
+			<summary>更新已驗證識別的使用者資料。</summary>
+			<param name="user">更新的使用者。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.ValidateUser(System.String,System.String)">
+			<summary>驗證所提供的使用者名稱和密碼是否有效。</summary>
+			<returns>如果使用者有效，則為 true，否則為 false。</returns>
+			<param name="userName">要驗證的使用者名稱。</param>
+			<param name="password">指定之使用者的密碼。</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationServiceAttribute">
+			<summary>將網域服務指定為驗證服務。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationServiceAttribute.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationServiceAttribute"></see> 類別的新執行個體。</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1">
+			<summary>定義封裝驗證網域之網域服務執行個體的方法。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1.GetUser">
+			<summary>擷取目前使用者的主體和設定檔。</summary>
+			<returns>可列舉的與單一使用者。如果該使用者尚未驗證，則會傳回匿名使用者。</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1.Login(System.String,System.String,System.Boolean,System.String)">
+			<summary>使用指定的名稱和密碼驗證並傳回使用者。</summary>
+			<returns>單一使用者；如果驗證失敗，則為 null。</returns>
+			<param name="customData">選擇性的實作特定資料。</param>
+			<param name="userName">與要驗證之使用者相關聯的使用者名稱。</param>
+			<param name="isPersistent">如果應該在工作階段之間保存驗證，則為 true，否則為 false。</param>
+			<param name="password">與要驗證之使用者相關聯的密碼。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1.Logout">
+			<summary>登出驗證的使用者。</summary>
+			<returns>單一預設使用者。</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1.UpdateUser(`0)">
+			<summary>更新已驗證使用者的設定檔。</summary>
+			<param name="user">更新的使用者。</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.IUser">
+			<summary>定義使用者實體的方法，這些方法會將主體值傳遞至用戶端。</summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.IUser.Name">
+			<summary>取得或設定名稱。</summary>
+			<returns>使用者的名稱。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.IUser.Roles">
+			<summary>取得或設定使用者的角色。</summary>
+			<returns>使用者的角色。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute">
+			<summary>描述在 ASP.NET 設定檔中如何支援屬性。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute"></see> 類別的新執行個體。</summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute.Alias">
+			<summary>取得或設定 ASP.NET 設定檔中支援屬性的成員名稱。</summary>
+			<returns>ASP.NET 設定檔中支援屬性的成員名稱。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute.IsExcluded">
+			<summary>取得或設定值，這個值會指出設定檔成員是否支援該屬性。</summary>
+			<returns>如果設定檔成員不支援該屬性，則為 true，否則為 false。</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase">
+			<summary>做為使用者實體的基底類別，這個類別會將主體值傳遞至用戶端。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase"></see> 類別的新執行個體。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.IsInRole(System.String)">
+			<summary>判斷目前的使用者是否屬於指定的角色。</summary>
+			<returns>如果目前使用者是指定角色的成員則為 true，否則為 false。</returns>
+			<param name="role">要檢查其成員資格的角色名稱。</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.IsAuthenticated">
+			<summary>取得值，這個值會指出使用者是否已驗證。</summary>
+			<returns>如果 <see cref="P:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.Name"></see> 不是 null 或空白，則為 true，否則為 false。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.Name">
+			<summary>取得或設定使用者名稱。</summary>
+			<returns>使用者名稱。預設值為 null。</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.Roles">
+			<summary>取得或設定使用者為其成員的角色。</summary>
+			<returns>使用者為其成員的角色。預設值為 null。</returns>
+		</member>
+	</members>
+</doc>

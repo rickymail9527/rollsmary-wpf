@@ -1,0 +1,70 @@
+﻿1.[SUNERP].[spq].[GetTelebetTranList_ByAdmissionID]
+2.[SUNERP].[spa].[SetProcessTelebetAdjustRolling] 
+3.insert data into mFunction
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mFunction WHERE wFunctionCd = 'SCMV3TELEBETADJUSTROLLING')
+BEGIN
+	INSERT INTO RollsMary.dbo.mFunction (wFunctionCd, wParentCd, wNamespace, wActionType, wStatus, wDllName, wSort, wChkStaffCard, wChkActionCode, wChkAuthStaffCard,
+							wChkAuthActionCode, wChkIVR, wIsKeepLog, wReqAgentLock, wDesc)
+	VALUES  ('SCMV3TELEBETADJUSTROLLING', -- wFunctionCd - varchar(40)
+			 'TELEBET_ROOT', -- wParentCd - varchar(40)
+			 'RollsMary.TeleBet.View.SCMv3TelebetAdjustRollingView', -- wNamespace - varchar(100)
+			 'MENU', -- wActionType - varchar(15)
+			 'A', -- wStatus - char(1)
+			 'RollsMary.TeleBet.dll', -- wDllName - varchar(30)
+			 13, -- wSort - int
+			 'N', -- wChkStaffCard - char(1)
+			 'N', -- wChkActionCode - char(1)
+			 'N', -- wChkAuthStaffCard - char(1)
+			 'N', -- wChkAuthActionCode - char(1)
+			 'N', -- wChkIVR - char(1)
+			 'N', -- wIsKeepLog - char(1)
+			 'N', -- wReqAgentLock - char(1)
+			 N'電投轉碼調整'  -- wDesc - nvarchar(50)
+			 ),
+			 ('SCMV3TELEBETADJUSTROLLING', -- wFunctionCd - varchar(40)
+			 'TELEBET_ROOT', -- wParentCd - varchar(40)
+			 'RollsMary.TeleBet.View.SCMv3TelebetAdjustRollingView', -- wNamespace - varchar(100)
+			 'UPDATE', -- wActionType - varchar(15)
+			 'A', -- wStatus - char(1)
+			 'RollsMary.TeleBet.dll', -- wDllName - varchar(30)
+			 13, -- wSort - int
+			 'Y', -- wChkStaffCard - char(1)
+			 'N', -- wChkActionCode - char(1)
+			 'N', -- wChkAuthStaffCard - char(1)
+			 'N', -- wChkAuthActionCode - char(1)
+			 'N', -- wChkIVR - char(1)
+			 'N', -- wIsKeepLog - char(1)
+			 'N', -- wReqAgentLock - char(1)
+			 N'電投轉碼調整'  -- wDesc - nvarchar(50)
+			 ),
+			 ('SCMV3TELEBETADJUSTROLLING', -- wFunctionCd - varchar(40)
+			 'TELEBET_ROOT', -- wParentCd - varchar(40)
+			 'RollsMary.TeleBet.View.SCMv3TelebetAdjustRollingView', -- wNamespace - varchar(100)
+			 'RESET', -- wActionType - varchar(15)
+			 'A', -- wStatus - char(1)
+			 'RollsMary.TeleBet.dll', -- wDllName - varchar(30)
+			 13, -- wSort - int
+			 'N', -- wChkStaffCard - char(1)
+			 'N', -- wChkActionCode - char(1)
+			 'N', -- wChkAuthStaffCard - char(1)
+			 'N', -- wChkAuthActionCode - char(1)
+			 'N', -- wChkIVR - char(1)
+			 'N', -- wIsKeepLog - char(1)
+			 'N', -- wReqAgentLock - char(1)
+			 N'電投轉碼調整'  -- wDesc - nvarchar(50)
+			 )
+END
+
+4.insert data into mSysTable
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSysTable WHERE wItemCode = 'TELEBET_ADJUST_RILLING_DEFAULT_AGENT')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('TELEBET_ADJUST_RILLING_DEFAULT_AGENT', -- wItemCode - varchar(50)
+	         N'電投轉碼調整默認戶口', -- wDesc - nvarchar(100)
+	         N'9500026195', -- wValue - nvarchar(3000)
+	         'SYS', -- wType - varchar(10)
+	         0, -- wCompNo - int
+	         0, -- wIsEditByUser - smallint
+	         ''  -- wLocationGrp - varchar(15)
+	         )
+END

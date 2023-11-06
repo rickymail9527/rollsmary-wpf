@@ -1,0 +1,3 @@
+CREATE SCHEMA [testmdRpt]
+AUTHORIZATION [dbo]
+GO

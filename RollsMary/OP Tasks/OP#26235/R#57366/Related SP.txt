@@ -1,0 +1,13 @@
+﻿Insert data to mRollCombo :
+
+
+IF NOT EXISTS (SELECT 1 FROM mRollCombo WHERE wChipCode = 'CNYA' AND wShowType = 'BE')
+BEGIN
+	INSERT INTO mRollCombo(wLocationGrp,wPlayType,wChipCode,wCurrCode,wShowType,wCounterChipCode,wIOUCurrCode,wRollComboCName,wRollComboEName,wRollCombo,wCompNoAvailable,wSettleCurrCode)
+	SELECT 'philip02','TEL','CNYA','CNY','BE','CNYA','CNY',N'人民幣A碼賭人民幣',N'CNY A Chip Play RMB','CNYA|CNY','30','CNY' UNION ALL
+	SELECT 'philip02','TEL','HKDCNYA','HKD','BE','HKDCNYA','HKD',N'港/人A賭港幣',N'HKD/CNY A Chip Play Hong Kong Dollar','HKDCNYA|HKD','36,37,38,39,41,43','HKD' UNION ALL
+	SELECT 'philip02','TEL','PHPA','PHP','BE','PHPA','PHP',N'披索A碼賭披索',N'PHP A Chip Play PHP','PHPA|PHP','36,37,38,39,41,43','PHP' UNION ALL
+	SELECT 'philip02','TEL','TWDA','TWD','BE','TWDA','TWD',N'新台幣A賭新台幣',N'TWD A Chip Play TWD','TWDA|TWD','43','TWD' UNION ALL
+	SELECT 'viet01','TEL','HKDCNYA','HKD','BE','HKDCNYA','HKD',N'港/人A賭港幣',N'HKD/CNY A Chip Play Hong Kong Dollar','HKDCNYA|HKD','51','HKD' UNION ALL
+	SELECT 'camb01','TEL','HKDCNYT','HKD','BE','HKDCNYT','HKD',N'電港/人賭港幣',N'Teb HKD/CNY Chip Play Hong Kong Dollar','HKDCNYT|HKD','52','HKD' 
+END

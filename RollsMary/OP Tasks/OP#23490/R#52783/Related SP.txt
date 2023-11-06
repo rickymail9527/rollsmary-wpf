@@ -1,0 +1,3 @@
+﻿1.[RollsMary].[spa].[WriteApiLog]
+2.[SUNERP].[dbo].[FormatNumber]
+3.[SUNER].[apiSet].[SCM_GenTeleBetMonitoringSMS]

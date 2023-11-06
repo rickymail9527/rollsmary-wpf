@@ -1,0 +1,119 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Poker.View.Popup.PopupPokerInsuranceTranDetailView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:bv="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst.Poker;assembly=RollsMary.Share"
+    xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d ignore">
+
+
+
+    <DockPanel Margin="0,0,0,10" HorizontalAlignment="Left">
+        <DockPanel.Resources>
+            <converter:StatusConverter x:Key="StatusConverter" />
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+
+        <AdornerDecorator>
+
+            <StackPanel Orientation="Horizontal">
+                <StackPanel x:Name="spData" Margin="0,10,5,0">
+                    <StackPanel x:Name="spNewEdit">
+                        <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                            <TextBlock
+                                FontWeight="Bold"
+                                Style="{StaticResource LabelStyle}"
+                                Text="{x:Static lang:Lang.txtPokerInsuranceTranDtl}" />
+                        </StackPanel>
+
+                        <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                            <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                                <sc:ListViewEx
+                                    x:Name="dgOperateRollTran"
+                                    Width="1000"
+                                    MinHeight="50"
+                                    sc:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                                    sc:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                                    ItemsSource="{Binding PokerInsuranceTranDtlLst}"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                    Visibility="Visible">
+                                    <sc:ListViewEx.View>
+                                        <GridView>
+
+                                            <GridViewColumn Width="60" Header="">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Button Command="{Binding Path=DataContext.Call_EditPokerInsDtlCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}">
+                                                            <Button.Style>
+                                                                <Style BasedOn="{StaticResource ButtonStyle_ListView_Edit}" TargetType="Button">
+
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding PokerInsTranRecStatus}" Value="T">
+                                                                            <Setter Property="IsEnabled" Value="False" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+
+                                                                </Style>
+                                                            </Button.Style>
+
+                                                        </Button>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <!-- <GridViewColumn Header="{x:Static lang:Lang.global_btnEdit}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Button
+                                                            Command="{Binding DataContext.DelCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                            CommandParameter="{Binding}"
+                                                            Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>-->
+                                            <GridViewColumn DisplayMemberBinding="{Binding AgentCodeDisplay}" Header="{x:Static lang:Lang.wAgentCode_Display}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding AgentCName}" Header="{x:Static lang:Lang.txtAgentCName}" />
+
+
+                                            <GridViewColumn DisplayMemberBinding="{Binding InsuranceAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPokerBettingAmount}" />
+
+                                            <GridViewColumn DisplayMemberBinding="{Binding InsuranceRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wInsuranceRate}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding Outs}" Header="{x:Static lang:Lang.wOuts}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding RecStage}" Header="{x:Static lang:Lang.txtPokerInsuranceBettingResult}" />
+
+                                            <GridViewColumn DisplayMemberBinding="{Binding Amount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtWinLoss10k}" />
+
+
+                                            <!--    <GridViewColumn DisplayMemberBinding="{Binding RecStatus}" Header="{x:Static lang:Lang.txtAgentCName}" />-->
+
+
+
+
+
+
+                                        </GridView>
+                                    </sc:ListViewEx.View>
+                                </sc:ListViewEx>
+                            </StackPanel>
+
+
+
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </AdornerDecorator>
+    </DockPanel>
+
+</local:BaseCore>
