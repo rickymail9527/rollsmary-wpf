@@ -74,9 +74,12 @@ AS
 	RETURN
 	--*/
 
+	/* -- OP#981 移除六個月限制
 	IF DATEDIFF(MONTH, ISNULL(@pFCreateDate, '19900101'), dbo.fnUTC8Now()) >= 6 BEGIN
 		; THROW 99999, 'Date range must be within 6 months', 1;
 	END
+	*/
+	
 
 
          --DECLARE @sTmpShareLevelList TABLE (
