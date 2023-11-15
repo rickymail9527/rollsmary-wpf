@@ -518,7 +518,9 @@ namespace RollsMary.Marker.ViewModel {
         public UcAgentViewModel UcAgentVM {
             get {
                 if (__UcAgentVM == null) {
-                    __UcAgentVM = new UcAgentViewModel(this.FunctionCd) { VisAgentCodeText = Visibility.Collapsed, IncludeTerminate = "I" };
+                    // __UcAgentVM = new UcAgentViewModel(this.FunctionCd) { VisAgentCodeText = Visibility.Collapsed, IncludeTerminate = "I"};
+                    // OP#476 BAT單在Client Side會出現Err
+                    __UcAgentVM = new UcAgentViewModel(this.FunctionCd) { VisAgentCodeText = Visibility.Collapsed, IncludeTerminate = "I", IsUseAsync = true };
                     __UcAgentVM.PropertyChanged += _UcAgentVM_PropertyChanged;
                 }
                 return __UcAgentVM;
