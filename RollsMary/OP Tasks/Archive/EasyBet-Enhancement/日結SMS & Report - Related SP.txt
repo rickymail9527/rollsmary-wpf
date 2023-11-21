@@ -1,0 +1,5 @@
+[spq].[GetEasyBetDailySMSInfo]
+[spa].[SetQueProcsEasyBetDailySum]
+[spa].[GenSunPeopleEasyBetDailySMS]
+[spa].[SetQueProcs]
+[spq].[GetRptEasyBetDailyInfo]

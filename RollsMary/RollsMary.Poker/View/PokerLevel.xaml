@@ -1,0 +1,387 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Poker.View.PokerLevelView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:base1="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
+    xmlns:helper="clr-namespace:RollsMary.Share.Helper;assembly=RollsMary.Share"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:opt1="clr-namespace:RollsMary.Share.Global.OptionLst.Poker;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:ucCRMBar="clr-namespace:RollsMary.Base.View.UserControls.CRMBar;assembly=RollsMary.Base"
+    d:DesignHeight="1000"
+    d:DesignWidth="1000"
+    mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        <FrameworkElement x:Key="ProxyElement" DataContext="{Binding}" />
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+
+        <Style x:Key="TextStyle_Header" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="#347bcc" />
+            <Setter Property="Margin" Value="10,0,0,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="DataGridColumnHeader_Temp" TargetType="{x:Type DataGridColumnHeader}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+
+                        <Border
+                            Background="#6cb8cb"
+                            BorderBrush="#6cb8cb"
+                            BorderThickness="0,0,0,0">
+                            <TextBlock
+                                x:Name="ContentHeader"
+                                Width="{TemplateBinding Width}"
+                                Padding="5,5,5,0"
+                                VerticalAlignment="Center"
+                                Foreground="White"
+                                Style="{StaticResource FontAwesome}"
+                                Text="{TemplateBinding Content}"
+                                TextAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+            <Setter Property="Foreground" Value="#272c2d" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="VerticalAlignment" Value="Bottom" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+
+
+        </Style>
+
+
+    </local:BaseCore.Resources>
+
+    <DockPanel>
+
+        <DockPanel>
+            <DockPanel Margin="5" DockPanel.Dock="Top" />
+            <DockPanel DockPanel.Dock="Top">
+                <Border>
+                    <TextBlock
+                        DockPanel.Dock="Left"
+                        Style="{StaticResource TextStyle_Header}"
+                        Text="{x:Static lang:Lang.typePOKERLEVEL_Core}" />
+                </Border>
+            </DockPanel>
+            <DockPanel Margin="0,10,0,0" Background="White">
+                <DockPanel DockPanel.Dock="Top">
+                    <Border
+                        Margin="0,5,0,5"
+                        BorderBrush="#347bcc"
+                        BorderThickness="0,0,0,2" />
+                </DockPanel>
+                <AdornerDecorator>
+                    <DockPanel
+                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                        b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                        LastChildFill="False">
+                        <DockPanel
+                            MaxWidth="{Binding Path=DataContext.wMaxWidth, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                            HorizontalAlignment="Left"
+                            DockPanel.Dock="Left"
+                            LastChildFill="False">
+                            <Grid Margin="0,0,0,10" Background="#f9f9f9">
+                                <DataGrid
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    AutoGenerateColumns="False"
+                                    CanUserAddRows="False"
+                                    CanUserDeleteRows="False"
+                                    CanUserResizeColumns="True"
+                                    CanUserResizeRows="False"
+                                    ColumnHeaderStyle="{StaticResource DataGridColumnHeader_Temp}"
+                                    EnableColumnVirtualization="True"
+                                    EnableRowVirtualization="True"
+                                    GridLinesVisibility="None"
+                                    IsReadOnly="True"
+                                    IsSynchronizedWithCurrentItem="True"
+                                    ItemsSource="{Binding allPokerLevelList, IsAsync=True}"
+                                    RowDetailsVisibilityMode="Visible"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                    SelectedItem="{Binding Path=DataContext.SelectedPokerTranPlayerList, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Mode=TwoWay}"
+                                    SelectionMode="Single"
+                                    SelectionUnit="FullRow">
+                                    <DataGrid.ItemContainerStyle>
+                                        <Style TargetType="DataGridRow">
+                                            <Setter Property="Background" Value="White" />
+                                            <Style.Triggers>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter Property="Background" Value="#D4EEFE" />
+                                                    <Setter Property="BorderThickness" Value="1" />
+                                                    <Setter Property="BorderBrush">
+                                                        <Setter.Value>
+                                                            <DrawingBrush
+                                                                TileMode="Tile"
+                                                                Viewport="0,0,8,8"
+                                                                ViewportUnits="Absolute">
+                                                                <DrawingBrush.Drawing>
+                                                                    <DrawingGroup>
+                                                                        <GeometryDrawing Brush="#D4EEFE">
+                                                                            <GeometryDrawing.Geometry>
+                                                                                <GeometryGroup>
+                                                                                    <RectangleGeometry Rect="50,25,50,25" />
+                                                                                </GeometryGroup>
+                                                                            </GeometryDrawing.Geometry>
+                                                                        </GeometryDrawing>
+                                                                    </DrawingGroup>
+                                                                </DrawingBrush.Drawing>
+                                                            </DrawingBrush>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Trigger>
+                                                <Trigger Property="IsSelected" Value="False">
+                                                    <Setter Property="BorderThickness" Value="0,1" />
+                                                    <Setter Property="Margin" Value="1,0" />
+                                                </Trigger>
+
+                                            </Style.Triggers>
+
+                                        </Style>
+                                    </DataGrid.ItemContainerStyle>
+
+                                    <DataGrid.CellStyle>
+                                        <Style TargetType="DataGridCell">
+                                            <Setter Property="BorderBrush" Value="{Binding wRowColor}" />
+                                            <Setter Property="Background" Value="{Binding wRowColor}" />
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="{x:Type DataGridCell}">
+                                                        <Grid Background="{TemplateBinding Background}">
+                                                            <ContentPresenter VerticalAlignment="Center" />
+                                                        </Grid>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                            <Setter Property="Foreground" Value="#525a66" />
+                                            <Setter Property="FontSize" Value="14" />
+                                            <Setter Property="BorderThickness" Value="0,1,0,1" />
+                                            <Setter Property="Margin" Value="0" />
+                                            <Setter Property="MinHeight" Value="50" />
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                                            <Setter Property="VerticalAlignment" Value="Center" />
+                                            <Style.Triggers>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter Property="Background" Value="#D4EEFE" />
+                                                    <Setter Property="BorderThickness" Value="1" />
+                                                    <Setter Property="BorderBrush">
+                                                        <Setter.Value>
+                                                            <DrawingBrush
+                                                                TileMode="Tile"
+                                                                Viewport="0,0,8,8"
+                                                                ViewportUnits="Absolute">
+                                                                <DrawingBrush.Drawing>
+                                                                    <DrawingGroup>
+                                                                        <GeometryDrawing Brush="#D4EEFE">
+                                                                            <GeometryDrawing.Geometry>
+                                                                                <GeometryGroup>
+                                                                                    <!--<RectangleGeometry Rect="0,0,50,50" />-->
+                                                                                    <RectangleGeometry Rect="50,25,50,25" />
+                                                                                </GeometryGroup>
+                                                                            </GeometryDrawing.Geometry>
+                                                                        </GeometryDrawing>
+                                                                    </DrawingGroup>
+                                                                </DrawingBrush.Drawing>
+                                                            </DrawingBrush>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Trigger>
+                                                <Trigger Property="IsSelected" Value="False">
+                                                    <Setter Property="BorderThickness" Value="0,1" />
+                                                    <Setter Property="Margin" Value="1,0" />
+                                                </Trigger>
+                                            </Style.Triggers>
+
+                                        </Style>
+                                    </DataGrid.CellStyle>
+                                    <DataGrid.Columns>
+                                        <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtPokerLevelRank}">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Margin="0"
+                                                        HorizontalAlignment="Center"
+                                                        Text="{Binding Path=Ranking}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+                                        <DataGridTemplateColumn Width="100" Header="{x:Static lang:Lang.txtPokerLevelChanged}">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock>
+
+                                                        <TextBlock.Style>
+                                                            <Style BasedOn="{StaticResource FontAwesome}" TargetType="TextBlock">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding LevelChanged}" Value="NoChanged">
+                                                                        <Setter Property="Foreground" Value="#FFA500" />
+                                                                        <Setter Property="Text" Value="&#xf178;" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding LevelChanged}" Value="Up">
+                                                                        <Setter Property="Foreground" Value="#1F8F1F" />
+                                                                        <Setter Property="Text" Value="&#xf148;" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding LevelChanged}" Value="Down">
+                                                                        <Setter Property="Foreground" Value="Red" />
+                                                                        <Setter Property="Text" Value="&#xf149;" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+
+                                        <DataGridTemplateColumn MinWidth="50" Header="{x:Static lang:Lang.mAgentCode}">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Margin="5,0,0,0"
+                                                        Style="{StaticResource TextStyle_Path}"
+                                                        Text="{Binding AgentCode_Display}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding
+                                                                Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
+                                                                CommandParameter="{Binding AgentCodeIn}"
+                                                                MouseAction="LeftClick" />
+
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+                                        <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.wAgentName}">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Margin="0"
+                                                        HorizontalAlignment="Center"
+                                                        Text="{Binding Path=Agent_CName}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+
+                                        <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtPokerLevel}">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Margin="0"
+                                                        HorizontalAlignment="Center"
+                                                        Text="{Binding Path=RecLevel}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+                                        <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtPokerLevelExp}">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Margin="0"
+                                                        HorizontalAlignment="Center"
+                                                        Text="{Binding Path=RecExp}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+                                        <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtPokerAvgBetUnit}">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Margin="0"
+                                                        HorizontalAlignment="Center"
+                                                        Text="{Binding Path=AvgBetUnit}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+                                        <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtPokerAvgBetUnit}">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Margin="0"
+                                                        HorizontalAlignment="Center"
+                                                        Text="{Binding Path=AvgBetUnit}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+                                        <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtPokerAvgEngagedTime}">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Margin="0"
+                                                        HorizontalAlignment="Center"
+                                                        Text="{Binding Path=AvgEngagedTime}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+                                        <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtTotalPokerGame}">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Margin="0"
+                                                        HorizontalAlignment="Center"
+                                                        Text="{Binding Path=TotalGame}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtTotalPokerCompetition}">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Margin="0"
+                                                        HorizontalAlignment="Center"
+                                                        Text="{Binding Path=TotalCompetition}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtTotalPokerWin}">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Margin="0"
+                                                        HorizontalAlignment="Center"
+                                                        Text="{Binding Path=TotalWin}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Grid>
+                        </DockPanel>
+
+                    </DockPanel>
+                </AdornerDecorator>
+
+            </DockPanel>
+
+
+
+        </DockPanel>
+    </DockPanel>
+</local:BaseCore>

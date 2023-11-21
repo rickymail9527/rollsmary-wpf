@@ -1,0 +1,37 @@
+﻿IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mFunction WHERE wFunctionCd = 'COMPLAINTNOTIFICATIONSETTING')
+BEGIN
+	INSERT INTO mFunction
+	(
+		wFunctionCd,
+		wParentCd,
+		wNamespace,
+		wActionType,
+		wStatus,wDllName,
+		wSort,
+		wChkStaffCard,
+		wChkActionCode,
+		wChkAuthStaffCard,
+		wChkAuthActionCode,
+		wChkIVR,
+		wIsKeepLog,
+		wReqAgentLock
+	)
+	VALUES
+	(
+		'COMPLAINTNOTIFICATIONSETTING',
+		'CRM_SETTINGS',
+		'CRM.Master.View.ComplaintNotificationSettingView',
+		'MENU',
+		'A',
+		'CRM.Master.dll',
+		105,
+		'N',
+		'N',
+		'N',
+		'N',
+		'N',
+		'N',
+		'N'
+	)
+
+END

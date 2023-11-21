@@ -1,0 +1,41 @@
+CREATE TABLE [dbo].[eBFTran_TryRun]
+(
+[RowID] [bigint] NOT NULL,
+[wCompNo] [int] NOT NULL,
+[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wPeriodCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wDate] [date] NULL,
+[wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wCurDateTime] [datetime2] NOT NULL,
+[wTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wFrAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wInAmt] [numeric] (18, 4) NULL,
+[wOutAmt] [numeric] (18, 4) NULL,
+[wExpirePeriod] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wActionType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wItemGrp] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wRemark] [nvarchar] (150) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wTotSetAmt] [numeric] (18, 4) NULL,
+[wLastSettleDate] [date] NULL,
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBFTran_TryRun_wStatus] DEFAULT ('O'),
+[wUpdBy] [bigint] NULL,
+[wUpdDt] [datetime2] NULL,
+[wSettleTranNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wPeriodCodeIn_Process] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wBFRID] [bigint] NULL,
+[wSettleInstantTranNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wFxRate] [numeric] (12, 6) NULL,
+[wInAmtHKD] [numeric] (18, 4) NULL,
+[wOutAmtHKD] [numeric] (18, 4) NULL,
+[wTotSetAmtHKD] [numeric] (18, 4) NULL,
+[wExpGroup] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wPointType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wMonthlyInterestRID] [bigint] NULL,
+[wIsTransfer] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eBFTran_TryRun_wIsTransfer] DEFAULT ('N')
+)
+GO
+ALTER TABLE [dbo].[eBFTran_TryRun] ADD CONSTRAINT [PK_eBFTran_TryRun] PRIMARY KEY CLUSTERED ([RowID])
+GO

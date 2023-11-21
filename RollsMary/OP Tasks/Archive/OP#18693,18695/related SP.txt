@@ -1,0 +1,47 @@
+[spq].[GetAgentFollowHistory]
+[spq].[GetRptAgentFollowHistory]
+
+--mfunction
+INSERT INTO dbo.mFunction
+VALUES  ( 'AGENT_FOLLOWHISTORY', 'AGENT', 'RollsMary.Agent.View.Popup.PopUpAgent_AgentFollowHistoryView', 'VIEW', 'A', 'RollsMary.Agent.dll', 99, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', NULL )
+INSERT INTO dbo.mFunction
+VALUES
+( 'RAGENTFOLLOWHISTORYRPT', 'MDWINLOSSRPT', 'RollsMary.Report.View.ReportSummaryView', 'EXPORT', 'A', 'RollsMary.Report.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', NULL )
+INSERT INTO dbo.mFunction
+VALUES
+( 'RAGENTFOLLOWHISTORYRPT', 'MDWINLOSSRPT', 'RollsMary.Report.View.ReportSummaryView', 'REPORT', 'A', 'RollsMary.Report.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', NULL )
+
+
+
+--report mparam
+
+INSERT INTO dbo.mParam
+VALUES  ( 'RAGENTFOLLOWHISTORYRPT' , -- wFunctionCd - varchar(40)
+          'pAgentCodeIn={0}&pAgentID={1}&pAgentCName={2}' , -- wParamName - varchar(200)
+          'global_txtAgent' , -- wLabelName - varchar(50)
+          'UC_AGENT' , -- wParamType - varchar(10)
+          N'' , -- wDesc - nvarchar(50)
+          NULL , -- wSourceType - varchar(10)
+          NULL , -- wSource - varchar(100)
+          NULL , -- wInputValidation - varchar(300)
+          'N' , -- wIsNull - char(1)
+          N'¤á¤f' , -- wInternalRemark - nvarchar(30)
+          'N' , -- wHasAllOption - char(1)
+          null  -- wSort - int
+        )
+
+
+INSERT INTO dbo.mParam
+VALUES  ( 'RAGENTFOLLOWHISTORYRPT' , -- wFunctionCd - varchar(40)
+          'pYearMth={0}' , -- wParamName - varchar(200)
+          'wYearMth' , -- wLabelName - varchar(50)
+          'UC_DATE' , -- wParamType - varchar(10)
+          N'' , -- wDesc - nvarchar(50)
+          NULL , -- wSourceType - varchar(10)
+          NULL , -- wSource - varchar(100)
+          NULL , -- wInputValidation - varchar(300)
+          'Y' , -- wIsNull - char(1)
+          N'¶g´Á' , -- wInternalRemark - nvarchar(30)
+          'Y' , -- wHasAllOption - char(1)
+          null  -- wSort - int
+        )

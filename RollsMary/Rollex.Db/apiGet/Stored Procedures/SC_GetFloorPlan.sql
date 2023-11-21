@@ -1,0 +1,409 @@
+﻿
+CREATE PROCEDURE [apiGet].[SC_GetFloorPlan] (
+	@pCompNo INT,
+	@pType VARCHAR(50),
+	@pShowType VARCHAR(5),		-- C: Get Compay List, F: Get FloorPlan, W: Get WinLoss List 
+	@pPageSize INT = 10,
+	@pPageNum INT = 1
+
+	-- EXEC [apiGet].[SC_GetFloorPlan] 0, '', 'C'
+	-- EXEC [apiGet].[SC_GetFloorPlan] 10, '', 'F', 1000, 1
+	-- EXEC [apiGet].[SC_GetFloorPlan] 10, '', 'W'
+	)
+AS
+BEGIN
+	SET NOCOUNT ON;
+	
+/*	-- For DBML
+	SELECT
+		wCompNo	= CAST(1000 AS INT)
+		,wTableCodeIn = CAST('' AS	VARCHAR(14))
+		,wRemark = CAST('' AS	NVARCHAR(500))
+		,wStatus = CAST('' AS	VARCHAR(10))
+		,wRoomEName = CAST('' AS	NVARCHAR(50))
+		,wRoomCName = CAST('' AS	NVARCHAR(50))
+		,wTableEName = CAST('' AS	NVARCHAR(40))
+		,wTableCName = CAST('' AS	NVARCHAR(30))
+		,wWinLossRowID = CAST(0 AS	BIGINT)
+		,wSeatID = CAST(0 AS	INT)
+		,wShowType = CAST('' AS	VARCHAR(3))
+		,wOperateType = CAST('' AS	VARCHAR(5))
+		,wCustCapital = CAST(0 AS	DECIMAL(18,4))
+		,wCustWinLoss = CAST(0 AS	DECIMAL(18,4))
+		,wCustRolling = CAST(0 AS	DECIMAL(22,4))
+		,wCustName = CAST('' AS	NVARCHAR(30))
+		,wCurrCode = CAST('' AS	VARCHAR(3))
+		,wPlayType = CAST('' AS	VARCHAR(10))
+		,wStartTime = CAST(GETDATE() AS	DATETIME2(7))
+		,wEndTime = CAST(GETDATE() AS	DATETIME2(7))
+		,RowID = CAST(0 AS	BIGINT)
+		,wType = CAST('' AS	VARCHAR(50))
+		,wName = CAST('' AS	VARCHAR(50))
+		,wLeft = CAST(0 AS	INT)
+		,wTop = CAST(0 AS	INT)
+		,wRotation = CAST(0 AS	INT)
+		,wWidth = CAST(0 AS	INT)
+		,wHeight = CAST(0 AS	INT)
+		,wUpdBy = CAST(0 AS	BIGINT)
+		,wUpdDt = CAST(GETDATE() AS	DATETIME2(7))
+		,wBookingCount = CAST(0 AS	INT)
+		,wCustCount = CAST(0 AS	INT)
+		,wCompCName = CAST('' AS	NVARCHAR(30))
+		,wCompEName = CAST('' AS	NVARCHAR(40))
+		,wCompSeq = CAST(0 AS	INT	)
+		,wUpdCName = CAST('' AS	NVARCHAR(30))
+		,wUpdEName = CAST('' AS	NVARCHAR(40))
+		,wAgentCodeIn = CAST('' AS	VARCHAR(14))
+		,wAgentCode = CAST('' AS	NVARCHAR(20))
+		,wCName = CAST('' AS	NVARCHAR(30))
+		,wAccountType = CAST('' AS	VARCHAR(10))
+		,wAgentType = CAST('' AS	VARCHAR(15))
+		,wLevelType = CAST('' AS	VARCHAR(50))
+		,wCreateDate = CAST(GETDATE() AS	DATETIME2(7))
+		,wStoreLock = CAST('' AS	VARCHAR(1))
+		,wStoreCashChip = CAST(0 AS	DECIMAL(18,4))
+		,wCapitalAmt = CAST(0 AS	DECIMAL(18,4))
+		,wMthInterestAmt = CAST(0 AS	DECIMAL(18,4))
+		,wCapitalRemark = CAST('' AS	NVARCHAR(200))
+		,wLeaveRemark = CAST('' AS	NVARCHAR(200))
+		,wCnt = CAST(0 AS	INT)
+		--ext for GetCompany
+		,wLocation = CAST('' AS	VARCHAR(15))
+		,wLocationCName = CAST('' AS NVARCHAR(50))
+		--ext for GetFloorPlan
+		,wAccountTypeName = CAST('' AS NVARCHAR(10))
+		,wIsShare = CAST('' AS VARCHAR(1))
+		,wIsHighDeposit = CAST('' AS VARCHAR(1))
+		,wIsMthInterest = CAST('' AS VARCHAR(1))
+		,wIsNewAcct = CAST('' AS VARCHAR(1))
+		,wIsStoreLock = CAST('' AS VARCHAR(1))
+		,wBPlayRefNo = CAST('' AS VARCHAR(15))
+	RETURN
+*/
+	create table #sTmp
+	(
+		wCompNo	INT
+		,wTableCodeIn	VARCHAR(14)	
+		,wRemark	NVARCHAR(500)
+		,wStatus	VARCHAR(10)
+		,wRoomEName	NVARCHAR(50)
+		,wRoomCName	NVARCHAR(50)
+		,wTableEName	NVARCHAR(40)
+		,wTableCName	NVARCHAR(30)
+		,wWinLossRowID	BIGINT
+		,wSeatID	INT
+		,wShowType	VARCHAR(3)
+		,wRefNoBPlay	VARCHAR(15)
+		,wOperateType	VARCHAR(5)
+		,wCustCapital	DECIMAL(18,4)
+		,wCustWinLoss	DECIMAL(18,4)
+		,wCustRolling	DECIMAL(22,4)
+		,wCustName	NVARCHAR(30)
+		,wCurrCode	VARCHAR(3)
+		,wPlayType	VARCHAR(10)
+		,wStartTime	DATETIME2(7)
+		,wEndTime	DATETIME2(7)
+		,RowID	BIGINT
+		,wType	VARCHAR(50)
+		,wName	VARCHAR(50)
+		,wLeft	INT
+		,wTop	INT
+		,wRotation	INT
+		,wWidth	INT
+		,wHeight	INT
+		,wUpdBy	BIGINT
+		,wUpdDt	DATETIME2(7)
+		,wBookingCount	INT
+		,wCustCount	INT
+		,wCompCName	NVARCHAR(30)
+		,wCompEName	NVARCHAR(40)
+		,wCompSeq	INT	
+		,wUpdCName	NVARCHAR(30)
+		,wUpdEName	NVARCHAR(40)
+		,wAgentCodeIn	VARCHAR(14)
+		,wAgentCode	NVARCHAR(20)
+		,wCName	NVARCHAR(30)
+		,wAccountType	VARCHAR(10)
+		,wAgentType	VARCHAR(15)
+		,wLevelType	VARCHAR(50)
+		,wCreateDate	DATETIME2(7)
+		,wStoreLock	VARCHAR(1)
+		,wStoreCashChip	DECIMAL(18,4)
+		,wCapitalAmt	DECIMAL(18,4)
+		,wMthInterestAmt	DECIMAL(18,4)
+		,wCapitalRemark	NVARCHAR(200)
+		,wLeaveRemark NVARCHAR(200)
+		--,wCnt	INT
+	)
+
+	---------------------------------------------------------------------------------------------------------------
+	-- From [spq].[GetFloorPlan]
+	;WITH cteTable
+	AS (
+		SELECT t.RowID,
+			t.wCompNo,
+			t.wRoomCName,
+			t.wRoomEName,
+			t.wTableCodeIn,
+			t.wTableCName,
+			t.wTableEName,
+			t.wRemark,
+			t.wStatus,
+			t.wUpdBy
+		FROM dbo.mTable t WITH (NOLOCK)
+		WHERE (
+				t.wCompNo = @pCompNo
+				OR @pCompNo = 0
+				)
+			AND t.wStatus = 'O'
+		),
+	cteTableTran
+	AS (
+		SELECT tt.wTableCodeIn,
+			COUNT(*) AS wBookingCount
+		FROM eTableTran tt
+		WHERE tt.wStatus = 'O'
+			AND (
+				tt.wCompNo = @pCompNo
+				OR @pCompNo = 0
+				)
+		GROUP BY tt.wTableCodeIn
+		),
+	cteWinLoss
+	AS (
+		SELECT cwlt.RowID,
+			cwlt.wTableCodeIn,
+			rt.wAgentCodeIn,
+			cwld.wSeatID,
+			1 AS wCustCount,
+			c.wCustCName AS wCustName,
+			ISNULL(rt.wShowType, '') AS wShowType,
+			ISNULL(rt.wRefNoBPlay, '') AS wRefNoBPlay,
+			ISNULL(cwlt.wPlayType, '') AS wPlayType,
+			ISNULL(cwlt.wOperateType, '') AS wOperateType,
+			ISNULL(cwlt.wCapitalAmt, 0) AS wCustCapital, -- will change to sum of details
+			ISNULL(cwlt.wWinLoss, 0) AS wCustWinLoss, -- will change to sum of details
+			ISNULL(cwlt.wRollingAmt, 0) AS wCustRolling, -- will change to sum of details
+			cwlt.wCurrCode,
+			cwlt.wCapitalRemark,
+			cwlt.wLeaveRemark,
+			cwlt.wStartTime,
+			cwlt.wEndTime
+		FROM dbo.eCustWinLossTran cwlt WITH (NOLOCK)
+		LEFT JOIN dbo.eCustWinLossDtl cwld WITH (NOLOCK)
+			ON cwlt.RowID = cwld.wCustWinLossTranRID
+		LEFT JOIN dbo.eRollTran rt
+			ON cwlt.wRollTranNo = rt.wTranNo
+		LEFT JOIN dbo.mCustomer c
+			ON c.RowID = cwlt.wCustomerRid
+		WHERE cwlt.wStatus = 'O'
+			AND (
+				cwlt.wCompNo = @pCompNo
+				OR @pCompNo = 0
+				)
+			--GROUP BY cwlt.wTableCodeIn
+		),
+	cteAgent
+	AS (
+		SELECT a.wAgentCodeIn,
+			a.wAgentCode,
+			a.wCName,
+			a.wAccountType,
+			a.wAgentType,
+			a.wLevelType,
+			a.wCreateDate,
+			a.wStoreLock,
+			sum(ISNULL(ab.wStoreCashChip, 0)) AS wStoreCashChip,
+			sum(ISNULL(ab.wCapitalAmt, 0)) AS wCapitalAmt,
+			sum(ISNULL(ab.wMthInterestAmt, 0)) AS wMthInterestAmt
+		FROM mAgent a WITH (NOLOCK)
+		LEFT JOIN mAgentBal ab WITH (NOLOCK)
+			ON a.wAgentCodeIn = ab.wAgentCodeIn
+		GROUP BY a.wAgentCodeIn,
+			a.wAgentCode,
+			a.wCName,
+			a.wAccountType,
+			a.wAgentType,
+			a.wLevelType,
+			a.wCreateDate,
+			a.wStoreLock
+		),
+	cteData
+	AS (
+		SELECT t.wCompNo,
+			t.wTableCodeIn,
+			t.wRemark,
+			t.wStatus,
+			t.wRoomEName,
+			t.wRoomCName,
+			t.wTableEName,
+			t.wTableCName,
+			cteWL.RowID AS wWinLossRowID,
+			cteWL.wSeatID,
+			cteWL.wShowType,
+			cteWL.wRefNoBPlay,
+			cteWL.wOperateType,
+			cteWL.wCustCapital,
+			cteWL.wCustWinLoss,
+			cteWL.wCustRolling,
+			cteWL.wCustName,
+			cteWL.wCurrCode,
+			cteWL.wPlayType,
+			cteWL.wStartTime,
+			cteWL.wEndTime,
+			ISNULL(fp.RowID, 0) AS RowID,
+			CASE WHEN ISNULL(fp.wType, '') = '' THEN 'PLACE_TABLE' ELSE fp.wType END AS wType,
+			CASE WHEN ISNULL(fp.wName, '') = '' THEN 'PLACE_TABLE' ELSE fp.wName END AS wName,
+			ISNULL(fp.wLeft, 0) AS wLeft,
+			ISNULL(fp.wTop, 0) AS wTop,
+			ISNULL(fp.wRotation, 0) AS wRotation,
+			ISNULL(fp.wWidth, 0) AS wWidth,
+			ISNULL(fp.wHeight, 0) AS wHeight,
+			fp.wUpdBy,
+			fp.wUpdDt,
+			ISNULL(tt.wBookingCount, 0) AS wBookingCount,
+			ISNULL(cteWL.wCustCount, 0) AS wCustCount,
+			c.wCName AS wCompCName,
+			c.wEName AS wCompEName,
+			c.wSortSeq AS wCompSeq,
+			p.wCName AS wUpdCName,
+			p.wName AS wUpdEName,
+			cteA.wAgentCodeIn,
+			cteA.wAgentCode,
+			cteA.wCName,
+			cteA.wAccountType,
+			cteA.wAgentType,
+			cteA.wLevelType,
+			cteA.wCreateDate,
+			cteA.wStoreLock,
+			cteA.wStoreCashChip,
+			cteA.wCapitalAmt,
+			cteA.wMthInterestAmt,
+			cteWL.wCapitalRemark,
+			cteWL.wLeaveRemark	
+		FROM cteTable t
+		LEFT JOIN dbo.mFloorPlan fp
+			ON (
+					fp.wType = @pType
+					OR @pType = ''
+					)
+				AND t.wTableCodeIn = fp.wRefRID
+		LEFT JOIN cteTableTran tt
+			ON tt.wTableCodeIn = t.wTableCodeIn
+		LEFT JOIN cteWinLoss cteWL
+			ON t.wTableCodeIn = cteWL.wTableCodeIn
+		LEFT JOIN mCompany c WITH (NOLOCK)
+			ON c.wCompNo = t.wCompNo
+		LEFT JOIN mUsr p WITH (NOLOCK)
+			ON p.RowId = t.wUpdBy
+		LEFT JOIN cteAgent cteA
+			ON cteWL.wAgentCodeIn = cteA.wAgentCodeIn
+		)
+	INSERT INTO #sTmp
+	SELECT *
+	FROM cteData cd
+	ORDER BY wType,
+		wTop,
+		wLeft DESC --OFFSET @pPageSize * (@pPageNum - 1) ROWS
+
+	--FETCH NEXT @pPageSize ROWS ONLY
+	--EXEC [spq].[GetFloorPlan] @pCompNo, @pType, @pPageSize, @pPageNum
+	---------------------------------------------------------------------------------------------------------------
+
+	--grouping according to ShowType
+	IF (@pShowType = 'C')
+	BEGIN
+		SELECT tmp.wCompNo, mc.wLocation, lu.wTitle AS wLocationCName, wCompCName, wCompEName, wCompSeq,
+				--fake data below
+				'' AS wTableCodeIn, '' AS wRemark, '' AS wStatus, '' AS wRoomEName, '' AS wRoomCName, '' AS wTableEName, '' AS wTableCName,
+				NULL AS wWinLossRowID, NULL AS wSeatID, '' AS wShowType, '' AS wOperateType, NULL AS wCustCapital, NULL AS wCustWinLoss, NULL AS wCustRolling,
+				'' AS wCustName, '' AS wCurrCode, '' AS wPlayType, NULL AS wStartTime, NULL AS wEndTime, 
+				NULL AS RowID, NULL AS wType, NULL AS wName, NULL AS wLeft, NULL AS wTop, NULL AS wRotation, NULL AS wWidth, NULL AS wHeight, NULL AS wUpdBy, NULL AS wUpdDt,
+				NULL AS wBookingCount, NULL AS wCustCount, '' AS wUpdCName, '' AS wUpdEName, '' AS wAgentCodeIn,  '' AS wAgentCode, '' AS wCName, 
+				'' AS wAccountType, '' AS wAgentType, '' AS wLevelType,  NULL AS wCreateDate, '' AS wStoreLock,
+				NULL AS wStoreCashChip, NULL AS wCapitalAmt, NULL AS wMthInterestAmt,  NULL AS wCapitalRemark, NULL AS wLeaveRemark, NULL AS wCnt,
+				'' AS wAccountTypeName, '' AS wIsShare, '' AS wIsHighDeposit, '' AS wIsMthInterest, '' AS wIsNewAcct, '' AS wIsStoreLock, '' AS wBPlayRefNo
+		FROM #sTmp tmp
+			INNER JOIN mCompany mc ON tmp.wCompNo = mc.wCompNo
+			LEFT JOIN mLookup lu ON mc.wLocation = lu.wCode AND lu.wType='COUNTRY'
+			GROUP BY wCompSeq, tmp.wCompNo, mc.wLocation, lu.wTitle, wCompCName, wCompEName
+			ORDER BY wCompSeq
+	END
+
+	ELSE IF (@pShowType = 'F')
+	BEGIN
+		;With cteRtn AS
+		(
+		SELECT ROW_NUMBER() OVER (PARTITION BY t.RowID ORDER BY t.wStartTime DESC) AS rn
+				,t.wCompNo, t.RowID, t.wType, wName, wRoomCName, wRoomEName, wTableCName, wTableEName, wSeatID, wLeft, wTop, wRotation, wWidth, wHeight, t.wRemark
+				,t.wAgentCodeIn, wAgentCode, wCName ,wAccountType
+				,wAccountTypeName = luAccountType.wTitle
+				,wIsShare = CASE WHEN t.wCapitalAmt > 0 THEN 'Y' ELSE 'N' END
+				,wIsHighDeposit  = CASE WHEN ISNULL(t.wCapitalAmt, 0) >= 10000000 THEN 'Y' ELSE 'N' END
+				,wIsMthInterest = CASE WHEN ISNULL(wMthInterestAmt, 0) > 0 THEN 'Y' ELSE 'N' END
+				,wIsNewAcct = CASE WHEN DATEDIFF(hh, wCreateDate, GETDATE()) <= 15 THEN 'Y' ELSE 'N' END
+				,ISNULL(wStoreLock, 'N') AS wIsStoreLock
+				,wBPlayRefNo = t.wRefNoBPlay
+				,wCapitalRemark = t.wCapitalRemark
+				,wLeaveRemark = t.wLeaveRemark
+				,wCustWinLoss = t.wCustWinLoss
+				,wCustRolling = t.wCustRolling
+				,wWinLossRowID = t.wWinLossRowID,
+				t.wTableCodeIn AS wTableCodeIn, t.wStatus AS wStatus,
+				t.wShowType AS wShowType, t.wOperateType AS wOperateType, t.wCustCapital AS wCustCapital,
+				t.wCustName AS wCustName, t.wCurrCode AS wCurrCode, t.wPlayType AS wPlayType, t.wStartTime AS wStartTime, t.wEndTime AS wEndTime, 
+				t.wUpdBy AS wUpdBy, t.wUpdDt AS wUpdDt,
+				t.wBookingCount AS wBookingCount, t.wCustCount AS wCustCount, '' AS wUpdCName, '' AS wUpdEName,  
+				t.wAgentType AS wAgentType, t.wLevelType AS wLevelType,  t.wCreateDate AS wCreateDate, t.wStoreLock AS wStoreLock,
+				t.wStoreCashChip AS wStoreCashChip, t.wCapitalAmt AS wCapitalAmt, t.wMthInterestAmt AS wMthInterestAmt, 0 AS wCnt
+		FROM #sTmp t
+			LEFT JOIN mLookUp luAccountType
+				ON wAccountType = luAccountType.wCode
+					AND luAccountType.wType = 'AGENT_ACCT_TYPE'
+					AND luAccountType.wActive = 'Y'
+		)
+		SELECT *
+		FROM cteRtn
+		WHERE rn = 1
+		ORDER BY wCompNo, RowID
+		OFFSET @pPageSize * (@pPageNum - 1) ROWS
+		FETCH NEXT @pPageSize ROWS ONLY
+	END
+
+	ELSE IF (@pShowType = 'W')
+	BEGIN
+		SELECT 0 AS rn
+				,t.wCompNo, t.RowID, t.wType, wName, wRoomCName, wRoomEName, wTableCName, wTableEName, wSeatID, wLeft, wTop, wRotation, wWidth, wHeight, t.wRemark
+				,t.wAgentCodeIn, wAgentCode, wCName ,wAccountType
+				,wAccountTypeName = luAccountType.wTitle
+				,wIsShare = CASE WHEN t.wCapitalAmt > 0 THEN 'Y' ELSE 'N' END
+				,wIsHighDeposit  = CASE WHEN ISNULL(t.wCapitalAmt, 0) >= 10000000 THEN 'Y' ELSE 'N' END
+				,wIsMthInterest = CASE WHEN ISNULL(wMthInterestAmt, 0) > 0 THEN 'Y' ELSE 'N' END
+				,wIsNewAcct = CASE WHEN DATEDIFF(hh, wCreateDate, GETDATE()) <= 15 THEN 'Y' ELSE 'N' END
+				,ISNULL(wStoreLock, 'N') AS wIsStoreLock
+				,wBPlayRefNo = t.wRefNoBPlay
+				,wCapitalRemark = t.wCapitalRemark
+				,wLeaveRemark = t.wLeaveRemark
+				,wCustWinLoss = t.wCustWinLoss
+				,wCustRolling = t.wCustRolling
+				,wWinLossRowID = t.wWinLossRowID,
+				t.wTableCodeIn AS wTableCodeIn, t.wStatus AS wStatus,
+				t.wShowType AS wShowType, t.wOperateType AS wOperateType, t.wCustCapital AS wCustCapital,
+				t.wCustName AS wCustName, t.wCurrCode AS wCurrCode, t.wPlayType AS wPlayType, t.wStartTime AS wStartTime, t.wEndTime AS wEndTime, 
+				t.wUpdBy AS wUpdBy, t.wUpdDt AS wUpdDt,
+				t.wBookingCount AS wBookingCount, t.wCustCount AS wCustCount, '' AS wUpdCName, '' AS wUpdEName,  
+				t.wAgentType AS wAgentType, t.wLevelType AS wLevelType,  t.wCreateDate AS wCreateDate, t.wStoreLock AS wStoreLock,
+				t.wStoreCashChip AS wStoreCashChip, t.wCapitalAmt AS wCapitalAmt, t.wMthInterestAmt AS wMthInterestAmt, 0 AS wCnt
+		FROM #sTmp t
+			LEFT JOIN mLookUp luAccountType
+				ON wAccountType = luAccountType.wCode
+					AND luAccountType.wType = 'AGENT_ACCT_TYPE'
+					AND luAccountType.wActive = 'Y'		
+		ORDER BY wStartTime DESC
+		OFFSET @pPageSize * (@pPageNum - 1) ROWS
+		FETCH NEXT @pPageSize ROWS ONLY
+	END
+	
+	DROP TABLE #sTmp
+
+END

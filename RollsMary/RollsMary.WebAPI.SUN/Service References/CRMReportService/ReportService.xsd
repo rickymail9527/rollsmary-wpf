@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:tns="http://schemas.datacontract.org/2004/07/RollsMary.Share.Models" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/RollsMary.Share.Models" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="BaseRt">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="bActionType" nillable="true" type="ser:char" />
+      <xs:element minOccurs="0" name="bCageCodeIn" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="bClientRtDt" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="bCounter" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="bDelayTime" type="xs:int" />
+      <xs:element minOccurs="0" name="bFromIPadUserId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="bIp" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="bIsOperateNewDbFlow" type="xs:boolean" />
+      <xs:element minOccurs="0" name="bMainCageCodeIn" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="bMainCompNo" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="bMainCounter" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="bNonceToken" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="bToken" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="bTraceID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="bTraceRemark" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="bUserLineGrp" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="bUsrId" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BaseRt" nillable="true" type="tns:BaseRt" />
+</xs:schema>

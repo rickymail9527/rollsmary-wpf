@@ -1,0 +1,2 @@
+﻿1.[SUNERP].[spq].[GetTelebetWalletBalByAgentCodeIn]
+2.[SUNERP].[spq].[GetTelebetWalletTranList]

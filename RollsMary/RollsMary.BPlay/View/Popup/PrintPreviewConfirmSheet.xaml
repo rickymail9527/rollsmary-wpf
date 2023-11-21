@@ -1,0 +1,166 @@
+﻿<local:BaseCore x:Class="RollsMary.BPlay.View.Popup.PrintPreviewConfirmSheet"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+            xmlns:tbe="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+            xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
+            xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+            xmlns:s="clr-namespace:System;assembly=mscorlib"
+            Width="830"
+            Height="700"
+            FontSize="15">
+    <ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Auto">
+        <StackPanel ScrollViewer.VerticalScrollBarVisibility="Auto">
+            <StackPanel.Resources>
+                <s:Double x:Key="fontsizeLarge">18</s:Double>
+            </StackPanel.Resources>
+
+
+            <Canvas x:Name="cvPrint"
+                    Width="775"
+                    Height="1150"
+                    VerticalAlignment="Top" ScrollViewer.VerticalScrollBarVisibility="Visible">
+                <Canvas.Background>
+                    <ImageBrush ImageSource="pack://application:,,,/RollsMary.Share;component/Resources/Images/BPlayConfirmSheet.jpg" Stretch="Fill" />
+                </Canvas.Background>
+                <tbe:TextBlockMoveable x:Name="tbPrintDate" Visibility="Visible" Grid.Row="1"
+                        Canvas.Left="{Binding EleStyle[wPrintDate].Left, Mode=TwoWay}"
+                        Canvas.Top="{Binding EleStyle[wPrintDate].Top, Mode=TwoWay}"            
+                        FontSize="{Binding EleStyle[wPrintDate].FontSize, Mode=TwoWay}"
+                        Content="{Binding Msg.sPrintDate}"
+                        />
+
+                <tbe:TextBlockMoveable x:Name="tbSettleDate" Visibility="Visible" Grid.Row="2"
+                        Canvas.Left="{Binding EleStyle[wSettleDateTime1].Left, Mode=TwoWay}"
+                        Canvas.Top="{Binding EleStyle[wSettleDateTime1].Top, Mode=TwoWay}"            
+                        FontSize="{Binding EleStyle[wSettleDateTime1].FontSize, Mode=TwoWay}"
+                        Content="{Binding Msg.sSettleDate}"
+                        />
+
+                <tbe:TextBlockMoveable x:Name="tbSettleTime" Visibility="Visible" Grid.Row="2"
+                        Canvas.Left="{Binding EleStyle[wSettleDateTime2].Left, Mode=TwoWay}"
+                        Canvas.Top="{Binding EleStyle[wSettleDateTime2].Top, Mode=TwoWay}"            
+                        FontSize="{Binding EleStyle[wSettleDateTime2].FontSize, Mode=TwoWay}"
+                        Content="{Binding Msg.sSettleTime}"
+                        />
+
+                <tbe:TextBlockMoveable x:Name="tbRolling" Visibility="Visible" Grid.Row="3"
+                        Canvas.Left="{Binding EleStyle[wRolling].Left, Mode=TwoWay}"
+                        Canvas.Top="{Binding EleStyle[wRolling].Top, Mode=TwoWay}"            
+                        FontSize="{Binding EleStyle[wRolling].FontSize, Mode=TwoWay}"
+                        Content="{Binding Msg.sRolling}"
+                        />
+
+                <tbe:TextBlockMoveable x:Name="tbCommission" Visibility="Visible" Grid.Row="4"
+                        Canvas.Left="{Binding EleStyle[wCapitalCommission].Left, Mode=TwoWay}"
+                        Canvas.Top="{Binding EleStyle[wCapitalCommission].Top, Mode=TwoWay}"            
+                        FontSize="{Binding EleStyle[wCapitalCommission].FontSize, Mode=TwoWay}"
+                        Content="{Binding Msg.sCommission}"
+                        />
+
+                <tbe:TextBlockMoveable x:Name="tbTableCheckOutAmt" Visibility="Visible" Grid.Row="5"
+                        Canvas.Left="{Binding EleStyle[wTableCheckOutAmt].Left, Mode=TwoWay}"
+                        Canvas.Top="{Binding EleStyle[wTableCheckOutAmt].Top, Mode=TwoWay}"            
+                        FontSize="{Binding EleStyle[wTableCheckOutAmt].FontSize, Mode=TwoWay}"
+                        Content="{Binding Msg.sTableCheckOutAmt}"
+                        />
+
+                <tbe:TextBlockMoveable x:Name="tbCustWin" Visibility="Visible" Grid.Row="6"
+                        Canvas.Left="{Binding EleStyle[wCustWin].Left, Mode=TwoWay}"
+                        Canvas.Top="{Binding EleStyle[wCustWin].Top, Mode=TwoWay}"            
+                        FontSize="{Binding EleStyle[wCustWin].FontSize, Mode=TwoWay}"
+                        Content="{Binding Msg.sCustWin}"
+                        />
+
+                <tbe:TextBlockMoveable x:Name="tbAgentLoss" Visibility="Visible" Grid.Row="7"
+                        Canvas.Left="{Binding EleStyle[wAgentLoss].Left, Mode=TwoWay}"
+                        Canvas.Top="{Binding EleStyle[wAgentLoss].Top, Mode=TwoWay}"            
+                        FontSize="{Binding EleStyle[wAgentLoss].FontSize, Mode=TwoWay}"
+                        Content="{Binding Msg.sAgentLoss}"
+                        />
+
+                <tbe:TextBlockMoveable x:Name="tbRealLoss" Visibility="Visible" Grid.Row="8"
+                        Canvas.Left="{Binding EleStyle[wRealLoss].Left, Mode=TwoWay}"
+                        Canvas.Top="{Binding EleStyle[wRealLoss].Top, Mode=TwoWay}"            
+                        FontSize="{Binding EleStyle[wRealLoss].FontSize, Mode=TwoWay}"
+                        Content="{Binding Msg.sRealLoss}"
+                        />
+
+                <tbe:TextBlockMoveable x:Name="tbCustLoss" Visibility="Visible" Grid.Row="6"
+                        Canvas.Left="{Binding EleStyle[wCustLoss].Left, Mode=TwoWay}"
+                        Canvas.Top="{Binding EleStyle[wCustLoss].Top, Mode=TwoWay}"            
+                        FontSize="{Binding EleStyle[wCustLoss].FontSize, Mode=TwoWay}"
+                        Content="{Binding Msg.sCustLoss}"
+                        />
+
+                <tbe:TextBlockMoveable x:Name="tbAgentWin" Visibility="Visible" Grid.Row="7"
+                        Canvas.Left="{Binding EleStyle[wAgentWin].Left, Mode=TwoWay}"
+                        Canvas.Top="{Binding EleStyle[wAgentWin].Top, Mode=TwoWay}"            
+                        FontSize="{Binding EleStyle[wAgentWin].FontSize, Mode=TwoWay}"
+                        Content="{Binding Msg.sAgentWin}"
+                        />
+
+                <tbe:TextBlockMoveable x:Name="tbRealWin" Visibility="Visible" Grid.Row="8"
+                        Canvas.Left="{Binding EleStyle[wRealWin].Left, Mode=TwoWay}"
+                        Canvas.Top="{Binding EleStyle[wRealWin].Top, Mode=TwoWay}"            
+                        FontSize="{Binding EleStyle[wRealWin].FontSize, Mode=TwoWay}"
+                        Content="{Binding Msg.sRealWin}"
+                        />
+
+                <tbe:TextBlockMoveable x:Name="tbCashOut" Visibility="Collapsed" Grid.Row="9"
+                        Canvas.Left="{Binding EleStyle[wIDNo].Left, Mode=TwoWay}"
+                        Canvas.Top="{Binding EleStyle[wIDNo].Top, Mode=TwoWay}"            
+                        FontSize="{Binding EleStyle[wIDNo].FontSize, Mode=TwoWay}"
+                        Content="{Binding Msg.sCashOut}"
+                        />
+
+                <tbe:TextBlockMoveable x:Name="tbTips" Visibility="Visible" Grid.Row="10"
+                        Canvas.Left="{Binding EleStyle[wTipsStr].Left, Mode=TwoWay}"
+                        Canvas.Top="{Binding EleStyle[wTipsStr].Top, Mode=TwoWay}"            
+                        FontSize="{Binding EleStyle[wTipsStr].FontSize, Mode=TwoWay}"
+                        Content="{Binding Msg.wTipsStr}"
+                        />
+
+                <tbe:TextBlockMoveable x:Name="tbIOU" Visibility="Collapsed" Grid.Row="11"
+                        Canvas.Left="{Binding EleStyle[wIDNo].Left, Mode=TwoWay}"
+                        Canvas.Top="{Binding EleStyle[wIDNo].Top, Mode=TwoWay}"            
+                        FontSize="{Binding EleStyle[wIDNo].FontSize, Mode=TwoWay}"
+                        Content="{Binding Msg.sIOU}"
+                        />
+
+                <tbe:TextBlockMoveable x:Name="tbRemark" Visibility="Visible" Grid.Row="12"
+                        Canvas.Left="{Binding EleStyle[wRemark].Left, Mode=TwoWay}"
+                        Canvas.Top="{Binding EleStyle[wRemark].Top, Mode=TwoWay}"            
+                        FontSize="{Binding EleStyle[wRemark].FontSize, Mode=TwoWay}"
+                        Content="{Binding Msg.wRemark}"
+                        />
+            </Canvas>
+
+            <StackPanel Margin="0,5,0,0"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal"
+                    >
+                <Button x:Name="CancelButton"
+                    Width="75"
+                    HorizontalAlignment="Right"
+                    Command="{Binding CloseCommand}"
+                    Content="{x:Static lang:Lang.global_btnCancel}" />
+                <Button x:Name="OKButton"
+                    Width="75"
+                    Margin="5,0,0,0"
+                    HorizontalAlignment="Right"
+                    Command="{Binding PrintCommand}"
+                    CommandParameter="{Binding ElementName=cvPrint}"
+                    Content="{x:Static lang:Lang.global_btnPrint}" />
+                <Button x:Name="btnSaveButton"
+                    Width="75"
+                    Margin="5,0,0,0"
+                    HorizontalAlignment="Right"
+                    Command="{Binding UpdatePosCommand}"
+                    Content="{x:Static lang:Lang.global_btnSavePos}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</local:BaseCore>

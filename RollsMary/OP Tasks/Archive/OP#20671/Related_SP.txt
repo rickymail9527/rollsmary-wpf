@@ -1,0 +1,29 @@
+apiSet.SCM_GenTeleBetMonitoringSMS
+spa.WriteApiLog
+
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'TELEBET_MONITORING_SMS_GROUPID')
+BEGIN
+ INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+ VALUES  ('TELEBET_MONITORING_SMS_GROUPID', -- wItemCode - varchar(50)
+    N'Telebet Monitoring SMS -GroupID', -- wDesc - nvarchar(100)
+    N'=bw53w', -- wValue - nvarchar(3000)
+    'SYS', -- wType - varchar(10)
+    0, -- wCompNo - int
+    0, -- wIsEditByUser - smallint
+    ''  -- wLocationGrp - varchar(15)
+    )
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'TELEBET_MONITORING_SMS_URL')
+BEGIN
+ INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+ VALUES  ('TELEBET_MONITORING_SMS_URL', -- wItemCode - varchar(50)
+    N'Telebet Monitoring SMS -Url', -- wDesc - nvarchar(100)
+    N'http://uat-sunpeopleprx.suncity-group.com/api/rtm/v2/article', -- wValue - nvarchar(3000)
+    'SYS', -- wType - varchar(10)
+    0, -- wCompNo - int
+    0, -- wIsEditByUser - smallint
+    ''  -- wLocationGrp - varchar(15)
+    )
+END

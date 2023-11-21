@@ -1,0 +1,5 @@
+﻿[apiGet].[SUNCRM_GetAgentCodeIn]
+[apiGet].[SUNCRM_GetAgentListForSMS]
+[apiGet].[SUNCRM_GetAgentListForSMS_Credit]
+[apiGet].[SUNCRM_GetAgentListForSMS_Follow]
+[apiGet].[SUNCRM_GetAgentListForSMS_Label]

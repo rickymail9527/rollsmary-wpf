@@ -1,0 +1,21 @@
+﻿using Newtonsoft.Json;
+
+namespace RollsMary.WebAPI.Finance.Models.V1 {
+    public class ResetOneTimePasswordRt {
+        [JsonProperty(PropertyName = "licenseKey")]
+        public string pLicenseKey { get; set; }
+
+        [JsonProperty(PropertyName = "sysSource")]
+        public string pSysSource { get; set; }
+
+        [JsonProperty(PropertyName = "requestId")]
+        public long pRequestId { get; set; }
+
+        [JsonProperty(PropertyName = "appType")]
+        public string pAppType { get; set; }
+
+    }
+
+    public class ResetOneTimePasswordRp {
+    }
+}

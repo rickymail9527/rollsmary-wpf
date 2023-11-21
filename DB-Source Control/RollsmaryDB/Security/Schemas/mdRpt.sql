@@ -1,0 +1,9 @@
+CREATE SCHEMA [mdRpt]
+AUTHORIZATION [RollsMaryUser]
+GO
+GRANT EXECUTE ON SCHEMA:: [mdRpt] TO [MDReportViewer]
+GO
+GRANT SELECT ON SCHEMA:: [mdRpt] TO [MDReportViewer]
+GO
+GRANT VIEW DEFINITION ON SCHEMA:: [mdRpt] TO [MDReportViewer]
+GO

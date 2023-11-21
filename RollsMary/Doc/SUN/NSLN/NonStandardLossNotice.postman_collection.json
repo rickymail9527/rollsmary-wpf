@@ -1,0 +1,231 @@
+{
+	"info": {
+		"_postman_id": "bca79e32-aa49-4002-af1c-a8903dd15927",
+		"name": "NonStandardLossNotice",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "GetOptionListBy",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"keys\" : [\"NSLN_REC_TYPE\", \"NSLN_REC_STATUS\", \"COMPANY\"]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost/RollsMary.WebAPI.SUN/ApiGeneral/V1/GetOptionListBy",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"ApiGeneral",
+						"V1",
+						"GetOptionListBy"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetNonStandardLossNotice",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"executedBy\" : 1000000262,\r\n\t\"nonStandardLossNoticeList\":[\r\n\t\t{\r\n\t\t\t\"rowID\" : 99000000010000,\r\n\t\t\t\"compNo\" : 10,\r\n\t\t\t\"agentCodeIn\": \"1000031235\",\r\n\t\t\t\"title\": \"^^\",\r\n\t\t\t\"reason\": \"Pokamon\",\r\n\t\t\t\"recType\": \"COMPLAINT\",\r\n\t\t\t\"recDate\": \"20191203\",\r\n\t\t\t\"recStatus\": \"P\",\r\n\t\t\t\"crtBy\": 1000000262,\r\n\t\t\t\"recordStatus\" : \"UPDATE\",\r\n\t\t\t\"isSubmitted\": true\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"rowID\" : 0,\r\n\t\t\t\"compNo\" : 10,\r\n\t\t\t\"agentCodeIn\": \"1000031235\",\r\n\t\t\t\"title\": \"諗唔到2\",\r\n\t\t\t\"reason\": \"無原因2\",\r\n\t\t\t\"recType\": \"COMPLAINT\",\r\n\t\t\t\"recDate\": \"20191218\",\r\n\t\t\t\"recStatus\": \"P\",\r\n\t\t\t\"crtBy\": 1000000262,\r\n\t\t\t\"recordStatus\" : \"INSERT\",\r\n\t\t\t\"isSubmitted\": true\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"rowID\" : 99000000010009,\r\n\t\t\t\"compNo\" : 10,\r\n\t\t\t\"agentCodeIn\": \"1000031235\",\r\n\t\t\t\"title\": \"諗唔到\",\r\n\t\t\t\"reason\": \"無原因\",\r\n\t\t\t\"recType\": \"COMPLAINT\",\r\n\t\t\t\"recDate\": \"20191218\",\r\n\t\t\t\"recStatus\": \"P\",\r\n\t\t\t\"crtBy\": 1000000262,\r\n\t\t\t\"recordStatus\" : \"UPDATE\",\r\n\t\t\t\"isSubmitted\": true\r\n\t\t}\r\n\t]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/ApiNonStandardLossNotice/V1/SetNonStandardLossNotice",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"ApiNonStandardLossNotice",
+						"V1",
+						"SetNonStandardLossNotice"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetNonStandardLossNoticeList",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"userID\" : 1000000262,\r\n\t\"recTypeKeys\" : null,\r\n\t\"recStatusKeys\" : [\"P\", \"A\"],\r\n\t\"keywords\" : null,\r\n\t\"page\" : 1,\r\n\t\"pageSize\" : 2\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/ApiNonStandardLossNotice/V1/GetNonStandardLossNoticeList",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"ApiNonStandardLossNotice",
+						"V1",
+						"GetNonStandardLossNoticeList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetNonStandardLossNotice",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"rowID\" : 99000000010000,\r\n\t\"userID\" : 3\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/ApiNonStandardLossNotice/V1/GetNonStandardLossNotice",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"ApiNonStandardLossNotice",
+						"V1",
+						"GetNonStandardLossNotice"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetTotalNonStandardLossNotices",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"userID\" : 3,\r\n\t\"recTypeKeys\" : null,\r\n\t\"recStatusKeys\" : null,\r\n\t\"keywords\" : null\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/ApiNonStandardLossNotice/V1/GetTotalNonStandardLossNotices",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"ApiNonStandardLossNotice",
+						"V1",
+						"GetTotalNonStandardLossNotices"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SubmissionSMS",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"pSMSType\":\"NSLN_SUBMISSION\",\"pAgentCodeIn\":\"1000031235\",\"pRowID\":99000000010000,\"pUUID\":null,\"pRefNoBPlay\":null,\"pCageCName\":null,\"pCageEName\":null,\"pCompNo\":10,\"pCageCodeIn\":\"\",\"pUpdBy\":1000000126,\"pIsResubmitted\":1}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost/SunERP.SMS.WebAPI.SMS/ApiSMS/V1/Preview",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"SunERP.SMS.WebAPI.SMS",
+						"ApiSMS",
+						"V1",
+						"Preview"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"protocolProfileBehavior": {}
+}

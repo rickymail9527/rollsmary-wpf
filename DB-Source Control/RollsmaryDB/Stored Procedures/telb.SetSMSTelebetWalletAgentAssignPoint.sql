@@ -1,0 +1,16 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE  [telb].[SetSMSTelebetWalletAgentAssignPoint](
+ /*
+  NULL 方法, 處理 wProcsType = 'TELEBET_WALLET_AGENT_ASSIGN_POINT_SMS'時的類型的CALL
+  Remark:  2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+ */
+ @pRowID  BIGINT
+)
+AS 
+BEGIN
+	SET NOCOUNT ON	;
+END	
+GO

@@ -1,0 +1,136 @@
+﻿1.[RollsMary].[telb].[SCMv3_GetSMSMoreThanEightMillionDaily]
+2.[RollsMary].[spa].[SetQueProcs]
+3.[SUNERP].[spa].[SetQueProcsSCMv3MoreThanEightMillionDailySMS]
+4. Insert data to mUsrSMSGroup,eUsrSMSGroupSet,eUsrSMSTel
+DECLARE @sThisTableName VARCHAR(50),
+  @sRowID BIGINT
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mUsrSMSGroup WHERE wSMSGrp = 'SMS_GRP_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY')
+BEGIN
+ INSERT INTO RollsMary.dbo.mUsrSMSGroup(wCompNo ,wSMSGrp ,wSMSType ,wType ,wDesc ,wSeq)
+ VALUES  (0 ,'SMS_GRP_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY' , 'SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY' ,'MANAGE' ,N'聯盟E城客上大於800萬日結SMS' ,1)
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.eUsrSMSGroupSet WHERE wSMSGrp = 'SMS_GRP_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY')
+BEGIN
+ SET @sThisTableName = 'eUsrSMSGroupSet'
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSGroupSet(RowID,wSMSGrp,wAgentCodeIn,wCustomerRid,wOutputType,wStatus)
+ VALUES  ( @sRowID, 'SMS_GRP_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY',NULL,NULL,'SUNPEOPLE','A')
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.eUsrSMSTel WHERE wSMSGrp = 'SMS_GRP_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY')
+BEGIN
+ SET @sThisTableName = 'eUsrSMSTel'
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw53w','SMS_GRP_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY',NULL,0,NULL)
+END
+
+5.Insert data to mQueProcsGroup
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mQueProcsGroup WHERE wProcsType = 'SCMV3_MORE_THAN_EIGHT_MILLION_DAILY_SMS')
+BEGIN
+INSERT INTO Rollsmary.dbo.mQueProcsGroup
+(
+    wGroupCode,
+    wProcsType,
+    wStatus,
+    wProcsTypeDesc,
+    wUpdDt
+)
+VALUES
+(   'SCMV3_SMS',           -- wGroupCode - varchar(20)
+    'SCMV3_MORE_THAN_EIGHT_MILLION_DAILY_SMS',           -- wProcsType - varchar(50)
+    'A',           -- wStatus - varchar(3)
+    N'聯盟E城客上大於800萬日結SMS',          -- wProcsTypeDesc - nvarchar(500)
+    '2019-04-17 14:12:40.0783407'-- wUpdDt - datetime2(7)
+    )
+END
+	
+6.insert data into mSMSLexL1,mSMSLexL2
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL1
+	(
+	    wSMSLex1Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateDesc,
+	    wTemplateValue
+	)
+	VALUES
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'SMS Template - SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY', -- wTemplateDesc - nvarchar(100)
+	    N'聯盟E城客上大於800萬日結
+<wDate>
+
+<wDetailStr>'  -- wTemplateValue - nvarchar(4000)
+	    )
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL2 WHERE wTemplateType = 'SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL2
+	(
+	    wSMSLex2Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateName,
+	    wPreCondition,
+	    wIfCondition,
+	    wIfTrueTemplateValue,
+	    wIfFalseTemplateValue,
+	    wL2FunctionCall,
+	    wL3FormatCode,
+	    wPostPrependText,
+	    wPostAppendText,
+	    wRemarks,
+	    wIfTrueTemplateFunctionCall,
+	    wIfFalseTemplateFunctionCall,
+	    wFinalTemplateFunctionCall
+	)
+	VALUES
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wDate',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'scmv3.wDate.ToString("yyyy-MM-dd")', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wDetailStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'scmv3.wDetailStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    )
+END

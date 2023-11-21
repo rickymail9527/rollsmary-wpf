@@ -1,0 +1,21 @@
+SUNERP.[spq].[GetRptAgentAccTypeGInternalCond] 
+
+
+
+
+IF NOT EXISTS(SELECT * FROM  mFunction WHERE wFunctionCd='RAGENTACCTYPEGINTERNALCONDRPT')
+BEGIN 
+INSERT INTO dbo.mFunction VALUES
+( 'RAGENTACCTYPEGINTERNALCONDRPT', 'MDWINLOSSRPT', 'RollsMary.Report.View.ReportSummaryView', 'EXPORT', 'A', 'RollsMary.Report.dll', 2, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', N'' ), 
+( 'RAGENTACCTYPEGINTERNALCONDRPT', 'MDWINLOSSRPT', 'RollsMary.Report.View.ReportSummaryView', 'REPORT', 'A', 'RollsMary.Report.dll', 2, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', N'' )
+END 
+
+
+IF NOT  EXISTS(SELECT  * FROM  mParam WHERE wFunctionCd ='RAGENTACCTYPEGINTERNALCONDRPT')
+BEGIN
+INSERT INTO dbo.mParam( wFunctionCd,wParamName,wLabelName,wParamType, wDesc, wSourceType,wSource,wInputValidation,
+wIsNull,wInternalRemark,wHasAllOption,wSort)VALUES
+('RAGENTACCTYPEGINTERNALCONDRPT', 'pAgentCodeIn={0}&pAgentID={1}&pAgentCName={2}', 'global_txtAgent', 'UC_AGENT', N'', NULL, NULL, NULL, 'Y', N'戶口', 'N', 1 ),
+('RAGENTACCTYPEGINTERNALCONDRPT', 'pSpecialAccountType={0}', 'txtSpecialAccountType', 'COMBOBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.AgentAccSpecialIdentityLst', NULL, 'N', N'特批身份', 'N', 2 )
+END 
+

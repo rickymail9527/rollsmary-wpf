@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="CRM.Data.DataContext.StaticSysContext" ContextNamespace="CRM.Data.DataContext.StaticSysContext" Class="StaticSysDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="CRM.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="spa.WriteErrorLog" Method="WriteErrorLog">
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pLogCode" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pLogInfo" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spa.WriteSyncLog" Method="WriteSyncLog">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pApiName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pTableName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pImportRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pImportKey" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pContentFrom" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="pContent" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pAction" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pResult" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pMsg" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spq.GetSyncLogLst" Method="GetSyncLogLst">
+    <Parameter Name="pSize" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pMsg" Type="System.String" DbType="VarChar(100)" Direction="InOut" />
+    <ElementType Name="GetSyncLogLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wApiName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wTableName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wImportRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wImportKey" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wContentFrom" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wContent" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wAction" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wResult" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>
