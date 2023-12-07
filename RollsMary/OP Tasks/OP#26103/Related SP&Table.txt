@@ -1,0 +1,2 @@
+﻿1.[RollsMary].[spa].[SetQueProcs]
+2.[SUNERP].[spa].[SetPitShiftCut]

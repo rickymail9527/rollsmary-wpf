@@ -1,0 +1,36 @@
+New SP
+[spq].[GetCompanyLineGrpSet]
+[spa].[SetCompanyLineGrpSet]
+
+mAgent New Field SP:
+[spa].[SetAgent]
+[spa].[SetAgentInsert]
+[spa].[SetCapitalTran]
+[spa].[DailyAgentAccountTypeUpDownV2]
+[spa].[SetWinLoss_PLACE]
+[spa].[SetCreditControlContact]
+[spa].[SetCreditTran]
+[spa].[SetAgentNation]
+[spa].[DailyAgentAccountTypeUpDown]
+[spa].[SetAgentType_ByAgentTypeRatio]
+[spa].[ActionAgentExtMembership]
+[spa].[SetAgentExpCredit]
+[spq].[GetAgent_ByKey]
+
+Change Line SP:
+[util].[spzChangeAgentLine]
+[util].[spzChangeAgentLineGrp_WithHistory]
+[util].[SetCompanyLineGrpSetGenerateMissing]
+
+Gen SettleItemSetSP:
+[spa].[eRollTranRecordInsertXML_OP]
+[spa].[eRollTranRecordInsertXML]
+[spa].[eRollTranRecordInsertXML_Offline]
+[spa].[eRollTranRecordInsertXML_OP_Offline]
+[spa].[eRollTranRecordUpdate]
+[spa].[SetProcessRollTranDtlUpd]
+[spa].[SetRolling]
+[spa].[SetRolling_Offline]
+
+Gen CompanyLineGrpSet
+[util].[SetCompanyLineGrpSetGenerateMissing]

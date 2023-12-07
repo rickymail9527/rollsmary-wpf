@@ -1,0 +1,1180 @@
+Use RollsMary	
+--戶口-戶口列表
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='AGENTLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'AGENTLST', 'AGENT', 'RollsMary.Agent.View.AgentLstView','SEARCH_SECRET','A', 'RollsMary.Agent.dll','1','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'AGENTLST' AND wActionType = 'SEARCH_SECRET'
+
+--存取-存卡管理
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='CHIPTRAN_B_LST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'CHIPTRAN_B_LST', 'STORE', 'RollsMary.Store.View.ChipTranBLstView','SEARCH_SECRET','A', 'RollsMary.Store.dll','1','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'CHIPTRAN_B_LST' AND wActionType = 'SEARCH_SECRET'
+
+
+
+--存取-月息派發管理
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='MTHINTERWORKLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'MTHINTERWORKLST', 'STORE', 'RollsMary.Store.View.MthInterWorkLstView','SEARCH_SECRET','A', 'RollsMary.Store.dll','1','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'MTHINTERWORKLST' AND wActionType = 'SEARCH_SECRET'
+
+--存取-匯款交易
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='REMITTANCETRAN_EXLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'REMITTANCETRAN_EXLST', 'STORE', 'RollsMary.Others.View.RemittanceTranLstView','SEARCH_SECRET','A', 'RollsMary.Others.dll','1','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'CHIPTRAN_B_LST' AND wActionType = 'SEARCH_SECRET'
+
+--貸款-貸款管理
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='MARKERLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'MARKERLST', 'MARKER', 'RollsMary.Marker.View.MarkerLstView','SEARCH_SECRET','A', 'RollsMary.Marker.dll','1','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'MARKERLST' AND wActionType = 'SEARCH_SECRET'
+
+
+--貸款-代理信貸額管理
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='CREDITLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'CREDITLST', 'MARKER', 'RollsMary.Marker.View.CreditLstView','SEARCH_SECRET','A', 'RollsMary.Marker.dll','1','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'CREDITLST' AND wActionType = 'SEARCH_SECRET'
+
+
+
+
+--貸款-月結貸款配置管理
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='IOUBONUSLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'IOUBONUSLST', 'MARKER', 'RollsMary.Marker.View.IOUBonusLstView','SEARCH_SECRET','A', 'RollsMary.Marker.dll','6','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'IOUBONUSLST' AND wActionType = 'SEARCH_SECRET'
+
+--單場單次-單場單次管理
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='SUNERP_PROGRAMMANAGEMENT' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'SUNERP_PROGRAMMANAGEMENT', 'PROGRAM_ROOT', 'RollsMary.Rolling.View.ProgramManagementCefView','SEARCH_SECRET','A', 'RollsMary.Operate.dll','2','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'SUNERP_PROGRAMMANAGEMENT' AND wActionType = 'SEARCH_SECRET'
+
+
+--轉碼-帳房轉碼
+
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='COUNTERROLLING' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'COUNTERROLLING', 'ROLLING', 'RollsMary.Rolling.View.CounterRollingView','SEARCH_SECRET','A', 'RollsMary.Rolling.dll','1','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'COUNTERROLLING' AND wActionType = 'SEARCH_SECRET'
+
+
+
+
+--轉碼-轉碼管理
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='ROLLTRANMGMLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'ROLLTRANMGMLST', 'ROLLING', 'RollsMary.Rolling.View.RollTranMgmLstView','SEARCH_SECRET','A', 'RollsMary.Rolling.dll','1','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'ROLLTRANMGMLST' AND wActionType = 'SEARCH_SECRET'
+
+--轉碼-櫃數表
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='COUNTERBAL' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'COUNTERBAL', 'ROLLING', 'RollsMary.Rolling.View.CounterBalView','SEARCH_SECRET','A', 'RollsMary.Rolling.dll','20','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'COUNTERBAL' AND wActionType = 'SEARCH_SECRET'
+
+
+
+-- 轉碼-一條龍管理
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='ROLLCENTERLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'ROLLCENTERLST', 'ROLLING', 'RollsMary.Rolling.View.RollingCenterListView','SEARCH_SECRET','A', 'RollsMary.Rolling.dll','31','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'ROLLCENTERLST' AND wActionType = 'SEARCH_SECRET'
+
+-- 消費-消費管理
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='EXPTRANLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'EXPTRANLST', 'EXPENSE', 'RollsMary.Expense.View.ExpTranLstView','SEARCH_SECRET','A', 'RollsMary.Expense.dll','1','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'EXPTRANLST' AND wActionType = 'SEARCH_SECRET'
+
+-- 消費-欠前消費管理
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='EXPTRANOTHERLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'EXPTRANOTHERLST', 'EXPENSE', 'RollsMary.Expense.View.ExpTranOtherLstView','SEARCH_SECRET','A', 'RollsMary.Expense.dll','2','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'EXPTRANOTHERLST' AND wActionType = 'SEARCH_SECRET'
+
+-- 海外-海外開團管理
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='FOREIGNTOURLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'FOREIGNTOURLST', 'FOREIGN', 'RollsMary.Foreign.View.ForeignTourLstView','SEARCH_SECRET','A', 'RollsMary.Foreign.dll','2','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'FOREIGNTOURLST' AND wActionType = 'SEARCH_SECRET'
+-- 場面-場面管理
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='PLACE' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'PLACE', 'PLACE_ROOT', 'RollsMary.Place.View.PlaceView','SEARCH_SECRET','A', 'RollsMary.Place.dll','1','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'PLACE' AND wActionType = 'SEARCH_SECRET'
+
+
+-- 場面-場面管理V3
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='SUNERP_PIT' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'SUNERP_PIT', 'PLACE_ROOT', 'RollsMary.Place.View.PitCefView','SEARCH_SECRET','A', 'RollsMary.Place.dll','2','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'SUNERP_PIT' AND wActionType = 'SEARCH_SECRET'
+-- 場面-Pit support 管理
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='CEFPITSUPPORT' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'CEFPITSUPPORT', 'PLACE_ROOT', 'RollsMary.Place.View.PitSupportCefView','SEARCH_SECRET','A', 'RollsMary.Place.dll','999','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'CEFPITSUPPORT' AND wActionType = 'SEARCH_SECRET'
+
+
+-- 營運-營運管理
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='OPERATETRANLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'OPERATETRANLST', 'OPERATE', 'RollsMary.Operate.View.OperateTranLstView','SEARCH_SECRET','A', 'RollsMary.Operate.dll','3','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'OPERATETRANLST' AND wActionType = 'SEARCH_SECRET'
+
+-- 營運-營運客人管理
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='OPERATECUSTOMERLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'OPERATECUSTOMERLST', 'OPERATE', 'RollsMary.Operate.View.OperateTranLstView','SEARCH_SECRET','A', 'RollsMary.Operate.dll','4','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'OPERATECUSTOMERLST' AND wActionType = 'SEARCH_SECRET'
+
+
+-- 信貸-借貸提示
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='IOUWARNLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'IOUWARNLST', 'CREDITCONTROL_ROOT', 'RollsMary.Others.View.IOUWarnLstView','SEARCH_SECRET','A', 'RollsMary.Others.dll','3','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'IOUWARNLST' AND wActionType = 'SEARCH_SECRET'
+
+
+-- 信貸-借貸提示(營運)
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='IOUWARNLST_Y' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'IOUWARNLST_Y', 'CREDITCONTROL_ROOT', 'RollsMary.Others.View.IOUWarnLstView','SEARCH_SECRET','A', 'RollsMary.Others.dll','3','Y','N','N','N','N','Y','N',N'')
+	END
+
+-- 信貸 - 借貸提示(海外)
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='IOUWARNLST_F' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'IOUWARNLST_F', 'CREDITCONTROL_ROOT', 'RollsMary.Others.View.IOUWarnLstView','SEARCH_SECRET','A', 'RollsMary.Others.dll','3','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'IOUWARNLST_F' AND wActionType = 'SEARCH_SECRET'
+
+
+-- 信貸 - 借貸提示(個人)
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='IOUWARNLST_CH' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'IOUWARNLST_CH', 'CREDITCONTROL_ROOT', 'RollsMary.Others.View.IOUWarnLstView','SEARCH_SECRET','A', 'RollsMary.Others.dll','3','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'IOUWARNLST_CH' AND wActionType = 'SEARCH_SECRET'
+
+
+
+
+-- 月結-轉碼月轉換
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='ROLLINGMONTHLYADJUSTLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'ROLLINGMONTHLYADJUSTLST', 'SETTLEMENT', 'RollsMary.Settlement.View.RollingMonthlyAdjustLstView','SEARCH_SECRET','A', 'RollsMary.Settlement.dll','5','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'ROLLINGMONTHLYADJUSTLST' AND wActionType = 'SEARCH_SECRET'
+-- 月結-即出佣金紀錄
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='SETTLETRANINSTANTLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'SETTLETRANINSTANTLST', 'SETTLEMENT', 'RollsMary.Settlement.View.SettleTranInstantLstView','SEARCH_SECRET','A', 'RollsMary.Settlement.dll','11','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'SETTLETRANINSTANTLST' AND wActionType = 'SEARCH_SECRET'
+-- 月結-積分累數管理
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='DRINKBFLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'DRINKBFLST', 'SETTLEMENT', 'RollsMary.Settlement.View.DrinkBFLstView','SEARCH_SECRET','A', 'RollsMary.Settlement.dll','13','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'DRINKBFLST' AND wActionType = 'SEARCH_SECRET'
+-- 月結-罸息調整管理
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='IOUPENALTYADJLST_IOU' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'IOUPENALTYADJLST_IOU', 'SETTLEMENT', 'RollsMary.Settlement.View.IOUPenaltyAdjLstView','SEARCH_SECRET','A', 'RollsMary.Settlement.dll','16','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'IOUPENALTYADJLST_IOU' AND wActionType = 'SEARCH_SECRET'
+
+
+
+
+
+
+-- 月結-罸息調整管理(營運)
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='IOUPENALTYADJLST_Y' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'IOUPENALTYADJLST_Y', 'SETTLEMENT', 'RollsMary.Settlement.View.IOUPenaltyAdjLstView','SEARCH_SECRET','A', 'RollsMary.Settlement.dll','17','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'IOUPENALTYADJLST_Y' AND wActionType = 'SEARCH_SECRET'
+
+-- 月結-罸息調整管理(海外)
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='IOUPENALTYADJLST_F' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'IOUPENALTYADJLST_F', 'SETTLEMENT', 'RollsMary.Settlement.View.IOUPenaltyAdjLstView','SEARCH_SECRET','A', 'RollsMary.Settlement.dll','18','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'IOUPENALTYADJLST_F' AND wActionType = 'SEARCH_SECRET'
+
+
+-- MD公司卡
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='AGENTMDLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'AGENTMDLST', 'MARKETING', 'RollsMary.Marketing.View.AgentMDLstView','SEARCH_SECRET','A', 'RollsMary.Marketing.dll','7','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'AGENTMDLST' AND wActionType = 'SEARCH_SECRET'
+
+
+-- MD-客戶背景資料報告管理
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='MDAGENTINFO' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'MDAGENTINFO', 'MARKETING', 'RollsMary.Marketing.View.MDAgentInfoView','SEARCH_SECRET','A', 'RollsMary.Marketing.dll','11','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'MDAGENTINFO' AND wActionType = 'SEARCH_SECRET'
+-- MD-客戶數據分析
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='MD_ACCOUNTDATAANALYSISV2' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'MD_ACCOUNTDATAANALYSISV2', 'MARKETING', 'RollsMary.Marketing.View.AccountDataAnalysisV2View','SEARCH_SECRET','A', 'RollsMary.Marketing.dll','15','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'MD_ACCOUNTDATAANALYSISV2' AND wActionType = 'SEARCH_SECRET'
+
+-- MD-行程管理
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='TRIPLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'TRIPLST', 'MARKETING', 'RollsMary.Marketing.View.TripLstView','SEARCH_SECRET','A', 'RollsMary.Marketing.dll','11','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'TRIPLST' AND wActionType = 'SEARCH_SECRET'
+
+-- 戶口/客人/推廣-客戶管理
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='PERSONLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'PERSONLST', 'COMPANY_CLIENTSDETAILS', 'CRM.Master.View.PersonLstView','SEARCH_SECRET','A', 'CRM.Agent.dll','1','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'PERSONLST' AND wActionType = 'SEARCH_SECRET'
+
+-- 戶口/客人/推廣-戶口關係分析列表
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='ACCOUNTRELATIONSHIPSANALYSIS' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'ACCOUNTRELATIONSHIPSANALYSIS', 'COMPANY_CLIENTS', 'CRM.Agent.View.AccountRelationshipsAnalysisLstView','SEARCH_SECRET','A', 'CRM.Agent.dll','6','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'ACCOUNTRELATIONSHIPSANALYSIS' AND wActionType = 'SEARCH_SECRET'
+
+
+-- 預訂-酒店房間-每日入住管理
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='HOTELDAILYCHECKINRECORDLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'HOTELDAILYCHECKINRECORDLST', 'HOTEL_ROOM', 'CRM.Booking.View.HotelDailyCheckInRecordLstView','SEARCH_SECRET','A', 'CRM.Booking.dll','3','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'HOTELDAILYCHECKINRECORDLST' AND wActionType = 'SEARCH_SECRET'
+
+
+-- 預訂-私人飛機乘客資料
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='PRIVATEPLANEPASSENGERLIST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'PRIVATEPLANEPASSENGERLIST', 'PRIVATEPLANETICKET', 'CRM.Booking.View.UcPassengerInfoLstView','SEARCH_SECRET','A', 'CRM.Booking.dll','2','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'PRIVATEPLANEPASSENGERLIST' AND wActionType = 'SEARCH_SECRET'
+
+-- 預訂-流動登機乘客資料
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='BOOKINGCHECKINPASSENGERLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'BOOKINGCHECKINPASSENGERLST', 'CHECK_IN_SERVICE', 'CRM.Booking.View.CRM.Booking.View.BookingCheckInPassengerLstView','SEARCH_SECRET','A', 'CRM.Booking.dll','1','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'BOOKINGCHECKINPASSENGERLST' AND wActionType = 'SEARCH_SECRET'
+
+-- 預訂-簽證客戶資料
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='VISAAPPLICATIONPASSENGERLIST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'VISAAPPLICATIONPASSENGERLIST', 'VISA_APPLICATION', 'CRM.Booking.View.UcPassengerInfoLstView','SEARCH_SECRET','A', 'CRM.Booking.dll','2','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'VISAAPPLICATIONPASSENGERLIST' AND wActionType = 'SEARCH_SECRET'
+
+-- 預訂-直昇機票乘客資料 (Added)
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='BOOKINGHELIPASSENGERINFOLST' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'BOOKINGHELIPASSENGERINFOLST', 'HELICOPTER_TICKET', 'CRM.Booking.View.UcPassengerInfoLstView','SEARCH_SECRET','A', 'CRM.Booking.dll','4','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'BOOKINGHELIPASSENGERINFOLST' AND wActionType = 'SEARCH_SECRET'
+
+
+系統 --> 系統支援工具 (Added)
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd ='SYSSUPPORTTOOLS' AND wActionType = 'SEARCH_SECRET')
+	BEGIN
+		INSERT INTO dbo.mFunction
+		(
+			wFunctionCd,
+			wParentCd,
+			wNamespace,
+			wActionType,
+			wStatus,
+			wDllName,
+			wSort,
+			wChkStaffCard,
+			wChkActionCode,
+			wChkAuthStaffCard,
+			wChkAuthActionCode,
+			wChkIVR,
+			wIsKeepLog,
+			wReqAgentLock,
+			wDesc
+		)
+		VALUES
+		( 'SYSSUPPORTTOOLS', 'SYSTEM', 'RollsMary.Master.View.SysSupportToolsView','SEARCH_SECRET','A', 'RollsMary.Master.dll','105','Y','N','N','N','N','Y','N',N'')
+	END
+	
+	SELECT * FROM dbo.mFunction WHERE wFunctionCd = 'SYSSUPPORTTOOLS' AND wActionType = 'SEARCH_SECRET'

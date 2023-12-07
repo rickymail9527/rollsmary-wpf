@@ -1,0 +1,27 @@
+﻿<Window
+    x:Class="TrimFile.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="MainWindow"
+    Width="525"
+    Height="350"
+    Margin="20"
+    mc:Ignorable="d">
+    <Grid>
+
+        <DockPanel>
+            <Button
+                x:Name="btnRun"
+                Click="btnRun_Click"
+                Content="Run"
+                DockPanel.Dock="Top" />
+            <TextBox
+                Name="tbMsg"
+                AcceptsReturn="True"
+                FontFamily="Courier New" />
+        </DockPanel>
+
+    </Grid>
+</Window>

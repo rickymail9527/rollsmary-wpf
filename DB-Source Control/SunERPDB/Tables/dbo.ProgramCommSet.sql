@@ -1,0 +1,17 @@
+CREATE TABLE [dbo].[ProgramCommSet]
+(
+[RowID] [bigint] NOT NULL,
+[CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_ProgramCommSet_CrtTimestamp] DEFAULT ([dbo].[fnUTC8Now]()),
+[CommRate] [numeric] (12, 6) NOT NULL CONSTRAINT [DF_ProgramCommSet_CommRate] DEFAULT ((0)),
+[RewardsRate] [numeric] (12, 6) NOT NULL CONSTRAINT [DF_ProgramCommSet_RewardsRate] DEFAULT ((0)),
+[ProgramDtlRID] [bigint] NOT NULL CONSTRAINT [DF_ProgramCommSet_ProgrmDtlRID] DEFAULT ((0)),
+[RangeStart] [int] NOT NULL CONSTRAINT [DF_ProgramCommSet_RangeStart] DEFAULT ((0)),
+[RangeEnd] [int] NOT NULL CONSTRAINT [DF_ProgramCommSet_RangeEnd] DEFAULT ((0)),
+[UpdBy] [bigint] NOT NULL CONSTRAINT [DF_ProgramCommSet_UpdBy] DEFAULT ((0)),
+[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_ProgramCommSet_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
+)
+GO
+ALTER TABLE [dbo].[ProgramCommSet] ADD CONSTRAINT [PK_ProgramCommSet] PRIMARY KEY CLUSTERED  ([RowID])
+GO
+CREATE NONCLUSTERED INDEX [ProgramCommSet_idx01] ON [dbo].[ProgramCommSet] ([ProgramDtlRID])
+GO

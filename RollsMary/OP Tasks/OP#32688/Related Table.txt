@@ -1,0 +1,80 @@
+﻿--RollsMary
+
+--佣金單 - 業績概況
+SELECT * FROM   RollsMary.dbo.mRptLang WHERE wType='AtRptSS_UE_Summary'AND wLang='zh-TW'
+---佣金單 - 下線收益
+SELECT * FROM   RollsMary.dbo.mRptLang WHERE wType='AtRptSS_UE_DnLine'AND wLang='zh-TW'
+--佣金單 - 借款概況
+SELECT * FROM   RollsMary.dbo.mRptLang WHERE wType='AtRptSS_UE_MarkerSumDtl'AND wLang='zh-TW'
+SELECT * FROM   RollsMary.dbo.mRptLang WHERE wType='SS_UEMarkerSum'AND wLang='zh-TW'
+SELECT * FROM   RollsMary.dbo.mRptLang WHERE wType='AtRptSS_UE_MarkerDtl'AND wLang='zh-TW'
+
+
+--佣金單 - 業績概況
+INSERT  INTO RollsMary.dbo.mRptLang( wType,  wLang, wFieldName,  wItemDesc,  wValue,  wFontName,  wFontSize)
+VALUES
+( 'AtRptSS_UE_Summary', 'zh-TW', 'txtActualreceivablesAmt', N'實出', N'實出', N'新細明體', 11 ), 
+( 'AtRptSS_UE_Summary', 'zh-TW', 'txtDeductMarkerInterest', N'M息', N'M息', N'新細明體', 11 ), 
+( 'AtRptSS_UE_Summary', 'zh-TW', 'txtRolling', N'轉碼', N'轉碼', N'新細明體', 11 ), 
+( 'AtRptSS_UE_Summary', 'zh-TW', 'txtTitle', N'報表名稱', N'佣金單 - 業績概況', N'新細明體', 11 )
+
+
+---佣金單 - 下線收益
+INSERT  INTO RollsMary.dbo.mRptLang( wType,  wLang, wFieldName,  wItemDesc,  wValue,  wFontName,  wFontSize)
+VALUES
+( 'AtRptSS_UE_DnLine', 'zh-TW', 'txtAgent', N'代理', N'代理', N'新細明體', 11 ), 
+( 'AtRptSS_UE_DnLine', 'zh-TW', 'txtCapitalCommission', N'股本佣金', N'股本佣金', N'新細明體', 11 ), 
+( 'AtRptSS_UE_DnLine', 'zh-TW', 'txtCapitalPoints', N'股本積分', N'股本積分', N'新細明體', 11 ), 
+( 'AtRptSS_UE_DnLine', 'zh-TW', 'txtCapitalRolling', N'現金轉碼', N'股本轉碼', N'新細明體', 11 ), 
+( 'AtRptSS_UE_DnLine', 'zh-TW', 'txtCashCommission', N'現金佣金', N'現金佣金', N'新細明體', 11 ), 
+( 'AtRptSS_UE_DnLine', 'zh-TW', 'txtCashPoints', N'現金積分', N'現金積分', N'新細明體', 11 ), 
+( 'AtRptSS_UE_DnLine', 'zh-TW', 'txtCashRolling', N'現金轉碼', N'現金轉碼', N'新細明體', 11 ), 
+( 'AtRptSS_UE_DnLine', 'zh-TW', 'txtCommission', N'佣金', N'佣金', N'新細明體', 11 ), 
+( 'AtRptSS_UE_DnLine', 'zh-TW', 'txtIOUCommission', N'IOU佣金', N'IOU佣金', N'新細明體', 11 ), 
+( 'AtRptSS_UE_DnLine', 'zh-TW', 'txtIOUPoints', N'IOU積分', N'IOU積分', N'新細明體', 11 ), 
+( 'AtRptSS_UE_DnLine', 'zh-TW', 'txtIOURolling', N'IOU轉碼', N'IOU轉碼', N'新細明體', 11 ), 
+( 'AtRptSS_UE_DnLine', 'zh-TW', 'txtMthIntCommission', N'月息佣金', N'月息佣金', N'新細明體', 11 ), 
+( 'AtRptSS_UE_DnLine', 'zh-TW', 'txtMthIntPoints', N'月息積分', N'月息積分', N'新細明體', 11 ), 
+( 'AtRptSS_UE_DnLine', 'zh-TW', 'txtMthIntRolling', N'月息轉碼', N'月息轉碼', N'新細明體', 11 ), 
+( 'AtRptSS_UE_DnLine', 'zh-TW', 'txtName', N'姓名', N'姓名', N'新細明體', 11 ), 
+( 'AtRptSS_UE_DnLine', 'zh-TW', 'txtPoints', N'積分', N'積分', N'新細明體', 11 ), 
+( 'AtRptSS_UE_DnLine', 'zh-TW', 'txtRolling', N'轉碼', N'轉碼', N'新細明體', 11 ), 
+( 'AtRptSS_UE_DnLine', 'zh-TW', 'txtTitle', N'報表名稱', N'佣金單 - 下線收益', N'新細明體', 11 ), 
+( 'AtRptSS_UE_DnLine', 'zh-TW', 'txtTotal', N'合計', N'合計', N'新細明體', 11 )
+
+--佣金單 - 借款概況
+INSERT  INTO RollsMary.dbo.mRptLang( wType,  wLang, wFieldName,  wItemDesc,  wValue,  wFontName,  wFontSize)
+VALUES
+( 'AtRptSS_UE_MarkerSumDtl', 'zh-TW', 'txtAgentName', N'代理 (姓名) ', N'代理 (姓名) ', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerSumDtl', 'zh-TW', 'txtAgentName', N'戶口', N'戶口', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerSumDtl', 'zh-TW', 'txtAmountNotYetReturn', N'未歸還', N'未歸還', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerSumDtl', 'zh-TW', 'txtArea', N'地區', N'地區', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerSumDtl', 'zh-TW', 'txtCurrency', N'貨幣', N'貨幣', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerSumDtl', 'zh-TW', 'txtInterest', N'利息', N'利息', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerSumDtl', 'zh-TW', 'txtLoanAmount', N'借貸額', N'借貸額', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerSumDtl', 'zh-TW', 'txtTitle', N'報表名稱', N'佣金單 - 借款概況', N'新細明體', 11 )
+
+INSERT  INTO RollsMary.dbo.mRptLang( wType,  wLang, wFieldName,  wItemDesc,  wValue,  wFontName,  wFontSize)
+VALUES
+( 'SS_UEMarkerSum', 'zh-TW', 'txtAmountNotyYetReturn', N'未歸還', N'未歸還', N'新細明體', 11 ), 
+( 'SS_UEMarkerSum', 'zh-TW', 'txtAreaCurrency', N'地區貨幣', N'地區貨幣', N'新細明體', 11 ), 
+( 'SS_UEMarkerSum', 'zh-TW', 'txtInterest', N'利息', N'利息', N'新細明體', 11 ), 
+( 'SS_UEMarkerSum', 'zh-TW', 'txtLoanAmount', N'借貸額', N'借貸額', N'新細明體', 11 )
+
+INSERT  INTO RollsMary.dbo.mRptLang( wType,  wLang, wFieldName,  wItemDesc,  wValue,  wFontName,  wFontSize)
+VALUES
+( 'AtRptSS_UE_MarkerDtl', 'zh-TW', 'txtAgentName', N'代理 名稱', N'代理 名稱', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerDtl', 'zh-TW', 'txtAmountNotYetReturn', N'未歸還額', N'未歸還額', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerDtl', 'zh-TW', 'txtArea', N'地區', N'地區', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerDtl', 'zh-TW', 'txtBorrower', N'借款人', N'借款人', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerDtl', 'zh-TW', 'txtClub', N'場館', N'場館', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerDtl', 'zh-TW', 'txtCurrency', N'貨幣', N'貨幣', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerDtl', 'zh-TW', 'txtDate', N'日期', N'日期', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerDtl', 'zh-TW', 'txtDays', N'天數', N'天數', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerDtl', 'zh-TW', 'txtExpirationDate', N'到期日', N'到期日', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerDtl', 'zh-TW', 'txtInterest', N'利息', N'利息', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerDtl', 'zh-TW', 'txtLoanAmount', N'借貸額', N'借貸額', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerDtl', 'zh-TW', 'txtLoanBalance', N'貸借狀況明細', N'貸借狀況明細', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerDtl', 'zh-TW', 'txtOrderNumber', N'單號', N'單號', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerDtl', 'zh-TW', 'txtTitle', N'報表名稱', N'佣金單 - 借款概況', N'新細明體', 11 ), 
+( 'AtRptSS_UE_MarkerDtl', 'zh-TW', 'txtTotIOURateDiff', N'特批差額', N'特批差額', N'新細明體', 11 )

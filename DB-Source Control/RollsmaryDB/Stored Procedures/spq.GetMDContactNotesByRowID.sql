@@ -1,0 +1,42 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE  PROCEDURE [spq].[GetMDContactNotesByRowID] (
+/*
+	版面:	場面管理->客戶接待確認界面->MD駐場接觸
+	Remark:
+	exec [spq].[GetMDContactNotesByRowID] 10000000010106
+
+*/
+	@pRowID			BIGINT
+)
+AS
+BEGIN
+	SET NOCOUNT ON;
+
+	SELECT md.RowID ,md.wRollTranNo,md.wAgentType,md.wContactRemark,md.wOnSiteContactBy,mu.wCName AS wOnSiteContactByCName,md.wFollowBy,mu2.wCName AS wFollowByCName,md.wUpdBy,mu3.wCName AS wUpdByCName,md.wUpdDt,md.wOnSiteRemark
+	FROM dbo.eMDContactNotes AS md	
+	LEFT OUTER JOIN dbo.mUsr mu 
+		ON mu.RowID = md.wOnSiteContactBy
+	LEFT OUTER JOIN dbo.mUsr mu2
+		ON mu2.RowID = md.wFollowBy
+	LEFT OUTER JOIN dbo.mUsr mu3 
+		ON mu3.RowID = md.wUpdBy
+	WHERE md.RowID = @pRowID
+	
+
+
+	
+END
+
+
+
+
+
+
+
+
+
+
+GO
