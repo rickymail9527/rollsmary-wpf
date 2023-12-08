@@ -2426,7 +2426,7 @@ BEGIN
             SET @pErrCode = 1098;
             SET @pErrMsg = N'系統偵測到有數據更新, 請重新進入版面';
             RAISERROR(@pErrMsg, 11, 1);
-        END*/;
+        END;*/
 		
 		
 		IF (SELECT COUNT(spt.RowID) FROM #sPitTran spt
