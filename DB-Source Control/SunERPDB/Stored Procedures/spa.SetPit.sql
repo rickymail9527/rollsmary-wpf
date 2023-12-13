@@ -655,7 +655,8 @@ BEGIN
 		@sDuplicateIDType			VARCHAR(10),
 		@sRollTranNo				VARCHAR(14),
 		@sIsCheckWithdrawRatio		CHAR(1)			= 'Y',
-		@sReferrerRID				BIGINT			= 0
+		@sReferrerRID				BIGINT			= 0,
+		@sIsNextShiftCheckIn		CHAR(1) = '' -- OP#568 下更入場
 
 	DECLARE 
 		@sIsCallSunFace						CHAR(1)				= 'N',
@@ -1023,7 +1024,8 @@ BEGIN
 		@sActionType_Tran = CASE WHEN spt.RowID = 0 THEN 'I' ELSE 'U' END,
 		--OP#44318,自賭功能優化
         @sIsSelfPlay = CASE WHEN spt.AgentType = 'GAMBLERS' THEN 'Y' ELSE 'N' END,
-        @sPitAuthType = spt.PitAuthType
+        @sPitAuthType = spt.PitAuthType,
+		@sIsNextShiftCheckIn = spt.IsNextShiftCheckIn -- OP#568 下更入場
     FROM @vDataSet_SetPitTran spt;
 
 	--check if xml is empty
@@ -2418,15 +2420,16 @@ BEGIN
 	BEGIN TRY
 		--frontend pass既更期唔UPDATE就要refresh
 
-		-- OP#568 下更入場出現錯誤 
-		/*IF (SELECT COUNT(vdsspt.RowID) FROM @vDataSet_SetPitTran AS vdsspt 			
+		
+		IF (SELECT COUNT(vdsspt.RowID) FROM @vDataSet_SetPitTran AS vdsspt 			
 			WHERE 
-				vdsspt.CurrPitDate != @sCurrPitDate ) > 0
+				vdsspt.CurrPitDate != @sCurrPitDate ) > 0 
+			AND @sIsNextShiftCheckIn != 'Y' -- OP#568 下更入場狀態判斷  下更入場 = Y 本更入場 = N
 		BEGIN
             SET @pErrCode = 1098;
             SET @pErrMsg = N'系統偵測到有數據更新, 請重新進入版面';
             RAISERROR(@pErrMsg, 11, 1);
-        END;*/
+        END;
 		
 		
 		IF (SELECT COUNT(spt.RowID) FROM #sPitTran spt
