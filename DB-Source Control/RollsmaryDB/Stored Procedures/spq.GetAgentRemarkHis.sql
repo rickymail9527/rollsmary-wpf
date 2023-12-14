@@ -153,7 +153,8 @@ BEGIN
 	WHERE 
 	     (@pLineGrp = '' OR  wLineGrp = @pLineGrp OR wViewGrp = @pLineGrp) AND --2017-4-25  R#30398 加上wLineGrp處理
 		 (@pAgentCodeIn = '' OR  wAgentCodeIn = @pAgentCodeIn) AND
-		 (@pLocation = '' OR  wLocation = @pLocation) AND
+		 --(@pLocation = '' OR  wLocation = @pLocation) AND
+		 (@pLocation = '' OR (wLocation = '' OR wLocation LIKE  '%'+ @pLocation + '%')) AND --OP#1020 戶口備註的查詢增加增加顯示部門選擇條件		 
 		 (@pForCompNo = 0 OR  wForCompNo = @pForCompNo OR @pForCompNo IS NULL) AND
 		 (@pCrtDept = '' OR  wCrtDept = @pCrtDept) AND
 		 (@pCompNo = 0 OR  wCompNo = @pCompNo) AND
