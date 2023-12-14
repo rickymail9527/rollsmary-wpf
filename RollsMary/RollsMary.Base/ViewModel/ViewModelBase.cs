@@ -362,11 +362,18 @@ namespace RollsMary.Base.ViewModel {
                 RoleFunctionModel _rtn = LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == pFunctionCd && q.wActionType == pActionType && q.wActionType != "MENU").FirstOrDefault();
 
                 //OP#43403 [Report] 賬房員工列印 & 匯出報表加入2次授權
-                //if (LoginInfo.wDept == "CAGE" && new string[]{ "EXPORT", "PRINT" }.Contains(pActionType) ) {
-                //    _rtn.wChkAuthStaffCard = 'Y';
-                //}
+                //OP#1036  [Report] 賬房員工列印 & 匯出報表再次加入2次授權 
+                if (LoginInfo.wDept == "CAGE" && new string[]{ "EXPORT", "PRINT" }.Contains(pActionType) ) {
+                    _rtn.wChkAuthStaffCard = 'Y';
+                }
+
 
                 if (LoginInfo.wDept != "CAGE" && new string[] { "SEARCH_SECRET" }.Contains(pActionType)) {
+                    _rtn.wChkAuthStaffCard = 'N';
+                }
+
+                // OP#1036 三更結算報表 不需二次授權
+                if (new string[] { "PRINT" }.Contains(pActionType) && new string[] { "COUNTERBALSETTLE" }.Contains(pFunctionCd)) {
                     _rtn.wChkAuthStaffCard = 'N';
                 }
 
