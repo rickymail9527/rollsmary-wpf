@@ -1372,5 +1372,18 @@ namespace RollsMary.TeleBet.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetMarkerListForOrderingRp> GetMarkerListForOrderingAsync(GetMarkerListForOrderingRt pRt) {
+            GetMarkerListForOrderingRp _rtn = new GetMarkerListForOrderingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMarkerListForOrderingAsync(pRt);
+                }
+                catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

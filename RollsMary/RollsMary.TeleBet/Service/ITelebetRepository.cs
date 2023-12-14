@@ -172,5 +172,7 @@ namespace RollsMary.TeleBet.Service {
 
         GetTelebetCompSetOptLstRp GetTelebetCompSetOptLst(OnlyBaseRt pRt);
         GetTelebetCompanySiteListRp GetTelebetCompanySiteList(OnlyBaseRt pRt);
+
+        Task<GetMarkerListForOrderingRp> GetMarkerListForOrderingAsync(GetMarkerListForOrderingRt pRt);
     }
 }

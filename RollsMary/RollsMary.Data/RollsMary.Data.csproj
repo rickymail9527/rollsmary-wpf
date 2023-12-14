@@ -2340,6 +2340,7 @@
     <Compile Include="RequestModels\Telebet\CallPropsChipCompleteRt.cs" />
     <Compile Include="RequestModels\Telebet\CallRetryTelebetPropsChipApprovalCallOutCompleteRt.cs" />
     <Compile Include="RequestModels\Telebet\GetDocumentByRefRidRt.cs" />
+    <Compile Include="RequestModels\Telebet\GetMarkerListForOrderingRt.cs" />
     <Compile Include="RequestModels\Telebet\GetPitLocationRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelbCustAvailCreditRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelebetAgentRatioAmountLstRt.cs" />
