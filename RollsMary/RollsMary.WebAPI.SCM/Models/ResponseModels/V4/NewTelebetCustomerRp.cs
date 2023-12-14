@@ -10,6 +10,5 @@ namespace RollsMary.WebAPI.SCM.Models.ResponseModels.V4 {
 
         [JsonProperty(PropertyName = "telbCustomerNumId")]
         public string TelbCustomerNumID { get; set; }
-
     }
 }

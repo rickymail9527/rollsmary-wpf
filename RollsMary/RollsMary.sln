@@ -454,6 +454,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EntrustCardPrinter", "Entru
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "EntrustCardPrinter", "EntrustCardPrinter", "{CE53F8CB-A244-4E41-A243-1661F5933B33}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{BA40DC91-DB26-4A78-B346-C16A1B7C8D2D}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU

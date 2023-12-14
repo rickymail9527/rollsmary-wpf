@@ -130,6 +130,15 @@ namespace RollsMary.WebAPI.SCM.Controllers.V4 {
             return Ok(_rp);
         }
 
+        // 2023-12-14 Osborn add, BM requirement
+        [ActionName("newTelebetBMCust")]
+        [HttpPost]
+        public IHttpActionResult NewTelebetBMCustomer([FromBody] NewTelebetBMCustomerRt pRt) {
+            DataAccessObjectV4 _dao = new DataAccessObjectV4();
+            var _rp = _dao.NewTelebetBMCustomer(pRt);
+            return Ok(_rp);
+        }
+
         [ActionName("updateTelebetCust")]
         [HttpPost]
         public IHttpActionResult UpdateTelebetCustomer([FromBody] UpdateTelebetCustomerRt pRt) {
