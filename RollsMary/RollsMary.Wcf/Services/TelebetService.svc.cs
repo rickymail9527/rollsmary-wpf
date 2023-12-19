@@ -2051,7 +2051,25 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetMarkerListForOrderingRp GetMarkerListForOrdering(GetMarkerListForOrderingRt pRt) {
+            GetMarkerListForOrderingRp _rp = new GetMarkerListForOrderingRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _rp.wLst = _info.GetMarkerListForOrdering(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
 
+            }
+            catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+
+            return _rp;
+        }
 
 
     }

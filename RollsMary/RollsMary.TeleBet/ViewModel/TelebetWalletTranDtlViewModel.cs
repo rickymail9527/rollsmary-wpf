@@ -2,8 +2,10 @@
 using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.TeleBet.Service;
@@ -12,7 +14,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.ServiceModel.Description;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace RollsMary.TeleBet.ViewModel {
@@ -234,9 +238,13 @@ namespace RollsMary.TeleBet.ViewModel {
             }
         }
 
-
-
-
+        private ObservableCollection<GetMarkerListForOrderingResult> __TelebetMarkerListByAgentCodeIn;
+        public ObservableCollection<GetMarkerListForOrderingResult> TelebetMarkerListByAgentCodeIn {
+            get { return __TelebetMarkerListByAgentCodeIn; }
+            set {
+                Set(() => TelebetMarkerListByAgentCodeIn, ref __TelebetMarkerListByAgentCodeIn, value);
+            }
+        }
 
         #endregion
 
@@ -312,6 +320,31 @@ namespace RollsMary.TeleBet.ViewModel {
                 return _WinLossAmount_PopPageCommand;
             }
         }
+
+        private ICommand _MoveUpCommand;
+        public ICommand MoveUpCommand {
+            get {
+                if (_MoveUpCommand == null) {
+
+                    _MoveUpCommand = new RelayCommand<GetMarkerListForOrderingResult>(OnMoveUpCommand);
+
+                }
+                return _MoveUpCommand;
+            }
+        }
+
+        private ICommand _MoveDownCommand;
+        public ICommand MoveDownCommand {
+            get {
+                if (_MoveDownCommand == null) {
+
+                    _MoveDownCommand = new RelayCommand<GetMarkerListForOrderingResult>(OnMoveDownCommand);
+
+                }
+                return _MoveDownCommand;
+            }
+        }
+
         #endregion
 
         #region public functions
@@ -406,7 +439,7 @@ namespace RollsMary.TeleBet.ViewModel {
             TelebetWalletTranByRowID.UpdDT = DateTime.UtcNow.AddHours(8);
 
             if (TelebetWalletTranByRowID.TranType == "CR") {
-                WithdrawData(TelebetWalletTranByRowID);
+                WithdrawData(TelebetWalletTranByRowID, TelebetMarkerListByAgentCodeIn.ToList());
             } else {
                 SetProcessTelebetWalletTran();
             }
@@ -616,12 +649,13 @@ namespace RollsMary.TeleBet.ViewModel {
             }
         }
 
-        private async void WithdrawData(GetTelebetWalletTranByRowIDResult pData) {
+        private async void WithdrawData(GetTelebetWalletTranByRowIDResult pData, List<GetMarkerListForOrderingResult> pData2) {
             try {
                 Set_CommandEnable(CommandLst.SaveCommand, false);
                 IsBusy = true;
                 SetTelebetWalletCashoutRt _rt = new SetTelebetWalletCashoutRt() {
                     pData = new GetTelebetWalletTranByRowIDResult[] { pData },
+                    pData2 = pData2.ToArray(),
                     pAuthBy = base.UpdateAuthRid ?? 0,
                     pUpdBy = base.UpdateUserRid ?? 0,
                     bMainCompNo = LoginInfo.wCompMainNo,
@@ -792,12 +826,44 @@ namespace RollsMary.TeleBet.ViewModel {
             }
         }
 
+        //OP#1016  add list to show all related Marker  20231206
+        private async void LoadTelebetWalletListData() {
+            if (string.IsNullOrEmpty(UcAgentCdVM.wAgentCodeIn)) {
+                return;
+            }
+            GetMarkerListForOrderingRt _rt = new GetMarkerListForOrderingRt() {
+                pAgentCodeIn = UcAgentCdVM.wAgentCodeIn,
+            };
+
+            try {
+                IsBusy = true;
+                GetMarkerListForOrderingRp _rp = await _repository.GetMarkerListForOrderingAsync(_rt);
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst.Count() > 0) {
+                        TelebetMarkerListByAgentCodeIn = new ObservableCollection<GetMarkerListForOrderingResult>(_rp.wLst);
+                    }
+                    else {
+                        if (TelebetMarkerListByAgentCodeIn != null) {
+                            TelebetMarkerListByAgentCodeIn.Clear();
+                        }
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                }
+                else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            }
+            finally {
+                IsBusy = false;
+            }
+        }
+
         //OP#17393  好E投錢包記錄增加顯示戶口的貨幣,點數,佔成  20180517
         private void __ucAgentCdVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wAgentCodeIn":
                     LoadTelebetWalletBalData();
-
+                    LoadTelebetWalletListData();
                     if (!string.IsNullOrEmpty(__ucAgentCdVM.wAgentCodeIn) && __ucAgentCdVM.wIsEnabled) {
                         Messenger.Default.Send(new TelbWalletTranToFlowModelMessage {
                             pFlowModel = new FlowModel() {
@@ -885,6 +951,31 @@ namespace RollsMary.TeleBet.ViewModel {
 
         private void OnAmountChange() {
             TelebetWalletTranByRowID.Amount = TelebetWalletTranByRowID.AmountCash + TelebetWalletTranByRowID.AmountMarker + TelebetWalletTranByRowID.AmountWin;
+        }
+
+        //OP#1016  add command for order change 20231206
+        private void OnMoveUpCommand(GetMarkerListForOrderingResult param) {
+            if (param != null) {
+                var indexno = TelebetMarkerListByAgentCodeIn.IndexOf(param);
+                if (indexno != 0) {
+                    TelebetMarkerListByAgentCodeIn.Move(indexno, indexno - 1);
+                    OnRefreshOrder();
+                }
+            }
+        }
+
+        private void OnMoveDownCommand(GetMarkerListForOrderingResult param) {
+            if (param != null) {
+                var indexno = TelebetMarkerListByAgentCodeIn.IndexOf(param);
+                if (indexno != TelebetMarkerListByAgentCodeIn.Count - 1) {
+                    TelebetMarkerListByAgentCodeIn.Move(indexno, indexno + 1);
+                    OnRefreshOrder();
+                }
+            }
+        }
+
+        private void OnRefreshOrder() {
+            TelebetMarkerListByAgentCodeIn.Foreach(a => a.wOrder = TelebetMarkerListByAgentCodeIn.IndexOf(a) + 1);
         }
         #endregion
     }

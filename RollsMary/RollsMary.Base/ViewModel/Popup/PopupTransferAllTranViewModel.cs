@@ -49,8 +49,11 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             __CanVoid = __TransferResultAll.Where(q => (q.wCanVoid == 'Y' || new string[] { "REMITTANCE", "TELEBET", "CRMTRANSFER" }.Contains(__RollBackType))
             && q.wMainCompNo == LoginInfo.wCompNo && q.wShiftDate == LoginInfo.wInputDate && q.wShift == LoginInfo.wInputShift.First()).Any();
-
-            if (LoginInfo.wUserId == "kriskou" && __TransferResultAll.Where(q => (q.wCanVoid == 'Y' || new string[] { "REMITTANCE", "TELEBET", "CRMTRANSFER" }.Contains(__RollBackType)) 
+            //2023-08-28 Osborn fix
+            var hasVoidUser = SysInfo.mSysTable.Any(q => 
+                q.wItemCode == "CAN_VOID_USERSID" && 
+                q.wValue.Split(new char[] { ',' }).Contains(LoginInfo.wUserId));
+            if (hasVoidUser && __TransferResultAll.Where(q => (q.wCanVoid == 'Y' || new string[] { "REMITTANCE", "TELEBET", "CRMTRANSFER" }.Contains(__RollBackType)) 
             && q.wMainCompNo == LoginInfo.wCompNo).Any()) {
                 __CanVoid = true;
             }

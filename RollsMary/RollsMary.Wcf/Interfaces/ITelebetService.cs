@@ -551,5 +551,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetCompanySiteList")]
         GetTelebetCompanySiteListRp GetTelebetCompanySiteList(RollsMary.Data.RequestModels.OnlyBaseRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMarkerListForOrdering")]
+        GetMarkerListForOrderingRp GetMarkerListForOrdering(GetMarkerListForOrderingRt pRt);
     }
 }
