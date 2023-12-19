@@ -1861,6 +1861,7 @@
     <Compile Include="ResponseModels\Telebet\GetDocumentByRefRidRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetEasyBetGameHistBySessionIDRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetEasyBetGameRollingHistBySessionIDRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetMarkerListForOrderingRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetPitLocationRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetPropsChipTranRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelbCustAvailCreditRp.cs" />
