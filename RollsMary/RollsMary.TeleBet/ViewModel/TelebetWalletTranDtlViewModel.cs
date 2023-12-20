@@ -439,7 +439,7 @@ namespace RollsMary.TeleBet.ViewModel {
             TelebetWalletTranByRowID.UpdDT = DateTime.UtcNow.AddHours(8);
 
             if (TelebetWalletTranByRowID.TranType == "CR") {
-                WithdrawData(TelebetWalletTranByRowID, TelebetMarkerListByAgentCodeIn.ToList());
+                WithdrawData(TelebetWalletTranByRowID, TelebetMarkerListByAgentCodeIn);
             } else {
                 SetProcessTelebetWalletTran();
             }
@@ -649,7 +649,7 @@ namespace RollsMary.TeleBet.ViewModel {
             }
         }
 
-        private async void WithdrawData(GetTelebetWalletTranByRowIDResult pData, List<GetMarkerListForOrderingResult> pData2) {
+        private async void WithdrawData(GetTelebetWalletTranByRowIDResult pData, ObservableCollection<GetMarkerListForOrderingResult> pData2) {
             try {
                 Set_CommandEnable(CommandLst.SaveCommand, false);
                 IsBusy = true;
@@ -845,6 +845,9 @@ namespace RollsMary.TeleBet.ViewModel {
                     else {
                         if (TelebetMarkerListByAgentCodeIn != null) {
                             TelebetMarkerListByAgentCodeIn.Clear();
+                        }
+                        else {
+                            TelebetMarkerListByAgentCodeIn = new ObservableCollection<GetMarkerListForOrderingResult>();
                         }
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
