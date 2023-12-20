@@ -835,7 +835,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                         _dc.CommandTimeout = 45;
 
                         //2023-07-25 Osborn add, 雙錢包的遊戲類型
-                        _dc.MTB_ActionWalletAssignPoint(pRt.pAdmissionID, pRt.pAgentCodeIn, pRt.pCustomerRID, pRt.pCurrCode, pRt.pRatio, pRt.pAmountCash, pRt.pAmountMarker, pRt.pRefRID, 0,pRt.pGameType, ref _errCode, ref _errMsg, ref _telebetTranDtlRID);
+                        _dc.MTB_ActionWalletAssignPoint(pRt.pAdmissionID, pRt.pAgentCodeIn, pRt.pCustomerRID, pRt.pCurrCode, pRt.pRatio, pRt.pAmountCash, pRt.pAmountMarker, pRt.pRefRID, 0, ref _errCode, ref _errMsg, ref _telebetTranDtlRID);
 
                         if (_errCode == (int)SCMv3ErrorCode.NoError) {
                             _rp.TelebetTranDtlRowID = _telebetTranDtlRID ?? 0;
@@ -876,7 +876,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                     using (SCM_SUNERPDataContext _dc = new SCM_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
                         // 2023-07-25 Osborn add pGameType, 雙錢包的遊戲類型
-                        _dc.MTB_ActionTelebetPremiumAssignPoint(pRt.pAdmissionIDFrom, pRt.pAdmissionIDTo, pRt.pCustomerRIDTo, pRt.pAmount, pRt.pCustCurTableBalFrom, pRt.pCustCurTableBalTo, pRt.pRefRID, _defaultMainCompNo, 0, Guid.NewGuid().ToString(),pRt.pGameType, ref _telebetTranDtlRID, ref _errCode, ref _errMsg);
+                        _dc.MTB_ActionTelebetPremiumAssignPoint(pRt.pAdmissionIDFrom, pRt.pAdmissionIDTo, pRt.pCustomerRIDTo, pRt.pAmount, pRt.pCustCurTableBalFrom, pRt.pCustCurTableBalTo, pRt.pRefRID, _defaultMainCompNo, 0, Guid.NewGuid().ToString(),ref _telebetTranDtlRID, ref _errCode, ref _errMsg);
 
                         if (_errCode == (int)SCMv3ErrorCode.NoError) {
                             _rp.TelebetTranDtlRowID = _telebetTranDtlRID ?? 0;
@@ -906,6 +906,9 @@ namespace RollsMary.WebAPI.SCM.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
             long _customerRid = 0;
+            // 2023-11-30 Osborn fix, HBet 要求能指定 member 登入密碼, 若沒有指定,需要回傳密碼
+            string _loginPw = string.Empty;
+            //_loginPw = pRt.pSpecificLoginPw;
             NewTelebetCustomerRp _rp = new NewTelebetCustomerRp();
             List<GetCustomer_ByRowID_WebApiResult> _newCustLst = new List<GetCustomer_ByRowID_WebApiResult>();
             List<GetUsrSMSGroupSet_WebApiResult> _newSMSGroupSetLst = new List<GetUsrSMSGroupSet_WebApiResult>();
@@ -1020,12 +1023,12 @@ namespace RollsMary.WebAPI.SCM.Info {
                                 _newSMSTelByUser.wCountryCode = "";//要傳的參數
                                 _newSMSTelByUserLst.Add(_newSMSTelByUser);
                             }
-
+                            // 2023-11-30 Osborn fix, HBet 要求回傳登入密碼
                             _customerRid = NewTelCust(new SetCustomerRt {
                                 pCustomerData = _newCustLst,
                                 pUsrSMSGroupSetData = _newSMSGroupSetLst,
                                 pUsrSMSTel_ByUserData = _newSMSTelByUserLst
-                            }, ref _errCode, ref _errMsg);
+                            }, _loginPw, ref _loginPw, ref _errCode, ref _errMsg);
 
                             if (_errCode == (int)SCMv3ErrorCode.NoError) {
                                 _cust = _dc.GetCustomer_ByRowID_WebApi(_customerRid).FirstOrDefault();
@@ -1033,7 +1036,6 @@ namespace RollsMary.WebAPI.SCM.Info {
                                     _rp.RowID = _cust.RowID;
                                     _rp.TelbCustomerID = _cust.wTelbCustomerID;
                                     _rp.TelbCustomerNumID = _cust.wTelbCustomerNumID;
-
                                 }
                                 //Send SMS to Customer
                                 SendTelebetSMS(new SendTelebetSMSRt() { CustomerRID = _customerRid, SMSType = "CreateLogin" });
@@ -1050,6 +1052,173 @@ namespace RollsMary.WebAPI.SCM.Info {
             }
 
             Logging("newTelebetCustomer", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        /// <summary>
+        /// 2023-12-14 Osborn add, 新增 BM 電投客人
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public NewTelebetBMCustomerRp NewTelebetBMCustomer(NewTelebetBMCustomerRt pRt) {
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            long _customerRid = 0;
+            // 2023-12-14 Osborn add, BM 用戶不發 SMS, 但還是給一個假的, 避免資料上的缺漏造成無法儲存
+            string fakeCustTelSms = "+852-44336688";
+            string fakeSmsLangCd = "MD";
+            string _loginPw =pRt.pSpecificPW?? string.Empty;
+            
+            NewTelebetBMCustomerRp _rp = new NewTelebetBMCustomerRp();
+            List<GetCustomer_ByRowID_WebApiResult> _newCustLst = new List<GetCustomer_ByRowID_WebApiResult>();
+            List<GetUsrSMSGroupSet_WebApiResult> _newSMSGroupSetLst = new List<GetUsrSMSGroupSet_WebApiResult>();
+            List<GetUsrSMSTel_ByUser_WebApiResult> _newSMSTelByUserLst = new List<GetUsrSMSTel_ByUser_WebApiResult>();
+            GetCustomer_ByRowID_WebApiResult _cust = new GetCustomer_ByRowID_WebApiResult();
+
+
+            if ((string.IsNullOrEmpty(pRt.pAgentCodeIn) && pRt.pUpLvlCustomerRid == 0) || string.IsNullOrEmpty(pRt.pCustCName) || (string.IsNullOrEmpty(pRt.pCurrCode) && pRt.pUpLvlCustomerRid == 0) || string.IsNullOrEmpty(pRt.pTelbNotifyAgent) || (pRt.pRatio < 0 || pRt.pRatio > 100)) {
+                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            }
+            else {
+                try {
+                    using (SCMDataContext _dc = new SCMDataContext(__csMary)) {
+                        if (pRt.pUpLvlCustomerRid != 0) {
+                            // Check up level customer is not Premium account
+                            GetCustomer_ByRowID_WebApiResult _upLvlCust = _dc.GetCustomer_ByRowID_WebApi(pRt.pUpLvlCustomerRid).FirstOrDefault();
+                            if (_upLvlCust != null) {
+                                pRt.pAgentCodeIn = _upLvlCust.wAgentCodeIn;
+
+                                if (_upLvlCust.wIsTelbPremiumAcc == 'N') {
+                                    _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                                    _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+                                }
+                            }
+                        }
+
+                        GetAgent_ByKeyResult _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                        if (_agent == null) {
+                            _errCode = (int)SCMv3ErrorCode.ERR_AGENT_NOT_FOUND;
+                            _errMsg = SCMv3ErrorCode.ERR_AGENT_NOT_FOUND.ToString();
+                        }
+
+                        if (_errCode == (int)SCMv3ErrorCode.NoError) {
+                            GetCustomer_ByRowID_WebApiResult _newCust = new GetCustomer_ByRowID_WebApiResult();
+                            _newCust.RowID = -1;
+                            _newCust.wCompNo = 33;
+                            _newCust.wCageCodeIn = "3300000001";
+                            _newCust.wAgentCodeIn = _agent.wAgentCodeIn;
+                            _newCust.wCustCName = pRt.pCustCName;
+                            _newCust.wCustEName = "";
+                            _newCust.wNickName = "";
+                            _newCust.wStatus = 'A';
+                            _newCust.wIsTelbet = 'Y';
+                            _newCust.wIsSetCustomerID = "Y";
+                            _newCust.wIsSetPassword = "Y";
+                            _newCust.wIsSetShadowPw = "Y";
+                            _newCust.wTelbCreditType = pRt.pTelbCreditType;
+                            _newCust.wTelbSMS = fakeCustTelSms;
+                            _newCust.wTelbCurrCode = pRt.pCurrCode;
+                            _newCust.wTelbWrittenLang = fakeSmsLangCd;
+                            _newCust.wTelbCredit = 0;
+                            _newCust.wUpdBy = 1000000000;
+                            _newCust.wUpdDt = DateTime.UtcNow.AddHours(8);
+                            _newCust.wTelbBPlayRatio = pRt.pRatio;
+                            _newCust.wTelbNotifyAgent = pRt.pTelbNotifyAgent;
+                            _newCust.wIsSysTelbPw = 'Y';
+                            _newCust.wRemark = pRt.pCustRemark;
+                            _newCust.wIsTelbPremiumAcc = pRt.pIsTelbPremiumAcc;
+                            _newCust.wUpLvlCustomerRid = pRt.pUpLvlCustomerRid;
+                            _newCust.wTelbAcctVer = 1;
+                            _newCust.wPlatform = pRt.pPlatform;
+
+                            _newCustLst.Add(_newCust);
+
+                            //Insert UsrSMSGroupSet - SMS
+                            GetUsrSMSGroupSet_WebApiResult _newSMS_UO_GroupSet = new GetUsrSMSGroupSet_WebApiResult();
+                            _newSMS_UO_GroupSet.RecordState = "I";
+                            _newSMS_UO_GroupSet.RowID = 0;
+                            _newSMS_UO_GroupSet.wSeq = 0;
+                            _newSMS_UO_GroupSet.wStatus = 'A';
+                            _newSMS_UO_GroupSet.wSMSGrp = "SMS_GRP_TELEBET";
+                            _newSMS_UO_GroupSet.wOutputType = "SMS_UO";
+
+                            //Insert UsrSMSGroupSet - APP
+                            GetUsrSMSGroupSet_WebApiResult _newAPP_UO_GroupSet = new GetUsrSMSGroupSet_WebApiResult();
+                            _newAPP_UO_GroupSet.RecordState = "I";
+                            _newAPP_UO_GroupSet.RowID = 0;
+                            _newAPP_UO_GroupSet.wSeq = 0;
+                            _newAPP_UO_GroupSet.wStatus = 'A';
+                            _newAPP_UO_GroupSet.wSMSGrp = "SMS_GRP_TELEBET";
+                            _newAPP_UO_GroupSet.wOutputType = "APP_UO";
+
+                            _newSMSGroupSetLst.Add(_newSMS_UO_GroupSet);
+                            _newSMSGroupSetLst.Add(_newAPP_UO_GroupSet);
+
+                            //Insert UsrSMSTel
+                            GetUsrSMSTel_ByUser_WebApiResult _newSMSTelByUser = new GetUsrSMSTel_ByUser_WebApiResult();
+                            string _tempTel = "";
+                            string[] _telList = null;
+                            List<int?> _dialCodeLst = _dc.GetCountryCode().Select(q => q.wDialCode).ToList<int?>();
+                            Regex _regex = new Regex(@"\+(" + string.Join("|", _dialCodeLst.ToArray()) + ")");
+
+                            // 2023-12-14 Osborn, BM 用戶不發 SMS
+                            foreach (Match match in _regex.Matches(fakeCustTelSms)) {
+                                _tempTel = fakeCustTelSms.Replace(match.Value, match.Value + "-");
+                                _tempTel = _tempTel.Replace("--", "-");
+                                _tempTel = _tempTel.Replace(" ", "");
+                                _tempTel = _tempTel.Replace("+", "");
+                                _telList = _tempTel.Split('-');
+                            }
+                            if (_telList.Count() == 2) {
+                                _newSMSTelByUser.RecordState = "I";
+                                _newSMSTelByUser.RowID = 0;
+                                _newSMSTelByUser.wCustomerRid = _newCust.RowID;
+                                _newSMSTelByUser.wType = "CUST";
+                                _newSMSTelByUser.wDialCode = _telList[0];
+                                _newSMSTelByUser.wTel = _telList[1];
+                                _newSMSTelByUser.wSMSGrp = "SMS_GRP_TELEBET";
+                                /************************
+                                   R#41019, OP#14874 Bug 戶口電話區號更改 
+                                   這個參數要重新傳入 2017-12-20
+                                  **********************************/
+                                _newSMSTelByUser.wCountryCode = "";//要傳的參數
+                                _newSMSTelByUserLst.Add(_newSMSTelByUser);
+                            }
+                            // 2023-11-30 Osborn fix, HBet 要求回傳登入密碼
+                            _customerRid = NewTelCust(new SetCustomerRt {
+                                pCustomerData = _newCustLst,
+                                pUsrSMSGroupSetData = _newSMSGroupSetLst,
+                                pUsrSMSTel_ByUserData = _newSMSTelByUserLst
+                            }, _loginPw, ref _loginPw, ref _errCode, ref _errMsg);
+
+                            if (_errCode == (int)SCMv3ErrorCode.NoError) {
+                                _cust = _dc.GetCustomer_ByRowID_WebApi(_customerRid).FirstOrDefault();
+                                if (_cust != null) {
+                                    //_rp.RowID = _cust.RowID;
+                                    _rp.TelbCustomerID = _cust.wTelbCustomerID;
+                                    _rp.TelbCustomerNumID = _cust.wTelbCustomerNumID;
+                                    // 2023-12-14 Osborn , BM 用戶回傳登入密碼, 用來自動登入
+                                    _rp.TelebetCustomerPW = _loginPw;
+                                }
+                                //Send SMS to Customer
+                                SendTelebetSMS(new SendTelebetSMSRt() { CustomerRID = _customerRid, SMSType = "CreateLogin" });
+                                //AddSMSRequestToApiLog("CreateLogin", _customerRid);
+                            }
+
+                            //FUND_IN 改用CALL API 不放一個
+                        }
+                    }
+                }
+                catch (Exception _ex) {
+                    _errCode = 999;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("newTelebetBMCustomer", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -1569,7 +1738,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                     using (SCM_SUNERPDataContext _dc = new SCM_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
                         // 2023-07-24 Osborn add pGameType, 雙錢包的遊戲類型
-                        _dc.MTB_ActionTelebetFundInFromEasyBet(pRt.pAdmissionIDFrom, pRt.pAdmissionIDTo, pRt.pAmount, pRt.pCustCurTableBalFrom, pRt.pCustCurTableBalTo, pRt.pRefRID, _defaultMainCompNo, 0, Guid.NewGuid().ToString(),pRt.pGameType, ref _telebetTranDtlRID, ref _errCode, ref _errMsg);
+                        _dc.MTB_ActionTelebetFundInFromEasyBet(pRt.pAdmissionIDFrom, pRt.pAdmissionIDTo, pRt.pAmount, pRt.pCustCurTableBalFrom, pRt.pCustCurTableBalTo, pRt.pRefRID, _defaultMainCompNo, 0, Guid.NewGuid().ToString(), ref _telebetTranDtlRID, ref _errCode, ref _errMsg);
 
                         if (_errCode == (int)SCMv3ErrorCode.NoError) {
                             _rp.TelebetTranDtlRowID = _telebetTranDtlRID ?? 0;
@@ -2049,8 +2218,8 @@ namespace RollsMary.WebAPI.SCM.Info {
             if (pErrCd != (int)SCMv3ErrorCode.NoError)
                 throw new SCMv3Exception(pErrCd, pErrMsg);
         }
-
-        private long NewTelCust(SetCustomerRt pRt, ref int? pErrCode, ref string pMsg) {
+        // 2023-11-30 Osborn fix, HBet 要求回傳登入密碼
+        private long NewTelCust(SetCustomerRt pRt,string specificLoginPw,ref string loginPw, ref int? pErrCode, ref string pMsg) {
             long? _rtnRowId = -1;
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__csMary)) {
@@ -2067,8 +2236,16 @@ namespace RollsMary.WebAPI.SCM.Info {
                             int _genCount = 0;
                             string _actionCode = "";
                             string _encrptActionCode = "";
-                            _rndInt = _rnd1.Next(100000, 999999);
-                            _actionCode = _rndInt.ToString();
+                            // 2023-11-30 Osborn fix, 如果沒有特別指定登入密碼, 就用亂數產生一組
+                            if (string.IsNullOrEmpty(specificLoginPw)) {
+                                _rndInt = _rnd1.Next(100000, 999999);
+                                _actionCode = _rndInt.ToString();
+                                loginPw = _actionCode;
+                            }
+                            else {
+                                _actionCode = specificLoginPw;
+                                loginPw = _actionCode;
+                            }
                             _genCount = _genCount + 1;
                             // Check Existed
                             _encrptActionCode = _symCrpt.Encrypt(_actionCode);

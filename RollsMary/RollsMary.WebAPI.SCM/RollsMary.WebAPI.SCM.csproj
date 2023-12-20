@@ -189,6 +189,7 @@
     <Compile Include="Models\RequestModels\V4\GetTelebetWalletTranRt.cs" />
     <Compile Include="Models\RequestModels\V4\GetUserInfoByActionCodeRt.cs" />
     <Compile Include="Models\RequestModels\V4\IntCheckTelebetCustomerRt.cs" />
+    <Compile Include="Models\RequestModels\V4\NewTelebetBMCustomerRt.cs" />
     <Compile Include="Models\RequestModels\V4\NewTelebetCustomerRt.cs" />
     <Compile Include="Models\RequestModels\V4\OpTelebetMonitoringSMSRt.cs" />
     <Compile Include="Models\RequestModels\V4\ResendPasswordRt.cs" />
@@ -293,6 +294,7 @@
     <Compile Include="Models\ResponseModels\V4\GetTelebetWalletTranRp.cs" />
     <Compile Include="Models\ResponseModels\V4\GetUserInfoByActionCodeRp.cs" />
     <Compile Include="Models\ResponseModels\V4\IntCheckTelebetCustomerRp.cs" />
+    <Compile Include="Models\ResponseModels\V4\NewTelebetBMCustomerRp.cs" />
     <Compile Include="Models\ResponseModels\V4\NewTelebetCustomerRp.cs" />
     <Compile Include="Models\ResponseModels\V4\OpTelebetMonitoringSMSRp.cs" />
     <Compile Include="Models\ResponseModels\V4\ResendPasswordRp.cs" />
