@@ -519,16 +519,33 @@ namespace RollsMary.Marker.ViewModel {
             get {
                 if (__UcAgentVM == null) {
                     // __UcAgentVM = new UcAgentViewModel(this.FunctionCd) { VisAgentCodeText = Visibility.Collapsed, IncludeTerminate = "I"};
-                    // OP#476 BAT單在Client Side會出現Err
+                    
                     __UcAgentVM = new UcAgentViewModel(this.FunctionCd) { VisAgentCodeText = Visibility.Collapsed, IncludeTerminate = "I", IsUseAsync = true };
                     __UcAgentVM.PropertyChanged += _UcAgentVM_PropertyChanged;
                 }
+               
+
                 return __UcAgentVM;
             }
         }
 
         private void _UcAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "AgentData") {
+                /*OP#467 追蹤用 */
+                if (__UcAgentVM == null)
+                {
+                    
+                    LogFatal(
+                           "\r\n" +
+                           string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                           string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +
+                           string.Concat("\r\n Process : ", "MarkerDtlViewModel _UcAgentVM_PropertyChanged() __UcAgentVM is Null") +
+                           "\r\n"
+                      );
+                }
+
+                              
+
                 if (__UcAgentVM.AgentData != null) {
                     //Update Total
                     __CheckTtlField = true;
@@ -576,6 +593,15 @@ namespace RollsMary.Marker.ViewModel {
                     UcAmountVM_Hold.wAmount = 0;
 
                     Create_IOUSplitLst();
+
+                    /*OP#467 追蹤用 */
+                    LogFatal(
+                        "\r\n" +
+                        string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                        string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +
+                        string.Concat("\r\n Process : ", "MarkerDtlViewModel _UcAgentVM_PropertyChanged() __UcAgentVM.AgentData  is Null") +
+                        "\r\n"
+                    );
                 }
 
                 //2019-07-09 R#60046，OP#30229 股東下線設定 附屬功能 --> 出M提示
@@ -1500,6 +1526,17 @@ namespace RollsMary.Marker.ViewModel {
         public override void Preload() {
             _bwForCheckBlackList.DoWork += Bw_DoWork;
             GenTransferGuid();
+            /*OP#467 追蹤用 */
+            if (ParamIn == null)
+            {                
+                LogFatal(
+                    "\r\n" +
+                    string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                    string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +
+                    string.Concat("\r\n Process : ", "MarkerDtlV2ViewModel Preload() ParamIn IS NULL") +
+                    "\r\n"
+                );
+            }
 
             if (ParamIn is MarkerModel) {
                 PageMarkerType = ((MarkerModel)ParamIn).wMarkerType;
@@ -1656,6 +1693,17 @@ namespace RollsMary.Marker.ViewModel {
                     _RowID = ParamIn.bRowID;
                     _pRefNo = ParamIn.bRefNo;
                 }
+                else
+                {
+                    /*OP#467 追蹤用 移除時將else這段移除掉*/
+                    LogFatal(
+                        "\r\n" +
+                        string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                        string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +
+                        string.Concat("\r\n Process : ", "MarkerDtlV2ViewModel LoadData() ParamIn IS NULL") +                        
+                        "\r\n"
+                    );
+                }
 
                 if (PageMarkerType == MarkerType.CH || PageMarkerType == MarkerType.IOU) {
                     GetIOUTran_ByRowIDRp _rp = await __repository.GetIOUTran_ByRowID(new GetIOUTran_ByRowIDRt() { pRowID = _RowID, pRefNo = _pRefNo });
@@ -1675,7 +1723,19 @@ namespace RollsMary.Marker.ViewModel {
 
                 if (ParamIn.bAgentCodeIn != null) {
                     UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
+                    UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
                     //UcAgentVM.wIsEnabled = false;
+                }
+                else
+                {
+                    /*OP#467 追蹤用 移除時將else這段移除掉*/
+                    LogFatal(
+                        "\r\n" +
+                        string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                        string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +
+                        string.Concat("\r\n Process : ", "MarkerDtlV2ViewModel LoadData() ParamIn.bAgentCodeIn IS NULL") +
+                        "\r\n"
+                    );
                 }
 
                 if (ParamIn.bData is SUNAppQRCodeDtlModel) {
@@ -1766,7 +1826,7 @@ namespace RollsMary.Marker.ViewModel {
                                 case "BPlay":
                                 case "SCMv3_BPlay":
                                     wTelebetTranDtlRowID = ((MarkerModel)ParamIn).wTelebetTranDtlRowID;
-                                    wBPlayRefNo = ((MarkerModel)ParamIn).wBPlayRefNo;
+                                    wBPlayRefNo = ((MarkerModel)ParamIn).wBPlayRefNo;                                    
                                     wRateType = Convert.ToChar(((MarkerModel)ParamIn).wRateType);
                                     wRollingCentrePlayType = "B";
                                     if (((MarkerModel)ParamIn).bFlowCd == "SCMv3_BPlay") {
