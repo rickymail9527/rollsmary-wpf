@@ -218,6 +218,16 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public void GetAgentInfo() {
             if (string.IsNullOrEmpty(wAgentCodeIn) && string.IsNullOrEmpty(wAgentCode)) {
+
+                /*OP#467 追蹤用 */
+                LogFatal(
+                       "\r\n" +
+                       string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                       string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +
+                       string.Concat("\r\n Process : ", "UcAgentViewModel GetAgentInfo() wAgentCodeIn and wAgentCode is Null") +
+                       "\r\n"
+                  );
+
                 AgentData = null;
             } else {
                 IsLoadingAgentInfo = true;
@@ -231,6 +241,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     pUserRid = LoginInfo.wUserRid,
                     pIncludeTerminate = IncludeTerminate
                 };
+
+                
                 GetAgentByAgentCodeUCRp _rtn = __repository.GetAgentByAgentCodeUC(_rt);
                 if (_rtn.mAgentData != null) {
                     AgentData = _rtn.mAgentData;
@@ -246,6 +258,15 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public async void GetAgentInfoAsync() {
             if (string.IsNullOrEmpty(wAgentCodeIn) && string.IsNullOrEmpty(wAgentCode)) {
+                /*OP#467 追蹤用 */
+                LogFatal(
+                       "\r\n" +
+                       string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                       string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +
+                       string.Concat("\r\n Process : ", "UcAgentViewModel GetAgentInfoAsync() wAgentCodeIn and wAgentCode is Null") +                       
+                       "\r\n"
+                  );
+
                 AgentData = null;
             } else {
                 IsLoadingAgentInfo = true;
@@ -259,13 +280,27 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     pUserRid = LoginInfo.wUserRid,
                     pIncludeTerminate = IncludeTerminate
                 };
+
+               
                 GetAgentByAgentCodeUCRp _rtn = await __repository.GetAgentByAgentCodeUCAsync(_rt);
                 if (_rtn.mAgentData != null) {
-                    AgentData = _rtn.mAgentData;
+                    AgentData = _rtn.mAgentData;                   
+                    
+
                 } else {
                     AgentData = null;
+
+                    /*OP#467 追蹤用 */
+                    LogFatal(
+                           "\r\n" +
+                           string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                           string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +
+                           string.Concat("\r\n Process : ", "UcAgentViewModel GetAgentInfoAsync() GetAgentByAgentCodeUCRp _rtn.mAgentData is Null") +                          
+                           "\r\n"
+                      );
                 }
                 IsLoadingAgentInfo = false;
+
             }
         }
 
@@ -356,6 +391,20 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
 
         private void ShowAgentRemark(string pAgentCodeIn) {
+
+            /*OP#467 追蹤用 */
+            if (pAgentCodeIn == null)
+            {
+
+                LogFatal(
+                       "\r\n" +
+                       string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                       string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +
+                       string.Concat("\r\n Process : ", "UcAgentViewModel ShowAgentRemark() pAgentCodeIn is Null") +
+                       "\r\n"
+                  );
+            }
+
             var _taskLst = new List<Task>();
             //_taskLst.Add(Task.Factory.StartNew(() => LoadAgentFurtherInfo()));
             _taskLst.Add(Task.Factory.StartNew(() => LoadAgentRemark(pAgentCodeIn)));
@@ -370,6 +419,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     CreatePopup(typeof(PopupRemarkView), string.Empty, new ModelBase() { bData = new AgentRemarkPopupMessage() { AgentRemarkHisLst = AgentRemarkList == null ? null : AgentRemarkList.ToList(), AgentLabelList = AgentLabelList }, bAgentCodeIn = pAgentCodeIn });
                 }
             }
+
+           
+            
+
         }
 
         private void LoadAgentFurtherInfo(string pAgentCodeIn) {
