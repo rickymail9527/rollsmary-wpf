@@ -6256,7 +6256,7 @@ BEGIN
 	-- 2023-10-04 sExpSummaryList 有 multi curr code, 使用 sExpSummaryList raw data
 	SELECT 2 as wPriority, 'FREE_POINT', e.wRID as wRecordRID, e.wCompNo as wCompNo, e.wCageCodeIn AS wCageCodeIn,
 		e.wAgentCodeIn, e.wCurrCode as wCurrCode, -- 2023-10-04 Osborn fix 使用 sExpSummaryList raw data
-		isnull(wFxRateHKD, 1) as wFxRateLocalToHKD_Point_OrgTran, NULL AS wYearMth, null as wExpirePeriod,
+		isnull(cu.wFxRateDaily, 1) as wFxRateLocalToHKD_Point_OrgTran, NULL AS wYearMth, null as wExpirePeriod,
 		0 as wDrinkMix_Org, wExpShare_Org * -1 as wDrinkShare_Org, wExpNonShare_Org * -1 as wDrinkNonShare_Org,
 		0 as wDrinkMix, wExpShare * -1 as wDrinkShare, wExpNonShare * -1 as wDrinkNonShare,
 		0 as wDrinkMixSettle, 0 as wDrinkShareSettle, 0 as wDrinkNonShareSettle, 
@@ -6666,11 +6666,12 @@ BEGIN
 			Where wType='CUR_EXP' And wFreeExp='N' And wExpGroup != 'UO' And (wExpShare + wExpNonShare - wExpShareSettle - wExpNonShareSettle) > 0
 			Group by wAgentCodeIn, wDrinkGrp,wLocationGrp
 		)
-		
-		INSERT INTO #sLoopPointComm(wRowID ,wRID,wAgentCodeIn,wLocationGrp,	wDrinkGrp ,wPointShare,wPointNonShare,wCurrCode)
+		INSERT INTO #sLoopPointComm(wRowID ,wRID,wAgentCodeIn,wLocationGrp,	wDrinkGrp ,wPointShare,wPointNonShare)
 		SELECT ROW_NUMBER() OVER(ORDER BY b.wPriority, b.wExpirePeriod),b.wRID, b.wAgentCodeIn,b.wLocationGrp, b.wDrinkGrp , 
-				ROUND((b.wDrinkShare - b.wDrinkShareSettle) * b.wFxRateLocalToHKD_Point,0), 
-				ROUND((b.wDrinkNonShare - b.wDrinkNonShareSettle) * b.wFxRateLocalToHKD_Point,0),b.wCurrCode
+				-- 2023-12-25 Osborn fix, 全轉成 HKD
+				ROUND((b.wDrinkShare - b.wDrinkShareSettle)*b.wFxRateLocalToHKD_Point,0), 
+				-- 2023-12-25 Osborn fix, 全轉成 HKD
+				ROUND((b.wDrinkNonShare - b.wDrinkNonShareSettle)*b.wFxRateLocalToHKD_Point,0)
 			From #sPointSummaryList b 
 				inner join cteExp e on e.wAgentCodeIn = b.wAgentCodeIn And e.wDrinkGrp = b.wDrinkGrp AND b.wLocationGrp  = e.wLocationGrp
 			Where b.wType = 'FREE_POINT' And (b.wDrinkShare+ b.wDrinkNonShare- b.wDrinkShareSettle- b.wDrinkNonShareSettle) > 0
@@ -6724,7 +6725,8 @@ BEGIN
 				SET @sDrinkNormalDeduct = (CASE WHEN (@sGExpShareRemain >= @sExpShare) THEN @sExpShare ELSE @sGExpShareRemain END);
 				-- 2023-10-13 Osborn fix, 扣除項目的 curr code 有可能非 HKD, 需再轉回扣除項目的 curr code
 				Update #sExpSummaryList Set wExpShareSettle = wExpShareSettle + ROUND(@sDrinkNormalDeduct / wFxRateLocalToHKD_Exp,0) Where wRID = @sExpRid;					
-				Update #sPointSummaryList Set wDrinkShareSettle = wDrinkShareSettle + @sDrinkNormalDeduct Where wRID = @sGExpRid;
+				-- 2023-12-25 Osborn fix, 轉回原本的 wCurrCode
+				Update #sPointSummaryList Set wDrinkShareSettle = ROUND(wDrinkShareSettle + (@sDrinkNormalDeduct / wFxRateLocalToHKD_Point),0) Where wRID = @sGExpRid;
 				--select 1, @sDrinkNormalDeduct, @sGExpRid, @sGExpDrinkGrp, @sGExpCompNo
 				IF @sTryRunDeveloperTestMode ='Y'
 				BEGIN
@@ -6738,7 +6740,8 @@ BEGIN
 				SET @sDrinkNormalDeduct = (CASE WHEN (@sGExpNonShareRemain >= @sExpNonShare) THEN @sExpNonShare ELSE @sGExpNonShareRemain END);
 				-- 2023-10-13 Osborn fix, 扣除項目的 curr code 有可能非 HKD, 需再轉回扣除項目的 curr code
 				Update #sExpSummaryList Set wExpNonShareSettle = wExpNonShareSettle + ROUND( @sDrinkNormalDeduct / wFxRateLocalToHKD_Exp,0) Where wRID = @sExpRid;
-				Update #sPointSummaryList Set wDrinkNonShareSettle = wDrinkNonShareSettle + @sDrinkNormalDeduct Where wRID = @sGExpRid;
+				-- 2023-12-25 Osborn fix, 轉回原本的 wCurrCode
+				Update #sPointSummaryList Set wDrinkNonShareSettle = ROUND(wDrinkNonShareSettle + (@sDrinkNormalDeduct / wFxRateLocalToHKD_Point),0) Where wRID = @sGExpRid;
 				--Select 2, @sDrinkNormalDeduct, @sGExpCompNo
 				SET @sGExpNonShareRemain = @sGExpNonShareRemain - @sDrinkNormalDeduct;
 			END		
