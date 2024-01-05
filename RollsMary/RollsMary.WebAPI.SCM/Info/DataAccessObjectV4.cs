@@ -835,7 +835,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                         _dc.CommandTimeout = 45;
 
                         //2023-07-25 Osborn add, 雙錢包的遊戲類型
-                        _dc.MTB_ActionWalletAssignPoint(pRt.pAdmissionID, pRt.pAgentCodeIn, pRt.pCustomerRID, pRt.pCurrCode, pRt.pRatio, pRt.pAmountCash, pRt.pAmountMarker, pRt.pRefRID, 0, ref _errCode, ref _errMsg, ref _telebetTranDtlRID);
+                        _dc.MTB_ActionWalletAssignPoint(pRt.pAdmissionID, pRt.pAgentCodeIn, pRt.pCustomerRID, pRt.pCurrCode, pRt.pRatio, pRt.pAmountCash, pRt.pAmountMarker, pRt.pRefRID, 0,pRt.pGameType, ref _errCode, ref _errMsg, ref _telebetTranDtlRID);
 
                         if (_errCode == (int)SCMv3ErrorCode.NoError) {
                             _rp.TelebetTranDtlRowID = _telebetTranDtlRID ?? 0;
@@ -876,7 +876,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                     using (SCM_SUNERPDataContext _dc = new SCM_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
                         // 2023-07-25 Osborn add pGameType, 雙錢包的遊戲類型
-                        _dc.MTB_ActionTelebetPremiumAssignPoint(pRt.pAdmissionIDFrom, pRt.pAdmissionIDTo, pRt.pCustomerRIDTo, pRt.pAmount, pRt.pCustCurTableBalFrom, pRt.pCustCurTableBalTo, pRt.pRefRID, _defaultMainCompNo, 0, Guid.NewGuid().ToString(),ref _telebetTranDtlRID, ref _errCode, ref _errMsg);
+                        _dc.MTB_ActionTelebetPremiumAssignPoint(pRt.pAdmissionIDFrom, pRt.pAdmissionIDTo, pRt.pCustomerRIDTo, pRt.pAmount, pRt.pCustCurTableBalFrom, pRt.pCustCurTableBalTo, pRt.pRefRID, _defaultMainCompNo, 0, Guid.NewGuid().ToString(),pRt.pGameType,ref _telebetTranDtlRID, ref _errCode, ref _errMsg);
 
                         if (_errCode == (int)SCMv3ErrorCode.NoError) {
                             _rp.TelebetTranDtlRowID = _telebetTranDtlRID ?? 0;
@@ -1738,7 +1738,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                     using (SCM_SUNERPDataContext _dc = new SCM_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
                         // 2023-07-24 Osborn add pGameType, 雙錢包的遊戲類型
-                        _dc.MTB_ActionTelebetFundInFromEasyBet(pRt.pAdmissionIDFrom, pRt.pAdmissionIDTo, pRt.pAmount, pRt.pCustCurTableBalFrom, pRt.pCustCurTableBalTo, pRt.pRefRID, _defaultMainCompNo, 0, Guid.NewGuid().ToString(), ref _telebetTranDtlRID, ref _errCode, ref _errMsg);
+                        _dc.MTB_ActionTelebetFundInFromEasyBet(pRt.pAdmissionIDFrom, pRt.pAdmissionIDTo, pRt.pAmount, pRt.pCustCurTableBalFrom, pRt.pCustCurTableBalTo, pRt.pRefRID, _defaultMainCompNo, 0, Guid.NewGuid().ToString(),pRt.pGameType, ref _telebetTranDtlRID, ref _errCode, ref _errMsg);
 
                         if (_errCode == (int)SCMv3ErrorCode.NoError) {
                             _rp.TelebetTranDtlRowID = _telebetTranDtlRID ?? 0;
