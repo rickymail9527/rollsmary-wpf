@@ -105,12 +105,13 @@ BEGIN
     END
 
 	;WITH cteRollingOutstanding AS (
-		SELECT wBatchGuid FROM eRollingCentreDtl 
-		WHERE (@sShowOutStanding = 'Y' AND  wStatus = 'O' 
-		AND wType IN (
-		'ECHIP_B'
-		,'EIOU'
-		)) OR @sShowOutStanding = 'N'
+		SELECT ercd.wBatchGuid FROM eRollingCentreDtl AS ercd
+		--OP#1066 多增加判斷eIOUTran，是否有還清的判斷，只要還清了就不撈出data
+		INNER JOIN RollsMary.dbo.eIOUTran AS eiout ON ercd.wRefNo = eiout.wRefNo 
+		WHERE (@sShowOutStanding = 'Y' AND  ercd.wStatus = 'O' 
+		AND wType IN ('ECHIP_B','EIOU')
+		AND (eiout.wTranType LIKE '%O%' AND eiout.wStatus <> 'C') --OP#1066 eIOUTran wStatus 'C'(已還清) 'O'(未還清)
+		) OR @sShowOutStanding = 'N'
 	),cteRollingCenter_DateFilter AS (
 		SELECT DISTINCT ercd.wBatchGuid 
 		FROM dbo.eRollingCentreDtl ercd WITH (INDEX(PI_eRollingCentreDtl04))
