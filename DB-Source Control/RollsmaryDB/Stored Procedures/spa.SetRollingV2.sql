@@ -57,33 +57,33 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 		, @sPokerCashChipAmt NUMERIC(18,4)
 
 		--本次本金來源_REAL (類型)
-		DECLARE @sTotalRealSource_C numeric(22,4),
-				@sTotalRealSource_S numeric(22,4),
-				@sTotalRealSource_I numeric(22,4),
-				@sTotalRealSource_CI numeric(22,4),
-				@sTotalRealSource_MI numeric(22,4)
+		DECLARE @sTotalRealSource_C NUMERIC(22,4),
+				@sTotalRealSource_S NUMERIC(22,4),
+				@sTotalRealSource_I NUMERIC(22,4),
+				@sTotalRealSource_CI NUMERIC(22,4),
+				@sTotalRealSource_MI NUMERIC(22,4)
 
 		--本次本金來源 (類型)
-		DECLARE @sTotalSource_C numeric(22,4),
-				@sTotalSource_S numeric(22,4),
-				@sTotalSource_I numeric(22,4),
-				@sTotalSource_CI numeric(22,4),
-				@sTotalSource_MI numeric(22,4),
+		DECLARE @sTotalSource_C NUMERIC(22,4),
+				@sTotalSource_S NUMERIC(22,4),
+				@sTotalSource_I NUMERIC(22,4),
+				@sTotalSource_CI NUMERIC(22,4),
+				@sTotalSource_MI NUMERIC(22,4),
 				@sTotalSource_NNChip NUMERIC(22,4)
 
 		--本次Rolling的本金(類型)
-		DECLARE @sRollingSource_C numeric(22,4),
-				@sRollingSource_S numeric(22,4),
-				@sRollingSource_I numeric(22,4),
-				@sRollingSource_CI numeric(22,4),
-				@sRollingSource_MI numeric(22,4)
+		DECLARE @sRollingSource_C NUMERIC(22,4),
+				@sRollingSource_S NUMERIC(22,4),
+				@sRollingSource_I NUMERIC(22,4),
+				@sRollingSource_CI NUMERIC(22,4),
+				@sRollingSource_MI NUMERIC(22,4)
 
 		--本次Rolling的本金比例(類型)
-		DECLARE @sRollingSourceRatio_C numeric(18,4),
-				@sRollingSourceRatio_S numeric(18,4),
-				@sRollingSourceRatio_I numeric(18,4),
-				@sRollingSourceRatio_CI numeric(18,4),
-				@sRollingSourceRatio_MI numeric(18,4)
+		DECLARE @sRollingSourceRatio_C NUMERIC(18,4),
+				@sRollingSourceRatio_S NUMERIC(18,4),
+				@sRollingSourceRatio_I NUMERIC(18,4),
+				@sRollingSourceRatio_CI NUMERIC(18,4),
+				@sRollingSourceRatio_MI NUMERIC(18,4)
 
 		--新增及已有的本金加總(類型)
 		DECLARE @sTotalRollKey_C numeric(22,4),
@@ -484,7 +484,7 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 		WITH (
 			rowID bigint,
 			wRefNo VARCHAR(20))
-	    );
+	    );		
 		
 		--Check Rolling wGuid
 		--Check Zero Rolling
@@ -635,8 +635,8 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 
 			IF (DATEDIFF(MINUTE,@sGuid_DateTime,dbo.fnUTC8Now()) > 15)
 			BEGIN
-				set @pErrCode = 1
-				set @pErrMsg = (N'操作超時 ')
+				SET @pErrCode = 1
+				SET @pErrMsg = (N'操作超時 ')
 				RETURN
 			END
 
@@ -644,12 +644,12 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 
 		--=====Check Zero Rolling============================================
 		SELECT @sTotalSource_NNChip = ISNULL(SUM(ISNULL(sdh.wNNChipAmt,0)),0) FROM #sDataSet_SetRollTranHdr sdh WHERE sdh.wNNChipAmt <> 0
-		IF (SELECT count(1) FROM #sDataSet_SetRollTranBody sdb
+		IF (SELECT COUNT(1) FROM #sDataSet_SetRollTranBody sdb
 		WHERE sdb.wCashAmt = 0 AND sdb.wCapitalAmt = 0 AND sdb.wIOUAmt = 0 AND sdb.wCIOUAmt = 0 AND sdb.wMIOUAmt = 0 AND sdb.wRolling = 0) > 0 AND @sTotalSource_NNChip = 0 AND @sPokerChipAmt = 0 AND ISNULL(@sPokerCashChipAmt,0) = 0
 			AND @sIsPokerRoll <> 'Y'
 		BEGIN
-			set @pErrCode = 1
-			set @pErrMsg = (N'Zero Rolling for record is not allowed. ')
+			SET @pErrCode = 1
+			SET @pErrMsg = (N'Zero Rolling for record is not allowed. ')
 			RETURN
 		END
 		--=====Update ShowType==============================================
@@ -768,6 +768,17 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 				wTransferXML,
 			    RecordStage
 			)
+			SELECT ercd.RowID, ercd.wCompNo, ercd.wCageCodeIn, ercd.wCurDateTime, ercd.wBatchGuid,ercd.wGuid, wRefRid, ercd.wRefNo, 
+				wType, ercd.wTranType, ercd.wCurrCode, ercd.wAmount, ercd.wTotSetAmt, wSourceType, 'C' AS wStatus, ercd.wRemark, wCurrCode_Org, 
+				ercd.wFxRate, wCompNo_Org, wCageCodeIn_Org, CAST(0 AS numeric(18,4)) AS wUsedAmount, wAgentCodeIn_Org,
+				wAmount_Org,wSettleRid,wTotSetAmt_Org,wRollingXML,wTransferXML, 'U' AS RecordStage
+			FROM dbo.eRollingCentreDtl ercd (NOLOCK)
+			INNER JOIN dbo.eIOUTran AS eiout ON eiout.wRefNo = ercd.wRefNo　--OP#1071 資金組合錯誤，主要因為會將已還清M單撈出，所以要將還款完的M單排除掉。
+			WHERE ercd.wBatchGuid = @pBatchGuid AND ISNULL(@pBatchGuid,'') <> ''
+			AND ercd.wStatus = 'O' AND ISNULL(ercd.wTranType,'') IN ('','CR','CIO','IO','SO','PO')
+			AND ercd.wType NOT IN ('ROLLING','R_SUSPEND','R_ROLLING')
+			AND (eiout.wTranType LIKE '%O%' AND eiout.wStatus <> 'C') --OP#1071 資金組合錯誤
+			/*OP#1071 未修正前
 			SELECT ercd.RowID, wCompNo, wCageCodeIn, wCurDateTime, wBatchGuid, wGuid, wRefRid, wRefNo, 
 				wType, wTranType, wCurrCode, wAmount, wTotSetAmt, wSourceType, 'C' AS wStatus, wRemark, wCurrCode_Org, 
 				wFxRate, wCompNo_Org, wCageCodeIn_Org, CAST(0 AS numeric(18,4)) AS wUsedAmount, wAgentCodeIn_Org,
@@ -776,6 +787,7 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 			WHERE ercd.wBatchGuid = @pBatchGuid AND ISNULL(@pBatchGuid,'') <> ''
 			AND ercd.wStatus = 'O' AND ISNULL(ercd.wTranType,'') IN ('','CR','CIO','IO','SO','PO')
 			AND ercd.wType NOT IN ('ROLLING','R_SUSPEND','R_ROLLING')
+			*/
 
 			--如果POKER 碼入場...現有所有SOURCE 拎出黎計算
 			IF (@sPokerChipAmt > 0 OR @sIsPokerRoll = 'Y' OR ISNULL(@sPokerCashChipAmt,0) > 0)
