@@ -219,7 +219,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public void GetAgentInfo() {
             if (string.IsNullOrEmpty(wAgentCodeIn) && string.IsNullOrEmpty(wAgentCode)) {
 
-                /*OP#467 追蹤用 */
+                /*OP#476 追蹤用 */
                 LogFatal(
                        "\r\n" +
                        string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
@@ -258,7 +258,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public async void GetAgentInfoAsync() {
             if (string.IsNullOrEmpty(wAgentCodeIn) && string.IsNullOrEmpty(wAgentCode)) {
-                /*OP#467 追蹤用 */
+                /*OP#476 追蹤用 */
                 LogFatal(
                        "\r\n" +
                        string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
@@ -290,7 +290,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 } else {
                     AgentData = null;
 
-                    /*OP#467 追蹤用 */
+                    /*OP#476 追蹤用 */
                     LogFatal(
                            "\r\n" +
                            string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
@@ -392,7 +392,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         private void ShowAgentRemark(string pAgentCodeIn) {
 
-            /*OP#467 追蹤用 */
+            /*OP#476 追蹤用 */
             if (pAgentCodeIn == null)
             {
 
