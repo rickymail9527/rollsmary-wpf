@@ -768,17 +768,6 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 				wTransferXML,
 			    RecordStage
 			)
-			SELECT ercd.RowID, ercd.wCompNo, ercd.wCageCodeIn, ercd.wCurDateTime, ercd.wBatchGuid,ercd.wGuid, wRefRid, ercd.wRefNo, 
-				wType, ercd.wTranType, ercd.wCurrCode, ercd.wAmount, ercd.wTotSetAmt, wSourceType, 'C' AS wStatus, ercd.wRemark, wCurrCode_Org, 
-				ercd.wFxRate, wCompNo_Org, wCageCodeIn_Org, CAST(0 AS numeric(18,4)) AS wUsedAmount, wAgentCodeIn_Org,
-				wAmount_Org,wSettleRid,wTotSetAmt_Org,wRollingXML,wTransferXML, 'U' AS RecordStage
-			FROM dbo.eRollingCentreDtl ercd (NOLOCK)
-			INNER JOIN dbo.eIOUTran AS eiout ON eiout.wRefNo = ercd.wRefNo　--OP#1071 資金組合錯誤，主要因為會將已還清M單撈出，所以要將還款完的M單排除掉。
-			WHERE ercd.wBatchGuid = @pBatchGuid AND ISNULL(@pBatchGuid,'') <> ''
-			AND ercd.wStatus = 'O' AND ISNULL(ercd.wTranType,'') IN ('','CR','CIO','IO','SO','PO')
-			AND ercd.wType NOT IN ('ROLLING','R_SUSPEND','R_ROLLING')
-			AND (eiout.wTranType LIKE '%O%' AND eiout.wStatus <> 'C') --OP#1071 資金組合錯誤
-			/*OP#1071 未修正前
 			SELECT ercd.RowID, wCompNo, wCageCodeIn, wCurDateTime, wBatchGuid, wGuid, wRefRid, wRefNo, 
 				wType, wTranType, wCurrCode, wAmount, wTotSetAmt, wSourceType, 'C' AS wStatus, wRemark, wCurrCode_Org, 
 				wFxRate, wCompNo_Org, wCageCodeIn_Org, CAST(0 AS numeric(18,4)) AS wUsedAmount, wAgentCodeIn_Org,
@@ -787,7 +776,7 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 			WHERE ercd.wBatchGuid = @pBatchGuid AND ISNULL(@pBatchGuid,'') <> ''
 			AND ercd.wStatus = 'O' AND ISNULL(ercd.wTranType,'') IN ('','CR','CIO','IO','SO','PO')
 			AND ercd.wType NOT IN ('ROLLING','R_SUSPEND','R_ROLLING')
-			*/
+			
 
 			--如果POKER 碼入場...現有所有SOURCE 拎出黎計算
 			IF (@sPokerChipAmt > 0 OR @sIsPokerRoll = 'Y' OR ISNULL(@sPokerCashChipAmt,0) > 0)
