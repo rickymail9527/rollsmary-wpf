@@ -531,7 +531,7 @@ namespace RollsMary.Marker.ViewModel {
 
         private void _UcAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "AgentData") {
-                /*OP#467 追蹤用 */
+                /*OP#476 追蹤用 */
                 if (__UcAgentVM == null)
                 {
                     
@@ -594,7 +594,7 @@ namespace RollsMary.Marker.ViewModel {
 
                     Create_IOUSplitLst();
 
-                    /*OP#467 追蹤用 */
+                    /*OP#476 追蹤用 */
                     LogFatal(
                         "\r\n" +
                         string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
@@ -1526,7 +1526,7 @@ namespace RollsMary.Marker.ViewModel {
         public override void Preload() {
             _bwForCheckBlackList.DoWork += Bw_DoWork;
             GenTransferGuid();
-            /*OP#467 追蹤用 */
+            /*OP#476 追蹤用 */
             if (ParamIn == null)
             {                
                 LogFatal(
@@ -1684,6 +1684,16 @@ namespace RollsMary.Marker.ViewModel {
 
         private async void LoadData() {
             try {
+
+                /*OP#476 追蹤用 移除時將else這段移除掉*/
+                LogFatal(
+                    "\r\n" +
+                    string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                    string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +
+                    string.Concat("\r\n Process : ", "MarkerDtlV2ViewModel LoadData() Start") +
+                    "\r\n"
+                );
+
                 SourceHideColumns = "5";
 
                 long _RowID = -1;
@@ -1695,7 +1705,7 @@ namespace RollsMary.Marker.ViewModel {
                 }
                 else
                 {
-                    /*OP#467 追蹤用 移除時將else這段移除掉*/
+                    /*OP#476 追蹤用 移除時將else這段移除掉*/
                     LogFatal(
                         "\r\n" +
                         string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
@@ -1728,7 +1738,7 @@ namespace RollsMary.Marker.ViewModel {
                 }
                 else
                 {
-                    /*OP#467 追蹤用 移除時將else這段移除掉*/
+                    /*OP#476 追蹤用 移除時將else這段移除掉*/
                     LogFatal(
                         "\r\n" +
                         string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +

@@ -32,6 +32,7 @@ BEGIN
 			SELECT PitDate,PitTranRID, CAST(WinLoss AS NUMERIC(22,0)) AS WinLoss
 			FROM dbo.PitTranRoll
 			WHERE RecStatus = 'A' AND
+				  IsShiftSum = 'N'  AND
 				CONCAT(PitYear, PitMonth) = @sYearMth
 		), ctePitTranCust AS(
 			SELECT PitTranRID, CustName

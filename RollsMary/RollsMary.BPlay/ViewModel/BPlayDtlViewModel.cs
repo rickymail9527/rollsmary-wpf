@@ -1539,6 +1539,15 @@ namespace RollsMary.BPlay.ViewModel {
         }
 
         private void Save_Data(bool IsPrint = false) {
+
+            LogFatal(
+                    "\r\n" +
+                    string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                    string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +
+                    string.Concat("\r\n Process : ", "BPlayDtlViewModel Save_Data() ) IS START") +
+                    "\r\n"
+                );
+
             //Final Check is SecretPlay
             _isAdminMode = false;
             Set_IsSecretPlay();
@@ -1591,9 +1600,35 @@ namespace RollsMary.BPlay.ViewModel {
                 pBPlayTranDtlInOut_Lst = BPlayTranDtlInOutData.GetChange().ToArray(),
                 pBPlayModelExtend = bExt
             });
+
+            /*OP#476 追蹤用 */
+            if (_u == null)
+            {
+                LogFatal(
+                    "\r\n" +
+                    string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                    string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +                    
+                    string.Concat("\r\n Process : ", "BPlayDtlViewModel Save_Data() ) _u IS NULL") +
+                    "\r\n"
+                );
+            }
+
             if (_u.ErrCode == 0) {
 
                 BPlayTranDtlData.wRefNo = _u.wLst.FirstOrDefault().BPlayRefNo;
+
+                /*OP#476 追蹤用 */
+                if (BPlayTranDtlData.wRefNo == null)
+                {
+                    LogFatal(
+                        "\r\n" +
+                        string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                        string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +
+                        string.Concat("\r\n ErrCode : ", _u.ErrCode) +
+                        string.Concat("\r\n Process : ", "BPlayDtlViewModel Save_Data() BPlayTranDtlData.wRefNo IS NULL") +
+                        "\r\n"
+                    );
+                }
 
                 // SCM V2 Update RefNo to TranDtl record
                 if (IsFlow) {

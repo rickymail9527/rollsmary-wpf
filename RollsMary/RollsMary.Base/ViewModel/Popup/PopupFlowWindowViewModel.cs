@@ -779,7 +779,41 @@ namespace RollsMary.Base.ViewModel.Popup {
         private async void LoadData(FlowModel fm) {
             IsBusy = true;
             try {
+                /*OP#476 追蹤用 */
+                LogFatal(
+                        "\r\n" +
+                        string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                        string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +
+                        string.Concat("\r\n Process : ", "PopupFlowWindowViewModel LoadData IS START") +
+                        "\r\n"
+                    );
+
+                /*OP#476 追蹤用 */
+                if (fm == null)
+                {
+                    LogFatal(
+                        "\r\n" +
+                        string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                        string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +                        
+                        string.Concat("\r\n Process : ", "PopupFlowWindowViewModel LoadData(FlowModel fm) IS NULL") +
+                        "\r\n"
+                    );
+                }
+
                 GetFlowSetRp _u = await __repository.GetFlowSetAsync(new GetFlowSetRt() { pFlowCd = fm.bFlowCd });
+
+                /*OP#476 追蹤用 */
+                if (_u == null || fm == null)
+                {
+                    
+                    LogFatal(
+                        "\r\n" +
+                        string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                        string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +
+                        string.Concat("\r\n Process : ", "PopupFlowWindowViewModel LoadData() _u IS NULL", _u == null, "fm IS NULL", fm == null) +
+                        "\r\n"
+                    );
+                }
 
                 await SetData(fm, _u);
 
@@ -1105,7 +1139,31 @@ namespace RollsMary.Base.ViewModel.Popup {
             //PageTitle = ((ViewModelBase)m.pView.DataContext).ModuleTitle;
             ReBindingView();
 
+            /*OP#476 追蹤用 */
+            LogFatal(
+                    "\r\n" +
+                    string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                    string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +
+                    string.Concat("\r\n flowCd : ", m.pFlowParam.bFlowCd) +
+                    string.Concat("\r\n Process : ", "PopupFlowWindowViewModel Set_CurrentView() m.pFlowParam.bFlowCd") +
+                    "\r\n"
+                );
+
             LoadData(m.pFlowParam);
+
+
+            /*OP#476 追蹤用 */
+            if (m.pParam == null)
+            {
+                LogFatal(
+                    "\r\n" +
+                    string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                    string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +
+                    string.Concat("\r\n flowCd : ", m.pFlowParam.bFlowCd) +
+                    string.Concat("\r\n Process : ", "PopupFlowWindowViewModel Set_CurrentView() m.pParam IS NULL") +
+                    "\r\n"
+                );
+            }
         }
 
         private void CloseCommand() {
