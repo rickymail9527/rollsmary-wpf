@@ -10962,22 +10962,25 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 								SET @sExpShare = @sExpShare * @sCardExp_ExpRatio -- 乘大1.25 or 1:1
 									--SET @sDrinkNormalDeduct = (CASE WHEN (Round(@sPointShareRemain,@sPointRound,1) >= @sExpShare) THEN @sExpShare ELSE Round(@sPointShareRemain,@sPointRound,1) END);
 								SET @sDrinkNormalDeduct = (CASE WHEN (@sPointShareRemain >= @sExpShare) THEN @sExpShare ELSE @sPointShareRemain END);
-								-- 2023-10-24 Osborn fix, 
+								-- 2023-10-24 Osborn fix, rounding 4
 								UPDATE #sExpSummaryList
-								SET wExpShareSettle = wExpShareSettle +ROUND((CASE WHEN (@sPointShareRemain >= @sExpShare) THEN @sExpShare_Org ELSE (@sDrinkNormalDeduct / @sCardExp_ExpRatio / @sExpFinalRate) END),0)
+								SET wExpShareSettle = wExpShareSettle +ROUND((CASE WHEN (@sPointShareRemain >= @sExpShare) THEN @sExpShare_Org ELSE (@sDrinkNormalDeduct / @sCardExp_ExpRatio / @sExpFinalRate) END),4)
 								WHERE wRID = @sExpRid;
 	
 								--UPDATE #sPointSummaryList Set wDrinkShareSettle = wDrinkShareSettle + Round(@sDrinkNormalDeduct /@sPointFinalRatio,@sPointRound,1) Where wRID = @sPointRid;
+								
 								UPDATE #sPointSummaryList
-								SET wDrinkShareSettle = wDrinkShareSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
+								-- 2024-01-16 Osborn fix
+								SET wDrinkShareSettle = wDrinkShareSettle + ROUND(@sDrinkNormalDeduct / @sPointFinalRatio, 4)
 								WHERE wRID = @sPointRid;
 	
 								UPDATE #sLoopExpDtl
-								SET wExpShareSettle = wExpShareSettle + CASE WHEN (@sPointShareRemain >= @sExpShare) THEN @sExpShare_Org ELSE (@sDrinkNormalDeduct / @sCardExp_ExpRatio / @sExpFinalRate) END
+								-- 2024-01-16 Osborn fix
+								SET wExpShareSettle = wExpShareSettle + ROUND(CASE WHEN (@sPointShareRemain >= @sExpShare) THEN @sExpShare_Org ELSE (@sDrinkNormalDeduct / @sCardExp_ExpRatio / @sExpFinalRate) END,4)
 								WHERE wRID = @sExpRid;
 	
 								SET @sPointShareRemain = @sPointShareRemain - @sDrinkNormalDeduct;
-								SET @sPointShareRemain = Round(@sPointShareRemain / @sPointFinalRatio, 10);-- remain revert base on FinalRatio (the real value used)						
+								SET @sPointShareRemain = ROUND(@sPointShareRemain / @sPointFinalRatio, 10);-- remain revert base on FinalRatio (the real value used)						
 							END
 									---
 							ELSE IF (@sPointNonShareRemain > 0 AND @sExpNonShare > 0)
@@ -10988,16 +10991,17 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 								SET @sDrinkNormalDeduct = (CASE WHEN (@sPointNonShareRemain >= @sExpNonShare) THEN @sExpNonShare ELSE @sPointNonShareRemain END);
 								-- 2023-10-24 Osborn fix , 進位到個位數
 								UPDATE #sExpSummaryList
-								SET wExpNonShareSettle = wExpNonShareSettle +ROUND((CASE WHEN (@sPointNonShareRemain >= @sExpNonShare) THEN @sExpNonShare_Org ELSE (@sDrinkNormalDeduct / @sCardExp_ExpRatio / @sExpFinalRate) END),0)
+								SET wExpNonShareSettle = wExpNonShareSettle +ROUND((CASE WHEN (@sPointNonShareRemain >= @sExpNonShare) THEN @sExpNonShare_Org ELSE (@sDrinkNormalDeduct / @sCardExp_ExpRatio / @sExpFinalRate) END),4)
 								WHERE wRID = @sExpRid;
 	
 								--UPDATE #sPointSummaryList Set wDrinkNonShareSettle = wDrinkNonShareSettle + Round(@sDrinkNormalDeduct /@sPointFinalRatio,@sPointRound,1) Where wRID = @sPointRid;
 								UPDATE #sPointSummaryList
-								SET wDrinkNonShareSettle = wDrinkNonShareSettle + ROUND((@sDrinkNormalDeduct / @sPointFinalRatio),0)
+								-- 2024-01-16 Osborn fix
+								SET wDrinkNonShareSettle = wDrinkNonShareSettle + ROUND((@sDrinkNormalDeduct / @sPointFinalRatio),4)
 								WHERE wRID = @sPointRid;
 	
 								UPDATE #sLoopExpDtl
-								SET wExpNonShareSettle = wExpNonShareSettle + ROUND((@sDrinkNormalDeduct / @sExpFinalRate),0)
+								SET wExpNonShareSettle = wExpNonShareSettle + ROUND((@sDrinkNormalDeduct / @sExpFinalRate),4)
 								WHERE wRID = @sExpRid;
 	
 								SET @sPointNonShareRemain = @sPointNonShareRemain - @sDrinkNormalDeduct;
@@ -11017,7 +11021,8 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 										) = 1
 								BEGIN
 									UPDATE #sRollCommissionDtlSum
-									SET wSettleComm = wSettleComm + (@sDrinkNormalDeduct / @sPointFinalRatio)
+									-- 2024-01-16 Osborn fix
+									SET wSettleComm = wSettleComm + ROUND(@sDrinkNormalDeduct / @sPointFinalRatio,0,1)
 									WHERE wRelateKeyTmp = @sRelateKeyTmp
 										AND wTranType = 'H_PointDePoint'
 								END
@@ -11040,7 +11045,8 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 										'H_PointDePoint',
 										@sPointAgentCodeIn,
 										@sPointCurrCode,
-										@sDrinkNormalDeduct / @sPointFinalRatio,
+										-- 2024-01-16 Osborn fix
+										ROUND(@sDrinkNormalDeduct / @sPointFinalRatio,0,1),
 										@sPointLocationGrp,
 										@sExpLocationGrp,
 										@sPointCurrCode,
@@ -11060,7 +11066,8 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 										) = 1
 								BEGIN
 									UPDATE #sRollCommissionDtlSum
-									SET wSettleComm = wSettleComm + (@sDrinkNormalDeduct / @sCardExp_ExpRatio / @sExpFinalRate)
+									-- 2024-01-16 Osborn fix
+									SET wSettleComm = wSettleComm + ROUND(@sDrinkNormalDeduct / @sCardExp_ExpRatio / @sExpFinalRate,0)
 									WHERE wRelateKeyTmp = @sRelateKeyTmp
 										AND wTranType = 'H_PointDeExp'
 								END
@@ -11083,7 +11090,8 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 										'H_PointDeExp',
 										@sPointAgentCodeIn,
 										@sPointCurrCode,
-										(@sDrinkNormalDeduct / @sCardExp_ExpRatio / @sExpFinalRate),
+										-- 2024-01-16 Osborn fix
+										ROUND(@sDrinkNormalDeduct / @sCardExp_ExpRatio / @sExpFinalRate,0),
 										@sExpLocationGrp,
 										@sPointLocationGrp,
 										@sExpCurrCode,
@@ -11254,7 +11262,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 								--SET @sDrinkNormalDeduct = (CASE WHEN (Round(@sPointShareRemain,@sPointRound,1) >= @sExpNonShare) THEN @sExpNonShare ELSE Round(@sPointShareRemain,@sPointRound,1) END);
 								SET @sDrinkNormalDeduct = (CASE WHEN (@sPointShareRemain >= @sExpNonShare) THEN @sExpNonShare ELSE @sPointShareRemain END);
 								-- 2023-10-24 Osborn fix
-								Update #sExpSummaryList Set wExpNonShareSettle = wExpNonShareSettle + ROUND((@sDrinkNormalDeduct /@sCardExp_ExpRatio/@sExpFinalRate),0) Where wRID = @sExpRid;	
+								Update #sExpSummaryList Set wExpNonShareSettle = wExpNonShareSettle + ROUND((@sDrinkNormalDeduct /@sCardExp_ExpRatio/@sExpFinalRate),4) Where wRID = @sExpRid;	
 										
 								--UPDATE #sPointSummaryList Set wDrinkShareSettle = wDrinkShareSettle + Round(@sDrinkNormalDeduct /@sPointFinalRatio,@sPointRound,1) Where wRID = @sPointRid;
 								UPDATE #sPointSummaryList Set wDrinkShareSettle = wDrinkShareSettle + @sDrinkNormalDeduct /@sPointFinalRatio Where wRID = @sPointRid;
@@ -14520,6 +14528,7 @@ goto SPReturn;
 					ON e.wCompNo = lc.wCompNo
 						AND lc.wCageCodeIn = e.wCageCodeIn
 					Where wDrinkToCash>0 or wDrinkToCashSettle>0
+					-- 2023-09-22 Osborn fix , add CurrCode
 					Group by wAgentCodeIn,lc.wLastCompNo_Share, e.wCurrCode
 				) as b
 				-- 2023-09-22 Osborn fix , add CurrCode
@@ -14579,6 +14588,7 @@ select '3c', isnull(wCommissionHKD,0) , isnull(f.wCommHKD,0), * from #sMthEndLst
 			 FROM #sMthEndLst me
 			--WHERE wTranType = 'H' And wCompNo != @sDefaultMainCompNo Group by wAgentCodeIn) as f		--- exclude default MainCompNo
 			 INNER JOIN #sLocCompList lc ON lc.wCompNo = me.wCompNo AND lc.wCageCodeIn = me.wCageCodeIn
+			 -- 2023-09-22 Osborn fix, add wCurrCode
 			 WHERE wTranType = 'H' And me.wCompNo NOT IN ( SELECT wCompNoMain FROM #sLocCompList GROUP BY wCompNoMain) Group by wAgentCodeIn,lc.wLocationGrp,me.wCurrCode) as f		--- exclude default MainCompNo
 				 -- 2023-09-22 Osborn fix
 				 ON f.wAgentCodeIn=e.wAgentCodeIn AND f.wLocationGrp = lc.wLocationGrp and f.wCurrCode=e.wCurrCode
