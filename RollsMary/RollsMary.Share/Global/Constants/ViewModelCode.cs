@@ -783,6 +783,8 @@
 
         //base
         public const string PRINTOUTBASE = "PRINTOUTBASE";
+        public const string PRINTOUTBASE_FINANCIALCENTRE = "PRINTOUTBASE_FINANCIALCENTRE"; // OP#1105 綜合理財列印取消二次授權
+
 
         //master
         public const string AUTHORSOURCE = "AUTHORSOURCE";
