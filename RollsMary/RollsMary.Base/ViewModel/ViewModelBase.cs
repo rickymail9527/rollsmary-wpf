@@ -368,22 +368,29 @@ namespace RollsMary.Base.ViewModel {
                 }
 
 
+                
                 if (LoginInfo.wDept != "CAGE" && new string[] { "SEARCH_SECRET" }.Contains(pActionType)) {
                     _rtn.wChkAuthStaffCard = 'N';
                 }
 
                 // OP#1036 三更結算報表 不需二次授權
-                if (new string[] { "PRINT" }.Contains(pActionType) && new string[] { "COUNTERBALSETTLE" }.Contains(pFunctionCd)) {
+                // OP#1105 CHIPTRAN_B_DTL => 存卡管理 
+                //         CHIPTRAN_I_DTL => 存單管理
+                //         MARKERDTLV2 => 貸款管理/綜合借貸
+                //         FINANCIAL_CENTRE => PRINTOUTBASE_FINANCIALCENTRE => 綜合理財
+                if (new string[] { "PRINT" }.Contains(pActionType) && new string[] { "COUNTERBALSETTLE", "CHIPTRAN_B_DTL", "CHIPTRAN_I_DTL", "MARKERDTLV2", "PRINTOUTBASE_FINANCIALCENTRE" }.Contains(pFunctionCd)) {
                     _rtn.wChkAuthStaffCard = 'N';
-                }
+                }               
 
+
+                //SpecialCommand
                 switch (pCommand) {
                     case CommandLst.ExportExcel1Command:
                     case CommandLst.ExportExcel2Command:
                     case CommandLst.ExportExcel3Command:
                     case CommandLst.ExportExcel4Command:
                         _rtn.wChkStaffCard = 'Y';
-                        break;
+                        break;                    
                     default:
                         break;
                 }

@@ -10841,7 +10841,7 @@
     <value>已交易</value>
   </data>
   <data name="txtSettleTranInstant" xml:space="preserve">
-    <value>即出數</value>
+    <value>現金客即出轉碼</value>
   </data>
   <data name="txtSexOptF" xml:space="preserve">
     <value>女</value>
@@ -26768,7 +26768,7 @@
     <value>集團股東線</value>
   </data>
   <data name="txtSuncity" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="txtABRollingByComp" xml:space="preserve">
     <value>各館A+B轉</value>
@@ -35121,7 +35121,7 @@
   </data>
   <data name="typeEXCLUDEUSER_Core" xml:space="preserve">
     <value>轄免名單用戶</value>
-     </data>
+  </data>
   <data name="txtShowIsSecretPlayOnly" xml:space="preserve">
     <value>只顯示偷食數</value>
   </data>
@@ -35137,24 +35137,8 @@
   <data name="txtMsgInfoRecordExisted" xml:space="preserve">
     <value>記錄已存在</value>
   </data>
-
   <data name="action_STOREOLD_Type" xml:space="preserve">
     <value>存入舊存款</value>
-  </data>
-  <data name="typeEXCLUDEUSER_Core" xml:space="preserve">
-    <value>轄免名單用戶</value>
-  </data>
-  <data name="txtExcludeUser_Add" xml:space="preserve">
-    <value>新增轄免名單用戶</value>
-  </data>
-  <data name="txtEnquiry" xml:space="preserve">
-    <value>查詢</value>
-  </data>
-  <data name="txtLoginUsrId" xml:space="preserve">
-    <value>用戶登入名稱</value>
-  </data>
-  <data name="txtMsgInfoRecordExisted" xml:space="preserve">
-    <value>記錄已存在</value>
   </data>
   <data name="txtIsOneToOneProgram" xml:space="preserve">
     <value>配碼開工</value>
@@ -35295,10 +35279,7 @@
     <value>實時回贈即出佣金報表</value>
   </data>
   <data name="btnPrintCheckOutSettleInstantRpt" xml:space="preserve">
-    <value>列印實時回贈即出佣金報表</value>	
-  </data>
-  <data name="txtSettleTranInstant" xml:space="preserve">
-    <value>現金客即出轉碼</value>
+    <value>列印實時回贈即出佣金報表</value>
   </data>
   <data name="txtIncludeSettleTranInstant" xml:space="preserve">
     <value>包括</value>
@@ -35483,5 +35464,8 @@
   <data name="ERR_SETTLE_IS_EXIST" xml:space="preserve">
     <value>已有當日結算記錄</value>
   </data>
-  
+  <data name="typePRINTOUTBASE_FINANCIALCENTRE_Core" xml:space="preserve">
+    <value>綜合理財報表列印(不用二次授權)</value>
+    <comment>不用二次授權的特殊設定</comment>
+  </data>
 </root>
