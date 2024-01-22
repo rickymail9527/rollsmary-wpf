@@ -115,10 +115,10 @@ namespace RollsMary.Base.ViewModel.Popup {
                 PrintBackground = null;
             }
 
-            // OP#1105 綜合理財列印取消二次授權 Contains
+            // OP#1105 綜合理財列印取消二次授權
             // 用ParentTypeKey 來判斷是否為綜合理財頁面開出的列印
-            // RollsMary.Store.ViewModel.RollsMary.Store.ViewModel.FinancialCentreViewModel_1            
-            if (this.ParentTypeKey.Split('_')[0].Split('.').Contains("FinancialCentreViewModel")) {
+            // => RollsMary.Store.ViewModel.RollsMary.Store.ViewModel.FinancialCentreViewModel_1            
+            if (this.ParentTypeKey.Contains("FinancialCentreViewModel")) {
                 this.FunctionCd = ViewModelCode.PRINTOUTBASE_FINANCIALCENTRE;
             }        
 
