@@ -81692,15 +81692,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   查詢類似 綜合理財報表列印(不用二次授權) 的當地語系化字串。
-        /// </summary>
-        public static string typePRINTOUTBASE_FINANCIALCENTRE_Core {
-            get {
-                return ResourceManager.GetString("typePRINTOUTBASE_FINANCIALCENTRE_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查詢類似 私人飛機乘客資料 的當地語系化字串。
         /// </summary>
         public static string typePRIVATEPLANEPASSENGERINFODTL_Core {

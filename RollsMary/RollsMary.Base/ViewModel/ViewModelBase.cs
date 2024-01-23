@@ -377,13 +377,12 @@ namespace RollsMary.Base.ViewModel {
                 // OP#1105 CHIPTRAN_B_DTL => 存卡管理 
                 //         CHIPTRAN_I_DTL => 存單管理
                 //         MARKERDTLV2 => 貸款管理/綜合借貸
-                //         FINANCIAL_CENTRE => PRINTOUTBASE_FINANCIALCENTRE => 綜合理財
-                if (new string[] { "PRINT" }.Contains(pActionType) && new string[] { "COUNTERBALSETTLE", "CHIPTRAN_B_DTL", "CHIPTRAN_I_DTL", "MARKERDTLV2", "PRINTOUTBASE_FINANCIALCENTRE" }.Contains(pFunctionCd)) {
+                //         PRINTOUTBASE => 列印按鈕(PrintLayoutView) 
+                if (new string[] { "PRINT" }.Contains(pActionType) && new string[] { "COUNTERBALSETTLE", "CHIPTRAN_B_DTL", "CHIPTRAN_I_DTL", "MARKERDTLV2", "PRINTOUTBASE" }.Contains(pFunctionCd)) {
                     _rtn.wChkAuthStaffCard = 'N';
-                }               
+                }
 
-
-                //SpecialCommand
+                                
                 switch (pCommand) {
                     case CommandLst.ExportExcel1Command:
                     case CommandLst.ExportExcel2Command:
