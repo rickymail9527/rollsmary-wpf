@@ -692,7 +692,7 @@ BEGIN
 													SET @sSMSUOSend = 'N';
 												END
 
-												SET @sSMSUOSend = CASE WHEN @cSMSDtlItem like '%+86%' AND @pType <> 'SMS_ONETIME_PW' THEN 'N' ELSE @sSMSUOSend END
+												--SET @sSMSUOSend = CASE WHEN @cSMSDtlItem like '%+86%' AND @pType <> 'SMS_ONETIME_PW' THEN 'N' ELSE @sSMSUOSend END
 
 												--Handle Manual SMS
 												IF @pType = 'SMS_MANUAL'
