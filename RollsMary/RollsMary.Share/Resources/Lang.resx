@@ -35464,8 +35464,4 @@
   <data name="ERR_SETTLE_IS_EXIST" xml:space="preserve">
     <value>已有當日結算記錄</value>
   </data>
-  <data name="typePRINTOUTBASE_FINANCIALCENTRE_Core" xml:space="preserve">
-    <value>綜合理財報表列印(不用二次授權)</value>
-    <comment>不用二次授權的特殊設定</comment>
-  </data>
 </root>
