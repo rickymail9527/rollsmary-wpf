@@ -1197,7 +1197,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                             if (_errCode == (int)SCMv3ErrorCode.NoError) {
                                 _cust = _dc.GetCustomer_ByRowID_WebApi(_customerRid).FirstOrDefault();
                                 if (_cust != null) {
-                                    //_rp.RowID = _cust.RowID;
+                                    _rp.RowID = _cust.RowID;
                                     _rp.TelbCustomerID = _cust.wTelbCustomerID;
                                     _rp.TelbCustomerNumID = _cust.wTelbCustomerNumID;
                                     // 2023-12-14 Osborn , BM 用戶回傳登入密碼, 用來自動登入
