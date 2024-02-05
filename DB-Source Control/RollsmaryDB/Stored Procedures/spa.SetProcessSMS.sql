@@ -646,10 +646,10 @@ BEGIN
 												AND mus.wSMSType = @pType
 											GROUP BY euss.wStatus
 											*/
-
-											IF @sUsrSMS_SCStatus = 'A' AND @cSMSDtlItem like '%+86%' BEGIN
-												SET @sUsrSMS_UOStatus = 'T'
-											END 
+											--2024/01/16 SMS moved to RSAPP no need check +86 number
+											--IF @sUsrSMS_SCStatus = 'A' AND @cSMSDtlItem like '%+86%' BEGIN
+											--	SET @sUsrSMS_UOStatus = 'T'
+											--END 
 																					
 											--- Send SMS	
 											IF @sUsrSMS_UOStatus != 'A' And @sUsrAPP_UOStatus != 'A' AND @pSendType = 'AGENT'
@@ -692,7 +692,7 @@ BEGIN
 													SET @sSMSUOSend = 'N';
 												END
 
-												SET @sSMSUOSend = CASE WHEN @cSMSDtlItem like '%+86%' AND @pType <> 'SMS_ONETIME_PW' THEN 'N' ELSE @sSMSUOSend END
+												--SET @sSMSUOSend = CASE WHEN @cSMSDtlItem like '%+86%' AND @pType <> 'SMS_ONETIME_PW' THEN 'N' ELSE @sSMSUOSend END
 
 												--Handle Manual SMS
 												IF @pType = 'SMS_MANUAL'
