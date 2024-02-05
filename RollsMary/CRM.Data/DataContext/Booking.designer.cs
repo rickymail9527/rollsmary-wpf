@@ -90985,6 +90985,8 @@ namespace CRM.Data.DataContext.BookingDataContext
 		
 		private string _wOldBookingStatus;
 		
+		private int _wOccupancy;
+		
 		public GetBookingRoomResult()
 		{
 		}
@@ -91993,6 +91995,22 @@ namespace CRM.Data.DataContext.BookingDataContext
 				if ((this._wOldBookingStatus != value))
 				{
 					this._wOldBookingStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOccupancy", DbType="Int NOT NULL")]
+		public int wOccupancy
+		{
+			get
+			{
+				return this._wOccupancy;
+			}
+			set
+			{
+				if ((this._wOccupancy != value))
+				{
+					this._wOccupancy = value;
 				}
 			}
 		}

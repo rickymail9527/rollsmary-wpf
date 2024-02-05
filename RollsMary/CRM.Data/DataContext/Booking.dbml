@@ -7075,6 +7075,7 @@
       <Column Name="wVIPCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wVIPNo" Type="System.String" DbType="VarChar(64) NOT NULL" CanBeNull="false" />
       <Column Name="wOldBookingStatus" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="wOccupancy" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>
