@@ -166,7 +166,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                         //酒店
                         ws.Cells[row, 20].Value = item.wHotel;
                         // OP#1049 人數
-                        ws.Cells[row, 21].Value = (item.wOccupancy is null) ? 0 : item.wOccupancy;
+                        ws.Cells[row, 21].Value = item.wOccupancy;
                         //明細(自動換行)
                         ws.Cells[row, 22].Value = item.wDetail;
                         ws.Cells[row, 22].Style.WrapText = true;
