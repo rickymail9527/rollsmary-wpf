@@ -1,5 +1,7 @@
 # 帳房合併
 
+> Hardware from SH, Data from SE as base
+
 ## Components to merge
 
 - Coding
@@ -10,13 +12,14 @@
     - Queue
     - SignalR
     - SMSQueue
+    - RS App API
   - React
     - SUNERP Client
   - Go Lang
     - SUNERP Server
 - Database
   
-  > Include Schema, Table, SP, function, View, Sequence, Jobs, etc.
+  > Include Schema, Table, SP, function, View, Sequence, Jobs, Maintenance etc.
 
   - Rollsmary
   - SUNERP
@@ -37,8 +40,8 @@
 > __DO NOT__ modify existing resources
 
 - Create a new branch for merging based on SE.
-- Create new databases for merging based on SE on the SE Database instance.
-- Restore the lastest SH database backup on the SE Database instance.
+- Create new databases for merging based on SE on the SH Database instance.
+- Clone the lastest SH database on the SH Database instance.
 
 ## Get Started
 
@@ -46,17 +49,18 @@
 
 #### High-level concept
 
-First, Data in the __Restored SH database__ would be processed by prepared SQL script. Keys like `%AgentCodeIn`, `RowID` and others related columns like `%RID%` `%No` would be updated so they won't duplicate or get conflicts while merging to the __New__ SE database.
+First, Data in the __Cloned SH database__ would be processed by prepared SQL script. Keys like `%AgentCodeIn`, `RowID` and others related columns like `%RID%` `%No` would be updated so they won't duplicate or get conflicts while merging to the __New__ SE database.
 
-Next, data in __Restored SH database__ would be synced to __New__ SE database using __Redgate SQL Data Compare__.
+Next, data in __Cloned SH database__ would be synced to __New__ SE database using __Redgate SQL Data Compare__.
 
 Third, `ReCal` ALL `RowID`, `dbo.mSeq`, Staging Tables like `dbo.mAgentBal`, etc with specific SP.
 
 ```mermaid
 graph TD
-    A[Clone New DBs from SE] --> 
-    B[Restore SH DBs on 
-    SE DB Instance]
+    A[Clone SE DBs to 
+    SH DBs Instance] --> 
+    B[Clone SH DBs on 
+    SH DB Instance]
     B --> C[Run prepared SQL script]
     C -- Key values updated --> D[Sync SH to SE by SQL Data Compare]
     D --> E[Run ReCal SPs]
@@ -67,7 +71,7 @@ graph TD
 A mapping Table should be created in the SH DataBases to store every single original and new value pair
 
 ```mermaid
-    erDiagram
+erDiagram
 
     MappingTable {
         varchar Database
@@ -141,3 +145,7 @@ A suffix e.g. `(SH)` would be added to the current value. e.g. `ATA2304300001(SH
 > Do nothing for those already using different prefix. e.g. `eIOUTran.wRefNo`
 
 > Find out those __Mixed use__ column (include both Code _e.g. C000001_ and numeric _e.g. 3300000001_), and handle separately. e.g. `eRollingCentreDtl.wRefNo`
+
+## Useful Resources
+
+[svnserve](https://svn.apache.org/repos/asf/subversion/trunk/notes/windows-service.txt) - Install same Windows Service with different name
