@@ -48555,6 +48555,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   查詢類似 普通快速通關 的當地語系化字串。
+        /// </summary>
+        public static string txtNormalExpeditedClearance {
+            get {
+                return ResourceManager.GetString("txtNormalExpeditedClearance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查詢類似 普通轉碼 的當地語系化字串。
         /// </summary>
         public static string txtNormalRolling {
@@ -70240,6 +70249,15 @@ namespace RollsMary.Share.Resources {
         public static string txtVIPCompany {
             get {
                 return ResourceManager.GetString("txtVIPCompany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查詢類似 VIP快速通關 的當地語系化字串。
+        /// </summary>
+        public static string txtVIPExpeditedClearance {
+            get {
+                return ResourceManager.GetString("txtVIPExpeditedClearance", resourceCulture);
             }
         }
         

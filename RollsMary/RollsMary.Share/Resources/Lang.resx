@@ -35464,4 +35464,10 @@
   <data name="ERR_SETTLE_IS_EXIST" xml:space="preserve">
     <value>已有當日結算記錄</value>
   </data>
+  <data name="txtNormalExpeditedClearance" xml:space="preserve">
+    <value>普通快速通關</value>
+  </data>
+  <data name="txtVIPExpeditedClearance" xml:space="preserve">
+    <value>VIP快速通關</value>
+  </data>
 </root>
