@@ -392,7 +392,7 @@
                         <TextBox
                             Width="171"
                             Margin="5,0,0,0"
-                            IsEnabled="{Binding IsBookingEnable}"
+                            IsEnabled="True"
                             Style="{StaticResource TextBoxStyle}" 
                             Text="{Binding NumberPeople}">
                         </TextBox>
