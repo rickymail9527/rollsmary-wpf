@@ -61,10 +61,11 @@ CREATE TABLE [dbo].[eBookingRoom]
 [wIsSmoke] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBookingR__wIsSm__1552907D] DEFAULT ('N'),
 [wIsExtraBed] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBookingR__wIsEx__1646B4B6] DEFAULT ('N'),
 [wVIPCompNo] [int] NOT NULL CONSTRAINT [DF__eBookingR__wVIPC__2A6DA8F4] DEFAULT ((0)),
-[wVIPNo] [varchar] (64) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBookingR__wVIPN__2B61CD2D] DEFAULT ('')
+[wVIPNo] [varchar] (64) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBookingR__wVIPN__2B61CD2D] DEFAULT (''),
+[wOccupancy] [int] NOT NULL CONSTRAINT [DF_eBookingRoom_wOccupancy] DEFAULT ((0))
 )
 GO
-ALTER TABLE [dbo].[eBookingRoom] ADD CONSTRAINT [PK_eBookingRoom] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[eBookingRoom] ADD CONSTRAINT [PK_eBookingRoom] PRIMARY KEY CLUSTERED ([RowID])
 GO
 CREATE NONCLUSTERED INDEX [PI_eBookingRoom_01] ON [dbo].[eBookingRoom] ([wHotelBookingRid], [wStatus])
 GO
