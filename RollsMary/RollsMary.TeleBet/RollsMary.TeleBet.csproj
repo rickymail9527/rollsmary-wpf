@@ -555,6 +555,9 @@
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetEasyBetGameRollingHistBySessionIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetMarkerListForOrderingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetPitLocationRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -806,12 +809,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\TelebetService\TelebetService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\TelebetService\TelebetService93.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\TelebetService\TelebetService94.xsd">
       <SubType>Designer</SubType>
     </None>
   </ItemGroup>

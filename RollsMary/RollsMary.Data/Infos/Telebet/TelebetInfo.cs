@@ -2235,6 +2235,7 @@ namespace RollsMary.Data.Infos.Telebet {
                 using (TelebetDataContext _dc = new TelebetDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
+                    XElement pXML2 = null;
                     string _pXMLStr = Transform.ToXML<GetTelebetAgentWalletTranByRowIDResult>(pRt.pData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
                     _rtn = _dc.SetTelebetAgentWalletCashout(pXML, pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRt.bNonceToken, pRt.pUpdBy, pRt.pAuthBy, pRt.pTryRun, ref pErrCode, ref pMsg, ref pGuid).ToList();
@@ -2466,9 +2467,12 @@ namespace RollsMary.Data.Infos.Telebet {
                 using (DataContext.SUNERP.TelebetContext.TelebetDataContext _dc = new DataContext.SUNERP.TelebetContext.TelebetDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
+                    XElement pXML2 = null;
                     string _pXMLStr = Transform.ToXML<DataContext.SUNERP.TelebetContext.GetTelebetWalletTranByRowIDResult>(pRt.pData).InnerXml;
+                    string _pXMLStr2 = Transform.ToXML<DataContext.SUNERP.TelebetContext.GetMarkerListForOrderingResult>(pRt.pData2).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    _rtn = _dc.SetTelebetWalletCashout(pXML, pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRt.bNonceToken, pRt.pUpdBy, pRt.pAuthBy, pRt.pTryRun, ref pErrCode, ref pMsg, ref pUUID).ToList();
+                    pXML2 = XElement.Parse(_pXMLStr2);
+                    _rtn = _dc.SetTelebetWalletCashout(pXML, pXML2, pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRt.bNonceToken, pRt.pUpdBy, pRt.pAuthBy, pRt.pTryRun, ref pErrCode, ref pMsg, ref pUUID).ToList();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -3481,7 +3485,21 @@ namespace RollsMary.Data.Infos.Telebet {
 
         }
 
-
+        public List<DataContext.SUNERP.TelebetContext.GetMarkerListForOrderingResult> GetMarkerListForOrdering(GetMarkerListForOrderingRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.TelebetContext.GetMarkerListForOrderingResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.TelebetContext.TelebetDataContext _dc = new DataContext.SUNERP.TelebetContext.TelebetDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetMarkerListForOrdering(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            }
+            catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
 
         #endregion "SUNERP"

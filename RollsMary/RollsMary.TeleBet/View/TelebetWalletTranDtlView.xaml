@@ -16,7 +16,8 @@
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     mc:Ignorable="d">
-    <DockPanel x:Name="LayoutRoot">
+    <ScrollViewer IsTabStop="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <DockPanel x:Name="LayoutRoot">
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <uc:UcBusyCtrl x:Key="BusyCtrl2" />
@@ -487,8 +488,55 @@
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>
+                <b:ListViewEx
+                    VerticalAlignment="Stretch"
+                    ItemsSource="{Binding TelebetMarkerListByAgentCodeIn}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                    Tag="GetMarkerListForOrderingResult">
+                    <i:Interaction.Behaviors>
+                        <base:ScrollIntoViewForListBox />
+                    </i:Interaction.Behaviors>
+                    <b:ListViewEx.View>
+                        <GridView>
+                             <GridViewColumn DisplayMemberBinding="{Binding wOrder}" Header="{x:Static lang:Lang.global_txtOrder}" />
+                             <GridViewColumn DisplayMemberBinding="{Binding wAgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wBorrower}" Header="{x:Static lang:Lang.wBorrower}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.global_txtRefNo}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.IOU10k}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wRemainLoan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wPendingAmount}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCreditDay}" Header="{x:Static lang:Lang.wCreditDay}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wOverDueDays}" Header="{x:Static lang:Lang.wOverdueDay}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wOrgDate}" Header="{x:Static lang:Lang.wOrgDate}" />
+                            <GridViewColumn>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button
+                                        Command="{Binding Path=DataContext.MoveUpCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                        CommandParameter="{Binding}"
+                                        FontFamily="Segoe UI Symbol" FontSize="10" Content="&#xE110;" 
+                                        Style="{StaticResource ButtonStyle_updown}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn>
+                                 <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button
+                                        Command="{Binding Path=DataContext.MoveDownCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                        CommandParameter="{Binding}"
+                                        FontFamily="Segoe UI Symbol" FontSize="10" Content="&#xE1FD;" 
+                                        Style="{StaticResource ButtonStyle_updown}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
             </StackPanel>
         </AdornerDecorator>
 
     </DockPanel>
+    </ScrollViewer>
 </local:BaseCore>

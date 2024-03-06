@@ -355,9 +355,10 @@
     <Content Include="ExcelTemplate\RptRoveCODReport.xlsx" />
     <Content Include="ExcelTemplate\RptMDWinLossFormV2.xlsx" />
     <Content Include="ExcelTemplate\RptAgentPointDtl.xlsx" />
-    <DesignData Include="DBConfigForAll.config">
+    <Content Include="DBConfigForAll.config">
       <SubType>Designer</SubType>
-    </DesignData>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="ExcelTemplate\RptPlaceDtlChange.xlsx" />
     <Content Include="ExcelTemplate\AtRptRollingShareTemp.xlsx" />
     <Content Include="ExcelTemplate\AtRptRollingShare_CompGroupTemp.xlsx" />
@@ -452,9 +453,9 @@
     <Content Include="ExcelTemplate\RptSplitIOUPenaltyStatus.xlsx" />
     <Content Include="ExcelTemplate\RptMDAgentDetailInfo.xlsx" />
     <Content Include="ExcelTemplate\RptBlackList.xlsx" />
-    <Content Include="DBConfigForAllLocalReadOnly.config">
+    <None Include="DBConfigForAllLocalReadOnly.config">
       <SubType>Designer</SubType>
-    </Content>
+    </None>
     <Content Include="ExcelTemplate\RptGamingCommissionV2.xlsx" />
     <Content Include="ExcelTemplate\RptMembership.xlsx" />
     <Content Include="ExcelTemplate\ExAgentAccountTypeImportDtl_Template.xlsx" />
@@ -476,7 +477,6 @@
     <Content Include="ExcelTemplate\RptChipTranBTemp_DICJ.xlsx" />
     <Content Include="ExcelTemplate\RptCheckOutSettleInstant.xlsx" />
     <Content Include="ExcelTemplate\RptMTBRollingComm.xlsx" />
-    <Content Include="DBConfigForAll_LAB.config" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -1858,6 +1858,7 @@
     <Compile Include="ResponseModels\Telebet\GetDocumentByRefRidRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetEasyBetGameHistBySessionIDRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetEasyBetGameRollingHistBySessionIDRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetMarkerListForOrderingRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetPitLocationRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetPropsChipTranRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelbCustAvailCreditRp.cs" />
