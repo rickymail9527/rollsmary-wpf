@@ -148,6 +148,39 @@ namespace RollsMary.Data.Infos.Report.Store {
                 List<GetRptChipTranSumResult> _lstMain = _info.GetRptChipTranSum(pCompNo, pCageCodeIn, pAgentCodeIn, pFDate, pSearchType, pLineGrp, _pDayIssueInterest, _pIsInternal,
                     _pSubAgentChecked, _pHaveInterestAcctOnly, pCustomerRid, pLocation, pLocationGrp, Convert.ToChar(pIsShowComp_F), pIncludeInactiveAccount, pShowPJHold, pShowStoreHoldM).ToList();
 
+                //OP#1190 如果選擇集團，會將越南會安與會安中央資料做Group
+                if ((pCompNo == 0) && (pCageCodeIn == "")) {
+
+                    foreach (var item in _lstMain) {
+                        item.wCompName = "集團";
+                        item.wCageCName = "集團";
+                    }
+
+                    _lstMain = _lstMain.GroupBy(x => new { x.wAgentCodeIn, x.wCurrCode, x.wCageCName, x.wCompName })
+                                        .Select(group => new GetRptChipTranSumResult {
+                                            wAgentCodeIn = group.Key.wAgentCodeIn,
+                                            wType = group.First().wType,
+                                            wTranAmt = group.Sum(x => x.wTranAmt),
+                                            wAgentCode = group.First().wAgentCode,
+                                            wAgentCode_Display = group.First().wAgentCode_Display,
+                                            wAgentName = group.First().wAgentName,
+                                            wCompName = group.Key.wCompName,
+                                            wCageCName = group.Key.wCageCName,
+                                            wRate = group.First().wRate,
+                                            wSaveDate = group.First().wSaveDate,
+                                            wDayIssueInterest = group.First().wDayIssueInterest,
+                                            wRemark = group.First().wRemark,
+                                            wRefNo = group.First().wRefNo,
+                                            wIOURefNo = group.First().wIOURefNo,
+                                            wIOUAgentCode = group.First().wIOUAgentCode,
+                                            wIOUAgentCode_Display = group.First().wIOUAgentCode_Display,
+                                            wIOUAgentName = group.First().wIOUAgentName,
+                                            wCurrCode = group.Key.wCurrCode,
+                                            wTelbCustomerID = group.First().wTelbCustomerID,
+                                            wCustCName = group.First().wCustCName
+                                        }).ToList();
+                };
+
                 foreach (GetRptChipTranSumResult _r in _lstMain) {
                     _r.wType = _r.wType == "I" ? langDict["GrpChip"] :
                             (_r.wType == "B" ? langDict["GrpChipB"] :
@@ -159,7 +192,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                             (_r.wType == "O" ? langDict["CapitalTranTypeO"] :
                             (_r.wType == "TB" ? langDict["CustChipTranTypeTB"] :
                             (_r.wType == "G" ? langDict["CapitalTranTypeG"] : langDict["CapitalTranTypeF"])))))))));
-                }
+                }                
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
