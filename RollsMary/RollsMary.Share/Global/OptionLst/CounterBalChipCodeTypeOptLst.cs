@@ -49,6 +49,9 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_org.Add(new Tuple<string, string, string, string>("viet01", "ROLLA", "A", ""));
             __lst_org.Add(new Tuple<string, string, string, string>("viet01", "USD", "A", "")); //2021-11-08 OP#45443 [Cage] 越南會安場館美金碼籌碼代號更新 --USD AB 共用
             __lst_org.Add(new Tuple<string, string, string, string>("viet01", "VND", "A", ""));
+            // 2024-04-09 Osborn add
+            __lst_org.Add(new Tuple<string, string, string, string>("viet01", "CNYA", "A", ""));
+            __lst_org.Add(new Tuple<string, string, string, string>("viet01", "CNYB", "B", ""));
 
             __lst_org.Add(new Tuple<string, string, string, string>("camb01", "HKDCNYA", "A", ""));
             __lst_org.Add(new Tuple<string, string, string, string>("camb01", "HKDCNYB", "B", ""));
