@@ -2,6 +2,7 @@
 using NLog;
 using RollsMary.Data.Infos.Base;
 using System;
+using System.Runtime;
 using System.ServiceModel.Dispatcher;
 using System.Threading;
 using System.Threading.Tasks;
@@ -77,6 +78,9 @@ namespace RollsMary.Wcf.Inspectors {
                     pTraceRemark = objFromBeforeCall.wTraceRemark
                 });
             }).Start();
+            //2024-04-23 Osborn add, 針對序列化後的超大物件進行回收
+            GCSettings.LargeObjectHeapCompactionMode = GCLargeObjectHeapCompactionMode.CompactOnce;
+            GC.Collect();
         }
 
         public object BeforeCall(string operationName, object[] inputs) {
@@ -141,7 +145,9 @@ namespace RollsMary.Wcf.Inspectors {
                 objreturn.wClientRtDt = _requestCommonObj.bClientRtDt;
                 objreturn.wTraceRemark = _requestCommonObj.bTraceRemark;
             }
-
+            //2024-04-23 Osborn add, 針對序列化後的超大物件進行回收
+            GCSettings.LargeObjectHeapCompactionMode = GCLargeObjectHeapCompactionMode.CompactOnce;
+            GC.Collect();
             return objreturn;
         }
 

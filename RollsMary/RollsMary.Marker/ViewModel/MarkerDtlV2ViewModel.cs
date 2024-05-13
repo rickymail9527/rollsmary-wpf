@@ -1733,7 +1733,9 @@ namespace RollsMary.Marker.ViewModel {
 
                 if (ParamIn.bAgentCodeIn != null) {
                     UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
-                    UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
+                    // 2024-05-02 Osborn fix, OP#476
+                    //UcAgentVM.GetAgentInfo();
+                    //UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
                     //UcAgentVM.wIsEnabled = false;
                 }
                 else
@@ -2139,7 +2141,8 @@ namespace RollsMary.Marker.ViewModel {
 
                 //2020-04-15，OP#37040,查看紀錄時HIT中黑名單時需要彈出提示 
                 if (_RowID > 0) {
-                    var checklist = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT", AgentCodeIn = __UcAgentVM.AgentData.wAgentCodeIn }, new BlackListCheckModel { LogType = "CUST", CustFromDB = "RollsMary", CustomerRID = IOUTranResult == null ? SPIOUTranResult.wCustomerRowID : IOUTranResult.wCustomerRowID } };
+                    //2024-05-06 Osborn fix, trace OP#476
+                    var checklist = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT", AgentCodeIn = UcAgentVM.wAgentCodeIn }, new BlackListCheckModel { LogType = "CUST", CustFromDB = "RollsMary", CustomerRID = IOUTranResult == null ? SPIOUTranResult.wCustomerRowID : IOUTranResult.wCustomerRowID } };
                     LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, checklist, false);
                 }
 

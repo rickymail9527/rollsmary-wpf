@@ -53,7 +53,8 @@ namespace RollsMary.Place.ViewModel {
                     _UcCompanyVM.IsShowComp = false;
                     _UcCompanyVM.IsShowLocation = false;
                     _UcCompanyVM.IsShowCurrCode = false;
-                    _UcCompanyVM.wIsEnabled = false;
+                    //2024-04-23 Osborn fix, 多場館時無法選擇
+                    _UcCompanyVM.wIsEnabled = true;
                     _UcCompanyVM.wCompanyText = Lang.global_txtCompNo;
                 }
                 return _UcCompanyVM;
