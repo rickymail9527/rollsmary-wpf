@@ -42,14 +42,17 @@ namespace UpdateRollsClientWpf {
                 if (__autoUpdateOn) {
                     if (!Directory.Exists(__parentPath + "\\tmpFolder") && !Directory.Exists(__parentPath + "\\Checked")) {
                         CheckUpdateMary();
-                    } else {
+                    }
+                    else {
                         UpdateProcess();
                     }
-                } else {
+                }
+                else {
                     //if (currentPath != parentPath)
                     StartAndClose();
                 }
-            } catch (Exception e){
+            }
+            catch (Exception e) {
                 UpdateLogText.Text += Lang.global_txtUpdateRollsClient + Lang.msgErrFail + "\r\n" + e.Message + "\r\n";
             }
         }
@@ -60,7 +63,8 @@ namespace UpdateRollsClientWpf {
                     StartRollsMary();
                 else
                     this.Close();
-            } catch {
+            }
+            catch {
                 UpdateLogText.Text += Lang.txtSystem + Lang.txtProcessFailed;
             }
         }
@@ -79,7 +83,8 @@ namespace UpdateRollsClientWpf {
                 WPFClientSetting _setting = GetClientSetting(SysInfo.STR_ENDPOINT);
                 __registryCageValue = _setting.CageCodeIn;
 
-            } catch (Exception) {
+            }
+            catch (Exception) {
                 __registryCageValue = "";
             }
         }
@@ -102,7 +107,8 @@ namespace UpdateRollsClientWpf {
                 var _qEndPoint = _settingLst.Items.Where(q => q.WCFEndPoint == pEndPointAddress);
                 if (_qEndPoint.Any()) {
                     _rtn = _qEndPoint.FirstOrDefault();
-                } else {
+                }
+                else {
                     _rtn.WCFEndPoint = pEndPointAddress;
                     _rtn.IsCounter = "N";
                 }
@@ -189,7 +195,8 @@ namespace UpdateRollsClientWpf {
                 //Console.WriteLine("Press enter to restart...");
                 //Console.ReadLine();
                 //maryProcess.Start();
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 WriteEventLog("Exception: " + e.Message);
                 UpdateLogText.Text += Lang.global_txtUpdateRollsClient + Lang.msgErrFail + "\r\n";
             }
@@ -224,14 +231,15 @@ namespace UpdateRollsClientWpf {
         }
 
         public async void CheckUpdate(string updateFolder, bool isUpdateMary = false) {
+            //2024-05-15 Osborn fix
+            NLog.LogManager.Configuration = new NLog.Config.XmlLoggingConfiguration(SysInfo.ApplicationPath + "NLog.config", true);
+            NLog.Logger _Log = NLog.LogManager.GetCurrentClassLogger();
             try {
                 //UpdateLogText.Text += "start";
                 Dictionary<string, DateTime> fileDateTimeDict = new Dictionary<string, DateTime>();
                 string checkingFolderPath = __parentPath + "\\";// + "\\" + updateFolder + "\\";
                                                                 //MessageBox.Show("UT" + checkingFolderPath);
                 CheckUpdateAppFileRp rp = new CheckUpdateAppFileRp();
-                NLog.LogManager.Configuration = new NLog.Config.XmlLoggingConfiguration(SysInfo.ApplicationPath + "NLog.config", true);
-                NLog.Logger _Log = NLog.LogManager.GetCurrentClassLogger();
                 if (!Directory.Exists(checkingFolderPath))
                     Directory.CreateDirectory(checkingFolderPath);
                 if (Directory.Exists(checkingFolderPath)) {
@@ -291,14 +299,18 @@ namespace UpdateRollsClientWpf {
                             UpdateProcess();
                         }
                         //IsBusy = false;
-                    } else {
+                    }
+                    else {
                         //if (currentPath != parentPath/* + "\\" + updateFolder*/)
                         StartAndClose();
                     }
                     //IsBusy = false;
                 }
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 UpdateLogText.Text += Lang.global_msgConnectTimeOut + " " + Lang.global_txtUpdateRollsClient + Lang.msgErrFail + "\r\n";
+                //2024-05-15 Osborn add, trace update fail
+                _Log.Fatal("Check update fail \r\n" + e.Message + "\r\n detail:" + e.InnerException);
             }
         }
     }

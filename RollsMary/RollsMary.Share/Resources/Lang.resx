@@ -26846,7 +26846,7 @@
     <value>預約成立</value>
   </data>
   <data name="txtInstantCardTypeBFEXP" xml:space="preserve">
-    <value>久前消費即出咭</value>
+    <value>欠前消費即出咭</value>
   </data>
   <data name="txtInstantCardTypeBPLAY" xml:space="preserve">
     <value>B數即出咭</value>
