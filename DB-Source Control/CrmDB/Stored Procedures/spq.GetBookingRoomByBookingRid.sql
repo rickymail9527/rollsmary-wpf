@@ -130,7 +130,8 @@ AS
                 br.wIsSmoke,
                 br.wIsExtraBed,
                 br.wVIPCompNo,
-                br.wVIPNo
+                br.wVIPNo,
+				br.wOccupancy --OP#1043 人數
             FROM dbo.eBookingRoom AS br
             LEFT JOIN dbo.eBooking AS e ON br.wBookingRid = e.RowID
             LEFT JOIN mHotel mh ON mh.RowID = br.wHotelRid

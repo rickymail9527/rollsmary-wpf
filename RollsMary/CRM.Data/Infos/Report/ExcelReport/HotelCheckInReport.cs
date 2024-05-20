@@ -121,30 +121,33 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     ws.Cells[row, 12].Value = item.wHotelName;
                     //房間類型
                     ws.Cells[row, 13].Value = item.wHotelRoomName;
+                    // OP#1049 人數
+                    ws.Cells[row, 14].Value = item.wOccupancy;
                     //配額名稱
-                    ws.Cells[row, 14].Value = item.wAllotmentName;
+                    ws.Cells[row, 15].Value = item.wAllotmentName;
                     //是否續房
-                    ws.Cells[row, 15].Value = item.wExtentRoom;
+                    ws.Cells[row, 16].Value = item.wExtentRoom;
                     //貨幣
-                    ws.Cells[row, 16].Value = item.wCurrencyName;
+                    ws.Cells[row, 17].Value = item.wCurrencyName;
                     //房間價格
-                    ws.Cells[row, 17].Value = item.wDayPrice;
+                    ws.Cells[row, 18].Value = item.wDayPrice;
                     //成本
-                    ws.Cells[row, 18].Value = item.wDayCost;
+                    ws.Cells[row, 19].Value = item.wDayCost;
                     //入住日期
-                    ws.Cells[row, 19].Value = item.wStartDt.ToString("yyyy-MM-dd");
+                    ws.Cells[row, 20].Value = item.wStartDt.ToString("yyyy-MM-dd");
                     //退房日期
-                    ws.Cells[row, 20].Value = item.wEndDt.ToString("yyyy-MM-dd");
+                    ws.Cells[row, 21].Value = item.wEndDt.ToString("yyyy-MM-dd");
                     //房號
-                    ws.Cells[row, 21].Value = item.wRoomNo;
+                    ws.Cells[row, 22].Value = item.wRoomNo;
                     //總值
-                    ws.Cells[row, 22].Value = item.wTotalAmount;
+                    ws.Cells[row, 23].Value = item.wTotalAmount;
                     //總成本
-                    ws.Cells[row, 23].Value = item.wTotalCost;
+                    ws.Cells[row, 24].Value = item.wTotalCost;
                     //狀態
-                    ws.Cells[row, 24].Value = item.wStatus;
+                    ws.Cells[row, 25].Value = item.wStatus;
                     //活動代碼
-                    ws.Cells[row, 25].Value = item.wEventCode;
+                    ws.Cells[row, 26].Value = item.wEventCode;                 
+
 
                     ws.Rows[row].AutoFit();
                 }

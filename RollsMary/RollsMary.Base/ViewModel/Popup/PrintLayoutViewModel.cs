@@ -7,6 +7,7 @@ using RollsMary.Base.Helpers;
 using RollsMary.Base.Model.Messages;
 using RollsMary.Base.Service;
 using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Base.ViewModel.Popup {
     public class PrintLayoutViewModel : RollsMary.Base.ViewModel.ViewModelPrintoutBase<PrintMessageBase> {
@@ -17,12 +18,11 @@ namespace RollsMary.Base.ViewModel.Popup {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PrintLayoutViewModel>(TypeKey);
         }
 
+
         private IBaseRepository _repository;
         public PrintLayoutViewModel(IBaseRepository pRepository) {
             _repository = pRepository;
         }
-
-
 
         protected override void LoadData() {
 
@@ -51,7 +51,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 Width = 680;
                 Height = 442;
             } else if (Msg.wTableName == "ChipTranReceipt") {
-
+                
                 if (LoginInfo.wCompLocationGrp == "mac01") {
                     //OP#35446 匯出存卡樣本變更
                     PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/ChipReceipt2.png")));
@@ -113,7 +113,8 @@ namespace RollsMary.Base.ViewModel.Popup {
             //2019-07-17 SCM獨立版本時去掉Logo
             if (SysInfo.IsTelB && !Msg.wTableName.Equals("Marker")) {
                 PrintBackground = null;
-            }
+            }            
+
         }
 
 
@@ -144,8 +145,6 @@ namespace RollsMary.Base.ViewModel.Popup {
                 Set(() => BalanceVisibility, ref __BalanceVisibility, value);
             }
         }
-
-
 
 
     }

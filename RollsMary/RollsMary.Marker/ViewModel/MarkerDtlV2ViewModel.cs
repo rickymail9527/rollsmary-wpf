@@ -609,6 +609,18 @@ namespace RollsMary.Marker.ViewModel {
                 //2019-09-11 填寫戶口當戶口為黑名單時需要彈出提示並顯示
                 if (UcAgentVM.wIsEnabled) {
                     var checklist = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT", AgentCodeIn = __UcAgentVM.AgentData.wAgentCodeIn } };
+                    if (checklist == null)
+                    {
+                        /*OP#476 追蹤用*/
+                        LogFatal(
+                            "\r\n" +
+                            string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                            string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +
+                            string.Concat("\r\n Process : ", "MarkerDtlV2ViewModel 取黑名單") +
+                            "\r\n"
+                        );
+                    }
+
                     LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, checklist, true);
                 }
             }
@@ -1685,7 +1697,7 @@ namespace RollsMary.Marker.ViewModel {
         private async void LoadData() {
             try {
 
-                /*OP#476 追蹤用 移除時將else這段移除掉*/
+                /*OP#476 追蹤用*/
                 LogFatal(
                     "\r\n" +
                     string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
@@ -5060,6 +5072,17 @@ namespace RollsMary.Marker.ViewModel {
         //2019-08-19 客人名稱名稱中客人黑名單時需要彈出提示並顯示
         private async void LoadBlackListInfoByMatchKey(int pCompNo, BlackListCheckModel[] pChecklist, bool isAddNew) {
             var _rp = await __repository.GetBlackListInfoByMatchKeyV2(new MarkerService.GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
+            if (_rp == null)
+            {
+                /*OP#476 追蹤用*/
+                LogFatal(
+                    "\r\n" +
+                    string.Concat("\r\n DateTime : ", DateTime.UtcNow.AddHours(8)) +
+                    string.Concat("\r\n session : ", LoginInfo.wLoginGuid, " ", LoginInfo.wUserId) +
+                    string.Concat("\r\n Process : ", "MarkerDtlV2ViewModel LoadBlackListInfoByMatchKey() _rp is Null") +
+                    "\r\n"
+                );
+            }
             if (_rp.msg == "OK") {
                 //記錄有提示的黑名單
                 List<BlackListItem> _BlackListItem = new List<BlackListItem>();

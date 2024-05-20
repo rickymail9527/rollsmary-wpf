@@ -106,7 +106,8 @@ BEGIN
             wBookingRid BIGINT NULL DEFAULT ( (0) ) ,
             wCheckoutRemarks NVARCHAR(500) NULL,
             wIsSmoke CHAR(1) NULL DEFAULT ( 'N' ) ,
-            wIsExtraBed CHAR(1) NULL DEFAULT ( 'N' )
+            wIsExtraBed CHAR(1) NULL DEFAULT ( 'N' ),
+			wOccupancy INT NULL DEFAULT((0)) -- OP#1043 新增人數
         );
     
         INSERT INTO @vBookingRoom ( 
@@ -169,7 +170,8 @@ BEGIN
             wBookingStatus ,
             wUnqualifiedRid ,
             wBookingRid ,
-            wCheckoutRemarks
+            wCheckoutRemarks,
+			wOccupancy
         )
         SELECT  T.tmp.value('@RowID[1]', 'bigint') AS RowID,
                 T.tmp.value('@wHotelBookingRid[1]', 'bigint') AS wHotelBookingRid,
@@ -230,7 +232,8 @@ BEGIN
                 T.tmp.value('@wBookingStatus[1]', 'varchar(5)') AS wBookingStatus,
                 T.tmp.value('@wUnqualifiedRid[1]', 'bigint') AS wUnqualifiedRid,
                 T.tmp.value('@wBookingRid[1]', 'bigint') AS wBookingRid,
-                T.tmp.value('@wCheckoutRemarks[1]', 'nvarchar(500)') AS wCheckoutRemarks
+                T.tmp.value('@wCheckoutRemarks[1]', 'nvarchar(500)') AS wCheckoutRemarks,
+				T.tmp.value('@wOccupancy[1]', 'int') AS wOccupancy
         FROM @pXMLRoomBookingDetail.nodes('/DataSet/Record') T(tmp);
         ---------------------------------------------------------
 

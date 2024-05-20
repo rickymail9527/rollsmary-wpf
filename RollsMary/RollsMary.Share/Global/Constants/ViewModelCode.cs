@@ -782,7 +782,8 @@
         public const string DEPTNOTIFICATIONLST = "DEPTNOTIFICATIONLST";
 
         //base
-        public const string PRINTOUTBASE = "PRINTOUTBASE";
+        public const string PRINTOUTBASE = "PRINTOUTBASE";       
+
 
         //master
         public const string AUTHORSOURCE = "AUTHORSOURCE";

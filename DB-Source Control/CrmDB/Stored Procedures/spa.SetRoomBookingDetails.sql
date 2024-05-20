@@ -100,7 +100,8 @@ AS
                 wUnqualifiedRid BIGINT,
                 wVIPCompNo INT,
                 wVIPNo VARCHAR(64),
-                wOldBookingStatus VARCHAR(5)
+                wOldBookingStatus VARCHAR(5),
+				wOccupancy INT --OP#1043 新增人數
         );
 
         DECLARE @startDate DATE ,
@@ -304,7 +305,8 @@ AS
                               wStatus ,
                               wSeqNo,
                               wVIPCompNo,
-                              wVIPNo
+                              wVIPNo,
+							  wOccupancy --OP#1043 新增人數
                             )
                             SELECT  s.RowID ,
                                     s.wBookingRid ,
@@ -367,7 +369,8 @@ AS
                                     'A' AS wStatus ,
                                     @wSeqNo,
                                     ISNULL(s.wVIPCompNo, 0),
-                                    ISNULL(s.wVIPNo, '')
+                                    ISNULL(s.wVIPNo, ''),
+									ISNULL(s.wOccupancy, 0)   --OP#1043新增人數
                             FROM    #DataSet_SetRoomBookingDetails s;
 
                     EXEC spa.SetBookingStatus @pwRequestIRId, @updateBy, @sHotelBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
@@ -399,7 +402,8 @@ AS
                                     ehr.wUseMemberCard = tmp.wUseMemberCard ,
                                     ehr.wCurrCode = tmp.wCurrCode ,
                                     ehr.wRemark = tmp.wRemark ,
-                                    ehr.wOrderNo = tmp.wOrderNo 
+                                    ehr.wOrderNo = tmp.wOrderNo,
+									ehr.wOccupancy = tmp.wOccupancy --OP#1043 新增人數
                             FROM    dbo.eBookingRoom AS ehr
                                     INNER JOIN #DataSet_SetRoomBookingDetails tmp ON ehr.RowID = tmp.RowID
                             WHERE   ehr.RowID = tmp.RowID;
@@ -483,7 +487,8 @@ AS
                             ehr.wUnqualifiedRid = ISNULL(tmp.wUnqualifiedRid, 0) ,
                             ehr.wAllotmentGroupRid = tmp.wAllotmentGroupRid,
                             ehr.wVIPCompNo = ISNULL(tmp.wVIPCompNo, 0),
-                            ehr.wVIPNo = ISNULL(tmp.wVIPNo, '')
+                            ehr.wVIPNo = ISNULL(tmp.wVIPNo, ''),
+							ehr.wOccupancy = ISNULL(tmp.wOccupancy, 0) --OP#1043 客戶增加需求，在訂房狀態完成下，還可修改入住人數
                     FROM    dbo.eBookingRoom AS ehr
                             INNER JOIN #DataSet_SetRoomBookingDetails tmp ON ehr.RowID = tmp.RowID
                     WHERE   ehr.RowID = tmp.RowID;										

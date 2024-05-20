@@ -1578,7 +1578,7 @@ namespace CRM.Booking.ViewModel {
                 rt.pBookingPickUpResult.wPaymentMethod = rt.pBookingPickUpResult.wPaymentMethod.IsNull("DA");
                 rt.pBookingPickUpResult.wOrderNo = rt.pBookingPickUpResult.wOrderNo.IsNull("0");
                 rt.pBookingPickUpResult.wTravelAgencyRid = rt.pBookingPickUpResult.wTravelAgencyRid <= 0 ? 0 : rt.pBookingPickUpResult.wTravelAgencyRid;
-                rt.pBookingPickUpResult.wServiceType = rt.pBookingPickUpResult.wServiceType.IsNull("PU");
+                rt.pBookingPickUpResult.wServiceType = rt.pBookingPickUpResult.wServiceType.IsNull("PNE"); //OP1141 預設為PNE-普通快速通關
                 rt.pBookingPickUpResult.wApplyDt = rt.pBookingPickUpResult.wApplyDt.Date == DateTime.MinValue.Date ? DateTime.Now : rt.pBookingPickUpResult.wApplyDt;
                 rt.pBookingPickUpResult.wCurrCode = rt.pBookingPickUpResult.wCurrCode.IsNull("HKD");
             }

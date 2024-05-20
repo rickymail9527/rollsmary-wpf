@@ -388,6 +388,14 @@
                             ItemsSource="{Binding BedTypeLst, Mode=OneWay}"
                             SelectedValue="{Binding BookingRoomResult.wBedType, Mode=TwoWay}"
                             SelectedValuePath="Key" />
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wNumberOfPeople}" Width="50" /><!--OP#1043 新增人數-->
+                        <TextBox
+                            Width="171"
+                            Margin="5,0,0,0"
+                            IsEnabled="True"
+                            Style="{StaticResource TextBoxStyle}" 
+                            Text="{Binding NumberPeople}">
+                        </TextBox>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}">

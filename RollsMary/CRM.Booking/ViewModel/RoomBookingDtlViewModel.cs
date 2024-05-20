@@ -189,7 +189,7 @@ namespace CRM.Booking.ViewModel {
                     __bookingRoomResult = new GetBookingRoomByBookingRidResult();
                     __bookingRoomResult.PropertyChanged += BookingRoomResult_PropertyChanged;
                 }
-
+                
                 return __bookingRoomResult;
             }
             set {
@@ -472,6 +472,9 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+
+        
+
         private decimal __totalCost;
         public decimal TotalCost {
             get { return __totalCost; }
@@ -578,10 +581,13 @@ namespace CRM.Booking.ViewModel {
                 Set(() => RoomNumber, ref __roomNumber, value);
                 if (!string.IsNullOrWhiteSpace(RoomNumber)) {
                     BookingRoomResult.wRoomNo = RoomNumber;
+                  
                     HotelCheckInLst.Foreach(item => item.wRoomNo = RoomNumber);
                 }
             }
         }
+
+        
 
         private bool __displayAgencyHotel;
         public bool DisplayAgencyHotel {
@@ -676,6 +682,14 @@ namespace CRM.Booking.ViewModel {
             get { return __isProgramIDEnabled; }
             set { Set(() => IsProgramIDEnabled, ref __isProgramIDEnabled, value); }
         }
+
+        // OP#1043 人數
+        private int __numberPeople;
+        public int NumberPeople {
+            get { return __numberPeople; }
+            set { Set(() => NumberPeople, ref __numberPeople, value); }
+        }
+
         #endregion
 
         #region ICOMMAND
@@ -813,13 +827,14 @@ namespace CRM.Booking.ViewModel {
                 DayOfStay = BookingHotelResult.wDayOfStay;
                 DisplayAgencyHotel = BookingHotelResult.wIsAgentHotel == 'Y';
                 UseAgencyAllotment = BookingHotelResult.wUseTravelAgency == 'Y';
-
+                
                 BookingRoomResult.wGetKeyMethod = "1";
                 BookingRoomResult.wBookingStatus = "P";
                 BookingRoomResult.wBedType = BookingHotelResult.wBedType;
                 BookingRoomResult.wRemark = BookingHotelResult.wRemark;
                 BookingRoomResult.wTravelAgencyRid = BookingHotelResult.wTravelAgencyRid;
                 BookingRoomResult.wCounterRid = LoginInfo.wServiceCounterRid;
+                
 
                 UcDebitDateVM.IsEnable = true;
                 UcDebitDateVM.wExpenseDateTime = DateTime.Now;
@@ -845,6 +860,7 @@ namespace CRM.Booking.ViewModel {
                 this.UpdateBookingRoomData();
 
                 UcCashTransferVM.BookingRid = BookingRoomResult.wBookingRid;
+                
                 await UcCashTransferVM.LoadData();
 
                 // Booking Related Expenses Transaction
@@ -1534,7 +1550,7 @@ namespace CRM.Booking.ViewModel {
                             () => _bookingRoomRp = this.LoadBookingRoomData(pBookingRoomRid),
                             () => _bookingHotelRp = this.LoadBookingHotelDataByBookingRoomRid(pBookingRoomRid));
                     });
-
+                    
                     if (!hasError)
                         hasError = this.LoadBookingRoomDataCallback(_bookingRoomRp);
 
@@ -1700,9 +1716,9 @@ namespace CRM.Booking.ViewModel {
                     if (_rp.wLst?.Length > 0) {
                         BookingRoomResult = _rp.wLst.First(); // eBookingHotel Record
 
-                        this.__oldBookingStatus = BookingRoomResult.wBookingStatus; // 唯一设置此值的地方
-
-                        hasError = false;
+                        this.__oldBookingStatus = BookingRoomResult.wBookingStatus; // 唯一设置此值的地方                       
+                        
+                        hasError = false; 
                     } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
@@ -2209,7 +2225,8 @@ namespace CRM.Booking.ViewModel {
                 wCoordinator = UcStrCounterAndAccountVM.wCoordinator,
                 wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N',
                 wUser = UcStrCounterAndAccountVM.wUser,
-                wProgramCentreRid = BookingResult.wProgramCentreRid
+                wProgramCentreRid = BookingResult.wProgramCentreRid,
+                
             };
 
             if (new[] { "CL", "UQ", "RF" }.Contains(pBookingStatus)) {
@@ -2235,7 +2252,7 @@ namespace CRM.Booking.ViewModel {
 
         private GetBookingRoomResult SetBookingRoomResult(string pBookingStatus, long pUpdBy) {
             pBookingStatus = pBookingStatus.IsNull("P").ToUpper();
-
+            
             return new GetBookingRoomResult {
                 RowID = BookingRoomResult.RowID,
                 wBookingRid = BookingRoomResult.wBookingRid,
@@ -2298,7 +2315,9 @@ namespace CRM.Booking.ViewModel {
                 wCrtBy = BookingRoomResult.RowID > 0 ? BookingRoomResult.wCrtBy : pUpdBy,
                 wCrtDt = BookingRoomResult.RowID > 0 ? BookingRoomResult.wCrtDt : RollsMary.Share.Utils.Now,
                 wUpdBy = pUpdBy,
-                wUpdDt = RollsMary.Share.Utils.Now
+                wUpdDt = RollsMary.Share.Utils.Now,
+                wOccupancy = NumberPeople //OP#1043 新增人數
+
             };
         }
 
@@ -2379,7 +2398,7 @@ namespace CRM.Booking.ViewModel {
             }).ToArray();
         }
 
-        private void SetBookingRoomResult() {
+        private void SetBookingRoomResult() {           
             BookingRoomResult.wUseMemberCard = BookingRoomResult.wUseMemberCard == 'Y' ? 'Y' : 'N';
             BookingRoomResult.wDisplayAgencyHotel = DisplayAgencyHotel ? 'Y' : 'N';
             BookingRoomResult.wUseAgencyAllotment = UseAgencyAllotment ? 'Y' : 'N';
@@ -2420,7 +2439,8 @@ namespace CRM.Booking.ViewModel {
             BookingRoomResult.wReqUserRid = UcStrCounterAndAccountVM.wStaffRequested.TryParse<long>(-1);
             BookingRoomResult.wReqCounterRid = UcStrCounterAndAccountVM.wReqStrCounter.TryParse<long>(-1);
             BookingRoomResult.wApprovalAgentCodeIn = UcStrCounterAndAccountVM.wOwnerCode.IsNull(string.Empty);
-            BookingRoomResult.wCancelDebitDt = UcDebitDateVM.wCancelDebitDate;
+            BookingRoomResult.wCancelDebitDt = UcDebitDateVM.wCancelDebitDate;          
+
         }
 
         private bool IsHandlingFeeExisted(long pExpenseType, long pExpenseSubType) {
@@ -3469,6 +3489,8 @@ namespace CRM.Booking.ViewModel {
             AllotmentGroupRid = BookingRoomResult.wAllotmentGroupRid;
             // 付款方式要放到IsUseTravelPackage後面，IsUseTravelPackage Property Changed會修改付款方式
             PaymentMethod = BookingRoomResult.wPaymentMethod;
+            NumberPeople = BookingRoomResult.wOccupancy; //OP1043 人數(Get db data update View);
+            
         }
 
         private void LockUnLockFields(string pBookingStatus) {
@@ -3800,7 +3822,7 @@ namespace CRM.Booking.ViewModel {
                         pBookingRoomRid = BookingRoomResult.RowID,
                         bIp = LoginInfo.wCurrentIp
                     };
-
+                   
                     var _rp = __repository.CheckRoomNo(_rt);
                     if (_rp.wLst.Count() > 0 && _rp.wLst[0].wCount > 0) {
                         _isValid = false;

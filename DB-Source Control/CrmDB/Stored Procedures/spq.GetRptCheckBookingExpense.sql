@@ -18,54 +18,56 @@ BEGIN
     
     ------------------------------------------------------------------------------------------
     -- dbml
-    -- DECLARE @vResult TABLE(
-    --    wBookingType            NVARCHAR(30),   -- 消費類型
-    --    wRefNo                  VARCHAR(30),    -- 訂單編號
-    --    wRelatedBookingRefNo    VARCHAR(30),    -- 相關訂務
-    --    wDebitCounterName       NVARCHAR(50),   -- 扣數場館
-    --    wReqCounterName         NVARCHAR(50),   -- 要求場館
-    --    wDebitAgentCode         NVARCHAR(50),   -- 扣數戶口
-    --    wDebitAgentName         NVARCHAR(50),   -- 扣數戶口
-    --    wReqAgentCode           NVARCHAR(50),   -- 要求戶口
-    --    wReqAgentName           NVARCHAR(50),   -- 要求戶口
-    --    wTranvalAgencyName      NVARCHAR(100),  -- 供應商名稱
-    --    wOrderNo                NVARCHAR(100),  -- 單號
-    --    wPayMethod              NVARCHAR(100),  -- 付款方式
-    --    wReceiptNo              NVARCHAR(100),  -- 現金單號
-    --    wDateString             NVARCHAR(1000), -- 日期
-    --    wQuantity               INT,            -- 數量
-    --    wRouteString            NVARCHAR(4000), -- 航線
-    --    wTicketType             NVARCHAR(100),  -- 票類型
-    --    wHotel                  NVARCHAR(500),  -- 酒店
-    --    wDetail                 NVARCHAR(4000), -- 明細
-    --    wCustomer               NVARCHAR(1000), -- 客人
-	--	  wCustomerEName          NVARCHAR(1000), -- 客人(英文)
-    --    wBookingStatus          NVARCHAR(10),   -- 訂單狀態
-    --    wRemark                 NVARCHAR(4000), -- 備註
-    --    wCancelReason           NVARCHAR(200),  -- 取消原因
-    --    wAsstBooker             NVARCHAR(100),  -- 代訂人
-    --    wAsstBookerTel          NVARCHAR(100),  -- 代訂人電話
-    --    wAssBookerEmail         NVARCHAR(100),  -- 代訂人電郵
-    --    wFollowedDeptName       NVARCHAR(100),  -- 跟進部門
-    --    wFollowedStaffName      NVARCHAR(100),  -- 跟進同事
-    --    wApprovalAgentCode      NVARCHAR(100),  -- 確認戶主/授權人
-    --    wApprovalAgentName      NVARCHAR(100),  -- 確認戶主/授權人
-    --    wEventCode              NVARCHAR(100),  -- 活動代碼
-    --    wReqDeptName            NVARCHAR(100),  -- 要求部門
-    --    wReqStaffID             VARCHAR(30),    -- 要求同事ID
-    --    wReqStaffName           NVARCHAR(50),   -- 要求同事
-    --    wTravelPkgRefNo         VARCHAR(30),    -- 旅遊套票
-    --    wUseBlackCard           VARCHAR(1),     -- 黑卡
-    --    wSameDebitDtCnt         NVARCHAR(10),   -- 最終要顯示  '1/wHotelSameDebitDtCnt'
-    --    wDebitDt                DATETIME2(7),   -- 扣數日期/取消扣數日期
-    --    wExpCategory            NVARCHAR(5),    -- 消費類型
-    --    wIsDeposit              VARCHAR(1),     -- 按金
-    --    wCrtDt                  DATETIME2(7),   -- 創建日期
-    --    wTotalCost              NUMERIC(18,4),  -- 總成本（按金沒有成本）
-    --    wAmount                 NUMERIC(18,4),  -- 消費額
-    --    wAmountActual_CRM       NUMERIC(18,4)   -- 總值
-    --)
-    --SELECT * FROM @vResult;
+	--   DECLARE @vResult TABLE(
+	--      wBookingType            NVARCHAR(30),   -- 消費類型
+	--      wRefNo                  VARCHAR(30),    -- 訂單編號
+	--      wRelatedBookingRefNo    VARCHAR(30),    -- 相關訂務
+	--      wDebitCounterName       NVARCHAR(50),   -- 扣數場館
+	--      wReqCounterName         NVARCHAR(50),   -- 要求場館
+	--      wDebitAgentCode         NVARCHAR(50),   -- 扣數戶口
+	--      wDebitAgentName         NVARCHAR(50),   -- 扣數戶口
+	--      wReqAgentCode           NVARCHAR(50),   -- 要求戶口
+	--      wReqAgentName           NVARCHAR(50),   -- 要求戶口
+	--      wTranvalAgencyName      NVARCHAR(100),  -- 供應商名稱
+	--      wOrderNo                NVARCHAR(100),  -- 單號
+	--      wPayMethod              NVARCHAR(100),  -- 付款方式
+	--      wReceiptNo              NVARCHAR(100),  -- 現金單號
+	--      wDateString             NVARCHAR(1000), -- 日期
+	--      wQuantity               INT,            -- 數量
+	--      wRouteString            NVARCHAR(4000), -- 航線
+	--      wTicketType             NVARCHAR(100),  -- 票類型
+	--      wHotel                  NVARCHAR(500),  -- 酒店
+	--      wDetail                 NVARCHAR(4000), -- 明細
+	--      wCustomer               NVARCHAR(1000), -- 客人
+		--  wCustomerEName          NVARCHAR(1000), -- 客人(英文)
+	--      wBookingStatus          NVARCHAR(10),   -- 訂單狀態
+	--      wRemark                 NVARCHAR(4000), -- 備註
+	--      wCancelReason           NVARCHAR(200),  -- 取消原因
+	--      wAsstBooker             NVARCHAR(100),  -- 代訂人
+	--      wAsstBookerTel          NVARCHAR(100),  -- 代訂人電話
+	--      wAssBookerEmail         NVARCHAR(100),  -- 代訂人電郵
+	--      wFollowedDeptName       NVARCHAR(100),  -- 跟進部門
+	--      wFollowedStaffName      NVARCHAR(100),  -- 跟進同事
+	--      wApprovalAgentCode      NVARCHAR(100),  -- 確認戶主/授權人
+	--      wApprovalAgentName      NVARCHAR(100),  -- 確認戶主/授權人
+	--      wEventCode              NVARCHAR(100),  -- 活動代碼
+	--      wReqDeptName            NVARCHAR(100),  -- 要求部門
+	--      wReqStaffID             VARCHAR(30),    -- 要求同事ID
+	--      wReqStaffName           NVARCHAR(50),   -- 要求同事
+	--      wTravelPkgRefNo         VARCHAR(30),    -- 旅遊套票
+	--      wUseBlackCard           VARCHAR(1),     -- 黑卡
+	--      wSameDebitDtCnt         NVARCHAR(10),   -- 最終要顯示  '1/wHotelSameDebitDtCnt'
+	--      wDebitDt                DATETIME2(7),   -- 扣數日期/取消扣數日期
+	--      wExpCategory            NVARCHAR(5),    -- 消費類型
+	--      wIsDeposit              VARCHAR(1),     -- 按金
+	--      wCrtDt                  DATETIME2(7),   -- 創建日期
+	--      wTotalCost              NUMERIC(18,4),  -- 總成本（按金沒有成本）
+	--      wAmount                 NUMERIC(18,4),  -- 消費額
+	--      wAmountActual_CRM       NUMERIC(18,4),   -- 總值
+	--		wOccupancy			  INT			  -- 入住人數 OP#1049 新增入住人數欄位
+	--  )
+	--  SELECT * FROM @vResult;
+
     ------------------------------------------------------------------------------------------
 
     DECLARE @sStartDate             DATETIME2(7)    = '1990-01-01',             -- 缺省时最小日期
@@ -167,12 +169,13 @@ BEGIN
         wUseBlackCard           NCHAR(1),                   -- 黑卡
         wSameDebitDtCnt         VARCHAR(10),                -- 最終要顯示  '1/wSameDebitDtCnt'
         wExpCategory            NVARCHAR(200),              -- 消費類型 （其他消費的消費類型取Booking的消費類型及消費副類型）
-        wCrtDt                  DATETIME2(7),               -- 創建日期
+        wCrtDt                  DATETIME2(7),               -- 創建日期		
         -- using for joining eExpTran
         wBookingRid             BIGINT      DEFAULT -1,     -- eBooking.RowID
         wBookingDtlRid          BIGINT      DEFAULT -1,     -- Passenger or room
         wHotelChangeRid         BIGINT      DEFAULT -1,     -- For hotel
-        wPassengerSeqNo         INT         DEFAULT -1      -- For AirTicket、Heli's Passenger
+        wPassengerSeqNo         INT         DEFAULT -1,      -- For AirTicket、Heli's Passenger
+		wOccupancy				INT DEFAULT 0				-- 入住人數 OP#1049 新增入住人數欄位
     );
 
     PRINT CONCAT(N'開始', ' -- ', FORMAT(GETDATE(), @sDateTimeFormat));
@@ -284,10 +287,11 @@ BEGIN
             wUseBlackCard,
             wSameDebitDtCnt,
             wExpCategory,
-            wCrtDt,
+            wCrtDt,			
             wBookingRid,
             wBookingDtlRid,
             wHotelChangeRid
+			
         )
         SELECT 
             wBookingType = eb.wBookingType,
@@ -334,10 +338,10 @@ BEGIN
             wUseBlackCard = ferry.wUseBlackCard,
             wSameDebitDtCnt = '1',
             wExpCategory = NULL,
-            wCrtDt = ferry.wCrtDt,
+            wCrtDt = ferry.wCrtDt,			
             wBookingRid = eb.RowID,
             wBookingDtlRid = -1,
-            wHotelChangeRid = -1
+            wHotelChangeRid = -1			
         FROM dbo.eBookingFerry AS ferry
         INNER JOIN dbo.eBooking AS eb ON eb.RowID = ferry.wBookingRid AND eb.wBookingType = 'FERRY' AND ferry.wStatus = 'A'
         LEFT JOIN dbo.mTravelAgency AS ta ON ta.RowID = ferry.wTravelAgencyRid
@@ -971,6 +975,16 @@ BEGIN
         FROM dbo.mLookUp
         WHERE wType = 'BED_TYPE' AND wLangCd = @pLangCd;
 
+		-- OP#1132 房間消費狀態
+		SELECT wCode, wTitle
+		INTO #tmpRoomExpenseState
+		FROM dbo.mLookUp
+		WHERE wType = 'ROOM_EXPENSE_STATE'
+		AND wStatus = 'A' AND wLangCd = @pLangCd
+
+
+
+
         INSERT INTO #tmpResult (
             wBookingType,
             wDebitDt,
@@ -1017,7 +1031,8 @@ BEGIN
             wCrtDt,
             wBookingRid,
             wBookingDtlRid,
-            wHotelChangeRid
+            wHotelChangeRid,
+			wOccupancy --OP#1049 入住人數
         )
         SELECT
             wBookingType = eb.wBookingType,
@@ -1074,11 +1089,14 @@ BEGIN
                              N'房號：',        br.wRoomNo, char(10),
                              N'是否含早餐：',   IIF(br.wIncludeBreakfast = 'Y', N'是', N'否'), char(10),
                              N'確認號：',       br.wConfirmationNo, CHAR(10),
-							 N'房間消費: ', CASE br.wRoomExpenseState 
+							 N'房間消費: ', tmpres.wTitle -- OP#1132 
+							 /*-- OP#1132 修改前
+								N'房間消費: ', CASE br.wRoomExpenseState 
 											WHEN 'AL' THEN N'全鎖'
 											WHEN 'AP' THEN N'全開'
-											WHEN 'PP' THEN N'部分開'
-											ELSE '' END
+											WHEN 'PP' THEN N'部分開'											
+											ELSE '' END 
+							 */
 							 ),							
             wCustomer = N'',
 			wCustomerEName = N'',
@@ -1099,10 +1117,11 @@ BEGIN
             wUseBlackCard = hc.wUseMemeberCard,
             wSameDebitDtCnt = hc.wAction, -- 更改入住日期類型
             wExpCategory = NULL,
-            wCrtDt = br.wCrtDt,
+            wCrtDt = br.wCrtDt,			
             wBookingRid = bh.wBookingRid, -- 酒店的wBookingRid而不是房间的wBookingRid
             wBookingDtlRid = br.RowID,
-            wHotelChangeRid = hc.RowID
+            wHotelChangeRid = hc.RowID,
+			wOccupancy = br.wOccupancy --OP#1049 入住人數
         FROM dbo.eBookingRoom AS br
         INNER JOIN dbo.eBooking AS eb ON eb.RowID = br.wBookingRid AND eb.wBookingType = 'ROOM' AND br.wStatus = 'A'
         INNER JOIN dbo.eBookingHotel AS bh ON bh.RowID = br.wHotelBookingRid
@@ -1116,6 +1135,7 @@ BEGIN
         LEFT JOIN #vBedType AS bed ON bed.wCode = br.wBedType
         LEFT JOIN @vDebitCounter AS brdc ON brdc.RowID = eb.wDebitCounterRid -- 房間
         LEFT JOIN @vDebitCounter AS hcdc ON hcdc.RowID = hceb.wDebitCounterRid -- 更改入住日期
+		LEFT JOIN #tmpRoomExpenseState AS tmpres ON br.wRoomExpenseState = tmpres.wCode --OP#1132 房間消費狀態Tilte
         WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = eb.wDebitAgentCodeIn OR @pAgentCodeIn = hceb.wDebitAgentCodeIn)
 			AND (@pReqAgentCodeIn IS NULL OR @pReqAgentCodeIn = eb.wReqAgentCodeIn OR @pReqAgentCodeIn = hceb.wReqCounterRid)
             AND (@pDebitCounter IS NULL OR brdc.RowID IS NOT NULL OR hcdc.RowID IS NOT NULL)
@@ -1337,6 +1357,16 @@ BEGIN
         FROM dbo.mLookUp
         WHERE wType = 'ID_ISSUE_PLACE' AND wLangCd = @pLangCd;
 
+
+		--取票地點 OP#1116
+		SELECT mtcp.wCode, mtcp.wName
+		INTO #tempTicketCollectionPoint
+		FROM dbo.mTicketCollectionPoint AS mtcp
+		WHERE mtcp.wStatus = 'A'
+
+
+
+
         INSERT INTO #tmpResult (
             wBookingType,
             wDebitDt,
@@ -1408,7 +1438,8 @@ BEGIN
             wRouteString = NULL,
             wTicketType = NULL,
             wHotel = NULL,
-            wDetail = IIF(place.wTitle IS NULL, NUll, CONCAT(N'簽發地：', place.wTitle)),
+            wDetail = CONCAT(IIF(place.wTitle IS NULL, NUll, CONCAT(N'簽發地：', place.wTitle,  CHAR(10))),
+							 N'取票地點 ：', tmpemtc.wName), --OP#1116 新增取票地點
             wCustomer = N'',
 			wCustomerEName = N'',
             wBookingStatus = visa.wBookingStatus,
@@ -1434,6 +1465,8 @@ BEGIN
             wHotelChangeRid = -1
         FROM dbo.eBookingVisa AS visa
         INNER JOIN dbo.eBooking AS eb ON eb.RowID = visa.wBookingRid AND eb.wBookingType = 'Visa' AND visa.wStatus = 'A'
+		LEFT JOIN dbo.eVisaCollection vc ON vc.wBookingRid = visa.wBookingRid --OP#1116
+        LEFT JOIN #tempTicketCollectionPoint tmpemtc ON tmpemtc.wCode = vc.wTicCollPoint --OP#1116
         LEFT JOIN dbo.mTravelAgency AS ta ON ta.RowID = visa.wTravelAgencyRid
         LEFT JOIN #vIssuePlace AS place ON place.wCode = visa.wPlaceOfIssue
         LEFT JOIN @vDebitCounter AS dc ON dc.RowID = eb.wDebitCounterRid
@@ -1708,10 +1741,17 @@ BEGIN
             wDetail = CONCAT(N'服務類型：', CASE pickup.wServiceType 
                                            WHEN 'PU' THEN N'接機' 
                                            WHEN 'DO' THEN N'送機' 
-                                           WHEN 'EC' THEN N'快速通關' 
+                                           WHEN 'EC' THEN N'快速通關'
+										   --OP#1143 修改服務類型
+										   WHEN 'PNE' THEN N'接機-普通快速通關'
+										   WHEN 'DNE' THEN N'送機-普通快速通關'
+										   WHEN 'PVE' THEN N'接機-VIP快速通關'
+										   WHEN 'DVE' THEN N'送機-VIP快速通關'
                                            ELSE NULL END,
                              CHAR(10),
-                             N'顯示名稱：', pickup.wDisplayName),
+                             N'顯示名稱：', pickup.wDisplayName,
+							 CHAR(10),
+							 N'航班：', pickup.wFlightNo), --OP#1168 航班
             wCustomer = N'',
 			wCustomerEName = N'',
             wBookingStatus = pickup.wBookingStatus,
@@ -2796,7 +2836,8 @@ BEGIN
                 ELSE UPPER(r.wBookingType) END
             ) END
         ),
-        r.wCrtDt
+        r.wCrtDt,
+		ISNULL(r.wOccupancy, 0) AS wOccupancy --OP#1043 新增人數
     INTO #vResult
     FROM #tmpResult r
     INNER JOIN RollsMary.dbo.mAgent AS aDebit ON r.wDebitAgentCodeIn = aDebit.wAgentCodeIn
@@ -2914,13 +2955,14 @@ BEGIN
         r.wUseBlackCard,            -- 黑卡?
         r.wSameDebitDtCnt,          -- 最終要顯示  '1/wHotelSameDebitDtCnt'
         r.wDebitDt,
-        r.wExpCategory,             -- 消費類型
+        r.wExpCategory,            -- 消費類型
         r.wIsDeposit,               -- 按金
         r.wCrtDt,                   -- 創建日期
         wTotalCost        = IIF(r.wIsDeposit = 'Y', 0, ISNULL(ag.wTotalCost, r.wTotalCost)),      -- 總成本（按金沒有成本）
         wAmount           = IIF(r.wIsDeposit = 'Y', r.wAmount, ISNULL(ag.wAmount, r.wAmount)),    -- 消費額
-        wAmountActual_CRM = IIF(r.wIsDeposit = 'Y', r.wAmountActual_CRM, ISNULL(ag.wAmountActual_CRM, r.wAmountActual_CRM))   -- 總值
-    FROM #vResult AS r
+        wAmountActual_CRM = IIF(r.wIsDeposit = 'Y', r.wAmountActual_CRM, ISNULL(ag.wAmountActual_CRM, r.wAmountActual_CRM)),-- 總值
+		r.wOccupancy　--OP#1049 新增人數
+	FROM #vResult AS r
     LEFT JOIN #vAirTicketGroup AS ag ON ag.RowID = r.RowID AND ag.wMapBookingStatus = r.wMapBookingStatus -- 機票
     LEFT JOIN #vDepositGroup AS dg ON dg.RowID = r.RowID AND dg.wExpTranRid = r.wExpTranRid -- 按金
     WHERE (r.wIsDeposit = 'Y' AND dg.RowID IS NOT NULL) -- 按金
@@ -2965,6 +3007,12 @@ BEGIN
 
     IF OBJECT_ID('tempdb..#vResult') IS NOT NULL
         DROP TABLE #vResult;
+
+	IF OBJECT_ID('tempdb..#tmpRoomExpenseState') IS NOT NULL -- OP#1132房間消費
+		DROP TABLE #tmpRoomExpenseState;
+	IF OBJECT_ID('tempdb..#tempTicketCollectionPoint') IS NOT NULL --OP#1116 取票地點
+		DROP TABLE #tempTicketCollectionPoint
+
     PRINT CONCAT(N'結束', ' -- ', FORMAT(GETDATE(), @sDateTimeFormat));
 END
 GO

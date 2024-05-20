@@ -19,6 +19,7 @@ BEGIN
 	SET NOCOUNT ON;
 	IF @@trancount = 0
 		SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
+	
 
 	SET @pAgentCodeIn			= ISNULL(@pAgentCodeIn, '');
 	SET @pDebitCounter			= ISNULL(@pDebitCounter, '');
@@ -135,6 +136,7 @@ BEGIN
 		wHotelRegionName	= (SELECT TOP(1) wTitle FROM mLookUp WHERE wType = 'REGION' AND wLangCd = @pLangCd AND wCode = h.wRegion),	-- 酒店預訂地區
 		wHotelName			= h.wName, -- 酒店名稱
 		wHotelRoomName		= (SELECT TOP(1) wName FROM dbo.mHotelRoom WHERE RowID =  hci.wRoomRid),	-- 房間類型
+		wOccupancy			= br.wOccupancy,		  -- 入住人數 OP#1049 新增入住人數欄位
 		wAllotmentName		= (SELECT TOP(1) wName FROM dbo.mAllotmentGroup WHERE RowID = hci.wAllotmentGroupRid),		-- 配額名稱
 		wExtentRoom			= CASE WHEN hci.wExtent = 'Y' THEN N'是' ELSE N'否' END,		-- 是否續房
 		wCurrencyName		= (SELECT TOP(1) wTitle FROM dbo.mLookUp WHERE wType = 'CURRENCY' AND wLangCd = @pLangCd AND wCode = hci.wCurrCode),	-- 貨幣
