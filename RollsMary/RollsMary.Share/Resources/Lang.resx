@@ -15959,10 +15959,10 @@
     <value>人民幣</value>
   </data>
   <data name="type_CounterChipCode_CNYA" xml:space="preserve">
-    <value>人民幣A</value>
+    <value>港/人A</value>
   </data>
   <data name="type_CounterChipCode_CNYB" xml:space="preserve">
-    <value>人民幣B</value>
+    <value>港/人B</value>
   </data>
   <data name="type_CounterChipCode_HKD" xml:space="preserve">
     <value>港幣</value>
