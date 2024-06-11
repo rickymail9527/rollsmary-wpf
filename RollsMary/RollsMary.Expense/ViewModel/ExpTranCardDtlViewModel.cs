@@ -399,7 +399,14 @@ namespace RollsMary.Expense.ViewModel {
             _rtn = await _repository.SetExpTranCard(new List<GetExpTranCard_ByRowIDResult>() { ExpTranCardResult }, ((EditExpTranCardMessage)ParamIn).pActionType);
             if (_rtn.msg == "OK") {
 
-                Call_ExpenseSMSPreview(_rtn.wLst);
+                /*
+                    OP#1191
+                    客戶反應會有Exception Caught，所以，先暫時註解。
+                    主要原因，是因為找不到會員卡mAgentCard的資料
+                    mAgentCard table in SE PRD or LAB no data
+                 
+                 */
+                //Call_ExpenseSMSPreview(_rtn.wLst); //OP#1191 AgentCard SMS 註解
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 Run_CloseCommand();
             } else {
