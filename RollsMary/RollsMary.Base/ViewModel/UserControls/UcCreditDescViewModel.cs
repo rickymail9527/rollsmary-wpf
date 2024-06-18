@@ -216,7 +216,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public GetAgentPointExp_V2Result FDBS_V2_BF_TELB_POINT_wVietnam_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_TELB_POINT" && q.wCurrCode == "CNY" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
         //新增VND
         public GetAgentPointExp_V2Result FDBS_V2_BF_TELB_POINT_wVietnam_VND { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_TELB_POINT" && q.wCurrCode == "VND" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
-        //新增VND
+        //2024-06-02 新增PHP
         public GetAgentPointExp_V2Result FDBS_V2_BF_TELB_POINT_wVietnam_PHP {
             get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BF_TELB_POINT" && q.wCurrCode == "PHP" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } }
         }
