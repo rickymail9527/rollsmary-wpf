@@ -962,6 +962,28 @@
       <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptMTBRollingComm" Method="GetRptMTBRollingComm">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetRptMTBRollingCommResult">
+      <Column Name="AdmissionID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="Ratio" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wTelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="PitDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="Rolling" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="RollingC" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="RollingS" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="RollingI" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="RollingCI" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="RollingMI" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="CommRate" Type="System.Decimal" DbType="Decimal(12,6) NOT NULL" CanBeNull="false" />
+      <Column Name="Commission" Type="System.Decimal" DbType="Decimal(35,14)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetRptCustWinLoss" Method="GetRptCustWinLoss">
     <Parameter Name="pLocation" Type="System.String" DbType="VarChar(15)" />
     <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
@@ -993,6 +1015,7 @@
       <Column Name="rAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="rAgentCode_Old" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="rName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="rRollingAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="rWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="rWinLossHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="rStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
@@ -1008,28 +1031,6 @@
       <Column Name="rOwnerCName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
       <Column Name="ATARefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="ProgramName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetRptMTBRollingComm" Method="GetRptMTBRollingComm">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <ElementType Name="GetRptMTBRollingCommResult">
-      <Column Name="AdmissionID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
-      <Column Name="Ratio" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wTelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="PitDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
-      <Column Name="Rolling" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="RollingC" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="RollingS" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="RollingI" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="RollingCI" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="RollingMI" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="CommRate" Type="System.Decimal" DbType="Decimal(12,6) NOT NULL" CanBeNull="false" />
-      <Column Name="Commission" Type="System.Decimal" DbType="Decimal(35,14)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
