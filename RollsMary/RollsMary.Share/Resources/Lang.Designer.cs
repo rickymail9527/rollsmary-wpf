@@ -56622,6 +56622,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 人數.
+        /// </summary>
+        public static string txtQuerywOccupancy {
+            get {
+                return ResourceManager.GetString("txtQuerywOccupancy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 日誌日期.
         /// </summary>
         public static string txtQueryWorkLogDate {

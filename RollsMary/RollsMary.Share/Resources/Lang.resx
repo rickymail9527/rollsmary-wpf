@@ -9784,6 +9784,9 @@
   <data name="txtQueryClient" xml:space="preserve">
     <value>客戶</value>
   </data>
+  <data name="txtQuerywOccupancy" xml:space="preserve">
+    <value>人數</value>
+  </data>
   <data name="txtQueryCrtDt" xml:space="preserve">
     <value>建立日期</value>
   </data>
