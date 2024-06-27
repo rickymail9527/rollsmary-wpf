@@ -88,10 +88,14 @@
                         <GridViewColumn DisplayMemberBinding="{Binding wDestinationByCodeAndNameAndCity}" Header="{x:Static lang:Lang.txtQueryDestinationByName}" />
                         <!--  服務類型  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wServiceType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMPickupDropOffLst.Options}}" Header="{x:Static lang:Lang.txtQueryServiceType}" />
+                        <!--  顯示名稱  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wDisplayName}" Header="{x:Static lang:Lang.txtQueryPickupDisplayName}" />
                         <!--  使用日期  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wApplyDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryApplyDt}" />
                         <!--  總值  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryTotalAmt}" />
+                        <!--  總成本  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wTotalCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryTotalCost}" />
                         <!--  消費按金  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wDepositAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryDepositAmt}" />
                         <!--  客人姓名  -->

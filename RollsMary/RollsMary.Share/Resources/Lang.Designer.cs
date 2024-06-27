@@ -55695,6 +55695,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 顯示名稱.
+        /// </summary>
+        public static string txtQueryPickupDisplayName {
+            get {
+                return ResourceManager.GetString("txtQueryPickupDisplayName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 套票類型.
         /// </summary>
         public static string txtQueryPkgTypeCd {
@@ -56420,6 +56429,15 @@ namespace RollsMary.Share.Resources {
         public static string txtQueryTotalAmt {
             get {
                 return ResourceManager.GetString("txtQueryTotalAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總成本.
+        /// </summary>
+        public static string txtQueryTotalCost {
+            get {
+                return ResourceManager.GetString("txtQueryTotalCost", resourceCulture);
             }
         }
         
