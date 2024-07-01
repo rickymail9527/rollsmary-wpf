@@ -2044,7 +2044,8 @@ namespace CRM.Data.DataContext.BookingDataContext
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pReqAgentCodeIn, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTravelAgencyRid, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pOrderNo, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pApplyDt, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFromApplyDt, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToApplyDt, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pServiceType, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pPaymentMethod, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pBookingStatusXML, 
@@ -2053,7 +2054,7 @@ namespace CRM.Data.DataContext.BookingDataContext
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNo, pFromDebitDt, pToDebitDt, pDebitCounterRidXML, pReqDeptCode, pFollowUpDeptCode, pDebitAgentCodeIn, pReqAgentCodeIn, pTravelAgencyRid, pOrderNo, pApplyDt, pServiceType, pPaymentMethod, pBookingStatusXML, pSort, pLangCd, pPageSize, pPageNum);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNo, pFromDebitDt, pToDebitDt, pDebitCounterRidXML, pReqDeptCode, pFollowUpDeptCode, pDebitAgentCodeIn, pReqAgentCodeIn, pTravelAgencyRid, pOrderNo, pFromApplyDt, pToApplyDt, pServiceType, pPaymentMethod, pBookingStatusXML, pSort, pLangCd, pPageSize, pPageNum);
 			return ((ISingleResult<GetBookingPickUpLstResult>)(result.ReturnValue));
 		}
 	}

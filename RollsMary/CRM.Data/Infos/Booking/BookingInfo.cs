@@ -1214,7 +1214,9 @@ namespace CRM.Data.Infos.Booking {
             #region 時間轉換
             pRt.pFromDebitDt = pRt.pFromDebitDate.TryParse(pRt.pFromDebitDt);
             pRt.pToDebitDt = pRt.pToDebitDate.TryParse(pRt.pToDebitDt);
-            pRt.pApplyDt = pRt.pApplyDate.TryParse(pRt.pApplyDt);
+            //2024-06-28 Osborn fix, OP#1305
+            pRt.pFromApplyDt = pRt.pFromApplyDate.TryParse(pRt.pFromApplyDt);
+            pRt.pToApplyDt = pRt.pToApplyDate.TryParse(pRt.pToApplyDt);
             #endregion
 
             XElement _debitCounterRidXML = null;
@@ -1224,7 +1226,7 @@ namespace CRM.Data.Infos.Booking {
             XElement _bookingStatusXML = null;
             if (pRt.pBookingStatusXML?.Count > 0)
                 _bookingStatusXML = XElement.Parse(Transform.ToXML(pRt.pBookingStatusXML).InnerXml);
-
+            //2024-06-28 Osborn fix, OP#1305
             var _lst = this.CRM_Get(_dc => _dc.GetBookingPickUpLst(
                 pRt.pRefNo,
                 pRt.pFromDebitDt,
@@ -1236,7 +1238,8 @@ namespace CRM.Data.Infos.Booking {
                 pRt.pReqAgentCodeIn,
                 pRt.pTravelAgencyRid,
                 pRt.pOrderNo,
-                pRt.pApplyDt,
+                pRt.pFromApplyDt,
+                pRt.pToApplyDt,
                 pRt.pServiceType,
                 pRt.pPaymentMethod,
                 _bookingStatusXML,

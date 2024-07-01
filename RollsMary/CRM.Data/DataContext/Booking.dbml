@@ -7019,7 +7019,8 @@
     <Parameter Name="pReqAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pTravelAgencyRid" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pOrderNo" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pApplyDt" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pFromApplyDt" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToApplyDt" Type="System.DateTime" DbType="DateTime2" />
     <Parameter Name="pServiceType" Type="System.String" DbType="VarChar(3)" />
     <Parameter Name="pPaymentMethod" Type="System.String" DbType="VarChar(30)" />
     <Parameter Name="pBookingStatusXML" Type="System.Xml.Linq.XElement" DbType="Xml" />

@@ -61,7 +61,9 @@ namespace CRM.Booking.ViewModel {
         private string __reqAgentCodeInKey = string.Empty;
         private string __reqDeptCodeKey = string.Empty;
         private string __serviceTypeKey = string.Empty;
-        private DateTime? __applyDtKey;
+        //2024-06-28 Osborn fix, OP#1305
+        private DateTime? __fromApplyDtKey = DateTime.MinValue;
+        private DateTime? __toApplyDtKey = DateTime.MaxValue;
         private DateTime? __fromDebitDtKey = DateTime.MinValue;
         private DateTime? __toDebitDtKey = DateTime.MaxValue;
         private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
@@ -266,9 +268,11 @@ namespace CRM.Booking.ViewModel {
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
                     ExportToExcel.ExportFromListView<GetBookingPickUpLstResult>(pListView as ListView, list);
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 ShowMessage(DialogType.Error, e.Message);
-            } finally {
+            }
+            finally {
                 this.IsBusy = false;
             }
         }
@@ -287,7 +291,8 @@ namespace CRM.Booking.ViewModel {
                     // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
                     if (SearchStr != SearchPanelVM.GetSearchStr()) {
                         Run_Base_Command(CommandLst.SearchCommand);
-                    } else {
+                    }
+                    else {
                         this.IsBusy = true;
                         await this.LoadData();
                         this.IsBusy = false;
@@ -329,7 +334,8 @@ namespace CRM.Booking.ViewModel {
                 CityLst = _cityLst;
 
                 this.SearchPanelVM = this.GetSearchPanelVM();
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
         }
@@ -357,11 +363,13 @@ namespace CRM.Booking.ViewModel {
                     UcPagerVM.RecordCount = list.First()?.wRecordCount ?? 0;
 
                     SearchPanelVM.ShowShortSearchPanel();
-                } else {
+                }
+                else {
                     BookingPickUpLst?.Clear();
                     UcPagerVM.RecordCount = 0;
                 }
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
         }
@@ -378,13 +386,17 @@ namespace CRM.Booking.ViewModel {
                 pReqAgentCodeIn = __reqAgentCodeInKey,
                 pTravelAgencyRid = __travelAgencyRidKey,
                 pOrderNo = __orderNoKey,
-                pApplyDt = __applyDtKey,
+                //2024-06-28 Osborn fix, OP#1305
+                pFromApplyDt = __fromApplyDtKey,
+                pToApplyDt = __toApplyDtKey,
                 pServiceType = __serviceTypeKey,
                 pPaymentMethod = __paymentMethodKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
                 pFromDebitDate = __fromDebitDtKey?.ToString(ConstantString.STR_DATETIME),
                 pToDebitDate = __toDebitDtKey?.ToString(ConstantString.STR_DATETIME),
-                pApplyDate = __applyDtKey?.ToString(ConstantString.STR_DATETIME),
+                //2024-06-28 Osborn fix, OP#1305
+                pFromApplyDate = __fromApplyDtKey?.ToString(ConstantString.STR_DATETIME),
+                pToApplyDate = __toApplyDtKey?.ToString(ConstantString.STR_DATETIME),
                 bSort = SortedCustomQueryColumn,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
@@ -411,30 +423,41 @@ namespace CRM.Booking.ViewModel {
                     if (!string.IsNullOrEmpty(_sort)) {
                         if (_sort.IndexOf("|txtDebitDt_DESC|") == 0) {//wSvCtrCode
                             list = list.OrderByDescending(s => s.wDebitDt).ToArray();
-                        } else if (_sort.IndexOf("|txtDebitDt|") == 0) {
+                        }
+                        else if (_sort.IndexOf("|txtDebitDt|") == 0) {
                             list = list.OrderBy(s => s.wDebitDt).ToArray();
-                        } else if (_sort.IndexOf("|txtTotalAmt_DESC|") == 0) {//wValidDate
+                        }
+                        else if (_sort.IndexOf("|txtTotalAmt_DESC|") == 0) {//wValidDate
                             list = list.OrderByDescending(s => s.wTotalAmt).ToArray();
-                        } else if (_sort.IndexOf("|txtTotalAmt|") == 0) {
+                        }
+                        else if (_sort.IndexOf("|txtTotalAmt|") == 0) {
                             list = list.OrderBy(s => s.wTotalAmt).ToArray();
-                        } else if (_sort.IndexOf("|wOrderNumber_DESC|") == 0) { //wTicketType
+                        }
+                        else if (_sort.IndexOf("|wOrderNumber_DESC|") == 0) { //wTicketType
                             list = list.OrderByDescending(s => s.wOrderNo).ToArray();
-                        } else if (_sort.IndexOf("|wOrderNumber|") == 0) {
+                        }
+                        else if (_sort.IndexOf("|wOrderNumber|") == 0) {
                             list = list.OrderBy(s => s.wOrderNo).ToArray();
-                        } else if (_sort.IndexOf("|wDebitClient|") == 0) {
+                        }
+                        else if (_sort.IndexOf("|wDebitClient|") == 0) {
                             list = list.OrderBy(s => s.wDebitClientName).ToArray();
-                        } else if (_sort.IndexOf("|wUpdByCName_DESC|") == 0) { //wUpdBy
+                        }
+                        else if (_sort.IndexOf("|wUpdByCName_DESC|") == 0) { //wUpdBy
                             list = list.OrderByDescending(s => s.wUpdByCName).ToArray();
-                        } else if (_sort.IndexOf("|wUpdByCName|") == 0) {
+                        }
+                        else if (_sort.IndexOf("|wUpdByCName|") == 0) {
                             list = list.OrderBy(s => s.wUpdByCName).ToArray();
-                        } else if (_sort.IndexOf("|wUpdDt|") == 0) {
+                        }
+                        else if (_sort.IndexOf("|wUpdDt|") == 0) {
                             list = list.OrderBy(s => s.wUpdDt).ToArray();
                         }
                     }
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
-            } else {
+            }
+            else {
                 if (_rp != null)
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
@@ -470,7 +493,8 @@ namespace CRM.Booking.ViewModel {
                     long _wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
                     if (_wUpdBy <= 0) {
                         throw new ArgumentException(Lang.global_msgMissActionCode);
-                    } else {
+                    }
+                    else {
                         this.IsBusy = true;
 
                         var _rt = new ActionBookingPickUpRt {
@@ -486,13 +510,16 @@ namespace CRM.Booking.ViewModel {
                         var _rp = await Task.Run(() => __repository.ActionBookingPickUp(_rt, ActionType.DELETE));
                         if (_rp.msg != "OK") {
                             ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking PickUp Delete", ActionType.DELETE.ToString(), _rp.msg));
-                        } else {
+                        }
+                        else {
                             await this.LoadData();
                         }
                     }
-                } catch (Exception e) {
+                }
+                catch (Exception e) {
                     ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking PickUp Delete", e.Message));
-                } finally {
+                }
+                finally {
                     IsBusy = false;
                 }
             }
@@ -525,15 +552,19 @@ namespace CRM.Booking.ViewModel {
                     bRowID = result.wBookingRid,
                     bRefNo = "SMS_CRM_PICKUPDROPOFF"
                 }, true);
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - Booking PickUp", e.Message));
-            } finally {
+            }
+            finally {
                 IsBusy = false;
             }
         }
 
         private void GetFilterResult(bool pIsInit) {
-            __applyDtKey = null;
+            //2024-06-28 Osborn fix, OP#1305
+            __fromApplyDtKey = null;
+            __toApplyDtKey = null;
             __bookingStatusXMLKeys = new List<MultipleSelection<string>>();
             __debitAgentCodeInKey = null;
             __debitCounterRidXMLKeys = new List<MultipleSelection<long>>();
@@ -564,9 +595,11 @@ namespace CRM.Booking.ViewModel {
 
                 if (SearchPanelVM.UcDateTimePeriodVM.wToDate != null)
                     __toDebitDtKey = SearchPanelVM.UcDateTimePeriodVM.wToDate.Value.Date.AddDays(1).AddMilliseconds(-1);
-
-                if (SearchPanelVM.UcDateVM.wDate != null)
-                    __applyDtKey = SearchPanelVM.UcDateVM.wDate.Value.Date;
+                //2024-06-28 Osborn fix, OP#1305
+                if (SearchPanelVM.UcDateTimePeriod2VM.wFmDate != null)
+                    __fromApplyDtKey = SearchPanelVM.UcDateTimePeriod2VM.wFmDate.Value.Date;
+                if (SearchPanelVM.UcDateTimePeriod2VM.wToDate != null)
+                    __toApplyDtKey = SearchPanelVM.UcDateTimePeriod2VM.wToDate.Value.Date.AddDays(1).AddMilliseconds(-1);
 
                 SearchPanelVM.UcList1VM.ItemList.Where(item => item.IsSelected).Foreach(item => __debitCounterRidXMLKeys.Add(new MultipleSelection<long> { SelectionItem = long.Parse(item.Key) }));
 
@@ -682,16 +715,17 @@ namespace CRM.Booking.ViewModel {
                     pParentPanel = ParentPanel.NormalPanel,
                     pText_Text = Lang.txtQueryOrderNo
                 });
-
+            //2024-06-28 Osborn fix, OP#1305
             _spvm.SearchPanelModel.Add(
                 new SearchPanelModel {
-                    pName = "pApplyDt",
-                    pControl = SearchControl.Date,
+                    pName = "pFromApplyDt",
+                    pControl = SearchControl.DateTimePeriod2,
                     pSeq = 10,
                     pVisibility = true,
                     pParentPanel = ParentPanel.NormalPanel,
-                    pDate_DateText = Lang.txtQueryApplyDt,
-                    pDateIsShowDate = true
+                    pDatePeriod_txtDatePeriod = Lang.txtQueryApplyDt,
+                    pDatePeriod_IsShowDateShift = false,
+                    pDatePeriod_IsShowTime = false
                 });
 
             _spvm.SearchPanelModel.Add(
@@ -810,7 +844,8 @@ namespace CRM.Booking.ViewModel {
                     _item.PropertyChanged -= OnUcList8VMItemPropertyChanged;
                     _item.PropertyChanged += OnUcList8VMItemPropertyChanged;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }
         }
@@ -837,7 +872,8 @@ namespace CRM.Booking.ViewModel {
                 Run_Base_Command(CommandLst.SearchCommand);
 
                 this.__isResetSearchDone = true;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }
         }

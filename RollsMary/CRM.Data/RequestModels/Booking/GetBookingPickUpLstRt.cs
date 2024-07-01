@@ -35,9 +35,12 @@ namespace CRM.Data.RequestModels.Booking {
 
         [DataMember]
         public string pOrderNo { get; set; }
-
+        //2024-06-28 Osborn fix, OP#1305
         [DataMember]
-        public DateTime? pApplyDt { get; set; }
+        public DateTime? pFromApplyDt { get; set; }
+        //2024-06-28 Osborn fix, OP#1305
+        [DataMember]
+        public DateTime? pToApplyDt { get; set; }
 
         [DataMember]
         public string pServiceType { get; set; }
@@ -54,7 +57,11 @@ namespace CRM.Data.RequestModels.Booking {
         [DataMember]
         public string pToDebitDate { get; set; }
 
+        //2024-06-28 Osborn fix, OP#1305
         [DataMember]
-        public string pApplyDate { get; set; }
+        public string pFromApplyDate { get; set; }
+        //2024-06-28 Osborn fix, OP#1305
+        [DataMember]
+        public string pToApplyDate { get; set; }
     }
 }
