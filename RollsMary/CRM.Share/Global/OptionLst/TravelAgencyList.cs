@@ -97,5 +97,9 @@ namespace CRM.Share.Global.OptionLst {
         public static ObservableCollection<Option> GetTravelPkgTravelAgencyLst() {
             return GetTravelAgencyLst(item => item.wIsTravelPac == 'Y');
         }
+        //2024-07-18 Osborn add , OP#1306
+        public static ObservableCollection<Option> GetGolfCoursTravelAgencyLst() {
+            return GetTravelAgencyLst(item => item.wIsPickup == 'Y');
+        }
     }
 }

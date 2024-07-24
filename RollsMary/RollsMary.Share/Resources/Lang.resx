@@ -9940,6 +9940,12 @@
   <data name="txtQueryUseAgencyAllotment" xml:space="preserve">
     <value>使用外館酒店</value>
   </data>
+  <data name="txtQueryGolfCourse" xml:space="preserve">
+    <value>球場</value>
+  </data>
+  <data name="txtQueryGolfHoles" xml:space="preserve">
+    <value>洞</value>
+  </data>
   <data name="txtQuestionnaireForm" xml:space="preserve">
     <value>問卷調查表</value>
   </data>
@@ -10455,6 +10461,9 @@
   </data>
   <data name="txtRoomToArrange" xml:space="preserve">
     <value>安排數量</value>
+  </data>
+  <data name="txtGolfBookingLst" xml:space="preserve">
+    <value>高爾夫預訂列表</value>
   </data>
   <data name="txtRootList" xml:space="preserve">
     <value>一級菜單</value>
@@ -15156,6 +15165,9 @@
   </data>
   <data name="typeROOMSELLINGPRICEANDCOSTLST_Core" xml:space="preserve">
     <value>房間價格及成本管理</value>
+  </data>
+  <data name="typeGOLFBOOKING_Core" xml:space="preserve">
+    <value>高爾夫預訂</value>
   </data>
   <data name="typeROPERATECAPITALTRANMRPT_Report" xml:space="preserve">
     <value>股東個人交貨月報表</value>
@@ -35478,5 +35490,26 @@
   </data>
   <data name="txtVIPExpeditedClearance" xml:space="preserve">
     <value>VIP快速通關</value>
+  </data>
+  <data name="typeGOLFBOOKINGLST_Core" xml:space="preserve">
+    <value>高爾夫預訂管理</value>
+  </data>
+  <data name="typeGOLFBOOKINGDETAILS_Core" xml:space="preserve">
+    <value>高爾夫預訂資料</value>
+  </data>
+  <data name="txtGolfCourseExp" xml:space="preserve">
+    <value>球場費用</value>
+  </data>
+  <data name="txtGolfDrivingRangeExp" xml:space="preserve">
+    <value>練習場費用</value>
+  </data>
+  <data name="txtTeeOffDt" xml:space="preserve">
+    <value>開球時間</value>
+  </data>
+  <data name="txtGolfOtherExp" xml:space="preserve">
+    <value>高爾夫其他費</value>
+  </data>
+  <data name="wGolfExpType" xml:space="preserve">
+    <value>類型</value>
   </data>
 </root>

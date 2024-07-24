@@ -895,6 +895,7 @@
         public const string HOTELBOOKINGLST = "HOTELBOOKINGLST";
         public const string ROOMBOOKINGLST = "ROOMBOOKINGLST";
         public const string ROOMBOOKINGDETAILS = "ROOMBOOKINGDETAILS";
+        
         public const string TRAVELAGENCYINVOICEDTL = "TRAVELAGENCYINVOICEDTL";
         public const string TRAVELAGENCYINVOICELST = "TRAVELAGENCYINVOICELST";
         public const string HOTELBOOKINGDTL = "HOTELBOOKINGDTL";
@@ -1433,5 +1434,9 @@
 
         // ReferrerProfile
         public const string SUNERP_REFERRERPROFILE = "SUNERP_REFERRERPROFILE";
+
+        //GOLF
+        public const string GOLFBOOKINGLST = "GOLFBOOKINGLST";
+        public const string GOLFBOOKINGDETAILS = "GOLFBOOKINGDETAILS";
     }
 }

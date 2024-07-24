@@ -165,6 +165,9 @@
     <Compile Include="Extend\Booking\GetBookingCheckInServiceResult.cs" />
     <Compile Include="Extend\Booking\GetBookingFerryByBookingRidResult.cs" />
     <Compile Include="Extend\Booking\GetBookingFerryResult.cs" />
+    <Compile Include="Extend\Booking\GetBookingGolfCourseByBookingRidResult.cs" />
+    <Compile Include="Extend\Booking\GetBookingGolfCourseLstResult.cs" />
+    <Compile Include="Extend\Booking\GetBookingGolfCourseResult.cs" />
     <Compile Include="Extend\Booking\GetBookingHeliLstResult.cs" />
     <Compile Include="Extend\Booking\GetBookingHotelResult.cs" />
     <Compile Include="Extend\Booking\GetBookingLeadingByTravelPkgRidResult.cs" />
@@ -276,6 +279,7 @@
     <Compile Include="RequestModels\Booking\ActionBookingAdditionalExpensesRt.cs" />
     <Compile Include="RequestModels\Booking\ActionBookingAirTicketRt.cs" />
     <Compile Include="RequestModels\Booking\ActionBookingFerryRt.cs" />
+    <Compile Include="RequestModels\Booking\ActionBookingGolfCourseRt.cs" />
     <Compile Include="RequestModels\Booking\ActionBookingHeliRt.cs" />
     <Compile Include="RequestModels\Booking\ActionBookingHotelRt.cs" />
     <Compile Include="RequestModels\Booking\ActionBookingLeadingRt.cs" />
@@ -312,6 +316,9 @@
     <Compile Include="RequestModels\Booking\GetBookingByCashTransferRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingFerryByBookingRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingFerryTicketsAllotmentLstRt.cs" />
+    <Compile Include="RequestModels\Booking\GetBookingGolfCourseByBookingRidRt.cs" />
+    <Compile Include="RequestModels\Booking\GetBookingGolfCourseRt.cs" />
+    <Compile Include="RequestModels\Booking\GetBookingGolfCourseLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingHeliLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingHotelByBookingRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingHotelOfSunTripRt.cs" />

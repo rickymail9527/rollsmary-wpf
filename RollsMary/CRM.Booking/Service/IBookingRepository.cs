@@ -418,5 +418,15 @@ namespace CRM.Booking.Service {
         GetAirportListForBookingRp GetAirportList(GetAirportListForBookingRt pRt);
 
         GetHotelListRp GetHotelList(GetHotelListRt pRt);
+
+        #region 高爾夫
+        ActionBookingGolfCourseRp ActionBookingGolfCourse(ActionBookingGolfCourseRt pRt, ActionType pType);
+
+        GetBookingGolfCourseRp GetBookingGolftCourseByRequestRid(GetBookingGolfCourseRt pRt);
+
+        GetBookingGolfCourseLstRp GetBookingGolfCourseLst(GetBookingGolfCourseLstRt pRt);
+
+        GetBookingGolfCourseByBookingRidRp GetBookingGolfCourseByBookingRid(GetBookingGolfCourseByBookingRidRt pRt);
+        #endregion
     }
 }

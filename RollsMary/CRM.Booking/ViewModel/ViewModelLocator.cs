@@ -77,6 +77,8 @@ namespace CRM.Booking.ViewModel {
             SimpleIoc.Default.Register<UcRelatedCashTransferViewModel>();
             SimpleIoc.Default.Register<ReqBookingManagementViewModel>();
             SimpleIoc.Default.Register<CashTransferRefundLstViewModel>();
+            SimpleIoc.Default.Register<GolfBookingLstViewModel>();
+            SimpleIoc.Default.Register<GolfBookingDtlViewModel>();
         }
 
         #region AllotmentsofFerryRecord
@@ -583,9 +585,20 @@ namespace CRM.Booking.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
-
-
-
+        #region Golf
+        internal static GolfBookingLstViewModel GolfBookingLstViewMain(string pKey) {
+            string _key = Func.Get_RealKey<GolfBookingLstViewModel>(pKey);
+            GolfBookingLstViewModel _vm = ServiceLocator.Current.GetInstance<GolfBookingLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        internal static GolfBookingDtlViewModel GolfBookingDtlViewMain(string pKey) {
+            string _key = Func.Get_RealKey<GolfBookingDtlViewModel>(pKey);
+            GolfBookingDtlViewModel _vm = ServiceLocator.Current.GetInstance<GolfBookingDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        #endregion
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -648,6 +661,8 @@ namespace CRM.Booking.ViewModel {
             SimpleIoc.Default.Unregister<UcRelatedCashTransferViewModel>();
             SimpleIoc.Default.Unregister<ReqBookingManagementViewModel>();
             SimpleIoc.Default.Unregister<CashTransferRefundLstViewModel>();
+            SimpleIoc.Default.Unregister<GolfBookingLstViewModel>();
+            SimpleIoc.Default.Unregister<GolfBookingDtlViewModel>();
         }
     }
 }

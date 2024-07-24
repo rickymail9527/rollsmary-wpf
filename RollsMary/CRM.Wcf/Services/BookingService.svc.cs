@@ -25,7 +25,8 @@ namespace CRM.Wcf.Services {
                 _result = pMethod.Invoke(_info);
 
                 pMsg = string.IsNullOrWhiteSpace(pMsg) ? "OK" : pMsg;
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 _result = default(TResult);
 
                 pMsg = $"{e.Message}{pMsg}";
@@ -43,7 +44,8 @@ namespace CRM.Wcf.Services {
                 _result = pMethod.Invoke(_info);
 
                 pMsg = string.IsNullOrWhiteSpace(pMsg) ? "OK" : pMsg;
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 _result = default(TResult);
 
                 pMsg = $"{e.Message}{pMsg}";
@@ -2186,6 +2188,52 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
+        #endregion
+        #region 高爾夫
+        public ActionBookingGolfCourseRp ActionBookingGolfCourse(ActionBookingGolfCourseRt pRt, ActionType pType) {
+            var _rp = new ActionBookingGolfCourseRp();
+            var _msg = string.Empty;
+            int? _errCode = 0;
+            long? _bookingRid = pRt.pBookingResult.RowID;
+            long? _golfBookingRid = pRt.pBookingGolfCourseResult.RowID;
+
+            this.Invoke(_info => _info.ActionBookingGolfCourse(pRt, pType, ref _errCode, ref _msg, ref _bookingRid, ref _golfBookingRid), ref _msg);
+            _rp.wBookingRid = _bookingRid.GetValueOrDefault(0);
+            _rp.wGolfBookingRid = _golfBookingRid.GetValueOrDefault(0);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetBookingGolfCourseLstRp GetBookingGolfCourseLst(GetBookingGolfCourseLstRt pRt) {
+            var _rp = new GetBookingGolfCourseLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetBookingGolfCourseLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetBookingGolfCourseRp GetBookingGolfCourseByRequestRid(GetBookingGolfCourseRt pRt) {
+            var _rp = new GetBookingGolfCourseRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetBookingGolfCourseByRequestRid(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+        public GetBookingGolfCourseByBookingRidRp GetBookingGolfCourseByBookingRid(GetBookingGolfCourseByBookingRidRt pRt) {
+            var _rp = new GetBookingGolfCourseByBookingRidRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetBookingGolfCourseByBookingRid(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
         #endregion
     }
 }

@@ -37599,6 +37599,42 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 高爾夫預訂列表.
+        /// </summary>
+        public static string txtGolfBookingLst {
+            get {
+                return ResourceManager.GetString("txtGolfBookingLst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 球場費用.
+        /// </summary>
+        public static string txtGolfCourseExp {
+            get {
+                return ResourceManager.GetString("txtGolfCourseExp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 練習場費用.
+        /// </summary>
+        public static string txtGolfDrivingRangeExp {
+            get {
+                return ResourceManager.GetString("txtGolfDrivingRangeExp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 高爾夫其他費.
+        /// </summary>
+        public static string txtGolfOtherExp {
+            get {
+                return ResourceManager.GetString("txtGolfOtherExp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Google Translate.
         /// </summary>
         public static string txtGoogleTranslate {
@@ -55191,6 +55227,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 球場.
+        /// </summary>
+        public static string txtQueryGolfCourse {
+            get {
+                return ResourceManager.GetString("txtQueryGolfCourse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 洞.
+        /// </summary>
+        public static string txtQueryGolfHoles {
+            get {
+                return ResourceManager.GetString("txtQueryGolfHoles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 集團轉碼.
         /// </summary>
         public static string txtQueryGroupRollingHKD {
@@ -66015,6 +66069,15 @@ namespace RollsMary.Share.Resources {
         public static string txtTechnologyResearch {
             get {
                 return ResourceManager.GetString("txtTechnologyResearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 開球時間.
+        /// </summary>
+        public static string txtTeeOffDt {
+            get {
+                return ResourceManager.GetString("txtTeeOffDt", resourceCulture);
             }
         }
         
@@ -77962,6 +78025,33 @@ namespace RollsMary.Share.Resources {
         public static string typeGIFTTRANRPT_Report {
             get {
                 return ResourceManager.GetString("typeGIFTTRANRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 高爾夫預訂.
+        /// </summary>
+        public static string typeGOLFBOOKING_Core {
+            get {
+                return ResourceManager.GetString("typeGOLFBOOKING_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 高爾夫預訂資料.
+        /// </summary>
+        public static string typeGOLFBOOKINGDETAILS_Core {
+            get {
+                return ResourceManager.GetString("typeGOLFBOOKINGDETAILS_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 高爾夫預訂管理.
+        /// </summary>
+        public static string typeGOLFBOOKINGLST_Core {
+            get {
+                return ResourceManager.GetString("typeGOLFBOOKINGLST_Core", resourceCulture);
             }
         }
         
@@ -95073,6 +95163,15 @@ namespace RollsMary.Share.Resources {
         public static string wGiftUsedValue {
             get {
                 return ResourceManager.GetString("wGiftUsedValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 類型.
+        /// </summary>
+        public static string wGolfExpType {
+            get {
+                return ResourceManager.GetString("wGolfExpType", resourceCulture);
             }
         }
         

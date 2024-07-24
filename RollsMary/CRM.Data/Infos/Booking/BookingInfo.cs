@@ -3866,7 +3866,105 @@ namespace CRM.Data.Infos.Booking {
         }
         #endregion
 
+        //2024-07-03 Osborn add, OP#1306
+        #region 高爾夫
+        public List<ActionBookingGolfCourseResult> ActionBookingGolfCourse(ActionBookingGolfCourseRt pRt, ActionType pType, ref int? pErrCode, ref string pMsg, ref long? pBookingRid, ref long? pGolfBookingRid) {
 
+            #region 時間轉換
+            this.CastBookingResultDateTime(pRt.pBookingResult);
+
+            if (pRt.pBookingGolfCourseResult != null) {
+                pRt.pBookingGolfCourseResult.wApplyDate = pRt.pBookingGolfCourseResult.wApplyDt.TryParse(pRt.pBookingGolfCourseResult.wApplyDate);
+                pRt.pBookingGolfCourseResult.wTeeOffDate = pRt.pBookingGolfCourseResult.wTeeOffDt.TryParse(pRt.pBookingGolfCourseResult.wTeeOffDate);
+            }
+            #endregion
+
+            XElement pXMLBooking = this.CastToXML(pRt.pBookingResult, "DataSet", "SetBookingResult");
+            XElement pXMLBookingGolf = this.CastToXML(pRt.pBookingGolfCourseResult, "DataSet", "Record");
+
+            long? _bookingRid = pBookingRid;
+            long? _golfBookingRid = pGolfBookingRid;
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            var _lst = this.CRM_Set(_dc => _dc.ActionBookingGolfCourse(
+                pXMLBooking,
+                pXMLBookingGolf,
+                null,
+                null,
+                null,
+                Utils.ParseActionType(pType),
+                pRt.bMainCompNo,
+                pRt.bNonceToken,
+                ref _bookingRid,
+                ref _golfBookingRid,
+                ref _errCode,
+                ref _msg
+            ), pRt, ref _msg);
+
+            pBookingRid = _bookingRid;
+            pGolfBookingRid = _golfBookingRid;
+            pErrCode = _errCode;
+            pMsg = _msg;
+
+            return _lst;
+        }
+        public List<GetBookingGolfCourseLstResult> GetBookingGolfCourseLst(GetBookingGolfCourseLstRt pRt, ref string pMsg) {
+            #region 時間轉換
+            pRt.pFromDebitDt = pRt.pFromDebitDate.TryParse(pRt.pFromDebitDt);
+            pRt.pToDebitDt = pRt.pToDebitDate.TryParse(pRt.pToDebitDt);
+            pRt.pFromApplyDt = pRt.pFromApplyDate.TryParse(pRt.pFromApplyDt);
+            pRt.pToApplyDt = pRt.pToApplyDate.TryParse(pRt.pToApplyDt);
+            #endregion
+
+            XElement _debitCounterRidXML = null;
+            if (pRt.pDebitCounterRidXML?.Count > 0)
+                _debitCounterRidXML = XElement.Parse(Transform.ToXML(pRt.pDebitCounterRidXML).InnerXml);
+
+            XElement _bookingStatusXML = null;
+            if (pRt.pBookingStatusXML?.Count > 0)
+                _bookingStatusXML = XElement.Parse(Transform.ToXML(pRt.pBookingStatusXML).InnerXml);
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingGolfCourseLst(
+                pRt.pRefNo,
+                pRt.pFromDebitDt,
+                pRt.pToDebitDt,
+                _debitCounterRidXML,
+                pRt.pReqDeptCode,
+                pRt.pFollowUpDeptCode,
+                pRt.pDebitAgentCodeIn,
+                pRt.pReqAgentCodeIn,
+                pRt.pTravelAgencyRid,
+                pRt.pOrderNo,
+                pRt.pGolfCourse,
+                pRt.pFromApplyDt,
+                pRt.pToApplyDt,
+                pRt.pGolfExpType,
+                pRt.pPaymentMethod,
+                _bookingStatusXML,
+                pRt.bSort,
+                pRt.bLangCd,
+                pRt.bPageSize,
+                pRt.bPageNum
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+        public List<GetBookingGolfCourseResult> GetBookingGolfCourseByRequestRid(GetBookingGolfCourseRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingGolfCourse(
+                pRt.pRequestRid
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+        public List<GetBookingGolfCourseByBookingRidResult> GetBookingGolfCourseByBookingRid(GetBookingGolfCourseByBookingRidRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingGolfCourseByBookingRid(
+                pRt.pBookingRid,
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+        #endregion
         #region Private XML Method
         private XElement CastToXML<T>(T pResult, string pRootName, string pNodeName) where T : class {
             XElement _xml = null;

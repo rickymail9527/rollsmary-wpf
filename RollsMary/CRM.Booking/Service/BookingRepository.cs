@@ -810,5 +810,23 @@ namespace CRM.Booking.Service {
         public GetHotelListRp GetHotelList(GetHotelListRt pRt) {
             return this.Invoke(_client => _client.GetHotelList(pRt));
         }
+
+        #region 高爾夫
+        public ActionBookingGolfCourseRp ActionBookingGolfCourse(ActionBookingGolfCourseRt pRt, ActionType pType) {
+            return this.Invoke(_client => _client.ActionBookingGolfCourse(pRt, pType));
+        }
+
+        public GetBookingGolfCourseRp GetBookingGolftCourseByRequestRid(GetBookingGolfCourseRt pRt) {
+            return this.Invoke(_client => _client.GetBookingGolfCourseByRequestRid(pRt));
+        }
+
+        public GetBookingGolfCourseLstRp GetBookingGolfCourseLst(GetBookingGolfCourseLstRt pRt) {
+            return this.Invoke(_client => _client.GetBookingGolfCourseLst(pRt));
+        }
+
+        public GetBookingGolfCourseByBookingRidRp GetBookingGolfCourseByBookingRid(GetBookingGolfCourseByBookingRidRt pRt) {
+            return this.Invoke(_client => _client.GetBookingGolfCourseByBookingRid(pRt));
+        }
+        #endregion
     }
 }

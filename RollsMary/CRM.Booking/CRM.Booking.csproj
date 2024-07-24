@@ -82,8 +82,8 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
-    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\netstandard1.0\System.ValueTuple.dll</HintPath>
+    <Reference Include="System.ValueTuple, Version=4.0.2.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.4.0\lib\netstandard1.0\System.ValueTuple.dll</HintPath>
     </Reference>
     <Reference Include="System.Web" />
     <Reference Include="System.Windows.Forms" />
@@ -183,6 +183,8 @@
     <Compile Include="ViewModel\DeptRequestRoom\SunTripBookingHotelViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\WeekCalendarViewModel.cs" />
     <Compile Include="ViewModel\ReqBookingManagementViewModel.cs" />
+    <Compile Include="ViewModel\GolfBookingDtlViewModel.cs" />
+    <Compile Include="ViewModel\GolfBookingLstViewModel.cs" />
     <Compile Include="ViewModel\TravelAgencyInvoiceLstViewModel.cs" />
     <Compile Include="ViewModel\BookingTravelPackageLstViewModel.cs" />
     <Compile Include="ViewModel\BookingTravelPackageDtlViewModel.cs" />
@@ -298,6 +300,12 @@
     </Compile>
     <Compile Include="View\ReqBookingManagementView.xaml.cs">
       <DependentUpon>ReqBookingManagementView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\GolfBookingDtlView.xaml.cs">
+      <DependentUpon>GolfBookingDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\GolfBookingLstView.xaml.cs">
+      <DependentUpon>GolfBookingLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\TravelAgencyInvoiceLstView.xaml.cs">
       <DependentUpon>TravelAgencyInvoiceLstView.xaml</DependentUpon>
@@ -573,6 +581,14 @@
     <Page Include="View\ReqBookingManagementView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\GolfBookingDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\GolfBookingLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\TravelAgencyInvoiceLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -933,6 +949,9 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.ActionBookingFerryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.ActionBookingGolfCourseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.ActionBookingHeliRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1069,6 +1088,15 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetBookingFerryTicketsAllotmentLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetBookingGolfCourseByBookingRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetBookingGolfCourseLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetBookingGolfCourseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetBookingHeliByBookingRidRp.datasource">

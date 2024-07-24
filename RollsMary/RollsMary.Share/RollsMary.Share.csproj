@@ -127,6 +127,7 @@
     <Compile Include="Global\OptionLst\ChipTranOnTypeLst.cs" />
     <Compile Include="Global\OptionLst\CiscoDeviceLst.cs" />
     <Compile Include="Global\OptionLst\AgentCardCreditIdentLst.cs" />
+    <Compile Include="Global\OptionLst\CRM\CRMGolfExpTypeLst.cs" />
     <Compile Include="Global\OptionLst\Financial\MTBChipServiceTypeLst.cs" />
     <Compile Include="Global\OptionLst\Financial\MTBChipSourceTypeLst.cs" />
     <Compile Include="Global\OptionLst\MTBExchangeTranTypeLst.cs" />
