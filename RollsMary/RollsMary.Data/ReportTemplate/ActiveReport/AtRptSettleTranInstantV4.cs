@@ -347,7 +347,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrinkMthIntPoint_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFDrinkMthIntPoint_Viet_USD.Value = item.wRpt_Viet_USD;
                         txtBFDrinkMthIntPoint_Viet_VND.Value = item.wRpt_Viet_VND;
-                        //txtBFDrinkMthIntPoint_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        //2024-07-10 開啟 CNY
+                        txtBFDrinkMthIntPoint_Viet_CNY.Value = item.wRpt_Viet_CNY;
                         //txtBFDrinkMthIntPoint_Camb_HKD.Value = item.wRpt_Camb_HKD;
                         //txtBFDrinkMthIntPoint_Camb_CNY.Value = item.wRpt_Camb_CNY;
                         //txtBFDrinkMthIntPoint_Camb_USD.Value = item.wRpt_Camb_USD;
@@ -371,7 +372,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrink_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFDrink_Viet_USD.Value = item.wRpt_Viet_USD;
                         txtBFDrink_Viet_VND.Value = item.wRpt_Viet_VND;
-                        //txtBFDrink_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        //2024-07-10 開啟 CNY
+                        txtBFDrink_Viet_CNY.Value = item.wRpt_Viet_CNY;
                         //txtBFDrink_Camb_HKD.Value = item.wRpt_Camb_HKD;
                         //txtBFDrink_Camb_CNY.Value = item.wRpt_Camb_CNY;
                         //txtBFDrink_Camb_USD.Value = item.wRpt_Camb_USD;
@@ -395,7 +397,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtCurDrink_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtCurDrink_Viet_USD.Value = item.wRpt_Viet_USD;
                         txtCurDrink_Viet_VND.Value = item.wRpt_Viet_VND;
-                        //txtCurDrink_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        //2024-07-10 開啟 CNY
+                        txtCurDrink_Viet_CNY.Value = item.wRpt_Viet_CNY;
                         //txtCurDrink_Camb_HKD.Value = item.wRpt_Camb_HKD;
                         //txtCurDrink_Camb_CNY.Value = item.wRpt_Camb_CNY;
                         //txtCurDrink_Camb_USD.Value = item.wRpt_Camb_USD;
@@ -419,7 +422,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFExp_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFExp_Viet_USD.Value = item.wRpt_Viet_USD;
                         txtBFExp_Viet_VND.Value = item.wRpt_Viet_VND;
-                        //txtBFExp_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        //2024-07-10 開啟 CNY
+                        txtBFExp_Viet_CNY.Value = item.wRpt_Viet_CNY;
                         //txtBFExp_Camb_HKD.Value = item.wRpt_Camb_HKD;
                         //txtBFExp_Camb_CNY.Value = item.wRpt_Camb_CNY;
                         //txtBFExp_Camb_USD.Value = item.wRpt_Camb_USD;
@@ -466,7 +470,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExp_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExp_Viet_USD.Value = item.wRpt_Viet_USD;
                         txtExp_Viet_VND.Value = item.wRpt_Viet_VND;
-                        //txtExp_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        //2024-07-10 開啟 CNY
+                        txtExp_Viet_CNY.Value = item.wRpt_Viet_CNY;
                         //txtExp_Camb_HKD.Value = item.wRpt_Camb_HKD;
                         //txtExp_Camb_CNY.Value = item.wRpt_Camb_CNY;
                         //txtExp_Camb_USD.Value = item.wRpt_Camb_USD;
@@ -517,11 +522,13 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrinkMthIntPoint_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFDrinkMthIntPoint_Viet_USD.Value = item.wRpt_Viet_USD;
                         txtBFDrinkMthIntPoint_Viet_VND.Value = item.wRpt_Viet_VND;
-                        //txtBFDrinkMthIntPoint_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        //2024-07-10 開啟 CNY
+                        txtBFDrinkMthIntPoint_Viet_CNY.Value = item.wRpt_Viet_CNY;
                         //txtBFDrinkMthIntPoint_Camb_HKD.Value = item.wRpt_Camb_HKD;
                         //txtBFDrinkMthIntPoint_Camb_CNY.Value = item.wRpt_Camb_CNY;
                         //txtBFDrinkMthIntPoint_Camb_USD.Value = item.wRpt_Camb_USD;
-                    } else if (item.wRpt_ItemCode == "BFDrink") {
+                    }
+                    else if (item.wRpt_ItemCode == "BFDrink") {
                         //txtBFDrink_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         //txtBFDrink_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
                         //txtBFDrink_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
@@ -541,11 +548,13 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrink_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFDrink_Viet_USD.Value = item.wRpt_Viet_USD;
                         txtBFDrink_Viet_VND.Value = item.wRpt_Viet_VND;
-                        //txtBFDrink_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        //2024-07-10 開啟 CNY  
+                        txtBFDrink_Viet_CNY.Value = item.wRpt_Viet_CNY;
                         //txtBFDrink_Camb_HKD.Value = item.wRpt_Camb_HKD;
                         //txtBFDrink_Camb_CNY.Value = item.wRpt_Camb_CNY;
                         //txtBFDrink_Camb_USD.Value = item.wRpt_Camb_USD;
-                    } else if (item.wRpt_ItemCode == "CurDrink") {
+                    }
+                    else if (item.wRpt_ItemCode == "CurDrink") {
                         //txtCurDrink_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         //txtCurDrink_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
                         //txtCurDrink_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
@@ -565,11 +574,13 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtCurDrink_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtCurDrink_Viet_USD.Value = item.wRpt_Viet_USD;
                         txtCurDrink_Viet_VND.Value = item.wRpt_Viet_VND;
-                        //txtCurDrink_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        //2024-07-10 開啟 CNY
+                        txtCurDrink_Viet_CNY.Value = item.wRpt_Viet_CNY;
                         //txtCurDrink_Camb_HKD.Value = item.wRpt_Camb_HKD;
                         //txtCurDrink_Camb_CNY.Value = item.wRpt_Camb_CNY;
                         //txtCurDrink_Camb_USD.Value = item.wRpt_Camb_USD;
-                    } else if (item.wRpt_ItemCode == "BFExp") {
+                    }
+                    else if (item.wRpt_ItemCode == "BFExp") {
                         //txtBFExp_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         //txtBFExp_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
                         //txtBFExp_Macau_WynnShare_HKD.Value = item.wRpt_Macau_WynnShare_HKD;
@@ -589,7 +600,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFExp_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFExp_Viet_USD.Value = item.wRpt_Viet_USD;
                         txtBFExp_Viet_VND.Value = item.wRpt_Viet_VND;
-                        //txtBFExp_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        //2024-07-10 開啟 CNY
+                        txtBFExp_Viet_CNY.Value = item.wRpt_Viet_CNY;
                         //txtBFExp_Camb_HKD.Value = item.wRpt_Camb_HKD;
                         //txtBFExp_Camb_CNY.Value = item.wRpt_Camb_CNY;
                         //txtBFExp_Camb_USD.Value = item.wRpt_Camb_USD;
@@ -636,7 +648,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExp_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExp_Viet_USD.Value = item.wRpt_Viet_USD;
                         txtExp_Viet_VND.Value = item.wRpt_Viet_VND;
-                        //txtExp_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        //2024-07-10 開啟 CNY
+                        txtExp_Viet_CNY.Value = item.wRpt_Viet_CNY;
                         //txtExp_Camb_HKD.Value = item.wRpt_Camb_HKD;
                         //txtExp_Camb_CNY.Value = item.wRpt_Camb_CNY;
                         //txtExp_Camb_USD.Value = item.wRpt_Camb_USD;
@@ -738,7 +751,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                             wRpt_Camb_CNY = s.wPt_LocationGrp == "camb01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "camb01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
                             wRpt_Viet_HKD=s.wPt_LocationGrp=="Viet01" && s.wPt_SettleCurrCode=="HKD"?s.wPt_ShareSettleAmount:0,
                             wRpt_Viet_USD = s.wPt_LocationGrp == "Viet01" && s.wPt_SettleCurrCode == "USD" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Viet_VND = s.wPt_LocationGrp == "Viet01" && s.wPt_SettleCurrCode == "VND" ? s.wPt_ShareSettleAmount : 0
+                            wRpt_Viet_VND = s.wPt_LocationGrp == "Viet01" && s.wPt_SettleCurrCode == "VND" ? s.wPt_ShareSettleAmount : 0,
+                            // 2024-07-10 open CNY
+                            wRpt_Viet_CNY= s.wPt_LocationGrp == "Viet01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0
                         });
                     }
 
@@ -776,7 +791,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                             wRpt_Camb_CNY = s.wPt_LocationGrp == "camb01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "camb01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
                             wRpt_Viet_HKD = s.wPt_LocationGrp == "Viet01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
                             wRpt_Viet_USD = s.wPt_LocationGrp == "Viet01" && s.wPt_SettleCurrCode == "USD" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Viet_VND = s.wPt_LocationGrp == "Viet01" && s.wPt_SettleCurrCode == "VND" ? s.wPt_ShareSettleAmount : 0
+                            wRpt_Viet_VND = s.wPt_LocationGrp == "Viet01" && s.wPt_SettleCurrCode == "VND" ? s.wPt_ShareSettleAmount : 0,
+                            // 2024-07-10 open CNY
+                            wRpt_Viet_CNY = s.wPt_LocationGrp == "Viet01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0
                         });
                     }
 
@@ -812,7 +829,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpRemain_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExpRemain_Viet_USD.Value = item.wRpt_Viet_USD;
                         txtExpRemain_Viet_VND.Value = item.wRpt_Viet_VND;
-                        //txtExpRemain_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        //2024-07-10 OPEN CNY
+                        txtExpRemain_Viet_CNY.Value = item.wRpt_Viet_CNY;
                         //txtExpRemain_Camb_HKD.Value = item.wRpt_Camb_HKD;
                         //txtExpRemain_Camb_CNY.Value = item.wRpt_Camb_CNY;
                         //txtExpRemain_Camb_USD.Value = item.wRpt_Camb_USD;
@@ -840,7 +858,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpRemain_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExpRemain_Viet_USD.Value = item.wRpt_Viet_USD;
                         txtExpRemain_Viet_VND.Value = item.wRpt_Viet_VND;
-                        //txtExpRemain_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        //2024-07-10 OPEN CNY
+                        txtExpRemain_Viet_CNY.Value = item.wRpt_Viet_CNY;
                         //txtExpRemain_Camb_HKD.Value = item.wRpt_Camb_HKD;
                         //txtExpRemain_Camb_CNY.Value = item.wRpt_Camb_CNY;
                         //txtExpRemain_Camb_USD.Value = item.wRpt_Camb_USD;
@@ -885,7 +904,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                             wRpt_Camb_CNY = s.wPt_LocationGrp == "camb01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "camb01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
                             wRpt_Viet_HKD = s.wPt_LocationGrp == "Viet01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
                             wRpt_Viet_USD = s.wPt_LocationGrp == "Viet01" && s.wPt_SettleCurrCode == "USD" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Viet_VND = s.wPt_LocationGrp == "Viet01" && s.wPt_SettleCurrCode == "VND" ? s.wPt_ShareSettleAmount : 0
+                            wRpt_Viet_VND = s.wPt_LocationGrp == "Viet01" && s.wPt_SettleCurrCode == "VND" ? s.wPt_ShareSettleAmount : 0,
+                            //2024-07-10 OPEN CNY
+                            wRpt_Viet_CNY = s.wPt_LocationGrp == "Viet01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0
                         });
                     }
 
@@ -923,7 +944,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                             wRpt_Camb_CNY = s.wPt_LocationGrp == "camb01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "camb01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
                             wRpt_Viet_HKD = s.wPt_LocationGrp == "Viet01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
                             wRpt_Viet_USD = s.wPt_LocationGrp == "Viet01" && s.wPt_SettleCurrCode == "USD" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Viet_VND = s.wPt_LocationGrp == "Viet01" && s.wPt_SettleCurrCode == "VND" ? s.wPt_ShareSettleAmount : 0
+                            wRpt_Viet_VND = s.wPt_LocationGrp == "Viet01" && s.wPt_SettleCurrCode == "VND" ? s.wPt_ShareSettleAmount : 0,
+                            //2024-07-10 OPEN CNY
+                            wRpt_Viet_CNY = s.wPt_LocationGrp == "Viet01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0
                         });
                     }
 

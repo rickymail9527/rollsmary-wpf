@@ -24,6 +24,7 @@
         private void InitializeComponent() {
             this.pageHeader = new DataDynamics.ActiveReports.PageHeader();
             this.detail = new DataDynamics.ActiveReports.Detail();
+            this.wRpt_Philip_CNY = new DataDynamics.ActiveReports.TextBox();
             this.txtExpRemainDedByComm = new DataDynamics.ActiveReports.TextBox();
             this.wFxRateStr = new DataDynamics.ActiveReports.TextBox();
             this.line34 = new DataDynamics.ActiveReports.Line();
@@ -36,6 +37,9 @@
             this.line16 = new DataDynamics.ActiveReports.Line();
             this.line26 = new DataDynamics.ActiveReports.Line();
             this.line12 = new DataDynamics.ActiveReports.Line();
+            this.line15 = new DataDynamics.ActiveReports.Line();
+            this.line1 = new DataDynamics.ActiveReports.Line();
+            this.line2 = new DataDynamics.ActiveReports.Line();
             this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
             this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
             this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
@@ -43,8 +47,7 @@
             this.groupFooter2 = new DataDynamics.ActiveReports.GroupFooter();
             this.reportHeader1 = new DataDynamics.ActiveReports.ReportHeader();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
-            this.line1 = new DataDynamics.ActiveReports.Line();
-            this.line15 = new DataDynamics.ActiveReports.Line();
+            ((System.ComponentModel.ISupportInitialize)(this.wRpt_Philip_CNY)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtExpRemainDedByComm)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wFxRateStr)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wRpt_Philip_UDC)).BeginInit();
@@ -62,6 +65,7 @@
             // 
             this.detail.ColumnSpacing = 0F;
             this.detail.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
+            this.wRpt_Philip_CNY,
             this.txtExpRemainDedByComm,
             this.wFxRateStr,
             this.line34,
@@ -75,10 +79,24 @@
             this.line26,
             this.line12,
             this.line15,
-            this.line1});
-            this.detail.Height = 0.242F;
+            this.line1,
+            this.line2});
+            this.detail.Height = 0.2478888F;
             this.detail.Name = "detail";
             this.detail.Format += new System.EventHandler(this.detail_Format);
+            // 
+            // wRpt_Philip_CNY
+            // 
+            this.wRpt_Philip_CNY.DataField = "wRpt_Philip_CNY";
+            this.wRpt_Philip_CNY.Height = 0.242F;
+            this.wRpt_Philip_CNY.Left = 8.245001F;
+            this.wRpt_Philip_CNY.Name = "wRpt_Philip_CNY";
+            this.wRpt_Philip_CNY.OutputFormat = "#,###;(#,###)";
+            this.wRpt_Philip_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
+            this.wRpt_Philip_CNY.Style = "font-size: 9pt; vertical-align: middle; white-space: nowrap; ddo-char-set: 1";
+            this.wRpt_Philip_CNY.Text = "wRpt_Philip_CNY";
+            this.wRpt_Philip_CNY.Top = 0F;
+            this.wRpt_Philip_CNY.Width = 2F;
             // 
             // txtExpRemainDedByComm
             // 
@@ -198,13 +216,13 @@
             // line16
             // 
             this.line16.Height = 0.242F;
-            this.line16.Left = 8.252F;
+            this.line16.Left = 8.245001F;
             this.line16.LineWeight = 1F;
             this.line16.Name = "line16";
             this.line16.Top = 0F;
             this.line16.Width = 0F;
-            this.line16.X1 = 8.252F;
-            this.line16.X2 = 8.252F;
+            this.line16.X1 = 8.245001F;
+            this.line16.X2 = 8.245001F;
             this.line16.Y1 = 0F;
             this.line16.Y2 = 0.242F;
             // 
@@ -233,6 +251,45 @@
             this.line12.X2 = 2.246F;
             this.line12.Y1 = 0F;
             this.line12.Y2 = 0.242F;
+            // 
+            // line15
+            // 
+            this.line15.Height = 0F;
+            this.line15.Left = 0.2959995F;
+            this.line15.LineWeight = 1F;
+            this.line15.Name = "line15";
+            this.line15.Top = 0F;
+            this.line15.Width = 7.950001F;
+            this.line15.X1 = 0.2959995F;
+            this.line15.X2 = 8.246F;
+            this.line15.Y1 = 0F;
+            this.line15.Y2 = 0F;
+            // 
+            // line1
+            // 
+            this.line1.Height = 0F;
+            this.line1.Left = 0.296F;
+            this.line1.LineWeight = 1F;
+            this.line1.Name = "line1";
+            this.line1.Top = 0.242F;
+            this.line1.Width = 9.955999F;
+            this.line1.X1 = 0.296F;
+            this.line1.X2 = 10.252F;
+            this.line1.Y1 = 0.242F;
+            this.line1.Y2 = 0.242F;
+            // 
+            // line2
+            // 
+            this.line2.Height = 0.242F;
+            this.line2.Left = 10.245F;
+            this.line2.LineWeight = 1F;
+            this.line2.Name = "line2";
+            this.line2.Top = 0F;
+            this.line2.Width = 0F;
+            this.line2.X1 = 10.245F;
+            this.line2.X2 = 10.245F;
+            this.line2.Y1 = 0F;
+            this.line2.Y2 = 0.242F;
             // 
             // pageFooter
             // 
@@ -273,32 +330,6 @@
             this.reportFooter1.Name = "reportFooter1";
             this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
             // 
-            // line1
-            // 
-            this.line1.Height = 0F;
-            this.line1.Left = 0.296F;
-            this.line1.LineWeight = 1F;
-            this.line1.Name = "line1";
-            this.line1.Top = 0.242F;
-            this.line1.Width = 7.950001F;
-            this.line1.X1 = 0.296F;
-            this.line1.X2 = 8.246001F;
-            this.line1.Y1 = 0.242F;
-            this.line1.Y2 = 0.242F;
-            // 
-            // line15
-            // 
-            this.line15.Height = 0F;
-            this.line15.Left = 0.2959995F;
-            this.line15.LineWeight = 1F;
-            this.line15.Name = "line15";
-            this.line15.Top = 0F;
-            this.line15.Width = 7.950001F;
-            this.line15.X1 = 0.2959995F;
-            this.line15.X2 = 8.246F;
-            this.line15.Y1 = 0F;
-            this.line15.Y2 = 0F;
-            // 
             // AtRptSettleTranInstantV4_CommSub
             // 
             this.Culture = new System.Globalization.CultureInfo("zh-HK");
@@ -321,6 +352,7 @@
             this.StyleSheet.Add(new DDCssLib.StyleSheetRule("font-family: Times New Roman; font-size: 14pt; font-weight: bold; font-style: ita" +
             "lic", "Heading2", "Normal"));
             this.StyleSheet.Add(new DDCssLib.StyleSheetRule("font-size: 13pt; font-weight: bold", "Heading3", "Normal"));
+            ((System.ComponentModel.ISupportInitialize)(this.wRpt_Philip_CNY)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtExpRemainDedByComm)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wFxRateStr)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wRpt_Philip_UDC)).EndInit();
@@ -350,5 +382,7 @@
         private DataDynamics.ActiveReports.Line line12;
         private DataDynamics.ActiveReports.Line line15;
         private DataDynamics.ActiveReports.Line line1;
+        private DataDynamics.ActiveReports.TextBox wRpt_Philip_CNY;
+        private DataDynamics.ActiveReports.Line line2;
     }
 }

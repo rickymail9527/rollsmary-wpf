@@ -22,20 +22,22 @@
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent() {
-            DataDynamics.ActiveReports.Chart.ChartArea chartArea2 = new DataDynamics.ActiveReports.Chart.ChartArea();
-            DataDynamics.ActiveReports.Chart.Axis axis6 = new DataDynamics.ActiveReports.Chart.Axis();
-            DataDynamics.ActiveReports.Chart.Axis axis7 = new DataDynamics.ActiveReports.Chart.Axis();
-            DataDynamics.ActiveReports.Chart.Axis axis8 = new DataDynamics.ActiveReports.Chart.Axis();
-            DataDynamics.ActiveReports.Chart.Axis axis9 = new DataDynamics.ActiveReports.Chart.Axis();
-            DataDynamics.ActiveReports.Chart.Axis axis10 = new DataDynamics.ActiveReports.Chart.Axis();
-            DataDynamics.ActiveReports.Chart.Legend legend2 = new DataDynamics.ActiveReports.Chart.Legend();
-            DataDynamics.ActiveReports.Chart.Title title5 = new DataDynamics.ActiveReports.Chart.Title();
-            DataDynamics.ActiveReports.Chart.Title title6 = new DataDynamics.ActiveReports.Chart.Title();
-            DataDynamics.ActiveReports.Chart.Series series2 = new DataDynamics.ActiveReports.Chart.Series();
-            DataDynamics.ActiveReports.Chart.Title title7 = new DataDynamics.ActiveReports.Chart.Title();
-            DataDynamics.ActiveReports.Chart.Title title8 = new DataDynamics.ActiveReports.Chart.Title();
+            DataDynamics.ActiveReports.Chart.ChartArea chartArea1 = new DataDynamics.ActiveReports.Chart.ChartArea();
+            DataDynamics.ActiveReports.Chart.Axis axis1 = new DataDynamics.ActiveReports.Chart.Axis();
+            DataDynamics.ActiveReports.Chart.Axis axis2 = new DataDynamics.ActiveReports.Chart.Axis();
+            DataDynamics.ActiveReports.Chart.Axis axis3 = new DataDynamics.ActiveReports.Chart.Axis();
+            DataDynamics.ActiveReports.Chart.Axis axis4 = new DataDynamics.ActiveReports.Chart.Axis();
+            DataDynamics.ActiveReports.Chart.Axis axis5 = new DataDynamics.ActiveReports.Chart.Axis();
+            DataDynamics.ActiveReports.Chart.Legend legend1 = new DataDynamics.ActiveReports.Chart.Legend();
+            DataDynamics.ActiveReports.Chart.Title title1 = new DataDynamics.ActiveReports.Chart.Title();
+            DataDynamics.ActiveReports.Chart.Title title2 = new DataDynamics.ActiveReports.Chart.Title();
+            DataDynamics.ActiveReports.Chart.Series series1 = new DataDynamics.ActiveReports.Chart.Series();
+            DataDynamics.ActiveReports.Chart.Title title3 = new DataDynamics.ActiveReports.Chart.Title();
+            DataDynamics.ActiveReports.Chart.Title title4 = new DataDynamics.ActiveReports.Chart.Title();
             this.pageHeader = new DataDynamics.ActiveReports.PageHeader();
             this.detail = new DataDynamics.ActiveReports.Detail();
+            this.textBox1 = new DataDynamics.ActiveReports.TextBox();
+            this.tbComm_VND = new DataDynamics.ActiveReports.TextBox();
             this.tbTotalExpHKD = new DataDynamics.ActiveReports.TextBox();
             this.txtValueInOrgCurr_1 = new DataDynamics.ActiveReports.TextBox();
             this.txtTotalValueInHKD_1 = new DataDynamics.ActiveReports.TextBox();
@@ -74,7 +76,6 @@
             this.line25 = new DataDynamics.ActiveReports.Line();
             this.line26 = new DataDynamics.ActiveReports.Line();
             this.textBox11 = new DataDynamics.ActiveReports.TextBox();
-            this.tbComm_VND = new DataDynamics.ActiveReports.TextBox();
             this.line16 = new DataDynamics.ActiveReports.Line();
             this.line17 = new DataDynamics.ActiveReports.Line();
             this.line15 = new DataDynamics.ActiveReports.Line();
@@ -103,6 +104,20 @@
             this.line4 = new DataDynamics.ActiveReports.Line();
             this.txtStarRefThree = new DataDynamics.ActiveReports.TextBox();
             this.line11 = new DataDynamics.ActiveReports.Line();
+            this.tbPenaltyHKD = new DataDynamics.ActiveReports.TextBox();
+            this.textBox7 = new DataDynamics.ActiveReports.TextBox();
+            this.tbPenaltyUSD = new DataDynamics.ActiveReports.TextBox();
+            this.tbPenaltyVND = new DataDynamics.ActiveReports.TextBox();
+            this.textBox10 = new DataDynamics.ActiveReports.TextBox();
+            this.line27 = new DataDynamics.ActiveReports.Line();
+            this.tbPaidCommHKD = new DataDynamics.ActiveReports.TextBox();
+            this.textBox9 = new DataDynamics.ActiveReports.TextBox();
+            this.tbPaidCommUSD = new DataDynamics.ActiveReports.TextBox();
+            this.textBox13 = new DataDynamics.ActiveReports.TextBox();
+            this.tbPaidCommVND = new DataDynamics.ActiveReports.TextBox();
+            this.line28 = new DataDynamics.ActiveReports.Line();
+            this.line30 = new DataDynamics.ActiveReports.Line();
+            this.line31 = new DataDynamics.ActiveReports.Line();
             this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
             this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
             this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
@@ -115,22 +130,16 @@
             this.tbVietnam = new DataDynamics.ActiveReports.TextBox();
             this.txtVietnam = new DataDynamics.ActiveReports.TextBox();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
-            this.tbPenaltyHKD = new DataDynamics.ActiveReports.TextBox();
-            this.textBox7 = new DataDynamics.ActiveReports.TextBox();
-            this.tbPenaltyUSD = new DataDynamics.ActiveReports.TextBox();
-            this.tbPenaltyVND = new DataDynamics.ActiveReports.TextBox();
-            this.textBox10 = new DataDynamics.ActiveReports.TextBox();
-            this.line27 = new DataDynamics.ActiveReports.Line();
-            this.textBox1 = new DataDynamics.ActiveReports.TextBox();
-            this.tbPaidCommHKD = new DataDynamics.ActiveReports.TextBox();
-            this.textBox9 = new DataDynamics.ActiveReports.TextBox();
-            this.tbPaidCommUSD = new DataDynamics.ActiveReports.TextBox();
-            this.textBox13 = new DataDynamics.ActiveReports.TextBox();
-            this.tbPaidCommVND = new DataDynamics.ActiveReports.TextBox();
-            this.line28 = new DataDynamics.ActiveReports.Line();
-            this.line30 = new DataDynamics.ActiveReports.Line();
-            this.line31 = new DataDynamics.ActiveReports.Line();
-
+            this.textBox8 = new DataDynamics.ActiveReports.TextBox();
+            this.tbComm_CNY = new DataDynamics.ActiveReports.TextBox();
+            this.textBox12 = new DataDynamics.ActiveReports.TextBox();
+            this.tbExp_CNY = new DataDynamics.ActiveReports.TextBox();
+            this.textBox14 = new DataDynamics.ActiveReports.TextBox();
+            this.tbPenaltyCNY = new DataDynamics.ActiveReports.TextBox();
+            this.textBox15 = new DataDynamics.ActiveReports.TextBox();
+            this.tbPaidCommCNY = new DataDynamics.ActiveReports.TextBox();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbComm_VND)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbTotalExpHKD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtValueInOrgCurr_1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalValueInHKD_1)).BeginInit();
@@ -156,7 +165,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtExpOrPointToCash)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtDeductMarkerInterest)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox11)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbComm_VND)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbTotalPaidCommHKD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtValueInOrgCurr_3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox48)).BeginInit();
@@ -167,6 +175,16 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtPointsBalanceStar)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbPointRemain)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtStarRefThree)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPenaltyHKD)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox7)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPenaltyUSD)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPenaltyVND)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox10)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPaidCommHKD)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox9)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPaidCommUSD)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox13)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPaidCommVND)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbTranditionalChinese)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTranditionalChinese)).BeginInit();
@@ -174,17 +192,14 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbEnglish)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbVietnam)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtVietnam)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPenaltyHKD)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox7)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPenaltyUSD)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPenaltyVND)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox10)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPaidCommHKD)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox9)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPaidCommUSD)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox13)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPaidCommVND)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox8)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbComm_CNY)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox12)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbExp_CNY)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox14)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPenaltyCNY)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox15)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPaidCommCNY)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -197,6 +212,8 @@
             // 
             this.detail.ColumnSpacing = 0F;
             this.detail.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
+            this.textBox8,
+            this.tbComm_CNY,
             this.textBox1,
             this.tbComm_VND,
             this.tbTotalExpHKD,
@@ -278,22 +295,50 @@
             this.tbPaidCommVND,
             this.line28,
             this.line30,
-            this.line31});
-
+            this.line31,
+            this.textBox12,
+            this.tbExp_CNY,
+            this.textBox14,
+            this.tbPenaltyCNY,
+            this.textBox15,
+            this.tbPaidCommCNY});
             this.detail.Height = 6.706669F;
             this.detail.Name = "detail";
             this.detail.Format += new System.EventHandler(this.detail_Format);
             // 
+            // textBox1
+            // 
+            this.textBox1.Height = 0.2F;
+            this.textBox1.Left = 7.736001F;
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: center; vertical-align: bottom" +
+    "; ddo-char-set: 0";
+            this.textBox1.Text = "折合港幣總值*";
+            this.textBox1.Top = 0.411F;
+            this.textBox1.Width = 1.219F;
+            // 
+            // tbComm_VND
+            // 
+            this.tbComm_VND.Height = 0.2F;
+            this.tbComm_VND.Left = 0.524F;
+            this.tbComm_VND.Name = "tbComm_VND";
+            this.tbComm_VND.OutputFormat = "#,##0;-#,##0";
+            this.tbComm_VND.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+    " ddo-char-set: 0";
+            this.tbComm_VND.Text = null;
+            this.tbComm_VND.Top = 1.066F;
+            this.tbComm_VND.Width = 1.132F;
+            // 
             // tbTotalExpHKD
             // 
             this.tbTotalExpHKD.Height = 0.8419999F;
-            this.tbTotalExpHKD.Left = 4.535002F;
+            this.tbTotalExpHKD.Left = 4.535F;
             this.tbTotalExpHKD.Name = "tbTotalExpHKD";
             this.tbTotalExpHKD.OutputFormat = "$#,##0;$-#,##0";
             this.tbTotalExpHKD.Style = "background-color: White; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bol" +
     "d; text-align: center; vertical-align: middle; ddo-char-set: 0";
             this.tbTotalExpHKD.Text = "Amount";
-            this.tbTotalExpHKD.Top = 0.6200001F;
+            this.tbTotalExpHKD.Top = 0.648F;
             this.tbTotalExpHKD.Width = 1.3F;
             // 
             // txtValueInOrgCurr_1
@@ -475,7 +520,7 @@
             this.textBox2.Style = "font-size: 20.25pt; font-weight: bold; text-align: center; vertical-align: middle" +
     "; ddo-char-set: 0";
             this.textBox2.Text = "-";
-            this.textBox2.Top = 0.02F;
+            this.textBox2.Top = 0.114F;
             this.textBox2.Width = 0.4999998F;
             // 
             // textBox31
@@ -486,34 +531,34 @@
             this.textBox31.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
     "ddo-char-set: 0";
             this.textBox31.Text = "HKD";
-            this.textBox31.Top = 0.708F;
+            this.textBox31.Top = 0.652F;
             this.textBox31.Width = 0.365F;
             // 
             // textBox4
             // 
             this.textBox4.Height = 1.442F;
-            this.textBox4.Left = 5.894F;
+            this.textBox4.Left = 5.887F;
             this.textBox4.Name = "textBox4";
             this.textBox4.Style = "font-size: 20.25pt; font-weight: bold; text-align: center; vertical-align: middle" +
     "; ddo-char-set: 0";
             this.textBox4.Text = "-";
-            this.textBox4.Top = 0.02F;
+            this.textBox4.Top = 0.094F;
             this.textBox4.Width = 0.5F;
             // 
             // textBox5
             // 
             this.textBox5.Height = 1.442F;
-            this.textBox5.Left = 9.022F;
+            this.textBox5.Left = 9.008F;
             this.textBox5.Name = "textBox5";
             this.textBox5.Style = "font-size: 20.25pt; font-weight: bold; text-align: center; vertical-align: middle" +
     "; ddo-char-set: 0";
             this.textBox5.Text = "=";
-            this.textBox5.Top = 0.02399999F;
+            this.textBox5.Top = 0.094F;
             this.textBox5.Width = 0.394001F;
             // 
             // tbTotalCommHKD
             // 
-            this.tbTotalCommHKD.Height = 0.8489999F;
+            this.tbTotalCommHKD.Height = 0.9259998F;
             this.tbTotalCommHKD.Left = 1.656F;
             this.tbTotalCommHKD.Name = "tbTotalCommHKD";
             this.tbTotalCommHKD.OutputFormat = "$#,##0;$-#,##0";
@@ -665,20 +710,20 @@
             // 
             // line20
             // 
-            this.line20.Height = 1.456F;
-            this.line20.Left = 5.835002F;
+            this.line20.Height = 1.526F;
+            this.line20.Left = 5.835001F;
             this.line20.LineWeight = 1F;
             this.line20.Name = "line20";
             this.line20.Top = 0.009999931F;
-            this.line20.Width = 0.009997845F;
-            this.line20.X1 = 5.845F;
+            this.line20.Width = 1.430511E-06F;
+            this.line20.X1 = 5.835001F;
             this.line20.X2 = 5.835002F;
-            this.line20.Y1 = 1.466F;
+            this.line20.Y1 = 1.536F;
             this.line20.Y2 = 0.009999931F;
             // 
             // line22
             // 
-            this.line22.Height = 1.449F;
+            this.line22.Height = 1.526F;
             this.line22.Left = 8.956001F;
             this.line22.LineWeight = 1F;
             this.line22.Name = "line22";
@@ -686,7 +731,7 @@
             this.line22.Width = 0.004999161F;
             this.line22.X1 = 8.961F;
             this.line22.X2 = 8.956001F;
-            this.line22.Y1 = 1.459F;
+            this.line22.Y1 = 1.536F;
             this.line22.Y2 = 0.01000016F;
             // 
             // line24
@@ -704,28 +749,28 @@
             // 
             // line25
             // 
-            this.line25.Height = 1.074F;
+            this.line25.Height = 1.158F;
             this.line25.Left = 1.656F;
             this.line25.LineWeight = 1F;
             this.line25.Name = "line25";
             this.line25.Top = 0.3780004F;
-            this.line25.Width = 0F;
+            this.line25.Width = 1.192093E-07F;
             this.line25.X1 = 1.656F;
             this.line25.X2 = 1.656F;
-            this.line25.Y1 = 1.452F;
+            this.line25.Y1 = 1.536F;
             this.line25.Y2 = 0.3780004F;
             // 
             // line26
             // 
-            this.line26.Height = 1.046F;
+            this.line26.Height = 1.116F;
             this.line26.Left = 4.535F;
             this.line26.LineWeight = 1F;
             this.line26.Name = "line26";
             this.line26.Top = 0.4199999F;
-            this.line26.Width = 2.384186E-06F;
+            this.line26.Width = 1.907349E-06F;
             this.line26.X1 = 4.535F;
             this.line26.X2 = 4.535002F;
-            this.line26.Y1 = 1.466F;
+            this.line26.Y1 = 1.536F;
             this.line26.Y2 = 0.4199999F;
             // 
             // textBox11
@@ -739,30 +784,18 @@
             this.textBox11.Top = 1.069F;
             this.textBox11.Width = 0.524F;
             // 
-            // tbComm_VND
-            // 
-            this.tbComm_VND.Height = 0.2F;
-            this.tbComm_VND.Left = 0.524F;
-            this.tbComm_VND.Name = "tbComm_VND";
-            this.tbComm_VND.OutputFormat = "#,##0;-#,##0";
-            this.tbComm_VND.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
-    " ddo-char-set: 0";
-            this.tbComm_VND.Text = null;
-            this.tbComm_VND.Top = 1.066F;
-            this.tbComm_VND.Width = 1.132F;
-            // 
             // line16
             // 
             this.line16.Height = 0F;
             this.line16.Left = 0F;
             this.line16.LineWeight = 1F;
             this.line16.Name = "line16";
-            this.line16.Top = 1.459F;
+            this.line16.Top = 1.536F;
             this.line16.Width = 2.73F;
             this.line16.X1 = 0F;
             this.line16.X2 = 2.73F;
-            this.line16.Y1 = 1.459F;
-            this.line16.Y2 = 1.459F;
+            this.line16.Y1 = 1.536F;
+            this.line16.Y2 = 1.536F;
             // 
             // line17
             // 
@@ -783,42 +816,42 @@
             this.line15.Left = 3.333F;
             this.line15.LineWeight = 1F;
             this.line15.Name = "line15";
-            this.line15.Top = 1.459F;
+            this.line15.Top = 1.536F;
             this.line15.Width = 2.50201F;
             this.line15.X1 = 3.333F;
-            this.line15.X2 = 5.83501F;
-            this.line15.Y1 = 1.459F;
-            this.line15.Y2 = 1.459F;
+            this.line15.X2 = 5.835011F;
+            this.line15.Y1 = 1.536F;
+            this.line15.Y2 = 1.536F;
             // 
             // line19
             // 
-            this.line19.Height = 1.459F;
+            this.line19.Height = 1.536F;
             this.line19.Left = 3.326F;
             this.line19.LineWeight = 1F;
             this.line19.Name = "line19";
             this.line19.Top = 0F;
-            this.line19.Width = 0.007000923F;
+            this.line19.Width = 0.007000685F;
             this.line19.X1 = 3.326F;
             this.line19.X2 = 3.333001F;
-            this.line19.Y1 = 1.459F;
+            this.line19.Y1 = 1.536F;
             this.line19.Y2 = 0F;
             // 
             // line14
             // 
             this.line14.Height = 0F;
-            this.line14.Left = 6.459F;
+            this.line14.Left = 6.464F;
             this.line14.LineWeight = 1F;
             this.line14.Name = "line14";
-            this.line14.Top = 1.466F;
+            this.line14.Top = 1.536F;
             this.line14.Width = 2.502F;
-            this.line14.X1 = 6.459F;
-            this.line14.X2 = 8.961F;
-            this.line14.Y1 = 1.466F;
-            this.line14.Y2 = 1.466F;
+            this.line14.X1 = 6.464F;
+            this.line14.X2 = 8.966001F;
+            this.line14.Y1 = 1.536F;
+            this.line14.Y2 = 1.536F;
             // 
             // line21
             // 
-            this.line21.Height = 1.456F;
+            this.line21.Height = 1.526F;
             this.line21.Left = 6.461001F;
             this.line21.LineWeight = 1F;
             this.line21.Name = "line21";
@@ -826,20 +859,20 @@
             this.line21.Width = 0.002999306F;
             this.line21.X1 = 6.464F;
             this.line21.X2 = 6.461001F;
-            this.line21.Y1 = 1.466F;
+            this.line21.Y1 = 1.536F;
             this.line21.Y2 = 0.01000016F;
             // 
             // line37
             // 
-            this.line37.Height = 1.456F;
-            this.line37.Left = 2.735F;
+            this.line37.Height = 1.536F;
+            this.line37.Left = 2.73F;
             this.line37.LineWeight = 1F;
             this.line37.Name = "line37";
             this.line37.Top = 0F;
-            this.line37.Width = 0F;
-            this.line37.X1 = 2.735F;
+            this.line37.Width = 0.004999876F;
+            this.line37.X1 = 2.73F;
             this.line37.X2 = 2.735F;
-            this.line37.Y1 = 1.456F;
+            this.line37.Y1 = 1.536F;
             this.line37.Y2 = 0F;
             // 
             // line29
@@ -881,12 +914,12 @@
             // textBox48
             // 
             this.textBox48.Height = 0.2F;
-            this.textBox48.Left = 9.577001F;
+            this.textBox48.Left = 9.605F;
             this.textBox48.Name = "textBox48";
             this.textBox48.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
     "ddo-char-set: 0";
             this.textBox48.Text = "HKD";
-            this.textBox48.Top = 0.7180001F;
+            this.textBox48.Top = 0.634F;
             this.textBox48.Width = 0.365F;
             // 
             // txtActualreceivablesAmt
@@ -929,7 +962,7 @@
             // 
             // line3
             // 
-            this.line3.Height = 1.466F;
+            this.line3.Height = 1.529F;
             this.line3.Left = 11.995F;
             this.line3.LineWeight = 1F;
             this.line3.Name = "line3";
@@ -937,20 +970,20 @@
             this.line3.Width = 0.01000023F;
             this.line3.X1 = 12.005F;
             this.line3.X2 = 11.995F;
-            this.line3.Y1 = 1.473F;
+            this.line3.Y1 = 1.536F;
             this.line3.Y2 = 0.007000237F;
             // 
             // line23
             // 
-            this.line23.Height = 1.466F;
+            this.line23.Height = 1.529F;
             this.line23.Left = 9.577001F;
             this.line23.LineWeight = 1F;
             this.line23.Name = "line23";
             this.line23.Top = 0.007F;
-            this.line23.Width = 0.008000374F;
-            this.line23.X1 = 9.585001F;
+            this.line23.Width = 0F;
+            this.line23.X1 = 9.577001F;
             this.line23.X2 = 9.577001F;
-            this.line23.Y1 = 1.473F;
+            this.line23.Y1 = 1.536F;
             this.line23.Y2 = 0.007F;
             // 
             // line13
@@ -959,12 +992,12 @@
             this.line13.Left = 9.577001F;
             this.line13.LineWeight = 1F;
             this.line13.Name = "line13";
-            this.line13.Top = 1.473F;
-            this.line13.Width = 2.414F;
+            this.line13.Top = 1.536F;
+            this.line13.Width = 2.427999F;
             this.line13.X1 = 9.577001F;
-            this.line13.X2 = 11.991F;
-            this.line13.Y1 = 1.473F;
-            this.line13.Y2 = 1.473F;
+            this.line13.X2 = 12.005F;
+            this.line13.Y1 = 1.536F;
+            this.line13.Y2 = 1.536F;
             // 
             // srPointSummary
             // 
@@ -992,97 +1025,95 @@
             // 
             this.chartControl1.AutoRefresh = true;
             this.chartControl1.Backdrop = new DataDynamics.ActiveReports.Chart.BackdropItem(DataDynamics.ActiveReports.Chart.Graphics.GradientType.Vertical, System.Drawing.Color.White, System.Drawing.Color.Transparent);
-            chartArea2.AntiAliasMode = DataDynamics.ActiveReports.Chart.Graphics.AntiAliasMode.Graphics;
-            axis6.AxisType = DataDynamics.ActiveReports.Chart.AxisType.Categorical;
-            axis6.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            axis6.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 1D, 0F, false);
-            axis6.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
-            axis6.Title = "www";
-            axis6.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            axis7.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            axis7.LabelsGap = 0;
-            axis7.LabelsVisible = false;
-            axis7.Line = new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None);
-            axis7.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
-            axis7.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
-            axis7.Position = 0D;
-            axis7.TickOffset = 0D;
-            axis7.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            axis7.Visible = false;
-            axis8.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            axis8.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 1D, 0F, true);
-            axis8.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
-            axis8.Position = 0D;
-            axis8.Title = "wwcw";
-            axis8.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F), -90F);
-            axis9.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            axis9.LabelsVisible = false;
-            axis9.Line = new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None);
-            axis9.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
-            axis9.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
-            axis9.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            axis9.Visible = false;
-            axis10.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            axis10.LabelsGap = 0;
-            axis10.LabelsVisible = false;
-            axis10.Line = new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None);
-            axis10.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
-            axis10.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
-            axis10.Position = 0D;
-            axis10.TickOffset = 0D;
-            axis10.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            axis10.Visible = false;
-            chartArea2.Axes.AddRange(new DataDynamics.ActiveReports.Chart.AxisBase[] {
-            axis6,
-            axis7,
-            axis8,
-            axis9,
-            axis10});
-            chartArea2.Backdrop = new DataDynamics.ActiveReports.Chart.BackdropItem(DataDynamics.ActiveReports.Chart.Graphics.BackdropStyle.Transparent, System.Drawing.Color.White, System.Drawing.Color.White, DataDynamics.ActiveReports.Chart.Graphics.GradientType.Vertical, System.Drawing.Drawing2D.HatchStyle.DottedGrid, null, DataDynamics.ActiveReports.Chart.Graphics.PicturePutStyle.Stretched);
-            chartArea2.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
-            chartArea2.Light = new DataDynamics.ActiveReports.Chart.Light(new DataDynamics.ActiveReports.Chart.Graphics.Point3d(10F, 40F, 20F), DataDynamics.ActiveReports.Chart.LightType.InfiniteDirectional, 0.3F);
-            chartArea2.Name = "defaultArea";
+            chartArea1.AntiAliasMode = DataDynamics.ActiveReports.Chart.Graphics.AntiAliasMode.Graphics;
+            axis1.AxisType = DataDynamics.ActiveReports.Chart.AxisType.Categorical;
+            axis1.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            axis1.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 1D, 0F, false);
+            axis1.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
+            axis1.Title = "www";
+            axis1.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            axis2.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            axis2.LabelsGap = 0;
+            axis2.LabelsVisible = false;
+            axis2.Line = new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None);
+            axis2.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
+            axis2.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
+            axis2.Position = 0D;
+            axis2.TickOffset = 0D;
+            axis2.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            axis2.Visible = false;
+            axis3.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            axis3.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 1D, 0F, true);
+            axis3.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
+            axis3.Position = 0D;
+            axis3.Title = "wwcw";
+            axis3.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F), -90F);
+            axis4.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            axis4.LabelsVisible = false;
+            axis4.Line = new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None);
+            axis4.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
+            axis4.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
+            axis4.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            axis4.Visible = false;
+            axis5.LabelFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            axis5.LabelsGap = 0;
+            axis5.LabelsVisible = false;
+            axis5.Line = new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None);
+            axis5.MajorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
+            axis5.MinorTick = new DataDynamics.ActiveReports.Chart.Tick(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0D, 0F, false);
+            axis5.Position = 0D;
+            axis5.TickOffset = 0D;
+            axis5.TitleFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            axis5.Visible = false;
+            chartArea1.Axes.AddRange(new DataDynamics.ActiveReports.Chart.AxisBase[] {
+            axis1,
+            axis2,
+            axis3,
+            axis4,
+            axis5});
+            chartArea1.Backdrop = new DataDynamics.ActiveReports.Chart.BackdropItem(DataDynamics.ActiveReports.Chart.Graphics.BackdropStyle.Transparent, System.Drawing.Color.White, System.Drawing.Color.White, DataDynamics.ActiveReports.Chart.Graphics.GradientType.Vertical, System.Drawing.Drawing2D.HatchStyle.DottedGrid, null, DataDynamics.ActiveReports.Chart.Graphics.PicturePutStyle.Stretched);
+            chartArea1.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
+            chartArea1.Light = new DataDynamics.ActiveReports.Chart.Light(new DataDynamics.ActiveReports.Chart.Graphics.Point3d(10F, 40F, 20F), DataDynamics.ActiveReports.Chart.LightType.InfiniteDirectional, 0.3F);
+            chartArea1.Name = "defaultArea";
             this.chartControl1.ChartAreas.AddRange(new DataDynamics.ActiveReports.Chart.ChartArea[] {
-            chartArea2});
-
+            chartArea1});
             this.chartControl1.ChartBorder = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
             this.chartControl1.ColorPalette = DataDynamics.ActiveReports.Chart.ColorPalette.Greens;
             this.chartControl1.Height = 4.168F;
             this.chartControl1.Left = 8.197001F;
-
-            legend2.Alignment = DataDynamics.ActiveReports.Chart.Alignment.Right;
-            legend2.Backdrop = new DataDynamics.ActiveReports.Chart.BackdropItem(System.Drawing.Color.White, ((byte)(128)));
-            legend2.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(), 0, System.Drawing.Color.Black);
-            legend2.DockArea = chartArea2;
-            legend2.DockInsideArea = true;
-            title5.Backdrop = new DataDynamics.ActiveReports.Chart.Graphics.Backdrop(DataDynamics.ActiveReports.Chart.Graphics.BackdropStyle.Transparent, System.Drawing.Color.White, System.Drawing.Color.White, DataDynamics.ActiveReports.Chart.Graphics.GradientType.Vertical, System.Drawing.Drawing2D.HatchStyle.DottedGrid, null, DataDynamics.ActiveReports.Chart.Graphics.PicturePutStyle.Stretched);
-            title5.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
-            title5.DockArea = null;
-            title5.Font = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            title5.Name = "";
-            title5.Text = "";
-            legend2.Footer = title5;
-            legend2.GridLayout = new DataDynamics.ActiveReports.Chart.GridLayout(0, 1);
-            title6.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.White, 2), 0, System.Drawing.Color.Black);
-            title6.DockArea = null;
-            title6.Font = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            title6.Name = "";
-            title6.Text = "Legend";
-            legend2.Header = title6;
-            legend2.LabelsFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 10F));
-            legend2.Name = "defaultLegend";
-            legend2.Visible = false;
+            legend1.Alignment = DataDynamics.ActiveReports.Chart.Alignment.Right;
+            legend1.Backdrop = new DataDynamics.ActiveReports.Chart.BackdropItem(System.Drawing.Color.White, ((byte)(128)));
+            legend1.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(), 0, System.Drawing.Color.Black);
+            legend1.DockArea = chartArea1;
+            legend1.DockInsideArea = true;
+            title1.Backdrop = new DataDynamics.ActiveReports.Chart.Graphics.Backdrop(DataDynamics.ActiveReports.Chart.Graphics.BackdropStyle.Transparent, System.Drawing.Color.White, System.Drawing.Color.White, DataDynamics.ActiveReports.Chart.Graphics.GradientType.Vertical, System.Drawing.Drawing2D.HatchStyle.DottedGrid, null, DataDynamics.ActiveReports.Chart.Graphics.PicturePutStyle.Stretched);
+            title1.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
+            title1.DockArea = null;
+            title1.Font = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            title1.Name = "";
+            title1.Text = "";
+            legend1.Footer = title1;
+            legend1.GridLayout = new DataDynamics.ActiveReports.Chart.GridLayout(0, 1);
+            title2.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.White, 2), 0, System.Drawing.Color.Black);
+            title2.DockArea = null;
+            title2.Font = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            title2.Name = "";
+            title2.Text = "Legend";
+            legend1.Header = title2;
+            legend1.LabelsFont = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 10F));
+            legend1.Name = "defaultLegend";
+            legend1.Visible = false;
             this.chartControl1.Legends.AddRange(new DataDynamics.ActiveReports.Chart.Legend[] {
-            legend2});
+            legend1});
             this.chartControl1.Name = "chartControl1";
-            series2.AxisX = axis6;
-            series2.AxisY = axis8;
-            series2.ChartArea = chartArea2;
-            series2.ColorPalette = DataDynamics.ActiveReports.Chart.ColorPalette.Greens;
-            series2.Legend = legend2;
-            series2.LegendText = "";
-            series2.Name = "Series1";
-            series2.Properties = new DataDynamics.ActiveReports.Chart.CustomProperties(new DataDynamics.ActiveReports.Chart.KeyValuePair[] {
+            series1.AxisX = axis1;
+            series1.AxisY = axis3;
+            series1.ChartArea = chartArea1;
+            series1.ColorPalette = DataDynamics.ActiveReports.Chart.ColorPalette.Greens;
+            series1.Legend = legend1;
+            series1.LegendText = "";
+            series1.Name = "Series1";
+            series1.Properties = new DataDynamics.ActiveReports.Chart.CustomProperties(new DataDynamics.ActiveReports.Chart.KeyValuePair[] {
             new DataDynamics.ActiveReports.Chart.KeyValuePair("BorderLine", new DataDynamics.ActiveReports.Chart.Graphics.Line()),
             new DataDynamics.ActiveReports.Chart.KeyValuePair("Clockwise", true),
             new DataDynamics.ActiveReports.Chart.KeyValuePair("OutsideLabels", true),
@@ -1090,28 +1121,26 @@
             new DataDynamics.ActiveReports.Chart.KeyValuePair("Marker", new DataDynamics.ActiveReports.Chart.Marker(10, DataDynamics.ActiveReports.Chart.MarkerStyle.None, new DataDynamics.ActiveReports.Chart.Graphics.Backdrop(), new DataDynamics.ActiveReports.Chart.Graphics.Line(), new DataDynamics.ActiveReports.Chart.LabelInfo(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Black, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), new DataDynamics.ActiveReports.Chart.Graphics.Backdrop(), new DataDynamics.ActiveReports.Chart.FontInfo(), "{Pct:#}%", DataDynamics.ActiveReports.Chart.Alignment.TopLeft))),
             new DataDynamics.ActiveReports.Chart.KeyValuePair("Tooltip", new DataDynamics.ActiveReports.Chart.LabelInfo()),
             new DataDynamics.ActiveReports.Chart.KeyValuePair("Radius", 1F)});
-
-            series2.Type = DataDynamics.ActiveReports.Chart.ChartType.Doughnut;
-            series2.ValueMembersY = null;
-            series2.ValueMemberX = null;
+            series1.Type = DataDynamics.ActiveReports.Chart.ChartType.Doughnut;
+            series1.ValueMembersY = null;
+            series1.ValueMemberX = null;
             this.chartControl1.Series.AddRange(new DataDynamics.ActiveReports.Chart.Series[] {
-            series2});
-            title7.Alignment = DataDynamics.ActiveReports.Chart.Alignment.Center;
-            title7.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
-            title7.DockArea = null;
-            title7.Font = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            title7.Name = "header";
-            title7.Text = "";
-            title8.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
-            title8.DockArea = null;
-            title8.Docking = DataDynamics.ActiveReports.Chart.DockType.Bottom;
-            title8.Font = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
-            title8.Name = "footer";
-            title8.Text = "";
+            series1});
+            title3.Alignment = DataDynamics.ActiveReports.Chart.Alignment.Center;
+            title3.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
+            title3.DockArea = null;
+            title3.Font = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            title3.Name = "header";
+            title3.Text = "";
+            title4.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
+            title4.DockArea = null;
+            title4.Docking = DataDynamics.ActiveReports.Chart.DockType.Bottom;
+            title4.Font = new DataDynamics.ActiveReports.Chart.FontInfo(System.Drawing.Color.Black, new System.Drawing.Font("Microsoft Sans Serif", 8F));
+            title4.Name = "footer";
+            title4.Text = "";
             this.chartControl1.Titles.AddRange(new DataDynamics.ActiveReports.Chart.Title[] {
-            title7,
-            title8});
-
+            title3,
+            title4});
             this.chartControl1.Top = 1.761F;
             this.chartControl1.UIOptions = DataDynamics.ActiveReports.Chart.UIOptions.ForceHitTesting;
             this.chartControl1.Width = 5.217999F;
@@ -1145,9 +1174,7 @@
             this.tbPaidAmount.Height = 0.4619996F;
             this.tbPaidAmount.Left = 9.872001F;
             this.tbPaidAmount.Name = "tbPaidAmount";
-
             this.tbPaidAmount.OutputFormat = "#,##0.###萬;-#,##0.###萬;";
-
             this.tbPaidAmount.Style = "color: Goldenrod; font-family: 微軟正黑體; font-size: 18pt; font-weight: bold; text-al" +
     "ign: center; vertical-align: middle; ddo-char-set: 136";
             this.tbPaidAmount.Text = "Amount";
@@ -1186,7 +1213,7 @@
             this.line4.LineWeight = 3F;
             this.line4.Name = "line4";
             this.line4.Top = 3.893004F;
-            this.line4.Width = 1.309999F;
+            this.line4.Width = 1.31F;
             this.line4.X1 = 10.249F;
             this.line4.X2 = 11.559F;
             this.line4.Y1 = 3.893004F;
@@ -1216,6 +1243,174 @@
             this.line11.X2 = 11.995F;
             this.line11.Y1 = 0F;
             this.line11.Y2 = 2.086163E-07F;
+            // 
+            // tbPenaltyHKD
+            // 
+            this.tbPenaltyHKD.Height = 0.2F;
+            this.tbPenaltyHKD.Left = 6.866001F;
+            this.tbPenaltyHKD.Name = "tbPenaltyHKD";
+            this.tbPenaltyHKD.OutputFormat = "#,##0;-#,##0";
+            this.tbPenaltyHKD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+    " ddo-char-set: 0";
+            this.tbPenaltyHKD.Text = null;
+            this.tbPenaltyHKD.Top = 0.652F;
+            this.tbPenaltyHKD.Width = 0.827F;
+            // 
+            // textBox7
+            // 
+            this.textBox7.Height = 0.2F;
+            this.textBox7.Left = 6.487F;
+            this.textBox7.Name = "textBox7";
+            this.textBox7.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
+    "ddo-char-set: 0";
+            this.textBox7.Text = "USD";
+            this.textBox7.Top = 0.866F;
+            this.textBox7.Width = 0.3659997F;
+            // 
+            // tbPenaltyUSD
+            // 
+            this.tbPenaltyUSD.Height = 0.2F;
+            this.tbPenaltyUSD.Left = 6.867001F;
+            this.tbPenaltyUSD.Name = "tbPenaltyUSD";
+            this.tbPenaltyUSD.OutputFormat = "#,##0;-#,##0";
+            this.tbPenaltyUSD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+    " ddo-char-set: 0";
+            this.tbPenaltyUSD.Text = null;
+            this.tbPenaltyUSD.Top = 0.866F;
+            this.tbPenaltyUSD.Width = 0.827F;
+            // 
+            // tbPenaltyVND
+            // 
+            this.tbPenaltyVND.Height = 0.2F;
+            this.tbPenaltyVND.Left = 6.866003F;
+            this.tbPenaltyVND.Name = "tbPenaltyVND";
+            this.tbPenaltyVND.OutputFormat = "#,##0;-#,##0";
+            this.tbPenaltyVND.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+    " ddo-char-set: 0";
+            this.tbPenaltyVND.Text = null;
+            this.tbPenaltyVND.Top = 1.086F;
+            this.tbPenaltyVND.Width = 0.827F;
+            // 
+            // textBox10
+            // 
+            this.textBox10.Height = 0.2F;
+            this.textBox10.Left = 6.486001F;
+            this.textBox10.Name = "textBox10";
+            this.textBox10.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
+    "ddo-char-set: 0";
+            this.textBox10.Text = "VND";
+            this.textBox10.Top = 1.086F;
+            this.textBox10.Width = 0.3659997F;
+            // 
+            // line27
+            // 
+            this.line27.Height = 0.004000008F;
+            this.line27.Left = 6.458F;
+            this.line27.LineWeight = 1F;
+            this.line27.Name = "line27";
+            this.line27.Top = 0.611F;
+            this.line27.Width = 2.497F;
+            this.line27.X1 = 6.458F;
+            this.line27.X2 = 8.955F;
+            this.line27.Y1 = 0.611F;
+            this.line27.Y2 = 0.615F;
+            // 
+            // tbPaidCommHKD
+            // 
+            this.tbPaidCommHKD.Height = 0.2F;
+            this.tbPaidCommHKD.Left = 9.973001F;
+            this.tbPaidCommHKD.Name = "tbPaidCommHKD";
+            this.tbPaidCommHKD.OutputFormat = "#,##0;-#,##0";
+            this.tbPaidCommHKD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+    " ddo-char-set: 0";
+            this.tbPaidCommHKD.Text = null;
+            this.tbPaidCommHKD.Top = 0.6309999F;
+            this.tbPaidCommHKD.Width = 0.6880001F;
+            // 
+            // textBox9
+            // 
+            this.textBox9.Height = 0.2F;
+            this.textBox9.Left = 9.605F;
+            this.textBox9.Name = "textBox9";
+            this.textBox9.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
+    "ddo-char-set: 0";
+            this.textBox9.Text = "USD";
+            this.textBox9.Top = 0.851F;
+            this.textBox9.Width = 0.365F;
+            // 
+            // tbPaidCommUSD
+            // 
+            this.tbPaidCommUSD.Height = 0.2F;
+            this.tbPaidCommUSD.Left = 9.973001F;
+            this.tbPaidCommUSD.Name = "tbPaidCommUSD";
+            this.tbPaidCommUSD.OutputFormat = "#,##0;-#,##0";
+            this.tbPaidCommUSD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+    " ddo-char-set: 0";
+            this.tbPaidCommUSD.Text = null;
+            this.tbPaidCommUSD.Top = 0.855F;
+            this.tbPaidCommUSD.Width = 0.6880001F;
+            // 
+            // textBox13
+            // 
+            this.textBox13.Height = 0.2F;
+            this.textBox13.Left = 9.605F;
+            this.textBox13.Name = "textBox13";
+            this.textBox13.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
+    "ddo-char-set: 0";
+            this.textBox13.Text = "VND";
+            this.textBox13.Top = 1.075F;
+            this.textBox13.Width = 0.365F;
+            // 
+            // tbPaidCommVND
+            // 
+            this.tbPaidCommVND.Height = 0.2F;
+            this.tbPaidCommVND.Left = 9.973001F;
+            this.tbPaidCommVND.Name = "tbPaidCommVND";
+            this.tbPaidCommVND.OutputFormat = "#,##0;-#,##0";
+            this.tbPaidCommVND.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+    " ddo-char-set: 0";
+            this.tbPaidCommVND.Text = null;
+            this.tbPaidCommVND.Top = 1.079F;
+            this.tbPaidCommVND.Width = 0.6880001F;
+            // 
+            // line28
+            // 
+            this.line28.Height = 1.12F;
+            this.line28.Left = 7.736001F;
+            this.line28.LineWeight = 1F;
+            this.line28.Name = "line28";
+            this.line28.Top = 0.4159998F;
+            this.line28.Width = 1.430511E-06F;
+            this.line28.X1 = 7.736001F;
+            this.line28.X2 = 7.736002F;
+            this.line28.Y1 = 1.536F;
+            this.line28.Y2 = 0.4159998F;
+            // 
+            // line30
+            // 
+            this.line30.Height = 1.046F;
+            this.line30.Left = 0F;
+            this.line30.LineWeight = 1F;
+            this.line30.Name = "line30";
+            this.line30.Top = 0F;
+            this.line30.Width = 1.907349E-06F;
+            this.line30.X1 = 0F;
+            this.line30.X2 = 1.907349E-06F;
+            this.line30.Y1 = 1.046F;
+            this.line30.Y2 = 0F;
+            // 
+            // line31
+            // 
+            this.line31.Height = 1.109F;
+            this.line31.Left = 10.772F;
+            this.line31.LineWeight = 1F;
+            this.line31.Name = "line31";
+            this.line31.Top = 0.4269998F;
+            this.line31.Width = 0F;
+            this.line31.X1 = 10.772F;
+            this.line31.X2 = 10.772F;
+            this.line31.Y1 = 1.536F;
+            this.line31.Y2 = 0.4269998F;
             // 
             // pageFooter
             // 
@@ -1349,183 +1544,98 @@
             this.reportFooter1.Name = "reportFooter1";
             this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
             // 
-            // tbPenaltyHKD
+            // textBox8
             // 
-            this.tbPenaltyHKD.Height = 0.2F;
-            this.tbPenaltyHKD.Left = 6.866F;
-            this.tbPenaltyHKD.Name = "tbPenaltyHKD";
-            this.tbPenaltyHKD.OutputFormat = "#,##0;-#,##0";
-            this.tbPenaltyHKD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
-    " ddo-char-set: 0";
-            this.tbPenaltyHKD.Top = 0.708F;
-            this.tbPenaltyHKD.Width = 0.827F;
-            // 
-            // textBox7
-            // 
-            this.textBox7.Height = 0.2F;
-            this.textBox7.Left = 6.486999F;
-            this.textBox7.Name = "textBox7";
-            this.textBox7.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
+            this.textBox8.Height = 0.2F;
+            this.textBox8.Left = 0F;
+            this.textBox8.Name = "textBox8";
+            this.textBox8.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
     "ddo-char-set: 0";
-            this.textBox7.Text = "USD";
-            this.textBox7.Top = 0.922F;
-            this.textBox7.Width = 0.3659997F;
+            this.textBox8.Text = "CNY";
+            this.textBox8.Top = 1.271F;
+            this.textBox8.Width = 0.524F;
             // 
-            // tbPenaltyUSD
+            // tbComm_CNY
             // 
-            this.tbPenaltyUSD.Height = 0.2F;
-            this.tbPenaltyUSD.Left = 6.867F;
-            this.tbPenaltyUSD.Name = "tbPenaltyUSD";
-            this.tbPenaltyUSD.OutputFormat = "#,##0;-#,##0";
-            this.tbPenaltyUSD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+            this.tbComm_CNY.Height = 0.2F;
+            this.tbComm_CNY.Left = 0.524F;
+            this.tbComm_CNY.Name = "tbComm_CNY";
+            this.tbComm_CNY.OutputFormat = "#,##0;-#,##0";
+            this.tbComm_CNY.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
     " ddo-char-set: 0";
-            this.tbPenaltyUSD.Text = null;
-            this.tbPenaltyUSD.Top = 0.922F;
-            this.tbPenaltyUSD.Width = 0.827F;
+            this.tbComm_CNY.Text = null;
+            this.tbComm_CNY.Top = 1.268F;
+            this.tbComm_CNY.Width = 1.132F;
             // 
-            // tbPenaltyVND
+            // textBox12
             // 
-            this.tbPenaltyVND.Height = 0.2F;
-            this.tbPenaltyVND.Left = 6.866002F;
-            this.tbPenaltyVND.Name = "tbPenaltyVND";
-            this.tbPenaltyVND.OutputFormat = "#,##0;-#,##0";
-            this.tbPenaltyVND.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
-    " ddo-char-set: 0";
-            this.tbPenaltyVND.Text = null;
-            this.tbPenaltyVND.Top = 1.142F;
-            this.tbPenaltyVND.Width = 0.827F;
-            // 
-            // textBox10
-            // 
-            this.textBox10.Height = 0.2F;
-            this.textBox10.Left = 6.486001F;
-            this.textBox10.Name = "textBox10";
-            this.textBox10.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
+            this.textBox12.Height = 0.2F;
+            this.textBox12.Left = 3.333F;
+            this.textBox12.Name = "textBox12";
+            this.textBox12.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
     "ddo-char-set: 0";
-            this.textBox10.Text = "VND";
-            this.textBox10.Top = 1.142F;
-            this.textBox10.Width = 0.3659997F;
+            this.textBox12.Text = "CNY";
+            this.textBox12.Top = 1.262F;
+            this.textBox12.Width = 0.3659997F;
             // 
-            // line27
+            // tbExp_CNY
             // 
-            this.line27.Height = 0.004000008F;
-            this.line27.Left = 6.458F;
-            this.line27.LineWeight = 1F;
-            this.line27.Name = "line27";
-            this.line27.Top = 0.611F;
-            this.line27.Width = 2.497F;
-            this.line27.X1 = 6.458F;
-            this.line27.X2 = 8.955F;
-            this.line27.Y1 = 0.611F;
-            this.line27.Y2 = 0.615F;
-            // 
-            // textBox1
-            // 
-            this.textBox1.Height = 0.2F;
-            this.textBox1.Left = 7.736001F;
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: center; vertical-align: bottom" +
-    "; ddo-char-set: 0";
-            this.textBox1.Text = "折合港幣總值*";
-            this.textBox1.Top = 0.411F;
-            this.textBox1.Width = 1.219F;
-            // 
-            // tbPaidCommHKD
-            // 
-            this.tbPaidCommHKD.Height = 0.2F;
-            this.tbPaidCommHKD.Left = 9.945001F;
-            this.tbPaidCommHKD.Name = "tbPaidCommHKD";
-            this.tbPaidCommHKD.OutputFormat = "#,##0;-#,##0";
-            this.tbPaidCommHKD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+            this.tbExp_CNY.Height = 0.2F;
+            this.tbExp_CNY.Left = 3.699002F;
+            this.tbExp_CNY.Name = "tbExp_CNY";
+            this.tbExp_CNY.OutputFormat = "#,##0;-#,##0";
+            this.tbExp_CNY.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
     " ddo-char-set: 0";
-            this.tbPaidCommHKD.Top = 0.715F;
-            this.tbPaidCommHKD.Width = 0.6880001F;
+            this.tbExp_CNY.Text = null;
+            this.tbExp_CNY.Top = 1.262F;
+            this.tbExp_CNY.Width = 0.827F;
             // 
-            // textBox9
+            // textBox14
             // 
-            this.textBox9.Height = 0.2F;
-            this.textBox9.Left = 9.577001F;
-            this.textBox9.Name = "textBox9";
-            this.textBox9.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
+            this.textBox14.Height = 0.2F;
+            this.textBox14.Left = 6.486001F;
+            this.textBox14.Name = "textBox14";
+            this.textBox14.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
     "ddo-char-set: 0";
-            this.textBox9.Text = "USD";
-            this.textBox9.Top = 0.9350001F;
-            this.textBox9.Width = 0.365F;
+            this.textBox14.Text = "CNY";
+            this.textBox14.Top = 1.3F;
+            this.textBox14.Width = 0.3659997F;
             // 
-            // tbPaidCommUSD
+            // tbPenaltyCNY
             // 
-            this.tbPaidCommUSD.Height = 0.2F;
-            this.tbPaidCommUSD.Left = 9.945001F;
-            this.tbPaidCommUSD.Name = "tbPaidCommUSD";
-            this.tbPaidCommUSD.OutputFormat = "#,##0;-#,##0";
-            this.tbPaidCommUSD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+            this.tbPenaltyCNY.Height = 0.2F;
+            this.tbPenaltyCNY.Left = 6.866002F;
+            this.tbPenaltyCNY.Name = "tbPenaltyCNY";
+            this.tbPenaltyCNY.OutputFormat = "#,##0;-#,##0";
+            this.tbPenaltyCNY.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
     " ddo-char-set: 0";
-            this.tbPaidCommUSD.Top = 0.9390001F;
-            this.tbPaidCommUSD.Width = 0.6880001F;
+            this.tbPenaltyCNY.Text = null;
+            this.tbPenaltyCNY.Top = 1.3F;
+            this.tbPenaltyCNY.Width = 0.827F;
             // 
-            // textBox13
+            // textBox15
             // 
-            this.textBox13.Height = 0.2F;
-            this.textBox13.Left = 9.577001F;
-            this.textBox13.Name = "textBox13";
-            this.textBox13.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
+            this.textBox15.Height = 0.2F;
+            this.textBox15.Left = 9.605F;
+            this.textBox15.Name = "textBox15";
+            this.textBox15.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: bottom; " +
     "ddo-char-set: 0";
-            this.textBox13.Text = "VND";
-            this.textBox13.Top = 1.159F;
-            this.textBox13.Width = 0.365F;
+            this.textBox15.Text = "CNY";
+            this.textBox15.Top = 1.293F;
+            this.textBox15.Width = 0.365F;
             // 
-            // tbPaidCommVND
+            // tbPaidCommCNY
             // 
-            this.tbPaidCommVND.Height = 0.2F;
-            this.tbPaidCommVND.Left = 9.945001F;
-            this.tbPaidCommVND.Name = "tbPaidCommVND";
-            this.tbPaidCommVND.OutputFormat = "#,##0;-#,##0";
-            this.tbPaidCommVND.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
+            this.tbPaidCommCNY.Height = 0.2F;
+            this.tbPaidCommCNY.Left = 9.973001F;
+            this.tbPaidCommCNY.Name = "tbPaidCommCNY";
+            this.tbPaidCommCNY.OutputFormat = "#,##0;-#,##0";
+            this.tbPaidCommCNY.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
     " ddo-char-set: 0";
-            this.tbPaidCommVND.Top = 1.163F;
-            this.tbPaidCommVND.Width = 0.6880001F;
+            this.tbPaidCommCNY.Text = null;
+            this.tbPaidCommCNY.Top = 1.29F;
+            this.tbPaidCommCNY.Width = 0.6880001F;
             // 
-
-            // line28
-            // 
-            this.line28.Height = 1.046F;
-            this.line28.Left = 7.736001F;
-            this.line28.LineWeight = 1F;
-            this.line28.Name = "line28";
-            this.line28.Top = 0.4159998F;
-            this.line28.Width = 1.907349E-06F;
-            this.line28.X1 = 7.736001F;
-            this.line28.X2 = 7.736002F;
-            this.line28.Y1 = 1.462F;
-            this.line28.Y2 = 0.4159998F;
-            // 
-            // line30
-            // 
-            this.line30.Height = 1.046F;
-            this.line30.Left = 0F;
-            this.line30.LineWeight = 1F;
-            this.line30.Name = "line30";
-            this.line30.Top = 0F;
-            this.line30.Width = 1.907349E-06F;
-            this.line30.X1 = 0F;
-            this.line30.X2 = 1.907349E-06F;
-            this.line30.Y1 = 1.046F;
-            this.line30.Y2 = 0F;
-            // 
-            // line31
-            // 
-            this.line31.Height = 1.046F;
-            this.line31.Left = 10.772F;
-            this.line31.LineWeight = 1F;
-            this.line31.Name = "line31";
-            this.line31.Top = 0.4269998F;
-            this.line31.Width = 1.907349E-06F;
-            this.line31.X1 = 10.772F;
-            this.line31.X2 = 10.772F;
-            this.line31.Y1 = 1.473F;
-            this.line31.Y2 = 0.4269998F;
-            // 
-
             // AtRptSalaryStatement_Summary_For_StarEmpire
             // 
             this.Culture = new System.Globalization.CultureInfo("zh-HK");
@@ -1546,6 +1656,8 @@
             this.StyleSheet.Add(new DDCssLib.StyleSheetRule("font-family: Times New Roman; font-size: 14pt; font-weight: bold; font-style: ita" +
             "lic", "Heading2", "Normal"));
             this.StyleSheet.Add(new DDCssLib.StyleSheetRule("font-size: 13pt; font-weight: bold", "Heading3", "Normal"));
+            ((System.ComponentModel.ISupportInitialize)(this.textBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbComm_VND)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbTotalExpHKD)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtValueInOrgCurr_1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalValueInHKD_1)).EndInit();
@@ -1571,7 +1683,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtExpOrPointToCash)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtDeductMarkerInterest)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox11)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbComm_VND)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbTotalPaidCommHKD)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtValueInOrgCurr_3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox48)).EndInit();
@@ -1582,6 +1693,16 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtPointsBalanceStar)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbPointRemain)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtStarRefThree)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPenaltyHKD)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox7)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPenaltyUSD)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPenaltyVND)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox10)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPaidCommHKD)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox9)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPaidCommUSD)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox13)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPaidCommVND)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbTranditionalChinese)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTranditionalChinese)).EndInit();
@@ -1589,17 +1710,14 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbEnglish)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbVietnam)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtVietnam)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPenaltyHKD)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox7)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPenaltyUSD)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPenaltyVND)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox10)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPaidCommHKD)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox9)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPaidCommUSD)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox13)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPaidCommVND)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox8)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbComm_CNY)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox12)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbExp_CNY)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox14)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPenaltyCNY)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox15)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbPaidCommCNY)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }
@@ -1698,5 +1816,13 @@
         private DataDynamics.ActiveReports.Line line28;
         private DataDynamics.ActiveReports.Line line30;
         private DataDynamics.ActiveReports.Line line31;
+        private DataDynamics.ActiveReports.TextBox textBox8;
+        private DataDynamics.ActiveReports.TextBox tbComm_CNY;
+        private DataDynamics.ActiveReports.TextBox textBox12;
+        private DataDynamics.ActiveReports.TextBox tbExp_CNY;
+        private DataDynamics.ActiveReports.TextBox textBox14;
+        private DataDynamics.ActiveReports.TextBox tbPenaltyCNY;
+        private DataDynamics.ActiveReports.TextBox textBox15;
+        private DataDynamics.ActiveReports.TextBox tbPaidCommCNY;
     }
 }
