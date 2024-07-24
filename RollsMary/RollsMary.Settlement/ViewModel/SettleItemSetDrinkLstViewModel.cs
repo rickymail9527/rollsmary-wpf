@@ -154,7 +154,8 @@ namespace RollsMary.Settlement.ViewModel {
                     });
                 }
                 _spvm.UcCompanyVM.wLocationText = Lang.txtArea;
-                _spvm.UcCompanyVM.IsCurrCodeEnabled = false;
+                //2024-07-23 Osborn fix, OP#1323
+                _spvm.UcCompanyVM.IsCurrCodeEnabled = true;
                 return _spvm;
             }
         }
