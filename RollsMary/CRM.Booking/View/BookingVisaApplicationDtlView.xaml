@@ -248,7 +248,7 @@
                             VerticalAlignment="Center"
                             AcceptsReturn="True"
                             TextWrapping="Wrap"
-                            IsEnabled="{Binding IsEnable}"
+                            IsEnabled="{Binding IsEnableRemark}"
                             Style="{StaticResource TextBoxMultiple}"
                             Text="{Binding BookingVisaResult.wRemark}"
                             VerticalScrollBarVisibility="Visible" />
