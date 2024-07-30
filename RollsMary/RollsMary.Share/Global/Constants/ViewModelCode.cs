@@ -782,7 +782,7 @@
         public const string DEPTNOTIFICATIONLST = "DEPTNOTIFICATIONLST";
 
         //base
-        public const string PRINTOUTBASE = "PRINTOUTBASE";       
+        public const string PRINTOUTBASE = "PRINTOUTBASE";
 
 
         //master
@@ -895,7 +895,7 @@
         public const string HOTELBOOKINGLST = "HOTELBOOKINGLST";
         public const string ROOMBOOKINGLST = "ROOMBOOKINGLST";
         public const string ROOMBOOKINGDETAILS = "ROOMBOOKINGDETAILS";
-        
+
         public const string TRAVELAGENCYINVOICEDTL = "TRAVELAGENCYINVOICEDTL";
         public const string TRAVELAGENCYINVOICELST = "TRAVELAGENCYINVOICELST";
         public const string HOTELBOOKINGDTL = "HOTELBOOKINGDTL";
@@ -1438,5 +1438,7 @@
         //GOLF
         public const string GOLFBOOKINGLST = "GOLFBOOKINGLST";
         public const string GOLFBOOKINGDETAILS = "GOLFBOOKINGDETAILS";
+        public const string GOLFCOURSELST = "GOLFCOURSELST";
+        public const string GOLFCOURSEDTL = "GOLFCOURSEDTL";
     }
 }

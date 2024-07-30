@@ -267,5 +267,10 @@ namespace CRM.Master.Service {
         GetEventRp GetEvent(GetEventRt pRt);
         SetEventRp SetEvent(SetEventRt pRt, ActionType pType);
         #endregion
+
+        #region GolfCourse
+        Task<GetGolfCourseRp> GetGolfCourseAsync(GetGolfCourseRt GetGolfCourseRt);
+        SetGolfCourseRp SetGolfCourse(SetGolfCourseRt SetGolfCourseRt, ActionType type);
+        #endregion    
     }
 }

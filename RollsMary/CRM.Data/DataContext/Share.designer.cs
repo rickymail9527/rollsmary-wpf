@@ -32,12 +32,6 @@ namespace CRM.Data.DataContext.ShareContext
     partial void OnCreated();
     #endregion
 		
-		public ShareDataContext() : 
-				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMary.Data.Properties.Settings.CRMConnectionString"].ConnectionString, mappingSource)
-		{
-			OnCreated();
-		}
-		
 		public ShareDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
@@ -616,6 +610,13 @@ namespace CRM.Data.DataContext.ShareContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDeptFollowUsr);
 			pDeptFollowUsr = ((string)(result.GetParameterValue(1)));
 			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetGolfCourseListForShare")]
+		public ISingleResult<GetGolfCourseListForShareResult> GetGolfCourseListForShare([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] string pName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pName, pCode);
+			return ((ISingleResult<GetGolfCourseListForShareResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -17400,6 +17401,230 @@ namespace CRM.Data.DataContext.ShareContext
 				if ((this._wTeamName != value))
 				{
 					this._wTeamName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetGolfCourseListForShareResult
+	{
+		
+		private long _RowID;
+		
+		private string _wCName;
+		
+		private string _wCode;
+		
+		private decimal _wUnitPrice;
+		
+		private string _wRemark;
+		
+		private int _wSeqNo;
+		
+		private System.DateTime _wCrtDt;
+		
+		private long _wCrtBy;
+		
+		private System.DateTime _wUpdDt;
+		
+		private long _wUpdBy;
+		
+		private char _wStatus;
+		
+		private string _wEName;
+		
+		public GetGolfCourseListForShareResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
+		public string wCode
+		{
+			get
+			{
+				return this._wCode;
+			}
+			set
+			{
+				if ((this._wCode != value))
+				{
+					this._wCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUnitPrice", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wUnitPrice
+		{
+			get
+			{
+				return this._wUnitPrice;
+			}
+			set
+			{
+				if ((this._wUnitPrice != value))
+				{
+					this._wUnitPrice = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
+		public string wRemark
+		{
+			get
+			{
+				return this._wRemark;
+			}
+			set
+			{
+				if ((this._wRemark != value))
+				{
+					this._wRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
+		public int wSeqNo
+		{
+			get
+			{
+				return this._wSeqNo;
+			}
+			set
+			{
+				if ((this._wSeqNo != value))
+				{
+					this._wSeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wCrtDt
+		{
+			get
+			{
+				return this._wCrtDt;
+			}
+			set
+			{
+				if ((this._wCrtDt != value))
+				{
+					this._wCrtDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt NOT NULL")]
+		public long wCrtBy
+		{
+			get
+			{
+				return this._wCrtBy;
+			}
+			set
+			{
+				if ((this._wCrtBy != value))
+				{
+					this._wCrtBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEName", DbType="VarChar(200)")]
+		public string wEName
+		{
+			get
+			{
+				return this._wEName;
+			}
+			set
+			{
+				if ((this._wEName != value))
+				{
+					this._wEName = value;
 				}
 			}
 		}

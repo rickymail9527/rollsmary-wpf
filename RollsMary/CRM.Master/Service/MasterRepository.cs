@@ -26,7 +26,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.ActionServiceCounter(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -38,7 +39,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetServiceCounterAsync(GetServiceCounterRt, LoginInfo.wUsrSysLang);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -50,7 +52,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetServiceCounter(GetServiceCounterRt, LoginInfo.wUsrSysLang);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -62,7 +65,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetServiceCounter(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -76,7 +80,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetLookupByLangCd(GetCounterRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -88,7 +93,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetLookUpAsync(GetLookUpRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -100,7 +106,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetLookUp(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -112,7 +119,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetLookupType();
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -126,7 +134,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetExpenseType(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -140,7 +149,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetServiceCounterContactAsync(GetServiceCounterContactRt, LoginInfo.wUsrSysLang);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -152,7 +162,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetServiceCounterContact(GetServiceCounterContactRt, LoginInfo.wUsrSysLang);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -167,7 +178,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetRoute(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -178,7 +190,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetRouteAsync(GetRouteRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -190,7 +203,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetRoute(GetRouteRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -204,7 +218,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetDepartmentTeamAsync(GetDepartmentTeamRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -216,7 +231,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetDepartmentTeam(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -231,7 +247,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetTravelAgencyAsync(GetTravelAgencyRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -243,7 +260,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetTravelAgency(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -259,7 +277,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetTicketCollectionPoint(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -271,7 +290,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetTicketCollectionPointAsync(GetTicketCollectionPointRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -283,7 +303,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetTicketCollectionPoint(GetTicketCollectionPointRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -298,7 +319,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetPerson(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -311,7 +333,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetPerson(GetPersonRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -323,7 +346,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetPersonAuth(getPersonRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -339,7 +363,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetServiceCounterLogLstAsync(GetPersonRt, wUsrSysLang);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -350,7 +375,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetServiceCounterLogDtAsync(GetPersonRt, wUsrSysLang);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -364,7 +390,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetPersonTravelDoc(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -379,7 +406,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetExpenseSubtype(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -391,7 +419,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetExpenseTypeAsync(GetExpenseTypeRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -403,7 +432,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetExpenseType(GetExpenseTypeRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -415,7 +445,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetExpenseSubtypeAsync(GetExpenseSubtypeRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -427,7 +458,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetExpenseSubtype(GetExpenseSubtypeRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -442,7 +474,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetRouteTicketAsync(GetRouteTicketRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -454,7 +487,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetRouteTicket(GetRouteTicketRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -466,7 +500,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetRouteTicket(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -480,7 +515,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetAirportAsync(GetAirportRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -492,7 +528,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetAirport(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -507,7 +544,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetHotel(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -521,7 +559,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetHotelRoom(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -534,7 +573,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetHotelRoomAsync(GetHotelRoomRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -546,7 +586,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetHotelRoom(GetHotelRoomRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -558,7 +599,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetHotel(GetHotelRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -572,7 +614,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.ActionRoomAllotment(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -584,7 +627,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetRoomAllotment(GetRoomAllotmentRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -599,7 +643,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.ActionAllotmentHotel(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -614,7 +659,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetHotelRoomPricingAsync(GetHotelRoomPricingRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -626,7 +672,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetHotelRoomPricing(GetHotelRoomPricingRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -638,7 +685,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetHotelRoomPricing(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -652,7 +700,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.ActionClientSettings(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -666,7 +715,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rp = _client.GetTaskSheetTypeLst(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -678,7 +728,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rp = await _client.GetTaskSheetTypeLstAsync(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -690,7 +741,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rp = _client.GetTaskSheetType(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -702,7 +754,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rp = await _client.GetTaskSheetTypeAsync(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -713,7 +766,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rp = _client.SetTaskSheetType(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -725,7 +779,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rp = await _client.SetTaskSheetTypeAsync(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -740,7 +795,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetSpaDetailAsync(GetSpaDetailRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -752,7 +808,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetSpaDetail(GetSpaDetailRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -764,7 +821,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetSpaDetail(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -778,7 +836,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetShiftDetails(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -789,7 +848,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetShiftDetailsAsync(GetShiftDetailsRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -804,7 +864,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetShowDetails(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -816,7 +877,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetShowTicketPrice(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -828,7 +890,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetShowTicketPriceByShowIDAsync(GetShowTicketPriceByShowIDRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -839,7 +902,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetShowAsync(GetTicketRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -854,7 +918,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetShiftHandoverAsync(GetTicketRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -866,7 +931,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetShiftHandover(GetTicketRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -878,7 +944,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetShiftPeriodByDepartmentAsync(GetShiftPeriodByDepartmentRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -890,7 +957,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetShiftPeriodByDepartment(GetShiftPeriodByDepartmentRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -902,7 +970,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetShiftHandoverDetails(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -917,7 +986,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rp = _client.SetRestaurantSetting(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -932,7 +1002,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetPreferenceTypeAsync(GetPreferenceTypeRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -944,7 +1015,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetPreferenceType(GetPreferenceTypeRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -958,7 +1030,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetPersonPreferenceAsync(GetPersonPreferenceRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -970,7 +1043,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetPersonPreference(GetPersonPreferenceRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -984,7 +1058,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetPersonMemberCardAsync(GetPersonMemberCardRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -996,7 +1071,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetPersonMemberCard(GetPersonMemberCardRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1010,7 +1086,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetPersonRelationshipAsync(GetPersonRelationshipRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1022,7 +1099,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetPersonRelationship(GetPersonRelationshipRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1034,7 +1112,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetPersonAuthByAgentCodeInAsync(GetPersonAuthByAgentCodeInRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1048,7 +1127,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetPreferenceSubtypeAsync(GetPreferenceSubtypeRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1060,7 +1140,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetPreferenceSubtype(GetPreferenceSubtypeRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1083,7 +1164,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetAllotmentHotel(GetAllotmentHotelRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1098,7 +1180,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetAllotmentHotelDtlAsync(GetAllotmentHotelDtlRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1110,7 +1193,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetAllotmentHotelDtl(GetAllotmentHotelDtlRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1125,7 +1209,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetEventCodeAsync(GetEventCodeRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1137,7 +1222,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetEventCode(GetEventCodeRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1149,7 +1235,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetEventCode(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1177,7 +1264,8 @@ namespace CRM.Master.Service {
             using (var client = CreateClient()) {
                 try {
                     result = client.SetCounterLog(setCounterLogRt, actionType);
-                } catch (Exception e) {
+                }
+                catch (Exception e) {
                     throw e;
                 }
             }
@@ -1189,7 +1277,8 @@ namespace CRM.Master.Service {
             using (var client = CreateClient()) {
                 try {
                     result = await client.SetCounterLogAsync(setCounterLogRt, actionType);
-                } catch (Exception e) {
+                }
+                catch (Exception e) {
                     throw e;
                 }
             }
@@ -1204,7 +1293,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetAgentAuthList_ByAgentCodeInForPassenger(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1229,7 +1319,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetAgentAuthList_ByAgentCodeInForPassengerAsync(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1244,7 +1335,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetPersonTravelDocAsync(GetPersonTravelDocRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1257,7 +1349,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.CRMSetDocument(pSetDocumentRt);
-                } catch (Exception) {
+                }
+                catch (Exception) {
                     throw;
                 }
             }
@@ -1270,7 +1363,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.CRMSetDocumentAsync(pSetDocumentRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1281,7 +1375,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetCRMDocumentByRowID(pGetDocumentByRowIDRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1296,7 +1391,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetRestaurantSettingByName(GetRestaurantSettingByNameRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1308,7 +1404,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetRestaurantSettings(pGetRestaurantSettingsRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1320,7 +1417,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetRestaurantSettingsAsync(pGetRestaurantSettingsRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1334,7 +1432,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetVoucherAsync(GetVoucherRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1345,7 +1444,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetVoucher(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1359,7 +1459,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetCmpyLineGrpAsync();
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1371,7 +1472,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetCmpyLineGrp();
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1397,7 +1499,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetTravelPackageTypeAsync(GetRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1409,7 +1512,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetTravelPackageType(GetRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1421,7 +1525,8 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetTravelPackageType(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1446,6 +1551,33 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 return _client.SetEvent(pRt, pType);
             }
+        }
+        #endregion
+        #region GolfCourse
+        public async Task<GetGolfCourseRp> GetGolfCourseAsync(GetGolfCourseRt GetGolfCourseRt) {
+            GetGolfCourseRp _rtn = new GetGolfCourseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetGolfCourseAsync(GetGolfCourseRt);
+                }
+                catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetGolfCourseRp SetGolfCourse(SetGolfCourseRt pRt, ActionType pType) {
+            SetGolfCourseRp _rtn = new SetGolfCourseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetGolfCourse(pRt, pType);
+                }
+                catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
         }
         #endregion
     }

@@ -1,4 +1,4 @@
-using CRM.Data.Infos.Share;
+﻿using CRM.Data.Infos.Share;
 using CRM.Data.RequestModels.Share;
 using CRM.Wcf.Interfaces;
 using CRM.Wcf.ResponseModels.Share;
@@ -1287,7 +1287,25 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+        #endregion
 
+        #region Golf Course
+        public GetGolfCourseListForShareRp GetGolfCourseList(GetGolfCourseListForShareRt pRt) {
+            GetGolfCourseListForShareRp _rp = new GetGolfCourseListForShareRp();
+            string _msg = String.Empty;
+            try {
+                var _info = new ShareInfo();
+                _rp.wLst = _info.GetGolfCourseListForShare(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            }
+            catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
         #endregion
     }
 }

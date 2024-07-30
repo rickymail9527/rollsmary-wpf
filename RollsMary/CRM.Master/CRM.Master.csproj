@@ -127,6 +127,8 @@
     </Compile>
     <Compile Include="Service\MasterRepository.cs" />
     <Compile Include="Service\IMasterRepository.cs" />
+    <Compile Include="ViewModel\GolfCourseDtlViewModel.cs" />
+    <Compile Include="ViewModel\GolfCourseLstViewModel.cs" />
     <Compile Include="ViewModel\ComplaintNotificationSettingViewModel.cs" />
     <Compile Include="ViewModel\EventDtlViewModel.cs" />
     <Compile Include="ViewModel\EventLstViewModel.cs" />
@@ -196,6 +198,12 @@
     <Compile Include="ViewModel\ServiceCounterLstViewModel.cs" />
     <Compile Include="ViewModel\VoucherLstViewModel.cs" />
     <Compile Include="ViewModel\WorkLogLstViewModel.cs" />
+    <Compile Include="View\GolfCourseDtlView.xaml.cs">
+      <DependentUpon>GolfCourseDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\GolfCourseLstView.xaml.cs">
+      <DependentUpon>GolfCourseLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\ComplaintNotificationSettingView.xaml.cs">
       <DependentUpon>ComplaintNotificationSettingView.xaml</DependentUpon>
     </Compile>
@@ -405,6 +413,14 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
+    <Page Include="View\GolfCourseDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\GolfCourseLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\ComplaintNotificationSettingView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -728,6 +744,9 @@
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetExpenseTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetGolfCourseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetHotelRoomPricingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -867,6 +886,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.SetExpenseTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetGolfCourseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.SetHotelRoomPricingRp.datasource">

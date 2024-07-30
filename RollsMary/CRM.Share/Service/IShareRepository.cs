@@ -298,5 +298,9 @@ namespace CRM.Share.Service {
 
         CRM_GetSMSAgentFollowTelRp CRM_GetSMSAgentFollowTel(CRM_GetSMSAgentFollowTelRt pRt);
         #endregion
+
+        #region Golf Course
+        GetGolfCourseListForShareRp GetGolfCourseList(GetGolfCourseListForShareRt pRt);
+        #endregion
     }
 }

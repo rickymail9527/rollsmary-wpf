@@ -548,5 +548,17 @@ namespace CRM.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetEvent")]
         SetEventRp SetEvent(SetEventRt pRt, ActionType type);
         #endregion
+
+        #region GolfCourse
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetGolfCourse")]
+        GetGolfCourseRp GetGolfCourse(GetGolfCourseRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetGolfCourse")]
+        SetGolfCourseRp SetGolfCourse(SetGolfCourseRt pRt, ActionType type);
+        #endregion
     }
 }

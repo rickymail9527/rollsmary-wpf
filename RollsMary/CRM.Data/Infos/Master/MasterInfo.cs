@@ -26,7 +26,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetLookupByLangCd", _ex);
                 throw new Exception(_ex.Message);
@@ -44,7 +45,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetLookUp", _ex);
                 throw new Exception(_ex.Message);
@@ -66,7 +68,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetLookUp", _ex);
                 throw new Exception(_ex.Message);
@@ -82,7 +85,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetLookupTypeResult", _ex);
                 throw new Exception(_ex.Message);
@@ -106,7 +110,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetExpenseType", _ex);
                 throw new Exception(_ex.Message);
@@ -122,7 +127,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetExpenseType", _ex);
                 throw new Exception(_ex.Message);
@@ -141,7 +147,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetServiceCounter", _ex);
                 throw new Exception(_ex.Message);
@@ -163,7 +170,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetServiceCounter", _ex);
                 throw new Exception(_ex.Message);
@@ -183,7 +191,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetServiceCounterContact", _ex);
                 throw new Exception(_ex.Message);
@@ -206,7 +215,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return result;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("ActionServiceCounter", _ex);
                 throw new Exception(_ex.Message);
@@ -222,7 +232,8 @@ namespace CRM.Data.Infos.Master {
                 Set_SubAttribute<ActionStrCounterSubRt>(pTransferModel, "ActionStrCounterResult", _xdoc, _rootNode);
                 System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);
                 return _xdoc;
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 throw ex;
             }
         }
@@ -246,7 +257,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetRoute", _ex);
                 throw new Exception(_ex.Message);
@@ -262,7 +274,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetRoute", _ex);
                 throw new Exception(_ex.Message);
@@ -280,7 +293,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetDepartmentTeam", _ex);
                 throw new Exception(_ex.Message);
@@ -303,7 +317,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetDepartmentTeamResult", _ex);
                 throw new Exception(_ex.Message);
@@ -322,7 +337,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetTravelAgency", _ex);
                 throw new Exception(_ex.Message);
@@ -344,7 +360,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetTravelAgency", _ex);
                 throw new Exception(_ex.Message);
@@ -371,7 +388,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetTicketCollectionPoint", _ex);
                 throw new Exception(_ex.Message);
@@ -387,7 +405,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetTicketCollectionPoint", _ex);
                 throw new Exception(_ex.Message);
@@ -413,7 +432,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetPerson", _ex);
                 throw new Exception(_ex.Message);
@@ -429,7 +449,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetPerson", _ex);
                 throw new Exception(_ex.Message);
@@ -457,7 +478,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetPersonTravelDoc", _ex);
                 throw new Exception(_ex.Message);
@@ -481,7 +503,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetExpenseSubtype", _ex);
                 throw new Exception(_ex.Message);
@@ -496,7 +519,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetExpenseSubtype", _ex);
                 throw new Exception(_ex.Message);
@@ -515,7 +539,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetRouteTicket", _ex);
                 throw new Exception(_ex.Message);
@@ -537,7 +562,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetRouteTicket", _ex);
                 throw new Exception(_ex.Message);
@@ -555,7 +581,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetAirport", _ex);
                 throw new Exception(_ex.Message);
@@ -578,7 +605,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetAirport", _ex);
                 throw new Exception(_ex.Message);
@@ -599,9 +627,11 @@ namespace CRM.Data.Infos.Master {
 
                         if (_fld.GetValue(_rec, null) is SetServiceCounterContactResult) {
                             Set_SubAttribute((SetServiceCounterContactResult)_fld.GetValue(_rec, null), "pServiceCounterContactResult", _xdoc, _rootNode);
-                        } else if (_fld.GetValue(_rec, null) is SetAllotmentHotelDtlResult) {
+                        }
+                        else if (_fld.GetValue(_rec, null) is SetAllotmentHotelDtlResult) {
                             Set_SubAttribute((SetAllotmentHotelDtlResult)_fld.GetValue(_rec, null), "SetAllotmentHotelDtlResult", _xdoc, _rootNode);
-                        } else {
+                        }
+                        else {
                             _recNode.Attributes.Append(Get_Attribute(_xdoc, _rec, _fld));
                         }
                     }
@@ -624,28 +654,38 @@ namespace CRM.Data.Infos.Master {
                     // Model in TransferModel
                     if (_fld.GetValue(_rec, null) is SetServiceCounterResult) {
                         Set_SubAttribute((SetServiceCounterResult)_fld.GetValue(_rec, null), "SetServiceCounterResult", _xdoc, _rootNode);
-                    } else if (_fld.GetValue(_rec, null) is List<SetServiceCounterContactResult>) {
+                    }
+                    else if (_fld.GetValue(_rec, null) is List<SetServiceCounterContactResult>) {
                         Set_SubAttribute((List<SetServiceCounterContactResult>)_fld.GetValue(_rec, null), "SetServiceCounterContactResult", _xdoc, _rootNode);
                     }
                     if (_fld.GetValue(_rec, null) is SetClientInfoResult) {
                         Set_SubAttribute((SetClientInfoResult)_fld.GetValue(_rec, null), "SetClientInfoResult", _xdoc, _rootNode);
-                    } else if (_fld.GetValue(_rec, null) is List<SetClientTravelDocInfoResult>) {
+                    }
+                    else if (_fld.GetValue(_rec, null) is List<SetClientTravelDocInfoResult>) {
                         Set_SubAttribute((List<SetClientTravelDocInfoResult>)_fld.GetValue(_rec, null), "SetClientTravelDocInfoResult", _xdoc, _rootNode);
-                    } else if (_fld.GetValue(_rec, null) is List<SetPersonMemberCardResult>) {
+                    }
+                    else if (_fld.GetValue(_rec, null) is List<SetPersonMemberCardResult>) {
                         Set_SubAttribute((List<SetPersonMemberCardResult>)_fld.GetValue(_rec, null), "SetPersonMemberCardResult", _xdoc, _rootNode);
-                    } else if (_fld.GetValue(_rec, null) is List<SetPersonPreferenceResult>) {
+                    }
+                    else if (_fld.GetValue(_rec, null) is List<SetPersonPreferenceResult>) {
                         Set_SubAttribute((List<SetPersonPreferenceResult>)_fld.GetValue(_rec, null), "SetPersonPreferenceResult", _xdoc, _rootNode);
-                    } else if (_fld.GetValue(_rec, null) is List<SetPersonRelationshipResult>) {
+                    }
+                    else if (_fld.GetValue(_rec, null) is List<SetPersonRelationshipResult>) {
                         Set_SubAttribute((List<SetPersonRelationshipResult>)_fld.GetValue(_rec, null), "SetPersonRelationshipResult", _xdoc, _rootNode);
-                    } else if (_fld.GetValue(_rec, null) is SetRoomAllotmentResult) {
+                    }
+                    else if (_fld.GetValue(_rec, null) is SetRoomAllotmentResult) {
                         Set_SubAttribute((SetRoomAllotmentResult)_fld.GetValue(_rec, null), "SetRoomAllotmentResult", _xdoc, _rootNode);
-                    } else if (_fld.GetValue(_rec, null) is List<SetServiceCounterAllotmentResult>) {
+                    }
+                    else if (_fld.GetValue(_rec, null) is List<SetServiceCounterAllotmentResult>) {
                         Set_SubAttribute((List<SetServiceCounterAllotmentResult>)_fld.GetValue(_rec, null), "SetServiceCounterAllotmentResult", _xdoc, _rootNode);
-                    } else if (_fld.GetValue(_rec, null) is SetAllotmentHotelResult) {
+                    }
+                    else if (_fld.GetValue(_rec, null) is SetAllotmentHotelResult) {
                         Set_SubAttribute((SetAllotmentHotelResult)_fld.GetValue(_rec, null), "SetAllotmentHotelResult", _xdoc, _rootNode);
-                    } else if (_fld.GetValue(_rec, null) is List<SetAllotmentHotelDtlResult>) {
+                    }
+                    else if (_fld.GetValue(_rec, null) is List<SetAllotmentHotelDtlResult>) {
                         Set_SubAttribute((List<SetAllotmentHotelDtlResult>)_fld.GetValue(_rec, null), "SetAllotmentHotelDtlResult", _xdoc, _rootNode);
-                    } else
+                    }
+                    else
                         _recNode.Attributes.Append(Get_Attribute(_xdoc, _rec, _fld));
 
                 }
@@ -683,7 +723,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return result;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("ActionClientSettings", _ex);
                 throw new Exception(_ex.Message);
@@ -699,7 +740,8 @@ namespace CRM.Data.Infos.Master {
                 Set_SubAttribute<ActionClientSettingSubRt>(pTransferModel, "ActionClientSettingResult", _xdoc, _rootNode);
                 System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);
                 return _xdoc;
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 throw ex;
             }
         }
@@ -722,7 +764,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetShowDetails", _ex);
                 throw new Exception(_ex.Message);
@@ -742,7 +785,8 @@ namespace CRM.Data.Infos.Master {
                 pMsg = "OK";
 
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetShowTicketPrice", _ex);
                 throw new Exception(_ex.Message);
@@ -758,7 +802,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetShow", _ex);
                 throw new Exception(_ex.Message);
@@ -785,7 +830,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetSpaDetail", _ex);
                 throw new Exception(_ex.Message);
@@ -805,7 +851,8 @@ namespace CRM.Data.Infos.Master {
                 pMsg = string.IsNullOrWhiteSpace(pMsg) ? "OK" : pMsg;
 
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetSpaDetail", _ex);
                 throw new Exception(_ex.Message);
@@ -824,7 +871,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetShiftDetails_Master", _ex);
                 throw new Exception(_ex.Message);
@@ -845,7 +893,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetShiftDetails", _ex);
                 throw new Exception(_ex.Message);
@@ -863,7 +912,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetTaskSheetTypeLst", _ex);
                 throw new Exception(_ex.Message);
@@ -878,7 +928,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtn;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetTaskSheetType", _ex);
                 throw new Exception(_ex.Message);
@@ -898,7 +949,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetTaskSheetType", _ex);
                 throw new Exception(_ex.Message);
@@ -931,7 +983,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetShiftHandover", _ex);
                 throw new Exception(_ex.Message);
@@ -948,7 +1001,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetShiftPeriodByDepartment", _ex);
                 throw new Exception(_ex.Message);
@@ -967,7 +1021,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetShiftHandoverDetails", _ex);
                 throw new Exception(_ex.Message);
@@ -989,7 +1044,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _result;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetRestaurantSetting", _ex);
                 throw new Exception(_ex.Message);
@@ -1015,7 +1071,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return result;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("ActionAllotmentHotel", _ex);
                 throw new Exception(_ex.Message);
@@ -1036,7 +1093,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetHotel", _ex);
                 throw new Exception(_ex.Message);
@@ -1057,7 +1115,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetHotelRoom", _ex);
                 throw new Exception(_ex.Message);
@@ -1078,7 +1137,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetHotelRoomPricing", _ex);
                 throw new Exception(_ex.Message);
@@ -1094,7 +1154,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetHotelRoomPricing", _ex);
                 throw new Exception(_ex.Message);
@@ -1110,7 +1171,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetHotelRoom", _ex);
                 throw new Exception(_ex.Message);
@@ -1127,7 +1189,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetHotel", _ex);
                 throw new Exception(_ex.Message);
@@ -1152,7 +1215,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return result;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("ActionRoomAllotment", _ex);
                 throw new Exception(_ex.Message);
@@ -1168,7 +1232,8 @@ namespace CRM.Data.Infos.Master {
                 Set_SubAttribute<ActionRoomAllotSubRt>(pTransferModel, "ActionRoomAllotResult", _xdoc, _rootNode);
                 System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);
                 return _xdoc;
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 throw ex;
             }
         }
@@ -1182,7 +1247,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetRoomAllotment", _ex);
                 throw new Exception(_ex.Message);
@@ -1200,7 +1266,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetAllotmentHotelDtlResult", _ex);
                 throw new Exception(_ex.Message);
@@ -1225,7 +1292,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetAllotmentHotelResult", _ex);
                 throw new Exception(_ex.Message);
@@ -1242,7 +1310,8 @@ namespace CRM.Data.Infos.Master {
                 Set_SubAttribute<ActionAllotmentHotelSubRt>(pTransferModel, "ActionAllotmentHotelResult", _xdoc, _rootNode);
                 System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);
                 return _xdoc;
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 throw ex;
             }
         }
@@ -1259,7 +1328,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetShowTicketPriceByShowID", _ex);
                 throw new Exception(_ex.Message);
@@ -1279,7 +1349,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetPersonRelationship", _ex);
                 throw new Exception(_ex.Message);
@@ -1298,7 +1369,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetPersonRelationship", _ex);
                 throw new Exception(_ex.Message);
@@ -1317,7 +1389,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetPersonRelationship", _ex);
                 throw new Exception(_ex.Message);
@@ -1338,7 +1411,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetPreferenceType", _ex);
                 throw new Exception(_ex.Message);
@@ -1356,7 +1430,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetPreferenceSubtype", _ex);
                 throw new Exception(_ex.Message);
@@ -1377,7 +1452,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetRoomAllotmentServiceCounter", _ex);
                 throw new Exception(_ex.Message);
@@ -1396,7 +1472,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetEventCode", _ex);
                 throw new Exception(_ex.Message);
@@ -1416,7 +1493,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetEventCode", _ex);
                 throw new Exception(_ex.Message);
@@ -1448,7 +1526,8 @@ namespace CRM.Data.Infos.Master {
                                                     pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                     msg = "OK";
                 }
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 AcsUtils.WriteEvtLog("GetTaskSheetLst", e);
                 msg = e.Message;
             }
@@ -1467,7 +1546,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetPersonAuthByAgentCodeIn", _ex);
                 throw new Exception(_ex.Message);
@@ -1483,7 +1563,8 @@ namespace CRM.Data.Infos.Master {
 
                     msg = "OK";
                 }
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 AcsUtils.WriteEvtLog("GetPersonAuth", e);
                 msg = e.Message;
             }
@@ -1503,7 +1584,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetCounterLogSheet", _ex);
                 throw new Exception(_ex.Message);
@@ -1519,7 +1601,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetServiceCounterLogDt", _ex);
                 throw new Exception(_ex.Message);
@@ -1540,7 +1623,8 @@ namespace CRM.Data.Infos.Master {
                     msg = "OK";
                 }
                 return list;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 msg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetCounterLog", _ex);
                 throw new Exception(_ex.Message);
@@ -1558,7 +1642,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetAgentAuthList_ByAgentCodeInForPassenger", _ex);
                 throw new Exception(_ex.Message);
@@ -1577,7 +1662,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetPersonTravelDoc", _ex);
                 throw new Exception(_ex.Message);
@@ -1600,7 +1686,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 //AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1616,7 +1703,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetDocumentByRowID", _ex);
                 throw new Exception(_ex.Message);
@@ -1643,7 +1731,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetRestaurantSettings", _ex);
                 throw new Exception(_ex.Message);
@@ -1659,7 +1748,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetRestaurantSettingByName", _ex);
                 throw new Exception(_ex.Message);
@@ -1679,7 +1769,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetVoucher", _ex);
                 throw new Exception(_ex.Message);
@@ -1700,7 +1791,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetVoucher", _ex);
                 throw new Exception(_ex.Message);
@@ -1719,7 +1811,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetCmpyLineGrp", _ex);
                 throw new Exception(_ex.Message);
@@ -1742,7 +1835,8 @@ namespace CRM.Data.Infos.Master {
                     msg = "OK";
                 }
                 return list;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 msg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetServerCounterLog", _ex);
                 throw new Exception(_ex.Message);
@@ -1760,7 +1854,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetTravelPackage", _ex);
                 throw new Exception(_ex.Message);
@@ -1781,7 +1876,8 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetTravelPackageType", _ex);
                 throw new Exception(_ex.Message);
@@ -1798,7 +1894,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetEventLst", _ex);
                 throw new Exception(_ex.Message);
@@ -1813,7 +1910,8 @@ namespace CRM.Data.Infos.Master {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetEvent", _ex);
                 throw new Exception(_ex.Message);
@@ -1833,9 +1931,53 @@ namespace CRM.Data.Infos.Master {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetEvent", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
+
+        #region 高爾夫球場
+        public List<GetGolfCourseResult> GetGolfCourse(GetGolfCourseRt pRt, ref string pMsg) {
+            List<GetGolfCourseResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetGolfCourse(pRt.pCode, pRt.pCName, pRt.pEName, pRt.pStatus, pRt.pLangcd, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            }
+            catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetGolfCourse", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetGolfCourseResult> SetGolfCourse(SetGolfCourseRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
+            List<SetGolfCourseResult> _rtnLst = null;
+            try {
+
+
+                using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetGolfCourseResult>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetGolfCourse(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            }
+            catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetGolfCourse", _ex);
                 throw new Exception(_ex.Message);
             }
         }

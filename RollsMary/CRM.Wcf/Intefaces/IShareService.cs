@@ -1,4 +1,4 @@
-using CRM.Data.RequestModels.Share;
+﻿using CRM.Data.RequestModels.Share;
 using CRM.Wcf.Behaviors;
 using CRM.Wcf.ResponseModels.Share;
 using RollsMary.Share.Global.Constants;
@@ -442,6 +442,13 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/CRM_GetSMSAgentFollowTel")]
         CRM_GetSMSAgentFollowTelRp CRM_GetSMSAgentFollowTel(CRM_GetSMSAgentFollowTelRt pRt);
+        #endregion
+
+        #region Golf Course
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetGolfCourseList")]
+        GetGolfCourseListForShareRp GetGolfCourseList(GetGolfCourseListForShareRt pRt);
         #endregion
     }
 }

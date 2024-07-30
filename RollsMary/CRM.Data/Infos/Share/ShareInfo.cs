@@ -1290,5 +1290,24 @@ namespace CRM.Data.Infos.Share {
 
 
         #endregion
+
+        #region Golf Course
+        public List<GetGolfCourseListForShareResult> GetGolfCourseListForShare(GetGolfCourseListForShareRt pRt, ref string pMsg) {
+            List<GetGolfCourseListForShareResult> _rtnList = null;
+            try {
+                using (var _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetGolfCourseListForShare(pRt.pwName, pRt.pwCode).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            }
+            catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetGolfCourseListForShare", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
     }
 }

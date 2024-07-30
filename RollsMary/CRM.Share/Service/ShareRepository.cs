@@ -27,7 +27,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetRouteAsync(GetRouteRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -39,7 +40,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetRoute(GetRouteRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -53,7 +55,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetPersonTravelDocAsync(GetPersonTravelDocRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -67,7 +70,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetTicketCollectionPointAsync(GetTicketCollectionPointRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -79,7 +83,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetTicketCollectionPoint(GetTicketCollectionPointRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -108,7 +113,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetCmpyLineGrpAsync();
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -120,7 +126,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetCmpyLineGrp();
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -134,7 +141,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetMUsr_ById(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -148,7 +156,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetAgentAuthList_ByAgentCodeInForPassenger(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -160,7 +169,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetDeptFollowUsers(pRt);
-                } catch {
+                }
+                catch {
                     throw;
                 }
             }
@@ -173,7 +183,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetAgentAuthList_ByAgentCodeInForPassengerAsync(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -188,7 +199,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetHotelAsync(GetHotelRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -200,7 +212,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetHotel(GetHotelRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -214,7 +227,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetRoomAllotmentAsync(GetRoomAllotmentRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -226,7 +240,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetRoomAllotment(GetRoomAllotmentRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -240,7 +255,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetAgentAuthList_AgentCode(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -252,7 +268,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetAgentAuthList_ByCName(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -264,7 +281,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetAgentAuthListDtl_ByAgentCodeIn(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -292,7 +310,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetCRMDocument(pSetDocumentRt);
-                } catch (Exception) {
+                }
+                catch (Exception) {
                     throw;
                 }
             }
@@ -305,7 +324,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.SetCRMDocumentAsync(pSetDocumentRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -316,7 +336,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetCRMDocumentByRowID(pGetDocumentByRowIDRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -330,7 +351,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetShowAsync(GetTicketRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -342,7 +364,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetShow(GetTicketRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -356,7 +379,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetShiftDetailsAsync(GetShiftDetailsRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -371,7 +395,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetTaskSheetLst_Base(GetTaskSheetLst_BaseRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -382,7 +407,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetTaskSheetLst_BaseAsync(GetTaskSheetLst_BaseRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -393,7 +419,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rp = _client.GetTaskSheetType(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -405,7 +432,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rp = await _client.GetTaskSheetTypeAsync(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -419,7 +447,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetTaskSheetTypeLst(GetTaskSheetTypeLstRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -430,7 +459,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetTaskSheetTypeLstAsync(GetTaskSheetTypeLstRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -442,7 +472,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetTaskSheet(SetTaskSheet_ShareRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -453,7 +484,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.SetTaskSheetAsync(SetTaskSheet_ShareRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -464,7 +496,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetTaskSheet(GetTaskSheetRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -476,7 +509,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetTaskSheetAsync(GetTaskSheetRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -488,7 +522,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetTaskSheetUsr(pRt, pType);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -500,7 +535,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetTaskSheetUsrLst(pLstRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -516,7 +552,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetRestaurantSettingByName(GetRestaurantSettingByNameRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -531,7 +568,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetTravelPackageList(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -545,7 +583,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetSMSHistory(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -556,7 +595,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetSMSAdditionalExpensesBooking(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -567,7 +607,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetSMSLangByAgentCodeIn(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -581,7 +622,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetSMSTemplateByPrefix(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -595,7 +637,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetAgentSMSPreference(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -607,7 +650,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetSMSSendToSunPeople(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -645,7 +689,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetEventCodeListAsync(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -657,7 +702,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetEventCodeList(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -671,7 +717,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetDocumentByRefTable(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -683,7 +730,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetDocumentByRefTableAsync(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -697,7 +745,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetCompByUser(pGetCompByUserRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -712,7 +761,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetUnqualifiedLst(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -724,7 +774,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetUnqualifiedLstAsync(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -736,7 +787,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetUnqualified(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -748,7 +800,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetUnqualifiedAsync(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -760,7 +813,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetUnqualified(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -772,7 +826,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.SetUnqualifiedAsync(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -786,7 +841,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetCustomQuery(pRt);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     throw _ex;
                 }
             }
@@ -798,7 +854,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetCustomQueryLst(pRt);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     throw _ex;
                 }
             }
@@ -810,7 +867,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetCustomQuery(pRt);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     throw _ex;
                 }
             }
@@ -822,7 +880,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetCustomQueryColumn(pRt);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     throw _ex;
                 }
             }
@@ -834,7 +893,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetCustomQueryColumnLst(pRt);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     throw _ex;
                 }
             }
@@ -846,7 +906,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetCustomQueryColumn(pRt);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     throw _ex;
                 }
             }
@@ -858,7 +919,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetCustomQueryFilter(pRt);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     throw _ex;
                 }
             }
@@ -870,7 +932,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetCustomQueryFilterLst(pRt);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     throw _ex;
                 }
             }
@@ -882,7 +945,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetCustomQueryFilter(pRt);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     throw _ex;
                 }
             }
@@ -894,7 +958,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetCustomQueryLstByTargetGroup(pRt);
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     throw _ex;
                 }
             }
@@ -948,7 +1013,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetAirportList(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -962,7 +1028,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.CRM_GetUsrSMSTel_ForManage(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -973,7 +1040,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.CRM_GetUsrSMSGroupBySMSType(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -987,7 +1055,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetTravelAgencyList(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1021,7 +1090,8 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetServiceCounterDeptTel(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1042,6 +1112,21 @@ namespace CRM.Share.Service {
             }
         }
 
+        #endregion
+
+        #region Golf Course
+        public GetGolfCourseListForShareRp GetGolfCourseList(GetGolfCourseListForShareRt pRt) {
+            GetGolfCourseListForShareRp _rtn = new GetGolfCourseListForShareRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetGolfCourseList(pRt);
+                }
+                catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         #endregion
     }
 }

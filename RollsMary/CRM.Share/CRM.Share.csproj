@@ -101,6 +101,7 @@
     <Compile Include="Global\Constants\CRMEnum.cs" />
     <Compile Include="Global\OptionLst\AirportList.cs" />
     <Compile Include="Global\OptionLst\EventCodeLst.cs" />
+    <Compile Include="Global\OptionLst\GolfCourseList.cs" />
     <Compile Include="Global\OptionLst\UserLst.cs" />
     <Compile Include="Global\OptionLst\HotelLst.cs" />
     <Compile Include="Global\OptionLst\PromotionSMSAgentTabButtonLst.cs" />
@@ -307,6 +308,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetEventCodeList_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetGolfCourseListForShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotelRequestNoForShareRp.datasource">

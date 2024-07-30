@@ -1662,6 +1662,49 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        #endregion
+
+        #region GolfCourse
+        public GetGolfCourseRp GetGolfCourse(GetGolfCourseRt pRt) {
+            GetGolfCourseRp _rp = new GetGolfCourseRp();
+            string _msg = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetGolfCourse(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            }
+            catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetGolfCourseRp SetGolfCourse(SetGolfCourseRt pRt, ActionType type) {
+            SetGolfCourseRp _rp = new SetGolfCourseRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.SetGolfCourse(pRt, type, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
+            }
+            catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         #endregion
     }
 }

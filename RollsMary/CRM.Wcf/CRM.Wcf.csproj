@@ -128,7 +128,7 @@
     <Compile Include="ResponseModels\Booking\GetBookingPrivatePlaneLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingRestaurantByBookingRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingRestaurantByTravelPkgRidRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetBookingRoomByBookingRidRp - Copy.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingRoomByBookingRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingShowByTravelPkgRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingTravelPackageLstRp.cs" />
     <Compile Include="ResponseModels\Booking\ActionBookingTravelPkgRp.cs" />
@@ -391,6 +391,7 @@
     <Compile Include="ResponseModels\Master\ActionAllotHotelRp.cs" />
     <Compile Include="ResponseModels\Master\ActionRoomAllotRp.cs" />
     <Compile Include="ResponseModels\Master\GetAgentAuthList_ByAgentCodeInForPassengerRp.cs" />
+    <Compile Include="ResponseModels\Master\GetGolfCourseRp.cs" />
     <Compile Include="ResponseModels\Master\GetCmpLineGrpRp.cs" />
     <Compile Include="ResponseModels\Master\GetDocumentByRowIDRp.cs" />
     <Compile Include="ResponseModels\Master\GetRptTaskSheetRp.cs" />
@@ -416,6 +417,7 @@
     <Compile Include="ResponseModels\Master\GetShowRp.cs" />
     <Compile Include="ResponseModels\Master\GetVoucherRp.cs" />
     <Compile Include="ResponseModels\Master\GetWorkLogRp.cs" />
+    <Compile Include="ResponseModels\Master\SetGolfCourseRp.cs" />
     <Compile Include="ResponseModels\Master\SetCounterLogRp.cs" />
     <Compile Include="ResponseModels\Master\SetDocumentRp.cs" />
     <Compile Include="ResponseModels\Master\SetEventRp.cs" />
@@ -451,6 +453,7 @@
     <Compile Include="ResponseModels\Share\CRM_GetSMSAgentFollowTelRp.cs" />
     <Compile Include="ResponseModels\Share\GetAgentAuthTelByCodeInRp.cs" />
     <Compile Include="ResponseModels\Share\GetAgentFollowLstRp.cs" />
+    <Compile Include="ResponseModels\Share\GetGolfCourseListForShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetPurchaseLotNoForShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetServiceCounterDeptTel_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetSMSAdditionalExpensesBookingRp.cs" />

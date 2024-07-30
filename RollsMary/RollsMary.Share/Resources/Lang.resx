@@ -35512,4 +35512,25 @@
   <data name="wGolfExpType" xml:space="preserve">
     <value>類型</value>
   </data>
+  <data name="txtGolfHole" xml:space="preserve">
+    <value>洞</value>
+  </data>
+  <data name="wDisplayAgencyCourse" xml:space="preserve">
+    <value>顯示外館球場</value>
+  </data>
+  <data name="txtUseAgencyCourse" xml:space="preserve">
+    <value>使用外館球場</value>
+  </data>
+  <data name="txtGolfBall" xml:space="preserve">
+    <value>balls</value>
+  </data>
+  <data name="typeGolfCourseLST_Core" xml:space="preserve">
+    <value>高爾夫球場管理</value>
+  </data>
+  <data name="typeGolfCourseDTL_Core" xml:space="preserve">
+    <value>高爾夫球場資料</value>
+  </data>
+  <data name="wGolfCourse" xml:space="preserve">
+    <value>高爾夫球場</value>
+  </data>
 </root>

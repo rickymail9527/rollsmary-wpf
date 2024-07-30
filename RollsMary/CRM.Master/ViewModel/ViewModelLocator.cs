@@ -84,6 +84,8 @@ namespace CRM.Master.ViewModel {
             SimpleIoc.Default.Register<EventDtlViewModel>();
             SimpleIoc.Default.Register<EventLstViewModel>();
             SimpleIoc.Default.Register<ComplaintNotificationSettingViewModel>();
+            SimpleIoc.Default.Register<GolfCourseLstViewModel>();
+            SimpleIoc.Default.Register<GolfCourseDtlViewModel>();
         }
 
         #region 消費券記錄管理
@@ -611,6 +613,24 @@ namespace CRM.Master.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+        #endregion
+
+        #region GolfCourse
+
+        internal static GolfCourseLstViewModel GolfCourseLstViewMain(string pKey) {
+            string _key = Func.Get_RealKey<GolfCourseLstViewModel>(pKey);
+            GolfCourseLstViewModel _vm = ServiceLocator.Current.GetInstance<GolfCourseLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        internal static GolfCourseDtlViewModel GolfCourseDtlViewMain(string pKey) {
+            string _key = Func.Get_RealKey<GolfCourseDtlViewModel>(pKey);
+            GolfCourseDtlViewModel _vm = ServiceLocator.Current.GetInstance<GolfCourseDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         #endregion
 
         internal static ComplaintNotificationSettingViewModel ComplaintNotificationSettingViewMain(string pKey) {

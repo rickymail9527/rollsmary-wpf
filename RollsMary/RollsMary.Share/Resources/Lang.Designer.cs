@@ -37599,6 +37599,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to balls.
+        /// </summary>
+        public static string txtGolfBall {
+            get {
+                return ResourceManager.GetString("txtGolfBall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 高爾夫預訂列表.
         /// </summary>
         public static string txtGolfBookingLst {
@@ -37622,6 +37631,15 @@ namespace RollsMary.Share.Resources {
         public static string txtGolfDrivingRangeExp {
             get {
                 return ResourceManager.GetString("txtGolfDrivingRangeExp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 洞.
+        /// </summary>
+        public static string txtGolfHole {
+            get {
+                return ResourceManager.GetString("txtGolfHole", resourceCulture);
             }
         }
         
@@ -69956,6 +69974,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 使用外館球場.
+        /// </summary>
+        public static string txtUseAgencyCourse {
+            get {
+                return ResourceManager.GetString("txtUseAgencyCourse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 用於輸入借貸日期作篩選.
         /// </summary>
         public static string txtUseCurDateTimeFilter {
@@ -78052,6 +78079,24 @@ namespace RollsMary.Share.Resources {
         public static string typeGOLFBOOKINGLST_Core {
             get {
                 return ResourceManager.GetString("typeGOLFBOOKINGLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 高爾夫球場資料.
+        /// </summary>
+        public static string typeGolfCourseDTL_Core {
+            get {
+                return ResourceManager.GetString("typeGolfCourseDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 高爾夫球場管理.
+        /// </summary>
+        public static string typeGolfCourseLST_Core {
+            get {
+                return ResourceManager.GetString("typeGolfCourseLST_Core", resourceCulture);
             }
         }
         
@@ -93619,6 +93664,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 顯示外館球場.
+        /// </summary>
+        public static string wDisplayAgencyCourse {
+            get {
+                return ResourceManager.GetString("wDisplayAgencyCourse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 顯示外館酒店.
         /// </summary>
         public static string wDisplayAgencyHotel {
@@ -95163,6 +95217,15 @@ namespace RollsMary.Share.Resources {
         public static string wGiftUsedValue {
             get {
                 return ResourceManager.GetString("wGiftUsedValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 高爾夫球場.
+        /// </summary>
+        public static string wGolfCourse {
+            get {
+                return ResourceManager.GetString("wGolfCourse", resourceCulture);
             }
         }
         

@@ -448,6 +448,7 @@
     <Compile Include="RequestModels\Marketing\SetDocumentRt.cs" />
     <Compile Include="RequestModels\Marketing\SetGiftRt.cs" />
     <Compile Include="RequestModels\Marketing\SetPreferenceOptionsRt.cs" />
+    <Compile Include="RequestModels\Master\GetGolfCourseRt.cs" />
     <Compile Include="RequestModels\Master\GetPersonAuthRt.cs" />
     <Compile Include="RequestModels\Master\GetRptTaskSheetRt.cs" />
     <Compile Include="RequestModels\Master\GetEventLstRt.cs" />
@@ -620,6 +621,7 @@
     <Compile Include="RequestModels\Master\GetTicketCollectionPointRt.cs" />
     <Compile Include="RequestModels\Master\GetVoucherRt.cs" />
     <Compile Include="RequestModels\Master\GetWorkLogRt.cs" />
+    <Compile Include="RequestModels\Master\SetGolfCourseRt.cs" />
     <Compile Include="RequestModels\Master\SetCounterLogRt.cs" />
     <Compile Include="RequestModels\Master\SetDocumentRt.cs" />
     <Compile Include="RequestModels\Master\SetEventRt.cs" />
@@ -666,6 +668,7 @@
     <Compile Include="RequestModels\Share\GetAgentAuthTelByCodeInRt.cs" />
     <Compile Include="RequestModels\Share\GetAgentAuthList_ByAgentCodeInForPassenger_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetAgentFollowLstRt.cs" />
+    <Compile Include="RequestModels\Share\GetGolfCourseListForShareRt.cs" />
     <Compile Include="RequestModels\Share\GetFollowUsrVIPToSunPeopleRt.cs" />
     <Compile Include="RequestModels\Share\GetPurchaseLotNoForShareRt.cs" />
     <Compile Include="RequestModels\Share\GetSMSAdditionalExpensesBookingRt.cs" />
