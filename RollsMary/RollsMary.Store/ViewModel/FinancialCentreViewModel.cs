@@ -164,7 +164,8 @@ namespace RollsMary.Store.ViewModel {
                     //        UcCustomerVM.wAgentCodeIn= ((FinancialCentreModel)ParamIn).bAgentCodeIn;
                     if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet") {
                         UcAgentVM.wIsEnabled = true;
-                    } else {
+                    }
+                    else {
                         UcAgentVM.wIsEnabled = false;
                     }
                 }
@@ -208,7 +209,8 @@ namespace RollsMary.Store.ViewModel {
                     AreaType = null;
                     UcAmountVM.wCurrCode = "";
                     UcAmount_DepositTypeVM.wCurrCode = "";
-                } else {
+                }
+                else {
                     if (ParamIn is FinancialCentreModel) {
                         UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode ?? "";
                         if (((FinancialCentreModel)ParamIn).bFunctionCd == ViewModelCode.ROLLCENTERDTL) {
@@ -282,7 +284,8 @@ namespace RollsMary.Store.ViewModel {
 
                 UcCustomerVM.wCustCName = _amt[0];
                 wRemark = ParamIn.bRefNo;
-            } else if (ParamIn.bFunctionCd == "AGENTPROFILEHOLDCHIPTRANLST") {
+            }
+            else if (ParamIn.bFunctionCd == "AGENTPROFILEHOLDCHIPTRANLST") {
                 //FinancialServiceType = ((FinancialCentreModel)ParamIn).wFinancialServiceType;
                 //FinancialActionType = "CASH";
                 //FinancialTranType = "CHIPB";
@@ -295,7 +298,8 @@ namespace RollsMary.Store.ViewModel {
                 __wIVRActionVerifyRequestDtlRid = ((FinancialCentreModel)ParamIn).wIVRActionVerifyRequestDtlRid;
                 UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                 UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
-            } else if (ParamIn.bFlowCd == "IVR_Chip_transfer") {
+            }
+            else if (ParamIn.bFlowCd == "IVR_Chip_transfer") {
                 //IVR_Chip_transfer
 
                 //if (FinancialServiceType == "TRANSFER") {
@@ -308,7 +312,8 @@ namespace RollsMary.Store.ViewModel {
 
                 //-- }
 
-            } else if (ParamIn.bFlowCd == "IVR_ChipB_Roll") {//IVR_ChipB_Roll
+            }
+            else if (ParamIn.bFlowCd == "IVR_ChipB_Roll") {//IVR_ChipB_Roll
                 __wIVRActionVerifyRequestDtlRid = ((FinancialCentreModel)ParamIn).wIVRActionVerifyRequestDtlRid;
                 UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                 UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
@@ -343,7 +348,8 @@ namespace RollsMary.Store.ViewModel {
                                 UcCustomerVM.wCustomerRID = ((FinancialCentreModel)ParamIn).wCustomerRID;
                                 UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                                 UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
-                            } else {
+                            }
+                            else {
                                 __DisplayType = ((FinancialCentreModel)ParamIn).pDisplayType;
                                 __DisplayModel = FinancialDisplayLst.Options.Where(q => q.DisplayType == __DisplayType).FirstOrDefault();
                                 FinancialTranType = __DisplayModel.wTranType.FirstOrDefault();
@@ -368,7 +374,8 @@ namespace RollsMary.Store.ViewModel {
                         case "PropsChip":
                             if (((FinancialCentreModel)ParamIn).wTranType == "CR") {
                                 FinancialServiceType = "WITHDRAWAL";
-                            } else {
+                            }
+                            else {
                                 FinancialServiceType = "DEPOSIT";
                             }
 
@@ -386,7 +393,8 @@ namespace RollsMary.Store.ViewModel {
                         case "SCMv3_PropsChip":
                             if (((FinancialCentreModel)ParamIn).wTranType == "CR") {
                                 FinancialServiceType = "WITHDRAWAL";
-                            } else {
+                            }
+                            else {
                                 FinancialServiceType = "DEPOSIT";
                             }
 
@@ -520,7 +528,8 @@ namespace RollsMary.Store.ViewModel {
 
                     if (RequestDtl != null) {
                         UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount + (RequestDtl.TranType == "TRANSFER" ? _pitRequestTransferTotalAmt : 0);
-                    } else {
+                    }
+                    else {
                         UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                     }
 
@@ -605,16 +614,19 @@ namespace RollsMary.Store.ViewModel {
                     __IOUTranResultLst = _u;
                     __isPrintIOU = true;
                     Run_PrintCommand();
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Information, Lang.global_msgErrHasNoDataToPrint);
                 }
-            } else {
+            }
+            else {
                 GetChipTran_RowIDRp _u = await __repository.GetChipTran_RowIDAsync(wRowID);
                 if (_u.msg == "OK" && _u.wLst != null) {
                     __printObjData = _u;
                     __isPrintIOU = false;
                     Run_PrintCommand();
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Information, Lang.global_msgErrHasNoDataToPrint);
                 }
             }
@@ -628,9 +640,11 @@ namespace RollsMary.Store.ViewModel {
         private void LoadMSysTableByItemCode(string pItemCode) {
             if (pItemCode == "IS_ENABLE_CASHCONTRACTNO") {
                 __isEnableCashContractNo = SysInfo.GetLoginInfoSysParam(pItemCode);
-            } else if (pItemCode == "IS_ENABLE_PRINT_CASHCONTRACTNO") {
+            }
+            else if (pItemCode == "IS_ENABLE_PRINT_CASHCONTRACTNO") {
                 __isEnableCashPrintContractNo = SysInfo.GetLoginInfoSysParam(pItemCode);
-            } else if (pItemCode == "IS_ENABLE_EASYBEY_OT_FUNDIN_METHOD") {
+            }
+            else if (pItemCode == "IS_ENABLE_EASYBEY_OT_FUNDIN_METHOD") {
                 __isEnableEasybeyOneTimeSave = SysInfo.GetLoginInfoSysParam(pItemCode, "");
 
             }
@@ -766,7 +780,8 @@ namespace RollsMary.Store.ViewModel {
                         UcCustomerVM.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
 
                         __PageAgentCodeIn = UcAgentVM.wAgentCodeIn;
-                    } else {
+                    }
+                    else {
 
                         if (AgentChipsByCage_Full_Data != null) {
                             AgentChipsByCage_Full_Data.CollectionChanged -= AgentChipsByCage_Full_Data_CollectionChanged;
@@ -959,7 +974,8 @@ namespace RollsMary.Store.ViewModel {
             switch (e.PropertyName) {
                 case "wCurrCode":
                     if (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
-
+                        // 2024-07-29 Osborn fix, OP#1318
+                        IsBusy1 = false;//UcAmountVM.wCurrCode != (((FinancialCentreModel)ParamIn).wCurrCode ?? "") ? true : false;
                         Load_Data();
 
                         Update_TransferAgent_Data_CurrCode();
@@ -1004,7 +1020,8 @@ namespace RollsMary.Store.ViewModel {
                             decimal tmpAmount = UcAmountVM.wAmount_Win - (UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1);
                             tmpAmount = Math.Round(tmpAmount) * wExchangeFxRate ?? 1;
                             UcAmountVM_To.wAmount_Win = tmpAmount;
-                        } else {
+                        }
+                        else {
                             UcAmountVM_To.wAmount_Win = UcAmountVM.wAmount_Win * wExchangeFxRate ?? 1;
                         }
                         AmountLock = false;
@@ -1084,37 +1101,44 @@ namespace RollsMary.Store.ViewModel {
                                 AmountLock = true;
                                 if (UcAmountVM_To_Penalty.wAmount_Win > 0) {
                                     UcAmountVM.wAmount_Win = (UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1) + (UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1);
-                                } else {
+                                }
+                                else {
                                     UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
                                 }
                                 AmountLock = false;
-                            } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
+                            }
+                            else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
                                 AmountLock = true;
                                 if (UcAmountVM_To_Penalty.wAmount_Win > 0) {
                                     UcAmountVM.wAmount_Win = UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1;
-                                } else {
+                                }
+                                else {
                                     UcAmountVM.wAmount_Win = 0;
                                 }
                                 AmountLock = false;
                             }
-                        } catch (Exception ex) {
+                        }
+                        catch (Exception ex) {
 
                             AmountLock = false;
                         }
 
-                    } else {
+                    }
+                    else {
                         try {
                             if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
                                 AmountLock = true;
                                 //UcAmountVM.wAmount_Win = Math.Ceiling(UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1);
                                 UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
                                 AmountLock = false;
-                            } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
+                            }
+                            else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
                                 AmountLock = true;
                                 UcAmountVM.wAmount_Win = 0;
                                 AmountLock = false;
                             }
-                        } catch (Exception ex) {
+                        }
+                        catch (Exception ex) {
                             AmountLock = false;
                         }
                     }
@@ -1147,15 +1171,18 @@ namespace RollsMary.Store.ViewModel {
                             AmountLock = true;
                             if (UcAmountVM_To.wAmount_Win == 0) {
                                 UcAmountVM.wAmount_Win = UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1;
-                            } else {
+                            }
+                            else {
                                 UcAmountVM.wAmount_Win = (UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1) + (UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1);
                             }
                             AmountLock = false;
-                        } else if (!AmountLock && UcAmountVM_To_Penalty.wAmount_Win == 0) {
+                        }
+                        else if (!AmountLock && UcAmountVM_To_Penalty.wAmount_Win == 0) {
                             AmountLock = true;
                             if (UcAmountVM_To.wAmount_Win == 0) {
                                 UcAmountVM.wAmount_Win = 0;
-                            } else {
+                            }
+                            else {
                                 UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
                             }
                             AmountLock = false;
@@ -1182,7 +1209,8 @@ namespace RollsMary.Store.ViewModel {
                 case "wAgentCodeIn":
                     if (!string.IsNullOrEmpty(UcAgentVM_Freeze.wAgentCodeIn)) {
                         Load_IOU_AllowFreeze(UcAgentVM_Freeze.wAgentCodeIn, wCurrCode_forOS, 'N');
-                    } else {
+                    }
+                    else {
                         Load_IOU_AllowFreeze(UcAgentVM.wAgentCodeIn, wCurrCode_forOS, 'Y');
                     }
                     break;
@@ -1343,11 +1371,14 @@ namespace RollsMary.Store.ViewModel {
                 foreach (var item in _Rtn) {
                     if (!__DisplayModel.wTranType.Contains(item.Key)) {
                         item.IsEnabled = false;
-                    } else if (!FinancialTypeComboLst.Options.Where(q => q.wServiceType == FinancialServiceType && q.wTranType == item.Key).Any()) {
+                    }
+                    else if (!FinancialTypeComboLst.Options.Where(q => q.wServiceType == FinancialServiceType && q.wTranType == item.Key).Any()) {
                         item.IsEnabled = false;
-                    } else if (__DisplayType == FinancialDisplayType.ALL && FinancialServiceType == "DEPOSIT" && new string[] { "MTHINTEREST", "CAPITAL", "FREEZE" }.Contains(item.Key)) {
+                    }
+                    else if (__DisplayType == FinancialDisplayType.ALL && FinancialServiceType == "DEPOSIT" && new string[] { "MTHINTEREST", "CAPITAL", "FREEZE" }.Contains(item.Key)) {
                         item.IsEnabled = false;
-                    } else if (__DisplayType == FinancialDisplayType.REQUEST && item.Key != RequestDtl.CashFlow) {
+                    }
+                    else if (__DisplayType == FinancialDisplayType.REQUEST && item.Key != RequestDtl.CashFlow) {
                         item.IsEnabled = false;
                     }
                 }
@@ -1381,7 +1412,8 @@ namespace RollsMary.Store.ViewModel {
 
                 if (FinancialActionType == "REPAYMENT" || !string.IsNullOrEmpty(wRollingBatchGuid)) {
                     IsWithStore = true;
-                } else {
+                }
+                else {
                     IsWithStore = false;
                 }
 
@@ -1475,10 +1507,12 @@ namespace RollsMary.Store.ViewModel {
                     //有權限先可以存舊錢
                     UcAmount_DepositTypeVM.IsShowDepositType_Old = false; //Check_RoleFunction("STOREOLD", "FINANCIAL_CENTRE");
 
-                } else if ((FinancialTranType == "CHIPB" && AreaType == "O") || (FinancialTranType == "IOUSTORE")) {
+                }
+                else if ((FinancialTranType == "CHIPB" && AreaType == "O") || (FinancialTranType == "IOUSTORE")) {
                     UcAmountVM.IsShowStore = false;
                     UcAmountVM.IsShowWin = true;
-                } else {
+                }
+                else {
                     UcAmountVM.IsShowStore = true;
                     UcAmountVM.IsShowWin = false;
                 }
@@ -1493,7 +1527,8 @@ namespace RollsMary.Store.ViewModel {
 
                     Reset_UcAmountVm_SepcialCurr();
 
-                } else if (FinancialServiceType == "TRANSFER" && FinancialTranType == "CHIPB" && AreaType == "O") {
+                }
+                else if (FinancialServiceType == "TRANSFER" && FinancialTranType == "CHIPB" && AreaType == "O") {
                     UcAmountVM.IsShowAllCurrAva = true;
 
                     UcAmountVM_To.wLocationGrp = LoginInfo.wCompLocationGrp;
@@ -1502,10 +1537,12 @@ namespace RollsMary.Store.ViewModel {
                     UcAmountVM_To.VisCompNo = false;
                     UcAmountVM_To.VisLocationGrp = true;
 
-                } else if (new string[] { "DEPOSIT", "WITHDRAWAL" }.Contains(FinancialServiceType) && FinancialTranType == "HOLD") {
+                }
+                else if (new string[] { "DEPOSIT", "WITHDRAWAL" }.Contains(FinancialServiceType) && FinancialTranType == "HOLD") {
                     UcAmountVM.IsShowAllCurrAva = true;
 
-                } else {
+                }
+                else {
                     UcAmountVM.IsShowAllCurrAva = false;
                     //UcAmountVM.wCompNo = LoginInfo.wCompNo;
                     UcAmountVM.wCageCodeIn = LoginInfo.wCageCodeIn;
@@ -1514,11 +1551,13 @@ namespace RollsMary.Store.ViewModel {
                 //if rolling call Transfer centre lock Currcode
                 if (((FinancialCentreModel)ParamIn).bFunctionCd == ViewModelCode.ROLLCENTERDTL || ((FinancialCentreModel)ParamIn).bFunctionCd == ViewModelCode.PITREQUESTLST
                     || new string[] { "BPlay", "SCMv3_BPlay", "TelebetB" }.Contains(((FinancialCentreModel)ParamIn).bFlowCd)) {
+                    
                     if (AreaType == "L") {
                         UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode ?? "";
                         UcAmountVM.IsEnabledwCurrCode = false;
                         UcAmountVM_To.IsEnabledwCurrCode = false;
-                    } else {
+                    }
+                    else {
                         UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode ?? "";
                         UcAmountVM.IsEnabledwCurrCode = true;
                         UcAmountVM_To.IsEnabledwCurrCode = false;
@@ -1534,7 +1573,8 @@ namespace RollsMary.Store.ViewModel {
                         UcAmountVM_To.IsEnabledwCurrCode = false;
                         UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
 
-                    } else {
+                    }
+                    else {
                         UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
                         UcAmountVM.IsEnabledwCurrCode = true;
                         UcAmountVM_To.IsEnabledwCurrCode = false;
@@ -1671,7 +1711,8 @@ namespace RollsMary.Store.ViewModel {
                 if (ChipRtnPType != "O") {
                     UcAgentVM_Repayment.wAgentCodeIn = null;
                     UcAgentVM_Repayment.Reset();
-                } else {
+                }
+                else {
                     Repayment_Full_Data = null;
                     Repayment_Data = null;
                 }
@@ -1838,7 +1879,8 @@ namespace RollsMary.Store.ViewModel {
             get {
                 if (FinancialServiceType == "TRANSFER") {
                     return Lang.txtTransferRemark;
-                } else {
+                }
+                else {
                     return Lang.txtCurrCodeExchangeRemark;
                 }
             }
@@ -1975,7 +2017,8 @@ namespace RollsMary.Store.ViewModel {
             get {
                 if (AgentChipsByCage_Full_Data == null) {
                     return 0;
-                } else {
+                }
+                else {
                     return wTotalStore + wTotalChip_Discount - wHoldAmt + wStoreNegativeAmt;
                 }
             }
@@ -1985,7 +2028,8 @@ namespace RollsMary.Store.ViewModel {
             get {
                 if (UcAgentVM.AgentData == null) {
                     return 0;
-                } else {
+                }
+                else {
                     decimal _TempFxRate = 1;
                     if (SysInfo.CurrencyList.Where(q => q.wCurrCode == UcAmountVM.wCurrCode).Any()) {
                         _TempFxRate = SysInfo.CurrencyList.Where(q => q.wCurrCode == UcAmountVM.wCurrCode).FirstOrDefault().wFxRate ?? 1;
@@ -2035,7 +2079,8 @@ namespace RollsMary.Store.ViewModel {
             get {
                 if (AgentChipsByCage_Full_Data == null) {
                     return 0;
-                } else {
+                }
+                else {
                     return AgentChipsByCage_Full_Data.Sum(q => q.wBAmount);
                 }
             }
@@ -2045,7 +2090,8 @@ namespace RollsMary.Store.ViewModel {
             get {
                 if (AgentChipsByCage_Full_Data == null) {
                     return 0;
-                } else {
+                }
+                else {
                     return AgentChipsByCage_Full_Data.Sum(q => q.wBAmount_Store);
                 }
             }
@@ -2055,7 +2101,8 @@ namespace RollsMary.Store.ViewModel {
             get {
                 if (AgentChipsByCage_Full_Data == null) {
                     return 0;
-                } else {
+                }
+                else {
                     return AgentChipsByCage_Full_Data.Sum(q => q.wBAmount_Win);
                 }
             }
@@ -2065,7 +2112,8 @@ namespace RollsMary.Store.ViewModel {
             get {
                 if (AgentChipsByCage_Full_Data == null) {
                     return 0;
-                } else {
+                }
+                else {
                     return AgentChipsByCage_Full_Data.Sum(q => q.wChip_Discount);
                 }
             }
@@ -2075,12 +2123,15 @@ namespace RollsMary.Store.ViewModel {
             get {
                 if (AgentChipsByCage_Full_Data == null) {
                     return 0;
-                } else {
+                }
+                else {
                     if ((!IsAutoAdjust && (!IsWithStore && Vis_WithStore) && AreaType == "O") && CanUseDiscountChip) {
                         return AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt_Win > 0 || q.wWithdrawAmt_Win_C > 0 || q.wWithdrawAmt_Win_New > 0 || q.wWithdrawAmt_Win_C_New > 0 || q.wWithdrawAmt_DiscountChip > 0).Sum(q => q.wWithdrawAmt_Win + q.wWithdrawAmt_Win_C + q.wWithdrawAmt_Win_New + q.wWithdrawAmt_Win_C_New + q.wWithdrawAmt_DiscountChip);
-                    } else if (!IsAutoAdjust && (!IsWithStore && Vis_WithStore) && AreaType == "O") {
+                    }
+                    else if (!IsAutoAdjust && (!IsWithStore && Vis_WithStore) && AreaType == "O") {
                         return AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt_Win > 0 || q.wWithdrawAmt_Win_C > 0 || q.wWithdrawAmt_Win_New > 0 || q.wWithdrawAmt_Win_C_New > 0).Sum(q => q.wWithdrawAmt_Win + q.wWithdrawAmt_Win_C + q.wWithdrawAmt_Win_New + q.wWithdrawAmt_Win_C_New);
-                    } else {
+                    }
+                    else {
                         return AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt > 0).Sum(q => q.wWithdrawAmt) ?? 0;
                     }
 
@@ -2097,7 +2148,8 @@ namespace RollsMary.Store.ViewModel {
                     if (value) {
                         //Show
                         AgentChipsByCage_Data = AgentChipsByCage_Full_Data;
-                    } else {
+                    }
+                    else {
                         //Hide
                         AgentChipsByCage_Data = new ObservableCollection<GetAgentChipsByCageResult>(AgentChipsByCage_Full_Data.Where(q => q.wBAmount != 0 || q.wChip_Discount != 0).ToList());
                     }
@@ -2111,13 +2163,16 @@ namespace RollsMary.Store.ViewModel {
                 if (!new string[] { "WITHDRAWAL", "TRANSFER" }.Contains(FinancialServiceType)) {
                     ChipHideColumns = "";
                     ChipHideColumns = "5,6,7,8,9,10,11";
-                } else {
+                }
+                else {
                     if (__IsAutoAdjust || (IsWithStore && Vis_WithStore)) {
                         ChipHideColumns = "6,7,8,9,10,11";
-                    } else {
+                    }
+                    else {
                         if (AreaType == "L") {
                             ChipHideColumns = "5";
-                        } else {
+                        }
+                        else {
                             ChipHideColumns = "5,6,7,8";
                         }
 
@@ -2223,14 +2278,16 @@ namespace RollsMary.Store.ViewModel {
                         case "ONETIME_ROLLING":
                             if (AreaType == "O") {
                                 UcAmountVM.wAmount_Win = RollingApplication.AppliedAmt;
-                            } else {
+                            }
+                            else {
                                 UcAmountVM.wAmount = RollingApplication.AppliedAmt;
                             }
                             break;
                         case "ONETOONE_CH_PROGRAM":
                             if (AreaType == "O") {
                                 UcAmountVM.wAmount_Win = RollingApplication.AppliedAmt / 2;
-                            } else {
+                            }
+                            else {
                                 UcAmountVM.wAmount = RollingApplication.AppliedAmt / 2;
                             }
                             break;
@@ -2239,7 +2296,8 @@ namespace RollsMary.Store.ViewModel {
                         case "ONETIME_WITHDRAW":
                             if (AreaType == "O") {
                                 UcAmountVM.wAmount_Win = RollingApplication.AppliedAmt;
-                            } else {
+                            }
+                            else {
                                 UcAmountVM.wAmount = RollingApplication.AppliedAmt;
                             }
                             break;
@@ -2285,7 +2343,8 @@ namespace RollsMary.Store.ViewModel {
             get {
                 if (ChipTran_I_Data == null) {
                     return 0;
-                } else {
+                }
+                else {
                     return ChipTran_I_Data.Sum(q => q.wWithdrawAmt) ?? 0;
                 }
             }
@@ -2305,7 +2364,8 @@ namespace RollsMary.Store.ViewModel {
             get {
                 if (Capital_Hold_Data == null) {
                     return 0;
-                } else {
+                }
+                else {
                     return Capital_Hold_Data.Sum(q => q.wWithdrawAmt) ?? 0;
                 }
             }
@@ -2325,7 +2385,8 @@ namespace RollsMary.Store.ViewModel {
             get {
                 if (Capital_Mth_Data == null) {
                     return 0;
-                } else {
+                }
+                else {
                     return Capital_Mth_Data.Sum(q => q.wWithdrawAmt) ?? 0;
                 }
             }
@@ -2345,7 +2406,8 @@ namespace RollsMary.Store.ViewModel {
             get {
                 if (Capital_Store_Data == null) {
                     return 0;
-                } else {
+                }
+                else {
                     return Capital_Store_Data.Sum(q => q.wWithdrawAmt) ?? 0;
                 }
             }
@@ -2365,7 +2427,8 @@ namespace RollsMary.Store.ViewModel {
             get {
                 if (Capital_Freeze_Data == null) {
                     return 0;
-                } else {
+                }
+                else {
                     return Capital_Freeze_Data.Sum(q => q.wWithdrawAmt) ?? 0;
                 }
             }
@@ -2385,7 +2448,8 @@ namespace RollsMary.Store.ViewModel {
             get {
                 if (Group_Marker_Data == null) {
                     return 0;
-                } else {
+                }
+                else {
                     return Group_Marker_Data.Sum(q => q.wWithdrawAmt) ?? 0;
                 }
             }
@@ -2399,7 +2463,8 @@ namespace RollsMary.Store.ViewModel {
                 if (Vis_RtnPenalty) {
                     RaisePropertyChanged("txtPen_Exchange");
                     return string.Concat("(", Lang.txtCapital, ")", " ", Lang.txtFr, " ", UcAmountVM.wCurrCodeCName, " ", Lang.wExchangeTo, " ", UcAmountVM_To.wCurrCodeCName, " ", Lang.wFromFxRate);
-                } else {
+                }
+                else {
                     return string.Concat(Lang.txtFr, " ", UcAmountVM.wCurrCodeCName, " ", Lang.wExchangeTo, " ", UcAmountVM_To.wCurrCodeCName, " ", Lang.wFromFxRate);
                 }
             }
@@ -2511,9 +2576,11 @@ namespace RollsMary.Store.ViewModel {
                     try {
                         __wIsInterest_Lock = true;
                         wIsInterest_Store = 'N';
-                    } catch (Exception ex) {
+                    }
+                    catch (Exception ex) {
 
-                    } finally {
+                    }
+                    finally {
                         __wIsInterest_Lock = false;
                     }
                 }
@@ -2529,9 +2596,11 @@ namespace RollsMary.Store.ViewModel {
                     try {
                         __wIsInterest_Lock = true;
                         wIsInterest_PJ = 'N';
-                    } catch (Exception ex) {
+                    }
+                    catch (Exception ex) {
 
-                    } finally {
+                    }
+                    finally {
                         __wIsInterest_Lock = false;
                     }
                 }
@@ -2609,9 +2678,11 @@ namespace RollsMary.Store.ViewModel {
                 if (__UcAgentVM_Transfer.AgentData != null) {
                     if (TransferAgent_Data.Where(q => q.wAgentCodeIn == __UcAgentVM_Transfer.AgentData.wAgentCodeIn).Any()) {
                         ShowMessage(DialogType.Caution, Lang.global_msgDuplicateAgent);
-                    } else if (UcAgentVM.wAgentCodeIn == __UcAgentVM_Transfer.AgentData.wAgentCodeIn && AreaType == "L") {
+                    }
+                    else if (UcAgentVM.wAgentCodeIn == __UcAgentVM_Transfer.AgentData.wAgentCodeIn && AreaType == "L") {
                         ShowMessage(DialogType.Caution, Lang.txtSameAgentTransfer);
-                    } else {
+                    }
+                    else {
                         try {
                             IsBusy3 = true;
 
@@ -2634,7 +2705,8 @@ namespace RollsMary.Store.ViewModel {
                                 wCurrCode = wCurrCode_forOS,
                                 wAmount = _transferAmt
                             });
-                        } finally {
+                        }
+                        finally {
                             IsBusy3 = false;
                         }
                     }
@@ -2644,13 +2716,14 @@ namespace RollsMary.Store.ViewModel {
                         UcAgentVM_Transfer.Reset();
                     }
                 }
-            } else if (((FinancialCentreModel)ParamIn).bFlowCd != "Telebet_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "TelebetB_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBet"
-                && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBetWallet" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBetWallet_V3"
-                && ((FinancialCentreModel)ParamIn).bFlowCd != "SCMv3_EasyBet" && ((FinancialCentreModel)ParamIn).bFlowCd != "MTBWalletCashIn" && ((FinancialCentreModel)ParamIn).bFlowCd != "MTBEasyBetRequest"
-                && ((FinancialCentreModel)ParamIn).bFlowCd != "IVR_Chip_transfer" && (((FinancialCentreModel)ParamIn).bFlowCd != "IVR_ChipB_Roll")
-                && ((FinancialCentreModel)ParamIn).bFlowCd != "SCMv3_APlay" && ((FinancialCentreModel)ParamIn).bFlowCd != "SCMv3_BPlay" && ((FinancialCentreModel)ParamIn).bFlowCd != "PITREQUESTLST"
-                && RollingApplication == null
-                ) {
+            }
+            else if (((FinancialCentreModel)ParamIn).bFlowCd != "Telebet_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "TelebetB_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBet"
+              && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBetWallet" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBetWallet_V3"
+              && ((FinancialCentreModel)ParamIn).bFlowCd != "SCMv3_EasyBet" && ((FinancialCentreModel)ParamIn).bFlowCd != "MTBWalletCashIn" && ((FinancialCentreModel)ParamIn).bFlowCd != "MTBEasyBetRequest"
+              && ((FinancialCentreModel)ParamIn).bFlowCd != "IVR_Chip_transfer" && (((FinancialCentreModel)ParamIn).bFlowCd != "IVR_ChipB_Roll")
+              && ((FinancialCentreModel)ParamIn).bFlowCd != "SCMv3_APlay" && ((FinancialCentreModel)ParamIn).bFlowCd != "SCMv3_BPlay" && ((FinancialCentreModel)ParamIn).bFlowCd != "PITREQUESTLST"
+              && RollingApplication == null
+              ) {
                 if (e.PropertyName == "wAgentCodeIn") {
                     UcAgentVM_Transfer.Reset();
                 }
@@ -2676,7 +2749,8 @@ namespace RollsMary.Store.ViewModel {
                     //Removed items
                     item.PropertyChanged -= TransferAgent_Data_PropertyChanged;
                 }
-            } else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
+            }
+            else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
                 foreach (TransferAgentModel item in e.NewItems) {
                     //Added items
                     item.PropertyChanged += TransferAgent_Data_PropertyChanged;
@@ -2723,7 +2797,8 @@ namespace RollsMary.Store.ViewModel {
             if (e.PropertyName == "wAgentCodeIn") {
                 if (!string.IsNullOrEmpty(__UcAgentVM_Repayment.wAgentCodeIn)) {
                     Load_IOUOutstandingByAgent(UcAgentVM_Repayment.wAgentCodeIn, 0, wLocationGrp_forOS, wCurrCode_forOS);
-                } else {
+                }
+                else {
                     Repayment_Full_Data = null;
                     Repayment_Data = null;
                 }
@@ -2735,7 +2810,8 @@ namespace RollsMary.Store.ViewModel {
             get {
                 if (Repayment_Full_Data == null) {
                     return 0;
-                } else {
+                }
+                else {
                     return Repayment_Full_Data.Sum(q => q.wInputIOURtnAmt) ?? 0;
                 }
             }
@@ -2745,7 +2821,8 @@ namespace RollsMary.Store.ViewModel {
             get {
                 if (Repayment_Full_Data == null) {
                     return 0;
-                } else {
+                }
+                else {
                     return Repayment_Full_Data.Sum(q => q.wInputPenaltyRtnAmt) ?? 0;
                 }
             }
@@ -2909,7 +2986,8 @@ namespace RollsMary.Store.ViewModel {
             get {
                 if (IOUAllowFreeze_Full_Data == null) {
                     return 0;
-                } else {
+                }
+                else {
                     return IOUAllowFreeze_Full_Data.Sum(q => q.wFreezeAmt) ?? 0;
                 }
             }
@@ -2939,7 +3017,8 @@ namespace RollsMary.Store.ViewModel {
             get {
                 if (IOUStore_Data == null) {
                     return 0;
-                } else {
+                }
+                else {
                     return IOUStore_Data.Where(q => q.wIsChecked == "Y").Sum(q => q.wAmount) ?? 0;
                 }
             }
@@ -2986,7 +3065,8 @@ namespace RollsMary.Store.ViewModel {
             if (Vis_Allow_Freeze) {
                 if (string.IsNullOrEmpty(__UcAgentVM_Freeze.wAgentCodeIn)) {
                     Load_IOU_AllowFreeze(UcAgentVM.wAgentCodeIn, wCurrCode_forOS, 'Y');
-                } else {
+                }
+                else {
                     __UcAgentVM_Freeze.wAgentCodeIn = null;
                 }
             }
@@ -2995,7 +3075,8 @@ namespace RollsMary.Store.ViewModel {
                 if (ChipRtnPType == "O") {
                     if (!string.IsNullOrEmpty(UcAgentVM_Repayment.wAgentCodeIn))
                         Load_IOUOutstandingByAgent(UcAgentVM_Repayment.wAgentCodeIn, 0, wLocationGrp_forOS, wCurrCode_forOS);
-                } else {
+                }
+                else {
                     Load_IOUOutstandingByAgent(UcAgentVM.wAgentCodeIn, 0, wLocationGrp_forOS, wCurrCode_forOS);
                 }
             }
@@ -3056,7 +3137,8 @@ namespace RollsMary.Store.ViewModel {
                     ShowMessage(DialogType.Caution, Lang.global_msgInputAmountError);
                     return false;
                 }
-            } else {
+            }
+            else {
                 if (UcAmountVM.wAmount + UcAmountVM.wAmount_Win < 1) {
                     ShowMessage(DialogType.Caution, Lang.global_msgInputAmountError);
                     return false;
@@ -3163,7 +3245,8 @@ namespace RollsMary.Store.ViewModel {
                         ShowMessage(DialogType.Caution, Lang.global_msgInputCurrCodeError);
                         return false;
                     }
-                } else {
+                }
+                else {
                     if (UcAmountVM.wAmount != ((FinancialCentreModel)ParamIn).wAmount) {
                         ShowMessage(DialogType.Caution, Lang.global_msgInputAmountError);
                         return false;
@@ -3185,19 +3268,22 @@ namespace RollsMary.Store.ViewModel {
                             ShowMessage(DialogType.Caution, string.Concat(Lang.global_msgInputAmountError, "-", Lang.txRollingApplicationAmt));
                             return false;
                         }
-                    } else {
+                    }
+                    else {
                         if (Math.Round(UcAmountVM.wAmount) != RollingApplication.AppliedAmt) {
                             ShowMessage(DialogType.Caution, string.Concat(Lang.global_msgInputAmountError, "-", Lang.txRollingApplicationAmt));
                             return false;
                         }
                     }
-                } else {
+                }
+                else {
                     if (AreaType == "O") {
                         if (Math.Round(UcAmountVM.wAmount_Win) > RollingApplication.AppliedAmt / 2) {
                             ShowMessage(DialogType.Caution, string.Concat(Lang.global_msgInputAmountError, "-", Lang.txRollingApplicationAmt));
                             return false;
                         }
-                    } else {
+                    }
+                    else {
                         if (Math.Round(UcAmountVM.wAmount) > RollingApplication.AppliedAmt / 2) {
                             ShowMessage(DialogType.Caution, string.Concat(Lang.global_msgInputAmountError, "-", Lang.txRollingApplicationAmt));
                             return false;
@@ -3269,7 +3355,8 @@ namespace RollsMary.Store.ViewModel {
                                 wCashChipCurrCode = UcAmountVM.wCurrCode,
                                 wCashChipAmount = item.wWithdrawAmt ?? 0
                             });
-                        } else {
+                        }
+                        else {
                             if (item.wWithdrawAmt_Store > 0) {
                                 _cashChipList.Add(new GetAgentIsCreateQualifiedCashChipModel() {
                                     wCashChipCurrCode = UcAmountVM.wCurrCode,
@@ -3287,7 +3374,8 @@ namespace RollsMary.Store.ViewModel {
 
 
                     }
-                } else {
+                }
+                else {
 
                     //月RATE 回M 同時 回息
                     if (Vis_RtnPenalty && UcAmountVM_To_Penalty.wAmount_Win > 0) {
@@ -3313,7 +3401,8 @@ namespace RollsMary.Store.ViewModel {
 
                         }
 
-                    } else {
+                    }
+                    else {
                         //Comp No 0 Cal in SP
                         // 提卡 (沒有COMPNO) 
                         _cashChipList.Add(new GetAgentIsCreateQualifiedCashChipModel() {
@@ -3335,11 +3424,13 @@ namespace RollsMary.Store.ViewModel {
                         if (_rp.wResult != null && _rp.wResult.wIsQualified == "N" && _rp.wResult.wIsShowRemindMessage == "Y") {
                             if (MessageBox.Show(Lang.global_msgAskWithdrawMayResutInCreateUnqualified, Lang.global_txtAskConfirm, MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
                                 __isCheckAgentIsCreateQualified = true;
-                            } else {
+                            }
+                            else {
                                 return false;
                             }
                         }
-                    } else {
+                    }
+                    else {
                         ShowMessage(DialogType.Error, _rp.msg);
                         return false;
                     }
@@ -3419,13 +3510,20 @@ namespace RollsMary.Store.ViewModel {
 
                     GetAgentDailyCashOutRp _rtn = _repository.GetAgentDailyCashOut(new GetAgentDailyCashOutRt() {
                         pAgentCodeIn = UcAgentVM.wAgentCodeIn
-                        , pTranAgentList = TranAgentList.ToArray()
-                        , pCashOut = ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? __CashOutAmount : UcAmount_DepositTypeVM.wAmount_Ttl * -1)
-                        , pCashOutHKD = ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? __CashOutAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl * -1)
-                        , pCurrCode = ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? __CashOutCurrCode : UcAmount_DepositTypeVM.wCurrCode)
-                        , pCustCName = UcCustomerVM.wCustCName
-                        , pCustIDNo = wCustIDNo
-                        , pIsTransfer = FinancialServiceType == "TRANSFER" ? 'Y' : 'N'
+                        ,
+                        pTranAgentList = TranAgentList.ToArray()
+                        ,
+                        pCashOut = ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? __CashOutAmount : UcAmount_DepositTypeVM.wAmount_Ttl * -1)
+                        ,
+                        pCashOutHKD = ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? __CashOutAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl * -1)
+                        ,
+                        pCurrCode = ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? __CashOutCurrCode : UcAmount_DepositTypeVM.wCurrCode)
+                        ,
+                        pCustCName = UcCustomerVM.wCustCName
+                        ,
+                        pCustIDNo = wCustIDNo
+                        ,
+                        pIsTransfer = FinancialServiceType == "TRANSFER" ? 'Y' : 'N'
                     });
 
                     if ((_rtn.wRecordCount ?? 0) > 0) {
@@ -3482,7 +3580,8 @@ namespace RollsMary.Store.ViewModel {
 
                             if (!CreatePopup(typeof(View.Popup.PopupMessageConfirmCashOutView), "", new MessageModel() {
                                 dialogType = DialogType.Warning
-                                , pMessage = string.Concat(_rtn.wLst.FirstOrDefault().wAlertHeader,
+                                ,
+                                pMessage = string.Concat(_rtn.wLst.FirstOrDefault().wAlertHeader,
                                 "\r\n",
                                 string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_Out, (_rtn.wLst.FirstOrDefault().wOutAmountHKD / 10000).ToString(ConstantString.STR_AMT_FORMAT)),
                                 "\r\n",
@@ -3742,7 +3841,8 @@ namespace RollsMary.Store.ViewModel {
 
                                             _tmpDtlCount++;
 
-                                        } else {
+                                        }
+                                        else {
 
                                             string[] _StoreTypeCol = new string[] { "wWithdrawAmt_DiscountChip", "wWithdrawAmt_Store", "wWithdrawAmt_Store_CC", "wWithdrawAmt_Store_CH", "wWithdrawAmt_Win_R", "wWithdrawAmt_Win_C", "wWithdrawAmt_Win"
                                                 , "wWithdrawAmt_Store_New", "wWithdrawAmt_Store_CC_New", "wWithdrawAmt_Store_CH_New", "wWithdrawAmt_Win_R_New", "wWithdrawAmt_Win_C_New", "wWithdrawAmt_Win_New" };
@@ -3783,7 +3883,8 @@ namespace RollsMary.Store.ViewModel {
 
 
                                     }
-                                } else {
+                                }
+                                else {
 
                                     //月RATE 回M 同時 回息
                                     if (Vis_RtnPenalty && UcAmountVM_To_Penalty.wAmount_Win > 0) {
@@ -3846,7 +3947,8 @@ namespace RollsMary.Store.ViewModel {
                                             _tmpDtlCount++;
                                         }
 
-                                    } else {
+                                    }
+                                    else {
                                         //Comp No 0 Cal in SP
                                         // 提卡 (沒有COMPNO) 
                                         pTM.TransferDtl.Add(new TransferModelDtl() {
@@ -4749,7 +4851,8 @@ namespace RollsMary.Store.ViewModel {
                                             _tmpDtlCount++;
                                         }
 
-                                    } else {
+                                    }
+                                    else {
 
                                         // IOU | SPIOU
                                         pTM.TransferDtl.Add(new TransferModelDtl() {
@@ -5035,19 +5138,22 @@ namespace RollsMary.Store.ViewModel {
                     //    pTCM.pTME = new TransferModelExtend();
                     //}
                     pTCM.pTME.wTelebetWalletRowID = wTelebetWalletRowID;
-                } else if (ParamIn.bFlowCd == "EasyBetWallet_V3") { //2018-11-14 R#52752  SCM V3 
+                }
+                else if (ParamIn.bFlowCd == "EasyBetWallet_V3") { //2018-11-14 R#52752  SCM V3 
                     //賦值rowid 用於發送sms時取數
                     //if (pTCM.pTME == null) {
                     //    pTCM.pTME = new TransferModelExtend();
                     //}
                     pTCM.pTME.wTelebetWalletRowID = wTelebetWalletRowID;
                     pTCM.pTME.ActionType = "CHIPB";//這個是動作，可以知道好E投錢包這次的操作，表示要update 到TelebetWalletTran的UUIDChipB
-                } else if (ParamIn.bFlowCd == "SCMv3_EasyBet" || ParamIn.bFlowCd == "MTBEasyBetRequest") {
+                }
+                else if (ParamIn.bFlowCd == "SCMv3_EasyBet" || ParamIn.bFlowCd == "MTBEasyBetRequest") {
                     pTCM.pTME.TelebetTranDtlRowID = wTelebetTranDtlRowID;
                     pTCM.pTME.wTelebetWalletRowID = wTelebetWalletRowID;
                     pTCM.pTME.ActionType = "CHIPB";//這個是動作，可以知道好E投錢包這次的操作，表示要update 到TelebetWalletTran的UUIDChipB
                     pTCM.pTME.IsFundInComplete = "Y";
-                } else if (ParamIn.bFlowCd == "SCMv3_APlay") {
+                }
+                else if (ParamIn.bFlowCd == "SCMv3_APlay") {
                     //if (pTCM.pTME == null) {
                     //    pTCM.pTME = new TransferModelExtend();
                     //}
@@ -5057,12 +5163,14 @@ namespace RollsMary.Store.ViewModel {
                     if (ParamIn.bType == "CHIPB_MARKER" && ((FinancialCentreModel)ParamIn).wFinancialServiceType == "TRANSFER") {
                         //是卡錢&出M是,第一步綜合理財不算完成
 
-                    } else {
+                    }
+                    else {
                         pTCM.pTME.IsFundInComplete = "Y";
 
                     }
 
-                } else if (ParamIn.bFlowCd == "SCMv3_BPlay") {
+                }
+                else if (ParamIn.bFlowCd == "SCMv3_BPlay") {
                     if (FinancialTranType == "CHIPB" || FinancialTranType == "CHIPI") {
                         //if (pTCM.pTME == null) {
                         //    pTCM.pTME = new TransferModelExtend();
@@ -5256,7 +5364,8 @@ namespace RollsMary.Store.ViewModel {
                         //方法裏有close
                         BasePrint(_printLst);
                         //LoadPrintData(pTCM.TransferCentreResult.FirstOrDefault().RowID ?? -1, pTCM.TransferCentreResult.FirstOrDefault().wTransferType.ToString());
-                    } else {
+                    }
+                    else {
                         Run_CloseCommand(true);
                     }
                 }
@@ -5375,7 +5484,8 @@ namespace RollsMary.Store.ViewModel {
                             bActionType = ActionType.EDIT,
                             pTelebetTranDtlRowID = wTelebetTranDtlRowID
                         }, !(PageActionType == ActionType.INSERT), 999);
-                    } else {
+                    }
+                    else {
                         Set_FlowPage(new FlowModel() {
                             bFunctionCd = FunctionCd,
                             bFlowCd = FlowCd,
@@ -5389,7 +5499,8 @@ namespace RollsMary.Store.ViewModel {
                         GetTelebetPropsChipTranListByRowID_SysStatus(((FinancialCentreModel)ParamIn).wPropsChipRowID);
                     }
 
-                } else if (_RtnResult) {
+                }
+                else if (_RtnResult) {
                     switch (ParamIn.bFlowCd) {
                         case "IVR_Chip_WithDrawal":
                         case "IVR_Chip_transfer":
@@ -5408,7 +5519,8 @@ namespace RollsMary.Store.ViewModel {
                     __isCheckAgentIsCreateQualified = false;
                 }
 
-            } else {
+            }
+            else {
 
 
                 // If First time save image error.....
@@ -5430,7 +5542,8 @@ namespace RollsMary.Store.ViewModel {
             if (Vis_IOURefNo && ChipIIOU_Data != null) {
                 if (string.IsNullOrEmpty(FilterText)) {
                     wIOURefNo = null;
-                } else if (ChipIIOU_Data.Where(q => q.wRefNo != null && q.wRefNo.Contains(FilterText)).Any()) {
+                }
+                else if (ChipIIOU_Data.Where(q => q.wRefNo != null && q.wRefNo.Contains(FilterText)).Any()) {
                     wIOURefNo = ChipIIOU_Data.Where(q => q.wRefNo != null && q.wRefNo.Contains(FilterText)).FirstOrDefault();
                 }
             }
@@ -5590,7 +5703,8 @@ namespace RollsMary.Store.ViewModel {
                         foreach (TransferAgentModel item in TransferAgent_Data.Where(q => q.wAmount > 0)) {
                             if (AreaType == "O") {
                                 _Remark_Fm = string.Concat((string.IsNullOrEmpty(_Remark_Fm) ? "" : _Remark_Fm + "\r\n"), Convert_10K(item.wAmount), Lang.tenk, " ", UcAmountVM_To.wCurrCodeCName, Lang.global_btnTransfer, Lang.txtTo, "[", item.wAgentCodeDisplay, item.wCName, "]");
-                            } else {
+                            }
+                            else {
                                 _Remark_Fm = string.Concat((string.IsNullOrEmpty(_Remark_Fm) ? "" : _Remark_Fm + "\r\n"), Convert_10K(item.wAmount), Lang.tenk, " ", UcAmountVM.wCurrCodeCName, Lang.global_btnTransfer, Lang.txtTo, "[", item.wAgentCodeDisplay, item.wCName, "]");
                             }
                         }
@@ -5635,7 +5749,8 @@ namespace RollsMary.Store.ViewModel {
                                     _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " "
                                         , Convert_10K(UcAmount_DepositTypeVM.wAmount_Commission + UcAmount_DepositTypeVM.wAmount_Commission_Old), " ", UcAmount_DepositTypeVM.wCurrCodeCName, " ", Lang.txtCommission, "]");
                                 }
-                            } else {
+                            }
+                            else {
                                 _Remark_To = string.Concat("[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmountVM_To.wAmount_Ttl), " ", UcAmountVM_To.wCurrCodeCName, "]");
                             }
                             //if (AreaType == "L") {
@@ -5671,7 +5786,8 @@ namespace RollsMary.Store.ViewModel {
                                     foreach (GetIOUAllowFreeze_ByAgentResult item in IOUAllowFreeze_Data.Where(q => q.wFreezeAmt > 0)) {
                                         _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeMARKER_Core, Lang.wRefNo, " ", Get_IOURemark(item.wRefNo, item.wTranType), " ", Lang.global_txtAmount10k, " ", Convert_10K(item.wFreezeAmt), " ", UcAmountVM.wCurrCodeCName, "]");
                                     }
-                                } else {
+                                }
+                                else {
                                     _Remark_To = string.Concat("[", Lang.global_btnAdd, Lang.typeCAPITALTRAN_F_DTL_Core, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmountVM_To.wAmount_Ttl), " ", UcAmountVM_To.wCurrCodeCName, "]");
                                     foreach (GetIOUAllowFreeze_ByAgentResult item in IOUAllowFreeze_Data.Where(q => q.wFreezeAmt > 0)) {
                                         _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeMARKER_Core, Lang.wRefNo, " ", Get_IOURemark(item.wRefNo, item.wTranType), " ", Lang.global_txtAmount10k, " ", Convert_10K(item.wFreezeAmt), " ", UcAmountVM_To.wCurrCodeCName, "]");
@@ -5699,7 +5815,8 @@ namespace RollsMary.Store.ViewModel {
                                         //Special Remark
                                         string _Special_Remark = string.Concat("[", Lang.global_btnWithdraw, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(item.wInputIOURtnAmt + item.wInputPenaltyRtnAmt), " ", UcAmountVM.wCurrCodeCName, "]");
                                         item.wRemark = string.Concat(_Special_Remark, "\r\n", "[", Lang.typeMARKER_Core, Lang.wRefNo, " ", Get_IOURemark(item.wRefNo, item.wTranType), " ", Lang.global_txtAmount10k, " ", Convert_10K(item.wInputIOURtnAmt > item.wAmount ? item.wAmount : item.wInputIOURtnAmt), " ", UcAmountVM.wCurrCodeCName, "，", Lang.txtPenaltyRtnAmount10k, " ", Convert_10K(item.wInputPenaltyRtnAmt), " ", UcAmountVM.wCurrCodeCName, "]");
-                                    } else {
+                                    }
+                                    else {
                                         _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeMARKER_Core, Lang.wRefNo, " ", Get_IOURemark(item.wRefNo, item.wTranType), " ", Lang.global_txtAmount10k, " ", Convert_10K(item.wInputIOURtnAmt > item.wAmount ? item.wAmount : item.wInputIOURtnAmt), " ", UcAmountVM_To.wCurrCodeCName, "，", Lang.txtPenaltyRtnAmount10k, " ", Convert_10K(item.wInputPenaltyRtnAmt), " ", UcAmountVM_To.wCurrCodeCName, "]");
 
                                         //Special Remark
@@ -5725,7 +5842,8 @@ namespace RollsMary.Store.ViewModel {
                                     foreach (GetIOUAllowFreeze_ByAgentResult item in IOUAllowFreeze_Data.Where(q => q.wFreezeAmt > 0)) {
                                         _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeMARKER_Core, Lang.wRefNo, " ", Get_IOURemark(item.wRefNo, item.wTranType), " ", Lang.global_txtAmount10k, " ", Convert_10K(item.wFreezeAmt), " ", UcAmountVM.wCurrCodeCName, "]");
                                     }
-                                } else {
+                                }
+                                else {
                                     _Remark_To = string.Concat("[", Lang.global_btnAdd, Lang.typeCAPITALTRAN_F_DTL_Core, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmountVM_To.wAmount_Ttl), " ", UcAmountVM_To.wCurrCodeCName, "]");
                                     foreach (GetIOUAllowFreeze_ByAgentResult item in IOUAllowFreeze_Data.Where(q => q.wFreezeAmt > 0)) {
                                         _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeMARKER_Core, Lang.wRefNo, " ", Get_IOURemark(item.wRefNo, item.wTranType), " ", Lang.global_txtAmount10k, " ", Convert_10K(item.wFreezeAmt), " ", UcAmountVM_To.wCurrCodeCName, "]");
@@ -5758,7 +5876,8 @@ namespace RollsMary.Store.ViewModel {
             //wRemark = string.Concat(_Remark_Fm, string.IsNullOrEmpty(_Remark_Fm) ? "" : "\r\n", _Remark_To);
             if (FinancialServiceType == "TRANSFER") {
                 wSysRemark = _Remark_Fm;
-            } else {
+            }
+            else {
                 wSysRemark = string.Concat(_Remark_Fm, string.IsNullOrEmpty(_Remark_Fm) ? "" : "\r\n", _Remark_To);
             }
 
@@ -5881,22 +6000,26 @@ namespace RollsMary.Store.ViewModel {
                         if (IsShowAllChipbyCage) {
                             //Show
                             AgentChipsByCage_Data = AgentChipsByCage_Full_Data;
-                        } else {
+                        }
+                        else {
                             //Hide
                             AgentChipsByCage_Data = new ObservableCollection<GetAgentChipsByCageResult>(AgentChipsByCage_Full_Data.Where(q => q.wBAmount != 0 || q.wChip_Discount != 0).ToList());
                         }
 
-                    } else {
+                    }
+                    else {
                         if (AgentChipsByCage_Full_Data != null) {
                             AgentChipsByCage_Full_Data.CollectionChanged -= AgentChipsByCage_Full_Data_CollectionChanged;
                         }
 
                         AgentChipsByCage_Full_Data = null;
                     }
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
-            } finally {
+            }
+            finally {
                 IsBusy1 = false;
             }
         }
@@ -5907,7 +6030,8 @@ namespace RollsMary.Store.ViewModel {
                     //Removed items
                     item.PropertyChanged -= AgentChipsByCage_Full_Data_item_PropertyChanged;
                 }
-            } else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
+            }
+            else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
                 foreach (GetAgentChipsByCageResult item in e.NewItems) {
                     //Added items
                     item.PropertyChanged += AgentChipsByCage_Full_Data_item_PropertyChanged;
@@ -5928,17 +6052,20 @@ namespace RollsMary.Store.ViewModel {
                             if (_data.wWithdrawAmt > _data.wBAmount_Win + _data.wChip_Discount) {
                                 _data.wWithdrawAmt = _data.wBAmount_Win + _data.wChip_Discount;
                             }
-                        } else {
+                        }
+                        else {
                             if (_data.wWithdrawAmt > _data.wBAmount_Win) {
                                 _data.wWithdrawAmt = _data.wBAmount_Win;
                             }
                         }
-                    } else {
+                    }
+                    else {
                         if (CanUseDiscountChip) {
                             if (_data.wWithdrawAmt > _data.wBAmount + _data.wChip_Discount) {
                                 _data.wWithdrawAmt = _data.wBAmount + _data.wChip_Discount;
                             }
-                        } else {
+                        }
+                        else {
                             if (_data.wWithdrawAmt > _data.wBAmount) {
                                 _data.wWithdrawAmt = _data.wBAmount;
                             }
@@ -5951,7 +6078,8 @@ namespace RollsMary.Store.ViewModel {
                 if (FinancialServiceType == "WITHDRAWAL" && FinancialActionType == "CASH") {
                     if (AreaType == "L") {
                         UcAmountVM.wAmount = wTotalWithDraw;
-                    } else {
+                    }
+                    else {
                         UcAmountVM.wAmount_Win = wTotalWithDraw;
                     }
 
@@ -6029,18 +6157,22 @@ namespace RollsMary.Store.ViewModel {
                             if (item.wCurrCode == pCurrCode) {
                                 wHoldAmt = wHoldAmt + item.wHoldAmount ?? 0;
                                 wLocalHoldAmt = wLocalHoldAmt + item.wHoldAmount ?? 0;
-                            } else {
+                            }
+                            else {
                                 wHoldAmt = wHoldAmt + item.wExtHoldAmount ?? 0;
                                 wOtherHoldAmt = wOtherHoldAmt + item.wExtHoldAmount ?? 0;
                             }
                         }
-                    } else {
+                    }
+                    else {
                         wHoldAmt = 0;
                     }
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
-            } finally {
+            }
+            finally {
                 IsBusy1 = false;
             }
         }
@@ -6053,7 +6185,8 @@ namespace RollsMary.Store.ViewModel {
 
             if (_u.wRecordCount > 0) {
                 ChipIIOU_Data = new ObservableCollection<GetChipIIOURefNo_ByAgentResult>(_u.wLst.OrderByDescending(o => o.wCurDateTime));
-            } else {
+            }
+            else {
                 ChipIIOU_Data = null;
             }
 
@@ -6104,7 +6237,8 @@ namespace RollsMary.Store.ViewModel {
                         RaisePropertyChanged("wTllRtmPenalty");
 
                         Load_IOUOutstandingByAgent();
-                    } else {
+                    }
+                    else {
 
                         if (Repayment_Full_Data != null) {
                             Repayment_Full_Data.CollectionChanged -= Repayment_Full_Data_CollectionChanged;
@@ -6123,10 +6257,12 @@ namespace RollsMary.Store.ViewModel {
                     RaisePropertyChanged("ChipRtnCurrCodeList");
                     RaisePropertyChanged("ChipRtnRateList");
 
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
-            } finally {
+            }
+            finally {
                 IsBusy4 = false;
             }
 
@@ -6138,7 +6274,8 @@ namespace RollsMary.Store.ViewModel {
                     //Removed items
                     item.PropertyChanged -= Repayment_Full_Data_item_PropertyChanged;
                 }
-            } else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
+            }
+            else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
                 foreach (GetIOUOutstandingByAgentResult item in e.NewItems) {
                     //Added items
                     item.PropertyChanged += Repayment_Full_Data_item_PropertyChanged;
@@ -6166,10 +6303,12 @@ namespace RollsMary.Store.ViewModel {
                 if (Vis_Repayment && wTotalWithDraw_ChipI == 0 && wTotalWithDraw_Freeze == 0 && wTotalWithDraw_Mth == 0 && wTotalWithDraw_Store == 0) {
                     if (!Vis_OverSeaTransfer) {
                         __UcAmountVM.wAmount = wTllRtnAmt + wTllRtmPenalty;
-                    } else {
+                    }
+                    else {
                         if (Vis_RtnPenalty) {
                             __UcAmountVM_To.wAmount_Win = wTllRtnAmt;
-                        } else {
+                        }
+                        else {
                             __UcAmountVM_To.wAmount_Win = wTllRtnAmt + wTllRtmPenalty;
                         }
                     }
@@ -6188,10 +6327,12 @@ namespace RollsMary.Store.ViewModel {
                 if (Vis_Repayment && wTotalWithDraw_ChipI == 0 && wTotalWithDraw_Freeze == 0 && wTotalWithDraw_Mth == 0 && wTotalWithDraw_Store == 0) {
                     if (!Vis_OverSeaTransfer) {
                         __UcAmountVM.wAmount = wTllRtnAmt + wTllRtmPenalty;
-                    } else {
+                    }
+                    else {
                         if (Vis_RtnPenalty) {
                             __UcAmountVM_To_Penalty.wAmount_Win = wTllRtmPenalty;
-                        } else {
+                        }
+                        else {
                             __UcAmountVM_To.wAmount_Win = wTllRtnAmt + wTllRtmPenalty;
                         }
                     }
@@ -6206,7 +6347,8 @@ namespace RollsMary.Store.ViewModel {
                 }
                 if (ChipRtnRateType == "D") {
                     Repayment_Data = new ObservableCollection<GetIOUOutstandingByAgentResult>(Repayment_Full_Data.Where(q => q.wMType == ChipRtnMType && q.wRateType == ChipRtnRateType.First()).ToList());
-                } else {
+                }
+                else {
                     Repayment_Data = new ObservableCollection<GetIOUOutstandingByAgentResult>(Repayment_Full_Data.Where(q => q.wMType == ChipRtnMType && q.wRateType == ChipRtnRateType.First() && q.wSourceCurrCode == ChipRtnCurrCode && q.wSourceFxRate == ChipRtnRate).ToList());
                 }
             }
@@ -6238,7 +6380,8 @@ namespace RollsMary.Store.ViewModel {
                             IOUStore_Data.Add(item);
                         }
 
-                    } else {
+                    }
+                    else {
 
                         if (IOUStore_Data != null) {
                             IOUStore_Data.CollectionChanged -= IOUStore_Data_CollectionChanged;
@@ -6251,10 +6394,12 @@ namespace RollsMary.Store.ViewModel {
                         }
                     }
 
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
-            } finally {
+            }
+            finally {
                 IsBusy_IOUStore = false;
             }
 
@@ -6266,7 +6411,8 @@ namespace RollsMary.Store.ViewModel {
                     //Removed items
                     item.PropertyChanged -= IOUStore_Data_item_PropertyChanged;
                 }
-            } else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
+            }
+            else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
                 foreach (GetIOUOutstandingByAgent_IOUStoreResult item in e.NewItems) {
                     //Added items
                     item.PropertyChanged += IOUStore_Data_item_PropertyChanged;
@@ -6338,16 +6484,19 @@ namespace RollsMary.Store.ViewModel {
 
 
                         }
-                    } else {
+                    }
+                    else {
                         if (ChipTran_I_Data != null) {
                             ChipTran_I_Data.CollectionChanged -= ChipTran_I_Data_CollectionChanged;
                         }
                         ChipTran_I_Data = null;
                     }
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
-            } finally {
+            }
+            finally {
                 IsBusy2 = false;
             }
         }
@@ -6358,7 +6507,8 @@ namespace RollsMary.Store.ViewModel {
                     //Removed items
                     item.PropertyChanged -= ChipTran_I_Data_item_PropertyChanged;
                 }
-            } else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
+            }
+            else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
                 foreach (GetChipTranResult item in e.NewItems) {
                     //Added items
                     item.PropertyChanged += ChipTran_I_Data_item_PropertyChanged;
@@ -6413,7 +6563,8 @@ namespace RollsMary.Store.ViewModel {
                         if (_WithdrawAmtBal - item.wOutstanding > 0) {
                             item.wInputIOURtnAmt = item.wOutstanding;
                             _WithdrawAmtBal -= item.wOutstanding;
-                        } else {
+                        }
+                        else {
                             item.wInputIOURtnAmt = _WithdrawAmtBal;
                             _WithdrawAmtBal = 0;
                         }
@@ -6501,16 +6652,19 @@ namespace RollsMary.Store.ViewModel {
                             __UcAmountVM.wAmount = wTotalWithDraw_Hold;
                         }
 
-                    } else {
+                    }
+                    else {
                         if (Capital_Hold_Data != null) {
                             Capital_Hold_Data.CollectionChanged -= Capital_Hold_Data_CollectionChanged;
                         }
                         Capital_Hold_Data = null;
                     }
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
-            } finally {
+            }
+            finally {
                 IsBusy_Hold = false;
             }
         }
@@ -6521,7 +6675,8 @@ namespace RollsMary.Store.ViewModel {
                     //Removed items
                     item.PropertyChanged -= Capital_Hold_Data_item_PropertyChanged;
                 }
-            } else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
+            }
+            else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
                 foreach (GetCapitalTran_ByAgent_HoldResult item in e.NewItems) {
                     //Added items
                     item.PropertyChanged += Capital_Hold_Data_item_PropertyChanged;
@@ -6585,16 +6740,19 @@ namespace RollsMary.Store.ViewModel {
                             __UcAmountVM.wAmount = wTotalWithDraw_Mth;
                         }
 
-                    } else {
+                    }
+                    else {
                         if (Capital_Mth_Data != null) {
                             Capital_Mth_Data.CollectionChanged -= Capital_Mth_Data_CollectionChanged;
                         }
                         Capital_Mth_Data = null;
                     }
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
-            } finally {
+            }
+            finally {
                 IsBusy_Mth = false;
             }
         }
@@ -6605,7 +6763,8 @@ namespace RollsMary.Store.ViewModel {
                     //Removed items
                     item.PropertyChanged -= Capital_Mth_Data_item_PropertyChanged;
                 }
-            } else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
+            }
+            else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
                 foreach (GetCapitalTran_ByAgent_MthResult item in e.NewItems) {
                     //Added items
                     item.PropertyChanged += Capital_Mth_Data_item_PropertyChanged;
@@ -6659,16 +6818,19 @@ namespace RollsMary.Store.ViewModel {
                             __UcAmountVM.wAmount = wTotalWithDraw_Store;
                         }
 
-                    } else {
+                    }
+                    else {
                         if (Capital_Store_Data != null) {
                             Capital_Store_Data.CollectionChanged -= Capital_Store_Data_CollectionChanged;
                         }
                         Capital_Store_Data = null;
                     }
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
-            } finally {
+            }
+            finally {
                 IsBusy_Store = false;
             }
         }
@@ -6679,7 +6841,8 @@ namespace RollsMary.Store.ViewModel {
                     //Removed items
                     item.PropertyChanged -= Capital_Store_Data_item_PropertyChanged;
                 }
-            } else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
+            }
+            else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
                 foreach (GetCapitalTran_ByAgent_StoreResult item in e.NewItems) {
                     //Added items
                     item.PropertyChanged += Capital_Store_Data_item_PropertyChanged;
@@ -6732,16 +6895,19 @@ namespace RollsMary.Store.ViewModel {
                             __UcAmountVM.wAmount = wTotalWithDraw_Freeze;
                         }
 
-                    } else {
+                    }
+                    else {
                         if (Capital_Freeze_Data != null) {
                             Capital_Freeze_Data.CollectionChanged -= Capital_Freeze_Data_CollectionChanged;
                         }
                         Capital_Freeze_Data = null;
                     }
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
-            } finally {
+            }
+            finally {
                 IsBusy_Freeze = false;
             }
         }
@@ -6752,7 +6918,8 @@ namespace RollsMary.Store.ViewModel {
                     //Removed items
                     item.PropertyChanged -= Capital_Freeze_Data_item_PropertyChanged;
                 }
-            } else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
+            }
+            else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
                 foreach (GetCapitalTran_ByAgent_FreezeResult item in e.NewItems) {
                     //Added items
                     item.PropertyChanged += Capital_Freeze_Data_item_PropertyChanged;
@@ -6813,7 +6980,8 @@ namespace RollsMary.Store.ViewModel {
                         RaisePropertyChanged("wTotalFreeze");
                         Load_IOU_AllowFreeze();
 
-                    } else {
+                    }
+                    else {
                         if (IOUAllowFreeze_Full_Data != null) {
                             IOUAllowFreeze_Full_Data.CollectionChanged -= Load_IOU_AllowFreeze_CollectionChanged;
                         }
@@ -6830,10 +6998,12 @@ namespace RollsMary.Store.ViewModel {
                     RaisePropertyChanged("ChipRtnCurrCodeList");
                     RaisePropertyChanged("ChipRtnRateList");
 
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
-            } finally {
+            }
+            finally {
                 IsBusy_Allow_Freeze = false;
             }
         }
@@ -6844,7 +7014,8 @@ namespace RollsMary.Store.ViewModel {
                     //Removed items
                     item.PropertyChanged -= Load_IOU_AllowFreeze_item_PropertyChanged;
                 }
-            } else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
+            }
+            else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
                 foreach (GetIOUAllowFreeze_ByAgentResult item in e.NewItems) {
                     //Added items
                     item.PropertyChanged += Load_IOU_AllowFreeze_item_PropertyChanged;
@@ -6863,7 +7034,8 @@ namespace RollsMary.Store.ViewModel {
 
                 if (__UcAmountVM.wAmount == wTtlFreezeAmt && !Vis_OverSeaTransfer) {
                     Gen_Remark();
-                } else if (__UcAmountVM_To.wAmount_Win == wTtlFreezeAmt && Vis_OverSeaTransfer) {
+                }
+                else if (__UcAmountVM_To.wAmount_Win == wTtlFreezeAmt && Vis_OverSeaTransfer) {
                     Gen_Remark();
                 }
 
@@ -6872,7 +7044,8 @@ namespace RollsMary.Store.ViewModel {
 
                     if (!Vis_OverSeaTransfer) {
                         __UcAmountVM.wAmount = wTtlFreezeAmt;
-                    } else {
+                    }
+                    else {
                         __UcAmountVM_To.wAmount_Win = wTtlFreezeAmt;
                     }
 
@@ -6889,7 +7062,8 @@ namespace RollsMary.Store.ViewModel {
 
                 if (ChipRtnRateType == "D") {
                     IOUAllowFreeze_Data = new ObservableCollection<GetIOUAllowFreeze_ByAgentResult>(IOUAllowFreeze_Full_Data.Where(q => q.wMType == Freeze_MType && q.wRateType == ChipRtnRateType.First()).ToList());
-                } else {
+                }
+                else {
                     IOUAllowFreeze_Data = new ObservableCollection<GetIOUAllowFreeze_ByAgentResult>(IOUAllowFreeze_Full_Data.Where(q => q.wMType == Freeze_MType && q.wRateType == ChipRtnRateType.First() && q.wSourceCurrCode == ChipRtnCurrCode && q.wSourceFxRate == ChipRtnRate).ToList());
                 }
             }
@@ -6925,16 +7099,19 @@ namespace RollsMary.Store.ViewModel {
                             __UcAmountVM.wAmount = wTotalWithDraw_GroupM;
                         }
 
-                    } else {
+                    }
+                    else {
                         if (Group_Marker_Data != null) {
                             Group_Marker_Data.CollectionChanged -= Group_Marker_Data_CollectionChanged;
                         }
                         Group_Marker_Data = null;
                     }
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
-            } finally {
+            }
+            finally {
                 IsBusy_GroupM = false;
             }
         }
@@ -6945,7 +7122,8 @@ namespace RollsMary.Store.ViewModel {
                     //Removed items
                     item.PropertyChanged -= Group_Marker_Data_item_PropertyChanged;
                 }
-            } else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
+            }
+            else if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add) {
                 foreach (GetCapitalTran_ByAgent_GroupMResult item in e.NewItems) {
                     //Added items
                     item.PropertyChanged += Group_Marker_Data_item_PropertyChanged;
@@ -7002,15 +7180,19 @@ namespace RollsMary.Store.ViewModel {
                             ProgramCentreAgentLst.Add(item);
                         }
 
-                    } else {
+                    }
+                    else {
                         ProgramCentreAgentLst = null;
                     }
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, programCentreRp.msg);
                 }
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 ShowMessage(DialogType.Error, ex.Message);
-            } finally {
+            }
+            finally {
             }
         }
 
@@ -7021,8 +7203,10 @@ namespace RollsMary.Store.ViewModel {
 
                 GetRollingApplication_ByAgentCodeInRt _rt = new GetRollingApplication_ByAgentCodeInRt() {
                     pAgentCodeIn = pAgentCodeIn
-                    , pCurrCode = pCurrCode
-                    , pMainType = pMainType
+                    ,
+                    pCurrCode = pCurrCode
+                    ,
+                    pMainType = pMainType
                 };
 
                 GetRollingApplication_ByAgentCodeInRp _rp = await __repository.GetRollingApplication_ByAgentCodeInAsync(_rt);
@@ -7047,15 +7231,19 @@ namespace RollsMary.Store.ViewModel {
                             }
                         }
 
-                    } else {
+                    }
+                    else {
                         RollingApplicationLst = null;
                     }
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, _rp.msg);
                 }
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 ShowMessage(DialogType.Error, ex.Message);
-            } finally {
+            }
+            finally {
             }
         }
         private async void GetRollingApplicationAgent_ByAPPRID(long pAPPRID) {
@@ -7074,7 +7262,8 @@ namespace RollsMary.Store.ViewModel {
                             RollingApplicationAgentLst.Add(item);
                         }
 
-                    } else {
+                    }
+                    else {
                         RollingApplicationAgentLst = null;
                     }
 
@@ -7095,12 +7284,15 @@ namespace RollsMary.Store.ViewModel {
                         default:
                             break;
                     }
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, _rp.msg);
                 }
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 ShowMessage(DialogType.Error, ex.Message);
-            } finally {
+            }
+            finally {
             }
         }
 
@@ -7200,13 +7392,15 @@ namespace RollsMary.Store.ViewModel {
                     wExchangeFxRate = 1;
                     //UcAmountVM_To.IsMonthRate = true;
                     UcAmountVM_To.wFxRate = 0;
-                } else if (UcAmountVM.wCurrCode == ChipRtnCurrCode) {
+                }
+                else if (UcAmountVM.wCurrCode == ChipRtnCurrCode) {
                     //如果月RATE SOURCE CURRCODE = 提取貨幣
                     wExchangeFxRate = 1 / ChipRtnRate;
 
                     decimal _fxratetoHKD = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == "HKD").Select(s => s.wFxRate).FirstOrDefault() ?? 0;
                     UcAmountVM_To.wFxRate = (ChipRtnRate * _fxratetoHKD) ?? 0;
-                } else {
+                }
+                else {
                     //其他貨幣回月RATE 單..先日RATE 轉SOURCE CURRCODE 再 月RATE 轉其貨幣
                     decimal _dayRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == ChipRtnCurrCode).Select(s => s.wFxRate).FirstOrDefault() ?? 0;
                     wExchangeFxRate = _dayRate * (1 / ChipRtnRate);
@@ -7217,14 +7411,17 @@ namespace RollsMary.Store.ViewModel {
 
                 if (SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == wCurrCode_forOS).Any()) {
                     wPen_ExchangeFxRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == wCurrCode_forOS).Select(s => s.wFxRate).FirstOrDefault();
-                } else {
+                }
+                else {
                     wPen_ExchangeFxRate = 1;
                 }
 
-            } else if (SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == wCurrCode_forOS).Any()) {
+            }
+            else if (SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == wCurrCode_forOS).Any()) {
                 wExchangeFxRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == wCurrCode_forOS).Select(s => s.wFxRate).FirstOrDefault();
                 UcAmountVM_To.wFxRate = 0;
-            } else if (!string.IsNullOrEmpty(UcAmountVM.wCurrCode)) {
+            }
+            else if (!string.IsNullOrEmpty(UcAmountVM.wCurrCode)) {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissingFxRate_All);
                 UcAmountVM_To.wFxRate = 0;
             }
@@ -7338,7 +7535,8 @@ namespace RollsMary.Store.ViewModel {
 
             if (AreaType != "O") {
                 UcAmountVM.wAmount = _rtn;
-            } else {
+            }
+            else {
                 UcAmountVM_To.wAmount_Win = _rtn;
             }
         }
@@ -7367,7 +7565,8 @@ namespace RollsMary.Store.ViewModel {
                         smsModelList.Add(_smsModel);
                         BaseSetSMS(smsModelList);
                     }
-                } else {
+                }
+                else {
                     if ((capitalAmtResult.wCapitalAmt - capitalAmtResult.wCapitalAmtDiff) == 0 && capitalAmtResult.wCapitalAmtDiff > 0) {
                         List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
@@ -7454,10 +7653,12 @@ namespace RollsMary.Store.ViewModel {
                         bActionType = ActionType.EDIT,
                         pTelebetTranDtlRowID = rowId
                     }, !(PageActionType == ActionType.INSERT), 999);
-                } else if (_data.SysStatus == 'I') {
+                }
+                else if (_data.SysStatus == 'I') {
                     return;
                 }
-            } else {
+            }
+            else {
                 Set_FlowPage(new FlowModel() {
                     bFunctionCd = FunctionCd,
                     bFlowCd = FlowCd,
@@ -7516,7 +7717,8 @@ namespace RollsMary.Store.ViewModel {
                 SetProcessTelebetAgentWalletTranRp _setTranDtlRp = await __repository.SetProcessTelebetAgentWalletTran(_rt);
                 if (_setTranDtlRp.msg != "OK") {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _setTranDtlRp.msg);
-                } else {
+                }
+                else {
                     SendTelbetAgentWalletSMS(UcAgentVM.wAgentCodeIn, _u.wLst.Select(s => s.wGuid).FirstOrDefault());
                 }
             }
@@ -7646,7 +7848,8 @@ namespace RollsMary.Store.ViewModel {
                             IsChipBNotify = true;
                         }
                     }
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
             }
@@ -7693,7 +7896,8 @@ namespace RollsMary.Store.ViewModel {
                         BlackList = _BlackListItem
                     });
                 }
-            } else {
+            }
+            else {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
         }
@@ -7730,7 +7934,8 @@ namespace RollsMary.Store.ViewModel {
                 if (__blackListMatchList.Where(s => s.pLogType == "CUST" && s.pCustomerRID == pCustomerRID && s.IsMatch == true).Count() > 0) {
                     return true;
                 }
-            } else {
+            }
+            else {
                 if (__blackListMatchList.Where(s => s.pLogType == "CUST" && !string.IsNullOrEmpty(s.pCustName) && s.pCustName == pCustName && s.IsMatch == true).Count() > 0) {
                     return true;
                 }
@@ -7914,23 +8119,27 @@ namespace RollsMary.Store.ViewModel {
 
                     if (Repayment_Full_Data.Where(q => q.wRateType == 'M').Count() > 0) {
                         return AreaType == "O" || FinancialTranType == "CHIPI" ? true : false;
-                    } else {
+                    }
+                    else {
                         if (ChipRtnRateType != "D") {
                             ChipRtnRateType = "D";
                         }
                         return false;
                     }
 
-                } else if (Vis_Allow_Freeze && IOUAllowFreeze_Full_Data != null) {
+                }
+                else if (Vis_Allow_Freeze && IOUAllowFreeze_Full_Data != null) {
                     if (IOUAllowFreeze_Full_Data.Where(q => q.wRateType == 'M').Count() > 0) {
                         return AreaType == "O" || FinancialTranType == "CHIPI" ? true : false;
-                    } else {
+                    }
+                    else {
                         if (ChipRtnRateType != "D") {
                             ChipRtnRateType = "D";
                         }
                         return false;
                     }
-                } else {
+                }
+                else {
                     if (ChipRtnRateType != "D") {
                         ChipRtnRateType = "D";
                     }
