@@ -81,7 +81,7 @@ namespace CRM.Booking.ViewModel {
         #endregion
 
         #region PRIVATE FIELDS
-        private string __oldBookingStatus = "P"; // 订单Get到数据后，Save后的状态，Save时此值需要回传，除了LoadBookingPickUpDataCallback，其他地方禁止设置此值 
+        private string __oldBookingStatus = "P"; // 订单Get到数据后，Save后的状态，Save时此值需要回传，除了LoadBookingGolfDataCallback，其他地方禁止设置此值 
 
         private string __nonceGuid = Guid.NewGuid().ToString();
         private string __originalBookingStatus = string.Empty;
@@ -140,7 +140,7 @@ namespace CRM.Booking.ViewModel {
                 if (__ucAdditionalExpensesLstVM == null) {
                     __ucAdditionalExpensesLstVM = new UcAdditionalExpensesLstViewModel();
                     __ucAdditionalExpensesLstVM.PropertyChanged += UcAdditionalExpensesLstVM_PropertyChanged;
-                    __ucAdditionalExpensesLstVM.wOtherExpText = Lang.wAddExp;
+                    __ucAdditionalExpensesLstVM.wOtherExpText = Lang.txtGolfOtherExp;
                     __ucAdditionalExpensesLstVM.AddAdditonalExpensesCmd = new RelayCommand(AddAdditonalExpense);
                     __ucAdditionalExpensesLstVM.EditAdditionalExpCmd = new RelayCommand<object>(EditAdditonalExpense);
                     __ucAdditionalExpensesLstVM.DeleteAdditionalExpCmd = new RelayCommand<object>(DeleteAdditonalExpense);
@@ -218,10 +218,28 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => GolfCourseLst, ref __golfCourseLst, value); }
         }
 
+        public Option __selectedGolfCourse;
+        public Option SelectedGolfCourse {
+            get { return __selectedGolfCourse; }
+            set {
+                Set(() => SelectedGolfCourse, ref __selectedGolfCourse, value);
+                GolfCourse = (value?.Key).IsNull(string.Empty);
+            }
+        }
+
         private ObservableCollection<Option> __golfExpTypeLst;
         public ObservableCollection<Option> GolfExpTypeLst {
             get { return __golfExpTypeLst; }
             set { Set(() => GolfExpTypeLst, ref __golfExpTypeLst, value); }
+        }
+
+        private Option __selectedGolfExpType;
+        public Option SelectedGolfExpType {
+            get { return __selectedGolfExpType; }
+            set {
+                Set(() => SelectedGolfExpType, ref __selectedGolfExpType, value);
+                GolfExpType = (value?.Key).IsNull(string.Empty);
+            }
         }
 
         private ObservableCollection<GetPassengerByBookingRidResult> __passengerLst;
@@ -240,12 +258,6 @@ namespace CRM.Booking.ViewModel {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
         }
 
-        private ObservableCollection<Option> __pickUpLst;
-        public ObservableCollection<Option> PickUpLst {
-            get { return __pickUpLst; }
-            set { Set(() => PickUpLst, ref __pickUpLst, value); }
-        }
-
         private ObservableCollection<Option> __giftReasonLst;
         public ObservableCollection<Option> GiftReasonLst {
             get { return __giftReasonLst; }
@@ -256,12 +268,6 @@ namespace CRM.Booking.ViewModel {
         public ObservableCollection<Option> PaymentMethodLst {
             get { return __paymentMethodLst; }
             set { Set(() => PaymentMethodLst, ref __paymentMethodLst, value); }
-        }
-
-        private ObservableCollection<Option> __airportLst;
-        public ObservableCollection<Option> AirportLst {
-            get { return __airportLst; }
-            set { Set(() => AirportLst, ref __airportLst, value); }
         }
 
         private ObservableCollection<Option> __supplierLst;
@@ -276,14 +282,7 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => ProgramLst, ref __programLst, value); }
         }
 
-        private Option __selectedDepartAirport;
-        public Option SelectedDepartAirport {
-            get { return __selectedDepartAirport; }
-            set {
-                Set(() => SelectedDepartAirport, ref __selectedDepartAirport, value);
-                DepartAirport = (value?.Key).IsNull(string.Empty);
-            }
-        }
+
 
         private Option __selectedDestination;
         public Option SelectedDestination {
@@ -320,17 +319,6 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => ProgramName, ref __programName, value); }
         }
 
-        private string __departAirportName;
-        public string DepartAirportName {
-            get { return __departAirportName; }
-            set { Set(() => DepartAirportName, ref __departAirportName, value); }
-        }
-
-        private string __destinationName;
-        public string DestinationName {
-            get { return __destinationName; }
-            set { Set(() => DestinationName, ref __destinationName, value); }
-        }
 
         private string __supplierName;
         public string SupplierName {
@@ -338,10 +326,22 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => SupplierName, ref __supplierName, value); }
         }
 
-        private string __departAirport;
-        public string DepartAirport {
-            get { return __departAirport; }
-            set { Set(() => DepartAirport, ref __departAirport, value); }
+        private string __golfCourse;
+        public string GolfCourse {
+            get { return __golfCourse; }
+            set { Set(() => GolfCourse, ref __golfCourse, value); }
+        }
+
+        private string __golfCourseName;
+        public string GolfCourseName {
+            get { return __golfCourseName; }
+            set { Set(() => GolfCourseName, ref __golfCourseName, value); }
+        }
+
+        private string __golfExpType;
+        public string GolfExpType {
+            get { return __golfExpType; }
+            set { Set(() => GolfExpType, ref __golfExpType, value); }
         }
 
         private string __destination;
@@ -505,6 +505,86 @@ namespace CRM.Booking.ViewModel {
             get { return __isVisPaymentMethod_GC; }
             set { Set(() => IsVisPaymentMethod_GC, ref __isVisPaymentMethod_GC, value); }
         }
+
+        private ObservableCollection<Option> _holeLst;
+        public ObservableCollection<Option> HoleLst {
+            get { return _holeLst; }
+            set { Set(() => HoleLst, ref _holeLst, value); }
+        }
+
+        private Option __selectedHole;
+        public Option SelectedHole {
+            get { return __selectedHole; }
+            set {
+                Set(() => SelectedHole, ref __selectedHole, value);
+                Hole = (value?.Key).IsNull(string.Empty);
+            }
+        }
+        private string __hole;
+        public string Hole {
+            get { return __hole; }
+            set { Set(() => Hole, ref __hole, value); }
+        }
+
+        private ObservableCollection<Option> __otherExpLst;
+        public ObservableCollection<Option> OtherExpLst {
+            get { return __otherExpLst; }
+            set { Set(() => OtherExpLst, ref __otherExpLst, value); }
+        }
+        private Option __selectedOtherExp;
+        public Option SelectedOtherExp {
+            get { return __selectedOtherExp; }
+            set {
+                Set(() => SelectedOtherExp, ref __selectedOtherExp, value);
+                OtherExp = (value?.Key).IsNull(string.Empty);
+            }
+        }
+        private string __otherExp;
+        public string OtherExp {
+            get { return __otherExp; }
+            set { Set(() => OtherExp, ref __otherExp, value); }
+        }
+        // 外館球場
+        private bool __useAgencyCourse;
+        public bool UseAgencyCourse {
+            get { return __useAgencyCourse; }
+            set {
+                Set(() => UseAgencyCourse, ref __useAgencyCourse, value);
+                if (!UseAgencyCourse) {
+                    DisplayAgencyCourse = false;
+                }
+            }
+        }
+        private bool __displayAgencyCourse = true;
+        public bool DisplayAgencyCourse {
+            get { return __displayAgencyCourse; }
+            set { Set(() => DisplayAgencyCourse, ref __displayAgencyCourse, value); }
+        }
+        private bool __extendCart = true;
+        public bool ExtendCart {
+            get { return __extendCart; }
+            set { Set(() => ExtendCart, ref __extendCart, value); }
+        }
+        private bool __drivingRange = true;
+        public bool DrivingRange {
+            get { return __drivingRange; }
+            set { Set(() => DrivingRange, ref __drivingRange, value); }
+        }
+        private bool __specificCaddie = true;
+        public bool SpecificCaddie {
+            get { return __specificCaddie; }
+            set { Set(() => SpecificCaddie, ref __specificCaddie, value); }
+        }
+        private bool __rentShaft = true;
+        public bool RentShaft {
+            get { return __rentShaft; }
+            set { Set(() => RentShaft, ref __rentShaft, value); }
+        }
+        private bool __noShareGroup = true;
+        public bool NoShareGroup {
+            get { return __noShareGroup; }
+            set { Set(() => NoShareGroup, ref __noShareGroup, value); }
+        }
         #endregion
         #region Property Change Event
         private void UcAdditionalExpensesLstVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -609,9 +689,9 @@ namespace CRM.Booking.ViewModel {
 
         #region OVERRIDE FUNCTIONS
         public override void Set_ViewModel() {
-            FunctionCd = ViewModelCode.GOLFBOOKINGDETAILS;
-            ModuleTitle = "GOLFBOOKINGDETAILS";
-            TitleName = Lang.typeGOLFBOOKINGDETAILS_Core;
+            FunctionCd = ViewModelCode.GOLFBOOKINGDTL;
+            ModuleTitle = "GOLFBOOKINGDTL";
+            TitleName = Lang.typeGOLFBOOKINGDTL_Core;
 
             base.Set_ViewModel();
         }
@@ -692,6 +772,15 @@ namespace CRM.Booking.ViewModel {
                     BookingGolfCourseResult.wRelatedOrderNo = string.Empty;
                     BookingGolfCourseResult.wApplyDate = DateTime.Now;
                     BookingGolfCourseResult.wTeeOffDate = DateTime.Now;
+                    BookingGolfCourseResult.wBookingStatus = "P";
+                    //要增加欄位
+                    DisplayAgencyCourse = BookingGolfCourseResult.wDisplayAgencyCourse == 'Y';
+                    UseAgencyCourse = BookingGolfCourseResult.wUseAgencyCourse == 'Y';
+                    DrivingRange = BookingGolfCourseResult.wDrivingRange == 'Y';
+                    RentShaft = BookingGolfCourseResult.wRentShaft == 'Y';
+                    SpecificCaddie = BookingGolfCourseResult.wSpecificCaddie == 'Y';
+                    ExtendCart = BookingGolfCourseResult.wExtendCart == 'Y';
+                    NoShareGroup = BookingGolfCourseResult.wNoShareGroup == 'Y';
                 }
                 else if (ParamIn.bActionType == ActionType.UPDATE) {
                     //如果該條record是昨天createb，按金 = 0 ,訂單 = 處理中，按金日期= 昨天的日期，但今天再開的時候，就要自動update至今天的日期
@@ -701,7 +790,8 @@ namespace CRM.Booking.ViewModel {
 
                     await UpdateBookingData();
                     UpdateBookingGolfCourseData();
-
+                    DisplayAgencyCourse = BookingGolfCourseResult.wDisplayAgencyCourse == 'Y';
+                    UseAgencyCourse = BookingGolfCourseResult.wUseAgencyCourse == 'Y';
                     GetDocumentByRefTableRt.pRefRID = BookingGolfCourseResult.wBookingRid;
                     GetDocumentByRefTableRt.pRefTable = "eBooking";
 
@@ -778,7 +868,7 @@ namespace CRM.Booking.ViewModel {
         protected override void PreCheckUpdateActionBar() {
             if (BookingGolfCourseResult != null) {
                 /*------- Status Management Comman Code Started ----*/
-                TypeOfBooking = BookingType.PICKUPSERVICE;
+                TypeOfBooking = BookingType.GOLFCOURSE;
                 BookingStatus = BookingGolfCourseResult.wBookingStatus;
                 UpdateActionBarStausButtonHandler();
                 /*------- Status Management Comman Code Ended ----*/
@@ -853,7 +943,7 @@ namespace CRM.Booking.ViewModel {
                     wBookingRid = this.BookingResult.RowID,
                     wBookingType = "eBooking"
                 };
-                ModelBase _param = new ModelBase() { bData = _result, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.PICKUPSERVICEDTL };
+                ModelBase _param = new ModelBase() { bData = _result, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.GOLFBOOKINGDTL };
                 CreatePopup(typeof(UnqualifiedDtlView), string.Empty, _param, true, ActionType.INSERT, true, false);
 
                 if (_param.bRefNo == "UNQUILIFED" && _param.bRowID > 0) {
@@ -926,11 +1016,15 @@ namespace CRM.Booking.ViewModel {
             if (!IsDirty) {
                 if (__oldBookingGolfCourseResult != null) {
                     if (__oldBookingGolfCourseResult.wOrderNo != BookingGolfCourseResult.wOrderNo ||
+                        __oldBookingGolfCourseResult.wGolfCourse != BookingGolfCourseResult.wGolfCourse ||
                        __oldBookingGolfCourseResult.wApplyDate != BookingGolfCourseResult.wApplyDate ||
                        __oldBookingGolfCourseResult.wGolfExpType != BookingGolfCourseResult.wGolfExpType ||
+                       __oldBookingGolfCourseResult.wHoles != BookingGolfCourseResult.wHoles ||
                        __oldBookingGolfCourseResult.wDisplayName != BookingGolfCourseResult.wDisplayName ||
                        __oldBookingGolfCourseResult.wTotalCost != BookingGolfCourseResult.wTotalCost ||
                        __oldBookingGolfCourseResult.wUseBlackCard != BookingGolfCourseResult.wUseBlackCard ||
+                       __oldBookingGolfCourseResult.wUseAgencyCourse != BookingGolfCourseResult.wUseAgencyCourse ||
+                       __oldBookingGolfCourseResult.wDisplayAgencyCourse != BookingGolfCourseResult.wDisplayAgencyCourse ||
                        __oldBookingGolfCourseResult.wRemark != BookingGolfCourseResult.wRemark ||
                        __oldBookingGolfCourseResult.wBookingStatus != BookingGolfCourseResult.wBookingStatus)
                         IsDirty = true;
@@ -965,28 +1059,31 @@ namespace CRM.Booking.ViewModel {
             try {
                 ObservableCollection<Option> _paymentMethodLst = null;
                 ObservableCollection<Option> _giftReasonLst = null;
-                ObservableCollection<Option> _pickUpLst = null;
-                ObservableCollection<Option> _airportLst = null;
                 ObservableCollection<Option> _supplierLst = null;
                 ObservableCollection<Option> _holeLst = null;
                 ObservableCollection<Option> _golfCourseLst = null;
-
+                ObservableCollection<Option> _otherExpLst = null;
+                ObservableCollection<Option> _golfExpTypeLst = null;
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
                          () => this.LoadProgramAgentLst(),
-                         //()=>_golfCourseLst=
+                         () => _golfCourseLst = GolfCourseList.GetGolfCourseLst(false),
                          () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE"),
                          () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
-                         () => _pickUpLst = new ObservableCollection<Option>(CRMPickupDropOffLst.Options),
-                         () => _airportLst = AirportList.GetAirportLst(false),
-                         () => _supplierLst = TravelAgencyList.GetPickupTravelAgencyLst());
+                         () => _holeLst = new ObservableCollection<Option>(CRMGolfHoleLst.Options),
+                         () => _otherExpLst = Utils.GetLookupList("GOLF_OTHER_EXP"),
+                         //GolfCourse Tranvel would fix
+                         () => _supplierLst = TravelAgencyList.GetGolfCoursTravelAgencyLst(),
+                         () => _golfExpTypeLst = new ObservableCollection<Option>(CRMGolfExpTypeLst.Options));
                 });
 
                 PaymentMethodLst = new ObservableCollection<Option>(_paymentMethodLst.Foreach(item => item.IsEnabled = item.Key != "PR"));
                 GiftReasonLst = _giftReasonLst;
-                PickUpLst = _pickUpLst;
-                AirportLst = _airportLst;
+                GolfCourseLst = _golfCourseLst;
                 SupplierLst = _supplierLst;
+                HoleLst = _holeLst;
+                OtherExpLst = _otherExpLst;
+                GolfExpTypeLst = _golfExpTypeLst;
             }
             catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
@@ -1032,13 +1129,13 @@ namespace CRM.Booking.ViewModel {
                     if (!hasError)
                         hasError = this.LoadBookingGolfCourseDataCallback(_golfCourseRp);
 
-                    // load eBooking、eBookingPickUp失敗，不再load其他數據
+                    // load eBooking、eBookingGolfCourse失敗，不再load其他數據
                     if (!hasError)
                         await this.LoadBookingRelatedData(pBookingRid);
                 }
                 catch (Exception e) {
                     hasError = true;
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wPickUpBookingNo, ParamIn.bActionType.ToString(), e.Message));
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wGolfCourseBookingNo, ParamIn.bActionType.ToString(), e.Message));
                 }
             }
             else {
@@ -1134,7 +1231,7 @@ namespace CRM.Booking.ViewModel {
         private GetPassengerByBookingRidRp LoadPassengerData(long pBookingRid) {
             var _rt = new GetPassengerByBookingRidRt() {
                 pBookingRid = pBookingRid,
-                pType = BookingType.PICKUPSERVICE.ToString(),
+                pType = BookingType.GOLFCOURSE.ToString(),
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
                 bLangCd = LoginInfo.wUsrSysLang,
@@ -1266,8 +1363,8 @@ namespace CRM.Booking.ViewModel {
                     };
                     _rt.pBookingResult = this.SetBookingResult(BookingGolfCourseResult.wBookingStatus, pUpdBy);
                     _rt.pBookingGolfCourseResult = this.SetBookingGolfCourseResult(BookingGolfCourseResult.wBookingStatus, pUpdBy);
-                    //_rt.pPassengerLst = this.SetPassengerResult(BookingGolfCourseResult.wBookingStatus, pUpdBy);
-                    //_rt.pPassengerTravelDocLst = this.SetPassengerTravelDocResult(pUpdBy);
+                    _rt.pPassengerLst = this.SetPassengerResult(BookingGolfCourseResult.wBookingStatus, pUpdBy);
+                    _rt.pPassengerTravelDocLst = this.SetPassengerTravelDocResult(pUpdBy);
                     //获取扣數櫃台的貨幣
                     _rt.pBookingGolfCourseResult.wCurrCode = this.GetDebitCounterCurrrCode(BookingResult.wDebitCounterRid);
 
@@ -1281,7 +1378,7 @@ namespace CRM.Booking.ViewModel {
                     var _rp = await Task.Run(() => __repository.ActionBookingGolfCourse(_rt, ParamIn.bActionType));
 
                     if (_rp.msg != "OK") {
-                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking PickUp", ParamIn.bActionType.ToString(), _rp.msg));
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking GolfCourse", ParamIn.bActionType.ToString(), _rp.msg));
                     }
                     else {
                         hasError = false;
@@ -1335,9 +1432,9 @@ namespace CRM.Booking.ViewModel {
 
                                     if (BookingGolfCourseResult.wBookingStatus == "C")
                                         //TODO : sms template
-                                        _smsTemplateType = SMSTemplateType.SMS_CRM_PICKUPDROPOFFBOOKING;
+                                        _smsTemplateType = SMSTemplateType.SMS_CRM_GOLFCOURSEBOOKING;
                                     else if (BookingGolfCourseResult.wBookingStatus == "RF")
-                                        _smsTemplateType = SMSTemplateType.SMS_CRM_PICKUPDROPOFFBOOKING_REFUND;
+                                        _smsTemplateType = SMSTemplateType.SMS_CRM_GOLFCOURSEBOOKING_REFUND;
 
                                     try {
                                         CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
@@ -1358,7 +1455,7 @@ namespace CRM.Booking.ViewModel {
                     }
                 }
                 catch (Exception e) {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking PickUp", ParamIn.bActionType.ToString(), e.Message));
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking GolfCourse", ParamIn.bActionType.ToString(), e.Message));
                 }
                 finally {
                     this.IsBusy = false;
@@ -1373,7 +1470,7 @@ namespace CRM.Booking.ViewModel {
 
             var _bookingResult = new SetBookingResult() {
                 RowID = BookingResult.RowID,
-                wBookingType = BookingResult.wBookingType,
+                wBookingType = "Golf_Course",
                 wRefNo = BookingResult.wRefNo,
                 wGUID = Guid.NewGuid(),
                 wReqCounterRid = BookingResult.wReqCounterRid,
@@ -1439,12 +1536,15 @@ namespace CRM.Booking.ViewModel {
             return new GetBookingGolfCourseResult {
                 RowID = BookingGolfCourseResult.RowID,
                 wBookingRid = BookingGolfCourseResult.wBookingRid,
+                wGolfCourse = BookingGolfCourseResult.wGolfCourse,
+                wHoles = BookingGolfCourseResult.wHoles,
                 wTravelAgencyRid = BookingGolfCourseResult.wTravelAgencyRid,
                 wOrderNo = BookingGolfCourseResult.wOrderNo.IsNull(string.Empty),
                 wRelatedOrderNo = RelatedOrderNo.IsNull(string.Empty),
                 wApplyDate = BookingGolfCourseResult.wApplyDate,
                 wTeeOffDate = BookingGolfCourseResult.wTeeOffDate,
                 wDisplayName = BookingGolfCourseResult.wDisplayName.IsNull(string.Empty),
+                wConfirmCode = BookingGolfCourseResult.wConfirmCode.IsNull(string.Empty),
                 wCarNo = BookingGolfCourseResult.wCarNo.IsNull(string.Empty),
                 wGolfExpType = BookingGolfCourseResult.wGolfExpType,
                 wOtherExpType = BookingGolfCourseResult.wOtherExpType,
@@ -1467,6 +1567,13 @@ namespace CRM.Booking.ViewModel {
                 wCrtDt = BookingGolfCourseResult.RowID > 0 ? BookingGolfCourseResult.wCrtDt : RollsMary.Share.Utils.Now,
                 wUpdBy = pUpdBy,
                 wUpdDt = RollsMary.Share.Utils.Now,
+                wUseAgencyCourse = UseAgencyCourse ? 'Y' : 'N',
+                wDisplayAgencyCourse = DisplayAgencyCourse ? 'Y' : 'N',
+                wDrivingRange = BookingGolfCourseResult.wDrivingRange == 'Y' ? 'Y' : 'N',
+                wRentShaft = BookingGolfCourseResult.wRentShaft == 'Y' ? 'Y' : 'N',
+                wSpecificCaddie = BookingGolfCourseResult.wSpecificCaddie == 'Y' ? 'Y' : 'N',
+                wNoShareGroup = BookingGolfCourseResult.wNoShareGroup == 'Y' ? 'Y' : 'N',
+                wExtendCart = BookingGolfCourseResult.wExtendCart == 'Y' ? 'Y' : 'N'
             };
         }
         public GetBookingGolfCourseResult SetBookingGolfCourseResult(GetBookingGolfCourseByBookingRidResult result, long pUpdBy) {
@@ -1498,7 +1605,7 @@ namespace CRM.Booking.ViewModel {
                 wUpdDt = RollsMary.Share.Utils.Now,
                 wCrtBy = pUpdBy,
                 wCrtDt = RollsMary.Share.Utils.Now,
-                wType = PASSENGER_TYPE.PICKUPSERVICE,
+                wType = PASSENGER_TYPE.GOLFCOURSE,
                 wAmount = item.wAmount,
                 wCost = item.wCost,
                 wPassengerSeqNo = item.wPassengerSeqNo,
@@ -1510,7 +1617,9 @@ namespace CRM.Booking.ViewModel {
                 wRouteRid = -1,
                 wCancelReasonCd = item.wCancelReasonCd.IsNull(string.Empty),
                 wOtherReason = item.wOtherReason.IsNull(string.Empty),
-                wPassengerBookingStatus = item.wPassengerBookingStatus
+                wPassengerBookingStatus = item.wPassengerBookingStatus,
+                //2024-09-23 Osborn add, CasinoCardRid
+                wCasinoCardRid=item.wCasinoCardRid
             }));
 
             // 如果大单状态是 完成  小单的状态 也要变为 完成
@@ -1586,25 +1695,25 @@ namespace CRM.Booking.ViewModel {
             return hasError;
         }
 
-        private SetBookingResult SetBookingResult(GetBookingPickUpByBookingRidResult result, long pUpdBy) {
-            return result == null ? null : new SetBookingResult {
-                RowID = result.wBookingRid,
-                wCancelBy = pUpdBy,
-                wUpdBy = pUpdBy,
-                wBookingStatus = "DL"
-            };
-        }
+        //private SetBookingResult SetBookingResult(GetBookingGolfCourseByBookingRidResult result, long pUpdBy) {
+        //    return result == null ? null : new SetBookingResult {
+        //        RowID = result.wBookingRid,
+        //        wCancelBy = pUpdBy,
+        //        wUpdBy = pUpdBy,
+        //        wBookingStatus = "DL"
+        //    };
+        //}
 
-        public GetBookingGolfCourseResult SetBookingGolfCourseResult(GetBookingPickUpByBookingRidResult result, long pUpdBy) {
-            return result == null ? null : new GetBookingGolfCourseResult {
-                RowID = result.RowID,
-                wBookingRid = result.wBookingRid,
-                wBookingStatus = string.Compare(result.wBookingStatus, "C", true) == 0 ? "RF" : "CL",
-                wOldBookingStatus = result.wBookingStatus, // 此值不能为空
-                wStatus = 'T',
-                wUpdBy = pUpdBy
-            };
-        }
+        //public GetBookingGolfCourseResult SetBookingGolfCourseResult(GetBookingGolfCourseByBookingRidResult result, long pUpdBy) {
+        //    return result == null ? null : new GetBookingGolfCourseResult {
+        //        RowID = result.RowID,
+        //        wBookingRid = result.wBookingRid,
+        //        wBookingStatus = string.Compare(result.wBookingStatus, "C", true) == 0 ? "RF" : "CL",
+        //        wOldBookingStatus = result.wBookingStatus, // 此值不能为空
+        //        wStatus = 'T',
+        //        wUpdBy = pUpdBy
+        //    };
+        //}
         #endregion
 
         #region Copy Booking
@@ -1676,7 +1785,7 @@ namespace CRM.Booking.ViewModel {
             };
 
             ModelBase _param = new ModelBase() { bData = actionBooking, bActionType = ActionType.COPY, bFunctionCd = FunctionCd, bRowID = ParamIn.bRowID };
-            CreatePopup(typeof(PickupServiceDtlView), string.Empty, _param, true, _param.bActionType);
+            CreatePopup(typeof(GolfBookingDtlView), string.Empty, _param, true, _param.bActionType);
         }
         #endregion
 
@@ -1849,7 +1958,7 @@ namespace CRM.Booking.ViewModel {
 
                 ModelBase _param = new ModelBase() { bData = null, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 _param.bData = _passenger;
-                _param.bMsg = BookingType.PICKUPSERVICE.ToString();
+                _param.bMsg = BookingType.GOLFCOURSE.ToString();
                 _param.bPageActionType = ViewModelCode.UCPASSENGERINFO;
                 CreatePopup(typeof(UcPassengerInfoView), string.Empty, _param, true, ActionType.INSERT, true, false);
 
@@ -1866,7 +1975,7 @@ namespace CRM.Booking.ViewModel {
             ModelBase _param = new ModelBase() { bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
             _param.bRowID = result.wPersonRid;
             _param.bData = SetPassengerDetails(result);
-            _param.bMsg = BookingType.PICKUPSERVICE.ToString();
+            _param.bMsg = BookingType.GOLFCOURSE.ToString();
             _param.bPageActionType = ViewModelCode.UCPASSENGERINFO;
             CreatePopup(typeof(UcPassengerInfoView), string.Empty, _param, true, ActionType.UPDATE);
 
@@ -1908,7 +2017,7 @@ namespace CRM.Booking.ViewModel {
                 _passenger.BookingRefNo = Utils.GetPassengerRefNo(BookingResult.wRefNo, _passenger.GetPassengerDetailsResult.wPassengerSeqNo);
             }
 
-            _passenger.BookingType = BookingType.PICKUPSERVICE;
+            _passenger.BookingType = BookingType.GOLFCOURSE;
             _passenger.wDebitDt = UcDebitDateVM.wDebitDate;
             _passenger.wExpDt = UcDebitDateVM.wExpenseDateTime;
             _passenger.BookingRid = BookingGolfCourseResult.wBookingRid;
@@ -1955,7 +2064,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void DeletePassenger(GetPassengerByBookingRidResult result) {
-            Check_ActionCodeProcess("DELPASSENGER", new ModelBase() { bData = result }, "PICKUPSERVICEDTL");
+            Check_ActionCodeProcess("DELPASSENGER", new ModelBase() { bData = result }, "GOLFBOOKINGDTL");
         }
 
         private void OnDeletePassenger(GetPassengerByBookingRidResult result) {
@@ -2323,16 +2432,11 @@ namespace CRM.Booking.ViewModel {
             __oldBookingGolfCourseResult.wTeeOffDate = BookingGolfCourseResult.wTeeOffDate;
             __oldBookingGolfCourseResult.wTotalAmt = TotalAmount.GetValueOrDefault(0);
             __oldBookingGolfCourseResult.wRelatedOrderNo = RelatedOrderNo;
-            //__oldBookingGolfCourseResult.wDepartAirport = DepartAirport;
-            //__oldBookingGolfCourseResult.wDestination = Destination;
-            //__oldBookingGolfCourseResult.wFlightNo = FlightNo;
-            //__oldBookingGolfCourseResult.wArrivalDt = BookingGolfCourseResult.wArrivalDt;
             __oldBookingGolfCourseResult.wOccupancy = BookingGolfCourseResult.wOccupancy;
             __oldBookingGolfCourseResult.wQuantity = Quantity;
             __oldBookingGolfCourseResult.wReceiptNo = ReceiptNo;
             __oldBookingGolfCourseResult.wPaymentMethod = PaymentMethod;
             __oldBookingGolfCourseResult.wBookingStatus = BookingGolfCourseResult.wBookingStatus;
-            //__oldBookingGolfCourseResult.wServiceType = BookingGolfCourseResult.wServiceType;
             __oldBookingGolfCourseResult.wGolfExpType = BookingGolfCourseResult.wGolfExpType;
             __oldBookingGolfCourseResult.wOtherExpType = BookingGolfCourseResult.wOtherExpType;
         }
@@ -2348,7 +2452,7 @@ namespace CRM.Booking.ViewModel {
             BookingResult.wRefNo = _refno;
             BookingResult.wTravePkgRid = _travelPackageId;
             BookingResult.wGUID = Guid.NewGuid();
-            BookingResult.wBookingType = "PickUp_SERVICE";
+            BookingResult.wBookingType = "Golf_Course";
 
             if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDebitStrCounter))
                 BookingResult.wDebitCounterRid = Convert.ToInt64(UcStrCounterAndAccountVM.wDebitStrCounter);
@@ -2420,19 +2524,19 @@ namespace CRM.Booking.ViewModel {
             SetBookingResult();
 
             if (string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wDebitStrCounter)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typePICKUPSERVICE_Core, " " + Lang.wDebitServiceCounter)));
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKING_Core, " " + Lang.wDebitServiceCounter)));
                 return false;
             }
             else if (string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wReqStrCounter)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typePICKUPSERVICE_Core, " " + Lang.wStrCntRequestedForBooking)));
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKING_Core, " " + Lang.wStrCntRequestedForBooking)));
                 return false;
             }
             else if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.UcAgentVM.wAgentCode))) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typePICKUPSERVICE_Core, " " + Lang.wAccountRequest)));
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKING_Core, " " + Lang.wAccountRequest)));
                 return false;
             }
             else if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode))) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typePICKUPSERVICE_Core, " " + Lang.wDebitAccount)));
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKING_Core, " " + Lang.wDebitAccount)));
                 return false;
             }
             //确认消费时要check確認戶主/授權人
@@ -2443,23 +2547,23 @@ namespace CRM.Booking.ViewModel {
             string tempStatus = BookingGolfCourseResult?.wBookingStatus ?? "P";
             if (tempStatus != "" && tempStatus != "P" && tempStatus != "UQ" && tempStatus != "CL" && tempStatus != "RF") {
                 if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDepartmentRequested))) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typePICKUPSERVICE_Core, " " + Lang.wDepReqForBooking)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKING_Core, " " + Lang.wDepReqForBooking)));
                     return false;
                 }
                 if ((!((!string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) ? Convert.ToInt64(UcTravelPackageVM.wTravePkgRid) : 0) > 0) && UcTravelPackageVM.IsUseTravelPackage)) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typePICKUPSERVICE_Core, " " + Lang.wTravelPackage)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKING_Core, " " + Lang.wTravelPackage)));
                     return false;
                 }
                 if ((PaymentMethod == "GC" || PaymentMethod == "GC0") && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typePICKUPSERVICE_Core, " " + Lang.wStaffReqForBooking)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKING_Core, " " + Lang.wStaffReqForBooking)));
                     return false;
                 }
                 if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wCoordinator))) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typePICKUPSERVICE_Core, " " + Lang.wCoordinator)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKING_Core, " " + Lang.wCoordinator)));
                     return false;
                 }
                 else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wUser))) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typePICKUPSERVICE_Core, " " + Lang.wUser)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKING_Core, " " + Lang.wUser)));
                     return false;
                 }
             }
@@ -2482,31 +2586,31 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 }
                 else if (string.IsNullOrWhiteSpace(BookingGolfCourseResult.wOrderNo)) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKINGLST_Core, " " + Lang.wOrderNo)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKING_Core, " " + Lang.wOrderNo)));
                     return false;
                 }
                 else if (!(BookingGolfCourseResult.wTravelAgencyRid > 0)) {
-                    ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.typeGOLFBOOKINGLST_Core, " " + Lang.msgSupplierError)));
+                    ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.typeGOLFBOOKING_Core, " " + Lang.msgSupplierError)));
                     return false;
                 }
                 else if (!IsApplyDtValid) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKINGLST_Core, " " + Lang.wApplyDateTime)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKING_Core, " " + Lang.wApplyDateTime)));
                     return false;
                 }
                 else if (string.IsNullOrWhiteSpace(BookingGolfCourseResult.wGolfExpType)) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKINGLST_Core, " " + Lang.wGolfExpType)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKING_Core, " " + Lang.wGolfExpType)));
                     return false;
                 }
                 else if (TotalAmount == null || TotalAmount < 0) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKINGLST_Core, " " + Lang.wTotalAmount)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKING_Core, " " + Lang.wTotalAmount)));
                     return false;
                 }
                 else if (BookingGolfCourseResult.wExpenseAmt < 0) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKINGLST_Core, " " + Lang.wExpAmount)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKING_Core, " " + Lang.wExpAmount)));
                     return false;
                 }
                 else if (PaymentMethod == "PR" && BookingResult.wProgramCentreRid <= 0) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKINGLST_Core, " " + Lang.wProgramID)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeGOLFBOOKING_Core, " " + Lang.wProgramID)));
                     return false;
                 }
             }
@@ -2516,7 +2620,7 @@ namespace CRM.Booking.ViewModel {
                 return false;
             }
 
-            if (!UcDebitDateVM.ValidateCancelStatus(BookingGolfCourseResult.wBookingStatus, Lang.typeGOLFBOOKINGLST_Core)) {
+            if (!UcDebitDateVM.ValidateCancelStatus(BookingGolfCourseResult.wBookingStatus, Lang.typeGOLFBOOKING_Core)) {
                 return false;
             }
 
@@ -2653,39 +2757,21 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 }
             }
-            // 目的地
-            if (SelectedDestination == null) {
-                if (!string.IsNullOrWhiteSpace(DestinationName) && AirportLst?.Count > 0) {
-                    if (AirportLst.Count(obj => obj.Title == DestinationName) == 0) {
-                        DestinationName = string.Empty;
-                        ShowMessage(DialogType.Warning, Lang.msgDestinationError);
+            //球場
+            if (SelectedGolfCourse == null) {
+                if (!string.IsNullOrWhiteSpace(GolfCourseName) && GolfCourseLst?.Count > 0) {
+                    if (GolfCourseLst.Count(obj => obj.Title == GolfCourseName) == 0) {
+                        GolfCourseName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgGolfCourseError);
                         return false;
                     }
                     else {
-                        SelectedDestination = AirportLst.FirstOrDefault(dl => dl.Title == DestinationName);
+                        SelectedGolfCourse = GolfCourseLst.FirstOrDefault(dl => dl.Title == GolfCourseName);
                     }
                 }
-                else if (!string.IsNullOrWhiteSpace(DestinationName) && (AirportLst == null || AirportLst.Count == 0)) {
-                    DestinationName = string.Empty;
-                    ShowMessage(DialogType.Warning, Lang.msgDestinationError);
-                    return false;
-                }
-            }
-            // 出發地
-            if (SelectedDepartAirport == null) {
-                if (!string.IsNullOrWhiteSpace(DepartAirportName) && AirportLst?.Count > 0) {
-                    if (AirportLst.Count(obj => obj.Title == DepartAirportName) == 0) {
-                        DepartAirportName = string.Empty;
-                        ShowMessage(DialogType.Warning, Lang.msgRouteFromError);
-                        return false;
-                    }
-                    else {
-                        SelectedDepartAirport = AirportLst.FirstOrDefault(dl => dl.Title == DepartAirportName);
-                    }
-                }
-                else if (!string.IsNullOrWhiteSpace(DepartAirportName) && (AirportLst == null || AirportLst.Count == 0)) {
-                    DepartAirportName = string.Empty;
-                    ShowMessage(DialogType.Warning, Lang.msgRouteFromError);
+                else if (!string.IsNullOrWhiteSpace(GolfCourseName) && (GolfCourseLst == null || GolfCourseLst.Count == 0)) {
+                    GolfCourseName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgGolfCourseError);
                     return false;
                 }
             }

@@ -99,7 +99,7 @@ namespace CRM.Share.Global.OptionLst {
         }
         //2024-07-18 Osborn add , OP#1306
         public static ObservableCollection<Option> GetGolfCoursTravelAgencyLst() {
-            return GetTravelAgencyLst(item => item.wIsPickup == 'Y');
+            return GetTravelAgencyLst(item => item.wIsGolfCourse == 'Y');
         }
     }
 }

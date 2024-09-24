@@ -124,6 +124,10 @@
                                 <CheckBox Margin="5,8,0,0" IsChecked="{Binding IsTravelPac}" />
                             </StackPanel>
                             <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wGolfCourse}" />
+                                <CheckBox Margin="5,8,0,0" IsChecked="{Binding IsGolfCourse}" />
+                            </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOtherExp}" />
                                 <CheckBox Margin="5,8,0,0" IsChecked="{Binding IsOtherExp}" />
                             </StackPanel>

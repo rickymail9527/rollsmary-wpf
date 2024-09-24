@@ -18830,6 +18830,9 @@ namespace CRM.Share.ShareService {
         private char wIsCheckInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsGolfCourseField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsHelicopterField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -18932,6 +18935,19 @@ namespace CRM.Share.ShareService {
                 if ((this.wIsCheckInField.Equals(value) != true)) {
                     this.wIsCheckInField = value;
                     this.RaisePropertyChanged("wIsCheckIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsGolfCourse {
+            get {
+                return this.wIsGolfCourseField;
+            }
+            set {
+                if ((this.wIsGolfCourseField.Equals(value) != true)) {
+                    this.wIsGolfCourseField = value;
+                    this.RaisePropertyChanged("wIsGolfCourse");
                 }
             }
         }

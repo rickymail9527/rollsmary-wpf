@@ -718,6 +718,12 @@ namespace CRM.Booking.ViewModel.UserControls {
                     IsVisaPassenger = false;
                     IsHeliPassenger = false;
                     break;
+                case BookingType.GOLFCOURSE:
+                    IsCasinoCardVisible = true;
+                    IsDebitDateVisible = false;
+                    IsVisaPassenger = false;
+                    IsHeliPassenger = false;
+                    break;
             }
 
             if (PersonTravelDocLst?.Count > 0)
@@ -1799,6 +1805,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 _passenger.wCost = PassengerInfo.GetPassengerDetailsResult.wCost;
                 _passenger.wStatus = PassengerInfo.GetPassengerDetailsResult.wStatus;
                 _passenger.wCasinoCardRid = PassengerInfo.GetPassengerDetailsResult.wCasinoCardRid;
+                //2024-09-23 Osborn add
+                _passenger.wCasinoCard = CasinoCardLst.FirstOrDefault(c => c.Key == PassengerInfo.GetPassengerDetailsResult.wCasinoCardRid.ToString()).Title;
                 _passenger.wPassengerSeqNo = PassengerInfo.GetPassengerDetailsResult.wPassengerSeqNo;
                 _passenger.wChangeOrderCount = PassengerInfo.GetPassengerDetailsResult.wChangeOrderCount;
                 _passenger.wRemark = PassengerInfo.GetPassengerDetailsResult.wRemark.IsNull(string.Empty);
@@ -1855,6 +1863,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 _passenger.wType = PASSENGER_TYPE.HOTEL;
             } else if (BookingType == BookingType.TRAVEL_PACKAGE) {
                 _passenger.wType = PASSENGER_TYPE.TRAVEL_PACKAGE;
+            }else if (BookingType == BookingType.GOLFCOURSE) {
+                _passenger.wType = PASSENGER_TYPE.GOLFCOURSE;
             }
 
             return _passenger;
@@ -1933,8 +1943,8 @@ namespace CRM.Booking.ViewModel.UserControls {
         private async void SetPersonData(long pPersonRid) {
             if (pPersonRid > 0) {
                 PersonResult = PersonLst.FirstOrDefault(item => item.RowID == pPersonRid);
-
-                if (BookingType == BookingType.HOTEL)
+                //2024-09-16 Osborn add, BookingType.GOLFCOURSE
+                if (BookingType == BookingType.HOTEL || BookingType==BookingType.GOLFCOURSE)
                     this.LoadCasinoLstCallback(await LoadCasinoLst(pPersonRid));
 
                 SelectedPerson = PersonOptionLst.FirstOrDefault(item => item.KeyID == pPersonRid);

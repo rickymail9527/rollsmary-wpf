@@ -238,7 +238,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_AddCommand() {
-            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.GOLFBOOKINGDETAILS };
+            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.GOLFBOOKINGDTL };
             CreatePopup(typeof(GolfBookingDtlView), string.Empty, _param, true, ActionType.INSERT);
 
             Run_Base_Command(CommandLst.SearchCommand);
@@ -272,7 +272,7 @@ namespace CRM.Booking.ViewModel {
                 var _rp = await Task.Run(() => this.LoadData(1, int.MaxValue));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
-                    ExportToExcel.ExportFromListView<GetBookingPickUpLstResult>(pListView as ListView, list);
+                    ExportToExcel.ExportFromListView<GetBookingGolfCourseLstResult>(pListView as ListView, list);
             }
             catch (Exception e) {
                 ShowMessage(DialogType.Error, e.Message);
@@ -467,9 +467,9 @@ namespace CRM.Booking.ViewModel {
         #region PRIVATE FUNCTIONS
         private async void EditBookingGolfCourse(GetBookingGolfCourseLstResult result) {
             var _param = new ModelBase() {
-                bRowID = result.RowID,
+                bRowID = result.wBookingRid,
                 bActionType = ActionType.UPDATE,
-                bFunctionCd = ViewModelCode.GOLFBOOKINGDETAILS
+                bFunctionCd = ViewModelCode.GOLFBOOKINGDTL
             };
             CreatePopup(typeof(GolfBookingDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
@@ -546,13 +546,13 @@ namespace CRM.Booking.ViewModel {
             try {
                 CreatePopup(typeof(PopupCRMSMSPreviewView), string.Empty, new ModelBase() {
                     //TODO:SMS template
-                    bPageActionType = result.wBookingStatus == "RF" ? SMSTemplateType.SMS_CRM_PICKUPDROPOFFBOOKING_REFUND : SMSTemplateType.SMS_CRM_PICKUPDROPOFFBOOKING,
+                    bPageActionType = result.wBookingStatus == "RF" ? SMSTemplateType.SMS_CRM_GOLFCOURSEBOOKING_REFUND : SMSTemplateType.SMS_CRM_GOLFCOURSEBOOKING,
                     bRowID = result.wBookingRid,
-                    bRefNo = "SMS_CRM_PICKUPDROPOFF"
+                    bRefNo = "SMS_CRM_GOLFCOURSE"
                 }, true);
             }
             catch (Exception e) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - Booking PickUp", e.Message));
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - Booking Golf Course", e.Message));
             }
             finally {
                 IsBusy = false;

@@ -3881,6 +3881,8 @@ namespace CRM.Data.Infos.Booking {
 
             XElement pXMLBooking = this.CastToXML(pRt.pBookingResult, "DataSet", "SetBookingResult");
             XElement pXMLBookingGolf = this.CastToXML(pRt.pBookingGolfCourseResult, "DataSet", "Record");
+            XElement pXMLPassengerDetail = this.CastToXML(pRt.pPassengerLst, "DataSet", "SetPassengerDetailsResult");
+            XElement pXMLPassengerTravelDoc = this.CastToXML(pRt.pPassengerTravelDocLst, "DataSet", "SetPassengerTravelDocResult");
 
             long? _bookingRid = pBookingRid;
             long? _golfBookingRid = pGolfBookingRid;
@@ -3890,8 +3892,8 @@ namespace CRM.Data.Infos.Booking {
             var _lst = this.CRM_Set(_dc => _dc.ActionBookingGolfCourse(
                 pXMLBooking,
                 pXMLBookingGolf,
-                null,
-                null,
+                pXMLPassengerDetail,
+                pXMLPassengerTravelDoc,
                 null,
                 Utils.ParseActionType(pType),
                 pRt.bMainCompNo,

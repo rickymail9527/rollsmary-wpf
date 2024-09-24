@@ -35494,8 +35494,11 @@
   <data name="typeGOLFBOOKINGLST_Core" xml:space="preserve">
     <value>高爾夫預訂管理</value>
   </data>
-  <data name="typeGOLFBOOKINGDETAILS_Core" xml:space="preserve">
+  <data name="typeGOLFBOOKINGDTL_Core" xml:space="preserve">
     <value>高爾夫預訂資料</value>
+  </data>
+  <data name="wGolfCourseBookingNo" xml:space="preserve">
+    <value>高爾夫預訂</value>
   </data>
   <data name="txtGolfCourseExp" xml:space="preserve">
     <value>球場費用</value>
@@ -35507,7 +35510,7 @@
     <value>開球時間</value>
   </data>
   <data name="txtGolfOtherExp" xml:space="preserve">
-    <value>高爾夫其他費</value>
+    <value>球場消費</value>
   </data>
   <data name="wGolfExpType" xml:space="preserve">
     <value>類型</value>
@@ -35532,5 +35535,29 @@
   </data>
   <data name="wGolfCourse" xml:space="preserve">
     <value>高爾夫球場</value>
+  </data>
+  <data name="txtCourse" xml:space="preserve">
+    <value>球場</value>
+  </data>
+  <data name="msgGolfCourseError" xml:space="preserve">
+    <value>球場輸入不正確,請重新填寫</value>
+  </data>
+  <data name="wTeeOffDateTime" xml:space="preserve">
+    <value>開球時間</value>
+  </data>
+  <data name="txtDrivingRange" xml:space="preserve">
+    <value>練習場</value>
+  </data>
+  <data name="txtRentShaft" xml:space="preserve">
+    <value>租球桿</value>
+  </data>
+  <data name="txtSpecificCaddie" xml:space="preserve">
+    <value>指定球僮</value>
+  </data>
+  <data name="txtNoShareGroup" xml:space="preserve">
+    <value>不拚團</value>
+  </data>
+  <data name="txtExtendCart" xml:space="preserve">
+    <value>額外收費球車</value>
   </data>
 </root>

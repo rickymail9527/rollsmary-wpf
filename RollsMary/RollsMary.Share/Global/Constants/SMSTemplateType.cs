@@ -238,6 +238,11 @@
         //酒店訂房
         public const string SMS_CRM_DEPTRESPROOM = "SMS_CRM_DEPTRESPROOM";
 
+        //高爾夫預訂
+        public const string SMS_CRM_GOLFCOURSEBOOKING = "SMS_CRM_GOLFCOURSEBOOKING";
+        public const string SMS_CRM_GOLFCOURSEBOOKING_REFUND = "SMS_CRM_GOLFCOURSEBOOKING_REFUND";
+        public const string SMS_CRM_GOLFCOURSEBOOKING_REMINDER = "SMS_CRM_GOLFCOURSEBOOKING_REMINDER";
+
         // 會計每天集團SMS
         public const string SMS_DAILY_ACCOUNT = "SMS_DAILY_ACCOUNT";
         public const string SMS_PLACE_POTENTIAL_FOREIGN_TEL = "SMS_PLACE_POTENTIAL_FOREIGN_TEL";

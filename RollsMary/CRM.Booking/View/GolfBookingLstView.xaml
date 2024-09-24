@@ -27,7 +27,7 @@
                 b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
                 b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
                 ContextMenu="{StaticResource Template_ContextMenu_All}"
-                ItemsSource="{Binding BookingPickUpLst, Mode=OneWay}"
+                ItemsSource="{Binding BookingGolfCourseLst, Mode=OneWay}"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                 ScrollViewer.VerticalScrollBarVisibility="Visible">
                 <b:ListViewEx.View>
@@ -36,9 +36,9 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <Button Command="{Binding Path=DataContext.EditBookingPickUpCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        <Button Command="{Binding Path=DataContext.EditBookingGolfCourseCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                         <Button
-                                            Command="{Binding Path=DataContext.RemoveBookingPickUpCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            Command="{Binding Path=DataContext.RemoveBookingGolfCourseCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                             CommandParameter="{Binding}"
                                             IsEnabled="False"
                                             Style="{StaticResource ButtonStyle_ListView_Del}" />
@@ -80,13 +80,13 @@
                         <!--  供應商  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wTravelAgencyRidByName}" Header="{x:Static lang:Lang.txtQueryTravelAgencyRidByName}" />
                         <!--  球場  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wGolfCourse}" Header="{x:Static lang:Lang.txtQueryGolfCourse}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wGolfCourseName}" Header="{x:Static lang:Lang.txtQueryGolfCourse}" />
                         <!--  洞  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wHoles}" Header="{x:Static lang:Lang.txtQueryGolfHoles}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wHoles,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:CRMGolfHoleLst.Options}}" Header="{x:Static lang:Lang.txtQueryGolfHoles}" />
                         <!--  類型  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wExpenseType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMGolfExpTypeLst.Options}}" Header="{x:Static lang:Lang.txtQueryServiceType}" />
-                        <!--  顯示名稱  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wDisplayName}" Header="{x:Static lang:Lang.txtQueryPickupDisplayName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wGolfExpType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMGolfExpTypeLst.Options}}" Header="{x:Static lang:Lang.txtQueryServiceType}" />
+                        <!--  顯示名稱  --><!--
+                        <GridViewColumn DisplayMemberBinding="{Binding wDisplayName}" Header="{x:Static lang:Lang.txtQueryPickupDisplayName}" />-->
                         <!--  使用日期  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wApplyDate, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryApplyDt}" />
                         <!--  總值  -->
@@ -96,7 +96,7 @@
                         <!--  消費按金  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wDepositAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryDepositAmt}" />
                         <!--  客人姓名  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wClient}" Header="{x:Static lang:Lang.txtQueryClient}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wClient}" Header="{x:Static lang:Lang.txtQueryClient}" />-->
                         <!--  狀態  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverter}, ConverterParameter='GOLF_COURSE_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
                         <!--  經手人  -->

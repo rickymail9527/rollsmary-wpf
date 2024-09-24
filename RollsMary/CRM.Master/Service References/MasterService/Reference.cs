@@ -6269,16 +6269,13 @@ namespace CRM.Master.MasterService {
         private string wCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wCrtByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wCrtDtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsAirTicField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsCheckInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsGolfCourseField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsHelicopterField;
@@ -6368,32 +6365,6 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wCrtBy {
-            get {
-                return this.wCrtByField;
-            }
-            set {
-                if ((this.wCrtByField.Equals(value) != true)) {
-                    this.wCrtByField = value;
-                    this.RaisePropertyChanged("wCrtBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wCrtDt {
-            get {
-                return this.wCrtDtField;
-            }
-            set {
-                if ((this.wCrtDtField.Equals(value) != true)) {
-                    this.wCrtDtField = value;
-                    this.RaisePropertyChanged("wCrtDt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public char wIsAirTic {
             get {
                 return this.wIsAirTicField;
@@ -6415,6 +6386,19 @@ namespace CRM.Master.MasterService {
                 if ((this.wIsCheckInField.Equals(value) != true)) {
                     this.wIsCheckInField = value;
                     this.RaisePropertyChanged("wIsCheckIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsGolfCourse {
+            get {
+                return this.wIsGolfCourseField;
+            }
+            set {
+                if ((this.wIsGolfCourseField.Equals(value) != true)) {
+                    this.wIsGolfCourseField = value;
+                    this.RaisePropertyChanged("wIsGolfCourse");
                 }
             }
         }
@@ -19806,6 +19790,9 @@ namespace CRM.Master.MasterService {
         private char wIsCheckInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsGolfCourseField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsHelicopterField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -19959,6 +19946,19 @@ namespace CRM.Master.MasterService {
                 if ((this.wIsCheckInField.Equals(value) != true)) {
                     this.wIsCheckInField = value;
                     this.RaisePropertyChanged("wIsCheckIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsGolfCourse {
+            get {
+                return this.wIsGolfCourseField;
+            }
+            set {
+                if ((this.wIsGolfCourseField.Equals(value) != true)) {
+                    this.wIsGolfCourseField = value;
+                    this.RaisePropertyChanged("wIsGolfCourse");
                 }
             }
         }

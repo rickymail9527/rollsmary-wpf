@@ -1515,7 +1515,8 @@ namespace RollsMary.Share.Global.Constants {
         ADDITIONALEXPENSES,
         PRIVATEPLANE,
         HOTELREQUEST,
-        TRAVEL_PACKAGE
+        TRAVEL_PACKAGE,
+        GOLFCOURSE
     }
 
     #region Converter

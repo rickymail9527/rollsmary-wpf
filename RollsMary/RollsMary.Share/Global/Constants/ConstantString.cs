@@ -305,6 +305,7 @@ namespace RollsMary.Share.Global.Constants {
         public const string PICKUPSERVICE = "PICKUPSERVICE";
         public const string TOURGUIDE = "TOURGUIDE";
         public const string TRAVEL_PACKAGE = "TRAVEL_PACKAGE";
+        public const string GOLFCOURSE = "GOLFCOURSE";
     }
 
     public class AUTH_IDENTITY {

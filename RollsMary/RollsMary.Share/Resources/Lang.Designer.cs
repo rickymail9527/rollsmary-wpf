@@ -14758,6 +14758,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 球場輸入不正確,請重新填寫.
+        /// </summary>
+        public static string msgGolfCourseError {
+            get {
+                return ResourceManager.GetString("msgGolfCourseError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 酒店編碼需為大小寫字母或數字組合.
         /// </summary>
         public static string msgHotelCodeFormat {
@@ -29343,6 +29352,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 球場.
+        /// </summary>
+        public static string txtCourse {
+            get {
+                return ResourceManager.GetString("txtCourse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 彬彬有禮.
         /// </summary>
         public static string txtCourteous {
@@ -34078,6 +34096,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 練習場.
+        /// </summary>
+        public static string txtDrivingRange {
+            get {
+                return ResourceManager.GetString("txtDrivingRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 送機.
         /// </summary>
         public static string txtDropOfTitle {
@@ -35505,6 +35532,15 @@ namespace RollsMary.Share.Resources {
         public static string txtExpUnlimitedCredit {
             get {
                 return ResourceManager.GetString("txtExpUnlimitedCredit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 額外收費球車.
+        /// </summary>
+        public static string txtExtendCart {
+            get {
+                return ResourceManager.GetString("txtExtendCart", resourceCulture);
             }
         }
         
@@ -37644,7 +37680,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 高爾夫其他費.
+        ///   Looks up a localized string similar to 球場消費.
         /// </summary>
         public static string txtGolfOtherExp {
             get {
@@ -48654,6 +48690,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 不拚團.
+        /// </summary>
+        public static string txtNoShareGroup {
+            get {
+                return ResourceManager.GetString("txtNoShareGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 沒有方案.
         /// </summary>
         public static string txtNoSolution {
@@ -57847,6 +57892,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 租球桿.
+        /// </summary>
+        public static string txtRentShaft {
+            get {
+                return ResourceManager.GetString("txtRentShaft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 歸還人.
         /// </summary>
         public static string txtRepayMan {
@@ -63927,6 +63981,15 @@ namespace RollsMary.Share.Resources {
         public static string txtSpecialSMSStatus_S {
             get {
                 return ResourceManager.GetString("txtSpecialSMSStatus_S", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 指定球僮.
+        /// </summary>
+        public static string txtSpecificCaddie {
+            get {
+                return ResourceManager.GetString("txtSpecificCaddie", resourceCulture);
             }
         }
         
@@ -78067,9 +78130,9 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 高爾夫預訂資料.
         /// </summary>
-        public static string typeGOLFBOOKINGDETAILS_Core {
+        public static string typeGOLFBOOKINGDTL_Core {
             get {
-                return ResourceManager.GetString("typeGOLFBOOKINGDETAILS_Core", resourceCulture);
+                return ResourceManager.GetString("typeGOLFBOOKINGDTL_Core", resourceCulture);
             }
         }
         
@@ -95230,6 +95293,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 高爾夫預訂.
+        /// </summary>
+        public static string wGolfCourseBookingNo {
+            get {
+                return ResourceManager.GetString("wGolfCourseBookingNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 類型.
         /// </summary>
         public static string wGolfExpType {
@@ -103767,6 +103839,15 @@ namespace RollsMary.Share.Resources {
         public static string wTax {
             get {
                 return ResourceManager.GetString("wTax", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 開球時間.
+        /// </summary>
+        public static string wTeeOffDateTime {
+            get {
+                return ResourceManager.GetString("wTeeOffDateTime", resourceCulture);
             }
         }
         

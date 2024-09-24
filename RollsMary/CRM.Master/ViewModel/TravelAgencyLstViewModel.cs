@@ -190,6 +190,8 @@ namespace CRM.Master.ViewModel {
                         wIsCheckIn = result.wIsCheckIn,
                         wIsVisa = result.wIsVisa,
                         wIsTravelPac = result.wIsTravelPac,
+                        //2024-08-12 Osborn add
+                        wIsGolfCourse = result.wIsGolfCourse,
                         wIsOtherExp = result.wIsOtherExp
                     });
                 SetTravelAgencyRt rt = new SetTravelAgencyRt();

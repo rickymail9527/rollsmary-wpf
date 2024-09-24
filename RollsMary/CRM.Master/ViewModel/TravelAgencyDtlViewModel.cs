@@ -142,6 +142,15 @@ namespace CRM.Master.ViewModel {
                 RaisePropertyChanged("IsTravelPac");
             }
         }
+        //2024-08-13 Osborn add
+        private bool _isGolfCourse;
+        public bool IsGolfCourse {
+            get { return this._isGolfCourse; }
+            set {
+                this._isGolfCourse = value;
+                RaisePropertyChanged("IsGolfCourse");
+            }
+        }
 
         private bool _isOtherExp;
         public bool IsOtherExp {
@@ -254,6 +263,8 @@ namespace CRM.Master.ViewModel {
                     IsCheckIn = _travelAgencyResult.wIsCheckIn.Equals('Y');
                     IsVisa = _travelAgencyResult.wIsVisa.Equals('Y');
                     IsTravelPac = _travelAgencyResult.wIsTravelPac.Equals('Y');
+                    //2024-08-13 Osborn add
+                    IsGolfCourse = _travelAgencyResult.wIsGolfCourse.Equals('Y');
                     IsOtherExp = _travelAgencyResult.wIsOtherExp.Equals('Y');
                     TravelAgencyResultData.wStatus = _travelAgencyResult.wStatus;
                     TravelAgencyResultData.wSeqNo = _travelAgencyResult.wSeqNo;
@@ -290,6 +301,7 @@ namespace CRM.Master.ViewModel {
                 _oldTravelAgencyResult.wIsCheckIn = 'N';
                 _oldTravelAgencyResult.wIsVisa = 'N';
                 _oldTravelAgencyResult.wIsTravelPac = 'N';
+                _oldTravelAgencyResult.wIsGolfCourse = 'N';
                 _oldTravelAgencyResult.wIsOtherExp = 'N';
             }
 
@@ -356,6 +368,8 @@ namespace CRM.Master.ViewModel {
                          wIsCheckIn = (IsCheckIn) ? 'Y' : 'N',
                          wIsVisa = (IsVisa) ? 'Y' : 'N',
                          wIsTravelPac = (IsTravelPac) ? 'Y' : 'N',
+                         //2024-09-05 Osborn add
+                         wIsGolfCourse = (IsGolfCourse)?'Y':'N',
                          wIsOtherExp = (IsOtherExp) ? 'Y' : 'N',
                      });
 
@@ -422,6 +436,8 @@ namespace CRM.Master.ViewModel {
                             wIsCheckIn = result.wIsCheckIn,
                             wIsVisa = result.wIsVisa,
                             wIsTravelPac = result.wIsTravelPac,
+                            //2024-09-05 Osborn add
+                            wIsGolfCourse=result.wIsGolfCourse,
                             wIsOtherExp = result.wIsOtherExp
                         });
                 SetTravelAgencyRt rt = new SetTravelAgencyRt();
@@ -455,6 +471,8 @@ namespace CRM.Master.ViewModel {
             char wIsCheckIn = IsCheckIn == true ? 'Y' : 'N';
             char wIsVisa = IsVisa == true ? 'Y' : 'N';
             char wIsTravelPac = IsTravelPac == true ? 'Y' : 'N';
+            //2024-08-13 Osborn add
+            char wIsGolfCourse = IsGolfCourse == true ? 'Y' : 'N';
             char wIsOtherExp = IsOtherExp == true ? 'Y' : 'N';
 
             if (TravelAgencyResultData.wCode != _oldTravelAgencyResult.wCode)
@@ -486,6 +504,9 @@ namespace CRM.Master.ViewModel {
             else if (wIsVisa != _oldTravelAgencyResult.wIsVisa)
                 return true;
             else if (wIsTravelPac != _oldTravelAgencyResult.wIsTravelPac)
+                return true;
+            //2024-08-13 Osborn add
+            else if (wIsGolfCourse != _oldTravelAgencyResult.wIsGolfCourse) 
                 return true;
             else if (wIsOtherExp != _oldTravelAgencyResult.wIsOtherExp)
                 return true;

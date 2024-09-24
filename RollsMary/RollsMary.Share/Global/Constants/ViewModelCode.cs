@@ -1437,7 +1437,7 @@
 
         //GOLF
         public const string GOLFBOOKINGLST = "GOLFBOOKINGLST";
-        public const string GOLFBOOKINGDETAILS = "GOLFBOOKINGDETAILS";
+        public const string GOLFBOOKINGDTL = "GOLFBOOKINGDTL";
         public const string GOLFCOURSELST = "GOLFCOURSELST";
         public const string GOLFCOURSEDTL = "GOLFCOURSEDTL";
     }
