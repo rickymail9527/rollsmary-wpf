@@ -1918,7 +1918,8 @@ namespace CRM.Data.Infos.Booking {
                 pRt.bPageNum,
                 pRt.pBookingRid,
                 pRt.pTravelPackageRid,
-                pRt.pTravelPackageStatus
+                pRt.pTravelPackageStatus,
+                pRt.pProcessStatus
             ), pRt, ref pMsg);
 
             return _lst;

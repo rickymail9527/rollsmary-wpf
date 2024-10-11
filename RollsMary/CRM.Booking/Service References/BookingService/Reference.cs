@@ -6577,6 +6577,9 @@ namespace CRM.Booking.BookingService {
         private string pPlaceOfIssueField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pProcessStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6730,6 +6733,16 @@ namespace CRM.Booking.BookingService {
             }
             set {
                 this.pPlaceOfIssueField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pProcessStatus {
+            get {
+                return this.pProcessStatusField;
+            }
+            set {
+                this.pProcessStatusField = value;
             }
         }
         

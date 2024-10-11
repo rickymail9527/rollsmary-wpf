@@ -72,5 +72,9 @@ namespace CRM.Data.RequestModels.Booking {
         [DataMember]
         public string pApplyDate { get; set; }
 
+        //2024-10-09 Osborn add , OP#1345
+        [DataMember]
+        public string pProcessStatus { get; set; }
+
     }
 }

@@ -69,6 +69,8 @@ namespace CRM.Booking.ViewModel {
         private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
         private List<MultipleSelection<long>> __ticketCollectionCdXMLKeys;
         private List<MultipleSelection<string>> __bookingStatusXMLKeys;
+        //2024-10-09 Osborn add, OP#1345
+        private string __processStatusKey = string.Empty;
         #endregion
 
         #region PROPERTY
@@ -151,6 +153,13 @@ namespace CRM.Booking.ViewModel {
         public ObservableCollection<Option> TicketCollectionCdLst {
             get { return __ticketCollectionCdLst; }
             set { Set(() => TicketCollectionCdLst, ref __ticketCollectionCdLst, value); }
+        }
+
+        //2024-10-09 Osborn add, OP＃1345,辦理狀態
+        private ObservableCollection<Option> __processStatusList;
+        public ObservableCollection<Option> ProcessStatusList {
+            get { return __processStatusList; }
+            set { Set(() => ProcessStatusList, ref __processStatusList, value); }
         }
 
         #region Custom Query
@@ -273,9 +282,11 @@ namespace CRM.Booking.ViewModel {
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
                     ExportToExcel.ExportFromListView<GetBookingVisaLstResult>(pListView as ListView, list);
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 ShowMessage(DialogType.Error, e.Message);
-            } finally {
+            }
+            finally {
                 this.IsBusy = false;
             }
         }
@@ -294,7 +305,8 @@ namespace CRM.Booking.ViewModel {
                     // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
                     if (SearchStr != SearchPanelVM.GetSearchStr()) {
                         Run_Base_Command(CommandLst.SearchCommand);
-                    } else {
+                    }
+                    else {
                         this.IsBusy = true;
                         await this.LoadData();
                         this.IsBusy = false;
@@ -315,6 +327,8 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _bookingStatusLst = null;
                 ObservableCollection<Option> _ticketCollectionCdLst = null;
                 ObservableCollection<Option> _isTicketCollectedLst = null;
+                //2024-10-09 Osborn add, OP#1345, 辦理狀態
+                ObservableCollection<Option> _processStatusLst = null;
 
                 await Task.Run(() => {
                     Parallel.Invoke(
@@ -326,7 +340,8 @@ namespace CRM.Booking.ViewModel {
                         () => _isTicketCollectedLst = this.LoadIsTicketCollected(),
                         () => _placeOfIssueLst = Helper.Utils.GetLookupList("ID_ISSUE_PLACE", true),
                         () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE", true),
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList("VISA_APPLICATION_STATUS", false));
+                        () => _bookingStatusLst = Helper.Utils.GetLookupList("VISA_APPLICATION_STATUS", false),
+                        () => _processStatusLst = this.LoadVisaStatus());
                 });
 
                 ServiceCounterLst = _serviceCounterLst;
@@ -337,9 +352,11 @@ namespace CRM.Booking.ViewModel {
                 BookingStatusLst = _bookingStatusLst;
                 TicketCollectionCdLst = _ticketCollectionCdLst;
                 IsTicketCollectedLst = _isTicketCollectedLst;
-
+                //2024-10-09 Osborn add, OP#1345, 辦理狀態
+                ProcessStatusList = _processStatusLst;
                 this.SearchPanelVM = this.SetSearchPanelVM();
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
         }
@@ -385,6 +402,14 @@ namespace CRM.Booking.ViewModel {
             return _list;
         }
 
+        //2024-10-09 Osborn add, OP#1345, 辦理狀態
+        private ObservableCollection<Option> LoadVisaStatus() {
+            var _visaStatusLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = string.Empty } };
+            _visaStatusLst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "VISA_PROGRESS")
+                                                         .Select(result => new Option { Title = result.wCode + " - " + result.wTitle, Key = result.wCode }));
+            return _visaStatusLst;
+        }
+
         private async Task LoadData() {
             try {
                 var rp = await Task.Run(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
@@ -394,11 +419,13 @@ namespace CRM.Booking.ViewModel {
                     UcPagerVM.RecordCount = list.First().wRecordCount ?? 0;
 
                     SearchPanelVM.ShowShortSearchPanel();
-                } else {
+                }
+                else {
                     BookingVisaLst?.Clear();
                     UcPagerVM.RecordCount = 0;
                 }
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
         }
@@ -420,6 +447,8 @@ namespace CRM.Booking.ViewModel {
                 pTicketCollectionCdXML = __ticketCollectionCdXMLKeys.ToArray(),
                 pIsTicketCollected = __isTicketCollectedKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
+                //2024-10-09 Osborn add, OP#1345
+                pProcessStatus = __processStatusKey,
                 bSort = SortedCustomQueryColumn,
                 pBookingRid = 0,
                 bPageNum = pageNum,
@@ -440,10 +469,12 @@ namespace CRM.Booking.ViewModel {
             if (_rp?.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
                     list = _rp.wLst;
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
-            } else {
+            }
+            else {
                 if (_rp != null)
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
@@ -479,7 +510,8 @@ namespace CRM.Booking.ViewModel {
                     long _wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
                     if (_wUpdBy <= 0) {
                         throw new ArgumentException(Lang.global_msgMissActionCode);
-                    } else {
+                    }
+                    else {
                         IsBusy = true;
 
                         var _rt = new ActionBookingVisaRt {
@@ -495,13 +527,16 @@ namespace CRM.Booking.ViewModel {
                         var _rp = await Task.Run(() => __repository.ActionBookingVisa(_rt, result.wBookingRid, ActionType.DELETE));
                         if (_rp.msg != "OK") {
                             ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Visa Delete", ActionType.DELETE.ToString(), _rp.msg));
-                        } else {
+                        }
+                        else {
                             await this.LoadData();
                         }
                     }
-                } catch (Exception e) {
+                }
+                catch (Exception e) {
                     ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking Visa Delete", e.Message));
-                } finally {
+                }
+                finally {
                     this.IsBusy = false;
                 }
             }
@@ -534,9 +569,11 @@ namespace CRM.Booking.ViewModel {
                     bRowID = result.wBookingRid,
                     bRefNo = "SMS_CRM_VISABOOKING"
                 }, true);
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - Booking Visa", e.Message));
-            } finally {
+            }
+            finally {
                 IsBusy = false;
             }
         }
@@ -557,6 +594,8 @@ namespace CRM.Booking.ViewModel {
             __paymentMethodKey = null;
             __isTicketCollectedKey = null;
             __bookingStatusXMLKeys = new List<MultipleSelection<string>>();
+            //2024-10-09 Osborn add, OP#1345
+            __processStatusKey = null;
 
             if (!pIsInit) {
                 __refNoKey = SearchPanelVM.wText1;
@@ -567,7 +606,7 @@ namespace CRM.Booking.ViewModel {
                 __travelAgencyRidKey = long.Parse(SearchPanelVM.UcList4VM.Key);
                 __placeOfIssueKey = SearchPanelVM.UcList5VM.Key;
                 __paymentMethodKey = SearchPanelVM.UcList6VM.Key;
-
+                __processStatusKey = SearchPanelVM.UcList11VM.Key;
                 if (SearchPanelVM.UcDateTimePeriodVM.wFmDate != null)
                     __fromDebitDtKey = SearchPanelVM.UcDateTimePeriodVM.wFmDate.Value.Date;
 
@@ -785,7 +824,19 @@ namespace CRM.Booking.ViewModel {
                     pUcList_SelectionMode = SelectionMode.Multiple,
                     pUcList_ShowType = UcListShowType.CheckBox
                 });
-
+            //2024-10-09 Osborn add, OP#1345, 客戶申請狀態
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pPassengerStatus",
+                    pControl = SearchControl.UcList11,
+                    pUcList_ItemListName = Lang.txtProcessStatus,
+                    pVisibility = true,
+                    pSeq = 16,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pUcList_ItemList = ProcessStatusList.ToList(),
+                    pUcList_SelectionMode = SelectionMode.Single,
+                    pUcList_ShowType = UcListShowType.ComboBox
+                });
             _spvm.UcAgentCodeVM.IsPopup = false;
             _spvm.UcAgentCodeVM.IsShowAgentRemark = false;
 
@@ -848,7 +899,8 @@ namespace CRM.Booking.ViewModel {
                     _item.PropertyChanged -= OnUcList10VMItemPropertyChanged;
                     _item.PropertyChanged += OnUcList10VMItemPropertyChanged;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }
         }
@@ -875,7 +927,8 @@ namespace CRM.Booking.ViewModel {
                 Run_Base_Command(CommandLst.SearchCommand);
 
                 this.__isResetSearchDone = true;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }
         }
