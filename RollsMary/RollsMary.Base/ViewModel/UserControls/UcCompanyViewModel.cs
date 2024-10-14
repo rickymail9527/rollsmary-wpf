@@ -369,12 +369,15 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 if (IsShowAllCompany) {
                     if (IsCompanyAll) {//全部
                         return RollsMary.Share.Global.OptionLst.UcCompanyLst.OptionsAll;
-                    } else if (IsCompanyAllGrp) {//全部和集團
+                    }
+                    else if (IsCompanyAllGrp) {//全部和集團
                         return RollsMary.Share.Global.OptionLst.UcCompanyLst.OptionsAllGrp;
-                    } else {//集團
+                    }
+                    else {//集團
                         return RollsMary.Share.Global.OptionLst.UcCompanyLst.OptionsGrp;
                     }
-                } else {
+                }
+                else {
                     return Share.Global.SysInfo.UcCompany;
                 }
             }
@@ -384,7 +387,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get {
                 if (IsShowAllLocation) {
                     return Share.Global.OptionLst.CountryLst.CountriesAll;
-                } else {
+                }
+                else {
                     return Share.Global.OptionLst.CountryLst.Countries;
                 }
             }
@@ -463,7 +467,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                                 wCageCodeIn = SelectedCompany.wCageCodeIn;
                                 __UpdateCageLock = false;
                             }
-                        } else {
+                        }
+                        else {
                             SelectedCompany = UcCompanyLst.Where(q => q.wCageCodeIn == wCageCodeIn).FirstOrDefault();
                         }
 
@@ -471,7 +476,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                         if (IsShowAllCompany == false && value == 0) {
                             SelectedCompany = UcCompanyLst.Where(q => q.wLocation == wLocation).FirstOrDefault();
                         }
-                    } else {
+                    }
+                    else {
                         SelectedCompany = UcCompanyLst.Where(q => q.wCompNo == wCompNo).FirstOrDefault();
 
                         if (!__UpdateCageLock) {
@@ -541,12 +547,15 @@ namespace RollsMary.Base.ViewModel.UserControls {
                             if (!IsHideCurrCode) {
                                 if (!IsShowAllCurrency) {
                                     __currCodeResult = Share.Global.OptionLst.CurrCodeLst.Options.Where(q => UcCompanyLst.Where(c => c.wCompNo == wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.Key)).ToList();
-                                } else {
+                                }
+                                else {
                                     __currCodeResult = Share.Global.OptionLst.CurrCodeLst.OptionsAll.Where(q => UcCompanyLst.Where(c => c.wCompNo == wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.Key)).ToList();
                                 }
-                            } else { __currCodeResult = Share.Global.OptionLst.CurrCodeLst.Options.ToList(); }
+                            }
+                            else { __currCodeResult = Share.Global.OptionLst.CurrCodeLst.Options.ToList(); }
                             //wCurrCode = UcCompanyLst.Where(c => c.wCompNo == wCompNo).FirstOrDefault().wCurrCode;
-                        } else {
+                        }
+                        else {
                             __currCodeResult = new List<Option>();
                             foreach (UcCompanyModel _comp in CompanyResult) {
                                 if (_comp.wCurrCodeAvailable != null) {
@@ -558,28 +567,36 @@ namespace RollsMary.Base.ViewModel.UserControls {
                                 }
                             }
                         }
-                    } else {
+                    }
+                    else {
                         //VisCurrCode = Visibility.Collapsed;
                         if (wCompNo == 0) {
                             //Show ALL curr code for CompNo = 
                             if (string.IsNullOrEmpty(wLocation)) {
                                 if (!IsShowAllCurrency) {
                                     __currCodeResult = Share.Global.OptionLst.CurrCodeLst.Options;
-                                } else {
+                                }
+                                else {
                                     __currCodeResult = Share.Global.OptionLst.CurrCodeLst.OptionsAll;
                                 }
-                            } else {
+                            }
+                            else {
                                 var _q = UcCompanyLst.Where(c => c.wLocation == wLocation);
                                 if (_q.Any()) {
                                     if (!IsShowAllCurrency) {
                                         __currCodeResult = Share.Global.OptionLst.CurrCodeLst.Options.Where(q => _q.FirstOrDefault().wCurrCodeAvailable.Contains(q.Key)).ToList();
-                                    } else {
-                                        __currCodeResult = Share.Global.OptionLst.CurrCodeLst.OptionsAll.Where(q => _q.FirstOrDefault().wCurrCodeAvailable.Contains(q.Key)).ToList();
                                     }
-                                } else {
+                                    else {
+                                        //2024-10-11 Osborn modify, OP#1333
+                                        //__currCodeResult = Share.Global.OptionLst.CurrCodeLst.OptionsAll.Where(q => _q.FirstOrDefault().wCurrCodeAvailable.Contains(q.Key)).ToList();
+                                        __currCodeResult = Share.Global.OptionLst.CurrCodeLst.OptionsAll.Where(q => _q.Select(s => s.wCurrCodeAvailable).Aggregate((i, j) => i + "," + j).Contains(q.Key)).ToList();
+                                    }
+                                }
+                                else {
                                     if (!IsShowAllCurrency) {
                                         __currCodeResult = Share.Global.OptionLst.CurrCodeLst.Options;
-                                    } else {
+                                    }
+                                    else {
                                         __currCodeResult = Share.Global.OptionLst.CurrCodeLst.OptionsAll;
                                     }
                                 }
@@ -651,7 +668,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                                 __chipCodeResult.Add(opt);
                             }
                         }
-                    } else {
+                    }
+                    else {
                         //IsShowChipCode = false;
                         //VisChipCode = Visibility.Collapsed;
                         _chipModelLst.AddRange(SysInfo.ChipListAll.Where(q => q.wCageCodeIn == wCageCodeIn));
@@ -662,7 +680,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                             }
                         }
                     }
-                } else {
+                }
+                else {
                     __chipCodeResult.Add(Share.Global.OptionLst.ChipCodeOptLst.OptionsAll.Where(q => q.Key == "").FirstOrDefault());
                     foreach (UcCompanyModel _comp in CompanyResult) {
                         _chipModelLst.AddRange(SysInfo.ChipListAll.Where(q => q.wCageCodeIn == _comp.wCageCodeIn));
@@ -879,7 +898,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
                         //__CompanyResult = _return;
                     }
-                } else {
+                }
+                else {
                     MutilComp = new SelectionList<UcCompanyModel>(_return.Where(q => q.wLocation != "ALL"));
                     MutilComp.SelectAll();
                     RaisePropertyChanged("MutilComp");
