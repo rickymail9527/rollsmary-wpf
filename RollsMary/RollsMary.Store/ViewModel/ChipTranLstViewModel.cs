@@ -91,6 +91,8 @@ namespace RollsMary.Store.ViewModel {
 
 
                         _spvm.UcCompanyVM.IsShowHideCurrCode = true;
+                        //
+                        _spvm.UcCompanyVM.IsShowAllCurrency = true;
                     }
                 }
             }
