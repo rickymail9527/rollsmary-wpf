@@ -521,7 +521,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 PassengerInfo = (UcPassengerInfoModel)RollsMary.Share.Utils.CloneObject(_passengerInfoLst.FirstOrDefault());
                 // Original Passenger Info Data
                 _oldPassengerInfo = (UcPassengerInfoModel)RollsMary.Share.Utils.CloneObject(_passengerInfoLst.LastOrDefault());
-            } else {
+            }
+            else {
                 PassengerInfo = (UcPassengerInfoModel)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
             }
 
@@ -541,7 +542,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 BookingStatus = "C";
                 PassengerBookingStatus = "C";
                 ParentBookingStatus = "C";
-            } else {
+            }
+            else {
                 BookingStatus = PassengerInfo.PassengerBookingStatus;
                 PassengerBookingStatus = PassengerInfo.PassengerBookingStatus;
                 ParentBookingStatus = PassengerInfo.BookingStatus;
@@ -568,7 +570,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                         UCAgentVM.IncludeTerminate = "Y";
                         UCAgentVM.wAgentCodeIn = passengerInfo.ReqAgentCodeIn.ToString();
                         UCAgentVM.IncludeTerminate = string.Empty;
-                    } else {
+                    }
+                    else {
                         UCAgentVM.wAgentCodeIn = passengerInfo.ReqAgentCodeIn.ToString();
                     }
                 });
@@ -576,7 +579,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 // 此處要Load一次LoadPerson，當IsInitial = true時， UcAgentVM_PropertyChanged不運行LoadPerson
                 if (!string.IsNullOrWhiteSpace(UCAgentVM.AgentData?.wAgentCodeIn)) {
                     LoadPerson(UCAgentVM.AgentData.wAgentCodeIn);
-                } else {
+                }
+                else {
                     PersonOptionLst = new ObservableCollection<Option>();
                     PersonTravelDocLst = new ObservableCollection<GetPersonTravelDocListResult>();
                 }
@@ -611,7 +615,8 @@ namespace CRM.Booking.ViewModel.UserControls {
 
                     if (passengerInfo.IsPassengerType) {
                         UpdateAirTicketRouteLst(_rp);
-                    } else {
+                    }
+                    else {
                         if (passengerInfo.UcAirTicketRouteModelList != null) {
                             passengerInfo.UcAirTicketRouteModelList = passengerInfo.UcAirTicketRouteModelList.Select(x => {
                                 var item = new UcAirTicketRouteModel();
@@ -769,7 +774,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 if (BookingType == BookingType.AIRTICKET || BookingType == BookingType.HELI) {
                     if (!PassengerInfo.IsPassengerType)
                         IsDirty = true;
-                } else {
+                }
+                else {
                     IsDirty = true;
                 }
             }
@@ -809,10 +815,12 @@ namespace CRM.Booking.ViewModel.UserControls {
                 Run_ConfirmPaymentCommand();
                 if (PassengerBookingStatus == "C") {
                     return false;
-                } else {
+                }
+                else {
                     return true;
                 }
-            } else {
+            }
+            else {
                 return base.Before_CloseCommand();
             }
         }
@@ -822,7 +830,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 //refund command,no need to input action code
                 Run_Ext1Command();
                 return false;
-            } else {
+            }
+            else {
                 return base.Before_Ext1Command();
             }
         }
@@ -832,7 +841,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 //change order command,no need to input action code
                 Run_Ext2Command();
                 return false;
-            } else {
+            }
+            else {
                 return base.Before_Ext2Command();
             }
         }
@@ -842,7 +852,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 //cnofirm order command,no need to input action code
                 Run_Ext4Command();
                 return false;
-            } else {
+            }
+            else {
                 return base.Before_Ext4Command();
             }
         }
@@ -855,14 +866,17 @@ namespace CRM.Booking.ViewModel.UserControls {
                         PersonText = string.Empty;
                         ShowMessage(DialogType.Caution, Lang.wClientNameNotExists);
                         return false;
-                    } else {
+                    }
+                    else {
                         SelectedPerson = _client;
                     }
-                } else if (!string.IsNullOrWhiteSpace(PersonText) && (PersonOptionLst == null)) {
+                }
+                else if (!string.IsNullOrWhiteSpace(PersonText) && (PersonOptionLst == null)) {
                     PersonText = string.Empty;
                     ShowMessage(DialogType.Caution, Lang.wClientNameNotExists);
                     return false;
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wClientInfo, " " + Lang.wClientName)));
                     return false;
                 }
@@ -922,7 +936,8 @@ namespace CRM.Booking.ViewModel.UserControls {
             if (PassengerBookingStatus == "CO") {
                 if (!IsBookingValid()) {
                     return;
-                } else {
+                }
+                else {
                     if (MessageBox.Show(Lang.msg_ConfirmChange, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                         Set_CommandEnable(CommandLst.SaveCommand, true);
                         PassengerBookingStatus = "C";
@@ -930,7 +945,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                         IsChangingOrder = true;
                     }
                 }
-            } else {
+            }
+            else {
                 IsBookingValid();
             }
             UcDebitDateVM.IsCancelVisible = false;
@@ -978,13 +994,16 @@ namespace CRM.Booking.ViewModel.UserControls {
                 var _rp = await Task.Factory.StartNew(() => __repository.SetPassengerDetails(_rt, ParamIn.bActionType));
                 if (_rp.msg != "OK") {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Passenger Info Details", ParamIn.bActionType.ToString(), _rp.msg));
-                } else {
+                }
+                else {
                     base.Run_DelCommand();
                     base.Run_CloseCommand();
                 }
-            } catch {
+            }
+            catch {
 
-            } finally {
+            }
+            finally {
                 this.IsBusy = false;
             }
         }
@@ -1051,7 +1070,8 @@ namespace CRM.Booking.ViewModel.UserControls {
 
             if (PassengerInfo.GetPassengerDetailsResult.wIsWaiting == 'N') {
                 PassengerInfo.GetPassengerDetailsResult.wIsWaiting = 'Y';
-            } else {
+            }
+            else {
                 PassengerInfo.GetPassengerDetailsResult.wIsWaiting = 'N';
             }
 
@@ -1125,7 +1145,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                     PassengerInfoLst.Insert(0, _ucPassengerInfoModel);
 
                     ParamIn.bData = PassengerInfoLst;
-                } else {
+                }
+                else {
                     ParamIn.bData = _ucPassengerInfoModel;
                 }
 
@@ -1146,7 +1167,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
 
                 base.Run_SaveCommand();
-            } else {
+            }
+            else {
                 // To Update Passenger detail if it is from Passenger Detail List UI.
                 var _rt = new ActionPassengerDetailsRt() {
                     pBookingType = BookingType.ToString(),
@@ -1211,7 +1233,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 var _rp = await Task.Factory.StartNew(() => __repository.ActionPassengerDetails(_rt, PassengerInfo.BookingRid, ParamIn.bActionType));
                 if (_rp.msg != "OK") {
                     ShowMessage(DialogType.Error, $"{Lang.global_msgPassengerInfoDetail} {ParamIn.bActionType.ToString()} - {_rp.msg}");
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
 
                     SetPassengerBookingStatusText();
@@ -1241,7 +1264,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 if (UCAgentVM.AgentData?.wAgentCodeIn != null) {
                     if (!this.IsInitState)
                         LoadPerson(UCAgentVM.AgentData.wAgentCodeIn);
-                } else {
+                }
+                else {
                     PersonOptionLst = new ObservableCollection<Option>();
                     PersonTravelDocLst = new ObservableCollection<GetPersonTravelDocListResult>();
                 }
@@ -1284,7 +1308,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                                 Set_CommandEnable(CommandLst.Ext2Command, false);
                             }
                             return;
-                        } else {
+                        }
+                        else {
                             Set_CommandEnable(CommandLst.Ext4Command, true);
                             Set_CommandEnable(CommandLst.ResetCommand, true);
                             if (Ext1ActionType == "REFUND") {
@@ -1317,7 +1342,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 this.__commonStatusLst = _commonStatusLst;
                 this.__passengerStatusLst = _passengerStatuslst;
                 this.__airLineLst = _airLineLst;
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingAirTicket, ParamIn.bActionType.ToString(), e.Message));
             }
         }
@@ -1353,7 +1379,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                     __passengerRouteLst = _rp.wLst.Where(item => item.wType == BookingType.PASSENGER.ToString()).OrderBy(item => item.wLine).ToList();
                     __passengerRouteLst.ForEach(item => item.wTypeRid = PassengerInfo.GetPassengerDetailsResult.wPassengerSeqNo.GetValueOrDefault(0));
                     UcRouteDtlVM.AirRouteLst = CreateRouteLst(__passengerRouteLst);
-                } else {
+                }
+                else {
                     __passengerRouteLst = _rp.wLst.OrderBy(item => item.wLine).ToList();
                     UcRouteDtlVM.AirRouteLst = CreateRouteLst(__passengerRouteLst);
                 }
@@ -1483,23 +1510,29 @@ namespace CRM.Booking.ViewModel.UserControls {
 
                             if ((PersonOptionLst.FirstOrDefault(c => c.KeyID == PassengerDtl.wPersonRid)) != null) {
                                 PersonRid = PassengerDtl.wPersonRid;
-                            } else {
+                            }
+                            else {
                                 PersonTravelDocLst = new ObservableCollection<GetPersonTravelDocListResult>();
                                 PersonResult = new GetPerson_BookingResult();
                                 PersonRid = 0;
                             }
-                        } else {
+                        }
+                        else {
                             ClearPassengerData();
                         }
-                    } else {
+                    }
+                    else {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                     }
-                } else {
+                }
+                else {
                     ClearPassengerData();
                 }
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
-            } finally {
+            }
+            finally {
                 IsBusy = false;
             }
         }
@@ -1595,7 +1628,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                                 item.wIsValidDateLessThanSixMonth = "Y";
                             }
                         }
-                    } else {
+                    }
+                    else {
                         PersonTravelDocLst = new ObservableCollection<GetPersonTravelDocListResult>();
                     }
 
@@ -1612,16 +1646,19 @@ namespace CRM.Booking.ViewModel.UserControls {
                             }
                         }
                     }
-                } else {
+                }
+                else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
 
                 //OP#39426 黑名單增加提示條件
                 LoadBlackCheck();
 
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
-            } finally {
+            }
+            finally {
                 IsBusy = false;
             }
         }
@@ -1640,11 +1677,13 @@ namespace CRM.Booking.ViewModel.UserControls {
                             if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
                                 UnitPrice = _rp.wLst[0].wAmount;
                             }
-                        } else {
+                        }
+                        else {
                             ShowMessage(DialogType.Caution, Lang.msgUpdatePriceCostOnSettingPageFirst);
                             UnitPrice = null;
                         }
-                    } else {
+                    }
+                    else {
                         ShowMessage(DialogType.Error, _rp.msg);
                         UnitPrice = null;
                     }
@@ -1670,7 +1709,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 // 此處要Load一次LoadPerson，當IsInitial = true時， UcAgentVM_PropertyChanged不運行LoadPerson
                 if (UCAgentVM.AgentData?.wAgentCodeIn != null) {
                     LoadPerson(UCAgentVM.AgentData.wAgentCodeIn);
-                } else {
+                }
+                else {
                     PersonOptionLst = new ObservableCollection<Option>();
                     PersonTravelDocLst = new ObservableCollection<GetPersonTravelDocListResult>();
                 }
@@ -1681,7 +1721,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                     UcDebitDateVM.wOtherReason = PassengerInfo.GetPassengerDetailsResult.wOtherReason;
                     UcDebitDateVM.IsCancelVisible = true;
                     UcDebitDateVM.IsCancelDebitVisible = false;
-                } else if (PassengerBookingStatus == "RF") {
+                }
+                else if (PassengerBookingStatus == "RF") {
                     UcDebitDateVM.wCancelDebitDate = PassengerInfo.GetPassengerDetailsResult.wCancelDebitDt;
                     UcDebitDateVM.wCancelReason = PassengerInfo.GetPassengerDetailsResult.wCancelReasonCd;
                     UcDebitDateVM.wOtherReason = PassengerInfo.GetPassengerDetailsResult.wOtherReason;
@@ -1699,13 +1740,15 @@ namespace CRM.Booking.ViewModel.UserControls {
                 if (PassengerInfo.GetPassengerDetailsResult.wChangeOrderCount <= 0) {
                     wDepartDt = PassengerInfo.wDepartDt;
                     HeliRouteRid = PassengerInfo.wRouteRid == 0 ? -1 : PassengerInfo.wRouteRid;
-                } else {
+                }
+                else {
                     wDepartDt = PassengerInfo.GetPassengerDetailsResult.wTakeOffDt;
                     HeliRouteRid = PassengerInfo.GetPassengerDetailsResult.wRouteRid == 0 ? -1 : PassengerInfo.GetPassengerDetailsResult.wRouteRid;
                 }
 
                 PersonRid = pPersonRid;
-            } else {
+            }
+            else {
                 wDepartDt = PassengerInfo.GetPassengerDetailsResult.wTakeOffDt;
                 UnitPrice = PassengerInfo.wTicketPrice;
                 HeliRouteRid = PassengerInfo.GetPassengerDetailsResult.wRouteRid == 0 ? -1 : PassengerInfo.GetPassengerDetailsResult.wRouteRid;
@@ -1785,7 +1828,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                         BlackList = _BlackListItem
                     });
                 }
-            } else {
+            }
+            else {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
         }
@@ -1806,7 +1850,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 _passenger.wStatus = PassengerInfo.GetPassengerDetailsResult.wStatus;
                 _passenger.wCasinoCardRid = PassengerInfo.GetPassengerDetailsResult.wCasinoCardRid;
                 //2024-09-23 Osborn add
-                _passenger.wCasinoCard = CasinoCardLst.FirstOrDefault(c => c.Key == PassengerInfo.GetPassengerDetailsResult.wCasinoCardRid.ToString()).Title;
+                var userCasinoCard = CasinoCardLst.FirstOrDefault(c => c.Key == PassengerInfo.GetPassengerDetailsResult.wCasinoCardRid.ToString());
+                _passenger.wCasinoCard = userCasinoCard != null ? userCasinoCard.Title : string.Empty;
                 _passenger.wPassengerSeqNo = PassengerInfo.GetPassengerDetailsResult.wPassengerSeqNo;
                 _passenger.wChangeOrderCount = PassengerInfo.GetPassengerDetailsResult.wChangeOrderCount;
                 _passenger.wRemark = PassengerInfo.GetPassengerDetailsResult.wRemark.IsNull(string.Empty);
@@ -1844,26 +1889,34 @@ namespace CRM.Booking.ViewModel.UserControls {
                     _passenger.wType = BookingType == BookingType.CHECKINSERVICE ? PASSENGER_TYPE.CHECKIN_SERVICE : PASSENGER_TYPE.PICKUPSERVICE;
                     _passenger.wClientTicketNo = string.IsNullOrWhiteSpace(AirTicketNo) ? string.Empty : AirTicketNo;
                 }
-            } else if (BookingType == BookingType.AIRTICKET) {
+            }
+            else if (BookingType == BookingType.AIRTICKET) {
                 _passenger.wType = PASSENGER_TYPE.AIRTICKET;
                 _passenger.wChangeOrderCount = PassengerInfo.GetPassengerDetailsResult.wChangeOrderCount;
-            } else if (BookingType == BookingType.HELI) {
+            }
+            else if (BookingType == BookingType.HELI) {
                 _passenger.wType = PASSENGER_TYPE.HELI;
                 _passenger.wChangeOrderCount = PassengerInfo.GetPassengerDetailsResult.wChangeOrderCount;
                 _passenger.wTakeOffDt = wDepartDt;
                 _passenger.wTakeOffDtStr = wDepartDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
                 _passenger.wRouteRid = HeliRouteRid == 0 ? -1 : HeliRouteRid;// PassengerInfoModel.GetPassengerDetailsResult.wRouteRid.Equals(0) ? -1 : PassengerInfoModel.GetPassengerDetailsResult.wRouteRid;
-            } else if (BookingType == BookingType.FERRY) {
+            }
+            else if (BookingType == BookingType.FERRY) {
                 _passenger.wType = PASSENGER_TYPE.FERRY;
-            } else if (BookingType == BookingType.VISA) {
+            }
+            else if (BookingType == BookingType.VISA) {
                 _passenger.wType = PASSENGER_TYPE.VISA;
-            } else if (BookingType == BookingType.PRIVATEPLANE) {
+            }
+            else if (BookingType == BookingType.PRIVATEPLANE) {
                 _passenger.wType = PASSENGER_TYPE.PRIVATE_PLANE;
-            } else if (BookingType == BookingType.HOTEL) {
+            }
+            else if (BookingType == BookingType.HOTEL) {
                 _passenger.wType = PASSENGER_TYPE.HOTEL;
-            } else if (BookingType == BookingType.TRAVEL_PACKAGE) {
+            }
+            else if (BookingType == BookingType.TRAVEL_PACKAGE) {
                 _passenger.wType = PASSENGER_TYPE.TRAVEL_PACKAGE;
-            }else if (BookingType == BookingType.GOLFCOURSE) {
+            }
+            else if (BookingType == BookingType.GOLFCOURSE) {
                 _passenger.wType = PASSENGER_TYPE.GOLFCOURSE;
             }
 
@@ -1899,7 +1952,8 @@ namespace CRM.Booking.ViewModel.UserControls {
 
                 pPersonTravelDocIDNos = string.Join(",", _personTravelDocIDNumbersLst);
                 pPersonTravelDocTypes = string.Join(",", _personTravelDocTypesLst);
-            } else {
+            }
+            else {
                 pPersonTravelDocIDNos = string.Empty;
                 pPersonTravelDocTypes = string.Empty;
             }
@@ -1944,7 +1998,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             if (pPersonRid > 0) {
                 PersonResult = PersonLst.FirstOrDefault(item => item.RowID == pPersonRid);
                 //2024-09-16 Osborn add, BookingType.GOLFCOURSE
-                if (BookingType == BookingType.HOTEL || BookingType==BookingType.GOLFCOURSE)
+                if (BookingType == BookingType.HOTEL || BookingType == BookingType.GOLFCOURSE)
                     this.LoadCasinoLstCallback(await LoadCasinoLst(pPersonRid));
 
                 SelectedPerson = PersonOptionLst.FirstOrDefault(item => item.KeyID == pPersonRid);
@@ -1961,7 +2015,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                     if (_status != null)
                         PassengerBookingStatusText = _status.Title;
 
-                } else {
+                }
+                else {
                     if ((PassengerBookingStatus == "CL" ||
                          PassengerBookingStatus == "UQ" ||
                          PassengerBookingStatus == "RF")
@@ -1978,18 +2033,20 @@ namespace CRM.Booking.ViewModel.UserControls {
                         if (_status != null)
                             PassengerBookingStatusText = _status.Title;
 
-                    } else if ((PassengerBookingStatus == "CL" ||
-                                PassengerBookingStatus == "UQ")
-                                    &&
-                                (BookingType == BookingType.VISA ||
-                                 BookingType == BookingType.HELI ||
-                                 BookingType == BookingType.AIRTICKET)
-                    ) {
+                    }
+                    else if ((PassengerBookingStatus == "CL" ||
+                              PassengerBookingStatus == "UQ")
+                                  &&
+                              (BookingType == BookingType.VISA ||
+                               BookingType == BookingType.HELI ||
+                               BookingType == BookingType.AIRTICKET)
+                  ) {
                         var _status = __passengerStatusLst.FirstOrDefault(x => x.Key == "CL");
                         if (_status != null)
                             PassengerBookingStatusText = _status.Title;
 
-                    } else {
+                    }
+                    else {
                         var _status = __passengerStatusLst.FirstOrDefault(x => x.Key == PassengerBookingStatus);
                         if (_status != null)
                             PassengerBookingStatusText = _status.Title;
@@ -2023,7 +2080,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                     BookingStatus = "C";
                     ParentBookingStatus = "C";
                     PassengerBookingStatus = "C";
-                } else {
+                }
+                else {
                     BookingStatus = PassengerInfo.PassengerBookingStatus;
                     ParentBookingStatus = PassengerInfo.BookingStatus;
                     PassengerBookingStatus = PassengerInfo.PassengerBookingStatus;
@@ -2100,7 +2158,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                                 _img = _imgFile.Source as BitmapImage;
                                 _imgHeight = 80;
                                 _imgWidth = 80;
-                            } else if (_extension.Equals("doc") || _extension.Equals("docx")) {
+                            }
+                            else if (_extension.Equals("doc") || _extension.Equals("docx")) {
                                 _imgFile = new Image {
                                     Source = new BitmapImage(
                                    new Uri(
@@ -2109,7 +2168,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                                 _img = _imgFile.Source as BitmapImage;
                                 _imgHeight = 80;
                                 _imgWidth = 80;
-                            } else {
+                            }
+                            else {
                                 var __fileData = item.wFileData.ToArray();
                                 MemoryStream ms = new MemoryStream(__fileData);
                                 ms.Seek(0, SeekOrigin.Begin);
@@ -2122,7 +2182,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                             }
                             //if (!SelectedImageList.Any(x => x.Id == pDocument.RowID))
                             TravelDocImageLst.Add(new ImageModel(item.RowID, _imgWidth, _imgHeight, _img, item));
-                        } catch (Exception ex) {
+                        }
+                        catch (Exception ex) {
                             ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "LoadImage ", ParamIn.bActionType.ToString(), ex.Message));
                         }
                     }
@@ -2300,7 +2361,8 @@ namespace CRM.Booking.ViewModel.UserControls {
         private void AddPersonTravelDoc() {
             if (PersonRid <= 0) {
                 ShowMessage(DialogType.Caution, "Please select client name.");
-            } else {
+            }
+            else {
                 var _result = new GetPersonTravelDocListResult();
                 if (PersonResult != null) {
                     _result.wCName = PersonResult.wCName;
@@ -2344,7 +2406,8 @@ namespace CRM.Booking.ViewModel.UserControls {
         private void SelectAllTravelDoc() {
             if ((BookingType == BookingType.HELI && PersonTravelDocLst.Count == 1) || (BookingType != BookingType.HELI)) {
                 PersonTravelDocLst.Foreach(x => x.IsSelected = IsAllTravelDocSelected);
-            } else if (BookingType == BookingType.HELI && PersonTravelDocLst.Count > 1) {
+            }
+            else if (BookingType == BookingType.HELI && PersonTravelDocLst.Count > 1) {
                 IsAllTravelDocSelected = "N";
             }
 
@@ -2412,7 +2475,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wClientInfo, " " + Lang.wCancelReason)));
                     return false;
                 }
-            } else if ((PersonTravelDocLst?.Count(x => x.IsSelected == "Y") < 1) && BookingType != BookingType.HOTEL) {
+            }
+            else if ((PersonTravelDocLst?.Count(x => x.IsSelected == "Y") < 1) && BookingType != BookingType.HOTEL) {
                 ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.msg_SelectTravelDoc)));
                 return false;
             }
@@ -2436,10 +2500,12 @@ namespace CRM.Booking.ViewModel.UserControls {
             if (string.IsNullOrWhiteSpace(PassengerInfo.GetPassengerDetailsResult.wClientTicketNo)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wClientInfo, " " + Lang.wTicketNo)));
                 return false;
-            } else if ((PassengerInfo.GetPassengerDetailsResult.wAmount.GetValueOrDefault(-1) < 0)) {
+            }
+            else if ((PassengerInfo.GetPassengerDetailsResult.wAmount.GetValueOrDefault(-1) < 0)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wClientInfo, " " + Lang.wPrice)));
                 return false;
-            } else if (PassengerInfo.GetPassengerDetailsResult.wCost < 0) {
+            }
+            else if (PassengerInfo.GetPassengerDetailsResult.wCost < 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wClientInfo, " " + Lang.wCost)));
                 return false;
             }
@@ -2453,10 +2519,12 @@ namespace CRM.Booking.ViewModel.UserControls {
                                 UcRouteDtlVM.AirRouteLst[i].DepartureAirportName = string.Empty;
                                 ShowMessage(DialogType.Warning, Lang.msgDepartureAirportError);
                                 return false;
-                            } else {
+                            }
+                            else {
                                 UcRouteDtlVM.AirRouteLst[i].SelectedDepartureAirport = __airportLst.Where(dl => dl.Title == UcRouteDtlVM.AirRouteLst[i].DepartureAirportName).FirstOrDefault();
                             }
-                        } else if (!string.IsNullOrWhiteSpace(UcRouteDtlVM.AirRouteLst[i].DepartureAirportName) && (__airportLst == null || __airportLst.Count == 0)) {
+                        }
+                        else if (!string.IsNullOrWhiteSpace(UcRouteDtlVM.AirRouteLst[i].DepartureAirportName) && (__airportLst == null || __airportLst.Count == 0)) {
                             UcRouteDtlVM.AirRouteLst[i].DepartureAirportName = string.Empty;
                             ShowMessage(DialogType.Warning, Lang.msgDepartureAirportError);
                             return false;
@@ -2469,10 +2537,12 @@ namespace CRM.Booking.ViewModel.UserControls {
                                 UcRouteDtlVM.AirRouteLst[i].ArrivalAirportName = string.Empty;
                                 ShowMessage(DialogType.Warning, Lang.msgArrivalAirportError);
                                 return false;
-                            } else {
+                            }
+                            else {
                                 UcRouteDtlVM.AirRouteLst[i].SelectedArrivalAirport = __airportLst.Where(dl => dl.Title == UcRouteDtlVM.AirRouteLst[i].ArrivalAirportName).FirstOrDefault();
                             }
-                        } else if (!string.IsNullOrWhiteSpace(UcRouteDtlVM.AirRouteLst[i].ArrivalAirportName) && (__airportLst == null || __airportLst.Count == 0)) {
+                        }
+                        else if (!string.IsNullOrWhiteSpace(UcRouteDtlVM.AirRouteLst[i].ArrivalAirportName) && (__airportLst == null || __airportLst.Count == 0)) {
                             UcRouteDtlVM.AirRouteLst[i].ArrivalAirportName = string.Empty;
                             ShowMessage(DialogType.Warning, Lang.msgArrivalAirportError);
                             return false;
@@ -2485,10 +2555,12 @@ namespace CRM.Booking.ViewModel.UserControls {
                                 UcRouteDtlVM.AirRouteLst[i].AirlineName = string.Empty;
                                 ShowMessage(DialogType.Warning, Lang.msgAirlineError);
                                 return false;
-                            } else {
+                            }
+                            else {
                                 UcRouteDtlVM.AirRouteLst[i].SelectedAirline = __airLineLst.Where(dl => dl.Title == UcRouteDtlVM.AirRouteLst[i].AirlineName).FirstOrDefault();
                             }
-                        } else if (!string.IsNullOrWhiteSpace(UcRouteDtlVM.AirRouteLst[i].AirlineName) && (__airLineLst == null || __airLineLst.Count == 0)) {
+                        }
+                        else if (!string.IsNullOrWhiteSpace(UcRouteDtlVM.AirRouteLst[i].AirlineName) && (__airLineLst == null || __airLineLst.Count == 0)) {
                             UcRouteDtlVM.AirRouteLst[i].AirlineName = string.Empty;
                             ShowMessage(DialogType.Warning, Lang.msgAirlineError);
                             return false;
@@ -2505,13 +2577,16 @@ namespace CRM.Booking.ViewModel.UserControls {
             if (string.IsNullOrWhiteSpace(PassengerInfo.GetPassengerDetailsResult.wApplicationType)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wClientInfo, " " + Lang.wApplicationType)));
                 return false;
-            } else if (string.IsNullOrWhiteSpace(PassengerInfo.GetPassengerDetailsResult.wApplicationStatus)) {
+            }
+            else if (string.IsNullOrWhiteSpace(PassengerInfo.GetPassengerDetailsResult.wApplicationStatus)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.msgStatusError));
                 return false;
-            } else if ((PassengerInfo.GetPassengerDetailsResult.wAmount.GetValueOrDefault(-1)) < 0) {
+            }
+            else if ((PassengerInfo.GetPassengerDetailsResult.wAmount.GetValueOrDefault(-1)) < 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wClientInfo, " " + Lang.wAmount)));
                 return false;
-            } else if (PassengerInfo.GetPassengerDetailsResult.wCost < 0) {
+            }
+            else if (PassengerInfo.GetPassengerDetailsResult.wCost < 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wClientInfo, " " + Lang.wCost)));
                 return false;
             }
@@ -2542,7 +2617,8 @@ namespace CRM.Booking.ViewModel.UserControls {
             if (BookingType == BookingType.AIRTICKET) {
                 if (CheckAirTicket()) {
                     return true;
-                } else if (ComparePassengerRouteChanges()) {
+                }
+                else if (ComparePassengerRouteChanges()) {
                     return true;
                 }
             }
@@ -2606,53 +2682,68 @@ namespace CRM.Booking.ViewModel.UserControls {
             if (__passengerRouteLst != null && UcRouteDtlVM.AirRouteLst != null) {
                 if (__passengerRouteLst.Count != UcRouteDtlVM.AirRouteLst.Count) {
                     _isChanged = true;
-                } else {
+                }
+                else {
                     foreach (UcAirTicketRouteModel item in UcRouteDtlVM.AirRouteLst) {
                         GetAirTicketRouteLstResult airTicketRoute = __passengerRouteLst.Find(x => x.wLine == item.wLine);
                         if (airTicketRoute != null) {
                             if (airTicketRoute.wAirline != item.wAirline) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wArrivalAirportRid != item.wArrivalAirportRid) {
+                            }
+                            else if (airTicketRoute.wArrivalAirportRid != item.wArrivalAirportRid) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wArrivalDt != item.wArrivalDt) {
+                            }
+                            else if (airTicketRoute.wArrivalDt != item.wArrivalDt) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wTakeOffDt != item.wTakeOffDt) {
+                            }
+                            else if (airTicketRoute.wTakeOffDt != item.wTakeOffDt) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wClassCd != item.wClassCd) {
+                            }
+                            else if (airTicketRoute.wClassCd != item.wClassCd) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wDepartFlightNo != item.wDepartFlightNo) {
+                            }
+                            else if (airTicketRoute.wDepartFlightNo != item.wDepartFlightNo) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wDepartureAirportRid != item.wDepartureAirportRid) {
+                            }
+                            else if (airTicketRoute.wDepartureAirportRid != item.wDepartureAirportRid) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wDepartureTerminal != item.wDepartureTerminal) {
+                            }
+                            else if (airTicketRoute.wDepartureTerminal != item.wDepartureTerminal) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wArrivalTerminal != item.wArrivalTerminal) {
+                            }
+                            else if (airTicketRoute.wArrivalTerminal != item.wArrivalTerminal) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wFlightType != item.wFlightType) {
+                            }
+                            else if (airTicketRoute.wFlightType != item.wFlightType) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wIsReturn != item.wIsReturn) {
+                            }
+                            else if (airTicketRoute.wIsReturn != item.wIsReturn) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wPNRNo != item.wPNRNo) {
+                            }
+                            else if (airTicketRoute.wPNRNo != item.wPNRNo) {
                                 _isChanged = true;
                                 break;
-                            } else if ((airTicketRoute.wTakeOffDt > DateTime.MinValue || item.wTakeOffDt > DateTime.MinValue) && airTicketRoute.wTakeOffDt != item.wTakeOffDt) {
+                            }
+                            else if ((airTicketRoute.wTakeOffDt > DateTime.MinValue || item.wTakeOffDt > DateTime.MinValue) && airTicketRoute.wTakeOffDt != item.wTakeOffDt) {
                                 _isChanged = true;
                                 break;
-                            } else if ((airTicketRoute.wArrivalDt > DateTime.MinValue || item.wArrivalDt > DateTime.MinValue) && airTicketRoute.wArrivalDt != item.wArrivalDt) {
+                            }
+                            else if ((airTicketRoute.wArrivalDt > DateTime.MinValue || item.wArrivalDt > DateTime.MinValue) && airTicketRoute.wArrivalDt != item.wArrivalDt) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wIsReturn != item.wIsReturn) {
+                            }
+                            else if (airTicketRoute.wIsReturn != item.wIsReturn) {
                                 _isChanged = true;
                                 break;
                             }
@@ -2664,7 +2755,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                         _item.wType = BookingType.PASSENGER.ToString();// Asign wType As Passenger
                         _item.wTypeRid = PassengerInfo.GetPassengerDetailsResult.RowID;
                     }
-                } else
+                }
+                else
                     UcRouteDtlVM.AirRouteLst.Clear();
             }
         }
@@ -2689,7 +2781,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                         }
                     }
                 }
-            } else if (SelectedTravelDocIdLst?.Count > 0) {
+            }
+            else if (SelectedTravelDocIdLst?.Count > 0) {
                 OldSelectedTravelDocIdLst = new List<string>(SelectedTravelDocIdLst);
             }
 
@@ -2735,44 +2828,56 @@ namespace CRM.Booking.ViewModel.UserControls {
             if (__oldAirTicketRouteLst != null) {
                 if (__oldAirTicketRouteLst.Count != UcRouteDtlVM.AirRouteLst.Count) {
                     _isChanged = true;
-                } else {
+                }
+                else {
                     foreach (UcAirTicketRouteModel item in UcRouteDtlVM.AirRouteLst) {
                         UcAirTicketRouteModel airTicketRoute = __oldAirTicketRouteLst.ToList().Find(x => x.wLine == item.wLine);
                         if (airTicketRoute != null) {
                             if (airTicketRoute.wAirline != item.wAirline) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wArrivalAirportRid != item.wArrivalAirportRid) {
+                            }
+                            else if (airTicketRoute.wArrivalAirportRid != item.wArrivalAirportRid) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wArrivalDt != item.wArrivalDt) {
+                            }
+                            else if (airTicketRoute.wArrivalDt != item.wArrivalDt) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wTakeOffDt != item.wTakeOffDt) {
+                            }
+                            else if (airTicketRoute.wTakeOffDt != item.wTakeOffDt) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wClassCd != item.wClassCd) {
+                            }
+                            else if (airTicketRoute.wClassCd != item.wClassCd) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wDepartFlightNo != item.wDepartFlightNo) {
+                            }
+                            else if (airTicketRoute.wDepartFlightNo != item.wDepartFlightNo) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wDepartureAirportRid != item.wDepartureAirportRid) {
+                            }
+                            else if (airTicketRoute.wDepartureAirportRid != item.wDepartureAirportRid) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wDepartureTerminal != item.wDepartureTerminal) {
+                            }
+                            else if (airTicketRoute.wDepartureTerminal != item.wDepartureTerminal) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wArrivalTerminal != item.wArrivalTerminal) {
+                            }
+                            else if (airTicketRoute.wArrivalTerminal != item.wArrivalTerminal) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wFlightType != item.wFlightType) {
+                            }
+                            else if (airTicketRoute.wFlightType != item.wFlightType) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wIsReturn != item.wIsReturn) {
+                            }
+                            else if (airTicketRoute.wIsReturn != item.wIsReturn) {
                                 _isChanged = true;
                                 break;
-                            } else if (airTicketRoute.wPNRNo != item.wPNRNo) {
+                            }
+                            else if (airTicketRoute.wPNRNo != item.wPNRNo) {
                                 _isChanged = true;
                                 break;
                             }
