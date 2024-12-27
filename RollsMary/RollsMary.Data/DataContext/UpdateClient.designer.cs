@@ -75,6 +75,20 @@ namespace RollsMary.Data.DataContext.UpdateClientContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCageCodeIn);
 			return ((ISingleResult<GetEndPointByCageCodeInResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetProcessToken")]
+		public ISingleResult<GetProcessTokenResult> GetProcessToken()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<GetProcessTokenResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.RefreshProcessToken")]
+		public ISingleResult<RefreshProcessTokenResult> RefreshProcessToken([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pSerialNumber, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(3000)")] string pProcessToken)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSerialNumber, pProcessToken);
+			return ((ISingleResult<RefreshProcessTokenResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetSysTable_ByItemCode_UpdateClientResult
@@ -196,6 +210,130 @@ namespace RollsMary.Data.DataContext.UpdateClientContext
 				if ((this._wValue != value))
 				{
 					this._wValue = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetProcessTokenResult
+	{
+		
+		private System.DateTimeOffset _DBSysDateTime;
+		
+		private System.Nullable<long> _SerialNumber;
+		
+		private string _ProcssToken;
+		
+		public GetProcessTokenResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DBSysDateTime", DbType="DateTimeOffset NOT NULL")]
+		public System.DateTimeOffset DBSysDateTime
+		{
+			get
+			{
+				return this._DBSysDateTime;
+			}
+			set
+			{
+				if ((this._DBSysDateTime != value))
+				{
+					this._DBSysDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SerialNumber", DbType="BigInt")]
+		public System.Nullable<long> SerialNumber
+		{
+			get
+			{
+				return this._SerialNumber;
+			}
+			set
+			{
+				if ((this._SerialNumber != value))
+				{
+					this._SerialNumber = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProcssToken", DbType="NVarChar(3000)")]
+		public string ProcssToken
+		{
+			get
+			{
+				return this._ProcssToken;
+			}
+			set
+			{
+				if ((this._ProcssToken != value))
+				{
+					this._ProcssToken = value;
+				}
+			}
+		}
+	}
+	
+	public partial class RefreshProcessTokenResult
+	{
+		
+		private System.DateTimeOffset _DBSysDateTime;
+		
+		private System.Nullable<long> _SerialNumber;
+		
+		private string _ProcssToken;
+		
+		public RefreshProcessTokenResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DBSysDateTime", DbType="DateTimeOffset NOT NULL")]
+		public System.DateTimeOffset DBSysDateTime
+		{
+			get
+			{
+				return this._DBSysDateTime;
+			}
+			set
+			{
+				if ((this._DBSysDateTime != value))
+				{
+					this._DBSysDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SerialNumber", DbType="BigInt")]
+		public System.Nullable<long> SerialNumber
+		{
+			get
+			{
+				return this._SerialNumber;
+			}
+			set
+			{
+				if ((this._SerialNumber != value))
+				{
+					this._SerialNumber = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProcssToken", DbType="NVarChar(3000)")]
+		public string ProcssToken
+		{
+			get
+			{
+				return this._ProcssToken;
+			}
+			set
+			{
+				if ((this._ProcssToken != value))
+				{
+					this._ProcssToken = value;
 				}
 			}
 		}

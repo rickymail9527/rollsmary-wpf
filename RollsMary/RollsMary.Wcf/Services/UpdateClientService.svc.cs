@@ -33,18 +33,22 @@ namespace RollsMary.Wcf.Services {
 
                 if (System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_PHILIP01"] != null && _endPointData.wLocationGrp == "philip01") {
                     _rtnEndPointAddress = System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_PHILIP01"].ToString();
-                } else if (System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_PHILIP02"] != null && _endPointData.wLocationGrp == "philip02") {
+                }
+                else if (System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_PHILIP02"] != null && _endPointData.wLocationGrp == "philip02") {
                     _rtnEndPointAddress = System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_PHILIP02"].ToString();
-                } else if (System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_VIET01"] != null && _endPointData.wLocationGrp == "viet01") {
+                }
+                else if (System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_VIET01"] != null && _endPointData.wLocationGrp == "viet01") {
                     _rtnEndPointAddress = System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_VIET01"].ToString();
-                } else if (System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_DEFAULT"] != null) {
+                }
+                else if (System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_DEFAULT"] != null) {
                     _rtnEndPointAddress = System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_DEFAULT"].ToString();
                 }
 
                 //_rtn.ErrCode = _ErrCode;
                 //_rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 //_rtn.wGuid = _pGuid;
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
             }
             return _rtnEndPointAddress;
@@ -65,7 +69,8 @@ namespace RollsMary.Wcf.Services {
                 if (pRt.wFolderName == "RollsMary") {
                     _sysTableData = _info.GetSysTable_ByItem_UpdateClient("UPDATE_ALL_ROLLSMARY", ref _msg);
                     _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                } else {
+                }
+                else {
                     _sysTableData = _info.GetSysTable_ByItem_UpdateClient("UPDATE_ALL_TOOLS", ref _msg);
                     _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 }
@@ -78,7 +83,8 @@ namespace RollsMary.Wcf.Services {
                 _rp.wFileDateTimeDict = fileDateTimeDict;
                 _rp.wFileInfoDict = fileInfoDict;
                 _rp.msg = "OK";
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
@@ -86,5 +92,41 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public string RefreshProcessToken(DateTime pStartDate, int pExpireDays = 30) {
+            var result = new RefreshProcessTokenResult();
+            var pRt = new RefreshProcessTokenRt();
+            var token = string.Empty;
+            var pMsg = string.Empty;
+            try {
+                var info = new UpdateClientInfo();
+                var tokenHelper = new ProcessTokenHelper();
+                DateTimeOffset utcDate = pStartDate.ToUniversalTime();
+                token = tokenHelper.GenerateToken(utcDate, pExpireDays).Result;
+                pRt.pProcessToken = token;
+                pRt.pSerialNumber = utcDate.ToUnixTimeSeconds();
+                result = info.RefreshProcessToken(pRt, ref pMsg);
+                token = result.ProcssToken;
+            }
+            catch (Exception _ex) {
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return token;
+        }
+
+        public GetProcessTokenRp GetProcessToken() {
+            var rp = new GetProcessTokenRp();
+
+            var pMsg = string.Empty;
+            try {
+                var info = new UpdateClientInfo();
+                var result = info.GetProcessToken(ref pMsg);
+                rp.wDBSysDateTime = result.DBSysDateTime;
+                rp.wProcessToken = result.ProcssToken;
+            }
+            catch (Exception _ex) {
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return rp;
+        }
     }
 }

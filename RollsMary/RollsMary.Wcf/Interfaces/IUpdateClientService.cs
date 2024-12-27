@@ -1,6 +1,7 @@
 ﻿using RollsMary.Data.RequestModels.UpdateClient;
 using RollsMary.Wcf.Behaviors;
 using RollsMary.Wcf.ResponseModels.UpdateClient;
+using System;
 using System.ServiceModel;
 using System.ServiceModel.Web;
 
@@ -14,10 +15,20 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/CheckUpdateAppFile")]
         CheckUpdateAppFileRp CheckUpdateAppFile(CheckUpdateAppFileRt pRt);
-        
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetEndPointByCageCodeIn")]
         string GetEndPointByCageCodeIn(string pCageCodeIn);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/RefreshProcessToken")]
+        string RefreshProcessToken(DateTime pStartDay, int ExpireDays = 30);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetProcessToken")]
+        GetProcessTokenRp GetProcessToken();
     }
 }

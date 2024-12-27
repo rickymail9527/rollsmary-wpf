@@ -1,4 +1,5 @@
 ﻿using RollsMary.Data.DataContext.UpdateClientContext;
+using RollsMary.Data.RequestModels.UpdateClient;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,7 +22,8 @@ namespace RollsMary.Data.Infos.UpdateClient {
                     pMsg = "OK";
                     return _rtn;
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -41,9 +43,51 @@ namespace RollsMary.Data.Infos.UpdateClient {
                     pMsg = "OK";
                 }
                 return _endPointData;
-            } catch (System.Exception _ex) {
+            }
+            catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetEndPointByCageCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public RefreshProcessTokenResult RefreshProcessToken(RefreshProcessTokenRt pRt, ref string pMsg) {
+            RefreshProcessTokenResult _rtn = null;
+            try {
+                using (UpdateClientDataContext _dc = new UpdateClientDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    List<RefreshProcessTokenResult> _lst = new List<RefreshProcessTokenResult>();
+                    _lst = _dc.RefreshProcessToken(pRt.pSerialNumber, pRt.pProcessToken).ToList();
+                    if (_lst.Count > 0) {
+                        _rtn = _lst.FirstOrDefault();
+                    }
+                    pMsg = "OK";
+                    return _rtn;
+                }
+            }
+            catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("RefreshProcessToken", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetProcessTokenResult GetProcessToken(ref string pMsg) {
+            GetProcessTokenResult _rtn = null;
+            try {
+                using (UpdateClientDataContext _dc = new UpdateClientDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    List<GetProcessTokenResult> _lst = new List<GetProcessTokenResult>();
+                    _lst = _dc.GetProcessToken().ToList();
+                    if (_lst.Count > 0)
+                        _rtn = _lst.FirstOrDefault();
+                    pMsg = "OK";
+                    return _rtn;
+                }
+            }
+            catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetProcessToken", _ex);
                 throw new Exception(_ex.Message);
             }
         }

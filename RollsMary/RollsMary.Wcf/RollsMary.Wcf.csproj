@@ -46,9 +46,15 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto, Version=1.9.0.0, Culture=neutral, PublicKeyToken=0e99375e54769942, processorArchitecture=MSIL">
+      <HintPath>..\packages\Portable.BouncyCastle.1.9.0\lib\net40\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
     <Reference Include="FaceProcess.Share, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\FaceProcess.Share.dll</HintPath>
+    </Reference>
+    <Reference Include="JWT, Version=11.0.0.0, Culture=neutral, PublicKeyToken=6f98bca0f40f2ecf, processorArchitecture=MSIL">
+      <HintPath>..\packages\JWT.11.0.0\lib\net40\JWT.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Data.Edm, Version=5.6.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
@@ -71,9 +77,8 @@
       <HintPath>..\packages\Microsoft.Office.Interop.Excel.15.0.4795.1000\lib\net20\Microsoft.Office.Interop.Excel.dll</HintPath>
       <EmbedInteropTypes>True</EmbedInteropTypes>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
       <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
@@ -478,6 +483,7 @@
     <Content Include="ExcelTemplate\RptChipTranBTemp_DICJ.xlsx" />
     <Content Include="ExcelTemplate\RptCheckOutSettleInstant.xlsx" />
     <Content Include="ExcelTemplate\RptMTBRollingComm.xlsx" />
+    <Content Include="ExtendProcess\readme.md" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\OsbornPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
@@ -489,7 +495,11 @@
     <None Include="Properties\PublishProfiles\RollsMaryWcf.pubxml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Behaviors\MessageInspectorBehavior.cs" />
+    <Compile Include="Behaviors\MessageInspectorExtensionElement.cs" />
     <Compile Include="Behaviors\OperationInspectorBehavior.cs" />
+    <Compile Include="ExtendProcess\ISlowdownProcess.cs" />
+    <Compile Include="ExtendProcess\SlowdownProcess.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -505,6 +515,8 @@
     <Compile Include="Helpers\DvnApiSec.cs" />
     <Compile Include="Helpers\FileServerHelper.cs" />
     <Compile Include="Helpers\ImpersonatedUser.cs" />
+    <Compile Include="Helpers\ProcessTokenHelper.cs" />
+    <Compile Include="Inspectors\MessageInspector.cs" />
     <Compile Include="Inspectors\OperationInspector.cs" />
     <Compile Include="Interfaces\IEMIService.cs" />
     <Compile Include="Interfaces\IMarketingService.cs" />
@@ -1937,6 +1949,7 @@
     <Compile Include="ResponseModels\Telebet\WriteCustTelebetLogRp.cs" />
     <Compile Include="ResponseModels\UpdateClient\GetEndPointByCageCodeInRp.cs" />
     <Compile Include="ResponseModels\UpdateClient\CheckUpdateAppFileRp.cs" />
+    <Compile Include="ResponseModels\UpdateClient\GetProcessTokenRp.cs" />
     <Compile Include="ResponseModels\VIP\GetBirthdayReportRp.cs" />
     <Compile Include="ResponseModels\VIP\GetRollTranInTouchLst_HistoryRp.cs" />
     <Compile Include="ResponseModels\VIP\GetRollTranInTouchLstRp.cs" />
