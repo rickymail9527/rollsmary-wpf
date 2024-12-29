@@ -2,6 +2,7 @@
 using RollsMary.Wcf.Behaviors;
 using RollsMary.Wcf.ResponseModels.UpdateClient;
 using System;
+using System.Collections.Generic;
 using System.ServiceModel;
 using System.ServiceModel.Web;
 
@@ -30,5 +31,15 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetProcessToken")]
         GetProcessTokenRp GetProcessToken();
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CheckExpireDays")]
+        int CheckExpireDays();
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/ValidateActionInToken")]
+        string ValidateToken(string token);
     }
 }

@@ -12,8 +12,8 @@ using RollsMary.Wcf.ExtendProcess;
 
 namespace RollsMary.Wcf.Inspectors {
     public class MessageInspector : IDispatchMessageInspector {
+        private readonly ILogger _log = LogManager.GetLogger("requestLogger");
         public object AfterReceiveRequest(ref Message request, IClientChannel channel, InstanceContext instanceContext) {
-            Logger _log = LogManager.GetLogger("requestLogger");
             LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
             theEvent.Properties["operationName"] = "MessageInspactor-ReceiveRequest";
             theEvent.Properties["action"] = request.Headers.Action.ToString();
@@ -29,14 +29,13 @@ namespace RollsMary.Wcf.Inspectors {
             LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
             theEvent.Properties["operationName"] = "MessageInspactor-SendReply";
             theEvent.Properties["duration"] = duration;
-            Logger _log = LogManager.GetLogger("requestLogger");
             _log.Log(theEvent);
         }
 
         private async Task InitSlowdownProcess(string requestURI) {
-            var appSettings = ConfigurationManager.AppSettings;
-            var connectionStrings = ConfigurationManager.ConnectionStrings;
-            ISlowdownProcess process = new SlowdownProcess(appSettings, connectionStrings);
+            //var appSettings = ConfigurationManager.AppSettings;
+            //var connectionStrings = ConfigurationManager.ConnectionStrings;
+            ISlowdownProcess process = new SlowdownProcess();
             await process.ProcessAsync(requestURI);
         }
     }

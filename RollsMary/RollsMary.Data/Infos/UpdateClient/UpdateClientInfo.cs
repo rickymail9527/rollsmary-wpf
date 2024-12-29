@@ -67,7 +67,7 @@ namespace RollsMary.Data.Infos.UpdateClient {
             }
             catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("RefreshProcessToken", _ex);
+                AcsUtils.WriteEvtLog(nameof(RefreshProcessToken), _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -87,7 +87,7 @@ namespace RollsMary.Data.Infos.UpdateClient {
             }
             catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetProcessToken", _ex);
+                AcsUtils.WriteEvtLog(nameof(GetProcessToken), _ex);
                 throw new Exception(_ex.Message);
             }
         }

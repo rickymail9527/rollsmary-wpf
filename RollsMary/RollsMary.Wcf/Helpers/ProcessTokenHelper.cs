@@ -7,7 +7,9 @@ using System.Threading.Tasks;
 using System.Web;
 using JWT;
 using JWT.Algorithms;
+using JWT.Exceptions;
 using JWT.Serializers;
+using NLog;
 using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Parameters;
 using Org.BouncyCastle.OpenSsl;
@@ -18,6 +20,7 @@ namespace RollsMary.Wcf.Helpers {
         private readonly string publicKey;
         private readonly string privateKeyFilePath;
         private const string issuer = "PNB Auth";
+        private readonly ILogger logger;
         public ProcessTokenHelper() {
             publicKey = @"﻿-----BEGIN PUBLIC KEY-----
                         MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2BFPAuRyOZU5ejUAbh0x
@@ -30,34 +33,45 @@ namespace RollsMary.Wcf.Helpers {
                         -----END PUBLIC KEY-----
                         ";
             privateKeyFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "process_token_key.pem");
+            logger = LogManager.GetLogger("requestLogger");
         }
-        private async Task<RSACryptoServiceProvider> CreateProvider(TextReader tr) {
-            AsymmetricCipherKeyPair keyPair;
+        private RSACryptoServiceProvider CreateProvider(TextReader tr, bool isPublicKey) {
             var pr = new PemReader(tr);
-            keyPair = (AsymmetricCipherKeyPair)pr.ReadObject();
-            var rsaParams = DotNetUtilities.ToRSAParameters((RsaPrivateCrtKeyParameters)keyPair.Private);
+            RSAParameters rsaParams;
             var provider = new RSACryptoServiceProvider();
-            provider.ImportParameters(rsaParams);
+            try {
+                if (!isPublicKey) {
+                    var keyPair = pr.ReadObject() as RsaPrivateCrtKeyParameters;
+                    rsaParams = DotNetUtilities.ToRSAParameters(keyPair);
+                }
+                else {
+                    var keyPair = pr.ReadObject() as AsymmetricKeyParameter;
+                    rsaParams = DotNetUtilities.ToRSAParameters((RsaKeyParameters)keyPair);
+                }
+                provider.ImportParameters(rsaParams);
+            }
+            catch (Exception ex) {
+                throw new Exception(ex.Message);
+            }
             return provider;
         }
-        private async Task<RSACryptoServiceProvider> GetPrivateKey() {
+        private RSACryptoServiceProvider GetPrivateKey() {
             RSACryptoServiceProvider provider;
             using (var sr = new StreamReader(privateKeyFilePath)) {
-                provider = await CreateProvider(sr);
+                provider = CreateProvider(sr, false);
             }
             return provider;
         }
 
-        private async Task<RSACryptoServiceProvider> GetPublicKey() {
+        private RSACryptoServiceProvider GetPublicKey() {
             RSACryptoServiceProvider provider;
             using (var sr = new StringReader(publicKey)) {
-                provider = await CreateProvider(sr);
+                provider = CreateProvider(sr, true);
             }
             return provider;
         }
 
         private IDictionary<string, object> JsonPayload(DateTimeOffset startDate, int expireDays = 30) {
-
             var payload = new Dictionary<string, object> {
                 { "iss",issuer},
                 { "sub","StarEmpire"},
@@ -72,19 +86,23 @@ namespace RollsMary.Wcf.Helpers {
             return payload;
         }
 
-        public async Task<string> GenerateToken(DateTimeOffset startDate, int expireDays = 30) {
-            var certificate = await GetPublicKey();
-            IJwtAlgorithm algorithm = new RS256Algorithm(certificate);
+        public string GenerateToken(DateTimeOffset startDate, int expireDays = 30) {
+            var certificate = GetPrivateKey();
+            IJwtAlgorithm algorithm = new RS256Algorithm(certificate, certificate);
             IJsonSerializer serializer = new JsonNetSerializer();
             IBase64UrlEncoder urlEncoder = new JwtBase64UrlEncoder();
             IJwtEncoder encoder = new JwtEncoder(algorithm, serializer, urlEncoder);
             const string key = null;
-            var token = encoder.Encode(JsonPayload(startDate, expireDays), key);
-            return token;
+            try {
+                var token = encoder.Encode(JsonPayload(startDate, expireDays), key);
+                return token;
+            }
+            catch (Exception ex) {
+                throw new Exception(ex.Message);
+            }
         }
-
-        public async Task<IDictionary<string, object>> DecrypteToken(string token) {
-            var certificate = await GetPrivateKey();
+        public IDictionary<string, object> DecrypteToken(string token) {
+            var certificate = GetPublicKey();
             IJsonSerializer serializer = new JsonNetSerializer();
             IDateTimeProvider provider = new UtcDateTimeProvider();
             IJwtValidator validator = new JwtValidator(serializer, provider);
@@ -92,7 +110,29 @@ namespace RollsMary.Wcf.Helpers {
             IJwtAlgorithm algorithm = new RS256Algorithm(certificate);
             IJwtDecoder decoder = new JwtDecoder(serializer, validator, urlEncoder, algorithm);
             const string key = null;
-            return decoder.DecodeToObject<IDictionary<string, object>>(token, key);
+            try {
+                var payload = decoder.DecodeToObject<IDictionary<string, object>>(token);
+                if (payload == null) {
+                    throw new Exception("not resolve payload");
+                }
+                return payload;
+            }
+            catch (TokenNotYetValidException) {
+                Console.WriteLine("Token is not valid yet");
+                throw new Exception("Token is not valid yet");
+            }
+            catch (TokenExpiredException) {
+                Console.WriteLine("Token has expired");
+                throw new Exception("Token has expired");
+            }
+            catch (SignatureVerificationException) {
+                Console.WriteLine("Token has invalid signature");
+                throw new Exception("Token has invalid signature");
+            }
+            catch (Exception ex) {
+                throw new Exception(ex.Message);
+            }
+
         }
     }
 }

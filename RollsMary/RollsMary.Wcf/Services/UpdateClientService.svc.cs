@@ -1,11 +1,13 @@
 ﻿//using RollsMary.Data.Infos.Core;
 
+using Newtonsoft.Json;
 using RollsMary.Data;
 using RollsMary.Data.DataContext.UpdateClientContext;
 using RollsMary.Data.Infos.UpdateClient;
 using RollsMary.Data.RequestModels.UpdateClient;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
+using RollsMary.Wcf.ExtendProcess;
 //using RollsMary.Data.DataContext.CoreContext;
 using RollsMary.Wcf.Helpers;
 using RollsMary.Wcf.ResponseModels.UpdateClient;
@@ -101,7 +103,7 @@ namespace RollsMary.Wcf.Services {
                 var info = new UpdateClientInfo();
                 var tokenHelper = new ProcessTokenHelper();
                 DateTimeOffset utcDate = pStartDate.ToUniversalTime();
-                token = tokenHelper.GenerateToken(utcDate, pExpireDays).Result;
+                token = tokenHelper.GenerateToken(utcDate, pExpireDays);
                 pRt.pProcessToken = token;
                 pRt.pSerialNumber = utcDate.ToUnixTimeSeconds();
                 result = info.RefreshProcessToken(pRt, ref pMsg);
@@ -115,7 +117,6 @@ namespace RollsMary.Wcf.Services {
 
         public GetProcessTokenRp GetProcessToken() {
             var rp = new GetProcessTokenRp();
-
             var pMsg = string.Empty;
             try {
                 var info = new UpdateClientInfo();
@@ -127,6 +128,42 @@ namespace RollsMary.Wcf.Services {
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
             }
             return rp;
+        }
+
+        public string ValidateToken(string token) {
+            var tokenHelper = new ProcessTokenHelper();
+            var payload = tokenHelper.DecrypteToken(token);
+            return JsonConvert.SerializeObject(payload);
+           
+        }
+
+        public int CheckExpireDays() {
+            int expireDays = 0;
+            var pMsg = string.Empty;
+            try {
+                var info = new UpdateClientInfo();
+                var result = info.GetProcessToken(ref pMsg);
+                var tokenHelper = new ProcessTokenHelper();
+                var payload = tokenHelper.DecrypteToken(result.ProcssToken);
+                var startDate = DateTimeOffset.Parse(payload["StartDate"].ToString());
+                var dueDate = DateTimeOffset.Parse(payload["DueDate"].ToString());
+                var currentDate = DateTimeOffset.UtcNow.ToUniversalTime();
+                int remainDays;
+                if (currentDate.CompareTo(startDate) < 0 || currentDate.CompareTo(result.DBSysDateTime.ToUniversalTime()) < 0) {
+                    expireDays = -10;
+                }
+                else if (currentDate.CompareTo(dueDate) > 0) {
+                    expireDays = currentDate.Subtract(dueDate).Days;
+                    expireDays = expireDays == 0 ? -1 : expireDays;
+                }
+                else {
+                    remainDays = dueDate.Subtract(currentDate).Days;
+                }
+            }
+            catch (Exception ex) {
+                throw new Exception(ex.Message);
+            }
+            return expireDays;
         }
     }
 }
