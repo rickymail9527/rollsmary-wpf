@@ -145,19 +145,18 @@ namespace RollsMary.Wcf.Services {
                 var result = info.GetProcessToken(ref pMsg);
                 var tokenHelper = new ProcessTokenHelper();
                 var payload = tokenHelper.DecrypteToken(result.ProcssToken);
-                var startDate = DateTimeOffset.Parse(payload["StartDate"].ToString());
-                var dueDate = DateTimeOffset.Parse(payload["DueDate"].ToString());
+                var expireDate = DateTimeOffset.FromUnixTimeSeconds(payload.exp).ToUniversalTime();
                 var currentDate = DateTimeOffset.UtcNow.ToUniversalTime();
                 int remainDays;
-                if (currentDate.CompareTo(startDate) < 0 || currentDate.CompareTo(result.DBSysDateTime.ToUniversalTime()) < 0) {
+                if (currentDate.CompareTo(result.DBSysDateTime.ToUniversalTime()) < 0) {
                     expireDays = -10;
                 }
-                else if (currentDate.CompareTo(dueDate) > 0) {
-                    expireDays = currentDate.Subtract(dueDate).Days;
+                else if (currentDate.CompareTo(expireDate) > 0) {
+                    expireDays = currentDate.Subtract(expireDate).Days;
                     expireDays = expireDays == 0 ? -1 : expireDays;
                 }
                 else {
-                    remainDays = dueDate.Subtract(currentDate).Days;
+                    remainDays = expireDate.Subtract(currentDate).Days;
                 }
             }
             catch (Exception ex) {

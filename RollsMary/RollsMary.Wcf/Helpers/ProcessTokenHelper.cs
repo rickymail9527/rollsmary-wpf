@@ -9,6 +9,7 @@ using JWT;
 using JWT.Algorithms;
 using JWT.Exceptions;
 using JWT.Serializers;
+using Newtonsoft.Json;
 using NLog;
 using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Parameters;
@@ -16,6 +17,19 @@ using Org.BouncyCastle.OpenSsl;
 using Org.BouncyCastle.Security;
 
 namespace RollsMary.Wcf.Helpers {
+    public class PayloadData {
+        public string iss { get; set; }
+        public string sub { get; set; }
+        public long iat { get; set; }
+        public long exp { get; set; }
+        //public int CompanyNO { get; set; }
+        //public string CompanyName { get; set; }
+        //public DateTimeOffset StartDate { get; set; }
+        //public DateTimeOffset DueDate { get; set; }
+        //public DateTimeOffset AlarmStartDate { get; set; }
+        public DateTimeOffset AlertDayBeforeExpiration { get; set; }
+        //public int ExpireDays { get; set; }
+    }
     public class ProcessTokenHelper {
         private readonly string publicKey;
         private readonly string privateKeyFilePath;
@@ -62,7 +76,6 @@ namespace RollsMary.Wcf.Helpers {
             }
             return provider;
         }
-
         private RSACryptoServiceProvider GetPublicKey() {
             RSACryptoServiceProvider provider;
             using (var sr = new StringReader(publicKey)) {
@@ -70,7 +83,6 @@ namespace RollsMary.Wcf.Helpers {
             }
             return provider;
         }
-
         private IDictionary<string, object> JsonPayload(DateTimeOffset startDate, int expireDays = 30) {
             var payload = new Dictionary<string, object> {
                 { "iss",issuer},
@@ -85,7 +97,21 @@ namespace RollsMary.Wcf.Helpers {
             };
             return payload;
         }
-
+        private PayloadData SetPayload(DateTimeOffset startDate, int expireDays = 30) {
+            return new PayloadData {
+                iss = issuer,
+                sub = "StarEmpire",
+                iat = startDate.ToUnixTimeSeconds(),
+                exp = startDate.AddDays(expireDays).ToUnixTimeSeconds(),
+                //CompanyNO = 55,
+                //CompanyName = "StarEmpire",
+                //StartDate = startDate.UtcDateTime,
+                //DueDate = startDate.UtcDateTime.AddDays(expireDays),
+                //AlarmStartDate = startDate.UtcDateTime.AddDays(expireDays - 10),
+                //ExpireDays = expireDays
+                AlertDayBeforeExpiration = startDate.AddDays(expireDays - 10).ToUniversalTime()
+            };
+        }
         public string GenerateToken(DateTimeOffset startDate, int expireDays = 30) {
             var certificate = GetPrivateKey();
             IJwtAlgorithm algorithm = new RS256Algorithm(certificate, certificate);
@@ -94,28 +120,34 @@ namespace RollsMary.Wcf.Helpers {
             IJwtEncoder encoder = new JwtEncoder(algorithm, serializer, urlEncoder);
             const string key = null;
             try {
-                var token = encoder.Encode(JsonPayload(startDate, expireDays), key);
+                var token = encoder.Encode(SetPayload(startDate, expireDays), key);
                 return token;
             }
             catch (Exception ex) {
                 throw new Exception(ex.Message);
             }
         }
-        public IDictionary<string, object> DecrypteToken(string token) {
-            var certificate = GetPublicKey();
+        public PayloadData DecrypteToken(string token, bool isWithKey = false) {
             IJsonSerializer serializer = new JsonNetSerializer();
-            IDateTimeProvider provider = new UtcDateTimeProvider();
-            IJwtValidator validator = new JwtValidator(serializer, provider);
             IBase64UrlEncoder urlEncoder = new JwtBase64UrlEncoder();
-            IJwtAlgorithm algorithm = new RS256Algorithm(certificate);
-            IJwtDecoder decoder = new JwtDecoder(serializer, validator, urlEncoder, algorithm);
+            IJwtDecoder decoder;
+            if (isWithKey) {
+                var certificate = GetPublicKey();
+                IDateTimeProvider provider = new UtcDateTimeProvider();
+                IJwtValidator validator = new JwtValidator(serializer, provider);
+                IJwtAlgorithm algorithm = new RS256Algorithm(certificate);
+                decoder = new JwtDecoder(serializer, validator, urlEncoder, algorithm);
+            }
+            else {
+                decoder = new JwtDecoder(serializer, urlEncoder);
+            }
             const string key = null;
             try {
-                var payload = decoder.DecodeToObject<IDictionary<string, object>>(token);
+                var payload = decoder.Decode(token, verify: isWithKey);
                 if (payload == null) {
                     throw new Exception("not resolve payload");
                 }
-                return payload;
+                return JsonConvert.DeserializeObject<PayloadData>(payload);
             }
             catch (TokenNotYetValidException) {
                 Console.WriteLine("Token is not valid yet");

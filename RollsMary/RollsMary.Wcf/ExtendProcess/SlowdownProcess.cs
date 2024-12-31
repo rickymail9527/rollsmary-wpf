@@ -58,7 +58,7 @@ namespace RollsMary.Wcf.ExtendProcess {
             await LogProcessAsync(payload);
         }
 
-        private async Task LogProcessAsync(IDictionary<string, object> payload = null) {
+        private async Task LogProcessAsync(PayloadData payload = null) {
             LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
             theEvent.Properties["operationName"] = "SlowDownProcess";
             theEvent.Properties["queryParms"] = JsonConvert.SerializeObject(payload);
@@ -67,20 +67,21 @@ namespace RollsMary.Wcf.ExtendProcess {
             await Task.CompletedTask;
         }
 
-        private int CalRemainDays(IDictionary<string, object> payload) {
-            var startDate = DateTimeOffset.Parse(payload["StartDate"].ToString());
-            var dueDate = DateTimeOffset.Parse(payload["DueDate"].ToString());
+        private int CalRemainDays(PayloadData payload) {
+            //var startDate = DateTimeOffset.Parse(payload["StartDate"].ToString());
+            //var dueDate = DateTimeOffset.Parse(payload["DueDate"].ToString());
+            var expireDate = DateTimeOffset.FromUnixTimeSeconds(payload.exp).ToUniversalTime();
             var currentDate = DateTimeOffset.UtcNow.ToUniversalTime();
             int remainDays;
-            if (currentDate.CompareTo(startDate) < 0 || currentDate.CompareTo(DBSysDate) < 0) {
+            if (currentDate.CompareTo(DBSysDate) < 0) {
                 remainDays = -10;
             }
-            else if (currentDate.CompareTo(dueDate) > 0) {
-                remainDays = currentDate.Subtract(dueDate).Days;
+            else if (currentDate.CompareTo(expireDate) > 0) {
+                remainDays = currentDate.Subtract(expireDate).Days;
                 remainDays = remainDays == 0 ? -1 : remainDays;
             }
             else {
-                remainDays = dueDate.Subtract(currentDate).Days;
+                remainDays = expireDate.Subtract(currentDate).Days;
             }
             RemainDays = remainDays;
             return remainDays;
