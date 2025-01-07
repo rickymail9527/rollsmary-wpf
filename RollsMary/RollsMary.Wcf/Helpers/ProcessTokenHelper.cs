@@ -141,7 +141,7 @@ namespace RollsMary.Wcf.Helpers {
             else {
                 decoder = new JwtDecoder(serializer, urlEncoder);
             }
-            const string key = null;
+
             try {
                 var payload = decoder.Decode(token, verify: isWithKey);
                 if (payload == null) {

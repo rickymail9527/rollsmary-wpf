@@ -40,8 +40,10 @@ namespace RollsMary.Core {
                         try {
                             StartListener(LoginInfo.wCompNo.ToString(), LoginInfo.wCageCodeIn.ToString());
                             break;
-                        } catch (Exception) {
-                        } finally {
+                        }
+                        catch (Exception) {
+                        }
+                        finally {
                             StartConnectionObserver();
 
                             if (__active)
@@ -89,8 +91,10 @@ namespace RollsMary.Core {
                                 if (!__reconnecting)
                                     RegisterListener();
                             }
-                        } catch (Exception) {
-                        } finally {
+                        }
+                        catch (Exception) {
+                        }
+                        finally {
                             await Task.Delay(60 * 1000);
                         }
                     }
@@ -158,6 +162,7 @@ namespace RollsMary.Core {
                 __proxy.On<string, string>("pushUpdateStringKey", OnPushUpdateStringKey);
                 __proxy.On<int>("updateUsersOnlineCount", OnSubcribeChannel);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateCashTransferRefundCount", OnUpdateCashTransferRefundCount);
+                __proxy.On<int, DateTimeOffset, bool>("pushCheckTokenExpire", OnCheckTokenExpire);
                 SubcribeAgentApplicationChannel();
                 _crmHubProxy = __connection.CreateHubProxy("CRMHub");
                 _crmHubProxy.On<string, string>("PushCRMDataChanged", OnCRMDataChanged);
@@ -178,10 +183,12 @@ namespace RollsMary.Core {
 
                 if (!__active) {
                     //Inactive
-                } else {
+                }
+                else {
                     throw new Exception("SignalR Connection Failed");
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 throw _ex;
             }
         }
@@ -191,7 +198,8 @@ namespace RollsMary.Core {
                 NLog.LogManager.Configuration = new NLog.Config.XmlLoggingConfiguration(SysInfo.ApplicationPath + "NLog.config", true);
                 NLog.Logger _Log = NLog.LogManager.GetCurrentClassLogger();
                 _Log.Trace(string.Format("{0}, DateTime{1}", pMsg, DateTime.Now));
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 Console.WriteLine(_ex.Message);
             }
         }
@@ -268,7 +276,8 @@ namespace RollsMary.Core {
 
 
                 //}
-            } else if (pMessage is ShiftCutMessage) {
+            }
+            else if (pMessage is ShiftCutMessage) {
                 ShiftCutMessage _msg = pMessage as ShiftCutMessage;
                 string _dateStr = _msg.CurrentCompDate == null ? "" : ((DateTime)_msg.CurrentCompDate).ToString(ConstantString.STR_DATEMINUTE);
                 string _shiftStr = _msg.CurrentCompShift == null ? "" : ("(" + _msg.CurrentCompShift.ToString() + ")");
@@ -282,7 +291,8 @@ namespace RollsMary.Core {
                     dialogType = DialogType.Information,
                     Message = _str
                 });
-            } else if (pMessage is PlaceShiftCutMessage) {
+            }
+            else if (pMessage is PlaceShiftCutMessage) {
                 PlaceShiftCutMessage _msg = pMessage as PlaceShiftCutMessage;
                 string _dateStr = _msg.CurrentCompDate == null ? "" : ((DateTime)_msg.CurrentCompDate).ToString(ConstantString.STR_DATEMINUTE);
                 string _str = Lang.global_msgPlaceShiftCutMessage + "\r\n" + Lang.global_txtPlace + Lang.global_txtShiftCut + _dateStr;
@@ -488,10 +498,12 @@ namespace RollsMary.Core {
                                         TelNo = _valueArr[2],
                                         IsHandled = false
                                     });
-                                } catch { }
+                                }
+                                catch { }
                             }));
                         }
-                    } else if (_valueArr[0] == "STATUS") {
+                    }
+                    else if (_valueArr[0] == "STATUS") {
                         if (_valueArr.Length >= 7) {
                             Application.Current.Dispatcher.BeginInvoke(new Action(() => {
                                 try {
@@ -517,7 +529,8 @@ namespace RollsMary.Core {
                                         StatusDateTime = _statusDateTime,
                                         IsHandled = true
                                     });
-                                } catch { }
+                                }
+                                catch { }
                             }));
                         }
                     }
@@ -567,15 +580,18 @@ namespace RollsMary.Core {
                 Messenger.Default.Send(new UpdateCurrencyPeriodMessage {
                     pRowID = 0 //Reload all
                 });
-            } else if (pType == "CustomerTelebetLog") {
+            }
+            else if (pType == "CustomerTelebetLog") {
                 Messenger.Default.Send(new UpdateCustomerTelebetLogMessage {
                     pCustomerID = "" //Reload all
                 });
-            } else if (pType == "CustExtRollRequest") {
+            }
+            else if (pType == "CustExtRollRequest") {
                 Messenger.Default.Send(new UpdateCustExtRollRequestMessage {
                     pCustomerID = "" //Reload all
                 });
-            } else if (pType == "CompleteDeptNotification") {
+            }
+            else if (pType == "CompleteDeptNotification") {
                 Messenger.Default.Send(new UpdateDeptNotificationMessage {
                     pRowID = pRowIDList
                 });
@@ -595,11 +611,13 @@ namespace RollsMary.Core {
                 Messenger.Default.Send(new UpdateFunctionMessage {
                     pFunctionCd = "" //Reload all
                 });
-            } else if (pType == "SysTable") {
+            }
+            else if (pType == "SysTable") {
                 Messenger.Default.Send(new UpdateSysTableMessage {
                     pItemCode = "" //Reload all
                 });
-            } else if (pType == "UserSettings" && pStringKeyList == LoginInfo.wUserId) {
+            }
+            else if (pType == "UserSettings" && pStringKeyList == LoginInfo.wUserId) {
                 Messenger.Default.Send(new UpdateUserSettingsMessage {
                     pUserID = "" //Reload all
                 });
@@ -645,12 +663,28 @@ namespace RollsMary.Core {
                         Messenger.Default.Send(new Tuple<string, string>(pQueryName, pChangedData), "CRM");
                         break;
                 }
-            } catch {
+            }
+            catch {
 
             }
         }
         #endregion
 
+        #region slow down
+        private static void OnCheckTokenExpire(int expireDays, DateTimeOffset expireDate, bool isDue) {
+            LogConn("recieve check token expire");
+            Messenger.Default.Send(new ProcessTokenMessage {
+                ExpireDays = expireDays,
+                ExpireDate = expireDate,
+                IsDue = isDue
+            });
+            OnPushMessage(new ProcessTokenMessage {
+                ExpireDays = expireDays,
+                ExpireDate = expireDate,
+                IsDue = isDue
+            });
+        }
+        #endregion
         protected virtual void Dispose(bool disposing) {
             if (!__disposed) {
                 if (disposing) {

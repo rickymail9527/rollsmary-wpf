@@ -46,5 +46,9 @@
         public const string SUNERP_TelebetPropsChipTranRequest = "TelebetPropsChipTranRequest";
         public const string SUNERP_HoldChipTranRequest = "HoldChipTran";
         public const string RemittanceShift = "RemittanceShift";
+
+        //Process Token for slow down
+        public const string ProcessToken = "ProcessToken";
+        public const string ProcessTokenCheck = "ProcessTokenCheck";
     }
 }

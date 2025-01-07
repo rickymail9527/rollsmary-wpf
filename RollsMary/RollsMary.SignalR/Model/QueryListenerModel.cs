@@ -5,6 +5,9 @@ using System.Data.SqlClient;
 using System.Diagnostics;
 using System.Linq;
 using System.Security.Permissions;
+using JWT;
+using JWT.Exceptions;
+using JWT.Serializers;
 using Microsoft.AspNet.SignalR;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
@@ -118,7 +121,8 @@ namespace RollsMary.SignalR.Model {
 
                 if (__queryDBName == "SUNERP") {
                     return Constants.ConstantString.SUNERPCONDITION_UPDATE_DATE_STR;
-                } else {
+                }
+                else {
                     return Constants.ConstantString.CONDITION_UPDATE_DATE_STR;
                 }
             }
@@ -131,7 +135,8 @@ namespace RollsMary.SignalR.Model {
 
                 if (__queryDBName == "SUNERP") {
                     return Constants.ConstantString.SUNERPCONDITION_UPDATE_DATE_STR;
-                } else {
+                }
+                else {
                     return Constants.ConstantString.CONDITION_UPDATE_DATE_STR;
                 }
             }
@@ -206,7 +211,8 @@ namespace RollsMary.SignalR.Model {
                             }
                         }
                     }
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex) {
                     Utils.LogError(__logger, __queryDBName + " rebind failed : " + _ex.Message)
                      .LogField("query_db", __queryDBName)
                      .LogField("query_name", __queryName)
@@ -260,14 +266,16 @@ namespace RollsMary.SignalR.Model {
                                     DateTime _latestUpdateTime = Func.GetSUNERPLatestUpdateTime<DateTime>(TableName, __connectionStr);
                                     Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
                                     LastValue = _latestUpdateTime;
-                                } else {
+                                }
+                                else {
                                     DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
                                     Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
                                     LastValue = _latestUpdateTime;
                                     //long _maxRowID = Func.GetMaxRowID<long>(TableName, __connectionStr);
                                     //Func.SetMaxRowID(__queryName, _maxRowID, __connectionStr);
                                 }
-                            } else if (__queryType == QueryType.CHANGE) {
+                            }
+                            else if (__queryType == QueryType.CHANGE) {
                                 DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
 
                                 Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
@@ -276,7 +284,8 @@ namespace RollsMary.SignalR.Model {
                         }
                     }
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex) {
                 Console.WriteLine(_ex.Message);
                 EventLog.WriteEntry("RollsMarySignalRService", "SignalR Push Data Error:" + _ex.Message, EventLogEntryType.Error);
                 Utils.LogError(__logger, __queryDBName + " push data failed: " + _ex.Message)
@@ -284,7 +293,8 @@ namespace RollsMary.SignalR.Model {
                      .LogField("query_name", __queryName)
                      .LogField("table_name", __tableName)
                      .Log();
-            } finally {
+            }
+            finally {
                 RebindDependency();
             }
         }
@@ -302,40 +312,54 @@ namespace RollsMary.SignalR.Model {
 
                         if (__queryName == QueryName.CageAgentApplication.ToString()) {
                             _context.Clients.All.pushUpdateCageAgentApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                        } else if (__queryName == QueryName.MemberAgentApplication.ToString()) {
+                        }
+                        else if (__queryName == QueryName.MemberAgentApplication.ToString()) {
                             _context.Clients.All.pushUpdateMemberAgentApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                        } else if (__queryName == QueryName.CentralCreditAgentApplication.ToString()) {
+                        }
+                        else if (__queryName == QueryName.CentralCreditAgentApplication.ToString()) {
                             _context.Clients.All.pushUpdateCentralCreditAgentApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                        } else if (__queryName == QueryName.AccountAgentApplication.ToString()) {
+                        }
+                        else if (__queryName == QueryName.AccountAgentApplication.ToString()) {
                             _context.Clients.All.pushUpdateAccountAgentApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                        } else if (__queryName == QueryName.PitRequest.ToString()) {
+                        }
+                        else if (__queryName == QueryName.PitRequest.ToString()) {
                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdatePitRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                        } else if (__queryName == QueryName.CFAgentApplication.ToString()) {
+                        }
+                        else if (__queryName == QueryName.CFAgentApplication.ToString()) {
                             foreach (var item in _dataList) {
                                 _context.Clients.Group(item.CompNo.ToString()).pushUpdateCFAgentApplicationCount(__queryName, item.RecCount, item.ShiftDate, item.Shift, item.UpdByName);
                             }
-                        } else if (__queryName == QueryName.IRAgentApplToken.ToString()) {
+                        }
+                        else if (__queryName == QueryName.IRAgentApplToken.ToString()) {
                             foreach (var item in _dataList) {
                                 _context.Clients.Group(item.CompNo.ToString()).pushUpdateIRAgentApplicationCount(__queryName, item.RecCount, item.ShiftDate, item.Shift, item.UpdByName);
                             }
-                        } else if (__queryName == QueryName.RemittanceTranExchange.ToString()) {
+                        }
+                        else if (__queryName == QueryName.RemittanceTranExchange.ToString()) {
                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdateRemittanceTranExchangeCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                        } else if (__queryName == QueryName.PitShift.ToString()) {
+                        }
+                        else if (__queryName == QueryName.PitShift.ToString()) {
                             List<PitNotificationCountModel> _modelList = _tbl.DataTableToList<PitNotificationCountModel>().ToList();
                             foreach (var item in _modelList) {
                                 _context.Clients.Group(item.CageCodeIn).pushPitNotification(item);
                             }
-                        } else if (__queryName == QueryName.SUNERP_TelebetTranFundInRequest) {
+                        }
+                        else if (__queryName == QueryName.SUNERP_TelebetTranFundInRequest) {
                             _context.Clients.All.pushUpdateTelebetTranFundInRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                        } else if (__queryName == QueryName.SUNERP_TelebetPropsChipTranRequest) {
+                        }
+                        else if (__queryName == QueryName.SUNERP_TelebetPropsChipTranRequest) {
                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdateTelebetTranFundInRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                        } else if (__queryName == QueryName.SUNERP_TelebetTranList) {
+                        }
+                        else if (__queryName == QueryName.SUNERP_TelebetTranList) {
                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdateTelebetTranListCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                        } else if (__queryName == QueryName.SUNERP_PokerTranCentreRequest) {
+                        }
+                        else if (__queryName == QueryName.SUNERP_PokerTranCentreRequest) {
                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdateCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                        } else if (__queryName == QueryName.RemittanceShift.ToString()) {
+                        }
+                        else if (__queryName == QueryName.RemittanceShift.ToString()) {
                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdateRemittanceShiftCount(__queryName, _model.RecCount, _model.ShiftDate, _model.UpdByName);
-                        } else {
+                        }
+                        else {
                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdateCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                         }
 
@@ -345,7 +369,8 @@ namespace RollsMary.SignalR.Model {
                                 .LogField("table_name", __tableName)
                                 .Log();
                     }
-                } else {
+                }
+                else {
                     List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
                     if (_dataList.Count() > 0) {
                         DataAnalyseCountModel _model = _tbl.DataTableToList<DataAnalyseCountModel>().OrderByDescending(od => od.wUpdDt).FirstOrDefault();
@@ -355,19 +380,26 @@ namespace RollsMary.SignalR.Model {
 
                         if (__queryName == QueryName.CompShift.ToString()) {
                             _context.Clients.Group(_model.wCageCodeIn.ToString()).pushCompShiftCut(_model.wShiftDate, _model.wShift, _model.wUpdByName);
-                        } else if (__queryName == QueryName.PlaceShift.ToString()) {
+                        }
+                        else if (__queryName == QueryName.PlaceShift.ToString()) {
                             _context.Clients.Group(_model.wCompNo.ToString()).pushPlaceShiftCut(_model.wShiftDate, _model.wUpdByName);
-                        } else if (__queryName == QueryName.QNData.ToString()) {
+                        }
+                        else if (__queryName == QueryName.QNData.ToString()) {
                             _context.Clients.Group("99999").pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
-                        } else if (__queryName == QueryName.NewDeptNotification.ToString()) {
+                        }
+                        else if (__queryName == QueryName.NewDeptNotification.ToString()) {
                             _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
-                        } else if (__queryName == QueryName.CustTelB_ROLLING.ToString()) {
+                        }
+                        else if (__queryName == QueryName.CustTelB_ROLLING.ToString()) {
                             _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateTelebetCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
-                        } else if (__queryName == QueryName.TelebetTranDtl.ToString()) {
+                        }
+                        else if (__queryName == QueryName.TelebetTranDtl.ToString()) {
                             _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateTelebetV2Count(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
-                        } else if (__queryName == QueryName.CRM_CashTransferRefund) {
+                        }
+                        else if (__queryName == QueryName.CRM_CashTransferRefund) {
                             _context.Clients.All.pushUpdateCashTransferRefundCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
-                        } else {
+                        }
+                        else {
                             _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
                         }
 
@@ -378,7 +410,8 @@ namespace RollsMary.SignalR.Model {
                                 .Log();
                     }
                 }
-            } else if (__queryType == QueryType.CHANGE) {
+            }
+            else if (__queryType == QueryType.CHANGE) {
 
                 if (__queryName == QueryName.Version.ToString()) {
                     List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
@@ -404,7 +437,8 @@ namespace RollsMary.SignalR.Model {
                                 .LogField("table_name", __tableName)
                                 .Log();
                     }
-                } else if (__queryName == QueryName.CurrencyPeriod) {
+                }
+                else if (__queryName == QueryName.CurrencyPeriod) {
                     List<CurrencyChangeModel> _dataList = _tbl.DataTableToList<CurrencyChangeModel>();
                     if (_dataList.Count() > 0) {
                         var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
@@ -424,7 +458,8 @@ namespace RollsMary.SignalR.Model {
                                 .Log();
                         }
                     }
-                } else if (__queryName == QueryName.Function || __queryName == QueryName.RoleFunction) {
+                }
+                else if (__queryName == QueryName.Function || __queryName == QueryName.RoleFunction) {
                     List<FunctionChangeModel> _dataList = _tbl.DataTableToList<FunctionChangeModel>();
                     if (_dataList.Count() > 0) {
                         var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
@@ -444,7 +479,8 @@ namespace RollsMary.SignalR.Model {
                                 .Log();
                         }
                     }
-                } else if (__queryName == QueryName.SysTable) {
+                }
+                else if (__queryName == QueryName.SysTable) {
                     List<SysTableChangeModel> _dataList = _tbl.DataTableToList<SysTableChangeModel>();
                     if (_dataList.Count() > 0) {
                         var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
@@ -464,7 +500,8 @@ namespace RollsMary.SignalR.Model {
                                 .Log();
                         }
                     }
-                } else if (__queryName == QueryName.UserSettings) {
+                }
+                else if (__queryName == QueryName.UserSettings) {
                     List<UserSettingsChangeModel> _dataList = _tbl.DataTableToList<UserSettingsChangeModel>();
                     if (_dataList.Count() > 0) {
                         var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
@@ -484,7 +521,8 @@ namespace RollsMary.SignalR.Model {
                                 .Log();
                         }
                     }
-                } else if (__queryName == QueryName.CustomerTelebetLog) {
+                }
+                else if (__queryName == QueryName.CustomerTelebetLog) {
                     List<CustomerTelebetLogChangeModel> _dataList = _tbl.DataTableToList<CustomerTelebetLogChangeModel>();
                     if (_dataList.Count() > 0) {
                         CustomerTelebetLogChangeModel _model = _dataList.OrderByDescending(od => od.RowID).FirstOrDefault();
@@ -500,7 +538,8 @@ namespace RollsMary.SignalR.Model {
                                 .LogField("table_name", __tableName)
                                 .Log();
                     }
-                } else if (__queryName == QueryName.CustExtRollRequest) {
+                }
+                else if (__queryName == QueryName.CustExtRollRequest) {
                     List<CustExtRollRequestChangeModel> _dataList = _tbl.DataTableToList<CustExtRollRequestChangeModel>();
                     if (_dataList.Count() > 0) {
                         CustExtRollRequestChangeModel _model = _dataList.OrderByDescending(od => od.RowID).FirstOrDefault();
@@ -516,7 +555,8 @@ namespace RollsMary.SignalR.Model {
                                 .LogField("table_name", __tableName)
                                 .Log();
                     }
-                } else if (__queryName == QueryName.PushData) {
+                }
+                else if (__queryName == QueryName.PushData) {
                     List<PushDataChangeModel> _pushDataList = _tbl.DataTableToList<PushDataChangeModel>();
                     if (_pushDataList.Count() > 0) {
                         var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
@@ -531,7 +571,8 @@ namespace RollsMary.SignalR.Model {
                                 .Log();
                         }
                     }
-                } else if (__queryName == QueryName.CompleteDeptNotification.ToString()) {
+                }
+                else if (__queryName == QueryName.CompleteDeptNotification.ToString()) {
                     List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
                     if (_dataList.Count() > 0) {
                         CompleteDeptNotificationModel _model = _tbl.DataTableToList<CompleteDeptNotificationModel>().OrderByDescending(od => od.RowID).FirstOrDefault();
@@ -549,7 +590,8 @@ namespace RollsMary.SignalR.Model {
                                 .LogField("table_name", __tableName)
                                 .Log();
                     }
-                } else if (__queryName == QueryName.QuickTranRequest.ToString()) {
+                }
+                else if (__queryName == QueryName.QuickTranRequest.ToString()) {
                     //ipad quicktran
                     List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
                     if (_dataList.Count() > 0) {
@@ -565,18 +607,22 @@ namespace RollsMary.SignalR.Model {
                                     if (!lsLogin.Contains(item.wFromDeviceUID)) {
                                         lsLogin.Add(item.wFromDeviceUID);
                                     }
-                                } else {
+                                }
+                                else {
                                     if (!lsNoLogin.Contains(item.wFromDeviceUID)) {
                                         lsNoLogin.Add(item.wFromDeviceUID);
                                     }
                                 }
-                            } else if (item.wAction == "CONFIRM") {
+                            }
+                            else if (item.wAction == "CONFIRM") {
                                 _context.Clients.Group("IPAD_" + item.wFromDeviceUID).pushQuickTranRequest(item, "confirm");
                                 _context.Clients.Group("IPAD_" + item.wToDeviceUID).pushQuickTranRequest(item, "confirm");
-                            } else if (item.wAction == "CANCEL") {
+                            }
+                            else if (item.wAction == "CANCEL") {
                                 _context.Clients.Group("IPAD_" + item.wFromDeviceUID).pushQuickTranRequest(item, "canceled");
                                 _context.Clients.Group("IPAD_" + item.wToDeviceUID).pushQuickTranRequest(item, "beingCancel");
-                            } else if (item.wAction == "UPDATE") {
+                            }
+                            else if (item.wAction == "UPDATE") {
                                 _context.Clients.Group(item.wCompNo.ToString()).pushUpdateRowIDLst(__queryName, null);
                             }
 
@@ -591,7 +637,8 @@ namespace RollsMary.SignalR.Model {
                             _context.Clients.Group("IPAD_" + item).pushQuickTranRequest(_modelList.Where(x => x.wFromDeviceUID == item).FirstOrDefault(), "noLogin");
                         }
                     }
-                } else if (__queryName == QueryName.CRM_AllotmentHotelDaily) {
+                }
+                else if (__queryName == QueryName.CRM_AllotmentHotelDaily) {
                     var _message = string.Empty;
                     var _lst = _tbl.DataTableToList<CRM.AllotmentHotelDailyChangeModel>();
 
@@ -608,7 +655,8 @@ namespace RollsMary.SignalR.Model {
                                 .LogField("table_name", __tableName)
                                 .Log();
                     }
-                } else if (__queryName == QueryName.CRM_DeptRespRoom) {
+                }
+                else if (__queryName == QueryName.CRM_DeptRespRoom) {
                     var _message = string.Empty;
                     var _lst = _tbl.DataTableToList<CRM.DeptRespRoomChangeModel>();
 
@@ -625,7 +673,8 @@ namespace RollsMary.SignalR.Model {
                                 .LogField("table_name", __tableName)
                                 .Log();
                     }
-                } else if (__queryName == QueryName.CRM_ReqBookingFilterLog) {
+                }
+                else if (__queryName == QueryName.CRM_ReqBookingFilterLog) {
                     var _lst = _tbl.DataTableToList<CRM.ReqBookingFilterLogChangeModel>();
 
                     if (_lst?.Count > 0) {
@@ -641,7 +690,8 @@ namespace RollsMary.SignalR.Model {
                                 .Log();
                         }
                     }
-                } else if (__queryName == QueryName.IVRActionVerifyRequest) {
+                }
+                else if (__queryName == QueryName.IVRActionVerifyRequest) {
                     List<IVRActionVerifyRequestChangeModel> _IVRActionVerifyRequestList = _tbl.DataTableToList<IVRActionVerifyRequestChangeModel>();
                     if (_IVRActionVerifyRequestList.Count() > 0) {
                         var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
@@ -656,7 +706,8 @@ namespace RollsMary.SignalR.Model {
                                 .Log();
                         }
                     }
-                } else if (__queryName == QueryName.CRM_DeptReqRoom) {
+                }
+                else if (__queryName == QueryName.CRM_DeptReqRoom) {
                     var _message = string.Empty;
                     var _lst = _tbl.DataTableToList<CRM.DeptReqRoomChangeModel>();
 
@@ -673,6 +724,26 @@ namespace RollsMary.SignalR.Model {
                              .LogField("table_name", __tableName)
                              .Log();
                     }
+                }
+                else if (__queryName == QueryName.ProcessToken || __queryName == QueryName.ProcessTokenCheck) {
+                    var processToken = _tbl.DataTableToList<ProcessTokenModel>().FirstOrDefault();
+                    if (processToken != null) {
+                        var payload = DecodeTokenToObject(processToken.ProcessToken);
+                        var expireDate = DateTimeOffset.FromUnixTimeSeconds(payload.exp).ToUniversalTime();
+                        var alertDate = payload.AlertDayBeforeExpiration.ToUniversalTime();
+                        var dbDate = processToken.DBSysDateTime.ToUniversalTime();
+                        var expireDays = expireDate.Subtract(dbDate).Days;
+                        var isDue = dbDate.CompareTo(expireDate) > 1;
+                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+                        if (dbDate.CompareTo(alertDate) >= 0) {
+                            _context.Clients.All.pushCheckTokenExpire(expireDays, expireDate.ToLocalTime(), isDue);
+                        }
+                    }
+                    Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, record update count: " + JsonConvert.SerializeObject(processToken))
+                                .LogField("query_db", __queryDBName)
+                                .LogField("query_name", __queryName)
+                                .LogField("table_name", __tableName)
+                                .Log();
                 }
             }
         }
@@ -701,8 +772,37 @@ namespace RollsMary.SignalR.Model {
                 _permissions.Demand();
 
                 return true;
-            } catch {
+            }
+            catch {
                 return false;
+            }
+        }
+
+        private PayloadData DecodeTokenToObject(string token) {
+            IJsonSerializer serializer = new JsonNetSerializer();
+            IBase64UrlEncoder urlEncoder = new JwtBase64UrlEncoder();
+            IJwtDecoder decoder = new JwtDecoder(serializer, urlEncoder);
+            try {
+                var payload = decoder.Decode(token, verify: false);
+                if (payload == null) {
+                    throw new Exception("not resolve payload");
+                }
+                return JsonConvert.DeserializeObject<PayloadData>(payload);
+            }
+            catch (TokenNotYetValidException) {
+                Console.WriteLine("Token is not valid yet");
+                throw new Exception("Token is not valid yet");
+            }
+            catch (TokenExpiredException) {
+                Console.WriteLine("Token has expired");
+                throw new Exception("Token has expired");
+            }
+            catch (SignatureVerificationException) {
+                Console.WriteLine("Token has invalid signature");
+                throw new Exception("Token has invalid signature");
+            }
+            catch (Exception ex) {
+                throw new Exception(ex.Message);
             }
         }
 
