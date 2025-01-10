@@ -33,7 +33,7 @@ namespace RollsMary.Data.DataContext.UpdateClientContext
     #endregion
 		
 		public UpdateClientDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString4, mappingSource)
 		{
 			OnCreated();
 		}
@@ -76,18 +76,18 @@ namespace RollsMary.Data.DataContext.UpdateClientContext
 			return ((ISingleResult<GetEndPointByCageCodeInResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetProcessToken")]
-		public ISingleResult<GetProcessTokenResult> GetProcessToken()
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
-			return ((ISingleResult<GetProcessTokenResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.RefreshProcessToken")]
 		public ISingleResult<RefreshProcessTokenResult> RefreshProcessToken([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pSerialNumber, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(3000)")] string pProcessToken)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSerialNumber, pProcessToken);
 			return ((ISingleResult<RefreshProcessTokenResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetProcessToken")]
+		public ISingleResult<GetProcessTokenResult> GetProcessToken([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pLatestUpdateTime)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLatestUpdateTime);
+			return ((ISingleResult<GetProcessTokenResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -215,68 +215,6 @@ namespace RollsMary.Data.DataContext.UpdateClientContext
 		}
 	}
 	
-	public partial class GetProcessTokenResult
-	{
-		
-		private System.DateTimeOffset _DBSysDateTime;
-		
-		private System.Nullable<long> _SerialNumber;
-		
-		private string _ProcssToken;
-		
-		public GetProcessTokenResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DBSysDateTime", DbType="DateTimeOffset NOT NULL")]
-		public System.DateTimeOffset DBSysDateTime
-		{
-			get
-			{
-				return this._DBSysDateTime;
-			}
-			set
-			{
-				if ((this._DBSysDateTime != value))
-				{
-					this._DBSysDateTime = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SerialNumber", DbType="BigInt")]
-		public System.Nullable<long> SerialNumber
-		{
-			get
-			{
-				return this._SerialNumber;
-			}
-			set
-			{
-				if ((this._SerialNumber != value))
-				{
-					this._SerialNumber = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProcssToken", DbType="NVarChar(3000)")]
-		public string ProcssToken
-		{
-			get
-			{
-				return this._ProcssToken;
-			}
-			set
-			{
-				if ((this._ProcssToken != value))
-				{
-					this._ProcssToken = value;
-				}
-			}
-		}
-	}
-	
 	public partial class RefreshProcessTokenResult
 	{
 		
@@ -334,6 +272,68 @@ namespace RollsMary.Data.DataContext.UpdateClientContext
 				if ((this._ProcssToken != value))
 				{
 					this._ProcssToken = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetProcessTokenResult
+	{
+		
+		private System.DateTimeOffset _DBSysDateTime;
+		
+		private System.Nullable<long> _SerialNumber;
+		
+		private string _ProcessToken;
+		
+		public GetProcessTokenResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DBSysDateTime", DbType="DateTimeOffset NOT NULL")]
+		public System.DateTimeOffset DBSysDateTime
+		{
+			get
+			{
+				return this._DBSysDateTime;
+			}
+			set
+			{
+				if ((this._DBSysDateTime != value))
+				{
+					this._DBSysDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SerialNumber", DbType="BigInt")]
+		public System.Nullable<long> SerialNumber
+		{
+			get
+			{
+				return this._SerialNumber;
+			}
+			set
+			{
+				if ((this._SerialNumber != value))
+				{
+					this._SerialNumber = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProcessToken", DbType="NVarChar(3000)")]
+		public string ProcessToken
+		{
+			get
+			{
+				return this._ProcessToken;
+			}
+			set
+			{
+				if ((this._ProcessToken != value))
+				{
+					this._ProcessToken = value;
 				}
 			}
 		}

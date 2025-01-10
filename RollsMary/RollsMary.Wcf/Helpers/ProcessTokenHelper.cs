@@ -34,20 +34,19 @@ namespace RollsMary.Wcf.Helpers {
         private readonly string publicKey;
         private readonly string privateKeyFilePath;
         private const string issuer = "PNB Auth";
-        private readonly ILogger logger;
+        private readonly ILogger logger = LogManager.GetLogger("requestLogger");
         public ProcessTokenHelper() {
-            publicKey = @"﻿-----BEGIN PUBLIC KEY-----
-                        MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2BFPAuRyOZU5ejUAbh0x
-                        9L8XnnYrvvV8O0BVjy7FWnZIuGxPh2zmLcHFYw+QO7i32Og4D7z03PpqExm1PbSG
-                        M9ZxFy24bhFbu1S9u8l4rW1WIcxzXgSF/fnu8KUVHEZRJ1eJCOw2NPvxv+YuZkX0
-                        8X+qlb8gCayHtDSzd6pomDbtqUq2qfU8XWx87uA9P7QPn2e/s+8JLs2cv2YnjV2X
-                        GF1iPNwADeF2O7Lc3QWzXYqg6c15SXSKnX1l8E6L4wsl6jC3+znZ3jwo7T9/c4yE
-                        NUmZT2ZTLCHwzmpWsT76V7J9eQ9D+gy0FPQkMqqFkAPQgUHyUx02BbaP3ltqZIWg
-                        hwIDAQAB
-                        -----END PUBLIC KEY-----
+            publicKey = @"-----BEGIN PUBLIC KEY-----
+                            MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvfRNM5JqIh0wmhDFzwMN
+                            BaCYr9NOA2kTS80KAntuKoedL3sMQLtsZANV3cXD1Jd59nhI0ayCpWL8ZF2ldSo/
+                            62kn0yutlqydTVrDvUIeQHwNZaMSWyKJSIvHB5hXDb7DCVRcuDwhVB/0u/YO8CI3
+                            FBDENZiWjg2SWBSKRtzHY/CgLGsToRMNu8aNLl0qHp21WBL8v2rwZ8ZjkepMgX6R
+                            jzhQnMd5RDgO+Njks2RcqrIgKm5+y1opRHrvdzcoZb57V22PKLzFWtCrQVbVbaE2
+                            fUzaHDRsaC6iaaRMgEptM5WoXLSyif10F0/KVhCYxnVbK7i+y06gMT4uG1JJ3BIW
+                            OQIDAf/h
+                            -----END PUBLIC KEY-----
                         ";
             privateKeyFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "process_token_key.pem");
-            logger = LogManager.GetLogger("requestLogger");
         }
         private RSACryptoServiceProvider CreateProvider(TextReader tr, bool isPublicKey) {
             var pr = new PemReader(tr);
@@ -131,6 +130,9 @@ namespace RollsMary.Wcf.Helpers {
             IJsonSerializer serializer = new JsonNetSerializer();
             IBase64UrlEncoder urlEncoder = new JwtBase64UrlEncoder();
             IJwtDecoder decoder;
+            LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
+            theEvent.Properties["operationName"] = nameof(ProcessTokenHelper);
+            PayloadData payload = null;
             if (isWithKey) {
                 var certificate = GetPublicKey();
                 IDateTimeProvider provider = new UtcDateTimeProvider();
@@ -143,26 +145,41 @@ namespace RollsMary.Wcf.Helpers {
             }
 
             try {
-                var payload = decoder.Decode(token, verify: isWithKey);
-                if (payload == null) {
-                    throw new Exception("not resolve payload");
+                var result = decoder.Decode(token, verify: isWithKey);
+                if (result == null) {
+                    //throw new Exception("not resolve payload");
+                    theEvent.Properties["token_valid"] = "payload is null";
                 }
-                return JsonConvert.DeserializeObject<PayloadData>(payload);
+                payload = JsonConvert.DeserializeObject<PayloadData>(result);
+                theEvent.Properties["token_valid"] = "OK";
+                logger.Log(theEvent);
+                return payload;
             }
             catch (TokenNotYetValidException) {
                 Console.WriteLine("Token is not valid yet");
-                throw new Exception("Token is not valid yet");
+                //throw new Exception("Token is not valid yet");
+                theEvent.Properties["token_valid"] = "Token is not valid yet";
+                return payload;
             }
             catch (TokenExpiredException) {
                 Console.WriteLine("Token has expired");
-                throw new Exception("Token has expired");
+                //throw new Exception("Token has expired");
+                theEvent.Properties["token_valid"] = "Token has expired";
+                logger.Error(theEvent);
+                return payload;
             }
             catch (SignatureVerificationException) {
                 Console.WriteLine("Token has invalid signature");
-                throw new Exception("Token has invalid signature");
+                theEvent.Properties["token_valid"] = "Token has invalid signature";
+                //throw new Exception("Token has invalid signature");
+                logger.Error(theEvent);
+                return payload;
             }
             catch (Exception ex) {
-                throw new Exception(ex.Message);
+                //throw new Exception(ex.Message);
+                theEvent.Properties["token_valid"] = "ex";
+                logger.Error(theEvent);
+                return payload;
             }
 
         }

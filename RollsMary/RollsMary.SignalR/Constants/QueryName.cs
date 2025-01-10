@@ -50,5 +50,7 @@
         //Process Token for slow down
         public const string ProcessToken = "ProcessToken";
         public const string ProcessTokenCheck = "ProcessTokenCheck";
+        public const string RollTokenCheck = "RollTokenCheck";
+        public const string RollingTokenCheck = "RollingTokenCheck";
     }
 }

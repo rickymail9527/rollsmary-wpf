@@ -725,7 +725,7 @@ namespace RollsMary.SignalR.Model {
                              .Log();
                     }
                 }
-                else if (__queryName == QueryName.ProcessToken || __queryName == QueryName.ProcessTokenCheck) {
+                else if (__queryName == QueryName.ProcessToken || __queryName == QueryName.ProcessTokenCheck || __queryName == QueryName.RollingTokenCheck || __queryName == QueryName.RollTokenCheck) {
                     var processToken = _tbl.DataTableToList<ProcessTokenModel>().FirstOrDefault();
                     if (processToken != null) {
                         var payload = DecodeTokenToObject(processToken.ProcessToken);
@@ -733,7 +733,7 @@ namespace RollsMary.SignalR.Model {
                         var alertDate = payload.AlertDayBeforeExpiration.ToUniversalTime();
                         var dbDate = processToken.DBSysDateTime.ToUniversalTime();
                         var expireDays = expireDate.Subtract(dbDate).Days;
-                        var isDue = dbDate.CompareTo(expireDate) > 1;
+                        var isDue = dbDate.CompareTo(expireDate) >= 0;
                         var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
                         if (dbDate.CompareTo(alertDate) >= 0) {
                             _context.Clients.All.pushCheckTokenExpire(expireDays, expireDate.ToLocalTime(), isDue);

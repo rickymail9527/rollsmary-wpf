@@ -5,6 +5,7 @@ using System.Collections.Specialized;
 using System.Configuration;
 using System.Data;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using NLog;
@@ -23,14 +24,15 @@ namespace RollsMary.Wcf.ExtendProcess {
         private readonly DateTimeOffset DBSysDate;
         private readonly ProcessTokenHelper tokenHelper;
         private static int RemainDays;
+        private readonly ILogger _log = LogManager.GetLogger("requestLogger");
         public SlowdownProcess() {
-            waitSecondTimes = new Collection<int> { 0, 3, 7, 11, 16, 30 };
-            blockURIs = new Collection<string> { "GetCheckActionAuthority", "GetAgentRemarkHistoryList" };
+            waitSecondTimes = new Collection<int> { 0, 3, 8 };
+            blockURIs = new Collection<string> { "GetCheckActionAuthority", "GetAgentByAgentCodeUC", "SetUserEnquiryLog" };
             tokenHelper = new ProcessTokenHelper();
             var info = new UpdateClientInfo();
             string pMsg = string.Empty;
             var result = info.GetProcessToken(ref pMsg);
-            ProcessToken = result.ProcssToken;
+            ProcessToken = result.ProcessToken;
             DBSysDate = result.DBSysDateTime.ToUniversalTime();
         }
         public SlowdownProcess(NameValueCollection appSettings, ConnectionStringSettingsCollection connetionStrings) {
@@ -38,46 +40,62 @@ namespace RollsMary.Wcf.ExtendProcess {
             _connStrings = connetionStrings ?? throw new ArgumentNullException(nameof(connetionStrings));
             ProcessToken = _appSettings[nameof(ProcessToken)] ?? throw new ArgumentNullException(nameof(ProcessToken));
             SerialNumber = _appSettings[nameof(SerialNumber)] ?? throw new ArgumentNullException(nameof(SerialNumber));
-            waitSecondTimes = new Collection<int> { 0, 3, 7, 11, 16, 30 };
-            blockURIs = new Collection<string> { "GetCheckActionAuthority", "GetAgentRemarkHistoryList" };
+            waitSecondTimes = new Collection<int> { 0, 3, 8 };
+            blockURIs = new Collection<string> { "GetCheckActionAuthority", "GetAgentByAgentCodeUC", "SetUserEnquiryLog" };
             tokenHelper = new ProcessTokenHelper();
         }
-        public async Task ProcessAsync(string requestURI = "") {
-            var payload = tokenHelper.DecrypteToken(ProcessToken);
-            var remainDays = CalRemainDays(payload);
-            if (remainDays < 0) {
-                var index = 1 + Math.Abs(remainDays) / period;
-                var delaySeconds = waitSecondTimes.ElementAtOrDefault(index);
-                var actionSegment = requestURI.Split('/').LastOrDefault<string>();
-                var isExists = blockURIs.Any(u => u.Contains(actionSegment));
-                if (isExists) {
-                    var ts = TimeSpan.FromSeconds(delaySeconds);
-                    await Task.Delay(ts);
+        public Task ProcessAsync(string requestURI = "") {
+            var payload = tokenHelper.DecrypteToken(ProcessToken, true);
+            LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
+            theEvent.Properties["operationName"] = "SlowDownProcess";
+            var waitTime = GetWaitSeconds();
+            var actionSegment = requestURI.Split('/').LastOrDefault<string>();
+            var isExists = blockURIs.Any(u => actionSegment.Contains(u));
+            if (isExists) {
+                theEvent.Properties["actionSegment"] = actionSegment;
+                theEvent.Properties["delay_time"] = waitTime;
+                _log.Log(theEvent);
+                Thread.Sleep(waitTime);
+            }
+            return Task.CompletedTask;
+            //await LogProcessAsync(payload);
+        }
+
+        private TimeSpan GetWaitSeconds() {
+            var payload = tokenHelper.DecrypteToken(ProcessToken, true);
+            var waitTime = 0;
+            if (payload == null) {
+                waitTime = 8;
+            }
+            else {
+                var remainDays = CalRemainDays(payload);
+                if (remainDays < 0) {
+                    waitTime = Math.Abs(remainDays) / period;
+                    waitTime += Math.Abs(remainDays) % period > 0 ? 1 : 0;
+                    waitTime = waitTime < 8 ? waitTime : 8;
                 }
             }
-            await LogProcessAsync(payload);
+            var ts = TimeSpan.FromSeconds(waitTime);
+            return ts;
         }
 
         private async Task LogProcessAsync(PayloadData payload = null) {
             LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
             theEvent.Properties["operationName"] = "SlowDownProcess";
             theEvent.Properties["queryParms"] = JsonConvert.SerializeObject(payload);
-            Logger _log = LogManager.GetLogger("requestLogger");
             _log.Log(theEvent);
             await Task.CompletedTask;
         }
 
         private int CalRemainDays(PayloadData payload) {
-            //var startDate = DateTimeOffset.Parse(payload["StartDate"].ToString());
-            //var dueDate = DateTimeOffset.Parse(payload["DueDate"].ToString());
             var expireDate = DateTimeOffset.FromUnixTimeSeconds(payload.exp).ToUniversalTime();
             var currentDate = DateTimeOffset.UtcNow.ToUniversalTime();
             int remainDays;
-            if (currentDate.CompareTo(DBSysDate) < 0) {
+            if (currentDate.Date.CompareTo(DBSysDate.Date) < 0) {
                 remainDays = -10;
             }
-            else if (currentDate.CompareTo(expireDate) > 0) {
-                remainDays = currentDate.Subtract(expireDate).Days;
+            else if (expireDate.CompareTo(currentDate) <= 0) {
+                remainDays = expireDate.Subtract(currentDate).Days;
                 remainDays = remainDays == 0 ? -1 : remainDays;
             }
             else {

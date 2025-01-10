@@ -16,13 +16,6 @@
       <Column Name="wValue" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetProcessToken" Method="GetProcessToken">
-    <ElementType Name="GetProcessTokenResult">
-      <Column Name="DBSysDateTime" Type="System.DateTimeOffset" DbType="DateTimeOffset NOT NULL" CanBeNull="false" />
-      <Column Name="SerialNumber" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="ProcssToken" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.RefreshProcessToken" Method="RefreshProcessToken">
     <Parameter Name="pSerialNumber" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pProcessToken" Type="System.String" DbType="NVarChar(3000)" />
@@ -30,6 +23,14 @@
       <Column Name="DBSysDateTime" Type="System.DateTimeOffset" DbType="DateTimeOffset NOT NULL" CanBeNull="false" />
       <Column Name="SerialNumber" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="ProcssToken" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetProcessToken" Method="GetProcessToken">
+    <Parameter Name="pLatestUpdateTime" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="GetProcessTokenResult">
+      <Column Name="DBSysDateTime" Type="System.DateTimeOffset" DbType="DateTimeOffset NOT NULL" CanBeNull="false" />
+      <Column Name="SerialNumber" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ProcessToken" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

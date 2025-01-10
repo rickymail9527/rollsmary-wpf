@@ -78,7 +78,7 @@ namespace RollsMary.Data.Infos.UpdateClient {
                 using (UpdateClientDataContext _dc = new UpdateClientDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
                     List<GetProcessTokenResult> _lst = new List<GetProcessTokenResult>();
-                    _lst = _dc.GetProcessToken().ToList();
+                    _lst = _dc.GetProcessToken(null).ToList();
                     if (_lst.Count > 0)
                         _rtn = _lst.FirstOrDefault();
                     pMsg = "OK";

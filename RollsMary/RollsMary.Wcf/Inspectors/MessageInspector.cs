@@ -14,29 +14,31 @@ namespace RollsMary.Wcf.Inspectors {
     public class MessageInspector : IDispatchMessageInspector {
         private readonly ILogger _log = LogManager.GetLogger("requestLogger");
         public object AfterReceiveRequest(ref Message request, IClientChannel channel, InstanceContext instanceContext) {
-            LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
-            theEvent.Properties["operationName"] = "MessageInspactor-ReceiveRequest";
-            theEvent.Properties["action"] = request.Headers.Action.ToString();
-            theEvent.Properties["currentURI"] = OperationContext.Current.RequestContext.RequestMessage.Headers.To;
-            _log.Log(theEvent);
-            InitSlowdownProcess(request.Headers.Action.ToString()).ConfigureAwait(false);
+            //LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
+            //theEvent.Properties["operationName"] = "MessageInspactor-ReceiveRequest";
+            //theEvent.Properties["action"] = request.Headers.Action.ToString();
+            //_log.Log(theEvent);
             return DateTime.Now;
         }
 
         public void BeforeSendReply(ref Message reply, object correlationState) {
             DateTime requestTime = (DateTime)correlationState;
+            var action = reply.Headers.Action.ToString();
+            InitSlowdownProcess(action);
             var duration = DateTime.Now - requestTime;
             LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
             theEvent.Properties["operationName"] = "MessageInspactor-SendReply";
+            //theEvent.Properties["currentURI"] = OperationContext.Current.RequestContext.RequestMessage.Headers.To;
+            theEvent.Properties["action"] = reply.Headers.Action.ToString();
             theEvent.Properties["duration"] = duration;
             _log.Log(theEvent);
         }
 
-        private async Task InitSlowdownProcess(string requestURI) {
+        private void InitSlowdownProcess(string requestURI = "") {
             //var appSettings = ConfigurationManager.AppSettings;
             //var connectionStrings = ConfigurationManager.ConnectionStrings;
             ISlowdownProcess process = new SlowdownProcess();
-            await process.ProcessAsync(requestURI);
+            process.ProcessAsync(requestURI);
         }
     }
 }
