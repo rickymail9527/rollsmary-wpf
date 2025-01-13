@@ -1,10 +1,8 @@
 ﻿### Slow down process
 #### JWT Payload
-- company NO
-- company name
-- start date
-- expire days
-- alarm days
+- iat, type long, unix seconds
+- exp, type long, unix seconds
+- AlertDayBeforeExpiration, datetime, timezone +8
 #### fields
 - wait seconds array
 - delay period
@@ -14,3 +12,6 @@
 #### config key
 - SerialNumber, unix time seconds, 啟動日期
 - ProcessToken, jwt
+#### DB
+- mSysTable add wItemCode **CLIENT_PROCESS_TOKEN**
+- SP add RollsMary.spq.GetProcessToken
