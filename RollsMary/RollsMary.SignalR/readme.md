@@ -39,3 +39,10 @@ _sqlAnalyseCmd.CommandText = AnalyseCmd + ConditionUpdateTimeAnalyseStr + " " + 
 ```csharp
 //e.g. exec [spq].[GetPitUpdateCount] @pLastUpdateTime
 ```
+
+### 重載（reload)
+- 如果 SUNERP.dbo.QueryNotificationV3 有任何異動, 進 windows 服務找到 RollsMary SignalR Service , 右鍵 restart, 才會重新載入監聽項目
+- 如果有變更程式, 先進 windows 服務停止 **RollsMary SignalR Service** , 再用有 administrator 權限的 cmd, 移動到程式目錄的位置 e.g. c:\projects\SignalR  
+- RollsMary.SignalR.exe -u 為移除服務
+- RollsMary.SignalR.exe -i 為安裝服務
+- 如果無法安裝服務, 請先檢查 windows 服務 **RollsMary SignalR Service** 的狀態, 狀態顯示為停止的話, 再開啟系統管理員, 找到服務的執行緒並終止工作, 再重新執行安裝即可
