@@ -122,7 +122,7 @@ namespace RollsMary.Wcf.Services {
                 var info = new UpdateClientInfo();
                 var result = info.GetProcessToken(ref pMsg);
                 rp.wDBSysDateTime = result.DBSysDateTime;
-                rp.wProcessToken = result.ProcssToken;
+                rp.wProcessToken = result.ProcessToken;
             }
             catch (Exception _ex) {
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
@@ -132,9 +132,9 @@ namespace RollsMary.Wcf.Services {
 
         public string ValidateToken(string token) {
             var tokenHelper = new ProcessTokenHelper();
-            var payload = tokenHelper.DecrypteToken(token);
+            var payload = tokenHelper.DecrypteToken(token, true);
             return JsonConvert.SerializeObject(payload);
-           
+
         }
 
         public int CheckExpireDays() {
@@ -144,7 +144,7 @@ namespace RollsMary.Wcf.Services {
                 var info = new UpdateClientInfo();
                 var result = info.GetProcessToken(ref pMsg);
                 var tokenHelper = new ProcessTokenHelper();
-                var payload = tokenHelper.DecrypteToken(result.ProcssToken);
+                var payload = tokenHelper.DecrypteToken(result.ProcessToken, true);
                 var expireDate = DateTimeOffset.FromUnixTimeSeconds(payload.exp).ToUniversalTime();
                 var currentDate = DateTimeOffset.UtcNow.ToUniversalTime();
                 int remainDays;

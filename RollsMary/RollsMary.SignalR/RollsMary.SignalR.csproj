@@ -51,6 +51,9 @@
     <Reference Include="Acs.Utils.WinServiceManager">
       <HintPath>..\Libs\Acs.Utils.WinServiceManager.dll</HintPath>
     </Reference>
+    <Reference Include="JWT, Version=11.0.0.0, Culture=neutral, PublicKeyToken=6f98bca0f40f2ecf, processorArchitecture=MSIL">
+      <HintPath>..\packages\JWT.11.0.0\lib\net40\JWT.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.AspNet.SignalR.Core, Version=2.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.SignalR\Microsoft.AspNet.SignalR.Core.dll</HintPath>
@@ -87,8 +90,8 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.SignalR\Microsoft.Owin.Security.dll</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
       <HintPath>..\packages\NLog.4.6.8\lib\net45\NLog.dll</HintPath>
@@ -144,6 +147,7 @@
     <Compile Include="Model\CRM\DeptRespRoomChangeModel.cs" />
     <Compile Include="Model\CRM\ReqBookingFilterLogChangeModel.cs" />
     <Compile Include="Model\IVRActionVerifyRequestChangeModel.cs" />
+    <Compile Include="Model\ProcessTokenModel.cs" />
     <Compile Include="Model\QuickTranRequestChangeModel.cs" />
     <Compile Include="Model\CustExtRollRequestChangeModel.cs" />
     <Compile Include="Model\CustomerTelebetLogChangeModel.cs" />
@@ -214,6 +218,7 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+    <None Include="readme.md" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.5">

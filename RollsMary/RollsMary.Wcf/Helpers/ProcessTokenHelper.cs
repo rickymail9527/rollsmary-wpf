@@ -177,7 +177,7 @@ namespace RollsMary.Wcf.Helpers {
             }
             catch (Exception ex) {
                 //throw new Exception(ex.Message);
-                theEvent.Properties["token_valid"] = "ex";
+                theEvent.Properties["token_valid"] = ex.Message;
                 logger.Error(theEvent);
                 return payload;
             }

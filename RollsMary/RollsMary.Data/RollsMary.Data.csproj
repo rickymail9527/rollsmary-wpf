@@ -2402,6 +2402,7 @@
     <Compile Include="RequestModels\Telebet\SetTelebetRequestAccountStatusRt.cs" />
     <Compile Include="RequestModels\Telebet\SetTelebetTranDtlExtRt.cs" />
     <Compile Include="RequestModels\Telebet\SetTelebetWalletCashoutRt.cs" />
+    <Compile Include="RequestModels\UpdateClient\RefreshProcessTokenRt.cs" />
     <Compile Include="RequestModels\VIP\ActionBirthdayRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceByAgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceLstRt.cs" />
