@@ -306,6 +306,25 @@ namespace RollsMary.Core {
                     Message = _str
                 });
             }
+            else if (pMessage is ProcessTokenMessage) {
+                Task.Factory.StartNew(async () => {
+                    var msgContent = "";
+                    ProcessTokenMessage _msg = pMessage as ProcessTokenMessage;
+                    if (_msg.IsDue) {
+                        msgContent = Lang.txtSystem + Lang.global_txtExpired + "," + string.Format(Lang.txtOSDayPassExpired, Math.Abs(_msg.ExpireDays));
+                    }
+                    else {
+                        msgContent = Lang.txtSystem + Lang.txtComingExpire + "," + Lang.txtExpireTo + _msg.ExpireDate;
+                    }
+                    var dialogType = DialogType.Caution;
+                    var waitTime = TimeSpan.FromSeconds(15);
+                    await Task.Delay(waitTime);
+                    Messenger.Default.Send(new DialogMessage {
+                        dialogType = dialogType,
+                        Message = msgContent
+                    });
+                });
+            }
         }
 
         private static void OnUpdateCount(string pType, int pCount, DateTime pShiftDate, char? pShift, string pUpdByName) {

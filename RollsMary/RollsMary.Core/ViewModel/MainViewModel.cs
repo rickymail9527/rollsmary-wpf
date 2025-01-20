@@ -5933,14 +5933,19 @@ namespace RollsMary.Core.ViewModel {
         #endregion
         #region slow down
         private void OnCheckTokenExpireMessage(ProcessTokenMessage pMessage) {
+            //Task.Factory.StartNew(async () => {
             var msgContent = "";
             if (pMessage.IsDue) {
-                msgContent = Lang.txtSystem + Lang.global_txtExpired + "," + string.Format(Lang.txtOSDayPassExpired, Math.Abs(pMessage.ExpireDays));
+                msgContent = Lang.txtSystem + Lang.global_txtExpired + "\r\n" + string.Format(Lang.txtOSDayPassExpired, Math.Abs(pMessage.ExpireDays));
             }
             else {
-                msgContent = Lang.txtSystem + Lang.txtComingExpire + "," + Lang.txtExpireTo + pMessage.ExpireDate;
+                msgContent = Lang.txtSystem + Lang.txtComingExpire + "\r\n" + Lang.txtExpireTo + pMessage.ExpireDate;
             }
-            ShowMessage(DialogType.Information, msgContent);
+            //var dailogType = DialogType.Caution;
+            //var ts = TimeSpan.FromSeconds(20);
+            //await Task.Delay(20 * 1000);
+            //ShowMessage(dailogType, string.Format("{0}-{1}", nameof(MainViewModel), msgContent));
+            //});
         }
         #endregion
 
