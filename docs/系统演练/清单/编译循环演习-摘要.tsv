@@ -1,0 +1,10 @@
+gate	status
+G1 sln 可解析	PASS
+G2 Core/Wcf/Data/Share 存在	PASS
+G3 最小链 ProjectReference 完整	PASS
+G4 packages restore	FAIL
+G5 本机 msbuild	FAIL
+csproj_count	135
+broken_project_refs	0
+missing_hints	628
+can_msbuild	False

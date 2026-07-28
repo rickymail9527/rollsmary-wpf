@@ -1,0 +1,10 @@
+{
+  "mode": "closure",
+  "generated_at": "2026-07-27T09:01:35.159549+00:00",
+  "total_checked": 51,
+  "missing_expected_n": 0,
+  "missing_expected": [],
+  "closure_present": 44,
+  "closure_total": 44,
+  "output": "docs/系统演练/清单/结构漂移-Docker.tsv"
+}

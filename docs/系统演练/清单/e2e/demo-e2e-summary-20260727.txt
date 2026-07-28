@@ -1,0 +1,16 @@
+ts=2026-07-27T14:28:23.017734+00:00
+probes_ok=11/11
+failed=[]
+log=/tmp/grok-goal-e36e61f3fb3e/implementer/demo-e2e.log
+counts=/tmp/grok-goal-e36e61f3fb3e/implementer/demo-counts.txt
+  ProcessLogin: PASS
+  GetAgentList: PASS
+  GetRollEnq: PASS
+  GetIOUTran_ByCage: PASS
+  GetChipTran_I: PASS
+  GetChipTran_B: PASS
+  GetCapitalTran_Hold: PASS
+  GetCapitalTran_Freeze: PASS
+  GetRollingCenterLst: PASS
+  GetRollingCenterDetailsLst: PASS
+  eCredit_count: PASS

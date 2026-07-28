@@ -1,0 +1,141 @@
+{
+  "generated_at": "2026-07-27T08:10:32Z",
+  "winner_objects": 9125,
+  "authority_files_scanned": 9050,
+  "edges": 52641,
+  "edges_written": 52641,
+  "edges_resolved_to_inventory": 43597,
+  "edges_unresolved": 9044,
+  "multi_tree_conflicts": 3030,
+  "content_identical_conflicts": 0,
+  "content_divergent_conflicts": 3030,
+  "parse_errors": 0,
+  "by_kind": {
+    "table": 1171,
+    "view": 546,
+    "function": 210,
+    "procedure": 7114,
+    "type": 3,
+    "security": 75,
+    "db_trigger": 2,
+    "sequence": 4
+  },
+  "by_catalog": {
+    "RollsMary": 5623,
+    "SUNERP": 2084,
+    "CRM": 1066,
+    "RollsMary_Operate": 239,
+    "RollsMary_Archive": 6,
+    "RollexAcct": 107
+  },
+  "cross_db_top": [
+    {
+      "from": "SUNERP",
+      "to": "RollsMary",
+      "n": 4759
+    },
+    {
+      "from": "RollsMary",
+      "to": "CRM",
+      "n": 934
+    },
+    {
+      "from": "CRM",
+      "to": "RollsMary",
+      "n": 785
+    },
+    {
+      "from": "RollsMary",
+      "to": "SUNERP",
+      "n": 685
+    },
+    {
+      "from": "SUNERP",
+      "to": "CRM",
+      "n": 334
+    },
+    {
+      "from": "RollsMary",
+      "to": "msdb",
+      "n": 39
+    },
+    {
+      "from": "CRM",
+      "to": "SUNERP",
+      "n": 19
+    },
+    {
+      "from": "SUNERP",
+      "to": "SUNERP_Warehouse",
+      "n": 18
+    },
+    {
+      "from": "RollsMary",
+      "to": "RollsMary_Sync",
+      "n": 14
+    },
+    {
+      "from": "RollsMary",
+      "to": "RollsMary_Archive",
+      "n": 6
+    },
+    {
+      "from": "RollsMary",
+      "to": "RollsMary_Doc",
+      "n": 5
+    },
+    {
+      "from": "RollsMary",
+      "to": "Rollsmary_Sync",
+      "n": 3
+    },
+    {
+      "from": "RollsMary",
+      "to": "EliteCard",
+      "n": 3
+    },
+    {
+      "from": "SUNERP",
+      "to": "SUNERP_Doc",
+      "n": 2
+    },
+    {
+      "from": "CRM",
+      "to": "CRM_Doc",
+      "n": 2
+    },
+    {
+      "from": "RollexAcct",
+      "to": "RollsMary",
+      "n": 2
+    },
+    {
+      "from": "RollsMary",
+      "to": "eliteCard",
+      "n": 1
+    },
+    {
+      "from": "RollsMary",
+      "to": "RollsMary_sync",
+      "n": 1
+    },
+    {
+      "from": "SUNERP",
+      "to": "RollsMary_Sync",
+      "n": 1
+    },
+    {
+      "from": "SUNERP",
+      "to": "RollsMary_Doc",
+      "n": 1
+    }
+  ],
+  "live_docker_edges": 15950,
+  "outputs": {
+    "arbitration": "docs/系统演练/清单/权威源裁决-按Catalog.tsv",
+    "inventory": "docs/系统演练/清单/权威对象清单-winner.tsv",
+    "conflicts": "docs/系统演练/清单/权威源冲突-多树同名.tsv",
+    "edges": "docs/系统演练/清单/对象依赖边-权威树解析.tsv",
+    "cross_db": "docs/系统演练/清单/跨库依赖矩阵.tsv"
+  }
+}

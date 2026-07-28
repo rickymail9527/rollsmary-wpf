@@ -1,0 +1,44 @@
+# auto 2026-07-26T12:46:46+02:00
+
+===== spa.ProcessLogin.sql =====
+mCompanyLineGrp
+mDomain
+mUsr
+
+-- three-part / other db --
+
+===== spq.GetLoginInfo.sql =====
+eCompShift
+eRemoteOperation
+eTeamMembers
+mCage
+mChip
+mCompany
+mCompanyLineGrp
+mCurrency
+mDepartment
+mLookUp
+mRole
+mSettlePeriod
+mSysTable
+mTeam
+mUsr
+SUNERP
+
+-- three-part / other db --
+314:		FROM SUNERP.dbo.PitShift ps
+318:			AND ps.EndDT = SUNERP.dbo.fnShiftCurrEndDT()
+
+===== spq.GetRoleFunctionList.sql =====
+mFunction
+mRole
+mRoleFunction
+mUsr
+
+-- three-part / other db --
+
+===== spq.GetSysTable.sql =====
+mSysTable
+
+-- three-part / other db --
+

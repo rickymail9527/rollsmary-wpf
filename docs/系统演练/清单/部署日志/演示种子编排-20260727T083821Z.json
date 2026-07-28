@@ -1,0 +1,46 @@
+{
+  "steps": [
+    {
+      "name": "场馆全量",
+      "ok": true,
+      "file": "docs/系统演练/模拟/场馆全量种子.sql"
+    },
+    {
+      "name": "登录脊柱",
+      "ok": true,
+      "file": "docs/系统演练/模拟/登录脊柱种子.sql"
+    },
+    {
+      "name": "码房班次",
+      "ok": true,
+      "file": "docs/系统演练/模拟/码房班次最小种子.sql"
+    },
+    {
+      "name": "币种",
+      "ok": true,
+      "file": "docs/系统演练/模拟/币种最小种子.sql"
+    },
+    {
+      "name": "Sync登录探测",
+      "ok": true,
+      "file": "docs/系统演练/模拟/Sync库与登录探测.sql"
+    }
+  ],
+  "ts": "20260727T083821Z",
+  "counts": {
+    "mCompany": 45,
+    "mCage": 46,
+    "mUsr": 5,
+    "mRole": 3,
+    "mChip": 119,
+    "mSettlePeriod": 45,
+    "eCompShift": 45,
+    "mCurrency": 3,
+    "mAgent": 0,
+    "eSMS": 4712
+  },
+  "process_login_ok": true,
+  "process_login_detail": "1000000001 Administrator 演示管理員 Admin 10  1000000001  NULL zh-TW NULL Y N | 0 OK",
+  "log": "docs/系统演练/清单/部署日志/演示种子编排-20260727T083821Z.log",
+  "demo_spine_ok": true
+}

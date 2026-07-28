@@ -1,0 +1,88 @@
+# login-related exec lines (auto)
+# source SP dir; not guaranteed runnable on empty DB
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.ProcessLogin.sql:188:	  		--EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetLoginUserByCompNo.sql:75:	EXEC (@sSql)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.ProcessLoginTest.sql:163:	  		--EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.ProcessLoginTest.sql:168:	    --EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:7:		exec spqGetLoginInfo -1, '', -1, '', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:8:		exec dbo.spqGetLoginInfo 19, '', 29, '', 'R'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:9:		exec dbo.spqGetLoginInfo 19, '1900000001', 19, '1900000001','R'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:10:		exec dbo.spqGetLoginInfo 10, '1000000001', 10, '1000000001', '', '01/10/2013', '2'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:11:		exec dbo.spqGetLoginInfo 31, '1000000001', 31, '1000000001', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:13:		exec [spq].[GetLoginInfo] 33, '3300000001', 33, '3300000001', '', null, null, 1000002506
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginUserByCompNo.sql:75:	EXEC (@sSql)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetThirdPartyCustLogin.sql:8:		exec dbo.spaTelebetThirdPartyCustLogin 'Sg', 'nst01', 'Tester01', '+85212345678', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetThirdPartyCustLogin.sql:9:		exec dbo.spaTelebetThirdPartyCustLogin 'Sg', 'nst02', 'Tester02', '+85223456789', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetThirdPartyCustLogin.sql:11:		exec dbo.spaTelebetThirdPartyCustLogin 'SA', 'nst02', 'Tester02', '+85223456789', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetThirdPartyCustLogin.sql:71:			EXEC dbo.spaGetRowID 33, 'mCustomer', 1, @rowId OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetThirdPartyCustLogin.sql:72:			EXEC dbo.spaGetCustomerLoginSeqNo @sAgentCodeIn, @custRowId OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetThirdPartyCustLogin.sql:175:			EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetThirdPartyCustLogin.sql:211:			EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetThirdPartyCustLogin.sql:238:	EXEC spa.WriteErrorLog 0, 0, N'spaTelebetThirdPartyCustLogin', @vLogInfo, 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.ProcessPitLogin.sql:67:			EXEC spa.ProcessLogin @pUser, @pPassword, @pCompNo, @pDomain, @pErrCode OUTPUT, @pMsg OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.GetCustomerLoginSeqNo.sql:13:		EXEC [spa].[GetCustomerLoginSeqNo] '1000048634', 33000000010048, 2, @rtn OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:8:		exec spqGetLoginInfo -1, '', -1, '', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:9:		exec dbo.spqGetLoginInfo 33, '1000000001', 33, '1000000001', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:10:		exec dbo.spqGetLoginInfo 19, '1900000001', 19, '1900000001','R'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:11:		exec dbo.spqGetLoginInfo 10, '1000000001', 10, '1000000001', '', '01/10/2013', '2'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:12:		exec dbo.spqGetLoginInfo 31, '1000000001', 31, '1000000001', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetGameOpCustLogin.sql:8:		exec dbo.spaTelebetGameOpCustLogin 'Sg', 'nst02', 'Tester01', '+85223456789', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetGameOpCustLogin.sql:9:		exec dbo.spaTelebetGameOpCustLogin 'Sg', 'nst02', 'Tester02', '+85223456789', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetGameOpCustLogin.sql:11:		exec dbo.spaTelebetGameOpCustLogin 'SA', 'nst02', 'Tester02', '+85223456789', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetGameOpCustLogin.sql:97:			EXEC dbo.spaGetRowID 33, 'mCustomer', 1, @rowId OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetGameOpCustLogin.sql:98:			EXEC dbo.spaGetCustomerLoginSeqNo @sAgentCodeIn, @custRowId OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetGameOpCustLogin.sql:216:			EXEC spa.GetRowId '33', 'eUsrSMSTel', @UsrSMSRowID OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetGameOpCustLogin.sql:256:			EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetGameOpCustLogin.sql:300:			EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetGameOpCustLogin.sql:330:	EXEC spa.WriteErrorLog 0, 0, N'TelebetGameOpCustLogin', @vLogInfo, 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTelbCustLogin.sql:8:	EXEC [spq].[GetTelbCustLogin] '00109100016', 'SwQhD9RHTPHmoQGzbXdIEA==', 'N', '', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTelbCustLogin.sql:283:			EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTelbCustLogin.sql:296:			--EXEC [spa].[WriteCustTelebetLog] -1, NULL, NULL, @sCurDateTime, @sAgentCodeIn, @sTelbCustomerId, -1, -1, 'LOGIN', 'S', NULL, NULL, 0, NULL, 0, '',NULL, NULL, @sCustomerRid, @sTelbSMS, NULL, 1000000001, 'N', null
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTelbCustLogin.sql:305:				    EXEC [spa].[WriteCustTelebetLog]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTelbCustLogin.sql:366:		EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTelbCustLogin.sql:380:		--EXEC [spa].[WriteCustTelebetLog] -1, NULL, NULL, @sCurDateTime, NULL, @pTelbCustId, -1, -1, 'LOGIN', 'F', @sMessage, NULL, 0, NULL, 0, '',NULL, NULL, NULL, NULL, NULL, 1000000001, 'N', null
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTelbCustLogin.sql:385:	EXEC spa.WriteErrorLog 0, 0, N'spqGetTelbCustLogin', @vLogInfo, 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTelbCustLogin.sql:391:	--EXEC [spa].[WriteCustTelebetLog] -1, NULL, NULL, @sCurDateTime, NULL, @pTelbCustId, -1, -1, 'LOGIN', 'F', NULL, @sMessage, 0, NULL, 0, '',NULL, NULL,NULL, NULL, NULL, 1000000001, 'N', NULL
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTelbCustLogin.sql:392:	--EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.SCM_TelbCustLogin.sql:8:	EXEC [spq].[GetTelbCustLogin] '00109100016', 'SwQhD9RHTPHmoQGzbXdIEA==', 'N', '', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.SCM_TelbCustLogin.sql:257:			EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.SCM_TelbCustLogin.sql:285:		EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.SCM_TelbCustLogin.sql:299:		--EXEC [spa].[WriteCustTelebetLog] -1, NULL, NULL, @sCurDateTime, NULL, @pTelbCustId, -1, -1, 'LOGIN', 'F', @sMessage, NULL, 0, NULL, 0, '',NULL, NULL, NULL, NULL, NULL, 1000000001, 'N', null
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.SCM_TelbCustLogin.sql:304:	EXEC spa.WriteErrorLog 0, 0, N'spqGetTelbCustLogin', @vLogInfo, 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.SCM_TelbCustLogin.sql:310:	--EXEC [spa].[WriteCustTelebetLog] -1, NULL, NULL, @sCurDateTime, NULL, @pTelbCustId, -1, -1, 'LOGIN', 'F', NULL, @sMessage, 0, NULL, 0, '',NULL, NULL,NULL, NULL, NULL, 1000000001, 'N', NULL
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.SCM_TelbCustLogin.sql:311:	EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.TelebetGameOpCustLogin.sql:8:		exec dbo.spaTelebetGameOpCustLogin 'Sg', 'nst02', 'Tester01', '+85223456789', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.TelebetGameOpCustLogin.sql:9:		exec dbo.spaTelebetGameOpCustLogin 'Sg', 'nst02', 'Tester02', '+85223456789', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.TelebetGameOpCustLogin.sql:11:		exec dbo.spaTelebetGameOpCustLogin 'SA', 'nst02', 'Tester02', '+85223456789', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.TelebetGameOpCustLogin.sql:101:			EXEC dbo.spaGetRowID 33, 'mCustomer', 1, @rowId OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.TelebetGameOpCustLogin.sql:102:			EXEC dbo.spaGetCustomerLoginSeqNo @sAgentCodeIn, @custRowId OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.TelebetGameOpCustLogin.sql:228:			EXEC spa.GetRowId '33', 'eUsrSMSTel', @UsrSMSRowID OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.TelebetGameOpCustLogin.sql:268:			EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.TelebetGameOpCustLogin.sql:327:				EXEC spa.GetRowId '33', 'eUsrSMSTel', @UsrSMSRowID OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.TelebetGameOpCustLogin.sql:398:			EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.TelebetGameOpCustLogin.sql:428:	EXEC spa.WriteErrorLog 0, 0, N'TelebetGameOpCustLogin', @vLogInfo, 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.ProcessLogin_PitPad.sql:66:			EXEC spa.ProcessLogin @pUser, @pPassword, @pCompNo, @pDomain, @pErrCode OUTPUT, @pMsg OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaGetCustomerLoginSeqNo.sql:9:EXEC dbo.spaGetCustomerLoginSeqNo '1000047679',@rtn  OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetTelbCustLogin.sql:8:	EXEC [dbo].[spqGetTelbCustLogin] '00109100016', 'SwQhD9RHTPHmoQGzbXdIEA==', 'N'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetTelbCustLogin.sql:257:			EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetTelbCustLogin.sql:270:			--EXEC [spa].[WriteCustTelebetLog] -1, NULL, NULL, @sCurDateTime, @sAgentCodeIn, @sTelbCustomerId, -1, -1, 'LOGIN', 'S', NULL, NULL, 0, NULL, 0, '',NULL, NULL, @sCustomerRid, @sTelbSMS, NULL, 1000000001
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetTelbCustLogin.sql:279:				    EXEC [spa].[WriteCustTelebetLog]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetTelbCustLogin.sql:339:		EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetTelbCustLogin.sql:353:		--EXEC [spa].[WriteCustTelebetLog] -1, NULL, NULL, @sCurDateTime, NULL, @pTelbCustId, -1, -1, 'LOGIN', 'F', @sMessage, NULL, 0, NULL, 0, '',NULL, NULL, NULL, NULL, NULL, 1000000001
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetTelbCustLogin.sql:358:	EXEC spa.WriteErrorLog 0, 0, N'spqGetTelbCustLogin', @vLogInfo, 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetTelbCustLogin.sql:364:	--EXEC [spa].[WriteCustTelebetLog] -1, NULL, NULL, @sCurDateTime, NULL, @pTelbCustId, -1, -1, 'LOGIN', 'F', NULL, @sMessage, 0, NULL, 0, '',NULL, NULL,NULL, NULL, NULL, 1000000001
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetTelbCustLogin.sql:365:	EXEC [spa].[WriteApiLog]
+
+# GetLoginInfo / ProcessLogin headers
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:7:		exec spqGetLoginInfo -1, '', -1, '', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:8:		exec dbo.spqGetLoginInfo 19, '', 29, '', 'R'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:9:		exec dbo.spqGetLoginInfo 19, '1900000001', 19, '1900000001','R'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:10:		exec dbo.spqGetLoginInfo 10, '1000000001', 10, '1000000001', '', '01/10/2013', '2'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:11:		exec dbo.spqGetLoginInfo 31, '1000000001', 31, '1000000001', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:13:		exec [spq].[GetLoginInfo] 33, '3300000001', 33, '3300000001', '', null, null, 1000002506
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.ProcessLogin.sql:188:	  		--EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:8:		exec spqGetLoginInfo -1, '', -1, '', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:9:		exec dbo.spqGetLoginInfo 33, '1000000001', 33, '1000000001', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:10:		exec dbo.spqGetLoginInfo 19, '1900000001', 19, '1900000001','R'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:11:		exec dbo.spqGetLoginInfo 10, '1000000001', 10, '1000000001', '', '01/10/2013', '2'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:12:		exec dbo.spqGetLoginInfo 31, '1000000001', 31, '1000000001', ''
