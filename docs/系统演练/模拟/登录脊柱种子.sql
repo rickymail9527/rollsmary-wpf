@@ -622,6 +622,8 @@ INSERT INTO mUsr (
   '', '', '', '', 'ACT_ADMIN10'
 );
 UPDATE mUsr SET wActionCode='ACT_ADMIN10' WHERE wUsrId='admin' AND wCompNo=10 AND (wActionCode IS NULL OR wActionCode='');
+-- 幂等修复：若 admin 已存在但旧库残留不同 wPass/wStatus，则强制校正为演示哈希并解锁
+UPDATE mUsr SET wPass='jr1IR3PSSWebnxjrgDbzd20wO3Q=', wStatus='ACTIVE', wFailCnt=0, wLineGrp=N'' WHERE wUsrId='admin' AND wCompNo=10 AND (wPass<>'jr1IR3PSSWebnxjrgDbzd20wO3Q=' OR wStatus<>'ACTIVE' OR wFailCnt<>0);
 
 IF NOT EXISTS (SELECT 1 FROM mUsr WHERE wUsrId='adminzu' AND wCompNo=10)
 INSERT INTO mUsr (
